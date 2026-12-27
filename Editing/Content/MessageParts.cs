@@ -123,6 +123,20 @@ internal static class MessageParts
             || element.GetAttribute(HtmlAttribute.Style)?.Contains("border: none", StringComparison.OrdinalIgnoreCase) is not true;
     }
 
+    // Whether a node belongs to an original. The lines with its sender and date count as well.
+    public static bool IsInQuote(Node node, Element root)
+    {
+        for (var current = node; current is not null && current != root; current = current.Parent)
+        {
+            if (current is Element element && (IsQuote(element) || element.ClassList.Contains(QuoteClass)))
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
     // The outermost quote around a node, or null
     public static Element? FindOuterQuote(Node node, Element root)
     {

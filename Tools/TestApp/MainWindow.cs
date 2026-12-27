@@ -123,6 +123,11 @@ internal sealed class MainWindow : Window
         darkBox.IsCheckedChanged += (_, _) => _viewer.ColorScheme = darkBox.IsChecked is true
             ? ColorScheme.Dark
             : ColorScheme.Light;
+        var recolorBox = new CheckBox { Content = "Recolor" };
+        ToolTip.SetTip(recolorBox, "Use dark colors for messages that do not have a dark design");
+        recolorBox.IsCheckedChanged += (_, _) => _viewer.UnsupportedDarkMode = recolorBox.IsChecked is true
+            ? UnsupportedDarkMode.Recolor
+            : UnsupportedDarkMode.ShowAsDesigned;
         return new StackPanel
         {
             Orientation = Orientation.Horizontal,
@@ -143,6 +148,7 @@ internal sealed class MainWindow : Window
                 CreateLabel("Width"),
                 widthBox,
                 darkBox,
+                recolorBox,
                 _chromeButton,
                 _search,
             },

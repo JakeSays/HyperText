@@ -30,6 +30,7 @@ public sealed partial class HtmlEditor
             editor.Type(text);
             return true;
         });
+        ReportTypedText(text);
         e.Handled = true;
     }
 
@@ -188,14 +189,27 @@ public sealed partial class HtmlEditor
         var isWord = e.KeyModifiers == shortcuts.WholeWordTextActionModifiers;
         var isPlain = e.KeyModifiers is KeyModifiers.None;
         var isShifted = e.KeyModifiers is KeyModifiers.Shift;
+        if (e.Key is Key.Enter && (isPlain || isShifted))
+        {
+            Run(editor =>
+            {
+                editor.TypeLineEnd(isPlain);
+                return true;
+            });
+            return true;
+        }
+
+        if (e.Key is Key.Tab && !AcceptsTab)
+        {
+            return false;
+        }
+
         var command = e.Key switch
         {
             Key.Back when isWord => EditCommands.DeleteWordBackward,
             Key.Back when isPlain || isShifted => EditCommands.DeleteBackward,
             Key.Delete when isWord => EditCommands.DeleteWordForward,
             Key.Delete when isPlain => EditCommands.DeleteForward,
-            Key.Enter when isPlain => EditCommands.InsertParagraph,
-            Key.Enter when isShifted => EditCommands.InsertLineBreak,
             Key.Tab when isPlain && _editor!.IsAtStartOfItem => EditCommands.Indent,
             Key.Tab when isShifted && _editor!.IsAtStartOfItem => EditCommands.Outdent,
             Key.Tab when isPlain && CanExecute(EditCommands.SelectNextCell) => EditCommands.SelectNextCell,

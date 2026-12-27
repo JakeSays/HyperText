@@ -1,8 +1,10 @@
+using System.Numerics;
 using Std.Html.Layout.Boxes;
 using Std.Html.Layout.Fragments;
 using Std.Html.Layout.Geometry;
 using Std.Html.Layout.Positions;
 using Std.Html.Painting.Display;
+using Std.Html.Painting.Recoloring;
 using Std.Html.Painting.Svg;
 
 namespace Std.Html.Painting.Pages;
@@ -11,6 +13,9 @@ namespace Std.Html.Painting.Pages;
 // parts belong to the thread of the document.
 internal sealed class RenderedPage
 {
+    // The areas of a page whose light colors became dark, or null
+    private readonly BackdropMap? _backdrops;
+
     // The boxes before the layout
     public LayoutTree Tree { get; }
 
@@ -28,12 +33,19 @@ internal sealed class RenderedPage
     // The text for the selection and the search. Most pages never need it.
     public PageText Text => field ??= PageText.Create(Tree, Root);
 
-    public RenderedPage(LayoutTree tree, BoxFragment root, PhysicalSize size, DisplayList displayList, SvgScene shapes)
+    public RenderedPage(LayoutTree tree, BoxFragment root, PhysicalSize size, DisplayList displayList, SvgScene shapes, BackdropMap? backdrops)
     {
+        _backdrops = backdrops;
         Shapes = shapes;
         Tree = tree;
         Root = root;
         Size = size;
         DisplayList = displayList;
+    }
+
+    // The color on the screen for text of a certain color at a point
+    public PaintColor FindTextColor(PaintColor color, Vector2 point)
+    {
+        return _backdrops?.Find(point).FindTextColor(color) ?? color;
     }
 }

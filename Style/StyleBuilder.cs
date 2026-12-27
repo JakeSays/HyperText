@@ -187,18 +187,15 @@ internal sealed partial class StyleBuilder
         _context.LineHeight = Text.LineHeight;
     }
 
-    // Selects the light or the dark variant of colors. The document lists the variants that it supports.
-    public void FinishColorScheme()
+    // Selects the light or the dark variant of colors. The element lists the variants that it supports, or relies on those of the page.
+    public void FinishColorScheme(CssListValue? pageColorScheme)
     {
         var supportsLight = false;
         var supportsDark = false;
-        if (User.ColorScheme is CssListValue list)
+        foreach (var value in (User.ColorScheme as CssListValue ?? pageColorScheme)?.Values ?? [])
         {
-            foreach (var value in list.Values)
-            {
-                supportsLight |= value is CssKeywordValue { Keyword: CssValueKeyword.Light };
-                supportsDark |= value is CssKeywordValue { Keyword: CssValueKeyword.Dark };
-            }
+            supportsLight |= value is CssKeywordValue { Keyword: CssValueKeyword.Light };
+            supportsDark |= value is CssKeywordValue { Keyword: CssValueKeyword.Dark };
         }
 
         _context.SetDark(supportsDark && (_environment.Media.IsDark || !supportsLight));

@@ -18,6 +18,12 @@ internal sealed class SetSignatureCommand : ContentCommand
         _markup = markup;
     }
 
+    // The element with the signature, or null
+    public static Element? FindSignature(EditSession session)
+    {
+        return MessageParts.Find(session.Root, MessageParts.SignatureClass);
+    }
+
     protected override bool CanChange(EditSession session)
     {
         return _markup.Length > 0 || FindSignature(session) is not null;
@@ -47,11 +53,6 @@ internal sealed class SetSignatureCommand : ContentCommand
         }
 
         selection.Restore();
-    }
-
-    private static Element? FindSignature(EditSession session)
-    {
-        return MessageParts.Find(session.Root, MessageParts.SignatureClass);
     }
 
     // Empty lines separate the signature from the text and from the original.

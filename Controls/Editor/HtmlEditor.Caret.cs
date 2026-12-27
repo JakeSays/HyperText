@@ -9,6 +9,7 @@ using Std.Html.Editing.Carets;
 using Std.Html.Editing.Content;
 using Std.Html.Layout.Positions;
 using Std.Html.Painting.Display;
+using Std.Html.Painting.Geometry;
 using Std.Html.Painting.Pages;
 
 namespace Std.Html.Controls.Editor;
@@ -64,7 +65,7 @@ public sealed partial class HtmlEditor
         {
             var marks = new PageMarks();
             marks.SetCaret(place.Box.Node, place.Rect);
-            var color = FindColor(place);
+            var color = FindColor(page, place);
             _caretList = PaintMarks(page, marks, color);
             _caretBounds = FindBounds(place.PageRect);
         }
@@ -74,12 +75,13 @@ public sealed partial class HtmlEditor
         _inputClient.ReportCaret();
     }
 
-    private static Color FindColor(CaretPlace place)
+    // The caret has the color of the text around it, as it is on the screen.
+    private static Color FindColor(RenderedPage page, CaretPlace place)
     {
         const float Maximum = 255;
         var style = place.Style;
-        var color = style.Resolve(style.Text.Color);
-        var channels = color.ToSrgb();
+        var center = PaintRect.FromExactRect(place.PageRect).Center;
+        var channels = page.FindTextColor(PaintColor.Create(style.Resolve(style.Text.Color)), center).Channels;
         return Color.FromArgb(byte.MaxValue, ToByte(channels.X), ToByte(channels.Y), ToByte(channels.Z));
 
         static byte ToByte(float value)

@@ -106,7 +106,7 @@ internal sealed class StyleInvalidator : DocumentObserver
 
         for (var node = first; node is not null; node = node.NextSibling)
         {
-            if (IsStyleSheet(parent) || ContainsStyleSheet(node))
+            if (IsStyleSheet(parent) || AffectsAll(node))
             {
                 _engine.InvalidateSheets();
                 return;
@@ -132,7 +132,7 @@ internal sealed class StyleInvalidator : DocumentObserver
         _removedNodes.AddRange(nodes);
         foreach (var node in nodes)
         {
-            if (IsStyleSheet(parent) || ContainsStyleSheet(node))
+            if (IsStyleSheet(parent) || AffectsAll(node))
             {
                 _engine.InvalidateSheets();
                 return;
@@ -145,7 +145,7 @@ internal sealed class StyleInvalidator : DocumentObserver
     protected internal override void NotifyAttributesChanged(Element element, AttributeSet previous)
     {
         ElementStyle.InvalidateLayout(element);
-        if (element is BaseElement || StyleRules.IsStyleSheet(element))
+        if (element is BaseElement || StyleRules.AffectsAll(element))
         {
             _engine.InvalidateSheets();
             return;
@@ -302,9 +302,10 @@ internal sealed class StyleInvalidator : DocumentObserver
         return node is Element element && StyleRules.IsStyleSheet(element);
     }
 
-    private static bool ContainsStyleSheet(Node node)
+    // Whether a style sheet or the like is in a part of the document.
+    private static bool AffectsAll(Node node)
     {
-        if (IsStyleSheet(node))
+        if (node is Element element && StyleRules.AffectsAll(element))
         {
             return true;
         }
@@ -313,7 +314,7 @@ internal sealed class StyleInvalidator : DocumentObserver
         {
             foreach (var descendant in container.Descendants)
             {
-                if (IsStyleSheet(descendant))
+                if (descendant is Element inner && StyleRules.AffectsAll(inner))
                 {
                     return true;
                 }

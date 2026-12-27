@@ -12,6 +12,7 @@ using Avalonia.Media;
 using Avalonia.Platform.Storage;
 using MimeKit;
 using Std.Html.Controls.Editor;
+using Std.Html.Controls.Messages;
 using Std.Html.Editing.Cleaning;
 using Std.Html.Editing.Formats;
 using Std.Html.Parsing;
@@ -31,6 +32,7 @@ internal sealed class EditorWindow : Window
     {
         // Common in mail programs
         DefaultTextFormat = new TextFormat("Arial, sans-serif", 11),
+        UnsupportedDarkMode = UnsupportedDarkMode.Recolor,
     };
 
     private readonly TextBox _to = new() { PlaceholderText = "To" };

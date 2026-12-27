@@ -58,6 +58,7 @@ internal sealed partial class StyleCascade
     private readonly MediaEvaluator _mediaEvaluator;
     private readonly CssParserContext _parserContext;
     private readonly StyleDefinitions _definitions;
+    private readonly CssListValue? _pageColorScheme;
     private readonly StyleOptions _options;
 
     // The winners by the number of the property. The position is that in the order of the cascade, and starts with 1.
@@ -80,8 +81,15 @@ internal sealed partial class StyleCascade
     // The trait that a property needs to have an effect. If it is "None", all properties have one.
     private CssPropertyTraits _supportingTrait;
 
-    public StyleCascade(StyleEnvironment environment, CssParserContext parserContext, StyleDefinitions definitions, StyleOptions options)
+    // The color scheme is that of the page for all elements that do not have one, or null.
+    public StyleCascade(
+        StyleEnvironment environment,
+        CssParserContext parserContext,
+        StyleDefinitions definitions,
+        CssListValue? pageColorScheme,
+        StyleOptions options)
     {
+        _pageColorScheme = pageColorScheme;
         _environment = environment;
         _mediaEvaluator = new MediaEvaluator(environment);
         _parserContext = parserContext;
@@ -231,7 +239,7 @@ internal sealed partial class StyleCascade
         }
 
         ReplaceLogicalProperties();
-        _builder.FinishColorScheme();
+        _builder.FinishColorScheme(_pageColorScheme);
         _builder.FinishZoom();
         foreach (var property in FontProperties)
         {

@@ -16,7 +16,7 @@ internal sealed class EditorInputClient : TextInputMethodClient
 
     public override string SurroundingText => _editor.FindSurroundingText(out _, out _);
 
-    public override Rect CursorRectangle => _editor.CaretBounds;
+    public override Rect CursorRectangle => _editor.LastCaretBounds;
 
     // The input method can only read the selection, because a paragraph is just a part of the message.
     public override TextSelection Selection

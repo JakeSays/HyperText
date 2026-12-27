@@ -10,7 +10,8 @@ public sealed partial class HtmlEditor
 {
     private readonly EditorInputClient _inputClient;
 
-    internal Rect CaretBounds => _caretBounds;
+    // The last place of the caret. The window of an input method stays there if the caret is not visible.
+    internal Rect LastCaretBounds => _caretBounds;
 
     /// <summary>Creates an empty editor. The next call is one of the methods that start a message.</summary>
     public HtmlEditor()

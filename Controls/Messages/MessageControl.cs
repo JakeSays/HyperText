@@ -40,10 +40,6 @@ public abstract partial class MessageControl : Control
     public static readonly StyledProperty<double> ZoomProperty =
         AvaloniaProperty.Register<MessageControl, double>(nameof(Zoom), DefaultZoom, validate: IsPositive);
 
-    /// <summary>Defines the property <see cref="ColorScheme" />.</summary>
-    public static readonly StyledProperty<ColorScheme> ColorSchemeProperty =
-        AvaloniaProperty.Register<MessageControl, ColorScheme>(nameof(ColorScheme));
-
     /// <summary>Defines the property <see cref="DefaultFontFamily" />.</summary>
     public static readonly StyledProperty<string> DefaultFontFamilyProperty =
         AvaloniaProperty.Register<MessageControl, string>(nameof(DefaultFontFamily), DefaultFamily);
@@ -80,13 +76,6 @@ public abstract partial class MessageControl : Control
     {
         get => GetValue(ZoomProperty);
         set => SetValue(ZoomProperty, value);
-    }
-
-    /// <summary>The colors that the user prefers. The default is <see cref="ColorScheme.Light" />.</summary>
-    public ColorScheme ColorScheme
-    {
-        get => GetValue(ColorSchemeProperty);
-        set => SetValue(ColorSchemeProperty, value);
     }
 
     /// <summary>The font for messages that do not choose one. The default is Times New Roman.</summary>
@@ -150,8 +139,10 @@ public abstract partial class MessageControl : Control
 
     static MessageControl()
     {
-        AffectsMeasure<MessageControl>(ZoomProperty, ColorSchemeProperty, DefaultFontFamilyProperty, DefaultFontSizeProperty);
-        AffectsRender<MessageControl>(ZoomProperty, ColorSchemeProperty, DefaultFontFamilyProperty, DefaultFontSizeProperty);
+        AffectsMeasure<MessageControl>(ZoomProperty, DefaultFontFamilyProperty, DefaultFontSizeProperty);
+        AffectsMeasure<MessageControl>(ColorSchemeProperty, UnsupportedDarkModeProperty, DarkBackgroundProperty, DarkTextProperty);
+        AffectsRender<MessageControl>(ZoomProperty, DefaultFontFamilyProperty, DefaultFontSizeProperty);
+        AffectsRender<MessageControl>(ColorSchemeProperty, UnsupportedDarkModeProperty, DarkBackgroundProperty, DarkTextProperty);
         ClipToBoundsProperty.OverrideDefaultValue<MessageControl>(true);
         FocusableProperty.OverrideDefaultValue<MessageControl>(true);
         AcceptMenuRequests();
@@ -298,6 +289,8 @@ public abstract partial class MessageControl : Control
         var height = _viewport.Height > 0
             ? _viewport.Height
             : TopLevel.GetTopLevel(this)?.ClientSize.Height ?? FallbackHeight;
-        return new PageSettings(width, height, GetScaling(), Zoom, ColorScheme, new FontSettings(DefaultFontFamily), DefaultFontSize);
+        var palette = CreatePalette();
+        var isDark = ColorScheme is ColorScheme.Dark && (palette is null || SupportsDarkDesigns);
+        return new PageSettings(width, height, GetScaling(), Zoom, isDark, palette, new FontSettings(DefaultFontFamily), DefaultFontSize);
     }
 }

@@ -5,6 +5,8 @@ using Std.Html.Editing.History;
 using Std.Html.Editing.Images;
 using Std.Html.Editing.Outgoing;
 using Std.Html.Editing.Paragraphs;
+using Std.Html.Editing.Typing;
+using Std.Html.Parsing;
 using Std.Html.Style;
 
 namespace Std.Html.Editing.Commands;
@@ -12,6 +14,13 @@ namespace Std.Html.Editing.Commands;
 // Changes a message with commands that can be reversed.
 internal sealed class MessageEditor : IDisposable
 {
+    // The signatures from the host, and whether the last one of them was not empty. The user can bring an earlier one back.
+    private readonly HashSet<string> _signatures = new(StringComparer.Ordinal);
+    private bool _hasSignature;
+
+    // The text from the input method that the user has not confirmed yet, or an empty one
+    private string _composition = "";
+
     public EditSession Session { get; }
 
     public EditHistory History { get; }
@@ -35,8 +44,28 @@ internal sealed class MessageEditor : IDisposable
         }
     }
 
-    // The text from the input method that the user has not confirmed yet, or an empty one
-    private string _composition = "";
+    // Whether the user does not see any text, picture, table or line in the message.
+    public bool IsEmpty
+    {
+        get
+        {
+            for (var paragraph = Session.Paragraphs.FindFirst(); paragraph is not null; paragraph = Session.Paragraphs.FindNext(paragraph))
+            {
+                var isInTable = Session.Tree.FindFrame(paragraph.Block) != Session.Root;
+                if (isInTable || !string.IsNullOrWhiteSpace(paragraph.GetText()))
+                {
+                    return false;
+                }
+            }
+
+            return true;
+        }
+    }
+
+    // Whether the user has changed or deleted the signature from the host.
+    public bool HasChangedSignature => SetSignatureCommand.FindSignature(Session) is { } signature
+        ? !_signatures.Contains(signature.InnerHtml)
+        : _hasSignature;
 
     // The root is the element that contains the whole message.
     public MessageEditor(StyleEngine styles, Element root, EditOptions? options = null, EditHistory? history = null)
@@ -76,10 +105,65 @@ internal sealed class MessageEditor : IDisposable
         Session.Pending.Clear();
     }
 
-    // Adds what the user types. Several calls form one step of the history.
+    // Adds what the user types. Several calls form one step of the history, but an automatic change is a step of its own.
     public void Type(string text)
     {
         Execute(new InsertTextCommand(text, EditStepKind.Typing));
+        if (new AutomaticFormatter(Session).FindChange(text) is { } change)
+        {
+            Execute(change);
+        }
+    }
+
+    // Starts a new paragraph or a new line in the same one, because the user has pressed the Enter key.
+    public void TypeLineEnd(bool isParagraph)
+    {
+        CompleteLink();
+        if (!isParagraph)
+        {
+            Execute(EditCommands.InsertLineBreak);
+        }
+        else if (new AutomaticFormatter(Session).FindHorizontalLine() is not { } line || !Execute(line))
+        {
+            Execute(EditCommands.InsertParagraph);
+        }
+    }
+
+    // Turns an address directly before the caret into a link. The result is false if there is not one.
+    public bool CompleteLink()
+    {
+        return !HasComposition && new AutomaticFormatter(Session).FindLink() is { } link && Execute(link);
+    }
+
+    // The text between the start of the paragraph and the caret, or an empty one if something is selected
+    public string GetTextBeforeCaret()
+    {
+        return TypedText.Create(Session)?.Characters ?? "";
+    }
+
+    // Adds, exchanges or removes the signature. If the user can have changed it, this does not always apply.
+    public bool SetSignature(string markup, bool keepsChanges)
+    {
+        if ((keepsChanges && HasChangedSignature) || !Execute(new SetSignatureCommand(markup)))
+        {
+            return false;
+        }
+
+        // A signature that the reader could not see is not added.
+        var signature = SetSignatureCommand.FindSignature(Session);
+        _hasSignature = signature is not null;
+        if (signature is not null)
+        {
+            _signatures.Add(signature.InnerHtml);
+        }
+
+        return true;
+    }
+
+    // The message as plain text. If the quotes are left out, only the text of the user remains.
+    public string CreatePlainText(bool includesQuotes)
+    {
+        return new PlainTextWriter(Session, includesQuotes).Write();
     }
 
     // Displays a text from an input method at the caret, or removes it if it is empty. The user has not confirmed it yet, so it is

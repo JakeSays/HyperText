@@ -172,7 +172,8 @@ public sealed partial class HtmlEditor
             current.WindowHeight / current.Zoom,
             UsualScaling,
             UsualScaling,
-            ColorScheme.Light,
+            false,
+            null,
             current.Fonts,
             UsualFontSize);
     }

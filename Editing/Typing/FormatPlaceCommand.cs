@@ -1,0 +1,36 @@
+using Std.Html.Editing.Commands;
+using Std.Html.Editing.Formats;
+using Std.Html.Layout.Positions;
+
+namespace Std.Html.Editing.Typing;
+
+// Changes the look of a text before the caret. The caret stays where it is.
+internal sealed class FormatPlaceCommand : ContentCommand
+{
+    private readonly PositionRange _place;
+    private readonly CharacterFormat _format;
+    private readonly string _value;
+
+    public FormatPlaceCommand(PositionRange place, CharacterFormat format, string value)
+    {
+        _place = place;
+        _format = format;
+        _value = value;
+    }
+
+    protected override void Change(EditSession session)
+    {
+        // The preparation of the paragraph can remove spaces in front of the place.
+        using var range = session.Document.CreateRange();
+        range.SetEnd(_place.End.Node, _place.End.Offset);
+        range.SetStart(_place.Start.Node, _place.Start.Offset);
+        var paragraph = session.PrepareParagraph(out var index);
+        var distance = index - paragraph.FindIndex(range.End);
+        session.Select(range.Start, range.End);
+        new FormatEditor(session).Apply(_format, _value);
+
+        var end = session.End;
+        paragraph = session.Paragraphs.FindVisible(end)!;
+        session.SetCaret(paragraph.FindPosition(paragraph.FindIndex(end) + distance));
+    }
+}

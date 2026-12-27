@@ -158,7 +158,7 @@ public sealed partial class HtmlEditor
         {
             var marks = new PageMarks();
             marks.SetCaret(place.Box.Node, place.Rect);
-            _dropList = PaintMarks(page, marks, FindColor(place));
+            _dropList = PaintMarks(page, marks, FindColor(page, place));
         }
 
         ShowBlinkingCaret(true);
@@ -196,7 +196,7 @@ public sealed partial class HtmlEditor
         target.SetStart(position.Node, position.Offset);
         target.Collapse(true);
         var changeCount = editor.Document.ChangeCount;
-        var source = await CleanForPaste(markup, message);
+        var source = await CleanForPaste(markup, message, PasteMode.KeepFormatting);
         if (source.Markup.Length > 0 && _editor == editor && editor.Document.ChangeCount == changeCount)
         {
             await Task.Run(() => source.Images.ForEach(image => message.AddImage(image)));
@@ -219,7 +219,7 @@ public sealed partial class HtmlEditor
                 ? null
                 : ClipboardMarkup.Decode(content.Markup);
             var isPictureBetter = picture is not null && (markup is null || CleanMarkup.IsSingleRemoteImage(markup));
-            if ((isPictureBetter && await InsertBitmap(picture!)) || (markup is not null && await InsertHtml(markup)))
+            if ((isPictureBetter && await InsertBitmap(picture!)) || (markup is not null && await InsertHtml(markup, PasteMode)))
             {
                 return;
             }

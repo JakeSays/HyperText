@@ -69,6 +69,10 @@ public sealed partial class HtmlEditor : MessageControl
         private set => SetAndRaise(StateProperty, ref _state, value);
     }
 
+    // The user writes a light message, which only looks dark on this screen. A quote in it can have rules for dark colors, but the text
+    // around it does not follow them.
+    private protected override bool SupportsDarkDesigns => false;
+
     /// <summary>The formats at the caret, the history or the message itself changed. This happens once for each action.</summary>
     public event EventHandler? StateChanged;
 
@@ -113,7 +117,14 @@ public sealed partial class HtmlEditor : MessageControl
     public bool Execute(EditCommand command)
     {
         ArgumentNullException.ThrowIfNull(command);
-        return Run(editor => editor.Execute(command));
+        var isDone = Run(editor => editor.Execute(command));
+        if (command is HistoryCommand)
+        {
+            // The user can have undone an automatic change, which must not happen again.
+            _hasNewText = false;
+        }
+
+        return isDone;
     }
 
     /// <summary>
@@ -150,6 +161,10 @@ public sealed partial class HtmlEditor : MessageControl
         {
             _options.EnterInQuote = EnterInQuote;
         }
+        else if (change.Property == AutomaticFormatsProperty)
+        {
+            _options.AutomaticFormats = AutomaticFormats;
+        }
         else if (change.Property == DefaultTextFormatProperty)
         {
             _options.DefaultFormats.Clear();
@@ -178,6 +193,12 @@ public sealed partial class HtmlEditor : MessageControl
     {
         base.OnLostFocus(e);
         StopBlinking();
+
+        // If the user only changes to another application, the address may be incomplete.
+        if (e.NewFocusedElement is not null)
+        {
+            CompleteNewText();
+        }
     }
 
     private protected override void OnMessageChanged()
@@ -210,6 +231,7 @@ public sealed partial class HtmlEditor : MessageControl
     {
         _editor?.EndTyping();
         _isTypingWord = false;
+        _hasNewText = false;
         base.ReportSelection();
         RestartBlinking();
         ReportState();
@@ -226,8 +248,10 @@ public sealed partial class HtmlEditor : MessageControl
         var changeCount = document.ChangeCount;
         var isDone = action(editor);
         RememberCaret(null);
-        if (document.ChangeCount != changeCount)
+        var isChanged = document.ChangeCount != changeCount;
+        if (isChanged)
         {
+            _hasNewText = true;
             _showsCaretAfterLayout = true;
             UpdatePage();
         }
@@ -235,6 +259,11 @@ public sealed partial class HtmlEditor : MessageControl
         base.ReportSelection();
         RestartBlinking();
         ReportState();
+        if (isChanged && !editor.HasComposition)
+        {
+            ContentChanged?.Invoke(this, EventArgs.Empty);
+        }
+
         return isDone;
     }
 

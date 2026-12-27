@@ -312,13 +312,55 @@ internal sealed class FormatEditor
                 RemoveLeaves(node, remaining);
             }
 
+            var sizes = FindInnerSizes(format, nodes);
             StructureEditor.Wrap(wrapper, nodes);
             if (Tree.HasRules(wrapper))
             {
                 KeepOthers(format, wrapper);
+                RestoreInnerSizes(sizes);
             }
 
             format.Complete(Tree, wrapper, value);
+        }
+    }
+
+    // The usual size depends on the font. It is smaller in preformatted text, so a new element can also change the size of texts that are in
+    // another font there. The result is empty for messages that do not have rules, because only a rule leads to this.
+    private List<FormattedLeaf> FindInnerSizes(CharacterFormat format, List<Node> nodes)
+    {
+        var sizes = new List<FormattedLeaf>();
+        if (format == InheritedFormat.Size || !Tree.HasStyleSheets())
+        {
+            return sizes;
+        }
+
+        foreach (var node in nodes)
+        {
+            if (node is not ContainerNode container)
+            {
+                continue;
+            }
+
+            foreach (var descendant in container.Descendants)
+            {
+                if (Tree.Classify(descendant) is ContentKind.Text)
+                {
+                    sizes.Add(new FormattedLeaf(descendant, InheritedFormat.Size.FindValue(Tree, descendant)));
+                }
+            }
+        }
+
+        return sizes;
+    }
+
+    private void RestoreInnerSizes(List<FormattedLeaf> sizes)
+    {
+        foreach (var size in sizes)
+        {
+            if (InheritedFormat.Size.FindValue(Tree, size.Leaf) != size.Value)
+            {
+                InheritedFormat.Size.Complete(Tree, size.Leaf.ParentElement!, size.Value);
+            }
         }
     }
 

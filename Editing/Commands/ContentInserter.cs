@@ -279,7 +279,10 @@ internal sealed class ContentInserter
             return;
         }
 
-        if (Paragraphs.FindFirstIn(blocks[0]) is not { } first || Paragraphs.FindPrevious(first) is not { } previous)
+        var first = _session.Tree.Classify(blocks[0]) is ContentKind.BlockSymbol
+            ? Paragraphs.Find(DomPosition.GetBefore(blocks[0]))
+            : Paragraphs.FindFirstIn(blocks[0]);
+        if (first is null || Paragraphs.FindPrevious(first) is not { } previous)
         {
             return;
         }

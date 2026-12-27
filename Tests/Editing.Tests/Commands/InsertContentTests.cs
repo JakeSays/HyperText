@@ -64,6 +64,7 @@ public sealed class InsertContentTests
         "<p>x</p><p>y</p>",
         "<table><tbody><tr><td>ax<p>y[]</p></td></tr></tbody></table>")]
     [InlineData("<div>a[]b</div>", "<hr>", "<div>a</div><hr><div>[]b</div>")]
+    [InlineData("<div>a</div><div>[]<br></div>", "<hr>", "<div>a</div><hr><div>[]<br></div>")]
     public void InsertsTables(string markup, string content, string expected)
     {
         EditedMessage.Check(markup, expected, new InsertContentCommand(content));

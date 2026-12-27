@@ -47,4 +47,10 @@ internal sealed class MediaEnvironment
         IsPrint = isPrint;
         HasReducedMotion = hasReducedMotion;
     }
+
+    // The same device for a user who prefers other colors
+    public MediaEnvironment WithColorScheme(bool isDark)
+    {
+        return new MediaEnvironment(Width, Height, DeviceWidth, DeviceHeight, PixelRatio, isDark, IsPrint, HasReducedMotion);
+    }
 }

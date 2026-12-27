@@ -46,7 +46,18 @@ public sealed partial class HtmlEditor
     /// about the look. Scripts, hidden text and the like never become a part of the message.
     /// </summary>
     /// <returns>The end of the operation.</returns>
-    public async Task Paste()
+    public Task Paste()
+    {
+        return Paste(PasteMode);
+    }
+
+    /// <summary>
+    /// Replaces the selection by the content of the clipboard, for example for a menu with several ways to paste.
+    /// <see cref="PasteMode" /> does not matter here.
+    /// </summary>
+    /// <param name="mode">What the content keeps of its look.</param>
+    /// <returns>The end of the operation.</returns>
+    public async Task Paste(PasteMode mode)
     {
         if (TopLevel.GetTopLevel(this)?.Clipboard is not { } clipboard)
         {
@@ -60,7 +71,7 @@ public sealed partial class HtmlEditor
             return;
         }
 
-        if (IsPastingPlainText)
+        if (mode is PasteMode.PlainText || !AllowFormatting)
         {
             await PasteAsPlainText();
             return;
@@ -72,7 +83,7 @@ public sealed partial class HtmlEditor
             // Browsers copy an image together with its address, which does not work for everybody.
             var markup = ClipboardMarkup.Decode(content);
             var isDone = CleanMarkup.IsSingleRemoteImage(markup) && await PasteImage(clipboard);
-            if (isDone || await InsertHtml(markup))
+            if (isDone || await InsertHtml(markup, mode))
             {
                 return;
             }

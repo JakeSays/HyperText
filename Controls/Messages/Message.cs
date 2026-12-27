@@ -49,7 +49,10 @@ internal sealed class Message : IDisposable
             settings.CreateEnvironment(_measurer),
             settings.Fonts,
             settings.FontRendering,
-            limits.CreateRenderingLimits());
+            limits.CreateRenderingLimits())
+        {
+            DarkPalette = settings.DarkPalette,
+        };
     }
 
     public void Dispose()
@@ -95,6 +98,7 @@ internal sealed class Message : IDisposable
             }
 
             _settings = settings;
+            _renderer.DarkPalette = settings.DarkPalette;
             _renderer.ChangeEnvironment(settings.CreateEnvironment(_measurer), settings.Fonts, settings.FontRendering);
             _isUpToDate = false;
         }

@@ -29,6 +29,15 @@ internal sealed class ContentRemover
         }
     }
 
+    // Removes everything from the paragraph with the caret. An empty line stays.
+    public void RemoveParagraphContent()
+    {
+        if (Paragraphs.FindVisible(_session.Start) is { IsEmpty: false } paragraph)
+        {
+            Remove(paragraph.Start, paragraph.End);
+        }
+    }
+
     // Deletes everything between two positions.
     public void Remove(DomPosition start, DomPosition end)
     {

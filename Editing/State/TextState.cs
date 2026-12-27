@@ -47,6 +47,12 @@ public sealed class TextState
     /// <summary>The address of the link around the text, or null if the text does not belong to a single link.</summary>
     public string? Link { get; }
 
+    /// <summary>
+    /// The text of the link with the caret, for example for a dialog that changes it. It is null outside of links, and if something is
+    /// selected, because <see cref="EditCommands.SetLink" /> changes the selected text then.
+    /// </summary>
+    public string? LinkText { get; }
+
     internal TextState(EditSession session)
     {
         var reader = new FormatReader(session);
@@ -61,6 +67,9 @@ public sealed class TextState
         Color = ColorText.Parse(reader.FindValue(InheritedFormat.Color, out _));
         Highlight = ColorText.Parse(reader.FindValue(HighlightFormat.Instance, out _));
         Link = reader.FindValue(LinkFormat.Instance, out _);
+        LinkText = session.IsCollapsed
+            ? session.FindLink(session.Start.Node)?.TextContent
+            : null;
     }
 
     // The normal form of a size is always in pixels.

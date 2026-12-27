@@ -1,6 +1,7 @@
 using System;
 using Std.Html.Layout.Geometry;
 using Std.Html.Painting.Fonts;
+using Std.Html.Painting.Recoloring;
 using Std.Html.Style.Environment;
 
 namespace Std.Html.Controls.Messages;
@@ -18,7 +19,11 @@ internal sealed class PageSettings : IEquatable<PageSettings>
 
     public double Zoom { get; }
 
-    public ColorScheme ColorScheme { get; }
+    // Whether messages with a dark design use it.
+    public bool IsDark { get; }
+
+    // The colors for messages that lack a dark design, or null if they keep their own colors.
+    public DarkPalette? DarkPalette { get; }
 
     public FontSettings Fonts { get; }
 
@@ -38,7 +43,8 @@ internal sealed class PageSettings : IEquatable<PageSettings>
         double windowHeight,
         double scaling,
         double zoom,
-        ColorScheme colorScheme,
+        bool isDark,
+        DarkPalette? darkPalette,
         FontSettings fonts,
         double fontSize)
     {
@@ -46,7 +52,8 @@ internal sealed class PageSettings : IEquatable<PageSettings>
         WindowHeight = windowHeight;
         Scaling = scaling;
         Zoom = zoom;
-        ColorScheme = colorScheme;
+        IsDark = isDark;
+        DarkPalette = darkPalette;
         Fonts = fonts;
         FontSize = fontSize;
         FontRendering = FontRendering.Default.Adapt((float)scaling);
@@ -60,7 +67,7 @@ internal sealed class PageSettings : IEquatable<PageSettings>
             (float)(Width / Zoom),
             (float)(WindowHeight / Zoom),
             pixelRatio: pixelRatio,
-            isDark: ColorScheme is ColorScheme.Dark);
+            isDark: IsDark);
         return new StyleEnvironment(media, null, measurer, (float)FontSize, zoom: pixelRatio);
     }
 
@@ -71,7 +78,8 @@ internal sealed class PageSettings : IEquatable<PageSettings>
             && WindowHeight == other.WindowHeight
             && Scaling == other.Scaling
             && Zoom == other.Zoom
-            && ColorScheme == other.ColorScheme
+            && IsDark == other.IsDark
+            && Equals(DarkPalette, other.DarkPalette)
             && Fonts.Equals(other.Fonts)
             && FontSize == other.FontSize;
     }
@@ -83,6 +91,6 @@ internal sealed class PageSettings : IEquatable<PageSettings>
 
     public override int GetHashCode()
     {
-        return HashCode.Combine(Width, WindowHeight, Scaling, Zoom, ColorScheme, Fonts, FontSize);
+        return HashCode.Combine(Width, WindowHeight, Scaling, Zoom, IsDark, HashCode.Combine(DarkPalette, Fonts), FontSize);
     }
 }

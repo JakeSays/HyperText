@@ -17,6 +17,15 @@ public sealed class ParagraphState
     /// <summary>The place of the lines, or null if it is not the same for all paragraphs.</summary>
     public ParagraphAlignment? Alignment { get; }
 
+    /// <summary>The side where the lines start, or null if it is not the same for all paragraphs.</summary>
+    public WritingDirection? Direction { get; }
+
+    /// <summary>
+    /// The distance of the lines as a multiple of the font size. It is null if the font decides about it, or if it is not the same for all
+    /// paragraphs.
+    /// </summary>
+    public double? LineHeight { get; }
+
     /// <summary>Whether the paragraphs are items of a list with bullets.</summary>
     public FormatState BulletedList { get; }
 
@@ -42,6 +51,10 @@ public sealed class ParagraphState
         var paragraphs = new BlockEditor(session).FindSelected();
         Style = FindCommon(paragraphs, paragraph => ParagraphStyleCommand.Find(session, paragraph.Block));
         Alignment = FindCommon(paragraphs, paragraph => AlignCommand.Find(session.Tree, paragraph.Block));
+        Direction = FindCommon(paragraphs, paragraph => DirectionCommand.Find(session.Tree, paragraph.Block));
+        LineHeight = FindCommon(paragraphs, paragraph => LineHeightCommand.Find(session.Tree, paragraph.Block) ?? 0) is > 0 and var height
+            ? height
+            : null;
         BulletedList = FindState(paragraphs, paragraph => lists.FindItem(paragraph)?.Parent is UnorderedListElement);
         NumberedList = FindState(paragraphs, paragraph => lists.FindItem(paragraph)?.Parent is OrderedListElement);
         Quote = FindState(paragraphs, paragraph => quotes.FindQuote(paragraph) is not null);
@@ -55,7 +68,7 @@ public sealed class ParagraphState
     }
 
     private static TValue? FindCommon<TValue>(List<Paragraph> paragraphs, Func<Paragraph, TValue> findValue)
-        where TValue : struct, Enum
+        where TValue : struct
     {
         TValue? common = null;
         foreach (var paragraph in paragraphs)

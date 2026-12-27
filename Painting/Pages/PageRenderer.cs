@@ -8,6 +8,7 @@ using Std.Html.Painting.Display;
 using Std.Html.Painting.Fonts;
 using Std.Html.Painting.Images;
 using Std.Html.Painting.Layers;
+using Std.Html.Painting.Recoloring;
 using Std.Html.Painting.Svg;
 using Std.Html.Style;
 using Std.Html.Style.Environment;
@@ -44,6 +45,9 @@ internal sealed class PageRenderer : IDisposable
     public ImageStore Images { get; }
 
     public StyleEngine Styles => _engine;
+
+    // The colors for a document that lacks a dark design, or null to show such a document in its own colors
+    public DarkPalette? DarkPalette { get; set; }
 
     // The environment needs a measurer with the same font settings, which "CreateMeasurer" returns.
     public PageRenderer(
@@ -132,7 +136,21 @@ internal sealed class PageRenderer : IDisposable
         var visibleSize = new PhysicalSize(LayoutUnit.Max(background.Width, size.Width), LayoutUnit.Max(background.Height, size.Height));
         cancellationToken.ThrowIfCancellationRequested();
         var shapes = SvgScene.Create(_tree, root, _fonts, _limits);
-        return new RenderedPage(_tree, root, size, DocumentPainter.Paint(_tree, root, shapes, visibleSize), shapes);
+        var list = DocumentPainter.Paint(_tree, root, shapes, visibleSize);
+        BackdropMap? backdrops = null;
+        if (DarkPalette is { } palette && !HasDarkDesign())
+        {
+            list = Recolorer.Convert(list, palette, _engine.Environment.Zoom, out backdrops);
+        }
+
+        return new RenderedPage(_tree, root, size, list, shapes, backdrops);
+    }
+
+    // Whether the author has chosen colors for dark applications.
+    private bool HasDarkDesign()
+    {
+        return _document.DocumentElement is { } root
+            && (_engine.GetStyle(root).Style.IsDark || (_engine.Environment.Media.IsDark && _engine.DependsOnColorScheme()));
     }
 
     // Renders an SVG file that is an image of another page. The window has whole pixels, in contrast to the image. Everything

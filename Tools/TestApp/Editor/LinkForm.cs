@@ -27,7 +27,7 @@ internal sealed class LinkForm : FlyoutForm
     protected override void Update()
     {
         _address.Text = _editor.State?.Text.Link ?? "";
-        _oldText = _editor.SelectedText.ReplaceLineEndings(" ");
+        _oldText = (_editor.State?.Text.LinkText ?? _editor.SelectedText).ReplaceLineEndings(" ");
         _text.Text = _oldText;
         _removeButton.IsEnabled = _editor.CanExecute(EditCommands.RemoveLink);
         _address.Focus();

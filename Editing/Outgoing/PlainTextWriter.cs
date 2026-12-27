@@ -19,6 +19,7 @@ internal sealed class PlainTextWriter
     private const string QuoteMark = ">";
 
     private readonly EditSession _session;
+    private readonly bool _includesQuotes;
     private readonly ListEditor _lists;
     private readonly MarkerTexts _markers;
     private readonly StringBuilder _output = new();
@@ -38,9 +39,10 @@ internal sealed class PlainTextWriter
     // safer way to find the place again.
     public int LengthAfterCaret { get; private set; }
 
-    public PlainTextWriter(EditSession session)
+    public PlainTextWriter(EditSession session, bool includesQuotes = true)
     {
         _session = session;
+        _includesQuotes = includesQuotes;
         _lists = new ListEditor(session);
         _markers = new MarkerTexts(session.Tree);
         _caret = session.Start;
@@ -76,7 +78,7 @@ internal sealed class PlainTextWriter
         var parts = new List<PlainTextPart>();
         Element? element = null;
         Paragraph? previous = null;
-        var paragraph = _session.Paragraphs.FindFirst();
+        var paragraph = SkipQuotes(_session.Paragraphs.FindFirst());
         while (paragraph is not null)
         {
             if (previous is not null && !_isAfterEmptyLine && HasDistance(previous, paragraph))
@@ -95,7 +97,7 @@ internal sealed class PlainTextWriter
             previous = FindRow(paragraph) is { } row
                 ? AddRow(paragraph, row)
                 : AddParagraph(paragraph);
-            paragraph = _session.Paragraphs.FindNext(previous);
+            paragraph = SkipQuotes(_session.Paragraphs.FindNext(previous));
         }
 
         if (previous is not null)
@@ -104,6 +106,17 @@ internal sealed class PlainTextWriter
         }
 
         return parts;
+    }
+
+    // The paragraph, or the first one after it that belongs to the text
+    private Paragraph? SkipQuotes(Paragraph? paragraph)
+    {
+        while (!_includesQuotes && paragraph is not null && MessageParts.IsInQuote(paragraph.Block, _session.Root))
+        {
+            paragraph = _session.Paragraphs.FindNext(paragraph);
+        }
+
+        return paragraph;
     }
 
     private void CheckCaret(Paragraph paragraph)

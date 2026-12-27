@@ -99,6 +99,14 @@ internal sealed class StyleEngine : IDisposable
         _document.RemoveObserver(_invalidator);
     }
 
+    // Whether a style sheet has different rules for light and for dark applications.
+    public bool DependsOnColorScheme()
+    {
+        EnsureRules();
+        var media = _environment.Media.WithColorScheme(!_environment.Media.IsDark);
+        return _rules!.HasOtherResult(new MediaEvaluator(_environment.WithMedia(media, _environment.Zoom)));
+    }
+
     // Adds a style sheet of the host. It has less weight than those of the document.
     public void AddUserSheet(string text)
     {
@@ -340,7 +348,12 @@ internal sealed class StyleEngine : IDisposable
             _rules.GetIndex(_document);
         }
 
-        _cascade ??= new StyleCascade(_environment, _parserContext, _rules.GetIndex(_document).Definitions, _options);
+        _cascade ??= new StyleCascade(
+            _environment,
+            _parserContext,
+            _rules.GetIndex(_document).Definitions,
+            PageColorScheme.Find(_document, _parserContext),
+            _options);
     }
 
     private StyleChange UpdateSubtree(Element root, CancellationToken cancellationToken)

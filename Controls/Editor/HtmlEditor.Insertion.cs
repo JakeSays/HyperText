@@ -14,20 +14,28 @@ namespace Std.Html.Controls.Editor;
 public sealed partial class HtmlEditor
 {
     /// <summary>
-    /// Replaces the selection by HTML from the host. The rules are the same as for pasted content. The work happens in the background,
-    /// and the user can go on writing in the meantime.
+    /// Replaces the selection by HTML from the host. Scripts, hidden text and the like are left out, as in pasted content. The work happens
+    /// in the background, and the user can go on writing in the meantime.
     /// </summary>
     /// <param name="markup">The HTML text.</param>
+    /// <param name="mode">What the content keeps of its look.</param>
     /// <returns>False if the text does not contain anything, or if the message was exchanged in the meantime.</returns>
-    public Task<bool> InsertHtml(string markup)
+    public Task<bool> InsertHtml(string markup, PasteMode mode = PasteMode.KeepFormatting)
     {
         ArgumentNullException.ThrowIfNull(markup);
         return InsertLater(async message =>
         {
-            var source = await CleanForPaste(markup, message);
+            var source = await CleanForPaste(markup, message, mode);
             if (source.Markup.Length == 0)
             {
                 return null;
+            }
+
+            if (mode is PasteMode.PlainText && AllowFormatting)
+            {
+                var settings = CreateOriginalSettings();
+                var limits = Limits;
+                return EditCommands.InsertText(await Task.Run(() => FindText(source, settings, limits)));
             }
 
             await Task.Run(() => source.Images.ForEach(image => message.AddImage(image)));
@@ -36,18 +44,23 @@ public sealed partial class HtmlEditor
     }
 
     /// <summary>
-    /// Replaces the selection by a picture, which becomes a part of the message. A picture that is wider than the window is displayed in a
-    /// smaller size, but the file stays the same.
+    /// Replaces the selection by a picture, which becomes a part of the message. A picture that is too wide is displayed in a smaller size,
+    /// but the file stays the same.
     /// </summary>
     /// <param name="file">The content of the file. It must not change after this.</param>
     /// <param name="fileName">The name for the readers of the message, which does not contain a folder, or null.</param>
     /// <param name="alternativeText">What the picture shows, for readers who cannot see it, or null.</param>
+    /// <param name="maximumWidth">
+    /// The largest width in pixels of the message, or null for the width of the place with the caret. This place is as wide as the window,
+    /// and the readers of the message have other windows.
+    /// </param>
     /// <returns>
     /// False if the file is not a picture that the control can display, if the message is a plain text, or if the message was exchanged
     /// in the meantime.
     /// </returns>
-    public Task<bool> InsertImage(ReadOnlyMemory<byte> file, string? fileName = null, string? alternativeText = null)
+    public Task<bool> InsertImage(ReadOnlyMemory<byte> file, string? fileName = null, string? alternativeText = null, double? maximumWidth = null)
     {
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(maximumWidth ?? 1, nameof(maximumWidth));
         return InsertLater(async message =>
         {
             if (!AllowFormatting || ImageFileType.Find(file.Span) is not { } type)
@@ -57,9 +70,10 @@ public sealed partial class HtmlEditor
 
             var image = EmbeddedImage.Create(file, type, message.GetEmbeddedImages().Length + 1, fileName);
             var content = await Task.Run(() => message.AddImage(image));
+            var width = maximumWidth ?? FindAvailableWidth();
             return content is null
                 ? null
-                : new InsertImageCommand(image.Address, content.Width, content.Height, FindAvailableWidth(), alternativeText);
+                : new InsertImageCommand(image.Address, content.Width, content.Height, width, alternativeText);
         });
     }
 
@@ -72,8 +86,11 @@ public sealed partial class HtmlEditor
     /// The HTML text. An empty one removes the signature. The plain text of the message gets the usual line with two hyphens above the
     /// signature, so the HTML text does not need one.
     /// </param>
+    /// <param name="keepsChanges">
+    /// Whether the signature stays as it is if the user has changed or deleted it. A signature that came with a draft counts as changed.
+    /// </param>
     /// <returns>False if nothing has changed, or if the message was exchanged in the meantime.</returns>
-    public async Task<bool> SetSignature(string markup)
+    public async Task<bool> SetSignature(string markup, bool keepsChanges = false)
     {
         ArgumentNullException.ThrowIfNull(markup);
         if (_editor is not { } editor || CurrentMessage is not { } message)
@@ -88,7 +105,7 @@ public sealed partial class HtmlEditor
         }
 
         await Task.Run(() => source.Images.ForEach(image => message.AddImage(image)));
-        return _editor == editor && Execute(new SetSignatureCommand(source.Markup));
+        return _editor == editor && Run(_ => editor.SetSignature(source.Markup, keepsChanges));
     }
 
     // The width of the block with the caret in pixels of the message
@@ -135,11 +152,8 @@ public sealed partial class HtmlEditor
         return Execute(command);
     }
 
-    private Task<MessageSource> CleanForPaste(string markup, Message target)
+    private Task<MessageSource> CleanForPaste(string markup, Message target, PasteMode mode)
     {
-        var mode = PasteMode is PasteMode.MatchDestination
-            ? PasteMode.MatchDestination
-            : PasteMode.KeepFormatting;
         return Clean(markup, target, content => PasteFilter.Apply(content, mode));
     }
 

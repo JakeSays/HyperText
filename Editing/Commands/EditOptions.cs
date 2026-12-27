@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Std.Html.Editing.Formats;
+using Std.Html.Editing.Typing;
 
 namespace Std.Html.Editing.Commands;
 
@@ -12,6 +13,9 @@ internal sealed class EditOptions
 
     // If this is false, the message only consists of lines of text and of quotes.
     public bool AllowFormatting { get; set; } = true;
+
+    // What changes on its own while the user types
+    public AutomaticFormats AutomaticFormats { get; set; } = AutomaticFormats.All;
 
     // Each sign for a quote at the start of a plain line becomes an element, and the layout cannot handle any number of them. The other
     // signs remain a part of the text.

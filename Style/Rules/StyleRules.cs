@@ -92,6 +92,12 @@ internal sealed class StyleRules
         return element.Tag is HtmlTag.Style or HtmlTag.Link || element is SvgElement { Name.LocalName: "style" };
     }
 
+    // Whether the element can affect the styles of the whole document.
+    public static bool AffectsAll(Element element)
+    {
+        return IsStyleSheet(element) || element.Tag is HtmlTag.Meta;
+    }
+
     // All style sheets of the document that are available, whether they apply on the current device or not
     public List<DocumentSheet> FindSheets()
     {

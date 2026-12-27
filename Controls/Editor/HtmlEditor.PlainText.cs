@@ -54,6 +54,16 @@ public sealed partial class HtmlEditor
         }
     }
 
+    // The text of clean content for a message with formats. It gets its look from the place where the user inserts it.
+    private static string FindText(MessageSource source, PageSettings settings, MessageLimits limits)
+    {
+        const char LineBreak = '\n';
+        using var message = Prepare(new MessageSource(source.Markup), null, settings, limits, true, CancellationToken.None);
+        return (Node?)message.Document.Body is HtmlElement body
+            ? new PlainTextWriter(new EditSession(message.Styles, body, new EditOptions())).Write().TrimEnd(LineBreak)
+            : "";
+    }
+
     // Removes the formatting of clean content in the background. It is a whole message, or something that becomes a part of one and gets
     // its font from there.
     private static MessageSource ConvertToPlainText(

@@ -10,6 +10,16 @@ namespace Std.Html.Editing.Tests.Formats;
 // A quote with its original CSS has style sheets, and their rules can work against a command.
 public sealed class StyleSheetTests
 {
+    // Text in the usual font of preformatted text is smaller than other text.
+    [Fact]
+    public void RuleDoesNotChangeSizeOfTextInOtherFont()
+    {
+        using var message = new EditedMessage("<pre><font face=\"Arial\">[a]</font></pre>", "i { font-size: 20px !important }");
+        message.Check(
+            "<pre><i style=\"font-size: 13px !important\"><font face=\"Arial\" style=\"font-size: 16px\">[a]</font></i></pre>",
+            EditCommands.ToggleItalic);
+    }
+
     [Theory]
     [InlineData("b { font-weight: normal }", "<p>a<b style=\"font-weight: bold\">[b]</b>c</p>")]
     [InlineData("b { font-weight: normal !important }", "<p>a<b style=\"font-weight: bold !important\">[b]</b>c</p>")]

@@ -5,6 +5,7 @@ using Std.Html.Dom;
 using Std.Html.Editing.Formats;
 using Std.Html.Editing.History;
 using Std.Html.Editing.Paragraphs;
+using Std.Html.Editing.Typing;
 using Std.Html.Layout.Positions;
 
 namespace Std.Html.Editing.Commands;
@@ -117,6 +118,20 @@ public static partial class EditCommands
         return new InsertTextCommand(text, EditStepKind.Command);
     }
 
+    /// <summary>
+    /// Replaces the last characters before the caret, for example <c>:smile</c> by an emoji. The new text looks like the first one of
+    /// these characters. The command cannot run if something is selected, or if the paragraph has fewer characters before the caret.
+    /// </summary>
+    /// <param name="length">The number of characters to replace.</param>
+    /// <param name="text">The new text. Line breaks in it become spaces.</param>
+    /// <returns>The command.</returns>
+    public static EditCommand ReplaceBeforeCaret(int length, string text)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(length);
+        ArgumentNullException.ThrowIfNull(text);
+        return new ReplaceBeforeCaretCommand(length, text);
+    }
+
     /// <summary>Changes the font.</summary>
     /// <param name="family">
     /// The font, or several of them, separated by commas. The first one that the computer of the reader has is used.
@@ -162,6 +177,23 @@ public static partial class EditCommands
     public static EditCommand SetAlignment(ParagraphAlignment alignment)
     {
         return new AlignCommand(alignment);
+    }
+
+    /// <summary>Changes the distance of the lines in the paragraphs.</summary>
+    /// <param name="factor">A multiple of the font size such as 1.5, or null if the font decides.</param>
+    /// <returns>The command.</returns>
+    public static EditCommand SetLineHeight(double? factor)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(factor ?? 1, nameof(factor));
+        return new LineHeightCommand(factor);
+    }
+
+    /// <summary>Changes the side where the lines of the paragraphs start. In a list, this applies to all items.</summary>
+    /// <param name="direction">The direction.</param>
+    /// <returns>The command.</returns>
+    public static EditCommand SetDirection(WritingDirection direction)
+    {
+        return new DirectionCommand(direction);
     }
 
     /// <summary>Changes the kind of the paragraphs, for example to a heading.</summary>

@@ -7,10 +7,12 @@ using Avalonia.Controls.Primitives;
 using Avalonia.Layout;
 using Avalonia.Media;
 using Std.Html.Controls.Editor;
+using Std.Html.Controls.Messages;
 using Std.Html.Editing.Commands;
 using Std.Html.Editing.Formats;
 using Std.Html.Editing.Paragraphs;
 using Std.Html.Editing.State;
+using Std.Html.Editing.Typing;
 using Color = System.Drawing.Color;
 using MediaColor = Avalonia.Media.Color;
 
@@ -24,6 +26,9 @@ internal sealed class EditorToolbar : WrapPanel
 
     private static readonly string[] Fonts = ["Arial", "Calibri", "Courier New", "Georgia", "Tahoma", "Times New Roman", "Verdana"];
     private static readonly double[] Sizes = [8, 9, 10, 11, 12, 14, 18, 24, 36];
+
+    // Zero stands for the height that the font has.
+    private static readonly double[] LineHeights = [0, 1, 1.15, 1.5, 2];
 
     private static readonly string[] StyleLabels =
     [
@@ -83,6 +88,7 @@ internal sealed class EditorToolbar : WrapPanel
     private readonly ComboBox _fontBox;
     private readonly ComboBox _sizeBox;
     private readonly ComboBox _markerBox;
+    private readonly ComboBox _lineHeightBox;
 
     // Whether the controls only follow the editor at the moment
     private bool _isUpdating;
@@ -108,6 +114,9 @@ internal sealed class EditorToolbar : WrapPanel
         AddAlignment("↔", "Center", ParagraphAlignment.Center);
         AddAlignment("⇥", "Align right", ParagraphAlignment.Right);
         AddAlignment("☰", "Justify", ParagraphAlignment.Justify);
+        AddDirection("¶→", "Left to right", WritingDirection.LeftToRight);
+        AddDirection("←¶", "Right to left", WritingDirection.RightToLeft);
+        _lineHeightBox = AddBox(Array.ConvertAll(LineHeights, FormatLineHeight), "Line height", index => EditCommands.SetLineHeight(FindLineHeight(index)));
         AddToggle("•", "List with bullets", EditCommands.ToggleBulletedList, static state => state.Paragraph.BulletedList);
         AddToggle("1.", "List with numbers", EditCommands.ToggleNumberedList, static state => state.Paragraph.NumberedList);
         _markerBox = AddBox(MarkerLabels, "List style", index => EditCommands.SetListMarkers((ListMarkerStyle)index));
@@ -123,6 +132,8 @@ internal sealed class EditorToolbar : WrapPanel
         Prepare(new Button { Content = "✒", Flyout = new SignatureForm(editor) }, "Signature");
         AddLanguages();
         AddPlainTextBox();
+        AddAutomaticFormatBox();
+        AddDarkBox();
         _editor.StateChanged += (_, _) => Update();
         Update();
     }
@@ -140,6 +151,21 @@ internal sealed class EditorToolbar : WrapPanel
     private static string FormatSize(double size)
     {
         return size.ToString(CultureInfo.InvariantCulture);
+    }
+
+    private static string FormatLineHeight(double height)
+    {
+        const string FromFont = "Normal lines";
+        return height == 0
+            ? FromFont
+            : height.ToString(CultureInfo.InvariantCulture);
+    }
+
+    private static double? FindLineHeight(int index)
+    {
+        return LineHeights[index] == 0
+            ? null
+            : LineHeights[index];
     }
 
     // A font with spaces needs quotes, and every reader has one of the last kind.
@@ -186,6 +212,30 @@ internal sealed class EditorToolbar : WrapPanel
         };
     }
 
+    private void AddAutomaticFormatBox()
+    {
+        var box = Prepare(new CheckBox { Content = "Automatic", IsChecked = true }, "Create lists, links, dashes and the like while typing");
+        box.IsCheckedChanged += (_, _) =>
+        {
+            _editor.AutomaticFormats = box.IsChecked is true
+                ? AutomaticFormats.All
+                : AutomaticFormats.None;
+            _editor.Focus();
+        };
+    }
+
+    private void AddDarkBox()
+    {
+        var box = Prepare(new CheckBox { Content = "Dark" }, "Write with dark colors, which do not become a part of the message");
+        box.IsCheckedChanged += (_, _) =>
+        {
+            _editor.ColorScheme = box.IsChecked is true
+                ? ColorScheme.Dark
+                : ColorScheme.Light;
+            _editor.Focus();
+        };
+    }
+
     private void AddToggle(object label, string description, EditCommand command, Func<EditorState, FormatState> findState)
     {
         var button = Prepare(new ToggleButton { Content = label, IsThreeState = false }, description);
@@ -203,6 +253,13 @@ internal sealed class EditorToolbar : WrapPanel
     private void AddAlignment(string label, string description, ParagraphAlignment alignment)
     {
         AddToggle(label, description, EditCommands.SetAlignment(alignment), state => state.Paragraph.Alignment == alignment
+            ? FormatState.On
+            : FormatState.Off);
+    }
+
+    private void AddDirection(string label, string description, WritingDirection direction)
+    {
+        AddToggle(label, description, EditCommands.SetDirection(direction), state => state.Paragraph.Direction == direction
             ? FormatState.On
             : FormatState.Off);
     }
@@ -309,6 +366,7 @@ internal sealed class EditorToolbar : WrapPanel
         _markerBox.SelectedIndex = state?.Paragraph.ListMarkers is { } markers
             ? (int)markers
             : -1;
+        _lineHeightBox.SelectedIndex = Array.IndexOf(LineHeights, state?.Paragraph.LineHeight ?? 0);
         _isUpdating = false;
     }
 
