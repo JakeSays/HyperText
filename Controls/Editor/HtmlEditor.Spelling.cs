@@ -117,6 +117,8 @@ public sealed partial class HtmlEditor
     // Loads the dictionaries in the background. Until then, nothing is marked.
     private async Task PrepareSpelling()
     {
+        // The message can be another one, and the words of the previous one do not exist in it.
+        ForgetMisspellings();
         _checkerNumber++;
         var number = _checkerNumber;
         var languages = SpellingLanguages;
@@ -128,11 +130,16 @@ public sealed partial class HtmlEditor
         if (number == _checkerNumber)
         {
             _checker = checker;
-            _misspellingFinder = null;
-            _misspellings = [];
-            _misspellingChangeCount = -1;
+            ForgetMisspellings();
             UpdateMarks();
         }
+    }
+
+    private void ForgetMisspellings()
+    {
+        _misspellingFinder = null;
+        _misspellings = [];
+        _misspellingChangeCount = -1;
     }
 
     // The words in the current state of the message
