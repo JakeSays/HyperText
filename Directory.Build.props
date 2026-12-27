@@ -1,7 +1,7 @@
 <Project>
     <PropertyGroup>
         <!-- The tools and their tests only need the newest framework. Fuzzer is missing here, because the tests of the parser use it. -->
-        <ToolProjects>;Benchmarks;Benchmarks.Tests;Fuzzer.Tests;Idl;MailDownloader;TableGenerator;TableGenerator.Tests;TestApp;</ToolProjects>
+        <ToolProjects>;Benchmarks;Benchmarks.Tests;CodeGenerator;CodeGenerator.Tests;Fuzzer.Tests;Idl;MailDownloader;TestApp;</ToolProjects>
     </PropertyGroup>
 
     <Choose>
@@ -20,9 +20,9 @@
     <PropertyGroup>
         <!-- Tests always run on the normal runtime, and some of them use reflection. -->
         <IsAotCompatible Condition="!$(MSBuildProjectName.EndsWith('.Tests'))">true</IsAotCompatible>
-        <!-- Directories and project files leave out the base namespace, so it is added here. -->
-        <RootNamespace>Std.Html.$(MSBuildProjectName)</RootNamespace>
-        <AssemblyName>Std.Html.$(MSBuildProjectName)</AssemblyName>
+        <!-- Only the project files of the libraries contain the base namespace, so all others get it here. -->
+        <RootNamespace>Std.Html.$(MSBuildProjectName.Replace('Std.Html.', ''))</RootNamespace>
+        <AssemblyName>$(RootNamespace)</AssemblyName>
         <LangVersion>preview</LangVersion>
         <Nullable>enable</Nullable>
         <TreatWarningsAsErrors>true</TreatWarningsAsErrors>

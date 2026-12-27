@@ -9,7 +9,7 @@
     </ItemGroup>
 
     <ItemGroup>
-        <ProjectReference Include="../../Layout/Layout.csproj" />
-        <ProjectReference Include="../../Parsing/Parsing.csproj" />
+        <ProjectReference Include="../../Layout/Std.Html.Layout.csproj" />
+        <ProjectReference Include="../../Parsing/Std.Html.Parsing.csproj" />
     </ItemGroup>
 </Project>

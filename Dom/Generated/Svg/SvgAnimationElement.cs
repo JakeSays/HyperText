@@ -1,4 +1,4 @@
-// TableGenerator produced this file from svg-animations.idl and ElementClasses.txt. Change them and run the tool again.
+// CodeGenerator produced this file from svg-animations.idl and ElementClasses.txt. Change them and run the tool again.
 
 using System.Collections.Immutable;
 

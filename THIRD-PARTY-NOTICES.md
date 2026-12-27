@@ -38,7 +38,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ## Chromium
 
-Used in: the lists of tags, attributes, character references and color keywords in `Tools/TableGenerator/Definitions/`, and Blink's own test cases in `Tests/Parsing.Tests/`
+Used in: the lists of tags, attributes, character references and color keywords in `Tools/CodeGenerator/Definitions/`, and Blink's own test cases in `Tests/Parsing.Tests/`
 
 Also used in these files of `Parsing/`: `TemplatePatch.cs`, with the line `Copyright 2026 The Chromium Authors`, and `HtmlSanitizer*.cs` and `SanitizerPresets.cs`, with the line `Copyright 2024 The Chromium Authors`
 
@@ -161,11 +161,11 @@ Used in: `Tests/Parsing.Tests/TestData/Html5Lib/`, which includes the license as
 
 Used in: `Tests/Parsing.Tests/TestData/Html5Lib/TreeConstruction/`. That directory is the copy of the html5lib tests from the Web Platform Tests, which have changed some files and added others.
 
-Also used in: `Parsing/EncodingIndexes/`, `EncodingLabels.txt` and `SingleByteIndexes.txt` in `Tools/TableGenerator/Definitions/`, and the cases in `CharacterEncodingDecoderTests.cs` and `HtmlDecoderTests.cs`. The Web Platform Tests contain the tables of the Encoding Standard, and these files were converted from them.
+Also used in: `Parsing/EncodingIndexes/`, `EncodingLabels.txt` and `SingleByteIndexes.txt` in `Tools/CodeGenerator/Definitions/`, and the cases in `CharacterEncodingDecoderTests.cs` and `HtmlDecoderTests.cs`. The Web Platform Tests contain the tables of the Encoding Standard, and these files were converted from them.
 
 Also used in: `Tests/Parsing.Tests/TestData/Sanitizer/`, `Tests/Parsing.Tests/TestData/XPath/` and `Tests/Dom.Tests/TestData/Addresses/`, which contain copies of the test cases for the sanitizer, for XPath and for web addresses, and the cases in the files of `Tests/` whose comments mention the Web Platform Tests
 
-Also used in: `Tools/TableGenerator/Definitions/Interfaces/`, which contains copies of the interface definitions of the web standards
+Also used in: `Tools/CodeGenerator/Definitions/Interfaces/`, which contains copies of the interface definitions of the web standards
 
 ```
 The 3-Clause BSD License

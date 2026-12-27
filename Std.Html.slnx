@@ -10,6 +10,7 @@
     </Folder>
     <Folder Name="/Tests/">
         <Project Path="Tests/Benchmarks.Tests/Benchmarks.Tests.csproj" />
+        <Project Path="Tests/CodeGenerator.Tests/CodeGenerator.Tests.csproj" />
         <Project Path="Tests/Controls.Tests/Controls.Tests.csproj" />
         <Project Path="Tests/Css.Tests/Css.Tests.csproj" />
         <Project Path="Tests/Dom.Tests/Dom.Tests.csproj" />
@@ -19,22 +20,21 @@
         <Project Path="Tests/Painting.Tests/Painting.Tests.csproj" />
         <Project Path="Tests/Parsing.Tests/Parsing.Tests.csproj" />
         <Project Path="Tests/Style.Tests/Style.Tests.csproj" />
-        <Project Path="Tests/TableGenerator.Tests/TableGenerator.Tests.csproj" />
     </Folder>
     <Folder Name="/Tools/">
         <Project Path="Tools/Benchmarks/Benchmarks.csproj" />
+        <Project Path="Tools/CodeGenerator/CodeGenerator.csproj" />
         <Project Path="Tools/Fuzzer/Fuzzer.csproj" />
         <Project Path="Tools/Idl/Idl.csproj" />
         <Project Path="Tools/MailDownloader/MailDownloader.csproj" />
-        <Project Path="Tools/TableGenerator/TableGenerator.csproj" />
         <Project Path="Tools/TestApp/TestApp.csproj" />
     </Folder>
-    <Project Path="Controls/Controls.csproj" />
-    <Project Path="Css/Css.csproj" />
-    <Project Path="Dom/Dom.csproj" />
-    <Project Path="Editing/Editing.csproj" />
-    <Project Path="Layout/Layout.csproj" />
-    <Project Path="Painting/Painting.csproj" />
-    <Project Path="Parsing/Parsing.csproj" />
-    <Project Path="Style/Style.csproj" />
+    <Project Path="Controls/Std.Html.Controls.csproj" />
+    <Project Path="Css/Std.Html.Css.csproj" />
+    <Project Path="Dom/Std.Html.Dom.csproj" />
+    <Project Path="Editing/Std.Html.Editing.csproj" />
+    <Project Path="Layout/Std.Html.Layout.csproj" />
+    <Project Path="Painting/Std.Html.Painting.csproj" />
+    <Project Path="Parsing/Std.Html.Parsing.csproj" />
+    <Project Path="Style/Std.Html.Style.csproj" />
 </Solution>

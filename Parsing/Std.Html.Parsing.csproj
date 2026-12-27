@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <ItemGroup>
+        <ProjectReference Include="../Dom/Std.Html.Dom.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <EmbeddedResource Include="EncodingIndexes/*.txt;EncodingStatistics/*.txt" LogicalName="%(Filename)%(Extension)" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <InternalsVisibleTo Include="Std.Html.Parsing.Tests" />
+        <!-- The style engine reads the old attributes for colors and sizes. -->
+        <InternalsVisibleTo Include="Std.Html.Style" />
+    </ItemGroup>
+</Project>

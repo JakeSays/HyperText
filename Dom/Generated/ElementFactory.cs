@@ -1,4 +1,4 @@
-// TableGenerator produced this file from ElementClasses.txt. Change that file and run the tool again.
+// CodeGenerator produced this file from ElementClasses.txt. Change that file and run the tool again.
 
 using System;
 using Std.Html.Dom.Elements;

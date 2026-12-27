@@ -1,4 +1,4 @@
-// TableGenerator produced this file from CssLonghands.txt. Change that file and run the tool again.
+// CodeGenerator produced this file from CssLonghands.txt. Change that file and run the tool again.
 
 using Std.Html.Style.Values;
 

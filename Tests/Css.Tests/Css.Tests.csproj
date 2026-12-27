@@ -9,7 +9,7 @@
     </ItemGroup>
 
     <ItemGroup>
-        <ProjectReference Include="../../Css/Css.csproj" />
+        <ProjectReference Include="../../Css/Std.Html.Css.csproj" />
     </ItemGroup>
 
     <ItemGroup>

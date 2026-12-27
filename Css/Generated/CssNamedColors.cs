@@ -1,4 +1,4 @@
-// TableGenerator produced this file from NamedColors.txt. Change that file and run the tool again.
+// CodeGenerator produced this file from NamedColors.txt. Change that file and run the tool again.
 
 namespace Std.Html.Css;
 

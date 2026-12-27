@@ -9,8 +9,8 @@
     </ItemGroup>
 
     <ItemGroup>
-        <ProjectReference Include="../../Dom/Dom.csproj" />
-        <ProjectReference Include="../../Parsing/Parsing.csproj" />
+        <ProjectReference Include="../../Dom/Std.Html.Dom.csproj" />
+        <ProjectReference Include="../../Parsing/Std.Html.Parsing.csproj" />
     </ItemGroup>
 
     <ItemGroup>

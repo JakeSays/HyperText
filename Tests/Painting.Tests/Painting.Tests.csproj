@@ -9,6 +9,6 @@
     </ItemGroup>
 
     <ItemGroup>
-        <ProjectReference Include="../../Painting/Painting.csproj" />
+        <ProjectReference Include="../../Painting/Std.Html.Painting.csproj" />
     </ItemGroup>
 </Project>

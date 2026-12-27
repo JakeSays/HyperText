@@ -1,4 +1,4 @@
-// TableGenerator produced this file from filter-effects.idl and ElementClasses.txt. Change them and run the tool again.
+// CodeGenerator produced this file from filter-effects.idl and ElementClasses.txt. Change them and run the tool again.
 
 namespace Std.Html.Dom.Svg;
 

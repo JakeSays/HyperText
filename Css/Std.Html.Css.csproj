@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <ItemGroup>
+        <ProjectReference Include="../Dom/Std.Html.Dom.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <InternalsVisibleTo Include="Std.Html.Css.Tests" />
+        <InternalsVisibleTo Include="Std.Html.Style" />
+        <InternalsVisibleTo Include="Std.Html.Style.Tests" />
+        <InternalsVisibleTo Include="Std.Html.Layout" />
+        <InternalsVisibleTo Include="Std.Html.Layout.Tests" />
+        <InternalsVisibleTo Include="Std.Html.Painting" />
+        <InternalsVisibleTo Include="Std.Html.Painting.Tests" />
+        <InternalsVisibleTo Include="Std.Html.Controls" />
+        <InternalsVisibleTo Include="Std.Html.Editing" />
+        <InternalsVisibleTo Include="Std.Html.Editing.Tests" />
+    </ItemGroup>
+</Project>

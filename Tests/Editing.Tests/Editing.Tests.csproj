@@ -13,7 +13,7 @@
     </ItemGroup>
 
     <ItemGroup>
-        <ProjectReference Include="../../Editing/Editing.csproj" />
-        <ProjectReference Include="../../Painting/Painting.csproj" />
+        <ProjectReference Include="../../Editing/Std.Html.Editing.csproj" />
+        <ProjectReference Include="../../Painting/Std.Html.Painting.csproj" />
     </ItemGroup>
 </Project>
