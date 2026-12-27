@@ -108,8 +108,10 @@ internal sealed partial class StyleBuilder
         builder.SetInitialFont(builder._environment.FontSize);
         for (var property = CssProperties.FirstLonghand; property < CssProperties.FirstShorthand; property++)
         {
-            // The font already has its size. The other properties do not have a field of their own.
-            if (property is not CssPropertyId.FontSize && StyleProperties.HasField(property) && CssInitialValues.FindValue(property) is { } value)
+            // The font already has its size. Its family depends on the user, and the word "initial" stands for it, because "serif" is another
+            // setting. The remaining properties do not have a field of their own.
+            var isKnown = property is CssPropertyId.FontSize or CssPropertyId.FontFamily || !StyleProperties.HasField(property);
+            if (!isKnown && CssInitialValues.FindValue(property) is { } value)
             {
                 builder.SetValue(property, value);
             }

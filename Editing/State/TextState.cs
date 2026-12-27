@@ -31,9 +31,13 @@ public sealed class TextState
     public FormatState Subscript { get; }
 
     /// <summary>
-    /// The font, or several of them, separated by commas. It is null if the text has several fonts, or the font of the reader.
+    /// The font, or several of them, separated by commas. It is null if the text does not define a font, so that the reader's own one applies,
+    /// or if <see cref="HasSeveralFonts" /> is true.
     /// </summary>
     public string? Font { get; }
+
+    /// <summary>Whether parts of the text have different fonts.</summary>
+    public bool HasSeveralFonts { get; }
 
     /// <summary>The size of the font in points, or null if the text has several sizes.</summary>
     public double? Size { get; }
@@ -62,7 +66,8 @@ public sealed class TextState
         StrikeThrough = reader.FindState(DecorationFormat.StrikeThrough);
         Superscript = reader.FindState(ScriptFormat.Instance, ScriptFormat.Superscript);
         Subscript = reader.FindState(ScriptFormat.Instance, ScriptFormat.Subscript);
-        Font = reader.FindValue(InheritedFormat.Font, out _);
+        Font = reader.FindValue(InheritedFormat.Font, out var hasSeveralFonts);
+        HasSeveralFonts = hasSeveralFonts;
         Size = FindPoints(reader.FindValue(InheritedFormat.Size, out _));
         Color = ColorText.Parse(reader.FindValue(InheritedFormat.Color, out _));
         Highlight = ColorText.Parse(reader.FindValue(HighlightFormat.Instance, out _));

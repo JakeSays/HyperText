@@ -264,6 +264,7 @@ internal sealed class FormatEditor
             }
 
             // The other attributes still have an effect.
+            var hasFont = InheritedFormat.Font.FindValueIn(Tree, element) is not null;
             var replacement = element.Document.CreateElement(HtmlTag.Span);
             foreach (var attribute in element.Attributes.Entries)
             {
@@ -277,6 +278,11 @@ internal sealed class FormatEditor
             }
 
             element.Remove();
+            if (!hasFont)
+            {
+                // A rule of a style sheet can set a font for the new element, and only this element itself can prevent that.
+                InheritedFormat.Font.Complete(Tree, replacement, null);
+            }
         }
         else if (element is SpanElement or FontElement && !element.HasAttributes)
         {

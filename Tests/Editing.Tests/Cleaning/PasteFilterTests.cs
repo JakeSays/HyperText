@@ -18,6 +18,8 @@ public sealed class PasteFilterTests
     [InlineData("<svg width=\"9\" height=\"9\"><rect width=\"9\" height=\"9\"></rect></svg><p>a</p>", "<p>a</p>")]
     [InlineData("<p>a</p><div></div><p><b></b></p>", "<p>a</p>")]
     [InlineData("<p>&nbsp;</p>", "<p><br></p>")]
+    [InlineData("<p style=\"font-family: serif\">a</p>", "<p style=\"font-family: serif\">a</p>")]
+    [InlineData("<p style=\"font-family: initial\">a</p>", "<p>a</p>")]
     public void KeepsWhatBelongsIntoAMessage(string markup, string expected)
     {
         Assert.Equal(expected, Filter(markup));

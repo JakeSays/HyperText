@@ -247,10 +247,12 @@ internal sealed class InheritedFormat : CharacterFormat
     // each element.
     public override void Complete(ContentTree tree, Element wrapper, string? value)
     {
+        // If the text does not define a font, it has the one around it, which can be that of the reader.
+        const string Inherited = "inherit";
         var normalValue = Normalize(value);
-        if (FindValueIn(tree, wrapper) != normalValue && FindText(value) is { } text)
+        if (FindValueIn(tree, wrapper) != normalValue)
         {
-            StyleText.Force(wrapper, PropertyName, text, () => FindValueIn(tree, wrapper) == normalValue);
+            StyleText.Force(wrapper, PropertyName, FindText(value) ?? Inherited, () => FindValueIn(tree, wrapper) == normalValue);
         }
     }
 

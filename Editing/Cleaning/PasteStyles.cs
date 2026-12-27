@@ -247,6 +247,9 @@ internal sealed class PasteStyles
             { Value: CssKeywordValue { Keyword: CssValueKeyword.Initial } } => true,
             { Property: CssPropertyId.FontWeight, Value: CssNumericValue { Number: NormalWeight } } => true,
             { Property: CssPropertyId.TextIndent or CssPropertyId.LetterSpacing, Value: CssNumericValue { Number: 0 } } => true,
+
+            // The usual font is that of the reader, and "serif" can be another one.
+            { Property: CssPropertyId.FontFamily } => false,
             _ => declaration.Value.ToString() == CssInitialValues.GetValue(declaration.Property).ToString(),
         };
     }
