@@ -97,11 +97,11 @@ internal sealed class EditorWindow
         }
     }
 
-    public void Click(int x, int y)
+    public void Click(int x, int y, KeyModifiers modifiers = KeyModifiers.None)
     {
         var point = new Point(x, y);
-        _window.MouseDown(point, MouseButton.Left);
-        _window.MouseUp(point, MouseButton.Left);
+        _window.MouseDown(point, MouseButton.Left, (RawInputModifiers)modifiers);
+        _window.MouseUp(point, MouseButton.Left, (RawInputModifiers)modifiers);
         Dispatcher.UIThread.RunJobs();
     }
 

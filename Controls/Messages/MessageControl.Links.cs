@@ -56,6 +56,7 @@ public abstract partial class MessageControl
         base.OnPointerPressed(e);
         _pressedLink = null;
         _pressedAnimation = null;
+        _isAnimationClick = false;
         _selectionPress = null;
         if (!e.GetCurrentPoint(this).Properties.IsLeftButtonPressed || FindHit(e.GetPosition(this)) is not { } hit)
         {
@@ -63,11 +64,21 @@ public abstract partial class MessageControl
         }
 
         Focus(NavigationMethod.Pointer);
+        var animation = FindAnimation(hit);
+        if (animation is not null && e.KeyModifiers is KeyModifiers.Shift)
+        {
+            // Many animated images are links, so a normal click cannot stop them. This click neither opens the link nor selects anything.
+            _pressedAnimation = animation;
+            _isAnimationClick = true;
+            e.Handled = true;
+            return;
+        }
+
         _pressedLink = ActivatesLinks(e.KeyModifiers)
             ? FindLink(hit)
             : null;
         _pressedAnimation = _pressedLink is null
-            ? FindAnimation(hit)
+            ? animation
             : null;
         OnLinkPressed(_pressedLink, hit.FindPosition());
         var isSingleClick = e is { ClickCount: 1, KeyModifiers: KeyModifiers.None };
@@ -109,7 +120,7 @@ public abstract partial class MessageControl
             e.Handled = true;
             Activate(link);
         }
-        else if (animation is not null && !HasSelection && FindAnimation(hit) == animation)
+        else if (animation is not null && (_isAnimationClick || !HasSelection) && FindAnimation(hit) == animation)
         {
             e.Handled = true;
             _animations.Toggle(animation);

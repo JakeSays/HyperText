@@ -86,14 +86,14 @@ internal sealed class ViewerWindow
     }
 
     // The point is relative to the viewer.
-    public void Click(double x, double y, int count = 1)
+    public void Click(double x, double y, int count = 1, KeyModifiers modifiers = KeyModifiers.None)
     {
         var point = Viewer.TranslatePoint(new Point(x, y), _window)!.Value;
         _window.MouseMove(point);
         for (var i = 0; i < count; i++)
         {
-            _window.MouseDown(point, MouseButton.Left);
-            _window.MouseUp(point, MouseButton.Left);
+            _window.MouseDown(point, MouseButton.Left, (RawInputModifiers)modifiers);
+            _window.MouseUp(point, MouseButton.Left, (RawInputModifiers)modifiers);
         }
 
         Dispatcher.UIThread.RunJobs();

@@ -21,9 +21,12 @@ public abstract partial class MessageControl
     // The image that the user pressed. Moving away before the release cancels the click.
     private ImageAnimation? _pressedAnimation;
 
+    // Whether the user holds the Shift key, so that the click only belongs to the image.
+    private bool _isAnimationClick;
+
     /// <summary>
-    /// Whether animated images play. Otherwise, they show their first frame. In both cases, a click on such an image stops or plays it, unless
-    /// it is a link. The default is true.
+    /// Whether animated images play. Otherwise, they show their first frame. In both cases, a click on such an image stops or plays it. If the
+    /// image is a link, the user has to hold the Shift key. The default is true.
     /// </summary>
     public bool PlayAnimations
     {

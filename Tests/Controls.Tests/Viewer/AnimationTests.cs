@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.Threading.Tasks;
 using Avalonia;
+using Avalonia.Input;
 using Avalonia.Media;
 using Std.Html.Painting.Tests.Images;
 using Xunit;
@@ -73,6 +74,31 @@ public sealed class AnimationTests
             Assert.Equal(["https://a.example/"], addresses);
             await WaitFor(window, Red);
             await WaitFor(window, Blue);
+        });
+    }
+
+    // This also works while a part of the message is selected, and the selection stays.
+    [Fact]
+    public Task ShiftClickStopsImageInLink()
+    {
+        return ViewerWindow.Run($"<a href='https://a.example/'>{Image}</a><p>text</p>", static async window =>
+        {
+            var addresses = new List<string>();
+            window.Viewer.LinkActivated += (_, e) => addresses.Add(e.Address);
+            await WaitFor(window, Blue);
+            window.Click(X, Y, 1, KeyModifiers.Shift);
+            Assert.Single(await CollectColors(window));
+            Assert.False(window.Viewer.HasSelection);
+            window.Click(X, Y, 1, KeyModifiers.Shift);
+            await WaitFor(window, Red);
+            await WaitFor(window, Blue);
+
+            window.Click(5, Size + 25, 2);
+            Assert.Equal("text", window.Viewer.SelectedText);
+            window.Click(X, Y, 1, KeyModifiers.Shift);
+            Assert.Single(await CollectColors(window));
+            Assert.Equal("text", window.Viewer.SelectedText);
+            Assert.Empty(addresses);
         });
     }
 
