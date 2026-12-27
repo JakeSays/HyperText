@@ -38,6 +38,42 @@ public sealed class InsertContentTests
         EditedMessage.Check(markup, expected, new InsertContentCommand(content));
     }
 
+    // A single paragraph only becomes a part of the line.
+    [Theory]
+    [InlineData("<h1>[]b</h1>", "<p>x</p>", "<h1>x[]b</h1>")]
+    [InlineData("<h1>a[]</h1>", "<p>x</p>", "<h1>ax[]</h1>")]
+    [InlineData("<div>[]b</div>", "<h1>x</h1>", "<div>x[]b</div>")]
+    [InlineData("<div style=\"color: red\">[]b</div>", "<p>x</p>", "<div style=\"color: red\">x[]b</div>")]
+    [InlineData("<div>[]b</div>", "<p style=\"color: red\">x</p>", "<div><span style=\"color: rgb(255, 0, 0)\">x[]</span>b</div>")]
+    [InlineData("<div>a[]b</div>", "<p style=\"color: red\">x <b>y</b></p>", "<div>a<span style=\"color: rgb(255, 0, 0)\">x <b>y[]</b></span>b</div>")]
+    [InlineData("<div style=\"color: red\">a[]b</div>", "<p style=\"color: red\">x</p>", "<div style=\"color: red\">ax[]b</div>")]
+    [InlineData("<div>[]b</div>", "<p>x<br>y</p>", "<div>x<br>y[]b</div>")]
+    [InlineData("<ul><li>[]b</li></ul>", "<p>x</p>", "<ul><li>x[]b</li></ul>")]
+    [InlineData("<div>[]b</div>", "<ul><li>x</li></ul>", "<ul><li>x[]b</li></ul>")]
+    public void InsertsAParagraphIntoALine(string markup, string content, string expected)
+    {
+        EditedMessage.Check(markup, expected, new InsertContentCommand(content));
+    }
+
+    // The formats that a block defines stay with its text.
+    [Theory]
+    [InlineData(
+        "<div style=\"color: red\">a[]b</div>",
+        "<p>x</p><p>y</p>",
+        "<div style=\"color: red\">ax</div><p>y[]<span style=\"color: rgb(255, 0, 0)\">b</span></p>")]
+    [InlineData(
+        "<div>a[]b</div>",
+        "<p style=\"color: red\">x</p><p style=\"color: red\">y</p>",
+        "<div>a<span style=\"color: rgb(255, 0, 0)\">x</span></div><p style=\"color: red\">y[]<span style=\"color: rgb(0, 0, 0)\">b</span></p>")]
+    [InlineData(
+        "<div style=\"font-weight: bold\"><div>a[]<i>b</i><br></div></div>",
+        "<p>x</p><p style=\"font-weight: normal\">y</p>",
+        "<div style=\"font-weight: bold\"><div>ax</div><p style=\"font-weight: normal\">y[]<span style=\"font-weight: bold\"><i>b</i></span></p></div>")]
+    public void KeepsTheFormatsOfBlocks(string markup, string content, string expected)
+    {
+        EditedMessage.Check(markup, expected, new InsertContentCommand(content));
+    }
+
     [Theory]
     [InlineData("<div>a[]</div>", "<ul><li>x</li><li>y</li></ul>", "<div>ax</div><ul><li>y[]</li></ul>")]
     [InlineData("<div>[]<br></div>", "<ul><li>x</li><li>y</li></ul>", "<ul><li>x</li><li>y[]</li></ul>")]

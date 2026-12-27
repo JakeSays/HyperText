@@ -13,6 +13,10 @@ internal sealed class ContentInserter
 {
     private readonly EditSession _session;
     private readonly ContentRemover _remover;
+    private readonly LineEditor _lines;
+
+    // The elements of the content, and those that keep the formats of moved text
+    private readonly List<Element> _newElements = [];
 
     private ParagraphFinder Paragraphs => _session.Paragraphs;
 
@@ -20,17 +24,17 @@ internal sealed class ContentInserter
     {
         _session = session;
         _remover = new ContentRemover(session);
+        _lines = new LineEditor(session);
     }
 
     // The content has to be clean. It is empty at the end.
     public void Insert(DocumentFragment content)
     {
-        var elements = new List<Element>();
         foreach (var node in content.Descendants)
         {
             if (node is Element element)
             {
-                elements.Add(element);
+                _newElements.Add(element);
             }
         }
 
@@ -43,14 +47,14 @@ internal sealed class ContentInserter
             InsertInline(content);
         }
 
-        RemoveUselessFormats(elements);
+        RemoveUselessFormats();
     }
 
     // The content often has the same font as the text around it. The outer elements come first.
-    private void RemoveUselessFormats(List<Element> elements)
+    private void RemoveUselessFormats()
     {
         var keeper = new SelectionKeeper(_session);
-        foreach (var element in elements)
+        foreach (var element in _newElements)
         {
             if (!_session.Root.Contains(element) || !element.HasAttributes)
             {
@@ -125,14 +129,14 @@ internal sealed class ContentInserter
 
     private void InsertBlocks(DocumentFragment content)
     {
-        var lines = new LineEditor(_session);
-        lines.SplitLine();
+        var isInLine = Paragraphs.FindVisible(_session.Start) is { IsEmpty: false };
+        _lines.SplitLine();
 
         // The place between both parts of the line
         var next = Paragraphs.FindVisible(_session.Start)!;
         ContainerNode container = next.Block;
         Node? reference;
-        if (lines.IsSplittable(next.Block) && Paragraphs.FindFirstIn(next.Block)?.IsSame(next) is true)
+        if (_lines.IsSplittable(next.Block) && Paragraphs.FindFirstIn(next.Block)?.IsSame(next) is true)
         {
             container = next.Block.Parent!;
             reference = next.Block;
@@ -162,8 +166,67 @@ internal sealed class ContentInserter
 
         // The rest of the line can be in another element now, but the caret is still before it.
         next = Paragraphs.FindVisible(_session.Start)!;
+        if (isInLine && blocks is [var line] && IsLine(line) && IsLine(next.Block))
+        {
+            // The new text only becomes a part of the line, so the line stays what it is, for example a heading.
+            blocks = [ExchangeBlock(line, next.Block)];
+        }
+
         JoinEnd(next, blocks.Count > 0);
         JoinStart(blocks);
+    }
+
+    private bool IsLine(Element block)
+    {
+        return _lines.IsSplittable(block) && block is not PreformattedElement && !BlockTags.ContainsBlock(block);
+    }
+
+    // Moves the content of a block to a new one that is like the model.
+    private Element ExchangeBlock(Element block, Element model)
+    {
+        var newBlock = StructureEditor.CloneEmpty(model);
+        var target = newBlock;
+        var formats = CreateFormats(block, model, false);
+        if (formats.HasAttributes)
+        {
+            newBlock.AppendChild(formats);
+            target = formats;
+        }
+
+        while (block.FirstChild is { } child)
+        {
+            target.AppendChild(child);
+        }
+
+        block.Parent!.InsertBefore(newBlock, block);
+        block.Remove();
+        return newBlock;
+    }
+
+    // An inline element with the formats that text loses if it moves from one block to another
+    private Element CreateFormats(Element block, Element newBlock, bool includesNewBlock)
+    {
+        var formats = _session.Document.CreateElement(HtmlTag.Span);
+        InheritedFormat.KeepDefined(_session.Tree, block, newBlock, formats, includesNewBlock);
+        _newElements.Add(formats);
+        return formats;
+    }
+
+    // Prepares a paragraph for a move into another block. The line break at its end does not need any formats.
+    private void KeepFormats(Paragraph paragraph, Element newBlock, bool includesNewBlock)
+    {
+        var formats = CreateFormats(paragraph.Block, newBlock, includesNewBlock);
+        if (!formats.HasAttributes)
+        {
+            return;
+        }
+
+        var nodes = StructureEditor.IsolateParagraph(paragraph);
+        nodes.RemoveAll(node => node == paragraph.Break);
+        if (nodes.Count > 0)
+        {
+            StructureEditor.Wrap(formats, nodes);
+        }
     }
 
     // Creates an element for each line that lacks one, and removes the spaces between blocks.
@@ -262,6 +325,7 @@ internal sealed class ContentInserter
             return;
         }
 
+        KeepFormats(next, last.Block, true);
         _remover.Remove(last.End, next.Start);
     }
 
@@ -294,6 +358,7 @@ internal sealed class ContentInserter
         }
         else if (CanJoin(previous, first))
         {
+            KeepFormats(first, previous.Block, false);
             _remover.Remove(previous.End, first.Start);
         }
 

@@ -113,6 +113,36 @@ internal sealed class InheritedFormat : CharacterFormat
         }
     }
 
+    // Prepares an element for text that moves from one block to another, so that it looks the same there. This only includes the formats that
+    // the style of its old block defines, or also those of the new one. The name of a block is not a format of its text, so the text of a
+    // heading becomes normal text in a paragraph.
+    public static void KeepDefined(ContentTree tree, Element block, Element newBlock, Element element, bool includesNewBlock)
+    {
+        foreach (var format in (InheritedFormat[])[Bold, Italic, Font, Size, Color])
+        {
+            var isDefined = format.IsDefinedOutside(block, newBlock) || (includesNewBlock && format.IsDefinedOutside(newBlock, block));
+            var value = format.FindValueIn(tree, block);
+            if (isDefined && value != format.FindValueIn(tree, newBlock))
+            {
+                format.SetOn(element, value);
+            }
+        }
+    }
+
+    // Whether the style of a block sets the format, or that of an element around it which does not contain the other block.
+    private bool IsDefinedOutside(Element block, Element otherBlock)
+    {
+        for (var element = block; element is not null && !element.Contains(otherBlock); element = element.ParentElement)
+        {
+            if (StyleText.Find(element, PropertyName) is not null)
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
     // Removes everything from the style of an element that it would inherit anyway.
     public static void RemoveUseless(ContentTree tree, Element element)
     {
