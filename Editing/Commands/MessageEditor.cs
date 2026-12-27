@@ -127,6 +127,7 @@ internal sealed class MessageEditor : IDisposable
     public void TypeLineEnd(bool isParagraph)
     {
         CompleteLink();
+        var change = new AutomaticFormatter(Session).FindWordChange();
         if (!isParagraph)
         {
             Execute(EditCommands.InsertLineBreak);
@@ -134,6 +135,12 @@ internal sealed class MessageEditor : IDisposable
         else if (new AutomaticFormatter(Session).FindHorizontalLine() is not { } line || !Execute(line))
         {
             Execute(EditCommands.InsertParagraph);
+        }
+
+        if (change is not null)
+        {
+            // The new line exists already, so its text does not get the format of the word.
+            Execute(change);
         }
     }
 

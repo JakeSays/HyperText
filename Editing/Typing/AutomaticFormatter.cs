@@ -13,6 +13,9 @@ internal sealed class AutomaticFormatter
     private const char Hyphen = '-';
     private const string Dash = "—";
 
+    // The characters that can lead to a change: these two, and the punctuation that ends a word
+    private const string Triggers = " -.,;:!?)";
+
     // The fractions that every font contains, and their characters
     private static readonly string[] Fractions = ["1/2", "1/4", "3/4"];
     private static readonly string[] FractionCharacters = ["½", "¼", "¾"];
@@ -27,14 +30,29 @@ internal sealed class AutomaticFormatter
     // The change after the last typed character, or null
     public EditCommand? FindChange(string typedText)
     {
-        if (typedText.Length == 0 || typedText[^1] is not (Space or Hyphen) || FindText() is not { } text)
+        // Most characters do not lead to a change, and finding the text of the paragraph is work.
+        if (typedText.Length == 0 || !Triggers.Contains(typedText[^1]) || FindText() is not { } text)
         {
             return null;
         }
 
-        return typedText[^1] is Hyphen
-            ? FindDash(text)
-            : FindList(text) ?? FindFraction(text) ?? FindOrdinal(text) ?? FindLink(text, text.Characters.Length - 1);
+        var wordEnd = text.Characters.Length - 1;
+        return typedText[^1] switch
+        {
+            Hyphen => FindDash(text),
+            Space => FindList(text) ?? FindWordChange(text, wordEnd) ?? FindLink(text, wordEnd),
+
+            // An address can go on after punctuation, so it does not become a link yet.
+            _ => FindWordChange(text, wordEnd),
+        };
+    }
+
+    // The change of the word directly before the caret, or null. The user has pressed the Enter key.
+    public EditCommand? FindWordChange()
+    {
+        return FindText() is { IsAtWordEnd: true } text
+            ? FindWordChange(text, text.Characters.Length)
+            : null;
     }
 
     // The horizontal line for the paragraph with the caret, or null. The user has pressed the Enter key.
@@ -103,9 +121,14 @@ internal sealed class AutomaticFormatter
             : null;
     }
 
-    private ContentCommand? FindFraction(TypedText text)
+    // The word ends at a number of characters.
+    private ContentCommand? FindWordChange(TypedText text, int end)
     {
-        var end = text.Characters.Length - 1;
+        return FindFraction(text, end) ?? FindOrdinal(text, end);
+    }
+
+    private ContentCommand? FindFraction(TypedText text, int end)
+    {
         var index = Array.FindIndex(Fractions, fraction => text.Characters.AsSpan(0, end).EndsWith(fraction, StringComparison.Ordinal));
         if (index < 0 || !IsActive(AutomaticFormats.Fractions))
         {
@@ -119,10 +142,9 @@ internal sealed class AutomaticFormatter
             : null;
     }
 
-    private FormatPlaceCommand? FindOrdinal(TypedText text)
+    private FormatPlaceCommand? FindOrdinal(TypedText text, int end)
     {
         const int EndingLength = 2;
-        var end = text.Characters.Length - 1;
         var digitEnd = end - EndingLength;
         var start = digitEnd;
         while (start > 0 && char.IsAsciiDigit(text.Characters[start - 1]))

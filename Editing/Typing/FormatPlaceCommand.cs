@@ -1,4 +1,5 @@
 using Std.Html.Editing.Commands;
+using Std.Html.Editing.Content;
 using Std.Html.Editing.Formats;
 using Std.Html.Layout.Positions;
 
@@ -25,6 +26,16 @@ internal sealed class FormatPlaceCommand : ContentCommand
         range.SetEnd(_place.End.Node, _place.End.Offset);
         range.SetStart(_place.Start.Node, _place.Start.Offset);
         var paragraph = session.PrepareParagraph(out var index);
+        if (session.Paragraphs.FindVisible(range.End)?.IsSame(paragraph) is not true)
+        {
+            // The user has already started a new line.
+            var selection = new SelectionHolder(session);
+            session.Select(range.Start, range.End);
+            new FormatEditor(session).Apply(_format, _value);
+            selection.Restore();
+            return;
+        }
+
         var distance = index - paragraph.FindIndex(range.End);
         session.Select(range.Start, range.End);
         new FormatEditor(session).Apply(_format, _value);
