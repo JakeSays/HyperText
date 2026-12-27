@@ -1,6 +1,7 @@
 using System;
 using System.Runtime.InteropServices;
 using System.Threading.Tasks;
+using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Headless;
 using Avalonia.Input;
@@ -94,6 +95,14 @@ internal sealed class EditorWindow
                 Dispatcher.UIThread.RunJobs();
             }
         }
+    }
+
+    public void Click(int x, int y)
+    {
+        var point = new Point(x, y);
+        _window.MouseDown(point, MouseButton.Left);
+        _window.MouseUp(point, MouseButton.Left);
+        Dispatcher.UIThread.RunJobs();
     }
 
     public void Press(Key key, KeyModifiers modifiers = KeyModifiers.None)

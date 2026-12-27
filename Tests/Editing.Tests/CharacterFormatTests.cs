@@ -1,4 +1,5 @@
 using System.Drawing;
+using Std.Html.Dom;
 using Std.Html.Editing.Commands;
 using Xunit;
 
@@ -123,10 +124,31 @@ public sealed class CharacterFormatTests
     public void MovingCaretForgetsFormat()
     {
         using var message = new EditedMessage("<div>a[]b</div>");
+        var session = message.Editor.Session;
+        var place = session.Start;
         message.Editor.Execute(EditCommands.ToggleBold);
+        session.SetCaret(new DomPosition(place.Node, 0));
+        message.Editor.EndTyping();
+        session.SetCaret(place);
         message.Editor.EndTyping();
         message.Editor.Type("x");
         Assert.Equal("<div>ax[]b</div>", message.GetMarkup());
+    }
+
+    // The user can click at the caret, which leads to another position for the same place. The number is that of the child in the block.
+    [Theory]
+    [InlineData("<div>a[]</div>", 1, "<div>a<b>x[]</b></div>")]
+    [InlineData("<div>[]a</div>", 0, "<div><b>x[]</b>a</div>")]
+    [InlineData("<div>[]<br></div>", 0, "<div><b>x[]</b></div>")]
+    public void SamePlaceKeepsFormat(string markup, int child, string expected)
+    {
+        using var message = new EditedMessage(markup);
+        message.Editor.Execute(EditCommands.ToggleBold);
+        message.Editor.EndTyping();
+        message.Editor.Session.SetCaret(new DomPosition(message.Body.FirstChild!, child));
+        message.Editor.EndTyping();
+        message.Editor.Type("x");
+        Assert.Equal(expected, message.GetMarkup());
     }
 
     [Theory]

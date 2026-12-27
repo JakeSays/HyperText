@@ -98,11 +98,19 @@ internal sealed class MessageEditor : IDisposable
         return true;
     }
 
-    // Call this after the user has moved the caret or selected something.
+    // Call this after the user has moved the caret or selected something. The formats for new text stay if the caret is still at the same
+    // place, because many people click into the text after they have chosen a font.
     public void EndTyping()
     {
         History.EndStep();
-        Session.Pending.Clear();
+        if (Session.Pending.Place is { } place && Session.IsCollapsed && Session.IsSamePlace(place, Session.Start))
+        {
+            Session.Pending.MoveTo(Session.Start);
+        }
+        else
+        {
+            Session.Pending.Clear();
+        }
     }
 
     // Adds what the user types. Several calls form one step of the history, but an automatic change is a step of its own.

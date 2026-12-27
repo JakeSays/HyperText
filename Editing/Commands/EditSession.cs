@@ -101,6 +101,22 @@ internal sealed class EditSession
         Document.Selection.SetBaseAndExtent(anchor.Node, anchor.Offset, focus.Node, focus.Offset);
     }
 
+    // Whether two positions are the same place for the user, for example before an element and at the start of it.
+    public bool IsSamePlace(DomPosition first, DomPosition second)
+    {
+        if (first == second)
+        {
+            return true;
+        }
+
+        return Root.Contains(first.Node)
+            && Root.Contains(second.Node)
+            && Paragraphs.FindVisible(first) is { } firstParagraph
+            && Paragraphs.FindVisible(second) is { } secondParagraph
+            && firstParagraph.IsSame(secondParagraph)
+            && firstParagraph.FindIndex(first) == secondParagraph.FindIndex(second);
+    }
+
     // The paragraph with the caret. An empty message gets its first one.
     public Paragraph EnsureParagraph(DomPosition position)
     {

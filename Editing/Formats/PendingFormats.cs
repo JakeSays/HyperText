@@ -9,6 +9,9 @@ internal sealed class PendingFormats
     private readonly Dictionary<CharacterFormat, string?> _values = [];
     private DomPosition? _place;
 
+    // Where the next text gets the formats, or null if there are none
+    public DomPosition? Place => _place;
+
     // The formats for a place, which are usually none
     public Dictionary<CharacterFormat, string?> FindAll(DomPosition place)
     {
@@ -34,6 +37,12 @@ internal sealed class PendingFormats
         {
             Set(place, format, value);
         }
+    }
+
+    // Uses another position for the same place.
+    public void MoveTo(DomPosition place)
+    {
+        _place = place;
     }
 
     // Removes the formats if the caret is not at their place anymore.

@@ -23,6 +23,47 @@ public sealed class TypingTests
         });
     }
 
+    // After choosing a font in the toolbar, many people click into the message before they go on writing.
+    [Theory]
+    [InlineData("")]
+    [InlineData("a")]
+    public Task ClickKeepsFontForNewText(string text)
+    {
+        const int RightOfText = 400;
+        const int FirstLine = 15;
+        return EditorWindow.Run(EmptyLine, window =>
+        {
+            window.Type(text);
+            window.Editor.Execute(EditCommands.SetFont("Arial"));
+            window.Button.Focus();
+            window.Click(RightOfText, FirstLine);
+            Assert.Equal("Arial", window.Editor.State!.Text.Font);
+            window.Type("bc");
+            Assert.Equal("Arial", window.Editor.State.Text.Font);
+            Assert.Equal($"<div>{text}<span style=\"font-family: Arial\">bc</span></div>", window.Markup);
+        });
+    }
+
+    // The spell checker remembers the words of the message, and these are gone together with the old one.
+    [Fact]
+    public Task MessageCanChangeWhileUserTypes()
+    {
+        const string Text = "wrongg wordd and moree";
+        const int DictionaryTime = 1000;
+        return EditorWindow.Run(EmptyLine, static async window =>
+        {
+            window.Editor.CheckSpelling = true;
+            await Task.Delay(DictionaryTime, TestContext.Current.CancellationToken);
+            for (var length = 1; length <= Text.Length; length++)
+            {
+                window.Type(Text[..length]);
+                await window.Editor.StartMessage();
+                window.Update();
+                Assert.True(window.Editor.IsEmpty);
+            }
+        });
+    }
+
     // A click on a button of the toolbar can move the focus there, and the link must not come back then.
     [Fact]
     public Task UndoneLinkStaysAway()
