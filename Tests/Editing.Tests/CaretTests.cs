@@ -1,5 +1,7 @@
 using Std.Html.Editing.Carets;
+using Std.Html.Layout.Fragments;
 using Std.Html.Layout.Geometry;
+using Std.Html.Layout.Positions;
 using Xunit;
 
 namespace Std.Html.Editing.Tests;
@@ -27,13 +29,72 @@ public sealed class CaretTests
     [InlineData("<div>a<img style=\"width: 20px; height: 40px\">[]</div>", 29, 32)]
     [InlineData("<div>a<img style=\"width: 20px; height: 40px\">[]b</div>", 30, 32)]
     [InlineData("<div dir=\"rtl\">אב[]</div>", 80, 0)]
-    [InlineData("<div>אב[]</div>", 0, 0)]
     public void FindsPlace(string markup, int left, int top)
     {
         using var message = new EditedMessage(markup, StyleSheet);
         var place = message.CreateFinder(PageWidth, out _).Find(new CaretPosition(message.Document.Selection.Focus!.Value));
         Assert.NotNull(place);
         Assert.Equal($"{left} {top}", $"{place.PageRect.Left.ToSingle():0} {place.PageRect.Top.ToSingle():0}");
+    }
+
+    // The end of a text is where the paragraph goes on, even if the text has the other direction. The caret then stays at one side of the
+    // line while the user types words, spaces and full stops.
+    [Theory]
+    [InlineData("<div dir=\"rtl\">[]ab</div>", 99)]
+    [InlineData("<div dir=\"rtl\">a[]b</div>", 90)]
+    [InlineData("<div dir=\"rtl\">ab[]</div>", 80)]
+    [InlineData("<div dir=\"rtl\">ab&nbsp;[]</div>", 70)]
+    [InlineData("<div dir=\"rtl\">ab c[]</div>", 60)]
+    [InlineData("<div dir=\"rtl\">ab c.[]</div>", 50)]
+    [InlineData("<div dir=\"rtl\">ab <b>c[]</b></div>", 60)]
+    [InlineData("<div dir=\"rtl\">א ab[]</div>", 60)]
+    [InlineData("<div dir=\"rtl\">ab[] א</div>", 80)]
+    [InlineData("<div dir=\"rtl\">א[]</div>", 90)]
+    [InlineData("<div>[]אב</div>", 0)]
+    [InlineData("<div>א[]ב</div>", 10)]
+    [InlineData("<div>אב[]</div>", 20)]
+    [InlineData("<div>a אב[]</div>", 40)]
+    [InlineData("<div>a אב.[]</div>", 50)]
+    [InlineData("<div>אב[] a</div>", 20)]
+    [InlineData("<div>אב 12[]</div>", 50)]
+    public void FindsPlaceBetweenDirections(string markup, int left)
+    {
+        FindsPlace(markup, left, 0);
+    }
+
+    // A click at the right end of a text and the caret agree.
+    [Theory]
+    [InlineData("<div dir=\"rtl\">[]ab c</div>")]
+    [InlineData("<div dir=\"rtl\">[]אב ab גד</div>")]
+    [InlineData("<div>[]אב ab גד 12</div>")]
+    [InlineData("<div>[]אב ab</div>")]
+    public void ClickAndCaretAgree(string markup)
+    {
+        const int LetterWidth = 10;
+        const int HalfHeight = 5;
+        using var message = new EditedMessage(markup, StyleSheet);
+        var finder = message.CreateFinder(PageWidth, out var page);
+        for (var letter = 0; letter * LetterWidth <= PageWidth; letter++)
+        {
+            var point = new PhysicalOffset(LayoutUnit.FromPixels(letter * LetterWidth), LayoutUnit.FromPixels(HalfHeight));
+            var position = PositionFinder.Find(page, point);
+            var place = finder.Find(new CaretPosition(position!.Value));
+            var distance = float.Abs(place!.PageRect.Left.ToSingle() - (letter * LetterWidth));
+            Assert.True(distance <= 1 || IsOutside(page, letter * LetterWidth), $"The click at letter {letter} leads to {place.PageRect.Left.ToSingle()}.");
+        }
+    }
+
+    // Whether a place is beside the text of the first line.
+    private static bool IsOutside(BoxFragment page, int place)
+    {
+        var block = page;
+        while (block.Lines.IsEmpty)
+        {
+            block = block.Children[0].Fragment;
+        }
+
+        var line = block.Lines[0].Rect;
+        return place < line.Left.ToSingle() || place > line.Right.ToSingle();
     }
 
     [Theory]

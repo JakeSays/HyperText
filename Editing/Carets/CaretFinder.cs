@@ -294,10 +294,22 @@ internal sealed class CaretFinder
     {
         var lineItem = box.Fragment.Lines[found.Line];
         var item = box.Fragment.Lines[found.Index];
-        PhysicalRect rect;
-        if (item.Kind is LineItemKind.Box)
+        var isRightToLeft = item.IsRightToLeft;
+        var isAtLeft = character <= found.Characters.Start != isRightToLeft;
+        var isAtSide = character <= found.Characters.Start || character >= found.Characters.End;
+        if (isAtSide && !item.IsLineBreak)
         {
-            var isAtLeft = character <= found.Characters.Start != item.IsRightToLeft;
+            var side = new CaretSideFinder(box.Fragment, found.Line).Find(new ItemSide(item, isAtLeft));
+            item = side.Item;
+            isAtLeft = side.IsLeft;
+            character = side.IsStart
+                ? item.Characters.Start
+                : item.Characters.End;
+        }
+
+        PhysicalRect rect;
+        if (item.Kind is not LineItemKind.Text)
+        {
             var left = isAtLeft
                 ? item.Rect.Left
                 : item.Rect.Right - _width;
@@ -310,7 +322,7 @@ internal sealed class CaretFinder
             rect = FindTextPlace(item, content.Text, character);
         }
 
-        return new CaretPlace(box.Fragment, box.Offset, found.Line, KeepInside(rect, box.Fragment), item.Style, item.IsRightToLeft);
+        return new CaretPlace(box.Fragment, box.Offset, found.Line, KeepInside(rect, box.Fragment), item.Style, isRightToLeft);
     }
 
     private PhysicalRect FindTextPlace(LineItem item, string text, int character)
