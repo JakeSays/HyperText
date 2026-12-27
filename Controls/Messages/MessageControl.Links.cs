@@ -1,8 +1,4 @@
-using System;
-using Avalonia;
-using Avalonia.Controls;
 using Avalonia.Input;
-using Avalonia.VisualTree;
 using Std.Html.Dom;
 using Std.Html.Dom.Elements;
 using Std.Html.Dom.Svg;
@@ -212,19 +208,6 @@ public abstract partial class MessageControl
         return FindUpdatedPage() is { } page && CreateFinder() is { } finder
             ? new ElementPlaces(page, finder)
             : null;
-    }
-
-    // Moves a height of the message to the upper edge of the container.
-    private void ScrollTo(double top)
-    {
-        if (this.FindAncestorOfType<ScrollViewer>() is { Content: Visual content } scroller && this.TranslatePoint(new Point(0, top), content) is { } point)
-        {
-            scroller.Offset = scroller.Offset.WithY(Math.Clamp(point.Y, 0, scroller.ScrollBarMaximum.Y));
-        }
-        else
-        {
-            this.BringIntoView(new Rect(0, top, 1, 1));
-        }
     }
 
     private void ClearHover()

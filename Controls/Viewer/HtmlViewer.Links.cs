@@ -1,5 +1,4 @@
 using Avalonia;
-using Avalonia.Controls;
 using Avalonia.Input;
 using Std.Html.Controls.Messages;
 using Std.Html.Dom;
@@ -152,7 +151,7 @@ public sealed partial class HtmlViewer
         {
             // The ring is outside of the link.
             const double Margin = 8;
-            this.BringIntoView(bounds.Inflate(Margin).Intersect(new Rect(Bounds.Size)));
+            ShowArea(bounds.Inflate(Margin));
         }
 
         return true;

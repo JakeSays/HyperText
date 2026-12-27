@@ -2,6 +2,7 @@ using System;
 using System.Threading.Tasks;
 using Avalonia.Controls;
 using Avalonia.Input;
+using Avalonia.Layout;
 using Avalonia.VisualTree;
 using Std.Html.Controls.Messages;
 using Std.Html.Parsing;
@@ -77,7 +78,10 @@ public sealed partial class HtmlViewer : MessageControl
 
     private bool Scroll(Key key, bool isBackward)
     {
-        if (this.FindAncestorOfType<ScrollViewer>() is not { } scroller)
+        var direction = key is Key.Left or Key.Right
+            ? Orientation.Horizontal
+            : Orientation.Vertical;
+        if (FindScroller(direction) is not { } scroller)
         {
             return false;
         }

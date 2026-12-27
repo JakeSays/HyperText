@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using System.Globalization;
 using Avalonia;
-using Avalonia.Controls;
 using Avalonia.Media;
 using Std.Html.Dom;
 using Std.Html.Layout.Positions;
@@ -233,6 +232,6 @@ public abstract partial class MessageControl
         const double Margin = 40;
         var scaling = GetScaling();
         var place = new Rect(rect.Left / scaling, rect.Top / scaling, rect.Width / scaling, rect.Height / scaling);
-        this.BringIntoView(place.Inflate(Margin).Intersect(new Rect(Bounds.Size)));
+        ShowArea(place.Inflate(Margin));
     }
 }

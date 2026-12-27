@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
+using Avalonia;
 using Avalonia.Threading;
 using Std.Html.Controls.Resources;
 using Std.Html.Dom.Addresses;
@@ -21,7 +22,25 @@ public abstract partial class MessageControl
     // The settings of the last layout. The next message is prepared for the same ones.
     private PageSettings? _settings;
 
+    // How many files of the current message the host still has to deliver
+    private int _pendingFileCount;
+
     private bool _isUpdatePending;
+    private bool _isLoadingResources;
+
+    /// <summary>Defines the property <see cref="IsLoadingResources" />.</summary>
+    public static readonly DirectProperty<MessageControl, bool> IsLoadingResourcesProperty =
+        AvaloniaProperty.RegisterDirect<MessageControl, bool>(nameof(IsLoadingResources), control => control.IsLoadingResources);
+
+    /// <summary>
+    /// Whether the message still waits for images or style sheets from the <see cref="ResourceProvider" />. This starts with each new
+    /// message, and ends when all files are visible or not available. A host can wait for this before it displays the control.
+    /// </summary>
+    public bool IsLoadingResources
+    {
+        get => _isLoadingResources;
+        private set => SetAndRaise(IsLoadingResourcesProperty, ref _isLoadingResources, value);
+    }
 
     /// <summary>
     /// Requests all files again that were not available. A host calls this after the user has allowed remote images.
@@ -132,13 +151,17 @@ public abstract partial class MessageControl
         _animations.ChangeImages(message?.Images);
         _message?.Dispose();
         _message = message;
+        _scrollAnchor = null;
         _requestedSheets.Clear();
+        _pendingFileCount = 0;
+        IsLoadingResources = message is not null;
         OnMessageChanged();
         ClearHover();
         ClearSearch();
         ReportSelection();
         InvalidateMeasure();
         InvalidateVisual();
+        ScheduleUpdate();
     }
 
     // The control displays another message or none from now on.
@@ -165,15 +188,34 @@ public abstract partial class MessageControl
         foreach (var request in message.Images.TakeRequests())
         {
             var imageRequest = new ResourceRequest(ResourceKind.Image, request.Text, request.Address, request.Width, request.Height);
-            _ = AddImage(message, provider, imageRequest);
+            _ = AddFile(message, AddImage(message, provider, imageRequest));
         }
 
         foreach (var address in message.Styles.ExternalSheets.MissingAddresses)
         {
             if (_requestedSheets.Add(address))
             {
-                _ = AddStyleSheet(message, provider, new ResourceRequest(ResourceKind.StyleSheet, address, address, null, null));
+                var sheetRequest = new ResourceRequest(ResourceKind.StyleSheet, address, address, null, null);
+                _ = AddFile(message, AddStyleSheet(message, provider, sheetRequest));
             }
+        }
+    }
+
+    // Counts a file until it has arrived.
+    private async Task AddFile(Message message, Task loading)
+    {
+        if (loading.IsCompletedSuccessfully)
+        {
+            return;
+        }
+
+        _pendingFileCount++;
+        ScheduleUpdate();
+        await loading;
+        if (_message == message)
+        {
+            _pendingFileCount--;
+            ScheduleUpdate();
         }
     }
 
@@ -248,5 +290,12 @@ public abstract partial class MessageControl
         _isUpdatePending = false;
         InvalidateMeasure();
         InvalidateVisual();
+        if (_pendingFileCount == 0 && IsLoadingResources)
+        {
+            // With the last file, the message can need more of them, for example the images of a style sheet.
+            UpdateLayout();
+        }
+
+        IsLoadingResources = _pendingFileCount > 0;
     }
 }

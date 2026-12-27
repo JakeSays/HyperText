@@ -4,9 +4,9 @@ using System.Threading.Tasks;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
+using Avalonia.Layout;
 using Avalonia.Media;
 using Avalonia.Threading;
-using Avalonia.VisualTree;
 using Std.Html.Controls.Clipboard;
 using Std.Html.Css;
 using Std.Html.Dom;
@@ -44,7 +44,7 @@ public abstract partial class MessageControl
     // Scrolls while the mouse is outside of the visible part.
     private DispatcherTimer? _scrollTimer;
 
-    // The place of the mouse in the container that scrolls
+    // The place of the mouse in the window
     private Point _dragPoint;
 
     private bool _hasSelection;
@@ -245,16 +245,9 @@ public abstract partial class MessageControl
 
     private void ContinueDrag(PointerEventArgs e)
     {
-        if (this.FindAncestorOfType<ScrollViewer>() is not { } scroller)
-        {
-            ExtendSelection(e.GetPosition(this));
-            return;
-        }
-
-        _dragPoint = e.GetPosition(scroller);
+        _dragPoint = e.GetPosition(TopLevel.GetTopLevel(this));
         ExtendSelection(e.GetPosition(this));
-        var isOutside = !new Rect(scroller.Bounds.Size).Contains(_dragPoint);
-        if (!isOutside)
+        if (FindDragExcess() == default)
         {
             _scrollTimer?.Stop();
             return;
@@ -272,22 +265,38 @@ public abstract partial class MessageControl
     // The further the mouse is away from the edge, the faster the message moves.
     private void ScrollToMouse()
     {
-        if (_drag is null || this.FindAncestorOfType<ScrollViewer>() is not { } scroller)
+        var excess = FindDragExcess();
+        if (_drag is null || excess == default)
         {
             _scrollTimer?.Stop();
             return;
         }
 
-        var size = scroller.Bounds.Size;
-        var maximum = scroller.ScrollBarMaximum;
-        var x = scroller.Offset.X + FindExcess(_dragPoint.X, size.Width);
-        var y = scroller.Offset.Y + FindExcess(_dragPoint.Y, size.Height);
-        scroller.Offset = new Vector(Math.Clamp(x, 0, maximum.X), Math.Clamp(y, 0, maximum.Y));
-        var visiblePoint = new Point(Math.Clamp(_dragPoint.X, 0, size.Width), Math.Clamp(_dragPoint.Y, 0, size.Height));
-        if (scroller.TranslatePoint(visiblePoint, this) is { } point)
+        ScrollBy(FindScroller(Orientation.Horizontal), excess.WithY(0));
+        ScrollBy(FindScroller(Orientation.Vertical), excess.WithX(0));
+
+        // The selection ends at the edge of the visible part.
+        if (TopLevel.GetTopLevel(this)?.TranslatePoint(_dragPoint - excess, this) is { } point)
         {
             ExtendSelection(point);
         }
+    }
+
+    // How far the mouse is outside of the visible part
+    private Vector FindDragExcess()
+    {
+        var x = FindScroller(Orientation.Horizontal) is { } horizontal && FindDragPoint(horizontal) is { X: var left }
+            ? FindExcess(left, horizontal.Bounds.Width)
+            : 0;
+        var y = FindScroller(Orientation.Vertical) is { } vertical && FindDragPoint(vertical) is { Y: var top }
+            ? FindExcess(top, vertical.Bounds.Height)
+            : 0;
+        return new Vector(x, y);
+    }
+
+    private Point? FindDragPoint(ScrollViewer scroller)
+    {
+        return TopLevel.GetTopLevel(this)?.TranslatePoint(_dragPoint, scroller);
     }
 
     private static double FindExcess(double position, double size)

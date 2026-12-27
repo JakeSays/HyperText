@@ -3,11 +3,10 @@ using System.Collections.Immutable;
 using System.IO;
 using System.Threading.Tasks;
 using Avalonia;
-using Avalonia.Controls;
 using Avalonia.Input;
+using Avalonia.Layout;
 using Avalonia.Media.Imaging;
 using Avalonia.Platform.Storage;
-using Avalonia.VisualTree;
 using Std.Html.Controls.Clipboard;
 using Std.Html.Controls.Messages;
 using Std.Html.Dom;
@@ -77,7 +76,7 @@ public sealed partial class HtmlEditor
             return;
         }
 
-        if (this.FindAncestorOfType<ScrollViewer>() is { } scroller)
+        if (FindScroller(Orientation.Vertical) is { } scroller)
         {
             _dropPoint = e.GetPosition(scroller);
             _dropScroller.Update(scroller, _dropPoint.Value);
@@ -167,7 +166,7 @@ public sealed partial class HtmlEditor
     // The message has moved below the mouse.
     private void UpdateDropPlace()
     {
-        if (_dropPoint is { } place && this.FindAncestorOfType<ScrollViewer>()?.TranslatePoint(place, this) is { } point)
+        if (_dropPoint is { } place && FindScroller(Orientation.Vertical)?.TranslatePoint(place, this) is { } point)
         {
             ShowDropPlace(point);
         }

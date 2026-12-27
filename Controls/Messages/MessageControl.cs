@@ -168,6 +168,7 @@ public abstract partial class MessageControl : Control
     private protected MessageControl()
     {
         _animations = new AnimationPlayer(InvalidateVisual);
+        LayoutUpdated += (_, _) => FollowScrollAnchor();
     }
 
     /// <summary>Draws the visible part of the message.</summary>
@@ -194,9 +195,9 @@ public abstract partial class MessageControl : Control
 
         // A host that blocks files does so at once, so the second layout already displays the alternative texts.
         var previousPage = _message.Page;
-        _message.Render(_settings);
+        RenderPage(_message, _settings);
         RequestFiles(_message);
-        var page = _message.Render(_settings);
+        var page = RenderPage(_message, _settings);
         _pageChangeCount = _message.Document.ChangeCount;
         if (page != previousPage)
         {
@@ -230,6 +231,8 @@ public abstract partial class MessageControl : Control
     /// <returns>The same size.</returns>
     protected override Size ArrangeOverride(Size finalSize)
     {
+        _displayedPage = _message?.Page;
+        _displayedScaling = _settings?.Scaling ?? 1;
         return finalSize;
     }
 
@@ -282,7 +285,9 @@ public abstract partial class MessageControl : Control
     // In a container that scrolls to the side, the available width is endless, but the message should fit into the visible part.
     private void OnViewportChanged(object? sender, EffectiveViewportChangedEventArgs e)
     {
-        var size = e.EffectiveViewport.Size;
+        // Another container around the message can hide a part of it, but the window of a page is always the whole container.
+        var height = FindScroller(Orientation.Vertical)?.Viewport.Height ?? e.EffectiveViewport.Height;
+        var size = new Size(e.EffectiveViewport.Width, height);
         if (size.Width > 0 && size != _viewport)
         {
             _viewport = size;

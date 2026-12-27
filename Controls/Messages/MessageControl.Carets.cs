@@ -1,9 +1,8 @@
 using System;
 using Avalonia;
-using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Input.Platform;
-using Avalonia.VisualTree;
+using Avalonia.Layout;
 using Std.Html.Dom;
 using Std.Html.Dom.Elements;
 using Std.Html.Editing.Carets;
@@ -82,7 +81,7 @@ public abstract partial class MessageControl
         }
         else
         {
-            var visibleHeight = this.FindAncestorOfType<ScrollViewer>()?.Viewport.Height ?? Bounds.Height;
+            var visibleHeight = FindScroller(Orientation.Vertical)?.Viewport.Height ?? Bounds.Height;
             var pageHeight = LayoutUnit.FromPixels((float)(visibleHeight * GetScaling()));
             target = mover.Move(caret, movement, pageHeight, ref _horizontalPlace);
         }
@@ -114,7 +113,7 @@ public abstract partial class MessageControl
     private protected void BringCaretIntoView(Rect bounds)
     {
         const double Margin = 8;
-        this.BringIntoView(bounds.Inflate(Margin).Intersect(new Rect(Bounds.Size)));
+        ShowArea(bounds.Inflate(Margin));
     }
 
     // The place in the control

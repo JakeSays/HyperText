@@ -88,6 +88,12 @@ internal sealed class Message : IDisposable
         }
     }
 
+    // Whether the page already shows the current state for these settings.
+    public bool IsUpToDate(PageSettings settings)
+    {
+        return Page is not null && _isUpToDate && settings.Equals(_settings);
+    }
+
     // Lays out the message for the settings, unless this is done already.
     public RenderedPage Render(PageSettings settings, CancellationToken cancellationToken = default)
     {
