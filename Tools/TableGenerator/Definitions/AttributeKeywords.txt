@@ -1,0 +1,28 @@
+# The attributes that only allow certain keywords. The fields are separated by "|":
+# set | members | missing | invalid | empty | keywords
+# A member is an interface and an attribute of it, and "*" stands for any interface. If the attribute in the markup has
+# another name, that follows after "=". The next fields are the keywords that count if the attribute is missing, has an
+# unknown value or is empty. A field without a keyword means that the property is empty in this case.
+CrossOrigin | *.crossOrigin | | anonymous | anonymous | anonymous use-credentials
+ReferrerPolicy | *.referrerPolicy | | | | no-referrer no-referrer-when-downgrade same-origin origin strict-origin origin-when-cross-origin strict-origin-when-cross-origin unsafe-url
+FetchPriority | *.fetchPriority | auto | auto | auto | high low auto
+ImageDecoding | *.decoding | auto | auto | auto | sync async auto
+Loading | *.loading | eager | eager | eager | lazy eager
+LinkDestination | HTMLLinkElement.as | | | | audio audioworklet document embed fetch font frame iframe image json manifest object paintworklet report script serviceworker sharedworker style text track video webidentity worker xslt
+EnterKeyHint | HTMLElement.enterKeyHint | | | | enter done go next previous search send
+InputMode | HTMLElement.inputMode | | | | none text tel url email numeric decimal search
+Popover | HTMLElement.popover | | manual | auto | auto manual hint
+TextDirection | HTMLElement.dir | | | | ltr rtl auto
+TrackKind | HTMLTrackElement.kind | subtitles | metadata | metadata | subtitles captions descriptions chapters metadata
+MediaPreload | HTMLMediaElement.preload | metadata | metadata | auto | none metadata auto
+CellScope | HTMLTableCellElement.scope | | | | row col rowgroup colgroup
+FormAutocomplete | HTMLFormElement.autocomplete | on | on | on | on off
+FormEncoding | HTMLFormElement.enctype HTMLFormElement.encoding=enctype | application/x-www-form-urlencoded | application/x-www-form-urlencoded | application/x-www-form-urlencoded | application/x-www-form-urlencoded multipart/form-data text/plain
+FormMethod | HTMLFormElement.method | get | get | get | get post dialog
+SubmitterEncoding | *.formEnctype | | application/x-www-form-urlencoded | application/x-www-form-urlencoded | application/x-www-form-urlencoded multipart/form-data text/plain
+SubmitterMethod | *.formMethod | | get | get | get post dialog
+InputColorSpace | HTMLInputElement.colorSpace | limited-srgb | limited-srgb | limited-srgb | limited-srgb display-p3
+InputType | HTMLInputElement.type | text | text | text | hidden text search tel url email password date month week time datetime-local number range color checkbox radio file submit image reset button
+PopoverTargetAction | *.popoverTargetAction | toggle | toggle | toggle | toggle show hide
+ShadowRootMode | HTMLTemplateElement.shadowRootMode | | | | open closed
+ShadowRootSlotAssignment | HTMLTemplateElement.shadowRootSlotAssignment | named | named | named | named manual

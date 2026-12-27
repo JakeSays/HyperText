@@ -1,0 +1,233 @@
+// Copyright 2018 The Chromium Authors
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+// Modifications Copyright (c) Jake Helfert.
+
+using System;
+using Std.Html.Css;
+using Std.Html.Layout.Absolute;
+using Std.Html.Layout.Boxes;
+using Std.Html.Layout.Constraints;
+using Std.Html.Layout.Fragments;
+using Std.Html.Layout.Geometry;
+using Std.Html.Layout.Sizing;
+using Std.Html.Layout.Styles;
+using Std.Html.Style;
+using Std.Html.Style.Values;
+
+namespace Std.Html.Layout.Forms;
+
+// Lays out a "fieldset" element: first the title in the upper border, and then the content below it.
+internal sealed class FieldsetLayoutAlgorithm
+{
+    private readonly LayoutFieldset _box;
+    private readonly ComputedStyle _style;
+    private readonly ConstraintSpace _space;
+    private readonly BoxFragmentBuilder _builder;
+    private readonly BoxStrut _borders;
+    private readonly BoxStrut _padding;
+    private readonly BoxStrut _borderPadding;
+    private readonly LogicalSize _childAvailableSize;
+    private LayoutUnit _intrinsicBlockSize;
+
+    public FieldsetLayoutAlgorithm(LayoutFieldset box, ConstraintSpace space, BoxGeometry geometry)
+    {
+        _box = box;
+        _style = box.Style;
+        _space = space;
+        _builder = new BoxFragmentBuilder(box, space, geometry);
+        _borders = geometry.Border;
+        _padding = geometry.Padding;
+        _borderPadding = geometry.BorderPadding;
+        _childAvailableSize = BoxSizes.ComputeChildAvailableSize(space, box, geometry.BorderBoxSize, _borderPadding);
+        _intrinsicBlockSize = _borders.BlockStart;
+    }
+
+    public LayoutResult Layout()
+    {
+        var contentSize = _builder.InitialSize.Shrink(_borders);
+        var minimumSize = LayoutUnit.Zero;
+        if (_box.Legend is { } legend)
+        {
+            LayoutLegend(legend);
+            var legendSize = _intrinsicBlockSize - _borders.BlockStart;
+            minimumSize = _borderPadding.BlockSum + legendSize;
+            if (!contentSize.Block.IsIndefinite)
+            {
+                contentSize.Block = LayoutUnit.Max(contentSize.Block - legendSize, _padding.BlockSum);
+            }
+        }
+
+        LayoutContent(contentSize);
+        var inlineSize = _builder.InitialSize.Inline;
+        var intrinsicSize = BoxSizes.AdjustIntrinsicBlockSize(_space, _box, _borderPadding, _intrinsicBlockSize + _borders.BlockEnd);
+        var blockSize = BoxSizes.ComputeBlockSize(_space, _box, _borderPadding, intrinsicSize, inlineSize);
+        _builder.IntrinsicBlockSize = intrinsicSize;
+        _builder.Size = new LogicalSize(inlineSize, LayoutUnit.Max(blockSize, minimumSize));
+        OutOfFlowLayout.Run(_builder);
+
+        // The height of the content depends on that of the element, so a percentage there counts as one in the content.
+        _builder.HasPercentageDescendant |= DependsOnPercentage(_style.LogicalHeight)
+            || DependsOnPercentage(_style.LogicalMinHeight)
+            || DependsOnPercentage(_style.LogicalMaxHeight);
+        return _builder.Build();
+    }
+
+    public MinMaxSizesResult ComputeMinMaxSizes()
+    {
+        var sizes = default(MinMaxSizes);
+        if (_box.Legend is { } legend)
+        {
+            var legendSpace = CreateMeasureSpace(legend);
+            legendSpace.AvailableBlockSize = LayoutUnit.Indefinite;
+            var space = legendSpace.Build();
+            sizes = BoxSizes.ComputeContribution(_style, legend, space).Sizes;
+            sizes.Add(BoxEdges.ComputeMargins(space, legend.Style, _space.Direction).InlineSum);
+        }
+
+        // The padding is a part of the content, but not of the title.
+        sizes.Add(_padding.InlineSum);
+        var builder = CreateMeasureSpace(_box.Content);
+        if (_box.Legend is null)
+        {
+            builder.BlockAutoBehavior = AutoSizeBehavior.StretchExplicit;
+            builder.AvailableBlockSize = _builder.InitialSize.Shrink(_borders).Block;
+        }
+        else
+        {
+            // The height of the title is only known after the layout.
+            builder.AvailableBlockSize = LayoutUnit.Indefinite;
+        }
+
+        builder.PercentageSize = _space.PercentageSize;
+        var content = BoxSizes.ComputeContribution(_style, _box.Content, builder.Build());
+        sizes.Encompass(content.Sizes);
+        sizes.Add(_borders.InlineSum);
+        return new MinMaxSizesResult(sizes, content.DependsOnBlockConstraints);
+    }
+
+    // The side of the border on which the title is. Automatic margins and the alignment of the text decide about it.
+    private static StaticEdge FindLegendEdge(ComputedStyle legend, ComputedStyle fieldset)
+    {
+        var isStartAuto = legend.GetMarginInlineStart(fieldset).IsAuto;
+        var isEndAuto = legend.GetMarginInlineEnd(fieldset).IsAuto;
+        if (isStartAuto)
+        {
+            return isEndAuto
+                ? StaticEdge.Center
+                : StaticEdge.End;
+        }
+
+        if (isEndAuto)
+        {
+            return StaticEdge.Start;
+        }
+
+        if (legend.Text.TextAlign is CssValueKeyword.Center)
+        {
+            return StaticEdge.Center;
+        }
+
+        var endAlignment = fieldset.Direction.IsRightToLeft
+            ? CssValueKeyword.Left
+            : CssValueKeyword.Right;
+        return legend.Text.TextAlign == endAlignment
+            ? StaticEdge.End
+            : StaticEdge.Start;
+    }
+
+    // As in Chromium, every calculation counts.
+    private static bool DependsOnPercentage(StyleLength length)
+    {
+        return length.HasPercentage || length.Calculation is not null;
+    }
+
+    private ConstraintSpaceBuilder CreateMeasureSpace(LayoutBox child)
+    {
+        return new ConstraintSpaceBuilder(_style, child.Style, child.Tree, true, true);
+    }
+
+    private void LayoutLegend(LayoutBox legend)
+    {
+        var percentageSize = BoxSizes.ComputeChildPercentageSize(_space, _box, _childAvailableSize);
+        var margins = BoxEdges.ComputeMargins(legend.Style, percentageSize.Inline, _space.Direction);
+        var builder = new ConstraintSpaceBuilder(_style, legend.Style, legend.Tree, true, _space.IsMeasuring)
+        {
+            AvailableSize = _childAvailableSize,
+            PercentageSize = percentageSize,
+        };
+        var result = legend.Layout(builder.Build());
+        var size = result.Fragment.GetSize(_space.Direction);
+
+        // The title is in the middle of the border if this is higher. Otherwise, the title starts at the upper edge of the
+        // element, and the border moves down when it is drawn.
+        var blockOffset = (_borders.BlockStart - size.Block).ClampNegativeToZero() / 2;
+        _intrinsicBlockSize = LayoutUnit.Max(_intrinsicBlockSize, blockOffset + size.Block + margins.BlockEnd);
+        var inlineOffset = _borderPadding.InlineStart + margins.InlineStart;
+        var freeSpace = _childAvailableSize.Inline - size.Inline;
+        if (freeSpace > LayoutUnit.Zero)
+        {
+            inlineOffset += FindLegendEdge(legend.Style, _style) switch
+            {
+                StaticEdge.Start => LayoutUnit.Zero,
+                StaticEdge.Center => freeSpace / 2,
+                StaticEdge.End => freeSpace - margins.InlineEnd,
+                _ => throw new InvalidOperationException("The edge is not defined."),
+            };
+        }
+
+        _builder.AddResult(result, new LogicalOffset(inlineOffset, blockOffset));
+    }
+
+    private void LayoutContent(LogicalSize size)
+    {
+        var result = LayoutContentBox(size);
+
+        // If only the maximum height is known and the content is higher, the content scrolls within this height.
+        var maximumSize = size.Block.IsIndefinite
+            ? new BlockSizeResolver(_space, _style, _borderPadding).ResolveMaximum()
+            : LayoutUnit.Maximum;
+        if (maximumSize != LayoutUnit.Maximum)
+        {
+            if (maximumSize > _padding.BlockSum)
+            {
+                maximumSize = LayoutUnit.Max(maximumSize - _intrinsicBlockSize - _borders.BlockEnd, _padding.BlockSum);
+            }
+
+            if (result.Fragment.GetSize(_space.Direction).Block >= maximumSize)
+            {
+                result = LayoutContentBox(new LogicalSize(size.Inline, maximumSize));
+            }
+        }
+
+        var box = result.Box;
+        _builder.AddResult(result, new LogicalOffset(_borders.InlineStart, _intrinsicBlockSize));
+        if (box.FirstLineBaseline is { } first)
+        {
+            _builder.FirstBaseline = _intrinsicBlockSize + first;
+        }
+
+        if (box.LastLineBaseline is { } last)
+        {
+            _builder.LastBaseline = _intrinsicBlockSize + last;
+        }
+
+        _builder.UsesLastBaseline |= box.UsesLastBaseline;
+        _intrinsicBlockSize += box.GetSize(_space.Direction).Block;
+    }
+
+    private LayoutResult LayoutContentBox(LogicalSize size)
+    {
+        var content = _box.Content;
+        var builder = new ConstraintSpaceBuilder(_style, content.Style, content.Tree, true, _space.IsMeasuring)
+        {
+            AvailableSize = size,
+            PercentageSize = _space.PercentageSize,
+            InlineAutoBehavior = AutoSizeBehavior.StretchImplicit,
+            IsFixedBlockSize = !size.Block.IsIndefinite,
+        };
+        var space = builder.Build();
+        space.UsesInlineBlockBaseline = _space.UsesInlineBlockBaseline;
+        return content.Layout(space);
+    }
+}

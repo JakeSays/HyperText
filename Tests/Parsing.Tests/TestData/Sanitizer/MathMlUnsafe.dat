@@ -1,0 +1,49 @@
+#data
+<math><a xlink:href="https://example.com">xlink Link</a></math>
+#document
+| <math math>
+|   <math a>
+|     xlink href="https://example.com"
+|     "xlink Link"
+
+#data
+<math><a href="https://example.com" download="file" ping="https://track.com" target="_blank">Restricted</a></math>
+#document
+| <math math>
+|   <math a>
+|     download="file"
+|     href="https://example.com"
+|     ping="https://track.com"
+|     target="_blank"
+|     "Restricted"
+
+#data
+<math><mrow hreflang="en" type="text/html" href="https://example.com" fence="true" accent="true" depth="1px" columnspan="2"></mrow></math>
+#document
+| <math math>
+|   <math mrow>
+|     accent="true"
+|     columnspan="2"
+|     depth="1px"
+|     fence="true"
+|     href="https://example.com"
+|     hreflang="en"
+|     type="text/html"
+
+#data
+<math><mi fence="true" depth="1px" columnspan="2"></mi></math>
+#document
+| <math math>
+|   <math mi>
+|     columnspan="2"
+|     depth="1px"
+|     fence="true"
+
+#data
+<math><mtext><a href="javascript:alert(1)">Integration Point</a></mtext></math>
+#document
+| <math math>
+|   <math mtext>
+|     <a>
+|       href="javascript:alert(1)"
+|       "Integration Point"

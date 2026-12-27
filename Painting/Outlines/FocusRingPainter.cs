@@ -1,0 +1,141 @@
+// Copyright 2014 The Chromium Authors
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+// Modifications Copyright (c) Jake Helfert.
+
+using System;
+using System.Collections.Generic;
+using System.Numerics;
+using Std.Html.Css.Colors;
+using Std.Html.Layout.Geometry;
+using Std.Html.Layout.Styles;
+using Std.Html.Painting.Boxes;
+using Std.Html.Painting.Display;
+using Std.Html.Painting.Geometry;
+using Std.Html.Style;
+using Std.Html.Style.Values;
+
+namespace Std.Html.Painting.Outlines;
+
+// Draws the outline "auto", which shows the element with the focus. It consists of two lines, so that it is visible on every background.
+internal static class FocusRingPainter
+{
+    private const float StrokeWidth = 3;
+
+    // The rectangles are on whole pixels and not empty. The box is the first of them in its exact place.
+    public static void Draw(DisplayListBuilder list, ComputedStyle style, List<PaintRect> rects, PhysicalRect box, int distance)
+    {
+        const uint DarkColor = 0xFF101010;
+        var strokeWidth = FindStrokeWidth(style);
+        var width = strokeWidth / 3 * 2;
+        var innerWidth = (int)MathF.Ceiling(strokeWidth / 3);
+        var ringDistance = FindDistance(style, distance);
+        var radii = FindRadii(style, box, distance);
+        var outerColor = style.IsDark
+            ? PaintColor.Create(CssColor.CreateFromBytes(DarkColor))
+            : PaintColor.White;
+        DrawLine(list, rects, width, ringDistance + innerWidth, radii, outerColor);
+
+        // This line also covers a part of the other one, so that both touch each other.
+        DrawLine(list, rects, width, ringDistance, radii, FindColor(style));
+    }
+
+    // The ring around a part of an image map can have any shape, and only consists of a single line.
+    public static void Draw(DisplayListBuilder list, ComputedStyle style, PaintPath path)
+    {
+        var width = FindStrokeWidth(style);
+        list.DrawStroke(path, FindColor(style), new StrokeStyle(width, width));
+    }
+
+    private static PaintColor FindColor(ComputedStyle style)
+    {
+        return PaintColor.Create(style.Resolve(style.Border.OutlineColor));
+    }
+
+    // The ring never becomes so thin that it is hard to see.
+    private static float FindStrokeWidth(ComputedStyle style)
+    {
+        return style.EffectiveZoom >= 1
+            ? MathF.Floor(StrokeWidth * style.EffectiveZoom)
+            : StrokeWidth;
+    }
+
+    // The ring covers a part of the border if the border is wide enough.
+    private static int FindDistance(ComputedStyle style, int distance)
+    {
+        var overlap = MathF.Max(MathF.Floor(style.EffectiveZoom), 1);
+        var borders = style.Borders;
+        var smallestWidth = LayoutUnit.Min(LayoutUnit.Min(borders.Top, borders.Bottom), LayoutUnit.Min(borders.Left, borders.Right));
+        return smallestWidth.ToSingle() >= overlap
+            ? distance - (int)overlap
+            : distance;
+    }
+
+    private static CornerRadii FindRadii(ComputedStyle style, PhysicalRect box, int distance)
+    {
+        const float ControlRadius = 2;
+        var usualRadius = FindStrokeWidth(style);
+        var appearance = style.Rare.ControlAppearance;
+        if (BorderShapes.HasRadius(style) && appearance is not (ControlAppearance.CheckBox or ControlAppearance.RadioButton))
+        {
+            var radii = BorderShapes.GetExpandedBorder(style, box, new EdgeWidths(distance), BoxSides.All).Radii;
+            var minimum = new Vector2(usualRadius);
+            return new CornerRadii(
+                Vector2.Max(radii.TopLeft, minimum),
+                Vector2.Max(radii.TopRight, minimum),
+                Vector2.Max(radii.BottomRight, minimum),
+                Vector2.Max(radii.BottomLeft, minimum));
+        }
+
+        switch (appearance)
+        {
+            case ControlAppearance.CheckBox:
+            case ControlAppearance.Button:
+            case ControlAppearance.PushButton:
+            case ControlAppearance.TextField:
+            case ControlAppearance.TextArea:
+            case ControlAppearance.SearchField:
+                return new CornerRadii(MathF.Max(MathF.Floor(ControlRadius * style.EffectiveZoom), 1));
+            case ControlAppearance.RadioButton:
+                return new CornerRadii(LayoutUnit.Max(box.Size.Width, box.Size.Height).ToSingle() / 2);
+            case ControlAppearance.None:
+            case ControlAppearance.ColorButton:
+            case ControlAppearance.ListBox:
+            case ControlAppearance.MenuList:
+            case ControlAppearance.MenuListButton:
+            case ControlAppearance.Meter:
+            case ControlAppearance.ProgressBar:
+            case ControlAppearance.Slider:
+            case ControlAppearance.SliderThumb:
+            case ControlAppearance.SearchCancelButton:
+            case ControlAppearance.SpinButton:
+            case ControlAppearance.CalendarButton:
+            case ControlAppearance.ClockButton:
+                return new CornerRadii(usualRadius);
+            default:
+                throw new ArgumentException("The appearance is not defined.", nameof(style));
+        }
+    }
+
+    private static void DrawLine(DisplayListBuilder list, List<PaintRect> rects, float width, int distance, CornerRadii radii, PaintColor color)
+    {
+        var edge = RightAnglePath.Create(rects, distance, 0);
+        if (edge.IsEmpty)
+        {
+            return;
+        }
+
+        if (edge.Rectangle is { } rect)
+        {
+            list.DrawOutline(new RoundedRect(rect, radii), width, null, color);
+        }
+        else if (radii.Equals(new CornerRadii(radii.TopLeft.X)))
+        {
+            list.DrawStroke(edge.ToPath(), color, new StrokeStyle(width, radii.TopLeft.X));
+        }
+        else
+        {
+            list.DrawStroke(edge.Round(radii, radii), color, new StrokeStyle(width));
+        }
+    }
+}

@@ -1,0 +1,496 @@
+# The CSS properties with a value of their own, one per line in ordinal order. The fields are separated by "|":
+# name | traits | initial value | grammar | group type effect
+# The traits "inherited" to "page" tell where a property applies. Other traits have a value: "priority" is the order in
+# which properties are computed, "logical" is a group of properties with the place in it, and "same-as" is a property
+# that has the same effect.
+# The grammar is a list of keywords, or the name of a method of CssValueReader. "later" marks a method that does not
+# exist yet. The keywords that every property has, such as "inherit", are not listed.
+# The last field is for the computed style: the class that stores the property, the kind of its value, and what a change
+# makes necessary. The effects are "layout", "paint" and "none". The field is "-" for a property that the style engine
+# replaces by another one, such as "margin-inline-start" by "margin-left".
+# The list is css_properties.json5 of Chromium 159, without the properties that are switched off or internal there.
+-webkit-border-horizontal-spacing | inherited first-letter | 0px | NonNegativeLength | list Pixels layout
+-webkit-border-image | not-in-all first-letter | none | later WebkitBorderImage | border Value layout
+-webkit-border-vertical-spacing | inherited first-letter | 0px | NonNegativeLength | list Pixels layout
+-webkit-box-align | | stretch | keywords baseline center end start stretch | flex Keyword layout
+-webkit-box-decoration-break | same-as=box-decoration-break | slice | keywords clone slice | -
+-webkit-box-direction | | normal | keywords normal reverse | flex Keyword layout
+-webkit-box-flex | | 0 | AnyNumber | flex Number layout
+-webkit-box-ordinal-group | | 1 | PositiveInteger | flex Integer layout
+-webkit-box-orient | | horizontal | keywords block-axis horizontal inline-axis vertical | flex Keyword layout
+-webkit-box-pack | | start | keywords center end justify start | flex Keyword layout
+-webkit-box-reflect | current-color | none | later WebkitBoxReflect | rare Value paint
+-webkit-font-smoothing | inherited first-letter first-line priority=1 | auto | keywords antialiased auto none subpixel-antialiased | font Keyword paint
+-webkit-line-break | same-as=line-break | auto | keywords after-white-space auto loose normal strict | -
+-webkit-line-clamp | | none | LineClamp | box Length layout
+-webkit-locale | inherited priority=1 | auto | AutoOrString | font Value layout
+-webkit-mask-box-image-outset | | 0 | BorderImageOutset | effect Value paint
+-webkit-mask-box-image-repeat | | stretch | BorderImageRepeat | effect Value paint
+-webkit-mask-box-image-slice | | 0 fill | BorderImageSlice | effect Value paint
+-webkit-mask-box-image-source | current-color | none | SingleImageOrNone | effect Value paint
+-webkit-mask-box-image-width | | auto | BorderImageWidth | effect Value paint
+-webkit-mask-position-x | | 0% | BackgroundPositionX | effect Axes paint
+-webkit-mask-position-y | | 0% | BackgroundPositionY | effect Axes paint
+-webkit-perspective-origin-x | not-in-all | 50% | later WebkitPerspectiveOriginX | rare Value layout
+-webkit-perspective-origin-y | not-in-all | 50% | later WebkitPerspectiveOriginY | rare Value layout
+-webkit-rtl-ordering | inherited | logical | keywords logical visual | user Keyword layout
+-webkit-ruby-position | inherited same-as=ruby-position | before | keywords after before | -
+-webkit-tap-highlight-color | inherited current-color | rgba(0, 0, 0, 0.18) | AnyColor | user Color paint
+-webkit-text-combine | inherited same-as=text-combine-upright | none | keywords horizontal none | -
+-webkit-text-decorations-in-effect | inherited | none | TextDecorationLine | text Lines layout
+-webkit-text-fill-color | inherited | currentcolor | AnyColor | text Color paint
+-webkit-text-orientation | inherited marker priority=1 same-as=text-orientation | vertical-right | keywords sideways sideways-right upright vertical-right | -
+-webkit-text-security | inherited | none | keywords circle disc none square | text Keyword layout
+-webkit-text-stroke-color | inherited current-color | currentcolor | AnyColor | text Color paint
+-webkit-text-stroke-width | inherited | 0px | LineWidth | text StrokeWidth layout
+-webkit-transform-origin-x | not-in-all | 50% | later WebkitTransformOriginX | rare Value layout
+-webkit-transform-origin-y | not-in-all | 50% | later WebkitTransformOriginY | rare Value layout
+-webkit-transform-origin-z | not-in-all | 0px | later WebkitTransformOriginZ | rare Value layout
+-webkit-user-drag | | auto | keywords auto element none | rare Keyword none
+-webkit-user-modify | inherited not-in-all | read-only | keywords read-only read-write read-write-plaintext-only | user Keyword none
+-webkit-writing-mode | inherited priority=1 same-as=writing-mode | horizontal-tb | keywords horizontal-tb vertical-lr vertical-rl | -
+accent-color | inherited current-color priority=1 | auto | AutoOrColor | user Value paint
+align-content | | normal | AlignContent | flex Alignment layout
+align-items | | normal | AlignItems | flex Alignment layout
+align-self | in-position-try | auto | AlignSelf | flex Alignment layout
+alignment-baseline | | auto | keywords after-edge alphabetic auto baseline before-edge central hanging ideographic mathematical middle text-after-edge text-before-edge | geometry Keyword layout
+anchor-name | | none | later AnchorName | rare Value layout
+anchor-scope | | none | later NameScope | rare Value layout
+animation-composition | marker | replace | later AnimationComposition | motion Value none
+animation-delay | not-in-keyframes marker | 0s | later AnimationDelay | motion Value none
+animation-direction | not-in-keyframes marker | normal | later AnimationDirection | motion Value none
+animation-duration | not-in-keyframes marker | 0s | later AnimationDuration | motion Value none
+animation-fill-mode | not-in-keyframes marker | none | later AnimationFillMode | motion Value none
+animation-iteration-count | not-in-keyframes marker | 1 | later AnimationIterationCount | motion Value none
+animation-name | not-in-keyframes marker | none | later AnimationName | motion Value none
+animation-play-state | not-in-keyframes marker | running | later AnimationPlayState | motion Value none
+animation-range-end | not-in-keyframes marker | normal | later AnimationRangeEnd | motion Value none
+animation-range-start | not-in-keyframes marker | normal | later AnimationRangeStart | motion Value none
+animation-timeline | marker | auto | later AnimationTimeline | motion Value none
+animation-timing-function | marker | ease | later AnimationTimingFunction | motion Value none
+animation-trigger | marker | none | later AnimationTrigger | motion Value none
+app-region | same-as=window-drag | none | keywords drag no-drag none | -
+appearance | priority=1 | none | keywords auto base-select button checkbox listbox menulist menulist-button meter none progress-bar radio searchfield textarea textfield | rare Keyword layout
+aspect-ratio | | auto | AspectRatio | box Value layout
+backdrop-filter | current-color | none | FilterList | effect Value paint
+backface-visibility | | visible | keywords hidden visible | effect Keyword paint
+background-attachment | first-letter first-line cue page | scroll | BackgroundAttachment | background Value paint
+background-blend-mode | first-letter first-line page | normal | BackgroundBlendMode | background Value paint
+background-clip | first-letter first-line cue page | border-box | BackgroundClip | background Boxes paint
+background-color | current-color first-letter first-line cue highlight page | transparent | ColorOrQuirk | background Color paint
+background-image | current-color first-letter first-line cue page | none | BackgroundImage | background Value paint
+background-origin | first-letter first-line cue page | padding-box | BackgroundOrigin | background Boxes paint
+background-position-x | first-letter first-line cue page | 0% | BackgroundPositionX | background Axes paint
+background-position-y | first-letter first-line cue page | 0% | BackgroundPositionY | background Axes paint
+background-repeat | first-letter first-line cue page | repeat | BackgroundRepeat | background Value paint
+background-size | first-letter first-line cue page | auto | BackgroundSize | background ImageSizes paint
+baseline-shift | | 0px | BaselineShift | geometry Length layout
+baseline-source | | auto | keywords auto first last | geometry Keyword layout
+block-size | in-position-try page logical=size/block | auto | LogicalBoxSize | -
+border-block-end-color | first-letter page logical=border-color/block-end | currentcolor | AnyColor | -
+border-block-end-style | first-letter page logical=border-style/block-end | none | keywords dashed dotted double groove hidden inset none outset ridge solid | -
+border-block-end-width | first-letter page logical=border-width/block-end | medium | LineWidth | -
+border-block-start-color | first-letter page logical=border-color/block-start | currentcolor | AnyColor | -
+border-block-start-style | first-letter page logical=border-style/block-start | none | keywords dashed dotted double groove hidden inset none outset ridge solid | -
+border-block-start-width | first-letter page logical=border-width/block-start | medium | LineWidth | -
+border-bottom-color | current-color first-letter page logical=border-color/bottom | currentcolor | BorderColorSide | border Color paint
+border-bottom-left-radius | first-letter page logical=border-radius/bottom-left | 0px | BorderRadiusCorner | border Value paint
+border-bottom-right-radius | first-letter page logical=border-radius/bottom-right | 0px | BorderRadiusCorner | border Value paint
+border-bottom-style | first-letter page logical=border-style/bottom | none | keywords dashed dotted double groove hidden inset none outset ridge solid | border Keyword layout
+border-bottom-width | first-letter page logical=border-width/bottom | medium | BorderWidthSide | border LineWidth layout
+border-collapse | inherited | separate | keywords collapse separate | list Keyword layout
+border-end-end-radius | first-letter page logical=border-radius/end-end | 0px | BorderRadiusCorner | -
+border-end-start-radius | first-letter page logical=border-radius/end-start | 0px | BorderRadiusCorner | -
+border-image-outset | first-letter | 0 | BorderImageOutset | border Value paint
+border-image-repeat | first-letter | stretch | BorderImageRepeat | border Value paint
+border-image-slice | first-letter | 100% | BorderImageSlice | border Value paint
+border-image-source | current-color first-letter | none | SingleImageOrNone | border Value paint
+border-image-width | first-letter | 1 | BorderImageWidth | border Value paint
+border-inline-end-color | first-letter page logical=border-color/inline-end | currentcolor | AnyColor | -
+border-inline-end-style | first-letter page logical=border-style/inline-end | none | keywords dashed dotted double groove hidden inset none outset ridge solid | -
+border-inline-end-width | first-letter page logical=border-width/inline-end | medium | LineWidth | -
+border-inline-start-color | first-letter page logical=border-color/inline-start | currentcolor | AnyColor | -
+border-inline-start-style | first-letter page logical=border-style/inline-start | none | keywords dashed dotted double groove hidden inset none outset ridge solid | -
+border-inline-start-width | first-letter page logical=border-width/inline-start | medium | LineWidth | -
+border-left-color | current-color first-letter page logical=border-color/left | currentcolor | BorderColorSide | border Color paint
+border-left-style | first-letter page logical=border-style/left | none | keywords dashed dotted double groove hidden inset none outset ridge solid | border Keyword layout
+border-left-width | first-letter page logical=border-width/left | medium | BorderWidthSide | border LineWidth layout
+border-right-color | current-color first-letter page logical=border-color/right | currentcolor | BorderColorSide | border Color paint
+border-right-style | first-letter page logical=border-style/right | none | keywords dashed dotted double groove hidden inset none outset ridge solid | border Keyword layout
+border-right-width | first-letter page logical=border-width/right | medium | BorderWidthSide | border LineWidth layout
+border-shape | | none | later BorderShape | border Value paint
+border-start-end-radius | first-letter page logical=border-radius/start-end | 0px | BorderRadiusCorner | -
+border-start-start-radius | first-letter page logical=border-radius/start-start | 0px | BorderRadiusCorner | -
+border-top-color | current-color first-letter page logical=border-color/top | currentcolor | BorderColorSide | border Color paint
+border-top-left-radius | first-letter page logical=border-radius/top-left | 0px | BorderRadiusCorner | border Value paint
+border-top-right-radius | first-letter page logical=border-radius/top-right | 0px | BorderRadiusCorner | border Value paint
+border-top-style | first-letter page logical=border-style/top | none | keywords dashed dotted double groove hidden inset none outset ridge solid | border Keyword layout
+border-top-width | first-letter page logical=border-width/top | medium | BorderWidthSide | border LineWidth layout
+bottom | in-position-try logical=inset/bottom | auto | Offset | box Length layout
+box-decoration-break | | slice | keywords clone slice | border Keyword layout
+box-shadow | current-color first-letter first-line | none | BoxShadow | effect Value paint
+box-sizing | page | content-box | keywords border-box content-box | box Keyword layout
+break-after | | auto | keywords auto avoid avoid-column avoid-page column left page recto right verso | column Keyword layout
+break-before | | auto | keywords auto avoid avoid-column avoid-page column left page recto right verso | column Keyword layout
+break-inside | | auto | keywords auto avoid avoid-column avoid-page | column Keyword layout
+buffered-rendering | | auto | keywords auto dynamic static | geometry Keyword none
+caption-side | inherited | top | keywords bottom top | list Keyword layout
+caret-animation | inherited | auto | keywords auto manual | user Keyword none
+caret-color | inherited current-color | auto | AutoOrColor | user Value paint
+caret-shape | inherited | auto | keywords auto bar block underscore | user Keyword paint
+clear | | none | keywords both inline-end inline-start left none right | box Keyword layout
+clip | | auto | Clip | effect Value paint
+clip-path | | none | ClipPath | effect Value paint
+clip-rule | inherited | nonzero | keywords evenodd nonzero | shape Keyword paint
+color | inherited first-letter first-line marker cue highlight page priority=1 | canvastext | ColorOrQuirk | text Color paint
+color-interpolation | inherited | srgb | keywords auto linearrgb srgb | shape Keyword paint
+color-interpolation-filters | inherited | linearrgb | keywords auto linearrgb srgb | shape Keyword paint
+color-rendering | inherited | auto | keywords auto optimizequality optimizespeed | shape Keyword paint
+color-scheme | inherited priority=2 | normal | ColorScheme | user Value layout
+column-count | | auto | ColumnCount | column Length layout
+column-fill | | balance | keywords auto balance | column Keyword layout
+column-gap | | normal | GapLength | flex Length layout
+column-height | | auto | ColumnLength | column Length layout
+column-rule-break | | normal | keywords intersection none normal | column Keyword paint
+column-rule-color | current-color | currentcolor | later ColumnRuleColor | column Value paint
+column-rule-inset-cap-end | | 0px | later ColumnRuleInsetCapEnd | column Value layout
+column-rule-inset-cap-start | | 0px | later ColumnRuleInsetCapStart | column Value layout
+column-rule-inset-junction-end | | 0px | later ColumnRuleInsetJunctionEnd | column Value layout
+column-rule-inset-junction-start | | 0px | later ColumnRuleInsetJunctionStart | column Value layout
+column-rule-style | | none | later ColumnRuleStyle | column Value paint
+column-rule-visibility-items | | normal | keywords all around between normal | column Keyword layout
+column-rule-width | | medium | later ColumnRuleWidth | column Value layout
+column-span | | none | keywords all none | column Keyword layout
+column-width | | auto | ColumnLength | column Length layout
+column-wrap | | auto | keywords auto nowrap wrap | column Keyword layout
+contain | | none | later Contain | rare Value layout
+contain-intrinsic-block-size | logical=contain-intrinsic-size/block | none | IntrinsicSize | -
+contain-intrinsic-height | logical=contain-intrinsic-size/vertical | none | IntrinsicSize | box Value layout
+contain-intrinsic-inline-size | logical=contain-intrinsic-size/inline | none | IntrinsicSize | -
+contain-intrinsic-width | logical=contain-intrinsic-size/horizontal | none | IntrinsicSize | box Value layout
+container-name | | none | ContainerNames | rare Value layout
+container-type | | normal | ContainerType | rare Value layout
+content | marker page | normal | Content | rare Content layout
+content-visibility | | visible | keywords auto hidden visible | rare Keyword layout
+corner-bottom-left-shape | first-letter page logical=corner-shape/bottom-left | superellipse(1) | later CornerShape | border Value paint
+corner-bottom-right-shape | first-letter page logical=corner-shape/bottom-right | superellipse(1) | later CornerShape | border Value paint
+corner-end-end-shape | first-letter page logical=corner-shape/end-end | superellipse(1) | later CornerShape | -
+corner-end-start-shape | first-letter page logical=corner-shape/end-start | superellipse(1) | later CornerShape | -
+corner-start-end-shape | first-letter page logical=corner-shape/start-end | superellipse(1) | later CornerShape | -
+corner-start-start-shape | first-letter page logical=corner-shape/start-start | superellipse(1) | later CornerShape | -
+corner-top-left-shape | first-letter page logical=corner-shape/top-left | superellipse(1) | later CornerShape | border Value paint
+corner-top-right-shape | first-letter page logical=corner-shape/top-right | superellipse(1) | later CornerShape | border Value paint
+counter-increment | page | none | CounterIncrement | rare Value layout
+counter-reset | page | none | CounterStart | rare Value layout
+counter-set | page | none | CounterStart | rare Value layout
+cursor | inherited marker | auto | Cursor | user Cursor none
+cx | | 0px | SvgLength | geometry SvgLength layout
+cy | | 0px | SvgLength | geometry SvgLength layout
+d | | none | D | geometry Value layout
+direction | inherited not-in-all marker page priority=1 | ltr | keywords ltr rtl | text Keyword layout
+display | | inline | Display | box Display layout
+dominant-baseline | inherited | auto | keywords alphabetic auto central hanging ideographic mathematical middle no-change reset-size text-after-edge text-before-edge use-script | shape Keyword layout
+dynamic-range-limit | inherited | no-limit | later DynamicRangeLimit | user Value paint
+empty-cells | inherited | show | keywords hide show | list Keyword paint
+field-sizing | | fixed | keywords content fixed | rare Keyword layout
+fill | inherited current-color highlight | black | SvgPaint | shape Value paint
+fill-opacity | inherited | 1 | AlphaValue | shape Fraction paint
+fill-rule | inherited | nonzero | keywords evenodd nonzero | shape Keyword paint
+filter | current-color | none | FilterList | effect Value paint
+flex-basis | | auto | FlexBasis | flex Length layout
+flex-direction | | row | keywords column column-reverse row row-reverse | flex Keyword layout
+flex-grow | | 0 | NonNegativeNumber | flex Number layout
+flex-line-count | | 1 | PositiveInteger | flex Integer layout
+flex-shrink | | 1 | NonNegativeNumber | flex Number layout
+flex-wrap | | nowrap | FlexWrap | flex Value layout
+float | first-letter | none | keywords inline-end inline-start left none right | box Keyword layout
+flood-color | current-color | black | AnyColor | geometry Color paint
+flood-opacity | | 1 | AlphaValue | geometry Fraction paint
+font-family | inherited first-letter first-line marker cue page priority=1 | serif | FontFamily | font Value layout
+font-feature-settings | inherited first-letter first-line marker priority=1 | normal | FontFeatureSettings | font FontSettings layout
+font-kerning | inherited first-letter first-line marker page priority=1 | auto | keywords auto none normal | font Keyword layout
+font-language-override | inherited priority=1 | normal | FontLanguageOverride | font Value layout
+font-optical-sizing | inherited first-letter first-line marker page priority=1 | auto | keywords auto none | font Keyword layout
+font-palette | inherited first-letter first-line marker page priority=1 | normal | later FontPalette | font Value layout
+font-size | inherited first-letter first-line marker cue page priority=1 | medium | FontSize | font FontSize layout
+font-size-adjust | inherited first-letter first-line marker page priority=1 | none | FontSizeAdjust | font Value layout
+font-stretch | inherited first-letter first-line marker cue page priority=1 | normal | FontStretch | font FontStretch layout
+font-style | inherited first-letter first-line marker cue page priority=1 | normal | FontStyle | font Value layout
+font-synthesis-small-caps | inherited first-letter first-line marker priority=1 | auto | keywords auto none | font Keyword layout
+font-synthesis-style | inherited first-letter first-line marker priority=1 | auto | keywords auto none | font Keyword layout
+font-synthesis-weight | inherited first-letter first-line marker priority=1 | auto | keywords auto none | font Keyword layout
+font-variant-alternates | inherited first-letter first-line marker priority=1 | normal | FontVariantAlternates | font FontVariants layout
+font-variant-caps | inherited first-letter first-line marker priority=1 | normal | FontVariantCaps | font Keyword layout
+font-variant-east-asian | inherited first-letter first-line marker priority=1 | normal | FontVariantEastAsian | font FontVariants layout
+font-variant-emoji | inherited first-letter first-line marker priority=1 | normal | keywords emoji normal text unicode | font Keyword layout
+font-variant-ligatures | inherited first-letter first-line marker priority=1 | normal | FontVariantLigatures | font FontVariants layout
+font-variant-numeric | inherited first-letter first-line marker priority=1 | normal | FontVariantNumeric | font FontVariants layout
+font-variant-position | inherited first-letter first-line marker priority=1 | normal | keywords normal sub super | font Keyword layout
+font-variation-settings | inherited first-letter first-line marker cue priority=1 | normal | FontVariationSettings | font FontSettings layout
+font-weight | inherited first-letter first-line marker cue page priority=1 | normal | FontWeight | font FontWeight layout
+forced-color-adjust | inherited priority=2 | auto | keywords auto none preserve-parent-color | user Keyword paint
+frame-sizing | | auto | keywords auto content-block-size content-height content-inline-size content-width | rare Keyword layout
+grid-auto-columns | | auto | later GridAutoColumns | flex Value layout
+grid-auto-flow | | row | later GridAutoFlow | flex Value layout
+grid-auto-rows | | auto | later GridAutoRows | flex Value layout
+grid-column-end | | auto | later GridLine | flex Value layout
+grid-column-start | | auto | later GridLine | flex Value layout
+grid-row-end | | auto | later GridLine | flex Value layout
+grid-row-start | | auto | later GridLine | flex Value layout
+grid-template-areas | | none | later GridTemplateAreas | flex Value layout
+grid-template-columns | | none | later GridTemplatesRowsOrColumns | flex Value layout
+grid-template-rows | | none | later GridTemplatesRowsOrColumns | flex Value layout
+height | in-position-try page logical=size/vertical | auto | BoxSize | box Length layout
+hyphenate-character | inherited | auto | later HyphenateCharacter | text Value layout
+hyphenate-limit-chars | inherited | auto | later HyphenateLimitChars | text Value layout
+hyphens | inherited marker | manual | keywords auto manual none | text Keyword layout
+image-orientation | inherited | from-image | later ImageOrientation | shape Value layout
+image-rendering | inherited | auto | keywords -webkit-optimize-contrast auto crisp-edges pixelated | shape Keyword paint
+initial-letter | first-letter | normal | later InitialLetter | rare Value layout
+inline-size | in-position-try page logical=size/inline | auto | LogicalBoxSize | -
+inset-block-end | in-position-try page logical=inset/block-end | auto | LogicalOffset | -
+inset-block-start | in-position-try logical=inset/block-start | auto | LogicalOffset | -
+inset-inline-end | in-position-try logical=inset/inline-end | auto | LogicalOffset | -
+inset-inline-start | in-position-try logical=inset/inline-start | auto | LogicalOffset | -
+interactivity | inherited | auto | keywords auto inert | user Keyword none
+interest-delay-end | | normal | later InterestDelayEnd | rare Value none
+interest-delay-start | | normal | later InterestDelayStart | rare Value none
+interpolate-size | inherited | numeric-only | keywords allow-keywords numeric-only | user Keyword none
+isolation | | auto | keywords auto isolate | effect Keyword paint
+justify-content | | normal | JustifyContent | flex Alignment layout
+justify-items | | normal | JustifyItems | flex Alignment layout
+justify-self | in-position-try | auto | JustifySelf | flex Alignment layout
+left | in-position-try logical=inset/left | auto | Offset | box Length layout
+letter-spacing | inherited first-letter first-line marker page | normal | Spacing | font LetterSpacing layout
+lighting-color | current-color | white | AnyColor | geometry Color paint
+line-break | inherited marker | auto | keywords anywhere auto loose normal strict | text Keyword layout
+line-height | inherited first-letter first-line marker cue page | normal | LineHeight | text LineHeight layout
+list-style-image | inherited current-color | none | SingleImageOrNone | list Value paint
+list-style-position | inherited | outside | keywords inside outside | list Keyword layout
+list-style-type | inherited | disc | ListStyleType | list Value layout
+margin-block-end | in-position-try first-letter page logical=margin/block-end | 0px | LogicalMargin | -
+margin-block-start | in-position-try first-letter page logical=margin/block-start | 0px | LogicalMargin | -
+margin-bottom | in-position-try first-letter page logical=margin/bottom | 0px | Margin | edge Length layout
+margin-inline-end | in-position-try first-letter page logical=margin/inline-end | 0px | LogicalMargin | -
+margin-inline-start | in-position-try first-letter page logical=margin/inline-start | 0px | LogicalMargin | -
+margin-left | in-position-try first-letter page logical=margin/left | 0px | Margin | edge Length layout
+margin-right | in-position-try first-letter page logical=margin/right | 0px | Margin | edge Length layout
+margin-top | in-position-try first-letter page logical=margin/top | 0px | Margin | edge Length layout
+margin-trim | | none | later MarginTrim | rare Value layout
+marker-end | inherited | none | Marker | shape Value layout
+marker-mid | inherited | none | Marker | shape Value layout
+marker-start | inherited | none | Marker | shape Value layout
+mask-clip | | border-box | MaskClip | effect Boxes paint
+mask-composite | priority=-1 | add | MaskComposite | effect Value paint
+mask-image | current-color | none | BackgroundImage | effect Value paint
+mask-mode | | match-source | MaskMode | effect Value paint
+mask-origin | | border-box | MaskOrigin | effect Boxes paint
+mask-repeat | | repeat | BackgroundRepeat | effect Value paint
+mask-size | | auto | MaskSize | effect ImageSizes paint
+mask-type | | luminance | keywords alpha luminance | effect Keyword paint
+math-depth | inherited priority=2 | 0 | later MathDepth | user Value layout
+math-shift | inherited | normal | keywords compact normal | user Keyword layout
+math-style | inherited | normal | keywords compact normal | user Keyword layout
+max-block-size | in-position-try page logical=max-size/block | none | LogicalMaximumBoxSize | -
+max-height | in-position-try page logical=max-size/vertical | none | MaximumBoxSize | box Length layout
+max-inline-size | in-position-try page logical=max-size/inline | none | LogicalMaximumBoxSize | -
+max-width | in-position-try page logical=max-size/horizontal | none | MaximumBoxSize | box Length layout
+min-block-size | in-position-try page logical=min-size/block | 0px | LogicalBoxSize | -
+min-height | in-position-try page logical=min-size/vertical | auto | BoxSize | box Length layout
+min-inline-size | in-position-try page logical=min-size/inline | 0px | LogicalBoxSize | -
+min-width | in-position-try page logical=min-size/horizontal | auto | BoxSize | box Length layout
+mix-blend-mode | | normal | keywords color color-burn color-dodge darken difference exclusion hard-light hue lighten luminosity multiply normal overlay plus-lighter saturation screen soft-light | effect Keyword paint
+object-fit | | fill | keywords contain cover fill none scale-down | effect Keyword paint
+object-position | | 50% 50% | ObjectPosition | effect Position paint
+object-view-box | | none | later ObjectViewBox | effect Value paint
+offset-anchor | | auto | later OffsetAnchor | rare Value layout
+offset-distance | | 0px | later OffsetDistance | rare Value layout
+offset-path | | none | later OffsetPath | rare Value layout
+offset-position | | normal | later OffsetPosition | rare Value layout
+offset-rotate | | auto | later OffsetRotate | rare Value layout
+opacity | first-letter first-line cue | 1 | AlphaValue | effect Fraction paint
+order | | 0 | AnyInteger | flex Integer layout
+orphans | inherited | 2 | PositiveInteger | list Integer layout
+outline-color | current-color cue page | currentcolor | OutlineColor | border Color paint
+outline-offset | cue page | 0px | AnyLength | border LineDistance paint
+outline-style | cue page | none | keywords auto dashed dotted double groove inset none outset ridge solid | border Keyword paint
+outline-width | cue page | medium | LineWidth | border LineWidth paint
+overflow-anchor | | auto | keywords auto none visible | scroll Keyword layout
+overflow-block | logical=overflow/block | visible | keywords auto clip hidden overlay scroll visible | -
+overflow-clip-margin | | 0px | later OverflowClipMargin | scroll Value layout
+overflow-inline | logical=overflow/inline | visible | keywords auto clip hidden overlay scroll visible | -
+overflow-wrap | inherited marker | normal | keywords anywhere break-word normal | text Keyword layout
+overflow-x | logical=overflow/horizontal | visible | keywords auto clip hidden overlay scroll visible | box Keyword layout
+overflow-y | logical=overflow/vertical | visible | keywords auto clip hidden overlay scroll visible | box Keyword layout
+overlay | | none | keywords auto none | rare Keyword paint
+overscroll-behavior-block | logical=overscroll-behavior/block | auto | keywords auto chain contain none | -
+overscroll-behavior-inline | logical=overscroll-behavior/inline | auto | keywords auto chain contain none | -
+overscroll-behavior-x | logical=overscroll-behavior/horizontal | auto | keywords auto chain contain none | scroll Keyword none
+overscroll-behavior-y | logical=overscroll-behavior/vertical | auto | keywords auto chain contain none | scroll Keyword none
+padding-block-end | page logical=padding/block-end | 0px | LogicalPadding | -
+padding-block-start | page logical=padding/block-start | 0px | LogicalPadding | -
+padding-bottom | first-letter page logical=padding/bottom | 0px | Padding | edge Length layout
+padding-inline-end | page logical=padding/inline-end | 0px | LogicalPadding | -
+padding-inline-start | page logical=padding/inline-start | 0px | LogicalPadding | -
+padding-left | first-letter page logical=padding/left | 0px | Padding | edge Length layout
+padding-right | first-letter page logical=padding/right | 0px | Padding | edge Length layout
+padding-top | first-letter page logical=padding/top | 0px | Padding | edge Length layout
+page | | auto | PageName | column Value layout
+page-margin-safety | page | none | keywords add clamp none | column Keyword layout
+page-orientation | page | upright | keywords rotate-left rotate-right upright | column Keyword layout
+paint-order | inherited | normal | PaintOrder | shape Value paint
+perspective | | none | PerspectiveDistance | effect Value paint
+perspective-origin | | 50% 50% | ObjectPosition | effect Position paint
+pointer-events | inherited | auto | keywords all auto bounding-box fill none painted stroke visible visiblefill visiblepainted visiblestroke | user Keyword none
+position | priority=2 | static | keywords absolute fixed relative static sticky | box Keyword layout
+position-anchor | in-position-try priority=2 | normal | later PositionAnchor | rare Value layout
+position-area | in-position-try priority=1 | none | later PositionArea | rare Value layout
+position-try-fallbacks | | none | later PositionTryFallbacks | rare Value layout
+position-try-order | | normal | keywords most-block-size most-height most-inline-size most-width normal | rare Keyword layout
+position-visibility | | anchor-visible | later PositionVisibility | rare Value layout
+print-color-adjust | inherited | economy | keywords economy exact | user Keyword paint
+quotes | inherited marker page | auto | Quotes | list Value layout
+r | | 0px | NonNegativeSvgLength | geometry SvgLength layout
+reading-flow | | normal | keywords flex-flow flex-visual grid-columns grid-order grid-rows normal source-order | rare Keyword layout
+reading-order | | 0 | AnyInteger | rare Integer layout
+resize | | none | keywords auto block both horizontal inline none vertical | rare Keyword none
+right | in-position-try logical=inset/right | auto | Offset | box Length layout
+rotate | | none | later Rotate | effect Value paint
+row-gap | | normal | GapLength | flex Length layout
+row-rule-break | | normal | keywords intersection none normal | column Keyword paint
+row-rule-color | current-color | currentcolor | later RowRuleColor | column Value paint
+row-rule-inset-cap-end | | 0px | later RowRuleInsetCapEnd | column Value layout
+row-rule-inset-cap-start | | 0px | later RowRuleInsetCapStart | column Value layout
+row-rule-inset-junction-end | | 0px | later RowRuleInsetJunctionEnd | column Value layout
+row-rule-inset-junction-start | | 0px | later RowRuleInsetJunctionStart | column Value layout
+row-rule-style | | none | later RowRuleStyle | column Value paint
+row-rule-visibility-items | | normal | keywords all around between normal | column Keyword layout
+row-rule-width | | medium | later RowRuleWidth | column Value layout
+ruby-align | inherited | space-around | keywords center space-around space-between start | text Keyword layout
+ruby-overhang | inherited | auto | later RubyOverhang | text Value layout
+ruby-position | inherited first-line | over | later RubyPosition | text Value layout
+rule-overlap | | row-over-column | keywords column-over-row row-over-column | column Keyword paint
+rx | | auto | SvgRadius | geometry SvgLength layout
+ry | | auto | SvgRadius | geometry SvgLength layout
+scale | | none | later Scale | effect Value paint
+scroll-axis-lock | | auto | keywords auto none | scroll Keyword none
+scroll-behavior | | auto | keywords auto smooth | scroll Keyword none
+scroll-initial-target | | none | keywords nearest none | scroll Keyword none
+scroll-margin-block-end | logical=scroll-margin/block-end | 0px | AnyLength | -
+scroll-margin-block-start | logical=scroll-margin/block-start | 0px | AnyLength | -
+scroll-margin-bottom | logical=scroll-margin/bottom | 0px | AnyLength | scroll Pixels none
+scroll-margin-inline-end | logical=scroll-margin/inline-end | 0px | AnyLength | -
+scroll-margin-inline-start | logical=scroll-margin/inline-start | 0px | AnyLength | -
+scroll-margin-left | logical=scroll-margin/left | 0px | AnyLength | scroll Pixels none
+scroll-margin-right | logical=scroll-margin/right | 0px | AnyLength | scroll Pixels none
+scroll-margin-top | logical=scroll-margin/top | 0px | AnyLength | scroll Pixels none
+scroll-marker-group | | none | later ScrollMarkerGroup | scroll Value none
+scroll-padding-block-end | logical=scroll-padding/block-end | auto | ScrollPadding | -
+scroll-padding-block-start | logical=scroll-padding/block-start | auto | ScrollPadding | -
+scroll-padding-bottom | logical=scroll-padding/bottom | auto | ScrollPadding | scroll Length none
+scroll-padding-inline-end | logical=scroll-padding/inline-end | auto | ScrollPadding | -
+scroll-padding-inline-start | logical=scroll-padding/inline-start | auto | ScrollPadding | -
+scroll-padding-left | logical=scroll-padding/left | auto | ScrollPadding | scroll Length none
+scroll-padding-right | logical=scroll-padding/right | auto | ScrollPadding | scroll Length none
+scroll-padding-top | logical=scroll-padding/top | auto | ScrollPadding | scroll Length none
+scroll-snap-align | | none | later ScrollSnapAlign | scroll Value none
+scroll-snap-stop | | normal | keywords always normal | scroll Keyword none
+scroll-snap-type | | none | later ScrollSnapType | scroll Value none
+scroll-target-group | | none | keywords auto none | scroll Keyword none
+scroll-timeline-axis | | block | later ScrollTimelineAxis | scroll Value none
+scroll-timeline-name | | none | later ScrollTimelineName | scroll Value none
+scrollbar-color | inherited | auto | later ScrollbarColor | user Value paint
+scrollbar-gutter | | auto | later ScrollbarGutter | scroll Value layout
+scrollbar-width | | auto | keywords auto none thin | scroll Keyword layout
+shape-image-threshold | | 0 | AlphaValue | rare Fraction layout
+shape-margin | | 0px | later ShapeMargin | rare Value layout
+shape-outside | | none | later ShapeOutside | rare Value layout
+shape-rendering | inherited | auto | keywords auto crispedges geometricprecision optimizespeed | shape Keyword paint
+size | page | auto | later Size | column Value layout
+speak | inherited | normal | keywords digits literal-punctuation no-punctuation none normal spell-out | user Keyword none
+stop-color | current-color | black | AnyColor | geometry Color paint
+stop-opacity | | 1 | AlphaValue | geometry Fraction paint
+stroke | inherited current-color highlight | none | SvgPaint | shape Value paint
+stroke-dasharray | inherited | none | StrokeDasharray | shape Dashes paint
+stroke-dashoffset | inherited | 0px | SvgLength | shape SvgLength paint
+stroke-linecap | inherited | butt | keywords butt round square | shape Keyword paint
+stroke-linejoin | inherited | miter | keywords bevel miter round | shape Keyword paint
+stroke-miterlimit | inherited | 4 | NonNegativeNumber | shape Number paint
+stroke-opacity | inherited | 1 | AlphaValue | shape Fraction paint
+stroke-width | inherited highlight | 1px | NonNegativeSvgLength | shape SvgLength layout
+tab-size | inherited marker | 8 | TabSize | text Length layout
+table-layout | | auto | keywords auto fixed | box Keyword layout
+text-align | inherited page | start | keywords -webkit-auto -webkit-center -webkit-left -webkit-match-parent -webkit-right center end justify left right start | text Keyword layout
+text-align-last | inherited page | auto | keywords auto center end justify left right start | text Keyword layout
+text-anchor | inherited | start | keywords end middle start | shape Keyword layout
+text-autospace | inherited | no-autospace | keywords no-autospace normal | text Keyword layout
+text-box-edge | inherited | auto | later TextBoxEdge | text Value layout
+text-box-trim | | none | keywords none trim-both trim-end trim-start | rare Keyword layout
+text-combine-upright | inherited marker | none | keywords all none | text Keyword layout
+text-decoration-color | current-color first-letter first-line cue highlight page | currentcolor | AnyColor | decoration Color paint
+text-decoration-inset | first-letter first-line highlight page | 0px | TextDecorationInset | decoration Value paint
+text-decoration-line | first-letter first-line cue highlight page | none | TextDecorationLine | decoration Lines paint
+text-decoration-skip-ink | inherited first-letter first-line marker cue highlight page | auto | keywords all auto none | text Keyword paint
+text-decoration-style | first-letter first-line cue highlight page | solid | keywords dashed dotted double solid wavy | decoration Keyword paint
+text-decoration-thickness | first-letter first-line highlight page | auto | TextDecorationThickness | decoration Length paint
+text-emphasis-color | inherited current-color marker highlight | currentcolor | AnyColor | text Color paint
+text-emphasis-position | inherited marker | over | TextEmphasisPosition | text EmphasisPosition layout
+text-emphasis-style | inherited marker | none | TextEmphasisStyle | text Emphasis layout
+text-fit | inherited | none | later TextFit | text Value layout
+text-indent | inherited page | 0px | TextIndent | text Value layout
+text-justify | inherited first-letter first-line | auto | TextJustify | text Keyword layout
+text-orientation | inherited marker priority=1 | mixed | keywords mixed sideways sideways-right upright | text Keyword layout
+text-overflow | page | clip | TextOverflow | box Value layout
+text-rendering | inherited priority=1 | auto | keywords auto geometricprecision optimizelegibility optimizespeed | font Keyword layout
+text-shadow | inherited current-color first-letter first-line marker cue highlight page | none | TextShadow | text Value paint
+text-size-adjust | inherited priority=2 | auto | TextSizeAdjust | font TextAdjustment layout
+text-spacing-trim | inherited priority=1 | normal | keywords normal space-all space-first trim-start | text Keyword layout
+text-transform | inherited first-letter first-line marker page | none | TextTransform | text Keyword layout
+text-underline-offset | inherited first-letter first-line highlight page | auto | TextUnderlineOffset | text Length paint
+text-underline-position | inherited first-letter first-line page | auto | TextUnderlinePosition | text Value layout
+text-wrap-mode | inherited marker cue page | wrap | keywords nowrap wrap | text Keyword layout
+text-wrap-style | inherited marker cue page | auto | keywords auto balance pretty stable | text Keyword layout
+timeline-scope | | none | later TimelineScope | motion Value none
+timeline-trigger-activation-range-end | marker | normal | later TimelineTriggerActivationRangeEnd | motion Value none
+timeline-trigger-activation-range-start | marker | normal | later TimelineTriggerActivationRangeStart | motion Value none
+timeline-trigger-active-range-end | marker | auto | later TimelineTriggerActiveRangeEnd | motion Value none
+timeline-trigger-active-range-start | marker | auto | later TimelineTriggerActiveRangeStart | motion Value none
+timeline-trigger-name | marker | none | later TimelineTriggerName | motion Value none
+timeline-trigger-source | marker | auto | later TimelineTriggerSource | motion Value none
+top | in-position-try logical=inset/top | auto | Offset | box Length layout
+touch-action | | auto | later TouchAction | rare Value none
+transform | | none | TransformList | effect Value paint
+transform-box | | view-box | keywords border-box content-box fill-box stroke-box view-box | effect Keyword paint
+transform-origin | | 50% 50% | TransformOrigin | effect Position paint
+transform-style | | flat | keywords flat preserve-3d | effect Keyword paint
+transition-behavior | marker | normal | later TransitionBehavior | motion Value none
+transition-delay | marker | 0s | later TransitionDelay | motion Value none
+transition-duration | marker | 0s | later TransitionDuration | motion Value none
+transition-property | marker | all | later TransitionProperty | motion Value none
+transition-timing-function | marker | ease | later TransitionTimingFunction | motion Value none
+translate | | none | later Translate | effect Value paint
+trigger-scope | | none | later NameScope | rare Value layout
+unicode-bidi | not-in-all marker | normal | keywords -webkit-isolate -webkit-isolate-override -webkit-plaintext bidi-override embed isolate isolate-override normal plaintext | box Keyword layout
+user-select | inherited | auto | keywords all auto none text | user Keyword none
+vector-effect | | none | keywords non-scaling-stroke none | geometry Keyword paint
+vertical-align | first-letter first-line page | baseline | VerticalAlign | box Length layout
+view-timeline-axis | | block | later ViewTimelineAxis | motion Value none
+view-timeline-inset | | auto | later ViewTimelineInset | motion Value none
+view-timeline-name | | none | later ViewTimelineName | motion Value none
+view-transition-class | | none | later ViewTransitionClass | motion Value none
+view-transition-group | | normal | later ViewTransitionGroup | motion Value none
+view-transition-name | | none | later ViewTransitionName | motion Value none
+view-transition-scope | | none | keywords all none | motion Keyword none
+visibility | inherited first-letter first-line cue page | visible | keywords collapse hidden visible | text Keyword paint
+white-space-collapse | inherited marker cue page | collapse | keywords break-spaces collapse preserve preserve-breaks | text Keyword layout
+widows | inherited | 2 | PositiveInteger | list Integer layout
+width | in-position-try page logical=size/horizontal | auto | BoxSize | box Length layout
+will-change | | auto | later WillChange | effect Value layout
+window-drag | inherited | none | keywords move none | user Keyword none
+word-break | inherited marker | normal | keywords auto-phrase break-all break-word keep-all normal | text Keyword layout
+word-spacing | inherited first-letter first-line marker page | 0px | Spacing | font Spacing layout
+writing-mode | inherited page priority=1 | horizontal-tb | keywords horizontal-tb lr lr-tb rl rl-tb sideways-lr sideways-rl tb tb-rl vertical-lr vertical-rl | text Keyword layout
+x | | 0px | SvgLength | geometry SvgLength layout
+y | | 0px | SvgLength | geometry SvgLength layout
+z-index | page | auto | ZIndex | box WholeNumber paint
+zoom | priority=1 | 1 | Zoom | box Zoom layout

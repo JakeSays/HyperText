@@ -1,0 +1,702 @@
+# Style sheets, often with errors, and what Chrome 159 makes of them. The fields are separated by tabs:
+# style sheet, rules in the format of StyleSheetText
+@container style(,--a: b){a !b{position: fixed@supports not{--a:;@page a{@right-bottom{@top-left{}};float:left;dir	@container style(,--a: b){}
+@function --f(--a, --a){}@scope (a::before){--d: "a;position:absolute;clear: --f(1, 2);}	@function --f(--a *:null, --a *:null) *{}
+@font-palette-values --a{base-palette: light;base-palette: light;}@position-try --a{}@layer a.;	@font-palette-values --a{base-palette:light;}@position-try --a{}
+@media;.b{--a:;;clear: env(a, b);float left;FLOAT:RIGHT;}	.b{--a:;clear:env(a, b);float:right;}
+a:hover{clear: if(media(print): left; else: right);@function --f() returns{}@container and{float left;direction:rtl;}}	a:hover{clear:if(media(print): left; else: right);}
+:unknown{@property --a{}@import 'a' layer print, screen;clear:{var(--x)};}@font-face{size-adjust: 110%;}@layer initial{}	@font-face{size-adjust:110%;}@layer initial{}
+@layer A;@view-transition{navigation: auto;navigation: auto;types: none;types: none;}@view-transition{navigation: foo;navigation: none;}	@layer A;@view-transition {navigation:auto;}@view-transition {navigation:none;}
+@starting-style{@position-try a{}@supports selector(:foo){@counter-style initial{range: 10 1;system: extends decimal;pad: '0' 3;pad: -1 '0';}}}	@starting-style{@supports selector(:foo){}}
+@namespace 'u';@position-try {}& &{}	@namespace |u;& &{}
+@function --f() returns type(<length> | <color>+){@supports (float:left) { result:3 };result: var(--x);a{result:1};}	@function --f() <length> | <color>+{@supports (float:left){{result:3;}}{result:var(--x);}}
+@property --a{syntax: '<angle>';inherits:true;init=ial-value: 50%}[a=b]{@font-feat[ure-values inherit{@annotation{d:-1}@character-vari	[a="b"]{}
+@font-face{font-stretch:auto;}	@font-face{font-stretch:auto;}
+.b{}@media not all and (color){word-break: br:eak-allposition: fixed;<!	.b{}@media not all and (color){}
+@font-face{}@media only screen{--x:hover{--:a;clear: a {var(--x)};*float:left1{}}}	@font-face{}@media only screen{}
+@namespace N 'v';@layer a.{resize:both;--:a;resize:both;--A: x !important}	@namespace N|v;
+a b:is(c){all: red;}& &{text-align:-webkit-center;float:left!important;clear: a {var(--x)};@import 'a' layer();}@property --a{}	a b:is(c){}& &{text-align:-webkit-center;float:left!;}
+@property --a{syntax: '*|a';initial-value: red;syntax:' * ';}@view-transition{}	@view-transition {}
+@font-face{	@font-face{}
+@view-transition{navigation: foo;types: initial;types: none a;1}@scope (a) to (){a !b{--c: a;b;}}@page a, b{@left-top}	@view-transition {}
+@KEYFRAMES 'a b'{from, foo{*float:left;--a:;}from{}from{*float:left;--:ahyphens:manual;}}[a=b]{resize:both;}	@keyframes a b{0%{}0%{}}[a="b"]{resize:both;}
+@view-transition{navigation: none;types: a, b;}@property --a b{syntax:' * ';inherits:false;initial-value: 1em}	@view-transition {navigation:none;}
+@page :first{@BOTTOM-CENTER{visibility:hidden};@foo{};a{float:left};float:left;}@function --f() returns type(*){float:left;--x: 2;a{result:1};}@page a b{--a:b;}	@page :first{float:left;@bottom-center{visibility:hidden;}}@function --f() *{{--x:2;}}
+@position-try --A{FLOAT:RIGHT;--a:;clear: --f(1, 2);box-izing: border-box;}@layer a . b{@namespace n;> c{	@position-try --A{}
+@function --f() returns foo{@layer { result: 4 };}@font-feature-values serif{x:1;@ornaments{c:1;c:2;}}@scope (a, b) to (> c){@view-transition{types: A 	@function --f() foo{}@scope a, b|> c{@view-transition {types:A;}}
+& &{--e:!important;--x:hover{clear: a {var(--x)};visibility: hidden;}--:a;@view-transition{}}	& &{--x:hover{clear: a {var(--x)};visibility: hidden;}--:a;--e:!;@view-transition {}}
+a b:is(c){}@st	a b:is(c){}
+*{osition:var(--x);text-align:-webkit-center;visibility:inherit;word-break: break-all;}	*{text-align:-webkit-center;visibility:inherit;word-break:break-all;}
+@property --a{syntax: '<string>';inherits:false;initial-value: 'a'}	@property --a{<string>|False|initial}
+@-webkit-keyframes {to{pointer-events:none;;*float:leftposition:var(--x);}}@media ((color)){clear: attr(x);overflow-x: hidden@custom-media --a print;}	@media ((color)){}
+@starting-style{@foo;}@ont-face{src: url(a) for@mat(	@starting-style{}
+@font-face{font-stretch: -1%;}<!--@import 'a' layer print, screen;	@font-face{}
+.b{@position-try --A{--A: x !important;clear:var(--x) !important;}--a: b;}	.b{--a:b;}
+@font-feature-values a, s-erif{	@font-feature-values a, s-erif{}
+@namespace n 'u';@container a, b (width){@scope (a){clear: attr(x);}}	@namespace n|u;@container a, b (width){@scope a|null{{clear:attr(x);}}}
+@import 'a' supports(not (float:left));@font-palette-values {override-colors: 0 canvas;base-palette: 1font-family: 'a'}	@import a|null|not (float:left)|;
+@font-face{font-eature-settig	@font-face{}
+@function --(){--x: 2;result:;@container (width) { --z: 1 };a{result:1};}	@function --() *{{--x:2;result:;}@container (width){{--z:1;}}}
+@media and{--c:);}	@media not all{}
+@container (aspect-ratio > 1){@font-feature-values a, b	@container (aspect-ratio > 1 / 1){}
+@function --(){result: 5;result:6;result:;result: {a};--x: 2;}	@function --() *{{result:{a};--x:2;}}
+*{text-align:-webkit-center}@font-face{font-family: inherit a;font-variant: all;font-display: swap;font-feature-settings: 'abcd' on, 'abce' off, 'abcf' 2;}	*{text-align:-webkit-center;}@font-face{font-family:"inherit a";font-variant:all;font-display:swap;font-feature-settings:"abcd", "abce" 0, "abcf" 2;}
+@view-transition{types: none;}@scope (a{@function --f() foo{--x: 2;}}@container style(--a: b){@font-face{font-weight:auto;font-variant: small-caps;}}	@view-transition {}
+@scope (){@font-feature-values a, b{@swash{i 1}}}@starting-style{@import 'a' supports(not (float:left));}	@starting-style{}
+@media (;){clear:{var(--x)}clear: attr(x);}	@media (;){}
+@position-try {--c:);}@page :FIRST{box-sizing:border-box;@left-top;;--a:b;direction:rtl;}@counter-style 'a'{symbols: a 'b'symbols: 'b';}	@page :first{box-sizing:border-box;direction:rtl;}
+@font-palette-values --a b{base-palette: light;}@font-face{font-variant: normal, small-caps;font-stretch:autofont-weight: 100 900;}	@font-face{font-variant:normal, small-caps;}
+@font-face{unicode-range: U+5-3;descent-override: -1%;line-gap-override: normal;font-weight: 100 900;}	@font-face{line-gap-override:normal;font-weight:100 900;}
+@font-face{font-stretch: normal	@font-face{font-stretch:normal;}
+a:hover{@scope (& > a){--c:);}clear:var(--x) !important;}	a:hover{@scope & > a|null{}{clear:var(--x)!;}}
+&{@counte#r-style 'a'{}clear:vr(x);}a, b{clear: both !important;float:left!i"mportant;}	&{}a, b{clear:both!;}
+:unknown{}@starting-style{}	@starting-style{}
+@function --f( --a : {a,b} ){result: {a};result: 1}	@function --f(--a *:{a,b}) *{{result:1;}}
+@font-feature-values 1{a{}@swash ;}@counter-style Foo{system: additive;symbols: a, b;pad: -1 '0';}	@counter-style Foo{system:additive;}
+@font-face{unicode-range: U+5-3;font-feature-settings: 'abcd' on, 'abce' off, 'abcf' 2;}@font-face{font-family:'a b'font-style:oblique 0deg;}	@font-face{font-feature-settings:"abcd", "abce" 0, "abcf" 2;}@font-face{}
+@page a{--a:b;@foo{};--a:b;}@roperty --a{syntax: '<le/ngth>#';inherits:false;initial-value}@font-feature-values serif{@styleset{e:a}@annotation{d:-1}}	@page a{}
+@import 'a' supports(float:left) layer;	@import a|null|float:left|not all;
+@function --f(--a: 1, --b:2){@media print {result:2;--y:3};}a::before:hover{}@starting-style{}	@function --f(--a *:1, --b *:2) *{@media print{{result:2;--y:3;}}}@starting-style{}
+@property --a{syntax: '<angle>';inherits:false;initial-value: 2dppx}@import url('a.c	@import a.c|null|null|;
+@font-palette-val-ues '--a'{font-family: a, serifoerride-colors: 0 currentcolor;base-palette: 1;}@view-transition{}	@view-transition {}
+@container (block-size: 1px),{}&:hover{@property --a{initial-value:;syntax: '<integer>';syntax: <length>;}}	&:hover{}
+@namespace 'u' n;@KEYFRAMES a b{cover calc(1%){clear:var(x);--a:{b};text-align:-webkit-center;--c:);}from, foo{}}@import 'a' (width > 1px);	@import a|null|null|(width > 1px);
+--x{}@font-palette-values --{override-colors: 0 red, 1 #abc;base-palette: foo;}@layer initial{:unknown{clear:{var(--x)};@namespace url('u' integrity('b'));}}	--x{}@font-palette-values --{override-colors:0 red, 1 rgb(170, 187, 204);}@layer initial{}
+@page a b{--a:b;visibility:hidden!important;}::before{visibility: unset!IMPORTANT;@namespace n;@font-face{font-variant: all;}}@page a :first{direction:rtl;}	::before{visibility:unset!;}
+@font-face{font-feature-settings: normal;--a:b;font-weight: 100 900;}a !b{float left;@page {visibility:hidden!important;@top-left{direction:rtl};}}	@font-face{font-feature-settings:normal;font-weight:100 900;}
+@property --a{syntax: '<transform-list>';inherits:false;initial-value: 50%}@namespace n n 'u';a:hover{--e:!important;position: fixed;}	a:hover{--e:!;position:fixed;}
+@font-face{font-family: a, b;}@counter-style {suffix: 'x';range: 1 10, 20 infinite;system: extends None;}	@font-face{}
+@property --\31{syntax: '<length>+ | <color>';inherits:false;initial-value:}@font-face{}	@font-face{}
+@media print and{!@page a b{@me\dia rint{};float:left;direction:rtl}}	@media not all{}
+@namespace 'u';@counter-style 'a'{negative: a b c;speak-as: auto;}@font-face{font-variant: all;float:left;src: url(a) format('foo'), url(b);}	@namespace |u;@font-face{font-variant:all;src:url("b");}
+@view-transition{types: initial}@container {@font-face{}}@property --a{syntax: '<string>';inherits:true;initial-value: var(--x)}	@view-transition {}
+@font-face{}	@font-face{}
+@font-face{font-style:oblique 100deg;font-weight: 1000 1;src: url(a) format();font-stretch: 50% 100%}	@font-face{font-weight:1000 1;font-stretch:50% 100%;}
+@function --f() returns foo{@layer { result: 4 }a{result:1};a{	@function --f() foo{}
+@media (-webkit-min-device-pixel-ratio: 2){visibility: unset!IMPORTANT;float:left!important;--f: [a;}	@media (-webkit-min-device-pixel-ratio: 2){}
+@property --\31{syntax:'<custom-ident>';inherits:true;initial-value: 2dppx}@page a:left{@media print{};}	@page a:left{}
+@import 'a' (width > 1px);@property --\31{syntax:'*';inherits:true;initial-value: calc(1px + 1em)}	@import a|null|null|(width > 1px);@property --1{*|True|initial}
+@view-transition{}@view-transition{navigation: none;types: none;}	@view-transition {}@view-transition {navigation:none;}
+&:hover{--e:!important;unknown: 1;float left;float:/**/left/**/;}@font-face{src:;ascent-override: 90%font-weight: bold;src: local('a'), local(inherit);}	&:hover{--e:!;float:left;}@font-face{src:local("a");}
+@namespace n;@position-try --{position: fixed;--a: b;}	@position-try --{}
+@layer a.b;@property --a{syntax: '<length>+ | <color>';inherits:}false;initial-value	@layer a.b;
+:scope{@layer a, b;visibility:inherit;}@positio1n-tr	:scope{visibility:inherit;}
+@view-transition{types: none;types: A anavigation: auto}	@view-transition {}
+@property --a{syntax: '<angle>';inherits:true;initial-value:1deg}@font-face{font-style:oblique 0deg;}	@property --a{<angle>|True|initial}@font-face{font-style:normal;}
+& &{@layer a;}&{@view-transition{types: none a;}--b: {c} d;@layer a, b;float:left right;}	& &{}&{@view-transition {}{--b:{c} d;}}
+@starting-style{@function --f(--a <length> + ){@layer { result: 4 };--x: 2;a{result:1};@supports (float:left) { result:3 };}}	@starting-style{}
+@page :right{box-sizing:border-box;direction:rtl;@media print{};@media print{}}	@page :right{box-sizing:border-box;direction:rtl;}
+@import 'a' foo bar;:unknown{FLOAT:RIGHTvisibility: hidden;}@function --f(--a type(<length> | auto)){result:;}	@import a|null|null|not all;@function --f(--a <length> | auto:null) *{{result:;}}
+@font-face{}@import 'a' supports((float:left) and (clear:both));@page :foo{direction:rtl;}	@font-face{}
+@starting-style{@position-try '--a'{float:	@starting-style{}
+@view-transition{types:;types: none;}@scope (){> c{position:var(--x);float: wrong;}@property --{syntax:'*';inherits:true;initial-value:}}	@view-transition {}
+@layer a,;@scope (a){@layer A{@page a :first{}}}	@scope a|null{@layer A{}}
+@supports (--a:){@namespace n 'u';a:hover;}@page au!to{--a:b}	@supports (--a:){}
+@supports (float:var(--x)){@namespace n;visibility: hidden;}	@supports (float:var(--x)){}
+#a.b{}@posi1tion-try '--a'{--A: x !important;--e:!important;position: fixed;--a:;}@view-transition{typs: none a;}	#a.b{}@view-transition {}
+@font-feature-values a{}@namespace url(u);	@font-feature-values a{}
+@font-palette-values --{}@view-transition{types: a b;types: none;types: a, b;navigation: auto;}@layer a.b.c, d;	@font-palette-values --{}@view-transition {navigation:auto;}@layer a.b.c,d;
+@font-palette-values a{font-family: a, b;base-palette: light;}@container a (width > 100px){@media;}	@container a (width > 100px){}
+@page a :first{--a:b;visibility:hidden!important;}@layer a,;@page :first{visibility:hidden!important;direction:rtl;float:left;}	@page :first{direction:rtl;float:left;visibility:hidden!;}
+a:hover{float: wrong;position:absolute;clear:}@view-transition{navigation: foo;types: -ua-x;types: a, b;}&:hover{--b: {c} d;--c: a;b;--a:;}	a:hover{position:absolute;}@view-transition {}&:hover{--b:{c} d;--c:a;--a:;}
+@view-transition{types: -ua-x;t	@view-transition {}
+@view-transition{navigation: foo;}@position-try --A{}*{}	@view-transition {}@position-try --A{}*{}
+@property --a{syntax:  '';inherits:true;initial-value: linear-gradient(red, blue)}@layer A{}	@layer A{}
+@font-face{ascent-override: 90%;}	@font-face{ascent-override:90%;}
+@font-feature-values a b, c{}	@font-feature-values "a b", c{}
+@layer a.b{@counter-style a{range: in"finite 5 , -3 -1;speak-as: auto;}}@media (foo: 1){--a:;@starting-style{writing-mode:rl;}}	@layer a.b{@counter-style a{}}
+@media (min-width: 100px){@layer 1;}	@media (min-width: 100px){}
+@starting-style{@layer a, b;}::before{position: fixed;--':a;writing-mode:rl}	@starting-style{@layer a,b;}::before{position:fixed;}
+@view-transition{types: a b;types: none;}	@view-transition {}
+@custom-media --a print;@media (foo: 1){[a=b]{@font-face{}direction:rtl;}@layer ;}	@media (foo: 1){[a="b"]{direction:rtl;}}
+@font-feature-values a, serif{}@import 'a' layer();a:{}	@import a|null|null|layer();
+#a.b{}{@container (foo: bar){@view-transition{types: none;}@namespace n n 'u';}}:scope{@function --f(--a *){result:;}clear: env(a, b);float:left !ie;}	#a.b{}:scope{clear:env(a, b);}
+@view-transition{	@view-transition {}
+@property --a{syntax: '<url>';inherits:true;initial-value:}&:hover{}	&:hover{}
+::before{}	::before{}
+@layer A;a, b{overflow-x: hidden;@property --a{syntax:'<length-percentage>';inherits:true;initial-value: 1px}--a:{b};@font-face{font-style: oblique;}}	@layer A;a, b{overflow-x:hidden;--a:{b};}
+@font-face{font-style:oblique 0deg;font-weight:normal normal;font-display: swap;font-family: inherit a;}	@font-face{font-style:normal;font-display:swap;font-family:"inherit a";}
+@property --a{syntax: '<foo>';inherits:true;initial-value: 1 2}@font-face{font-style:oblique 100deg;}[a=b]{--a:;;}	@font-face{}[a="b"]{--a:;}
+@supports at-rule(@foo){clear:var(--x;a:hover{}@starting-style{@starting-style{@position-try --A{}@position-try {--A: x !important;}}}}	@supports at-rule(@foo){}
+@layer a, b{@namespace 'u';}::before{direction:rtl;visibility:inherit;}@scope (a{@page :right{}}	::before{direction:rtl;visibility:inherit;}
+@font-face{font-family:'a b';src: local(a b), url(b) format(woff) tech(variations);font-vri	@font-face{font-family:"a b";src:local("a b"), url("b") format("woff") tech(variations);}
+@container style(--a: b){}float:left right;visibilty: hidden;}@font-face{fon	@container style(--a: b){}
+@container (inline-size > 10em){resize:both}@la|yer <initial;	@container (inline-size > 10em){}
+@namespace ;@function --f() returns type(*){}	@function --f() *{}
+a{-webkit-writing-mode: vertical-rl;position:absolute;}	a{-webkit-writing-mode:vertical-rl;position:absolute;}
+& &{--b: {c} d;}& &{}	& &{--b:{c} d;}& &{}
+@position-try --{word-break: break-all;visibility:inherit;clear:;}@font-palett-values '--a'{base-palette: 1.5;base-palette: 	@position-try --{visibility:inherit;}
+[a=b]{-webkit-writing-mode: vertical-rl;--e:!important;FLOAT:RIGHT;}	[a="b"]{-webkit-writing-mode:vertical-rl;float:right;--e:!;}
+@layer initial{@position-try --\31{box-sizing: border-box;}}@starting-style{@media (width: 0){}@-webkit-keyframes NONE{}}	@layer initial{@position-try --1{}}@starting-style{@media (width: 0){}}
+@KEYFRAMES a{0%,{--a:{b};clear: both !important;}cover calc(1%){pointer-events:none;;clear: --f(1, 2);*float:left;}}@container style(--a){}	@keyframes a{}@container style(--a){}
+@-webkit-keyframes 'a b'{}	@keyframes a b{}
+@font-face{font-featu	@font-face{}
+@KEYFRAMES A{0%{overflow-x: hiddenosition:absolute;unknown: 1;visibility: unset!*IMPORTANT;}}	@keyframes A{0%{}}
+@layer {}	@layer {}
+@starting-style{*{}}a::before:hover{a:hover;}	@starting-style{*{}}
+@view-transition{types: none;types: a, b;}@container not a{floatleft right;--c: a;b;word-break: break-all;}@KEYFRAMES {}	@view-transition {}
+&:hover{ext-align:-webkit-center;@prop	&:hover{}
+@font-face{unicode-range: foo;src: url('a' referrer-policy(origin));}@media [a]{@layer {clear:var(--x) !important;}}@namespace 'u' n;	@font-face{src:url("a" referrer-policy(origin));}@media not all{@layer {}}
+@property --a{syntax:' * ';inherits:false;initial-value: 'a'}@layer a@namespace 'u';	@property --a{*|False|initial}
+a b:is(c){}[a=b]{visibility:inherit;}	a b:is(c){}[a="b"]{visibility:inherit;}
+@page a{@media print{};@right-bottom{@top-left{}};float:left;@left-top;;}	@page a{float:left;@right-bottom{}}
+@scope (a) to{@font-face{font-stretch: normal;}@custom-media --a print;}@starting-style{&:hover{@charset 'utf-8';}}	@starting-style{&:hover{}}
+@font-palette-values --A{font-family: 'a';font-family: a, b;font-family: 'a';}	@font-palette-values --A{font-family:a;}
+@font-face{}@scope (a) (b){}@layer a.b.c, d;	@font-face{}@layer a.b.c,d;
+@media (100px < width <= 200px){&{clear:;float:left!important;-webkit-writing-mode: vertical-rl;}}@import 'a' supports(a);@import 'a' LAYER(X);	@media (100px < width <= 200px){&{float:left!;-webkit-writing-mode:vertical-rl;}}
+@property --\31{syntax:' * ';inherits:false;initial-value: 1px 2px}@font-feature-values 'a b'{@styleset{e:a}}	@property --1{*|False|initial}@font-feature-values "a b"{}
+@supports (a:b) and (c:d) and (e:f){@layer a{@font-face{font-family: inherit;font-feature-settings: 'abc'}}word-break: break-all;}	@supports (a:b) and (c:d) and (e:f){@layer a{@font-face{}}}
+@counter-style initial{symbols: a, b;}@font-feature-values a, b{@ornaments{c:1;c:2;}}@property --a{syntax: 'a | b';inherits:true;initial-value: 50%}	@font-feature-values a, b{ornaments c:2;}
+@font-face{font-variant: normal, small-caps;}@scope a{@page a b{}}	@font-face{font-variant:normal, small-caps;}
+@position-try a{--e:!importantfloat:/**/left/**/;}@font-face{font-family: a;}@page :{visibility:hidden!important;--a:b;}	@font-face{font-family:a;}
+@view-transition{types: nonenavigation: foo;}@view-transition{navigation: auto;}@position-try {}	@view-transition {}@view-transition {navigation:auto;}
+@function --(){result: inherit;result: 5;result:6;}	@function --() *{{result:6;}}
+@layer a b;@view-transition{}	@view-transition {}
+a b:is(c){}	a b:is(c){}
+&:hover{--a:{b};hyphens:manual;clear: if(media(print): left; else: r.ight);a:hover;}a b:is(c){flo	&:hover{--a:{b};hyphens:manual;clear:if(media(print): left; else: r.ight);}a b:is(c){}
+@supports named-feature(x){*float:left;}@function --f() returns type(<length> | <color>+){@media print {result:2;--y:3};@supports (float:left) { result:3 };}	@supports named-feature(x){}@function --f() <length> | <color>+{@media print{{result:2;--y:3;}}@supports (float:left){{result:3;}}}
+@starting-style{@font-feature-values inherit{}clear:var(--x;}@import 'a'	@starting-style{}
+@layer a, b;@property a{~syntax:'* ';inherits:false;initial-value: 1s}@font-palette-values {}	@layer a,b;
+@font-face{font-variant: small-caps;font-weight: 0;src:url(a)url(b);font-weight: 100 900;}@namespace url(u);&:hover{}	@font-face{font-variant:small-caps;font-weight:100 900;}&:hover{}
+@property --a{syntax: '<transform-list>';inherits:false;initial-value: 1 2}@position-try --{--d: "a;hyphens:manual;--f: [a;text-align:-webkit-center;}	@position-try --{}
+{-webkit-writing-mode: vertical-rl;}@container anchored(fallback: flip-block){word-break: break-all;clear: both !important;@position-try --a b{}}	@container anchored(fallback: flip-block){}
+@layer {@custom-media --a prin,t;}@keyframes initial{from, foo{FLO[AT:RIGHT;clear:var(--x) !important;--a:;position: fixed;}}@namespace 'u' n;	@layer {}
+@property --a{syntax: '';}@position-try --a{--b: {c} d;--a:;all: red;float:left!important;}@import 'a' foo bar;	@position-try --a{}
+@property --a{syntax:'<length-percentage>';inherits:false;initial-value: 1 2}@scope (& > a){position: fixed}	@scope & > a|null{{position:fixed;}}
+a:{word-break: break-all;float:left !ie;all: red;}@media;@-webkit-keyframes 'a b'{}	@keyframes a b{}
+@layer 1;@layer {@view-transition{navigation: none;types: -ua-x;}}@function --f(--a: 1, --b:2){}	@layer {@view-transition {navigation:none;}}@function --f(--a *:1, --b *:2) *{}
+font-fa:ce{}@view-transition{types: none atypes: A a;	@view-transition {}
+@view-transition{types:;types: a, b;types: none;}	@view-transition {}
+@property --a{syntax: '<length>#';inherits:true;initial-value: 1px, 2px}	@property --a{<length>#|True|initial}
+@counter-style Lower-Roman{speak-as: auto;fallback: none;}a !b{--d: "a;visibility: unset!IMPORTANT;--:afloat:/**/left/**/;}@font-palette-values --A{}	@counter-style lower-roman{speak-as:auto;}
+@counter-style Lower-Roman{negative: '(' ')';}@function --f(--a *){@layer { result: 4 };result: var(--x);}@namespace N 'v';	@counter-style lower-roman{negative:"(" ")";}
+@font-face{font-stretch: normal;font-stretch:auto;src: url(a) format(svg), url(b) format('WOFF2');src: local(a b), url(b) format(woff) tech(variations);}	@font-face{font-stretch:auto;src:local("a b"), url("b") format("woff") tech(variations);}
+@import url(a)/ scree nd (color);	@import a|null|null|not all;
+@view-transition{types:;types: none a;}	@view-transition {}
+@font-face{src: url(a) t	@font-face{}
+@font-face{font-weight: calc(100 + 200);}@layer ;@supports named-feature(x	@font-face{font-weight:calc(300);}
+@starting-style{text-align:-webkit-center;position:var(--x);@KEYFRAMES A{}}	@starting-style{}
+@keyframes {}@font-face{unicode-range: foo;}	@font-face{}
+@view-transition{types: a, b;}@font-feature-values {@swash{i 1}a{}}	@view-transition {}
+@media (resolution: 2x){float: wrong;@namespace 'u' n;--a:;}--x{all: redword-break: break-all;}	@media (resolution: 2x){}--x{}
+@starting-style{@font-face{}}	@starting-style{@font-face{}}
+@supports (foo:bar)/**/or (float:left){}@font-feature-values 1{x:1;@character-variant{a:1 2}}@container (width) and (height){:scope{float left;}}	@supports (foo:bar)/**/or (float:left){}@container (width) and (height){:scope{}}
+@layer a . b{@font-feature-values a, b{@character-variant{a:1 2 3}}}@import 'a' supports(float:left) layer;	@import a|null|float:left|not all;
+@property --a{}@function --f(--a, --b <length>: 1px) returns <color>{result: 1;}@layer {pointer-events:none;;float:left !ie;}	@function --f(--a *:null, --b <length>:1px) <color>{{result:1;}}@layer {}
+@namespace n 'u';@container a not (width){@KEYFRAMES A{-1%{writing-mode:rl;resize:both;}0%,{float:/**/left/**/;}}@namespace ;}	@namespace n|u;@container a not (width){@keyframes A{}}
+@view-transition{types: -ua-x;types: a b;types:;}	@view-transition {types:a b;}
+@container (orientation: portrait){float:/**/left/**/;}@import 'a'	@container (orientation: portrait){}
+@layer initial{--c:);visibility: unset!IMPORTANT;float: revert-layer;}	@layer initial{}
+@font-face{}@position-try --{clear: env(a, b);--c:);float:left!important;position: fixed}	@font-face{}@position-try --{}
+@foo;@namespace url(u);	@namespace |u;
+@namespace n n 'u';@counter-style Foo{symbols: url(a);additive-symbols: 'x' 5, 5 brange: 1;negative: '-';}@import "";	@counter-style Foo{negative:"-";}
+@import 'a' LAYER(X);	@import a|X|null|;
+&{FLOAT:RIGHT;@counter-style {additive-symbols: 'x' 5, 5 b;}@font-feature-values a{a{}}fl\6fat: left;}@media not{@layer a,;--d: "a;--A: x !important;--b: {c} d}	&{float:right;}@media not all{}
+@media (MIN-WIDTH:1px){a}@layer a b;	@media (min-width: 1px){}
+@page a:left{@right-bottom{@top-left{}};}	@page a:left{@right-bottom{}}
+@property --a{initial-value: 1px 2px;}@font-feature-values a, b{@swash{}}@layer a . b;	@font-feature-values a, b{}
+@position-try --\31{float: wrong;unknown: 1;}	@position-try --1{}
+@container style(--a){@view-transition{types:;types: -ua-x;navigation: auto;}}@position-try {--f: [a;FLOAT:RIGHT;}@page A{float:left;@media print{};}	@container style(--a){@view-transition {navigation:auto;}}
+@import 'a' supports(  flo&at:left  );@KEYFRAMES 1{}@page :first{box-sizing:border-box;}	@page :first{box-sizing:border-box;}
+{}@view-transition{navigation: foo;types: none a;}@counter-style a b{pad: '0' 3;symbols: a 'b';fallback: Decimal;}	@view-transition {}
+@supports (float:left !important){@view-transition{types: none a;types: nonenavigation: foo;}}	@supports (float:left !important){@view-transition {}}
+@view-transition{types: a, b;types:;navigation: auto;}@namespace n n 'u';@view-transition{types:;navigation: auto;}	@view-transition {navigation:auto;}@view-transition {navigation:auto;}
+:scope{hyphens:manual;clear: --f(1, 2);@font	:scope{hyphens:manual;clear:--f(1, 2);}
+:scope{}@function --f( --a : {a,b} ){--x: 	:scope{}@function --f(--a *:{a,b}) *{{--x:;}}
+@font-feature-values a b, c{a{}}@scope a{position:absolute;float:left !ie;direction:rtl;}	@font-feature-values "a b", c{}
+@view-transition{types: initial;}	@view-transition {}
+@position-try --a{resize:both;float:/**/left/**/;--A: x !i	@position-try --a{}
+@import url('a.css') layer;@scope to (b){@namespace n;<!--}@font-feature-values a b, c{@character-variant{a:1 2}@styleset{ g : 1 ; }}	@import a.css||null|;@scope null|b{}@font-feature-values "a b", c{character-variant a:1,2;styleset g:1;}
+@media (color-gamut: p3){@property --a{syntax:'<image>';inherits:true;initial-value: 1px}}@view-transition{types: a, b;}@namespace ;	@media (color-gamut: p3){}@view-transition {}
+*{--A: x !imporant;clar: env(a, b);}@scope to (b){@page :foo{}--a:;--d: "a;--a{b};}	*{}@scope null|b{{--a:;--d:"a;--a{b};};}}
+@namspace n;@page auto{@t	@page auto{}
+> c{clear: attr(x);text-align:-webkit-center;}a:hover{}box-sizing: border-boxa	a:hover{}
+@font-face{src: url(a) tech(foo), url(b) tech(color-COLRv1, palettes);unicode-range: U+110000;}@import 'a.css';	@font-face{src:url("b") tech(color-colrv1, palettes);}
+@scpe (a, b) to (> c){@font-feature-values inherit{}}@position-try --A{}	@position-try --A{}
+@function f(){@media prin	@function f() *{}
+;@view-transition{ty+pes: none atypes a b;}@namespace 'u';	@namespace |u;
+@position-try --A{}	@position-try --A{}
+@font-face{font-style: oblique;font-style:oblique 100deg;}	@font-face{font-style:oblique;}
+@layer a, b;*{--d: "a;float:/**/left/**/@counter-st	@layer a,b;*{--d:"a;float:/**/left/**/@counter-st;}
+--x{}@scope {hyphens:manual;resize:both;@namespace n url('u');overflow-x: hidden;}@property --a{syntax: '<length>+ | <color>';inherits:false;initial-value: 1px}	--x{}@scope null|null{{hyphens:manual;resize:both;overflow-x:hidden;}}@property --a{<length>+ | <color>|False|initial}
+@media (MIN-WIDTH:1px){@page :foo{direction:rtl;@right-bottom{@top-left{}};}}	@media (min-width: 1px){}
+@import 'a' supports();@page :first{box-sizing:border-box;}	@page :first{box-sizing:border-box;}
+@scope (a){@position-try --A{float:lef}}	@scope a|null{@position-try --A{}}
+@namespace n;::before{text-align:-webkit-center;float: revert-layer;float:left;}	::before{text-align:-webkit-center;float:left;}
+.b{clear: --f(1, 2);float:left!important;}@property --a{syntax: '<length>#';inherits:false;initial-value: 50%}	.b{clear:--f(1, 2);float:left!;}
+@property --a{syntax:'*';inherits:false;initial-value: 1px}@function --f() returns foo{@container (width) { --z: 1 };}	@property --a{*|False|initial}@function --f() foo{@container (width){{--z:1;}}}
+> c{}@scope (:foo) to (b){--c: a;b;float:left!importanthyphens:manual}@import 'a' layer(x.y) supports(float: left) print;	@import a|x.y|float: left|print;
+@font-face{}a:{}	@font-face{}
+@font-feature-values a b, c{}:scope{float: wrong;[a=b]{direction:rtl;--c:);}position:var(--x);--a:;;}@scope {}	@font-feature-values "a b", c{}:scope{& [a="b"]{direction:rtl;}{position:var(--x);--a:;}}@scope null|null{}
+@font-face{font-display: swap;unicode-range: foo;}	@font-face{font-display:swap;}
+& &{}[a=b]{clear: --f(1, 2)}	& &{}[a="b"]{clear:--f(1, 2);}
+@font-face{}@page a :first{@right-bottom{@top-left{}};a{float:left};}@starting-style{}	@font-face{}@starting-style{}
+&:hover{float: wrong}@positon-try '--a'{clear: --f(1, 2);}	&:hover{}
+@starting-style{@namespace N 'v';}	@starting-style{}
+@scope to (b){@font-face{font-stretch:auto;}@layer 1{@layer a,;}}	@scope null|b{@font-face{font-stretch:auto;}}
+@font-face{}@page :first :left{float:left;box-sizing:border-box;@left-top;;float:left;}@counter-style initial{}	@font-face{}
+@starting-style{}& &{--a:{b};a:{box-sizing: border-box;@import 'a'--A: x !important;}float:left right;clear:var(x);}	@starting-style{}& &{--a:{b};}
+@viewport{}@container style(1px < --a){a b:is(c){word-break: break-all;}}	@container style(1px < --a){a b:is(c){word-break:break-all;}}
+@view-transition{types: none;types: A a;}@KEYFRAMES default{}@starting-style{--c:);float:/**/left/**/;}	@view-transition {types:A a;}@starting-style{}
+@starting-style{1{}}:unknown{@supports foo(bar){@namespace url(u);}float left;visibility: hidden;float:left!important;}	@starting-style{}
+@layer a b{}@layer {--a:;@import 'a' layer(x.y) supports(float: left) print;}	@layer {}
+@scope (a) to (b){visibility: unset!IMPORTANT;@supports (float:var(--x)){@layer 1;}@view-transition{types: a b;types: initial;types: none;types: a, b;}}	@scope a|b{{visibility:unset!;}@supports (float:var(--x)){}@view-transition {}}
+@view-transition{types: none a;navigation: auttypes: none a;navigation: foo;}	@view-transition {}
+:unknown{--c:);}@layer a . b;@function --f(--a, --a){--x: 2;@layer { result: 4 };}	@function --f(--a *:null, --a *:null) *{{--x:2;}}
+@font-face{float:left;font-ariant: all;}@s	@font-face{}
+@media not (color){@layer a.;}a !b{}	@media not (color){}
+@page a{box-sizing:bord1er-box;@BOTTOM-CENTER{visibility:hidden};@left-top;;float:left;}@layer a.b;@layer 1;	@page a{float:left;@bottom-center{visibility:hidden;}}@layer a.b;
+@layer a,;@supports (float:left) and (not (clear:both)){@font-palette-values --a b{override-colors: 0 canvas;base-palette: 1.5base-palette: 1;}}	@supports (float:left) and (not (clear:both)){}
+@starting-style{word-break: break-all;all: red;@font-face{unicoderange: U+0-7F, U+4??;f	@starting-style{}
+@keyframes a {101%{vsibility: hidden;}to{float:left !ie;}}	@keyframes a{100%{}}
+--x{float:left!important;float: wrong;@view-transition{}--c:);}a{1{word-break: break-all;clear:{var(--x)}}float left;}<!--	--x{float:left!;@view-transition {}}a{}
+@font-face{}@media;@supports named-feature(x){:unknown{}@media (color-gamut: p3){@position-try --\31{clear:var(--x) !important--c:);position:absolute;}}}	@font-face{}@supports named-feature(x){@media (color-gamut: p3){@position-try --1{}}}
+@import url('a.css') layer;@position-try {FLOAT:RIGHT;--b: {c} d;}a:{@property --a{syntax:' * ';inherits:true;initial-value: 1em}--A: x !important;}	@import a.css||null|;
+@namespace n n 'u';@-webkit-keyframes a{contain 0%,to{-webkit-writing-mode: vertical-rl;}}@position-try '--a'{clear:var(x)float: revert-layer;}	@keyframes a{contain 0%, 100%{-webkit-writing-mode:vertical-rl;}}
+@property --a{syntax: '<foo>';inherits:true;initial-value: inherit}@font-face{unicode-range: foo;ascent-override: 90%;font-stretch: -1%;}	@font-face{ascent-override:90%;}
+@viewport{}@font-face{src: url(a) format('foo'), url(b);font-stretch: condensed;}@scope (a) to{@-webkit-keyframes a{cover calc(1%){}}}	@font-face{src:url("b");font-stretch:condensed;}
+@supports (float:left) and (clear:both){@font-face{font-weight: calc(100 + 200);font-weight:normal normal;}@font-face{}}@namespace n;	@supports (float:left) and (clear:both){@font-face{font-weight:calc(300);}@font-face{}}
+@layer a, b;@counter-style {symbols: url(a);system: extends decimal;suffix: 'x';suffix: 'x';}	@layer a,b;
+& &{clear:var(x);box-sizing: border-box;writing-mode:rl;}@view-transition{navigation: foo;navigation: none;types: -ua-xnavigation: foo;}@media;	& &{box-sizing:border-box;writing-mode:rl;}@view-transition {navigation:none;}
+@starting-style{}a:{}@supports selector(a > b)--a:{b};resiz]e:bothclearvar(--x) !important;}	@starting-style{}
+@font-feature-values srif{@historical-forms{h:1}@ornaments{c:1;c:2;}}@media (width:1px) and(color){> c{float: revert-layer;di	@font-feature-values srif{ornaments c:2;}@media not all{}
+@function --f(a){}@container (aspect-ratio > 1){.b{}@font-face{font-variant: small-caps;}}	@container (aspect-ratio > 1 / 1){.b{}@font-face{font-variant:small-caps;}}
+@position-try --a{float:left !ie;}	@position-try --a{}
+@supports (float:left;){@position-	@supports (float:left;){}
+@container scroll-state(foo){@counter-style initial{additive-symbols: 1 a, 2 b;system: extends FOO;}}@layer a . b;	@container scroll-state(foo){}
+@font-face{font-family: a;}	@font-face{font-family:a;}
+:unknown{@property --a{}float left;}::before{}@font-face{}	::before{}@font-face{}
+@view-transition{types: none a;types: a, b;navigtion: auto;.}	@view-transition {}
+@supports (float:var(--x)){}	@supports (float:var(--x)){}
+--x{}@font-palette-values --a b{base-palette: -1;}@function --f(--a, --a){}	--x{}@function --f(--a *:null, --a *:null) *{}
+@import 'a' supports(  float:left  );.b{--e:!important;--a:;;}	@import a|null|float:left  |;.b{--a:;--e:!;}
+@media (update: fast){@font-face{src:;font-feature-settings: normalsrc: url(a) format('woff2');font-weight: 0}}	@media (update: fast){@font-face{}}
+@media (aspect-ratio: 16/9){@function --f() returns foo{@layer { result: 4 };result: {a};}}	@media (aspect-ratio: 16 / 9){@function --f() foo{{result:{a};}}}
+@starting-style{@starting-style{--c:);}@counter-style DISC{pad: 3 '0;fallback: none;range: 1 10, 20 infinite;}}	@starting-style{@starting-style{}}
+@font-face{}@import 'a' suppo	@font-face{}
+@font-palette-values '--a'{}@import 'a' supports(  float:left  );	@import a|null|float:left  |;
+@namespace 'u';a b:is(c){}@-webkit-keyframes inherit{}	@namespace |u;a b:is(c){}
+@font-palette-values --{font-family: a, serif;base-palette: -1;font-family: a, b;}@font-feature-values a, b{@swash{i 1}}-->	@font-palette-values --{font-family:a, b;}@font-feature-values a, b{}
+@media layer{}	@media not all{}
+@font-feature-values a{@styleset{e:a}@swash{i 1}}	@font-feature-values a{}
+@scope {@layer initial;}@property --a b{syntax:'<color>';inherits:true;initial-value: 1}@property --a{syntax: '';inherits:false;initial-value:}	@scope null|null{@layer initial;}
+a:hover{@layer a.;@property '--a'{initial-value: var(--x);initial-value: 1;syntax:'<length-percentage>';}}@namespace n n 'u';@layer a;	a:hover{}@layer a;
+@media (scripting: none){}	@media (scripting: none){}
+@media (-webkit-min-device-pixel-ratio: 2){@font-palette-values a{}}@page a{@left-top;;box-sizing:border-box}	@media (-webkit-min-device-pixel-ratio: 2){}@page a{box-sizing:border-box;}
+@scope (a){*{}}@keyframes initial{from{fl\6fat: l~eft;}@property --a	@scope a|null{*{}}
+@namespace n url('u');@scope (){@function --f() foo{}--b: {c} d;FLOAT:RIGHT}	@namespace n|u;
+@position-try --\31{FLOAT:RIGHT;pos|ition:var(--x);}@position-try --a b{pointer-events:none	@position-try --1{}
+&:hover{}	&:hover{}
+--x{@media (min-width > 1px){float:left;}clear:var(x);direction:rtl;}--x{all: red;hyphens:manual;@layer ;}	--x{@media (min-width > 1px){{float:left;}}{direction:rtl;}}--x{hyphens:manual;}
+@function --(){result: inherit;@media print {result:2;--y:3};}@font-feature-values a, b{}	@function --() *{{result:inherit;}@media print{{result:2;--y:3;}}}@font-feature-values a, b{}
+@font-face{font-variant: normal, small-caps;size-adjust: 110%;font-family: a, b;font-weight:auto;}@container a b{@layer 1;}	@font-face{font-variant:normal, small-caps;size-adjust:110%;font-weight:auto;}
+@namespace n url('u');@container scroll-state(foo){}@font-face{font-feature-settings: 'abcd' on, 'abce' off, 'abcf' 2;font-family: a, b;src:;}	@namespace n|u;@container scroll-state(foo){}@font-face{font-feature-settings:"abcd", "abce" 0, "abcf" 2;}
+@namespace n n 'u';@font-feature-values a{@historical-forms{h:1}}@import 'a' supports(float:left) layer;	@font-feature-values a{}
+--x{cler: attr(x)float:/**/left/**/;}@media (height: -1px){@scope (& > a){.b{visibility: hidden;}FLOAT:RIGHT;visibility: hidden;}}	--x{}@media (height: -1px){@scope & > a|null{.b{visibility:hidden;}{float:right;visibility:hidden;}}}
+@import 'a' layer(a b);@layer A{direction:rtl;direction:rtlvisibility: hidden;--f: [a;}@property --{syntax: '<angle>';inherits:true;initial-value: a}	@import a|null|null|layer(a b);@layer A{}
+a::before:hover{}@view-transition{}	@view-transition {}
+@page :foo{@right-bottom{@top-left{}};}@font-palette-values --a{font-family: a, serif;}@starting-style{writing-mode:rl;}	@font-palette-values --a{}@starting-style{}
+@import 'a' supports(  float:left  );	@import a|null|float:left  |;
+@font-face{unicode-range: U+110000;}@starting-style{@supports {float: wrong;visi=bility: unset!IMPORTANT;clear:{var(--x)};--c: a;b;}}	@font-face{}@starting-style{}
+:nknown{c-lear:var(x);pointer-events:none;;@property --a b{syntax: '<url>'syntax: '*|a';}}[a=b]{}@position	[a="b"]{}
+@container scroll-state(stuck: top){@supports (float: left){float:/**/left/**/;@supports font-format(woff2){@font-face{}}box-sizing: border-box;}}}	@container scroll-state(stuck: top){@supports (float: left){}}
+@page :first :left{}a b:is(c){clear:var(x);}@supports float:left{a:hover{--a:;;}}	a b:is(c){}
+@media (1px = width){@layer a, b;}	@media (1px = width){@layer a,b;}
+@page :first :left{float:left;}@layer a.b.c, d;@font-face{font-weight: bolder;font-weight: 100 900;font-style: oblique 10deg 20deg;}	@layer a.b.c,d;@font-face{font-weight:100 900;font-style:oblique 10deg 20deg;}
+@property --a{syntax:'*';inherits:true;initial-value: 1px, 2px}	@property --a{*|True|initial}
+@custom-media --a print;@position-try --\31{direction:rtl;}a/**/b{clear:;@font-palette-values '--a'{font-family: a, serif;}}	@position-try --1{}
+@namespace N 'v';	@namespace N|v;
+@page :first{}	@page :first{}
+@property --a{syntax: '<number>+';initial-value: calc(1px + 2px);}@font-face{font-style:italic;}	@font-face{font-style:italic;}
+@property --a{inherits: foo;}@font-face{}a/**/b{clear: both !important;position:var(--x);@import 'a' supports(float:left) layer;clear:var(x);}	@font-face{}
+@supports selector(:foo){@layer a . b;@namespace n 'u';}@layer a . b;	@supports selector(:foo){}
+@font-face{unicode-range: U+5-3;}@property --a{syntax: '<length>+ | <color>';inherits:false;initial-value: 1px}	@font-face{}@property --a{<length>+ | <color>|False|initial}
+@media (grid:2){@import 'a' layer print, screen;}@layer a.b;@-webkit-keyframes ''{from{clear:var(--x) !important;}10{overflow-x: hidden;}}	@media (grid:2){}@layer a.b;
+@function --f(--a, --b <length>: 1px) returns <color>{}@font-face{unicode-range: U+110000;font-variant: all;font-style:oblique 0deg;}	@function --f(--a *:null, --b <length>:1px) <color>{}@font-face{font-variant:all;font-style:normal;}
+@media (width:1px) and(color){@font-face{unicode-range: U+0-7F, U+4??;src:local();}}@import 'a' supports(a);> c{@keyframes a b{}--:a;@foo;--f: [a;}	@media not all{@font-face{unicode-range:U+0-7F, U+400-4FF;}}
+@function --f(--a: 1, --b:2){float:left;result:;}@page A{@top	@function --f(--a *:1, --b *:2) *{{result:;}}@page A{}
+@view-transition{}	@view-transition {}
+@import 'a' supports();@supports (float:var(--x)){}	@supports (float:var(--x)){}
+@container not (height){visibility: unset!IMPORTANT;--f: [a;clear:var(--x;}@property --{syntax:' * ';inherits:true;initial-value: rotate(1deg) scale(2)}	@container not (height){}
+@scope (a) (b){@function --f(--a, --a){}}@supports (foo:bar)/**/or (float:left){@font-palette-values --a b{}}	@supports (foo:bar)/**/or (float:left){}
+@function --f(a){}@container foo(bar){@view-transition{types: -ua-x;}@function --f{result: {a};}}	@container foo(bar){@view-transition {}}
+@property --a{syntax:' * ';inherits:false;initial-value: 1.5}@namespace 'u' n;	@property --a{*|False|initial}
+@keyframes ''{101%{direction:rtl;overflow-x: hidden;clear: both !important;}}@KEYFRAMES 'a b'{}	@keyframes a b{}
+@font-feature-values a{@annotation{d:-1}@ornaments{c:1;c:2;}}	@font-feature-values a{ornaments c:2;}
+@font-face{font-style:oblique 100deg;src: url(a) format('woff2');src: url(a) format('foo'), url(b)}	@font-face{src:url("b");}
+@container (inline-size > 10em){1{float:/**/left/**/;}}	@container (inline-size > 10em){}
+a:hover{float:left right;clear: if(media(print): left; else: right);}	a:hover{clear:if(media(print): left; else: right);}
+[a=b]{@font-face{}@import url(a.css);--c:);-webkit-writing-mode: vertical-rl;}@starting-style{float:left;}	[a="b"]{-webkit-writing-mode:vertical-rl;}@starting-style{}
+@property --a b{syntax: '<length>#';inherits:true;initial-value: 1 2}@function --f(--a:){result: inherit;result:;result: 5;result:6;}	@function --f(--a *:) *{{result:6;}}
+@media print@media (width: 1){@media not all and (color){@media (resolution: 2x){}}}	@media not all{@media not all and (color){@media (resolution: 2x){}}}
+@supports (float:var(--x)){a:{float:left right;}}@page :{@right-bottom{@top-left{}};}@view-transition{types: none;}	@supports (float:var(--x)){}@view-transition {}
+@property --a{syntax:' * ';inherits:false;initial-value: red}a b:is(c){--d: "a@property --a{syntax: 'a | b';inheritsfalse;initial-value:}}*{}	@property --a{*|False|initial}a b:is(c){--d:"a@property --a{syntax: 'a | b';inheritsfalse;initial-value:}}*{};}
+@supports selector(){--x:hover{position:absolute;float left;}}	@supports selector(){}
+@media (100px < width <= 200px){box-sizing: border-box;--a:;;@font-feature-values 'a b'{}pointer-events:none;;}	@media (100px < width <= 200px){}
+@view-transition{types: none;}@starting-style{@position-try {float:left;fl\6fat: left;float:left;}:scope{visibility: hidden;direction:rtl;a:hover;clear:;}}	@view-transition {}@starting-style{:scope{visibility:hidden;direction:rtl;}}
+@font-face{font-feature-settings: 'abc';font-variant: normal, small-caps;src: url(a) format(svg), url(b) format('WOFF2');font-display: foo;}	@font-face{font-variant:normal, small-caps;src:url("b") format("WOFF2");}
+a{--d: "a;@function --f(){result: inherit;--x: 1 !important;float:left;result: 5;result:6;}--a:;;}--x:hover{}	a{--d:"a;@function --f(){result: inherit;--x: 1 !important;float:left;result: 5;result:6;}--a:;;}--x:hover{};}
+@starting-style{float: wrong;}@font-face{font-family:var(--x);line-gap-override: normal;font-weight: 100 a;}@property --{}	@starting-style{}@font-face{line-gap-override:normal;}
+a{resize:both;--c: a;b;position: fixed;}@position-try --\}31{}	a{resize:both;--c:a;position:fixed;}@position-try --\}31{}
+&:hover{}@namespace url('u' integrity('b'));@font-face{}	&:hover{}@font-face{}
+@container scroll-state((stuck) or (snapped)){@import url('a' integrity('b')) print;}& &{visibility: hidden;--A: x !important;box-sizing: border-box;}	@container scroll-state((stuck) or (snapped)){}& &{visibility:hidden;box-sizing:border-box;--A:x!;}
+[a=b]{visibility: hidden}	[a="b"]{visibility:hidden;}
+@page :{a{float:left};}@import a.css;@supports (float:left;){@supp*orts (a:b) an*d (c:d) and (e:f){@foo a{b}}}	@supports (float:left;){}
+@property --a{}@import 'a' supports(not (float:left));	@import a|null|not (float:left)|;
+@position-try --{--a:{b};visibility: hidden;visibility: unset!IMPORTANTvisibility: unset!IMPORTANT;}@foo;	@position-try --{}
+@font-feature-values 'a b'{@ornaments{c:1;c:2;}}@view-transition{types: initial;types: none;}	@font-feature-values "a b"{ornaments c:2;}@view-transition {}
+@namespace url(u);-->	@namespace |u;
+@scope (a) to{@counter-style DISC{}}@media print,,s-creen{@layer a.{}@function --f(--a <length>: v(ar(--x)){result: var(--x);result: 5;result:6*}}	@media print, not all, s-creen{}
+@font-face{font-family: serif;font-style:auto;font-variant: all;ascent-override: 90%;}	@font-face{font-style:auto;font-variant:all;ascent-override:90%;}
+@import 'a'% layer();@starting-style{@namespace url(u);@container style(--a: b !im	@import a|null|null|not all;@starting-style{}
+*{@font-feature-values a{a{}}float:left !ie;float:left !ie;--a:{b};}	*{--a:{b};}
+@font-face{src: url('a' referrer-policy(origin));font-weight: bold;src: url(a) format(svg), url(b) format('WOFF2');}&:hover{}	@font-face{font-weight:bold;src:url("b") format("WOFF2");}&:hover{}
+@property --a b{syntax: '<transform-function>';inherits:true;initial-value: red}@media (foo: 1){--A: x !important;clear: attr(x);float:/**/left/**/;}	@media (foo: 1){}
+::before{}@font-feature-values 'a b'{x:1;@annotation{d:-1}}<!--	::before{}@font-feature-values "a b"{}
+@font-palette-values --A{override-colors: 0 currentcolor;}	@font-palette-values --A{}
+@media layer{@view-transition{types: -ua-x;}@font-face{font-stretch: -1%}}@property --A{syntax: '<foo>';inherits:true;initial-value: calc(1px + 1em)}	@media not all{@view-transition {}@font-face{}}
+@property {syntax: '<len}gth>+ | <color>';inherits:true;initial-value: }& &{clear: env(a, b);}	& &{clear:env(a, b);}
+@media print and(color){--e:!important;clear:;}	@media not all{}
+@property '--a'{inherits: true;initial-value:! calc(1px + 1em);initial-value:1deg;}@namespace n url('u');	@namespace n|u;
+@import url('a.css') layer;	@import a.css||null|;
+@function --f(--a <length>: var(--x)){result: 5;result:6}	@function --f(--a <length>:var(--x)) *{{result:6;}}
+@font-face{src: url(a) tech(foo), !url(b) tech(color-COLRv1, palettes);size-adjust: 110%;src:font-weigh	@font-face{size-adjust:110%;}
+@scope to (b){}@layer a.b.c, d;[a=b]{}	@scope null|b{}@layer a.b.c,d;[a="b"]{}
+@counter-style Foo{system: fixed calc(1 + 1);additive-symbols: 10 a, 5 b;}	@counter-style Foo{system:fixed calc(2);additive-symbols:10 a, 5 b;}
+@property --{syntax: '<url>';inherits:true;initial-value: 1}@font-face{descent-override: -1%;font-style: oblique 10deg 20degfont-display: swap;}	@font-face{}
+@container a (width > 100px){@page :{@media print{};direction:rtl;}}@property --a{sntax: 'a | b';inherits:false;initial-value: var(--x)}	@container a (width > 100px){}
+@font-face{font-family: a serif;font-weight: calc(100 + 200);size-adjust: calc(1% + 2%);}@position-try --a{}@page auto{drection:rtl;float:left;}	@font-face{font-family:"a serif";font-weight:calc(300);size-adjust:calc(3%);}@position-try --a{}@page auto{float:left;}
+@import 'a' supports(not (float:left));@counter-style DISC{negative: '	@import a|null|not (float:left)|;
+::before{}@function --f(a){a{result:1};result: inheritresult: inherit;}	::before{}
+@function f(){result: {a};}	@function f() *{{result:{a};}}
+@starting-style{}	@starting-style{}
+1{}@scope (a) to (b){float:/**/left/**/--a: b;--f: [a;}	@scope a|b{}
+@layer a, b;a !b{&:hover{text-align:-webkit-center;clear: env(a, b);}@function --(){--x: 1 !important;}}	@layer a,b;
+@font-face{}@page :first :left{box-sizing:border-box;@BOTTOM-CENTER{visibility:hidden};}@font-face{src: url(a) tech(foo), url(b) tech(color-COLRv1, palettes);}	@font-face{}@font-face{src:url("b") tech(color-colrv1, palettes);}
+@position-try --a{}@media (aspect-ratio > 1/2){--b: {c} d;#a.b{}@scope (a){}--a:{b};}	@position-try --a{}@media (aspect-ratio > 1 / 2){@scope a|null{}}
+@container scroll-state(stuck: top){}	@container scroll-state(stuck: top){}
+@supports at-rule(media){@scope (a) to (){@font-face{}@font-face{font-family: serif;font-weight: calc(100 + 200);}}}::before{}	@supports at-rule(media){}::before{}
+@import 'a' foo bar;	@import a|null|null|not all;
+a:hovaer{#a.b{--c: a;b;float:left!important;}}@layer/ a.b.c, d;@media (foo(bar)){@counter-style	@media (foo(bar)){}
+&{@media;@page auto{@right-bottom{@top-left{}};float:left;}word-break: break-all;}a{--:a;a:hover;}	&{word-break:break-all;}a{}
+@font-face{font-weight:auto;font-stretch: 50% 100%;font-variant: normal, small-caps;font-stretch: 50% 100%;}@layer initial{hyphens:manual;position:absolute;}	@font-face{font-weight:auto;font-variant:normal, small-caps;font-stretch:50% 100%;}@layer initial{}
+@font-face{}@page :first :left{visibility:hidden!important;}@media (grid: 1){position:absolute;--c:);}	@font-face{}@media (grid: 1){}
+@starting-style{@view-transition{navigation: auto;types: A a;}--x:hover{overflow-x: hidden;}}	@starting-style{@view-transition {navigation:auto;types:A a;}}
+@namespace n 'u';@position-try --a b{resize:both;clear: a {var(--x)};box-sizing: border-box;--a:;}	@namespace n|u;
+@container style(--a: b){@counter-style DISC{symbols:;system: extends None;system: extends None;}@namespace url('u' integrity('b'));}a:hover{}	@container style(--a: b){}a:hover{}
+@keyframes 1{from{float:left;position:var(--x);clear: both !important;}}@page auto{box-sizing:border-box;a{float:left};}	@page auto{box-sizing:border-box;}
+@layer a.{--x:hover{clear: --f(1, 2);--c:);}}@starting-style{@view-transition{types: initial;}@import a'}	@starting-style{@view-transition {}}
+@function --f() returns foo{result: 1;result: inherit;result: {a}}@function --f( --a : {a,b} ){}@position-try --a b{--e:!important;--a: b;}	@function --f() foo{{result:{a};}}@function --f(--a *:{a,b}) *{}
+@layer initial;@font-face{}@view-transition{types: A a;navigation: none;types: initial;}	@layer initial;@font-face{}@view-transition {navigation:none;types:A a;}
+a1{a:{}--a: bfloat:left;@property --a{syntax: '<length>+ | <color>';inherits:false;initial-value: 'a'}}@media;	a1{--a:bfloat:left;}
+& &{--d: "aunknown: 1}@property --\31{syntax: '<foo>';inherits:false;initial-value:}@import 'a' layer print, screen;	& &{--d:"aunknown: 1}@property --\31{syntax: '<foo>';inherits:false;initial-value:}@import 'a' layer print, screen;;}
+@font-face{--a:b;}@viewport{}	@font-face{}
+@starting-style{clear: both !important;@font-face{font-weight: bold;font-style: oblique 10deg 20deg;font-display: swap;}direction:rtl;}@keyframes initial{}	@starting-style{}
+@supports (float:left) and (not (clear:both)){float left;}	@supports (float:left) and (not (clear:both)){}
+@counter-style Foo{negative: '-';}@view-transition{}	@counter-style Foo{negative:"-";}@view-transition {}
+@lyer a.;@view-transition{types: none a;types: A atypes: initial;}	@view-transition {}
+@font-face{src: url(a) format('woff2*');}	@font-face{}
+--x:hover{}@import url('a' integrity('b')) print;@font-palette-values --A{override-colors: 0 canvas;}	@import a|null|null|print;@font-palette-values --A{}
+&{--:a;clear:{var(--x)}pointer-events:none;;--a:;;}@media;@font-face{font-display: foo;font-stretch: condensed;}	&{pointer-events:none;--a:;}@font-face{font-stretch:condensed;}
+@position-try --{}@scope (a, b) to (> c){> c{fl\6fat: left;visibility: hidden;}}	@position-try --{}@scope a, b|> c{> c{visibility:hidden;}}
+@container style(--a = 1){@page a:left{@top-left{direction:rtl};box-sizing:border-box;direction:rtl;@top-left{direction:rtl};}}--x{}	@container style(--a = 1){@page a:left{box-sizing:border-box;direction:rtl;@top-left{direction:rtl;}@top-left{direction:rtl;}}}--x{}
+1{}@scope a{@position-try --a{clear: attr(x)--a:;float left;}}@function --f(--a <length>: var(--x)){@container (width) { --z: 1 };}	@function --f(--a <length>:var(--x)) *{@container (width){{--z:1;}}}
+> c{visibility: unset!IMPORTANT;*float:left;@font-face{src: url(a) format(svg), url(b) format('WOFF2');}}@namespace N 'v';@layer a	@namespace N|v;@layer a;
+@namespace n 'u';	@namespace n|u;
+a !b{}@namespace n url('u');	@namespace n|u;
+@starting-style{@media (width:1px) and(color){@page a b{}@container a (width > 100px){}}float: wrong}	@starting-style{@media not all{@container a (width > 100px){}}}
+:scope{}@position-try {--:a;*float:left}@function --f(--a, --b <length>: 1px) returns <color>{}	:scope{}@function --f(--a *:null, --b <length>:1px) <color>{}
+@namespace N 'v';@font-feature-values a, b{}@import 'a' layer();	@namespace N|v;@font-feature-values a, b{}
+@view-transition{types: none a;navigation/: f}oo;}@namespa	@view-transition {}
+@container style((--a) and (--b)){@font-palette-values --{base-palette: 1;override-colors: 0 currentcolor;override-colors: 0 canvas;}@namespace 'u';}a::bef	@container style((--a) and (--b)){@font-palette-values --{base-palette:1;}}
+@media (width: 1){}@starting-style{@scope (a) to (b){@layer 1;}}	@media (width: 1){}@starting-style{@scope a|b{}}
+@font-feature-values a b, c{@swash{z:1}@annotation{f:1;;}}	@font-feature-values "a b", c{annotation f:1;swash z:1;}
+a:hover{@property --A{syntax: '<length>#';syntax:' * ';inheris: false;}float:le%ft right;--f: [a;}	a:hover{}
+@container none{unknown: 1;}&{--c:);resize:both;clear:var(--x) !important;}@custom-media --a print;	&{resize:both;clear:var(--x)!;}
+@font-face{}--x{clear:{var(--x)};}a	@font-face{}--x{clear:{var(--x)};}
+@import 'a' layer print, screen;	@import a||null|print, screen;
+@view-transition{types: a, b;types: A a;}@view-transition{types: a b;types: none;navigation: foo;types: A a;}	@view-transition {types:A a;}@view-transition {types:A a;}
+@supports selector(){float:left!important;visibiity: u,nse!IMPORTANT;@media;--:a;}a/**/b{}	@supports selector(){}
+@font-face{font-family: a serif;size-adjust: 110%;}a:hover{}	@font-face{font-family:"a serif";size-adjust:110%;}a:hover{}
+@position-try --A{fl\6fat: left;a:hover;clear: attr(x);clear:{var(--x)};}@page a:left{a{float:left}float:left}	@position-try --A{}@page a:left{}
+@scope (a) to (b){@keyframes NONE{10{float:/**/left/**/;clear: env(a, b);}to{position: fixed;clear: env(a, b);f(loat:left ri	@scope a|b{}
+@font-feature-values a, serif{}@font-face{src: foo;}a:{--A: x !important;}	@font-face{}
+@font-feature-values a, serif{}:scope{@font-face{font-feature-settings: normal;--a:b;font-weight: 100 afont-weight:auto;}-->direction:rtl;}	:scope{}
+--x{clear: --f(1, 2);}@view-transition{types: A a;types: A a;}	--x{clear:--f(1, 2);}@view-transition {types:A a;}
+a:hover{}	a:hover{}
+@view-transition{types: none;types:;types:;}	@view-transition {}
+@import url('a' integrity('b')) print;@position-try --a{box-sizing: border-box;}	@import a|null|null|print;@position-try --a{}
+@view-transition{types: -ua-x;types: none;navigation: foo;}	@view-transition {}
+@counter-style 'a'{systm: extends FOO;system: fixed calc(1 + 1)system: fixed 3;speak-as/:: numbers;}@font-face{font-weight:auto;}	@font-face{font-weight:auto;}
+@media print{float:left right;yphens:manual;}@font-face{}@import 'a' (width > 1px);	@media print{}@font-face{}
+@position-try --{clear: if(media(print): left; else: right);}	@position-try --{}
+@starting-style{@view-transition{}@font-face{'}}a:{a	@starting-style{@view-transition {}@font-face{}}
+@font-face{unicode-range: U+110000;float:left;src: local('a'), local(inherit);}@property --a{}	@font-face{src:local("a");}
+@foo a{b}@function --f(--a <length> + ){result: {a};@container (width) { --z: 1 };--x: 2result: 5;result:6;}a b:is(c){writing-mode:rl}	a b:is(c){writing-mode:rl;}
+@supports selector(a, b){}a b:is(c){--:a;position: fixed;@layer 1{@scope (a) to (b){@container	@supports selector(a, b){}a b:is(c){position:fixed;}
+@namespace n 'u';@layer {@import 'a.css';@property --A{syntax: '<transform-list>';inherits:true;initial-value: rgb(calc(1em/1px) 0 0)}}	@namespace n|u;@layer {}
+@view-transition{types: initial;types:;navigation: foo;}@font-face{}	@view-transition {}@font-face{}
+@font-feature-values a, b{@styleset{e:a}}@namespace N 'v';	@font-feature-values a, b{}
+@font-feature-values a, b{@swash{z:1}@foo{a:1}}@view-transition{types: none;}@counter-style {additive-symbols: 'x' 5, 5 b;system: fixed 3;}	@font-feature-values a, b{swash z:1;}@view-transition {}
+@media (min-width: 10em) and (max-width: 20e){writing-mode:rl;FLOAT:RIGHT;}#a.b{@namespace ;clear:var(x);float: revert-layer;}	@media (min-width: 10em) and (max-width: 20e){}#a.b{float:revert-layer;}
+@font-face{font-family: a, b}	@font-face{}
+@function --f(--a auto){}@import 'a' supports((float:left) and (clear:both));	@function --f(--a auto:null) *{}
+@font-feature-values aa, b{@foo{a:1}}@font-feature-values {@swash{z:1}}	@font-feature-values aa, b{}
+@container a b{position: fixed;clear: both !important;}@font-feature-values 'a b'{@swash{i 1}a{}}@font-fce{font-family:'a b';f	@font-feature-values "a b"{}
+a, b{fl\6fat: left;text-align:-webkit-center;}@property --a{syntax: '';initial-value: 10vw;syntax: 	a, b{text-align:-webkit-center;}
+@scope (:scope) to (:scope > b){@supports font-format(foo){--a:;;}@import 'a' supports(a);}	@scope :scope|:scope > b{@supports font-format(foo){}}
+@property --a b{syntax:'<length-percentage>';inherits:false;initial-value: rgb(calc(1em/1px) 0 0)}@media only (color){@import a.css;}	@media not all{}
+@view-transition{}:scope{}	@view-transition {}:scope{}
+@layer ;@media ((color)){@layer a.b.c, d;}@layer a.b;	@media ((color)){@layer a.b.c,d;}@layer a.b;
+@medi:a print@starting-sty le{}@font-face{font-style: oblique 10deg 20deg;}	@font-face{font-style:oblique 10deg 20deg;}
+@font-feature-values a, b{@historical-forms{h:1}}@font-feature-values a, b{@styleset{x:1 2;y:3}}@starting-style{}	@font-feature-values a, b{}@font-feature-values a, b{styleset x:1,2;styleset y:3;}@starting-style{}
+@media only screen{@starting-stye{@pos	@media only screen{}
+a{--a:{b};c	a{--a:{b};}
+a{clear: a {var(--x)}float:left!important;--f: [a;~position: fixed;}	a{float:left!;}
+& &{*{position:absolute;clear:var(--x) !important;}}*{--:a;}@counter-style DISC{suffix: 'x';pad: '0' 3;}	& &{& *{position:absolute;clear:var(--x)!;}}*{}
+font-face{unicode-r,ange: U5-3;font-family: serif;}	font-face{font-family:serif;}
+@page :{a{float:left};}@view-transition{types: a b;types: A a;types: none a;}@namespace 'u' n;	@view-transition {types:A a;}
+@import 'a.css';	@import a.css|null|null|;
+@layer a	@layer a;
+@font-feature-values a, b{@styleset{ g : 1 ; }}@supports (float: wrong){@view-tra	@font-feature-values a, b{styleset g:1;}@supports (float: wrong){}
+@layer a.b;@namepae n 'u';@namespace n url('u');	@layer a.b;@namespace n|u;
+@font-palette-values --{override-colors:0 color-mix(in srgb, red, blue)}a/**/b{--c: a;b;position:var(--x);unknown: 1;*{visibility:inherit;clear:var(--x;}}	@font-palette-values --{override-colors:0 color-mix(in srgb, red, blue);}
+@font-feature-values {@swash]{z:1 2}@character-variant{a:1 2 3}}@KEYFRAMES 'a b'{33.333%{float:left!important;}entry 10%{float left;}scroll 5%{fl\6fat: left;}}	@keyframes a b{33.333%{}entry 10%{}scroll 5%{}}
+@counter-style A{}@property --A{syntax: '<transform-list>';inherits:false;initi	@counter-style A{}
+@media not all and (color){@-webkit-keyframes 'a b'{foo{overflow-x: hidden}}}	@media not all and (color){@keyframes a b{}}
+@scope (a, b) to (> c){a b:is(c){@font-palette-values --a b{font-family: 'a';font-family: a, b;}--a:{b};--a:;;direction:rtl;}@counter-style a{}}	@scope a, b|> c{a b:is(c){--a:;direction:rtl;}@counter-style a{}}
+@layer a . b;@container a b{@import 'a' foo bar;}@scope to (b){@font-feature-values 'a b'{}}	@scope null|b{@font-feature-values "a b"{}}
+@page :{@right-bottom{@top-left{}};@right-bottom{@top-left{}}direction:rtl;@BOTTOM-CENTER{visibility:hidden};}@view-transition{}	@view-transition {}
+@scope to (b){@font-face{}}@position-try '--a'{float:left;unknown: 1}	@scope null|b{@font-face{}}
+@namespace 'u';	@namespace |u;
+@view-transition{navigation: foo;types: none a;types: none;types: A a;}@layer a.b;@function --f(--a auto){result: inheri1t;a{result:1};}	@view-transition {types:A a;}@layer a.b;@function --f(--a auto:null) *{{result:inheri1t;}}
+@layer a.b;@counter-style DISC{}--x{--b: {c} d;fl\6fat: left;@position-try --A{clear: --f(1, 2);--:a;clear:var(x);}}	@layer a.b;--x{--b:{c} d;}
+@font-palette-values --a{override-colors: 0 curr	@font-palette-values --a{}
+@position-try --A{text-align:-webkit-center;--a:;;}	@position-try --A{}
+@media (1px = width){--d: "a;--a:;;@font-face{src: url(a) format('foo'), url(b);font-weigh: 0;font-stretch: condensed;}}@font-feature-values a{}	@media (1px = width){}
+@font-face{}@function --f(--a, --b <length>: 1px) returns <color>{@container (width) { --z: 1 }a{result:1};result: 1;result: inherit;}	@font-face{}@function --f(--a *:null, --b <length>:1px) <color>{@container (width){{--z:1;}}{result:inherit;}}
+@import 'a.css';@counter-style {additive-ymbols: 10 a, 5 b;}@counter-style 'a'{range: infinite 5 , -3 -1;prefix: initialsystem: fixed calc(1 + 1);}	@import a.css|null|null|;
+:unknown{--a:;--e:!important--a:{b};fl\6fat: left}@layer a, b;	@layer a,b;
+@counter-style {suffix: 'a' 'b';negative: '-';}@import 'a' supports(float:left) layer;@property '--a'{syntax: '<url>';inherits:false;initial-value: 1 2}	@import a|null|float:left|not all;
+@font-face{}@function --f( --a : {a,b} ){float:left;result: var(--x);a{result:1};result: inherit;}	@font-face{}@function --f(--a *:{a,b}) *{{result:inherit;}}
+@media not{@supports ((float:le	@media not all{}
+@function --f() foo{result: {a};result: var(--x);@supports (float:left) { result:3 };}@counter-style Lower-Roman{speak-as: numbers;range: 1 10, 20 infinite;}	@counter-style lower-roman{range:1 10, 20 infinite;speak-as:numbers;}
+a b:is(c){@import 'a' supports(not (float:left));text-align:-webkit-center;position: fixed;}	a b:is(c){text-align:-webkit-center;position:fixed;}
+@scope to (b){@prope	@scope null|b{}
+@font-feature-values a b, c{}@layer a b;@media print and{@media screen and not (color){@view-transition{types: none a;}@layer a;}}	@font-feature-values "a b", c{}@media not all{@media screen and not (color){@view-transition {}@layer a;}}
+@layer a . b{a:hover{float: wrong;unknown: 1;float:left right;}}@starting-style{@property --a{}}	@starting-style{}
+@property {syntax: '<length>';inherits:false;initial-value: 1}@page {@foo{};}	@page {}
+.b{clear: both !important;float: wrong;--b: {c} d;}@namespace n 'u';	.b{clear:both!;--b:{c} d;}
+@container foo(bar){}@layer a.b.c, d;	@container foo(bar){}@layer a.b.c,d;
+@font-face{unicode-range: U+0-7F, U+4??;--a:b;font-family: a, b;}	@font-face{unicode-range:U+0-7F, U+400-4FF;}
+@function --(){result: {a};}@layer initial;@font-feature-values a{@styleset{x:1 2;y:3}@annotation{d:-1}}	@function --() *{{result:{a};}}@layer initial;@font-feature-values a{styleset x:1,2;styleset y:3;}
+@import 'a' (width > 1px);	@import a|null|null|(width > 1px);
+@font-face{unicode-range: U+0-7F, U+4??;--a:b;src: url(a) format(svg), url(b) format('WOFF2');font-weight: calc(100 + 200);}	@font-face{unicode-range:U+0-7F, U+400-4FF;src:url("b") format("WOFF2");font-weight:calc(300);}
+@starting-style{@property --a{initial-value: 1.5;syntax:'<color>';inherits: foo;initial-value: rotate(1deg) scale(2);}& &{}}	@starting-style{& &{}}
+@media screen and (color) or (hover){a, b{visibility:inherit;--f: [a;}@layer a.b.c, d;}	@media not all{a, b{visibility:inherit;}}
+@scope (a) to (b){@namespace url('u' integrity('b'));@position-try --a b{--d: "a;float: revert-layer;--a:{b}}}	@scope a|b{}
+@starting-style{@view-transition{}}a:{pointer-events:none;;}@position-try --{}	@starting-style{@view-transition {}}@position-try --{}
+@font-palette-values --{}a b:is(c){position:asolutetext-align:-webkit-center;}	@font-palette-values --{}a b:is(c){}
+@font-face{descent-override: -1%;font-family: a serif;font-family:var(--x);}	@font-face{font-family:"a serif";}
+@property --a b{initial-value: 10vw;}@property '--a'{}@font-face{unicode-range: U+110000;font-style: oblique 1deg 2deg 3deg;}	@font-face{}
+@layer a.b{@fo	@layer a.b{}
+a/**/b{}@namespace n url('u');	@namespace n|u;
+@font-face{font-syle: oblique 10deg 20deg;float:left;font-feature-settings: 'abcd' on, 'abce' off, 'abcf' 2;}	@font-face{font-feature-settings:"abcd", "abce" 0, "abcf" 2;}
+@page :first :left{}@media (width:1px) and(color){clear: env(a, b);@supports not (float:left){@layer a, b;}@font-feature-values inherit{}}@layer A{}	@media not all{}@layer A{}
+@supports (float:left)and (clear:both){@import 'a' (width > 1px);@layer A;}	@supports (float:left)and (clear:both){@layer A;}
+@property --a{syntax: '*|a';inherits:false;initial-value: 1s}@function --(){result: var(--x)float:left;@layer { result: 4 };}@function --f(--a *){}	@function --() *{{result:var(--x)float:left;}}
+@view-transition{navigation: auto;}a:{--f: [a;a:hoverall: red;@page :FIRST{@left-top;;}}a:hover{float: revert-layer;visibility: hidden;--f: [a;clear:var(--x}	@view-transition {navigation:auto;}
+<!--@font-face{size-adjust: 110%;font-feature-settings: normal;}@font-face{src: local(a b), url(b) format(woff) tech(variations);float:left;}	@font-face{size-adjust:110%;font-feature-settings:normal;}@font-face{src:local("a b"), url("b") format("woff") tech(variations);}
+@font-face{}@font-feature-values a b, c{}@font-feature-values a, b{@annotation{d:-1}@character-variant{a:1 2}}	@font-face{}@font-feature-values "a b", c{}@font-feature-values a, b{character-variant a:1,2;}
+@font-face{font-variation-settings:'wght' 	@font-face{font-variation-settings:"wght" 1;}
+@function --f(--a <length>: var(--x)){result: 5;result:6;result:a{result:1};}@layer {[a=b]{--A: x	@function --f(--a <length>:var(--x)) *{{result:a{result:1};}}@layer {[a="b"]{--A:x;}}
+@property --\31{syntax: '<length>#';inherits:true;initial-value: 10vw}@font-feature-values a b, c{@annotation{f:1;;}@character-variant{a:1 2}}@font-face{}	@property --1{<length>#|True|initial}@font-feature-values "a b", c{annotation f:1;character-variant a:1,2;}@font-face{}
+@starting-style{@font-face{font-variation-setting:'wght' 1.5;fo]nt-feature-settings: 'abcd' 1, 'efgh';font-feature-settings: 'abc';}}	@starting-style{@font-face{}}
+@import 'a' layer();::before{}	@import a|null|null|layer();::before{}
+@font-face{}@layer a . b;	@font-face{}
+@media (foo(bar)){@scope (a::before){FLOAT:RIGHT;}@property --a{syntax:'<image>';}}@foo a{b}@-webkit-keyframes {101%{}}	@media (foo(bar)){}
+@page :first{@left-top;;}a{visibility:inherit;a:hover;clear:;clear:var(--x) !important;}@container style(float: left){unknown: 1;word-break: break-all;}	@page :first{}a{visibility:inherit;clear:var(--x)!;}@container style(float: left){}
+@scope (a){position:var(--x);}@property --a{syntax: '<length>+ | <color>';inherits:false;initial-value: rotate(1deg) scale(2)}	@scope a|null{{position:var(--x);}}
+@counter-style Lower-Roman{suffix: 'a' 'b';pad: 3 '0';system: cyclic;suffix: 'x';}}	@counter-style lower-roman{system:cyclic;suffix:"x";pad:3 "0";}
+@media {{#a.b{unknown: 1;@media (aspect-ratio: 1){@supports font-tech(variations){@starting-style{}}}-webkit-writing-mode: vertical-rl;}@layer a}	@media {}
+@-webkit-keyframes a{to{clea	@keyframes a{100%{}}
+@font-face{font-style:oblique 100deg;f	@font-face{}
+--x:hover{}@supports (foo:bar)/**/or (float:left){--a:;}	@supports (foo:bar)/**/or (float:left){}
+@media print,,screen{@property --a{initial-value: 1 2syntax: '';}}	@media print, not all, screen{}
+@property --a{syntax: <length>;inherits:true;initial-value: 2dppx}@font-feature-values a, b{@ornaments{c:1;c:2;}@annotation{f:1;;}}&:hover{}	@font-feature-values a, b{annotation f:1;ornaments c:2;}&:hover{}
+@page {@BOTTOM-CENTER{visibility:hidden};}@property --a{syntax:'*';inherits:true;initial-value: 1px, 2px}	@page {@bottom-center{visibility:hidden;}}@property --a{*|True|initial}
+@layer ;@layer A;	@layer A;
+@function --f(--a <length>: var(--x)){@med	@function --f(--a <length>:var(--x)) *{}
+*{clea: env(a, b);--a:{b};}@font-feature-values a{a{}@historical-forms{h:1}}	*{--a:{b};}@font-feature-values a{}
+@namespace n 'u';@container a{--x:hover{@counter-style Foo{range: 10 1;range:auto;}clear:;*float:left;}@font-face{}}@import 'a' supports(not (float:left));	@namespace n|u;@container a{@font-face{}}
+@starting-style{@page :{visibility:hidden!important;float:left;@media print{};}}	@starting-style{}
+@scope (:scope) to (:scope > b){@font-f	@scope :scope|:scope > b{}
+@position-try --A{resize:both;float: wrong;--f: [a;}	@position-try --A{}
+@view-transition{types: none a;navigation: foo;types:;types: initial;}@font-face{}	@view-transition {}@font-face{}
+@media (min-width: 100px){@font-feature-values a b, c{@annotation{d:-1}}::before{--c:);clear:;}}	@media (min-width: 100px){@font-feature-values "a b", c{}::before{}}
+@property --a{syntax: '<string>';inherits:true;initial-value: 1 2}@font-face{font-style: oblique 1deg 2deg 3deg;font-family: serif}	@font-face{}
+@font-face{ascent-override: 90%;font-weight: 0src:url(a)url(b);}@font-face{}	@font-face{ascent-override:90%;}@font-face{}
+:scope{clear:{var(--x)}}	:scope{clear:{var(--x)};}
+a:hover{position:var(--x);direction:rtl;}	a:hover{position:var(--x);direction:rtl;}
+#a.b{clear: if(media(print): left; else: right);}@media print	#a.b{clear:if(media(print): left; else: right);}
+@counter-style initial{range: infinite infinite;range: infinite 5 , -3 -1;}@starting-style{@scope (:scope) to (:scope >	@starting-style{}
+:scope{a:hover;}@keyframes 'a b'{to{}scroll 5%{--a:{b};*float:left;}}	:scope{}@keyframes a b{100%{}scroll 5%{--a:{b};}}
+@layer a, b;a/**/b{clear:;clear:;clear: --f(1, 2);}	@layer a,b;
+@import 'a' layer(a b);	@import a|null|null|layer(a b);
+@layer initial;@property a{syntax:'*';inherits:false;initial-value: 1}@font-face{unicode-range: U+0-7F, U+4??;}	@layer initial;@font-face{unicode-range:U+0-7F, U+400-4FF;}
+@font-face{font-display: swap;}	@font-face{font-display:swap;}
+@-webkit-keyframes a{}	@keyframes a{}
+@position-try {--b: {c} d;direction:rtl;}@font-face{font-feature-settings: 'abc'}	@font-face{}
+@font-feature-values a{@styleset{e:a}@swash ;}@starting-style{direction:rtl;float:left !ie;}	@font-feature-values a{}@starting-style{}
+@layer {float: wong;}@page :first{@top-lft{direction:rtl};@BOTTOM-CENTER{visibility:hidd}en};}	@layer {}@page :first{@bottom-center{}}
+@view-transition{types: none;types: A a;navigation: auto;types: a, b;}	@view-transition {navigation:auto;types:A a;}
+@font-feature-values inherit{}@supports font-format(woff2){loat:left !ie;unknown: ;}	@supports font-format(woff2){}
+@page a:left{@BOTTOM-CENTER{visibility:hidden};@top-left{direction:rtl};}@keyframes a b{}@font-face{}	@page a:left{@bottom-center{visibility:hidden;}@top-left{direction:rtl;}}@font-face{}
+@import 'a' layer (x);@view-transition{types: none;navigation: none;}	@import a||null|(x);@view-transition {navigation:none;}
+:unknown{}@font-face{f+ont-weight: 100 900;src: url(a)format('woff2');src: url(a) for	@font-face{src:url("a") format("woff2");}
+@property --\31{syntax: '<foo>';syntax: 'a | b';initial-value:1deg;}@view-transition{types:;types: A a;types: initial;navigation: foo;}	@view-transition {types:A a;}
+@container a not (width){@layer a . b;}& &{word-break: break-alldirection:rtl;all: red;}@supports (foo:bar)/**/or (float:left){@media print}	@container a not (width){}& &{}@supports (foo:bar)/**/or (float:left){}
+@media;@font-feature-values a, serif{}@position-try --a{word-break: break-all;resize:both;--d: "a;}	@position-try --a{}
+@foo a{b}@layer a,;@font-face{src: local(a b), url(b) format(woff) tech(variations);}	@font-face{src:local("a b"), url("b") format("woff") tech(variations);}
+#a.b{visibility:inherit;clear: both !important;--c: a;b;writing-mode:rl;}@position-try a{visibility:inherit;float:left right;}	#a.b{visibility:inherit;--c:a;writing-mode:rl;clear:both!;}
+@page :FIRST{@BOTTOM-CENTER{visibility:hidden};}	@page :first{@bottom-center{visibility:hidden;}}
+@font-face{src: url(a) format('woff2');font-feature-settings: 'abcd' 1, 'efgh';font-style:oblique 0deg;unicode-range: U+110000;}> c{clear:var(x);}	@font-face{src:url("a") format("woff2");font-feature-settings:"abcd", "efgh";font-style:normal;}
+@container (foo){@ounter-style a{suffix: 'x';speak-as: auto;speak-as: auto;speak-as: auto;}}a, b{--e:!imporant;}	@container (foo){}a, b{}
+::before{clear:var(--x;}@property --{syntax: '<foo>';inherits:true;initial-value: 1em}	::before{}
+@import url(a) screen and (color);	@import a|null|null|screen and (color);
+@font-face{descent-override: -1%;}	@font-face{}
+> c{all: red;}@property --a{syntax: '<length>#';inherits:true;initial-value:1deg}@font-face{font-stretch: condensed;font-family: a, b;font-weight: 100 900;}	@font-face{font-stretch:condensed;font-weight:100 900;}
+@position-try --{}@font-face{size-adjust: calc(1% + 2%);src: url(a) format('woff2');}	@position-try --{}@font-face{size-adjust:calc(3%);src:url("a") format("woff2");}
+@counter-style A{speak-as: auto;system: fixed 3;negative: '(1' ')';'}	@counter-style A{system:fixed 3;negative:"(1" ")";speak-as:auto;}
+@media print, (orientation: landscape){@position-try --a b{float left;position: fixed;fl\6fat: left;position:var(--x);}}	@media print, (orientation: landscape){}
+@view-transition{types: none a;types:;}@starting-style{@function --f(--a: 1, --b:2){result: {a};}}@font-face{unicode-range: U+5-3;}	@view-transition {}@starting-style{@function --f(--a *:1, --b *:2) *{{result:{a};}}}@font-face{}
+@font-palette-values --{}@import 'a' supports(  float:left  );	@font-palette-values --{}
+@property {syntax: <length>;inherits:false;initial-value: 1em}@scope (a){all: red;@layer A;}	@scope a|null{@layer A;}
+@font-face{font-family: a !important;}@import 'a' supports(float@:left) layer;@vie)w-transition{navigation: none;types: a, b;types: no)ne a;}	@font-face{}
+@font-face{font-feature-settings: 'abcd' 1, 'efgh';ascent-override: 90%;}	@font-face{font-feature-settings:"abcd", "efgh";ascent-override:90%;}
+@font-feature-values a{}@scope (a) (b){@scope (a) to (b){@function --f(a){float:left;--x: 2float:left;result: var(--x);}}}	@font-feature-values a{}
+@page :right{@top-left{direction:"rtl};}	@page :right{@top-left{}}
+a, b{position:var(-\-x)	a, b{position:var(-\-x);}
+&:hover{@starting-stye{*float:left;--f:	&:hover{}
+a:hover{-<-b: {c} d;}	a:hover{}
+@namespace 'u';@layer a . b{a, b{float:left!important;unknown: 1float:left !ie;}float: wrong;}@layer a, b;	@namespace |u;@layer a,b;
+&:hover{@font-palette-values {base-palette: 1;font-family: a, b;}}@KEYFRAMES a b{}@font-face{font-family:'a b';}	&:hover{}@font-face{font-family:"a b";}
+@supports (float: wrong){--a:;;clear: --f(1, 2);}@view-transition{types: none a;types: a b;types: a b;}	@supports (float: wrong){}@view-transition {types:a b;}
+@supports (a:b) and (c:d) and (e:f){@layer 1;}@layer a.{--d: "a;--:a;}--x{--c: a;b;clear: both !important;}	@supports (a:b) and (c:d) and (e:f){}
+@layer a.b.c, d;@property --\31{syntax: '<time> | <resolution>';}@view-transition{types: none a;types: A a;navigation: none;types: none a;}	@layer a.b.c,d;@view-transition {navigation:none;types:A a;}
+.b{clear: both !important;@font-feature-values a b, c{@swash{z:1 2}@historical-forms{h:1}}}@scope a{--a:float:left right;}	.b{clear:both!;}
+@supports f-ont-format(foo){	@supports f-ont-format(foo){}
+a b}:is(c){}:scope{writing-mode:rlunkn	:scope{}
+@scope (){@scope to (b){@import a.css;@layer a . b{a{}}}}@function --f(--a type(<length> | auto)){result: {a};result: var(--x);}	@function --f(--a <length> | auto:null) *{{result:var(--x);}}
+@container anchored(fallback: flip-block){@oo;@counter-style a{symbols;system: fixed;symbols: 'b'}}@function --f(--a <length>: red){float:left;res	@container anchored(fallback: flip-block){@counter-style a{system:fixed 1;symbols:"b";}}
+@media (MIN-WIDTH:1px){@layer a b;--a:{b}}@import url(a.css);	@media (min-width: 1px){}
+@layer initial{@starti!ng-style{@namespace n 'u';@-webkit-keyframes initial{}}}@supports (a{@layer ;@property --a{initial-value: 50%;}}.b{}	@layer initial{}
+@font-face{font-feature-settings: 'abc';unicode-range: U+1100	@font-face{unicode-range:U+1100;}
+@namespace '';	@namespace |;
+@supports (float:left) or (x:y){@keyframes default{}@namespace N 'v';}	@supports (float:left) or (x:y){}
+@font-feature-values 1{@swash{}@character-variant{a:1 2 3}}a b:is(c){visibility: hidden@position-try '--a'{all: red;all: red;}clear: --f(1, 2);}	a b:is(c){clear:--f(1, 2);}
+@counter-style Foo{symbols: url(a);speak-as: auto;suffix: 'a' 'b';}	@counter-style Foo{speak-as:auto;}
+@function --f(--a type(<length> | auto)){@layer{ resu	@function --f(--a <length> | auto:null) *{}
+@scope to (b){@layer a, b{@layer a{@supports font-format(woff2){}&{}}}}@namespace n url('u');	@scope null|b{}
+@import 'a' LAYER(X);a/**/b{resize:both;}@import url(a.css);	@import a|X|null|;@import a.css|null|null|;
+@namespace n 'u';@font-face{}	@namespace n|u;@font-face{}
+@font-face{unicode-range: U+110000;}@container (foo: bar){@page a :first{@left-top;;}}@font-feature-values a b, c{@swash{z:1 2}}	@font-face{}@container (foo: bar){}@font-feature-values "a b", c{}
+@font-face{}@position-try {clear: if(media(print): left; else: right);}@counter-style a{}	@font-face{}@counter-style a{}
+@layer a.b.c, d{@media print}@import "";	@import |null|null|;
+&:hover{--f: [a;visibility:inherit;}	&:hover{}
+@counter-style A{symbols: a 'b';symbols: a, b;}@keyframes 1{}	@counter-style A{symbols:a "b";}
+@font-feature-values a, b{}@i[mport 'a.css';@laer a.b;	@font-feature-values a, b{}
+@page :right{@BOTTOM-CENTE	@page :right{}
+@font-face{font-weight: calc(100 + 200);line-gap-override: normal;font-display: swap;}	@font-face{font-weight:calc(300);line-gap-override:normal;font-display:swap;}
+@media (color-gamut: p3){@font-feature-values 'a b'{@foo{a:1}@styleset{x:1 2;y:3}}}a, b{}	@media (color-gamut: p3){@font-feature-values "a b"{styleset x:1,2;styleset y:3;}}a, b{}
+@scope (a) to (b){@import 'a' 	@scope a|b{}
+@page :FIRST{a{float:left};@left-top;;@top-left{direction:rtl};}	@page :first{@top-left{direction:rtl;}}
+@page :right{}	@page :right{}
+@layer a{clear:var(--x;@layer ;--:a;}@supports (  loat : left  ){@counter-style Foo{negative: '-';system: extends None;}}@namespace N 'v';	@layer a{}
+@font-feature-values {}@container not (height){@namespace n;@-webkit-keyframes default{foo{clear: env(a, b);--e:!important;}to{clear:var(--x) !important;}}}	@container not (height){}
+--x{--e:!important;}@media print@font-palette-values --\31{override-colors: 0 red, 1 #abc;}	--x{--e:!;}@media not all{}
+@font-feature-values a, b{@swash{z:1 2}}	@font-feature-values a, b{}
+@font-face{src:local();font-style:oblique 100deg;}:unknown{}@page :foo{@top-left{direction:rtl};@right-bottom{@top-left{}};@BOTTOM-CENTER{visibility:hidden};}	@font-face{}
+@font-feature-values a{@historical-forms{h:1}@annotation{d:-}}@font-feature-va)alues {}@font-feature-values 'a b'{}	@font-feature-values a{}@font-feature-values "a b"{}
+@starting-style{@property --a{inherits: true}@font-face{unicode-range: U+110000;}}	@starting-style{@font-face{}}
+@page {}@-webkit-keyframes ''{{float:left!important;--c: a;b;}from to{float left;--d: "a;fl\6fat: left;}}	@page {}
+@counter-style Lower-Roman{additive-symbols: 'x' 5, 5 b;}@font-feature-values {@styleset{e:a}}@keyframes NONE{}	@counter-style lower-roman{}
+-->@font-face{src: foo;font-feature-settings: 'abcd' on, 'abce' off, 'abcf' 2font-feature-settings: 'abcd' on, 'abce' off, 'abcf' 2;}	@font-face{}
+@view-transition{types: none}	@view-transition {}
+@layer initial;@counter-style a b{pad: -1 '0';speak-as: auto;system: extends None;negative: a b c;}	@layer initial;
+@layer a b;@page :first :left{direction:rtl;@left-top;;}& &{visibility: hidden;@layer a.b;position:var(--x);}	& &{visibility:hidden;position:var(--x);}
+@font-face{font-family: inherit a;}@function f(){@supports (float:left) { result:3 };a{result:1};@layer { result: 4 };}	@font-face{font-family:"inherit a";}@function f() *{@supports (float:left){{result:3;}}}
+@layer a.b;a:{}{float:/**/left/**/;}	@layer a.b;
+@font-feature-values 'a b'{}@positio	@font-feature-values "a b"{}
+@property --a{}@font-face{font-family:var(--x);font-weight:normal normal;font-feature-settings: 'abc';font-weight:no	@font-face{}
+@supports (float:left !important){float left;-webkit-writing-mode: vertical-rl;}@starting-style{box-sizing: border-box;}@font-face{}	@supports (float:left !important){}@starting-style{}@font-face{}
+@property --a{syntax: '<length>+ | <color>';inherits:false;initial-value: red}@foo;@font-face{font-style:auto;font-*variation-ettings:'wght' 1.5;}	@property --a{<length>+ | <color>|False|initial}@font-face{font-style:auto;}
+@page :first{float:left;}	@page :first{float:left;}
+@font-palette-values --A{override-colors: 1 rgb(1 2 3 / 50%), 2 color(srgb 1 0 0);}	@font-palette-values --A{override-colors:1 rgba(1, 2, 3, 0.5), 2 color(srgb 1 0 0);}
+@import 'a' layer(a b);@font-face{font-variant: small-caps;}	@import a|null|null|layer(a b);@font-face{font-variant:small-caps;}
+@starting-style{@counter-style Lower-Roman{speak-as: Upper-Romansystem: ex'tends None;symbols: a '.b';system: cyclic}}<!--	@starting-style{@counter-style lower-roman{}}
+@supports (float:left;){writing-mode:rl;clear:{var(--x)};visibility: hidden;clear:;}a:{@font-feature-values serif{}}	@supports (float:left;){}
+@media (width = 1px = 2px){clear:var(--x) !important;@property --a{initial-value: 2dppx;syntax:	@media (width = 1px = 2px){}
+@view-transition{types: none a;}@layer a . b;@namespace n;	@view-transition {}
+@font-palette-values --A{base-palette: foo;overrid	@font-palette-values --A{}
+@media [a]{@media (1px = width){a:{}}@KEYFRAMES 'a b'{from{clear:;float: revert-layer;}}}	@media not all{@media (1px = width){}@keyframes a b{0%{float:revert-layer;}}}
+@position-try --{clear: both !important;--b: {c} d;float:left right;}@view-transition{types: -ua-x;types: -ua-x;}	@position-try --{}@view-transition {}
+@font-face{font-stretch: 50% 100%;src: url(a) format('woff2');font-weight: 1000 1;}	@font-face{font-stretch:50% 100%;src:url("a") format("woff2");font-weight:1000 1;}
+@starting-style{direction:rtl;--a:;;--f: [a;}	@starting-style{}
+@view-transition{navigation: none;}	@view-transition {navigation:none;}
+@font-palette-values --A{}]@view-transiton{navigation: fo;types: none;}	@font-palette-values --A{}
+@view-transition{types: a b;}@property --a{initial-value: calc(1x + 2px);initial-value: 1;	@view-transition {types:a b;}
+@font-face{font-style:oblique 100deg;font-style:auto;src: foo}@layer initial{@page :{box-sizing:border-box;@BOTTOM-CENTER{visibility:hidden};}}	@font-face{font-style:auto;}@layer initial{}
+@container (foo){:scope{clear:;@property --a{syntax: '<angle>';inherits:true;initial-value:}}}@position-try {--c: a;b;clear:{var(--x)}float: wrong;}	@container (foo){:scope{}}
+@namespace 'u';--x:hover{}@custom-media --a print;	@namespace |u;
+*{visibility: unset!IMPORTANT}@property --a b{syntax: '';inherits:true;initial-value: rgb(calc(1em/1px) 0 0)}	*{visibility:unset!;}
+@font-face{unicode-range: U+110000;font-stretch: condensed;font-style:oblique 100deg;}	@font-face{font-stretch:condensed;}
+@font-face{src:url(a)rl(b);fnt-family: a, b;font-stretch	@font-face{}
+@font-palette-values --{}*{--f: [a;}	@font-palette-values --{}*{}
+@page :FIRST{@media print{};@BOTTOM-CENTER{visibility:hidden};direction:rtl;}--x:hover{hyphens:ma	@page :first{direction:rtl;@bottom-center{visibility:hidden;}}
+@font-face{}@counter-style	@font-face{}
+@position-try --A{overflow-x: hidden;text-align:-webkit-center;}@media not{;@font-feature-values a, serif{@styleset{ g : 1 ; }}}	@position-try --A{}@media not all{}
+@page :right{a{float:left};}	@page :right{}
+@scope (a, b) to (> c){position: fixed;--c : a;b;clear:var(--x;}@prope%rty --{syntax:' * ';inherits:false;initial-value: a}	@scope a, b|> c{{position:fixed;--c:a;}}
+@font-face{}@namespace n;	@font-face{}
+@scope to (b){@c)ontaner (block-size: 1px),{@layer a . b;}}@layer a, b;	@scope null|b{}@layer a,b;
+@position-try '--a'{}@function --f(){a{result:1};}@KEYFRAMES 1{50%, 75%{--A: x !important;hyphens:manual;}}	@function --f() *{}
+@supports not (float:eft){}	@supports not (float:eft){}
+@media (;){@page a:left{@BOTTOM-CENTER{visibility:hidden}@foo{};}@layer a.b;}	@media (;){@page a:left{@bottom-center{visibility:hidden;}}@layer a.b;}
+@import 'a' supports(not (float:left));	@import a|null|not (float:left)|;
+@supports foo(bar){--f: [a;@position-try --\31{}clear: --f(1, 2);}@counter-style A{}	@supports foo(bar){}
+@layer ;@font-face{font-style:auto;font-style:oblique 100deg;font-feature-settings: 'abc';src: local(a b), url(b) format(woff) tech(variations)}	@font-face{font-style:auto;src:local("a b"), url("b") format("woff") tech(variations);}
+@font-face{src: local(a b), url(b) format(woff) tech(variations)font-weight: 100 900;font-style:italic;src: url('a' referrer-policy(origin));}	@font-face{font-style:italic;src:url("a" referrer-policy(origin));}
+@font-feature-values a{@swash ;@swash{i 1}}	@font-feature-values a{}
+@layer A{@namespace 'u';&{}}	@layer A{&{}}
+:scope{--a:;unknown: 1;}@page {@BOTTOM-CENTER{visibility:hidden};@media print{};@right-bottom{@top-left{}};@media print{};}	:scope{--a:;}@page {@bottom-center{visibility:hidden;}@right-bottom{}}
+@function --f(){@container (width) { --z: 1 };float:left;}1{clear: env(a, b)--a:;}@font-feature-values inherit{@foo{a:1}@character-variant{a:1 2 3}}	@function --f() *{@container (width){{--z:1;}}}
+@supports (--a: b){}@layer a . b;	@supports (--a: b){}
+@view-transition{types: a b;types: none;navigation: foo;}	@view-transition {}
+@counter-style A{system: fixed;symbols: a, b;speak-as: autopad: '0' 3;}	@counter-style A{system:fixed 1;}
+@property --A{syntax:'*';inherits:false;initial-value: 'a'}	@property --A{*|False|initial}
+@view-transition{types:;}@media (resolution: 2x){<!--@namespace n url('u');}@scope (a::before){@layer a . b;}	@view-transition {}@media (resolution: 2x){}
+@font-face{font-weight: 100 a;font-stretch: normalsrc: url('a' referrer-policy(origin));}	@font-face{}
+@function --f() returns foo{result: {a};--x: 2;@container (width) { --z: 1 };}@view-transition{types: nonetypes: initial;}@layer A;	@function --f() foo{{result:{a};--x:2;}@container (width){{--z:1;}}}@view-transition {}@layer A;
+@foo;@starting-style{@font-feature-values inherit{x:1;a{}}.b{float:left!important;word-break: break-all;}}@container (aspect-ratio > 1){a:hover{}@KEYFRAMES {}}	@starting-style{.b{float:left!;word-break:break-all;}}@container (aspect-ratio > 1 / 1){a:hover{}}
+@supports not (float:left){@font-face{font-family: a serif;}@property --a{syntax: '<foo>';inherits:false;initial-value: linear-gradient(red, blue)}}	@supports not (float:left){@font-face{font-family:"a serif";}}
+@starting-style{@font-feature-values {}@media screen and not (color){clear:;}}	@starting-style{@media screen and not (color){}}
+@font-palette-values --A{override-colors: 0 light-dark(red, blue);base-palette: 1;base-palette: foo;base-palette: foo;}	@font-palette-values --A{base-palette:1;}
+@container a, b (width){}@foo;	@container a, b (width){}
+@media (resoltion: 2x){@supports (float: left){clear:{var(-	@media (resoltion: 2x){@supports (float: left){}}
+@namespace n url('u');@namespace ;	@namespace n|u;
+@function --f(--a: 1, --b:2){result: 5;result:6;}	@function --f(--a *:1, --b *:2) *{{result:6;}}
+a{float:/**/left/**/;-webkit-writing-mode: vertical-rl--f: [a;direction:rtl;}@media print@page A{@left-top;;@media print{};box-sizing:border-box;}	a{float:left;}
+@font-palette-values --a{override-colors:0 color-mix(in srgb, red, blue);base-pa	@font-palette-values --a{override-colors:0 color-mix(in srgb, red, blue);}
+@counter-style {speak-as: auto;range: infinite 5 , -3 -1}@function --f( --a : {a,b} ){result: var(--x);}	@function --f(--a *:{a,b}) *{{result:var(--x);}}
+@starting-style{@scope (:foo) to (b){@counter-style none{system: extends decimal;}}}	@starting-style{}
+@font-face{font-display: swap;font-style:	@font-face{font-display:swap;}
+@font-palette-values --A{override-coors: 0 light-dark(red, lue);override-colors: 0 red, 1 #abc;override-colors:0 color-mixin srgb, red, blue);}	@font-palette-values --A{override-colors:0 red, 1 rgb(170, 187, 204);}
+@supports float:left{@counter-style Foo{additive-symbols: 'x' 5, 5 b;}@media (width:1px) and(color){}}@function --f(--a type(<length> | auto)){result: 1;}	@function --f(--a <length> | auto:null) *{{result:1;}}
+a:hover{--c:);pointer-events:none;;@font-face{}-webkit-writing-mode: vertical-rl;}@function --f(--a:){}@import 'a' LAYER(X);	a:hover{pointer-events:none;-webkit-writing-mode:vertical-rl;}@function --f(--a *:) *{}
+#a.b{float:left right;-webkit-writing-mode: vertical-rl;float left;}@container a not (width){@position-try --{}}	#a.b{-webkit-writing-mode:vertical-rl;}@container a not (width){@position-try --{}}
+@function --f(--a type(<length> | auto)){result: {a};float:left;result: inherit;result: {a};}	@function --f(--a <length> | auto:null) *{{result:{a};}}
+@font-feature-values a{x:1;@swash ;}	@font-feature-values a{}
+a b:is(c){}@function --(){@media print {result:2;--y:3};}	a b:is(c){}@function --() *{@media print{{result:2;--y:3;}}}
+@media print, (orientation: landscape){@viewport{}@counter-style none{symbols: a, b;}}@view-transition{types: initial;navigation: foo;}	@media print, (orientation: landscape){}@view-transition {}
+@font-face{src: url(a) format();}	@font-face{}

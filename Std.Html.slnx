@@ -1,0 +1,40 @@
+<Solution>
+    <Folder Name="/Solution Items/">
+        <File Path=".editorconfig" />
+        <File Path=".gitignore" />
+        <File Path="Directory.Build.props" />
+        <File Path="Directory.Packages.props" />
+        <File Path="global.json" />
+        <File Path="nuget.config" />
+        <File Path="THIRD-PARTY-NOTICES.md" />
+    </Folder>
+    <Folder Name="/Tests/">
+        <Project Path="Tests/Benchmarks.Tests/Benchmarks.Tests.csproj" />
+        <Project Path="Tests/Controls.Tests/Controls.Tests.csproj" />
+        <Project Path="Tests/Css.Tests/Css.Tests.csproj" />
+        <Project Path="Tests/Dom.Tests/Dom.Tests.csproj" />
+        <Project Path="Tests/Editing.Tests/Editing.Tests.csproj" />
+        <Project Path="Tests/Fuzzer.Tests/Fuzzer.Tests.csproj" />
+        <Project Path="Tests/Layout.Tests/Layout.Tests.csproj" />
+        <Project Path="Tests/Painting.Tests/Painting.Tests.csproj" />
+        <Project Path="Tests/Parsing.Tests/Parsing.Tests.csproj" />
+        <Project Path="Tests/Style.Tests/Style.Tests.csproj" />
+        <Project Path="Tests/TableGenerator.Tests/TableGenerator.Tests.csproj" />
+    </Folder>
+    <Folder Name="/Tools/">
+        <Project Path="Tools/Benchmarks/Benchmarks.csproj" />
+        <Project Path="Tools/Fuzzer/Fuzzer.csproj" />
+        <Project Path="Tools/Idl/Idl.csproj" />
+        <Project Path="Tools/MailDownloader/MailDownloader.csproj" />
+        <Project Path="Tools/TableGenerator/TableGenerator.csproj" />
+        <Project Path="Tools/TestApp/TestApp.csproj" />
+    </Folder>
+    <Project Path="Controls/Controls.csproj" />
+    <Project Path="Css/Css.csproj" />
+    <Project Path="Dom/Dom.csproj" />
+    <Project Path="Editing/Editing.csproj" />
+    <Project Path="Layout/Layout.csproj" />
+    <Project Path="Painting/Painting.csproj" />
+    <Project Path="Parsing/Parsing.csproj" />
+    <Project Path="Style/Style.csproj" />
+</Solution>

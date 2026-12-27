@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <PropertyGroup>
+        <OutputType>Exe</OutputType>
+        <AssemblyName>html-benchmarks</AssemblyName>
+        <PublishAot>true</PublishAot>
+        <InvariantGlobalization>true</InvariantGlobalization>
+        <StripSymbols>true</StripSymbols>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <!-- The fuzzer already reads the HTML of messages. -->
+        <ProjectReference Include="../Fuzzer/Fuzzer.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <InternalsVisibleTo Include="Std.Html.Benchmarks.Tests" />
+    </ItemGroup>
+</Project>

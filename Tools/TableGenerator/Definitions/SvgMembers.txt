@@ -1,0 +1,35 @@
+# The attributes of SVG with a special source or initial value. The fields are separated by "|":
+# members | attribute | initial value
+# The attribute in the markup has the same name as the member, unless the second field contains another one. After that name,
+# "first" or "second" chooses one of two numbers in the same attribute, and "commas" separates the words of a list. The word
+# "own" stands for a property that is not generated. The initial value counts if the attribute is missing or not valid. For
+# members outside of this list, it is 0 or empty.
+SVGElement.className SVGMarkerElement.orientType SVGMarkerElement.orientAngle SVGStopElement.offset SVGPathElement.pathLength SVGPolygonElement.animatedPoints SVGPolylineElement.animatedPoints | own |
+SVGFilterElement.x SVGFilterElement.y SVGMaskElement.x SVGMaskElement.y | | -10%
+SVGFilterElement.width SVGFilterElement.height SVGMaskElement.width SVGMaskElement.height | | 120%
+SVGFilterPrimitiveStandardAttributes.x SVGFilterPrimitiveStandardAttributes.y | | 0%
+SVGFilterPrimitiveStandardAttributes.width SVGFilterPrimitiveStandardAttributes.height | | 100%
+SVGSVGElement.width SVGSVGElement.height | | 100%
+SVGLinearGradientElement.x1 SVGLinearGradientElement.y1 SVGLinearGradientElement.y2 | | 0%
+SVGLinearGradientElement.x2 | | 100%
+SVGRadialGradientElement.cx SVGRadialGradientElement.cy SVGRadialGradientElement.r SVGRadialGradientElement.fx SVGRadialGradientElement.fy | | 50%
+SVGRadialGradientElement.fr | | 0%
+SVGMarkerElement.markerWidth SVGMarkerElement.markerHeight | | 3
+SVGComponentTransferFunctionElement.slope SVGComponentTransferFunctionElement.amplitude SVGComponentTransferFunctionElement.exponent | | 1
+*.surfaceScale *.diffuseConstant *.specularConstant *.specularExponent | | 1
+SVGFEConvolveMatrixElement.divisor SVGFETurbulenceElement.numOctaves | | 1
+SVGFEConvolveMatrixElement.orderX | order first | 3
+SVGFEConvolveMatrixElement.orderY | order second | 3
+SVGFEDropShadowElement.dx SVGFEDropShadowElement.dy | | 2
+SVGFEDropShadowElement.stdDeviationX | stdDeviation first | 2
+SVGFEDropShadowElement.stdDeviationY | stdDeviation second | 2
+SVGFEGaussianBlurElement.stdDeviationX | stdDeviation first | 0
+SVGFEGaussianBlurElement.stdDeviationY | stdDeviation second | 0
+SVGFEMorphologyElement.radiusX | radius first | 0
+SVGFEMorphologyElement.radiusY | radius second | 0
+SVGFETurbulenceElement.baseFrequencyX | baseFrequency first | 0
+SVGFETurbulenceElement.baseFrequencyY | baseFrequency second | 0
+*.kernelUnitLengthX | kernelUnitLength first | 0
+*.kernelUnitLengthY | kernelUnitLength second | 0
+*.in1 | in |
+*.systemLanguage | systemLanguage commas |

@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <ItemGroup>
+        <EmbeddedResource Include="Addresses/*.txt" LogicalName="%(Filename)%(Extension)" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <!-- The HTML parser builds trees with the unchecked methods and reads names with the recognizers. -->
+        <InternalsVisibleTo Include="Std.Html.Parsing" />
+        <InternalsVisibleTo Include="Std.Html.Dom.Tests" />
+        <!-- The paths of SVG are also values in CSS. -->
+        <InternalsVisibleTo Include="Std.Html.Css" />
+        <!-- The style engine keeps its results on the nodes, and selectors depend on the state of elements. -->
+        <InternalsVisibleTo Include="Std.Html.Style" />
+        <InternalsVisibleTo Include="Std.Html.Style.Tests" />
+        <InternalsVisibleTo Include="Std.Html.Layout" />
+        <InternalsVisibleTo Include="Std.Html.Layout.Tests" />
+        <InternalsVisibleTo Include="Std.Html.Painting" />
+        <InternalsVisibleTo Include="Std.Html.Painting.Tests" />
+        <InternalsVisibleTo Include="Std.Html.Controls" />
+        <InternalsVisibleTo Include="Std.Html.Editing" />
+        <InternalsVisibleTo Include="Std.Html.Editing.Tests" />
+        <InternalsVisibleTo Include="Std.Html.Parsing.Tests" />
+        <!-- The fuzzer's tests damage a tree on purpose. -->
+        <InternalsVisibleTo Include="Std.Html.Fuzzer.Tests" />
+    </ItemGroup>
+</Project>

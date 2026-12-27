@@ -1,0 +1,23 @@
+using System.Numerics;
+using Std.Html.Painting.Display;
+using Std.Html.Painting.Geometry;
+
+namespace Std.Html.Painting.Filters;
+
+// Adds a shadow behind the input.
+internal sealed class ShadowFilter : PaintFilter
+{
+    public Vector2 Offset { get; }
+
+    public Vector2 Deviation { get; }
+
+    public PaintColor Color { get; }
+
+    public ShadowFilter(PaintFilter? input, Vector2 offset, Vector2 deviation, PaintColor color, PaintRect? area = null)
+        : base([input], area)
+    {
+        Offset = offset;
+        Deviation = deviation;
+        Color = color;
+    }
+}

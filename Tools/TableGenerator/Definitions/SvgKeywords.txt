@@ -1,0 +1,20 @@
+# The attributes of SVG that only allow certain keywords. The fields are separated by "|":
+# enum | members | summary | keywords
+# A member is an interface and an attribute of it. The keyword after "=" counts if the attribute is missing or has another
+# value. A keyword can have another name in C#, which follows after ":".
+SvgUnits | SVGClipPathElement.clipPathUnits=userSpaceOnUse SVGFilterElement.filterUnits=objectBoundingBox SVGFilterElement.primitiveUnits=userSpaceOnUse SVGGradientElement.gradientUnits=objectBoundingBox SVGMaskElement.maskUnits=objectBoundingBox SVGMaskElement.maskContentUnits=userSpaceOnUse SVGPatternElement.patternUnits=objectBoundingBox SVGPatternElement.patternContentUnits=userSpaceOnUse | What the coordinates of an effect refer to. | userSpaceOnUse objectBoundingBox
+SvgSpreadMethod | SVGGradientElement.spreadMethod=pad | What a gradient displays outside of its ends. | pad reflect repeat
+SvgMarkerUnits | SVGMarkerElement.markerUnits=strokeWidth | What the size of a marker refers to. | userSpaceOnUse strokeWidth
+SvgLengthAdjustment | SVGTextContentElement.lengthAdjust=spacing | What changes in a text, so that it has a certain length. | spacing spacingAndGlyphs
+SvgTextPathMethod | SVGTextPathElement.method=align | What happens to the letters of a text on a path. | align stretch
+SvgTextPathSpacing | SVGTextPathElement.spacing=exact | The distances between the letters of a text on a path. | auto exact
+SvgTextPathSide | SVGTextPathElement.side=left | The side of a path that displays the text. | left right
+SvgBlendMode | SVGFEBlendElement.mode=normal | The rule for the colors of two images on top of each other. | normal multiply screen darken lighten overlay color-dodge color-burn hard-light soft-light difference exclusion hue saturation color luminosity
+SvgColorMatrixKind | SVGFEColorMatrixElement.type=matrix | The formula for new colors. | matrix saturate hueRotate luminanceToAlpha
+SvgTransferFunctionKind | SVGComponentTransferFunctionElement.type=identity | The formula for the new value of a color component. | identity table discrete linear gamma
+SvgCompositeOperator | SVGFECompositeElement.operator=over | The operation that combines two images. | over in out atop xor lighter arithmetic
+SvgEdgeMode | SVGFEConvolveMatrixElement.edgeMode=duplicate SVGFEGaussianBlurElement.edgeMode=none | The colors that an effect uses outside of an image. | duplicate wrap none
+SvgColorChannel | SVGFEDisplacementMapElement.xChannelSelector=A SVGFEDisplacementMapElement.yChannelSelector=A | A component of a color. | R:Red G:Green B:Blue A:Alpha
+SvgMorphologyOperator | SVGFEMorphologyElement.operator=erode | Whether shapes become thinner or thicker. | erode dilate
+SvgTurbulenceKind | SVGFETurbulenceElement.type=turbulence | The formula for a random pattern. | fractalNoise turbulence
+SvgStitching | SVGFETurbulenceElement.stitchTiles=noStitch | Whether the edges of a random pattern fit together. | stitch noStitch

@@ -1,0 +1,35 @@
+<Project>
+    <PropertyGroup>
+        <!-- The tools and their tests only need the newest framework. Fuzzer is missing here, because the tests of the parser use it. -->
+        <ToolProjects>;Benchmarks;Benchmarks.Tests;Fuzzer.Tests;Idl;MailDownloader;TableGenerator;TableGenerator.Tests;TestApp;</ToolProjects>
+    </PropertyGroup>
+
+    <Choose>
+        <When Condition="$(ToolProjects.Contains(';$(MSBuildProjectName);'))">
+            <PropertyGroup>
+                <TargetFramework>net11.0</TargetFramework>
+            </PropertyGroup>
+        </When>
+        <Otherwise>
+            <PropertyGroup>
+                <TargetFrameworks>net10.0;net11.0</TargetFrameworks>
+            </PropertyGroup>
+        </Otherwise>
+    </Choose>
+
+    <PropertyGroup>
+        <!-- Tests always run on the normal runtime, and some of them use reflection. -->
+        <IsAotCompatible Condition="!$(MSBuildProjectName.EndsWith('.Tests'))">true</IsAotCompatible>
+        <!-- Directories and project files leave out the base namespace, so it is added here. -->
+        <RootNamespace>Std.Html.$(MSBuildProjectName)</RootNamespace>
+        <AssemblyName>Std.Html.$(MSBuildProjectName)</AssemblyName>
+        <LangVersion>preview</LangVersion>
+        <Nullable>enable</Nullable>
+        <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+        <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+        <!-- The compiler reports an unnecessary using directive only when it generates documentation. -->
+        <GenerateDocumentationFile>true</GenerateDocumentationFile>
+
+        <Features Condition="'$(TargetFramework)' == 'net11.0'">$(Features);runtime-async=on</Features>
+    </PropertyGroup>
+</Project>

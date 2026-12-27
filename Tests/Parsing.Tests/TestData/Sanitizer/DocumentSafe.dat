@@ -1,0 +1,94 @@
+#data
+<script>hello
+#document
+| <html>
+|   <head>
+|   <body>
+
+#data
+<html onload="2+2"><body onload="3+3"><div>hello
+#document
+| <html>
+|   <head>
+|   <body>
+|     <div>
+|       "hello"
+
+#data
+<div data-xyz="1" id="2" title="3">
+#config
+{ "attributes": ["id"] }
+#document
+| <html>
+|   <head>
+|   <body>
+|     <div>
+|       id="2"
+
+#data
+<div>a<!-- xx -->b
+#config
+{ }
+#document
+| <html>
+|   <head>
+|   <body>
+|     <div>
+|       "ab"
+
+#data
+<html onload="2 + 2"><div>a
+#config
+{ "replaceWithChildrenElements": ["html"], "removeElements": [] }
+#error
+TypeError
+
+#data
+<br id="document">
+#config
+{"elements": [{ "name":"br", "attributes":[] }, "html", "body"]}
+#document
+| <html>
+|   <body>
+|     <br>
+
+#data
+<br id="document">
+#config
+{"elements": [{ "name":"br", "attributes":[] }, "html", "body"], "attributes":[]}
+#document
+| <html>
+|   <body>
+|     <br>
+
+#data
+<p onclick="alert(document.cookie)">Click handler!</p>
+#config
+{"elements": [{ "name":"p", "attributes":["onclick"] }, "html", "body"], "attributes":[]}
+#document
+#document
+| <html>
+|   <body>
+|     <p>
+|      "Click handler!"
+
+#data
+<p onclick="alert(document.cookie)">Click handler!</p>
+#config
+{"elements": [{ "name":"p", "attributes":["onclick"] }, "html", "body"]}
+#document
+#document
+| <html>
+|   <body>
+|     <p>
+|      "Click handler!"
+
+#data
+<noscript><p>x</noscript>y
+#document
+| <html>
+|   <head>
+|   <body>
+|     <p>
+|       "xy"
+

@@ -1,0 +1,37 @@
+using System;
+using System.IO;
+using Std.Html.Css;
+using Std.Html.Css.Properties;
+using Std.Html.Css.Rules;
+
+namespace Std.Html.Style;
+
+// The style sheets that every document has. They are parsed once for the whole process.
+internal static class DefaultStyleSheets
+{
+    private static readonly CssParserContext Context = new(true, false, CssParserOptions.Default, null, CssValueMode.BuiltIn);
+    private static readonly Lazy<CssStyleSheet> HtmlSheet = new(() => Read("Html.css"));
+    private static readonly Lazy<CssStyleSheet> QuirksSheet = new(() => Read("Quirks.css"));
+    private static readonly Lazy<CssStyleSheet> SvgSheet = new(() => Read("Svg.css"));
+    private static readonly Lazy<CssStyleSheet> MathMlSheet = new(() => Read("MathMl.css"));
+    private static readonly Lazy<CssStyleSheet> CounterStylesSheet = new(() => Read("CounterStyles.css"));
+
+    public static CssStyleSheet Html => HtmlSheet.Value;
+
+    public static CssStyleSheet Quirks => QuirksSheet.Value;
+
+    public static CssStyleSheet Svg => SvgSheet.Value;
+
+    public static CssStyleSheet MathMl => MathMlSheet.Value;
+
+    // The numbers and bullets of lists, such as "lower-roman". The rules do not take part in the cascade.
+    public static CssStyleSheet CounterStyles => CounterStylesSheet.Value;
+
+    private static CssStyleSheet Read(string name)
+    {
+        using var stream = typeof(DefaultStyleSheets).Assembly.GetManifestResourceStream(name)
+            ?? throw new InvalidOperationException($"The style sheet '{name}' is missing.");
+        using var reader = new StreamReader(stream);
+        return CssStyleSheet.Parse(reader.ReadToEnd(), Context);
+    }
+}

@@ -1,0 +1,56 @@
+#data
+<?target data?>
+#config
+{ "processingInstructions": ["target"] }
+#document
+| <?target data?>
+
+#data
+<?target data?>
+#config
+{ "processingInstructions": [{ "target": "target" }] }
+#document
+| <?target data?>
+
+#data
+<?Target data?>
+#config
+{ "processingInstructions": ["target"] }
+#document
+
+#data
+<?target data?>
+#config
+{ "processingInstructions": ["Target"] }
+#document
+
+#data
+<?target-1 data?><?target-2 data?>
+#config
+{ "processingInstructions": ["target-1", "target-2"] }
+#document
+| <?target-1 data?>
+| <?target-2 data?>
+
+#data
+<?target-1 data?><?target-2 data?>
+#config
+{ "processingInstructions": ["target-1"] }
+#document
+| <?target-1 data?>
+
+#data
+<div><?target data?></div>
+#config
+{ "processingInstructions": ["target"] }
+#document
+| <div>
+|   <?target data?>
+
+#data
+<div><?unlisted-target data?></div>
+#config
+{ "processingInstructions": ["allowed-target"] }
+#document
+| <div>
+

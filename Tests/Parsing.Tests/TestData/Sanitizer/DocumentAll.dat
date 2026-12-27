@@ -1,0 +1,102 @@
+#data
+text
+#document
+| <html>
+|   <head>
+|   <body>
+|     "text"
+
+#data
+<div>text
+#config
+{ "elements": ["html", "body", "div"] }
+#document
+| <html>
+|   <body>
+|     <div>
+|       "text"
+
+#data
+<div>text
+#config
+{ "elements": ["body", "div"] }
+#document
+
+#data
+<div>text
+#config
+{ "elements": ["html", "div"] }
+#document
+| <html>
+
+#data
+<html onload="3 + 3"><div>a
+#config
+{ "replaceWithChildrenElements": ["html"], "elements": ["head", "body", "div"] }
+#error
+TypeError
+
+#data
+<body><body onload="alert(1)">Hello
+#config
+{ "attributes": [] }
+#document
+| <html>
+|   <head>
+|   <body>
+|     "Hello"
+
+#data
+<!-- a --><html><body>x<!-- b --></body></html><!-- c -->
+#config
+{ "comments": false }
+#document
+| <html>
+|   <head>
+|   <body>
+|     "x"
+
+#data
+<?a b?><html><body>x<?c d?></body></html><?e f?>
+#config
+{ "processingInstructions": [] }
+#document
+| <html>
+|   <head>
+|   <body>
+|     "x"
+
+#data
+x<p>y
+#config
+{ "replaceWithChildrenElements": ["head", "body"] }
+#document
+| <html>
+|   "x"
+|   <p>
+|     "y"
+
+#data
+<noscript><p>x</noscript>y
+#config
+{}
+#document
+| <html>
+|   <head>
+|     <noscript>
+|   <body>
+|     <p>
+|       "xy"
+
+#data
+<noscript><p>x</noscript>y
+#config
+{ "elements": ["html", "head", "body", "noscript", "p"] }
+#document
+| <html>
+|   <head>
+|     <noscript>
+|   <body>
+|     <p>
+|       "xy"
+

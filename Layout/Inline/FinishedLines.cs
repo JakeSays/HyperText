@@ -1,0 +1,56 @@
+using System.Collections.Immutable;
+using Std.Html.Layout.Fragments;
+
+namespace Std.Html.Layout.Inline;
+
+// The lines from the last layout of a block. After a change of the text, most of them are still right.
+internal sealed class FinishedLines
+{
+    // The place of each line in the list of the items
+    private readonly ImmutableArray<int> _itemIndexes;
+    private readonly BoxFragment _box;
+
+    public InlineContent Content { get; }
+
+    public LineWidths Widths { get; }
+
+    public ImmutableArray<LineStart> Starts { get; }
+
+    private FinishedLines(InlineContent content, LineWidths widths, ImmutableArray<LineStart> starts, ImmutableArray<int> itemIndexes, BoxFragment box)
+    {
+        Content = content;
+        Widths = widths;
+        Starts = starts;
+        _itemIndexes = itemIndexes;
+        _box = box;
+    }
+
+    // Returns null if the box does not have exactly these lines.
+    public static FinishedLines? Create(InlineContent content, LineWidths widths, ImmutableArray<LineStart> starts, BoxFragment box)
+    {
+        var itemIndexes = ImmutableArray.CreateBuilder<int>(starts.Length);
+        for (var i = 0; i < box.Lines.Length; i += box.Lines[i].DescendantCount + 1)
+        {
+            itemIndexes.Add(i);
+        }
+
+        return itemIndexes.Count == starts.Length
+            ? new FinishedLines(content, widths, starts, itemIndexes.DrainToImmutable(), box)
+            : null;
+    }
+
+    public LineItem GetLine(int index)
+    {
+        return _box.Lines[_itemIndexes[index]];
+    }
+
+    // The lines together with everything in them
+    public ImmutableArray<LineItem> GetItems(int firstLine, int count)
+    {
+        var start = _itemIndexes[firstLine];
+        var end = firstLine + count < _itemIndexes.Length
+            ? _itemIndexes[firstLine + count]
+            : _box.Lines.Length;
+        return _box.Lines.Slice(start, end - start);
+    }
+}

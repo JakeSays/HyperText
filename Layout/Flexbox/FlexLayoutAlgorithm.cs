@@ -1,0 +1,579 @@
+// Copyright 2018 The Chromium Authors
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+// Modifications Copyright (c) Jake Helfert.
+
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Std.Html.Css;
+using Std.Html.Css.Properties;
+using Std.Html.Layout.Absolute;
+using Std.Html.Layout.Boxes;
+using Std.Html.Layout.Constraints;
+using Std.Html.Layout.Fragments;
+using Std.Html.Layout.Geometry;
+using Std.Html.Layout.Sizing;
+using Std.Html.Layout.Styles;
+using Std.Html.Style;
+using Std.Html.Style.Values;
+
+namespace Std.Html.Layout.Flexbox;
+
+// Lays out a flexbox: a row or a column of items that share the free space.
+internal sealed partial class FlexLayoutAlgorithm
+{
+    private readonly LayoutBlock _box;
+    private readonly ComputedStyle _style;
+    private readonly FlexStyle _flex;
+    private readonly ConstraintSpace _space;
+    private readonly BoxFragmentBuilder _builder;
+    private readonly BoxStrut _borderPadding;
+    private readonly LogicalSize _childAvailableSize;
+    private readonly LogicalSize _percentageSize;
+    private readonly LayoutUnit _itemGap;
+    private readonly LayoutUnit _lineGap;
+
+    private bool IsCrossSizeDefinite => _flex.IsColumn || !_childAvailableSize.Block.IsIndefinite;
+
+    public FlexLayoutAlgorithm(LayoutBlock box, ConstraintSpace space, BoxGeometry geometry)
+    {
+        _box = box;
+        _style = box.Style;
+        _flex = new FlexStyle(_style);
+        _space = space;
+        _builder = new BoxFragmentBuilder(box, space, geometry);
+        _borderPadding = geometry.BorderPadding;
+        _childAvailableSize = BoxSizes.ComputeChildAvailableSize(space, box, geometry.BorderBoxSize, _borderPadding);
+        _percentageSize = BoxSizes.ComputeChildPercentageSize(space, box, _childAvailableSize);
+        var rowGap = ResolveGap(_style.Flex.RowGap, _percentageSize.Block);
+        var columnGap = ResolveGap(_style.Flex.ColumnGap, _percentageSize.Inline);
+        _itemGap = _flex.IsColumn
+            ? rowGap
+            : columnGap;
+        _lineGap = _flex.IsColumn
+            ? columnGap
+            : rowGap;
+    }
+
+    public LayoutResult Layout()
+    {
+        var absoluteBoxes = new List<LayoutBox>();
+        var items = CreateItems(FlexPhase.Layout, absoluteBoxes);
+        var lines = CreateLines(items, FlexPhase.Layout);
+        var intrinsicSize = ComputeIntrinsicBlockSize(lines);
+        var blockSize = BoxSizes.ComputeBlockSize(_space, _box, _borderPadding, intrinsicSize, _builder.InitialSize.Inline);
+        if (_flex.IsWrapReversed)
+        {
+            lines.Reverse();
+        }
+
+        PlaceLines(lines, blockSize);
+        _builder.IntrinsicBlockSize = intrinsicSize;
+        _builder.Size = new LogicalSize(_builder.InitialSize.Inline, blockSize);
+        foreach (var box in absoluteBoxes)
+        {
+            AddAbsoluteBox(box, blockSize);
+        }
+
+        OutOfFlowLayout.Run(_builder);
+        return _builder.Build();
+    }
+
+    private static LayoutUnit ResolveGap(StyleLength gap, LayoutUnit percentageBase)
+    {
+        if (gap.IsKeyword)
+        {
+            return LayoutUnit.Zero;
+        }
+
+        return gap.HasPercentage && percentageBase.IsIndefinite
+            ? gap.ToLayoutUnit(LayoutUnit.Zero)
+            : gap.ToLayoutUnit(percentageBase);
+    }
+
+    // The room for the items along a line. For a column without a height, this is the height of the content.
+    private LayoutUnit ComputeMainSize(LayoutUnit contentSize)
+    {
+        if (!_flex.IsColumn)
+        {
+            return _childAvailableSize.Inline;
+        }
+
+        var intrinsicSize = contentSize.IsIndefinite
+            ? contentSize
+            : contentSize + _borderPadding.BlockSum;
+        var size = BoxSizes.ComputeBlockSize(_space, _box, _borderPadding, intrinsicSize, _builder.InitialSize.Inline);
+        if (!size.IsIndefinite)
+        {
+            return (size - _borderPadding.BlockSum).ClampNegativeToZero();
+        }
+
+        var maximum = BoxSizes.ComputeInitialMinMaxBlockSizes(_space, _box, _borderPadding).Maximum;
+        return maximum == LayoutUnit.Maximum
+            ? maximum
+            : (maximum - _borderPadding.BlockSum).ClampNegativeToZero();
+    }
+
+    private List<FlexLine> CreateLines(List<FlexItem> items, FlexPhase phase)
+    {
+        var lineSize = ComputeMainSize(LayoutUnit.Indefinite);
+        var lines = BreakLines(items, lineSize);
+        var contentSize = lines.Count == 0
+            ? LayoutUnit.Zero
+            : LayoutUnit.Max(LayoutUnit.Zero, lines.Max(static line => line.HypotheticalSize));
+        var mainSize = ComputeMainSize(contentSize);
+        var definiteCrossSize = FindDefiniteCrossSize();
+        foreach (var line in lines)
+        {
+            LineFlexer.Run(line, mainSize, _itemGap);
+            MeasureLine(line, mainSize, definiteCrossSize, phase);
+        }
+
+        return lines;
+    }
+
+    private List<FlexLine> BreakLines(List<FlexItem> items, LayoutUnit lineSize)
+    {
+        return _flex.BalancedLineCount is { } count
+            ? FlexLineBreaker.BreakBalanced(items, lineSize, _itemGap, count)
+            : FlexLineBreaker.Break(items, lineSize, _itemGap, _flex.HasSeveralLines);
+    }
+
+    // A single line is as high as the flexbox, if its height does not depend on the content.
+    private LayoutUnit? FindDefiniteCrossSize()
+    {
+        if (_flex.HasSeveralLines)
+        {
+            return null;
+        }
+
+        if (_flex.IsColumn)
+        {
+            return _childAvailableSize.Inline.IsIndefinite
+                ? null
+                : _childAvailableSize.Inline;
+        }
+
+        var hasAutomaticMinimum = _style.LogicalAspectRatio is not null && !_style.IsScrollableBlock && _style.LogicalMinHeight.HasAuto;
+        var dependsOnContent = SizeKeywords.IsContent(SizeKeywords.Find(_style.LogicalMinHeight))
+            || SizeKeywords.IsContent(SizeKeywords.Find(_style.LogicalMaxHeight));
+        return _childAvailableSize.Block.IsIndefinite || hasAutomaticMinimum || dependsOnContent
+            ? null
+            : _childAvailableSize.Block;
+    }
+
+    // Finds the height of a line, and the free space that remains between its items.
+    private void MeasureLine(FlexLine line, LayoutUnit mainSize, LayoutUnit? definiteCrossSize, FlexPhase phase)
+    {
+        var freeSpace = mainSize - (_itemGap * (line.Items.Count - 1));
+        var crossSize = LayoutUnit.Zero;
+        LayoutUnit? majorDescent = null;
+        LayoutUnit? minorDescent = null;
+        foreach (var item in line.Items)
+        {
+            freeSpace -= item.FlexedMarginBoxSize;
+            line.AutoMarginCount += item.AutoMarginCount;
+            if (!item.HasBaselineAlignment && definiteCrossSize is not null)
+            {
+                continue;
+            }
+
+            var itemSize = MeasureCrossSize(item, phase, out var result);
+            var marginSize = itemSize + item.Margins.CrossSum;
+            if (item.HasBaselineAlignment)
+            {
+                var ascent = result is null
+                    ? ComputeAscent(item, FlexBaselines.Synthesize(item.BaselineDirection, _style, itemSize), itemSize)
+                    : ComputeAscent(item, result.Box);
+                var descent = marginSize - ascent;
+                if (item.IsInMajorBaselineGroup)
+                {
+                    line.MajorBaseline = Max(line.MajorBaseline, ascent);
+                    majorDescent = Max(majorDescent, descent);
+                    marginSize = line.MajorBaseline.Value + majorDescent.Value;
+                }
+                else
+                {
+                    line.MinorBaseline = Max(line.MinorBaseline, ascent);
+                    minorDescent = Max(minorDescent, descent);
+                    marginSize = line.MinorBaseline.Value + minorDescent.Value;
+                }
+            }
+
+            crossSize = LayoutUnit.Max(crossSize, marginSize);
+        }
+
+        line.FreeSpace = freeSpace;
+        line.CrossSize = definiteCrossSize ?? crossSize;
+
+        static LayoutUnit Max(LayoutUnit? first, LayoutUnit second)
+        {
+            return first is { } value
+                ? LayoutUnit.Max(value, second)
+                : second;
+        }
+    }
+
+    private LayoutUnit MeasureCrossSize(FlexItem item, FlexPhase phase, out LayoutResult? result)
+    {
+        result = null;
+        var box = item.Box;
+        var space = CreateItemSpace(box, item.Alignment, item.IsInitialBlockSizeIndefinite, item.MaximumContribution, item.FlexedBorderBoxSize);
+        var borderPadding = BoxEdges.ComputeBorders(space, box) + BoxEdges.ComputePadding(space, box.Style);
+        var isMainAxisInline = box.Style.Direction.IsHorizontal == _flex.IsHorizontal;
+        if (box is LayoutReplaced replaced)
+        {
+            var size = ReplacedSizes.Compute(replaced, space, borderPadding);
+            return isMainAxisInline
+                ? size.Block
+                : size.Inline;
+        }
+
+        if (!isMainAxisInline)
+        {
+            return BoxSizes.ComputeInlineSize(space, box, borderPadding);
+        }
+
+        if (phase is FlexPhase.MeasureColumns)
+        {
+            return item.MaximumContribution!.Value;
+        }
+
+        result = box.Layout(space);
+        return _flex.IsHorizontal
+            ? result.Fragment.Size.Height
+            : result.Fragment.Size.Width;
+    }
+
+    // The distance of the baseline from the edge of the line that the group of the item counts from
+    private LayoutUnit ComputeAscent(FlexItem item, BoxFragment fragment)
+    {
+        var baseline = FlexBaselines.GetBaseline(fragment, item.BaselineDirection, _style, item.Alignment is CssValueKeyword.Last);
+        return ComputeAscent(item, baseline, fragment.GetSize(item.BaselineDirection).Block);
+    }
+
+    private LayoutUnit ComputeAscent(FlexItem item, LayoutUnit baseline, LayoutUnit blockSize)
+    {
+        var distance = _flex.IsWrapReversed != (item.Alignment is CssValueKeyword.Last)
+            ? blockSize - baseline
+            : baseline;
+        return item.IsInMajorBaselineGroup
+            ? item.Margins.CrossStart + distance
+            : item.Margins.CrossEnd + distance;
+    }
+
+    private LayoutUnit ComputeIntrinsicBlockSize(List<FlexLine> lines)
+    {
+        var size = _borderPadding.BlockSum;
+        if (lines.Count == 0)
+        {
+            if (_box.HasLineIfEmpty)
+            {
+                size += _box.FindLineHeight();
+            }
+        }
+        else if (_flex.IsColumn)
+        {
+            size += LayoutUnit.Max(LayoutUnit.Zero, lines.Max(static line => line.HypotheticalSize));
+        }
+        else
+        {
+            foreach (var line in lines)
+            {
+                size += line.CrossSize;
+            }
+
+            size += _lineGap * (lines.Count - 1);
+        }
+
+        return BoxSizes.AdjustIntrinsicBlockSize(_space, _box, _borderPadding, size);
+    }
+
+    private void PlaceLines(List<FlexLine> lines, LayoutUnit blockSize)
+    {
+        if (lines.Count == 0)
+        {
+            return;
+        }
+
+        var alignment = BoxAlignment.Create(_style.Flex.AlignContent);
+        var contentSize = _flex.IsColumn
+            ? _builder.InitialSize.Inline - _borderPadding.InlineSum
+            : blockSize - _borderPadding.BlockSum;
+        contentSize = contentSize.ClampNegativeToZero();
+        var freeSpace = contentSize - (_lineGap * (lines.Count - 1));
+        foreach (var line in lines)
+        {
+            freeSpace -= line.CrossSize;
+        }
+
+        if (!_flex.HasSeveralLines)
+        {
+            lines[0].CrossSize = contentSize;
+            freeSpace = LayoutUnit.Zero;
+        }
+        else if (freeSpace >= LayoutUnit.Zero && (alignment.IsNormal || alignment.Position is CssValueKeyword.Stretch))
+        {
+            var share = new SizeDiffuser(freeSpace, lines.Count);
+            foreach (var line in lines)
+            {
+                line.CrossSize += share.Next();
+            }
+
+            freeSpace = LayoutUnit.Zero;
+        }
+
+        var spaceBetween = FlexAlignments.GetSpaceBetween(alignment, freeSpace, lines.Count);
+        var offset = _flex.IsColumn
+            ? _borderPadding.InlineStart
+            : _borderPadding.BlockStart;
+        offset += FlexAlignments.GetStartOffset(alignment, freeSpace, lines.Count, _flex.IsWrapReversed);
+        var baselines = new FlexBaselines(_style);
+        for (var i = 0; i < lines.Count; i++)
+        {
+            PlaceItems(lines[i], offset, baselines, i == 0, i == lines.Count - 1);
+            offset += lines[i].CrossSize + spaceBetween.Next() + _lineGap;
+        }
+
+        if (_box.Traits is { HidesBaseline: true })
+        {
+            return;
+        }
+
+        _builder.FirstBaseline = baselines.First;
+        _builder.LastBaseline = baselines.Last;
+    }
+
+    private void PlaceItems(FlexLine line, LayoutUnit crossOffset, FlexBaselines baselines, bool isFirstLine, bool isLastLine)
+    {
+        if (!_flex.IsColumn)
+        {
+            baselines.AddLine(line, crossOffset, isFirstLine, isLastLine);
+        }
+
+        // Automatic margins take all of the free space, so nothing remains for the alignment.
+        var hasAutoMargins = line.AutoMarginCount > 0 && line.FreeSpace > LayoutUnit.Zero;
+        var autoMargin = hasAutoMargins
+            ? new SizeDiffuser(line.FreeSpace, line.AutoMarginCount)
+            : new SizeDiffuser();
+        var freeSpace = hasAutoMargins
+            ? LayoutUnit.Zero
+            : line.FreeSpace;
+        var alignment = _flex.ResolveJustifyContent();
+        var spaceBetween = FlexAlignments.GetSpaceBetween(alignment, freeSpace, line.Items.Count);
+        var mainOffset = _flex.IsColumn
+            ? _borderPadding.BlockStart
+            : _borderPadding.InlineStart;
+        mainOffset += FlexAlignments.GetStartOffset(alignment, freeSpace, line.Items.Count, _flex.IsReversed);
+        for (var i = 0; i < line.Items.Count; i++)
+        {
+            var item = line.Items[_flex.IsReversed
+                ? line.Items.Count - 1 - i
+                : i];
+            var space = CreateItemSpace(item.Box, item.Alignment, item.IsInitialBlockSizeIndefinite, null, item.FlexedBorderBoxSize, line.CrossSize);
+            var result = item.Box.Layout(space);
+            var size = result.Fragment.GetSize(_space.Direction);
+            var crossSize = _flex.IsColumn
+                ? size.Inline
+                : size.Block;
+            var crossSpace = line.CrossSize - crossSize - item.Margins.CrossSum;
+            var margins = ResolveAutoMargins(item, crossSpace, autoMargin);
+            mainOffset += margins.MainStart;
+            var itemOffset = crossOffset + margins.CrossStart + GetCrossOffset(item, line, crossSpace, result.Box);
+            var offset = _flex.IsColumn
+                ? new LogicalOffset(itemOffset, mainOffset)
+                : new LogicalOffset(mainOffset, itemOffset);
+            _builder.AddResult(result, offset);
+            baselines.AddItem(result.Box, offset.Block, isFirstLine, isLastLine);
+            mainOffset += item.FlexedBorderBoxSize + margins.MainEnd + spaceBetween.Next() + _itemGap;
+        }
+    }
+
+    private FlexEdges ResolveAutoMargins(FlexItem item, LayoutUnit crossSpace, SizeDiffuser autoMargin)
+    {
+        var style = item.Box.Style;
+        var margins = item.Margins;
+        var isCrossStartAuto = GetMargin(style, _flex.IsColumn ? CssLogicalSide.InlineStart : CssLogicalSide.BlockStart).IsAuto;
+        var isCrossEndAuto = GetMargin(style, _flex.IsColumn ? CssLogicalSide.InlineEnd : CssLogicalSide.BlockEnd).IsAuto;
+        var space = crossSpace.ClampNegativeToZero();
+        if (isCrossStartAuto && isCrossEndAuto)
+        {
+            margins.CrossStart = space / 2;
+            margins.CrossEnd = space / 2;
+        }
+        else if (isCrossStartAuto)
+        {
+            margins.CrossStart = space;
+        }
+        else if (isCrossEndAuto)
+        {
+            margins.CrossEnd = space;
+        }
+
+        if (GetMargin(style, _flex.IsColumn ? CssLogicalSide.BlockStart : CssLogicalSide.InlineStart).IsAuto)
+        {
+            margins.MainStart = autoMargin.Next();
+        }
+
+        if (GetMargin(style, _flex.IsColumn ? CssLogicalSide.BlockEnd : CssLogicalSide.InlineEnd).IsAuto)
+        {
+            margins.MainEnd = autoMargin.Next();
+        }
+
+        return margins;
+    }
+
+    private StyleLength GetMargin(ComputedStyle style, CssLogicalSide side)
+    {
+        return style.GetMargin(_space.Direction.Resolve(side));
+    }
+
+    // The distance of the item from the start of its line, without its margin
+    private LayoutUnit GetCrossOffset(FlexItem item, FlexLine line, LayoutUnit crossSpace, BoxFragment fragment)
+    {
+        var space = _flex.IsSafe(item.Box.Style)
+            ? crossSpace.ClampNegativeToZero()
+            : crossSpace;
+        switch (item.Alignment)
+        {
+            case CssValueKeyword.Center:
+                return space / 2;
+            case CssValueKeyword.FlowStart:
+                return LayoutUnit.Zero;
+            case CssValueKeyword.FlowEnd:
+                return space;
+            case CssValueKeyword.Stretch:
+                return _flex.IsWrapReversed
+                    ? space
+                    : LayoutUnit.Zero;
+            case CssValueKeyword.Baseline:
+            case CssValueKeyword.Last:
+                var ascent = ComputeAscent(item, fragment);
+                return item.IsInMajorBaselineGroup
+                    ? line.MajorBaseline!.Value - ascent
+                    : space - (line.MinorBaseline!.Value - ascent);
+            default:
+                throw new InvalidOperationException($"The alignment '{item.Alignment}' is not defined.");
+        }
+    }
+
+    private void AddAbsoluteBox(LayoutBox box, LayoutUnit blockSize)
+    {
+        var mainEdge = FlexAlignments.FindMainEdge(_flex.ResolveJustifyContent(), _flex.IsReversed);
+        var crossEdge = FlexAlignments.FindCrossEdge(_flex.ResolveAlignSelf(box.Style, true), _flex.IsWrapReversed);
+        var inlineEdge = _flex.IsColumn
+            ? crossEdge
+            : mainEdge;
+        var blockEdge = _flex.IsColumn
+            ? mainEdge
+            : crossEdge;
+        var size = new LogicalSize(_builder.InitialSize.Inline, blockSize).Shrink(_borderPadding);
+        var offset = new LogicalOffset(
+            _borderPadding.InlineStart + GetEdgeOffset(inlineEdge, size.Inline),
+            _borderPadding.BlockStart + GetEdgeOffset(blockEdge, size.Block));
+        _builder.OutOfFlowCandidates.Add(new OutOfFlowBox(box, new StaticPosition(offset, inlineEdge, blockEdge), _builder.Direction));
+    }
+
+    private static LayoutUnit GetEdgeOffset(StaticEdge edge, LayoutUnit size)
+    {
+        return edge switch
+        {
+            StaticEdge.Start => LayoutUnit.Zero,
+            StaticEdge.Center => size / 2,
+            StaticEdge.End => size,
+            _ => throw new ArgumentOutOfRangeException(nameof(edge), edge, "The edge is not defined."),
+        };
+    }
+
+    // The space for an item. Before its line has a height, every layout is only a measurement.
+    private ConstraintSpace CreateItemSpace(
+        LayoutBox box,
+        CssValueKeyword alignment,
+        bool isInitialBlockSizeIndefinite,
+        LayoutUnit? inlineSize = null,
+        LayoutUnit? mainSize = null,
+        LayoutUnit? lineCrossSize = null)
+    {
+        var builder = new ConstraintSpaceBuilder(_style, box.Style, _box.Tree, true, _space.IsMeasuring || lineCrossSize is null);
+        var availableSize = _childAvailableSize;
+        var percentageSize = _percentageSize;
+        if (_flex.BalancedLineCount is { } count)
+        {
+            availableSize = DivideCrossSize(availableSize, count);
+        }
+
+        if (_flex.IsColumn)
+        {
+            if (inlineSize is { } knownSize)
+            {
+                availableSize.Inline = knownSize;
+                builder.IsFixedInlineSize = true;
+            }
+            else
+            {
+                availableSize.Inline = lineCrossSize ?? availableSize.Inline;
+            }
+
+            if (mainSize is { } finalSize)
+            {
+                availableSize.Block = finalSize;
+                builder.IsFixedBlockSize = true;
+            }
+        }
+        else
+        {
+            availableSize.Block = lineCrossSize ?? availableSize.Block;
+            if (mainSize is { } finalSize)
+            {
+                availableSize.Inline = finalSize;
+                builder.IsFixedInlineSize = true;
+            }
+        }
+
+        var hasCrossSize = lineCrossSize is not null || (!_flex.HasSeveralLines && IsCrossSizeDefinite);
+        if (hasCrossSize && alignment is CssValueKeyword.Stretch)
+        {
+            if (_flex.IsColumn)
+            {
+                builder.InlineAutoBehavior = AutoSizeBehavior.StretchExplicit;
+            }
+            else
+            {
+                builder.BlockAutoBehavior = AutoSizeBehavior.StretchExplicit;
+            }
+        }
+
+        if (isInitialBlockSizeIndefinite)
+        {
+            builder.IsInitialBlockSizeIndefinite = true;
+            if (mainSize is null)
+            {
+                availableSize.Block = LayoutUnit.Indefinite;
+                percentageSize.Block = LayoutUnit.Indefinite;
+            }
+        }
+
+        builder.AvailableSize = availableSize;
+        builder.PercentageSize = percentageSize;
+        return builder.Build();
+    }
+
+    private LogicalSize DivideCrossSize(LogicalSize size, int count)
+    {
+        var gaps = _lineGap * (count - 1);
+        if (_flex.IsColumn)
+        {
+            if (!size.Inline.IsIndefinite)
+            {
+                size.Inline = (size.Inline - gaps) / count;
+            }
+        }
+        else if (!size.Block.IsIndefinite)
+        {
+            size.Block = (size.Block - gaps) / count;
+        }
+
+        return size;
+    }
+}

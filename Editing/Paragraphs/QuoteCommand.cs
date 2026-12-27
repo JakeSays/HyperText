@@ -1,0 +1,26 @@
+using Std.Html.Editing.Commands;
+using Std.Html.Editing.Content;
+
+namespace Std.Html.Editing.Paragraphs;
+
+// Puts the selected paragraphs into a quote, or moves them out of one.
+internal sealed class QuoteCommand : ContentCommand
+{
+    internal override bool IsAllowedInPlainText => true;
+
+    protected override void Change(EditSession session)
+    {
+        var editor = new QuoteEditor(session);
+        var blocks = new BlockEditor(session);
+        var paragraphs = blocks.PrepareSelected();
+        if (paragraphs.TrueForAll(paragraph => editor.FindQuote(paragraph) is not null))
+        {
+            blocks.ChangeSelected(editor.Lift);
+            return;
+        }
+
+        var keeper = new SelectionKeeper(session);
+        editor.Wrap(paragraphs);
+        keeper.Restore();
+    }
+}

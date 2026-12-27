@@ -1,0 +1,250 @@
+using System;
+using System.Collections.Generic;
+using System.Threading;
+using System.Threading.Tasks;
+using Avalonia.Threading;
+using Std.Html.Controls.Resources;
+using Std.Html.Dom.Addresses;
+using Std.Html.Parsing;
+
+namespace Std.Html.Controls.Messages;
+
+// Loading messages, and the files that they refer to
+public abstract partial class MessageControl
+{
+    // The addresses of style sheets that the host already knows about
+    private readonly HashSet<string> _requestedSheets = new(StringComparer.Ordinal);
+
+    // The preparation of the next message, while it runs
+    private CancellationTokenSource? _preparation;
+
+    // The settings of the last layout. The next message is prepared for the same ones.
+    private PageSettings? _settings;
+
+    private bool _isUpdatePending;
+
+    /// <summary>
+    /// Requests all files again that were not available. A host calls this after the user has allowed remote images.
+    /// </summary>
+    public void ReloadResources()
+    {
+        if (_message is null)
+        {
+            return;
+        }
+
+        _requestedSheets.Clear();
+        _message.Images.ForgetFailures();
+        _message.Images.IsBlocking = ResourceProvider is null;
+        _message.Invalidate();
+        ScheduleUpdate();
+    }
+
+    // Removes the current message, and stops the preparation of another one.
+    private protected void RemoveMessage()
+    {
+        _preparation?.Cancel();
+        _preparation = null;
+        Show(null);
+    }
+
+    // An absolute address in its usual form
+    private protected static string? NormalizeAddress(string? address)
+    {
+        return address is null
+            ? null
+            : WebAddress.Parse(address)?.Href ?? throw new ArgumentException($"'{address}' is not an absolute address.", nameof(address));
+    }
+
+    // Displays a message. The caller supplies its text, and everything else happens in the background.
+    private protected async Task<LoadOutcome> LoadMessage(Func<CancellationToken, Task<MessageSource>> createSource, string? address)
+    {
+        // The setting has to be valid before anything starts.
+        var baseAddress = NormalizeAddress(address);
+        var limits = Limits;
+        var settings = _settings ?? CreateSettings(Bounds.Width);
+        var isBlocking = ResourceProvider is null;
+        _preparation?.Cancel();
+        var preparation = new CancellationTokenSource(limits.MaximumLoadTime);
+        _preparation = preparation;
+        Message? message = null;
+        var isSourceComplete = true;
+        try
+        {
+            var source = await createSource(preparation.Token);
+            isSourceComplete = source.IsComplete;
+            message = await Task.Run(() => Prepare(source, baseAddress, settings, limits, isBlocking, preparation.Token));
+        }
+        catch (OperationCanceledException) when (preparation.IsCancellationRequested)
+        {
+            // The message is empty in this case, and the reason decides about the rest.
+        }
+
+        var isCurrent = _preparation == preparation;
+        preparation.Dispose();
+        if (!isCurrent)
+        {
+            message?.Dispose();
+            return LoadOutcome.Canceled;
+        }
+
+        _preparation = null;
+        Show(message);
+        return message switch
+        {
+            null => LoadOutcome.TimedOut,
+            { ParseOutcome: HtmlParseOutcome.Complete } when isSourceComplete => LoadOutcome.Complete,
+            _ => LoadOutcome.Incomplete,
+        };
+    }
+
+    // Runs in the background, so nothing in here can use the control.
+    private protected static Message Prepare(
+        MessageSource source,
+        string? baseAddress,
+        PageSettings settings,
+        MessageLimits limits,
+        bool isBlocking,
+        CancellationToken cancellationToken)
+    {
+        var result = new HtmlParser(limits.Parser).ParseDocument(source.Markup, cancellationToken);
+        cancellationToken.ThrowIfCancellationRequested();
+        if (baseAddress is not null)
+        {
+            result.Document.Address = baseAddress;
+        }
+
+        var message = new Message(result, settings, limits);
+        message.Images.IsBlocking = isBlocking;
+        foreach (var image in source.Images)
+        {
+            message.AddImage(image);
+        }
+
+        message.Render(settings, cancellationToken);
+        return message;
+    }
+
+    private void Show(Message? message)
+    {
+        EndDrag();
+        _message?.Dispose();
+        _message = message;
+        _requestedSheets.Clear();
+        OnMessageChanged();
+        ClearHover();
+        ClearSearch();
+        ReportSelection();
+        InvalidateMeasure();
+        InvalidateVisual();
+    }
+
+    // The control displays another message or none from now on.
+    private protected virtual void OnMessageChanged()
+    {
+    }
+
+    // The document has changed, and the page follows with the next layout.
+    private protected void UpdatePage()
+    {
+        _message?.ApplyChanges();
+        InvalidateMeasure();
+        InvalidateVisual();
+    }
+
+    // Requests everything from the host that the last layout was missing.
+    private void RequestFiles(Message message)
+    {
+        if (ResourceProvider is not { } provider)
+        {
+            return;
+        }
+
+        foreach (var request in message.Images.TakeRequests())
+        {
+            var imageRequest = new ResourceRequest(ResourceKind.Image, request.Text, request.Address, request.Width, request.Height);
+            _ = AddImage(message, provider, imageRequest);
+        }
+
+        foreach (var address in message.Styles.ExternalSheets.MissingAddresses)
+        {
+            if (_requestedSheets.Add(address))
+            {
+                _ = AddStyleSheet(message, provider, new ResourceRequest(ResourceKind.StyleSheet, address, address, null, null));
+            }
+        }
+    }
+
+    private async Task AddImage(Message message, ResourceProvider provider, ResourceRequest request)
+    {
+        var lifetime = message.Lifetime;
+        var content = await LoadFile(provider, request, lifetime);
+        if (lifetime.IsCancellationRequested)
+        {
+            return;
+        }
+
+        if (content is null)
+        {
+            message.Images.AddFailure(request.Address);
+        }
+        else
+        {
+            // Large images need a while, so this happens in the background as well.
+            await Task.Run(() => message.Images.Add(request.Address, content.Data));
+        }
+
+        if (!lifetime.IsCancellationRequested)
+        {
+            message.Invalidate();
+            ScheduleUpdate();
+        }
+    }
+
+    private async Task AddStyleSheet(Message message, ResourceProvider provider, ResourceRequest request)
+    {
+        var lifetime = message.Lifetime;
+        var content = await LoadFile(provider, request, lifetime);
+        if (!lifetime.IsCancellationRequested)
+        {
+            var text = content is null
+                ? null
+                : StyleSheetDecoder.Decode(content);
+            message.Styles.AddExternalSheet(request.Address, text);
+            message.Invalidate();
+            ScheduleUpdate();
+        }
+    }
+
+    // The code of the host can fail for many reasons, for example if the network is missing. The message then lacks the file.
+    private protected static async Task<ResourceContent?> LoadFile(ResourceProvider provider, ResourceRequest request, CancellationToken cancellationToken)
+    {
+        try
+        {
+            return await provider.Load(request, cancellationToken);
+        }
+        catch (Exception exception) when (exception is not OutOfMemoryException)
+        {
+            return null;
+        }
+    }
+
+    // Many files can arrive at nearly the same time, so a single layout serves all of them.
+    private void ScheduleUpdate()
+    {
+        if (_isUpdatePending)
+        {
+            return;
+        }
+
+        _isUpdatePending = true;
+        Dispatcher.UIThread.Post(Update, DispatcherPriority.Background);
+    }
+
+    private void Update()
+    {
+        _isUpdatePending = false;
+        InvalidateMeasure();
+        InvalidateVisual();
+    }
+}

@@ -1,0 +1,144 @@
+#data
+<script>hello
+#document
+| <html>
+|   <head>
+|     <script>
+|       "hello"
+|   <body>
+
+#data
+<html onload="2+2"><body onload="3+3"><div>hello
+#document
+| <html>
+|   onload="2+2"
+|   <head>
+|   <body>
+|     onload="3+3"
+|     <div>
+|       "hello"
+
+#data
+<div data-xyz="1" id="2" title="3">
+#config
+{ "attributes": ["id"] }
+#document
+| <html>
+|   <head>
+|   <body>
+|     <div>
+|       data-xyz="1"
+|       id="2"
+
+#data
+<div>a<!-- xx -->b
+#config
+{ }
+#document
+| <html>
+|   <head>
+|   <body>
+|     <div>
+|       "a"
+|       <!-- xx -->
+|       "b"
+
+#data
+<html onload="2 + 2"><div>a
+#config
+{ "replaceWithChildrenElements": ["html"], "removeElements": [] }
+#error
+TypeError
+
+#data
+<div>a<!-- xx -->b
+#document
+| <html>
+|   <head>
+|   <body>
+|     <div>
+|       "a"
+|       <!-- xx -->
+|       "b"
+
+#data
+<!-- 1 --><html><body>x<!-- 2 --></body></html><!-- 3 -->
+#document
+| <!-- 1 -->
+| <html>
+|   <head>
+|   <body>
+|     "x"
+|     <!-- 2 -->
+| <!-- 3 -->
+
+#data
+a<template>x</template>b
+#config
+{ "replaceWithChildrenElements": ["template"] }
+#document
+| <html>
+|   <head>
+|   <body>
+|     "ab"
+
+#data
+<noscript><p>x</noscript>y
+#document
+| <html>
+|   <head>
+|     <noscript>
+|   <body>
+|     <p>
+|       "xy"
+
+#data
+<head><meta></head><body>x
+#config
+{ "replaceWithChildrenElements": ["head"] }
+#document
+| <html>
+|   <meta>
+|   <body>
+|     "x"
+
+#data
+<head></head><body>x<p>y
+#config
+{ "replaceWithChildrenElements": ["body"] }
+#document
+| <html>
+|   <head>
+|   "x"
+|   <p>
+|     "y"
+
+#data
+<head></head><meta><body>x
+#config
+{ "replaceWithChildrenElements": ["head"] }
+#document
+| <html>
+|   <meta>
+|   <body>
+|     "x"
+
+#data
+<div></div><frameset>
+#config
+{ "replaceWithChildrenElements": ["body"] }
+#document
+| <html>
+|   <head>
+|   <div>
+|   <frameset>
+
+#data
+<div></div><frameset>
+#config
+{ "removeElements": ["body"] }
+#document
+| <html>
+|   <head>
+|   <frameset>
+

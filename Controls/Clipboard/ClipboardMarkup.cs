@@ -1,0 +1,104 @@
+using System;
+using System.Globalization;
+using System.Text;
+using Avalonia.Input;
+
+namespace Std.Html.Controls.Clipboard;
+
+// HTML on the clipboard. Avalonia does not have a format for it, and each platform has its own.
+internal static class ClipboardMarkup
+{
+    private const string WindowsName = "HTML Format";
+    private const string AppleName = "public.html";
+    private const string UsualName = "text/html";
+
+    // If this element is missing, some programs expect an old encoding.
+    private const string EncodingElement = "<meta charset=\"utf-8\">";
+
+    private const string FragmentStart = "<!--StartFragment-->";
+    private const string FragmentEnd = "<!--EndFragment-->";
+
+    public static DataFormat<byte[]> Format { get; } = DataFormat.CreateBytesPlatformFormat(FindName());
+
+    // The markup is a part of the content of a body.
+    public static byte[] Encode(string markup)
+    {
+        return OperatingSystem.IsWindows()
+            ? EncodeForWindows(markup)
+            : Encoding.UTF8.GetBytes(EncodingElement + markup);
+    }
+
+    // The markup from another program. It can be a whole document or only a part of one.
+    public static string Decode(byte[] content)
+    {
+        const string StartName = "StartHTML:";
+        var start = 0;
+        if (OperatingSystem.IsWindows())
+        {
+            // A negative number or a missing one means that the text lacks the elements around the selection.
+            start = int.Max(0, FindNumber(content, StartName) ?? FindNumber(content, "StartFragment:") ?? 0);
+        }
+
+        var text = content.AsSpan(int.Min(start, content.Length)).TrimEnd((byte)0);
+
+        // On Linux, some programs use two bytes for each character.
+        if (text.StartsWith(Encoding.Unicode.Preamble))
+        {
+            return Encoding.Unicode.GetString(text[Encoding.Unicode.Preamble.Length..]);
+        }
+
+        return text.Contains((byte)0)
+            ? Encoding.Unicode.GetString(content)
+            : Encoding.UTF8.GetString(text);
+    }
+
+    // A number in the header of the Windows format
+    private static int? FindNumber(ReadOnlySpan<byte> content, string name)
+    {
+        const int MaximumHeaderLength = 500;
+        var header = Encoding.UTF8.GetString(content[..int.Min(content.Length, MaximumHeaderLength)]);
+        var index = header.IndexOf(name, StringComparison.OrdinalIgnoreCase);
+        if (index < 0)
+        {
+            return null;
+        }
+
+        var digits = header.AsSpan(index + name.Length);
+        var end = digits.IndexOfAny('\r', '\n');
+        return int.TryParse(end < 0 ? digits : digits[..end], NumberStyles.Integer, CultureInfo.InvariantCulture, out var number)
+            ? number
+            : null;
+    }
+
+    private static string FindName()
+    {
+        if (OperatingSystem.IsWindows())
+        {
+            return WindowsName;
+        }
+
+        return OperatingSystem.IsMacOS()
+            ? AppleName
+            : UsualName;
+    }
+
+    // The text starts with the positions of its parts, counted in bytes. All numbers have the same length, so that the header has
+    // the same length as well.
+    private static byte[] EncodeForWindows(string markup)
+    {
+        const string DocumentStart = "<html><body>" + FragmentStart;
+        const string DocumentEnd = FragmentEnd + "</body></html>";
+        var headerLength = CreateHeader(0, 0, 0, 0).Length;
+        var fragmentStart = headerLength + DocumentStart.Length;
+        var fragmentEnd = fragmentStart + Encoding.UTF8.GetByteCount(markup);
+        var header = CreateHeader(headerLength, fragmentEnd + DocumentEnd.Length, fragmentStart, fragmentEnd);
+        return Encoding.UTF8.GetBytes(header + DocumentStart + markup + DocumentEnd);
+    }
+
+    private static string CreateHeader(int start, int end, int fragmentStart, int fragmentEnd)
+    {
+        return string.Create(
+            CultureInfo.InvariantCulture,
+            $"Version:0.9\r\nStartHTML:{start:D10}\r\nEndHTML:{end:D10}\r\nStartFragment:{fragmentStart:D10}\r\nEndFragment:{fragmentEnd:D10}\r\n");
+    }
+}

@@ -1,0 +1,16 @@
+using Std.Html.Painting.Display;
+using Std.Html.Painting.Geometry;
+
+namespace Std.Html.Painting.Filters;
+
+// Draws the first input on top of the second one.
+internal sealed class BlendFilter : PaintFilter
+{
+    public PaintBlendMode Mode { get; }
+
+    public BlendFilter(PaintFilter? foreground, PaintFilter? background, PaintBlendMode mode, PaintRect? area)
+        : base([foreground, background], area)
+    {
+        Mode = mode;
+    }
+}

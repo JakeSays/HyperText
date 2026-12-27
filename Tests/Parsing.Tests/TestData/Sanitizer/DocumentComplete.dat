@@ -1,0 +1,10 @@
+#data
+<!DOCTYPE html>
+text
+#document
+| <!DOCTYPE html "" "">
+| <html>
+|   <head>
+|   <body>
+|     "text"
+

@@ -1,0 +1,556 @@
+# Hints of the Compact Encoding Detector, https://github.com/google/compact_enc_det
+# Copyright 2016 Google Inc. Licensed under the Apache License, Version 2.0.
+# Every line contains the scores of the likely encodings.
+
+# By top-level domain, of which only the first four letters and digits count
+domain ac Ascii=160 Iso88591=154 Utf8=161 Gb2312=101 Windows1252=146 EucKr=143 ShiftJis=177 EucJp=162 Windows1251=86 Windows1256=138 Iso885911=86 Iso2022Jp=135
+domain ad Ascii=166 Iso88591=182 Utf8=147 Windows1252=168 ShiftJis=116 Iso885915=93 Windows932=93
+domain ae Ascii=164 Iso88591=129 Utf8=172 Gb2312=66 Windows1252=134 ShiftJis=91 Iso88592=79 Windows1251=74 Windows1256=181 Windows1250=59 Iso88599=82
+domain aero Ascii=175 Iso88591=171 Utf8=171 Windows1252=152 EucKr=106 EucJp=106 Windows1251=150 Iso88599=106
+domain af Ascii=182 Iso88591=149 Utf8=175 Windows1252=140 Windows1256=128 Iso88599=98
+domain ag Ascii=168 Iso88591=180 Utf8=162 Windows1252=154 ShiftJis=149 EucJp=134 Windows1251=96 Iso885915=122
+domain ai Ascii=184 Iso88591=143 Utf8=155 Windows1252=157 ShiftJis=140 EucJp=151 Iso88592=144 Iso2022Jp=103
+domain al Ascii=172 Iso88591=153 Utf8=174 Windows1252=161 Big5=87 Iso88599=87 Windows1257=167 Iso88597=87
+domain am Ascii=172 Iso88591=154 Utf8=171 Gb2312=104 Windows1252=157 EucKr=88 ShiftJis=130 EucJp=86 Windows1251=172 Windows1256=90
+domain an Ascii=182 Iso88591=173 Utf8=148 Windows1252=153
+domain ao Ascii=159 Iso88591=181 Utf8=171 Windows1252=159
+domain aq Ascii=183 Iso88591=169 Utf8=156 Windows1252=138 Windows1251=151
+domain ar Ascii=160 Iso88591=185 Utf8=158 Windows1252=152 EucKr=85 ShiftJis=44 Big5=40 Iso88592=38 Windows1251=39 Windows1250=46 Iso885915=66
+domain as Ascii=169 Iso88591=183 Utf8=159 Windows1252=148 ShiftJis=82 Iso88592=100 Windows1251=82 Windows1250=125 Iso88599=116 Windows1257=82
+domain at Ascii=161 Iso88591=184 Utf8=165 Windows1252=154 ShiftJis=72 Iso88592=81 Windows1256=69 Windows1250=83 Iso88599=74 Iso885915=98
+domain au Ascii=184 Iso88591=163 Utf8=159 Gb2312=78 Windows1252=154 EucKr=85 ShiftJis=84 EucJp=62 Big5=94 Windows1256=48 Windows1250=61 Iso885915=54
+domain aw Ascii=182 Iso88591=162 Utf8=170 Windows1252=153
+domain ax Ascii=157 Iso88591=186 Utf8=162 Windows1252=144
+domain az Ascii=154 Iso88591=125 Utf8=184 Windows1252=134 Windows1251=168 Windows1256=84 Windows1250=84 Iso88599=145 Koi8R=76 Windows1254=108
+domain ba Ascii=160 Iso88591=126 Utf8=178 Windows1252=120 Iso88592=137 Windows1251=102 Windows1256=73 Windows1250=177
+domain bb Ascii=186 Iso88591=160 Utf8=127 Windows1252=160
+domain bd Ascii=189 Iso88591=148 Utf8=140 Windows1252=138
+domain be Ascii=177 Iso88591=176 Utf8=161 Windows1252=157 ShiftJis=95 Iso88592=78 Windows1251=80 Windows1250=77 Iso88599=89 Iso885915=95
+domain bf Ascii=159 Iso88591=185 Utf8=99 Windows1252=166
+domain bg Ascii=150 Iso88591=112 Utf8=171 Gb2312=74 Windows1252=116 Windows1251=185 Windows1250=79 Koi8R=68 Windows1254=69 Iso88595=84
+domain bh Ascii=159 Iso88591=148 Utf8=165 Windows1252=132 ShiftJis=83 Windows1256=184 Iso88596=112
+domain bi Ascii=164 Iso88591=165 Utf8=184 Windows1252=130 EucKr=101
+domain biz Ascii=174 Iso88591=165 Utf8=161 Gb2312=119 Windows1252=150 EucKr=127 ShiftJis=149 EucJp=156 Big5=122 Iso88592=142 Windows1251=139 Windows1256=128 Windows1250=128 Iso88599=146
+domain bj Ascii=155 Iso88591=182 Utf8=138 Windows1252=175
+domain bm Ascii=187 Iso88591=149 Utf8=160 Gb2312=90 Windows1252=149
+domain bn Ascii=184 Iso88591=152 Utf8=166 Gb2312=109 Windows1252=160
+domain bo Ascii=154 Iso88591=186 Utf8=159 Windows1252=156
+domain br Ascii=156 Iso88591=186 Utf8=156 Gb2312=31 Windows1252=149 EucKr=33 ShiftJis=67 Big5=28 Iso88592=32 Windows1251=23 Windows1256=14 Windows1250=43 Iso885915=90
+domain bs Ascii=178 Iso88591=180 Utf8=156 Windows1252=118
+domain bt Ascii=185 Iso88591=150 Utf8=167 Windows1252=148 ShiftJis=111
+domain bw Ascii=187 Iso88591=155 Utf8=136 Windows1252=157
+domain by Ascii=138 Iso88591=123 Utf8=164 Windows1252=116 Iso88592=93 Windows1251=182 Windows1250=75 Iso885915=95 Koi8R=169
+domain bz Ascii=175 Iso88591=159 Utf8=161 Windows1252=144 EucKr=137 ShiftJis=164 EucJp=158 Big5=140 Iso88592=101 Windows1251=141 Windows1256=100 Windows1250=112 Koi8R=126
+domain ca Ascii=179 Iso88591=172 Utf8=160 Gb2312=91 Windows1252=155 EucKr=95 ShiftJis=73 Big5=86 Iso88592=60 Windows1251=93 Windows1256=72 Windows1250=66 Iso885915=148
+domain cat Ascii=154 Iso88591=180 Utf8=173 Windows1252=159 ShiftJis=48 Windows1251=48 Iso885911=48 Iso885915=110
+domain cc Ascii=157 Iso88591=171 Utf8=173 Gb2312=155 Windows1252=134 EucKr=128 ShiftJis=144 EucJp=158 Big5=146 Windows1256=138 Iso88599=122 Gbk=117
+domain cd Ascii=174 Iso88591=162 Utf8=178 Gb2312=90 Windows1252=149 EucKr=90 ShiftJis=143 EucJp=100 Big5=90 Windows1251=125 Windows1250=116 Iso885911=90
+domain cg Ascii=131 Iso88591=141 Utf8=190 Windows1252=131
+domain ch Ascii=170 Iso88591=182 Utf8=161 Gb2312=76 Windows1252=154 ShiftJis=70 Iso88592=73 Windows1251=62 Windows1256=65 Windows1250=68 Iso88599=67 Iso885915=102
+domain ci Ascii=156 Iso88591=174 Utf8=179 Windows1252=161
+domain ck Ascii=186 Iso88591=156 Utf8=158 Windows1252=154
+domain cl Ascii=164 Iso88591=185 Utf8=156 Windows1252=151 ShiftJis=62 Iso88592=27 Windows1251=27 Windows1256=45 Windows1250=52 Iso88599=43 Iso885911=33 Iso885915=59
+domain cm Ascii=147 Iso88591=189 Utf8=100 Windows1252=151 Iso885915=108
+domain cn Ascii=140 Iso88591=92 Utf8=167 Gb2312=186 Windows1252=79 EucKr=72 ShiftJis=87 EucJp=60 Big5=141 Windows1251=78 Windows1256=79 Gbk=100
+domain co Ascii=168 Iso88591=183 Utf8=163 Windows1252=145 EucKr=39 Iso88592=63 Windows1256=47 Windows1250=42 Iso88599=42 Iso88597=39
+domain com Ascii=178 Iso88591=165 Utf8=167 Gb2312=148 Windows1252=148 EucKr=135 ShiftJis=135 EucJp=125 Big5=130 Windows1251=110 Windows1256=137 Iso88599=127 Iso885911=112
+domain coop Ascii=175 Iso88591=168 Utf8=160 Windows1252=156 EucKr=117 ShiftJis=167 EucJp=134 Iso885915=120
+domain cr Ascii=153 Iso88591=183 Utf8=173 Windows1252=132 Iso88599=40 Iso885915=40
+domain cu Ascii=160 Iso88591=183 Utf8=159 Windows1252=166 Windows1251=49 Windows1256=69 Windows1250=69
+domain cv Ascii=144 Iso88591=188 Utf8=143 Windows1252=152
+domain cx Ascii=174 Iso88591=162 Utf8=165 Windows1252=135 EucKr=118 ShiftJis=159 EucJp=154 Big5=131 Iso88599=133 Iso885915=126 Iso2022Jp=153
+domain cy Ascii=170 Iso88591=136 Utf8=172 Windows1252=134 Windows1251=99 Iso88599=92 Iso88597=158 Windows1254=82 Windows1253=174
+domain cz Ascii=143 Iso88591=116 Utf8=178 Windows1252=86 Iso88592=140 Windows1251=74 Windows1250=181 Macintosh=63 Ibm852=65
+domain de Ascii=164 Iso88591=183 Utf8=164 Gb2312=64 Windows1252=154 EucKr=54 Iso88592=75 Windows1251=77 Windows1256=67 Windows1250=77 Iso88599=79 Iso885915=121
+domain dj Ascii=163 Iso88591=173 Utf8=169 Gb2312=144 Windows1252=162 EucKr=125 ShiftJis=122 EucJp=104 Windows1251=160 Windows1250=94 Windows932=94
+domain dk Ascii=157 Iso88591=184 Utf8=167 Windows1252=147 ShiftJis=57 Iso88592=56 Windows1251=52 Windows1256=87 Windows1250=67 Iso88599=61 Iso885915=84
+domain dm Ascii=188 Iso88591=118 Utf8=163 Windows1252=131
+domain do Ascii=164 Iso88591=182 Utf8=169 Gb2312=107 Windows1252=147 Big5=67 Iso885915=87
+domain dz Ascii=158 Iso88591=182 Utf8=141 Windows1252=161 Windows1256=166 Windows1250=78 Iso88596=88
+domain ec Ascii=162 Iso88591=186 Utf8=156 Windows1252=150 Big5=60 Iso88592=50 Windows1251=90 Windows1256=50 Windows1250=60
+domain edu Ascii=187 Iso88591=151 Utf8=153 Gb2312=81 Windows1252=148 EucKr=107 ShiftJis=73 Big5=78 Windows1256=79 Iso88599=76 Iso885911=65 Iso885915=68
+domain ee Ascii=151 Iso88591=175 Utf8=180 Windows1252=149 Iso88592=111 Windows1251=120 Iso885915=130 Windows1257=135 Iso885913=94 Iso88594=101
+domain eg Ascii=159 Iso88591=122 Utf8=167 Gb2312=85 Windows1252=125 Windows1256=185 Iso885915=40 Windows1257=40 Windows1253=40
+domain es Ascii=159 Iso88591=184 Utf8=168 Gb2312=34 Windows1252=145 ShiftJis=43 Big5=24 Iso88592=51 Windows1251=77 Windows1256=49 Windows1250=35 Iso885915=108
+domain et Ascii=181 Iso88591=154 Utf8=168 Windows1252=166 ShiftJis=126
+domain eu Ascii=168 Iso88591=164 Utf8=181 Windows1252=145 Iso88592=141 Windows1251=105 Windows1250=139 Iso88599=106 Iso885915=120 Iso88597=120
+domain fi Ascii=158 Iso88591=183 Utf8=170 Windows1252=150 Windows1251=70 Windows1250=49 Iso885915=105 Windows1257=49
+domain fj Ascii=186 Iso88591=139 Utf8=159 Gb2312=89 Windows1252=160
+domain fk Ascii=186 Iso88591=166 Windows1252=150
+domain fm Ascii=145 Iso88591=146 Utf8=188 Windows1252=130 ShiftJis=125 EucJp=109 Iso88592=134 Windows1251=106 Windows1257=103
+domain fo Ascii=147 Iso88591=188 Utf8=156 Windows1252=140 Windows1250=87 Iso885915=81
+domain fr Ascii=159 Iso88591=179 Utf8=175 Windows1252=153 ShiftJis=55 EucJp=50 Big5=50 Iso88592=53 Windows1251=65 Windows1256=79 Windows1250=53 Iso885915=119
+domain ga Ascii=168 Iso88591=182 Utf8=165 Windows1252=149
+domain gd Ascii=181 Iso88591=172 Utf8=154 Gb2312=128 Windows1252=138 Iso88599=151
+domain ge Ascii=165 Iso88591=125 Utf8=186 Windows1252=141 EucJp=88 Windows1251=139 Windows1250=113 Iso885915=79 Iso88595=76
+domain gg Ascii=173 Iso88591=169 Utf8=176 Windows1252=149 ShiftJis=96 Iso885915=147
+domain gh Ascii=172 Iso88591=179 Utf8=153 Windows1252=166
+domain gi Ascii=179 Iso88591=161 Utf8=161 Windows1252=156 Iso885915=168
+domain gl Ascii=167 Iso88591=178 Utf8=170 Windows1252=161 ShiftJis=67 Big5=77 Iso885915=112
+domain gm Ascii=184 Iso88591=137 Utf8=160 Windows1252=167
+domain gn Ascii=170 Iso88591=184 Utf8=137 Windows1252=157
+domain gov Ascii=189 Iso88591=146 Utf8=148 Gb2312=34 Windows1252=135 ShiftJis=46 Windows1251=54 Windows1256=21 Windows1250=46 Iso885911=20 Iso885915=31 Windows1257=14
+domain gp Ascii=152 Iso88591=159 Utf8=187 Windows1252=131
+domain gr Ascii=161 Iso88591=127 Utf8=168 Gb2312=69 Windows1252=128 Iso88592=73 Windows1251=84 Windows1250=68 Iso88599=69 Iso88597=181 Windows1253=158
+domain gs Ascii=176 Iso88591=147 Utf8=152 Gb2312=104 Windows1252=136 ShiftJis=162 EucJp=167 Big5=117 Iso88599=153 Iso885911=152 Windows932=102
+domain gt Ascii=163 Iso88591=182 Utf8=169 Windows1252=149 EucKr=61 Iso885915=61
+domain gu Ascii=185 Iso88591=160 Utf8=125 Windows1252=165 ShiftJis=125
+domain gy Ascii=188 Iso88591=130 Utf8=162 Windows1252=135
+domain hk Ascii=166 Iso88591=108 Utf8=163 Gb2312=160 Windows1252=107 EucKr=56 ShiftJis=83 Big5=181 Gbk=115 Gb18030=61 Big5Hkscs=73
+domain hm Ascii=168 Iso88591=158 Utf8=170 Gb2312=103 Windows1252=103 ShiftJis=172 EucJp=159 Big5=149
+domain hn Ascii=161 Iso88591=183 Utf8=166 Windows1252=156 Windows1251=77 Iso885911=77
+domain hr Ascii=153 Iso88591=103 Utf8=167 Windows1252=103 Iso88592=157 Windows1251=32 Windows1250=184 Macintosh=38 Ibm852=50
+domain ht Ascii=149 Iso88591=151 Utf8=188 Windows1252=146
+domain hu Ascii=162 Iso88591=164 Utf8=173 Gb2312=51 Windows1252=118 ShiftJis=61 Iso88592=167 Windows1251=74 Windows1256=64 Windows1250=167 Iso88599=53 Iso885915=58
+domain id Ascii=184 Iso88591=171 Utf8=140 Gb2312=36 Windows1252=151 EucKr=51 ShiftJis=70 Big5=44 Iso88592=31 Windows1251=31 Windows1256=123 Iso885911=41 Iso885915=75
+domain ie Ascii=179 Iso88591=166 Utf8=160 Gb2312=69 Windows1252=157 ShiftJis=70 Iso88592=103 Windows1256=50 Windows1250=74 Iso885915=163 Windows1257=54
+domain il Ascii=148 Iso88591=116 Utf8=169 Windows1252=110 EucJp=59 Windows1251=121 Windows1256=131 Windows1250=61 Windows1255=184 Iso88598=144
+domain im Ascii=183 Iso88591=142 Utf8=175 Gb2312=137 Windows1252=126 Windows1251=72 Iso88599=113
+domain in Ascii=187 Iso88591=149 Utf8=156 Gb2312=94 Windows1252=153 EucKr=97 ShiftJis=111 EucJp=103 Windows1251=96 Iso88599=105 Iso885911=77 Windows1257=76
+domain info Ascii=172 Iso88591=167 Utf8=167 Gb2312=118 Windows1252=148 ShiftJis=147 EucJp=130 Big5=112 Iso88592=144 Windows1251=145 Windows1256=130 Windows1250=156 Iso88599=120
+domain int Ascii=178 Iso88591=167 Utf8=176 Gb2312=58 Windows1252=132 Windows1251=98 Windows1256=85 Windows1250=84 Iso88597=69 Windows1253=57 Iso88595=80
+domain io Ascii=175 Iso88591=152 Utf8=172 Gb2312=168 Windows1252=133 EucKr=119 ShiftJis=131 EucJp=123 Big5=103 Windows1251=136 Windows1256=113 Iso885911=119 Iso885915=103
+domain ir Ascii=158 Iso88591=140 Utf8=181 Gb2312=85 Windows1252=126 EucKr=34 ShiftJis=60 Iso88592=50 Windows1251=50 Windows1256=174 Windows1250=54 Iso88599=62 Windows1254=82
+domain is Ascii=143 Iso88591=188 Utf8=160 Gb2312=27 Windows1252=132 ShiftJis=59 EucJp=27 Big5=47 Iso88592=27 Windows1251=37 Windows1250=50 Iso885915=27
+domain it Ascii=172 Iso88591=180 Utf8=158 Windows1252=162 ShiftJis=53 Iso88592=68 Windows1250=62 Iso885915=96 Iso2022Jp=85
+domain je Ascii=183 Iso88591=142 Utf8=171 Windows1252=158
+domain jm Ascii=184 Iso88591=166 Utf8=147 Windows1252=160
+domain jo Ascii=165 Iso88591=115 Utf8=176 Windows1252=130 Windows1251=60 Windows1256=178
+domain jobs Ascii=183 Iso88591=161 Utf8=165 Windows1252=160
+domain jp Ascii=155 Iso88591=72 Utf8=164 Gb2312=69 Windows1252=66 EucKr=75 ShiftJis=179 EucJp=173 Big5=72 Iso885911=30 Iso2022Jp=115 Windows932=99
+domain ke Ascii=185 Iso88591=154 Utf8=161 Windows1252=158 EucKr=75 ShiftJis=91 Big5=75
+domain kg Ascii=148 Iso88591=113 Utf8=159 Gb2312=103 Windows1252=131 ShiftJis=168 Windows1251=183 Windows1250=87 Iso88599=87 Koi8R=111
+domain kh Ascii=182 Iso88591=161 Utf8=161 Gb2312=83 Windows1252=165 ShiftJis=116 EucJp=115
+domain ki Ascii=184 Iso88591=172 Utf8=152 Windows1252=130 Iso88599=97
+domain kn Ascii=186 Utf8=137 Windows1252=170
+domain kr Ascii=128 Iso88591=57 Utf8=146 Gb2312=67 Windows1252=46 EucKr=190 ShiftJis=95 EucJp=58 Big5=61 Windows1250=12
+domain kw Ascii=145 Iso88591=105 Utf8=178 Windows1252=113 Windows1256=181 Iso88599=64
+domain ky Ascii=171 Iso88591=157 Utf8=182 Windows1252=154
+domain kz Ascii=141 Iso88591=123 Utf8=177 Windows1252=116 EucKr=61 Windows1251=181 Iso88599=74 Koi8R=139 Iso88595=74
+domain la Ascii=168 Iso88591=142 Utf8=171 Gb2312=171 Windows1252=113 ShiftJis=159 EucJp=106 Big5=153 Iso88599=119 Gbk=100 Windows932=126
+domain lb Ascii=179 Iso88591=149 Utf8=175 Windows1252=144 ShiftJis=53 Windows1256=159 Iso88596=63
+domain lc Ascii=171 Iso88591=168 Windows1252=181 ShiftJis=127
+domain li Ascii=173 Iso88591=181 Utf8=157 Gb2312=114 Windows1252=147 ShiftJis=95 EucJp=83 Windows1251=137 Windows1256=100 Iso88599=95 Gbk=83
+domain lk Ascii=185 Iso88591=158 Utf8=157 Windows1252=161 ShiftJis=71 EucJp=71
+domain lr Ascii=173 Iso88591=172 Utf8=138 Windows1252=177
+domain ls Ascii=183 Iso88591=163 Utf8=151 Windows1252=168
+domain lt Ascii=140 Iso88591=100 Utf8=174 Gb2312=59 Windows1252=109 EucKr=93 Iso88592=72 Windows1251=113 Windows1250=85 Windows1257=184 Iso885913=110
+domain lu Ascii=166 Iso88591=178 Utf8=173 Gb2312=71 Windows1252=159 Iso88592=66 Windows1250=84 Iso88599=63 Iso885915=83 Utf16BigEndian=59
+domain lv Ascii=151 Iso88591=109 Utf8=181 Windows1252=107 Windows1251=146 Windows1257=176 Koi8R=78 Iso885913=95 Iso88594=82
+domain ly Ascii=164 Iso88591=119 Utf8=176 Gb2312=89 Windows1252=140 EucKr=146 ShiftJis=89 Windows1251=89 Windows1256=177
+domain ma Ascii=162 Iso88591=179 Utf8=166 Windows1252=160 Windows1256=158 Windows1250=93 Iso885915=125 Windows1257=75 Iso88596=71
+domain mc Ascii=135 Iso88591=190 Utf8=115 Windows1252=137 Iso885915=71
+domain md Ascii=164 Iso88591=130 Utf8=173 Windows1252=134 ShiftJis=97 Big5=97 Iso88592=116 Windows1251=174 Windows1256=110 Windows1250=153 Koi8R=157
+domain mg Ascii=153 Iso88591=186 Utf8=133 Windows1252=166
+domain mil Ascii=186 Iso88591=154 Utf8=154 Windows1252=154 EucKr=68 ShiftJis=80 Big5=36
+domain mk Ascii=149 Iso88591=114 Utf8=171 Windows1252=115 Iso88592=63 Windows1251=160 Windows1250=102 Koi8R=182 Iso88595=86
+domain ml Ascii=133 Iso88591=189 Utf8=133 Windows1252=150 Iso88599=89
+domain mm Ascii=181 Iso88591=161 Utf8=125 Windows1252=175
+domain mn Ascii=159 Iso88591=127 Utf8=184 Gb2312=121 Windows1252=125 EucKr=79 ShiftJis=95 Big5=86 Windows1251=167
+domain mo Ascii=160 Iso88591=158 Utf8=170 Gb2312=158 Windows1252=134 ShiftJis=74 Big5=178 Gbk=89 Gb18030=54
+domain mobi Ascii=182 Iso88591=149 Utf8=170 Gb2312=127 Windows1252=125 EucKr=83 ShiftJis=160 EucJp=113 Iso88592=101 Windows1251=109 Windows1256=120 Windows932=115
+domain mp Ascii=190 Iso88591=90 Utf8=84 Windows1252=92
+domain mq Ascii=163 Iso88591=184 Utf8=149 Windows1252=165
+domain mr Ascii=155 Iso88591=171 Utf8=141 Windows1252=150 Windows1256=182
+domain ms Ascii=180 Iso88591=174 Utf8=156 Windows1252=138 EucKr=115 ShiftJis=134 EucJp=111 Big5=83 Iso88592=86 Windows1251=108 Windows1256=117 Iso88599=133
+domain mt Ascii=188 Iso88591=135 Utf8=155 Gb2312=92 Windows1252=139 Iso88592=44 Windows1251=64
+domain mu Ascii=180 Iso88591=164 Utf8=169 Gb2312=87 Windows1252=159 EucKr=77 ShiftJis=126 EucJp=112 Big5=77 Windows1251=77 Iso88599=87 Iso885915=77
+domain muse Ascii=179 Iso88591=169 Utf8=166 Gb2312=118 Windows1252=144 EucKr=86 ShiftJis=136 Big5=142 Iso88592=106 Windows1251=122
+domain mv Ascii=182 Iso88591=152 Utf8=171 Windows1252=159 Windows1256=83
+domain mw Ascii=183 Iso88591=163 Utf8=168 Gb2312=127 Windows1252=141 ShiftJis=127 Gbk=107
+domain mx Ascii=167 Iso88591=186 Utf8=148 Gb2312=69 Windows1252=147 ShiftJis=29 Big5=37 Iso88592=41 Windows1250=39 Iso885915=60
+domain my Ascii=179 Iso88591=179 Utf8=141 Gb2312=107 Windows1252=143 ShiftJis=77 EucJp=80 Big5=127 Windows1251=63 Windows1256=107 Iso88599=75 Iso885911=62
+domain mz Ascii=142 Iso88591=175 Utf8=183 Windows1252=143
+domain na Ascii=186 Iso88591=161 Utf8=151 Windows1252=156
+domain name Ascii=178 Iso88591=164 Utf8=169 Gb2312=138 Windows1252=144 EucKr=125 ShiftJis=124 EucJp=107 Iso88592=128 Windows1251=148 Windows1256=107 Windows1250=139 Iso88599=119
+domain nc Ascii=167 Iso88591=185 Utf8=140 Windows1252=158 ShiftJis=114
+domain ne Ascii=173 Iso88591=185 Utf8=128
+domain net Ascii=172 Iso88591=166 Utf8=164 Gb2312=147 Windows1252=147 EucKr=148 ShiftJis=151 EucJp=131 Big5=134 Iso88592=126 Windows1251=128 Windows1256=150 Windows1250=122 Iso88599=137 Iso885911=115
+domain nf Ascii=181 Iso88591=169 Utf8=168 Windows1252=135 Iso885915=119
+domain ng Ascii=189 Iso88591=149 Utf8=137 Windows1252=146
+domain ni Ascii=157 Iso88591=179 Utf8=169 Windows1252=168 Iso88599=64 Iso885915=54
+domain nl Ascii=178 Iso88591=174 Utf8=160 Gb2312=50 Windows1252=161 Big5=49 Iso88592=66 Windows1251=57 Windows1256=59 Windows1250=51 Iso88599=69 Iso885915=111
+domain no Ascii=153 Iso88591=184 Utf8=170 Gb2312=71 Windows1252=141 ShiftJis=49 Iso88592=52 Windows1251=62 Iso885915=112 Windows1257=51
+domain np Ascii=178 Iso88591=159 Utf8=165 Windows1252=172 ShiftJis=97
+domain nr Ascii=190 Iso88591=119 Utf8=122 Windows1252=98 Windows1250=68
+domain nu Ascii=174 Iso88591=180 Utf8=158 Windows1252=150 ShiftJis=124 EucJp=118 Windows1251=117 Windows1256=98 Windows1254=101
+domain nz Ascii=186 Iso88591=151 Utf8=162 Gb2312=95 Windows1252=151 EucKr=92 ShiftJis=90 EucJp=75 Big5=74 Iso88592=48 Windows1251=71 Windows1256=54 Windows1250=52 Iso885915=43
+domain om Ascii=154 Iso88591=138 Utf8=137 Windows1252=135 Windows1256=188
+domain org Ascii=181 Iso88591=159 Utf8=172 Gb2312=118 Windows1252=144 EucKr=126 ShiftJis=110 EucJp=105 Big5=113 Iso88592=109 Windows1251=106 Windows1256=120 Windows1250=96 Iso88599=115
+domain pa Ascii=163 Iso88591=184 Utf8=167 Windows1252=135 Windows1250=49 Iso885915=65 Koi8R=49
+domain pe Ascii=168 Iso88591=184 Utf8=157 Gb2312=58 Windows1252=153 ShiftJis=46 Big5=46 Iso88592=30 Windows1251=30 Windows1250=50
+domain pf Ascii=162 Iso88591=181 Utf8=163 Windows1252=167 ShiftJis=99
+domain pg Ascii=184 Iso88591=166 Utf8=129 Gb2312=106 Windows1252=165 ShiftJis=112
+domain ph Ascii=181 Iso88591=158 Utf8=153 Windows1252=172 EucKr=87 ShiftJis=101 EucJp=79 Big5=81 Windows1250=49 Iso885911=75 Windows874=41
+domain pk Ascii=185 Iso88591=155 Utf8=140 Windows1252=163 ShiftJis=51 Big5=153 Windows1256=41
+domain pl Ascii=137 Iso88591=98 Utf8=168 Windows1252=75 Iso88592=186 Windows1251=64 Windows1250=146 Iso88595=62
+domain pn Ascii=187 Iso88591=161 Utf8=153 Gb2312=102 Windows1252=102 EucKr=102
+domain pr Ascii=155 Iso88591=181 Utf8=175 Windows1252=148 Iso88592=101
+domain pro Ascii=179 Iso88591=158 Utf8=173 Windows1252=135 ShiftJis=101 EucJp=111 Big5=101 Windows1251=159 Iso88599=121
+domain ps Ascii=153 Iso88591=143 Utf8=157 Windows1252=159 Windows1256=185
+domain pt Ascii=153 Iso88591=181 Utf8=173 Gb2312=29 Windows1252=149 ShiftJis=33 Windows1250=54 Iso88599=64 Iso885915=144 Windows1257=35 Windows1254=29
+domain py Ascii=159 Iso88591=187 Utf8=144 Windows1252=151 EucKr=73 ShiftJis=53 Iso88592=53 Iso885915=90
+domain qa Ascii=154 Iso88591=137 Utf8=176 Windows1252=130 Windows1256=181
+domain re Ascii=138 Iso88591=180 Utf8=177 Windows1252=151 Iso885915=138
+domain ro Ascii=180 Iso88591=160 Utf8=164 Gb2312=60 Windows1252=148 EucKr=87 ShiftJis=46 EucJp=41 Iso88592=162 Windows1251=58 Windows1256=51 Windows1250=139 Iso885915=55
+domain ru Ascii=141 Iso88591=109 Utf8=161 Gb2312=86 Windows1252=103 Big5=67 Windows1251=186 Windows1256=70 Koi8R=155 Koi8U=70 Iso88595=72
+domain rw Ascii=183 Iso88591=162 Utf8=164 Windows1252=160 Windows1256=94 Iso885915=110
+domain sa Ascii=145 Iso88591=91 Utf8=172 Gb2312=63 Windows1252=105 ShiftJis=31 Windows1256=185 Iso88599=31
+domain sb Ascii=184 Iso88591=138 Utf8=173 Windows1252=139
+domain sc Ascii=181 Iso88591=158 Utf8=173 Windows1252=133 ShiftJis=141 EucJp=136 Windows1251=87 Windows1256=77 Windows1250=92
+domain sd Ascii=155 Iso88591=119 Utf8=138 Windows1252=109 Windows1256=189 Iso88596=115
+domain se Ascii=150 Iso88591=187 Utf8=160 Gb2312=35 Windows1252=130 Big5=35 Iso88592=46 Windows1251=37 Windows1256=59 Windows1250=67 Iso88599=34 Iso885915=76
+domain sg Ascii=184 Iso88591=156 Utf8=166 Gb2312=132 Windows1252=148 EucKr=76 ShiftJis=110 EucJp=80 Big5=113 Windows1250=65 Iso885911=72 Windows874=58
+domain sh Ascii=170 Iso88591=155 Utf8=161 Gb2312=169 Windows1252=132 EucKr=119 ShiftJis=161 EucJp=152 Big5=155 Iso88592=93 Iso885915=109 Gbk=111
+domain si Ascii=149 Iso88591=107 Utf8=183 Windows1252=110 Iso88592=159 Windows1251=61 Windows1250=169 Iso885915=23 Ibm852=36
+domain sk Ascii=149 Iso88591=116 Utf8=176 Windows1252=96 Big5=83 Iso88592=146 Windows1251=85 Windows1256=71 Windows1250=181 Iso88599=63 Macintosh=58
+domain sl Ascii=172 Iso88591=133 Utf8=143 Windows1252=185
+domain sm Ascii=168 Iso88591=167 Utf8=177 Windows1252=168 Iso885911=111
+domain sn Ascii=157 Iso88591=184 Utf8=159 Windows1252=162
+domain sr Ascii=166 Iso88591=173 Utf8=178 Windows1252=157 EucKr=106 Windows1250=132
+domain st Ascii=180 Iso88591=171 Utf8=157 Windows1252=136 EucKr=121 ShiftJis=153 EucJp=148 Big5=126 Windows1250=97 Iso2022Jp=78 Windows932=109
+domain su Ascii=164 Iso88591=111 Utf8=160 Windows1252=112 Windows1251=185 Koi8R=148 Koi8U=68
+domain sv Ascii=157 Iso88591=185 Utf8=165 Windows1252=143 Iso88592=60 Iso885915=60
+domain sy Ascii=130 Iso88591=94 Utf8=144 Windows1252=93 Windows1256=190
+domain sz Ascii=183 Iso88591=172 Utf8=108 Windows1252=161
+domain tc Ascii=169 Iso88591=170 Utf8=155 Gb2312=98 Windows1252=116 EucKr=141 ShiftJis=143 EucJp=122 Windows1251=103 Iso88599=171 Iso885911=155 Gbk=112
+domain tf Ascii=163 Iso88591=188 Windows1252=113
+domain tg Ascii=176 Iso88591=179 Utf8=126 Windows1252=165
+domain th Ascii=150 Iso88591=97 Utf8=147 Gb2312=62 Windows1252=103 EucKr=47 ShiftJis=82 EucJp=56 Big5=35 Windows1251=53 Iso885911=189 Windows874=118
+domain tj Ascii=171 Iso88591=116 Utf8=177 Windows1252=103 Windows1251=174 Koi8R=132
+domain tk Ascii=188 Iso88591=148 Utf8=157 Windows1252=107 ShiftJis=116 EucJp=107 Iso88592=83 Windows1251=70 Windows1250=116 Iso88599=109
+domain tl Ascii=177 Iso88591=176 Utf8=136 Gb2312=97 Windows1252=131 Iso885915=168
+domain tm Ascii=180 Iso88591=132 Utf8=173 Windows1252=130 Iso88592=90 Windows1251=164 Windows1250=90 Iso88599=90
+domain tn Ascii=159 Iso88591=162 Utf8=172 Windows1252=157 ShiftJis=75 Iso88592=59 Windows1256=176 Iso88596=59
+domain to Ascii=165 Iso88591=162 Utf8=165 Windows1252=137 EucKr=138 ShiftJis=172 EucJp=153 Big5=155 Windows1250=112 Iso885915=135 Iso2022Jp=108
+domain tp Ascii=149 Iso88591=158 Utf8=173 Windows1252=103 ShiftJis=179 EucJp=153 Iso2022Jp=103 Windows932=103
+domain tr Ascii=141 Iso88591=108 Utf8=166 Windows1252=97 ShiftJis=60 Windows1251=60 Windows1256=74 Iso88599=186 Windows1254=145
+domain trav Ascii=169 Iso88591=163 Utf8=167 Gb2312=151 Windows1252=149 ShiftJis=172 Big5=116 Iso88592=127 Windows1251=107 Windows1250=99
+domain tt Ascii=181 Iso88591=175 Utf8=154 Gb2312=73 Windows1252=146 EucKr=89 ShiftJis=73 Iso88599=117
+domain tv Ascii=167 Iso88591=166 Utf8=173 Gb2312=137 Windows1252=148 EucKr=133 ShiftJis=158 EucJp=141 Big5=123 Iso88592=116 Windows1251=124 Windows1256=136 Windows1250=123 Iso88599=129
+domain tw Ascii=133 Iso88591=82 Utf8=171 Gb2312=93 Windows1252=87 ShiftJis=80 EucJp=46 Big5=186 Windows1250=35 Gbk=46 Big5Hkscs=33
+domain tz Ascii=174 Iso88591=181 Utf8=139 Windows1252=160 EucKr=76 ShiftJis=76
+domain ua Ascii=135 Iso88591=97 Utf8=162 Windows1252=87 Iso88592=77 Windows1251=187 Windows1256=53 Windows1250=72 Koi8R=128 Koi8U=140 Iso88595=61
+domain ug Ascii=184 Iso88591=154 Utf8=160 Windows1252=166 ShiftJis=104
+domain uk Ascii=183 Iso88591=167 Utf8=158 Gb2312=98 Windows1252=151 EucJp=88 Big5=98 Iso88592=81 Windows1251=83 Windows1256=98 Windows1250=100 Iso88599=84 Iso885915=111
+domain us Ascii=186 Iso88591=148 Utf8=165 Gb2312=69 Windows1252=146 EucKr=72 Big5=84 Iso88592=71 Windows1251=90 Windows1256=86 Iso88599=102 Iso885915=64
+domain uy Ascii=162 Iso88591=186 Utf8=150 Windows1252=154 Windows1250=44 Iso88599=44 Iso885915=82
+domain uz Ascii=145 Iso88591=104 Utf8=177 Gb2312=57 Windows1252=136 Windows1251=181 Windows1256=67 Windows1250=57 Iso88599=110 Koi8R=124
+domain va Ascii=174 Iso88591=179 Utf8=143 Windows1252=167 Windows1257=74
+domain vc Ascii=186 Iso88591=122 Utf8=154 Gb2312=94 Windows1252=121 EucKr=74 ShiftJis=154 EucJp=149 Iso88592=84 Windows1251=127 Gbk=74
+domain ve Ascii=151 Iso88591=188 Utf8=140 Gb2312=20 Windows1252=155 ShiftJis=20 Big5=30 Windows1250=66 Iso885915=85 Gbk=36
+domain vg Ascii=172 Iso88591=178 Utf8=158 Gb2312=109 Windows1252=151 ShiftJis=149 EucJp=129 Big5=149 Windows1251=105 Iso88599=99 Iso88597=89
+domain vi Ascii=185 Iso88591=144 Utf8=170 Windows1252=147 ShiftJis=104
+domain vn Ascii=148 Iso88591=146 Utf8=189 Windows1252=131 EucKr=34 Big5=44 Windows1250=38 Iso88599=46
+domain vu Ascii=174 Iso88591=182 Utf8=151 Windows1252=123 ShiftJis=91 Windows1251=106 Iso885915=78 Windows1253=144
+domain ws Ascii=174 Iso88591=170 Utf8=166 Gb2312=108 Windows1252=145 ShiftJis=118 EucJp=105 Big5=124 Iso88592=120 Windows1251=153 Windows1256=157 Windows1250=125 Iso88599=112
+domain ye Ascii=158 Iso88591=148 Utf8=171 Windows1252=139 Windows1256=182
+domain yu Ascii=164 Iso88591=127 Utf8=175 Windows1252=120 Iso88592=135 Windows1251=128 Windows1250=179 Iso88599=44 Iso88595=96
+domain za Ascii=184 Iso88591=163 Utf8=151 Gb2312=66 Windows1252=161 ShiftJis=48 Big5=78 Windows1251=58 Windows1256=79 Windows1250=65 Iso885915=66
+domain zm Ascii=184 Iso88591=142 Utf8=156 Windows1252=169
+domain zw Ascii=187 Iso88591=149 Utf8=155 Gb2312=89 Windows1252=154
+
+# By language
+language en Ascii=185 Iso88591=160 Utf8=162 Gb2312=93 Windows1252=148 EucKr=85 Big5=86 Iso885915=105
+language eng Ascii=185 Iso88591=160 Utf8=162 Gb2312=93 Windows1252=148 EucKr=85 Big5=86 Iso885915=105
+language da Ascii=153 Iso88591=184 Utf8=166 Windows1252=154 Iso88592=56 Windows1250=50 Iso885915=132
+language dan Ascii=153 Iso88591=184 Utf8=166 Windows1252=154 Iso88592=56 Windows1250=50 Iso885915=132
+language nl Ascii=177 Iso88591=174 Utf8=163 Windows1252=161 Iso88592=65 Windows1250=68 Iso885915=127
+language dut Ascii=177 Iso88591=174 Utf8=163 Windows1252=161 Iso88592=65 Windows1250=68 Iso885915=127
+language fi Ascii=150 Iso88591=183 Utf8=169 Windows1252=156 Windows1250=66 Iso885915=139 Windows1257=57
+language fin Ascii=150 Iso88591=183 Utf8=169 Windows1252=156 Windows1250=66 Iso885915=139 Windows1257=57
+language fr Ascii=153 Iso88591=182 Utf8=170 Windows1252=160 Windows1256=79 Windows1250=70 Iso885915=134
+language fre Ascii=153 Iso88591=182 Utf8=170 Windows1252=160 Windows1256=79 Windows1250=70 Iso885915=134
+language de Ascii=162 Iso88591=183 Utf8=166 Windows1252=155 Iso88592=86 Windows1250=93 Iso885915=124
+language ger Ascii=162 Iso88591=183 Utf8=166 Windows1252=155 Iso88592=86 Windows1250=93 Iso885915=124
+language he Ascii=118 Iso88591=70 Utf8=171 Windows1252=59 Windows1251=50 Windows1255=184 Iso88598=159
+language heb Ascii=118 Iso88591=70 Utf8=171 Windows1252=59 Windows1251=50 Windows1255=184 Iso88598=159
+language it Ascii=167 Iso88591=180 Utf8=164 Windows1252=164 Iso88592=77 Windows1250=85 Iso885915=120
+language ita Ascii=167 Iso88591=180 Utf8=164 Windows1252=164 Iso88592=77 Windows1250=85 Iso885915=120
+language ja Ascii=104 Utf8=167 ShiftJis=180 EucJp=173 Iso2022Jp=120 Windows932=98
+language jpn Ascii=104 Utf8=167 ShiftJis=180 EucJp=173 Iso2022Jp=120 Windows932=98
+language ko Ascii=93 Iso88591=52 Utf8=157 Gb2312=32 Windows1252=26 EucKr=189 EucJp=12 Iso2022Kr=118
+language kor Ascii=93 Iso88591=52 Utf8=157 Gb2312=32 Windows1252=26 EucKr=189 EucJp=12 Iso2022Kr=118
+language nb Ascii=146 Iso88591=184 Utf8=168 Windows1252=156 Iso88592=48 Iso88599=36 Iso885915=142
+language nor Ascii=146 Iso88591=184 Utf8=168 Windows1252=156 Iso88592=48 Iso88599=36 Iso885915=142
+language pl Ascii=133 Iso88591=108 Utf8=168 Gb2312=38 Windows1252=87 Iso88592=185 Windows1250=153 Windows1257=35
+language pol Ascii=133 Iso88591=108 Utf8=168 Gb2312=38 Windows1252=87 Iso88592=185 Windows1250=153 Windows1257=35
+language pt Ascii=150 Iso88591=185 Utf8=166 Windows1252=154 ShiftJis=48 Windows1250=54 Iso885915=134
+language por Ascii=150 Iso88591=185 Utf8=166 Windows1252=154 ShiftJis=48 Windows1250=54 Iso885915=134
+language ru Ascii=116 Utf8=169 Windows1251=185 Koi8R=153 Iso88595=130 Ibm866=109
+language rus Ascii=116 Utf8=169 Windows1251=185 Koi8R=153 Iso88595=130 Ibm866=109
+language es Ascii=155 Iso88591=184 Utf8=167 Windows1252=152 Iso88592=69 Windows1250=69 Iso885915=119
+language spa Ascii=155 Iso88591=184 Utf8=167 Windows1252=152 Iso88592=69 Windows1250=69 Iso885915=119
+language sv Ascii=144 Iso88591=186 Utf8=164 Windows1252=141 Iso88592=44 Windows1250=44 Iso885915=122
+language swe Ascii=144 Iso88591=186 Utf8=164 Windows1252=141 Iso88592=44 Windows1250=44 Iso885915=122
+language zh Ascii=92 Utf8=168 Gb2312=187 EucKr=116 Big5=109 Gbk=125
+language chi Ascii=92 Utf8=168 Gb2312=187 EucKr=116 Big5=109 Gbk=125
+language cs Ascii=137 Utf8=177 Iso88592=152 Windows1250=181 Ibm852=125
+language cze Ascii=137 Utf8=177 Iso88592=152 Windows1250=181 Ibm852=125
+language el Ascii=129 Iso88591=84 Utf8=173 Windows1252=82 Koi8R=49 Iso88597=180 Windows1253=166
+language gre Ascii=129 Iso88591=84 Utf8=173 Windows1252=82 Koi8R=49 Iso88597=180 Windows1253=166
+language is Ascii=127 Iso88591=184 Utf8=156 Windows1252=164 ShiftJis=29 Windows1250=47 Iso885915=153
+language ice Ascii=127 Iso88591=184 Utf8=156 Windows1252=164 ShiftJis=29 Windows1250=47 Iso885915=153
+language lv Ascii=128 Iso88591=85 Utf8=172 Windows1252=100 Windows1257=180 Iso885913=153 Iso88594=163
+language lav Ascii=128 Iso88591=85 Utf8=172 Windows1252=100 Windows1257=180 Iso885913=153 Iso88594=163
+language lt Ascii=124 Iso88591=93 Utf8=170 Windows1252=115 Windows1257=183 Iso885913=148 Iso88594=157
+language lit Ascii=124 Iso88591=93 Utf8=170 Windows1252=115 Windows1257=183 Iso885913=148 Iso88594=157
+language ro Ascii=178 Iso88591=157 Utf8=165 Windows1252=146 Iso88592=167 Windows1251=81 Windows1250=153
+language rum Ascii=178 Iso88591=157 Utf8=165 Windows1252=146 Iso88592=167 Windows1251=81 Windows1250=153
+language hu Ascii=147 Iso88591=159 Utf8=173 Windows1252=111 Iso88592=174 Windows1250=169 Iso885915=64
+language hun Ascii=147 Iso88591=159 Utf8=173 Windows1252=111 Iso88592=174 Windows1250=169 Iso885915=64
+language et Ascii=144 Iso88591=171 Utf8=177 Windows1252=145 Iso885915=126 Windows1257=163 Iso885913=142 Iso88594=152
+language est Ascii=144 Iso88591=171 Utf8=177 Windows1252=145 Iso885915=126 Windows1257=163 Iso885913=142 Iso88594=152
+language bg Ascii=112 Iso88591=71 Utf8=173 Windows1252=69 Windows1251=181 Koi8R=149 Iso88595=159
+language bul Ascii=112 Iso88591=71 Utf8=173 Windows1252=69 Windows1251=181 Koi8R=149 Iso88595=159
+language hr Ascii=145 Iso88591=123 Utf8=166 Windows1252=134 Iso88592=172 Windows1250=180 Windows1257=77
+language scr Ascii=145 Iso88591=123 Utf8=166 Windows1252=134 Iso88592=172 Windows1250=180 Windows1257=77
+language sr Ascii=147 Iso88591=119 Utf8=173 Windows1252=133 Iso88592=173 Windows1251=82 Windows1250=174 Iso88599=74
+language scc Ascii=147 Iso88591=119 Utf8=173 Windows1252=133 Iso88592=173 Windows1251=82 Windows1250=174 Iso88599=74
+language ga Iso88591=182 Windows1252=172 Iso885915=162
+language gle Iso88591=182 Windows1252=172 Iso885915=162
+language gl Iso88591=182 Windows1252=172 Iso885915=162
+language glg Iso88591=182 Windows1252=172 Iso885915=162
+language fil Iso88591=182 Windows1252=172 Iso885915=162
+language tr Ascii=129 Iso88591=127 Utf8=165 Windows1252=110 Iso88599=186 Iso885915=61 Windows1254=149
+language tur Ascii=129 Iso88591=127 Utf8=165 Windows1252=110 Iso88599=186 Iso885915=61 Windows1254=149
+language uk Utf8=160 Windows1251=183 Koi8R=145 Koi8U=152 Iso88595=162 Ibm866=132
+language ukr Utf8=160 Windows1251=183 Koi8R=145 Koi8U=152 Iso88595=162 Ibm866=132
+language hi Iso88591=181 Windows1252=171 Iso885915=161 Jagran=151 Bhaskar=141 Htchanakya=131
+language hin Iso88591=181 Windows1252=171 Iso885915=161 Jagran=151 Bhaskar=141 Htchanakya=131
+language mk Ascii=122 Iso88591=84 Utf8=169 Windows1252=75 Windows1251=179 Koi8R=158 Iso88595=168
+language mac Ascii=122 Iso88591=84 Utf8=169 Windows1252=75 Windows1251=179 Koi8R=158 Iso88595=168
+language bn Iso88591=182 Windows1252=172 Iso885915=162
+language ben Iso88591=182 Windows1252=172 Iso885915=162
+language id Ascii=178 Iso88591=174 Utf8=153 Windows1252=162 ShiftJis=91 Windows1256=112 Iso885915=145
+language ind Ascii=178 Iso88591=174 Utf8=153 Windows1252=162 ShiftJis=91 Windows1256=112 Iso885915=145
+language la Iso88591=182 Windows1252=172 Iso885915=162
+language lat Iso88591=182 Windows1252=172 Iso885915=162
+language ms Iso88591=182 Windows1252=172 Iso885915=162
+language may Iso88591=182 Windows1252=172 Iso885915=162
+language ml Ascii=72 Iso88591=182 Utf8=129 Windows1252=172 Iso885915=162
+language mal Ascii=72 Iso88591=182 Utf8=129 Windows1252=172 Iso885915=162
+language cy Iso88591=182 Windows1252=172 Iso885915=162
+language wel Iso88591=182 Windows1252=172 Iso885915=162
+language ne Utf8=191
+language nep Utf8=191
+language te Ascii=102 Iso88591=182 Utf8=144 Windows1252=172 Iso885915=162
+language tel Ascii=102 Iso88591=182 Utf8=144 Windows1252=172 Iso885915=162
+language sq Iso88591=182 Windows1252=172 Iso885915=162
+language alb Iso88591=182 Windows1252=172 Iso885915=162
+language ta Iso88591=180 Utf8=142 Windows1252=170 Iso885915=160 Tscii=150 TamilMonolingual=140 TamilBilingual=130
+language tam Iso88591=180 Utf8=142 Windows1252=170 Iso885915=160 Tscii=150 TamilMonolingual=140 TamilBilingual=130
+language be Windows1251=181 Koi8R=161 Koi8U=151 Iso88595=171 Ibm866=141
+language bel Windows1251=181 Koi8R=161 Koi8U=151 Iso88595=171 Ibm866=141
+language jw Iso88591=182 Windows1252=172 Iso885915=162
+language jav Iso88591=182 Windows1252=172 Iso885915=162
+language oc Iso88591=182 Windows1252=172 Iso885915=162
+language oci Iso88591=182 Windows1252=172 Iso885915=162
+language ur Windows1256=185 Iso88596=175
+language urd Windows1256=185 Iso88596=175
+language bh Iso88591=182 Windows1252=172 Iso885915=162
+language bih Iso88591=182 Windows1252=172 Iso885915=162
+language gu Ascii=121 Iso88591=182 Utf8=118 Windows1252=172 Iso885915=162
+language guj Ascii=121 Iso88591=182 Utf8=118 Windows1252=172 Iso885915=162
+language th Ascii=122 Iso88591=83 Utf8=162 Gb2312=36 Windows1252=70 Iso885911=186 Windows874=158 Macintosh=41
+language tha Ascii=122 Iso88591=83 Utf8=162 Gb2312=36 Windows1252=70 Iso885911=186 Windows874=158 Macintosh=41
+language ar Ascii=132 Iso88591=83 Utf8=162 Windows1252=59 Windows1256=188 Windows1250=52 Iso88596=131
+language ara Ascii=132 Iso88591=83 Utf8=162 Windows1252=59 Windows1256=188 Windows1250=52 Iso88596=131
+language ca Ascii=139 Iso88591=184 Utf8=160 Windows1252=164 Iso885915=150 Iso88593=49
+language cat Ascii=139 Iso88591=184 Utf8=160 Windows1252=164 Iso885915=150 Iso88593=49
+language eo Ascii=137 Iso88591=180 Utf8=162 Windows1252=170 EucKr=69 Windows1250=76 Iso885915=160
+language epo Ascii=137 Iso88591=180 Utf8=162 Windows1252=170 EucKr=69 Windows1250=76 Iso885915=160
+language eu Iso88591=182 Windows1252=172 Iso885915=162
+language baq Iso88591=182 Windows1252=172 Iso885915=162
+language ia Iso88591=176 Utf8=176 Windows1252=166 Iso885915=156
+language ina Iso88591=176 Utf8=176 Windows1252=166 Iso885915=156
+language kn Ascii=101 Iso88591=182 Utf8=129 Windows1252=172 Iso885915=162
+language kan Ascii=101 Iso88591=182 Utf8=129 Windows1252=172 Iso885915=162
+language pa Ascii=66 Iso88591=182 Utf8=123 Windows1252=172 Iso885915=162
+language pan Ascii=66 Iso88591=182 Utf8=123 Windows1252=172 Iso885915=162
+language gd Iso88591=182 Windows1252=172 Iso885915=162
+language gla Iso88591=182 Windows1252=172 Iso885915=162
+language sw Iso88591=182 Windows1252=172 Iso885915=162
+language swa Iso88591=182 Windows1252=172 Iso885915=162
+language sl Ascii=142 Iso88591=113 Utf8=178 Windows1252=128 Iso88592=170 Windows1251=57 Windows1250=173
+language slv Ascii=142 Iso88591=113 Utf8=178 Windows1252=128 Iso88592=170 Windows1251=57 Windows1250=173
+language mr Utf8=191
+language mar Utf8=191
+language mt Iso88591=182 Windows1252=172 Iso885915=162
+language mlt Iso88591=182 Windows1252=172 Iso885915=162
+language vi Ascii=129 Iso88591=168 Utf8=183 Windows1252=158 Iso885915=148
+language vie Ascii=129 Iso88591=168 Utf8=183 Windows1252=158 Iso885915=148
+language fy Iso88591=182 Windows1252=172 Iso885915=162
+language fry Iso88591=182 Windows1252=172 Iso885915=162
+language sk Ascii=136 Iso88591=110 Utf8=175 Windows1252=103 Iso88592=165 Windows1250=179
+language slo Ascii=136 Iso88591=110 Utf8=175 Windows1252=103 Iso88592=165 Windows1250=179
+language zh-TW Ascii=115 Iso88591=95 Utf8=173 Gb2312=89 Windows1252=67 EucKr=54 Big5=185 Big5Hkscs=56
+language fo Iso88591=182 Windows1252=172 Iso885915=162
+language fao Iso88591=182 Windows1252=172 Iso885915=162
+language su Iso88591=182 Windows1252=172 Iso885915=162
+language sun Iso88591=182 Windows1252=172 Iso885915=162
+language uz Iso88591=182 Windows1252=172 Iso885915=162
+language uzb Iso88591=182 Windows1252=172 Iso885915=162
+language am Utf8=191
+language amh Utf8=191
+language az Utf8=191
+language aze Utf8=191
+language ka Ascii=108 Utf8=190 Windows1252=28 Windows1253=28
+language geo Ascii=108 Utf8=190 Windows1252=28 Windows1253=28
+language ti Utf8=191
+language tir Utf8=191
+language fa Iso88591=68 Utf8=182 Windows1252=51 Windows1256=174 Windows1250=25 Iso88596=159
+language per Iso88591=68 Utf8=182 Windows1252=51 Windows1256=174 Windows1250=25 Iso88596=159
+language bs Iso88592=175 Windows1250=185
+language bos Iso88592=175 Windows1250=185
+language si Iso88591=182 Windows1252=172 Iso885915=162
+language sin Iso88591=182 Windows1252=172 Iso885915=162
+language nn Ascii=146 Iso88591=184 Utf8=168 Windows1252=156 Iso88592=48 Iso88599=36 Iso885915=142
+language nno Ascii=146 Iso88591=184 Utf8=168 Windows1252=156 Iso88592=48 Iso88599=36 Iso885915=142
+language pt-PT Ascii=150 Iso88591=185 Utf8=166 Windows1252=154 ShiftJis=48 Windows1250=54 Iso885915=134
+language pt-BR Ascii=150 Iso88591=185 Utf8=166 Windows1252=154 ShiftJis=48 Windows1250=54 Iso885915=134
+language xh Iso88591=182 Windows1252=172 Iso885915=162
+language xho Iso88591=182 Windows1252=172 Iso885915=162
+language zu Iso88591=182 Windows1252=172 Iso885915=162
+language zul Iso88591=182 Windows1252=172 Iso885915=162
+language gn Iso88591=185 Iso885910=175
+language grn Iso88591=185 Iso885910=175
+language st Iso88591=185 Windows1252=175
+language sot Iso88591=185 Windows1252=175
+language tk Iso88592=185 Windows1250=175
+language tuk Iso88592=185 Windows1250=175
+language ky Windows1254=175 Iso88595=185
+language kir Windows1254=175 Iso88595=185
+language br Iso88591=181 Windows1252=151 Iso88599=171 Iso885915=161
+language bre Iso88591=181 Windows1252=151 Iso88599=171 Iso885915=161
+language tw Iso88591=172 Windows1252=182 Iso885915=162
+language twi Iso88591=172 Windows1252=182 Iso885915=162
+language yi Windows1255=185 Iso88598=175
+language yid Windows1255=185 Iso88598=175
+language sh Iso88592=175 Windows1250=185
+language so Iso88591=185 Windows1252=175
+language som Iso88591=185 Windows1252=175
+language ug Utf8=191
+language uig Utf8=191
+language ku Windows1256=185 Iso88596=175
+language kur Windows1256=185 Iso88596=175
+language mn Windows1251=191
+language mon Windows1251=191
+language hy Ascii=95 Utf8=190
+language arm Ascii=95 Utf8=190
+language lo Ascii=64 Utf8=190
+language lao Ascii=64 Utf8=190
+language sd Windows1256=185 Iso88596=175
+language snd Windows1256=185 Iso88596=175
+language rm Iso88591=182 Windows1252=172 Iso885915=162
+language roh Iso88591=182 Windows1252=172 Iso885915=162
+language af Iso88591=182 Windows1252=172 Iso885915=162
+language afr Iso88591=182 Windows1252=172 Iso885915=162
+language lb Iso88591=182 Windows1252=172 Iso885915=162
+language ltz Iso88591=182 Windows1252=172 Iso885915=162
+language my Utf8=191
+language bur Utf8=191
+language km Utf8=191
+language khm Utf8=191
+language bo Ascii=66 Utf8=190
+language tib Ascii=66 Utf8=190
+language dv Utf8=191
+language div Utf8=191
+language chr Utf8=191
+language syr Ascii=106 Utf8=190
+language sit-NP Utf8=191
+language or Iso88591=182 Windows1252=172 Iso885915=162
+language ori Iso88591=182 Windows1252=172 Iso885915=162
+language as Utf8=191
+language asm Utf8=191
+language co Iso88591=175 Utf8=185
+language cos Iso88591=175 Utf8=185
+language ie Iso88591=176 Utf8=176 Windows1252=166 Iso885915=156
+language ine Iso88591=176 Utf8=176 Windows1252=166 Iso885915=156
+language kk Utf8=191
+language kaz Utf8=191
+language ln Utf8=191
+language lin Utf8=191
+language mo Utf8=191
+language mol Utf8=191
+language ps Windows1256=185 Iso88596=175
+language pus Windows1256=185 Iso88596=175
+language qu Utf8=191
+language que Utf8=191
+language sn Utf8=191
+language sna Utf8=191
+language tg Utf8=191
+language tgk Utf8=191
+language tt Utf8=191
+language tat Utf8=191
+language to Utf8=191
+language tog Utf8=191
+language yo Utf8=191
+language yor Utf8=191
+language cpe Utf8=191
+language cpf Utf8=191
+language cpp Utf8=191
+language crp Utf8=191
+language mi Utf8=191
+language mao Utf8=191
+language wo Utf8=191
+language wol Utf8=191
+language ab Utf8=191
+language abk Utf8=191
+language aa Utf8=191
+language aar Utf8=191
+language ay Utf8=191
+language aym Utf8=191
+language ba Utf8=191
+language bak Utf8=191
+language bi Utf8=191
+language bis Utf8=191
+language dz Utf8=191
+language dzo Utf8=191
+language fj Utf8=191
+language fij Utf8=191
+language kl Utf8=191
+language kal Utf8=191
+language ha Utf8=191
+language hau Utf8=191
+language ht Utf8=191
+language ik Utf8=191
+language ipk Utf8=191
+language iu Utf8=191
+language iku Utf8=191
+language ks Utf8=191
+language kas Utf8=191
+language rw Utf8=191
+language kin Utf8=191
+language mg Utf8=191
+language mlg Utf8=191
+language na Utf8=191
+language nau Utf8=191
+language om Utf8=191
+language orm Utf8=191
+language rn Utf8=191
+language run Utf8=191
+language sm Utf8=191
+language smo Utf8=191
+language sg Utf8=191
+language sag Utf8=191
+language sa Utf8=191
+language san Utf8=191
+language ss Utf8=191
+language ssw Utf8=191
+language ts Utf8=191
+language tso Utf8=191
+language tn Utf8=191
+language tsn Utf8=191
+language vo Utf8=191
+language vol Utf8=191
+language za Utf8=191
+language zha Utf8=191
+language kha Utf8=191
+language sco Utf8=191
+language lg Utf8=191
+language lug Utf8=191
+language gv Utf8=191
+language glv Utf8=191
+language in Ascii=178 Iso88591=174 Utf8=153 Windows1252=162 ShiftJis=91 Windows1256=112 Iso885915=145
+language ji Windows1255=185 Iso88598=175

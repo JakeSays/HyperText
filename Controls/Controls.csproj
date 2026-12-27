@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <ItemGroup>
+        <PackageReference Include="Avalonia" />
+        <PackageReference Include="Avalonia.Skia" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="../Css/Css.csproj" />
+        <ProjectReference Include="../Dom/Dom.csproj" />
+        <ProjectReference Include="../Editing/Editing.csproj" />
+        <ProjectReference Include="../Layout/Layout.csproj" />
+        <ProjectReference Include="../Painting/Painting.csproj" />
+        <ProjectReference Include="../Parsing/Parsing.csproj" />
+        <ProjectReference Include="../Style/Style.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <InternalsVisibleTo Include="Std.Html.Controls.Tests" />
+    </ItemGroup>
+</Project>

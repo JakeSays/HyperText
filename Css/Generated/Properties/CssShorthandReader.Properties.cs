@@ -1,0 +1,167 @@
+// TableGenerator produced this file from CssLonghands.txt. Change that file and run the tool again.
+
+using System;
+
+namespace Std.Html.Css.Properties;
+
+internal sealed partial class CssShorthandReader
+{
+    private bool ReadProperty(CssPropertyId property)
+    {
+        switch (property)
+        {
+            case CssPropertyId.WebkitTextStroke:
+            case CssPropertyId.BorderBlockEnd:
+            case CssPropertyId.BorderBlockStart:
+            case CssPropertyId.BorderInlineEnd:
+            case CssPropertyId.BorderInlineStart:
+            case CssPropertyId.Outline:
+            case CssPropertyId.TextDecoration:
+            case CssPropertyId.TextWrap:
+                return ReadAnyOrder();
+            case CssPropertyId.BorderBottom:
+            case CssPropertyId.BorderLeft:
+            case CssPropertyId.BorderRight:
+            case CssPropertyId.BorderTop:
+            case CssPropertyId.FlexFlow:
+                return ReadAnyOrderWithInitialValues();
+            case CssPropertyId.Background:
+                return ReadBackground();
+            case CssPropertyId.BackgroundPosition:
+                return ReadBackgroundPosition();
+            case CssPropertyId.Border:
+                return ReadBorder();
+            case CssPropertyId.BorderBlock:
+                return ReadBorderBlock();
+            case CssPropertyId.BorderImage:
+                return ReadBorderImage();
+            case CssPropertyId.BorderInline:
+                return ReadBorderInline();
+            case CssPropertyId.BorderRadius:
+                return ReadBorderRadius();
+            case CssPropertyId.BorderSpacing:
+                return ReadBorderSpacing();
+            case CssPropertyId.WebkitColumnBreakInside:
+            case CssPropertyId.PageBreakInside:
+                return ReadBreakInside();
+            case CssPropertyId.WebkitColumnBreakAfter:
+            case CssPropertyId.WebkitColumnBreakBefore:
+                return ReadColumnBreakBetween();
+            case CssPropertyId.Container:
+                return ReadContainer();
+            case CssPropertyId.Flex:
+                return ReadFlex();
+            case CssPropertyId.Font:
+                return ReadFont();
+            case CssPropertyId.FontSynthesis:
+                return ReadFontSynthesis();
+            case CssPropertyId.FontVariant:
+                return ReadFontVariant();
+            case CssPropertyId.ListStyle:
+                return ReadListStyle();
+            case CssPropertyId.Marker:
+                return ReadMarker();
+            case CssPropertyId.Mask:
+                return ReadMask();
+            case CssPropertyId.WebkitMaskBoxImage:
+                return ReadMaskBoxImage();
+            case CssPropertyId.MaskPosition:
+                return ReadMaskPosition();
+            case CssPropertyId.PageBreakAfter:
+            case CssPropertyId.PageBreakBefore:
+                return ReadPageBreakBetween();
+            case CssPropertyId.BorderBlockColor:
+            case CssPropertyId.BorderBlockStyle:
+            case CssPropertyId.BorderBlockWidth:
+            case CssPropertyId.BorderInlineColor:
+            case CssPropertyId.BorderInlineStyle:
+            case CssPropertyId.BorderInlineWidth:
+            case CssPropertyId.ContainIntrinsicSize:
+            case CssPropertyId.Gap:
+            case CssPropertyId.InsetBlock:
+            case CssPropertyId.InsetInline:
+            case CssPropertyId.MarginBlock:
+            case CssPropertyId.MarginInline:
+            case CssPropertyId.Overflow:
+            case CssPropertyId.OverscrollBehavior:
+            case CssPropertyId.PaddingBlock:
+            case CssPropertyId.PaddingInline:
+            case CssPropertyId.ScrollMarginBlock:
+            case CssPropertyId.ScrollMarginInline:
+            case CssPropertyId.ScrollPaddingBlock:
+            case CssPropertyId.ScrollPaddingInline:
+                return ReadPair();
+            case CssPropertyId.PlaceContent:
+                return ReadPlaceContent();
+            case CssPropertyId.PlaceItems:
+                return ReadPlaceItems();
+            case CssPropertyId.PlaceSelf:
+                return ReadPlaceSelf();
+            case CssPropertyId.BorderColor:
+            case CssPropertyId.BorderStyle:
+            case CssPropertyId.BorderWidth:
+            case CssPropertyId.Inset:
+            case CssPropertyId.Margin:
+            case CssPropertyId.Padding:
+            case CssPropertyId.ScrollMargin:
+            case CssPropertyId.ScrollPadding:
+                return ReadSides();
+            case CssPropertyId.WhiteSpace:
+                return ReadWhiteSpace();
+            case CssPropertyId.Animation:
+            case CssPropertyId.AnimationRange:
+            case CssPropertyId.ColumnRule:
+            case CssPropertyId.ColumnRuleInset:
+            case CssPropertyId.ColumnRuleInsetCap:
+            case CssPropertyId.ColumnRuleInsetEnd:
+            case CssPropertyId.ColumnRuleInsetJunction:
+            case CssPropertyId.ColumnRuleInsetStart:
+            case CssPropertyId.Columns:
+            case CssPropertyId.CornerBlockEndShape:
+            case CssPropertyId.CornerBlockStartShape:
+            case CssPropertyId.CornerBottomShape:
+            case CssPropertyId.CornerInlineEndShape:
+            case CssPropertyId.CornerInlineStartShape:
+            case CssPropertyId.CornerLeftShape:
+            case CssPropertyId.CornerRightShape:
+            case CssPropertyId.CornerShape:
+            case CssPropertyId.CornerTopShape:
+            case CssPropertyId.Grid:
+            case CssPropertyId.GridArea:
+            case CssPropertyId.GridColumn:
+            case CssPropertyId.GridRow:
+            case CssPropertyId.GridTemplate:
+            case CssPropertyId.InterestDelay:
+            case CssPropertyId.Offset:
+            case CssPropertyId.PositionTry:
+            case CssPropertyId.RowRule:
+            case CssPropertyId.RowRuleInset:
+            case CssPropertyId.RowRuleInsetCap:
+            case CssPropertyId.RowRuleInsetEnd:
+            case CssPropertyId.RowRuleInsetJunction:
+            case CssPropertyId.RowRuleInsetStart:
+            case CssPropertyId.Rule:
+            case CssPropertyId.RuleBreak:
+            case CssPropertyId.RuleColor:
+            case CssPropertyId.RuleInset:
+            case CssPropertyId.RuleInsetCap:
+            case CssPropertyId.RuleInsetEnd:
+            case CssPropertyId.RuleInsetJunction:
+            case CssPropertyId.RuleInsetStart:
+            case CssPropertyId.RuleStyle:
+            case CssPropertyId.RuleVisibilityItems:
+            case CssPropertyId.RuleWidth:
+            case CssPropertyId.ScrollTimeline:
+            case CssPropertyId.TextBox:
+            case CssPropertyId.TextEmphasis:
+            case CssPropertyId.TimelineTrigger:
+            case CssPropertyId.TimelineTriggerActivationRange:
+            case CssPropertyId.TimelineTriggerActiveRange:
+            case CssPropertyId.Transition:
+            case CssPropertyId.ViewTimeline:
+                return default;
+            default:
+                throw new ArgumentOutOfRangeException(nameof(property), property, "The property has a different kind.");
+        }
+    }
+}

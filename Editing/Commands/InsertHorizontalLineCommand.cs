@@ -1,0 +1,15 @@
+using Std.Html.Dom;
+
+namespace Std.Html.Editing.Commands;
+
+// Replaces the selection by a horizontal line. The caret is in the line of text below it at the end.
+internal sealed class InsertHorizontalLineCommand : ContentCommand
+{
+    protected override void Change(EditSession session)
+    {
+        new ContentRemover(session).RemoveSelection();
+        var content = session.Document.CreateFragment();
+        content.AppendChild(session.Document.CreateElement(HtmlTag.Hr));
+        new ContentInserter(session).Insert(content);
+    }
+}

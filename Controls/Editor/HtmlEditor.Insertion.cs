@@ -1,0 +1,165 @@
+using System;
+using System.Threading;
+using System.Threading.Tasks;
+using Std.Html.Controls.Messages;
+using Std.Html.Dom;
+using Std.Html.Editing.Cleaning;
+using Std.Html.Editing.Commands;
+using Std.Html.Editing.Images;
+using Std.Html.Layout.Boxes;
+
+namespace Std.Html.Controls.Editor;
+
+// Content from the host
+public sealed partial class HtmlEditor
+{
+    /// <summary>
+    /// Replaces the selection by HTML from the host. The rules are the same as for pasted content. The work happens in the background,
+    /// and the user can go on writing in the meantime.
+    /// </summary>
+    /// <param name="markup">The HTML text.</param>
+    /// <returns>False if the text does not contain anything, or if the message was exchanged in the meantime.</returns>
+    public Task<bool> InsertHtml(string markup)
+    {
+        ArgumentNullException.ThrowIfNull(markup);
+        return InsertLater(async message =>
+        {
+            var source = await CleanForPaste(markup, message);
+            if (source.Markup.Length == 0)
+            {
+                return null;
+            }
+
+            await Task.Run(() => source.Images.ForEach(image => message.AddImage(image)));
+            return new InsertContentCommand(source.Markup);
+        });
+    }
+
+    /// <summary>
+    /// Replaces the selection by a picture, which becomes a part of the message. A picture that is wider than the window is displayed in a
+    /// smaller size, but the file stays the same.
+    /// </summary>
+    /// <param name="file">The content of the file. It must not change after this.</param>
+    /// <param name="fileName">The name for the readers of the message, which does not contain a folder, or null.</param>
+    /// <param name="alternativeText">What the picture shows, for readers who cannot see it, or null.</param>
+    /// <returns>
+    /// False if the file is not a picture that the control can display, if the message is a plain text, or if the message was exchanged
+    /// in the meantime.
+    /// </returns>
+    public Task<bool> InsertImage(ReadOnlyMemory<byte> file, string? fileName = null, string? alternativeText = null)
+    {
+        return InsertLater(async message =>
+        {
+            if (!AllowFormatting || ImageFileType.Find(file.Span) is not { } type)
+            {
+                return null;
+            }
+
+            var image = EmbeddedImage.Create(file, type, message.GetEmbeddedImages().Length + 1, fileName);
+            var content = await Task.Run(() => message.AddImage(image));
+            return content is null
+                ? null
+                : new InsertImageCommand(image.Address, content.Width, content.Height, FindAvailableWidth(), alternativeText);
+        });
+    }
+
+    /// <summary>
+    /// Adds a signature between the text and a quoted original, or exchanges the one that is there, for example because the user has
+    /// chosen another sender. Call this when the message is ready. If the user has not changed the message yet, the signature counts as
+    /// a part of its original state. Otherwise, the user can undo this.
+    /// </summary>
+    /// <param name="markup">
+    /// The HTML text. An empty one removes the signature. The plain text of the message gets the usual line with two hyphens above the
+    /// signature, so the HTML text does not need one.
+    /// </param>
+    /// <returns>False if nothing has changed, or if the message was exchanged in the meantime.</returns>
+    public async Task<bool> SetSignature(string markup)
+    {
+        ArgumentNullException.ThrowIfNull(markup);
+        if (_editor is not { } editor || CurrentMessage is not { } message)
+        {
+            return false;
+        }
+
+        var source = await Clean(markup, message, null);
+        if (_editor != editor)
+        {
+            return false;
+        }
+
+        await Task.Run(() => source.Images.ForEach(image => message.AddImage(image)));
+        return _editor == editor && Execute(new SetSignatureCommand(source.Markup));
+    }
+
+    // The width of the block with the caret in pixels of the message
+    private double FindAvailableWidth()
+    {
+        if (CurrentPage is not { } page)
+        {
+            return FallbackWidth;
+        }
+
+        for (var node = _editor?.Session.Start.Node; node is not null; node = node.Parent)
+        {
+            if (page.Text.FindBox(node) is LayoutBlock { LatestResult: { } result })
+            {
+                var box = result.Box;
+                var width = box.Size.Width - box.Borders.HorizontalSum - box.Padding.HorizontalSum;
+                return width.ToSingle() / page.Tree.PageScale;
+            }
+        }
+
+        return FallbackWidth;
+    }
+
+    // Runs a command that needs some time for its preparation. The user can write in the meantime, so the place moves along with
+    // everything that comes before it.
+    private async Task<bool> InsertLater(Func<Message, Task<EditCommand?>> prepare)
+    {
+        if (_editor is not { } editor || CurrentMessage is not { } message)
+        {
+            return false;
+        }
+
+        using var place = editor.Document.CreateRange();
+        var session = editor.Session;
+        place.SetEnd(session.End.Node, session.End.Offset);
+        place.SetStart(session.Start.Node, session.Start.Offset);
+        var command = await prepare(message);
+        if (command is null || _editor != editor)
+        {
+            return false;
+        }
+
+        session.Select(place.Start, place.End);
+        return Execute(command);
+    }
+
+    private Task<MessageSource> CleanForPaste(string markup, Message target)
+    {
+        var mode = PasteMode is PasteMode.MatchDestination
+            ? PasteMode.MatchDestination
+            : PasteMode.KeepFormatting;
+        return Clean(markup, target, content => PasteFilter.Apply(content, mode));
+    }
+
+    // Prepares content for a message. The result is empty if nothing is left, or if the work lasts too long.
+    private async Task<MessageSource> Clean(string markup, Message target, Action<DocumentFragment>? filter)
+    {
+        var limits = Limits;
+        var isPlainText = !AllowFormatting;
+        var settings = CreateOriginalSettings();
+        using var timeout = new CancellationTokenSource(limits.MaximumLoadTime);
+        try
+        {
+            var source = await CreateSource(markup, null, QuotedCss.Override, false, filter, target.Images, CleanMarkup.Write, timeout.Token);
+            return isPlainText && source.Markup.Length > 0
+                ? await Task.Run(() => ConvertToPlainText(source, null, settings, limits, timeout.Token), timeout.Token)
+                : source;
+        }
+        catch (OperationCanceledException) when (timeout.IsCancellationRequested)
+        {
+            return new MessageSource("");
+        }
+    }
+}

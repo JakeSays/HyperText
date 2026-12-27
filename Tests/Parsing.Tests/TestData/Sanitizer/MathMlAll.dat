@@ -1,0 +1,120 @@
+#data
+<math><a href="https://example.com" hreflang="en" type="text/html">MathML Link</a></math>
+#document
+| <math math>
+|   <math a>
+|     href="https://example.com"
+|     hreflang="en"
+|     type="text/html"
+|     "MathML Link"
+
+#data
+<math><mo fence="true" form="prefix" largeop="true" lspace="1em" maxsize="100%" minsize="10%" movablelimits="true" rspace="1em" separator="true" stretchy="true" symmetric="true">+</mo></math>
+#document
+| <math math>
+|   <math mo>
+|     fence="true"
+|     form="prefix"
+|     largeop="true"
+|     lspace="1em"
+|     maxsize="100%"
+|     minsize="10%"
+|     movablelimits="true"
+|     rspace="1em"
+|     separator="true"
+|     stretchy="true"
+|     symmetric="true"
+|     "+"
+
+#data
+<math><mover accent="true"><mi>x</mi><mo>-</mo></mover></math>
+#document
+| <math math>
+|   <math mover>
+|     accent="true"
+|     <math mi>
+|       "x"
+|     <math mo>
+|       "-"
+
+#data
+<math><mpadded depth="1px" height="2px" lspace="3px" voffset="4px" width="5px"><mi>x</mi></mpadded></math>
+#document
+| <math math>
+|   <math mpadded>
+|     depth="1px"
+|     height="2px"
+|     lspace="3px"
+|     voffset="4px"
+|     width="5px"
+|     <math mi>
+|       "x"
+
+#data
+<math><mspace depth="1px" height="2px" width="3px"></mspace></math>
+#document
+| <math math>
+|   <math mspace>
+|     depth="1px"
+|     height="2px"
+|     width="3px"
+
+#data
+<math><mtable><mtr><mtd columnspan="2" rowspan="2"><mi>x</mi></mtd></mtr></mtable></math>
+#document
+| <math math>
+|   <math mtable>
+|     <math mtr>
+|       <math mtd>
+|         columnspan="2"
+|         rowspan="2"
+|         <math mi>
+|           "x"
+
+#data
+<math><munder accentunder="true"><mi>x</mi><mo>→</mo></munder></math>
+#document
+| <math math>
+|   <math munder>
+|     accentunder="true"
+|     <math mi>
+|       "x"
+|     <math mo>
+|       "→"
+
+#data
+<math><munderover accent="true" accentunder="true"><mi>x</mi><mo>‾</mo><mo>‾</mo></munderover></math>
+#document
+| <math math>
+|   <math munderover>
+|     accent="true"
+|     accentunder="true"
+|     <math mi>
+|       "x"
+|     <math mo>
+|       "‾"
+|     <math mo>
+|       "‾"
+
+#data
+<math><merror><mfrac><mmultiscripts><mn>1</mn><mprescripts/><mroot><mrow><ms>s</ms></mrow><mphantom><msqrt><mstyle><msub><msubsup><msup><mtext>t</mtext></msup></msub></mstyle></msqrt></mphantom></mroot></mmultiscripts></mfrac></merror></math>
+#document
+| <math math>
+|   <math merror>
+|     <math mfrac>
+|       <math mmultiscripts>
+|         <math mn>
+|           "1"
+|         <math mprescripts>
+|         <math mroot>
+|           <math mrow>
+|             <math ms>
+|               "s"
+|           <math mphantom>
+|             <math msqrt>
+|               <math mstyle>
+|                 <math msub>
+|                   <math msubsup>
+|                     <math msup>
+|                       <math mtext>
+|                         "t"

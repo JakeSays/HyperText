@@ -1,0 +1,427 @@
+# The interfaces and members that the DOM does not have, or has in another form. The test reports each line that is not
+# necessary anymore. "*" at the end of a line stands for any text, and "*." at the start for any interface.
+
+[Other form: the member belongs to another class here]
+*.afterHTML = HtmlMarkupExtensions.AfterHtml
+*.afterHTMLUnsafe = HtmlMarkupExtensions.AfterHtmlUnsafe
+*.appendHTML = HtmlMarkupExtensions.AppendHtml
+*.appendHTMLUnsafe = HtmlMarkupExtensions.AppendHtmlUnsafe
+*.beforeHTML = HtmlMarkupExtensions.BeforeHtml
+*.beforeHTMLUnsafe = HtmlMarkupExtensions.BeforeHtmlUnsafe
+*.getHTML = HtmlMarkupExtensions.GetHtml
+*.innerHTML = HtmlMarkupExtensions.InnerHtml
+*.insertAdjacentHTML = HtmlMarkupExtensions.InsertAdjacentHtml
+*.outerHTML = HtmlMarkupExtensions.OuterHtml
+*.prependHTML = HtmlMarkupExtensions.PrependHtml
+*.prependHTMLUnsafe = HtmlMarkupExtensions.PrependHtmlUnsafe
+*.replaceWithHTML = HtmlMarkupExtensions.ReplaceWithHtml
+*.replaceWithHTMLUnsafe = HtmlMarkupExtensions.ReplaceWithHtmlUnsafe
+*.setHTML = HtmlMarkupExtensions.SetHtml
+*.setHTMLUnsafe = HtmlMarkupExtensions.SetHtmlUnsafe
+AbstractRange.endContainer = AbstractDomRange.End
+AbstractRange.endOffset = AbstractDomRange.End
+AbstractRange.startContainer = AbstractDomRange.Start
+AbstractRange.startOffset = AbstractDomRange.Start
+Attr.localName = AttributeName.LocalName
+Attr.namespaceURI = AttributeName.NamespaceAddress
+Attr.prefix = AttributeName.Prefix
+CompositionEvent.initCompositionEvent = Event.Initialize
+CustomEvent.initCustomEvent = Event.Initialize
+DOMMatrixReadOnly.a = DomMatrix.M11
+DOMMatrixReadOnly.b = DomMatrix.M12
+DOMMatrixReadOnly.c = DomMatrix.M21
+DOMMatrixReadOnly.d = DomMatrix.M22
+DOMMatrixReadOnly.e = DomMatrix.M41
+DOMMatrixReadOnly.f = DomMatrix.M42
+DOMMatrixReadOnly.scaleNonUniform = DomMatrix.Scale
+DOMMatrixReadOnly.toFloat32Array = DomMatrix.ToImmutableArray
+DOMMatrixReadOnly.toFloat64Array = DomMatrix.ToImmutableArray
+Document.createExpression = XPathExpression.Parse
+Document.createNSResolver = Node.LookupNamespace
+Document.evaluate = XPathExpression.Evaluate
+Document.parseHTML = HtmlParser.ParseDocument
+Document.parseHTMLUnsafe = HtmlParser.ParseDocument
+Element.getAttributeNames = Element.Attributes
+Element.insertAdjacentElement = Element.InsertAdjacent
+Element.insertAdjacentText = Element.InsertAdjacent
+Element.localName = ElementName.LocalName
+Element.namespaceURI = ElementName.NamespaceAddress
+Element.prefix = ElementName.Prefix
+Element.setAttributeNodeNS = Element.SetAttributeNode
+Element.tagName = Node.NodeName
+Event.cancelBubble = Event.IsPropagationStopped
+Event.returnValue = Event.IsDefaultPrevented
+Event.srcElement = Event.Target
+EventModifierInit.* = InputDeviceEventOptions.Modifiers
+KeyboardEvent.initKeyboardEvent = Event.Initialize
+MouseEvent.initMouseEvent = Event.Initialize
+MouseEvent.x = MouseEvent.ClientX
+MouseEvent.y = MouseEvent.ClientY
+MutationRecord.attributeNamespace = AttributeName.NamespaceAddress
+NamedNodeMap.getNamedItem = AttributeMap.Item
+NamedNodeMap.setNamedItemNS = AttributeMap.Set
+Node.appendChild = ContainerNode.AppendChild
+Node.insertBefore = ContainerNode.InsertBefore
+Node.removeChild = ContainerNode.RemoveChild
+Node.replaceChild = ContainerNode.ReplaceChild
+ProcessingInstruction.getAttributeNames = ProcessingInstruction.Attributes
+ProcessingInstruction.hasAttributes = ProcessingInstruction.Attributes
+Range.createContextualFragment = HtmlMarkupExtensions.CreateFragment
+Range.detach = DomRange.Dispose
+SVGAngle.convertToSpecifiedUnits = SvgAngle.ConvertTo
+SVGAngle.unitType = SvgAngle.Unit
+SVGAngle.value = SvgAngle.Degrees
+SVGAngle.valueAsString = SvgAngle.ToString
+SVGAngle.valueInSpecifiedUnits = SvgAngle.Number
+SVGLength.convertToSpecifiedUnits = SvgLength.ConvertTo
+SVGLength.unitType = SvgLength.Unit
+SVGLength.value = SvgLength.Pixels
+SVGLength.valueAsString = SvgLength.ToString
+SVGLength.valueInSpecifiedUnits = SvgLength.Number
+SVGMarkerElement.setOrientToAngle = SvgMarkerElement.OrientationAngle
+SVGMarkerElement.setOrientToAuto = SvgMarkerElement.OrientationKind
+SVGPathElement.getPathData = SvgPathElement.PathData
+SVGPathElement.setPathData = SvgPathElement.PathData
+SVGPathSegment.type = SvgPathSegment.Command
+SVGPathSegment.values = SvgPathSegment.Values
+SVGPolygonElement.animatedPoints = SvgPolygonElement.Points
+SVGPolylineElement.animatedPoints = SvgPolylineElement.Points
+SVGPreserveAspectRatio.align = SvgAspectRatio.Alignment
+SVGPreserveAspectRatio.meetOrSlice = SvgAspectRatio.Scaling
+SVGSVGElement.deselectAll = DomSelection.RemoveAllRanges
+SVGTransform.setMatrix = SvgTransform.CreateFromMatrix
+SVGTransform.setRotate = SvgTransform.CreateRotation
+SVGTransform.setScale = SvgTransform.CreateScaling
+SVGTransform.setSkewX = SvgTransform.CreateHorizontalSkew
+SVGTransform.setSkewY = SvgTransform.CreateVerticalSkew
+SVGTransform.setTranslate = SvgTransform.CreateTranslation
+SVGTransform.type = SvgTransform.Kind
+Selection.anchorNode = DomSelection.Anchor
+Selection.anchorOffset = DomSelection.Anchor
+Selection.focusNode = DomSelection.Focus
+Selection.focusOffset = DomSelection.Focus
+ShadowRoot.clonable = ShadowRootOptions.IsClonable
+ShadowRoot.delegatesFocus = ShadowRootOptions.DelegatesFocus
+ShadowRoot.mode = ShadowRootOptions.Mode
+ShadowRoot.serializable = ShadowRootOptions.IsSerializable
+ShadowRoot.slotAssignment = ShadowRootOptions.SlotAssignment
+TextEvent.initTextEvent = Event.Initialize
+TimeEvent.initTimeEvent = Event.Initialize
+UIEvent.initUIEvent = Event.Initialize
+XMLSerializer.serializeToString = XmlSerializer.Serialize
+XPathResult.booleanValue = XPathResult.ConvertToBoolean
+XPathResult.iterateNext = XPathResult.Nodes
+XPathResult.numberValue = XPathResult.ConvertToNumber
+XPathResult.resultType = XPathResult.Kind
+XPathResult.singleNodeValue = XPathExpression.FindFirstNode
+XPathResult.snapshotItem = XPathResult.Nodes
+XPathResult.snapshotLength = XPathResult.Nodes
+XPathResult.stringValue = XPathResult.ConvertToText
+
+[Other form: method parameters, HtmlParser, XmlParser and HtmlSanitizer take the place of these classes and dictionaries]
+AssignedNodesOptions
+DOMParser
+GetHTMLOptions
+GetRootNodeOptions
+ParseHTMLUnsafeOptions
+Sanitizer*
+SetHTMLOptions
+SetHTMLUnsafeOptions
+StaticRangeInit
+TouchInit.identifier
+TouchInit.target
+
+[Other form: an expression does not need an evaluator, and its result does not follow changes of the tree]
+XPathEvaluator
+XPathResult.invalidIteratorState
+
+[Other form: a point, a rectangle or a matrix never changes, and a constructor creates a new one]
+*.fromFloat32Array
+*.fromFloat64Array
+*.fromMatrix
+*.fromPoint
+*.fromQuad
+*.fromRect
+*.newValueSpecifiedUnits
+DOMMatrix
+DOMMatrix2DInit
+DOMMatrixInit
+DOMPoint
+DOMPointInit
+DOMQuadInit
+DOMRect
+DOMRectInit
+SVGSVGElement.createSVG*
+
+[Other form: a property of an SVG element has the type of its value, which an animation does not change]
+SVGAnimated*
+SVGNumber
+SVGPathDataSettings
+SVGUnitTypes
+
+[Other form: .NET has CancellationToken, ImmutableArray, the comparison of references and its own classes for JSON]
+*.toJSON
+AbortController
+AbortSignal
+AddEventListenerOptions.signal
+DOMRectList
+DOMStringList
+Node.isSameNode
+SVGLengthList
+SVGNumberList
+SVGPointList
+SVGStringList
+SVGTransformList
+TouchList
+
+[No effect: the standard keeps these members only for old scripts]
+Attr.specified
+DOMImplementation.hasFeature
+Document.captureEvents
+Document.clear
+Document.releaseEvents
+External
+NodeIterator.detach
+SVGSVGElement.forceRedraw
+SVGSVGElement.suspendRedraw
+SVGSVGElement.unsuspendRedraw
+SVGSVGElement.unsuspendRedrawAll
+
+[Scripts: only a running script can use these]
+Document.close
+Document.currentScript
+Document.open
+Document.write
+Document.writeln
+ErrorEvent*
+HTMLScriptElement.supports
+PromiseRejectionEvent*
+StructuredSerializeOptions
+XSLTProcessor
+
+[Browser: windows, navigation, storage, messages, workers and permissions]
+BarProp
+BeforeUnloadEvent
+BroadcastChannel
+Clipboard
+ClipboardChangeEvent*
+ClipboardItem*
+ClipboardPermissionDescriptor
+ClipboardUnsanitizedFormats
+CloseWatcher*
+Document.cookie
+Document.defaultView
+Document.domain
+Document.exitFullscreen
+Document.exitPointerLock
+Document.fullscreen*
+Document.hidden
+Document.lastModified
+Document.location
+Document.pointerLockElement
+Document.readyState
+Document.referrer
+Document.visibilityState
+Element.hasPointerCapture
+Element.releasePointerCapture
+Element.requestFullscreen
+Element.requestPointerLock
+Element.setPointerCapture
+EventSource*
+FullscreenOptions
+HTMLElement.accessKeyLabel
+HTMLFrameElement.contentWindow
+HTMLIFrameElement.contentWindow
+HTMLObjectElement.contentWindow
+HashChangeEvent*
+History
+Location
+MessageChannel
+MessageEvent*
+MessagePort
+MimeType*
+NavigateEvent*
+Navigation*
+Navigator
+NotRestoredReason*
+Origin
+PageRevealEvent*
+PageSwapEvent*
+PageTransitionEvent*
+Plugin*
+PointerLockOptions
+PopStateEvent*
+Screen
+ShadowRoot.fullscreenElement
+ShadowRoot.pointerLockElement
+SharedWorker*
+DedicatedWorkerGlobalScope
+Storage*
+TimeEvent.view
+UIEvent.view
+UIEventInit.view
+UserActivation
+VisibilityStateEntry
+Window*
+Worker*
+Worklet*
+
+[Editor: the editor control has its own commands]
+Document.execCommand
+Document.queryCommand*
+
+[Drawing and playback: a program draws on a canvas or controls a player]
+AudioTrack*
+CanvasGradient
+CanvasPattern
+CanvasRenderingContext2D*
+HTMLCanvasElement.getContext
+HTMLCanvasElement.toBlob
+HTMLCanvasElement.toDataURL
+HTMLCanvasElement.transferControlToOffscreen
+HTMLMediaElement.addTextTrack
+HTMLMediaElement.audioTracks
+HTMLMediaElement.buffered
+HTMLMediaElement.canPlayType
+HTMLMediaElement.currentSrc
+HTMLMediaElement.currentTime
+HTMLMediaElement.defaultPlaybackRate
+HTMLMediaElement.duration
+HTMLMediaElement.ended
+HTMLMediaElement.error
+HTMLMediaElement.fastSeek
+HTMLMediaElement.getStartDate
+HTMLMediaElement.load
+HTMLMediaElement.muted
+HTMLMediaElement.networkState
+HTMLMediaElement.pause*
+HTMLMediaElement.play*
+HTMLMediaElement.preservesPitch
+HTMLMediaElement.readyState
+HTMLMediaElement.seek*
+HTMLMediaElement.srcObject
+HTMLMediaElement.textTracks
+HTMLMediaElement.videoTracks
+HTMLMediaElement.volume
+HTMLTrackElement.readyState
+HTMLTrackElement.track
+HTMLVideoElement.videoHeight
+HTMLVideoElement.videoWidth
+ImageBitmap*
+ImageData*
+ImageEncodeOptions
+MediaError
+OffscreenCanvas*
+Path2D
+TextMetrics
+TextTrack*
+TimeRanges
+TrackEvent*
+VideoTrack*
+
+[Pending: rendering, because the result depends on the layout, on loaded images or on the time of an animation]
+*.convertPointFromNode
+*.convertQuadFromNode
+*.convertRectFromNode
+*.getBoundingClientRect
+*.getBoxQuads
+*.getClientRects
+BoxQuadOptions
+CaretPosition*
+CheckVisibilityOptions
+ConvertCoordinateOptions
+Document.ariaNotify
+Document.caretPositionFromPoint
+Document.elementFromPoint
+Document.elementsFromPoint
+Document.scrollingElement
+AriaNotificationOptions
+Element.ariaNotify
+Element.checkVisibility
+Element.client*
+Element.currentCSSZoom
+Element.scroll*
+HTMLElement.innerText
+HTMLElement.offset*
+HTMLElement.outerText
+HTMLElement.scrollParent
+HTMLEmbedElement.getSVGDocument
+HTMLFrameElement.contentDocument
+HTMLIFrameElement.contentDocument
+HTMLIFrameElement.getSVGDocument
+HTMLImageElement.complete
+HTMLImageElement.currentSrc
+HTMLImageElement.decode
+HTMLImageElement.height
+HTMLImageElement.naturalHeight
+HTMLImageElement.naturalWidth
+HTMLImageElement.width
+HTMLImageElement.x
+HTMLImageElement.y
+HTMLInputElement.height
+HTMLInputElement.showPicker
+HTMLInputElement.width
+HTMLMarqueeElement.start
+HTMLMarqueeElement.stop
+HTMLObjectElement.contentDocument
+HTMLObjectElement.getSVGDocument
+HTMLScriptElement.innerText
+HTMLSelectElement.showPicker
+MouseEvent.layerX
+MouseEvent.layerY
+MouseEvent.pageX
+MouseEvent.pageY
+SVGAnimationElement.beginElement
+SVGAnimationElement.beginElementAt
+SVGAnimationElement.endElement
+SVGAnimationElement.endElementAt
+SVGAnimationElement.getCurrentTime
+SVGAnimationElement.getSimpleDuration
+SVGAnimationElement.getStartTime
+SVGBoundingBoxOptions
+SVGGeometryElement.getPointAtLength
+SVGGeometryElement.getTotalLength
+SVGGeometryElement.isPointInFill
+SVGGeometryElement.isPointInStroke
+SVGGraphicsElement.getBBox
+SVGGraphicsElement.getCTM
+SVGGraphicsElement.getScreenCTM
+SVGSVGElement.animationsPaused
+SVGSVGElement.checkEnclosure
+SVGSVGElement.checkIntersection
+SVGSVGElement.currentScale
+SVGSVGElement.currentTranslate
+SVGSVGElement.getCurrentTime
+SVGSVGElement.getEnclosureList
+SVGSVGElement.getIntersectionList
+SVGSVGElement.pauseAnimations
+SVGSVGElement.setCurrentTime
+SVGSVGElement.unpauseAnimations
+SVGTextContentElement.get*
+SVGTextContentElement.selectSubString
+Scroll*
+Selection.modify
+ShadowAnimation
+VisualViewport
+
+[Pending: style sheets]
+*.adoptedStyleSheets
+*.sheet
+*.styleSheets
+CSS*
+Element.pseudo
+HTMLElement.style
+HTMLStyleElement.disabled
+MathMLElement.style
+MediaList
+MediaQueryList*
+SVGElement.style
+SVGStyleElement.disabled
+StyleSheet*
+
+[Pending: selectors]
+*.querySelector
+*.querySelectorAll
+Element.closest
+Element.matches
+Element.webkitMatchesSelector

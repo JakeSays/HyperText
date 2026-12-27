@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <PropertyGroup>
+        <!-- The compiler creates the code for calls into fontconfig, which needs pointers. -->
+        <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="HarfBuzzSharp" />
+        <PackageReference Include="HarfBuzzSharp.NativeAssets.Linux" />
+        <PackageReference Include="SkiaSharp" />
+        <PackageReference Include="SkiaSharp.NativeAssets.Linux" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="../Css/Css.csproj" />
+        <ProjectReference Include="../Dom/Dom.csproj" />
+        <ProjectReference Include="../Layout/Layout.csproj" />
+        <ProjectReference Include="../Parsing/Parsing.csproj" />
+        <ProjectReference Include="../Style/Style.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <EmbeddedResource Include="Resources/*" LogicalName="%(Filename)%(Extension)" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <InternalsVisibleTo Include="Std.Html.Controls" />
+        <InternalsVisibleTo Include="Std.Html.Editing" />
+        <InternalsVisibleTo Include="Std.Html.Editing.Tests" />
+        <InternalsVisibleTo Include="Std.Html.Painting.Tests" />
+    </ItemGroup>
+</Project>

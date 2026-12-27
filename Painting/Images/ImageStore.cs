@@ -1,0 +1,259 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Threading;
+using Std.Html.Dom;
+using Std.Html.Layout.Boxes;
+using Std.Html.Painting.Pages;
+using Std.Html.Style.Images;
+
+namespace Std.Html.Painting.Images;
+
+// The images of a document. The store never loads anything: it lists the addresses that are missing, and the host adds them.
+internal sealed class ImageStore : ImageProvider
+{
+    private const string IconName = "BrokenImage.png";
+    private const string LargeIconName = "BrokenImageLarge.png";
+
+    // Everything after this only selects a part of a file.
+    private const char FragmentMark = '#';
+
+    private static readonly Lazy<ImageFile?> Icon = new(() => LoadIcon(IconName));
+    private static readonly Lazy<ImageFile?> LargeIcon = new(() => LoadIcon(LargeIconName));
+
+    private readonly Document _document;
+
+    // The host can add an image while another thread still creates the boxes.
+    private readonly Lock _lock = new();
+
+    // An image is null if the host does not deliver it.
+    private readonly Dictionary<string, ImageFile?> _images = new(StringComparer.Ordinal);
+    private readonly Dictionary<string, ImageRequest> _requests = new(StringComparer.Ordinal);
+
+    // The files that only this message has. A copy of its content needs them.
+    private readonly Dictionary<string, ReadOnlyMemory<byte>> _files = new(StringComparer.Ordinal);
+
+    // Chooses between the images for different screens. The owner replaces it when the size of the window changes.
+    public ImageSourceSelector Selector { get; set; }
+
+    // The fonts and colors for SVG files. The owner replaces them when those of the page change.
+    public ImageFileSettings FileSettings { get; set; }
+
+    // Stops the layout of the SVG files together with that of the page.
+    public CancellationToken CancellationToken { get; set; }
+
+    // Whether an image that the host has not added yet counts as missing. Otherwise its place stays empty until it arrives.
+    public bool IsBlocking { get; set; }
+
+    public override ReplacedContent? MissingIcon
+    {
+        get
+        {
+            // The large icon has twice as many pixels for the same size.
+            const float LargeRatio = 2;
+            return Selector.PixelRatio >= LargeRatio
+                ? LargeIcon.Value?.CreateContent(LargeRatio)
+                : Icon.Value?.CreateContent(1);
+        }
+    }
+
+    public ImageStore(Document document, ImageSourceSelector selector, ImageFileSettings fileSettings)
+    {
+        _document = document;
+        Selector = selector;
+        FileSettings = fileSettings;
+    }
+
+    // Adds a file that the host has loaded. The address has to be that of the request. The result is null if the file does not contain an
+    // image that we can display.
+    public ReplacedContent? Add(string address, ReadOnlyMemory<byte> file)
+    {
+        var image = Decode(file.Span, SvgFile.IsCandidate(file.Span));
+        SetImage(address, image);
+        if (image is not null && !IsRemote(address))
+        {
+            lock (_lock)
+            {
+                _files[address] = file;
+            }
+        }
+
+        return image?.CreateContent(1);
+    }
+
+    // The file of an image that is a part of the message, or null. An image from the internet does not count, because its address leads to
+    // it everywhere.
+    public ReadOnlyMemory<byte>? FindFile(string address)
+    {
+        lock (_lock)
+        {
+            if (_files.TryGetValue(RemoveFragment(address), out var file))
+            {
+                return file;
+            }
+        }
+
+        return null;
+    }
+
+    // The address of an image with the same file, or null if there is none
+    public string? FindAddress(ReadOnlySpan<byte> file)
+    {
+        lock (_lock)
+        {
+            foreach (var (address, other) in _files)
+            {
+                if (file.SequenceEqual(other.Span))
+                {
+                    return address;
+                }
+            }
+        }
+
+        return null;
+    }
+
+    // The pixels of an image as a file, or null if they are not known. This is for programs that do not understand HTML.
+    public byte[]? EncodePixels(string address)
+    {
+        ImageFile? image;
+        lock (_lock)
+        {
+            image = _images.GetValueOrDefault(RemoveFragment(address));
+        }
+
+        return (image as BitmapFile)?.Encode();
+    }
+
+    // The element displays its alternative text instead of the image.
+    public void AddFailure(string address)
+    {
+        SetImage(address, null);
+    }
+
+    private ImageFile? Decode(ReadOnlySpan<byte> file, bool isSvg)
+    {
+        return isSvg
+            ? SvgFile.Create(file, this)
+            : ImageDecoder.Decode(file, FileSettings.Limits.MaximumPixelCount);
+    }
+
+    private void SetImage(string address, ImageFile? image)
+    {
+        lock (_lock)
+        {
+            _images[address] = image;
+            _requests.Remove(address);
+        }
+    }
+
+    // Returns the images that the host still has to deliver. Each one appears only once.
+    public List<ImageRequest> TakeRequests()
+    {
+        lock (_lock)
+        {
+            var requests = new List<ImageRequest>(_requests.Values);
+            _requests.Clear();
+            return requests;
+        }
+    }
+
+    // Removes all images that were not available, so that the document requests them again.
+    public void ForgetFailures()
+    {
+        lock (_lock)
+        {
+            foreach (var (address, image) in _images)
+            {
+                if (image is null)
+                {
+                    _images.Remove(address);
+                }
+            }
+        }
+    }
+
+    public override ReplacedContent? FindContent(Element element)
+    {
+        if (Selector.FindSource(element) is not { } source)
+        {
+            return null;
+        }
+
+        var text = source.Address.Trim();
+        if (text.Length == 0)
+        {
+            return ReplacedContent.Unavailable;
+        }
+
+        // The host can perhaps recognize an address even if it is not valid.
+        var address = _document.ResolveAddress(text)?.Href ?? text;
+        var request = new ImageRequest(text, RemoveFragment(address), FindSize(element, HtmlAttribute.Width), FindSize(element, HtmlAttribute.Height));
+        return Find(request, source.Density);
+    }
+
+    public override ReplacedContent? FindImage(string address)
+    {
+        return Find(new ImageRequest(address, RemoveFragment(address), null, null), 1);
+    }
+
+    private static bool IsRemote(string address)
+    {
+        const string Protocol = "http:";
+        const string SafeProtocol = "https:";
+        return address.StartsWith(Protocol, StringComparison.OrdinalIgnoreCase) || address.StartsWith(SafeProtocol, StringComparison.OrdinalIgnoreCase);
+    }
+
+    private static string RemoveFragment(string address)
+    {
+        var index = address.IndexOf(FragmentMark);
+        return index < 0
+            ? address
+            : address[..index];
+    }
+
+    private static ImageFile? LoadIcon(string name)
+    {
+        using var stream = typeof(ImageStore).Assembly.GetManifestResourceStream(name);
+        if (stream is null)
+        {
+            return null;
+        }
+
+        using var file = new MemoryStream();
+        stream.CopyTo(file);
+        return ImageDecoder.Decode(file.ToArray(), RenderingLimits.DefaultMaximumPixelCount);
+    }
+
+    private static float? FindSize(Element element, HtmlAttribute attribute)
+    {
+        return NumberRules.ParseNonNegativeInteger(element.GetAttribute(attribute)) is { } size
+            ? size
+            : null;
+    }
+
+    private ReplacedContent? Find(ImageRequest request, float density)
+    {
+        ImageFile? image;
+        lock (_lock)
+        {
+            if (!_images.TryGetValue(request.Address, out image))
+            {
+                if (!DataAddress.IsData(request.Address))
+                {
+                    _requests.TryAdd(request.Address, request);
+                    return IsBlocking
+                        ? ReplacedContent.Unavailable
+                        : null;
+                }
+
+                image = DataAddress.FindContent(request.Address) is { } file
+                    ? Decode(file, DataAddress.HasSvgType(request.Address))
+                    : null;
+                _images.Add(request.Address, image);
+            }
+        }
+
+        return image?.CreateContent(density) ?? ReplacedContent.Unavailable;
+    }
+}

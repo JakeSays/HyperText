@@ -1,0 +1,63 @@
+{"tests": [
+
+{"description": "Chromium has processing instructions: a complete one is a token",
+"input": "<?namespace>",
+"output": [["ProcessingInstruction", "namespace", ""]]},
+
+{"description": "Hyphens belong to the target of a processing instruction",
+"input": "<?foo-->",
+"output": [["ProcessingInstruction", "foo--", ""]]},
+
+{"description": "Chromium drops a processing instruction that the end of the input cuts off, even an empty one",
+"input": "<?",
+"output": []},
+
+{"description": "A processing instruction without an end is dropped",
+"input": "<?A",
+"output": []},
+
+{"description": "A processing instruction without an end is dropped",
+"input": "<?B",
+"output": []},
+
+{"description": "A processing instruction without an end is dropped",
+"input": "<?Y",
+"output": []},
+
+{"description": "A processing instruction without an end is dropped",
+"input": "<?Z",
+"output": []},
+
+{"description": "A processing instruction without an end is dropped",
+"input": "<?a",
+"output": []},
+
+{"description": "A processing instruction without an end is dropped",
+"input": "<?b",
+"output": []},
+
+{"description": "A processing instruction without an end is dropped",
+"input": "<?y",
+"output": []},
+
+{"description": "A processing instruction without an end is dropped",
+"input": "<?z",
+"output": []},
+
+{"description": "Chromium replaces a NUL directly after a less-than sign, because the tag open state reads it",
+"input": "<\u0000",
+"output": [["Character", "<\uFFFD"]]},
+
+{"description": "The xmlViolation tests replace characters that XML does not allow, and browsers keep them",
+"input": "a\uFFFFb",
+"output": [["Character", "a\uFFFFb"]]},
+
+{"description": "The xmlViolation tests replace characters that XML does not allow, and browsers keep them",
+"input": "a\u000Cb",
+"output": [["Character", "a\u000Cb"]]},
+
+{"description": "The xmlViolation tests separate double hyphens in comments, and browsers keep them",
+"input": "<!-- foo -- bar -->",
+"output": [["Comment", " foo -- bar "]]}
+
+]}

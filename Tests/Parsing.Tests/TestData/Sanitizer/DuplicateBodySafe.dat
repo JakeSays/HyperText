@@ -1,0 +1,53 @@
+#data
+<body><body onload="alert(1)" onclick="alert(2)" class="safe-body" data-test="val"></body>
+#document
+| <html>
+|   <head>
+|   <body>
+
+#data
+<body id="initial" class="initial"><body id="duplicate" class="duplicate" dir="rtl" onclick="alert(1)"></body>
+#document
+| <html>
+|   <head>
+|   <body>
+|     dir="rtl"
+
+#data
+<html lang="en" id="root"><html id="duplicate" dir="rtl" onclick="alert(1)"><body></body>
+#document
+| <html>
+|   lang="en"
+|   dir="rtl"
+|   <head>
+|   <body>
+
+#data
+<body><body class="allowed" title="forbidden"></body>
+#config
+{ "attributes": ["class"] }
+#document
+| <html>
+|   <head>
+|   <body>
+|     class="allowed"
+
+#data
+<html lang="en" dir="ltr" class="html-cls"><body id="main" class="body-cls" dir="ltr"></body>
+#config
+{ "elements": [{ "name": "html", "attributes": ["lang"] }, { "name": "body", "attributes": ["class"] }] }
+#document
+| <html>
+|   lang="en"
+|   <body>
+|     class="body-cls"
+
+#data
+<html><body><body class="body-cls" data-foo="bar"></body>
+#config
+{ "elements": ["html", { "name": "body", "attributes": ["class"] }] }
+#document
+| <html>
+|   <body>
+|     class="body-cls"
+

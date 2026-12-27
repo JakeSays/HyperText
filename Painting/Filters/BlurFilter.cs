@@ -1,0 +1,16 @@
+using System.Numerics;
+using Std.Html.Painting.Geometry;
+
+namespace Std.Html.Painting.Filters;
+
+internal sealed class BlurFilter : PaintFilter
+{
+    // The standard deviation in both directions
+    public Vector2 Deviation { get; }
+
+    public BlurFilter(PaintFilter? input, Vector2 deviation, PaintRect? area = null)
+        : base([input], area)
+    {
+        Deviation = deviation;
+    }
+}

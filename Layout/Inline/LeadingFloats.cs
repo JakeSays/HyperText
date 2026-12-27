@@ -1,0 +1,15 @@
+using System.Collections.Generic;
+using Std.Html.Layout.Floats;
+
+namespace Std.Html.Layout.Inline;
+
+// The floating boxes at the start of a line, before any text. They get their place before the line does.
+internal sealed class LeadingFloats
+{
+    public static readonly LeadingFloats None = new();
+
+    public List<PlacedFloat> Floats { get; } = [];
+
+    // The first item after the boxes
+    public int EndItem { get; set; }
+}

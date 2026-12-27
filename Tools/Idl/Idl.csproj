@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <ItemGroup>
+        <InternalsVisibleTo Include="Std.Html.Dom.Tests" />
+        <InternalsVisibleTo Include="Std.Html.TableGenerator.Tests" />
+        <InternalsVisibleTo Include="table-generator" />
+    </ItemGroup>
+</Project>

@@ -1,0 +1,331 @@
+using System;
+using System.Collections.Generic;
+using Std.Html.Dom;
+using Std.Html.Dom.Elements;
+using Std.Html.Editing.Content;
+using Std.Html.Editing.Formats;
+using Std.Html.Editing.Paragraphs;
+using Std.Html.Style;
+
+namespace Std.Html.Editing.Commands;
+
+// Everything that a command needs to change a message
+internal sealed class EditSession
+{
+    private readonly List<Element> _unprotected = [];
+
+    public ContentTree Tree { get; }
+
+    public ParagraphFinder Paragraphs { get; }
+
+    public SpaceEditor Spaces { get; }
+
+    public StructureEditor Structure { get; }
+
+    public EditOptions Options { get; }
+
+    public PendingFormats Pending { get; } = new();
+
+    public Document Document => Tree.Document;
+
+    public Element Root => Tree.Root;
+
+    public bool HasSelection => Document.Selection is { RangeCount: > 0 };
+
+    public bool IsCollapsed => Document.Selection.IsCollapsed;
+
+    // Whether the user has selected the content from its end to its start.
+    public bool IsBackward => Document.Selection is { Anchor: { } anchor, Focus: { } focus } && anchor.CompareTo(focus) > 0;
+
+    // The first of the two ends of the selection. If nothing is selected, this is the start of the message.
+    public DomPosition Start
+    {
+        get
+        {
+            var selection = Document.Selection;
+            if (selection is not { Anchor: { } anchor, Focus: { } focus })
+            {
+                return new DomPosition(Root, 0);
+            }
+
+            return Limit(anchor.CompareTo(focus) <= 0
+                ? anchor
+                : focus);
+        }
+    }
+
+    public DomPosition End
+    {
+        get
+        {
+            var selection = Document.Selection;
+            if (selection is not { Anchor: { } anchor, Focus: { } focus })
+            {
+                return new DomPosition(Root, 0);
+            }
+
+            return Limit(anchor.CompareTo(focus) <= 0
+                ? focus
+                : anchor);
+        }
+    }
+
+    public EditSession(StyleEngine styles, Element root, EditOptions options)
+        : this(new ContentTree(styles, root), options)
+    {
+    }
+
+    private EditSession(ContentTree tree, EditOptions options)
+    {
+        Tree = tree;
+        Paragraphs = new ParagraphFinder(Tree);
+        Spaces = new SpaceEditor(Tree);
+        Structure = new StructureEditor(Tree);
+        Options = options;
+    }
+
+    // The same message for reading its text. Some texts and pictures are left out, because a person cannot see them, although their style
+    // does not tell this.
+    public EditSession HideNodes(HashSet<Node> hiddenNodes)
+    {
+        return new EditSession(Tree.HideNodes(hiddenNodes), Options);
+    }
+
+    public void SetCaret(DomPosition position)
+    {
+        Document.Selection.Collapse(position.Node, position.Offset);
+    }
+
+    public void Select(DomPosition anchor, DomPosition focus)
+    {
+        Document.Selection.SetBaseAndExtent(anchor.Node, anchor.Offset, focus.Node, focus.Offset);
+    }
+
+    // The paragraph with the caret. An empty message gets its first one.
+    public Paragraph EnsureParagraph(DomPosition position)
+    {
+        if (Paragraphs.FindVisible(position) is not { } paragraph)
+        {
+            throw new InvalidOperationException("The message does not have a place for a caret.");
+        }
+
+        if (paragraph.Block != Root || paragraph.Leaves.Count > 0 || paragraph.Break is not null)
+        {
+            return paragraph;
+        }
+
+        var block = Root.AppendChild(CreateLine());
+        ApplyDefaultFormat(block);
+        return Paragraphs.Find(new DomPosition(block, 0));
+    }
+
+    // An empty line. Call the next method after it was inserted.
+    public Element CreateLine()
+    {
+        var block = Document.CreateElement(HtmlTag.Div);
+        block.AppendChild(Document.CreateElement(HtmlTag.Br));
+        return block;
+    }
+
+    // Sets the font of new text for a new line, unless the line has this font already.
+    public void ApplyDefaultFormat(Element block)
+    {
+        foreach (var (format, value) in Options.DefaultFormats)
+        {
+            if (format.FindValueIn(Tree, block) != format.Normalize(value))
+            {
+                StyleText.Set(block, format.PropertyName, value);
+            }
+        }
+    }
+
+    // The paragraph with the caret, in which all characters are visible. The index is the number of characters before the caret.
+    public Paragraph PrepareParagraph(out int index)
+    {
+        var caret = Start;
+        var paragraph = EnsureParagraph(caret);
+        using var range = Document.CreateRange();
+        range.SetStart(caret.Node, caret.Offset);
+        range.Collapse(true);
+        paragraph = Spaces.RemoveInvisibleSpaces(paragraph);
+        index = paragraph.FindIndex(range.Start);
+        return paragraph;
+    }
+
+    // Remembers an element that a command has split or created, because its start can need protection.
+    public void ProtectLater(Element element)
+    {
+        for (var inner = element; inner is not null; inner = inner.FirstChild as Element)
+        {
+            _unprotected.Add(inner);
+        }
+    }
+
+    // The parser ignores a line break directly after the start of preformatted text, so an element has to replace it there. This
+    // is the last step of each command, because the selection moves along with the change.
+    public void ProtectFirstLines()
+    {
+        _unprotected.Add(Tree.FindBlock(Start.Node));
+        _unprotected.Add(Tree.FindBlock(End.Node));
+        foreach (var element in _unprotected)
+        {
+            if (element is PreformattedElement && element.FirstChild is Text text && text.Data.StartsWith('\n') && Root.Contains(element))
+            {
+                BlockEditor.ReplaceLineBreak(text, 0);
+            }
+        }
+
+        _unprotected.Clear();
+    }
+
+    // Moves the ends of the selection to the closest places in visible paragraphs, and removes the invisible spaces there. A later
+    // command then does not remove a text with one of the ends.
+    public void NormalizeSelection()
+    {
+        using var range = Document.CreateRange();
+        range.SetEnd(End.Node, End.Offset);
+        range.SetStart(Start.Node, Start.Offset);
+        NormalizeRange(range);
+        Select(range.Start, range.End);
+    }
+
+    public void NormalizeRange(DomRange range)
+    {
+        if (Paragraphs.FindVisible(range.End) is { } last)
+        {
+            Spaces.RemoveInvisibleSpaces(last);
+        }
+
+        if (Paragraphs.FindVisible(range.Start) is { } first)
+        {
+            Spaces.RemoveInvisibleSpaces(first);
+        }
+
+        if (Paragraphs.FindVisible(range.Start) is not { } start || Paragraphs.FindVisible(range.End) is not { } end)
+        {
+            return;
+        }
+
+        var startPosition = start.FindPosition(start.FindIndex(range.Start));
+        var endPosition = end.FindPosition(end.FindIndex(range.End));
+        range.SetEnd(endPosition.Node, endPosition.Offset);
+        range.SetStart(startPosition.Node, startPosition.Offset);
+    }
+
+    // The place for new content. At the start or at the end of a link, it does not belong to the link.
+    public DomPosition LeaveLink(Paragraph paragraph, int index)
+    {
+        var position = paragraph.FindPosition(index);
+        if (FindLink(position.Node) is not { } link)
+        {
+            return position;
+        }
+
+        if (IsAtPlace(paragraph, index, DomPosition.GetAfter(link)))
+        {
+            return DomPosition.GetAfter(link);
+        }
+
+        return IsAtPlace(paragraph, index, DomPosition.GetBefore(link))
+            ? DomPosition.GetBefore(link)
+            : position;
+    }
+
+    // Whether a position is at an index of a paragraph. A link can continue on other lines, and then its ends are not in the paragraph.
+    private bool IsAtPlace(Paragraph paragraph, int index, DomPosition position)
+    {
+        return paragraph.FindIndex(position) == index && Paragraphs.Find(position).IsSame(paragraph);
+    }
+
+    // The element that text at the caret would be in
+    public Element FindContainer()
+    {
+        var caret = Start;
+        if (Paragraphs.FindVisible(caret) is not { } paragraph)
+        {
+            return Root;
+        }
+
+        var node = LeaveLink(paragraph, paragraph.FindIndex(caret)).Node;
+        return node as Element ?? node.ParentElement ?? Root;
+    }
+
+    // The link around a node, or null
+    public AnchorElement? FindLink(Node node)
+    {
+        for (var current = node; current is not null && current != Root; current = current.Parent)
+        {
+            if (current is AnchorElement link && link.HasAttribute(HtmlAttribute.Href))
+            {
+                return link;
+            }
+        }
+
+        return null;
+    }
+
+    // Whether the user sees any of the nodes.
+    public bool HasVisibleContent(List<Node> nodes)
+    {
+        foreach (var node in nodes)
+        {
+            var isVisible = Tree.Classify(node) switch
+            {
+                ContentKind.Hidden => false,
+                ContentKind.Text => !Paragraphs.IsBlank((Text)node),
+                ContentKind.LineBreak => true,
+                ContentKind.Symbol => true,
+                ContentKind.BlockSymbol => true,
+                ContentKind.Inline => !Structure.IsWithoutContent((ContainerNode)node),
+                ContentKind.Block => Tree.HasHeightWithoutContent((Element)node) || !Structure.IsWithoutContent((ContainerNode)node),
+                _ => throw new InvalidOperationException("The kind is not defined."),
+            };
+            if (isVisible)
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    // Adds a line break to a line that would not have any height otherwise. The container is the place where the content was.
+    public void EnsureLine(DomPosition place)
+    {
+        var paragraph = Paragraphs.Find(place);
+        if (paragraph.IsVisible)
+        {
+            return;
+        }
+
+        var reference = place.Node is ContainerNode container
+            ? StructureEditor.FindChild(container, place.Offset)
+            : place.Node;
+        var parent = place.Node as ContainerNode ?? place.Node.Parent!;
+        parent.InsertBefore(Document.CreateElement(HtmlTag.Br), reference);
+    }
+
+    // Removes the line break at the end of a line if the line would end there anyway.
+    public void RemoveUselessBreak(Paragraph paragraph)
+    {
+        if (paragraph is { Break: { } lineBreak, IsEmpty: false } && Paragraphs.IsUseless(lineBreak))
+        {
+            var parent = lineBreak.Parent!;
+            lineBreak.Remove();
+            Structure.RemoveEmptyInlines(parent);
+        }
+    }
+
+    // Commands never change anything outside of the message, for example in the head of the document.
+    private DomPosition Limit(DomPosition position)
+    {
+        if (Root.Contains(position.Node))
+        {
+            return position;
+        }
+
+        return position.CompareTo(new DomPosition(Root, 0)) < 0
+            ? new DomPosition(Root, 0)
+            : new DomPosition(Root, Root.GetLength());
+    }
+}

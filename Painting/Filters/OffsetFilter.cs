@@ -1,0 +1,15 @@
+using System.Numerics;
+using Std.Html.Painting.Geometry;
+
+namespace Std.Html.Painting.Filters;
+
+internal sealed class OffsetFilter : PaintFilter
+{
+    public Vector2 Offset { get; }
+
+    public OffsetFilter(PaintFilter? input, Vector2 offset, PaintRect? area)
+        : base([input], area)
+    {
+        Offset = offset;
+    }
+}

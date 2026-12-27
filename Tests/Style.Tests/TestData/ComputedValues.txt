@@ -1,0 +1,252 @@
+# Order of the cascade
+color	<style>p{color:red}p{color:blue}</style><p id=t>	rgb(0, 0, 255)
+color	<style>#t{color:red}p{color:blue}</style><p id=t>	rgb(255, 0, 0)
+color	<style>p{color:red!important}#t{color:blue}</style><p id=t style="color:lime">	rgb(255, 0, 0)
+color	<style>p{color:red!important}#t{color:blue!important}</style><p id=t>	rgb(0, 0, 255)
+color	<style>p.a.b{color:red}p.c{color:blue}</style><p id=t class="a b c">	rgb(255, 0, 0)
+color	<style>:is(#x,p){color:red}.c.c{color:blue}</style><p id=t class=c>	rgb(255, 0, 0)
+color	<style>:where(#t){color:red}p{color:blue}</style><p id=t>	rgb(0, 0, 255)
+color	<style>p:not(.a,#x){color:red}.c.c{color:blue}</style><p id=t class=c>	rgb(255, 0, 0)
+color	<style>@layer a,b;@layer b{p{color:red}}@layer a{p{color:blue}}</style><p id=t>	rgb(255, 0, 0)
+color	<style>@layer a{p{color:red}}p{color:blue}@layer b{p{color:lime}}</style><p id=t>	rgb(0, 0, 255)
+color	<style>@layer a{p{color:red!important}}p{color:blue!important}</style><p id=t>	rgb(255, 0, 0)
+color	<style>@layer a{p{color:red!important}}@layer b{p{color:blue!important}}</style><p id=t>	rgb(255, 0, 0)
+color	<style>@layer a{@layer b{p{color:red}}p{color:blue}}</style><p id=t>	rgb(0, 0, 255)
+color	<style>@layer a.b{p{color:red}}@layer a{p{color:blue}}@layer a.c{p{color:lime}}</style><p id=t>	rgb(0, 0, 255)
+color	<style>@layer{p{color:red}}@layer{p{color:blue}}</style><p id=t>	rgb(0, 0, 255)
+color	<style>@layer a{#t{color:red}}p{color:blue}</style><p id=t>	rgb(0, 0, 255)
+color	<style>@layer a{p{color:red}}@layer b{p{color:revert-layer}}</style><p id=t>	rgb(255, 0, 0)
+color	<style>@layer a{p{color:red}}p{color:revert-layer}</style><p id=t>	rgb(255, 0, 0)
+display,color	<style>p{color:red;display:revert}</style><p id=t style="color:revert">	block	rgb(0, 0, 0)
+color	<style>p{color:red}p{color:revert-rule}</style><p id=t>	rgb(255, 0, 0)
+color	<style>p{color:red}</style><p id=t style="color:revert-layer">	rgb(255, 0, 0)
+margin-left,color	<style>p{all:unset;color:red}</style><p id=t>	0px	rgb(255, 0, 0)
+display,margin-top	<style>p{all:revert}</style><p id=t style="">	block	16px
+display,direction	<style>div{all:initial}</style><div id=t dir=rtl>	inline	rtl
+color,width	<div style="color:red;width:50px"><p id=t style="all:inherit">	rgb(255, 0, 0)	50px
+# Inheritance
+color,width	<div style="color:red;width:50px"><p id=t>	rgb(255, 0, 0)	auto
+width,color	<div style="color:red;width:50px"><p id=t style="width:inherit;color:initial">	50px	rgb(0, 0, 0)
+border-top-color	<div style="color:red;border-color:currentcolor"><p id=t style="color:blue;border-color:inherit">	rgb(0, 0, 255)
+border-top-color	<div style="color:red;border-color:blue"><p id=t style="color:lime;border-color:inherit">	rgb(0, 0, 255)
+font-size	<div style="font-size:20px"><p style="font-size:150%"><b id=t style="font-size:inherit">	30px
+line-height	<div style="font-size:20px;line-height:150%"><p id=t style="font-size:10px">	30px
+line-height	<div style="font-size:20px;line-height:1.5"><p id=t style="font-size:10px">	1.5
+line-height	<div style="font-size:20px;line-height:1.5em"><p id=t style="font-size:10px">	30px
+# Scopes and nesting
+color	<style>@scope(.a){p{color:red}}p{color:blue}</style><div class=a><p id=t>	rgb(255, 0, 0)
+color	<style>@scope(.a) to (.b){p{color:red}}</style><div class=a><div class=b><p id=t>	rgb(0, 0, 0)
+color	<style>@scope(.a){p{color:red}}@scope(.b){p{color:blue}}</style><div class=b><div class=a><p id=t>	rgb(255, 0, 0)
+color	<style>@scope(.a){:scope{color:red}}</style><div class=a id=t>	rgb(255, 0, 0)
+color	<style>@scope(.a){&{color:red}}div{color:blue}</style><div class=a id=t>	rgb(0, 0, 255)
+color	<style>.a{& p{color:red}}</style><div class=a><p id=t>	rgb(255, 0, 0)
+color	<style>.a{p &{color:red}}</style><p><b class=a id=t>	rgb(255, 0, 0)
+color	<style>.a{color:red;&.b{color:blue}color:lime}</style><p class="a b" id=t>	rgb(0, 0, 255)
+color	<style>.a{.b{&:hover,&{color:red}}}</style><div class=a><p class=b id=t>	rgb(255, 0, 0)
+color	<style>#x,.a{& p{color:red}}.a.a p{color:blue}</style><div class=a><p id=t>	rgb(255, 0, 0)
+color	<style>p{@media screen{color:red}}</style><p id=t>	rgb(255, 0, 0)
+# Conditions
+color	<style>@media print{p{color:red}}@media screen{p{color:blue}}</style><p id=t>	rgb(0, 0, 255)
+color	<style>@media (min-width:500px) and (max-width:900px){p{color:red}}</style><p id=t>	rgb(255, 0, 0)
+color	<style>@media (400px<width<=800px){p{color:red}}</style><p id=t>	rgb(255, 0, 0)
+color	<style>@media not all and (orientation:landscape){p{color:red}}</style><p id=t>	rgb(0, 0, 0)
+color	<style>@media (prefers-color-scheme:dark){p{color:red}}@media (prefers-color-scheme:light){p{color:blue}}</style><p id=t>	rgb(0, 0, 255)
+color	<style>@media only screen and (max-device-width:480px){p{color:red}}</style><p id=t>	rgb(0, 0, 0)
+color	<style media=print>p{color:red}</style><p id=t>	rgb(0, 0, 0)
+color	<style>@supports (display:grid) and (not (display:foo)){p{color:red}}</style><p id=t>	rgb(255, 0, 0)
+color	<style>@supports selector(:has(a)){p{color:red}}</style><p id=t>	rgb(255, 0, 0)
+color	<style type="text/x">p{color:red}</style><p id=t>	rgb(0, 0, 0)
+# Custom properties
+color	<div style="--a:red"><p id=t style="color:var(--a)">	rgb(255, 0, 0)
+color	<p id=t style="--a:var(--b);--b:var(--a);color:var(--a,red)">	rgb(255, 0, 0)
+color,width	<div style="color:red"><p id=t style="color:var(--x);width:var(--x)">	rgb(255, 0, 0)	auto
+width	<p id=t style="--a:10px;width:calc(var(--a)*2)">	20px
+width	<p id=t style="--a: ;width:var(--a,5px)">	auto
+width	<p id=t style="--a:initial;width:var(--a,5px)">	5px
+margin-top,margin-left	<p id=t style="--a:1px 2px;margin:var(--a)">	1px	2px
+border-top-width,border-top-style,border-top-color	<p id=t style="--c:red;border:2px solid var(--c)">	2px	solid	rgb(255, 0, 0)
+width	<style>@property --a{syntax:'<length>';inherits:false;initial-value:7px}</style><div style="--a:9px"><p id=t style="width:var(--a)">	7px
+width	<style>@property --a{syntax:'<length>';inherits:true;initial-value:7px}</style><div style="--a:1em;font-size:30px"><p id=t style="font-size:10px;width:var(--a)">	30px
+width	<style>@property --a{syntax:'<length>';inherits:true;initial-value:7px}</style><p id=t style="--a:red;width:var(--a)">	7px
+width	<p id=t data-w=12 style="width:attr(data-w px)">	12px
+width	<p id=t data-w=x style="width:attr(data-w type(<length>),3px)">	3px
+width	<p id=t style="--x:1;width:if(style(--x:1):4px;else:5px)">	4px
+padding-left	<p id=t style="padding-left:env(safe-area-inset-left,3px)">	0px
+padding-left	<p id=t style="padding-left:env(foo,3px)">	3px
+# Units and calculations
+width	<p id=t style="width:1in">	96px
+width	<p id=t style="width:2.54cm">	96px
+width	<p id=t style="width:12pt">	16px
+width	<p id=t style="font-size:20px;width:2em">	40px
+width	<html style="font-size:10px"><p id=t style="font-size:20px;width:2rem">	20px
+width	<p id=t style="width:50vw">	400px
+width	<p id=t style="width:10vh">	60px
+width	<p id=t style="width:calc(50% - 10px)">	calc(50% - 10px)
+width	<p id=t style="width:calc(50% + 0px)">	50%
+width	<p id=t style="width:min(10px,5em)">	10px
+width	<p id=t style="width:max(10%,20px)">	max(10%, 20px)
+width	<p id=t style="width:clamp(1px,2em,20px)">	20px
+width	<p id=t style="width:calc(-10px)">	0px
+width	<p id=t style="width:round(up,11px,5px)">	15px
+opacity	<p id=t style="opacity:150%">	1
+z-index	<p id=t style="z-index:calc(1.5)">	2
+transform	<p id=t style="transform:translate(1em,50%) rotate(100grad)">	translate(16px, 50%) rotate(90deg)
+# Fonts
+font-size	<p id=t style="font-size:large">	18px
+font-size	<p style="font-size:large"><b id=t style="font-size:larger">	21.6px
+font-size	<p id=t style="font-size:x-small;font-family:monospace">	10px
+font-size	<p id=t style="font-family:monospace">	13px
+font-size	<p id=t style="font-family:monospace,serif">	16px
+font-size	<div style="font-family:monospace"><p id=t style="font-family:serif">	16px
+font-size	<div style="font-size:20px;font-family:monospace"><p id=t style="font-family:serif">	20px
+font-size	<p id=t style="font-size:1px;font-size:0">	0px
+font-size	<p id=t style="font-size:3%">	6px
+font-weight	<b><i id=t style="font-weight:bolder">	900
+font-weight	<p id=t style="font-weight:lighter">	100
+font-style,font-weight,font-size,line-height,font-family	<p id=t style="font:italic bold 12px/30px Georgia,serif">	italic	700	12px	30px	Georgia, serif
+font-stretch	<p id=t style="font-stretch:condensed">	75%
+font-variant-caps	<p id=t style="font-variant:small-caps">	small-caps
+font-size,font-family	<p id=t style="font:caption">	16px	Arial
+line-height	<p id=t style="line-height:normal">	normal
+letter-spacing,word-spacing	<p id=t style="letter-spacing:1em;word-spacing:normal">	16px	0px
+# Colors
+color	<p id=t style="color:#12345678">	rgba(18, 52, 86, 0.47)
+color	<p id=t style="color:hsl(120deg 100% 25%)">	rgb(0, 128, 0)
+color	<p id=t style="color:color-mix(in srgb,red,blue)">	color(srgb 0.5 0 0.5)
+color	<p id=t style="color:rgb(from red r g b/50%)">	color(srgb 1 0 0 / 0.5)
+background-color	<p id=t style="color:red;background-color:color-mix(in srgb,currentcolor,blue)">	color(srgb 0.5 0 0.5)
+color	<p id=t style="color:light-dark(red,blue)">	rgb(255, 0, 0)
+color	<html style="color-scheme:dark"><p id=t style="color:light-dark(red,blue)">	rgb(0, 0, 255)
+color	<html style="color-scheme:dark"><p id=t>	rgb(255, 255, 255)
+color	<p id=t style="color:canvastext">	rgb(0, 0, 0)
+background-color	<p id=t style="background:none">	rgba(0, 0, 0, 0)
+# Boxes
+display	<p id=t style="float:left;display:inline">	block
+display	<p id=t style="position:absolute;display:inline-block">	block
+display	<p id=t style="float:left;display:table-cell">	block
+display	<div style="display:flex"><b id=t>	block
+display	<div style="display:inline-grid"><b id=t style="display:inline-flex">	flex
+display	<div style="display:flex"><div style="display:contents"><b id=t>	block
+display	<br id=t style="display:contents">	none
+display	<html id=t style="display:inline">	block
+display	<html id=t style="display:contents">	block
+display	<p id=t style="display:inline flow-root">	inline-block
+display	<p id=t style="display:block ruby">	block ruby
+overflow-x,overflow-y	<p id=t style="overflow-x:hidden">	hidden	auto
+overflow-x,overflow-y	<p id=t style="overflow-x:clip">	clip	visible
+overflow-x,overflow-y	<p id=t style="overflow-x:clip;overflow-y:auto">	clip	auto
+border-top-width	<p id=t style="border-top:medium solid">	3px
+border-top-width	<p id=t style="border-top:0.4px solid">	1px
+border-top-width	<p id=t style="border-top:2.9px solid">	2px
+margin-left,padding-top	<p id=t style="margin-inline-start:3px;padding-block:4px">	3px	4px
+margin-left,margin-right	<p id=t style="direction:rtl;margin-inline-start:3px">	0px	3px
+margin-top,margin-left	<p id=t style="writing-mode:vertical-rl;margin-inline-start:3px">	3px	16px
+margin-left	<p id=t style="margin-inline-start:3px;margin-left:4px">	4px
+margin-left	<p id=t style="margin-left:4px;margin-inline-start:3px">	3px
+width,height	<p id=t style="writing-mode:vertical-lr;inline-size:3px">	auto	3px
+min-width,min-height	<p id=t>	auto	auto
+border-top-left-radius	<p id=t style="border-radius:10px 20px/5px">	10px 5px
+background-position-x,background-position-y	<p id=t style="background-position:right 10px bottom">	calc(100% - 10px)	100%
+background-size	<p id=t style="background-size:10px,cover">	10px auto, cover
+box-shadow	<p id=t style="color:red;box-shadow:1px 1px">	rgb(255, 0, 0) 1px 1px 0px 0px
+width,font-size,border-top-width	<p id=t style="zoom:2;width:10px;border-top:1px solid">	10px	16px	1px
+-webkit-text-decorations-in-effect	<u><b id=t style="text-decoration:line-through">	underline line-through
+-webkit-text-decorations-in-effect	<u><b id=t style="display:inline-block">	none
+# Old attributes
+background-color,color	<body id=t bgcolor=#abc text=red>	rgb(170, 187, 204)	rgb(255, 0, 0)
+background-color	<table><tr><td id=t bgcolor=chucknorris>	rgb(192, 0, 0)
+color	<body link=red><a href=x id=t>x	rgb(255, 0, 0)
+margin-left,margin-top	<body id=t marginwidth=3 topmargin=4>	3px	4px
+color,font-size,font-family	<font id=t color=ff0000 size=5 face="Arial,Verdana">	rgb(255, 0, 0)	24px	Arial, Verdana
+font-size	<font size=5><font id=t size=+1>	18px
+font-size	<font id=t size=-9>	10px
+text-align	<div id=t align=center>	-webkit-center
+text-align	<div id=t align=middle>	-webkit-center
+text-align	<p id=t align=justify>	justify
+text-align	<center><table id=t>	start
+text-align	<div align=right><table><tr><td id=t>	start
+float	<table id=t align=left>	left
+margin-left,margin-right	<table id=t align=center>	auto	auto
+float,margin-left,margin-top	<img id=t align=right hspace=5 vspace=6>	right	5px	6px
+vertical-align	<img id=t align=absmiddle>	middle
+width,height	<table id=t width=100% height=50>	100%	50px
+width	<table id=t width=0>	auto
+width	<table><tr><td id=t width=20px>	20px
+width	<img id=t width=12.5>	12.5px
+width,text-align,margin-left	<hr id=t width=50% align=left>	50%	start	0px
+height,background-color,border-top-style	<hr id=t size=5 noshade>	3px	rgb(128, 128, 128)	solid
+border-top-width,border-top-style	<table id=t border>	1px	outset
+border-top-width,border-top-style	<table id=t border=0>	0px	none
+border-top-width,border-top-style	<table border=5><tr><td id=t>	1px	inset
+border-top-width,border-top-style,border-top-color	<table id=t border=1 bordercolor=red>	1px	solid	rgb(255, 0, 0)
+padding-left	<table cellpadding=7><tr><td id=t>	7px
+padding-left	<table cellpadding=0><tr><td id=t>	0px
+-webkit-border-horizontal-spacing	<table id=t cellspacing=3>	3px
+border-collapse	<table id=t rules=all>	collapse
+border-top-style,border-left-style	<table rules=rows><tr id=t>	none	none
+border-top-style,border-left-style	<table id=t frame=above>	solid	hidden
+vertical-align,text-align	<table><tr valign=top align=right><td id=t>	top	-webkit-right
+vertical-align	<table><tr><td id=t valign=bottom>	bottom
+white-space-collapse,text-wrap-mode	<table><tr><td id=t nowrap>	collapse	nowrap
+background-image	<table><tr><td id=t background=" a.png ">	url("https://example.com/a.png")
+list-style-type	<ol id=t type=I>	upper-roman
+list-style-type	<ul id=t type=square>	square
+list-style-type	<ul><li id=t type=circle>	circle
+direction,unicode-bidi	<p id=t dir=rtl>	rtl	isolate
+direction,unicode-bidi	<bdo id=t dir=rtl>	rtl	isolate-override
+direction	<p id=t dir=auto>שלום	rtl
+display	<p id=t hidden>	none
+aspect-ratio,width	<img id=t width=100 height=50>	auto 100 / 50	100px
+border-top-width	<img id=t border=3>	3px
+border-top-width,border-top-style	<iframe id=t frameborder=0>	0px	inset
+width,height	<iframe id=t width=300 height=10%>	300px	10%
+# Default styles
+display,margin-top,margin-left	<p id=t>	block	16px	0px
+margin-top,margin-left	<blockquote id=t>	16px	40px
+font-size,margin-top,font-weight	<h1 id=t>	32px	21.44px	700
+font-size	<section><h1 id=t>	32px
+font-family,font-size,white-space-collapse	<pre id=t>	monospace	13px	preserve
+margin-top,padding-left,list-style-type	<ul id=t>	16px	40px	disc
+margin-top,list-style-type	<ul><li><ul id=t>	0px	circle
+list-style-type	<ul><ul><ul id=t>	square
+color,text-decoration-line,cursor	<a id=t href=x>x	rgb(0, 0, 238)	underline	pointer
+color,text-decoration-line,cursor	<a id=t>x	rgb(0, 0, 0)	none	auto
+vertical-align,font-size	<sup id=t>	super	13.3333px
+text-align,font-weight	<table><tr><th id=t>	center	700
+text-align	<div style="text-align:right"><table><tr><th id=t>	right
+display,box-sizing,border-collapse,text-indent	<table id=t>	table	border-box	separate	0px
+display,vertical-align	<table><tr><td id=t>	table-cell	middle
+display	<table><tr id=t>	table-row
+display,font-size,border-top-width,text-align	<button id=t>	inline-block	13.3333px	2px	center
+background-color,border-top-style,font-family	<input id=t>	rgb(255, 255, 255)	inset	Arial
+appearance,padding-left,border-top-width	<input id=t type=checkbox>	auto	0px	3px
+white-space-collapse,font-family,resize	<textarea id=t>	preserve	monospace	both
+display	<option id=t>	block
+display,margin-left	<dd id=t>	block	40px
+margin-left,margin-right	<figure id=t>	40px	40px
+font-style,font-weight	<em id=t>	italic	400
+font-size	<small id=t>	13.3333px
+display	<head id=t>	none
+margin-top,padding-top,border-top-style	<fieldset id=t>	0px	5.6px	groove
+color,background-color	<mark id=t>	rgb(0, 0, 0)	rgb(255, 255, 0)
+quotes	<q id=t>	auto
+display	<details id=t>	block
+# Old documents
+font-size,color	<!quirks><body style="color:red;font-size:30px"><table><tr><td id=t>	16px	rgb(255, 0, 0)
+color	<!quirks><body style="color:red"><div style="color:blue"><table id=t>	rgb(255, 0, 0)
+width	<!quirks><p id=t style="width:20">	20px
+color	<!quirks><p id=t style="color:ff0000">	rgb(255, 0, 0)
+color	<!quirks><style>.A{color:red}</style><p id=t class=a>	rgb(255, 0, 0)
+color	<!quirks><style>#T{color:red}</style><p id=t>	rgb(255, 0, 0)
+color	<!quirks><style>:hover{color:red}</style><p id=t>	rgb(0, 0, 0)
+font-size	<!quirks><p id=t style="font-size:x-small">	10px
+text-align,white-space-collapse,line-height	<!quirks><div style="text-align:right;white-space:pre;line-height:3"><table id=t>	start	collapse	normal
+box-sizing	<!quirks><table id=t>	border-box
+# SVG and MathML
+fill,stroke-width	<svg><rect id=t fill=red stroke-width=2 />	rgb(255, 0, 0)	2px
+fill	<svg><g fill=red><rect id=t style="fill:blue" />	rgb(0, 0, 255)
+x,width	<svg><rect id=t x=1 width=20% />	1px	20%
+width,height,overflow-x	<svg id=t width=10 height=20>	10px	20px	hidden
+display	<svg><text id=t>	block
+display	<math id=t>	math
+font-size	<math><mfrac id=t mathsize=20px>	20px

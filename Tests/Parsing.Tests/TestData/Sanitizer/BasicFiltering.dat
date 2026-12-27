@@ -1,0 +1,475 @@
+#data
+text
+#document
+| "text"
+
+#data
+<div><p>Hello <b>World!</b>
+#config
+{}
+#document
+| <div>
+|   <p>
+|     "Hello "
+|     <b>
+|       "World!"
+
+#data
+<div><p>Hello <b>World!</b>
+#config
+{ "elements": ["div", "p"]}
+#document
+| <div>
+|   <p>
+|     "Hello "
+
+#data
+<div><p>Hello <b>World!</b>
+#config
+{ "elements": ["div", "b"]}
+#document
+| <div>
+
+#data
+<div><p>Hello <b>World!</b>
+#config
+{ "removeElements": ["b"]}
+#document
+| <div>
+|   <p>
+|     "Hello "
+
+#data
+<div><p>Hello <b>World!</b>
+#config
+{ "replaceWithChildrenElements": ["p"]}
+#document
+| <div>
+|   "Hello "
+|   <b>
+|     "World!"
+
+#data
+<p id="hello" style="font-weight: bold">x
+#config
+{}
+#document
+| <p>
+|   id="hello"
+|   style="font-weight: bold"
+|   "x"
+
+#data
+<p id="hello" style="font-weight: bold">x
+#config
+{ "attributes": ["style"]}
+#document
+| <p>
+|   style="font-weight: bold"
+|   "x"
+
+#data
+<p id="hello" style="font-weight: bold">x
+#config
+{ "removeAttributes": ["style"]}
+#document
+| <p>
+|   id="hello"
+|   "x"
+
+#data
+<div style="font-weight: bold" class="bourgeoisie">
+#config
+{ "elements": [{ "name": "div", "attributes": ["style"]}]}
+#document
+| <div>
+|   style="font-weight: bold"
+
+#data
+<div style="font-weight: bold" class="bourgeoisie">
+#config
+{ "elements": [{ "name": "div", "removeAttributes": ["style"]}]}
+#document
+| <div>
+|   class="bourgeoisie"
+
+#data
+a <!-- comment --> b
+#config
+{ "comments": true}
+#document
+| "a "
+| <!-- comment -->
+| " b"
+
+#data
+a <!-- comment --> b
+#config
+{ "comments": false}
+#document
+| "a  b"
+
+#data
+<svg><rect></svg><math><mi>x
+#document
+| <svg svg>
+|   <svg rect>
+| <math math>
+|   <math mi>
+|     "x"
+
+#data
+<svg><rect>
+#config
+{ "elements": [{ "name": "svg", "namespace": "http://www.w3.org/2000/svg" }]}
+#document
+| <svg svg>
+
+#data
+<svg><rect>
+#config
+{ "elements": [{ "name": "svg", "namespace": "http://www.w3.org/2000/svg" },
+               { "name": "rect", "namespace": "http://www.w3.org/2000/svg" }]}
+#document
+| <svg svg>
+|   <svg rect>
+
+#data
+<svg><rect>
+#config
+{ "removeElements": [{ "name": "rect", "namespace": "http://www.w3.org/2000/svg" }]}
+#document
+| <svg svg>
+
+#data
+<math><mi>x
+#config
+{ "elements": [{ "name": "math", "namespace": "http://www.w3.org/1998/Math/MathML" }]}
+#document
+| <math math>
+
+#data
+<math><mi>x
+#config
+{ "elements": [{ "name": "math", "namespace": "http://www.w3.org/1998/Math/MathML" },
+               { "name": "mi", "namespace": "http://www.w3.org/1998/Math/MathML" }]}
+#document
+| <math math>
+|   <math mi>
+|     "x"
+
+#data
+<math><mi>x
+#config
+{ "removeElements": [{ "name": "mi", "namespace": "http://www.w3.org/1998/Math/MathML" }] }
+#document
+| <math math>
+
+#data
+<svg xml:space="default" xlink:href="about:blank" xmlns:foo="barspace">
+#config
+{ "elements": [{ "name": "svg", "namespace": "http://www.w3.org/2000/svg" }]}
+#document
+| <svg svg>
+|   xml space="default"
+|   xlink href="about:blank"
+|   xmlns:foo="barspace"
+
+#data
+<svg xml:space="default" xlink:href="about:blank" xmlns:foo="barspace">
+#config
+{ "elements": [{ "name": "svg", "namespace": "http://www.w3.org/2000/svg" }],
+  "attributes": [{"name": "space", "namespace": "http://www.w3.org/XML/1998/namespace" }] }
+#document
+| <svg svg>
+|   xml space="default"
+
+#data
+<svg xml:space="default" xlink:href="about:blank" xmlns:foo="barspace">
+#config
+{ "elements": [{ "name": "svg", "namespace": "http://www.w3.org/2000/svg" }],
+  "attributes": [{"name": "href", "namespace": "http://www.w3.org/1999/xlink" }] }
+#document
+| <svg svg>
+|   xlink href="about:blank"
+
+#data
+<svg>Hello</svg>
+#config
+{ "elements": ["svg"] }
+#document
+
+#data
+<svg>Hello</svg>
+#config
+{ "elements": [{ "name": "svg", "namespace": "http://www.w3.org/2000/svg" }] }
+#document
+| <svg svg>
+|   "Hello"
+
+#data
+<math>Hello</math>
+#config
+{ "elements": ["math"] }
+#document
+
+#data
+<math>Hello</math>
+#config
+{ "elements": [{ "name": "math", "namespace": "http://www.w3.org/2000/svg" }] }
+#document
+
+#data
+<math>Hello</math>
+#config
+{ "elements": [{ "name": "math", "namespace": "http://www.w3.org/1998/Math/MathML" }] }
+#document
+| <math math>
+|   "Hello"
+
+#data
+<p style="bla"></p>
+#config
+{ "attributes": [{ "name": "style" }],
+  "elements": ["p", { "name": "svg", "namespace": "http://www.w3.org/2000/svg" }] }
+#document
+| <p>
+|   style="bla"
+
+#data
+<p href="bla"></p>
+#config
+{ "attributes": [{ "name": "href" }],
+  "elements": ["p", { "name": "svg", "namespace": "http://www.w3.org/2000/svg" }] }
+#document
+| <p>
+|   href="bla"
+
+#data
+<p xlink:href="bla"></p>
+#config
+{ "attributes": [{ "name": "xlink:href" }],
+  "elements": ["p", { "name": "svg", "namespace": "http://www.w3.org/2000/svg" }] }
+#document
+| <p>
+|   xlink:href="bla"
+
+#data
+<p xlink:href="bla"></p>
+#config
+{ "attributes": [{ "name": "href", "namespace": "http://www.w3.org/1999/xlink" }],
+  "elements": ["p", { "name": "svg", "namespace": "http://www.w3.org/2000/svg" }] }
+#document
+| <p>
+
+#data
+<p href='bla'></p>
+#config
+{ "attributes": [{ "name": "href", "namespace": "http://www.w3.org/1999/xlink" }],
+  "elements": ["p", { "name": "svg", "namespace": "http://www.w3.org/2000/svg" }] }
+#document
+| <p>
+
+#data
+<p xlink:href='bla'></p>
+#config
+{ "attributes": [{ "name": "href" }],
+  "elements": ["p", { "name": "svg", "namespace": "http://www.w3.org/2000/svg" }] }
+#document
+| <p>
+
+#data
+<svg xlink:href="bla"></svg>
+#config
+{ "attributes": [{ "name": "xlink:href" }],
+  "elements": ["p", { "name": "svg", "namespace": "http://www.w3.org/2000/svg" }] }
+#document
+| <svg svg>
+
+#data
+<svg xlink:href="bla"></svg>
+#config
+{ "attributes": [{ "name": "href", "namespace": "http://www.w3.org/1999/xlink" }],
+  "elements": ["p", { "name": "svg", "namespace": "http://www.w3.org/2000/svg" }] }
+#document
+| <svg svg>
+|   xlink href="bla"
+
+#data
+<svg href='bla'></svg>
+#config
+{ "attributes": [{ "name": "href", "namespace": "http://www.w3.org/1999/xlink" }],
+  "elements": ["p", { "name": "svg", "namespace": "http://www.w3.org/2000/svg" }] }
+#document
+| <svg svg>
+
+#data
+<svg xlink:href='bla'></svg>
+#config
+{ "attributes": [{ "name": "href" }],
+  "elements": ["p", { "name": "svg", "namespace": "http://www.w3.org/2000/svg" }] }
+#document
+| <svg svg>
+
+#description
+Namespaced attribute xlink:href inside SVG tree
+#data
+<svg><a xlink:href="bla"></a></svg>
+#config
+{ "elements": [
+    { "name": "svg", "namespace": "http://www.w3.org/2000/svg" },
+    { "name": "a", "namespace": "http://www.w3.org/2000/svg",
+      "attributes": [{ "name": "href", "namespace": "http://www.w3.org/1999/xlink" }] }] }
+#document
+| <svg svg>
+|   <svg a>
+|     xlink href="bla"
+
+#data
+<div start=1 value=5 lang=en><ol start=1 value=5 lang=en><li start=1 value=5 lang=en>xx
+#config
+"default"
+#document
+| <div>
+|   lang="en"
+|   <ol>
+|     lang="en"
+|     start="1"
+|     <li>
+|       lang="en"
+|       value="5"
+|       "xx"
+
+#data
+<svg><feBlend></feBlend></svg>
+#config
+{ "elements": [{ "name": "svg", "namespace": "http://www.w3.org/2000/svg" },
+               { "name": "feBlend", "namespace": "http://www.w3.org/2000/svg" }] }
+#document
+| <svg svg>
+|   <svg feBlend>
+
+#data
+<svg><feColorMatrix></feColorMatrix></svg>
+#config
+{ "elements": [{ "name": "svg", "namespace": "http://www.w3.org/2000/svg" },
+               { "name": "feColorMatrix", "namespace": "http://www.w3.org/2000/svg" }] }
+#document
+| <svg svg>
+|   <svg feColorMatrix>
+
+#data
+<svg><textPath></textPath></svg>
+#config
+{ "elements": [{ "name": "svg", "namespace": "http://www.w3.org/2000/svg" },
+               { "name": "textPath", "namespace": "http://www.w3.org/2000/svg" }] }
+#document
+| <svg svg>
+|   <svg textPath>
+
+#data
+<div>text</div>
+#config
+{ "elements": [{ "name": "svg", "namespace": "http://www.w3.org/2000/svg" },
+               { "name": "DIV", "namespace": "http://www.w3.org/2000/svg" },
+               { "name": "DIV" }] }
+#document
+
+#data
+<svg><feBlend></feBlend></svg>
+#config
+{ "elements": [{ "name": "svg", "namespace": "http://www.w3.org/2000/svg" },
+               { "name": "feblend", "namespace": "http://www.w3.org/2000/svg" },
+               { "name": "feblend" }] }
+#document
+| <svg svg>
+
+#data
+<svg><feBlend></feBlend></svg>
+#config
+{ "elements": [{ "name": "svg", "namespace": "http://www.w3.org/2000/svg" },
+               { "name": "FEBLEND", "namespace": "http://www.w3.org/2000/svg" },
+               { "name": "FEBLEND" }] }
+#document
+| <svg svg>
+
+#data
+<svg><marker viewbox="0 0 1 1"></marker></svg>
+#config
+{ "elements": [{ "name": "svg", "namespace": "http://www.w3.org/2000/svg" },
+               { "name": "marker", "namespace": "http://www.w3.org/2000/svg" }],
+  "attributes": ["viewBox"] }
+#document
+| <svg svg>
+|   <svg marker>
+|     viewBox="0 0 1 1"
+
+#data
+<svg><marker viewbox="0 0 1 1"></marker></svg>
+#config
+{ "elements": [{ "name": "svg", "namespace": "http://www.w3.org/2000/svg" },
+               { "name": "marker", "namespace": "http://www.w3.org/2000/svg" }],
+  "attributes": ["viewbox"] }
+#document
+| <svg svg>
+|   <svg marker>
+
+#data
+<svg><marker viewbox="0 0 1 1"></marker></svg>
+#config
+{ "elements": [{ "name": "svg", "namespace": "http://www.w3.org/2000/svg" },
+               { "name": "marker", "namespace": "http://www.w3.org/2000/svg" }],
+  "attributes": ["VIEWBOX"] }
+#document
+| <svg svg>
+|   <svg marker>
+
+#description
+Default config keeps case-adjusted SVG attribute names
+#data
+<svg><marker viewbox="0 0 1 1" refx="1" markerwidth="2"></marker></svg>
+#document
+| <svg svg>
+|   <svg marker>
+|     markerWidth="2"
+|     refX="1"
+|     viewBox="0 0 1 1"
+
+#description
+Unknown element names get blocked without being allowed.
+#data
+<hello><world>
+#config
+{ "elements": ["b", "em"] }
+#document
+
+#description
+Unknown element names pass when allowed.
+#data
+<hello><world>
+#config
+{ "elements": ["hello", "world"] }
+#document
+| <hello>
+|   <world>
+
+#description
+Unknown attribute names get blocked without being allowed.
+#data
+<b hello='1' world>
+#config
+{ "attributes": ["name", "href"] }
+#document
+| <b>
+
+#description
+Unknown attribute names pass when allowed.
+#data
+<b hello='1' world>
+#config
+{ "attributes": ["hello", "world"] }
+#document
+| <b>
+|   hello="1"
+|   world=""
+

@@ -1,0 +1,27 @@
+#data
+<?target data?>
+#config
+{ "removeProcessingInstructions": ["target"] }
+#document
+
+#data
+<?target data?>
+#config
+{ "removeProcessingInstructions": [{ "target": "target" }] }
+#document
+
+#data
+<div><?target data?></div>
+#config
+{ "removeProcessingInstructions": ["target"] }
+#document
+| <div>
+
+#data
+<div><?target data?></div>
+#config
+{}
+#document
+| <div>
+|   <?target data?>
+

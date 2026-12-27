@@ -1,0 +1,17 @@
+#document-fragment
+html
+#data
+<body id="test-body" onclick="alert(1)" class="safe-body"></body>
+#document
+| <head>
+| <body>
+
+#document-fragment
+html
+#data
+<body id="first" class="first"><body id="second" dir="rtl" onclick="alert(1)"></body>
+#document
+| <head>
+| <body>
+|   dir="rtl"
+

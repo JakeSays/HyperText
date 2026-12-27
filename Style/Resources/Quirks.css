@@ -1,0 +1,44 @@
+/* Rules for documents whose document type is old or missing. */
+
+@namespace "http://www.w3.org/1999/xhtml";
+
+img[align=left i] {
+    margin-right: 3px;
+}
+
+img[align=right i] {
+    margin-left: 3px;
+}
+
+/* A table does not inherit the text style around it. The family of the font is an exception. */
+table {
+    white-space: normal;
+    line-height: normal;
+    font-weight: normal;
+    font-size: medium;
+    font-variant: normal;
+    font-style: normal;
+    color: CanvasText;
+    text-align: start;
+}
+
+input:not([type=image i]), textarea {
+    box-sizing: border-box;
+}
+
+form {
+    margin-block-end: 1em;
+}
+
+/* The markers of items outside of a list are in the text. */
+li {
+    list-style-position: inside;
+}
+
+li :is(dir, menu, ol, ul) {
+    list-style-position: outside;
+}
+
+:is(dir, menu, ol, ul) :is(dir, menu, ol, ul, li) {
+    list-style-position: unset;
+}

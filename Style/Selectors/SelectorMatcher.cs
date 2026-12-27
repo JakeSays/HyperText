@@ -1,0 +1,585 @@
+using System;
+using System.Collections.Generic;
+using System.Collections.Immutable;
+using Std.Html.Css.Selectors;
+using Std.Html.Dom;
+using Std.Html.Dom.Elements;
+using Std.Html.Style.Cascade;
+using Std.Html.Style.Rules;
+
+namespace Std.Html.Style.Selectors;
+
+// Decides whether a selector matches an element. One object serves one document, and remembers positions of siblings until
+// the document changes.
+internal sealed partial class SelectorMatcher
+{
+    // How many elements ":has()" can visit for one document before it stops matching.
+    public const int DefaultMaximumVisitCount = 10_000_000;
+
+    private readonly Document _document;
+    private readonly ElementStates _states;
+    private readonly int _maximumVisitCount;
+    private readonly Dictionary<ContainerNode, SiblingPositions> _positions = [];
+    private long _changeCount;
+    private int _visitCount;
+
+    // Old pages ignore the case of IDs and classes.
+    private bool IgnoresCase => _document.Mode is DocumentMode.Quirks;
+
+    private bool IsHtmlDocument => _document.Format is DocumentFormat.Html;
+
+    public SelectorMatcher(Document document, ElementStates states, int maximumVisitCount = DefaultMaximumVisitCount)
+    {
+        _document = document;
+        _states = states;
+        _maximumVisitCount = maximumVisitCount;
+    }
+
+    public bool Matches(CssSelectorList selectors, Element element, SelectorContext context)
+    {
+        foreach (var selector in selectors.Selectors)
+        {
+            if (Matches(selector, element, context))
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    public bool Matches(CssSelector selector, Element element, SelectorContext context)
+    {
+        return Matches(selector, element, context, false, null);
+    }
+
+    // The same for a selector such as "p::before". The pseudo-element belongs to the element.
+    public bool MatchesWithPseudoElement(CssSelector selector, Element element, SelectorContext context)
+    {
+        return Matches(selector, element, context, true, null);
+    }
+
+    // Checks the parts of a compound that depend only on the name and the attributes of the element.
+    public bool MatchesFixedParts(CssCompoundSelector compound, Element element)
+    {
+        foreach (var selector in compound.Selectors)
+        {
+            var isMatch = selector switch
+            {
+                CssTypeSelector type => MatchesType(type, element),
+                CssClassSelector className => MatchesClass(className.ClassName, element),
+                CssIdSelector id => MatchesId(id.Id, element),
+                CssAttributeSelector attribute => MatchesAttribute(attribute, element),
+                CssInvalidSelector => false,
+                _ => true,
+            };
+            if (!isMatch)
+            {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    // The number of steps from the element to the root of the closest scope in which the rule applies. A rule outside of scopes
+    // is infinitely far away. The result is null if the rule does not apply.
+    public int? FindScopeDistance(StyleRule rule, Element element)
+    {
+        if (rule.Scope is null)
+        {
+            return Matches(rule.Selector, element, rule.Context, true, null)
+                ? MatchedBlock.NoScope
+                : null;
+        }
+
+        var distance = 0;
+        for (var root = element; root is not null; root = FindParent(root, rule.Context))
+        {
+            var isMatch = IsScopeRoot(rule.Scope, root)
+                && !IsBehindScopeEnd(rule.Scope, element, root)
+                && Matches(rule.Selector, element, rule.Context.WithScope(root), true, null);
+            if (isMatch)
+            {
+                return distance;
+            }
+
+            distance++;
+        }
+
+        return null;
+    }
+
+    private bool IsScopeRoot(StyleScope scope, Element root)
+    {
+        if (scope.Outer is null)
+        {
+            return MatchesScopeStart(scope, root, scope.Context);
+        }
+
+        // The root also has to be inside of the outer scope, and ":scope" stands for that one here.
+        for (var outerRoot = root; outerRoot is not null; outerRoot = FindParent(outerRoot, scope.Context))
+        {
+            var isMatch = IsScopeRoot(scope.Outer, outerRoot)
+                && !IsBehindScopeEnd(scope.Outer, root, outerRoot)
+                && MatchesScopeStart(scope, root, scope.Context.WithScope(outerRoot));
+            if (isMatch)
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    private bool MatchesScopeStart(StyleScope scope, Element root, SelectorContext context)
+    {
+        return scope.Start is null
+            ? root == scope.OwnerParent
+            : Matches(scope.Start, root, context);
+    }
+
+    private bool IsBehindScopeEnd(StyleScope scope, Element element, Element root)
+    {
+        if (scope.End is null)
+        {
+            return false;
+        }
+
+        var context = scope.Context.WithScope(root);
+        for (var current = element; current is not null; current = FindParent(current, context))
+        {
+            if (Matches(scope.End, current, context))
+            {
+                return true;
+            }
+
+            if (current == root)
+            {
+                break;
+            }
+        }
+
+        return false;
+    }
+
+    // The compounds are checked from right to left. A descendant or sibling combinator can fit several elements, so the search
+    // continues with the next one if the rest does not match. Only the latest of each kind matters: an ancestor that is
+    // further away cannot have more ancestors itself.
+    //
+    // The anchor is the element with ":has()", which the leftmost compound relates to.
+    private bool Matches(CssSelector selector, Element element, SelectorContext context, bool allowsPseudoElement, Element? anchor)
+    {
+        var compounds = selector.Compounds;
+        if (!MatchesCompound(compounds[0], element, context, allowsPseudoElement))
+        {
+            return false;
+        }
+
+        var index = 0;
+        var current = element;
+        var ancestorIndex = -1;
+        Element? ancestor = null;
+        var siblingIndex = -1;
+        Element? sibling = null;
+        while (true)
+        {
+            var combinator = compounds[index].Combinator;
+            if (combinator is CssCombinator.None)
+            {
+                return true;
+            }
+
+            Element? next;
+            switch (combinator)
+            {
+                case CssCombinator.Descendant:
+                    next = FindParent(current, context);
+                    while (next is not null && !MatchesAt(index + 1, next))
+                    {
+                        next = FindParent(next, context);
+                    }
+
+                    if (next is null)
+                    {
+                        return false;
+                    }
+
+                    ancestorIndex = index;
+                    ancestor = next;
+                    siblingIndex = -1;
+                    break;
+                case CssCombinator.Child:
+                    next = FindParent(current, context);
+                    break;
+                case CssCombinator.NextSibling:
+                    next = current.PreviousElementSibling;
+                    break;
+                case CssCombinator.SubsequentSibling:
+                    next = current.PreviousElementSibling;
+                    while (next is not null && !MatchesAt(index + 1, next))
+                    {
+                        next = next.PreviousElementSibling;
+                    }
+
+                    siblingIndex = next is null
+                        ? -1
+                        : index;
+                    sibling = next;
+                    break;
+                case CssCombinator.InnerElement:
+                    next = current;
+                    break;
+                case CssCombinator.SlottedElement:
+                    next = FindSlot(current, context.Tree);
+                    break;
+                case CssCombinator.Part:
+                    next = FindHost(current, context.Tree);
+                    break;
+                case CssCombinator.None:
+                default:
+                    throw new InvalidOperationException("The combinator is not defined.");
+            }
+
+            if (next is not null && MatchesAt(index + 1, next))
+            {
+                if (index + 1 == compounds.Length)
+                {
+                    return true;
+                }
+
+                current = next;
+                index++;
+                continue;
+            }
+
+            // Another sibling, and then another ancestor, can still match.
+            if (siblingIndex >= 0)
+            {
+                sibling = sibling!.PreviousElementSibling;
+                while (sibling is not null && !MatchesAt(siblingIndex + 1, sibling))
+                {
+                    sibling = sibling.PreviousElementSibling;
+                }
+
+                if (sibling is not null)
+                {
+                    index = siblingIndex + 1;
+                    current = sibling;
+                    if (index == compounds.Length)
+                    {
+                        return true;
+                    }
+
+                    continue;
+                }
+
+                siblingIndex = -1;
+            }
+
+            if (ancestorIndex < 0)
+            {
+                return false;
+            }
+
+            ancestor = FindParent(ancestor!, context);
+            while (ancestor is not null && !MatchesAt(ancestorIndex + 1, ancestor))
+            {
+                ancestor = FindParent(ancestor, context);
+            }
+
+            if (ancestor is null)
+            {
+                return false;
+            }
+
+            index = ancestorIndex + 1;
+            current = ancestor;
+            if (index == compounds.Length)
+            {
+                return true;
+            }
+        }
+
+        // Behind the leftmost compound, only the anchor matches.
+        bool MatchesAt(int compoundIndex, Element candidate)
+        {
+            return compoundIndex == compounds.Length
+                ? candidate == anchor
+                : MatchesCompound(compounds[compoundIndex], candidate, context, false);
+        }
+    }
+
+    // In a shadow tree, the host is above the top elements.
+    private static Element? FindParent(Element element, SelectorContext context)
+    {
+        return element.Parent switch
+        {
+            Element parent => parent,
+            ShadowRoot root when root == context.Tree => root.Host,
+            _ => null,
+        };
+    }
+
+    // The slot of a certain tree that displays the element. A slot can be inside of another host and be displayed there again.
+    private static SlotElement? FindSlot(Element element, ContainerNode? tree)
+    {
+        var slot = element.AssignedSlot;
+        while (slot is not null && slot.GetRoot() != tree)
+        {
+            slot = slot.AssignedSlot;
+        }
+
+        return slot;
+    }
+
+    // The element of a certain tree that the other one is inside of, through one or more shadow trees.
+    private static Element? FindHost(Element element, ContainerNode? tree)
+    {
+        var host = (element.GetRoot() as ShadowRoot)?.Host;
+        while (host is not null && host.GetRoot() != tree)
+        {
+            host = (host.GetRoot() as ShadowRoot)?.Host;
+        }
+
+        return host;
+    }
+
+    private bool MatchesCompound(CssCompoundSelector compound, Element element, SelectorContext context, bool allowsPseudoElement)
+    {
+        // From inside of the shadow tree, the host is only visible to selectors such as ":host".
+        if (element.ShadowRoot is { } shadowRoot && shadowRoot == context.Tree && !FindsHost(compound))
+        {
+            return false;
+        }
+
+        foreach (var selector in compound.Selectors)
+        {
+            var isMatch = selector switch
+            {
+                CssTypeSelector type => MatchesType(type, element),
+                CssClassSelector className => MatchesClass(className.ClassName, element),
+                CssIdSelector id => MatchesId(id.Id, element),
+                CssAttributeSelector attribute => MatchesAttribute(attribute, element),
+                CssPseudoClassSelector pseudoClass => MatchesPseudoClass(pseudoClass, element, context),
+                CssPseudoElementSelector pseudoElement => allowsPseudoElement && MatchesPseudoElement(pseudoElement, element, context),
+                CssNestingSelector => MatchesParentRule(element, context),
+                CssInvalidSelector => false,
+                _ => throw new InvalidOperationException($"The selector '{selector}' is not supported."),
+            };
+            if (!isMatch)
+            {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    // Whether the compound can match the host of the shadow tree that the style sheet is in.
+    private static bool FindsHost(CssCompoundSelector compound)
+    {
+        foreach (var selector in compound.Selectors)
+        {
+            var findsHost = selector switch
+            {
+                CssPseudoClassSelector { PseudoClass: CssPseudoClass.Host or CssPseudoClass.HostContext or CssPseudoClass.Scope } => true,
+                CssPseudoClassSelector { Selectors: { } arguments } => FindsHost(arguments),
+                CssNestingSelector => true,
+                _ => false,
+            };
+            if (findsHost)
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    private static bool FindsHost(CssSelectorList selectors)
+    {
+        foreach (var selector in selectors.Selectors)
+        {
+            if (FindsHost(selector.Compounds[0]))
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    private bool MatchesType(CssTypeSelector selector, Element element)
+    {
+        if (selector.Namespace is not null && selector.Namespace != (element.Name.NamespaceAddress ?? ""))
+        {
+            return false;
+        }
+
+        // The parser turns the name into lower case for an HTML document, but elements such as "foreignObject" exist there too.
+        return selector.LocalName is null
+            || selector.LocalName == element.Name.LocalName
+            || (IsHtmlDocument && element is not HtmlElement && AsciiLetters.AreEqualIgnoringCase(selector.LocalName, element.Name.LocalName));
+    }
+
+    private bool MatchesId(string id, Element element)
+    {
+        return element.Attributes.Id is { } actualId && AreEqual(actualId, id, IgnoresCase);
+    }
+
+    private bool MatchesClass(string name, Element element)
+    {
+        foreach (var className in element.Attributes.Classes)
+        {
+            if (AreEqual(className, name, IgnoresCase))
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    private static bool AreEqual(string first, string second, bool ignoresCase)
+    {
+        return ignoresCase
+            ? AsciiLetters.AreEqualIgnoringCase(first, second)
+            : first == second;
+    }
+
+    private bool MatchesAttribute(CssAttributeSelector selector, Element element)
+    {
+        // The parser turned the selector into lower case. In HTML documents, SVG elements still have attributes such as
+        // "viewBox".
+        var ignoresNameCase = IsHtmlDocument && element is not HtmlElement;
+        foreach (var attribute in element.Attributes.Entries)
+        {
+            var isAttribute = (selector.Namespace is null || selector.Namespace == (attribute.Name.NamespaceAddress ?? ""))
+                && AreEqual(attribute.Name.LocalName, selector.LocalName, ignoresNameCase);
+            if (isAttribute && MatchesValue(selector, attribute, element))
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    private bool MatchesValue(CssAttributeSelector selector, ElementAttribute attribute, Element element)
+    {
+        var ignoresCase = selector.IgnoresCase
+            || (IsHtmlDocument && element is HtmlElement && CaselessAttributes.Contains(attribute.Name.Attribute));
+        var comparison = ignoresCase
+            ? StringComparison.OrdinalIgnoreCase
+            : StringComparison.Ordinal;
+        var actual = attribute.Value;
+        var expected = selector.Value;
+        return selector.Match switch
+        {
+            CssAttributeMatch.Exists => true,
+            CssAttributeMatch.Equal => actual.Equals(expected, comparison),
+            CssAttributeMatch.Word => ContainsWord(actual, expected, comparison),
+            CssAttributeMatch.Hyphen => actual.StartsWith(expected, comparison) && (actual.Length == expected.Length || actual[expected.Length] is '-'),
+            CssAttributeMatch.Start => expected.Length > 0 && actual.StartsWith(expected, comparison),
+            CssAttributeMatch.End => expected.Length > 0 && actual.EndsWith(expected, comparison),
+            CssAttributeMatch.Substring => expected.Length > 0 && actual.Contains(expected, comparison),
+            _ => throw new InvalidOperationException("The comparison is not defined."),
+        };
+    }
+
+    private static bool ContainsWord(string text, string word, StringComparison comparison)
+    {
+        if (word.Length == 0 || word.AsSpan().ContainsAny(AsciiWhiteSpace.Characters))
+        {
+            return false;
+        }
+
+        foreach (var range in text.AsSpan().SplitAny(AsciiWhiteSpace.Characters))
+        {
+            if (text.AsSpan(range).Equals(word, comparison))
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    // The other pseudo-elements belong to the element, so there is nothing to check.
+    private bool MatchesPseudoElement(CssPseudoElementSelector selector, Element element, SelectorContext context)
+    {
+        return selector.PseudoElement switch
+        {
+            CssPseudoElement.Slotted => selector.Selectors is { } argument && Matches(argument, element, new SelectorContext(element.GetRoot() as ContainerNode)),
+            CssPseudoElement.Part => HasParts(element, selector.Arguments, context.Tree),
+            _ => true,
+        };
+    }
+
+    // The attribute "exportparts" makes a part visible in the next outer tree, optionally with another name.
+    private static bool HasParts(Element element, ImmutableArray<string> names, ContainerNode? tree)
+    {
+        var parts = new HashSet<string>(StringComparer.Ordinal);
+        foreach (var part in element.PartList)
+        {
+            parts.Add(part);
+        }
+
+        var host = (element.GetRoot() as ShadowRoot)?.Host;
+        while (host is not null && host.GetRoot() != tree && parts.Count > 0)
+        {
+            parts = ExportParts(parts, host.GetAttribute(HtmlAttribute.Exportparts) ?? "");
+            host = (host.GetRoot() as ShadowRoot)?.Host;
+        }
+
+        foreach (var name in names)
+        {
+            if (host is null || !parts.Contains(name))
+            {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    // The text is a list such as "title, body: text".
+    private static HashSet<string> ExportParts(HashSet<string> parts, string mapping)
+    {
+        var output = new HashSet<string>(StringComparer.Ordinal);
+        foreach (var entry in mapping.Split(','))
+        {
+            var separator = entry.IndexOf(':');
+            var inner = AsciiWhiteSpace.Trim(separator < 0
+                ? entry
+                : entry[..separator]);
+            if (parts.Contains(inner))
+            {
+                output.Add(AsciiWhiteSpace.Trim(entry[(separator + 1)..]));
+            }
+        }
+
+        return output;
+    }
+
+    // Outside of a style rule, "&" is the same as ":scope".
+    private bool MatchesParentRule(Element element, SelectorContext context)
+    {
+        return context is { Parents: { } parents, Outer: { } outer }
+            ? Matches(parents, element, outer)
+            : IsScope(element, context);
+    }
+
+    private static bool IsScope(Element element, SelectorContext context)
+    {
+        if (context.Scope is not null)
+        {
+            return element == context.Scope;
+        }
+
+        return context.Tree is ShadowRoot root
+            ? element == root.Host
+            : element.Parent is Document;
+    }
+}

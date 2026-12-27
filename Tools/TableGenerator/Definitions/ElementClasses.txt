@@ -1,0 +1,157 @@
+# The C# class for each interface of an element. The fields are separated by "|":
+# interface | class | tags | options | summary
+# The option "members" means that the main part of the class is not generated, only the properties for its attributes.
+# The option "constructor" means that the class has its own constructor. An "abstract" class cannot be created, and an
+# "open" one can be the base of others. The option "base=…" chooses a class with members that several interfaces share.
+# If such a class has a line of its own, the interface in it is a mixin.
+# Each tag of HtmlElements.txt, SvgElements.txt and MathMlElements.txt belongs to one class. Those of SVG start with "svg:",
+# and those of MathML with "math:".
+Element | Element | | members |
+ElementInternals | ElementInternals | | members |
+HTMLElement | HtmlElement | abbr acronym address article aside b basefont bdi bdo big center cite code dd dfn dt em figcaption figure footer header hgroup i kbd main mark nav nobr noembed noframes noscript plaintext rb rp rt rtc ruby s samp search section small strike strong sub summary sup tt u var wbr | open | An element of HTML. Most elements belong to a class of their own with further properties.
+HTMLUnknownElement | UnknownElement | applet bgsound camera command credential fencedframe geolocation image install keygen layer login menubar menuitem menuitemcheckbox menuitemradio menulist microphone nolayer persistentwidget submenu usermedia | | An element of HTML that the standard does not define.
+HTMLHtmlElement | RootElement | html | | The outermost element of an HTML document.
+HTMLHeadElement | HeadElement | head | | The part of a document that describes it, such as its title and style sheets.
+HTMLTitleElement | TitleElement | title | | The title of a document.
+HTMLBaseElement | BaseElement | base | | The address that relative addresses refer to, and the usual target of links.
+HTMLLinkElement | LinkElement | link | | A connection with another resource, such as a style sheet.
+HTMLMetaElement | MetaElement | meta | | A property of a document, such as its author or its encoding.
+HTMLStyleElement | StyleElement | style | | A style sheet inside of a document.
+HTMLBodyElement | BodyElement | body | | The content of a document.
+HTMLHeadingElement | HeadingElement | h1 h2 h3 h4 h5 h6 | | The heading of a section.
+HTMLParagraphElement | ParagraphElement | p | | A paragraph.
+HTMLHRElement | HorizontalRuleElement | hr | | A change of topic between paragraphs, usually displayed as a line.
+HTMLPreElement | PreformattedElement | pre listing xmp | | Text whose spaces and line breaks matter.
+HTMLQuoteElement | QuoteElement | blockquote q | | A quotation.
+HTMLOListElement | OrderedListElement | ol | | A list with numbers.
+HTMLUListElement | UnorderedListElement | ul | | A list with bullets.
+HTMLMenuElement | MenuElement | menu | | A list of commands.
+HTMLLIElement | ListItemElement | li | | An item of a list.
+HTMLDListElement | DescriptionListElement | dl | | A list of terms with descriptions.
+HTMLDivElement | DivElement | div | | A part of a document without a special meaning.
+HyperlinkElementUtils | HyperlinkElement | | abstract base=HtmlElement | The base of the elements <c>a</c> and <c>area</c>, which are links if they have an address.
+HTMLAnchorElement | AnchorElement | a | base=HyperlinkElement | A link, or the target of an old one.
+HTMLDataElement | DataElement | data | | Content with a form for programs.
+HTMLTimeElement | TimeElement | time | | A date or time with a form for programs.
+HTMLSpanElement | SpanElement | span | | A part of a text without a special meaning.
+HTMLBRElement | LineBreakElement | br | | A line break.
+HTMLModElement | ModificationElement | ins del | | Text that was inserted or deleted.
+HTMLPictureElement | PictureElement | picture | | An image with several sources.
+HTMLSourceElement | SourceElement | source | | One of the sources of a picture, a video or a sound.
+HTMLImageElement | ImageElement | img | | An image.
+HTMLIFrameElement | InlineFrameElement | iframe | | A document inside of another one.
+HTMLEmbedElement | EmbedElement | embed | | Content for a plug-in.
+HTMLObjectElement | ObjectElement | object | base=FormFieldElement | An external resource, such as an image, a document or content for a plug-in.
+HTMLMediaElement | MediaElement | | abstract | A video or a sound.
+HTMLVideoElement | VideoElement | video | | A video.
+HTMLAudioElement | AudioElement | audio | | A sound.
+HTMLTrackElement | TrackElement | track | | Subtitles or other text for a video or a sound.
+HTMLMapElement | MapElement | map | | The areas of an image that are links.
+HTMLAreaElement | AreaElement | area | base=HyperlinkElement | A link that covers an area of an image.
+HTMLTableElement | TableElement | table | | A table.
+HTMLTableCaptionElement | TableCaptionElement | caption | | The title of a table.
+HTMLTableColElement | TableColumnElement | col colgroup | | One or more columns of a table.
+HTMLTableSectionElement | TableSectionElement | tbody thead tfoot | | A group of rows in a table.
+HTMLTableRowElement | TableRowElement | tr | | A row of a table.
+HTMLTableCellElement | TableCellElement | td th | | A cell of a table.
+HTMLFormElement | FormElement | form | | A form with fields.
+HTMLLabelElement | LabelElement | label | | The label of a form field.
+HTMLInputElement | InputElement | input | constructor base=TextFieldElement | A form field. Its type decides what it looks like.
+HTMLButtonElement | ButtonElement | button | base=FormFieldElement | A button.
+HTMLSelectElement | SelectElement | select | constructor base=FormFieldElement | A list of options to choose from.
+HTMLDataListElement | DataListElement | datalist | | Suggestions for a form field.
+HTMLOptGroupElement | OptionGroupElement | optgroup | | A group of options.
+HTMLOptionElement | OptionElement | option | | An option of a list.
+HTMLTextAreaElement | TextAreaElement | textarea | base=TextFieldElement | A form field for text with several lines.
+HTMLOutputElement | OutputElement | output | base=FormFieldElement | The result of a calculation.
+HTMLProgressElement | ProgressElement | progress | | The progress of a task.
+HTMLMeterElement | MeterElement | meter | | A value in a known range.
+HTMLFieldSetElement | FieldSetElement | fieldset | base=FormFieldElement | A group of form fields.
+HTMLLegendElement | LegendElement | legend | | The title of a group of form fields.
+HTMLSelectedContentElement | SelectedContentElement | selectedcontent | | A copy of the option that is chosen in a list.
+HTMLDetailsElement | DetailsElement | details | constructor | A part that opens when the user clicks its summary.
+HTMLDialogElement | DialogElement | dialog | constructor | A dialog box.
+HTMLScriptElement | ScriptElement | script | | A script, which never runs, or a block of data.
+HTMLTemplateElement | TemplateElement | template | constructor | An HTML template. Its contents are outside of the tree, so they are neither displayed nor found by a search.
+HTMLSlotElement | SlotElement | slot | | A place in a shadow tree that displays children of the host. The event <c>slotchange</c> reports that they changed.
+HTMLCanvasElement | CanvasElement | canvas | | An area for drawing by a program.
+HTMLMarqueeElement | MarqueeElement | marquee | | Text that moves.
+HTMLFrameSetElement | FrameSetElement | frameset | | An arrangement of frames, which old documents have in place of a body.
+HTMLFrameElement | FrameElement | frame | | A document inside of a frameset.
+HTMLDirectoryElement | DirectoryElement | dir | | An old form of an unordered list.
+HTMLFontElement | FontElement | font | | Text with another font.
+HTMLParamElement | ParameterElement | param | | A parameter for the plug-in of an object.
+SVGElement | SvgElement | svg:altGlyph svg:altGlyphDef svg:altGlyphItem svg:animateColor svg:glyphRef | open | An element of SVG. Most elements belong to a class of their own with further properties.
+SVGGraphicsElement | SvgGraphicsElement | | abstract | The base of the elements of SVG that can be visible or contain visible ones.
+SVGGeometryElement | SvgGeometryElement | | abstract | The base of the shapes of SVG.
+SVGTextContentElement | SvgTextContentElement | | abstract | The base of the elements of SVG that contain text.
+SVGTextPositioningElement | SvgTextPositioningElement | | abstract | The base of the elements of SVG that choose a place for each letter.
+SVGGradientElement | SvgGradientElement | | abstract | The base of the gradients of SVG.
+SVGAnimationElement | SvgAnimationElement | | abstract | The base of the animations of SVG.
+SVGComponentTransferFunctionElement | SvgTransferFunctionElement | | abstract | The base of the elements that change a color component of a filtered image.
+SVGSVGElement | SvgRootElement | svg:svg | | An SVG image, or a part of one with its own coordinates.
+SVGGElement | SvgGroupElement | svg:g | | A group of SVG elements.
+SVGDefsElement | SvgDefinitionsElement | svg:defs | | SVG elements that others refer to. They are not visible at this place.
+SVGDescElement | SvgDescriptionElement | svg:desc | | The description of an SVG element.
+SVGMetadataElement | SvgMetadataElement | svg:metadata | | Data about an SVG element for programs.
+SVGTitleElement | SvgTitleElement | svg:title | | The title of an SVG element.
+SVGSymbolElement | SvgSymbolElement | svg:symbol | | An SVG image to use at several places.
+SVGUseElement | SvgUseElement | svg:use | | A copy of another SVG element.
+SVGSwitchElement | SvgSwitchElement | svg:switch | | Several SVG elements, of which only the first suitable one is visible.
+SVGStyleElement | SvgStyleElement | svg:style | | A style sheet inside of an SVG image.
+SVGScriptElement | SvgScriptElement | svg:script | | A script inside of an SVG image. It never runs.
+SVGRectElement | SvgRectangleElement | svg:rect | | A rectangle, which can have round corners.
+SVGCircleElement | SvgCircleElement | svg:circle | | A circle.
+SVGEllipseElement | SvgEllipseElement | svg:ellipse | | An ellipse.
+SVGLineElement | SvgLineElement | svg:line | | A straight line.
+SVGPolylineElement | SvgPolylineElement | svg:polyline | | Several connected lines.
+SVGPolygonElement | SvgPolygonElement | svg:polygon | | A closed shape of straight lines.
+SVGPathElement | SvgPathElement | svg:path | | A shape of lines and curves.
+SVGTextElement | SvgTextElement | svg:text | | A text in an SVG image.
+SVGTSpanElement | SvgTextSpanElement | svg:tspan | | A part of a text in an SVG image.
+SVGTextPathElement | SvgTextPathElement | svg:textPath | | A text that follows a path.
+SVGImageElement | SvgImageElement | svg:image | | An image inside of an SVG image.
+SVGForeignObjectElement | SvgForeignObjectElement | svg:foreignObject | | Content of another language inside of an SVG image, usually HTML.
+SVGMarkerElement | SvgMarkerElement | svg:marker | | A symbol for the ends and corners of lines, such as an arrowhead.
+SVGLinearGradientElement | SvgLinearGradientElement | svg:linearGradient | | A gradient along a line.
+SVGRadialGradientElement | SvgRadialGradientElement | svg:radialGradient | | A gradient between two circles.
+SVGStopElement | SvgStopElement | svg:stop | | A color of a gradient.
+SVGPatternElement | SvgPatternElement | svg:pattern | | An image that fills a shape by repetition.
+SVGClipPathElement | SvgClipPathElement | svg:clipPath | | A shape that cuts off the parts of other elements outside of it.
+SVGMaskElement | SvgMaskElement | svg:mask | | An image that decides how transparent another element is.
+SVGAElement | SvgAnchorElement | svg:a | | A link in an SVG image.
+SVGViewElement | SvgViewElement | svg:view | | A section of an SVG image that an address can refer to.
+SVGAnimateElement | SvgAnimateElement | svg:animate | | An animation of an attribute.
+SVGSetElement | SvgSetElement | svg:set | | An animation that changes an attribute for a certain time.
+SVGAnimateMotionElement | SvgAnimateMotionElement | svg:animateMotion | | An animation that moves an element along a path.
+SVGAnimateTransformElement | SvgAnimateTransformElement | svg:animateTransform | | An animation of a transformation.
+SVGMPathElement | SvgMotionPathElement | svg:mpath | | The path for the movement of an element.
+SVGFilterElement | SvgFilterElement | svg:filter | | A filter that changes the image of an element.
+SVGFilterPrimitiveStandardAttributes | SvgFilterPrimitiveElement | | abstract base=SvgElement | The base of the steps of a filter.
+SVGFEBlendElement | SvgFilterBlendElement | svg:feBlend | base=SvgFilterPrimitiveElement | A step of a filter that mixes the colors of two images.
+SVGFEColorMatrixElement | SvgFilterColorMatrixElement | svg:feColorMatrix | base=SvgFilterPrimitiveElement | A step of a filter that calculates new colors with a matrix.
+SVGFEComponentTransferElement | SvgFilterComponentTransferElement | svg:feComponentTransfer | base=SvgFilterPrimitiveElement | A step of a filter that changes each color component.
+SVGFECompositeElement | SvgFilterCompositeElement | svg:feComposite | base=SvgFilterPrimitiveElement | A step of a filter that combines two images.
+SVGFEConvolveMatrixElement | SvgFilterConvolveMatrixElement | svg:feConvolveMatrix | base=SvgFilterPrimitiveElement | A step of a filter that combines each pixel with its neighbors.
+SVGFEDiffuseLightingElement | SvgFilterDiffuseLightingElement | svg:feDiffuseLighting | base=SvgFilterPrimitiveElement | A step of a filter that illuminates an image like a dull surface.
+SVGFEDistantLightElement | SvgFilterDistantLightElement | svg:feDistantLight | | A light that is far away.
+SVGFEPointLightElement | SvgFilterPointLightElement | svg:fePointLight | | A light that shines in all directions.
+SVGFESpotLightElement | SvgFilterSpotLightElement | svg:feSpotLight | | A light that shines in one direction.
+SVGFEDisplacementMapElement | SvgFilterDisplacementMapElement | svg:feDisplacementMap | base=SvgFilterPrimitiveElement | A step of a filter that moves the pixels of an image by the colors of another one.
+SVGFEDropShadowElement | SvgFilterDropShadowElement | svg:feDropShadow | base=SvgFilterPrimitiveElement | A step of a filter that adds a shadow.
+SVGFEFloodElement | SvgFilterFloodElement | svg:feFlood | base=SvgFilterPrimitiveElement | A step of a filter that creates an area with a single color.
+SVGFEFuncRElement | SvgFilterRedFunctionElement | svg:feFuncR | | The change of the red color component.
+SVGFEFuncGElement | SvgFilterGreenFunctionElement | svg:feFuncG | | The change of the green color component.
+SVGFEFuncBElement | SvgFilterBlueFunctionElement | svg:feFuncB | | The change of the blue color component.
+SVGFEFuncAElement | SvgFilterAlphaFunctionElement | svg:feFuncA | | The change of the transparency.
+SVGFEGaussianBlurElement | SvgFilterGaussianBlurElement | svg:feGaussianBlur | base=SvgFilterPrimitiveElement | A step of a filter that blurs an image.
+SVGFEImageElement | SvgFilterImageElement | svg:feImage | base=SvgFilterPrimitiveElement | A step of a filter that loads another image.
+SVGFEMergeElement | SvgFilterMergeElement | svg:feMerge | base=SvgFilterPrimitiveElement | A step of a filter that places several images on top of each other.
+SVGFEMergeNodeElement | SvgFilterMergeNodeElement | svg:feMergeNode | | One of the images that a filter places on top of each other.
+SVGFEMorphologyElement | SvgFilterMorphologyElement | svg:feMorphology | base=SvgFilterPrimitiveElement | A step of a filter that makes shapes thinner or thicker.
+SVGFEOffsetElement | SvgFilterOffsetElement | svg:feOffset | base=SvgFilterPrimitiveElement | A step of a filter that moves an image.
+SVGFESpecularLightingElement | SvgFilterSpecularLightingElement | svg:feSpecularLighting | base=SvgFilterPrimitiveElement | A step of a filter that illuminates an image like a shiny surface.
+SVGFETileElement | SvgFilterTileElement | svg:feTile | base=SvgFilterPrimitiveElement | A step of a filter that fills an area by repetition of an image.
+SVGFETurbulenceElement | SvgFilterTurbulenceElement | svg:feTurbulence | base=SvgFilterPrimitiveElement | A step of a filter that creates a random pattern, such as clouds.
+MathMLElement | MathMlElement | math:annotation math:annotation-xml math:maction math:malignmark math:math math:merror math:mfrac math:mglyph math:mi math:mmultiscripts math:mn math:mo math:mover math:mpadded math:mphantom math:mprescripts math:mroot math:mrow math:ms math:mspace math:msqrt math:mstyle math:msub math:msubsup math:msup math:mtable math:mtd math:mtext math:mtr math:munder math:munderover math:none math:semantics | open | An element of MathML, the language for formulas.
+MathMLAnchorElement | MathMlAnchorElement | math:a | | A link in a formula.

@@ -1,0 +1,109 @@
+using System.Collections.Generic;
+using Std.Html.Css.Values;
+using Std.Html.Style;
+
+namespace Std.Html.Layout.Lists;
+
+// Everything that an element does to one counter: the properties "counter-reset", "counter-increment" and "counter-set".
+internal sealed class CounterChange
+{
+    // The name of the counter that list items have without a style sheet
+    public const string ListItemName = "list-item";
+
+    public string Name { get; }
+
+    // The start of a new counter, or null if the element does not have one
+    public int? Start { get; private set; }
+
+    public int? Increment { get; private set; }
+
+    public int? Number { get; private set; }
+
+    // The number of a new counter, or the difference from the previous number
+    public int CombinedNumber => Number ?? Add(Start ?? 0, Increment ?? 0);
+
+    private CounterChange(string name)
+    {
+        Name = name;
+    }
+
+    // The changes of all counters. The result is null for nearly every element.
+    public static List<CounterChange>? FindAll(ComputedStyle style)
+    {
+        var rare = style.Rare;
+        if (rare.CounterReset is not CssListValue && rare.CounterIncrement is not CssListValue && rare.CounterSet is not CssListValue)
+        {
+            return null;
+        }
+
+        var changes = new List<CounterChange>();
+        foreach (var value in FindValues(rare.CounterReset))
+        {
+            GetChange(changes, value.Name).Start = GetNumber(value);
+        }
+
+        foreach (var value in FindValues(rare.CounterIncrement))
+        {
+            var change = GetChange(changes, value.Name);
+            change.Increment = Add(change.Increment ?? 0, GetNumber(value));
+        }
+
+        foreach (var value in FindValues(rare.CounterSet))
+        {
+            GetChange(changes, value.Name).Number = GetNumber(value);
+        }
+
+        return changes;
+    }
+
+    public static CounterChange? Find(List<CounterChange>? changes, string name)
+    {
+        return changes?.Find(change => change.Name == name);
+    }
+
+    // Numbers do not grow beyond the range of integers.
+    public static int Add(int first, int second)
+    {
+        return (int)long.Clamp((long)first + second, int.MinValue, int.MaxValue);
+    }
+
+    private static CounterChange GetChange(List<CounterChange> changes, string name)
+    {
+        var change = Find(changes, name);
+        if (change is null)
+        {
+            change = new CounterChange(name);
+            changes.Add(change);
+        }
+
+        return change;
+    }
+
+    private static List<CssCounterValue> FindValues(CssValue value)
+    {
+        var values = new List<CssCounterValue>();
+        if (value is CssListValue list)
+        {
+            foreach (var item in list.Values)
+            {
+                if (item is CssCounterValue counter)
+                {
+                    values.Add(counter);
+                }
+            }
+        }
+
+        return values;
+    }
+
+    private static int GetNumber(CssCounterValue value)
+    {
+        var number = value.Number switch
+        {
+            CssNumericValue plain => plain.Number,
+            CssMathValue calculation => calculation.FindKnownNumber() ?? 0,
+            _ => 0,
+        };
+        return (int)double.Clamp(double.Floor(number + 0.5), int.MinValue, int.MaxValue);
+    }
+}

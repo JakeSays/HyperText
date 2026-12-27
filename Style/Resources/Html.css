@@ -1,0 +1,968 @@
+/*
+ * The default style of HTML elements. The rules follow the section "Rendering" of the HTML Standard. Where Chromium differs,
+ * its values are used, because documents look there as their authors expect.
+ *
+ * The unit "__qem" is an "em" for margins that can disappear at the start and at the end of a cell or a page in quirks mode.
+ */
+
+@namespace "http://www.w3.org/1999/xhtml";
+
+/* Elements that are not displayed */
+
+area, base, basefont, datalist, head, link, meta, noembed, noframes, param, rp, script, style, template, title {
+    display: none;
+}
+
+input[type=hidden i], audio:not([controls]) {
+    display: none !important;
+}
+
+/* The page */
+
+html, body, address, article, aside, blockquote, center, details, dialog, dd, div, dl, dt, fieldset, figcaption, figure,
+footer, form, frame, frameset, h1, h2, h3, h4, h5, h6, header, hgroup, hr, legend, listing, main, nav, optgroup, option, p,
+plaintext, pre, search, section, summary, xmp, dir, menu, ol, ul {
+    display: block;
+}
+
+body {
+    margin: 8px;
+}
+
+/* Blocks of text */
+
+p {
+    margin-block: 1__qem;
+    margin-inline: 0;
+}
+
+blockquote {
+    margin-block: 1__qem 1em;
+    margin-inline: 40px;
+}
+
+figure {
+    margin-block: 1em;
+    margin-inline: 40px;
+}
+
+center {
+    text-align: -webkit-center;
+}
+
+hr {
+    overflow: hidden;
+    margin-block: 0.5em;
+    margin-inline: auto;
+    border: 1px inset;
+    color: gray;
+}
+
+pre, xmp, plaintext, listing {
+    font-family: monospace;
+    white-space: pre;
+    margin-block: 1__qem;
+    margin-inline: 0;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    margin-inline: 0;
+    font-weight: bold;
+}
+
+h1 {
+    font-size: 2em;
+    margin-block: 0.67__qem 0.67em;
+}
+
+h2 {
+    font-size: 1.5em;
+    margin-block: 0.83__qem 0.83em;
+}
+
+h3 {
+    font-size: 1.17em;
+    margin-block: 1__qem 1em;
+}
+
+h4 {
+    margin-block: 1.33__qem 1.33em;
+}
+
+h5 {
+    font-size: 0.83em;
+    margin-block: 1.67__qem 1.67em;
+}
+
+h6 {
+    font-size: 0.67em;
+    margin-block: 2.33__qem 2.33em;
+}
+
+marquee {
+    display: inline-block;
+    width: -webkit-fill-available;
+}
+
+/* Tables */
+
+table {
+    display: table;
+    box-sizing: border-box;
+    border-spacing: 2px;
+    border-collapse: separate;
+    text-indent: initial;
+}
+
+caption {
+    display: table-caption;
+    text-align: -webkit-center;
+}
+
+colgroup {
+    display: table-column-group;
+}
+
+col {
+    display: table-column;
+}
+
+thead {
+    display: table-header-group;
+}
+
+tbody {
+    display: table-row-group;
+}
+
+tfoot {
+    display: table-footer-group;
+}
+
+thead, tbody, tfoot {
+    vertical-align: middle;
+    border-color: inherit;
+}
+
+tr {
+    display: table-row;
+    vertical-align: inherit;
+    border-color: inherit;
+}
+
+table > tr {
+    vertical-align: middle;
+}
+
+td, th {
+    display: table-cell;
+    vertical-align: inherit;
+}
+
+/* The style engine sets the padding of all other cells, because it depends on the attribute "cellpadding". */
+td:not(table td), th:not(table th) {
+    padding: 1px;
+}
+
+/* The style engine ignores the alignment if the text around the cell already has one. */
+th {
+    font-weight: bold;
+    text-align: center;
+}
+
+:is(table, thead, tbody, tfoot, tr) > form {
+    display: none !important;
+}
+
+/* Lists */
+
+ul, menu, dir, ol {
+    margin-block: 1__qem 1em;
+    padding-inline-start: 40px;
+}
+
+ul, menu, dir {
+    list-style-type: disc;
+}
+
+ol {
+    list-style-type: decimal;
+}
+
+li {
+    display: list-item;
+}
+
+dl {
+    margin-block: 1__qem 1em;
+}
+
+dd {
+    margin-inline-start: 40px;
+}
+
+:is(dir, dl, menu, ol, ul) :is(dir, dl, menu, ol, ul) {
+    margin-block: 0;
+}
+
+:is(dir, menu, ol, ul) :is(dir, menu, ul) {
+    list-style-type: circle;
+}
+
+:is(dir, menu, ol, ul) :is(dir, menu, ol, ul) :is(dir, menu, ul) {
+    list-style-type: square;
+}
+
+/* Text */
+
+b, strong, optgroup {
+    font-weight: bolder;
+}
+
+address, cite, dfn, em, i, var {
+    font-style: italic;
+}
+
+code, kbd, samp, tt {
+    font-family: monospace;
+}
+
+big {
+    font-size: larger;
+}
+
+small, sub, sup {
+    font-size: smaller;
+}
+
+sub {
+    vertical-align: sub;
+}
+
+sup {
+    vertical-align: super;
+}
+
+ins, u {
+    text-decoration: underline;
+}
+
+del, s, strike {
+    text-decoration: line-through;
+}
+
+abbr[title], acronym[title] {
+    text-decoration: dotted underline;
+}
+
+mark {
+    background-color: Mark;
+    color: MarkText;
+}
+
+nobr {
+    white-space: nowrap;
+}
+
+q::before {
+    content: open-quote;
+}
+
+q::after {
+    content: close-quote;
+}
+
+a:any-link {
+    color: -webkit-link;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+a:any-link:active {
+    color: -webkit-activelink;
+}
+
+a:any-link:read-write {
+    cursor: text;
+}
+
+area:any-link {
+    cursor: pointer;
+}
+
+ruby, rt {
+    text-indent: 0;
+}
+
+ruby {
+    display: ruby;
+}
+
+rt {
+    line-height: normal;
+    text-emphasis-style: none;
+    text-emphasis-color: currentcolor;
+}
+
+ruby > rt {
+    display: ruby-text;
+    font-size: 50%;
+    text-align: start;
+}
+
+/* The direction of the text */
+
+address, article, aside, bdi, blockquote, caption, center, col, colgroup, dd, dir, div, dl, dt, figcaption, figure, footer,
+form, h1, h2, h3, h4, h5, h6, header, hgroup, hr, legend, li, listing, main, menu, nav, ol, output, p, plaintext, pre,
+search, section, summary, table, tbody, td, tfoot, th, thead, tr, ul, xmp, [dir=ltr i], [dir=rtl i], [dir=auto i] {
+    unicode-bidi: isolate;
+}
+
+bdo, bdo[dir] {
+    unicode-bidi: isolate-override;
+}
+
+textarea[dir=auto i], pre[dir=auto i] {
+    unicode-bidi: plaintext;
+}
+
+/* Images and other embedded content */
+
+img, video, canvas {
+    overflow: clip;
+    overflow-clip-margin: content-box;
+}
+
+iframe, embed, object {
+    overflow: clip !important;
+    overflow-clip-margin: content-box !important;
+}
+
+iframe {
+    border: 2px inset;
+}
+
+frameset {
+    border-color: inherit;
+}
+
+video {
+    object-fit: contain;
+}
+
+audio {
+    width: 300px;
+    height: 54px;
+}
+
+/* Details and dialogs */
+
+details > summary:first-of-type {
+    display: list-item;
+    counter-increment: list-item 0;
+    list-style: disclosure-closed inside;
+}
+
+details[open] > summary:first-of-type {
+    list-style-type: disclosure-open;
+}
+
+dialog {
+    position: absolute;
+    inset-inline: 0;
+    width: fit-content;
+    height: fit-content;
+    margin: auto;
+    border: solid;
+    padding: 1em;
+    background-color: Canvas;
+    color: CanvasText;
+}
+
+dialog:not([open]) {
+    display: none;
+}
+
+dialog:modal {
+    position: fixed;
+    overflow: auto;
+    inset-block: 0;
+    max-width: calc(100% - 6px - 2em);
+    max-height: calc(100% - 6px - 2em);
+    user-select: text;
+    visibility: visible;
+}
+
+[popover] {
+    position: fixed;
+    inset: 0;
+    width: fit-content;
+    height: fit-content;
+    margin: auto;
+    border: solid;
+    padding: 0.25em;
+    overflow: auto;
+    color: CanvasText;
+    background-color: Canvas;
+}
+
+[popover]:where(:not(:popover-open)) {
+    display: none;
+}
+
+dialog[open], [popover]:popover-open {
+    display: block;
+}
+
+dialog:modal::backdrop, [popover]:popover-open::backdrop {
+    position: fixed;
+    inset: 0;
+}
+
+dialog:modal::backdrop {
+    background-color: rgb(0 0 0 / 0.1);
+}
+
+[popover]:popover-open::backdrop {
+    pointer-events: none !important;
+}
+
+[inert] {
+    interactivity: inert !important;
+}
+
+slot {
+    display: contents;
+}
+
+/* Forms */
+
+form {
+    margin-top: 0__qem;
+}
+
+label {
+    cursor: default;
+}
+
+fieldset {
+    margin-inline: 2px;
+    border: groove 2px ThreeDFace;
+    padding-block: 0.35em 0.625em;
+    padding-inline: 0.75em;
+    min-inline-size: min-content;
+}
+
+legend {
+    padding-inline: 2px;
+}
+
+legend[align=left i] {
+    justify-self: left;
+}
+
+legend[align=center i] {
+    justify-self: center;
+}
+
+legend[align=right i] {
+    justify-self: right;
+}
+
+input, textarea, select, button, meter, progress {
+    appearance: auto;
+}
+
+input:is([type=hidden i], [type=image i], [type=file i]) {
+    appearance: none;
+}
+
+input, textarea, select, button {
+    margin: 0__qem;
+    font: -webkit-small-control;
+    text-rendering: auto;
+    color: FieldText;
+    letter-spacing: normal;
+    word-spacing: normal;
+    line-height: normal;
+    text-transform: none;
+    text-indent: 0;
+    text-shadow: none;
+    display: inline-block;
+    text-align: start;
+}
+
+textarea {
+    cursor: text;
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
+    font-family: monospace;
+    border: 1px solid light-dark(#767676, #858585);
+    background-color: Field;
+    padding: 2px;
+    resize: both;
+}
+
+input {
+    cursor: text;
+    padding-block: 1px;
+    padding-inline: 2px;
+    border: 2px inset light-dark(#767676, #858585);
+    background-color: Field;
+}
+
+input[type=search i], input[type=checkbox i], input[type=radio i], input[type=color i] {
+    box-sizing: border-box;
+}
+
+input[type=tel i] {
+    direction: ltr;
+}
+
+input[type=password i] {
+    -webkit-text-security: disc !important;
+}
+
+input[type=hidden i], input[type=image i], input[type=file i] {
+    padding: initial;
+    background-color: initial;
+    border: initial;
+    cursor: default;
+}
+
+input[type=file i] {
+    align-items: baseline;
+    color: inherit;
+    text-align: start !important;
+    text-overflow: ellipsis !important;
+    white-space: pre;
+}
+
+input[type=image i] {
+    cursor: pointer;
+}
+
+input[type=radio i], input[type=checkbox i] {
+    cursor: default;
+    padding: initial;
+    background-color: initial;
+    border: initial;
+}
+
+input[type=checkbox i] {
+    margin: 3px 3px 3px 4px;
+}
+
+input[type=radio i] {
+    margin: 3px 3px 0 5px;
+}
+
+input[type=button i], input[type=submit i], input[type=reset i] {
+    user-select: none;
+    white-space: pre;
+}
+
+input[type=button i], input[type=submit i], input[type=reset i], input[type=file i]::file-selector-button, button {
+    cursor: default;
+    box-sizing: border-box;
+    text-align: center;
+    padding-block: 1px;
+    padding-inline: 6px;
+    border: 2px outset ButtonBorder;
+    background-color: ButtonFace;
+    color: ButtonText;
+}
+
+input[type=range i] {
+    padding: initial;
+    border: initial;
+    margin: 2px;
+    cursor: default;
+    color: #9d968e;
+}
+
+input[type=color i] {
+    cursor: default;
+    inline-size: 50px;
+    block-size: 27px;
+    border: 1px solid ButtonBorder;
+    padding: 1px 2px;
+    background-color: ButtonFace;
+    color: ButtonText;
+}
+
+input:not([type=range i], [type=checkbox i], [type=radio i]) {
+    overflow: clip !important;
+    overflow-clip-margin: 0px !important;
+}
+
+input[type=image i] {
+    overflow-clip-margin: content-box !important;
+}
+
+input:disabled, textarea:disabled {
+    cursor: default;
+    background-color: light-dark(rgb(239 239 239 / 0.3), rgb(59 59 59 / 0.3));
+    color: light-dark(#545454, #aaa);
+    border-color: rgb(118 118 118 / 0.3);
+}
+
+input:is([type=button i], [type=submit i], [type=reset i]):disabled, button:disabled {
+    background-color: light-dark(rgb(239 239 239 / 0.3), rgb(19 1 1 / 0.3));
+    border-color: light-dark(rgb(118 118 118 / 0.3), rgb(195 195 195 / 0.3));
+    color: light-dark(rgb(16 16 16 / 0.3), rgb(255 255 255 / 0.3));
+}
+
+input:is([type=button i], [type=submit i], [type=reset i]):active:enabled, button:active:enabled {
+    border-style: inset;
+}
+
+/* The parts of text fields */
+
+input::placeholder, textarea::placeholder {
+    display: block !important;
+    color: #757575;
+    -webkit-text-security: none;
+}
+
+input::placeholder {
+    line-height: normal !important;
+    overflow: hidden;
+    overflow-wrap: normal;
+    text-overflow: inherit;
+    white-space: pre;
+}
+
+input::-webkit-textfield-decoration-container {
+    display: flex !important;
+    align-items: center;
+}
+
+input[type=search i]::-webkit-search-cancel-button {
+    appearance: auto;
+    display: block;
+    flex: none;
+    margin-inline: 1px 3px;
+    opacity: 0;
+}
+
+input[type=number i]::-webkit-inner-spin-button {
+    appearance: auto;
+    display: inline-block;
+    flex: none;
+    align-self: stretch;
+    opacity: 0;
+}
+
+/* The symbol beside a list of suggestions, or beside a date */
+
+input::-webkit-calendar-picker-indicator {
+    display: inline-block;
+    inline-size: 0.66em;
+    block-size: 0.66em;
+    padding-block: 0.17em;
+    padding-inline: 0.34em;
+    opacity: 0;
+}
+
+input:is([type=date i], [type=datetime-local i], [type=month i], [type=week i])::-webkit-calendar-picker-indicator {
+    appearance: auto;
+    inline-size: 1em;
+    block-size: 1em;
+    padding: 2px;
+    opacity: 1;
+}
+
+input[type=time i]::-webkit-calendar-picker-indicator {
+    appearance: auto;
+    inline-size: 1.05em;
+    block-size: 1.05em;
+    margin-inline-start: 8px;
+    padding: 3px;
+    opacity: 1;
+}
+
+input:disabled::-webkit-calendar-picker-indicator, input[readonly]::-webkit-calendar-picker-indicator {
+    visibility: hidden;
+}
+
+/* The parts of dates and times */
+
+input:is([type=date i], [type=datetime-local i], [type=month i], [type=time i], [type=week i]) {
+    cursor: default;
+    font-family: monospace;
+    padding: 0;
+    padding-inline-start: 1px;
+}
+
+input::-webkit-datetime-edit {
+    display: inline-block;
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+}
+
+input::-webkit-datetime-edit-fields-wrapper {
+    display: inline-block;
+    padding: 1px 0;
+    white-space: pre;
+}
+
+input::-webkit-datetime-edit-ampm-field, input::-webkit-datetime-edit-day-field, input::-webkit-datetime-edit-hour-field,
+input::-webkit-datetime-edit-millisecond-field, input::-webkit-datetime-edit-minute-field,
+input::-webkit-datetime-edit-month-field, input::-webkit-datetime-edit-second-field,
+input::-webkit-datetime-edit-week-field, input::-webkit-datetime-edit-year-field {
+    display: inline;
+    font: inherit !important;
+    padding: 1px;
+    white-space: pre;
+}
+
+input::-webkit-datetime-edit-text {
+    display: inline;
+    font: inherit !important;
+    white-space: pre;
+}
+
+/* The parts of the fields for files, numbers in a range, and colors */
+
+input[type=file i]::file-selector-button {
+    appearance: auto;
+    display: inline-block;
+    font: -webkit-small-control;
+    font-size: inherit;
+    letter-spacing: normal;
+    line-height: normal;
+    margin: 0;
+    margin-inline-end: 4px;
+    text-indent: 0;
+    text-shadow: none;
+    text-transform: none;
+    white-space: nowrap;
+    word-spacing: normal;
+}
+
+input[type=file i]:disabled::file-selector-button {
+    background-color: light-dark(rgb(239 239 239 / 0.3), rgb(19 1 1 / 0.3));
+    border-color: light-dark(rgb(118 118 118 / 0.3), rgb(195 195 195 / 0.3));
+    color: light-dark(rgb(16 16 16 / 0.3), rgb(255 255 255 / 0.3));
+}
+
+input[type=range i]::-webkit-slider-container {
+    box-sizing: border-box;
+    display: flex;
+    flex: 1;
+    min-inline-size: 0;
+}
+
+input[type=range i]::-webkit-slider-runnable-track {
+    align-self: center;
+    box-sizing: border-box;
+    display: block;
+    flex: 1;
+    min-inline-size: 0;
+}
+
+input[type=range i]::-webkit-slider-thumb {
+    appearance: auto;
+    box-sizing: border-box;
+    display: block;
+}
+
+input[type=color i]::-webkit-color-swatch-wrapper {
+    box-sizing: border-box;
+    display: flex;
+    height: 100%;
+    padding: 4px 2px;
+    width: 100%;
+}
+
+input[type=color i]::-webkit-color-swatch {
+    background-color: black;
+    border: 1px solid #777;
+    color-scheme: only light;
+    display: block;
+    flex: 1;
+    min-width: 0;
+}
+
+select {
+    box-sizing: border-box;
+    align-items: center;
+    white-space: pre;
+    background-color: ButtonFace;
+    border: 1px solid light-dark(#767676, #858585);
+    border-radius: 0;
+    cursor: default;
+    user-select: auto;
+}
+
+/* A list whose options are always visible */
+select:is([multiple]:not([size="1"]), [size]:not([size="0"], [size="1"])) {
+    background-color: Field;
+    border-radius: 2px;
+    align-items: flex-start;
+    overflow-inline: hidden;
+    overflow-block: scroll;
+    vertical-align: text-bottom;
+    white-space: nowrap;
+}
+
+select:not([multiple]:not([size="1"]), [size]:not([size="0"], [size="1"])) {
+    overflow: clip !important;
+    overflow-clip-margin: content-box !important;
+}
+
+select:disabled {
+    opacity: 0.7;
+    color: light-dark(GrayText, #aaa);
+    border-color: rgb(118 118 118 / 0.3);
+}
+
+option {
+    font-weight: normal;
+    padding-block: 0 1px;
+    padding-inline: 2px;
+    white-space: nowrap;
+    min-block-size: 1.2em;
+}
+
+select:is([multiple]:not([size="1"]), [size]:not([size="0"], [size="1"])) optgroup option {
+    padding-inline-start: 20px;
+}
+
+/* The options of a list that opens in a window of its own */
+select:not([multiple]:not([size="1"]), [size]:not([size="0"], [size="1"])) optgroup {
+    white-space: normal;
+}
+
+select:not([multiple]:not([size="1"]), [size]:not([size="0"], [size="1"])) option {
+    min-inline-size: 24px;
+    min-block-size: max(24px, 1lh);
+    gap: 0.5em;
+    align-items: center;
+}
+
+option:disabled, optgroup:disabled {
+    color: light-dark(GrayText, #aaa);
+}
+
+/* A selected option in a list that is always open */
+select:is([multiple]:not([size="1"]), [size]:not([size="0"], [size="1"])) option:checked {
+    background-color: light-dark(#cecece, #545454);
+    color: light-dark(#101010, white);
+}
+
+select:is([multiple]:not([size="1"]), [size]:not([size="0"], [size="1"])):disabled option:checked,
+select:is([multiple]:not([size="1"]), [size]:not([size="0"], [size="1"])) option:checked:disabled {
+    color: light-dark(gray, #aaa);
+}
+
+select:is([multiple]:not([size="1"]), [size]:not([size="0"], [size="1"])) hr {
+    border-style: none;
+    margin-block: 0.5em 0;
+}
+
+optgroup::-webkit-optgroup-label {
+    display: block;
+    min-height: 1.2em;
+    padding-block: 0 1px;
+    padding-inline: 2px;
+}
+
+meter {
+    -webkit-user-modify: read-only !important;
+}
+
+/* The bar is half as high as the element, and in the middle of it. */
+meter::-webkit-meter-inner-element {
+    block-size: 100%;
+    box-sizing: inherit;
+    display: block;
+    inline-size: 100%;
+    position: relative;
+}
+
+meter::-webkit-meter-bar {
+    background: light-dark(#efefef, #3b3b3b);
+    block-size: 50%;
+    border: thin solid light-dark(rgb(118 118 118 / 0.3), #858585);
+    border-radius: 20px;
+    box-sizing: border-box;
+    display: block;
+    inline-size: 100%;
+    inset-block-start: 25%;
+    overflow: hidden;
+    position: absolute;
+}
+
+meter::-webkit-meter-optimum-value, meter::-webkit-meter-suboptimum-value, meter::-webkit-meter-even-less-good-value {
+    block-size: 100%;
+    box-sizing: border-box;
+    display: block;
+}
+
+meter::-webkit-meter-optimum-value {
+    background: light-dark(#107c10, #74b374);
+}
+
+meter::-webkit-meter-suboptimum-value {
+    background: light-dark(#ffb900, #f2c812);
+}
+
+meter::-webkit-meter-even-less-good-value {
+    background: light-dark(#d83b01, #e98f6d);
+}
+
+progress::-webkit-progress-inner-element {
+    block-size: 100%;
+    box-sizing: inherit;
+    display: block;
+    inline-size: 100%;
+}
+
+progress::-webkit-progress-bar {
+    background-color: gray;
+    block-size: 100%;
+    box-sizing: border-box;
+    display: block;
+    inline-size: 100%;
+}
+
+progress::-webkit-progress-value {
+    background-color: green;
+    block-size: 100%;
+    box-sizing: border-box;
+    display: block;
+    inline-size: 50%;
+}
+
+meter, progress {
+    box-sizing: border-box;
+    display: inline-block;
+    block-size: 1em;
+    inline-size: 5em;
+    vertical-align: -0.2em;
+}
+
+progress {
+    inline-size: 10em;
+}
+
+/* The focus */
+
+:focus-visible {
+    outline: auto 1px -webkit-focus-ring-color;
+}
+
+html:focus-visible, body:focus-visible, embed:focus-visible, iframe:focus-visible, object:focus-visible {
+    outline: none;
+}
+
+input:is([type=checkbox i], [type=radio i]):focus-visible {
+    outline-offset: 2px;
+}
+
+a:any-link:focus-visible {
+    outline-offset: 1px;
+}

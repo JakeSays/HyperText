@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <ItemGroup>
+        <EmbeddedResource Include="Resources/*.aff;Resources/*.dic;Resources/*.freq" LogicalName="%(Filename)%(Extension)" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <PackageReference Include="WeCantSpell.Hunspell" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="../Css/Css.csproj" />
+        <ProjectReference Include="../Dom/Dom.csproj" />
+        <ProjectReference Include="../Layout/Layout.csproj" />
+        <ProjectReference Include="../Painting/Painting.csproj" />
+        <ProjectReference Include="../Parsing/Parsing.csproj" />
+        <ProjectReference Include="../Style/Style.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <InternalsVisibleTo Include="Std.Html.Controls" />
+        <InternalsVisibleTo Include="Std.Html.Editing.Tests" />
+    </ItemGroup>
+</Project>

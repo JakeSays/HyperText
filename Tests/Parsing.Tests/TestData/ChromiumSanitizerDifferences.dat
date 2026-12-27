@@ -1,0 +1,155 @@
+#description
+The default configuration of Chromium lacks the MathML link.
+#data
+<math><a href="https://example.com" hreflang="en" type="text/html">MathML Link</a></math>
+#method
+setHTML
+#document
+| <math math>
+
+#description
+The default configuration of Chromium lacks the MathML link.
+#data
+<math><a xlink:href="https://example.com">xlink Link</a></math>
+#method
+setHTML
+#document
+| <math math>
+
+#description
+The default configuration of Chromium lacks the MathML link.
+#data
+<math><a href="https://example.com" download="file" ping="https://track.com" target="_blank">Restricted</a></math>
+#method
+setHTML
+#document
+| <math math>
+
+#description
+Chromium does not apply the sanitizer to comments outside of the html element.
+#data
+<!-- a --><html><body>x<!-- b --></body></html><!-- c -->
+#config
+{ "comments": false }
+#method
+parseHTML
+#document
+| <!-- a -->
+| <html>
+|   <head>
+|   <body>
+|     "x"
+| <!-- c -->
+
+#description
+Chromium does not apply the sanitizer to comments outside of the html element.
+#data
+<!-- a --><html><body>x<!-- b --></body></html><!-- c -->
+#config
+{ "comments": false }
+#method
+parseHTMLUnsafe
+#document
+| <!-- a -->
+| <html>
+|   <head>
+|   <body>
+|     "x"
+| <!-- c -->
+
+#description
+Chromium does not apply the sanitizer to processing instructions outside of the html element.
+#data
+<?a b?><html><body>x<?c d?></body></html><?e f?>
+#config
+{ "processingInstructions": [] }
+#method
+parseHTML
+#document
+| <?a b?>
+| <html>
+|   <head>
+|   <body>
+|     "x"
+| <?e f?>
+
+#description
+Chromium does not apply the sanitizer to processing instructions outside of the html element.
+#data
+<?a b?><html><body>x<?c d?></body></html><?e f?>
+#config
+{ "processingInstructions": [] }
+#method
+parseHTMLUnsafe
+#document
+| <?a b?>
+| <html>
+|   <head>
+|   <body>
+|     "x"
+| <?e f?>
+
+#description
+Chromium moves only the element itself in front of the table, not its later neighbors.
+#data
+<table><b><div>x</b>y
+#config
+{ "replaceWithChildrenElements": ["div"] }
+#method
+setHTML
+#document
+| <b>
+|   "x"
+| <table>
+|   <b>
+|   "y"
+
+#description
+Chromium moves only the element itself in front of the table, not its later neighbors.
+#data
+<table><b><div>x</b><input type="hidden">
+#config
+{ "replaceWithChildrenElements": ["div"] }
+#method
+setHTML
+#document
+| <b>
+|   "x"
+| <table>
+|   <b>
+|   <input>
+|     type="hidden"
+
+#description
+Chromium repeats the two formatting elements in the other order.
+#data
+<article><b><i><section><div><div><div><div><div><div><div><div>x</b>y</article>z
+#config
+{ "replaceWithChildrenElements": ["section"] }
+#method
+setHTML
+#document
+| <article>
+|   <b>
+|     <i>
+|   <i>
+|     <b>
+|     <div>
+|       <b>
+|       <div>
+|         <b>
+|         <div>
+|           <b>
+|           <div>
+|             <b>
+|             <div>
+|               <b>
+|               <div>
+|                 <b>
+|                 <div>
+|                   <b>
+|                     <div>
+|                       "xy"
+| <b>
+|   <i>
+|     "z"

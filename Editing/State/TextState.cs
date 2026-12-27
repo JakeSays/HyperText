@@ -1,0 +1,75 @@
+using System.Drawing;
+using System.Globalization;
+using Std.Html.Editing.Commands;
+using Std.Html.Editing.Formats;
+
+namespace Std.Html.Editing.State;
+
+/// <summary>
+/// The look of the selected text. If nothing is selected, this is the look of what the user types next.
+/// </summary>
+public sealed class TextState
+{
+    private const double PixelsPerPoint = 4.0 / 3;
+
+    /// <summary>Whether the text is bold.</summary>
+    public FormatState Bold { get; }
+
+    /// <summary>Whether the text is italic.</summary>
+    public FormatState Italic { get; }
+
+    /// <summary>Whether a line is below the text.</summary>
+    public FormatState Underline { get; }
+
+    /// <summary>Whether a line goes through the text.</summary>
+    public FormatState StrikeThrough { get; }
+
+    /// <summary>Whether the text is above the line.</summary>
+    public FormatState Superscript { get; }
+
+    /// <summary>Whether the text is below the line.</summary>
+    public FormatState Subscript { get; }
+
+    /// <summary>
+    /// The font, or several of them, separated by commas. It is null if the text has several fonts, or the font of the reader.
+    /// </summary>
+    public string? Font { get; }
+
+    /// <summary>The size of the font in points, or null if the text has several sizes.</summary>
+    public double? Size { get; }
+
+    /// <summary>The color of the text, or null if it has several colors.</summary>
+    public Color? Color { get; }
+
+    /// <summary>The color behind the text, or null if the text does not have one or has several of them.</summary>
+    public Color? Highlight { get; }
+
+    /// <summary>The address of the link around the text, or null if the text does not belong to a single link.</summary>
+    public string? Link { get; }
+
+    internal TextState(EditSession session)
+    {
+        var reader = new FormatReader(session);
+        Bold = reader.FindState(InheritedFormat.Bold);
+        Italic = reader.FindState(InheritedFormat.Italic);
+        Underline = reader.FindState(DecorationFormat.Underline);
+        StrikeThrough = reader.FindState(DecorationFormat.StrikeThrough);
+        Superscript = reader.FindState(ScriptFormat.Instance, ScriptFormat.Superscript);
+        Subscript = reader.FindState(ScriptFormat.Instance, ScriptFormat.Subscript);
+        Font = reader.FindValue(InheritedFormat.Font, out _);
+        Size = FindPoints(reader.FindValue(InheritedFormat.Size, out _));
+        Color = ColorText.Parse(reader.FindValue(InheritedFormat.Color, out _));
+        Highlight = ColorText.Parse(reader.FindValue(HighlightFormat.Instance, out _));
+        Link = reader.FindValue(LinkFormat.Instance, out _);
+    }
+
+    // The normal form of a size is always in pixels.
+    private static double? FindPoints(string? size)
+    {
+        const string Unit = "px";
+        const int Digits = 1;
+        return size is not null && double.TryParse(size.Replace(Unit, ""), NumberStyles.Float, CultureInfo.InvariantCulture, out var pixels)
+            ? double.Round(pixels / PixelsPerPoint, Digits)
+            : null;
+    }
+}

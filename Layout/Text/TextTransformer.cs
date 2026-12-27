@@ -1,0 +1,116 @@
+using System;
+using Std.Html.Css;
+using Std.Html.Layout.Boxes;
+using Std.Html.Layout.Styles;
+using Std.Html.Style;
+
+namespace Std.Html.Layout.Text;
+
+// Changes a text of the document before the layout, for "text-transform" and "-webkit-text-security".
+internal static class TextTransformer
+{
+    // The character before this text tells whether a word starts here.
+    public static string Transform(LayoutText node, char previous)
+    {
+        return Transform(Hide(node.Text, node.Style.Text.WebkitTextSecurity), node.Style, previous);
+    }
+
+    // The offset in the document for each character of the changed text, and for its end. The result is null if both texts have
+    // the same length, because each character then has its own place.
+    public static int[]? FindOrigins(LayoutText node, string transformedText)
+    {
+        var text = node.Text;
+        if (text.Length == transformedText.Length)
+        {
+            return null;
+        }
+
+        var origins = new int[transformedText.Length + 1];
+        var position = 0;
+        for (var i = 0; i < text.Length; i++)
+        {
+            var length = char.IsHighSurrogate(text[i]) && i + 1 < text.Length
+                ? 2
+                : 1;
+            var count = Transform(text.Substring(i, length), node.Style).Length;
+            if (position + count > transformedText.Length)
+            {
+                break;
+            }
+
+            Array.Fill(origins, i, position, count);
+            position += count;
+            i += length - 1;
+        }
+
+        // Some rules depend on the characters around. Then, the rest of the text is a single unit.
+        var rest = position < transformedText.Length
+            ? origins[Math.Max(position - 1, 0)]
+            : text.Length;
+        Array.Fill(origins, rest, position, origins.Length - position);
+        origins[^1] = text.Length;
+        return origins;
+    }
+
+    // The last character in a text or box, or null if it does not have any influence on the text after it. As in Chromium, the
+    // text of a button counts, but an image counts as a space.
+    public static char? FindLastCharacter(LayoutNode node)
+    {
+        if (node is LayoutText text)
+        {
+            return text.Text.Length == 0
+                ? null
+                : text.Text[^1];
+        }
+
+        if (node is LayoutContainer container)
+        {
+            for (var i = container.Children.Count - 1; i >= 0; i--)
+            {
+                if (FindLastCharacter(container.Children[i]) is { } character)
+                {
+                    return character;
+                }
+            }
+        }
+
+        return node is LayoutInline or { IsAbsolute: true }
+            ? null
+            : ' ';
+    }
+
+    // A word starts at the start of the text if the previous character is a space.
+    public static string Transform(string text, ComputedStyle style, char previous = ' ')
+    {
+        switch (style.Text.TextTransform)
+        {
+            case CssValueKeyword.None:
+            case CssValueKeyword.MathAuto:
+                return text;
+            case CssValueKeyword.Uppercase:
+                return CaseMapping.ToUpper(text, style.Language);
+            case CssValueKeyword.Lowercase:
+                return CaseMapping.ToLower(text, style.Language);
+            case CssValueKeyword.Capitalize:
+                return CaseMapping.Capitalize(text, previous, style.Language);
+            default:
+                throw new InvalidOperationException("The value of the property \"text-transform\" is not defined.");
+        }
+    }
+
+    // Replaces all characters by a shape, for passwords.
+    private static string Hide(string text, CssValueKeyword security)
+    {
+        const char Bullet = '\u2022';
+        const char WhiteBullet = '\u25E6';
+        const char BlackSquare = '\u25A0';
+        return security switch
+        {
+            CssValueKeyword.None => text,
+            CssValueKeyword.Disc => new string(Bullet, text.Length),
+            CssValueKeyword.Circle => new string(WhiteBullet, text.Length),
+            CssValueKeyword.Square => new string(BlackSquare, text.Length),
+            _ => throw new ArgumentOutOfRangeException(nameof(security), security, "The shape is not defined."),
+        };
+    }
+}

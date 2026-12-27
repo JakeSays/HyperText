@@ -1,0 +1,104 @@
+// Copyright (C) 2006 Alexander Kellett <lypanov@kde.org>
+// Copyright (C) 2009 Google, Inc.
+// Copyright 2014 The Chromium Authors
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+// Modifications Copyright (c) Jake Helfert.
+
+using System.Numerics;
+using Std.Html.Css;
+using Std.Html.Dom.Svg;
+using Std.Html.Layout.Boxes;
+using Std.Html.Painting.Display;
+using Std.Html.Painting.Geometry;
+using Std.Html.Painting.Images;
+using Std.Html.Style;
+
+namespace Std.Html.Painting.Svg;
+
+// The element "image" of an SVG image
+internal sealed class SvgImage : SvgNode
+{
+    private readonly SvgAspectRatio _aspectRatio;
+    private readonly ImageFile? _file;
+    private readonly PaintRect _bounds;
+
+    public override PaintRect? FillBounds => _bounds.IsEmpty
+        ? null
+        : _bounds;
+
+    // The content is null if the host has not delivered the file yet.
+    public SvgImage(SvgImageElement element, ComputedStyle style, Vector2 viewport, SvgContainer? parent, ReplacedContent? content)
+        : base(element, style, viewport, parent)
+    {
+        _aspectRatio = element.AspectRatio;
+        _file = content?.Image as ImageFile;
+        var origin = Resolve(style.Geometry.X, style.Geometry.Y);
+        var size = FindSize(content);
+        _bounds = PaintRect.FromSize(origin.X, origin.Y, size.X, size.Y);
+    }
+
+    // The result is null if nothing is visible.
+    public ImageStep? CreateStep()
+    {
+        if (_file is null || _bounds.IsEmpty)
+        {
+            return null;
+        }
+
+        var zoom = Style.EffectiveZoom;
+        var size = _bounds.Size;
+        if (_aspectRatio.Alignment is SvgAlignment.None)
+        {
+            // An SVG file first gets its natural size, and is distorted after that.
+            size = _file.CreateContent(1).FindSize(size);
+        }
+
+        if (_file.GetImage(size * zoom, zoom, Style.IsDark) is not { } image)
+        {
+            return null;
+        }
+
+        var source = new PaintRect(0, 0, image.Width, image.Height);
+        var destination = _bounds;
+        if (image is BitmapImage)
+        {
+            SvgViewBoxes.FitImage(_aspectRatio, ref source, ref destination);
+        }
+
+        return new ImageStep(image, source, destination, Style.Shape.ImageRendering is CssValueKeyword.Pixelated);
+    }
+
+    private Vector2 FindSize(ReplacedContent? content)
+    {
+        const float DefaultWidth = 300;
+        const float DefaultHeight = 150;
+        var box = Style.Box;
+        var size = Resolve(box.Width, box.Height);
+        var hasWidth = !box.Width.IsAuto && size.X >= 0;
+        var hasHeight = !box.Height.IsAuto && size.Y >= 0;
+        if ((hasWidth && hasHeight) || content is null or { Image: null })
+        {
+            return Vector2.Max(size, Vector2.Zero);
+        }
+
+        var naturalSize = content.FindSize(new Vector2(DefaultWidth, DefaultHeight));
+        if (hasWidth)
+        {
+            var height = content.HasRatio
+                ? content.GetHeight(size.X)
+                : naturalSize.Y;
+            return new Vector2(size.X, height);
+        }
+
+        if (hasHeight)
+        {
+            var width = content.HasRatio
+                ? content.GetWidth(size.Y)
+                : naturalSize.X;
+            return new Vector2(width, size.Y);
+        }
+
+        return naturalSize;
+    }
+}

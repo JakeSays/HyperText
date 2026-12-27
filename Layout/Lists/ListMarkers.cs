@@ -1,0 +1,153 @@
+// Copyright 2018 The Chromium Authors
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+// Modifications Copyright (c) Jake Helfert.
+
+using System;
+using Std.Html.Css.Properties;
+using Std.Html.Layout.Boxes;
+using Std.Html.Layout.Constraints;
+using Std.Html.Layout.Fragments;
+using Std.Html.Layout.Geometry;
+using Std.Html.Layout.Inline;
+using Std.Html.Layout.Styles;
+using Std.Html.Style;
+
+namespace Std.Html.Layout.Lists;
+
+// Places the markers of list items beside their first lines.
+internal static class ListMarkers
+{
+    // The distance between the marker and the text
+    private const int Padding = 7;
+
+    // The size of a triangle, relative to the font
+    private const double DisclosureSize = 0.66;
+
+    // The width that a bullet needs in the marker
+    public static LayoutUnit GetSymbolWidth(LayoutTree tree, LayoutText symbol)
+    {
+        if (symbol.Style.Font.FontSize == 0)
+        {
+            return LayoutUnit.Zero;
+        }
+
+        var ascent = tree.Fonts.GetMetrics(symbol.Style).Ascent.ToInteger();
+        return symbol.IsTriangle
+            ? GetDisclosureSize(symbol.Style)
+            : LayoutUnit.FromPixels((((ascent * 2 / 3) + 1) / 2) + 2);
+    }
+
+    // The place of a bullet in its marker, for the painter
+    public static LogicalRect GetSymbolRect(LayoutTree tree, LayoutText symbol)
+    {
+        var ascent = tree.Fonts.GetMetrics(symbol.Style).Ascent.ToInteger();
+        if (symbol.IsTriangle)
+        {
+            var size = GetDisclosureSize(symbol.Style);
+            var offset = new LogicalOffset(LayoutUnit.Zero, LayoutUnit.FromPixels(ascent) - size);
+            return new LogicalRect(offset, new LogicalSize(size, size));
+        }
+
+        var width = LayoutUnit.FromPixels(((ascent * 2 / 3) + 1) / 2);
+        var top = LayoutUnit.FromPixels(3 * (ascent - (ascent * 2 / 3)) / 2);
+        return new LogicalRect(new LogicalOffset(LayoutUnit.FromPixels(1), top), new LogicalSize(width, width));
+    }
+
+    // The baseline of the content that the marker stands beside, or null if the content does not have one.
+    public static LayoutUnit? FindBaseline(Fragment content, CssWritingDirection direction)
+    {
+        if (content is LineFragment line)
+        {
+            // A line that only exists because of a floating box does not count.
+            return line.IsEmpty && line.HasNextLine
+                ? null
+                : line.Metrics.Ascent;
+        }
+
+        var box = (BoxFragment)content;
+        return box.Style.Text.WritingMode == direction.WritingMode
+            ? box.FirstBaseline
+            : null;
+    }
+
+    public static LayoutResult Layout(LayoutListMarker marker, LayoutBlock item, ConstraintSpace itemSpace)
+    {
+        return AtomicInlines.Layout(marker, item, itemSpace, false);
+    }
+
+    // The start of the marker, from that of the list item. It is usually negative.
+    public static LayoutUnit GetInlineOffset(LayoutListMarker marker, LayoutUnit size)
+    {
+        switch (marker.MarkerKind)
+        {
+            case ListMarkerKind.Text:
+            case ListMarkerKind.Content:
+                return -size;
+            case ListMarkerKind.Image:
+                return -size - LayoutUnit.FromPixels(Padding);
+            case ListMarkerKind.Symbol:
+                var ascent = marker.Tree.Fonts.GetMetrics(marker.Style).Ascent.ToInteger();
+                return LayoutUnit.FromPixels(-(ascent * 2 / 3) - Padding - 1);
+            case ListMarkerKind.Disclosure:
+                return -GetDisclosureSize(marker.Style) - LayoutUnit.FromPixels(Padding + 1);
+            default:
+                throw new InvalidOperationException($"The kind {marker.MarkerKind} is not defined.");
+        }
+    }
+
+    // Adds the marker, with its baseline on that of the content. If the marker is higher, the content moves down.
+    public static void Add(
+        LayoutListMarker marker,
+        LayoutResult result,
+        BoxStrut borderPadding,
+        LogicalSize availableSize,
+        LayoutUnit baseline,
+        ref LogicalOffset contentOffset,
+        BoxFragmentBuilder builder)
+    {
+        var direction = builder.Direction;
+        var size = result.Fragment.GetSize(direction);
+        var metrics = AtomicInlines.GetMetrics(result.Box, direction, default, builder.Style.HasCentralBaseline);
+        var offset = new LogicalOffset(GetInlineOffset(marker, size.Inline), contentOffset.Block);
+        var distance = baseline - metrics.Ascent;
+        if (distance >= LayoutUnit.Zero)
+        {
+            offset.Block += distance;
+        }
+        else
+        {
+            contentOffset.Block -= distance;
+        }
+
+        offset.Inline += GetFloatDistance(marker, borderPadding, availableSize, offset.Block, builder);
+        builder.AddResult(result, offset);
+    }
+
+    // A floating box at the start of the item pushes the marker away.
+    private static LayoutUnit GetFloatDistance(
+        LayoutListMarker marker,
+        BoxStrut borderPadding,
+        LogicalSize availableSize,
+        LayoutUnit blockOffset,
+        BoxFragmentBuilder builder)
+    {
+        if (builder.BlockOffset is not { } itemOffset)
+        {
+            return LayoutUnit.Zero;
+        }
+
+        var isRightToLeft = marker.Style.Direction.IsRightToLeft;
+        var origin = new FlowOffset(builder.LineOffset + borderPadding.InlineStart, itemOffset + blockOffset);
+        var opportunity = builder.Space.ExclusionSpace.FindOpportunity(origin, availableSize.Inline, isRightToLeft, LayoutUnit.Zero);
+        var distance = isRightToLeft
+            ? origin.Line + availableSize.Inline - opportunity.LineEnd
+            : opportunity.LineStart - origin.Line;
+        return distance.ClampNegativeToZero();
+    }
+
+    private static LayoutUnit GetDisclosureSize(ComputedStyle style)
+    {
+        return LayoutUnit.FromPixels((float)(style.Font.FontSize * DisclosureSize));
+    }
+}

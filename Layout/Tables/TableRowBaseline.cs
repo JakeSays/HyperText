@@ -1,0 +1,71 @@
+// Copyright 2020 The Chromium Authors
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+// Modifications Copyright (c) Jake Helfert.
+
+using Std.Html.Css.Properties;
+using Std.Html.Layout.Blocks;
+using Std.Html.Layout.Fragments;
+using Std.Html.Layout.Geometry;
+
+namespace Std.Html.Layout.Tables;
+
+// Finds the common baseline of the cells in a row.
+internal struct TableRowBaseline
+{
+    private LayoutUnit? _ascent;
+    private LayoutUnit? _descent;
+
+    // Without a baseline, the end of the content of the cells takes its place.
+    private LayoutUnit? _fallbackDescent;
+    private bool _dependsOnPercentages;
+    private bool _fallbackDependsOnPercentages;
+
+    // Whether the baseline is only known after the height of the row is.
+    public readonly bool DependsOnPercentages => _ascent is not null
+        ? _dependsOnPercentages
+        : _fallbackDescent is not null && _fallbackDependsOnPercentages;
+
+    public void Add(BoxFragment cell, CssWritingDirection direction, bool spansRows, bool hasPercentageDescendant)
+    {
+        var isParallel = cell.Style.Text.WritingMode == direction.WritingMode;
+        if (isParallel
+            && cell.HasContent
+            && cell.FirstBaseline is { } baseline
+            && ContentAlignments.FindForTableCell(cell.Style) is ContentAlignment.Baseline)
+        {
+            _dependsOnPercentages |= hasPercentageDescendant;
+            _ascent = LayoutUnit.Max(_ascent ?? LayoutUnit.Minimum, baseline);
+            _descent = spansRows
+                ? _descent ?? LayoutUnit.Zero
+                : LayoutUnit.Max(_descent ?? LayoutUnit.Minimum, cell.GetSize(direction).Block - baseline);
+        }
+
+        if (_ascent is null)
+        {
+            _fallbackDependsOnPercentages |= hasPercentageDescendant;
+            var edge = direction.ToLogical(cell.Padding).BlockEnd + direction.ToLogical(cell.Borders).BlockEnd;
+            _fallbackDescent = LayoutUnit.Min(_fallbackDescent ?? LayoutUnit.Maximum, edge);
+        }
+    }
+
+    // The height of the row, with enough room above and below the baseline
+    public readonly LayoutUnit ExtendRow(LayoutUnit blockSize)
+    {
+        return _ascent is { } ascent
+            ? LayoutUnit.Max(blockSize, ascent + _descent!.Value)
+            : blockSize;
+    }
+
+    public readonly LayoutUnit GetBaseline(LayoutUnit rowSize)
+    {
+        if (_ascent is { } ascent)
+        {
+            return ascent;
+        }
+
+        return _fallbackDescent is { } descent
+            ? (rowSize - descent).ClampNegativeToZero()
+            : LayoutUnit.Zero;
+    }
+}

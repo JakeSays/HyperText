@@ -1,0 +1,195 @@
+using System;
+using System.Collections.Generic;
+using Std.Html.Css;
+using Std.Html.Css.Conditions;
+using Std.Html.Css.Rules;
+using Std.Html.Dom;
+using Std.Html.Dom.Elements;
+using Std.Html.Dom.Svg;
+using Std.Html.Style.Cascade;
+using Std.Html.Style.Environment;
+
+namespace Std.Html.Style.Rules;
+
+// The rules of all style sheets of a document. A shadow tree has rules of its own.
+internal sealed class StyleRules
+{
+    private const string CssType = "text/css";
+
+    private readonly Document _document;
+    private readonly CssParserContext _parserContext;
+    private readonly StyleSheetStore _store;
+    private readonly MediaEvaluator _mediaEvaluator;
+    private readonly Dictionary<ContainerNode, RuleIndex> _indexes = [];
+
+    // The texts of style sheets are often the same after a change of the document.
+    private readonly Dictionary<string, CssStyleSheet> _parsedSheets;
+    private readonly List<MediaResult> _mediaResults = [];
+
+    // The default style sheets, and those of the host. They apply to every tree.
+    public RuleIndex BuiltIn { get; }
+
+    public RuleIndex User { get; }
+
+    // Everything that a style sheet of the document or of the host depends on. The default ones are not included.
+    public SelectorFeatures Features { get; private set; }
+
+    public StyleRules(
+        Document document,
+        CssParserContext parserContext,
+        MediaEvaluator mediaEvaluator,
+        StyleSheetStore store,
+        List<CssStyleSheet> userSheets,
+        Dictionary<string, CssStyleSheet> parsedSheets)
+    {
+        _document = document;
+        _parserContext = parserContext;
+        _mediaEvaluator = mediaEvaluator;
+        _store = store;
+        _parsedSheets = parsedSheets;
+        List<CssStyleSheet> defaultSheets = [DefaultStyleSheets.Html];
+        if (parserContext.IsQuirksMode)
+        {
+            defaultSheets.Add(DefaultStyleSheets.Quirks);
+        }
+
+        defaultSheets.Add(DefaultStyleSheets.Svg);
+        defaultSheets.Add(DefaultStyleSheets.MathMl);
+        BuiltIn = CreateIndex(defaultSheets, StyleOrigin.BuiltIn);
+        User = CreateIndex(userSheets, StyleOrigin.User);
+        Features = User.Features;
+    }
+
+    public RuleIndex GetIndex(ContainerNode tree)
+    {
+        if (!_indexes.TryGetValue(tree, out var index))
+        {
+            index = CreateIndex(tree);
+            _indexes.Add(tree, index);
+            Features |= index.Features;
+        }
+
+        return index;
+    }
+
+    // Whether the result of a media query is another one now.
+    public bool HasOtherResult(MediaEvaluator evaluator)
+    {
+        foreach (var result in _mediaResults)
+        {
+            if (evaluator.Matches(result.Queries) != result.IsMatch)
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    // Whether the element is or contains a style sheet.
+    public static bool IsStyleSheet(Element element)
+    {
+        return element.Tag is HtmlTag.Style or HtmlTag.Link || element is SvgElement { Name.LocalName: "style" };
+    }
+
+    // All style sheets of the document that are available, whether they apply on the current device or not
+    public List<DocumentSheet> FindSheets()
+    {
+        var sheets = new List<DocumentSheet>();
+        foreach (var node in _document.Descendants)
+        {
+            if (node is Element element && IsStyleSheet(element) && FindSheet(element) is { } sheet)
+            {
+                sheets.Add(new DocumentSheet(element, sheet));
+            }
+        }
+
+        return sheets;
+    }
+
+    private RuleIndex CreateIndex(List<CssStyleSheet> sheets, StyleOrigin origin)
+    {
+        var collector = new RuleCollector(_document, _mediaEvaluator, _store);
+        foreach (var sheet in sheets)
+        {
+            collector.Add(sheet, origin, null, null);
+        }
+
+        return FinishIndex(collector);
+    }
+
+    private RuleIndex CreateIndex(ContainerNode tree)
+    {
+        var collector = new RuleCollector(_document, _mediaEvaluator, _store);
+        foreach (var node in tree.Descendants)
+        {
+            if (node is Element element && IsStyleSheet(element) && FindSheet(element) is { } sheet && Applies(element, collector))
+            {
+                collector.Add(sheet, StyleOrigin.Author, tree, element);
+            }
+        }
+
+        return FinishIndex(collector);
+    }
+
+    private RuleIndex FinishIndex(RuleCollector collector)
+    {
+        _mediaResults.AddRange(collector.MediaResults);
+        return collector.CreateIndex(_parserContext.IsQuirksMode);
+    }
+
+    private bool Applies(Element element, RuleCollector collector)
+    {
+        return element.GetAttribute(HtmlAttribute.Media) is not { Length: > 0 } media
+            || collector.Matches(CssMediaQueryList.Parse(media, _parserContext));
+    }
+
+    // The style sheet of the element, or null if there is none.
+    private CssStyleSheet? FindSheet(Element element)
+    {
+        if (element.GetAttribute(HtmlAttribute.Type) is { Length: > 0 } type && !type.Equals(CssType, StringComparison.OrdinalIgnoreCase))
+        {
+            return null;
+        }
+
+        return element is LinkElement link
+            ? FindLinkedSheet(link)
+            : ParseSheet(element.GetChildText());
+    }
+
+    private CssStyleSheet? FindLinkedSheet(LinkElement link)
+    {
+        if (!HasRelation(link, "stylesheet") || HasRelation(link, "alternate") || link.IsDisabled)
+        {
+            return null;
+        }
+
+        return link.GetAttribute(HtmlAttribute.Href) is { Length: > 0 } text && _document.ResolveAddress(text) is { } address
+            ? _store.Find(address.Href)
+            : null;
+    }
+
+    private static bool HasRelation(LinkElement link, string relation)
+    {
+        foreach (var word in link.RelationList)
+        {
+            if (AsciiLetters.AreEqualIgnoringCase(word, relation))
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    private CssStyleSheet ParseSheet(string text)
+    {
+        if (!_parsedSheets.TryGetValue(text, out var sheet))
+        {
+            sheet = CssStyleSheet.Parse(text, _parserContext);
+            _parsedSheets.Add(text, sheet);
+        }
+
+        return sheet;
+    }
+}

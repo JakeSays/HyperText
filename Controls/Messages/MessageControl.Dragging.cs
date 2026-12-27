@@ -1,0 +1,102 @@
+using System;
+using System.Numerics;
+using System.Threading.Tasks;
+using Avalonia;
+using Avalonia.Input;
+using Std.Html.Controls.Clipboard;
+using Std.Html.Layout.Positions;
+using Std.Html.Painting.Pages;
+using DataTransfer = Avalonia.Input.DataTransfer;
+
+namespace Std.Html.Controls.Messages;
+
+// Dragging the selected part of the message to another place or program
+public abstract partial class MessageControl
+{
+    // The mouse button that the user has pressed on the selection. A movement drags it, and a release removes it.
+    private PointerPressedEventArgs? _selectionPress;
+
+    private protected bool IsDraggingSelection { get; private set; }
+
+    // What other places can do with the selection
+    private protected virtual DragDropEffects SelectionEffects => DragDropEffects.Copy;
+
+    // The other place has the selection now. If the effect is a movement, it has to disappear here.
+    private protected virtual void CompleteSelectionDrag(DragDropEffects effect, long changeCount)
+    {
+    }
+
+    // Whether the selection covers a point.
+    private bool IsSelected(Point point)
+    {
+        if (CurrentPage is not { } page || FindSelection() is not { } selection)
+        {
+            return false;
+        }
+
+        var marks = new PageMarks();
+        selection.AddTo(marks);
+        var scaling = GetScaling();
+        var place = new Vector2((float)(point.X * scaling), (float)(point.Y * scaling));
+        return MarkPainter.FindRects(page, marks).Exists(rect =>
+            place.X >= rect.Left && place.X < rect.Right && place.Y >= rect.Top && place.Y < rect.Bottom);
+    }
+
+    // The user has clicked the selection, but did not move it.
+    private protected virtual void CompleteSelectionClick(PointerPressedEventArgs press)
+    {
+        StartDrag(press);
+        EndDrag();
+    }
+
+    // The result tells whether the mouse moves something that the user has pressed.
+    private bool ContinueSelectionDrag(PointerEventArgs e)
+    {
+        // Hands are never completely still.
+        const double MinimumDistance = 4;
+        if (_selectionPress is not { } press)
+        {
+            return false;
+        }
+
+        var distance = e.GetPosition(this) - press.GetPosition(this);
+        if (Math.Abs(distance.X) >= MinimumDistance || Math.Abs(distance.Y) >= MinimumDistance)
+        {
+            _selectionPress = null;
+            _ = DragSelection(press);
+        }
+
+        return true;
+    }
+
+    private async Task DragSelection(PointerPressedEventArgs press)
+    {
+        if (_message is not { Document: { } document } message || FindSelection() is not { } selection)
+        {
+            return;
+        }
+
+        var changeCount = document.ChangeCount;
+        var item = CreateTransferItem(message, selection, out var pictureAddress);
+        if (pictureAddress is not null)
+        {
+            item.SetBitmap(ImageClipboard.CreateBitmap(message.Images, pictureAddress));
+        }
+
+        var data = new DataTransfer();
+        data.Add(item);
+        IsDraggingSelection = true;
+        try
+        {
+            var effect = await DragDrop.DoDragDropAsync(press, data, SelectionEffects);
+            if (_message == message)
+            {
+                CompleteSelectionDrag(effect, changeCount);
+            }
+        }
+        finally
+        {
+            IsDraggingSelection = false;
+        }
+    }
+}

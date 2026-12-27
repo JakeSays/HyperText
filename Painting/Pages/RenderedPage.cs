@@ -1,0 +1,39 @@
+using Std.Html.Layout.Boxes;
+using Std.Html.Layout.Fragments;
+using Std.Html.Layout.Geometry;
+using Std.Html.Layout.Positions;
+using Std.Html.Painting.Display;
+using Std.Html.Painting.Svg;
+
+namespace Std.Html.Painting.Pages;
+
+// The result of the layout for a certain width. Another thread can draw the display list, because that never changes. All other
+// parts belong to the thread of the document.
+internal sealed class RenderedPage
+{
+    // The boxes before the layout
+    public LayoutTree Tree { get; }
+
+    // The box of the window, with all others inside of it
+    public BoxFragment Root { get; }
+
+    // The size of the whole page in pixels of the screen. It can be larger than the window.
+    public PhysicalSize Size { get; }
+
+    public DisplayList DisplayList { get; }
+
+    // The shapes of the SVG images
+    public SvgScene Shapes { get; }
+
+    // The text for the selection and the search. Most pages never need it.
+    public PageText Text => field ??= PageText.Create(Tree, Root);
+
+    public RenderedPage(LayoutTree tree, BoxFragment root, PhysicalSize size, DisplayList displayList, SvgScene shapes)
+    {
+        Shapes = shapes;
+        Tree = tree;
+        Root = root;
+        Size = size;
+        DisplayList = displayList;
+    }
+}

@@ -1,0 +1,80 @@
+// Copyright 2018 The Chromium Authors
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+// Modifications Copyright (c) Jake Helfert.
+
+using Std.Html.Css;
+using Std.Html.Dom;
+using Std.Html.Dom.Elements;
+using Std.Html.Layout.Boxes;
+using Std.Html.Layout.Constraints;
+using Std.Html.Layout.Fragments;
+using Std.Html.Layout.Geometry;
+using Std.Html.Layout.Sizing;
+using Std.Html.Style;
+using Std.Html.Style.Values;
+
+namespace Std.Html.Layout.Forms;
+
+// A group of form fields. The box itself only consists of the border and the title in it. Everything else, even the padding,
+// belongs to an anonymous box inside.
+internal sealed class LayoutFieldset : LayoutBlock
+{
+    // The title in the upper border, which is a "legend" element
+    public LayoutBox? Legend { get; private set; }
+
+    public LayoutBlock Content { get; }
+
+    public LayoutFieldset(LayoutTree tree, Element source, ComputedStyle style)
+        : base(tree, source, tree.Styles.CreateFieldset(style))
+    {
+        HasInlineChildren = false;
+        Content = new LayoutBlock(tree, null, tree.Styles.CreateFieldsetContent(style), FindContentKind(style.Box.Display));
+        Append(Content);
+    }
+
+    private static LayoutBoxKind FindContentKind(StyleDisplay display)
+    {
+        if (display.Inside is CssValueKeyword.Flex)
+        {
+            return LayoutBoxKind.Flex;
+        }
+
+        return display.Inside is CssValueKeyword.Grid
+            ? LayoutBoxKind.Grid
+            : LayoutBoxKind.Block;
+    }
+
+    // The first "legend" element counts, if it is a normal box.
+    public bool AcceptsLegend(LayoutNode node)
+    {
+        return Legend is null
+            && node is LayoutBox { Source: HtmlElement { Tag: HtmlTag.Legend }, PseudoElement: null, IsFloatingOrAbsolute: false };
+    }
+
+    public void SetLegend(LayoutBox legend)
+    {
+        Legend = legend;
+        Children.Insert(0, legend);
+        legend.Parent = this;
+    }
+
+    protected override LayoutResult Layout(ConstraintSpace space, BoxGeometry geometry)
+    {
+        return new FieldsetLayoutAlgorithm(this, space, geometry).Layout();
+    }
+
+    protected override MinMaxSizesResult MeasureContent(
+        ConstraintSpace space,
+        BoxGeometry geometry,
+        LayoutUnit floatLeftSize,
+        LayoutUnit floatRightSize)
+    {
+        return new FieldsetLayoutAlgorithm(this, space, geometry).ComputeMinMaxSizes();
+    }
+
+    protected override bool FindFormattingContext()
+    {
+        return true;
+    }
+}

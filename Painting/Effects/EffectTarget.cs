@@ -1,0 +1,59 @@
+using System.Numerics;
+using Std.Html.Css;
+using Std.Html.Css.Values;
+using Std.Html.Dom;
+using Std.Html.Painting.Backgrounds;
+using Std.Html.Painting.Geometry;
+using Std.Html.Style;
+
+namespace Std.Html.Painting.Effects;
+
+// The place of an element whose look the properties "clip-path", "mask" and "filter" change. Boxes of HTML and shapes of SVG
+// have different rules for that.
+internal abstract class EffectTarget
+{
+    // The element, which references such as "url(#name)" relate to
+    public Element Element { get; }
+
+    public ComputedStyle Style { get; }
+
+    // From CSS pixels to the current coordinates. For a box, they start at its corner.
+    public abstract Matrix3x2 UserSpace { get; }
+
+    // From the area of an image that is a mask to the current coordinates. The area always contains the zoom.
+    public abstract Matrix3x2 MaskTransform { get; }
+
+    // The area that a size of 100 % stands for, in CSS pixels
+    public abstract PaintRect ReferenceBox { get; }
+
+    // The same for filters, which also count everything that is visible outside of the box. It is relative to the place where the
+    // filter starts.
+    public abstract PaintRect FilterBox { get; }
+
+    // The size in CSS pixels that percentages in a filter relate to
+    public abstract Vector2 FilterViewport { get; }
+
+    // The place where the coordinates of filters start
+    public abstract Vector2 FilterOrigin { get; }
+
+    // From CSS pixels in a filter to the current coordinates
+    public abstract float FilterScale { get; }
+
+    // The same for functions such as "blur()", whose lengths contain the zoom.
+    public abstract float FunctionScale { get; }
+
+    protected EffectTarget(Element element, ComputedStyle style)
+    {
+        Element = element;
+        Style = style;
+    }
+
+    // The outline of a box such as "padding-box", in the current coordinates
+    public abstract PaintPath FindBoxPath(CssValueKeyword box);
+
+    // The outline of a function such as "circle()", in the current coordinates
+    public abstract PaintPath FindShapePath(CssValue shape, CssValueKeyword box);
+
+    // The places of an image that is a mask
+    public abstract BackgroundArea FindMaskArea(BackgroundLayer layer);
+}

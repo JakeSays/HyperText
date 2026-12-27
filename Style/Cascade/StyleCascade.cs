@@ -1,0 +1,569 @@
+using System;
+using System.Collections.Generic;
+using System.Collections.Immutable;
+using Std.Html.Css;
+using Std.Html.Css.Properties;
+using Std.Html.Css.Selectors;
+using Std.Html.Css.Values;
+using Std.Html.Dom;
+using Std.Html.Dom.Elements;
+using Std.Html.Style.Environment;
+using Std.Html.Style.Rules;
+
+namespace Std.Html.Style.Cascade;
+
+// Finds the declaration that wins for each property of an element, and creates the style from them. One object serves many
+// elements, one after the other.
+//
+// The other files contain custom properties ("Variables") and the functions that need an element ("References").
+internal sealed partial class StyleCascade
+{
+    // Other values can depend on these properties, so they are set first.
+    private static readonly ImmutableArray<CssPropertyId> FirstProperties =
+    [
+        CssPropertyId.WritingMode,
+        CssPropertyId.Direction,
+        CssPropertyId.ColorScheme,
+        CssPropertyId.Zoom,
+    ];
+
+    // Everything that selects the font, because units such as "ex" are different for each font. The size is the last one, because
+    // it depends on the family.
+    private static readonly ImmutableArray<CssPropertyId> FontProperties =
+    [
+        CssPropertyId.FontFamily,
+        CssPropertyId.FontFeatureSettings,
+        CssPropertyId.FontKerning,
+        CssPropertyId.FontLanguageOverride,
+        CssPropertyId.FontOpticalSizing,
+        CssPropertyId.FontSizeAdjust,
+        CssPropertyId.FontStretch,
+        CssPropertyId.FontStyle,
+        CssPropertyId.FontSynthesisSmallCaps,
+        CssPropertyId.FontSynthesisStyle,
+        CssPropertyId.FontSynthesisWeight,
+        CssPropertyId.FontVariantAlternates,
+        CssPropertyId.FontVariantCaps,
+        CssPropertyId.FontVariantEastAsian,
+        CssPropertyId.FontVariantLigatures,
+        CssPropertyId.FontVariantNumeric,
+        CssPropertyId.FontVariantPosition,
+        CssPropertyId.FontVariationSettings,
+        CssPropertyId.FontWeight,
+        CssPropertyId.TextRendering,
+        CssPropertyId.FontSize,
+    ];
+
+    private readonly StyleEnvironment _environment;
+    private readonly MediaEvaluator _mediaEvaluator;
+    private readonly CssParserContext _parserContext;
+    private readonly StyleDefinitions _definitions;
+    private readonly StyleOptions _options;
+
+    // The winners by the number of the property. The position is that in the order of the cascade, and starts with 1.
+    private readonly CssDeclaration?[] _winners = new CssDeclaration?[(int)CssProperties.FirstShorthand];
+    private readonly int[] _positions = new int[(int)CssProperties.FirstShorthand];
+    private readonly List<CssPropertyId> _changedProperties = [];
+    private int _position;
+
+    // The blocks in the order of the cascade, followed by those with "!important" in their own order.
+    private readonly List<CascadeLevel> _levels = [];
+
+    // The state for the current element.
+    private StyleBuilder _builder = null!;
+    private ComputedStyle _parent = null!;
+    private Element? _element;
+    private CssPseudoElement? _part;
+    private bool _isDirectionKnown;
+    private bool _isFontFinished;
+
+    // The trait that a property needs to have an effect. If it is "None", all properties have one.
+    private CssPropertyTraits _supportingTrait;
+
+    public StyleCascade(StyleEnvironment environment, CssParserContext parserContext, StyleDefinitions definitions, StyleOptions options)
+    {
+        _environment = environment;
+        _mediaEvaluator = new MediaEvaluator(environment);
+        _parserContext = parserContext;
+        _definitions = definitions;
+        _options = options;
+    }
+
+    // The blocks are in ascending order. The root is the style of the root element, or null for the root itself. The element is
+    // the one that attributes come from. The part is null if the result is for the element itself.
+    public StyleBuilder Run(List<MatchedBlock> blocks, Element element, CssPseudoElement? part, ComputedStyle parent, ComputedStyle? root)
+    {
+        _supportingTrait = FindSupportingTrait(part);
+        _part = part;
+        _element = element;
+        _parent = parent;
+        _builder = new StyleBuilder(_environment, element, parent, ComputedStyle.Initial, root, _parserContext.IsQuirksMode);
+        _isDirectionKnown = false;
+        _isFontFinished = false;
+        Reset();
+        AddLevels(blocks);
+        SelectWinners();
+        ApplyAll(root is null);
+        return _builder;
+    }
+
+    // Some parts are only text and do not have a box, so they support fewer properties.
+    private static CssPropertyTraits FindSupportingTrait(CssPseudoElement? part)
+    {
+        return part switch
+        {
+            CssPseudoElement.FirstLetter => CssPropertyTraits.FirstLetter,
+            CssPseudoElement.FirstLine => CssPropertyTraits.FirstLine,
+            CssPseudoElement.Marker => CssPropertyTraits.Marker,
+            CssPseudoElement.Cue => CssPropertyTraits.Cue,
+            CssPseudoElement.GrammarError or
+            CssPseudoElement.Highlight or
+            CssPseudoElement.SearchText or
+            CssPseudoElement.Selection or
+            CssPseudoElement.SpellingError or
+            CssPseudoElement.TargetText => CssPropertyTraits.Highlight,
+            _ => CssPropertyTraits.None,
+        };
+    }
+
+    // The default style sheet can use all properties, for example to align markers.
+    private bool IsSupported(CssPropertyId property, int level)
+    {
+        return _supportingTrait is CssPropertyTraits.None
+            || (CssProperties.GetTraits(property) & _supportingTrait) != 0
+            || _levels[level].Block.Origin is StyleOrigin.BuiltIn;
+    }
+
+    private void Reset()
+    {
+        foreach (var property in _changedProperties)
+        {
+            _winners[(int)property] = null;
+            _positions[(int)property] = 0;
+        }
+
+        _changedProperties.Clear();
+        _levels.Clear();
+        _position = 0;
+        ResetVariables();
+    }
+
+    private void AddLevels(List<MatchedBlock> blocks)
+    {
+        foreach (var block in blocks)
+        {
+            _levels.Add(new CascadeLevel(block, false));
+        }
+
+        var count = _levels.Count;
+        foreach (var block in blocks)
+        {
+            if (block.Block.HasImportant)
+            {
+                _levels.Add(new CascadeLevel(block, true));
+            }
+        }
+
+        if (_levels.Count - count > 1)
+        {
+            _levels.Sort(count, _levels.Count - count, Comparer<CascadeLevel>.Create((left, right) => left.Block.Compare(right.Block, true)));
+        }
+    }
+
+    // Every later declaration replaces an earlier one.
+    private void SelectWinners()
+    {
+        for (var i = 0; i < _levels.Count; i++)
+        {
+            foreach (var declaration in _levels[i].Block.Block.Declarations)
+            {
+                if (declaration.IsImportant != _levels[i].IsImportant)
+                {
+                    continue;
+                }
+
+                _position++;
+                if (declaration.CustomName is { } name)
+                {
+                    _customWinners[name] = new CustomWinner(declaration, i);
+                }
+                else if (declaration.Property is CssPropertyId.All)
+                {
+                    SetAll(declaration, i);
+                }
+                else if (IsSupported(declaration.Property, i))
+                {
+                    SetWinner(PropertyAliases.GetTarget(declaration.Property), declaration, i);
+                }
+            }
+        }
+    }
+
+    private void SetWinner(CssPropertyId property, CssDeclaration declaration, int level)
+    {
+        var index = (int)property;
+        if (_winners[index] is null)
+        {
+            _changedProperties.Add(property);
+        }
+
+        _winners[index] = declaration;
+        _positions[index] = _position;
+        _winnerLevels[index] = level;
+    }
+
+    private void SetAll(CssDeclaration declaration, int level)
+    {
+        for (var property = CssProperties.FirstLonghand; property < CssProperties.FirstShorthand; property++)
+        {
+            if ((CssProperties.GetTraits(property) & CssPropertyTraits.NotInAll) == 0 && StyleProperties.HasField(property) && IsSupported(property, level))
+            {
+                SetWinner(property, declaration, level);
+            }
+        }
+    }
+
+    private void ApplyAll(bool isRoot)
+    {
+        foreach (var property in FirstProperties)
+        {
+            Apply(property);
+        }
+
+        ReplaceLogicalProperties();
+        _builder.FinishColorScheme();
+        _builder.FinishZoom();
+        foreach (var property in FontProperties)
+        {
+            Apply(property);
+        }
+
+        _builder.FinishFont();
+        _isFontFinished = true;
+        Apply(CssPropertyId.LineHeight);
+        _builder.FinishLineHeight();
+        ApplyTextColor(isRoot);
+        ApplyVariables();
+        foreach (var property in _changedProperties)
+        {
+            // The others were set above, or stand for another property.
+            if (!IsEarly(property) && StyleProperties.HasField(property))
+            {
+                Apply(property);
+            }
+        }
+
+        // Only controls such as buttons need this information.
+        _builder.HasAuthorBox = _builder.Rare.Appearance is not CssValueKeyword.None && _changedProperties.Exists(IsAuthorBox);
+    }
+
+    // Whether the property is a part of the border or of the background, and has a value from the document.
+    private bool IsAuthorBox(CssPropertyId property)
+    {
+        return property is
+            CssPropertyId.BackgroundAttachment or
+            CssPropertyId.BackgroundClip or
+            CssPropertyId.BackgroundColor or
+            CssPropertyId.BackgroundImage or
+            CssPropertyId.BackgroundOrigin or
+            CssPropertyId.BackgroundPositionX or
+            CssPropertyId.BackgroundPositionY or
+            CssPropertyId.BackgroundSize or
+            CssPropertyId.BorderBottomColor or
+            CssPropertyId.BorderBottomLeftRadius or
+            CssPropertyId.BorderBottomRightRadius or
+            CssPropertyId.BorderBottomStyle or
+            CssPropertyId.BorderBottomWidth or
+            CssPropertyId.BorderImageOutset or
+            CssPropertyId.BorderImageRepeat or
+            CssPropertyId.BorderImageSlice or
+            CssPropertyId.BorderImageSource or
+            CssPropertyId.BorderImageWidth or
+            CssPropertyId.BorderLeftColor or
+            CssPropertyId.BorderLeftStyle or
+            CssPropertyId.BorderLeftWidth or
+            CssPropertyId.BorderRightColor or
+            CssPropertyId.BorderRightStyle or
+            CssPropertyId.BorderRightWidth or
+            CssPropertyId.BorderTopColor or
+            CssPropertyId.BorderTopLeftRadius or
+            CssPropertyId.BorderTopRightRadius or
+            CssPropertyId.BorderTopStyle or
+            CssPropertyId.BorderTopWidth
+            && _levels[_winnerLevels[(int)property]].Block.Origin is StyleOrigin.Author;
+    }
+
+
+    private static bool IsEarly(CssPropertyId property)
+    {
+        return property is CssPropertyId.LineHeight or CssPropertyId.Color || FirstProperties.Contains(property) || FontProperties.Contains(property);
+    }
+
+    // The word for the color of all documents can stand for black or white, so the root element has to look at it again.
+    private void ApplyTextColor(bool isRoot)
+    {
+        var specifiedValue = FindValue(CssPropertyId.Color, out var origin);
+        var isBuiltIn = origin is StyleOrigin.BuiltIn;
+
+        // In old documents, a table has the text color of the body and not that of the elements around it.
+        if (_parserContext.IsQuirksMode && _element is TableElement && isBuiltIn)
+        {
+            var body = _element.Document.Body?.RenderingData as ElementStyle;
+            _builder.SetTextColor(body is null
+                ? CssInitialValues.GetValue(CssPropertyId.Color)
+                : new CssColorValue(body.Style.TextColor));
+            return;
+        }
+
+        switch (specifiedValue)
+        {
+            case null when !isRoot:
+            case CssKeywordValue { Keyword: CssValueKeyword.Inherit } when !isRoot:
+                break;
+            case null:
+            case CssKeywordValue { Keyword: CssValueKeyword.Inherit or CssValueKeyword.Initial }:
+                _builder.SetTextColor(CssInitialValues.GetValue(CssPropertyId.Color));
+                break;
+            case var value:
+                _builder.SetTextColor(value);
+                break;
+        }
+    }
+
+    // A property such as "margin-inline-start" competes with "margin-left" if the text runs from left to right.
+    private void ReplaceLogicalProperties()
+    {
+        _isDirectionKnown = true;
+        var count = _changedProperties.Count;
+        for (var i = 0; i < count; i++)
+        {
+            var property = _changedProperties[i];
+            if (StyleProperties.HasField(property))
+            {
+                continue;
+            }
+
+            var target = FindPhysicalProperty(property);
+            if (_positions[(int)property] > _positions[(int)target])
+            {
+                var declaration = _winners[(int)property]!;
+                if (_winners[(int)target] is null)
+                {
+                    _changedProperties.Add(target);
+                }
+
+                _winners[(int)target] = declaration;
+                _positions[(int)target] = _positions[(int)property];
+                _winnerLevels[(int)target] = _winnerLevels[(int)property];
+            }
+        }
+    }
+
+    private CssPropertyId FindPhysicalProperty(CssPropertyId property)
+    {
+        if (StyleProperties.HasField(property) || CssLogicalProperties.FindSide(property) is not { } side)
+        {
+            return property;
+        }
+
+        var direction = new CssWritingDirection(_builder.Text.WritingMode, _builder.Text.Direction is CssValueKeyword.Rtl);
+        return CssLogicalProperties.GetProperty(property, direction.Resolve(side));
+    }
+
+    private void Apply(CssPropertyId property)
+    {
+        var value = FindValue(property, out var origin);
+
+        // The cells of a header are centered, except if the text around them has an alignment already.
+        if (property is CssPropertyId.TextAlign
+            && origin is StyleOrigin.BuiltIn
+            && _part is null
+            && _element is { Tag: HtmlTag.Th }
+            && _parent.Text.TextAlign is not CssValueKeyword.Start)
+        {
+            _builder.Inherit(property);
+            return;
+        }
+
+        switch (value)
+        {
+            case null:
+                break;
+            case CssKeywordValue { Keyword: CssValueKeyword.Inherit }:
+                _builder.Inherit(property);
+                break;
+            case CssKeywordValue { Keyword: CssValueKeyword.Initial }:
+                _builder.Reset(property);
+                break;
+            default:
+                _builder.Set(property, value);
+                break;
+        }
+    }
+
+    // The value of the winner, which can be the word "inherit" or "initial". The result is null if the property keeps the value
+    // that it had before the cascade. The caller also learns where the decision comes from. The origin is null if no declaration
+    // is left.
+    private CssValue? FindValue(CssPropertyId property, out StyleOrigin? origin)
+    {
+        var declaration = _winners[(int)property];
+        var level = _winnerLevels[(int)property];
+        while (declaration is not null)
+        {
+            var value = Substitute(declaration, property);
+            var keyword = (value as CssKeywordValue)?.Keyword;
+            switch (keyword)
+            {
+                case CssValueKeyword.Unset:
+                    origin = _levels[level].Block.Origin;
+                    return null;
+                case CssValueKeyword.Revert:
+                case CssValueKeyword.RevertLayer:
+                case CssValueKeyword.RevertRule:
+                    declaration = FindLowerDeclaration(keyword.Value, ref level, candidate => Affects(candidate, property));
+                    break;
+                default:
+                    origin = _levels[level].Block.Origin;
+                    return value;
+            }
+        }
+
+        origin = null;
+        return null;
+    }
+
+    // The declarations of the document that won in the last run, with or without attributes such as "bgcolor". Variables are replaced,
+    // and properties for the start or the end of a line are those for a side. Implicit declarations are not necessary.
+    public List<CssDeclaration> FindDocumentDeclarations(bool includesAttributes)
+    {
+        var declarations = new List<CssDeclaration>();
+        foreach (var property in _changedProperties)
+        {
+            // The property for the side is in the list as well.
+            if (FindPhysicalProperty(property) != property)
+            {
+                continue;
+            }
+
+            // Nothing is left after a word such as "revert" if the default style sheet does not define the property.
+            var value = FindValue(property, out var origin);
+            origin ??= _levels[_winnerLevels[(int)property]].Block.Origin;
+            if (origin is not StyleOrigin.Author && !(includesAttributes && origin is StyleOrigin.LegacyAttribute))
+            {
+                continue;
+            }
+
+            if (value is null)
+            {
+                if (HasDefaultValue(property))
+                {
+                    declarations.Add(new CssDeclaration(property, CssKeywordValue.Create(CssValueKeyword.Unset), false));
+                }
+
+                continue;
+            }
+
+            // A shorthand such as "font" also sets many properties to their usual value, which most elements have anyway.
+            var initialValue = CssInitialValues.FindValue(property) ?? CssKeywordValue.Create(CssValueKeyword.Initial);
+            var isInitial = value is CssKeywordValue { Keyword: CssValueKeyword.Initial } || value.ToString() == initialValue.ToString();
+            declarations.Add(isInitial && IsUsuallyInitial(property)
+                ? new CssDeclaration(property, initialValue, false, isImplicit: true)
+                : new CssDeclaration(property, value, false));
+        }
+
+        foreach (var property in CssDeclarationWriter.PropertiesInShorthands)
+        {
+            if (_winners[(int)property] is null && IsUsuallyInitial(property))
+            {
+                declarations.Add(new CssDeclaration(property, CssInitialValues.GetValue(property), false, isImplicit: true));
+            }
+        }
+
+        declarations.Sort((first, second) => first.Property.CompareTo(second.Property));
+        return declarations;
+    }
+
+    // Whether a style sheet of the document or the attribute "style" defines the property, even if this is only its usual value.
+    public bool IsDefinedByDocument(CssPropertyId property)
+    {
+        return _winners[(int)property] is not null && _levels[_winnerLevels[(int)property]].Block.Origin is StyleOrigin.Author;
+    }
+
+    // Whether the property has its initial value if the document does not define one.
+    private bool IsUsuallyInitial(CssPropertyId property)
+    {
+        if (HasDefaultValue(property))
+        {
+            return false;
+        }
+
+        var isInherited = (CssProperties.GetTraits(property) & CssPropertyTraits.Inherited) != 0;
+        return !isInherited
+            || !StyleProperties.HasField(property)
+            || CssValue.AreEqual(_parent.GetResolvedValue(property), ComputedStyle.Initial.GetResolvedValue(property));
+    }
+
+    // Whether the element has a value for the property without the style sheets of the document.
+    private bool HasDefaultValue(CssPropertyId property)
+    {
+        foreach (var level in _levels)
+        {
+            if (level.Block.Origin is StyleOrigin.Author)
+            {
+                continue;
+            }
+
+            foreach (var declaration in level.Block.Block.Declarations)
+            {
+                if (Affects(declaration, property))
+                {
+                    return true;
+                }
+            }
+        }
+
+        return false;
+    }
+
+    private bool Affects(CssDeclaration declaration, CssPropertyId property)
+    {
+        if (declaration.CustomName is not null)
+        {
+            return false;
+        }
+
+        if (declaration.Property is CssPropertyId.All)
+        {
+            return (CssProperties.GetTraits(property) & CssPropertyTraits.NotInAll) == 0;
+        }
+
+        var target = PropertyAliases.GetTarget(declaration.Property);
+        return target == property || (_isDirectionKnown && FindPhysicalProperty(target) == property);
+    }
+
+    // Finds the declaration that wins if some of the others do not count: those of the same rule, layer or origin.
+    private CssDeclaration? FindLowerDeclaration(CssValueKeyword keyword, ref int level, Func<CssDeclaration, bool> affects)
+    {
+        var current = _levels[level];
+        while (level >= 1)
+        {
+            level--;
+            var candidate = _levels[level];
+            if (!candidate.IsBelow(current, keyword))
+            {
+                continue;
+            }
+
+            var declarations = candidate.Block.Block.Declarations;
+            for (var i = declarations.Length; i >= 1; i--)
+            {
+                if (declarations[i - 1].IsImportant == candidate.IsImportant && affects(declarations[i - 1]))
+                {
+                    return declarations[i - 1];
+                }
+            }
+        }
+
+        return null;
+    }
+}

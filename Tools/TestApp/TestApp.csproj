@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <PropertyGroup>
+        <OutputType>WinExe</OutputType>
+        <BuiltInComInteropSupport>true</BuiltInComInteropSupport>
+        <AssemblyName>test-app</AssemblyName>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Avalonia.Desktop" />
+        <PackageReference Include="Avalonia.HarfBuzz" />
+        <PackageReference Include="Avalonia.Themes.Fluent" />
+        <PackageReference Include="MailKit" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="../../Controls/Controls.csproj" />
+        <ProjectReference Include="../../Dom/Dom.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <InternalsVisibleTo Include="Std.Html.TestApp.Tests" />
+    </ItemGroup>
+</Project>

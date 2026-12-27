@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <PropertyGroup>
+        <OutputType>Exe</OutputType>
+        <AssemblyName>html-fuzzer</AssemblyName>
+        <PublishAot>true</PublishAot>
+        <InvariantGlobalization>true</InvariantGlobalization>
+        <StripSymbols>true</StripSymbols>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="MailKit" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="../../Parsing/Parsing.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <InternalsVisibleTo Include="Std.Html.Fuzzer.Tests" />
+        <!-- The parser tests check their trees with the same validator. -->
+        <InternalsVisibleTo Include="Std.Html.Parsing.Tests" />
+        <!-- The benchmarks read messages with the same class. -->
+        <InternalsVisibleTo Include="html-benchmarks" />
+        <InternalsVisibleTo Include="Std.Html.Benchmarks.Tests" />
+    </ItemGroup>
+</Project>

@@ -1,0 +1,40 @@
+/* The default style of SVG elements, from the style sheet in the appendix of SVG 2 and from Chromium. */
+
+@namespace "http://www.w3.org/2000/svg";
+
+svg:not(:root), symbol, image, marker, pattern, foreignObject {
+    overflow: hidden;
+}
+
+svg:not(:root) {
+    overflow-clip-margin: content-box;
+}
+
+svg:root {
+    width: 100%;
+    height: 100%;
+}
+
+text, foreignObject {
+    display: block;
+}
+
+text {
+    white-space: nowrap;
+}
+
+tspan, textPath {
+    white-space: inherit;
+}
+
+a:any-link {
+    cursor: pointer;
+}
+
+*:not(svg), *:not(foreignObject) > svg {
+    transform-origin: 0 0;
+}
+
+:focus-visible {
+    outline: auto 5px -webkit-focus-ring-color;
+}
