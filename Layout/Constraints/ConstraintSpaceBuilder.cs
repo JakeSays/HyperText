@@ -165,6 +165,15 @@ internal sealed class ConstraintSpaceBuilder
         return new ConstraintSpaceBuilder(tableStyle.Direction, cell.Style.Direction, true, isMeasuring, windowSize);
     }
 
+    // In a grid, the length of orthogonal lines stays unknown until the rows have a height.
+    public static ConstraintSpaceBuilder CreateForGridItem(
+        CssWritingDirection containerDirection,
+        CssWritingDirection direction,
+        bool isMeasuring)
+    {
+        return new ConstraintSpaceBuilder(containerDirection, direction, true, isMeasuring, LayoutUnit.Indefinite);
+    }
+
     public void SetIgnoredMarginsForStretch(CssWritingDirection containerDirection, LogicalSides sides)
     {
         _space.IgnoredMarginsForStretch = containerDirection.ToLogical(sides, _space.Direction);

@@ -11,7 +11,7 @@ using Std.Html.Layout.Sizing;
 
 namespace Std.Html.Layout.Boxes;
 
-// Keeps the results of a box. Without them, nested tables and flexboxes would need a time that grows exponentially, because
+// Keeps the results of a box. Otherwise, nested tables and flexboxes would need a time that grows exponentially, because
 // each of them lays out its content more than once.
 internal sealed class LayoutCache
 {
@@ -129,9 +129,15 @@ internal sealed class LayoutCache
             : new LayoutResult(result, space, endMargins, blockOffset, distance);
     }
 
+    private static bool IsValid(LayoutBox box, LayoutResult result, ConstraintSpace space, ref BoxGeometry? geometry)
+    {
+        return CacheRules.HasSameSize(box, result, space, ref geometry)
+            && (result.LayoutNumber == box.Tree.LayoutNumber || !CacheRules.DependsOnOrder(box, result));
+    }
+
     private LayoutResult? FindFinal(LayoutBox box, ConstraintSpace space, ref BoxGeometry? geometry)
     {
-        return CacheRules.HasSameSize(box, _result!, space, ref geometry)
+        return IsValid(box, _result!, space, ref geometry)
             ? _result
             : null;
     }
@@ -146,7 +152,7 @@ internal sealed class LayoutCache
         for (var i = _measuredResults.Count - 1; i >= 0; i--)
         {
             var result = _measuredResults[i];
-            if (!CacheRules.HasSameSize(box, result, space, ref geometry))
+            if (!IsValid(box, result, space, ref geometry))
             {
                 continue;
             }

@@ -22,54 +22,14 @@ internal sealed partial class CssShorthandReader
         return ReadBorderImage(true, _ => Initial);
     }
 
-    // Reads the source, the repetition, and the numbers "slice / width / outset" in any order.
     private bool ReadBorderImage(bool isAlwaysFilled, Func<CssPropertyId, CssValue> selectDefault)
     {
-        CssValue? source = null;
-        CssValue? slice = null;
-        CssValue? width = null;
-        CssValue? outset = null;
-        CssValue? repeat = null;
-        bool hasNew;
-        do
-        {
-            hasNew = false;
-            Read(ref source, () => _values.ReadImageOrNone(), ref hasNew);
-            Read(ref repeat, _values.ReadBorderImageRepeat, ref hasNew);
-            if (slice is not null)
-            {
-                continue;
-            }
-
-            Read(ref slice, () => _values.ReadBorderImageSlice(isAlwaysFilled), ref hasNew);
-            if (slice is null || !_values.SkipSlash())
-            {
-                continue;
-            }
-
-            // The width can be missing, but not the last value.
-            width = _values.ReadBorderImageWidth();
-            if (_values.SkipSlash())
-            {
-                outset = _values.ReadBorderImageOutset();
-                if (outset is null)
-                {
-                    return false;
-                }
-            }
-            else if (width is null)
-            {
-                return false;
-            }
-        }
-        while (hasNew);
-
-        if (source is null && repeat is null && slice is null)
+        if (_values.ReadBorderImage(isAlwaysFilled) is not { } image)
         {
             return false;
         }
 
-        ReadOnlySpan<CssValue?> values = [source, slice, width, outset, repeat];
+        ReadOnlySpan<CssValue?> values = [image.Source, image.Slice, image.Width, image.Outset, image.Repeat];
         var properties = CssProperties.GetLonghands(_shorthand);
         for (var i = 0; i < values.Length; i++)
         {

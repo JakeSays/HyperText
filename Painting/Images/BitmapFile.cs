@@ -10,16 +10,19 @@ internal sealed class BitmapFile : ImageFile
 {
     private readonly BitmapImage _image;
 
-    public BitmapFile(SKImage image)
+    // Chooses the frame of an animated image, or null for a still one
+    public ImageAnimation? Animation => _image.Animation;
+
+    public BitmapFile(SKImage firstFrame, ImageAnimation? animation = null)
     {
-        _image = new BitmapImage(image);
+        _image = new BitmapImage(firstFrame, animation);
     }
 
     // The pixels in the format PNG
     public byte[] Encode()
     {
         const int BestQuality = 100;
-        using var data = _image.Image.Encode(SKEncodedImageFormat.Png, BestQuality);
+        using var data = _image.FirstFrame.Encode(SKEncodedImageFormat.Png, BestQuality);
         return data.ToArray();
     }
 

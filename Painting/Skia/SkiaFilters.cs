@@ -104,11 +104,15 @@ internal sealed class SkiaFilters : IDisposable
             case DrawingFilter drawing:
                 return CreateDrawing(drawing);
             case BitmapFilter bitmap:
-                return SKImageFilter.CreateImage(
-                    bitmap.Image.Image,
-                    bitmap.Source.ToSkia(),
-                    bitmap.Destination.ToSkia(),
-                    new SKSamplingOptions(SKCubicResampler.Mitchell));
+                using (var frame = bitmap.Image.GetCurrentFrame())
+                {
+                    return SKImageFilter.CreateImage(
+                        frame.Pixels,
+                        bitmap.Source.ToSkia(),
+                        bitmap.Destination.ToSkia(),
+                        new SKSamplingOptions(SKCubicResampler.Mitchell));
+                }
+
             default:
                 throw new ArgumentException($"The filter {filter.GetType().Name} is not defined.", nameof(filter));
         }

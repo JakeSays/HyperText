@@ -94,6 +94,7 @@ internal sealed partial class ColumnStyleGroup
             || !CssValue.AreEqual(ColumnRuleInsetCapStart, other.ColumnRuleInsetCapStart)
             || !CssValue.AreEqual(ColumnRuleInsetJunctionEnd, other.ColumnRuleInsetJunctionEnd)
             || !CssValue.AreEqual(ColumnRuleInsetJunctionStart, other.ColumnRuleInsetJunctionStart)
+            || !CssValue.AreEqual(ColumnRuleStyle, other.ColumnRuleStyle)
             || ColumnRuleVisibilityItems != other.ColumnRuleVisibilityItems
             || !CssValue.AreEqual(ColumnRuleWidth, other.ColumnRuleWidth)
             || ColumnSpan != other.ColumnSpan
@@ -106,6 +107,7 @@ internal sealed partial class ColumnStyleGroup
             || !CssValue.AreEqual(RowRuleInsetCapStart, other.RowRuleInsetCapStart)
             || !CssValue.AreEqual(RowRuleInsetJunctionEnd, other.RowRuleInsetJunctionEnd)
             || !CssValue.AreEqual(RowRuleInsetJunctionStart, other.RowRuleInsetJunctionStart)
+            || !CssValue.AreEqual(RowRuleStyle, other.RowRuleStyle)
             || RowRuleVisibilityItems != other.RowRuleVisibilityItems
             || !CssValue.AreEqual(RowRuleWidth, other.RowRuleWidth)
             || !CssValue.AreEqual(Size, other.Size))
@@ -115,10 +117,8 @@ internal sealed partial class ColumnStyleGroup
 
         if (ColumnRuleBreak != other.ColumnRuleBreak
             || !CssValue.AreEqual(ColumnRuleColor, other.ColumnRuleColor)
-            || !CssValue.AreEqual(ColumnRuleStyle, other.ColumnRuleStyle)
             || RowRuleBreak != other.RowRuleBreak
             || !CssValue.AreEqual(RowRuleColor, other.RowRuleColor)
-            || !CssValue.AreEqual(RowRuleStyle, other.RowRuleStyle)
             || RuleOverlap != other.RuleOverlap)
         {
             return StyleChange.Paint;

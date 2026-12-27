@@ -432,6 +432,11 @@ internal sealed class DocumentPainter
             DrawVisibleDecoration(box, offset);
         }
 
+        if (box.Gaps is { } gaps && gaps.CellCount <= _scene.Limits.MaximumRuledCellCount)
+        {
+            GapRulePainter.Draw(_list, box, gaps, offset);
+        }
+
         if (ResizerPainter.IsNecessary(box))
         {
             var rect = PaintRect.Snap(new PhysicalRect(offset, box.Size));

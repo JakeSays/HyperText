@@ -24,6 +24,22 @@ internal sealed partial class CssValueReader
             case CssPropertyId.StopOpacity:
             case CssPropertyId.StrokeOpacity:
                 return ReadAlphaValue();
+            case CssPropertyId.AnimationComposition:
+                return ReadAnimationComposition();
+            case CssPropertyId.AnimationDirection:
+                return ReadAnimationDirection();
+            case CssPropertyId.AnimationDuration:
+                return ReadAnimationDuration();
+            case CssPropertyId.AnimationFillMode:
+                return ReadAnimationFillMode();
+            case CssPropertyId.AnimationIterationCount:
+                return ReadAnimationIterationCount();
+            case CssPropertyId.AnimationName:
+                return ReadAnimationName();
+            case CssPropertyId.AnimationPlayState:
+                return ReadAnimationPlayState();
+            case CssPropertyId.AnimationTrigger:
+                return ReadAnimationTrigger();
             case CssPropertyId.WebkitTapHighlightColor:
             case CssPropertyId.WebkitTextFillColor:
             case CssPropertyId.WebkitTextStrokeColor:
@@ -40,6 +56,7 @@ internal sealed partial class CssValueReader
             case CssPropertyId.Order:
             case CssPropertyId.ReadingOrder:
                 return ReadAnyInteger();
+            case CssPropertyId.WebkitTransformOriginZ:
             case CssPropertyId.OutlineOffset:
             case CssPropertyId.ScrollMarginBlockEnd:
             case CssPropertyId.ScrollMarginBlockStart:
@@ -50,6 +67,8 @@ internal sealed partial class CssValueReader
             case CssPropertyId.ScrollMarginRight:
             case CssPropertyId.ScrollMarginTop:
                 return ReadAnyLength();
+            case CssPropertyId.OffsetDistance:
+                return ReadAnyLengthOrPercentage();
             case CssPropertyId.WebkitBoxFlex:
                 return ReadAnyNumber();
             case CssPropertyId.AspectRatio:
@@ -58,6 +77,7 @@ internal sealed partial class CssValueReader
             case CssPropertyId.CaretColor:
                 return ReadAutoOrColor();
             case CssPropertyId.WebkitLocale:
+            case CssPropertyId.HyphenateCharacter:
                 return ReadAutoOrString();
             case CssPropertyId.BackgroundAttachment:
                 return ReadBackgroundAttachment();
@@ -109,6 +129,8 @@ internal sealed partial class CssValueReader
             case CssPropertyId.BorderTopLeftRadius:
             case CssPropertyId.BorderTopRightRadius:
                 return ReadBorderRadiusCorner();
+            case CssPropertyId.BorderShape:
+                return ReadBorderShape();
             case CssPropertyId.BorderBottomWidth:
             case CssPropertyId.BorderLeftWidth:
             case CssPropertyId.BorderRightWidth:
@@ -135,12 +157,23 @@ internal sealed partial class CssValueReader
             case CssPropertyId.ColumnHeight:
             case CssPropertyId.ColumnWidth:
                 return ReadColumnLength();
+            case CssPropertyId.Contain:
+                return ReadContain();
             case CssPropertyId.ContainerName:
                 return ReadContainerNames();
             case CssPropertyId.ContainerType:
                 return ReadContainerType();
             case CssPropertyId.Content:
                 return ReadContent();
+            case CssPropertyId.CornerBottomLeftShape:
+            case CssPropertyId.CornerBottomRightShape:
+            case CssPropertyId.CornerEndEndShape:
+            case CssPropertyId.CornerEndStartShape:
+            case CssPropertyId.CornerStartEndShape:
+            case CssPropertyId.CornerStartStartShape:
+            case CssPropertyId.CornerTopLeftShape:
+            case CssPropertyId.CornerTopRightShape:
+                return ReadCornerShape();
             case CssPropertyId.CounterIncrement:
                 return ReadCounterIncrement();
             case CssPropertyId.CounterReset:
@@ -150,8 +183,13 @@ internal sealed partial class CssValueReader
                 return ReadCursor();
             case CssPropertyId.D:
                 return ReadD();
+            case CssPropertyId.AnchorName:
+            case CssPropertyId.TimelineScope:
+                return ReadDashedNames();
             case CssPropertyId.Display:
                 return ReadDisplay();
+            case CssPropertyId.DynamicRangeLimit:
+                return ReadDynamicRangeLimit();
             case CssPropertyId.BackdropFilter:
             case CssPropertyId.Filter:
                 return ReadFilterList();
@@ -165,6 +203,8 @@ internal sealed partial class CssValueReader
                 return ReadFontFeatureSettings();
             case CssPropertyId.FontLanguageOverride:
                 return ReadFontLanguageOverride();
+            case CssPropertyId.FontPalette:
+                return ReadFontPalette();
             case CssPropertyId.FontSize:
                 return ReadFontSize();
             case CssPropertyId.FontSizeAdjust:
@@ -190,6 +230,49 @@ internal sealed partial class CssValueReader
             case CssPropertyId.ColumnGap:
             case CssPropertyId.RowGap:
                 return ReadGapLength();
+            case CssPropertyId.ColumnRuleColor:
+            case CssPropertyId.RowRuleColor:
+                return ReadGapRuleColors();
+            case CssPropertyId.ColumnRuleInsetCapEnd:
+            case CssPropertyId.ColumnRuleInsetCapStart:
+            case CssPropertyId.ColumnRuleInsetJunctionEnd:
+            case CssPropertyId.ColumnRuleInsetJunctionStart:
+            case CssPropertyId.RowRuleInsetCapEnd:
+            case CssPropertyId.RowRuleInsetCapStart:
+            case CssPropertyId.RowRuleInsetJunctionEnd:
+            case CssPropertyId.RowRuleInsetJunctionStart:
+                return ReadGapRuleInset();
+            case CssPropertyId.ColumnRuleStyle:
+            case CssPropertyId.RowRuleStyle:
+                return ReadGapRuleStyles();
+            case CssPropertyId.ColumnRuleWidth:
+            case CssPropertyId.RowRuleWidth:
+                return ReadGapRuleWidths();
+            case CssPropertyId.GridAutoFlow:
+                return ReadGridAutoFlow();
+            case CssPropertyId.GridAutoColumns:
+            case CssPropertyId.GridAutoRows:
+                return ReadGridAutomaticTracks();
+            case CssPropertyId.GridColumnEnd:
+            case CssPropertyId.GridColumnStart:
+            case CssPropertyId.GridRowEnd:
+            case CssPropertyId.GridRowStart:
+                return ReadGridLine();
+            case CssPropertyId.GridTemplateAreas:
+                return ReadGridTemplateAreas();
+            case CssPropertyId.GridTemplateColumns:
+            case CssPropertyId.GridTemplateRows:
+                return ReadGridTracks();
+            case CssPropertyId.WebkitPerspectiveOriginX:
+            case CssPropertyId.WebkitTransformOriginX:
+                return ReadHorizontalOrigin();
+            case CssPropertyId.HyphenateLimitChars:
+                return ReadHyphenateLimitChars();
+            case CssPropertyId.InitialLetter:
+                return ReadInitialLetter();
+            case CssPropertyId.InterestDelayEnd:
+            case CssPropertyId.InterestDelayStart:
+                return ReadInterestDelay();
             case CssPropertyId.ContainIntrinsicBlockSize:
             case CssPropertyId.ContainIntrinsicHeight:
             case CssPropertyId.ContainIntrinsicInlineSize:
@@ -242,6 +325,8 @@ internal sealed partial class CssValueReader
             case CssPropertyId.MarginRight:
             case CssPropertyId.MarginTop:
                 return ReadMargin();
+            case CssPropertyId.MarginTrim:
+                return ReadMarginTrim();
             case CssPropertyId.MarkerEnd:
             case CssPropertyId.MarkerMid:
             case CssPropertyId.MarkerStart:
@@ -256,12 +341,19 @@ internal sealed partial class CssValueReader
                 return ReadMaskOrigin();
             case CssPropertyId.MaskSize:
                 return ReadMaskSize();
+            case CssPropertyId.MathDepth:
+                return ReadMathDepth();
             case CssPropertyId.MaxHeight:
             case CssPropertyId.MaxWidth:
                 return ReadMaximumBoxSize();
+            case CssPropertyId.AnchorScope:
+            case CssPropertyId.TriggerScope:
+                return ReadNameScope();
             case CssPropertyId.WebkitBorderHorizontalSpacing:
             case CssPropertyId.WebkitBorderVerticalSpacing:
                 return ReadNonNegativeLength();
+            case CssPropertyId.ShapeMargin:
+                return ReadNonNegativeLengthOrPercentage();
             case CssPropertyId.FlexGrow:
             case CssPropertyId.FlexShrink:
             case CssPropertyId.StrokeMiterlimit:
@@ -269,16 +361,32 @@ internal sealed partial class CssValueReader
             case CssPropertyId.R:
             case CssPropertyId.StrokeWidth:
                 return ReadNonNegativeSvgLength();
+            case CssPropertyId.TransitionDuration:
+                return ReadNonNegativeTimeList();
             case CssPropertyId.ObjectPosition:
             case CssPropertyId.PerspectiveOrigin:
                 return ReadObjectPosition();
+            case CssPropertyId.ObjectViewBox:
+                return ReadObjectViewBox();
             case CssPropertyId.Bottom:
             case CssPropertyId.Left:
             case CssPropertyId.Right:
             case CssPropertyId.Top:
                 return ReadOffset();
+            case CssPropertyId.OffsetAnchor:
+                return ReadOffsetAnchor();
+            case CssPropertyId.OffsetPath:
+                return ReadOffsetPath();
+            case CssPropertyId.OffsetPosition:
+                return ReadOffsetPosition();
+            case CssPropertyId.OffsetRotate:
+                return ReadOffsetRotate();
+            case CssPropertyId.WebkitBorderImage:
+                return ReadOldBorderImage();
             case CssPropertyId.OutlineColor:
                 return ReadOutlineColor();
+            case CssPropertyId.OverflowClipMargin:
+                return ReadOverflowClipMargin();
             case CssPropertyId.PaddingBottom:
             case CssPropertyId.PaddingLeft:
             case CssPropertyId.PaddingRight:
@@ -290,6 +398,14 @@ internal sealed partial class CssValueReader
                 return ReadPaintOrder();
             case CssPropertyId.Perspective:
                 return ReadPerspectiveDistance();
+            case CssPropertyId.PositionAnchor:
+                return ReadPositionAnchor();
+            case CssPropertyId.PositionArea:
+                return ReadPositionArea();
+            case CssPropertyId.PositionTryFallbacks:
+                return ReadPositionTryFallbacks();
+            case CssPropertyId.PositionVisibility:
+                return ReadPositionVisibility();
             case CssPropertyId.WebkitBoxOrdinalGroup:
             case CssPropertyId.FlexLineCount:
             case CssPropertyId.Orphans:
@@ -297,6 +413,26 @@ internal sealed partial class CssValueReader
                 return ReadPositiveInteger();
             case CssPropertyId.Quotes:
                 return ReadQuotes();
+            case CssPropertyId.AnimationRangeEnd:
+            case CssPropertyId.TimelineTriggerActivationRangeEnd:
+                return ReadRangeEnd();
+            case CssPropertyId.TimelineTriggerActiveRangeEnd:
+                return ReadRangeEndOrAuto();
+            case CssPropertyId.AnimationRangeStart:
+            case CssPropertyId.TimelineTriggerActivationRangeStart:
+                return ReadRangeStart();
+            case CssPropertyId.TimelineTriggerActiveRangeStart:
+                return ReadRangeStartOrAuto();
+            case CssPropertyId.WebkitBoxReflect:
+                return ReadReflection();
+            case CssPropertyId.Rotate:
+                return ReadRotate();
+            case CssPropertyId.RubyOverhang:
+                return ReadRubyOverhang();
+            case CssPropertyId.Scale:
+                return ReadScale();
+            case CssPropertyId.ScrollMarkerGroup:
+                return ReadScrollMarkerGroup();
             case CssPropertyId.ScrollPaddingBlockEnd:
             case CssPropertyId.ScrollPaddingBlockStart:
             case CssPropertyId.ScrollPaddingBottom:
@@ -306,10 +442,22 @@ internal sealed partial class CssValueReader
             case CssPropertyId.ScrollPaddingRight:
             case CssPropertyId.ScrollPaddingTop:
                 return ReadScrollPadding();
+            case CssPropertyId.ScrollSnapAlign:
+                return ReadScrollSnapAlign();
+            case CssPropertyId.ScrollSnapType:
+                return ReadScrollSnapType();
+            case CssPropertyId.ScrollbarColor:
+                return ReadScrollbarColor();
+            case CssPropertyId.ScrollbarGutter:
+                return ReadScrollbarGutter();
+            case CssPropertyId.ShapeOutside:
+                return ReadShapeOutside();
             case CssPropertyId.WebkitMaskBoxImageSource:
             case CssPropertyId.BorderImageSource:
             case CssPropertyId.ListStyleImage:
                 return ReadSingleImageOrNone();
+            case CssPropertyId.Size:
+                return ReadSize();
             case CssPropertyId.LetterSpacing:
             case CssPropertyId.WordSpacing:
                 return ReadSpacing();
@@ -329,6 +477,8 @@ internal sealed partial class CssValueReader
                 return ReadSvgRadius();
             case CssPropertyId.TabSize:
                 return ReadTabSize();
+            case CssPropertyId.TextBoxEdge:
+                return ReadTextBoxEdge();
             case CssPropertyId.TextDecorationInset:
                 return ReadTextDecorationInset();
             case CssPropertyId.WebkitTextDecorationsInEffect:
@@ -340,6 +490,8 @@ internal sealed partial class CssValueReader
                 return ReadTextEmphasisPosition();
             case CssPropertyId.TextEmphasisStyle:
                 return ReadTextEmphasisStyle();
+            case CssPropertyId.TextFit:
+                return ReadTextFit();
             case CssPropertyId.TextIndent:
                 return ReadTextIndent();
             case CssPropertyId.TextJustify:
@@ -356,54 +508,69 @@ internal sealed partial class CssValueReader
                 return ReadTextUnderlineOffset();
             case CssPropertyId.TextUnderlinePosition:
                 return ReadTextUnderlinePosition();
+            case CssPropertyId.AnimationDelay:
+            case CssPropertyId.TransitionDelay:
+                return ReadTimeList();
+            case CssPropertyId.ScrollTimelineAxis:
+            case CssPropertyId.ViewTimelineAxis:
+                return ReadTimelineAxes();
+            case CssPropertyId.ViewTimelineInset:
+                return ReadTimelineInsets();
+            case CssPropertyId.ScrollTimelineName:
+            case CssPropertyId.TimelineTriggerName:
+            case CssPropertyId.ViewTimelineName:
+                return ReadTimelineNames();
+            case CssPropertyId.AnimationTimeline:
+            case CssPropertyId.TimelineTriggerSource:
+                return ReadTimelines();
+            case CssPropertyId.AnimationTimingFunction:
+            case CssPropertyId.TransitionTimingFunction:
+                return ReadTimingFunctions();
+            case CssPropertyId.TouchAction:
+                return ReadTouchAction();
             case CssPropertyId.Transform:
                 return ReadTransformList();
             case CssPropertyId.TransformOrigin:
                 return ReadTransformOrigin();
+            case CssPropertyId.TransitionBehavior:
+                return ReadTransitionBehaviors();
+            case CssPropertyId.TransitionProperty:
+                return ReadTransitionProperty();
+            case CssPropertyId.Translate:
+                return ReadTranslate();
             case CssPropertyId.VerticalAlign:
                 return ReadVerticalAlign();
+            case CssPropertyId.WebkitPerspectiveOriginY:
+            case CssPropertyId.WebkitTransformOriginY:
+                return ReadVerticalOrigin();
+            case CssPropertyId.ViewTransitionClass:
+                return ReadViewTransitionClass();
+            case CssPropertyId.ViewTransitionGroup:
+                return ReadViewTransitionGroup();
+            case CssPropertyId.ViewTransitionName:
+                return ReadViewTransitionName();
+            case CssPropertyId.WillChange:
+                return ReadWillChange();
             case CssPropertyId.ZIndex:
                 return ReadZIndex();
             case CssPropertyId.Zoom:
                 return ReadZoom();
-            case CssPropertyId.WebkitBorderImage:
             case CssPropertyId.WebkitBoxAlign:
             case CssPropertyId.WebkitBoxDecorationBreak:
             case CssPropertyId.WebkitBoxDirection:
             case CssPropertyId.WebkitBoxOrient:
             case CssPropertyId.WebkitBoxPack:
-            case CssPropertyId.WebkitBoxReflect:
             case CssPropertyId.WebkitFontSmoothing:
             case CssPropertyId.WebkitLineBreak:
-            case CssPropertyId.WebkitPerspectiveOriginX:
-            case CssPropertyId.WebkitPerspectiveOriginY:
             case CssPropertyId.WebkitRtlOrdering:
             case CssPropertyId.WebkitRubyPosition:
             case CssPropertyId.WebkitTextCombine:
             case CssPropertyId.WebkitTextOrientation:
             case CssPropertyId.WebkitTextSecurity:
-            case CssPropertyId.WebkitTransformOriginX:
-            case CssPropertyId.WebkitTransformOriginY:
-            case CssPropertyId.WebkitTransformOriginZ:
             case CssPropertyId.WebkitUserDrag:
             case CssPropertyId.WebkitUserModify:
             case CssPropertyId.WebkitWritingMode:
             case CssPropertyId.AlignmentBaseline:
-            case CssPropertyId.AnchorName:
-            case CssPropertyId.AnchorScope:
-            case CssPropertyId.AnimationComposition:
-            case CssPropertyId.AnimationDelay:
-            case CssPropertyId.AnimationDirection:
-            case CssPropertyId.AnimationDuration:
-            case CssPropertyId.AnimationFillMode:
-            case CssPropertyId.AnimationIterationCount:
-            case CssPropertyId.AnimationName:
-            case CssPropertyId.AnimationPlayState:
-            case CssPropertyId.AnimationRangeEnd:
-            case CssPropertyId.AnimationRangeStart:
-            case CssPropertyId.AnimationTimeline:
-            case CssPropertyId.AnimationTimingFunction:
-            case CssPropertyId.AnimationTrigger:
             case CssPropertyId.AppRegion:
             case CssPropertyId.Appearance:
             case CssPropertyId.BackfaceVisibility:
@@ -416,7 +583,6 @@ internal sealed partial class CssValueReader
             case CssPropertyId.BorderInlineStartStyle:
             case CssPropertyId.BorderLeftStyle:
             case CssPropertyId.BorderRightStyle:
-            case CssPropertyId.BorderShape:
             case CssPropertyId.BorderTopStyle:
             case CssPropertyId.BoxDecorationBreak:
             case CssPropertyId.BoxSizing:
@@ -434,29 +600,12 @@ internal sealed partial class CssValueReader
             case CssPropertyId.ColorRendering:
             case CssPropertyId.ColumnFill:
             case CssPropertyId.ColumnRuleBreak:
-            case CssPropertyId.ColumnRuleColor:
-            case CssPropertyId.ColumnRuleInsetCapEnd:
-            case CssPropertyId.ColumnRuleInsetCapStart:
-            case CssPropertyId.ColumnRuleInsetJunctionEnd:
-            case CssPropertyId.ColumnRuleInsetJunctionStart:
-            case CssPropertyId.ColumnRuleStyle:
             case CssPropertyId.ColumnRuleVisibilityItems:
-            case CssPropertyId.ColumnRuleWidth:
             case CssPropertyId.ColumnSpan:
             case CssPropertyId.ColumnWrap:
-            case CssPropertyId.Contain:
             case CssPropertyId.ContentVisibility:
-            case CssPropertyId.CornerBottomLeftShape:
-            case CssPropertyId.CornerBottomRightShape:
-            case CssPropertyId.CornerEndEndShape:
-            case CssPropertyId.CornerEndStartShape:
-            case CssPropertyId.CornerStartEndShape:
-            case CssPropertyId.CornerStartStartShape:
-            case CssPropertyId.CornerTopLeftShape:
-            case CssPropertyId.CornerTopRightShape:
             case CssPropertyId.Direction:
             case CssPropertyId.DominantBaseline:
-            case CssPropertyId.DynamicRangeLimit:
             case CssPropertyId.EmptyCells:
             case CssPropertyId.FieldSizing:
             case CssPropertyId.FillRule:
@@ -464,7 +613,6 @@ internal sealed partial class CssValueReader
             case CssPropertyId.Float:
             case CssPropertyId.FontKerning:
             case CssPropertyId.FontOpticalSizing:
-            case CssPropertyId.FontPalette:
             case CssPropertyId.FontSynthesisSmallCaps:
             case CssPropertyId.FontSynthesisStyle:
             case CssPropertyId.FontSynthesisWeight:
@@ -472,46 +620,22 @@ internal sealed partial class CssValueReader
             case CssPropertyId.FontVariantPosition:
             case CssPropertyId.ForcedColorAdjust:
             case CssPropertyId.FrameSizing:
-            case CssPropertyId.GridAutoColumns:
-            case CssPropertyId.GridAutoFlow:
-            case CssPropertyId.GridAutoRows:
-            case CssPropertyId.GridColumnEnd:
-            case CssPropertyId.GridColumnStart:
-            case CssPropertyId.GridRowEnd:
-            case CssPropertyId.GridRowStart:
-            case CssPropertyId.GridTemplateAreas:
-            case CssPropertyId.GridTemplateColumns:
-            case CssPropertyId.GridTemplateRows:
-            case CssPropertyId.HyphenateCharacter:
-            case CssPropertyId.HyphenateLimitChars:
             case CssPropertyId.Hyphens:
             case CssPropertyId.ImageOrientation:
             case CssPropertyId.ImageRendering:
-            case CssPropertyId.InitialLetter:
             case CssPropertyId.Interactivity:
-            case CssPropertyId.InterestDelayEnd:
-            case CssPropertyId.InterestDelayStart:
             case CssPropertyId.InterpolateSize:
             case CssPropertyId.Isolation:
             case CssPropertyId.LineBreak:
             case CssPropertyId.ListStylePosition:
-            case CssPropertyId.MarginTrim:
             case CssPropertyId.MaskType:
-            case CssPropertyId.MathDepth:
             case CssPropertyId.MathShift:
             case CssPropertyId.MathStyle:
             case CssPropertyId.MixBlendMode:
             case CssPropertyId.ObjectFit:
-            case CssPropertyId.ObjectViewBox:
-            case CssPropertyId.OffsetAnchor:
-            case CssPropertyId.OffsetDistance:
-            case CssPropertyId.OffsetPath:
-            case CssPropertyId.OffsetPosition:
-            case CssPropertyId.OffsetRotate:
             case CssPropertyId.OutlineStyle:
             case CssPropertyId.OverflowAnchor:
             case CssPropertyId.OverflowBlock:
-            case CssPropertyId.OverflowClipMargin:
             case CssPropertyId.OverflowInline:
             case CssPropertyId.OverflowWrap:
             case CssPropertyId.OverflowX:
@@ -525,46 +649,22 @@ internal sealed partial class CssValueReader
             case CssPropertyId.PageOrientation:
             case CssPropertyId.PointerEvents:
             case CssPropertyId.Position:
-            case CssPropertyId.PositionAnchor:
-            case CssPropertyId.PositionArea:
-            case CssPropertyId.PositionTryFallbacks:
             case CssPropertyId.PositionTryOrder:
-            case CssPropertyId.PositionVisibility:
             case CssPropertyId.PrintColorAdjust:
             case CssPropertyId.ReadingFlow:
             case CssPropertyId.Resize:
-            case CssPropertyId.Rotate:
             case CssPropertyId.RowRuleBreak:
-            case CssPropertyId.RowRuleColor:
-            case CssPropertyId.RowRuleInsetCapEnd:
-            case CssPropertyId.RowRuleInsetCapStart:
-            case CssPropertyId.RowRuleInsetJunctionEnd:
-            case CssPropertyId.RowRuleInsetJunctionStart:
-            case CssPropertyId.RowRuleStyle:
             case CssPropertyId.RowRuleVisibilityItems:
-            case CssPropertyId.RowRuleWidth:
             case CssPropertyId.RubyAlign:
-            case CssPropertyId.RubyOverhang:
             case CssPropertyId.RubyPosition:
             case CssPropertyId.RuleOverlap:
-            case CssPropertyId.Scale:
             case CssPropertyId.ScrollAxisLock:
             case CssPropertyId.ScrollBehavior:
             case CssPropertyId.ScrollInitialTarget:
-            case CssPropertyId.ScrollMarkerGroup:
-            case CssPropertyId.ScrollSnapAlign:
             case CssPropertyId.ScrollSnapStop:
-            case CssPropertyId.ScrollSnapType:
             case CssPropertyId.ScrollTargetGroup:
-            case CssPropertyId.ScrollTimelineAxis:
-            case CssPropertyId.ScrollTimelineName:
-            case CssPropertyId.ScrollbarColor:
-            case CssPropertyId.ScrollbarGutter:
             case CssPropertyId.ScrollbarWidth:
-            case CssPropertyId.ShapeMargin:
-            case CssPropertyId.ShapeOutside:
             case CssPropertyId.ShapeRendering:
-            case CssPropertyId.Size:
             case CssPropertyId.Speak:
             case CssPropertyId.StrokeLinecap:
             case CssPropertyId.StrokeLinejoin:
@@ -573,47 +673,23 @@ internal sealed partial class CssValueReader
             case CssPropertyId.TextAlignLast:
             case CssPropertyId.TextAnchor:
             case CssPropertyId.TextAutospace:
-            case CssPropertyId.TextBoxEdge:
             case CssPropertyId.TextBoxTrim:
             case CssPropertyId.TextCombineUpright:
             case CssPropertyId.TextDecorationSkipInk:
             case CssPropertyId.TextDecorationStyle:
-            case CssPropertyId.TextFit:
             case CssPropertyId.TextOrientation:
             case CssPropertyId.TextRendering:
             case CssPropertyId.TextSpacingTrim:
             case CssPropertyId.TextWrapMode:
             case CssPropertyId.TextWrapStyle:
-            case CssPropertyId.TimelineScope:
-            case CssPropertyId.TimelineTriggerActivationRangeEnd:
-            case CssPropertyId.TimelineTriggerActivationRangeStart:
-            case CssPropertyId.TimelineTriggerActiveRangeEnd:
-            case CssPropertyId.TimelineTriggerActiveRangeStart:
-            case CssPropertyId.TimelineTriggerName:
-            case CssPropertyId.TimelineTriggerSource:
-            case CssPropertyId.TouchAction:
             case CssPropertyId.TransformBox:
             case CssPropertyId.TransformStyle:
-            case CssPropertyId.TransitionBehavior:
-            case CssPropertyId.TransitionDelay:
-            case CssPropertyId.TransitionDuration:
-            case CssPropertyId.TransitionProperty:
-            case CssPropertyId.TransitionTimingFunction:
-            case CssPropertyId.Translate:
-            case CssPropertyId.TriggerScope:
             case CssPropertyId.UnicodeBidi:
             case CssPropertyId.UserSelect:
             case CssPropertyId.VectorEffect:
-            case CssPropertyId.ViewTimelineAxis:
-            case CssPropertyId.ViewTimelineInset:
-            case CssPropertyId.ViewTimelineName:
-            case CssPropertyId.ViewTransitionClass:
-            case CssPropertyId.ViewTransitionGroup:
-            case CssPropertyId.ViewTransitionName:
             case CssPropertyId.ViewTransitionScope:
             case CssPropertyId.Visibility:
             case CssPropertyId.WhiteSpaceCollapse:
-            case CssPropertyId.WillChange:
             case CssPropertyId.WindowDrag:
             case CssPropertyId.WordBreak:
             case CssPropertyId.WritingMode:

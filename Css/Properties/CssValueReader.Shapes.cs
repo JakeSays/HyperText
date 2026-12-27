@@ -70,6 +70,105 @@ internal sealed partial class CssValueReader
             : CreateSpaceList(box);
     }
 
+    // The shape that text flows around
+    private CssValue? ReadShapeOutside()
+    {
+        if (ReadImageOrNone() is { } image)
+        {
+            return image;
+        }
+
+        var box = ReadShapeBox();
+        var shape = ReadBasicShape();
+        box ??= ReadShapeBox();
+        return shape is not null && box is { Keyword: CssValueKeyword.MarginBox }
+            ? shape
+            : CreateSpaceList(shape, box);
+
+        CssKeywordValue? ReadShapeBox()
+        {
+            return ReadKeyword(CssValueKeyword.ContentBox, CssValueKeyword.PaddingBox, CssValueKeyword.BorderBox, CssValueKeyword.MarginBox);
+        }
+    }
+
+    // The outer and the inner edge of a border. If they are equal, one of them is enough.
+    private CssValue? ReadBorderShape()
+    {
+        if (ReadKeyword(CssValueKeyword.None) is { } none)
+        {
+            return none;
+        }
+
+        if (ReadShapeWithBox() is not { } outer)
+        {
+            return null;
+        }
+
+        var inner = ReadShapeWithBox();
+        var areEqual = outer is CssPairValue && inner is CssPairValue && CssValue.AreEqual(outer, inner);
+        return areEqual
+            ? outer
+            : CreateSpaceList(outer, inner);
+
+        CssValue? ReadShapeWithBox()
+        {
+            if (ReadBasicShape() is not { } shape)
+            {
+                return null;
+            }
+
+            return (ReadKeyword(CssValueKeyword.HalfBorderBox) ?? ReadGeometryBox()) is { } box
+                ? new CssPairValue(shape, box, true)
+                : shape;
+        }
+    }
+
+    // The visible part of an image
+    private CssValue? ReadObjectViewBox()
+    {
+        if (ReadKeyword(CssValueKeyword.None) is { } none)
+        {
+            return none;
+        }
+
+        return PeekFunction() is CssValueKeyword.Inset or CssValueKeyword.Rect or CssValueKeyword.Xywh
+            ? ReadBasicShape()
+            : null;
+    }
+
+    // The form of a corner between its radii
+    private CssValue? ReadCornerShape()
+    {
+        return PeekFunction() is CssValueKeyword.Superellipse
+            ? ReadFunction(ReadCurvature)
+            : ReadKeyword(
+                CssValueKeyword.Bevel,
+                CssValueKeyword.Notch,
+                CssValueKeyword.Round,
+                CssValueKeyword.Scoop,
+                CssValueKeyword.Squircle,
+                CssValueKeyword.Square);
+
+        CssFunctionValue? ReadCurvature()
+        {
+            return (ReadInfinity() ?? ReadNumber(CssNumberRange.All)) is { } curvature
+                ? new CssFunctionValue(CssValueKeyword.Superellipse, [curvature])
+                : null;
+        }
+
+        CssNumericValue? ReadInfinity()
+        {
+            if (SkipKeyword(CssValueKeyword.Infinity))
+            {
+                return CssNumericValue.Create(double.PositiveInfinity, CssUnit.Number);
+            }
+
+            return SkipKeyword(CssValueKeyword.NegativeInfinity)
+                ? CssNumericValue.Create(double.NegativeInfinity, CssUnit.Number)
+                : null;
+        }
+    }
+
     private CssKeywordValue? ReadGeometryBox()
     {
         return ReadKeyword(CssValueKeyword.MarginBox) ?? ReadCoordinateBox();

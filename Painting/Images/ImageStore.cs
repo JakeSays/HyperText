@@ -33,6 +33,9 @@ internal sealed class ImageStore : ImageProvider
     // The files that only this message has. A copy of its content needs them.
     private readonly Dictionary<string, ReadOnlyMemory<byte>> _files = new(StringComparer.Ordinal);
 
+    // The animations of all images. Those inside of SVG files are not included, so they only show their first frame.
+    private readonly List<ImageAnimation> _animations = [];
+
     // Chooses between the images for different screens. The owner replaces it when the size of the window changes.
     public ImageSourceSelector Selector { get; set; }
 
@@ -56,6 +59,9 @@ internal sealed class ImageStore : ImageProvider
                 : Icon.Value?.CreateContent(1);
         }
     }
+
+    // An animated image is visible again. This happens on the thread that draws the page.
+    public event Action? AnimationAppeared;
 
     public ImageStore(Document document, ImageSourceSelector selector, ImageFileSettings fileSettings)
     {
@@ -125,6 +131,14 @@ internal sealed class ImageStore : ImageProvider
         return (image as BitmapFile)?.Encode();
     }
 
+    public ImageAnimation[] GetAnimations()
+    {
+        lock (_lock)
+        {
+            return [.. _animations];
+        }
+    }
+
     // The element displays its alternative text instead of the image.
     public void AddFailure(string address)
     {
@@ -133,9 +147,22 @@ internal sealed class ImageStore : ImageProvider
 
     private ImageFile? Decode(ReadOnlySpan<byte> file, bool isSvg)
     {
-        return isSvg
-            ? SvgFile.Create(file, this)
-            : ImageDecoder.Decode(file, FileSettings.Limits.MaximumPixelCount);
+        if (isSvg)
+        {
+            return SvgFile.Create(file, this);
+        }
+
+        var image = ImageDecoder.Decode(file, FileSettings.Limits.MaximumPixelCount);
+        if (image?.Animation is { } animation)
+        {
+            animation.Appeared += () => AnimationAppeared?.Invoke();
+            lock (_lock)
+            {
+                _animations.Add(animation);
+            }
+        }
+
+        return image;
     }
 
     private void SetImage(string address, ImageFile? image)

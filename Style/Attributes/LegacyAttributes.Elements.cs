@@ -68,7 +68,7 @@ internal static partial class LegacyAttributes
             case HtmlTag.Li when name is HtmlAttribute.Type:
                 output.AddMarker(FindMarker(element.Tag, attribute.Value));
                 return true;
-            case HtmlTag.Pre when name is HtmlAttribute.Wrap:
+            case HtmlTag.Pre or HtmlTag.Listing or HtmlTag.Xmp when name is HtmlAttribute.Wrap:
                 AddWrapping(CssValueKeyword.Wrap, output);
                 return true;
             case HtmlTag.Textarea when name is HtmlAttribute.Wrap:

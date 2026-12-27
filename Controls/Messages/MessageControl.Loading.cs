@@ -128,6 +128,8 @@ public abstract partial class MessageControl
     private void Show(Message? message)
     {
         EndDrag();
+        _pressedAnimation = null;
+        _animations.ChangeImages(message?.Images);
         _message?.Dispose();
         _message = message;
         _requestedSheets.Clear();

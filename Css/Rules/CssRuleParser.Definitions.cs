@@ -162,9 +162,11 @@ internal sealed partial class CssRuleParser
     // Old pages have the name in quotes.
     private string? ReadKeyframesName()
     {
-        if (_values.ReadString() is { Text.Length: > 0 } text)
+        if (_values.ReadString() is { } text)
         {
-            return text.Text;
+            return text.Text.Length == 0
+                ? null
+                : text.Text;
         }
 
         return _values.PeekKeyword() is CssValueKeyword.None

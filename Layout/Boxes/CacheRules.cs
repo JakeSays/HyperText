@@ -53,7 +53,22 @@ internal static class CacheRules
         return HasSameSize(box, result, space, geometry.Value);
     }
 
-    // Whether the box can move without another layout, although something before it changed.
+    // Whether the result can depend on the order of the measurements before it. The rules of Chromium overlook some dependencies, and Chrome
+    // displays the results of this. A single layout has to do the same. But a page after a change must look like a new one, so a later layout
+    // cannot use such a result again.
+    public static bool DependsOnOrder(LayoutBox box, LayoutResult result)
+    {
+        if (result.HasStretchedDescendant || result.Fragment.DependsOnAvailableBlockSize)
+        {
+            return true;
+        }
+
+        // These percentages relate to the width of the container, also if the lines of the box are vertical.
+        var space = result.Space;
+        return (space.IsOrthogonalRoot || space.IsBlockStretched) && (HasPercentageMargin(box.Style) || HasPercentagePadding(box.Style));
+    }
+
+    // Whether the box can keep its layout and just move, although something before it changed.
     public static bool CanMove(
         LayoutBox box,
         LayoutResult result,
@@ -252,11 +267,7 @@ internal static class CacheRules
             return true;
         }
 
-        var hasPercentagePadding = style.Edge.PaddingTop.HasPercentage
-            || style.Edge.PaddingRight.HasPercentage
-            || style.Edge.PaddingBottom.HasPercentage
-            || style.Edge.PaddingLeft.HasPercentage;
-        return (hasPercentagePadding && space.PercentageSize.Inline != oldSpace.PercentageSize.Inline)
+        return (HasPercentagePadding(style) && space.PercentageSize.Inline != oldSpace.PercentageSize.Inline)
             || CanBlockSizeChange(box, result, space, oldSpace);
     }
 
@@ -270,17 +281,29 @@ internal static class CacheRules
         var hasNewPercentageSize = space.PercentageSize.Inline != oldSpace.PercentageSize.Inline;
         if ((length.HasAuto && isAutoFlexible) || length.HasFitContent || length.HasStretch)
         {
-            var hasPercentageMargin = style.Edge.MarginTop.HasPercentage
-                || style.Edge.MarginRight.HasPercentage
-                || style.Edge.MarginBottom.HasPercentage
-                || style.Edge.MarginLeft.HasPercentage;
-            if ((hasPercentageMargin && hasNewPercentageSize) || space.AvailableSize.Inline != oldSpace.AvailableSize.Inline)
+            if ((hasNewPercentageSize && HasPercentageMargin(style)) || space.AvailableSize.Inline != oldSpace.AvailableSize.Inline)
             {
                 return true;
             }
         }
 
         return length.HasPercentage && hasNewPercentageSize;
+    }
+
+    private static bool HasPercentageMargin(ComputedStyle style)
+    {
+        return style.Edge.MarginTop.HasPercentage
+            || style.Edge.MarginRight.HasPercentage
+            || style.Edge.MarginBottom.HasPercentage
+            || style.Edge.MarginLeft.HasPercentage;
+    }
+
+    private static bool HasPercentagePadding(ComputedStyle style)
+    {
+        return style.Edge.PaddingTop.HasPercentage
+            || style.Edge.PaddingRight.HasPercentage
+            || style.Edge.PaddingBottom.HasPercentage
+            || style.Edge.PaddingLeft.HasPercentage;
     }
 
     private static bool CanBlockSizeChange(LayoutBox box, LayoutResult result, ConstraintSpace space, ConstraintSpace oldSpace)

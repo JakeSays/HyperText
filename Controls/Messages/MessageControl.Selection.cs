@@ -231,10 +231,14 @@ public abstract partial class MessageControl
             return;
         }
 
+        // Several clicks on an animated image stop it and play it again, so they do not select it like a word.
+        var clickCount = _pressedAnimation is null
+            ? e.ClickCount
+            : 1;
         var continues = e.KeyModifiers.HasFlag(KeyModifiers.Shift);
         _drag = continues && document.Selection.Anchor is { } anchor
             ? SelectionDrag.Continue(anchor)
-            : SelectionDrag.Create(page.Text, position, e.ClickCount);
+            : SelectionDrag.Create(page.Text, position, clickCount);
         _drag.Select(page.Text, position);
         ReportSelection();
     }

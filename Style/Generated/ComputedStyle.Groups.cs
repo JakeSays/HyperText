@@ -603,7 +603,7 @@ internal sealed partial class ComputedStyle
             case CssPropertyId.MaskType:
                 return StyleValueWriter.WriteKeyword(Effect.MaskType);
             case CssPropertyId.MathDepth:
-                return StyleValueWriter.WriteValue(User.MathDepth);
+                return StyleValueWriter.WriteInteger(User.MathDepth);
             case CssPropertyId.MathShift:
                 return StyleValueWriter.WriteKeyword(User.MathShift);
             case CssPropertyId.MathStyle:

@@ -34,7 +34,7 @@ internal sealed partial class UserStyleGroup
 
     public CssValueKeyword InterpolateSize { get; set; }
 
-    public CssValue MathDepth { get; set; } = CssKeywordValue.Create(CssValueKeyword.Initial);
+    public int MathDepth { get; set; }
 
     public CssValueKeyword MathShift { get; set; }
 
@@ -66,7 +66,7 @@ internal sealed partial class UserStyleGroup
 
         if (WebkitRtlOrdering != other.WebkitRtlOrdering
             || !CssValue.AreEqual(ColorScheme, other.ColorScheme)
-            || !CssValue.AreEqual(MathDepth, other.MathDepth)
+            || MathDepth != other.MathDepth
             || MathShift != other.MathShift
             || MathStyle != other.MathStyle)
         {

@@ -33,7 +33,7 @@ internal sealed class ImageOverview
     public static ImageOverview Create(PaintImage image)
     {
         var key = image is BitmapImage bitmap
-            ? (object)bitmap.Image
+            ? (object)bitmap.FirstFrame
             : image.Drawing ?? DisplayList.Empty;
         if (!Overviews.TryGetValue(key, out var overview))
         {
@@ -52,7 +52,7 @@ internal sealed class ImageOverview
         using (var canvas = new SKCanvas(copy))
         {
             canvas.Clear(SKColors.Transparent);
-            if (image is BitmapImage { Image: { } bitmap })
+            if (image is BitmapImage { FirstFrame: { } bitmap })
             {
                 canvas.DrawImage(bitmap, new SKRect(0, 0, Size, Size), SkiaConversions.GetSampling(false));
             }

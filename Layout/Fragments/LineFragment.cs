@@ -45,6 +45,7 @@ internal sealed class LineFragment : Fragment
             && !IsEmpty
             && BlockInInline is null
             && !DependsOnPercentageBlockSize
+            && !DependsOnAvailableBlockSize
             && !HasAdjoiningDescendants
             && !MayHaveDescendantAboveStart
             && OutOfFlowBoxes.IsEmpty;

@@ -44,7 +44,7 @@ internal sealed class CssPropertyGenerator
             CreatePropertyKeywordClass(),
             CreateLogicalPropertyClass(),
             CreateReader("CssValueReader", ParsedValueType, _table.Longhands.ToLookup(longhand => longhand.Reader, longhand => longhand.Identifier)),
-            CreateReader("CssShorthandReader", "bool", _table.Shorthands.ToLookup(shorthand => shorthand.Reader, shorthand => shorthand.Identifier)),
+            CreateReader("CssShorthandReader", "bool", _table.Shorthands.ToLookup(string? (shorthand) => shorthand.Reader, shorthand => shorthand.Identifier)),
         ];
     }
 
@@ -263,7 +263,7 @@ internal sealed class CssPropertyGenerator
         return CloseFile(source, ClassName);
     }
 
-    // The other part of the class contains the methods. A property whose method does not exist yet does not have valid values.
+    // The other part of the class contains the methods. A property that only has keywords does not need one.
     private static GeneratedFile CreateReader(string className, string resultType, ILookup<string?, string> properties)
     {
         var source = resultType is ParsedValueType

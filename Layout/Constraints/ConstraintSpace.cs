@@ -6,6 +6,7 @@
 using Std.Html.Css.Properties;
 using Std.Html.Layout.Floats;
 using Std.Html.Layout.Geometry;
+using Std.Html.Layout.Grids;
 using Std.Html.Layout.Tables;
 
 namespace Std.Html.Layout.Constraints;
@@ -97,6 +98,9 @@ internal sealed class ConstraintSpace
     // The number of the section or row in the table
     public int TableIndex { get; set; }
 
+    // The finished tracks of a subgrid, or null for every other box
+    public GridSubtree? GridSubtree { get; set; }
+
     // The height that percentages of images relate to. It differs from the usual one in table cells.
     public LayoutUnit ReplacedChildPercentageBlockSize
     {
@@ -176,6 +180,7 @@ internal sealed class ConstraintSpace
             && IsPushedByFloats == other.IsPushedByFloats
             && HasAncestorClearancePastFloats == other.HasAncestorClearancePastFloats
             && _replacedChildPercentageBlockSize == other._replacedChildPercentageBlockSize
+            && Equals(GridSubtree, other.GridSubtree)
             && HasSameTable(other);
     }
 

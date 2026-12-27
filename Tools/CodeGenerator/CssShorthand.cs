@@ -11,10 +11,9 @@ internal sealed class CssShorthand
 
     public List<CssLonghand> Longhands { get; }
 
-    // Null if the method does not exist yet.
-    public string? Reader { get; }
+    public string Reader { get; }
 
-    public CssShorthand(string name, string identifier, List<CssLonghand> longhands, string? reader)
+    public CssShorthand(string name, string identifier, List<CssLonghand> longhands, string reader)
     {
         Name = name;
         Identifier = identifier;

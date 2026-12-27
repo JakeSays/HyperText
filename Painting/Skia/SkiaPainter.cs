@@ -239,12 +239,16 @@ internal sealed class SkiaPainter : IDisposable
         {
             case BitmapImage bitmap:
                 PrepareFill(PaintColor.Black);
-                _canvas.DrawImage(
-                    bitmap.Image,
-                    step.Source.ToSkia(),
-                    step.Destination.ToSkia(),
-                    SkiaConversions.GetSampling(step.IsPixelated),
-                    _paint);
+                using (var frame = bitmap.GetCurrentFrame())
+                {
+                    _canvas.DrawImage(
+                        frame.Pixels,
+                        step.Source.ToSkia(),
+                        step.Destination.ToSkia(),
+                        SkiaConversions.GetSampling(step.IsPixelated),
+                        _paint);
+                }
+
                 break;
             case DrawnImage drawn:
                 // The image touches whole pixels, even if it ends between them.

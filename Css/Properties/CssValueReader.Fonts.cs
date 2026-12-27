@@ -222,6 +222,37 @@ internal sealed partial class CssValueReader
         return ReadFontSettings(() => ReadNumber(CssNumberRange.All) ?? ReadFontSwitch(), true);
     }
 
+    // The colors of a color font
+    private CssValue? ReadFontPalette()
+    {
+        return PeekFunction() is CssValueKeyword.PaletteMix
+            ? ReadFunction(ReadPaletteMix)
+            : (CssValue?)ReadKeyword(CssValueKeyword.Normal, CssValueKeyword.Light, CssValueKeyword.Dark) ?? ReadDashedName();
+
+        CssPaletteMixValue? ReadPaletteMix()
+        {
+            return ReadColorInterpolation(out var interpolation)
+                && interpolation is not null
+                && SkipComma()
+                && ReadMixedPalette(out var firstPercentage) is { } first
+                && SkipComma()
+                && ReadMixedPalette(out var secondPercentage) is { } second
+                ? new CssPaletteMixValue(interpolation.Value, first, firstPercentage, second, secondPercentage)
+                : null;
+        }
+
+        // The percentage can be on both sides of the palette.
+        CssValue? ReadMixedPalette(out CssValue? percentage)
+        {
+            var palette = ReadFontPalette();
+            percentage = ReadPercentage(CssNumberRange.All);
+            palette ??= ReadFontPalette();
+            return percentage is CssNumericValue { Number: < 0 or > FullPercentage }
+                ? null
+                : palette;
+        }
+    }
+
     // A calculation is always possible, because its result is not known yet.
     private static bool IsPossibleSlant(CssValue angle)
     {

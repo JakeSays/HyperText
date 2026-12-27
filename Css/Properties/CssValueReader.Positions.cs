@@ -17,6 +17,52 @@ internal sealed partial class CssValueReader
         return (CssValue?)ReadPositionTactic() ?? ReadPositionArea(true);
     }
 
+    // The anchor that belongs to the element
+    private CssValue? ReadPositionAnchor()
+    {
+        return (CssValue?)ReadKeyword(CssValueKeyword.Auto, CssValueKeyword.None, CssValueKeyword.Normal) ?? ReadDashedName();
+    }
+
+    private CssValue? ReadPositionArea()
+    {
+        return ReadKeyword(CssValueKeyword.None) ?? ReadPositionArea(false);
+    }
+
+    private CssValue? ReadPositionTryFallbacks()
+    {
+        return ReadKeyword(CssValueKeyword.None) ?? (CssValue?)ReadCommaList(() => ReadPositionTactic() ?? ReadPositionArea(false));
+    }
+
+    // When the element is invisible. The words can be in any order in the source, but not in the value.
+    private CssValue? ReadPositionVisibility()
+    {
+        if (ReadKeyword(CssValueKeyword.Always) is { } always)
+        {
+            return always;
+        }
+
+        const int MaximumWordCount = 3;
+        CssKeywordValue? validAnchor = null;
+        CssKeywordValue? visibleAnchor = null;
+        CssKeywordValue? overflow = null;
+        for (var i = 0; i < MaximumWordCount; i++)
+        {
+            validAnchor ??= ReadKeyword(CssValueKeyword.AnchorValid);
+            visibleAnchor ??= ReadVisibleAnchor();
+            overflow ??= ReadKeyword(CssValueKeyword.NoOverflow);
+        }
+
+        return CreateSpaceList(validAnchor, visibleAnchor, overflow);
+
+        // The plural is the old form.
+        CssKeywordValue? ReadVisibleAnchor()
+        {
+            return SkipKeyword(CssValueKeyword.AnchorsVisible)
+                ? CssKeywordValue.Create(CssValueKeyword.AnchorVisible)
+                : ReadKeyword(CssValueKeyword.AnchorVisible);
+        }
+    }
+
     // The name of an "@position-try" rule, the ways to turn the position around, or both.
     private CssListValue? ReadPositionTactic()
     {

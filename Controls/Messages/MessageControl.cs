@@ -48,6 +48,10 @@ public abstract partial class MessageControl : Control
     public static readonly StyledProperty<double> DefaultFontSizeProperty =
         AvaloniaProperty.Register<MessageControl, double>(nameof(DefaultFontSize), DefaultSize, validate: IsPositive);
 
+    /// <summary>Defines the property <see cref="UserStyleSheet" />.</summary>
+    public static readonly StyledProperty<string?> UserStyleSheetProperty =
+        AvaloniaProperty.Register<MessageControl, string?>(nameof(UserStyleSheet));
+
     /// <summary>Defines the property <see cref="Limits" />.</summary>
     public static readonly StyledProperty<MessageLimits> LimitsProperty =
         AvaloniaProperty.Register<MessageControl, MessageLimits>(nameof(Limits), MessageLimits.Default);
@@ -90,6 +94,19 @@ public abstract partial class MessageControl : Control
     {
         get => GetValue(DefaultFontSizeProperty);
         set => SetValue(DefaultFontSizeProperty, value);
+    }
+
+    /// <summary>
+    /// A style sheet for every message, or null. Its rules have less weight than those of the message, except for important ones, which
+    /// have more. For example, <c>body { font-family: Arial !important }</c> replaces the font of most messages.
+    /// </summary>
+    /// <remarks>
+    /// The style sheet only changes how the control displays a message. A message from the editor never contains any of its rules.
+    /// </remarks>
+    public string? UserStyleSheet
+    {
+        get => GetValue(UserStyleSheetProperty);
+        set => SetValue(UserStyleSheetProperty, value);
     }
 
     /// <summary>The limits for the next message.</summary>
@@ -139,9 +156,9 @@ public abstract partial class MessageControl : Control
 
     static MessageControl()
     {
-        AffectsMeasure<MessageControl>(ZoomProperty, DefaultFontFamilyProperty, DefaultFontSizeProperty);
+        AffectsMeasure<MessageControl>(ZoomProperty, DefaultFontFamilyProperty, DefaultFontSizeProperty, UserStyleSheetProperty);
         AffectsMeasure<MessageControl>(ColorSchemeProperty, UnsupportedDarkModeProperty, DarkBackgroundProperty, DarkTextProperty);
-        AffectsRender<MessageControl>(ZoomProperty, DefaultFontFamilyProperty, DefaultFontSizeProperty);
+        AffectsRender<MessageControl>(ZoomProperty, DefaultFontFamilyProperty, DefaultFontSizeProperty, UserStyleSheetProperty);
         AffectsRender<MessageControl>(ColorSchemeProperty, UnsupportedDarkModeProperty, DarkBackgroundProperty, DarkTextProperty);
         ClipToBoundsProperty.OverrideDefaultValue<MessageControl>(true);
         FocusableProperty.OverrideDefaultValue<MessageControl>(true);
@@ -150,6 +167,7 @@ public abstract partial class MessageControl : Control
 
     private protected MessageControl()
     {
+        _animations = new AnimationPlayer(InvalidateVisual);
     }
 
     /// <summary>Draws the visible part of the message.</summary>
@@ -158,7 +176,8 @@ public abstract partial class MessageControl : Control
     {
         if (_message?.Page is { } page)
         {
-            context.Custom(new PageDrawOperation(new Rect(Bounds.Size), page.DisplayList, _markList, TopList, GetScaling()));
+            var area = new Rect(Bounds.Size);
+            context.Custom(new PageDrawOperation(area, page.DisplayList, _markList, TopList, GetScaling(), _animations.Version));
         }
     }
 
@@ -191,7 +210,7 @@ public abstract partial class MessageControl : Control
             page.Size.Height.ToSingle() / scaling);
     }
 
-    /// <summary>Draws the selection again if its color changed.</summary>
+    /// <summary>Applies the settings that do not change the layout.</summary>
     /// <param name="change">The property and its values.</param>
     protected override void OnPropertyChanged(AvaloniaPropertyChangedEventArgs change)
     {
@@ -199,6 +218,10 @@ public abstract partial class MessageControl : Control
         if (change.Property == SelectionColorProperty)
         {
             UpdateMarks();
+        }
+        else if (change.Property == PlayAnimationsProperty || change.Property == AnimationLoopCountProperty)
+        {
+            _animations.ChangeSettings(PlayAnimations, AnimationLoopCount);
         }
     }
 
@@ -291,6 +314,7 @@ public abstract partial class MessageControl : Control
             : TopLevel.GetTopLevel(this)?.ClientSize.Height ?? FallbackHeight;
         var palette = CreatePalette();
         var isDark = ColorScheme is ColorScheme.Dark && (palette is null || SupportsDarkDesigns);
-        return new PageSettings(width, height, GetScaling(), Zoom, isDark, palette, new FontSettings(DefaultFontFamily), DefaultFontSize);
+        var fonts = new FontSettings(DefaultFontFamily);
+        return new PageSettings(width, height, GetScaling(), Zoom, isDark, palette, fonts, DefaultFontSize, UserStyleSheet);
     }
 }

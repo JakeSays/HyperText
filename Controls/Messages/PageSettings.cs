@@ -29,6 +29,9 @@ internal sealed class PageSettings : IEquatable<PageSettings>
 
     public double FontSize { get; }
 
+    // The rules that the host adds to every message, or null
+    public string? StyleSheet { get; }
+
     // How letters look on this screen
     public FontRendering FontRendering { get; }
 
@@ -46,7 +49,8 @@ internal sealed class PageSettings : IEquatable<PageSettings>
         bool isDark,
         DarkPalette? darkPalette,
         FontSettings fonts,
-        double fontSize)
+        double fontSize,
+        string? styleSheet)
     {
         Width = width;
         WindowHeight = windowHeight;
@@ -56,6 +60,7 @@ internal sealed class PageSettings : IEquatable<PageSettings>
         DarkPalette = darkPalette;
         Fonts = fonts;
         FontSize = fontSize;
+        StyleSheet = styleSheet;
         FontRendering = FontRendering.Default.Adapt((float)scaling);
     }
 
@@ -81,7 +86,8 @@ internal sealed class PageSettings : IEquatable<PageSettings>
             && IsDark == other.IsDark
             && Equals(DarkPalette, other.DarkPalette)
             && Fonts.Equals(other.Fonts)
-            && FontSize == other.FontSize;
+            && FontSize == other.FontSize
+            && StyleSheet == other.StyleSheet;
     }
 
     public override bool Equals(object? obj)
@@ -91,6 +97,6 @@ internal sealed class PageSettings : IEquatable<PageSettings>
 
     public override int GetHashCode()
     {
-        return HashCode.Combine(Width, WindowHeight, Scaling, Zoom, IsDark, HashCode.Combine(DarkPalette, Fonts), FontSize);
+        return HashCode.Combine(Width, WindowHeight, Scaling, Zoom, IsDark, HashCode.Combine(DarkPalette, Fonts, StyleSheet), FontSize);
     }
 }

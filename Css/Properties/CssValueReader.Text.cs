@@ -227,6 +227,106 @@ internal sealed partial class CssValueReader
         return (CssValue?)ReadKeyword(CssValueKeyword.Auto) ?? ReadString();
     }
 
+    // The smallest numbers of letters in a word, before a break in it and after the break
+    private CssValue? ReadHyphenateLimitChars()
+    {
+        const int MaximumCount = 3;
+        var values = ImmutableArray.CreateBuilder<CssValue>(MaximumCount);
+        while (values.Count < MaximumCount && (ReadKeyword(CssValueKeyword.Auto) ?? ReadPositiveInteger()) is { } value)
+        {
+            values.Add(value);
+        }
+
+        return CreateSpaceList([.. values]);
+    }
+
+    // The height of a large letter in lines, and the number of lines that make room for the letter.
+    private CssValue? ReadInitialLetter()
+    {
+        if (ReadKeyword(CssValueKeyword.Normal) is { } normal)
+        {
+            return normal;
+        }
+
+        var direction = ReadKeyword(CssValueKeyword.Drop, CssValueKeyword.Raise);
+        if (ReadNumber(CssNumberRange.NonNegative) is not { } size || size is CssNumericValue { Number: < 1 })
+        {
+            return null;
+        }
+
+        if (direction is not null)
+        {
+            return CreateSpaceList(size, direction);
+        }
+
+        return CreateSpaceList(size, ReadKeyword(CssValueKeyword.Drop, CssValueKeyword.Raise) ?? ReadPositiveInteger());
+    }
+
+    // The word "none" is an old name.
+    private CssValue? ReadRubyOverhang()
+    {
+        return SkipKeyword(CssValueKeyword.None)
+            ? CssKeywordValue.Create(CssValueKeyword.Spaces)
+            : ReadKeyword(CssValueKeyword.Auto, CssValueKeyword.Spaces);
+    }
+
+    // The upper and the lower edge of the text. If both have the same name, one word is enough.
+    public CssValue? ReadTextBoxEdge()
+    {
+        if (ReadKeyword(CssValueKeyword.Auto) is { } automatic)
+        {
+            return automatic;
+        }
+
+        var start = _stream.Position;
+        if (ReadKeyword(CssValueKeyword.Text, CssValueKeyword.Cap, CssValueKeyword.Ex) is not { } over)
+        {
+            return null;
+        }
+
+        var under = ReadKeyword(CssValueKeyword.Text, CssValueKeyword.Alphabetic);
+        if (over.Keyword is CssValueKeyword.Text)
+        {
+            return under is { Keyword: CssValueKeyword.Alphabetic }
+                ? CreateSpaceList(over, under)
+                : over;
+        }
+
+        if (under is not null)
+        {
+            return CreateSpaceList(over, under);
+        }
+
+        _stream.Restore(start);
+        return null;
+    }
+
+    // Whether text grows or shrinks to the width of its box, and by how much at most.
+    private CssValue? ReadTextFit()
+    {
+        return ReadKeyword(CssValueKeyword.None, CssValueKeyword.Grow, CssValueKeyword.Shrink) is { } type
+            ? CreateSpaceList(
+                type,
+                ReadKeyword(CssValueKeyword.Consistent, CssValueKeyword.PerLine, CssValueKeyword.PerLineAll),
+                ReadPercentage(CssNumberRange.NonNegative))
+            : null;
+    }
+
+    // How deep a formula is inside of others, which makes its text smaller.
+    private CssValue? ReadMathDepth()
+    {
+        return PeekFunction() is CssValueKeyword.Add
+            ? ReadFunction(ReadIncrease)
+            : ReadKeyword(CssValueKeyword.AutoAdd) ?? ReadInteger();
+
+        CssFunctionValue? ReadIncrease()
+        {
+            return ReadInteger() is { } increase
+                ? new CssFunctionValue(CssValueKeyword.Add, [increase])
+                : null;
+        }
+    }
+
     // Creates a list of all parts that exist. A single part does not need a list.
     private static CssValue? CreateSpaceList(params ReadOnlySpan<CssValue?> parts)
     {

@@ -160,8 +160,8 @@ public sealed partial class HtmlEditor
         }
     }
 
-    // The original looks as it does for the user, but always in its light version. The size of the text is the usual one, because the
-    // reader of the new message has other settings.
+    // The original looks as it does for the user, but always in its light version. The size of the text is the usual one, and the style
+    // sheet of the host does not apply, because the reader of the new message has other settings.
     private PageSettings CreateOriginalSettings()
     {
         const double UsualScaling = 1;
@@ -175,7 +175,8 @@ public sealed partial class HtmlEditor
             false,
             null,
             current.Fonts,
-            UsualFontSize);
+            UsualFontSize,
+            null);
     }
 
     // Loads the style sheets that the original refers to with the help of the host. Each of them can refer to others.

@@ -9,7 +9,8 @@ using Std.Html.Painting.Skia;
 
 namespace Std.Html.Controls.Messages;
 
-// Draws a page with Skia. Avalonia does this on a thread of its own, so everything in here stays the same.
+// Draws a page with Skia. Avalonia does this on a thread of its own, so everything in here stays the same. The only exception are the frames
+// of animated images, which have a lock for this reason.
 internal sealed class PageDrawOperation : ICustomDrawOperation
 {
     private readonly DisplayList _page;
@@ -23,15 +24,19 @@ internal sealed class PageDrawOperation : ICustomDrawOperation
     // How many pixels of the screen belong to one unit of Avalonia
     private readonly double _scaling;
 
+    // Another number means that an animated image has another frame.
+    private readonly int _animationVersion;
+
     public Rect Bounds { get; }
 
-    public PageDrawOperation(Rect bounds, DisplayList page, DisplayList? marks, DisplayList? caret, double scaling)
+    public PageDrawOperation(Rect bounds, DisplayList page, DisplayList? marks, DisplayList? caret, double scaling, int animationVersion)
     {
         Bounds = bounds;
         _page = page;
         _marks = marks;
         _caret = caret;
         _scaling = scaling;
+        _animationVersion = animationVersion;
     }
 
     public void Dispose()
@@ -51,7 +56,8 @@ internal sealed class PageDrawOperation : ICustomDrawOperation
             && operation._marks == _marks
             && operation._caret == _caret
             && operation.Bounds == Bounds
-            && operation._scaling == _scaling;
+            && operation._scaling == _scaling
+            && operation._animationVersion == _animationVersion;
     }
 
     public void Render(ImmediateDrawingContext context)

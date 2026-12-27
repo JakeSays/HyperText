@@ -13,6 +13,10 @@
     </ItemGroup>
 
     <ItemGroup>
+        <Compile Include="../Painting.Tests/Images/GifBuilder.cs" Link="GifBuilder.cs" />
+    </ItemGroup>
+
+    <ItemGroup>
         <ProjectReference Include="../../Controls/Std.Html.Controls.csproj" />
     </ItemGroup>
 </Project>

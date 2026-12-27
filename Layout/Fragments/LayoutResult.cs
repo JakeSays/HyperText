@@ -19,6 +19,9 @@ internal sealed class LayoutResult
     // The space that led to this result
     public ConstraintSpace Space { get; }
 
+    // The number of the layout of the page that created this result
+    public int LayoutNumber { get; }
+
     public Fragment Fragment => _fragment!;
 
     public BoxFragment Box => (BoxFragment)_fragment!;
@@ -53,6 +56,9 @@ internal sealed class LayoutResult
 
     public bool HasPercentageDescendant { get; }
 
+    // Whether another height of the box can change its content, although nothing there has a height in percent.
+    public bool HasStretchedDescendant { get; }
+
     // Whether the height was not known during the layout of the content.
     public bool IsInitialBlockSizeIndefinite { get; }
 
@@ -66,6 +72,7 @@ internal sealed class LayoutResult
     {
         _fragment = fragment;
         Status = status;
+        LayoutNumber = builder.Node.Tree.LayoutNumber;
         Space = builder.Space;
         LineOffset = builder.LineOffset;
         BlockOffset = builder.BlockOffset;
@@ -78,6 +85,7 @@ internal sealed class LayoutResult
         IsPushedByFloats = builder.IsPushedByFloats;
         HasModifiedMarginStrut = builder.HasModifiedMarginStrut;
         HasPercentageDescendant = builder.HasPercentageDescendant;
+        HasStretchedDescendant = builder.HasStretchedDescendant;
         IsInitialBlockSizeIndefinite = builder.IsInitialBlockSizeIndefinite;
         ClearanceAfterLine = builder.ClearanceAfterLine;
         TableColumnCount = builder.TableColumnCount;
@@ -88,6 +96,7 @@ internal sealed class LayoutResult
     {
         _fragment = other._fragment;
         Status = other.Status;
+        LayoutNumber = other.LayoutNumber;
         Space = space;
         LineOffset = space.FlowOffset.Line;
         BlockOffset = blockOffset;
@@ -103,6 +112,7 @@ internal sealed class LayoutResult
         IsPushedByFloats = other.IsPushedByFloats;
         HasModifiedMarginStrut = other.HasModifiedMarginStrut;
         HasPercentageDescendant = other.HasPercentageDescendant;
+        HasStretchedDescendant = other.HasStretchedDescendant;
         IsInitialBlockSizeIndefinite = other.IsInitialBlockSizeIndefinite;
         TableColumnCount = other.TableColumnCount;
     }

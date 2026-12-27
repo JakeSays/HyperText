@@ -1165,7 +1165,7 @@ internal static class CssProperties
         "replace",
         "0s",
         "normal",
-        "0s",
+        "auto",
         "none",
         "1",
         "none",

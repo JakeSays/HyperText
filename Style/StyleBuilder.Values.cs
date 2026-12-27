@@ -1,3 +1,5 @@
+using System;
+using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Linq;
 using Std.Html.Css;
@@ -12,6 +14,11 @@ internal sealed partial class StyleBuilder
 {
     // The width of a line around letters relates to the size of the font: one unit is this part of it.
     private const float StrokePartsPerSize = 48;
+
+    private const double HalfPercentage = 50;
+
+    // In degrees
+    private const double HalfTurn = 180;
 
     // Numbers that lack a unit are pixels in SVG.
     private StyleLength ToSvgLength(CssValue value)
@@ -176,6 +183,169 @@ internal sealed partial class StyleBuilder
     private static CssValue ToFontVariants(CssValue value)
     {
         return FontValues.SortVariants(value);
+    }
+
+    // Copies the value of an old property for a single direction, such as "-webkit-transform-origin-x", into the new one.
+    public void ReplaceOriginPart(CssPropertyId part)
+    {
+        switch (part)
+        {
+            case CssPropertyId.WebkitPerspectiveOriginX:
+                ChangeEffect().PerspectiveOrigin = ReplaceCoordinate(Effect.PerspectiveOrigin, 0, Rare.WebkitPerspectiveOriginX);
+                break;
+            case CssPropertyId.WebkitPerspectiveOriginY:
+                ChangeEffect().PerspectiveOrigin = ReplaceCoordinate(Effect.PerspectiveOrigin, 1, Rare.WebkitPerspectiveOriginY);
+                break;
+            case CssPropertyId.WebkitTransformOriginX:
+                ChangeEffect().TransformOrigin = ReplaceCoordinate(Effect.TransformOrigin, 0, Rare.WebkitTransformOriginX);
+                break;
+            case CssPropertyId.WebkitTransformOriginY:
+                ChangeEffect().TransformOrigin = ReplaceCoordinate(Effect.TransformOrigin, 1, Rare.WebkitTransformOriginY);
+                break;
+            case CssPropertyId.WebkitTransformOriginZ:
+                ChangeEffect().TransformOrigin = ReplaceCoordinate(Effect.TransformOrigin, 2, Rare.WebkitTransformOriginZ);
+                break;
+            default:
+                throw new ArgumentOutOfRangeException(nameof(part), part, "The property is not a part of an origin.");
+        }
+    }
+
+    private static CssListValue ReplaceCoordinate(CssValue origin, int index, CssValue coordinate)
+    {
+        var center = CssNumericValue.Create(HalfPercentage, CssUnit.Percentage);
+        List<CssValue> coordinates = origin switch
+        {
+            CssPairValue pair => [pair.First, pair.Second],
+            CssListValue list => [.. list.Values],
+            _ => [center, center],
+        };
+        while (coordinates.Count <= index)
+        {
+            coordinates.Add(CssNumericValue.Create(0, CssUnit.Pixel));
+        }
+
+        coordinates[index] = coordinate;
+        return new CssListValue(CssListSeparator.Space, [.. coordinates]);
+    }
+
+    // The widths of the lines between columns. Each of them is rounded like that of a border.
+    private CssValue ToLineWidths(CssValue value)
+    {
+        return value switch
+        {
+            CssListValue list => new CssListValue(list.Separator, [.. list.Values.Select(ToLineWidths)]),
+            CssFunctionValue { Arguments: [var count, var widths] } repeat =>
+                new CssFunctionValue(repeat.Name, [count.Compute(_context), ToLineWidths(widths)]),
+            _ => CssNumericValue.Create(ToLineWidth(value), CssUnit.Pixel),
+        };
+    }
+
+    // Each word for the shape of a corner stands for a number.
+    private CssValue ToCornerShape(CssValue value)
+    {
+        var curvature = value switch
+        {
+            CssKeywordValue { Keyword: CssValueKeyword.Bevel } => 0,
+            CssKeywordValue { Keyword: CssValueKeyword.Notch } => double.NegativeInfinity,
+            CssKeywordValue { Keyword: CssValueKeyword.Round } => 1,
+            CssKeywordValue { Keyword: CssValueKeyword.Scoop } => -1,
+            CssKeywordValue { Keyword: CssValueKeyword.Square } => double.PositiveInfinity,
+            CssKeywordValue { Keyword: CssValueKeyword.Squircle } => 2,
+            CssFunctionValue { Arguments: [CssNumericValue number] } => number.Number,
+            CssFunctionValue { Arguments: [var calculation] } => ToUnlimited(ToNumber(calculation)),
+            _ => throw new InvalidOperationException($"The value '{value}' is not the shape of a corner."),
+        };
+        return new CssFunctionValue(CssValueKeyword.Superellipse, [CssNumericValue.Create(curvature, CssUnit.Number)]);
+
+        // The result of a calculation has a limit, but the shape has a meaning for infinity.
+        static double ToUnlimited(float number)
+        {
+            return number switch
+            {
+                float.MaxValue => double.PositiveInfinity,
+                float.MinValue => double.NegativeInfinity,
+                _ => number,
+            };
+        }
+    }
+
+    // The word "reverse" is the same as "auto" with half a turn.
+    private CssValue ToPathRotation(CssValue value)
+    {
+        var isAutomatic = false;
+        var angle = 0d;
+        var computed = value.Compute(_context);
+        var items = computed is CssListValue list
+            ? list.Values
+            : [computed];
+        foreach (var item in items)
+        {
+            switch (item)
+            {
+                case CssKeywordValue { Keyword: CssValueKeyword.Auto }:
+                    isAutomatic = true;
+                    break;
+                case CssKeywordValue { Keyword: CssValueKeyword.Reverse }:
+                    isAutomatic = true;
+                    angle += HalfTurn;
+                    break;
+                case CssNumericValue number:
+                    angle += number.Number;
+                    break;
+                default:
+                    throw new InvalidOperationException($"The value '{value}' is not a rotation.");
+            }
+        }
+
+        var rotation = CssNumericValue.Create(angle, CssUnit.Degree);
+        return isAutomatic
+            ? new CssListValue(CssListSeparator.Space, [CssKeywordValue.Create(CssValueKeyword.Auto), rotation])
+            : rotation;
+    }
+
+    // The factors for both directions and for the depth. Those that follow from the others are left out.
+    private CssValue ToScale(CssValue value)
+    {
+        if (value is not CssListValue { Values: [var first, .. var others] })
+        {
+            return value;
+        }
+
+        var x = ToNumber(first);
+        var y = others.Length > 0
+            ? ToNumber(others[0])
+            : x;
+        var z = others.Length > 1
+            ? ToNumber(others[1])
+            : 1;
+        var values = ImmutableArray.CreateBuilder<CssValue>();
+        values.Add(CssNumericValue.Create(x, CssUnit.Number));
+        if (!z.Equals(1) || !y.Equals(x))
+        {
+            values.Add(CssNumericValue.Create(y, CssUnit.Number));
+        }
+
+        if (!z.Equals(1))
+        {
+            values.Add(CssNumericValue.Create(z, CssUnit.Number));
+        }
+
+        return new CssListValue(CssListSeparator.Space, values.DrainToImmutable());
+    }
+
+    // How deep a formula is inside of others. The value can relate to that of the parent.
+    private int ToMathDepth(CssValue value)
+    {
+        long parentDepth = _parent.User.MathDepth;
+        var depth = value switch
+        {
+            CssFunctionValue { Arguments: [var increase] } => parentDepth + ToInteger(increase),
+            CssKeywordValue => _parent.User.MathStyle is CssValueKeyword.Compact
+                ? parentDepth + 1
+                : parentDepth,
+            _ => ToInteger(value),
+        };
+        return (int)long.Clamp(depth, short.MinValue, short.MaxValue);
     }
 
     // The size of text on narrow screens. The word "none" means that it does not change.

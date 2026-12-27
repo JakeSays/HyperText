@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using Std.Html.Css;
 using Std.Html.Css.Properties;
 using Std.Html.Css.Values;
@@ -86,6 +87,9 @@ internal static class LayoutStyleExtensions
         public bool HasLineClamp => style.Box.WebkitLineClamp.Kind is StyleLengthKind.Number;
 
         public bool HasColumns => !style.Column.ColumnCount.IsAuto || !style.Column.ColumnWidth.IsAuto;
+
+        // Whether there are lines in the gaps between columns or rows.
+        public bool HasGapRule => HasVisibleRule(style.Column.ColumnRuleStyle) || HasVisibleRule(style.Column.RowRuleStyle);
 
         // A floating box that is also absolute does not float.
         public bool IsFloating => style.Box.Float is not CssValueKeyword.None && !style.IsAbsolute;
@@ -296,6 +300,18 @@ internal static class LayoutStyleExtensions
         }
 
         return true;
+    }
+
+    // The list contains styles of lines, and functions such as "repeat(2, solid, none)".
+    private static bool HasVisibleRule(CssValue value)
+    {
+        return value switch
+        {
+            CssKeywordValue keyword => keyword.Keyword is not CssValueKeyword.None and not CssValueKeyword.Hidden,
+            CssListValue list => list.Values.Any(HasVisibleRule),
+            CssFunctionValue { Arguments: [_, var styles] } => HasVisibleRule(styles),
+            _ => throw new ArgumentException($"The value '{value}' is not the style of a line.", nameof(value)),
+        };
     }
 
     // A border that is not drawn does not need any space.

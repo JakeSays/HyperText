@@ -54,8 +54,11 @@ internal sealed class LayoutTree
 
     public FieldTexts Texts { get; }
 
-    // The size of the window, which can change without a new tree. The cache of each box notices this.
+    // The size of the window. The tree stays if it changes, because the cache of each box notices this.
     public PhysicalSize WindowSize { get; private set; }
+
+    // How many layouts of the page there were, including the current one. The caches distinguish earlier results with it.
+    public int LayoutNumber { get; private set; }
 
     // Whether the lines of a box run across those of its container. The window limits their length, and the caches do not notice when
     // this limit changes.
@@ -68,10 +71,10 @@ internal sealed class LayoutTree
     // wide enough for one from the beginning.
     public LayoutUnit ScrollbarSize => LayoutUnit.FromPixels(MathF.Round(UsualScrollbarSize * ScreenScale));
 
-    // How many pixels of the screen a CSS pixel has, without the zoom of the page
+    // How many pixels of the screen a CSS pixel has before the zoom of the page
     public float ScreenScale => _environment.Media.PixelRatio;
 
-    // The same with the zoom of the page, but without the property "zoom"
+    // The same with the zoom of the page. The property "zoom" has its own factor in each style.
     public float PageScale => _environment.Zoom;
 
     public bool IsQuirksMode => Document.Mode is DocumentMode.Quirks;
@@ -153,6 +156,7 @@ internal sealed class LayoutTree
         }
 
         WindowSize = windowSize;
+        LayoutNumber++;
         return Layout(Root, windowSize);
     }
 
@@ -177,7 +181,7 @@ internal sealed class LayoutTree
         return root.Layout(builder.Build()).Box;
     }
 
-    // The style of a box without an element. Only the inherited properties are those of the parent.
+    // The style of a box that does not belong to an element. Only the inherited properties are those of the parent.
     public ComputedStyle CreateAnonymousStyle(ComputedStyle parent, StyleDisplay display, CssValueKeyword? direction = null)
     {
         return Styles.CreateAnonymous(parent, display, direction);

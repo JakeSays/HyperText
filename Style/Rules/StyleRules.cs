@@ -26,7 +26,7 @@ internal sealed class StyleRules
     private readonly Dictionary<string, CssStyleSheet> _parsedSheets;
     private readonly List<MediaResult> _mediaResults = [];
 
-    // The default style sheets, and those of the host. They apply to every tree.
+    // The default style sheets, and that of the host. They apply to every tree.
     public RuleIndex BuiltIn { get; }
 
     public RuleIndex User { get; }
@@ -39,7 +39,7 @@ internal sealed class StyleRules
         CssParserContext parserContext,
         MediaEvaluator mediaEvaluator,
         StyleSheetStore store,
-        List<CssStyleSheet> userSheets,
+        CssStyleSheet? userSheet,
         Dictionary<string, CssStyleSheet> parsedSheets)
     {
         _document = document;
@@ -56,6 +56,9 @@ internal sealed class StyleRules
         defaultSheets.Add(DefaultStyleSheets.Svg);
         defaultSheets.Add(DefaultStyleSheets.MathMl);
         BuiltIn = CreateIndex(defaultSheets, StyleOrigin.BuiltIn);
+        List<CssStyleSheet> userSheets = userSheet is null
+            ? []
+            : [userSheet];
         User = CreateIndex(userSheets, StyleOrigin.User);
         Features = User.Features;
     }

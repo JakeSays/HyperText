@@ -6,6 +6,7 @@
 using Std.Html.Css;
 using Std.Html.Css.Properties;
 using Std.Html.Layout.Boxes;
+using Std.Html.Layout.Fragments;
 using Std.Html.Layout.Geometry;
 
 namespace Std.Html.Layout.Flexbox;
@@ -100,8 +101,9 @@ internal sealed class FlexItem
         IsInitialBlockSizeIndefinite = isInitialBlockSizeIndefinite;
         HasContentBasis = hasContentBasis;
         AutoMarginCount = CountAutoMargins(box, style.IsHorizontal);
-        BaselineDirection = new CssWritingDirection(FindBaselineMode(containerDirection, box.Style.Text.WritingMode, !style.IsColumn), false);
-        IsInMajorBaselineGroup = FindBaselineGroup(containerDirection, BaselineDirection.WritingMode, !style.IsColumn)
+        var baselineMode = Baselines.FindWritingMode(containerDirection, box.Style.Text.WritingMode, !style.IsColumn);
+        BaselineDirection = new CssWritingDirection(baselineMode, false);
+        IsInMajorBaselineGroup = Baselines.IsInMajorGroup(containerDirection, baselineMode, !style.IsColumn)
             != (alignment is CssValueKeyword.Last)
             != style.IsWrapReversed;
     }
@@ -127,38 +129,5 @@ internal sealed class FlexItem
         }
 
         return count;
-    }
-
-    // Baselines are only comparable if they run along the line of the flexbox.
-    private static CssValueKeyword FindBaselineMode(CssWritingDirection container, CssValueKeyword mode, bool isRow)
-    {
-        var isParallel = container.IsParallelTo(new CssWritingDirection(mode, false));
-        if (isRow)
-        {
-            return isParallel
-                ? mode
-                : container.WritingMode;
-        }
-
-        if (!isParallel)
-        {
-            return mode;
-        }
-
-        if (mode is not CssValueKeyword.HorizontalTb)
-        {
-            return CssValueKeyword.HorizontalTb;
-        }
-
-        return container.IsRightToLeft
-            ? CssValueKeyword.VerticalRl
-            : CssValueKeyword.VerticalLr;
-    }
-
-    private static bool FindBaselineGroup(CssWritingDirection container, CssValueKeyword baselineMode, bool isRow)
-    {
-        return isRow
-            ? baselineMode == container.WritingMode
-            : baselineMode is (CssValueKeyword.VerticalRl or CssValueKeyword.SidewaysRl) == container.IsRightToLeft;
     }
 }

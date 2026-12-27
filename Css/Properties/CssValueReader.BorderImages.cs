@@ -5,6 +5,7 @@
 
 using System;
 using System.Collections.Immutable;
+using Std.Html.Css.Syntax;
 using Std.Html.Css.Values;
 
 namespace Std.Html.Css.Properties;
@@ -12,6 +13,83 @@ namespace Std.Html.Css.Properties;
 // Images in the place of borders.
 internal sealed partial class CssValueReader
 {
+    // Reads the source, the repetition, and the numbers "slice / width / outset" in any order.
+    public CssBorderImageValue? ReadBorderImage(bool isAlwaysFilled)
+    {
+        CssValue? source = null;
+        CssImageSliceValue? slice = null;
+        CssSidesValue? width = null;
+        CssSidesValue? outset = null;
+        CssPairValue? repeat = null;
+        while (true)
+        {
+            if (source is null && ReadImageOrNone() is { } newSource)
+            {
+                source = newSource;
+            }
+            else if (repeat is null && ReadBorderImageRepeat() is { } newRepeat)
+            {
+                repeat = newRepeat;
+            }
+            else if (slice is null && ReadBorderImageSlice(isAlwaysFilled) is { } newSlice)
+            {
+                slice = newSlice;
+                if (!SkipSlash())
+                {
+                    continue;
+                }
+
+                // The width can be missing, but not the last value.
+                width = ReadBorderImageWidth();
+                if (SkipSlash())
+                {
+                    outset = ReadBorderImageOutset();
+                    if (outset is null)
+                    {
+                        return null;
+                    }
+                }
+                else if (width is null)
+                {
+                    return null;
+                }
+            }
+            else
+            {
+                break;
+            }
+        }
+
+        return source is null && repeat is null && slice is null
+            ? null
+            : new CssBorderImageValue(source, slice, width, outset, repeat);
+    }
+
+    // The old property has all parts in a single value.
+    private CssBorderImageValue? ReadOldBorderImage()
+    {
+        return ReadBorderImage(true);
+    }
+
+    // The image of a box in a mirror at one of its sides. As in Chromium, a document cannot use the word "none", although it is the
+    // initial value.
+    private CssValue? ReadReflection()
+    {
+        if (_mode is CssValueMode.BuiltIn && ReadKeyword(CssValueKeyword.None) is { } none)
+        {
+            return none;
+        }
+
+        if (ReadKeyword(CssValueKeyword.Above, CssValueKeyword.Below, CssValueKeyword.Left, CssValueKeyword.Right) is not { } side)
+        {
+            return null;
+        }
+
+        return ReadAnyLengthOrPercentage() is { } distance
+            ? CreateSpaceList(side, distance, ReadOldBorderImage())
+            : CreateSpaceList(side, CssNumericValue.Create(0, CssUnit.Pixel));
+    }
+
     private CssValue? ReadBorderImageSlice()
     {
         return ReadBorderImageSlice(false);

@@ -632,14 +632,165 @@ internal sealed partial class CssShorthandReader
         return true;
     }
 
-    private bool ReadMarker()
+    // A single value for all properties
+    private bool ReadSameValue()
     {
-        if (_values.ReadLonghand(CssPropertyId.MarkerStart) is not { } marker)
+        if (_values.ReadLonghand(CssProperties.GetLonghands(_shorthand)[0]) is not { } value)
         {
             return false;
         }
 
-        AddAll(_shorthand, marker);
+        AddAll(_shorthand, value);
+        return true;
+    }
+
+    // Two values for the start and the end, in each direction. A single one applies to both.
+    private bool ReadRepeatedPair()
+    {
+        var properties = CssProperties.GetLonghands(_shorthand);
+        if (_values.ReadLonghand(properties[0]) is not { } start)
+        {
+            return false;
+        }
+
+        var end = _values.ReadLonghand(properties[1]) ?? start;
+        for (var i = 0; i < properties.Length; i++)
+        {
+            var value = i % 2 == 0
+                ? start
+                : end;
+            Add(properties[i], value);
+        }
+
+        return true;
+    }
+
+    // Reads "200px 3 / 100px" with the width and the number of the columns in any order, followed by their height.
+    private bool ReadColumns()
+    {
+        const int MaximumPartCount = 2;
+        CssValue? width = null;
+        CssValue? count = null;
+        var partCount = 0;
+        while (partCount < MaximumPartCount && ReadNext())
+        {
+            partCount++;
+        }
+
+        if (partCount == 0)
+        {
+            return false;
+        }
+
+        CssValue? height = Automatic;
+        if (_values.SkipSlash())
+        {
+            height = _values.ReadLonghand(CssPropertyId.ColumnHeight);
+            if (height is null)
+            {
+                return false;
+            }
+        }
+
+        Add(CssPropertyId.ColumnWidth, width ?? Automatic);
+        Add(CssPropertyId.ColumnCount, count ?? Automatic);
+        Add(CssPropertyId.ColumnHeight, height);
+        Add(CssPropertyId.ColumnWrap, Automatic);
+        return true;
+
+        bool ReadNext()
+        {
+            if (_values.SkipKeyword(CssValueKeyword.Auto))
+            {
+                return true;
+            }
+
+            if (width is null)
+            {
+                width = _values.ReadLonghand(CssPropertyId.ColumnWidth);
+                if (width is not null)
+                {
+                    return true;
+                }
+            }
+
+            if (count is not null)
+            {
+                return false;
+            }
+
+            count = _values.ReadLonghand(CssPropertyId.ColumnCount);
+            return count is not null;
+        }
+    }
+
+    // Reads "10px 20px path('…') 30% auto / center". The distance and the angle are only possible after a path.
+    private bool ReadOffset()
+    {
+        var position = _values.ReadLonghand(CssPropertyId.OffsetPosition);
+        var path = _values.ReadLonghand(CssPropertyId.OffsetPath);
+        CssValue? distance = null;
+        CssValue? angle = null;
+        if (path is not null)
+        {
+            distance = _values.ReadLonghand(CssPropertyId.OffsetDistance);
+            angle = _values.ReadLonghand(CssPropertyId.OffsetRotate);
+            distance ??= _values.ReadLonghand(CssPropertyId.OffsetDistance);
+        }
+
+        CssValue? anchor = Automatic;
+        if (_values.SkipSlash())
+        {
+            anchor = _values.ReadLonghand(CssPropertyId.OffsetAnchor);
+        }
+
+        if (anchor is null || (position is null && path is null))
+        {
+            return false;
+        }
+
+        Add(CssPropertyId.OffsetPosition, position ?? Normal);
+        Add(CssPropertyId.OffsetPath, path ?? None);
+        Add(CssPropertyId.OffsetDistance, distance ?? CssNumericValue.Create(0, CssUnit.Pixel));
+        Add(CssPropertyId.OffsetRotate, angle ?? Automatic);
+        Add(CssPropertyId.OffsetAnchor, anchor);
+        return true;
+    }
+
+    // The order is optional, but the fallbacks are not.
+    private bool ReadPositionTry()
+    {
+        var order = _values.ReadLonghand(CssPropertyId.PositionTryOrder) ?? CssInitialValues.GetValue(CssPropertyId.PositionTryOrder);
+        if (_values.ReadLonghand(CssPropertyId.PositionTryFallbacks) is not { } fallbacks)
+        {
+            return false;
+        }
+
+        Add(CssPropertyId.PositionTryOrder, order);
+        Add(CssPropertyId.PositionTryFallbacks, fallbacks);
+        return true;
+    }
+
+    // Which space above and below the letters disappears.
+    private bool ReadTextBox()
+    {
+        if (_values.SkipKeyword(CssValueKeyword.Normal))
+        {
+            Add(CssPropertyId.TextBoxTrim, None);
+            Add(CssPropertyId.TextBoxEdge, Automatic);
+            return true;
+        }
+
+        var trim = _values.ReadLonghand(CssPropertyId.TextBoxTrim);
+        var edge = _values.ReadLonghand(CssPropertyId.TextBoxEdge);
+        trim ??= _values.ReadLonghand(CssPropertyId.TextBoxTrim);
+        if (trim is null && edge is null)
+        {
+            return false;
+        }
+
+        Add(CssPropertyId.TextBoxTrim, trim ?? CssKeywordValue.Create(CssValueKeyword.TrimBoth));
+        Add(CssPropertyId.TextBoxEdge, edge ?? Automatic);
         return true;
     }
 

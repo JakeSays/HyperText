@@ -178,7 +178,7 @@ internal abstract class LayoutBox : LayoutContainer
             return new MinMaxSizesResult(new MinMaxSizes(size), dependsOnBlockSize, true);
         }
 
-        var canUseCache = floatLeftSize.IsZero && floatRightSize.IsZero && CanCacheSizes();
+        var canUseCache = floatLeftSize.IsZero && floatRightSize.IsZero && space.GridSubtree is null && CanCacheSizes();
         var usesParentSize = blockSize.IsIndefinite && UsesParentPercentageBlockSize;
         var result = canUseCache
             ? _cache.FindSizes(blockSize, usesParentSize, space)
@@ -207,8 +207,9 @@ internal abstract class LayoutBox : LayoutContainer
             result = new MinMaxSizesResult(new MinMaxSizes(limits.Clamp(sizes.Minimum), limits.Clamp(sizes.Maximum)), result.Value.DependsOnBlockConstraints);
         }
 
-        // Percentages of heights only matter for the container if the box itself has a height in percent.
-        var dependsOnConstraints = result.Value.DependsOnBlockConstraints && (dependsOnBlockSize || UsesParentPercentageBlockSize);
+        // The height of the container only matters if that of the box depends on it, and also has an effect on the content or the width.
+        var dependsOnConstraints = (dependsOnBlockSize || UsesParentPercentageBlockSize)
+            && (result.Value.DependsOnBlockConstraints || ratio is not null);
         return new MinMaxSizesResult(result.Value.Sizes, dependsOnConstraints);
     }
 

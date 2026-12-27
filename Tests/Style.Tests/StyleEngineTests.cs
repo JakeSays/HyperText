@@ -77,12 +77,28 @@ public sealed class StyleEngineTests
     {
         using var document = new StyledDocument("<style>p{color:red}</style><p id=t>x");
 
-        document.Engine.AddUserSheet("#t{color:blue;width:4px;height:5px!important}p{height:6px}");
+        document.Engine.ChangeUserSheet("#t{color:blue;width:4px;height:5px!important}p{height:6px}");
         document.Find("t").SetAttribute("style", "height:7px!important");
 
         Assert.Equal("rgb(255, 0, 0)", document.GetValue("t", "color"));
         Assert.Equal("4px", document.GetValue("t", "width"));
         Assert.Equal("5px", document.GetValue("t", "height"));
+    }
+
+    [Fact]
+    public void SheetOfHostCanChange()
+    {
+        using var document = new StyledDocument("<p id=t>x");
+
+        document.Engine.ChangeUserSheet("p{width:4px}");
+        Assert.Equal("4px", document.GetValue("t", "width"));
+
+        document.Engine.ChangeUserSheet("p{height:5px}");
+        Assert.Equal("auto", document.GetValue("t", "width"));
+        Assert.Equal("5px", document.GetValue("t", "height"));
+
+        document.Engine.ChangeUserSheet(null);
+        Assert.Equal("auto", document.GetValue("t", "height"));
     }
 
     [Fact]

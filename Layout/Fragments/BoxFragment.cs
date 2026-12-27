@@ -1,5 +1,6 @@
 using System.Collections.Immutable;
 using Std.Html.Layout.Boxes;
+using Std.Html.Layout.Gaps;
 using Std.Html.Layout.Geometry;
 using Std.Html.Layout.Inline;
 using Std.Html.Layout.Styles;
@@ -22,7 +23,7 @@ internal sealed class BoxFragment : Fragment
 
     public PhysicalStrut Padding { get; }
 
-    // The baselines of the first and of the last line, from the start of the block. A box without text lacks them.
+    // The baselines of the first and of the last line, from the start of the block. Only a box with text has them.
     public LayoutUnit? FirstBaseline { get; }
 
     public LayoutUnit? LastBaseline { get; }
@@ -32,7 +33,7 @@ internal sealed class BoxFragment : Fragment
 
     public LayoutUnit? LastLineBaseline { get; }
 
-    // Whether the last baseline is the one that counts in a line around the box.
+    // Whether the last baseline counts in a line around the box, instead of the first one.
     public bool UsesLastBaseline { get; }
 
     // Whether this is a part of a line, such as "<span>", instead of a box with a layout of its own.
@@ -50,7 +51,10 @@ internal sealed class BoxFragment : Fragment
     // The parts of a table that are not boxes, or null for all other boxes.
     public TableParts? Table { get; }
 
-    // Whether anything is in the box. An empty cell does not take part in the alignment of its row.
+    // The gaps between the items of a grid or of a flexbox, or null if the style does not contain rules for them.
+    public GapGeometry? Gaps { get; }
+
+    // Whether anything is in the box. An empty cell is not a part of the alignment in its row.
     public bool HasContent => !Children.IsEmpty || !Lines.IsEmpty || !OutOfFlowBoxes.IsEmpty;
 
     public override bool IsFormattingContextRoot => _isFormattingContextRoot;
@@ -79,6 +83,7 @@ internal sealed class BoxFragment : Fragment
         Children = builder.CreateChildren(Size);
         Lines = builder.CreateLines(Size);
         Table = builder.Table;
+        Gaps = builder.Gaps;
     }
 
     // The baseline of a scroll container is never outside of the box, because the text there is not visible.

@@ -105,6 +105,24 @@ internal sealed partial class CssValueReader
         return true;
     }
 
+    // The old properties for a single direction. A word becomes a percentage.
+    private CssValue? ReadHorizontalOrigin()
+    {
+        return ReadOrigin(CssValueKeyword.Left, CssValueKeyword.Right);
+    }
+
+    private CssValue? ReadVerticalOrigin()
+    {
+        return ReadOrigin(CssValueKeyword.Top, CssValueKeyword.Bottom);
+    }
+
+    private CssValue? ReadOrigin(CssValueKeyword start, CssValueKeyword end)
+    {
+        return ReadKeyword(start, CssValueKeyword.Center, end) is { } keyword
+            ? PositionValues.ConvertAxis(keyword)
+            : ReadLengthOrPercentage(CssNumberRange.All);
+    }
+
     // Each direction is only possible once.
     private CssValue? ReadPositionPart(bool hasUnitlessQuirk, ref bool hasHorizontal, ref bool hasVertical)
     {

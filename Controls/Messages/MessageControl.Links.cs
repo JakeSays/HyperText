@@ -59,6 +59,7 @@ public abstract partial class MessageControl
     {
         base.OnPointerPressed(e);
         _pressedLink = null;
+        _pressedAnimation = null;
         _selectionPress = null;
         if (!e.GetCurrentPoint(this).Properties.IsLeftButtonPressed || FindHit(e.GetPosition(this)) is not { } hit)
         {
@@ -68,6 +69,9 @@ public abstract partial class MessageControl
         Focus(NavigationMethod.Pointer);
         _pressedLink = ActivatesLinks(e.KeyModifiers)
             ? FindLink(hit)
+            : null;
+        _pressedAnimation = _pressedLink is null
+            ? FindAnimation(hit)
             : null;
         OnLinkPressed(_pressedLink, hit.FindPosition());
         var isSingleClick = e is { ClickCount: 1, KeyModifiers: KeyModifiers.None };
@@ -83,7 +87,7 @@ public abstract partial class MessageControl
         e.Handled = true;
     }
 
-    /// <summary>Activates the link that the user pressed, or ends a selection.</summary>
+    /// <summary>Activates the link that the user pressed, stops or plays an animated image, or ends a selection.</summary>
     /// <param name="e">The place of the mouse and the button.</param>
     protected override void OnPointerReleased(PointerReleasedEventArgs e)
     {
@@ -96,15 +100,23 @@ public abstract partial class MessageControl
 
         EndDrag();
         var link = _pressedLink;
+        var animation = _pressedAnimation;
         _pressedLink = null;
-        var isActivated = link is not null
-            && e.InitialPressMouseButton is MouseButton.Left
-            && FindHit(e.GetPosition(this)) is { } hit
-            && FindLink(hit) == link;
-        if (isActivated)
+        _pressedAnimation = null;
+        if (e.InitialPressMouseButton is not MouseButton.Left || FindHit(e.GetPosition(this)) is not { } hit)
+        {
+            return;
+        }
+
+        if (link is not null && FindLink(hit) == link)
         {
             e.Handled = true;
-            Activate(link!);
+            Activate(link);
+        }
+        else if (animation is not null && !HasSelection && FindAnimation(hit) == animation)
+        {
+            e.Handled = true;
+            _animations.Toggle(animation);
         }
     }
 

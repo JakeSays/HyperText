@@ -41,7 +41,7 @@ internal sealed partial class StyleCascade
         };
         return value is null
             ? CssKeywordValue.Create(CssValueKeyword.Unset)
-            : PropertyAliases.Convert(declaration.Property, value);
+            : PropertyAliases.Convert(declaration.Property, property, value);
     }
 
     private CssValue? FindPendingValue(CssPendingValue pending, CssPropertyId property)

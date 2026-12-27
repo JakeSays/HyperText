@@ -23,6 +23,10 @@ internal static class KeywordAliases
             CssValueKeyword.WebkitZoomOut => CssValueKeyword.ZoomOut,
             CssValueKeyword.InlineAxis => CssValueKeyword.Horizontal,
             CssValueKeyword.BlockAxis => CssValueKeyword.Vertical,
+
+            // Outlook still uses these writing modes. The direction of the lines comes from another property.
+            CssValueKeyword.LrTb or CssValueKeyword.RlTb or CssValueKeyword.Lr or CssValueKeyword.Rl => CssValueKeyword.HorizontalTb,
+            CssValueKeyword.TbRl or CssValueKeyword.Tb => CssValueKeyword.VerticalRl,
             _ => keyword,
         };
     }

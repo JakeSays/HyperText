@@ -2,6 +2,7 @@ using System;
 using System.Collections.Immutable;
 using System.Numerics;
 using Std.Html.Css;
+using Std.Html.Css.Math;
 using Std.Html.Css.Syntax;
 using Std.Html.Css.Values;
 using Std.Html.Layout.Geometry;
@@ -233,6 +234,8 @@ internal static class TransformFactory
         {
             CssNumericValue { IsPercentage: true } percentage => (float)percentage.Number / FullPercentage,
             CssNumericValue number => (float)number.Number,
+            CssMathValue { Category: CssMathCategory.Percentage } calculation =>
+                (float)(calculation.FindKnownNumber() ?? 0) / FullPercentage,
             CssMathValue calculation => (float)(calculation.FindKnownNumber() ?? 0),
             _ => 0,
         };

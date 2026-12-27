@@ -3,10 +3,8 @@
 // found in the LICENSE file.
 // Modifications Copyright (c) Jake Helfert.
 
-using Std.Html.Css.Properties;
 using Std.Html.Layout.Fragments;
 using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Styles;
 using Std.Html.Style;
 
 namespace Std.Html.Layout.Flexbox;
@@ -31,42 +29,16 @@ internal sealed class FlexBaselines
         _style = style;
     }
 
-    // The baseline of a box from its start. A box without text has one at its lower edge.
-    public static LayoutUnit GetBaseline(BoxFragment fragment, CssWritingDirection direction, ComputedStyle container, bool isLast)
-    {
-        LayoutUnit? baseline = null;
-        if (fragment.Style.Text.WritingMode == direction.WritingMode)
-        {
-            baseline = isLast
-                ? fragment.LastBaseline
-                : fragment.FirstBaseline;
-        }
-
-        return baseline ?? Synthesize(direction, container, fragment.GetSize(direction).Block);
-    }
-
-    public static LayoutUnit Synthesize(CssWritingDirection direction, ComputedStyle container, LayoutUnit blockSize)
-    {
-        if (container.HasCentralBaseline)
-        {
-            return blockSize / 2;
-        }
-
-        return direction.HasFlippedLines
-            ? LayoutUnit.Zero
-            : blockSize;
-    }
-
     public void AddItem(BoxFragment fragment, LayoutUnit blockOffset, bool isFirstLine, bool isLastLine)
     {
         if (isFirstLine)
         {
-            _firstFallback ??= blockOffset + GetBaseline(fragment, _style.Direction, _style, false);
+            _firstFallback ??= blockOffset + Baselines.GetBaseline(fragment, _style.Direction, _style, false);
         }
 
         if (isLastLine)
         {
-            _lastFallback = blockOffset + GetBaseline(fragment, _style.Direction, _style, true);
+            _lastFallback = blockOffset + Baselines.GetBaseline(fragment, _style.Direction, _style, true);
         }
     }
 

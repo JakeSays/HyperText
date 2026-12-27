@@ -77,7 +77,7 @@ internal static class CssPropertyKeywords
                     CssValueKeyword.Checkbox or CssValueKeyword.Listbox or CssValueKeyword.Menulist or
                     CssValueKeyword.MenulistButton or CssValueKeyword.Meter or CssValueKeyword.None or
                     CssValueKeyword.ProgressBar or CssValueKeyword.Radio or CssValueKeyword.Searchfield or
-                    CssValueKeyword.Textarea or CssValueKeyword.Textfield;
+                    CssValueKeyword.SliderVertical or CssValueKeyword.Textarea or CssValueKeyword.Textfield;
             case CssPropertyId.BackfaceVisibility:
                 return keyword is
                     CssValueKeyword.Hidden or CssValueKeyword.Visible;
@@ -212,6 +212,9 @@ internal static class CssPropertyKeywords
             case CssPropertyId.Hyphens:
                 return keyword is
                     CssValueKeyword.Auto or CssValueKeyword.Manual or CssValueKeyword.None;
+            case CssPropertyId.ImageOrientation:
+                return keyword is
+                    CssValueKeyword.FromImage or CssValueKeyword.None;
             case CssPropertyId.ImageRendering:
                 return keyword is
                     CssValueKeyword.WebkitOptimizeContrast or CssValueKeyword.Auto or CssValueKeyword.CrispEdges or
@@ -312,6 +315,9 @@ internal static class CssPropertyKeywords
                 return keyword is
                     CssValueKeyword.Center or CssValueKeyword.SpaceAround or CssValueKeyword.SpaceBetween or
                     CssValueKeyword.Start;
+            case CssPropertyId.RubyPosition:
+                return keyword is
+                    CssValueKeyword.Over or CssValueKeyword.Under;
             case CssPropertyId.RuleOverlap:
                 return keyword is
                     CssValueKeyword.ColumnOverRow or CssValueKeyword.RowOverColumn;
@@ -597,7 +603,6 @@ internal static class CssPropertyKeywords
             case CssPropertyId.Height:
             case CssPropertyId.HyphenateCharacter:
             case CssPropertyId.HyphenateLimitChars:
-            case CssPropertyId.ImageOrientation:
             case CssPropertyId.InitialLetter:
             case CssPropertyId.InlineSize:
             case CssPropertyId.InsetBlockEnd:
@@ -687,7 +692,6 @@ internal static class CssPropertyKeywords
             case CssPropertyId.RowRuleStyle:
             case CssPropertyId.RowRuleWidth:
             case CssPropertyId.RubyOverhang:
-            case CssPropertyId.RubyPosition:
             case CssPropertyId.Rx:
             case CssPropertyId.Ry:
             case CssPropertyId.Scale:

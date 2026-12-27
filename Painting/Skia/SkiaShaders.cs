@@ -110,7 +110,8 @@ internal static class SkiaShaders
         if (pattern.Image is BitmapImage image && !hasGaps)
         {
             var scale = SKMatrix.CreateScaleTranslation(tile.Width / image.Width, tile.Height / image.Height, tile.Left, tile.Top);
-            return image.Image.ToShader(SKShaderTileMode.Repeat, SKShaderTileMode.Repeat, SkiaConversions.GetSampling(pattern.IsPixelated), scale);
+            using var frame = image.GetCurrentFrame();
+            return frame.Pixels.ToShader(SKShaderTileMode.Repeat, SKShaderTileMode.Repeat, SkiaConversions.GetSampling(pattern.IsPixelated), scale);
         }
 
         // The picture has the size of a tile with the gap after it.
@@ -120,7 +121,8 @@ internal static class SkiaShaders
         var area = new SKRect(0, 0, tile.Width, tile.Height);
         if (pattern.Image is BitmapImage bitmap)
         {
-            canvas.DrawImage(bitmap.Image, area, SkiaConversions.GetSampling(pattern.IsPixelated));
+            using var frame = bitmap.GetCurrentFrame();
+            canvas.DrawImage(frame.Pixels, area, SkiaConversions.GetSampling(pattern.IsPixelated));
         }
         else if (pattern.Image is DrawnImage drawn)
         {

@@ -25,6 +25,8 @@ public sealed class RandomUpdateTests
         "<fieldset><legend>title</legend>content</fieldset>",
         "<table border=1><tr><td>a<td rowspan=2>b c d<tr><td>longer text</table>",
         "<div style=\"display: flex\"><div>a</div><p>b<br>c</p><fieldset>d</fieldset></div>",
+        "<div style=\"display: grid; grid-template-columns: auto 1fr\"><div>a</div><p>b<br>c</p><div style=\"grid-column: span 2\">d</div></div>",
+        "<div style=\"display: grid; grid-auto-flow: column\"><div style=\"display: grid; grid-template-rows: subgrid; grid-row: span 2\"><div>a</div>b</div>c</div>",
         "<span style=\"position: relative\">inline <i style=\"position: absolute; left: 5px\">absolute</i> end</span>",
         "<span>inline <div>block</div> end</span>",
         "<div style=\"text-align: justify; width: 120px\">some words that need more than a single line in this box</div>",
@@ -40,6 +42,7 @@ public sealed class RandomUpdateTests
     [
         "", "display: block", "display: inline", "display: none", "padding: 4px", "float: right", "width: 90px", "position: relative; top: 2px", "font-size: 20px",
         "white-space: pre-wrap", "text-indent: 20px", "vertical-align: top", "margin-top: 30px", "direction: rtl", "text-align: center", "cursor: pointer",
+        "display: grid", "grid-area: 2 / 2", "writing-mode: vertical-lr; padding: 5%", "height: 50%", "height: stretch", "margin: 5%",
     ];
 
     [Fact]

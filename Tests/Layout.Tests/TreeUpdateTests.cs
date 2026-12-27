@@ -112,6 +112,12 @@ public sealed class TreeUpdateTests
     [InlineData("<p>some words that need several lines in a small window</p>")]
     [InlineData("<div style=\"writing-mode: vertical-rl\">vertical text that has the height of the window as its limit</div>")]
     [InlineData("<table width=\"50%\"><tr><td>some text<td>other text</table>")]
+    [InlineData("<div style=\"display: grid; align-items: baseline\"><div style=\"height: 50%\"><b style=\"display: inline-block; height: stretch\">some words</b></div>some more words</div>")]
+    [InlineData("<div style=\"display: grid; grid-template-columns: repeat(auto-fill, minmax(90px, 1fr))\"><p>a</p><p>b</p><p>c</p><p>d</p></div>")]
+    [InlineData("<div style=\"display: grid; grid-template-columns: 1fr 2fr\"><div style=\"display: grid; grid-column: span 2; grid-template-columns: subgrid\"><p>some words</p><p>more words</p></div></div>")]
+    [InlineData("<table><td><div style=\"display: inline-flex\"><i>some</i><div style=\"flex-shrink: 0; margin: 5%\">more<br>words</div></div><td>other words that fill the table</table>")]
+    [InlineData("<table><td><div style=\"display: inline-block; writing-mode: vertical-lr; padding: 10%\">vertical</div><td>other words that fill the table</table>")]
+    [InlineData("<table height=50><td height=30>text <b style=\"display: inline-block; writing-mode: vertical-lr\">some words that are vertical</b><td>other words</table>")]
     public void NewWidthIsLikeNewPage(string markup)
     {
         using var page = new UpdatedPage(markup);

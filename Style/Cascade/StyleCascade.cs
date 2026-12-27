@@ -199,10 +199,33 @@ internal sealed partial class StyleCascade
                 {
                     SetAll(declaration, i);
                 }
+                else if (declaration.Property is CssPropertyId.WebkitBorderImage && IsSupported(declaration.Property, i))
+                {
+                    SetOldBorderImage(declaration, i);
+                }
                 else if (IsSupported(declaration.Property, i))
                 {
                     SetWinner(PropertyAliases.GetTarget(declaration.Property), declaration, i);
                 }
+            }
+        }
+    }
+
+    private void SetOldBorderImage(CssDeclaration declaration, int level)
+    {
+        foreach (var property in PropertyAliases.OldBorderImageTargets)
+        {
+            SetWinner(property, declaration, level);
+        }
+
+        // As in Chromium, every declaration of a width wins over that of the image. Position 0 is below all of them.
+        foreach (var property in PropertyAliases.BorderWidths)
+        {
+            var hasWidth = _winners[(int)property] is { Property: not CssPropertyId.WebkitBorderImage };
+            if (!hasWidth && PropertyAliases.FindOldBorderWidth(property, declaration.Value) is not null)
+            {
+                SetWinner(property, declaration, level);
+                _positions[(int)property] = 0;
             }
         }
     }
@@ -261,8 +284,23 @@ internal sealed partial class StyleCascade
             }
         }
 
+        ReplaceOriginPart(CssPropertyId.WebkitPerspectiveOriginX, CssPropertyId.PerspectiveOrigin);
+        ReplaceOriginPart(CssPropertyId.WebkitPerspectiveOriginY, CssPropertyId.PerspectiveOrigin);
+        ReplaceOriginPart(CssPropertyId.WebkitTransformOriginX, CssPropertyId.TransformOrigin);
+        ReplaceOriginPart(CssPropertyId.WebkitTransformOriginY, CssPropertyId.TransformOrigin);
+        ReplaceOriginPart(CssPropertyId.WebkitTransformOriginZ, CssPropertyId.TransformOrigin);
+
         // Only controls such as buttons need this information.
         _builder.HasAuthorBox = _builder.Rare.Appearance is not CssValueKeyword.None && _changedProperties.Exists(IsAuthorBox);
+    }
+
+    // The old properties for a single direction only count if their declaration wins over that of the whole origin.
+    private void ReplaceOriginPart(CssPropertyId part, CssPropertyId origin)
+    {
+        if (_winners[(int)part] is not null && (_winners[(int)origin] is null || _positions[(int)part] > _positions[(int)origin]))
+        {
+            _builder.ReplaceOriginPart(part);
+        }
     }
 
     // Whether the property is a part of the border or of the background, and has a value from the document.
@@ -410,8 +448,8 @@ internal sealed partial class StyleCascade
     }
 
     // The value of the winner, which can be the word "inherit" or "initial". The result is null if the property keeps the value
-    // that it had before the cascade. The caller also learns where the decision comes from. The origin is null if no declaration
-    // is left.
+    // that it had before the cascade. The caller also learns where the decision comes from. The origin is null if all
+    // declarations are gone.
     private CssValue? FindValue(CssPropertyId property, out StyleOrigin? origin)
     {
         var declaration = _winners[(int)property];
@@ -440,7 +478,7 @@ internal sealed partial class StyleCascade
         return null;
     }
 
-    // The declarations of the document that won in the last run, with or without attributes such as "bgcolor". Variables are replaced,
+    // The declarations of the document that won in the last run, optionally with attributes such as "bgcolor". Variables are replaced,
     // and properties for the start or the end of a line are those for a side. Implicit declarations are not necessary.
     public List<CssDeclaration> FindDocumentDeclarations(bool includesAttributes)
     {
@@ -511,7 +549,7 @@ internal sealed partial class StyleCascade
             || CssValue.AreEqual(_parent.GetResolvedValue(property), ComputedStyle.Initial.GetResolvedValue(property));
     }
 
-    // Whether the element has a value for the property without the style sheets of the document.
+    // Whether the default style sheet, the user or an old attribute defines the property for the element.
     private bool HasDefaultValue(CssPropertyId property)
     {
         foreach (var level in _levels)
@@ -545,8 +583,8 @@ internal sealed partial class StyleCascade
             return (CssProperties.GetTraits(property) & CssPropertyTraits.NotInAll) == 0;
         }
 
-        var target = PropertyAliases.GetTarget(declaration.Property);
-        return target == property || (_isDirectionKnown && FindPhysicalProperty(target) == property);
+        return PropertyAliases.HasTarget(declaration.Property, property)
+            || (_isDirectionKnown && FindPhysicalProperty(PropertyAliases.GetTarget(declaration.Property)) == property);
     }
 
     // Finds the declaration that wins if some of the others do not count: those of the same rule, layer or origin.

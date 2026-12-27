@@ -30,7 +30,6 @@ internal sealed class StyleEngine : IDisposable
     private readonly CssParserContext _parserContext;
     private readonly StyleOptions _options;
     private readonly StyleInvalidator _invalidator;
-    private readonly List<CssStyleSheet> _userSheets = [];
     private readonly Dictionary<string, CssStyleSheet> _parsedSheets = new(StringComparer.Ordinal);
     private readonly SelectorMatcher _matcher;
     private readonly CascadeCache _cache = new();
@@ -39,6 +38,7 @@ internal sealed class StyleEngine : IDisposable
     private StyleEnvironment _environment;
     private MediaEvaluator _mediaEvaluator;
     private ComputedStyle _defaultStyle;
+    private CssStyleSheet? _userSheet;
 
     // Everything that depends on the rules. It is null after a change of the style sheets.
     private StyleRules? _rules;
@@ -107,10 +107,12 @@ internal sealed class StyleEngine : IDisposable
         return _rules!.HasOtherResult(new MediaEvaluator(_environment.WithMedia(media, _environment.Zoom)));
     }
 
-    // Adds a style sheet of the host. It has less weight than those of the document.
-    public void AddUserSheet(string text)
+    // Replaces the style sheet of the host, or removes it if the text is null. The document has more weight, except for important rules.
+    public void ChangeUserSheet(string? text)
     {
-        _userSheets.Add(CssStyleSheet.Parse(text, _parserContext));
+        _userSheet = text is null
+            ? null
+            : CssStyleSheet.Parse(text, _parserContext);
         InvalidateSheets();
     }
 
@@ -279,7 +281,7 @@ internal sealed class StyleEngine : IDisposable
         return _cascade!.FindDocumentDeclarations(includesAttributes);
     }
 
-    // Whether a style sheet or the "style" attribute defines a property of an element. The value can be the same as without this.
+    // Whether a style sheet or the "style" attribute defines a property of an element. The value can still be the usual one.
     public bool HasDeclaration(Element element, CssPropertyId property)
     {
         RunCascade(element);
@@ -340,7 +342,7 @@ internal sealed class StyleEngine : IDisposable
     {
         if (_rules is null)
         {
-            _rules = new StyleRules(_document, _parserContext, _mediaEvaluator, ExternalSheets, _userSheets, _parsedSheets);
+            _rules = new StyleRules(_document, _parserContext, _mediaEvaluator, ExternalSheets, _userSheet, _parsedSheets);
             _collector = new BlockCollector(_rules, _matcher, _parserContext);
             _collector.ReadLinkColors(_document.Body);
 

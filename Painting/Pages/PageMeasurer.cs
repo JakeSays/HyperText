@@ -24,7 +24,7 @@ internal static class PageMeasurer
             LayoutUnit.Ceiling(float.Max(0, bounds.Bottom)));
     }
 
-    // Everything that a box can draw to, with its shadows. The coordinates start at the corner of the box.
+    // Everything that a box can draw to, with its shadows and the rules in its gaps. The coordinates start at the corner of the box.
     public static PaintRect MeasureVisibleArea(BoxFragment box)
     {
         var rect = PaintRect.FromExactRect(new PhysicalRect(default, box.Size));
@@ -32,6 +32,11 @@ internal static class PageMeasurer
         if (!box.Style.HasClippedOverflow)
         {
             bounds = Unite(bounds, MeasureContent(box, default));
+        }
+
+        if (box.Gaps is { } gaps)
+        {
+            bounds = Unite(bounds, PaintRect.FromExactRect(GapRuleFinder.FindBounds(box, gaps)));
         }
 
         foreach (var shadow in Shadow.Create(box.Style.Effect.BoxShadow, box.Style))

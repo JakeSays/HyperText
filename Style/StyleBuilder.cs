@@ -42,6 +42,8 @@ internal sealed partial class StyleBuilder
         CssPropertyId.BorderBottomWidth,
         CssPropertyId.BorderLeftWidth,
         CssPropertyId.OutlineWidth,
+        CssPropertyId.ColumnRuleWidth,
+        CssPropertyId.RowRuleWidth,
     ];
 
     // Descendants inherit lengths from these properties.
@@ -207,7 +209,7 @@ internal sealed partial class StyleBuilder
         ScaleLengths();
     }
 
-    // The lengths that no declaration sets have to fit to the zoom as well.
+    // The lengths that are still the initial or inherited ones have to fit to the zoom as well.
     private void ScaleLengths()
     {
         if (EffectiveZoom != _initial.EffectiveZoom)

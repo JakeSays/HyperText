@@ -224,15 +224,9 @@ internal sealed partial class CssValueReader
             return distance;
         }
 
-        var number = ReadNumber(CssNumberRange.NonNegative) switch
-        {
-            CssNumericValue value => value.Number,
-            CssMathValue calculation => calculation.FindKnownNumber(),
-            _ => null,
-        };
-        return number is null
-            ? null
-            : CssNumericValue.Create(number.Value, CssUnit.Pixel);
+        return FindKnownNumber(ReadNumber(CssNumberRange.NonNegative)) is { } number
+            ? CssNumericValue.Create(number, CssUnit.Pixel)
+            : null;
     }
 
     private CssFunctionValue? ReadTransformFunction(

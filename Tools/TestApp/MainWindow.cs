@@ -37,6 +37,9 @@ internal sealed class MainWindow : Window
     private static readonly double[] ZoomFactors = [0.5, 0.75, 1, 1.25, 1.5, 2, 3];
     private static readonly double[] Widths = [0, 320, 480, 600, 800, 1000];
 
+    // How often animated images play. Without a number, the image itself decides.
+    private static readonly int?[] LoopCounts = [null, 1, 2, 3, 10];
+
     private readonly HtmlViewer _viewer = new();
     private readonly SearchBar _search;
     private readonly ObservableCollection<MessageEntry> _entries = [];
@@ -128,6 +131,10 @@ internal sealed class MainWindow : Window
         recolorBox.IsCheckedChanged += (_, _) => _viewer.UnsupportedDarkMode = recolorBox.IsChecked is true
             ? UnsupportedDarkMode.Recolor
             : UnsupportedDarkMode.ShowAsDesigned;
+        var animationBox = new CheckBox { Content = "Animations", IsChecked = true };
+        animationBox.IsCheckedChanged += (_, _) => _viewer.PlayAnimations = animationBox.IsChecked is true;
+        var loopBox = new ComboBox { ItemsSource = Array.ConvertAll(LoopCounts, DescribeLoops), SelectedIndex = 0 };
+        loopBox.SelectionChanged += (_, _) => _viewer.AnimationLoopCount = LoopCounts[loopBox.SelectedIndex];
         return new StackPanel
         {
             Orientation = Orientation.Horizontal,
@@ -149,6 +156,8 @@ internal sealed class MainWindow : Window
                 widthBox,
                 darkBox,
                 recolorBox,
+                animationBox,
+                loopBox,
                 _chromeButton,
                 _search,
             },
@@ -165,6 +174,13 @@ internal sealed class MainWindow : Window
         return width == 0
             ? "Window"
             : $"{width:0}";
+    }
+
+    private static string DescribeLoops(int? count)
+    {
+        return count is null
+            ? "Loops of the file"
+            : $"{count} ×";
     }
 
     private void ConfigureList()

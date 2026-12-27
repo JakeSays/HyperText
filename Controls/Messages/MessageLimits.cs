@@ -55,6 +55,12 @@ public sealed class MessageLimits
     public int MaximumFilterDepth { get; }
 
     /// <summary>
+    /// How many cells a CSS grid can have if there are lines between its rows or columns. The default is 1 million, and every item in the
+    /// grid adds the number of cells that it covers. The control does not draw the lines of larger grids.
+    /// </summary>
+    public long MaximumRuledCellCount { get; }
+
+    /// <summary>
     /// How long the preparation of a message can last before the control stops it. The default is 30 seconds. This happens in the
     /// background, so the application stays usable.
     /// </summary>
@@ -91,6 +97,7 @@ public sealed class MessageLimits
     /// <param name="maximumPasteSize">How many bytes of HTML the editor inserts from the clipboard.</param>
     /// <param name="maximumQuoteLevel">How many quotes can be inside of each other in a plain text.</param>
     /// <param name="maximumHistorySize">How many bytes the editor uses for the changes that the user can undo.</param>
+    /// <param name="maximumRuledCellCount">How many cells a CSS grid with lines between them can have.</param>
     public MessageLimits(
         HtmlParserOptions? parser = null,
         CssParserOptions? styleSheets = null,
@@ -103,7 +110,8 @@ public sealed class MessageLimits
         int maximumFilterDepth = RenderingLimits.DefaultMaximumFilterDepth,
         int maximumPasteSize = DefaultMaximumPasteSize,
         int maximumQuoteLevel = EditOptions.DefaultMaximumQuoteLevel,
-        long maximumHistorySize = EditHistory.DefaultMaximumSize)
+        long maximumHistorySize = EditHistory.DefaultMaximumSize,
+        long maximumRuledCellCount = RenderingLimits.DefaultMaximumRuledCellCount)
     {
         const int DefaultSeconds = 30;
         Parser = parser ?? new HtmlParserOptions();
@@ -118,6 +126,7 @@ public sealed class MessageLimits
         MaximumPasteSize = maximumPasteSize;
         MaximumQuoteLevel = maximumQuoteLevel;
         MaximumHistorySize = maximumHistorySize;
+        MaximumRuledCellCount = maximumRuledCellCount;
     }
 
     internal RenderingLimits CreateRenderingLimits()
@@ -129,6 +138,7 @@ public sealed class MessageLimits
             MaximumImagePixelCount,
             MaximumSvgShapeCount,
             MaximumSvgImageDepth,
-            MaximumFilterDepth);
+            MaximumFilterDepth,
+            MaximumRuledCellCount);
     }
 }

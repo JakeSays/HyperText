@@ -12,6 +12,7 @@ using Std.Html.Layout.Absolute;
 using Std.Html.Layout.Boxes;
 using Std.Html.Layout.Constraints;
 using Std.Html.Layout.Fragments;
+using Std.Html.Layout.Gaps;
 using Std.Html.Layout.Geometry;
 using Std.Html.Layout.Sizing;
 using Std.Html.Layout.Styles;
@@ -34,6 +35,12 @@ internal sealed partial class FlexLayoutAlgorithm
     private readonly LayoutUnit _itemGap;
     private readonly LayoutUnit _lineGap;
 
+    // The gaps for the rules between the items, or null if the style lacks such rules
+    private readonly List<FlexGapLine>? _gapLines;
+
+    // The gap between two lines together with the space that the alignment adds
+    private LayoutUnit _usedLineGap;
+
     private bool IsCrossSizeDefinite => _flex.IsColumn || !_childAvailableSize.Block.IsIndefinite;
 
     public FlexLayoutAlgorithm(LayoutBlock box, ConstraintSpace space, BoxGeometry geometry)
@@ -54,6 +61,9 @@ internal sealed partial class FlexLayoutAlgorithm
         _lineGap = _flex.IsColumn
             ? columnGap
             : rowGap;
+        _gapLines = _style.HasGapRule
+            ? []
+            : null;
     }
 
     public LayoutResult Layout()
@@ -71,6 +81,13 @@ internal sealed partial class FlexLayoutAlgorithm
         PlaceLines(lines, blockSize);
         _builder.IntrinsicBlockSize = intrinsicSize;
         _builder.Size = new LogicalSize(_builder.InitialSize.Inline, blockSize);
+        if (_gapLines is { Count: > 0 })
+        {
+            _builder.Gaps = _flex.IsColumn
+                ? new FlexGaps(_flex, _gapLines, _usedLineGap, _borderPadding.BlockStart, blockSize - _borderPadding.BlockEnd)
+                : new FlexGaps(_flex, _gapLines, _usedLineGap, _borderPadding.InlineStart, _builder.Size.Inline - _borderPadding.InlineEnd);
+        }
+
         foreach (var box in absoluteBoxes)
         {
             AddAbsoluteBox(box, blockSize);
@@ -92,7 +109,7 @@ internal sealed partial class FlexLayoutAlgorithm
             : gap.ToLayoutUnit(percentageBase);
     }
 
-    // The room for the items along a line. For a column without a height, this is the height of the content.
+    // The room for the items along a line. For a column that lacks a height, this is the height of the content.
     private LayoutUnit ComputeMainSize(LayoutUnit contentSize)
     {
         if (!_flex.IsColumn)
@@ -184,7 +201,7 @@ internal sealed partial class FlexLayoutAlgorithm
             if (item.HasBaselineAlignment)
             {
                 var ascent = result is null
-                    ? ComputeAscent(item, FlexBaselines.Synthesize(item.BaselineDirection, _style, itemSize), itemSize)
+                    ? ComputeAscent(item, Baselines.Synthesize(item.BaselineDirection, _style, itemSize), itemSize)
                     : ComputeAscent(item, result.Box);
                 var descent = marginSize - ascent;
                 if (item.IsInMajorBaselineGroup)
@@ -249,7 +266,7 @@ internal sealed partial class FlexLayoutAlgorithm
     // The distance of the baseline from the edge of the line that the group of the item counts from
     private LayoutUnit ComputeAscent(FlexItem item, BoxFragment fragment)
     {
-        var baseline = FlexBaselines.GetBaseline(fragment, item.BaselineDirection, _style, item.Alignment is CssValueKeyword.Last);
+        var baseline = Baselines.GetBaseline(fragment, item.BaselineDirection, _style, item.Alignment is CssValueKeyword.Last);
         return ComputeAscent(item, baseline, fragment.GetSize(item.BaselineDirection).Block);
     }
 
@@ -325,6 +342,7 @@ internal sealed partial class FlexLayoutAlgorithm
         }
 
         var spaceBetween = FlexAlignments.GetSpaceBetween(alignment, freeSpace, lines.Count);
+        _usedLineGap = _lineGap + spaceBetween.BaseSize;
         var offset = _flex.IsColumn
             ? _borderPadding.InlineStart
             : _borderPadding.BlockStart;
@@ -352,7 +370,7 @@ internal sealed partial class FlexLayoutAlgorithm
             baselines.AddLine(line, crossOffset, isFirstLine, isLastLine);
         }
 
-        // Automatic margins take all of the free space, so nothing remains for the alignment.
+        // Automatic margins use up all of the free space, so nothing remains for the alignment.
         var hasAutoMargins = line.AutoMarginCount > 0 && line.FreeSpace > LayoutUnit.Zero;
         var autoMargin = hasAutoMargins
             ? new SizeDiffuser(line.FreeSpace, line.AutoMarginCount)
@@ -366,6 +384,9 @@ internal sealed partial class FlexLayoutAlgorithm
             ? _borderPadding.BlockStart
             : _borderPadding.InlineStart;
         mainOffset += FlexAlignments.GetStartOffset(alignment, freeSpace, line.Items.Count, _flex.IsReversed);
+        var gapLine = _gapLines is null
+            ? null
+            : new FlexGapLine(crossOffset, crossOffset + line.CrossSize);
         for (var i = 0; i < line.Items.Count; i++)
         {
             var item = line.Items[_flex.IsReversed
@@ -386,7 +407,14 @@ internal sealed partial class FlexLayoutAlgorithm
                 : new LogicalOffset(mainOffset, itemOffset);
             _builder.AddResult(result, offset);
             baselines.AddItem(result.Box, offset.Block, isFirstLine, isLastLine);
-            mainOffset += item.FlexedBorderBoxSize + margins.MainEnd + spaceBetween.Next() + _itemGap;
+            var gap = spaceBetween.Next() + _itemGap;
+            gapLine?.AddItem(mainOffset, gap);
+            mainOffset += item.FlexedBorderBoxSize + margins.MainEnd + gap;
+        }
+
+        if (gapLine is not null)
+        {
+            _gapLines!.Add(gapLine);
         }
     }
 
@@ -429,7 +457,7 @@ internal sealed partial class FlexLayoutAlgorithm
         return style.GetMargin(_space.Direction.Resolve(side));
     }
 
-    // The distance of the item from the start of its line, without its margin
+    // The distance between the margin of the item and the start of its line
     private LayoutUnit GetCrossOffset(FlexItem item, FlexLine line, LayoutUnit crossSpace, BoxFragment fragment)
     {
         var space = _flex.IsSafe(item.Box.Style)

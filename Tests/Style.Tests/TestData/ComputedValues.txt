@@ -250,3 +250,35 @@ width,height,overflow-x	<svg id=t width=10 height=20>	10px	20px	hidden
 display	<svg><text id=t>	block
 display	<math id=t>	math
 font-size	<math><mfrac id=t mathsize=20px>	20px
+# Old words and properties with the parts of others
+writing-mode	<p id=t style="writing-mode:tb-rl">	vertical-rl
+writing-mode	<p id=t style="writing-mode:tb">	vertical-rl
+writing-mode	<p id=t style="writing-mode:lr-tb">	horizontal-tb
+writing-mode	<p id=t style="writing-mode:rl">	horizontal-tb
+text-wrap-mode,white-space-collapse	<listing id=t wrap>	wrap	preserve
+text-wrap-mode,white-space-collapse	<xmp id=t wrap>	wrap	preserve
+border-image-source,border-image-slice,border-image-width,border-image-outset,border-image-repeat	<p id=t style="-webkit-border-image:url(a) 30 / 5px 6px / 2 round">	url("https://example.com/a")	30 fill	5px 6px	2	round
+border-top-width,border-right-width,border-bottom-width,border-left-width	<p id=t style="border:1px solid;-webkit-border-image:url(a) 30 / 5px 6px">	1px	1px	1px	1px
+border-top-width,border-image-width	<p id=t style="border:1px solid;-webkit-border-image:url(a) 30 / 2">	1px	2
+border-image-source,border-image-slice	<p id=t style="-webkit-border-image:url(a) 30;border-image:none">	none	100%
+border-image-source,border-image-slice	<p id=t style="border-image:url(b) 1;-webkit-border-image:url(a) 30">	url("https://example.com/a")	30 fill
+transform-origin	<p id=t style="-webkit-transform-origin-x:10px">	10px 50%
+transform-origin	<p id=t style="transform-origin:1px 2px;-webkit-transform-origin-y:10%">	1px 10%
+transform-origin	<p id=t style="-webkit-transform-origin-x:10px;transform-origin:1px 2px">	1px 2px
+transform-origin	<p id=t style="-webkit-transform-origin-z:3px">	50% 50% 3px
+perspective-origin	<p id=t style="-webkit-perspective-origin-y:0%">	50% 0%
+# Movement, corners, lines between columns and formulas
+scale	<p id=t style="scale:50% 2">	0.5 2
+scale	<p id=t style="scale:2 2 1">	2
+scale	<p id=t style="scale:1 2 3">	1 2 3
+offset-rotate	<p id=t style="offset-rotate:reverse 10deg">	auto 190deg
+offset-rotate	<p id=t style="offset-rotate:0.5turn">	180deg
+offset-anchor,offset-position	<p id=t style="offset-anchor:right 10px top 5px;offset-position:top">	calc(100% - 10px) 5px	50% 0%
+corner-top-left-shape,corner-top-right-shape	<p id=t style="corner-shape:bevel squircle">	superellipse(0)	superellipse(2)
+corner-top-left-shape	<p id=t style="corner-shape:notch">	superellipse(-infinity)
+column-rule-width	<p id=t style="column-rule-width:thin">	1px
+column-rule-width	<p id=t style="column-rule-width:repeat(2, 1.5px) thick">	3px
+column-rule-width,row-rule-width	<p id=t style="zoom:2">	3px	3px
+math-depth	<div style="math-depth:3"><p id=t style="math-depth:add(2)">	5
+math-depth	<div style="math-depth:3;math-style:compact"><p id=t style="math-depth:auto-add">	4
+math-depth	<div style="math-depth:3"><p id=t style="math-depth:auto-add">	3

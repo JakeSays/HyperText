@@ -19,6 +19,9 @@ internal sealed class RenderingLimits
     // The same for filters that use each other
     public const int DefaultMaximumFilterDepth = 100;
 
+    // The time and the memory for the rules between the cells of a grid are proportional to their number.
+    public const long DefaultMaximumRuledCellCount = 1_000_000;
+
     public static readonly RenderingLimits Default = new();
 
     public StyleOptions Styles { get; }
@@ -39,6 +42,10 @@ internal sealed class RenderingLimits
     // How many steps a filter can have, if each of them uses the one before it
     public int MaximumFilterDepth { get; }
 
+    // How many cells a grid with rules between its rows or columns can have. Each item adds the number of its cells. The rules of larger
+    // grids are not visible.
+    public long MaximumRuledCellCount { get; }
+
     public RenderingLimits(
         StyleOptions? styles = null,
         CssParserOptions? styleSheets = null,
@@ -46,8 +53,10 @@ internal sealed class RenderingLimits
         long maximumPixelCount = DefaultMaximumPixelCount,
         int maximumShapeCount = DefaultMaximumShapeCount,
         int maximumImageDepth = DefaultMaximumImageDepth,
-        int maximumFilterDepth = DefaultMaximumFilterDepth)
+        int maximumFilterDepth = DefaultMaximumFilterDepth,
+        long maximumRuledCellCount = DefaultMaximumRuledCellCount)
     {
+        MaximumRuledCellCount = maximumRuledCellCount;
         MaximumFilterDepth = maximumFilterDepth;
         MaximumImageDepth = maximumImageDepth;
         Styles = styles ?? StyleOptions.Default;

@@ -7,7 +7,9 @@ using System.Collections.Generic;
 using System.Collections.Immutable;
 using Std.Html.Layout.Boxes;
 using Std.Html.Layout.Constraints;
+using Std.Html.Layout.Gaps;
 using Std.Html.Layout.Geometry;
+using Std.Html.Layout.Grids;
 using Std.Html.Layout.Inline;
 using Std.Html.Layout.Sizing;
 using Std.Html.Layout.Styles;
@@ -55,6 +57,12 @@ internal sealed class BoxFragmentBuilder : FragmentBuilder
 
     public TableParts? Table { get; set; }
 
+    // The areas for absolute boxes in a grid, or null for all other boxes. There, each of them relates to the whole box.
+    public AbsoluteAreas? AbsoluteAreas { get; set; }
+
+    // The gaps between the items of a grid or of a flexbox, or null if the style does not contain rules for them.
+    public GapGeometry? Gaps { get; set; }
+
     // The marker of a list item as long as the line for it is not known
     public LayoutListMarker? ListMarker { get; set; }
 
@@ -66,6 +74,22 @@ internal sealed class BoxFragmentBuilder : FragmentBuilder
             || DependsOnPercentage(Style.LogicalHeight)
             || DependsOnPercentage(Style.LogicalMinHeight)
             || DependsOnPercentage(Style.LogicalMaxHeight);
+
+    public override bool DependsOnAvailableBlockSize => Box is null
+        ? HasStretchedDescendant
+        : (HasStretchedDescendant && Box.UsesParentPercentageBlockSize)
+            || Style.LogicalHeight.HasStretch
+            || Style.LogicalMinHeight.HasStretch
+            || Style.LogicalMaxHeight.HasStretch
+            || (Space.IsOrthogonalRoot && HasVariableWidth);
+
+    // The length of vertical lines is a height for a container with horizontal ones, and with "auto" it depends on the height of the
+    // container.
+    private bool HasVariableWidth => Style.LogicalWidth.HasAuto
+        || Style.LogicalWidth.HasFitContent
+        || Style.LogicalWidth.HasPercentageOrStretch
+        || Style.LogicalMinWidth.HasPercentageOrStretch
+        || Style.LogicalMaxWidth.HasPercentageOrStretch;
 
     public BoxFragmentBuilder(LayoutBox box, ConstraintSpace space, BoxGeometry geometry)
         : base(box, box.Style, space, space.Direction)
@@ -98,15 +122,26 @@ internal sealed class BoxFragmentBuilder : FragmentBuilder
     // The offset does not contain the distance for "position: relative".
     public void AddResult(LayoutResult result, LogicalOffset offset)
     {
-        AddChild(result.Fragment, offset);
+        AddChild(result.Fragment, offset, _childAvailableSize);
+    }
+
+    // The last argument is the size that percentages in this distance relate to.
+    public void AddResult(LayoutResult result, LogicalOffset offset, LogicalSize areaSize)
+    {
+        AddChild(result.Fragment, offset, areaSize);
     }
 
     public void AddChild(Fragment child, LogicalOffset offset)
     {
+        AddChild(child, offset, _childAvailableSize);
+    }
+
+    private void AddChild(Fragment child, LogicalOffset offset, LogicalSize areaSize)
+    {
         var relativeOffset = default(LogicalOffset);
         if (child is BoxFragment { IsInlineBox: false } box)
         {
-            relativeOffset = RelativePositions.GetOffset(box.Style, Direction, _childAvailableSize);
+            relativeOffset = RelativePositions.GetOffset(box.Style, Direction, areaSize);
             if ((offset.Block < LayoutUnit.Zero && !box.Style.IsAbsolute)
                 || (!box.IsFormattingContextRoot && box.MayHaveDescendantAboveStart))
             {

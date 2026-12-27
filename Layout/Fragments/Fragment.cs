@@ -19,6 +19,10 @@ internal abstract class Fragment
     // Whether another height for percentages can lead to a different result.
     public bool DependsOnPercentageBlockSize { get; }
 
+    // The same for another height of the container, because of the word "stretch" or because of vertical lines. Chromium overlooks this
+    // dependency, so it only matters for the cache here.
+    public bool DependsOnAvailableBlockSize { get; }
+
     // Whether the content contains something whose position depends on the margins before the box.
     public bool HasAdjoiningDescendants { get; }
 
@@ -36,6 +40,7 @@ internal abstract class Fragment
         Style = builder.Style;
         Size = builder.Direction.ToPhysical(builder.Size);
         DependsOnPercentageBlockSize = builder.DependsOnPercentageBlockSize;
+        DependsOnAvailableBlockSize = builder.DependsOnAvailableBlockSize;
         HasAdjoiningDescendants = builder.HasAdjoiningDescendants;
         MayHaveDescendantAboveStart = builder.MayHaveDescendantAboveStart;
         OutOfFlowBoxes = builder.CreateOutOfFlowBoxes(Size);

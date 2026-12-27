@@ -13,7 +13,6 @@ internal sealed class CssPropertyTable
     private const string ShorthandFile = "CssShorthands.txt";
     private const string AliasFile = "CssAliases.txt";
     private const string KeywordGrammar = "keywords ";
-    private const string PendingGrammar = "later ";
     private const char TraitValueSeparator = '=';
     private const string LogicalTrait = "logical=";
 
@@ -116,7 +115,7 @@ internal sealed class CssPropertyTable
 
         var reader = keywords.Count > 0
             ? null
-            : ReadMethod(grammar);
+            : grammar;
         var field = ReadStyleField(line, fields[4]);
         Longhands.Add(new CssLonghand(fields[0], traits, fields[2], keywords, reader, place, field));
     }
@@ -144,7 +143,7 @@ internal sealed class CssPropertyTable
             longhands.Add(longhand);
         }
 
-        Shorthands.Add(new CssShorthand(fields[0], new NameDefinition(fields[0]).Identifier, longhands, ReadMethod(fields[2])));
+        Shorthands.Add(new CssShorthand(fields[0], new NameDefinition(fields[0]).Identifier, longhands, fields[2]));
     }
 
     private void AddAlias(DefinitionLine line)
@@ -154,13 +153,6 @@ internal sealed class CssPropertyTable
             ?? Shorthands.Find(shorthand => shorthand.Name == fields[1])?.Identifier
             ?? throw line.CreateException($"'{fields[1]}' is not a property");
         Aliases.Add(fields[0], identifier);
-    }
-
-    private static string? ReadMethod(string grammar)
-    {
-        return grammar.StartsWith(PendingGrammar, StringComparison.Ordinal)
-            ? null
-            : grammar;
     }
 
     private static string[] SplitWords(string text)

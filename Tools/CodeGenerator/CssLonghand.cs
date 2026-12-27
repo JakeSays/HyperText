@@ -19,7 +19,7 @@ internal sealed class CssLonghand
     // Either the value consists of one of these keywords, or it needs a method of its own.
     public List<string> Keywords { get; }
 
-    // Null if the property has keywords, or if the method does not exist yet.
+    // Null if the property has keywords.
     public string? Reader { get; }
 
     // Null if the direction of the text does not matter for the property.

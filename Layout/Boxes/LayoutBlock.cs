@@ -9,6 +9,7 @@ using Std.Html.Layout.Flexbox;
 using Std.Html.Layout.Forms;
 using Std.Html.Layout.Fragments;
 using Std.Html.Layout.Geometry;
+using Std.Html.Layout.Grids;
 using Std.Html.Layout.Inline;
 using Std.Html.Layout.Sizing;
 using Std.Html.Layout.Styles;
@@ -20,6 +21,7 @@ namespace Std.Html.Layout.Boxes;
 internal class LayoutBlock : LayoutBox
 {
     private InlineContent? _inlineContent;
+    private GridStyle? _gridStyle;
 
     // Whether all content is in lines. An empty block also counts.
     public bool HasInlineChildren { get; protected set; } = true;
@@ -62,6 +64,12 @@ internal class LayoutBlock : LayoutBox
 
     // Whether the content results in lines. Floating and absolute boxes alone do not.
     public bool HasLines => HasInlineChildren && Children.Count > 0 && !InlineContent.IsBlockLevel;
+
+    // The rows and columns in the style. This only matters for a grid.
+    public GridStyle GridStyle => _gridStyle ??= new GridStyle(Style);
+
+    // The places of the items from the last layout of a grid that is not a subgrid. Most often, the next one needs the same.
+    public GridPlacement? GridPlacement { get; set; }
 
     public LayoutBlock(
         LayoutTree tree,
@@ -137,9 +145,12 @@ internal class LayoutBlock : LayoutBox
 
     protected override LayoutResult Layout(ConstraintSpace space, BoxGeometry geometry)
     {
-        return Kind is LayoutBoxKind.Flex
-            ? new FlexLayoutAlgorithm(this, space, geometry).Layout()
-            : BlockLayoutAlgorithm.Layout(this, space, geometry);
+        return Kind switch
+        {
+            LayoutBoxKind.Flex => new FlexLayoutAlgorithm(this, space, geometry).Layout(),
+            LayoutBoxKind.Grid => new GridLayoutAlgorithm(this, space, geometry).Layout(),
+            _ => BlockLayoutAlgorithm.Layout(this, space, geometry),
+        };
     }
 
     protected override MinMaxSizesResult MeasureContent(
@@ -148,9 +159,31 @@ internal class LayoutBlock : LayoutBox
         LayoutUnit floatLeftSize,
         LayoutUnit floatRightSize)
     {
-        return Kind is LayoutBoxKind.Flex
-            ? new FlexLayoutAlgorithm(this, space, geometry).ComputeMinMaxSizes()
-            : new BlockLayoutAlgorithm(this, space, geometry).ComputeMinMaxSizes(floatLeftSize, floatRightSize);
+        return Kind switch
+        {
+            LayoutBoxKind.Flex => new FlexLayoutAlgorithm(this, space, geometry).ComputeMinMaxSizes(),
+            LayoutBoxKind.Grid => new GridLayoutAlgorithm(this, space, geometry).ComputeMinMaxSizes(),
+            _ => new BlockLayoutAlgorithm(this, space, geometry).ComputeMinMaxSizes(floatLeftSize, floatRightSize),
+        };
+    }
+
+    // The limits of a grid decide how many columns "repeat(auto-fill, …)" creates, and those of a flexbox where a column ends. So the
+    // content can have another width each time.
+    protected override bool CanCacheSizes()
+    {
+        if (!base.CanCacheSizes())
+        {
+            return false;
+        }
+
+        var hasVariableHeight = Style.LogicalMinHeight.HasPercentageOrStretch || Style.LogicalMaxHeight.HasPercentageOrStretch;
+        var hasVariableWidth = Style.LogicalMinWidth.HasPercentageOrStretch || Style.LogicalMaxWidth.HasPercentageOrStretch;
+        return Kind switch
+        {
+            LayoutBoxKind.Flex => !hasVariableHeight || new FlexStyle(Style) is not { IsColumn: true, HasSeveralLines: true },
+            LayoutBoxKind.Grid => !hasVariableWidth && (Style.LogicalAspectRatio is null || !hasVariableHeight),
+            _ => true,
+        };
     }
 
     protected override bool FindFormattingContext()

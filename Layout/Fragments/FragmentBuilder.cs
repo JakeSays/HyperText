@@ -58,6 +58,8 @@ internal abstract class FragmentBuilder
 
     public bool HasPercentageDescendant { get; set; }
 
+    public bool HasStretchedDescendant { get; set; }
+
     public bool HasAdjoiningDescendants { get; private set; }
 
     public bool MayHaveDescendantAboveStart { get; set; }
@@ -69,6 +71,8 @@ internal abstract class FragmentBuilder
     public int TableColumnCount { get; set; }
 
     public virtual bool DependsOnPercentageBlockSize => HasPercentageDescendant;
+
+    public virtual bool DependsOnAvailableBlockSize => HasStretchedDescendant;
 
     // The absolute boxes in the content that do not have their place yet
     public List<OutOfFlowBox> OutOfFlowCandidates { get; } = [];
@@ -93,7 +97,7 @@ internal abstract class FragmentBuilder
         HasAdjoiningDescendants = false;
     }
 
-    // Ends the layout without a fragment.
+    // Ends the layout before a fragment exists.
     public LayoutResult Abort(LayoutStatus status)
     {
         return new LayoutResult(this, status, null);
@@ -107,7 +111,7 @@ internal abstract class FragmentBuilder
             : [.. OutOfFlowCandidates];
     }
 
-    // Takes over the absolute boxes from a part of a line. The origin is the position of this fragment in the line.
+    // Collects the absolute boxes from a part of a line. The origin is the position of this fragment in the line.
     public void AddLineChild(LineChild child, LogicalOffset origin, LayoutUnit lineHeight)
     {
         var offset = child.Rect.Offset - origin;
@@ -144,7 +148,7 @@ internal abstract class FragmentBuilder
         OutOfFlowCandidates.Add(new OutOfFlowBox(box, new StaticPosition(offset, inlineEdge, blockEdge), OutOfFlowDirection));
     }
 
-    // Takes over what matters from the content of a child. The relative offset is a part of the position that does not matter
+    // Collects what matters from the content of a child. The relative offset is a part of the position that does not matter
     // for the layout, but for absolute boxes.
     protected void PropagateFrom(Fragment child, LogicalOffset offset, LogicalOffset relativeOffset)
     {
@@ -157,6 +161,11 @@ internal abstract class FragmentBuilder
         if (child.DependsOnPercentageBlockSize && !isAbsolute)
         {
             HasPercentageDescendant = true;
+        }
+
+        if (child.DependsOnAvailableBlockSize && !isAbsolute)
+        {
+            HasStretchedDescendant = true;
         }
 
         if (child is BoxFragment && child.Style.IsRelative)

@@ -444,7 +444,7 @@ internal sealed partial class CssValueReader
             : IsPercentage(channels[0]) == isSecondPercentage && isSecondPercentage == isThirdPercentage;
     }
 
-    private static bool IsPercentage(CssValue value)
+    private static bool IsPercentage(CssValue? value)
     {
         return value is CssNumericValue { IsPercentage: true } or CssMathValue { Category: CssMathCategory.Percentage };
     }

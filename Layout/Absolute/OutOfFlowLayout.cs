@@ -26,21 +26,28 @@ internal readonly struct OutOfFlowLayout
 {
     private readonly BoxFragmentBuilder _builder;
     private readonly LayoutBox _container;
-    private readonly bool _containsAbsoluteBoxes;
-    private readonly bool _containsFixedBoxes;
 
     private OutOfFlowLayout(BoxFragmentBuilder builder)
     {
         _builder = builder;
         _container = builder.Box!;
-        var isRoot = _container == _container.Tree.Root || _container.Source is SvgForeignObjectElement;
+    }
+
+    // Whether the position of an absolute box relates to this container, and not to an ancestor of it.
+    public static bool IsContainer(LayoutBox container, LayoutBox box)
+    {
+        if (container == container.Tree.Root || container.Source is SvgForeignObjectElement)
+        {
+            return true;
+        }
 
         // The content of a "fieldset" element contains the boxes that relate to the element.
-        var style = _container.Parent is LayoutFieldset fieldset && fieldset.Content == _container
+        var style = container.Parent is LayoutFieldset fieldset && fieldset.Content == container
             ? fieldset.Style
-            : _container.Style;
-        _containsAbsoluteBoxes = isRoot || style.IsPositioned;
-        _containsFixedBoxes = isRoot || style.HasTransform;
+            : container.Style;
+        return box.Style.IsFixed
+            ? style.HasTransform
+            : style.IsPositioned;
     }
 
     // Adds all absolute boxes that relate to the box of the builder. The others remain for its ancestors.
@@ -136,14 +143,16 @@ internal readonly struct OutOfFlowLayout
 
     private bool IsContainer(OutOfFlowBox candidate)
     {
-        if (candidate.InlineContainer is { } inline)
-        {
-            return inline.FindContainingBox() == _container;
-        }
+        return candidate.InlineContainer is { } inline
+            ? inline.FindContainingBox() == _container
+            : IsContainer(_container, candidate.Box);
+    }
 
-        return candidate.Box.Style.IsFixed
-            ? _containsFixedBoxes
-            : _containsAbsoluteBoxes;
+    // The area that the position and the size of the box relate to
+    private LogicalRect FindArea(LayoutBox box)
+    {
+        var paddingBox = new LogicalRect(_builder.Border.StartOffset, _builder.Size.Shrink(_builder.Border));
+        return _builder.AbsoluteAreas?.GetArea(box, paddingBox) ?? paddingBox;
     }
 
     private void Layout(OutOfFlowBox candidate)
@@ -154,7 +163,7 @@ internal readonly struct OutOfFlowLayout
         var isParallel = _builder.Direction.IsParallelTo(direction);
         var containerDirection = candidate.InlineContainer?.Style.Direction ?? _builder.Direction;
         var rect = candidate.InlineContainer is null
-            ? new LogicalRect(_builder.Border.StartOffset, _builder.Size.Shrink(_builder.Border))
+            ? FindArea(box)
             : FindInlineRect(candidate);
         var space = CreateSpace(style, rect.Size);
         var availableSize = space.AvailableSize;

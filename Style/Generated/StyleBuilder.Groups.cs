@@ -1302,7 +1302,7 @@ internal sealed partial class StyleBuilder
 
                 break;
             case CssPropertyId.ColumnRuleWidth:
-                var columnRuleWidthValue = ToValue(value);
+                var columnRuleWidthValue = ToLineWidths(value);
                 if (!CssValue.AreEqual(Column.ColumnRuleWidth, columnRuleWidthValue))
                 {
                     ChangeColumn().ColumnRuleWidth = columnRuleWidthValue;
@@ -1390,7 +1390,7 @@ internal sealed partial class StyleBuilder
 
                 break;
             case CssPropertyId.CornerBottomLeftShape:
-                var cornerBottomLeftShapeValue = ToValue(value);
+                var cornerBottomLeftShapeValue = ToCornerShape(value);
                 if (!CssValue.AreEqual(Border.CornerBottomLeftShape, cornerBottomLeftShapeValue))
                 {
                     ChangeBorder().CornerBottomLeftShape = cornerBottomLeftShapeValue;
@@ -1398,7 +1398,7 @@ internal sealed partial class StyleBuilder
 
                 break;
             case CssPropertyId.CornerBottomRightShape:
-                var cornerBottomRightShapeValue = ToValue(value);
+                var cornerBottomRightShapeValue = ToCornerShape(value);
                 if (!CssValue.AreEqual(Border.CornerBottomRightShape, cornerBottomRightShapeValue))
                 {
                     ChangeBorder().CornerBottomRightShape = cornerBottomRightShapeValue;
@@ -1406,7 +1406,7 @@ internal sealed partial class StyleBuilder
 
                 break;
             case CssPropertyId.CornerTopLeftShape:
-                var cornerTopLeftShapeValue = ToValue(value);
+                var cornerTopLeftShapeValue = ToCornerShape(value);
                 if (!CssValue.AreEqual(Border.CornerTopLeftShape, cornerTopLeftShapeValue))
                 {
                     ChangeBorder().CornerTopLeftShape = cornerTopLeftShapeValue;
@@ -1414,7 +1414,7 @@ internal sealed partial class StyleBuilder
 
                 break;
             case CssPropertyId.CornerTopRightShape:
-                var cornerTopRightShapeValue = ToValue(value);
+                var cornerTopRightShapeValue = ToCornerShape(value);
                 if (!CssValue.AreEqual(Border.CornerTopRightShape, cornerTopRightShapeValue))
                 {
                     ChangeBorder().CornerTopRightShape = cornerTopRightShapeValue;
@@ -2214,8 +2214,8 @@ internal sealed partial class StyleBuilder
 
                 break;
             case CssPropertyId.MathDepth:
-                var mathDepthValue = ToValue(value);
-                if (!CssValue.AreEqual(User.MathDepth, mathDepthValue))
+                var mathDepthValue = ToMathDepth(value);
+                if (User.MathDepth != mathDepthValue)
                 {
                     ChangeUser().MathDepth = mathDepthValue;
                 }
@@ -2302,7 +2302,7 @@ internal sealed partial class StyleBuilder
 
                 break;
             case CssPropertyId.OffsetAnchor:
-                var offsetAnchorValue = ToValue(value);
+                var offsetAnchorValue = ToPosition(value);
                 if (!CssValue.AreEqual(Rare.OffsetAnchor, offsetAnchorValue))
                 {
                     ChangeRare().OffsetAnchor = offsetAnchorValue;
@@ -2326,7 +2326,7 @@ internal sealed partial class StyleBuilder
 
                 break;
             case CssPropertyId.OffsetPosition:
-                var offsetPositionValue = ToValue(value);
+                var offsetPositionValue = ToPosition(value);
                 if (!CssValue.AreEqual(Rare.OffsetPosition, offsetPositionValue))
                 {
                     ChangeRare().OffsetPosition = offsetPositionValue;
@@ -2334,7 +2334,7 @@ internal sealed partial class StyleBuilder
 
                 break;
             case CssPropertyId.OffsetRotate:
-                var offsetRotateValue = ToValue(value);
+                var offsetRotateValue = ToPathRotation(value);
                 if (!CssValue.AreEqual(Rare.OffsetRotate, offsetRotateValue))
                 {
                     ChangeRare().OffsetRotate = offsetRotateValue;
@@ -2734,7 +2734,7 @@ internal sealed partial class StyleBuilder
 
                 break;
             case CssPropertyId.RowRuleWidth:
-                var rowRuleWidthValue = ToValue(value);
+                var rowRuleWidthValue = ToLineWidths(value);
                 if (!CssValue.AreEqual(Column.RowRuleWidth, rowRuleWidthValue))
                 {
                     ChangeColumn().RowRuleWidth = rowRuleWidthValue;
@@ -2790,7 +2790,7 @@ internal sealed partial class StyleBuilder
 
                 break;
             case CssPropertyId.Scale:
-                var scaleValue = ToValue(value);
+                var scaleValue = ToScale(value);
                 if (!CssValue.AreEqual(Effect.Scale, scaleValue))
                 {
                     ChangeEffect().Scale = scaleValue;
@@ -5632,7 +5632,7 @@ internal sealed partial class StyleBuilder
                 break;
             case CssPropertyId.MathDepth:
                 var mathDepthValue = source.User.MathDepth;
-                if (!CssValue.AreEqual(User.MathDepth, mathDepthValue))
+                if (User.MathDepth != mathDepthValue)
                 {
                     ChangeUser().MathDepth = mathDepthValue;
                 }

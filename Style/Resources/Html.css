@@ -19,6 +19,10 @@ input[type=hidden i], audio:not([controls]) {
 
 /* The page */
 
+:root {
+    view-transition-name: root;
+}
+
 html, body, address, article, aside, blockquote, center, details, dialog, dd, div, dl, dt, fieldset, figcaption, figure,
 footer, form, frame, frameset, h1, h2, h3, h4, h5, h6, header, hgroup, hr, legend, listing, main, nav, optgroup, option, p,
 plaintext, pre, search, section, summary, xmp, dir, menu, ol, ul {

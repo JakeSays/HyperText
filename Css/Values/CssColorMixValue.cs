@@ -5,16 +5,12 @@
 
 using System.Text;
 using Std.Html.Css.Colors;
-using Std.Html.Css.Syntax;
 
 namespace Std.Html.Css.Values;
 
 // A mixture of two colors, such as "color-mix(in srgb, red 20%, blue)".
 internal sealed class CssColorMixValue : CssValue
 {
-    private const double FullPercentage = 100;
-    private const double HalfPercentage = 50;
-
     public CssColorInterpolation Interpolation { get; }
 
     public CssValue First { get; }
@@ -59,45 +55,7 @@ internal sealed class CssColorMixValue : CssValue
             output.Append(", ");
         }
 
-        var firstPercentage = FirstPercentage;
-        var secondPercentage = SecondPercentage;
-        if (IsHalfOrMissing(firstPercentage) && IsHalfOrMissing(secondPercentage))
-        {
-            firstPercentage = null;
-            secondPercentage = null;
-        }
-        else if (firstPercentage is CssNumericValue firstNumber && secondPercentage is null)
-        {
-            secondPercentage = CreateRest(firstNumber);
-        }
-        else if (firstPercentage is null && secondPercentage is CssNumericValue secondNumber)
-        {
-            firstPercentage = CreateRest(secondNumber);
-        }
-
-        AppendColor(output, First, firstPercentage);
-        output.Append(", ");
-        AppendColor(output, Second, secondPercentage);
+        CssMixPercentages.AppendValues(output, First, FirstPercentage, Second, SecondPercentage);
         output.Append(')');
-    }
-
-    private static bool IsHalfOrMissing(CssValue? percentage)
-    {
-        return percentage is null or CssNumericValue { Number: HalfPercentage };
-    }
-
-    private static CssNumericValue CreateRest(CssNumericValue percentage)
-    {
-        return CssNumericValue.Create(FullPercentage - percentage.Number, CssUnit.Percentage);
-    }
-
-    private static void AppendColor(StringBuilder output, CssValue color, CssValue? percentage)
-    {
-        color.AppendTo(output);
-        if (percentage is not null)
-        {
-            output.Append(' ');
-            percentage.AppendTo(output);
-        }
     }
 }

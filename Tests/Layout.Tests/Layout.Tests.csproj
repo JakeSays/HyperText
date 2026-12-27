@@ -9,6 +9,10 @@
     </ItemGroup>
 
     <ItemGroup>
+        <None Include="TestData/**" CopyToOutputDirectory="PreserveNewest" />
+    </ItemGroup>
+
+    <ItemGroup>
         <ProjectReference Include="../../Layout/Std.Html.Layout.csproj" />
         <ProjectReference Include="../../Parsing/Std.Html.Parsing.csproj" />
     </ItemGroup>

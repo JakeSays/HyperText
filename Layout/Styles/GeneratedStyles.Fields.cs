@@ -173,7 +173,7 @@ internal sealed partial class GeneratedStyles
         return new ComputedStyle(builder);
     }
 
-    // The box for everything in a "fieldset" element except its title. The HTML Standard lists the properties that it takes over.
+    // The box for everything in a "fieldset" element except its title. The HTML Standard lists the properties that apply to this box.
     public ComputedStyle CreateFieldsetContent(ComputedStyle fieldset)
     {
         var fieldsetInside = fieldset.Box.Display.Inside;
@@ -211,7 +211,31 @@ internal sealed partial class GeneratedStyles
         flex.JustifyContent = fieldset.Flex.JustifyContent;
         flex.JustifyItems = fieldset.Flex.JustifyItems;
         flex.RowGap = fieldset.Flex.RowGap;
+        CopyGapRules(fieldset.Column, builder.ChangeColumn());
         return new ComputedStyle(builder);
+    }
+
+    private static void CopyGapRules(ColumnStyleGroup source, ColumnStyleGroup target)
+    {
+        target.ColumnRuleBreak = source.ColumnRuleBreak;
+        target.ColumnRuleColor = source.ColumnRuleColor;
+        target.ColumnRuleInsetCapEnd = source.ColumnRuleInsetCapEnd;
+        target.ColumnRuleInsetCapStart = source.ColumnRuleInsetCapStart;
+        target.ColumnRuleInsetJunctionEnd = source.ColumnRuleInsetJunctionEnd;
+        target.ColumnRuleInsetJunctionStart = source.ColumnRuleInsetJunctionStart;
+        target.ColumnRuleStyle = source.ColumnRuleStyle;
+        target.ColumnRuleVisibilityItems = source.ColumnRuleVisibilityItems;
+        target.ColumnRuleWidth = source.ColumnRuleWidth;
+        target.RowRuleBreak = source.RowRuleBreak;
+        target.RowRuleColor = source.RowRuleColor;
+        target.RowRuleInsetCapEnd = source.RowRuleInsetCapEnd;
+        target.RowRuleInsetCapStart = source.RowRuleInsetCapStart;
+        target.RowRuleInsetJunctionEnd = source.RowRuleInsetJunctionEnd;
+        target.RowRuleInsetJunctionStart = source.RowRuleInsetJunctionStart;
+        target.RowRuleStyle = source.RowRuleStyle;
+        target.RowRuleVisibilityItems = source.RowRuleVisibilityItems;
+        target.RowRuleWidth = source.RowRuleWidth;
+        target.RuleOverlap = source.RuleOverlap;
     }
 
     // The same box with another type

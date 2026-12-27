@@ -53,6 +53,7 @@ internal sealed class Message : IDisposable
         {
             DarkPalette = settings.DarkPalette,
         };
+        Styles.ChangeUserSheet(settings.StyleSheet);
     }
 
     public void Dispose()
@@ -95,6 +96,11 @@ internal sealed class Message : IDisposable
             if (!settings.Fonts.Equals(_settings.Fonts) || !settings.FontRendering.Equals(_settings.FontRendering))
             {
                 _measurer = PageRenderer.CreateMeasurer(settings.Fonts, settings.FontRendering);
+            }
+
+            if (settings.StyleSheet != _settings.StyleSheet)
+            {
+                Styles.ChangeUserSheet(settings.StyleSheet);
             }
 
             _settings = settings;
