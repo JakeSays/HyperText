@@ -211,7 +211,10 @@ public sealed partial class HtmlEditor : MessageControl
             _options.MaximumQuoteLevel = Limits.MaximumQuoteLevel;
             _options.MaximumTreeDepth = Limits.Parser.MaximumTreeDepth;
             _editor = new MessageEditor(message.Styles, body, _options, new EditHistory(document, Limits.MaximumHistorySize));
-            _editor.Session.SetCaret(new DomPosition(body, 0));
+            var session = _editor.Session;
+
+            // If the message begins with a table, the caret has to be in a cell. A selection of cells could not start in front of the table.
+            session.SetCaret(session.Paragraphs.FindFirst()?.FindPosition(0) ?? new DomPosition(body, 0));
             ApplyFormatting();
         }
 

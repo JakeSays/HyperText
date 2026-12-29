@@ -167,6 +167,25 @@ public sealed class TableEditingTests
         });
     }
 
+    // The selection starts at the caret of a new message, which begins with the table. The last cell is selected as a whole.
+    [Fact]
+    public Task MergesCellsSelectedWithKeys()
+    {
+        const string LastRow = "<tr><td>Three</td><td>Four</td></tr>";
+        return EditorWindow.Run($"<table><tbody><tr><td>One</td><td>Two</td></tr>{LastRow}</tbody></table>", static window =>
+        {
+            const int KeyCount = 5;
+            for (var i = 0; i < KeyCount; i++)
+            {
+                window.Press(Key.Right, KeyModifiers.Shift);
+            }
+
+            Assert.Equal("One\tTwo", window.Editor.SelectedText);
+            Assert.True(window.Editor.Execute(EditCommands.MergeCells));
+            Assert.Contains("colspan=\"2\"", window.Markup);
+        });
+    }
+
     private static string CreateTable(int firstWidth, int secondWidth)
     {
         return "<table style=\"border-spacing: 0\"><tbody>"
