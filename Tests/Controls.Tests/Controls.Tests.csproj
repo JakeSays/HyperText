@@ -14,6 +14,7 @@
 
     <ItemGroup>
         <Compile Include="../Painting.Tests/Images/GifBuilder.cs" Link="GifBuilder.cs" />
+        <None Include="../Painting.Tests/TestData/Avif/animation.avif" Link="TestData/animation.avif" CopyToOutputDirectory="PreserveNewest" />
         <None Include="../Painting.Tests/TestData/Fonts/mark-a.ttf" Link="TestData/mark-a.ttf" CopyToOutputDirectory="PreserveNewest" />
     </ItemGroup>
 
