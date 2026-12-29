@@ -178,8 +178,8 @@ public abstract partial class MessageControl : Control
         AffectsMeasure<MessageControl>(ColorSchemeProperty, UnsupportedDarkModeProperty, DarkBackgroundProperty, DarkTextProperty);
         AffectsMeasure<MessageControl>(PlayAnimationsProperty, AnimationLoopCountProperty);
         AffectsRender<MessageControl>(PlayAnimationsProperty, AnimationLoopCountProperty);
-        AffectsMeasure<MessageControl>(OverlayScrollBarsProperty);
-        AffectsRender<MessageControl>(OverlayScrollBarsProperty);
+        AffectsMeasure<MessageControl>(OverlayScrollBarsProperty, ShowImagePlaceholdersProperty);
+        AffectsRender<MessageControl>(OverlayScrollBarsProperty, ShowImagePlaceholdersProperty);
         AffectsRender<MessageControl>(ZoomProperty, DefaultFontFamilyProperty, DefaultFontSizeProperty, UserStyleSheetProperty);
         AffectsRender<MessageControl>(ColorSchemeProperty, UnsupportedDarkModeProperty, DarkBackgroundProperty, DarkTextProperty);
         ClipToBoundsProperty.OverrideDefaultValue<MessageControl>(true);
@@ -386,6 +386,7 @@ public abstract partial class MessageControl : Control
             AnimationLoopCount,
             scrollbarKind,
             FieldsEnabled,
-            FieldLabels.Texts);
+            FieldLabels.Texts,
+            ShowImagePlaceholders);
     }
 }

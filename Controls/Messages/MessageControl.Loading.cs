@@ -33,6 +33,25 @@ public abstract partial class MessageControl
     public static readonly DirectProperty<MessageControl, bool> IsLoadingResourcesProperty =
         AvaloniaProperty.RegisterDirect<MessageControl, bool>(nameof(IsLoadingResources), control => control.IsLoadingResources);
 
+    /// <summary>Defines the property <see cref="ShowImagePlaceholders" />.</summary>
+    public static readonly StyledProperty<bool> ShowImagePlaceholdersProperty =
+        AvaloniaProperty.Register<MessageControl, bool>(nameof(ShowImagePlaceholders), true);
+
+    /// <summary>
+    /// Whether an image that the host has not downloaded appears as a frame with a small picture and the alternative text. If the message
+    /// defines the size of the image, the frame already has it, so the text does not move when the image arrives. Otherwise, such an image looks
+    /// broken. The default is true.
+    /// </summary>
+    /// <remarks>
+    /// This applies to the images for which the host returns <see cref="ResourceContent.NotDownloaded" />, and to all missing images if there is no
+    /// <see cref="ResourceProvider" />.
+    /// </remarks>
+    public bool ShowImagePlaceholders
+    {
+        get => GetValue(ShowImagePlaceholdersProperty);
+        set => SetValue(ShowImagePlaceholdersProperty, value);
+    }
+
     /// <summary>
     /// Whether the message still waits for images, style sheets or fonts from the <see cref="ResourceProvider" />. This starts with each new
     /// message, and ends when all files are visible or not available. A host can wait for this before it displays the control.
@@ -253,6 +272,10 @@ public abstract partial class MessageControl
         {
             message.Images.AddFailure(request.Address);
         }
+        else if (content == ResourceContent.NotDownloaded)
+        {
+            message.Images.Postpone(request.Address);
+        }
         else
         {
             // Large images need a while, so this happens in the background as well.
@@ -307,12 +330,16 @@ public abstract partial class MessageControl
         }
     }
 
-    // The code of the host can fail for many reasons, for example if the network is missing. The message then lacks the file.
+    // The code of the host can fail for many reasons, for example if the network is missing. The message then lacks the file. Only images have a
+    // placeholder, so all other files are either there or missing.
     internal static async Task<ResourceContent?> LoadFile(ResourceProvider provider, ResourceRequest request, CancellationToken cancellationToken)
     {
         try
         {
-            return await provider.Load(request, cancellationToken);
+            var content = await provider.Load(request, cancellationToken);
+            return content == ResourceContent.NotDownloaded && request.Kind is not ResourceKind.Image
+                ? null
+                : content;
         }
         catch (Exception exception) when (exception is not OutOfMemoryException)
         {

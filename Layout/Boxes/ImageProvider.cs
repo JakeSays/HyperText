@@ -12,8 +12,12 @@ internal class ImageProvider
     // The small picture beside the alternative text of an image
     public virtual ReplacedContent? MissingIcon => null;
 
+    // The small picture in the placeholder of an image
+    public virtual ReplacedContent? PlaceholderIcon => null;
+
     // The content of an element such as "img", or null if there is none yet. If the host does not deliver the image at all, the
-    // result is "ReplacedContent.Unavailable", and the element displays its alternative text.
+    // result is "ReplacedContent.Unavailable", and the element displays its alternative text. If the host only delivers it later,
+    // the result is "ReplacedContent.Postponed".
     public virtual ReplacedContent? FindContent(Element element)
     {
         return null;

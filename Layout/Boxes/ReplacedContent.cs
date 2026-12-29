@@ -13,6 +13,9 @@ internal sealed class ReplacedContent
     // An image that does not exist, or that the user has blocked
     public static readonly ReplacedContent Unavailable = new(0, 0);
 
+    // An image that the host has not downloaded, although it could
+    public static readonly ReplacedContent Postponed = CreatePostponed(0, 0);
+
     // An image that fills the place that it gets, because its file does not define any size
     public static readonly ReplacedContent Undefined = new(null, null, 0, 0);
 
@@ -30,6 +33,9 @@ internal sealed class ReplacedContent
 
     // The object that the painter draws
     public object? Image { get; }
+
+    // Whether a placeholder fills the box until the host downloads the image.
+    public bool IsPostponed { get; }
 
     public bool HasRatio => _ratioWidth is > 0 && _ratioHeight is > 0;
 
@@ -51,6 +57,18 @@ internal sealed class ReplacedContent
         _firstPart = first;
         _secondPart = second;
         _secondWeight = secondWeight;
+    }
+
+    private ReplacedContent(float width, float height, bool isPostponed)
+        : this(width, height)
+    {
+        IsPostponed = isPostponed;
+    }
+
+    // An image whose file is missing. The size comes from the markup, and is zero if that does not define it.
+    public static ReplacedContent CreatePostponed(float width, float height)
+    {
+        return new ReplacedContent(width, height, true);
     }
 
     // The size of a mixture of two images is between those of both.

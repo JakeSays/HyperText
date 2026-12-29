@@ -26,6 +26,7 @@ public abstract partial class MessageControl
         var settings = new PrintableMessage("")
         {
             ResourceProvider = ResourceProvider,
+            ShowImagePlaceholders = ShowImagePlaceholders,
             DefaultFontFamily = DefaultFontFamily,
             DefaultFontSize = DefaultFontSize,
             UserStyleSheet = UserStyleSheet,

@@ -36,6 +36,11 @@ public sealed class PaginationTests
                 return Task.FromResult<ResourceContent?>(new ResourceContent(Encoding.UTF8.GetBytes("div { height: 30px; background: url(cid:late); print-color-adjust: exact }")));
             }
 
+            if (request.Text.Contains("later", StringComparison.Ordinal))
+            {
+                return Task.FromResult<ResourceContent?>(ResourceContent.NotDownloaded);
+            }
+
             var content = request.Text.Contains("missing", StringComparison.Ordinal)
                 ? null
                 : new ResourceContent(CreatePicture(SKColors.Blue));
@@ -181,6 +186,24 @@ public sealed class PaginationTests
         var pages = await PaginatedMessage.Create(message, CreateOptions(), Token);
         Assert.Equal("blue white", Describe(pages));
         Assert.Equal(["cid:first", "cid:late", "cid:missing", "cid:style"], provider.Requests.Order());
+    }
+
+    // An image that is not downloaded has its place on paper too. If it looks broken instead, its text only needs a single line.
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public async Task PlaceholdersArePrinted(bool hasPlaceholders)
+    {
+        var message = new PrintableMessage($"{Reset}<img src='cid:later' width=100 height=60 alt='text' style='vertical-align: top'>{Blue}")
+        {
+            ResourceProvider = new PictureProvider(),
+            ShowImagePlaceholders = hasPlaceholders,
+        };
+        var pages = await PaginatedMessage.Create(message, CreateOptions(), Token);
+        var textEnd = PagePixels.FindColor(pages, 0, new PixelPoint(50, 40));
+        Assert.Equal(!hasPlaceholders, textEnd == Colors.Blue);
+        Assert.Equal(Colors.Blue, PagePixels.FindColor(pages, 0, new PixelPoint(50, 70)));
+        Assert.Equal(hasPlaceholders, PagePixels.FindColor(pages, 0, new PixelPoint(50, 0)) != Colors.White);
     }
 
     [Fact]

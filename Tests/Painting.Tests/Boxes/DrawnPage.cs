@@ -90,6 +90,12 @@ internal sealed class DrawnPage : IDisposable
     public void AddFile(string address, string file)
     {
         Images.Add(address, Encoding.UTF8.GetBytes(file));
+        UpdateFiles();
+    }
+
+    // Draws the page again after the host has reported something about its files.
+    public void UpdateFiles()
+    {
         _renderer.InvalidateBoxes();
         Draw();
     }

@@ -5,6 +5,12 @@ namespace Std.Html.Controls.Resources;
 /// <summary>A file that the host has loaded.</summary>
 public sealed class ResourceContent
 {
+    /// <summary>
+    /// Stands for an image that the host has not downloaded, for example because the user has not allowed it yet. The image gets a placeholder
+    /// instead of the picture for a broken one. After <see cref="Messages.MessageControl.ReloadResources" />, the control requests it again.
+    /// </summary>
+    public static ResourceContent NotDownloaded { get; } = new(default);
+
     /// <summary>The bytes of the file.</summary>
     public ReadOnlyMemory<byte> Data { get; }
 

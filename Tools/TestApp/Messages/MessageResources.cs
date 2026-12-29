@@ -64,7 +64,7 @@ internal sealed class MessageResources : ResourceProvider
         if (!AllowsRemoteFiles)
         {
             Interlocked.Increment(ref _blockedCount);
-            return null;
+            return ResourceContent.NotDownloaded;
         }
 
         using var response = await Client.GetAsync(address, cancellationToken);

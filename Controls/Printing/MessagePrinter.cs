@@ -54,6 +54,7 @@ internal sealed class MessagePrinter : IDisposable
         };
         _renderer.Images.HasStillImages = true;
         _renderer.Images.IsBlocking = message.ResourceProvider is null;
+        _renderer.Images.HasPlaceholders = message.ShowImagePlaceholders;
         _renderer.Fonts.IsBlocking = message.ResourceProvider is null;
         _renderer.Styles.ChangeUserSheet(options.CreateStyleSheet(message.UserStyleSheet));
     }
@@ -153,13 +154,18 @@ internal sealed class MessagePrinter : IDisposable
     private async Task AddImage(ResourceProvider provider, ImageRequest image, CancellationToken cancellationToken)
     {
         var request = new ResourceRequest(ResourceKind.Image, image.Text, image.Address, image.Width, image.Height);
-        if (await MessageControl.LoadFile(provider, request, cancellationToken) is { } content)
+        var content = await MessageControl.LoadFile(provider, request, cancellationToken);
+        if (content is null)
         {
-            await Task.Run(() => _renderer.Images.Add(request.Address, content.Data));
+            _renderer.Images.AddFailure(request.Address);
+        }
+        else if (content == ResourceContent.NotDownloaded)
+        {
+            _renderer.Images.Postpone(request.Address);
         }
         else
         {
-            _renderer.Images.AddFailure(request.Address);
+            await Task.Run(() => _renderer.Images.Add(request.Address, content.Data));
         }
     }
 

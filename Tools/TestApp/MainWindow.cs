@@ -143,6 +143,9 @@ internal sealed class MainWindow : Window
             : UnsupportedDarkMode.ShowAsDesigned;
         var animationBox = new CheckBox { Content = "Animations", IsChecked = true };
         animationBox.IsCheckedChanged += (_, _) => _viewer.PlayAnimations = animationBox.IsChecked is true;
+        var placeholderBox = new CheckBox { Content = "Placeholders", IsChecked = true };
+        ToolTip.SetTip(placeholderBox, "Show a frame in place of images that are not downloaded");
+        placeholderBox.IsCheckedChanged += (_, _) => _viewer.ShowImagePlaceholders = placeholderBox.IsChecked is true;
         var formBox = new CheckBox { Content = "Forms" };
         ToolTip.SetTip(formBox, "Fill out the forms in messages");
         formBox.IsCheckedChanged += (_, _) => _viewer.InputEnabled = formBox.IsChecked is true;
@@ -170,6 +173,7 @@ internal sealed class MainWindow : Window
                 recolorBox,
                 animationBox,
                 loopBox,
+                placeholderBox,
                 formBox,
                 settingsButton,
                 _chromeButton,

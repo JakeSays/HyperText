@@ -131,27 +131,8 @@ internal sealed partial class GeneratedStyles
         if (hasBorder)
         {
             box.BoxSizing = CssValueKeyword.BorderBox;
-            var width = MathF.Truncate(image.EffectiveZoom);
-            var color = new StyleColor(CssColor.CreateFromBytes(Silver));
-            var border = builder.ChangeBorder();
-            border.BorderTopWidth = width;
-            border.BorderRightWidth = width;
-            border.BorderBottomWidth = width;
-            border.BorderLeftWidth = width;
-            border.BorderTopStyle = CssValueKeyword.Solid;
-            border.BorderRightStyle = CssValueKeyword.Solid;
-            border.BorderBottomStyle = CssValueKeyword.Solid;
-            border.BorderLeftStyle = CssValueKeyword.Solid;
-            border.BorderTopColor = color;
-            border.BorderRightColor = color;
-            border.BorderBottomColor = color;
-            border.BorderLeftColor = color;
-            var padding = StyleLength.CreatePixels(image.EffectiveZoom);
-            var edges = builder.ChangeEdge();
-            edges.PaddingTop = padding;
-            edges.PaddingRight = padding;
-            edges.PaddingBottom = padding;
-            edges.PaddingLeft = padding;
+            SetBorder(builder, MathF.Truncate(image.EffectiveZoom), new StyleColor(CssColor.CreateFromBytes(Silver)));
+            SetPadding(builder.ChangeEdge(), StyleLength.CreatePixels(image.EffectiveZoom));
         }
 
         return new ComputedStyle(builder);
@@ -216,7 +197,7 @@ internal sealed partial class GeneratedStyles
             {
                 // The height of the letters is not always proportional to the size of the font. Every attempt needs its own builder, because a
                 // font belongs to the properties of a finished style.
-                var attempt = ChangeFontSize(style, fontSize);
+                var attempt = CreateWithFontSize(style, fontSize);
                 if (fonts.GetMetrics(attempt).CapHeight <= height)
                 {
                     style = attempt;
@@ -272,7 +253,8 @@ internal sealed partial class GeneratedStyles
         return new ComputedStyle(builder);
     }
 
-    private ComputedStyle ChangeFontSize(ComputedStyle style, float fontSize)
+    // The same text with a font of another size
+    public ComputedStyle CreateWithFontSize(ComputedStyle style, float fontSize)
     {
         var builder = Copy(style);
         var font = builder.ChangeFont();

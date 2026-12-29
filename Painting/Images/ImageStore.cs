@@ -20,6 +20,7 @@ internal sealed class ImageStore : ImageProvider
 {
     private const string IconName = "BrokenImage.png";
     private const string LargeIconName = "BrokenImageLarge.png";
+    private const string PlaceholderIconName = "ImagePlaceholder.svg";
 
     // Everything after this only selects a part of a file.
     private const char FragmentMark = '#';
@@ -35,6 +36,15 @@ internal sealed class ImageStore : ImageProvider
     // An image is null if the host does not deliver it.
     private readonly Dictionary<string, ImageFile?> _images = new(StringComparer.Ordinal);
     private readonly Dictionary<string, ImageRequest> _requests = new(StringComparer.Ordinal);
+
+    // The images that the host loads at the moment
+    private readonly HashSet<string> _pendingAddresses = new(StringComparer.Ordinal);
+
+    // The images that the host has not downloaded. The page only requests them again after a call of "ForgetFailures".
+    private readonly HashSet<string> _postponedAddresses = new(StringComparer.Ordinal);
+
+    // The images with a placeholder, which stays visible during the download.
+    private readonly HashSet<string> _placeholderAddresses = new(StringComparer.Ordinal);
 
     // The SVG files whose elements the page uses
     private readonly Dictionary<string, SvgFile> _drawings = new(StringComparer.Ordinal);
@@ -56,6 +66,19 @@ internal sealed class ImageStore : ImageProvider
 
     // Whether an image that the host has not added yet counts as missing. Otherwise its place stays empty until it arrives.
     public bool IsBlocking { get; set; }
+
+    // Whether an image that is not downloaded has a placeholder. Otherwise it looks the same as a missing one.
+    public bool HasPlaceholders { get; set; }
+
+    // This drawing belongs to the thread of the page, and is sharp in every size.
+    public override ReplacedContent? PlaceholderIcon
+    {
+        get
+        {
+            field ??= SvgFile.Create(ReadResource(PlaceholderIconName), this)?.CreateContent(1);
+            return field;
+        }
+    }
 
     public override ReplacedContent? MissingIcon
     {
@@ -110,6 +133,7 @@ internal sealed class ImageStore : ImageProvider
                 if (image is not null && !_images.ContainsKey(address))
                 {
                     _images.Add(address, CopyImage(image));
+                    _requests.Remove(address);
                 }
             }
         }
@@ -215,6 +239,18 @@ internal sealed class ImageStore : ImageProvider
         SetImage(address, null);
     }
 
+    // The host has not downloaded the image, but could do so later.
+    public void Postpone(string address)
+    {
+        lock (_lock)
+        {
+            _pendingAddresses.Remove(address);
+            _requests.Remove(address);
+            _postponedAddresses.Add(address);
+            _placeholderAddresses.Add(address);
+        }
+    }
+
     private ImageFile? Decode(ReadOnlySpan<byte> file, bool isSvg)
     {
         if (isSvg)
@@ -243,15 +279,19 @@ internal sealed class ImageStore : ImageProvider
             _images[address] = image;
             _drawings.Remove(address);
             _requests.Remove(address);
+            _pendingAddresses.Remove(address);
+            _postponedAddresses.Remove(address);
+            _placeholderAddresses.Remove(address);
         }
     }
 
-    // Returns the images that the host still has to deliver. Each one appears only once.
+    // Returns the images that the host still has to deliver. Each one appears only once until the host reports its result.
     public List<ImageRequest> TakeRequests()
     {
         lock (_lock)
         {
             var requests = new List<ImageRequest>(_requests.Values);
+            _pendingAddresses.UnionWith(_requests.Keys);
             _requests.Clear();
             return requests;
         }
@@ -262,6 +302,7 @@ internal sealed class ImageStore : ImageProvider
     {
         lock (_lock)
         {
+            _postponedAddresses.Clear();
             foreach (var (address, image) in _images)
             {
                 if (image is null)
@@ -312,7 +353,7 @@ internal sealed class ImageStore : ImageProvider
         // The host can perhaps recognize an address even if it is not valid.
         var address = element.Document.ResolveAddress(text)?.Href ?? text;
         var request = new ImageRequest(text, RemoveFragment(address), FindSize(element, HtmlAttribute.Width), FindSize(element, HtmlAttribute.Height));
-        var content = Find(request, FindFragment(address), source.Density, (element.RenderingData as ElementStyle)?.Style);
+        var content = Find(request, FindFragment(address), source.Density, (element.RenderingData as ElementStyle)?.Style, HasPlaceholders);
         return element is ObjectElement or EmbedElement && content?.Image is SvgFileView file
             ? file.Frame.CreateContent(source.Density)
             : content;
@@ -320,7 +361,7 @@ internal sealed class ImageStore : ImageProvider
 
     public override ReplacedContent? FindImage(string address, ComputedStyle? style = null)
     {
-        return Find(new ImageRequest(address, RemoveFragment(address), null, null), FindFragment(address), 1, style);
+        return Find(new ImageRequest(address, RemoveFragment(address), null, null), FindFragment(address), 1, style, false);
     }
 
     public override ReplacedContent? FindImage(CssValue value, ComputedStyle style)
@@ -368,15 +409,16 @@ internal sealed class ImageStore : ImageProvider
 
     private static ImageFile? LoadIcon(string name)
     {
-        using var stream = typeof(ImageStore).Assembly.GetManifestResourceStream(name);
-        if (stream is null)
-        {
-            return null;
-        }
+        return ImageDecoder.Decode(ReadResource(name), RenderingLimits.DefaultMaximumPixelCount);
+    }
 
+    private static byte[] ReadResource(string name)
+    {
+        using var stream = typeof(ImageStore).Assembly.GetManifestResourceStream(name)
+            ?? throw new InvalidOperationException($"The resource '{name}' is missing.");
         using var file = new MemoryStream();
         stream.CopyTo(file);
-        return ImageDecoder.Decode(file.ToArray(), RenderingLimits.DefaultMaximumPixelCount);
+        return file.ToArray();
     }
 
     private static float? FindSize(Element element, HtmlAttribute attribute)
@@ -417,7 +459,11 @@ internal sealed class ImageStore : ImageProvider
 
         if (!DataAddress.IsData(request.Address))
         {
-            _requests.TryAdd(request.Address, request);
+            if (!_pendingAddresses.Contains(request.Address) && !_postponedAddresses.Contains(request.Address))
+            {
+                _requests.TryAdd(request.Address, request);
+            }
+
             return false;
         }
 
@@ -428,16 +474,27 @@ internal sealed class ImageStore : ImageProvider
         return true;
     }
 
-    private ReplacedContent? Find(ImageRequest request, string fragment, float density, ComputedStyle? style)
+    // What an image consists of while its file is missing, or null if its place stays empty. The caller has the lock.
+    private ReplacedContent? FindSubstitute(string address, bool canHavePlaceholder)
+    {
+        if (canHavePlaceholder && (IsBlocking || _placeholderAddresses.Contains(address)))
+        {
+            return ReplacedContent.Postponed;
+        }
+
+        return IsBlocking || _postponedAddresses.Contains(address)
+            ? ReplacedContent.Unavailable
+            : null;
+    }
+
+    private ReplacedContent? Find(ImageRequest request, string fragment, float density, ComputedStyle? style, bool canHavePlaceholder)
     {
         ImageFile? image;
         lock (_lock)
         {
             if (!FindFile(request, out image))
             {
-                return IsBlocking
-                    ? ReplacedContent.Unavailable
-                    : null;
+                return FindSubstitute(request.Address, canHavePlaceholder);
             }
         }
 

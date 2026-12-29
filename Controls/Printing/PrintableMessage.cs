@@ -22,6 +22,11 @@ public sealed class PrintableMessage
     /// <summary>Supplies images and other files. If it is null, only those in the message itself are printed.</summary>
     public ResourceProvider? ResourceProvider { get; set; }
 
+    /// <summary>
+    /// Whether an image that the host has not downloaded has a placeholder, as in <see cref="MessageControl.ShowImagePlaceholders" />. The default is true.
+    /// </summary>
+    public bool ShowImagePlaceholders { get; set; } = true;
+
     /// <summary>The font if the message does not choose one. The default is Times New Roman.</summary>
     public string DefaultFontFamily { get; set; } = DefaultFamily;
 

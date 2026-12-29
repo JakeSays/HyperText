@@ -17,16 +17,25 @@ public sealed class ResourceLoadingTests
     {
         private readonly Dictionary<string, TaskCompletionSource<ResourceContent?>> _requests = new(StringComparer.Ordinal);
 
+        // The addresses in the order of the requests
+        public List<string> Addresses { get; } = [];
+
         public override Task<ResourceContent?> Load(ResourceRequest request, CancellationToken cancellationToken)
         {
             var source = new TaskCompletionSource<ResourceContent?>();
-            _requests.Add(request.Text, source);
+            Addresses.Add(request.Text);
+            _requests[request.Text] = source;
             return source.Task;
         }
 
         public bool IsRequested(string text)
         {
             return _requests.ContainsKey(text);
+        }
+
+        public void Postpone(string text)
+        {
+            _requests[text].SetResult(ResourceContent.NotDownloaded);
         }
 
         public void Deliver(string text, byte[]? content)
@@ -105,6 +114,68 @@ public sealed class ResourceLoadingTests
             Assert.True(window.Viewer.IsLoadingResources);
             provider.Deliver("cid:second", CreatePicture());
             await window.WaitForFiles();
+        });
+    }
+
+    // A picture that arrives changes the layout, but the host already loads the others.
+    [Fact]
+    public Task EachFileIsRequestedOnce()
+    {
+        return ViewerWindow.Run("", async window =>
+        {
+            var provider = new SlowProvider();
+            window.Viewer.ResourceProvider = provider;
+            await window.Viewer.Load("<img src='cid:first'><img src='cid:second'><img src='cid:third'>");
+            Dispatcher.UIThread.RunJobs();
+            provider.Deliver("cid:first", CreatePicture());
+            await Task.Delay(50, TestContext.Current.CancellationToken);
+            Dispatcher.UIThread.RunJobs();
+            provider.Deliver("cid:second", CreatePicture());
+            await Task.Delay(50, TestContext.Current.CancellationToken);
+            Dispatcher.UIThread.RunJobs();
+            Assert.Equal(["cid:first", "cid:second", "cid:third"], provider.Addresses);
+
+            provider.Deliver("cid:third", null);
+            await window.WaitForFiles();
+            window.Viewer.ReloadResources();
+            Dispatcher.UIThread.RunJobs();
+            Assert.Equal(["cid:first", "cid:second", "cid:third", "cid:third"], provider.Addresses);
+        });
+    }
+
+    // The size of the message stays the same from the start to the end, although the text is as wide as the image.
+    [Fact]
+    public Task PlaceholderKeepsThePlaceOfAnImage()
+    {
+        return ViewerWindow.Run("", async window =>
+        {
+            var provider = new SlowProvider();
+            window.Viewer.ResourceProvider = provider;
+            await window.Viewer.Load("<style>body { margin: 0 }</style><img src='cid:a' width=20 height=20 style='display: block'><p>text</p>");
+            Dispatcher.UIThread.RunJobs();
+            var height = window.Viewer.DesiredSize.Height;
+            provider.Postpone("cid:a");
+            await window.WaitForFiles();
+            Assert.Equal(height, window.Viewer.DesiredSize.Height);
+            Assert.Equal(Color.FromRgb(0xF2, 0xF2, 0xF2), window.FindPixel(2, 2));
+
+            window.Viewer.ShowImagePlaceholders = false;
+            Dispatcher.UIThread.RunJobs();
+            Assert.NotEqual(Color.FromRgb(0xF2, 0xF2, 0xF2), window.FindPixel(2, 2));
+            window.Viewer.ShowImagePlaceholders = true;
+            Dispatcher.UIThread.RunJobs();
+            Assert.Equal(Color.FromRgb(0xF2, 0xF2, 0xF2), window.FindPixel(2, 2));
+
+            // The placeholder stays during the download.
+            window.Viewer.ReloadResources();
+            Dispatcher.UIThread.RunJobs();
+            Assert.Equal(2, provider.Addresses.Count);
+            Assert.True(window.Viewer.IsLoadingResources);
+            Assert.Equal(Color.FromRgb(0xF2, 0xF2, 0xF2), window.FindPixel(2, 2));
+            provider.Deliver("cid:a", CreatePicture());
+            await window.WaitForFiles();
+            Assert.Equal(height, window.Viewer.DesiredSize.Height);
+            Assert.Equal(Colors.Red, window.FindPixel(2, 2));
         });
     }
 

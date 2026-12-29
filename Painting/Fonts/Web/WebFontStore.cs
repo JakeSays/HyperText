@@ -17,6 +17,9 @@ internal sealed class WebFontStore
     // A file is null if the host does not deliver it, or if it is damaged.
     private readonly Dictionary<string, WebFontFile?> _files = new(StringComparer.Ordinal);
     private readonly Dictionary<string, WebFontRequest> _requests = new(StringComparer.Ordinal);
+
+    // The fonts that the host loads at the moment
+    private readonly HashSet<string> _pendingAddresses = new(StringComparer.Ordinal);
     private int _changeCount;
 
     // Whether a font that the host has not added yet counts as missing.
@@ -63,7 +66,7 @@ internal sealed class WebFontStore
     {
         lock (_lock)
         {
-            if (!_files.ContainsKey(request.Address))
+            if (!_files.ContainsKey(request.Address) && !_pendingAddresses.Contains(request.Address))
             {
                 _requests.TryAdd(request.Address, request);
             }
@@ -105,12 +108,13 @@ internal sealed class WebFontStore
         }
     }
 
-    // Returns the fonts that the host still has to deliver. Each one appears only once.
+    // Returns the fonts that the host still has to deliver. Each one appears only once until the host reports its result.
     public List<WebFontRequest> TakeRequests()
     {
         lock (_lock)
         {
             var requests = new List<WebFontRequest>(_requests.Values);
+            _pendingAddresses.UnionWith(_requests.Keys);
             _requests.Clear();
             return requests;
         }
@@ -144,6 +148,7 @@ internal sealed class WebFontStore
         {
             _files[address] = file;
             _requests.Remove(address);
+            _pendingAddresses.Remove(address);
             _changeCount++;
         }
     }

@@ -20,7 +20,7 @@ internal static class MissingImage
     // The icon needs this many pixels together with the border and the padding of the frame.
     private const float SmallestFrameSize = 18;
 
-    public static LayoutContainer Create(LayoutTree tree, Element image, ComputedStyle style)
+    public static LayoutContainer Create(LayoutTree tree, Element image, ComputedStyle style, ReplacedContent? icon)
     {
         var width = style.Box.Width;
         var height = style.Box.Height;
@@ -55,7 +55,7 @@ internal static class MissingImage
         if (hasIcon)
         {
             var iconStyle = tree.Styles.CreateMissingImageIcon(container.Style, IconSize);
-            container.Add(new LayoutReplaced(tree, null, iconStyle, tree.Images.MissingIcon ?? ReplacedContent.Missing));
+            container.Add(new LayoutReplaced(tree, null, iconStyle, icon ?? ReplacedContent.Missing));
         }
 
         if (!string.IsNullOrEmpty(text))

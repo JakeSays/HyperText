@@ -596,7 +596,8 @@ internal sealed partial class LayoutTreeBuilder
         if (_tree.Images.HasPicture(element))
         {
             var content = _tree.Images.FindContent(element) ?? ReplacedContent.Missing;
-            return content != ReplacedContent.Unavailable || element is EmbedElement
+            var isAvailable = content != ReplacedContent.Unavailable && !content.IsPostponed;
+            return isAvailable || element is EmbedElement
                 ? new LayoutReplaced(_tree, element, style, content)
                 : null;
         }
@@ -614,11 +615,16 @@ internal sealed partial class LayoutTreeBuilder
         }
 
         var content = _tree.Images.FindContent(image);
+        if (content is { IsPostponed: true })
+        {
+            return ImagePlaceholder.Create(_tree, image, style, _tree.Images.NeedsLayoutWidth(image));
+        }
+
         var hasSource = !string.IsNullOrEmpty(image.GetAttribute(HtmlAttribute.Src)) || image.HasAttribute(HtmlAttribute.Srcset);
         var isUnavailable = content == ReplacedContent.Unavailable
             || (content is null && !hasSource && !string.IsNullOrEmpty(MissingImage.FindText(image, _tree.Texts)));
         return isUnavailable
-            ? MissingImage.Create(_tree, image, style)
+            ? MissingImage.Create(_tree, image, style, _tree.Images.MissingIcon)
             : new LayoutReplaced(_tree, image, style, content ?? ReplacedContent.Missing, needsLayoutWidth: _tree.Images.NeedsLayoutWidth(image));
     }
 

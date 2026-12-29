@@ -74,6 +74,7 @@ internal sealed class Message : IDisposable
         };
         Styles.ChangeUserSheet(settings.StyleSheet);
         Styles.InputEnabled = settings.InputEnabled;
+        Images.HasPlaceholders = settings.HasImagePlaceholders;
         ChangeClock(settings);
     }
 
@@ -235,6 +236,12 @@ internal sealed class Message : IDisposable
             if (settings.StyleSheet != _settings.StyleSheet)
             {
                 Styles.ChangeUserSheet(settings.StyleSheet);
+            }
+
+            if (settings.HasImagePlaceholders != _settings.HasImagePlaceholders)
+            {
+                Images.HasPlaceholders = settings.HasImagePlaceholders;
+                _renderer.InvalidateBoxes();
             }
 
             _settings = settings;

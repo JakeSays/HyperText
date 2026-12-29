@@ -58,6 +58,9 @@ internal sealed class PageSettings : IEquatable<PageSettings>
     // The words in form fields
     public FieldTexts FieldTexts { get; }
 
+    // Whether images that the host has not downloaded have a placeholder.
+    public bool HasImagePlaceholders { get; }
+
     public PageSettings(
         double width,
         double windowHeight,
@@ -72,8 +75,10 @@ internal sealed class PageSettings : IEquatable<PageSettings>
         int? animationLoopCount,
         ScrollbarKind scrollbarKind,
         bool inputEnabled,
-        FieldTexts fieldTexts)
+        FieldTexts fieldTexts,
+        bool hasImagePlaceholders)
     {
+        HasImagePlaceholders = hasImagePlaceholders;
         ScrollbarKind = scrollbarKind;
         InputEnabled = inputEnabled;
         FieldTexts = fieldTexts;
@@ -120,7 +125,8 @@ internal sealed class PageSettings : IEquatable<PageSettings>
             && AnimationLoopCount == other.AnimationLoopCount
             && ScrollbarKind == other.ScrollbarKind
             && InputEnabled == other.InputEnabled
-            && FieldTexts == other.FieldTexts;
+            && FieldTexts == other.FieldTexts
+            && HasImagePlaceholders == other.HasImagePlaceholders;
     }
 
     public override bool Equals(object? obj)
@@ -138,6 +144,6 @@ internal sealed class PageSettings : IEquatable<PageSettings>
             IsDark,
             HashCode.Combine(DarkPalette, Fonts, StyleSheet),
             FontSize,
-            HashCode.Combine(PlaysAnimations, AnimationLoopCount, ScrollbarKind, InputEnabled, FieldTexts));
+            HashCode.Combine(PlaysAnimations, AnimationLoopCount, ScrollbarKind, InputEnabled, FieldTexts, HasImagePlaceholders));
     }
 }

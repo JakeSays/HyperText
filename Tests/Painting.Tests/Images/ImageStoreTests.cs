@@ -54,6 +54,50 @@ public sealed class ImageStoreTests
         Assert.Equal("cid:a", Assert.Single(page.Images.TakeRequests()).Address);
     }
 
+    // The host already loads the image, so another layout does not request it again.
+    [Fact]
+    public void PageDoesNotRequestPendingFileAgain()
+    {
+        using var page = new DrawnPage("<img id=a src=\"cid:a\">");
+        Assert.Single(page.Images.TakeRequests());
+        page.UpdateFiles();
+        Assert.Empty(page.Images.TakeRequests());
+
+        page.Images.ForgetFailures();
+        page.UpdateFiles();
+        Assert.Empty(page.Images.TakeRequests());
+    }
+
+    // An image that is not downloaded keeps its placeholder until the host has a result.
+    [Fact]
+    public void PostponedFileCanBeRequestedAgain()
+    {
+        using var page = new DrawnPage("<img id=a src=\"cid:a\">");
+        var image = page.GetElement("a");
+        page.Images.HasPlaceholders = true;
+        page.Images.TakeRequests();
+        page.Images.Postpone("cid:a");
+        Assert.True(page.Images.FindContent(image)!.IsPostponed);
+        Assert.Empty(page.Images.TakeRequests());
+
+        page.Images.ForgetFailures();
+        Assert.True(page.Images.FindContent(image)!.IsPostponed);
+        Assert.Equal("cid:a", Assert.Single(page.Images.TakeRequests()).Address);
+
+        page.Images.AddFailure("cid:a");
+        Assert.Same(ReplacedContent.Unavailable, page.Images.FindContent(image));
+    }
+
+    [Fact]
+    public void PostponedFileIsMissingWithoutPlaceholders()
+    {
+        using var page = new DrawnPage("<img id=a src=\"cid:a\">");
+        page.Images.TakeRequests();
+        page.Images.Postpone("cid:a");
+        Assert.Same(ReplacedContent.Unavailable, page.Images.FindContent(page.GetElement("a")));
+        Assert.Same(ReplacedContent.Unavailable, page.Images.FindImage("cid:a"));
+    }
+
     // On paper, nothing arrives later.
     [Fact]
     public void StoreCanTreatMissingFileAsFailure()
@@ -100,7 +144,6 @@ public sealed class ImageStoreTests
         Assert.True(screen.Images.HasAnimations);
 
         using var paper = new DrawnPage("<img id=a src=\"cid:a\"><img id=b src=\"cid:b\"><img id=c src=\"cid:c\">");
-        paper.Images.TakeRequests();
         paper.Images.HasStillImages = true;
         paper.Images.CopyImages(screen.Images);
         Assert.False(paper.Images.HasAnimations);

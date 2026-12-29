@@ -114,7 +114,25 @@ internal sealed class LayoutReplaced : LayoutBox
             ExclusionSpace = space.ExclusionSpace,
             IntrinsicBlockSize = geometry.BorderBoxSize.Block,
         };
+        if (Content is { IsPostponed: true })
+        {
+            AddPlaceholder(builder, geometry);
+        }
+
         return builder.Build();
+    }
+
+    // The boxes depend on the size, so each layout creates new ones. They only exist for the painter.
+    private void AddPlaceholder(BoxFragmentBuilder builder, BoxGeometry geometry)
+    {
+        var size = geometry.BorderBoxSize.Shrink(geometry.BorderPadding);
+        if (ImagePlaceholder.CreateContent(this, size) is not { } box)
+        {
+            return;
+        }
+
+        var space = new ConstraintSpaceBuilder(Style.Direction, true) { AvailableSize = size, IsFixedInlineSize = true, IsFixedBlockSize = true };
+        builder.AddResult(box.Layout(space.Build()), geometry.BorderPadding.StartOffset);
     }
 
     protected override MinMaxSizesResult MeasureContent(

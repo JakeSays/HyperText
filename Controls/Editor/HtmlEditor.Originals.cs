@@ -197,7 +197,8 @@ public sealed partial class HtmlEditor
             null,
             current.ScrollbarKind,
             false,
-            current.FieldTexts);
+            current.FieldTexts,
+            current.HasImagePlaceholders);
     }
 
     // Loads the style sheets that the original refers to with the help of the host. Each of them can refer to others.

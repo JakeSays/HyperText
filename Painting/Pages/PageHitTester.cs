@@ -356,7 +356,8 @@ internal sealed class PageHitTester
 
     private PageHit? FindInContent(BoxFragment box, PhysicalOffset offset, HitPoint point, PaintPhase phase)
     {
-        if (!RuntimeHelpers.TryEnsureSufficientExecutionStack())
+        // The placeholder in the box of an image is not a target of its own.
+        if (box.Node is LayoutReplaced || !RuntimeHelpers.TryEnsureSufficientExecutionStack())
         {
             return null;
         }

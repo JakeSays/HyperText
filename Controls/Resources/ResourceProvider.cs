@@ -14,8 +14,14 @@ namespace Std.Html.Controls.Resources;
 public abstract class ResourceProvider
 {
     /// <summary>Loads a file. The message is already visible at this time, and changes when the file arrives.</summary>
-    /// <param name="request">The file that the message needs. Each address appears only once for a message.</param>
+    /// <param name="request">
+    /// The file that the message needs. Each address appears only once for a message, and again after
+    /// <see cref="Messages.MessageControl.ReloadResources" /> if the file was not available.
+    /// </param>
     /// <param name="cancellationToken">Cancels the request if the control displays another message.</param>
-    /// <returns>The file, or null if it is not available or if the host blocks it.</returns>
+    /// <returns>
+    /// The file, or null if it is not available. For an image that the host could download later, the result is
+    /// <see cref="ResourceContent.NotDownloaded" />.
+    /// </returns>
     public abstract Task<ResourceContent?> Load(ResourceRequest request, CancellationToken cancellationToken);
 }
