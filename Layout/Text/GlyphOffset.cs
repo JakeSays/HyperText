@@ -12,4 +12,12 @@ internal readonly struct GlyphOffset
         X = x;
         Y = y;
     }
+
+    // Moves the glyph along its line.
+    public GlyphOffset Move(float distance, bool isUpright)
+    {
+        return isUpright
+            ? new GlyphOffset(X, Y + distance)
+            : new GlyphOffset(X + distance, Y);
+    }
 }

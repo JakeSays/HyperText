@@ -26,13 +26,19 @@ internal static class SvgShapeFactory
         {
             case SvgRectangleElement:
                 var rect = FindRect(style, reader);
-                return new SvgShape(element, style, viewport, parent, rect.IsEmpty ? null : CreateRectangle(rect, style, reader), rect);
+                var rectangle = rect.IsEmpty
+                    ? null
+                    : CreateRectangle(rect, style, reader);
+                return new SvgShape(element, style, viewport, parent, rectangle, rect);
             case SvgCircleElement:
             case SvgEllipseElement:
                 var center = reader.Resolve(style.Geometry.Cx, style.Geometry.Cy);
                 var radius = FindRadius(element, style, reader);
                 var area = new PaintRect(center.X - radius.X, center.Y - radius.Y, center.X + radius.X, center.Y + radius.Y);
-                return new SvgShape(element, style, viewport, parent, area.IsEmpty ? null : PaintPath.CreateEllipse(area), area);
+                var ellipse = area.IsEmpty
+                    ? null
+                    : PaintPath.CreateEllipse(area);
+                return new SvgShape(element, style, viewport, parent, ellipse, area);
             case SvgLineElement:
                 var start = new Vector2(reader.Read("x1", SvgAxis.Horizontal), reader.Read("y1", SvgAxis.Vertical));
                 var end = new Vector2(reader.Read("x2", SvgAxis.Horizontal), reader.Read("y2", SvgAxis.Vertical));

@@ -41,9 +41,10 @@ internal sealed class PaintPath
         var commands = ImmutableArray.CreateBuilder<PathCommand>(points.Length + 1);
         foreach (var _ in points)
         {
-            commands.Add(commands.Count == 0
+            var command = commands.Count == 0
                 ? PathCommand.Move
-                : PathCommand.Line);
+                : PathCommand.Line;
+            commands.Add(command);
         }
 
         if (isClosed && commands.Count > 0)

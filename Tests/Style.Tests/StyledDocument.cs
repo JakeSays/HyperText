@@ -1,9 +1,11 @@
 using System;
+using System.Collections.Immutable;
 using Std.Html.Css;
 using Std.Html.Css.Selectors;
 using Std.Html.Dom;
 using Std.Html.Parsing;
 using Std.Html.Style.Environment;
+using Std.Html.Style.Selectors;
 using Std.Html.Style.Values;
 using Xunit;
 
@@ -18,11 +20,19 @@ internal sealed class StyledDocument : IDisposable
 
     public StyleEngine Engine { get; }
 
-    public StyledDocument(string html, StyleOptions? options = null, StyleEnvironment? environment = null)
+    // The seconds since the start of the page, if animations run in the document
+    public double Time { get; private set; }
+
+    public StyledDocument(string html, StyleOptions? options = null, StyleEnvironment? environment = null, bool playsAnimations = false)
     {
         Document = new HtmlParser(new HtmlParserOptions()).ParseDocument(html, default).Document;
         Document.Address = Address;
         Engine = new StyleEngine(Document, environment ?? new StyleEnvironment(), options);
+        if (playsAnimations)
+        {
+            Engine.ChangeClock(() => Time, null);
+        }
+
         Update();
     }
 
@@ -48,9 +58,29 @@ internal sealed class StyledDocument : IDisposable
             : null;
     }
 
+    // The same for a part of a form field
+    public string? FindPartValue(string id, string part, string property)
+    {
+        return Engine.GetStyle(Find(id)).FindInnerElement(part) is { } style
+            ? GetText(style, property)
+            : null;
+    }
+
+    public PointerTarget CreateTarget(string id, params ImmutableArray<string> parts)
+    {
+        return new PointerTarget(Find(id), parts, false);
+    }
+
     public StyleChange Update()
     {
         return Engine.Update(TestContext.Current.CancellationToken);
+    }
+
+    // Updates the styles for another time of the animations.
+    public StyleChange MoveTo(double time)
+    {
+        Time = time;
+        return Update();
     }
 
     private static string GetText(ComputedStyle style, string property)

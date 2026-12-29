@@ -5,6 +5,8 @@ namespace Std.Html.Style.Rules;
 // The rules whose last compound can match an element with a certain name and certain attributes.
 internal sealed class RuleCandidates
 {
+    public static readonly RuleCandidates None = new([], []);
+
     // The rules for the element itself
     public ImmutableArray<StyleRule> ElementRules { get; }
 

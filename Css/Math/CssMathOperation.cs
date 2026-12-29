@@ -45,6 +45,11 @@ internal sealed class CssMathOperation : CssMathNode
         CssMathOperator.Logarithm or
         CssMathOperator.Exponential);
 
+    // Whether a function such as "min()" or "round()" has percentages as arguments. The result is another one if they relate to a negative length.
+    public bool ComparesPercentages => IsArithmetic(Operator)
+        ? Contains(static operand => operand is CssMathOperation { ComparesPercentages: true })
+        : Contains(static operand => operand.InvolvesLayout);
+
     public override bool DependsOnElement => Contains(operand => operand.DependsOnElement);
 
     public override bool HasRandom => Contains(operand => operand.HasRandom);
@@ -108,6 +113,11 @@ internal sealed class CssMathOperation : CssMathNode
 
     public override double? FindKnownNumber()
     {
+        if (Type.MixesPercentages)
+        {
+            return null;
+        }
+
         if (Category is not CssMathCategory.Intermediate and not CssMathCategory.Percentage
             && CssUnits.GetCanonicalUnit(Category) is CssUnit.Unknown)
         {
@@ -142,7 +152,7 @@ internal sealed class CssMathOperation : CssMathNode
         var operation = hasNew
             ? new CssMathOperation(Operator, Category, Type, operands.MoveToImmutable())
             : this;
-        if (operation.FindKnownNumber() is not { } number)
+        if (operation.ComparesPercentages || operation.FindKnownNumber() is not { } number)
         {
             // After the units are known, all lengths of a sum can become one.
             return CssMathSum.Create(operation)?.ToNode() ?? operation;
@@ -202,10 +212,34 @@ internal sealed class CssMathOperation : CssMathNode
             case CssMathOperator.RoundToZero:
                 AppendRounding(output, "to-zero, ");
                 break;
-            default:
+            case CssMathOperator.Minimum:
+            case CssMathOperator.Maximum:
+            case CssMathOperator.Clamp:
+            case CssMathOperator.Modulo:
+            case CssMathOperator.Remainder:
+            case CssMathOperator.Sine:
+            case CssMathOperator.Cosine:
+            case CssMathOperator.Tangent:
+            case CssMathOperator.ArcSine:
+            case CssMathOperator.ArcCosine:
+            case CssMathOperator.ArcTangent:
+            case CssMathOperator.PointAngle:
+            case CssMathOperator.Power:
+            case CssMathOperator.SquareRoot:
+            case CssMathOperator.Hypotenuse:
+            case CssMathOperator.Logarithm:
+            case CssMathOperator.Exponential:
+            case CssMathOperator.AbsoluteValue:
+            case CssMathOperator.Sign:
+            case CssMathOperator.Progress:
+            case CssMathOperator.CalculatedSize:
                 output.Append(GetFunctionName(Operator)).Append('(');
                 AppendArguments(output, Operands.Length);
                 break;
+            case CssMathOperator.Divide:
+            default:
+                // A division is a multiplication with an inverted number.
+                throw new InvalidOperationException("The operator does not have a text.");
         }
     }
 

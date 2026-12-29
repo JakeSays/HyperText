@@ -24,7 +24,7 @@ internal sealed class FormatReader
         _pending = session.Pending.FindAll(session.Start);
         _leaves = session.IsCollapsed
             ? []
-            : session.Paragraphs.FindLeaves(session.Start, session.End);
+            : session.FindSelectedLeaves();
         _container = session.FindContainer();
     }
 
@@ -62,18 +62,48 @@ internal sealed class FormatReader
             : value;
     }
 
-    // Whether the texts have a format, or for some formats, a certain value of it.
+    // Whether the texts have a format, or for some formats, a certain value of it. The format is mixed if only a part of the texts has it.
     public FormatState FindState(CharacterFormat format, string? expectedValue = null)
     {
-        var value = FindValue(format, out var isMixed);
-        if (isMixed)
+        if (_pending.TryGetValue(format, out var pendingValue))
         {
-            return FormatState.Mixed;
+            return FindState(IsExpected(format.Normalize(pendingValue)));
         }
 
-        var isOn = expectedValue is null
-            ? value is not null
-            : string.Equals(value, expectedValue, StringComparison.Ordinal);
+        var count = 0;
+        var expectedCount = 0;
+        foreach (var leaf in _leaves)
+        {
+            if (leaf is not Text && !format.IncludesSymbols)
+            {
+                continue;
+            }
+
+            count++;
+            expectedCount += IsExpected(format.FindValue(_tree, leaf))
+                ? 1
+                : 0;
+        }
+
+        if (count == 0)
+        {
+            return FindState(IsExpected(format.FindValueIn(_tree, _container)));
+        }
+
+        return expectedCount > 0 && expectedCount < count
+            ? FormatState.Mixed
+            : FindState(expectedCount == count);
+
+        bool IsExpected(string? value)
+        {
+            return expectedValue is null
+                ? value is not null
+                : string.Equals(value, expectedValue, StringComparison.Ordinal);
+        }
+    }
+
+    private static FormatState FindState(bool isOn)
+    {
         return isOn
             ? FormatState.On
             : FormatState.Off;

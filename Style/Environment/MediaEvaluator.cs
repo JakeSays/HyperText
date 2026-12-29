@@ -1,7 +1,6 @@
 using System;
 using Std.Html.Css;
 using Std.Html.Css.Conditions;
-using Std.Html.Css.Math;
 using Std.Html.Css.Syntax;
 using Std.Html.Css.Values;
 
@@ -9,7 +8,7 @@ namespace Std.Html.Style.Environment;
 
 // Decides whether media queries apply. A condition with something unknown is neither true nor false, so its opposite does not
 // apply either.
-internal sealed class MediaEvaluator
+internal sealed class MediaEvaluator : FeatureEvaluator
 {
     private const string AllMedia = "all";
     private const string Screen = "screen";
@@ -21,16 +20,12 @@ internal sealed class MediaEvaluator
     // Printers have at least 300 points per inch.
     private const double PrinterResolution = 300 / 96.0;
 
-    // Layouts use this fraction of a pixel, so smaller differences do not count.
-    private const double Precision = 1 / 64.0;
-
     private readonly MediaEnvironment _environment;
-    private readonly MediaValueContext _context;
 
     public MediaEvaluator(StyleEnvironment environment)
+        : base(new MediaValueContext(environment))
     {
         _environment = environment.Media;
-        _context = new MediaValueContext(environment);
     }
 
     // An empty list applies everywhere.
@@ -52,7 +47,7 @@ internal sealed class MediaEvaluator
         return false;
     }
 
-    // Whether a condition without a media type applies, such as "(min-width: 600px)".
+    // Whether a condition that does not contain a media type applies, such as "(min-width: 600px)".
     public bool Matches(CssCondition condition)
     {
         return EvaluateOptional(condition) is true;
@@ -86,46 +81,7 @@ internal sealed class MediaEvaluator
             : ConditionEvaluator.Evaluate(condition, EvaluateTest);
     }
 
-    private bool Evaluate(CssFeatureTest test)
-    {
-        var feature = test.Definition.Feature;
-        if (test.LeftValue is not null && !Compare(feature, test.LeftValue, Reverse(test.LeftOperator)))
-        {
-            return false;
-        }
-
-        if (test.RightValue is null)
-        {
-            return test.LeftValue is not null || IsPresent(feature);
-        }
-
-        var comparison = test.Prefix switch
-        {
-            CssFeaturePrefix.None => test.RightOperator,
-            CssFeaturePrefix.Minimum => CssFeatureOperator.GreaterOrEqual,
-            CssFeaturePrefix.Maximum => CssFeatureOperator.LessOrEqual,
-            _ => throw new InvalidOperationException("The prefix is not defined."),
-        };
-        return Compare(feature, test.RightValue, comparison);
-    }
-
-    // In "100px < width", the value is on the other side.
-    private static CssFeatureOperator Reverse(CssFeatureOperator comparison)
-    {
-        return comparison switch
-        {
-            CssFeatureOperator.None => CssFeatureOperator.None,
-            CssFeatureOperator.Equal => CssFeatureOperator.Equal,
-            CssFeatureOperator.Less => CssFeatureOperator.Greater,
-            CssFeatureOperator.LessOrEqual => CssFeatureOperator.GreaterOrEqual,
-            CssFeatureOperator.Greater => CssFeatureOperator.Less,
-            CssFeatureOperator.GreaterOrEqual => CssFeatureOperator.LessOrEqual,
-            _ => throw new ArgumentOutOfRangeException(nameof(comparison), comparison, "The operator is not defined."),
-        };
-    }
-
-    // A test that consists of the feature alone, such as "(color)".
-    private bool IsPresent(CssMediaFeature feature)
+    protected override bool? IsPresent(CssMediaFeature feature)
     {
         switch (feature)
         {
@@ -159,13 +115,30 @@ internal sealed class MediaEvaluator
             case CssMediaFeature.Resolution:
             case CssMediaFeature.VerticalViewportSegments:
                 return true;
-            default:
-                // The value of all others is zero or "none", for example that of "monochrome" and "scripting".
+            case CssMediaFeature.BlockSize:
+            case CssMediaFeature.ColorIndex:
+            case CssMediaFeature.Fallback:
+            case CssMediaFeature.ForcedColors:
+            case CssMediaFeature.Grid:
+            case CssMediaFeature.InlineSize:
+            case CssMediaFeature.Monochrome:
+            case CssMediaFeature.PrefersContrast:
+            case CssMediaFeature.PrefersReducedTransparency:
+            case CssMediaFeature.Scan:
+            case CssMediaFeature.Scripting:
+            case CssMediaFeature.Scrollable:
+            case CssMediaFeature.Scrolled:
+            case CssMediaFeature.Snapped:
+            case CssMediaFeature.Stuck:
+            case CssMediaFeature.Transform3d:
+                // Their value is zero or "none", or only containers have one.
                 return false;
+            default:
+                throw new ArgumentOutOfRangeException(nameof(feature), feature, "The feature is not defined.");
         }
     }
 
-    private bool Compare(CssMediaFeature feature, CssValue value, CssFeatureOperator comparison)
+    protected override bool? Compare(CssMediaFeature feature, CssValue value, CssFeatureOperator comparison)
     {
         switch (feature)
         {
@@ -178,9 +151,9 @@ internal sealed class MediaEvaluator
             case CssMediaFeature.DeviceHeight:
                 return CompareLength(_environment.DeviceHeight, value, comparison);
             case CssMediaFeature.AspectRatio:
-                return CompareRatio(_environment.Width, _environment.Height, value, comparison);
+                return CompareRatio(double.Truncate(_environment.Width), double.Truncate(_environment.Height), value, comparison);
             case CssMediaFeature.DeviceAspectRatio:
-                return CompareRatio(_environment.DeviceWidth, _environment.DeviceHeight, value, comparison);
+                return CompareRatio(double.Truncate(_environment.DeviceWidth), double.Truncate(_environment.DeviceHeight), value, comparison);
             case CssMediaFeature.Resolution:
             case CssMediaFeature.DevicePixelRatio:
                 return CompareResolution(value, comparison);
@@ -195,8 +168,35 @@ internal sealed class MediaEvaluator
                 return CompareNumber(1, value, comparison);
             case CssMediaFeature.Transform3d:
                 return CompareNumber(0, value, comparison);
-            default:
+            case CssMediaFeature.AnyHover:
+            case CssMediaFeature.AnyPointer:
+            case CssMediaFeature.BlockSize:
+            case CssMediaFeature.ColorGamut:
+            case CssMediaFeature.DevicePosture:
+            case CssMediaFeature.DisplayMode:
+            case CssMediaFeature.DynamicRange:
+            case CssMediaFeature.Fallback:
+            case CssMediaFeature.ForcedColors:
+            case CssMediaFeature.Hover:
+            case CssMediaFeature.InlineSize:
+            case CssMediaFeature.Orientation:
+            case CssMediaFeature.OverflowBlock:
+            case CssMediaFeature.OverflowInline:
+            case CssMediaFeature.Pointer:
+            case CssMediaFeature.PrefersColorScheme:
+            case CssMediaFeature.PrefersContrast:
+            case CssMediaFeature.PrefersReducedMotion:
+            case CssMediaFeature.PrefersReducedTransparency:
+            case CssMediaFeature.Scan:
+            case CssMediaFeature.Scripting:
+            case CssMediaFeature.Scrollable:
+            case CssMediaFeature.Scrolled:
+            case CssMediaFeature.Snapped:
+            case CssMediaFeature.Stuck:
+            case CssMediaFeature.Update:
                 return value is CssKeywordValue { Keyword: var keyword } && keyword == FindKeyword(feature);
+            default:
+                throw new ArgumentOutOfRangeException(nameof(feature), feature, "The feature is not defined.");
         }
     }
 
@@ -249,32 +249,33 @@ internal sealed class MediaEvaluator
                 return _environment.IsPrint
                     ? CssValueKeyword.Paged
                     : CssValueKeyword.Scroll;
-            default:
+            case CssMediaFeature.AspectRatio:
+            case CssMediaFeature.BlockSize:
+            case CssMediaFeature.Color:
+            case CssMediaFeature.ColorIndex:
+            case CssMediaFeature.DeviceAspectRatio:
+            case CssMediaFeature.DeviceHeight:
+            case CssMediaFeature.DevicePixelRatio:
+            case CssMediaFeature.DeviceWidth:
+            case CssMediaFeature.Fallback:
+            case CssMediaFeature.Grid:
+            case CssMediaFeature.Height:
+            case CssMediaFeature.HorizontalViewportSegments:
+            case CssMediaFeature.InlineSize:
+            case CssMediaFeature.Monochrome:
+            case CssMediaFeature.Resolution:
+            case CssMediaFeature.Scan:
+            case CssMediaFeature.Scrollable:
+            case CssMediaFeature.Scrolled:
+            case CssMediaFeature.Snapped:
+            case CssMediaFeature.Stuck:
+            case CssMediaFeature.Transform3d:
+            case CssMediaFeature.VerticalViewportSegments:
+            case CssMediaFeature.Width:
                 return null;
+            default:
+                throw new ArgumentOutOfRangeException(nameof(feature), feature, "The feature is not defined.");
         }
-    }
-
-    private bool CompareLength(double actual, CssValue value, CssFeatureOperator comparison)
-    {
-        return FindNumber(value) is { } expected && Compare(actual, expected, comparison, Precision);
-    }
-
-    private bool CompareNumber(double actual, CssValue value, CssFeatureOperator comparison)
-    {
-        return FindNumber(value) is { } expected && Compare(actual, double.Truncate(expected), comparison, 0);
-    }
-
-    private bool CompareRatio(double width, double height, CssValue value, CssFeatureOperator comparison)
-    {
-        if (value is CssRatioValue ratio)
-        {
-            return FindNumber(ratio.Width) is { } expectedWidth
-                && FindNumber(ratio.Height) is { } expectedHeight
-                && Compare(double.Truncate(width) * expectedHeight, double.Truncate(height) * expectedWidth, comparison, Precision);
-        }
-
-        // A single number is the width for a height of 1.
-        return FindNumber(value) is { } number && Compare(double.Truncate(width), double.Truncate(height) * number, comparison, Precision);
     }
 
     private bool CompareResolution(CssValue value, CssFeatureOperator comparison)
@@ -294,35 +295,5 @@ internal sealed class MediaEvaluator
         return value is CssNumericValue { Unit: CssUnit.DotsPerCentimeter }
             ? Compare(double.Floor(Half + (Hundred * actual)) / Hundred, double.Floor(Half + (Hundred * expected)) / Hundred, comparison, 0)
             : Compare((float)actual, (float)expected, comparison, 0);
-    }
-
-    // The size of a length in CSS pixels, or the value of a number. The result is null for everything else.
-    public double? FindNumber(CssValue value)
-    {
-        return value.Compute(_context) switch
-        {
-            CssNumericValue number => number.Number,
-            CssMathValue calculation => calculation.Limit(calculation.Node.Evaluate(new CssMathInputs(0))),
-            _ => null,
-        };
-    }
-
-    // No device has a negative size, so every device is larger than a negative number.
-    private static bool Compare(double actual, double expected, CssFeatureOperator comparison, double precision)
-    {
-        if (expected < 0)
-        {
-            return comparison is CssFeatureOperator.Greater or CssFeatureOperator.GreaterOrEqual;
-        }
-
-        return comparison switch
-        {
-            CssFeatureOperator.None or CssFeatureOperator.Equal => double.Abs(actual - expected) <= precision,
-            CssFeatureOperator.Less => actual < expected,
-            CssFeatureOperator.LessOrEqual => actual <= expected + precision,
-            CssFeatureOperator.Greater => actual > expected,
-            CssFeatureOperator.GreaterOrEqual => actual >= expected - precision,
-            _ => throw new ArgumentOutOfRangeException(nameof(comparison), comparison, "The operator is not defined."),
-        };
     }
 }

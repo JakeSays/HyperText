@@ -1,27 +1,28 @@
 using Avalonia;
+using Std.Html.Controls.Messages;
 using Std.Html.Editing.Content;
 using Std.Html.Layout.Positions;
 using Std.Html.Painting.Pages;
 
 namespace Std.Html.Controls.Editor;
 
-// Input methods, for example for Japanese. They replace the text at the caret until the user confirms it.
+// Input methods, for example for Japanese
 public sealed partial class HtmlEditor
 {
-    private readonly EditorInputClient _inputClient;
+    private readonly MessageInputClient _inputClient;
 
-    // The last place of the caret. The window of an input method stays there if the caret is not visible.
-    internal Rect LastCaretBounds => _caretBounds;
+    internal override Rect LastCaretBounds => FindBounds(_blinkingCaret.PageRect);
 
     /// <summary>Creates an empty editor. The next call is one of the methods that start a message.</summary>
     public HtmlEditor()
     {
-        _inputClient = new EditorInputClient(this);
+        _blinkingCaret = new BlinkingCaret(UpdateTopList);
+        _inputClient = new MessageInputClient(this);
         _dropScroller.Scrolled += UpdateDropPlace;
     }
 
     // The paragraph with the caret, for the input method
-    internal string FindSurroundingText(out int start, out int end)
+    internal override string FindSurroundingText(out int start, out int end)
     {
         start = 0;
         end = 0;
@@ -36,8 +37,7 @@ public sealed partial class HtmlEditor
         return text.Characters;
     }
 
-    // Displays a text that is not confirmed yet, or removes it.
-    internal void SetComposition(string text)
+    internal override void SetComposition(string text)
     {
         Run(editor =>
         {

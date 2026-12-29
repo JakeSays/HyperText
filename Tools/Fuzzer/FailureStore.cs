@@ -15,22 +15,14 @@ internal sealed class FailureStore
     public void Save(FuzzCase fuzzCase, string problem)
     {
         Directory.CreateDirectory(_directory);
-        var charset = fuzzCase.Charset is null
-            ? "none"
-            : $"'{fuzzCase.Charset}'";
         var description = $"""
             case: {fuzzCase.Number}
-            charset: {charset}
-            context: {fuzzCase.ContextElement.Name.Namespace} {fuzzCase.ContextElement.Name}
-            node limit: {fuzzCase.ParserOptions.MaximumNodeCount}
-            open element limit: {fuzzCase.ParserOptions.MaximumOpenElementCount}
-            depth limit: {fuzzCase.ParserOptions.MaximumTreeDepth}
-            sanitizer: {fuzzCase.SanitizerRules is not null}
+            {fuzzCase.Describe()}
 
             {problem}
 
             """;
-        File.WriteAllBytes(GetPath(fuzzCase, "html"), fuzzCase.Bytes);
+        File.WriteAllBytes(GetPath(fuzzCase, fuzzCase.FileExtension), fuzzCase.Bytes);
         File.WriteAllText(GetPath(fuzzCase, "txt"), description);
     }
 

@@ -35,9 +35,9 @@ internal sealed class SvgTextPlaces
                 return null;
             }
 
-            return (float)(_position < _rotations.Length
-                ? _rotations[_position]
-                : _rotations[^1]);
+            // The last number counts for all further letters.
+            var index = int.Min(_position, _rotations.Length - 1);
+            return (float)_rotations[index];
         }
     }
 

@@ -13,6 +13,17 @@ public sealed class TextRunFinderTests
     [InlineData("one \u05D0\u05D1 two", "one |\u05D0\u05D1 |two")]
     [InlineData("12 \u05D0\u05D1 34", "12 \u05D0\u05D1 34")]
     [InlineData("a\u2019 \u0430\u0431 b\u2019s", "a\u2019 |\u0430\u0431 |b\u2019s")]
+    // Hiragana and Katakana, which fonts treat as one script
+    [InlineData("\u3059\u30DA \u6C34", "\u3059\u30DA |\u6C34")]
+    // Marks for some scripts: the first one belongs to both Japanese syllabaries, but not to Chinese
+    [InlineData("\u90FD\u30FC\u3067", "\u90FD|\u30FC\u3067")]
+    [InlineData("\u3001\u90FD\u3002\uD55C", "\u3001\u90FD\u3002|\uD55C")]
+    // A mark for some scripts also limits the digit before it
+    [InlineData("a1\u064Bb", "a|1\u064B|b")]
+    // Both brackets of a pair have the same script
+    [InlineData("a (\u0430\u0431) b", "a (|\u0430\u0431|) b")]
+    [InlineData("a\uFF08\u6C34\uFF09", "a|\uFF08\u6C34\uFF09")]
+    [InlineData("\u6C34\u300C\u3059\u300D\u6C34", "\u6C34\u300C|\u3059\u300D|\u6C34")]
     // Emoji, which can start with a plain digit or sign
     [InlineData("one \U0001F600 two", "one |\U0001F600| two")]
     [InlineData("press 1\uFE0F\u20E3 now", "press |1\uFE0F\u20E3| now")]

@@ -62,7 +62,7 @@ internal sealed partial class CssValueReader
             color ??= ReadColor();
         }
 
-        return new CssShadowValue(color, horizontalOffset, verticalOffset, blur, spread, isInset);
+        return new CssShadowValue(color, horizontalOffset, verticalOffset, blur, spread, isInset, allowsInset);
     }
 
     // Reads filters one after the other, or the word "none". An address stands for a filter in SVG.

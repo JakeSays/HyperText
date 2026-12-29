@@ -20,7 +20,7 @@ internal static class MissingImage
     // The icon needs this many pixels together with the border and the padding of the frame.
     private const float SmallestFrameSize = 18;
 
-    public static LayoutBlock Create(LayoutTree tree, Element image, ComputedStyle style)
+    public static LayoutContainer Create(LayoutTree tree, Element image, ComputedStyle style)
     {
         var width = style.Box.Width;
         var height = style.Box.Height;
@@ -39,7 +39,12 @@ internal static class MissingImage
 
         var text = FindText(image, tree.Texts);
         var hasFrame = HasFrame(tree, image, style, width, height);
-        var host = new LayoutBlock(tree, image, tree.Styles.CreateMissingImage(style, width, height, hasFrame));
+        var hostStyle = tree.Styles.CreateMissingImage(style, width, height, hasFrame);
+
+        // As in Chrome, the text of a button can be a part of the line, while that of an image always has a box of its own.
+        LayoutContainer host = image is InputElement && hostStyle.Box.Display == StyleDisplay.Inline
+            ? new LayoutInline(tree, image, hostStyle)
+            : new LayoutBlock(tree, image, hostStyle);
         LayoutContainer container = hasFrame
             ? new LayoutBlock(tree, null, tree.Styles.CreateMissingImageFrame(host.Style, !IsSmall(width, height)))
             : new LayoutInline(tree, null, tree.Styles.CreateAnonymous(host.Style, StyleDisplay.Inline));
@@ -74,7 +79,7 @@ internal static class MissingImage
             : text;
     }
 
-    // Without a text, an image with a known size still keeps its place. Old documents do so in all cases.
+    // An image with a known size keeps its place even if its text is missing. Old documents do so in all cases.
     private static bool HasFrame(LayoutTree tree, Element image, ComputedStyle style, StyleLength width, StyleLength height)
     {
         var hasSize = style.LogicalAspectRatio is not null

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using Std.Html.Dom;
+using Std.Html.Dom.Addresses;
 using Std.Html.Painting.Images;
 
 namespace Std.Html.Editing.Images;

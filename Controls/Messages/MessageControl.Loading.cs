@@ -7,6 +7,7 @@ using Avalonia.Threading;
 using Std.Html.Controls.Resources;
 using Std.Html.Dom.Addresses;
 using Std.Html.Parsing;
+using Std.Html.Style.Rules;
 
 namespace Std.Html.Controls.Messages;
 
@@ -33,7 +34,7 @@ public abstract partial class MessageControl
         AvaloniaProperty.RegisterDirect<MessageControl, bool>(nameof(IsLoadingResources), control => control.IsLoadingResources);
 
     /// <summary>
-    /// Whether the message still waits for images or style sheets from the <see cref="ResourceProvider" />. This starts with each new
+    /// Whether the message still waits for images, style sheets or fonts from the <see cref="ResourceProvider" />. This starts with each new
     /// message, and ends when all files are visible or not available. A host can wait for this before it displays the control.
     /// </summary>
     public bool IsLoadingResources
@@ -55,6 +56,8 @@ public abstract partial class MessageControl
         _requestedSheets.Clear();
         _message.Images.ForgetFailures();
         _message.Images.IsBlocking = ResourceProvider is null;
+        _message.Fonts.IsBlocking = ResourceProvider is null;
+        _message.Fonts.ForgetFailures();
         _message.Invalidate();
         ScheduleUpdate();
     }
@@ -68,7 +71,7 @@ public abstract partial class MessageControl
     }
 
     // An absolute address in its usual form
-    private protected static string? NormalizeAddress(string? address)
+    internal static string? NormalizeAddress(string? address)
     {
         return address is null
             ? null
@@ -133,8 +136,15 @@ public abstract partial class MessageControl
             result.Document.Address = baseAddress;
         }
 
+        // The addresses of links and the order of Hebrew letters can depend on it.
+        if (source.Encoding is { } encoding)
+        {
+            result.Document.Encoding = encoding;
+        }
+
         var message = new Message(result, settings, limits);
         message.Images.IsBlocking = isBlocking;
+        message.Fonts.IsBlocking = isBlocking;
         foreach (var image in source.Images)
         {
             message.AddImage(image);
@@ -147,15 +157,20 @@ public abstract partial class MessageControl
     private void Show(Message? message)
     {
         EndDrag();
+        StopMovements();
         _pressedAnimation = null;
         _animations.ChangeImages(message?.Images);
         _message?.Dispose();
         _message = message;
+        _hoveredTarget = null;
+        _pressedPart = null;
+        _activeTarget = null;
         _scrollAnchor = null;
         _requestedSheets.Clear();
         _pendingFileCount = 0;
         IsLoadingResources = message is not null;
         OnMessageChanged();
+        Peer?.ScheduleUpdate();
         ClearHover();
         ClearSearch();
         ReportSelection();
@@ -198,6 +213,12 @@ public abstract partial class MessageControl
                 var sheetRequest = new ResourceRequest(ResourceKind.StyleSheet, address, address, null, null);
                 _ = AddFile(message, AddStyleSheet(message, provider, sheetRequest));
             }
+        }
+
+        foreach (var request in message.Fonts.TakeRequests())
+        {
+            var fontRequest = new ResourceRequest(ResourceKind.Font, request.Text, request.Address, null, null);
+            _ = AddFile(message, AddFont(message, provider, fontRequest));
         }
     }
 
@@ -253,15 +274,41 @@ public abstract partial class MessageControl
         {
             var text = content is null
                 ? null
-                : StyleSheetDecoder.Decode(content);
+                : StyleSheetDecoder.Decode(content.Data.Span, content.Charset);
             message.Styles.AddExternalSheet(request.Address, text);
             message.Invalidate();
             ScheduleUpdate();
         }
     }
 
+    private async Task AddFont(Message message, ResourceProvider provider, ResourceRequest request)
+    {
+        var lifetime = message.Lifetime;
+        var content = await LoadFile(provider, request, lifetime);
+        if (lifetime.IsCancellationRequested)
+        {
+            return;
+        }
+
+        if (content is null)
+        {
+            message.Fonts.AddFailure(request.Address);
+        }
+        else
+        {
+            // The decompression of a large font needs a while.
+            await Task.Run(() => message.Fonts.Add(request.Address, content.Data));
+        }
+
+        if (!lifetime.IsCancellationRequested)
+        {
+            message.Invalidate();
+            ScheduleUpdate();
+        }
+    }
+
     // The code of the host can fail for many reasons, for example if the network is missing. The message then lacks the file.
-    private protected static async Task<ResourceContent?> LoadFile(ResourceProvider provider, ResourceRequest request, CancellationToken cancellationToken)
+    internal static async Task<ResourceContent?> LoadFile(ResourceProvider provider, ResourceRequest request, CancellationToken cancellationToken)
     {
         try
         {

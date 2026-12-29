@@ -18,7 +18,7 @@ internal sealed partial class LayoutTreeBuilder
 {
     private const string GroupIndent = "    ";
 
-    // Some fields ignore the type of box that the document asks for.
+    // Some fields ignore the type of box that the document defines.
     private LayoutBlock? CreateField(Element element, ComputedStyle style)
     {
         return element switch
@@ -193,16 +193,20 @@ internal sealed partial class LayoutTreeBuilder
             AddPart(input, style, PartNames.TextFieldContainer, box, container =>
             {
                 var view = new LayoutBlock(_tree, input, _tree.Styles.CreateEditingView(box.Style), pseudoElement: CssPseudoElement.InnerElement) { Parent = container };
-                traits.Editor = AddEditor(input, input.Value, box.Style, view, false);
+                traits.Editor = AddEditor(input, input.VisibleText, box.Style, view, false);
                 container.Add(view);
-                if (input.FieldKind is FieldKind.Search)
+                if (input.FieldKind is FieldKind.Search && style.FindInnerElement(PartNames.SearchCancelButton) is { } cancelStyle)
                 {
-                    AddPart(input, style, PartNames.SearchCancelButton, container);
+                    // The button keeps its place while the field is empty.
+                    var usedStyle = input.VisibleText.Length == 0
+                        ? _tree.Styles.CreateInvisible(cancelStyle)
+                        : cancelStyle;
+                    AddPart(input, usedStyle, PartNames.SearchCancelButton, container);
                 }
 
                 if (hasSuggestions)
                 {
-                    AddPart(input, style, PartNames.PickerIndicator, container);
+                    AddPart(input, style, PartNames.PickerIndicator, container, indicator => AddTriangle(input, indicator));
                 }
 
                 if (input.FieldKind is FieldKind.Number)
@@ -216,10 +220,10 @@ internal sealed partial class LayoutTreeBuilder
         }
         else
         {
-            traits.Editor = AddEditor(input, input.Value, box.Style, box, false);
+            traits.Editor = AddEditor(input, input.VisibleText, box.Style, box, false);
         }
 
-        if (input.Value.Length == 0)
+        if (input.VisibleText.Length == 0)
         {
             AddPlaceholder(input, input.Placeholder.ReplaceLineEndings(""), style, box);
         }
@@ -229,8 +233,8 @@ internal sealed partial class LayoutTreeBuilder
     {
         var traits = new TextAreaTraits(area.Columns, area.Rows);
         box.Traits = traits;
-        traits.Editor = AddEditor(area, area.Value, box.Style, box, true);
-        if (area.Value.Length == 0)
+        traits.Editor = AddEditor(area, area.VisibleText, box.Style, box, true);
+        if (area.VisibleText.Length == 0)
         {
             AddPlaceholder(area, area.Placeholder, style, box);
         }
@@ -238,7 +242,9 @@ internal sealed partial class LayoutTreeBuilder
 
     private LayoutBlock AddEditor(Element element, string text, ComputedStyle fieldStyle, LayoutContainer container, bool hasSeveralLines)
     {
-        var style = _tree.Styles.CreateInnerEditor(fieldStyle, _tree.Fonts.GetMetrics(fieldStyle), hasSeveralLines);
+        var hasFocus = element.Document.FocusTarget == element;
+        var isEditable = element is not (TextAreaElement { IsReadOnly: true } or HtmlElement { IsActuallyDisabled: true });
+        var style = _tree.Styles.CreateInnerEditor(fieldStyle, _tree.Fonts.GetMetrics(fieldStyle), hasSeveralLines, hasFocus, isEditable);
         var editor = new LayoutBlock(_tree, element, style, pseudoElement: CssPseudoElement.InnerElement)
         {
             Parent = container,
@@ -251,6 +257,11 @@ internal sealed partial class LayoutTreeBuilder
         if (hasSeveralLines)
         {
             AddLines(text, editor);
+            if (text.EndsWith(LineBreak, StringComparison.Ordinal))
+            {
+                // The last break of a text usually does not start another line, but the user goes on typing there.
+                editor.Add(new LayoutText(_tree, null, style, LineBreak, LayoutTextKind.LineBreak));
+            }
         }
         else if (text.Length > 0)
         {
@@ -288,13 +299,18 @@ internal sealed partial class LayoutTreeBuilder
             return;
         }
 
+        if (element.Document.FocusTarget == element)
+        {
+            partStyle = _tree.Styles.CreateWithoutEllipsis(partStyle);
+        }
+
         var placeholder = new LayoutBlock(_tree, element, partStyle, pseudoElement: CssPseudoElement.Placeholder) { Parent = box };
         AddLines(text, placeholder);
         box.Traits!.Placeholder = placeholder;
         box.Add(placeholder);
     }
 
-    // A list only displays some elements, and no text of its own.
+    // A list only displays some of its elements, but not the text between them.
     private void AddOptions(SelectElement select, LayoutBlock box)
     {
         box.Traits = new ListBoxTraits(select.DisplaySize);
@@ -397,8 +413,11 @@ internal sealed partial class LayoutTreeBuilder
         box.Traits = traits;
         if (style.FindPseudoElement(CssPseudoElement.FileSelectorButton) is { Box.Display.IsNone: false } buttonStyle)
         {
-            var button = new LayoutBlock(_tree, input, buttonStyle, pseudoElement: CssPseudoElement.FileSelectorButton) { Parent = box };
-            AddButtonText(input.IsMultiple ? texts.ChooseFiles : texts.ChooseFile, button);
+            var button = new LayoutBlock(_tree, input, buttonStyle, pseudoElement: CssPseudoElement.FileSelectorButton) { Parent = box, PartName = PartNames.FileButton };
+            var buttonText = input.IsMultiple
+                ? texts.ChooseFiles
+                : texts.ChooseFile;
+            AddButtonText(buttonText, button);
             traits.Button = button;
             box.Add(button);
         }
@@ -453,11 +472,11 @@ internal sealed partial class LayoutTreeBuilder
                 swatchStyle = _tree.Styles.CreateFilled(swatchStyle, color);
             }
 
-            AddPart(input, swatchStyle, container);
+            AddPart(input, swatchStyle, PartNames.ColorSwatch, container);
         });
     }
 
-    // The theme draws the whole bar. Without the theme, the parts have colors of their own.
+    // The theme draws the whole bar. If the document switches the theme off, the parts have colors of their own.
     private void AddProgress(ProgressElement progress, ElementStyle style, LayoutBlock box)
     {
         if (style.Style.Rare.ControlAppearance is ControlAppearance.ProgressBar)
@@ -471,7 +490,7 @@ internal sealed partial class LayoutTreeBuilder
             {
                 if (style.FindInnerElement(PartNames.ProgressValue) is { } valueStyle)
                 {
-                    AddPart(progress, _tree.Styles.CreateBarValue(valueStyle, progress.Position), bar);
+                    AddPart(progress, _tree.Styles.CreateBarValue(valueStyle, progress.Position), PartNames.ProgressValue, bar);
                 }
             });
         });
@@ -492,7 +511,7 @@ internal sealed partial class LayoutTreeBuilder
                 };
                 if (style.FindInnerElement(name) is { } valueStyle)
                 {
-                    AddPart(meter, _tree.Styles.CreateBarValue(valueStyle, MeterRules.FindFraction(meter)), bar);
+                    AddPart(meter, _tree.Styles.CreateBarValue(valueStyle, MeterRules.FindFraction(meter)), name, bar);
                 }
             });
         });
@@ -502,11 +521,11 @@ internal sealed partial class LayoutTreeBuilder
     {
         if (style.FindInnerElement(name) is { } partStyle)
         {
-            AddPart(element, partStyle, parent, addContent);
+            AddPart(element, partStyle, name, parent, addContent);
         }
     }
 
-    private void AddPart(Element element, ComputedStyle style, LayoutContainer parent, Action<LayoutContainer>? addContent = null)
+    private void AddPart(Element element, ComputedStyle style, string name, LayoutContainer parent, Action<LayoutContainer>? addContent = null)
     {
         if (style.Box.Display.IsNone || style.Box.Display.IsContents)
         {
@@ -523,6 +542,7 @@ internal sealed partial class LayoutTreeBuilder
         node.Parent = parent;
         if (node is LayoutContainer container)
         {
+            container.PartName = name;
             addContent?.Invoke(container);
         }
 

@@ -20,19 +20,21 @@ internal static class AtomicInlines
 {
     public static LayoutResult Layout(LayoutBox box, LayoutBlock container, ConstraintSpace space, bool usesInlineBlockBaseline)
     {
-        var builder = new ConstraintSpaceBuilder(container.Style, box.Style, box.Tree, true, space.IsMeasuring)
+        var builder = new ConstraintSpaceBuilder(container.Style, box.Style, box.Tree, true)
         {
+            IsContainerMeasuring = space.IsMeasuring,
             AvailableSize = space.AvailableSize,
             PercentageSize = box.Kind is LayoutBoxKind.Replaced
                 ? space.ReplacedChildPercentageSize
                 : space.PercentageSize,
+            SharesAnnotationSpace = space.SharesAnnotationSpace,
         };
         var childSpace = builder.Build();
         childSpace.UsesInlineBlockBaseline = usesInlineBlockBaseline;
         return box.Layout(childSpace);
     }
 
-    // How far the box with its margins reaches above and below the baseline of the line. A box without a baseline of its own
+    // The height of the box with its margins above and below the baseline of the line. A box that lacks a baseline of its own
     // stands on that of the line.
     public static LineMetrics GetMetrics(BoxFragment fragment, CssWritingDirection direction, BoxStrut margins, bool hasCentralBaseline)
     {

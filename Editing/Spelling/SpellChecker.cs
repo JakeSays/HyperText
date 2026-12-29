@@ -11,7 +11,7 @@ namespace Std.Html.Editing.Spelling;
 internal sealed class SpellChecker
 {
     // A long message has about 20,000 different words at most.
-    private const int MaximumResultCount = 100_000;
+    public const int DefaultMaximumWordCount = 100_000;
 
     private const char Apostrophe = '\'';
     private const char CurlyApostrophe = '’';
@@ -21,8 +21,9 @@ internal sealed class SpellChecker
     private readonly PersonalDictionary? _personalWords;
     private readonly MistakeCosts _costs = new();
     private readonly HashSet<string> _ignoredWords = [];
+    private readonly int _maximumWordCount;
 
-    // The results so far, because most words are in a message several times
+    // The results so far, because most words are in a message several times. Beyond the limit, they start again.
     private readonly Dictionary<string, bool> _results = [];
 
     // The state of the words of the user that the results belong to
@@ -31,15 +32,23 @@ internal sealed class SpellChecker
     // Changes whenever words can have become correct.
     public int Version => _ignoredWords.Count + (_personalWords?.WordCount ?? 0);
 
-    public SpellChecker(ImmutableArray<SpellingDictionary> dictionaries, PersonalDictionary? personalWords)
+    public SpellChecker(
+        ImmutableArray<SpellingDictionary> dictionaries,
+        PersonalDictionary? personalWords,
+        int maximumWordCount = DefaultMaximumWordCount)
     {
         _dictionaries = dictionaries;
         _personalWords = personalWords;
+        _maximumWordCount = maximumWordCount;
     }
 
     // Loads the dictionaries of some languages. If the host does not choose any, the language of the system counts. The result is null if
     // all of them lack a dictionary.
-    public static SpellChecker? Create(ImmutableArray<string> languages, ImmutableArray<string> folders, string? personalPath)
+    public static SpellChecker? Create(
+        ImmutableArray<string> languages,
+        ImmutableArray<string> folders,
+        string? personalPath,
+        int maximumWordCount = DefaultMaximumWordCount)
     {
         var usedLanguages = languages.IsDefaultOrEmpty
             ? [CultureInfo.CurrentUICulture.Name]
@@ -64,7 +73,7 @@ internal sealed class SpellChecker
         var personalWords = string.IsNullOrEmpty(personalPath)
             ? null
             : PersonalDictionary.Open(personalPath);
-        return new SpellChecker(dictionaries.DrainToImmutable(), personalWords);
+        return new SpellChecker(dictionaries.DrainToImmutable(), personalWords, maximumWordCount);
     }
 
     // The places of all misspelled words in a text
@@ -150,7 +159,7 @@ internal sealed class SpellChecker
     private bool IsCorrect(ReadOnlySpan<char> word)
     {
         var personalWordCount = _personalWords?.WordCount ?? 0;
-        if (_results.Count > MaximumResultCount || personalWordCount != _personalWordCount)
+        if (_results.Count >= _maximumWordCount || personalWordCount != _personalWordCount)
         {
             _results.Clear();
             _personalWordCount = personalWordCount;

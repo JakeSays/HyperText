@@ -20,37 +20,97 @@ namespace Std.Html.Layout.Inline;
 // second follows from the same lines: it is the sum of their widths up to a forced break.
 internal sealed class LineMeasurement
 {
+    // As in Chromium, all lines have the style of the first one here.
     private readonly InlineContent _content;
     private readonly ConstraintSpace _space;
+    private readonly LineBreaker _breaker;
     private readonly List<FloatWidth> _floats = [];
     private LayoutUnit _floatSize;
     private LayoutUnit _minimum;
     private LayoutUnit _maximum;
 
-    // The width of the line without optional breaks, and the first item that it does not contain yet
+    // The width of the line if it only breaks at the necessary places, and the first item that it does not contain yet
     private LayoutUnit _position;
     private int _nextItem;
     private bool _isAfterBreak = true;
     private bool _dependsOnBlockConstraints;
 
+    // How many annotations are open at the next item. Their text is not in the line itself.
+    private int _annotationDepth;
+
     // The size is that of the floating boxes beside the block.
     public LineMeasurement(InlineContent content, ConstraintSpace space, LayoutUnit floatSize)
     {
-        _content = content;
         _space = space;
         _floatSize = floatSize;
-    }
-
-    public MinMaxSizesResult Compute()
-    {
-        var breaker = new LineBreaker(
-            _content,
+        _breaker = new LineBreaker(
+            content,
             LineBreakMode.MinimumSize,
-            _space,
+            space,
             new LineOpportunity(LayoutUnit.Zero),
             LeadingFloats.None,
             null,
             ExclusionSpace.Empty);
+        _content = _breaker.Content;
+    }
+
+    public MinMaxSizesResult Compute()
+    {
+        if (_content.Block.IsInitialLetter)
+        {
+            return MeasureInitialLetter();
+        }
+
+        // The number of lines has an influence on repeated edges.
+        var floatSize = _floatSize;
+        var needsLines = _content.HasClonedEdges;
+        do
+        {
+            var line = _breaker.NextLine();
+            if (line.Parts.Count == 0)
+            {
+                break;
+            }
+
+            MeasureFloats(line);
+            _minimum = LayoutUnit.Max(_minimum, line.Width);
+            needsLines |= line.MayHaveRubyOverhang;
+            AddLine(line);
+        }
+        while (!_breaker.IsFinished);
+
+        _dependsOnBlockConstraints |= _breaker.DependsOnBlockConstraints;
+        if (needsLines)
+        {
+            MeasureWithoutBreaks(floatSize);
+        }
+        else
+        {
+            AddTextUntil(_content.Items.Count);
+            FinishLine();
+        }
+
+        var sizes = new MinMaxSizes(_minimum, LayoutUnit.Max(_minimum, _maximum));
+        return new MinMaxSizesResult(sizes, _dependsOnBlockConstraints);
+    }
+
+    // An annotation that hangs over the text beside it depends on this text, so the largest width needs lines of its own.
+    private void MeasureWithoutBreaks(LayoutUnit floatSize)
+    {
+        _floats.Clear();
+        _floatSize = floatSize;
+        _maximum = LayoutUnit.Zero;
+        var breaker = new LineBreaker(
+            _content,
+            LineBreakMode.MaximumSize,
+            _space,
+            new LineOpportunity(LayoutUnit.Maximum),
+            LeadingFloats.None,
+            null,
+            ExclusionSpace.Empty)
+        {
+            MaximumSizes = _breaker.MaximumSizes,
+        };
         do
         {
             var line = breaker.NextLine();
@@ -60,16 +120,28 @@ internal sealed class LineMeasurement
             }
 
             MeasureFloats(line);
-            _minimum = LayoutUnit.Max(_minimum, line.Width);
-            AddLine(line, breaker);
+            _position = line.Width;
+            FinishLine();
         }
         while (!breaker.IsFinished);
+    }
 
-        AddTextUntil(_content.Items.Count);
-        FinishLine();
-        _dependsOnBlockConstraints |= breaker.DependsOnBlockConstraints;
-        var sizes = new MinMaxSizes(_minimum, LayoutUnit.Max(_minimum, _maximum));
-        return new MinMaxSizesResult(sizes, _dependsOnBlockConstraints);
+    // The line of a large first letter does not have any optional breaks, so both sizes are equal.
+    private MinMaxSizesResult MeasureInitialLetter()
+    {
+        do
+        {
+            var line = _breaker.NextLine();
+            if (line.Parts.Count == 0)
+            {
+                break;
+            }
+
+            _minimum = LayoutUnit.Max(_minimum, InitialLetters.MeasureWidth(line));
+        }
+        while (!_breaker.IsFinished);
+
+        return new MinMaxSizesResult(new MinMaxSizes(_minimum, _minimum), _breaker.DependsOnBlockConstraints);
     }
 
     private void MeasureFloats(LineInfo line)
@@ -99,7 +171,7 @@ internal sealed class LineMeasurement
         }
     }
 
-    private void AddLine(LineInfo line, LineBreaker breaker)
+    private void AddLine(LineInfo line)
     {
         if (_isAfterBreak)
         {
@@ -107,6 +179,18 @@ internal sealed class LineMeasurement
             _isAfterBreak = false;
         }
 
+        AddParts(line);
+        if (line.HasForcedBreak)
+        {
+            AddTextUntil(line.EndItem);
+            FinishLine();
+            _position = LayoutUnit.Zero;
+            _isAfterBreak = true;
+        }
+    }
+
+    private void AddParts(LineInfo line)
+    {
         foreach (var part in line.Parts)
         {
             switch (part.Item.Kind)
@@ -116,11 +200,19 @@ internal sealed class LineMeasurement
                     break;
                 case InlineItemKind.Atomic:
                 case InlineItemKind.BlockInInline:
-                    _position += breaker.MaximumSizes![part.Item.Index];
+                    _position += _breaker.MaximumSizes![part.Item.Index];
                     break;
                 case InlineItemKind.Control when _content.Text[part.Item.Start] == '\t':
                     AddTabs(part);
                     break;
+                case InlineItemKind.OpenRubyColumn when part.RubyColumn is { } column:
+                    // A wide annotation that does not hang over only matters for the smallest width, as in Chrome.
+                    AddParts(column.BaseLine);
+                    break;
+                case InlineItemKind.OpenRubyColumn:
+                case InlineItemKind.CloseRubyColumn:
+                case InlineItemKind.RubyPlaceholder:
+                case InlineItemKind.InitialLetter:
                 case InlineItemKind.Control:
                 case InlineItemKind.OpenTag:
                 case InlineItemKind.CloseTag:
@@ -134,23 +226,25 @@ internal sealed class LineMeasurement
                     throw new InvalidOperationException($"The kind {part.Item.Kind} is not defined.");
             }
         }
-
-        if (line.HasForcedBreak)
-        {
-            AddTextUntil(line.EndItem);
-            FinishLine();
-            _position = LayoutUnit.Zero;
-            _isAfterBreak = true;
-        }
     }
 
     private void AddTextUntil(int endItem)
     {
         for (; _nextItem < endItem; _nextItem++)
         {
-            if (_content.Items[_nextItem] is { Kind: InlineItemKind.Text, Length: > 0, Shape: { } shape })
+            switch (_content.Items[_nextItem])
             {
-                _position += shape.SnappedWidth.ClampNegativeToZero();
+                case { Kind: InlineItemKind.OpenTag, Node: LayoutInline { IsRubyAnnotation: true } }:
+                    _annotationDepth++;
+                    break;
+                case { Kind: InlineItemKind.CloseTag, Node: LayoutInline { IsRubyAnnotation: true } }:
+                    _annotationDepth--;
+                    break;
+                case { Kind: InlineItemKind.Text, Length: > 0, Shape: { } shape } when _annotationDepth == 0:
+                    _position += shape.SnappedWidth.ClampNegativeToZero();
+                    break;
+                default:
+                    break;
             }
         }
     }
@@ -160,7 +254,7 @@ internal sealed class LineMeasurement
     {
         AddTextUntil(part.Item.Index);
         var block = _content.Block;
-        var stops = TabStops.Create(block.Tree, block.Style, part.Item.Style);
+        var stops = TabStops.Create(block, part.Item.Style);
         var width = stops.GetWidth(_position) + (stops.Width * (part.Length - 1));
         _position += LayoutUnit.Ceiling(width).ClampNegativeToZero();
     }

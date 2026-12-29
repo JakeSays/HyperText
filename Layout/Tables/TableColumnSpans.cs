@@ -125,7 +125,7 @@ internal static class TableColumnSpans
         return sum;
     }
 
-    // Columns without a percentage get what is left of the percentage of the cell.
+    // Columns that lack a percentage get what is left of the percentage of the cell.
     private static void DistributePercentage(float percentage, ReadOnlySpan<TableColumn> columns)
     {
         var rest = percentage;

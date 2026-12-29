@@ -53,7 +53,7 @@ internal sealed partial class GridLayoutAlgorithm
             itemAxis.LastRange,
             GridSizingTracks.ResolveGap(_style, _availableSize, axis, parentTracks.Gap),
             BoxEdges.ComputeOwnMargins(_space, Style),
-            _borderPadding,
+            _edges,
             axis,
             itemAxis.IsReversed);
         node.Tracks.SetBaselines(axis, baselines);

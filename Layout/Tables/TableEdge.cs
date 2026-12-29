@@ -14,7 +14,7 @@ namespace Std.Html.Layout.Tables;
 // A border between two cells, for "border-collapse: collapse". It comes from one side of a cell, row, column, section or table.
 internal readonly struct TableEdge
 {
-    // The style of the box that wins, or null if no border is here.
+    // The style of the box that wins, or null if a border is missing here.
     public ComputedStyle? Style { get; }
 
     public TableEdgeSide Side { get; }

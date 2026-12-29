@@ -61,6 +61,13 @@ internal struct PhysicalRect : IEquatable<PhysicalRect>
         return new PhysicalRect(new PhysicalOffset(left, top), new PhysicalSize(right - left, bottom - top));
     }
 
+    public readonly PhysicalRect Expand(PhysicalStrut outsets)
+    {
+        return new PhysicalRect(
+            new PhysicalOffset(Left - outsets.Left, Top - outsets.Top),
+            new PhysicalSize(Size.Width + outsets.HorizontalSum, Size.Height + outsets.VerticalSum));
+    }
+
     public readonly PhysicalRect Shrink(PhysicalStrut insets)
     {
         return new PhysicalRect(

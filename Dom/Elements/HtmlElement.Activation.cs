@@ -23,6 +23,28 @@ public partial class HtmlElement
         _ => HasAttribute(HtmlAttribute.Tabindex),
     };
 
+    // The user has clicked the element, or has pressed a key that stands for a click. The place starts at the corner of the element. Forms submit it for images.
+    internal void ClickByUser(double left, double top)
+    {
+        if (IsActuallyDisabled)
+        {
+            return;
+        }
+
+        var options = new PointerEventOptions
+        {
+            Bubbles = true,
+            IsCancelable = true,
+            IsComposed = true,
+        };
+        var click = new PointerEvent("click", options)
+        {
+            OffsetX = left,
+            OffsetY = top,
+        };
+        DispatchTrustedEvent(click);
+    }
+
     internal override void Activate(Event activatingEvent)
     {
         if (IsDetailsSummary && Parent is DetailsElement details && !IsOnInteractiveContent(activatingEvent, null))

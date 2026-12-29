@@ -9,6 +9,7 @@ using Std.Html.Dom;
 using Std.Html.Dom.Elements;
 using Std.Html.Layout.Boxes;
 using Std.Html.Layout.Geometry;
+using Std.Html.Layout.Styles;
 
 namespace Std.Html.Layout.Forms;
 
@@ -36,7 +37,7 @@ internal sealed class ListBoxTraits : FieldTraits
         var usualHeight = metrics.Ascent + metrics.Descent + LayoutUnit.FromPixels(UsualBottomSpace);
         var items = new List<LayoutBox>();
         AddItems(box, items);
-        if (items.Count == 0)
+        if (items.Count == 0 || box.Containment.HasFlag(Containment.Size))
         {
             return usualHeight * _visibleCount;
         }

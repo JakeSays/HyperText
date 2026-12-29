@@ -2,7 +2,9 @@ using System;
 using System.Collections.Generic;
 using System.Numerics;
 using SkiaSharp;
+using Std.Html.Layout.Text;
 using Std.Html.Painting.Display;
+using Std.Html.Painting.Fonts;
 using Std.Html.Painting.Geometry;
 
 namespace Std.Html.Painting.Skia;
@@ -15,27 +17,39 @@ internal sealed class SkiaPainter : IDisposable
     private readonly SKColorSpace _colorSpace = SKColorSpace.CreateSrgb();
     private readonly TextContrast _textContrast;
 
+    // The fonts of the PDF file, or null for pixels
+    private readonly PdfFonts? _pdfFonts;
+
+    private readonly bool _isScreen;
+
+    // Whether the soft edges of letters need a correction, as on a screen. A PDF file has their outlines instead of their pixels.
+    private readonly bool _adjustsText;
+
     // For each open save step, whether it is a layer
     private readonly Stack<bool> _isLayer = new();
     private int _openLayerCount;
 
-    private SkiaPainter(SKCanvas canvas)
+    private SkiaPainter(SKCanvas canvas, PdfFonts? pdfFonts, bool isScreen)
     {
         _canvas = canvas;
+        _pdfFonts = pdfFonts;
+        _isScreen = isScreen;
+        _adjustsText = isScreen && TextContrast.IsNecessary;
         _textContrast = new TextContrast(_colorSpace);
     }
 
-    // Draws the visible steps. After this, the state of the canvas is the same as before.
+    // Draws the visible steps for the screen. After this, the state of the canvas is the same as before.
     public static void Draw(SKCanvas canvas, DisplayList list)
     {
-        using var painter = new SkiaPainter(canvas);
-        var saveCount = canvas.Save();
-        foreach (var step in list.Steps)
-        {
-            painter.Draw(step);
-        }
+        using var painter = new SkiaPainter(canvas, null, true);
+        painter.Draw(list);
+    }
 
-        canvas.RestoreToCount(saveCount);
+    // The same for paper. The fonts are those of a PDF file, or null if the canvas has the pixels for a printer.
+    public static void DrawForPaper(SKCanvas canvas, DisplayList list, PdfFonts? pdfFonts = null)
+    {
+        using var painter = new SkiaPainter(canvas, pdfFonts, false);
+        painter.Draw(list);
     }
 
     public void Dispose()
@@ -43,6 +57,33 @@ internal sealed class SkiaPainter : IDisposable
         _paint.Dispose();
         _textContrast.Dispose();
         _colorSpace.Dispose();
+    }
+
+    private void Draw(DisplayList list)
+    {
+        var saveCount = _canvas.Save();
+        DrawSteps(list);
+        _canvas.RestoreToCount(saveCount);
+    }
+
+    private void DrawSteps(DisplayList list)
+    {
+        var steps = list.Steps;
+        var i = 0;
+        while (i < steps.Length)
+        {
+            var step = steps[i];
+            if (TiltedPicture.NeedsPicture(step) && TiltedPicture.HasPerspective(_canvas))
+            {
+                var count = TiltedPicture.CountSteps(steps, i);
+                TiltedPicture.Draw(_canvas, new DisplayList(steps.Slice(i, count), list.ShapeCount, list.Depth), _isScreen);
+                i += count;
+                continue;
+            }
+
+            Draw(step);
+            i++;
+        }
     }
 
     private void Draw(PaintStep step)
@@ -97,9 +138,25 @@ internal sealed class SkiaPainter : IDisposable
             case TransformStep transform:
                 _canvas.Concat(transform.Matrix.ToSkia());
                 break;
+            case LinkStep link:
+                AddLink(link);
+                break;
             default:
                 throw new ArgumentException($"The step {step.GetType().Name} is not defined.", nameof(step));
         }
+    }
+
+    private void AddLink(LinkStep link)
+    {
+        if (_pdfFonts is null)
+        {
+            return;
+        }
+
+        var area = link.Area.ToSkia();
+        using var address = link.IsInner
+            ? _canvas.DrawLinkDestinationAnnotation(area, link.Address)
+            : _canvas.DrawUrlAnnotation(area, link.Address);
     }
 
     private void DrawShape(DrawingStep step)
@@ -157,6 +214,13 @@ internal sealed class SkiaPainter : IDisposable
 
     private void DrawShape(RoundedRect shape)
     {
+        if (shape.Path is not null)
+        {
+            using var path = SkiaPaths.Create(shape.Path);
+            _canvas.DrawPath(path, _paint);
+            return;
+        }
+
         if (!shape.IsRounded)
         {
             _canvas.DrawRect(shape.Rect.ToSkia(), _paint);
@@ -171,7 +235,7 @@ internal sealed class SkiaPainter : IDisposable
     private void DrawOutline(RoundedRect shape)
     {
         const uint StartOfUpperEdge = 0;
-        if (_paint.PathEffect is null)
+        if (_paint.PathEffect is null || shape.Path is not null)
         {
             DrawShape(shape);
             return;
@@ -215,22 +279,49 @@ internal sealed class SkiaPainter : IDisposable
         else
         {
             PrepareFill(step.Fill, default, step.Opacity);
-            if (TextContrast.IsNecessary && _openLayerCount == 0)
+            if (_adjustsText && OperatingSystem.IsLinux() && _openLayerCount == 0 && !IsLarge(step.Glyphs.Font))
             {
-                // The line without a width does not change the letters, but Skia then creates their pictures itself instead of
-                // leaving it to FreeType. Its filter for the colored edges is the one of Chrome. Layers do not have such edges.
+                // The line with a width of zero does not change the letters, but Skia then creates their pictures itself instead of
+                // leaving it to FreeType. Chrome has the same filter for the colored edges. Layers and large letters do not have such
+                // edges.
                 _paint.Style = SKPaintStyle.StrokeAndFill;
                 _paint.StrokeWidth = 0;
             }
         }
 
-        if (step is { Fill: SolidFill { Color: var color }, Blur: 0 } && TextContrast.IsNecessary)
+        if (step is { Fill: SolidFill { Color: var color }, Blur: 0 } && _adjustsText && _textContrast.GetShader(color) is { } shader)
         {
-            _paint.Shader = _textContrast.GetShader(color);
+            _paint.Shader = shader;
         }
 
         SetBlur(step.Blur);
-        _canvas.DrawText(step.Glyphs.Blob, step.Origin.X, step.Origin.Y, _paint);
+        var blob = _pdfFonts is null
+            ? step.Glyphs.Blob
+            : _pdfFonts.FindBlob(step.Glyphs);
+        if (blob is null)
+        {
+            return;
+        }
+
+        if (step.Glyphs.Pose is GlyphPose.Turned)
+        {
+            _canvas.DrawText(blob, step.Origin.X, step.Origin.Y, _paint);
+            return;
+        }
+
+        _canvas.Save();
+        _canvas.Concat(UprightGlyphs.FindTransform(step.Glyphs.Pose, step.Origin).ToSkia());
+        _canvas.DrawText(blob, step.Origin.X, step.Origin.Y, _paint);
+        _canvas.Restore();
+    }
+
+    // Whether the letters are so large on the screen that Skia only draws gray edges
+    private bool IsLarge(SizedFont font)
+    {
+        const float MaximumSize = 48;
+        var matrix = _canvas.TotalMatrix;
+        var scale = (matrix.ScaleX * matrix.ScaleY) - (matrix.SkewX * matrix.SkewY);
+        return MathF.Abs(scale) * font.Size * font.Size > MaximumSize * MaximumSize;
     }
 
     private void DrawImage(ImageStep step)
@@ -241,8 +332,17 @@ internal sealed class SkiaPainter : IDisposable
                 PrepareFill(PaintColor.Black);
                 using (var frame = bitmap.GetCurrentFrame())
                 {
+                    if (step.IsSeparate)
+                    {
+                        _canvas.DrawPart(frame.Pixels, step.Source, step.Destination, step.IsPixelated, _paint);
+                        break;
+                    }
+
+                    var pixels = _pdfFonts is null
+                        ? frame.Pixels
+                        : bitmap.JpegFile ?? frame.Pixels;
                     _canvas.DrawImage(
-                        frame.Pixels,
+                        pixels,
                         step.Source.ToSkia(),
                         step.Destination.ToSkia(),
                         SkiaConversions.GetSampling(step.IsPixelated),
@@ -257,11 +357,7 @@ internal sealed class SkiaPainter : IDisposable
                 _canvas.Save();
                 _canvas.ClipRect(step.Destination.RoundUp().ToSkia());
                 _canvas.Concat(SKMatrix.CreateScaleTranslation(scale.X, scale.Y, offset.X, offset.Y));
-                foreach (var innerStep in drawn.Drawing.Steps)
-                {
-                    Draw(innerStep);
-                }
-
+                DrawSteps(drawn.GetCurrentDrawing());
                 _canvas.Restore();
                 break;
             default:
@@ -274,6 +370,13 @@ internal sealed class SkiaPainter : IDisposable
         var operation = clip.IsInverted
             ? SKClipOperation.Difference
             : SKClipOperation.Intersect;
+        if (clip.Shape.Path is not null)
+        {
+            using var path = SkiaPaths.Create(clip.Shape.Path);
+            _canvas.ClipPath(path, operation, clip.HasSoftEdges);
+            return;
+        }
+
         if (!clip.Shape.IsRounded)
         {
             _canvas.ClipRect(clip.Shape.Rect.ToSkia(), operation, clip.HasSoftEdges);
@@ -297,9 +400,25 @@ internal sealed class SkiaPainter : IDisposable
             BlendMode = layer.BlendMode.ToSkia(),
             ColorFilter = filter,
         };
-        _canvas.SaveLayer(paint);
         _isLayer.Push(true);
         _openLayerCount++;
+        if (layer.Backdrop is not { } backdrop)
+        {
+            _canvas.SaveLayer(paint);
+            return;
+        }
+
+        _canvas.SaveLayer(new SKCanvasSaveLayerRec
+        {
+            Paint = paint,
+            Backdrop = filters.GetFilter(backdrop.Filter),
+        });
+
+        // The filter alone cannot leave out the corners of the box.
+        _canvas.Save();
+        Clip(new ClipStep(backdrop.Shape, true, true));
+        _canvas.Clear(SKColors.Transparent);
+        _canvas.Restore();
     }
 
     private void DrawPath(PathStep step)

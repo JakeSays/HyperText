@@ -26,6 +26,9 @@ internal readonly struct CssMathType : IEquatable<CssMathType>
 
     public bool IsIntermediate => IsValid && Category is CssMathCategory.Intermediate;
 
+    // Whether percentages and other units occur together, as in "100% / 10px". Only the layout knows the result then.
+    public bool MixesPercentages => _powers[(int)BaseType.Percentage] != 0 && ((ReadOnlySpan<sbyte>)_powers)[..(int)BaseType.Percentage].ContainsAnyExcept((sbyte)0);
+
     private CssMathType(Powers powers, BaseType? hint, bool isInvalid = false)
     {
         _powers = powers;
@@ -51,7 +54,17 @@ internal readonly struct CssMathType : IEquatable<CssMathType>
         {
             CssMathCategory.LengthPercentage => BaseType.Length,
             CssMathCategory.AnglePercentage => BaseType.Angle,
-            _ => null,
+            CssMathCategory.Number
+                or CssMathCategory.Length
+                or CssMathCategory.Percentage
+                or CssMathCategory.Angle
+                or CssMathCategory.Time
+                or CssMathCategory.Frequency
+                or CssMathCategory.Resolution
+                or CssMathCategory.Intermediate
+                or CssMathCategory.Identifier
+                or CssMathCategory.Other => null,
+            _ => throw new ArgumentOutOfRangeException(nameof(category), category, "The category is not defined."),
         };
         return new CssMathType(powers, hint);
     }

@@ -12,6 +12,8 @@ using Std.Html.Css.Conditions;
 using Std.Html.Css.Properties;
 using Std.Html.Css.Syntax;
 using Std.Html.Css.Values;
+using Std.Html.Dom;
+using Std.Html.Style.Containers;
 using Std.Html.Style.CustomProperties;
 using Std.Html.Style.Environment;
 
@@ -24,6 +26,7 @@ internal sealed partial class StyleCascade
 
     // The last shorthand that was read again, because all of its properties need the result one after the other.
     private CssPendingValue? _pendingValue;
+    private ContainerNode? _pendingTree;
     private readonly List<CssDeclaration> _pendingDeclarations = [];
 
     // The value of a declaration after all references were replaced. A value that is not valid has the same effect as "unset".
@@ -46,8 +49,9 @@ internal sealed partial class StyleCascade
 
     private CssValue? FindPendingValue(CssPendingValue pending, CssPropertyId property)
     {
-        if (_pendingValue?.Value != pending.Value || _pendingValue.Shorthand != pending.Shorthand)
+        if (_pendingValue?.Value != pending.Value || _pendingValue.Shorthand != pending.Shorthand || _pendingTree != _tree)
         {
+            _pendingTree = _tree;
             _pendingDeclarations.Clear();
             ReadSubstituted(pending.Shorthand, pending.Value, _pendingDeclarations);
             _pendingValue = pending;
@@ -161,14 +165,9 @@ internal sealed partial class StyleCascade
             return SubstituteCondition(stream, output);
         }
 
-        if (!CssIdentifierRules.IsCustomProperty(name))
-        {
-            return null;
-        }
-
-        // The functions of "@function" rules are not supported yet.
-        using var block = stream.EnterBlock();
-        return false;
+        return CssIdentifierRules.IsCustomProperty(name)
+            ? SubstituteCall(name.ToString(), stream, output)
+            : null;
     }
 
     // "var(--name, fallback)"
@@ -372,12 +371,51 @@ internal sealed partial class StyleCascade
 
     private bool? EvaluateTest(CssCondition condition, ref bool hasAttributeText)
     {
-        return condition switch
+        switch (condition)
         {
-            CssStyleTest test => EvaluateStyleTest(test, ref hasAttributeText),
-            CssStyleRangeTest range => EvaluateRange(range, ref hasAttributeText),
-            _ => _mediaEvaluator.EvaluateTest(condition),
-        };
+            case CssStyleTest test:
+                return EvaluateStyleTest(test, ref hasAttributeText);
+            case CssStyleRangeTest range:
+                return EvaluateRange(range, ref hasAttributeText);
+            default:
+                _builder.Context.UseViewport();
+                return _mediaEvaluator.EvaluateTest(condition);
+        }
+    }
+
+    // Whether a condition of "@container" is true for an element whose style is finished. The size comes from the last layout. The tree is that of
+    // the style sheet with the condition.
+    public bool EvaluateContainer(
+        CssCondition condition,
+        ContainerNode? tree,
+        Element element,
+        ComputedStyle style,
+        ComputedStyle parent,
+        ComputedStyle? root,
+        ContainerSize size,
+        out bool dependsOnViewport)
+    {
+        Reset();
+        _element = element;
+        _part = null;
+        _parent = parent;
+        _finishedStyle = style;
+        _tree = tree;
+        _isFontFinished = true;
+
+        // The units relate to the element itself.
+        _builder = new StyleBuilder(_environment, element, style, ComputedStyle.Initial, root, _parserContext.IsQuirksMode);
+        _builder.Context.UseContainers(_containers, false);
+        var evaluator = new ContainerEvaluator(size, style.Direction, _builder.Context);
+        var hasAttributeText = false;
+        var result = ConditionEvaluator.Evaluate(
+            condition,
+            test => test is CssFeatureTest feature
+                ? evaluator.Evaluate(feature)
+                : EvaluateTest(test, ref hasAttributeText));
+        _finishedStyle = null;
+        dependsOnViewport = _builder.DependsOnViewport;
+        return result is true;
     }
 
     // Compares a custom property with a value that has the same type.
@@ -396,12 +434,24 @@ internal sealed partial class StyleCascade
         }
 
         var text = SubstituteVariable(test.Value, out var keyword);
+        if (keyword is null)
+        {
+            var expected = FindFunctionType(test.Name) is { } type
+                ? Convert(text, type)
+                : FinishVariable(test.Name, text);
+            hasAttributeText |= expected is { HasAttributeText: true };
+            return actual is not null && expected is not null && actual.Text == expected.Text;
+        }
+
+        // Words such as "revert" are never true here.
+        if (_call is not null)
+        {
+            return keyword is not (CssValueKeyword.Revert or CssValueKeyword.RevertLayer or CssValueKeyword.RevertRule)
+                && actual?.Text == FindKeywordValue(_call, test.Name, keyword.Value)?.Text;
+        }
+
         switch (keyword)
         {
-            case null:
-                var expected = FinishVariable(test.Name, text);
-                hasAttributeText |= expected is { HasAttributeText: true };
-                return actual is not null && expected is not null && actual.Text == expected.Text;
             case CssValueKeyword.Initial:
                 return actual?.Text == FindInitialVariable(test.Name)?.Text;
             case CssValueKeyword.Inherit:
@@ -434,7 +484,9 @@ internal sealed partial class StyleCascade
         }
 
         hasAttributeText |= text.HasAttributeText;
-        return CssValueReader.ReadSyntax(NumericSyntax, text.Text, _parserContext)?.Compute(_builder.Context) as CssNumericValue;
+        return CssValueReader.ReadSyntax(NumericSyntax, text.Text, _parserContext) is { } number
+            ? ComputeWithoutZoom(number) as CssNumericValue
+            : null;
     }
 
     // Numbers with different kinds of units are neither equal nor in any order.

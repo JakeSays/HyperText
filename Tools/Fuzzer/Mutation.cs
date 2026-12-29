@@ -1,15 +1,15 @@
 namespace Std.Html.Fuzzer;
 
-// The ways to change a message.
+// The ways to change the input.
 internal enum Mutation
 {
     ChangeByte,
     InsertBytes,
-    InsertMarkup,
+    InsertPiece,
     DeleteRange,
     CopyRange,
-    DeleteTag,
-    CopyTag,
+    DeletePart,
+    CopyPart,
     RepeatRange,
     CutOff,
     Splice,

@@ -29,6 +29,11 @@ public sealed class CaretTests
     [InlineData("<div>a<img style=\"width: 20px; height: 40px\">[]</div>", 29, 32)]
     [InlineData("<div>a<img style=\"width: 20px; height: 40px\">[]b</div>", 30, 32)]
     [InlineData("<div dir=\"rtl\">אב[]</div>", 80, 0)]
+    // A large first letter beside the other ones
+    [InlineData("<style>div::first-letter { float: left; font-size: 20px; line-height: 20px }</style><div>[]abc</div>", 0, 0)]
+    [InlineData("<style>div::first-letter { float: left; font-size: 20px; line-height: 20px }</style><div>a[]bc</div>", 20, 0)]
+    [InlineData("<style>div::first-letter { float: left; font-size: 20px; line-height: 20px }</style><div>ab[]c</div>", 30, 0)]
+    [InlineData("<style>div::first-letter { font-size: 20px; line-height: 20px }</style><div>ab[]c</div>", 30, 8)]
     public void FindsPlace(string markup, int left, int top)
     {
         using var message = new EditedMessage(markup, StyleSheet);
@@ -37,7 +42,7 @@ public sealed class CaretTests
         Assert.Equal($"{left} {top}", $"{place.PageRect.Left.ToSingle():0} {place.PageRect.Top.ToSingle():0}");
     }
 
-    // The end of a text is where the paragraph goes on, even if the text has the other direction. The caret then stays at one side of the
+    // The paragraph goes on at the end of a text, even if the text has the other direction. The caret then stays at one side of the
     // line while the user types words, spaces and full stops.
     [Theory]
     [InlineData("<div dir=\"rtl\">[]ab</div>", 99)]
@@ -62,7 +67,7 @@ public sealed class CaretTests
         FindsPlace(markup, left, 0);
     }
 
-    // A click at the right end of a text and the caret agree.
+    // A click at the right end of a text leads to the place of the caret there.
     [Theory]
     [InlineData("<div dir=\"rtl\">[]ab c</div>")]
     [InlineData("<div dir=\"rtl\">[]אב ab גד</div>")]

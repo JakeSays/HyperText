@@ -9,10 +9,14 @@ namespace Std.Html.Style.Cascade;
 // which covers the many equal cells and paragraphs of a newsletter.
 internal sealed class CascadeCache
 {
-    // Enough for every usual document. A page with more different styles would fill the memory.
-    private const int MaximumCount = 10_000;
-
     private readonly Dictionary<Key, ComputedStyle> _styles = [];
+    private readonly int _maximumCount;
+
+    // A page with very many different styles would fill the memory. Beyond the limit, the cache starts again.
+    public CascadeCache(int maximumCount)
+    {
+        _maximumCount = maximumCount;
+    }
 
     // For an element, the part is null. For a part of an element, the name is null.
     public ComputedStyle? Find(List<MatchedBlock> blocks, ElementName? name, CssPseudoElement? part, ComputedStyle parent, ComputedStyle layoutParent)
@@ -22,7 +26,7 @@ internal sealed class CascadeCache
 
     public void Add(List<MatchedBlock> blocks, ElementName? name, CssPseudoElement? part, ComputedStyle parent, ComputedStyle layoutParent, ComputedStyle style)
     {
-        if (_styles.Count >= MaximumCount)
+        if (_styles.Count >= _maximumCount)
         {
             _styles.Clear();
         }

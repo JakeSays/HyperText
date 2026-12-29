@@ -22,14 +22,19 @@ internal sealed class CssShadowValue : CssValue
     // Whether the shadow is inside of the box.
     public bool IsInset { get; }
 
+    // Whether the shadow is that of a box, and not that of text or of a filter. Only this one has a spread.
+    public bool IsBoxShadow { get; }
+
     public CssShadowValue(
         CssValue? color,
         CssValue horizontalOffset,
         CssValue verticalOffset,
         CssValue? blur,
         CssValue? spread,
-        bool isInset)
+        bool isInset,
+        bool isBoxShadow)
     {
+        IsBoxShadow = isBoxShadow;
         Color = color;
         HorizontalOffset = horizontalOffset;
         VerticalOffset = verticalOffset;
@@ -44,13 +49,17 @@ internal sealed class CssShadowValue : CssValue
             ? CssKeywordValue.Create(CssValueKeyword.Currentcolor)
             : CssColorComputer.Compute(Color, context);
         var zero = CssNumericValue.Create(0, CssUnit.Pixel);
+        var spread = IsBoxShadow
+            ? Spread?.Compute(context) ?? zero
+            : null;
         return new CssShadowValue(
             color,
             HorizontalOffset.Compute(context),
             VerticalOffset.Compute(context),
             Blur?.Compute(context) ?? zero,
-            Spread?.Compute(context) ?? zero,
-            IsInset);
+            spread,
+            IsInset,
+            IsBoxShadow);
     }
 
     public override void AppendTo(StringBuilder output)

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using Std.Html.Dom;
 using Std.Html.Dom.Elements;
+using Std.Html.Dom.MathMl;
 using Std.Html.Style.Rules;
 using Std.Html.Style.Selectors;
 
@@ -29,12 +30,47 @@ internal sealed class StyleInvalidator : DocumentObserver
         _isAllMarked = true;
     }
 
+    // Marks an element with everything in it.
+    public void Mark(Element element)
+    {
+        _roots.Add(element);
+    }
+
     // Marks everything that the change from one mouse target to another can affect. The ancestors that both have in common stay
     // as they are.
-    public void MarkTargets(Element? previous, Element? current)
+    public void MarkTargets(PointerTarget? previous, PointerTarget? current)
     {
-        MarkTarget(previous, current);
-        MarkTarget(current, previous);
+        if (previous is not null && previous.Element == current?.Element)
+        {
+            // The mouse is still at this form field, but at another part of it.
+            MarkForState(previous.Element);
+            return;
+        }
+
+        MarkTarget(previous?.Element, current?.Element);
+        MarkTarget(current?.Element, previous?.Element);
+    }
+
+    // Marks the link or button that contains the element, if there is one.
+    public void MarkPressedControl(Element? target)
+    {
+        for (Node? node = target; node is not null; node = node.GetComposedParent())
+        {
+            if (node is AnchorElement or ButtonElement or InputElement)
+            {
+                MarkForState((Element)node);
+                return;
+            }
+        }
+    }
+
+    // Marks the element if it is a field that can have small buttons.
+    public void MarkHoveredField(Element? target)
+    {
+        if (target is InputElement field)
+        {
+            MarkForState(field);
+        }
     }
 
     private void MarkTarget(Element? target, Element? other)
@@ -90,6 +126,7 @@ internal sealed class StyleInvalidator : DocumentObserver
     protected internal override void NotifyNodesInserted(ContainerNode parent, Node first, Node last)
     {
         ElementStyle.InvalidateLayout(parent);
+        InvalidateOperators(parent);
         for (var node = first; node is not null; node = node.NextSibling)
         {
             // The new place can be another kind of container.
@@ -129,6 +166,7 @@ internal sealed class StyleInvalidator : DocumentObserver
     protected internal override void NotifyNodesRemoved(ContainerNode parent, ReadOnlySpan<Node> nodes, Node? previous, Node? next)
     {
         ElementStyle.InvalidateLayout(parent);
+        InvalidateOperators(parent);
         _removedNodes.AddRange(nodes);
         foreach (var node in nodes)
         {
@@ -140,6 +178,23 @@ internal sealed class StyleInvalidator : DocumentObserver
         }
 
         MarkForContent(parent);
+    }
+
+    // The space around an operator in a formula depends on whether other elements are before and after it.
+    private static void InvalidateOperators(ContainerNode parent)
+    {
+        if (parent is not MathMlElement)
+        {
+            return;
+        }
+
+        for (var child = parent.FirstChild; child is not null; child = child.NextSibling)
+        {
+            if (child is MathMlElement { Name.LocalName: "mo" })
+            {
+                ElementStyle.InvalidateLayout(child);
+            }
+        }
     }
 
     protected internal override void NotifyAttributesChanged(Element element, AttributeSet previous)
@@ -156,7 +211,17 @@ internal sealed class StyleInvalidator : DocumentObserver
             _engine.InvalidateLinkColors();
         }
 
+        MarkPicture(element.Parent);
         MarkForState(element);
+    }
+
+    // The elements beside an image can define its size.
+    private void MarkPicture(ContainerNode? parent)
+    {
+        if (parent is PictureElement picture)
+        {
+            _roots.Add(picture);
+        }
     }
 
     protected internal override void NotifyTextChanged(CharacterData node, int offset, string removedText, int insertedLength)
@@ -180,6 +245,17 @@ internal sealed class StyleInvalidator : DocumentObserver
 
     protected internal override void NotifyFocusChanged(Element? previous, Element? current)
     {
+        // The field with the focus displays its whole text, even if its style cuts off long lines. So it needs another box.
+        if (previous is TextFieldElement)
+        {
+            ElementStyle.InvalidateLayout(previous);
+        }
+
+        if (current is TextFieldElement)
+        {
+            ElementStyle.InvalidateLayout(current);
+        }
+
         if (HasFeature(SelectorFeatures.Focus))
         {
             _isAllMarked = true;
@@ -226,6 +302,7 @@ internal sealed class StyleInvalidator : DocumentObserver
     // Other content can also change the direction of an ancestor, or the elements that a selector such as ":empty" matches.
     private void MarkForContent(ContainerNode parent)
     {
+        MarkPicture(parent);
         if (HasFeature(SelectorFeatures.Relatives))
         {
             _isAllMarked = true;
@@ -245,7 +322,7 @@ internal sealed class StyleInvalidator : DocumentObserver
     }
 
     // The attributes and the state of an element can affect its descendants, and its neighbors if there are such selectors.
-    private void MarkForState(Element element)
+    public void MarkForState(Element element)
     {
         if (HasFeature(SelectorFeatures.Relatives))
         {

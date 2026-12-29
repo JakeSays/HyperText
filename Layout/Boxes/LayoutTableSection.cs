@@ -3,6 +3,7 @@ using Std.Html.Css;
 using Std.Html.Css.Selectors;
 using Std.Html.Dom;
 using Std.Html.Layout.Constraints;
+using Std.Html.Layout.Fragmentation;
 using Std.Html.Layout.Fragments;
 using Std.Html.Layout.Geometry;
 using Std.Html.Layout.Sizing;
@@ -14,6 +15,8 @@ namespace Std.Html.Layout.Boxes;
 
 internal sealed class LayoutTableSection : LayoutBox
 {
+    protected override bool CanBreak => true;
+
     public LayoutTableSection(LayoutTree tree, Node? source, ComputedStyle style, CssPseudoElement? pseudoElement = null)
         : base(tree, source, style, LayoutBoxKind.TableSection, pseudoElement)
     {
@@ -37,9 +40,9 @@ internal sealed class LayoutTableSection : LayoutBox
         row.Add(child);
     }
 
-    protected override LayoutResult Layout(ConstraintSpace space, BoxGeometry geometry)
+    protected override LayoutResult Layout(ConstraintSpace space, BoxGeometry geometry, BreakInput input)
     {
-        return TableSectionLayoutAlgorithm.Layout(this, space, geometry);
+        return TableSectionLayoutAlgorithm.Layout(this, space, geometry, input);
     }
 
     protected override MinMaxSizesResult MeasureContent(

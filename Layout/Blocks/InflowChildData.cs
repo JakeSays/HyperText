@@ -15,6 +15,9 @@ internal struct InflowChildData
 
     public bool IsPushedByFloats { get; set; }
 
+    // The free space above the child for annotations
+    public LayoutUnit AnnotationSpace { get; set; }
+
     public InflowChildData(FlowOffset estimatedOffset, MarginStrut marginStrut, BoxStrut margins)
     {
         EstimatedOffset = estimatedOffset;

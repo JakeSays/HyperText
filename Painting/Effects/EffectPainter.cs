@@ -10,7 +10,9 @@ using Std.Html.Css;
 using Std.Html.Css.Values;
 using Std.Html.Dom;
 using Std.Html.Dom.Svg;
+using Std.Html.Layout.Styles;
 using Std.Html.Painting.Backgrounds;
+using Std.Html.Painting.Boxes;
 using Std.Html.Painting.Display;
 using Std.Html.Painting.Filters;
 using Std.Html.Painting.Geometry;
@@ -34,7 +36,7 @@ internal sealed class EffectPainter
         _list = list;
         _scene = scene;
         _shapes = shapes;
-        _backgrounds = new BackgroundPainter(list, scene.Images, default);
+        _backgrounds = new BackgroundPainter(list, scene, default);
     }
 
     // The caller saves the state before this, and draws the element after it. In the content of a clip path, only other clip
@@ -42,7 +44,7 @@ internal sealed class EffectPainter
     public EffectScope Begin(EffectTarget target, bool hasOnlyShapes = false)
     {
         var effect = target.Style.Effect;
-        var clipMasks = new List<SvgClipPathElement>();
+        var clipMasks = new List<SvgReference<SvgClipPathElement>>();
         AddClips(target, target.Element, effect.ClipPath, clipMasks);
         if (hasOnlyShapes)
         {
@@ -56,23 +58,65 @@ internal sealed class EffectPainter
 
         var blendMode = BlendModes.Create(effect.MixBlendMode);
         var hasMask = HasMask(target);
-        var hasLayer = effect.Opacity < 1 || blendMode is not PaintBlendMode.Normal || hasMask || clipMasks.Count > 0;
+        var opacity = float.Clamp(effect.Opacity, 0, 1);
+        var origin = target.FilterOrigin;
+        var hasBackdrop = BeginBackdrop(target, opacity, blendMode);
+        var hasLayer = !hasBackdrop && (opacity < 1 || blendMode is not PaintBlendMode.Normal || hasMask || clipMasks.Count > 0);
         if (hasLayer)
         {
-            _list.BeginLayer(float.Clamp(effect.Opacity, 0, 1), blendMode);
+            _list.BeginLayer(opacity, blendMode);
         }
 
         var filter = FilterFactory.Create(_scene, target);
         if (filter is not null)
         {
-            var origin = target.FilterOrigin;
             _list.Save();
             _list.Transform(Matrix3x2.CreateTranslation(origin));
             _list.BeginFilter(filter);
             _list.Transform(Matrix3x2.CreateTranslation(-origin));
         }
 
-        return new EffectScope(target, clipMasks, hasMask, hasLayer, filter is not null);
+        return new EffectScope(target, clipMasks, hasMask, hasLayer, filter is not null, hasBackdrop);
+    }
+
+    // Starts the layers for the property "backdrop-filter", if the element has it.
+    public bool BeginBackdrop(EffectTarget target, float opacity = 1, PaintBlendMode blendMode = PaintBlendMode.Normal)
+    {
+        if (FilterFactory.CreateBackdrop(_scene, target) is not { } backdrop)
+        {
+            return false;
+        }
+
+        var origin = target.FilterOrigin;
+        _list.Save();
+        _list.Transform(Matrix3x2.CreateTranslation(origin));
+        _list.BeginLayer(opacity, PaintBlendMode.Normal, backdrop);
+        _list.Transform(Matrix3x2.CreateTranslation(-origin));
+        if (blendMode is PaintBlendMode.Normal)
+        {
+            // This can become a layer for the boxes in this one, which must not see this backdrop.
+            _list.Save();
+        }
+        else
+        {
+            // The colors of the box mix with the changed ones behind it.
+            _list.BeginLayer(1, blendMode);
+        }
+
+        return true;
+    }
+
+    // Ends the inner layer. A mask can follow, which also hides the backdrop.
+    public void EndBackdropContent()
+    {
+        _list.LimitBackdrops();
+        _list.Restore();
+    }
+
+    public void EndBackdrop()
+    {
+        _list.Restore();
+        _list.Restore();
     }
 
     public void End(EffectScope scope)
@@ -83,6 +127,11 @@ internal sealed class EffectPainter
             _list.Restore();
         }
 
+        if (scope.HasBackdrop)
+        {
+            EndBackdropContent();
+        }
+
         if (scope.HasMask)
         {
             DrawMask(scope.Target);
@@ -91,33 +140,55 @@ internal sealed class EffectPainter
         foreach (var clipPath in scope.ClipMasks)
         {
             _list.BeginMask();
-            _list.Transform(FindClipTransform(_scene, scope.Target, clipPath));
-            foreach (var shape in FindClipShapes(_scene, clipPath))
+            _list.Transform(FindClipTransform(scope.Target, clipPath));
+            foreach (var shape in FindClipShapes(clipPath))
             {
-                _shapes.Draw(shape, SvgPaintContext.ClipShapes);
+                _shapes.FindPainter(clipPath.Scene).Draw(shape, SvgPaintContext.ClipShapes);
             }
 
             _list.Restore();
+        }
+
+        if (scope.HasBackdrop)
+        {
+            EndBackdrop();
+            return;
         }
 
         if (scope.HasLayer)
         {
             _list.Restore();
         }
+
+        // Boxes in this one with a backdrop only see what is also in this one.
+        var style = scope.Target.Style;
+        var limitsBackdrops = WillChange.LimitsBackdrops(style)
+            || style.Effect.ClipPath is not CssKeywordValue { Keyword: CssValueKeyword.None or CssValueKeyword.Initial };
+        if (limitsBackdrops)
+        {
+            _list.LimitBackdrops();
+        }
+
+        // If the element has a layer of its own, that mixes with what is behind it, while everything in the element is isolated already.
+        var isIsolated = limitsBackdrops || scope.Target is not SvgEffectTarget || style.Effect.Isolation is CssValueKeyword.Isolate;
+        if (isIsolated && !scope.HasLayer)
+        {
+            _list.IsolateBlending();
+        }
     }
 
     // Limits the drawing to the shapes of the property "clip-path". Those that are not possible as a path go to the list.
-    private void AddClips(EffectTarget target, Element context, CssValue value, List<SvgClipPathElement> masks)
+    private void AddClips(EffectTarget target, Element context, CssValue value, List<SvgReference<SvgClipPathElement>> masks)
     {
         switch (value)
         {
             case CssUrlValue url:
-                if (_scene.FindResource<SvgClipPathElement>(context, url) is not { } clipPath)
+                if (_scene.References.FindResource<SvgClipPathElement>(context, url) is not { } clipPath)
                 {
                     return;
                 }
 
-                AddClips(target, clipPath, _scene.Styles.GetStyle(clipPath).Style.Effect.ClipPath, masks);
+                AddClips(target, clipPath.Element, clipPath.Scene.Styles.GetStyle(clipPath.Element).Style.Effect.ClipPath, masks);
                 if (FindClipPaths(target, clipPath) is { } paths)
                 {
                     _list.ClipPaths(paths);
@@ -153,11 +224,11 @@ internal sealed class EffectPainter
     }
 
     // The visible area is that inside of any of the paths. The result is null if this needs a mask.
-    private ImmutableArray<PaintPath>? FindClipPaths(EffectTarget target, SvgClipPathElement clipPath)
+    private static ImmutableArray<PaintPath>? FindClipPaths(EffectTarget target, SvgReference<SvgClipPathElement> clipPath)
     {
-        var transform = FindClipTransform(_scene, target, clipPath);
+        var transform = FindClipTransform(target, clipPath);
         var paths = ImmutableArray.CreateBuilder<PaintPath>();
-        foreach (var node in FindClipShapes(_scene, clipPath))
+        foreach (var node in FindClipShapes(clipPath))
         {
             var pathTransform = node.Transform * transform;
             var shape = node;
@@ -185,11 +256,14 @@ internal sealed class EffectPainter
     }
 
     // Only shapes, texts, and single copies of them are possible in a clip path.
-    public static List<SvgNode> FindClipShapes(SvgScene scene, SvgClipPathElement clipPath)
+    public static List<SvgNode> FindClipShapes(SvgReference<SvgClipPathElement> clipPath)
     {
-        return scene.GetContent(clipPath).Children.FindAll(static node => node is SvgContainer { Element: SvgUseElement, Children: [var copy] }
-            ? IsClipShape(copy)
-            : IsClipShape(node));
+        return clipPath.Scene.GetContent(clipPath.Element).Children.FindAll(static node =>
+        {
+            return node is SvgContainer { Element: SvgUseElement, Children: [var copy] }
+                ? IsClipShape(copy)
+                : IsClipShape(node);
+        });
     }
 
     private static bool IsClipShape(SvgNode node)
@@ -198,10 +272,11 @@ internal sealed class EffectPainter
     }
 
     // From the coordinates of the clip path to those of the target
-    public static Matrix3x2 FindClipTransform(SvgScene scene, EffectTarget target, SvgClipPathElement clipPath)
+    public static Matrix3x2 FindClipTransform(EffectTarget target, SvgReference<SvgClipPathElement> clipPath)
     {
-        var transform = scene.FindResourceTransform(clipPath, scene.Styles.GetStyle(clipPath).Style) * target.UserSpace;
-        return clipPath.ClipPathUnits is SvgUnits.ObjectBoundingBox
+        var scene = clipPath.Scene;
+        var transform = scene.FindResourceTransform(clipPath.Element, scene.Styles.GetStyle(clipPath.Element).Style) * target.UserSpace;
+        return clipPath.Element.ClipPathUnits is SvgUnits.ObjectBoundingBox
             ? FindBoundsTransform(target) * transform
             : transform;
     }
@@ -212,10 +287,16 @@ internal sealed class EffectPainter
         return new Matrix3x2(box.Width, 0, 0, box.Height, box.Left, box.Top);
     }
 
-    // A mask that does not exist hides a box of HTML, but it has no effect in SVG.
+    // A mask that does not exist hides a box of HTML, but it does not have an effect in SVG. In Chrome, a mask with an image for the border always hides a shape
+    // completely, while we follow the CSS standard.
     private bool HasMask(EffectTarget target)
     {
         var images = target.Style.Effect.MaskImage;
+        if (BorderImage.HasMask(target.Style) && (target is not SvgEffectTarget || BorderImage.FindMask(target.Style, _scene.Images) is not null))
+        {
+            return true;
+        }
+
         if (BackgroundLayer.CountImages(images) == 0)
         {
             return false;
@@ -224,35 +305,71 @@ internal sealed class EffectPainter
         var image = images is CssListValue { Values: [var single] }
             ? single
             : images;
-        return target is not SvgEffectTarget
-            || image is not CssUrlValue url
-            || (url.IsLocal
-                ? _scene.FindResource<SvgMaskElement>(target.Element, url) is not null
-                : _scene.Images.FindImage(url.Address) is not null);
+        if (target is not SvgEffectTarget || images is CssListValue { Values.Length: > 1 })
+        {
+            return true;
+        }
+
+        var url = image as CssUrlValue;
+        return (url is not null && _scene.References.FindResource<SvgMaskElement>(target.Element, url) is not null)
+            || (url is not { IsLocal: true } && _scene.Images.FindImage(image, target.Style) is { Image: not null });
     }
 
     private void DrawMask(EffectTarget target)
     {
         _list.BeginMask();
+        var targets = target.MaskTargets;
+        foreach (var part in targets)
+        {
+            // The images of a mask can also hide each other, but not those of another line.
+            if (targets.Length > 1)
+            {
+                _list.BeginLayer(1);
+            }
+
+            DrawMaskImages(part);
+            if (targets.Length > 1)
+            {
+                _list.Restore();
+            }
+        }
+
+        _list.Restore();
+    }
+
+    private void DrawMaskImages(EffectTarget target)
+    {
         var layers = BackgroundLayer.CreateMask(target.Style.Effect);
         for (var i = layers.Count - 1; i >= 0; i--)
         {
             DrawMaskLayer(target, layers[i]);
         }
 
-        _list.Restore();
+        if (BorderImage.FindMask(target.Style, _scene.Images) is { } image)
+        {
+            var area = target.BorderArea;
+            _list.Save();
+            _list.Transform(target.MaskTransform);
+            BorderImagePainter.Draw(_list, target.Style, image, area, area.Sides);
+            _list.Restore();
+        }
     }
 
     private void DrawMaskLayer(EffectTarget target, BackgroundLayer layer)
     {
-        if (layer.Image is CssUrlValue { IsLocal: true } url)
+        // The address of another file can stand for the whole image, or for an element "mask" in it.
+        if (layer.Image is CssUrlValue url)
         {
-            if (_scene.FindResource<SvgMaskElement>(target.Element, url) is { } mask)
+            if (_scene.References.FindResource<SvgMaskElement>(target.Element, url) is { } mask)
             {
                 DrawMaskElement(target, mask, layer);
+                return;
             }
 
-            return;
+            if (url.IsLocal)
+            {
+                return;
+            }
         }
 
         var isLuminance = layer.MaskMode is CssValueKeyword.Luminance;
@@ -271,11 +388,13 @@ internal sealed class EffectPainter
         }
     }
 
-    private void DrawMaskElement(EffectTarget target, SvgMaskElement mask, BackgroundLayer layer)
+    private void DrawMaskElement(EffectTarget target, SvgReference<SvgMaskElement> reference, BackgroundLayer layer)
     {
         const float DefaultPosition = -10;
         const float DefaultSize = 120;
-        var area = _scene.FindRectangle(
+        var mask = reference.Element;
+        var scene = reference.Scene;
+        var area = scene.FindRectangle(
             mask,
             mask.MaskUnits,
             target.ReferenceBox,
@@ -287,7 +406,7 @@ internal sealed class EffectPainter
             DefaultSize);
         var hasMode = layer.MaskMode is CssValueKeyword.MatchSource;
         var isLuminance = layer.MaskMode is CssValueKeyword.Luminance
-            || (hasMode && _scene.Styles.GetStyle(mask).Style.Effect.MaskType is CssValueKeyword.Luminance);
+            || (hasMode && scene.Styles.GetStyle(mask).Style.Effect.MaskType is CssValueKeyword.Luminance);
         _list.Save();
         _list.Transform(target.UserSpace);
         _list.Clip(area, false);
@@ -297,7 +416,7 @@ internal sealed class EffectPainter
             _list.Transform(FindBoundsTransform(target));
         }
 
-        _shapes.DrawChildren(_scene.GetContent(mask), SvgPaintContext.Mask);
+        _shapes.FindPainter(scene).DrawChildren(scene.GetContent(mask), SvgPaintContext.Mask);
         _list.Restore();
         _list.Restore();
     }

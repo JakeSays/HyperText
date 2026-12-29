@@ -1,37 +1,96 @@
+using System;
 using Std.Html.Css.Selectors;
 using Std.Html.Dom;
 using Std.Html.Dom.Elements;
+using Std.Html.Dom.MathMl;
 using Std.Html.Style;
 
 namespace Std.Html.Layout.Boxes;
 
 internal sealed class LayoutTableCell : LayoutBlock
 {
+    private const int MaximumColumnSpan = 1000;
     private const int MaximumRowSpan = 65534;
 
-    private readonly TableCellElement? _element;
-
-    public int ColumnSpan => _element?.ColumnSpan ?? 1;
+    public int ColumnSpan { get; } = 1;
 
     // The number can go beyond the last row of the section. In the document, zero stands for all rows until there.
-    public int RowSpan => _element?.RowSpan switch
+    public int RowSpan { get; } = 1;
+
+    // Whether this is a cell of a table in a formula. Its content is in an anonymous row.
+    public bool IsInFormula { get; }
+
+    // Whether the borders are between the cells, so that each cell only has a half of them.
+    public bool HasSharedBorders
     {
-        null => 1,
-        0 => MaximumRowSpan,
-        { } span => span,
-    };
+        get
+        {
+            var parent = Parent;
+            while (parent is not null and not LayoutTable)
+            {
+                parent = parent.Parent;
+            }
+
+            return parent is LayoutTable { HasCollapsedBorders: true };
+        }
+    }
 
     public LayoutTableCell(LayoutTree tree, Node? source, ComputedStyle style, CssPseudoElement? pseudoElement = null)
         : base(tree, source, style, LayoutBoxKind.TableCell, pseudoElement)
     {
-        _element = pseudoElement is null
-            ? source as TableCellElement
-            : null;
+        if (pseudoElement is not null)
+        {
+            return;
+        }
+
+        if (source is TableCellElement cell)
+        {
+            ColumnSpan = cell.ColumnSpan;
+            RowSpan = GetRowCount(cell.RowSpan);
+        }
+        else if (source is MathMlElement { Name.LocalName: "mtd" } element)
+        {
+            IsInFormula = true;
+            ColumnSpan = ReadSpan(element, "columnspan", 1, MaximumColumnSpan);
+            RowSpan = GetRowCount(ReadSpan(element, "rowspan", 0, MaximumRowSpan));
+        }
+    }
+
+    public override void Add(LayoutNode child)
+    {
+        if (!IsInFormula)
+        {
+            base.Add(child);
+            return;
+        }
+
+        if (LastChild is not LayoutFormula row)
+        {
+            row = LayoutFormula.CreateRow(this, true);
+            base.Add(row);
+        }
+
+        child.Parent = row;
+        row.Add(child);
     }
 
     // The result depends on the borders, which can belong to the table.
     protected override bool CanCacheSizes()
     {
-        return base.CanCacheSizes() && Parent?.FindContainingBox()?.Parent is not LayoutTable { HasCollapsedBorders: true };
+        return base.CanCacheSizes() && !HasSharedBorders;
+    }
+
+    private static int GetRowCount(int span)
+    {
+        return span == 0
+            ? MaximumRowSpan
+            : span;
+    }
+
+    private static int ReadSpan(Element element, string attribute, int minimum, int maximum)
+    {
+        return NumberRules.ParseNonNegativeInteger(element.GetAttribute(attribute)) is { } span
+            ? (int)Math.Clamp(span, minimum, maximum)
+            : 1;
     }
 }

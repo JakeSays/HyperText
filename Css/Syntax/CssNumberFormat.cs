@@ -153,9 +153,10 @@ internal static class CssNumberFormat
             ? 0
             : int.Parse(text.AsSpan(exponentIndex + 1), NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture);
         var pointIndex = mantissa.IndexOf('.');
-        pointPosition = exponent + (pointIndex < 0
+        var integerLength = pointIndex < 0
             ? mantissa.Length
-            : pointIndex);
+            : pointIndex;
+        pointPosition = exponent + integerLength;
         digitCount = 0;
         foreach (var character in mantissa.TrimEnd('0'))
         {

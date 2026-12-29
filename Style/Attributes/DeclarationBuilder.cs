@@ -8,6 +8,7 @@ using Std.Html.Css.Values;
 using Std.Html.Dom;
 using Std.Html.Parsing;
 using Std.Html.Style.Cascade;
+using Std.Html.Style.Formulas;
 
 namespace Std.Html.Style.Attributes;
 
@@ -44,13 +45,35 @@ internal sealed class DeclarationBuilder
     ];
 
     private readonly List<CssDeclaration> _declarations = [];
+    private readonly List<FormulaLength> _formulaLengths = [];
 
     // The result is null if nothing was added.
     public StyleBlock? ToBlock()
     {
-        return _declarations.Count == 0
+        return _declarations.Count == 0 && _formulaLengths.Count == 0
             ? null
-            : new StyleBlock([.. _declarations]);
+            : new StyleBlock([.. _declarations], [.. _formulaLengths]);
+    }
+
+    // Reads a length with the syntax of a style sheet. Calculations are not valid in the attributes of formulas.
+    public static CssNumericValue? ReadLength(string text, bool allowsPercentage, bool allowsNegative)
+    {
+        var property = allowsNegative
+            ? CssPropertyId.MarginTop
+            : CssPropertyId.PaddingTop;
+        var builder = new DeclarationBuilder();
+        builder.AddText(property, text, CssParserContext.Default);
+        return builder._declarations is [{ Value: CssNumericValue value }] && (allowsPercentage || !value.IsPercentage)
+            ? value
+            : null;
+    }
+
+    public void AddFormulaLength(FormulaAttribute attribute, string text, bool allowsPercentage, bool allowsNegative)
+    {
+        if (ReadLength(text, allowsPercentage, allowsNegative) is { } value)
+        {
+            _formulaLengths.Add(new FormulaLength(attribute, value));
+        }
     }
 
     public void Add(CssPropertyId property, CssValue value)

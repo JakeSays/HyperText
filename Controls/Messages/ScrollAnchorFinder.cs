@@ -1,4 +1,5 @@
 using System.Runtime.CompilerServices;
+using Std.Html.Css;
 using Std.Html.Dom;
 using Std.Html.Layout.Boxes;
 using Std.Html.Layout.Fragments;
@@ -62,6 +63,12 @@ internal sealed class ScrollAnchorFinder
         if (box.Node is { Source: Element element, PseudoElement: null })
         {
             AddElement(element, box.Node is LayoutReplaced, new PhysicalRect(offset, box.Size));
+        }
+
+        if (box is { Scroll.CanMoveVertically: true, Style.Box.OverflowY: CssValueKeyword.Auto or CssValueKeyword.Scroll })
+        {
+            // The content of the box moves on its own.
+            return;
         }
 
         foreach (var child in box.Children)

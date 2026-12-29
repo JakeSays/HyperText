@@ -3,6 +3,7 @@
 // found in the LICENSE file.
 // Modifications Copyright (c) Jake Helfert.
 
+using System;
 using System.Collections.Immutable;
 using System.Text;
 using Std.Html.Css.Colors;
@@ -116,7 +117,22 @@ internal sealed class CssColorFunctionValue : CssValue
             CssColorSpace.Lch or
             CssColorSpace.Oklab or
             CssColorSpace.Oklch when index == 0 => double.Clamp(number, 0, CssColorSpaces.GetScale(Space)[index]),
-            _ => number,
+            CssColorSpace.Srgb or
+            CssColorSpace.SrgbLinear or
+            CssColorSpace.DisplayP3 or
+            CssColorSpace.DisplayP3Linear or
+            CssColorSpace.A98Rgb or
+            CssColorSpace.ProphotoRgb or
+            CssColorSpace.Rec2020 or
+            CssColorSpace.XyzD50 or
+            CssColorSpace.XyzD65 or
+            CssColorSpace.Lab or
+            CssColorSpace.Oklab or
+            CssColorSpace.Lch or
+            CssColorSpace.Oklch or
+            CssColorSpace.Hsl or
+            CssColorSpace.Hwb => number,
+            _ => throw new InvalidOperationException("The color space is not defined."),
         };
     }
 

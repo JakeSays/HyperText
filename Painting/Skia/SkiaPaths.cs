@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Collections.Immutable;
+using System.Runtime.InteropServices;
 using System.Numerics;
 using SkiaSharp;
 using Std.Html.Painting.Display;
@@ -16,6 +17,23 @@ internal static class SkiaPaths
 
     public static SKPath Create(PaintPath source)
     {
+        return Create(source, source.Commands.Length);
+    }
+
+    // The same for calculations with areas. Skia finds a wrong area if a path ends with a movement.
+    private static SKPath CreateArea(PaintPath source)
+    {
+        var commandCount = source.Commands.Length;
+        while (commandCount > 0 && source.Commands[commandCount - 1] is PathCommand.Move)
+        {
+            commandCount--;
+        }
+
+        return Create(source, commandCount);
+    }
+
+    private static SKPath Create(PaintPath source, int commandCount)
+    {
         var path = new SKPath
         {
             FillType = source.IsEvenOdd
@@ -23,7 +41,7 @@ internal static class SkiaPaths
                 : SKPathFillType.Winding,
         };
         var index = 0;
-        foreach (var command in source.Commands)
+        foreach (var command in source.Commands.AsSpan(0, commandCount))
         {
             var count = PathCommands.GetPointCount(command);
             Add(path, command, source.Points.AsSpan(index, count));
@@ -44,7 +62,7 @@ internal static class SkiaPaths
         using var builder = new SKPath.OpBuilder();
         foreach (var source in paths)
         {
-            using var path = Create(source);
+            using var path = CreateArea(source);
             builder.Add(path, SKPathOp.Union);
         }
 
@@ -58,17 +76,132 @@ internal static class SkiaPaths
         return null;
     }
 
+    // The area of a path outside of all others, or null if Skia cannot calculate it
+    public static PaintPath? Subtract(PaintPath source, List<PaintPath> others)
+    {
+        using var result = CreateArea(source);
+        foreach (var other in others)
+        {
+            using var path = CreateArea(other);
+            if (!result.Op(path, SKPathOp.Difference, result))
+            {
+                return null;
+            }
+        }
+
+        return ToPaintPath(result);
+    }
+
+    // The area that belongs to both paths, or the first one if Skia cannot calculate it
+    public static PaintPath Intersect(PaintPath first, PaintPath second)
+    {
+        using var result = CreateArea(first);
+        using var path = CreateArea(second);
+        return result.Op(path, SKPathOp.Intersect, result)
+            ? ToPaintPath(result)
+            : first;
+    }
+
+    // The area of a path together with that of a line around it, or only the part inside of the line
+    public static PaintPath Widen(PaintPath source, StrokeStyle stroke, bool isLarger)
+    {
+        using var result = CreateArea(source);
+        using var line = CreateOutline(source, stroke);
+        var operation = isLarger
+            ? SKPathOp.Union
+            : SKPathOp.Difference;
+        return line is not null && result.Op(line, operation, result)
+            ? ToPaintPath(result)
+            : source;
+    }
+
+    // The area of a line along the path
+    public static PaintPath FindStrokeArea(PaintPath source, StrokeStyle stroke)
+    {
+        using var line = CreateOutline(source, stroke);
+        return line is null
+            ? PaintPath.Empty
+            : ToPaintPath(line);
+    }
+
+    private static PaintPath ToPaintPath(SKPath source)
+    {
+        const int MaximumPointCount = 4;
+        const int QuadraticsPerConic = 4;
+        const int QuadraticExponent = 2;
+        var path = new PaintPathBuilder();
+        var points = new SKPoint[MaximumPointCount];
+        var quadratics = new SKPoint[1 + (2 * QuadraticsPerConic)];
+        using var iterator = source.CreateRawIterator();
+        while (iterator.Next(points) is var verb and not SKPathVerb.Done)
+        {
+            switch (verb)
+            {
+                case SKPathVerb.Move:
+                    path.MoveTo(points[0].ToVector());
+                    break;
+                case SKPathVerb.Line:
+                    path.LineTo(points[1].ToVector());
+                    break;
+                case SKPathVerb.Quad:
+                    AddQuadratic(path, points[0].ToVector(), points[1].ToVector(), points[2].ToVector());
+                    break;
+                case SKPathVerb.Conic:
+                    // Our own paths only have conics for quarters of an ellipse. This is a cut one with another weight.
+                    var count = SKPath.ConvertConicToQuads(points[0], points[1], points[2], iterator.ConicWeight(), quadratics, QuadraticExponent);
+                    for (var i = 0; i < count; i++)
+                    {
+                        AddQuadratic(path, quadratics[2 * i].ToVector(), quadratics[(2 * i) + 1].ToVector(), quadratics[(2 * i) + 2].ToVector());
+                    }
+
+                    break;
+                case SKPathVerb.Cubic:
+                    path.CurveTo(points[1].ToVector(), points[2].ToVector(), points[3].ToVector());
+                    break;
+                case SKPathVerb.Close:
+                    path.Close();
+                    break;
+                case SKPathVerb.Done:
+                default:
+                    throw new InvalidOperationException($"The verb {verb} is not defined.");
+            }
+        }
+
+        return path.Build().WithRule(source.FillType is SKPathFillType.EvenOdd);
+    }
+
+    private static void AddQuadratic(PaintPathBuilder path, Vector2 start, Vector2 control, Vector2 end)
+    {
+        const float ControlPart = 2f / 3;
+        path.CurveTo(Vector2.Lerp(start, control, ControlPart), Vector2.Lerp(end, control, ControlPart), end);
+    }
+
+    // An element can have thousands of lines. Each step combines two areas of about the same size, because Skia copies both of them.
+    private static SKRegion CreateRegion(ReadOnlySpan<PaintRect> rects)
+    {
+        if (rects.IsEmpty)
+        {
+            return new SKRegion();
+        }
+
+        if (rects.Length == 1)
+        {
+            return new SKRegion(new SKRectI((int)rects[0].Left, (int)rects[0].Top, (int)rects[0].Right, (int)rects[0].Bottom));
+        }
+
+        var middle = rects.Length / 2;
+        var region = CreateRegion(rects[..middle]);
+        using var other = CreateRegion(rects[middle..]);
+        region.Op(other, SKRegionOperation.Union);
+        return region;
+    }
+
     // The points of each closed line around the area that the rectangles cover together. A line goes clockwise around the area, and in the
     // other direction around a hole. The rectangles are on whole pixels.
     public static List<List<Vector2>> FindBoundary(List<PaintRect> rects)
     {
         var contours = new List<List<Vector2>>();
-        using var region = new SKRegion();
-        foreach (var rect in rects)
-        {
-            region.Op((int)rect.Left, (int)rect.Top, (int)rect.Right, (int)rect.Bottom, SKRegionOperation.Union);
-        }
-
+        using var region = CreateRegion(CollectionsMarshal.AsSpan(rects));
         using var path = region.GetBoundaryPath();
         if (path is null)
         {
@@ -83,11 +216,11 @@ internal static class SkiaPaths
             switch (verb)
             {
                 case SKPathVerb.Move:
-                    contours.Add([ToVector(points[0])]);
+                    contours.Add([points[0].ToVector()]);
                     break;
                 case SKPathVerb.Line:
                     // The last line can go back to the start.
-                    var point = ToVector(points[1]);
+                    var point = points[1].ToVector();
                     if (point != contours[^1][0])
                     {
                         contours[^1].Add(point);
@@ -106,11 +239,6 @@ internal static class SkiaPaths
         }
 
         return contours;
-
-        static Vector2 ToVector(SKPoint point)
-        {
-            return new Vector2(point.X, point.Y);
-        }
     }
 
     public static float GetLength(PaintPath source)

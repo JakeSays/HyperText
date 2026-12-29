@@ -20,7 +20,7 @@ internal sealed class TextMap
     }
 
     // The origin of a place between two characters. If something else is between them in the document, the preference decides. The
-    // result is null if no character beside the place is in the document.
+    // result is null if the characters beside the place are not in the document.
     public DomPosition? FindPosition(int textOffset, bool prefersPrevious)
     {
         TextMapUnit? found = null;

@@ -875,7 +875,7 @@ internal sealed partial class ComputedStyle
             case CssPropertyId.TextSizeAdjust:
                 return StyleValueWriter.WriteLength(Font.TextSizeAdjust);
             case CssPropertyId.TextSpacingTrim:
-                return StyleValueWriter.WriteKeyword(Text.TextSpacingTrim);
+                return StyleValueWriter.WriteKeyword(Font.TextSpacingTrim);
             case CssPropertyId.TextTransform:
                 return StyleValueWriter.WriteKeyword(Text.TextTransform);
             case CssPropertyId.TextUnderlineOffset:

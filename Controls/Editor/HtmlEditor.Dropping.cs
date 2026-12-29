@@ -61,6 +61,7 @@ public sealed partial class HtmlEditor
     private static void AcceptDrops()
     {
         DragDrop.AllowDropProperty.OverrideDefaultValue<HtmlEditor>(true);
+        DragDrop.DragEnterEvent.AddClassHandler<HtmlEditor>(static (editor, e) => editor.OnDragOver(e));
         DragDrop.DragOverEvent.AddClassHandler<HtmlEditor>(static (editor, e) => editor.OnDragOver(e));
         DragDrop.DragLeaveEvent.AddClassHandler<HtmlEditor>(static (editor, _) => editor.EndDrop());
         DragDrop.DropEvent.AddClassHandler<HtmlEditor>(static (editor, e) => editor.OnDrop(e));
@@ -111,29 +112,11 @@ public sealed partial class HtmlEditor
         _ = InsertDropped(content);
     }
 
-    // Moving is only usual within the same message. Everything else stays where it comes from.
     private DragDropEffects FindEffect(DragEventArgs e)
     {
-        if (_editor is null || !DroppedContent.IsUsable(e.DataTransfer))
-        {
-            return DragDropEffects.None;
-        }
-
-        var copies = OperatingSystem.IsMacOS()
-            ? KeyModifiers.Alt
-            : KeyModifiers.Control;
-        var effects = IsDraggingSelection && !e.KeyModifiers.HasFlag(copies)
-            ? (ReadOnlySpan<DragDropEffects>)[DragDropEffects.Move, DragDropEffects.Copy]
-            : [DragDropEffects.Copy, DragDropEffects.Link, DragDropEffects.Move];
-        foreach (var effect in effects)
-        {
-            if (e.DragEffects.HasFlag(effect))
-            {
-                return effect;
-            }
-        }
-
-        return DragDropEffects.None;
+        return _editor is null || !DroppedContent.IsUsable(e.DataTransfer)
+            ? DragDropEffects.None
+            : FindDropEffect(e, IsDraggingSelection);
     }
 
     private DomPosition? FindDropPosition(Point point)
@@ -157,10 +140,10 @@ public sealed partial class HtmlEditor
         {
             var marks = new PageMarks();
             marks.SetCaret(place.Box.Node, place.Rect);
-            _dropList = PaintMarks(page, marks, FindColor(page, place));
+            _dropList = PaintMarks(page, marks, BlinkingCaret.FindColor(page, place));
         }
 
-        ShowBlinkingCaret(true);
+        UpdateTopList();
     }
 
     // The message has moved below the mouse.
@@ -179,7 +162,7 @@ public sealed partial class HtmlEditor
         if (_dropList is not null)
         {
             _dropList = null;
-            ShowBlinkingCaret(true);
+            UpdateTopList();
         }
     }
 
@@ -199,12 +182,29 @@ public sealed partial class HtmlEditor
         if (source.Markup.Length > 0 && _editor == editor && editor.Document.ChangeCount == changeCount)
         {
             await Task.Run(() => source.Images.ForEach(image => message.AddImage(image)));
-            Execute(new MoveSelectionCommand(source.Markup, target.Start));
+            if (Execute(new MoveSelectionCommand(source.Markup, target.Start)))
+            {
+                SelectInserted(editor, target.Start);
+            }
+        }
+    }
+
+    // Selects the content between a place and the caret, as other programs do after dropping something.
+    private void SelectInserted(MessageEditor editor, DomPosition start)
+    {
+        if (_editor == editor && editor.Session is { HasSelection: true } session && start.CompareTo(session.End) < 0)
+        {
+            session.Select(start, session.End);
+            ReportSelection();
         }
     }
 
     private async Task InsertDropped(DroppedContent content)
     {
+        var editor = _editor!;
+        using var place = editor.Document.CreateRange();
+        place.SetStart(editor.Session.Start.Node, editor.Session.Start.Offset);
+        place.Collapse(true);
         using var picture = content.Picture;
         if (!content.Files.IsEmpty)
         {
@@ -220,13 +220,14 @@ public sealed partial class HtmlEditor
             var isPictureBetter = picture is not null && (markup is null || CleanMarkup.IsSingleRemoteImage(markup));
             if ((isPictureBetter && await InsertBitmap(picture!)) || (markup is not null && await InsertHtml(markup, PasteMode)))
             {
+                SelectInserted(editor, place.Start);
                 return;
             }
         }
 
-        if (!string.IsNullOrEmpty(content.Text))
+        if (_editor == editor && !string.IsNullOrEmpty(content.Text) && Execute(EditCommands.InsertText(content.Text)))
         {
-            Execute(EditCommands.InsertText(content.Text));
+            SelectInserted(editor, place.Start);
         }
     }
 

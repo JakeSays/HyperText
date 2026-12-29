@@ -107,7 +107,7 @@ internal sealed partial class CssValueReader
         var text = TrimUnfinishedToken(_stream.GetText(start, int.Max(end - start, 0)));
         return text.Length > MaximumUnparsedLength
             ? null
-            : new CssUnparsedValue(text.ToString(), _hasReference, _context.BaseAddress);
+            : new CssUnparsedValue(_stream.GetCompleteText(text), _hasReference, _context.BaseAddress);
     }
 
     // Checks a text that consists only of a value.

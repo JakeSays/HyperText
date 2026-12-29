@@ -1,3 +1,5 @@
+using Std.Html.Painting.Boxes;
+
 namespace Std.Html.Painting.Geometry;
 
 // A distance for each side of a rectangle, in device pixels.
@@ -24,6 +26,23 @@ internal readonly struct EdgeWidths
         Right = right;
         Bottom = bottom;
         Left = left;
+    }
+
+    // The same widths, but with zero for all sides that are missing in the argument.
+    public EdgeWidths KeepSides(BoxSides sides)
+    {
+        return new EdgeWidths(
+            Keep(Top, BoxSides.Top),
+            Keep(Right, BoxSides.Right),
+            Keep(Bottom, BoxSides.Bottom),
+            Keep(Left, BoxSides.Left));
+
+        float Keep(float width, BoxSides side)
+        {
+            return sides.HasFlag(side)
+                ? width
+                : 0;
+        }
     }
 
     public static EdgeWidths operator +(EdgeWidths left, EdgeWidths right)

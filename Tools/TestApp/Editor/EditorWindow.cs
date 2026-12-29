@@ -13,10 +13,12 @@ using Avalonia.Platform.Storage;
 using MimeKit;
 using Std.Html.Controls.Editor;
 using Std.Html.Controls.Messages;
+using Std.Html.Controls.Viewer;
 using Std.Html.Editing.Cleaning;
 using Std.Html.Editing.Formats;
 using Std.Html.Parsing;
 using Std.Html.TestApp.Messages;
+using Std.Html.TestApp.Printing;
 
 namespace Std.Html.TestApp.Editor;
 
@@ -48,8 +50,16 @@ internal sealed class EditorWindow : Window
     // The message with the pictures that the text can refer to
     private MimeMessage? _original;
 
-    public EditorWindow()
+    // The editor has the same settings as the viewer, or the usual ones if the argument is null.
+    public EditorWindow(HtmlViewer? viewer = null)
     {
+        if (viewer is not null)
+        {
+            _editor.DefaultFontFamily = viewer.DefaultFontFamily;
+            _editor.DefaultFontSize = viewer.DefaultFontSize;
+            _editor.Limits = viewer.Limits;
+        }
+
         Title = "Write";
         Width = WindowWidth;
         Height = WindowHeight;
@@ -117,7 +127,10 @@ internal sealed class EditorWindow : Window
         var saveButton = new Button { Content = "Save…" };
         saveButton.Click += async (_, _) => await Save();
         DockPanel.SetDock(saveButton, Dock.Right);
-        var firstLine = new DockPanel { Children = { saveButton, _to } };
+        var printButton = new Button { Content = "Print…" };
+        printButton.Click += (_, _) => new PrintWindow(_editor, _subject.Text ?? "", null).Show();
+        DockPanel.SetDock(printButton, Dock.Right);
+        var firstLine = new DockPanel { Children = { saveButton, printButton, _to } };
         var header = new StackPanel { Margin = new Thickness(SpaceSize), Spacing = SpaceSize / 2, Children = { firstLine, _subject, _attachmentButton } };
         var toolbar = new EditorToolbar(_editor);
         var scroller = new ScrollViewer

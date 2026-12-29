@@ -8,7 +8,9 @@ namespace Std.Html.Layout.Positions;
 internal sealed class PageMarks
 {
     private readonly Dictionary<LayoutNode, List<PageMark>> _marks = [];
-    private readonly HashSet<LayoutNode> _images = [];
+
+    // Boxes that are marked as a whole, such as images
+    private readonly HashSet<LayoutNode> _boxes = [];
 
     // All boxes around the marks, so the painter can leave out the rest of the page.
     private readonly HashSet<LayoutNode> _containers = [];
@@ -21,28 +23,40 @@ internal sealed class PageMarks
     // The place of the caret in its box
     public PhysicalRect Caret { get; private set; }
 
-    public void Add(LayoutBlock block, TextRange range, MarkKind kind)
+    // Whether the letters are on top of the caret, if this covers one of them.
+    public bool IsCaretBehindText { get; private set; }
+
+    // The drawing is the box of the SVG image that contains the block, or null for all other blocks.
+    public void Add(LayoutBlock block, TextRange range, MarkKind kind, LayoutNode? drawing = null)
     {
         if (!_marks.TryGetValue(block, out var marks))
         {
             marks = [];
             _marks.Add(block, marks);
-            AddContainers(block);
+            AddContainers(drawing ?? block);
         }
 
-        marks.Add(new PageMark(range, kind));
+        // The painter draws the marks one after the other, and later kinds have to be on top.
+        var index = marks.Count;
+        while (index >= 1 && marks[index - 1].Kind > kind)
+        {
+            index--;
+        }
+
+        marks.Insert(index, new PageMark(range, kind));
     }
 
-    public void AddImage(LayoutReplaced image)
+    public void AddBox(LayoutBox box)
     {
-        _images.Add(image);
-        AddContainers(image);
+        _boxes.Add(box);
+        AddContainers(box);
     }
 
-    public void SetCaret(LayoutNode box, PhysicalRect rect)
+    public void SetCaret(LayoutNode box, PhysicalRect rect, bool isBehindText = false)
     {
         _caretBox = box;
         Caret = rect;
+        IsCaretBehindText = isBehindText;
         AddContainers(box);
     }
 
@@ -56,9 +70,10 @@ internal sealed class PageMarks
         return _marks.GetValueOrDefault(block);
     }
 
-    public bool ContainsImage(LayoutNode node)
+    // Whether the whole box is marked.
+    public bool ContainsBox(LayoutNode node)
     {
-        return _images.Contains(node);
+        return _boxes.Contains(node);
     }
 
     // Whether the box contains anything that is marked.

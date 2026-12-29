@@ -37,7 +37,7 @@ internal sealed class TableColumnFinder
         return finder._columns;
     }
 
-    // The number of columns that the elements for columns define, without empty ones at the end.
+    // The number of columns that the elements for columns define. Empty ones at the end do not count.
     public static int CountColumnElements(TableGrid grid, bool isFixedLayout)
     {
         var columns = FindColumnElements(grid, isFixedLayout);
@@ -69,11 +69,14 @@ internal sealed class TableColumnFinder
                 continue;
             }
 
-            // Columns without a width have that of their group.
+            // Columns that lack a width have that of their group.
             var group = new TableColumn(element.Style, null, isFixedLayout);
+            var defaultSize = isFixedLayout
+                ? null
+                : group.Maximum;
             foreach (var child in element.Children)
             {
-                AddColumns((LayoutTableColumn)child, isFixedLayout ? null : group.Maximum);
+                AddColumns((LayoutTableColumn)child, defaultSize);
             }
         }
 
@@ -189,7 +192,7 @@ internal sealed class TableColumnFinder
         }
     }
 
-    // At least one of the columns that a cell spans has to take up its width.
+    // At least one of the columns that a cell spans has to become wider for it.
     private void EnsureUsableColumn(TableSpanningCell cell)
     {
         var end = Math.Min(cell.StartColumn + cell.Span, _columns.Count);

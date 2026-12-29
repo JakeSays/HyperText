@@ -29,7 +29,7 @@ internal sealed class CssShapeCorners
         return new CssShapeCorners((CssSidesValue)Horizontal.Compute(context), (CssSidesValue)Vertical.Compute(context));
     }
 
-    // Corners without a radius are the usual ones, so the text does not contain them.
+    // Corners with a radius of zero are the usual ones, so the text does not contain them.
     public void AppendTo(StringBuilder output)
     {
         var horizontal = Horizontal.ToString();

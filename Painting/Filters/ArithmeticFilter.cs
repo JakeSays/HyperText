@@ -9,7 +9,7 @@ internal sealed class ArithmeticFilter : PaintFilter
     // The factors for the product, for the first input and for the second one. The last number is the constant.
     public Vector4 Factors { get; }
 
-    // Whether no channel can exceed the opacity in the result. Another calculation can also use the colors without this limit.
+    // Whether the opacity limits all channels of the result. Another calculation can also use the colors beyond this limit.
     public bool HasValidColors { get; }
 
     public ArithmeticFilter(PaintFilter? foreground, PaintFilter? background, Vector4 factors, bool hasValidColors, PaintRect? area)

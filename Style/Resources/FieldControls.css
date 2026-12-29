@@ -1,0 +1,30 @@
+/*
+ * Copyright 2023 The Chromium Authors
+ * Use of this source code is governed by a BSD-style license that can be
+ * found in the LICENSE file.
+ * Modifications Copyright (c) Jake Helfert.
+ */
+
+/*
+ * The small buttons in fields that the user works with. This style sheet only applies if the user can fill out forms, because the
+ * buttons would not have any effect otherwise.
+ */
+
+input[type=search i]:enabled:read-write:is(:focus, :hover)::-webkit-search-cancel-button {
+    opacity: 1;
+}
+
+input:enabled:read-write:is(:focus, :hover)::-webkit-inner-spin-button {
+    opacity: 1;
+}
+
+input:enabled:read-write:is(:focus, :hover)::-webkit-calendar-picker-indicator {
+    opacity: 1;
+}
+
+/* The option that the arrow keys go to while the user holds the Control key */
+
+select:focus-visible option:-internal-multi-select-focus {
+    outline: auto 1px -webkit-focus-ring-color;
+    outline-offset: -1px;
+}

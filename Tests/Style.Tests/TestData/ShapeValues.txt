@@ -1,0 +1,80 @@
+# Clip paths
+clip-path	<p id=t style="clip-path:inset(1em 10px)">	inset(16px 10px)
+clip-path	<p id=t style="clip-path:inset(1px 2px 1px 2px round 5px 6px / 1em)">	inset(1px 2px round 5px 6px / 16px)
+clip-path	<p id=t style="clip-path:inset(10px round 0)">	inset(10px)
+clip-path	<p id=t style="clip-path:circle()">	circle()
+clip-path	<p id=t style="clip-path:circle(2em at left 10px top)">	none
+clip-path	<p id=t style="clip-path:circle(farthest-side at 10% 20%) padding-box">	circle(farthest-side at 10% 20%) padding-box
+clip-path	<p id=t style="clip-path:ellipse(1em 50% at center)">	ellipse(16px 50% at 50% 50%)
+clip-path	<p id=t style="clip-path:ellipse(closest-side farthest-side)">	ellipse(closest-side farthest-side)
+clip-path	<p id=t style="clip-path:polygon(nonzero, 0 0, 1em 0, 100% calc(100% - 1em))">	polygon(0px 0px, 16px 0px, 100% calc(100% - 16px))
+clip-path	<p id=t style="clip-path:polygon(evenodd, 0 0, 1em 0, 2em 2em)">	polygon(evenodd, 0px 0px, 16px 0px, 32px 32px)
+clip-path	<p id=t style="clip-path:path('M0 0h10v10z')">	path("M 0 0 H 10 V 10 Z")
+clip-path	<p id=t style="clip-path:path(evenodd, 'M0,0 L10,10')">	path(evenodd, "M 0 0 L 10 10")
+clip-path	<p id=t style="clip-path:rect(auto 1em 10px 0 round 2px)">	inset(0% calc(100% - 16px) calc(100% - 10px) 0px round 2px)
+clip-path	<p id=t style="clip-path:xywh(1px 2px 1em 50%)">	inset(2px calc(100% - 17px) calc(50% - 2px) 1px)
+clip-path	<p id=t style="clip-path:shape(from 0 0, hline to 1em, vline by 10px, line to 0 100%, close)">	shape(from 0px 0px, hline to 16px, vline by 10px, line to 0px 100%, close)
+clip-path	<p id=t style="clip-path:shape(from 0 0, curve to 1em 0 with 5px 5px / 6px 6px, arc by 10px 10px of 1em cw large)">	shape(from 0px 0px, curve to 16px 0px with 5px 5px / 6px 6px, arc by 10px 10px of 16px cw large)
+clip-path	<p id=t style="clip-path:border-box circle(1px)">	circle(1px)
+clip-path	<p id=t style="clip-path:content-box">	content-box
+clip-path	<p id=t style="clip-path:url(#a)">	url("#a")
+clip-path	<p id=t style="clip-path:margin-box url(#a)">	none
+# Shapes beside floats and other shapes
+shape-outside	<p id=t style="float:left;shape-outside:circle(1em) margin-box">	circle(16px)
+shape-outside	<p id=t style="float:left;shape-outside:polygon(0 0, 1em 0, 0 1em) content-box">	polygon(0px 0px, 16px 0px, 0px 16px) content-box
+shape-margin,shape-image-threshold	<p id=t style="shape-margin:1em;shape-image-threshold:50%">	16px	0.5
+offset-path	<p id=t style="offset-path:ray(45deg closest-side contain at 10px 1em)">	ray(45deg contain at 10px 16px)
+offset-path	<p id=t style="offset-path:path('M0 0L1 1') border-box">	path("M 0 0 L 1 1")
+offset-path,offset-distance,offset-rotate	<p id=t style="offset:circle(1em) 50% reverse 10deg">	circle(16px)	50%	auto 190deg
+offset-position,offset-anchor	<p id=t style="offset-position:left 1em top;offset-anchor:auto">	normal	auto
+object-view-box	<img id=t style="object-view-box:inset(1em 10%)">	inset(16px 10%)
+object-view-box	<img id=t style="object-view-box:xywh(1px 2px 1em 4px)">	inset(2px calc(100% - 17px) calc(100% - 6px) 1px)
+border-shape	<p id=t style="border-shape:circle(1em)">	circle(16px)
+border-shape	<p id=t style="border-shape:inset(1em) padding-box circle(5px) border-box">	inset(16px) padding-box circle(5px) border-box
+corner-top-left-shape,corner-bottom-right-shape	<p id=t style="corner-shape:squircle bevel notch superellipse(3)">	superellipse(2)	superellipse(-infinity)
+# Masks
+mask-image,mask-mode,mask-repeat,mask-composite	<p id=t style="mask:none">	none	match-source	repeat	add
+mask-image,mask-size,mask-origin,mask-clip	<p id=t style="mask:linear-gradient(red,blue) 1em 50% / 2em auto content-box">	linear-gradient(rgb(255, 0, 0), rgb(0, 0, 255))	32px auto	content-box	content-box
+-webkit-mask-position-x,-webkit-mask-position-y	<p id=t style="mask-position:right 1em bottom 10%">	calc(100% - 16px)	90%
+-webkit-mask-position-x,mask-repeat	<p id=t style="mask:linear-gradient(red,blue) left/10px no-repeat, linear-gradient(red,red) right repeat-x">	0%, 100%	no-repeat, repeat-x
+mask-composite,mask-mode	<p id=t style="mask:linear-gradient(red,blue) intersect luminance, linear-gradient(red,blue) exclude alpha">	intersect, exclude	luminance, alpha
+mask-clip,mask-origin	<p id=t style="mask:linear-gradient(red,blue) padding-box border-box, linear-gradient(red,blue) no-clip">	border-box, no-clip	padding-box, border-box
+mask-clip,mask-origin	<p id=t style="-webkit-mask:linear-gradient(red,blue) padding-box">	padding-box	padding-box
+mask-composite	<p id=t style="-webkit-mask-image:linear-gradient(red,blue), url(#a);-webkit-mask-composite:source-in, xor">	source-in, xor
+mask-image	<p id=t style="mask-image:url(#a), none, image-set('a.png' 1x)">	url("#a"), none, image-set(url("https://example.com/a.png") 1dppx)
+mask-type	<p id=t style="mask-type:alpha">	alpha
+-webkit-mask-box-image-slice,-webkit-mask-box-image-width	<p id=t style="-webkit-mask-box-image:linear-gradient(red,blue) 10 fill / 1em stretch">	10 fill	16px
+# Lengths and paints of SVG
+r,cx,cy	<svg><circle id=t r=10 cx="1em" cy="50%">	10px	16px	50%
+x,y,width,height,rx,ry	<svg><rect id=t x=1 y="2mm" width="50%" height=10 rx=3>	1px	7.55906px	50%	10px	3px	auto
+x,width	<svg><rect id=t x=1 width=10 style="x:1em;width:5px">	16px	5px
+r	<style>circle{r:2em}</style><svg font-size=10><circle id=t r=10>	20px
+rx,ry	<svg><ellipse id=t rx=2em style="ry:auto">	32px	auto
+stroke-width,stroke-dasharray,stroke-dashoffset	<svg><path id=t stroke-width=".5em" stroke-dasharray="1 2,3%" stroke-dashoffset=-4>	8px	1px, 2px, 3%	-4px
+stroke-width	<svg style="font-size:10px"><path id=t style="stroke-width:calc(1em + 50%)">	calc(50% + 10px)
+stroke-miterlimit,stroke-linecap,stroke-linejoin	<svg stroke-miterlimit=2 stroke-linecap=round><path id=t stroke-linejoin=bevel>	2	round	bevel
+fill,stroke,fill-opacity,stroke-opacity	<svg fill=red><path id=t stroke="url(#a) blue" fill-opacity=50% stroke-opacity=2>	rgb(255, 0, 0)	url("#a") rgb(0, 0, 255)	0.5	1
+fill	<svg color=red><path id=t fill=currentColor>	rgb(255, 0, 0)
+fill	<svg fill=red><g fill=inherit><path id=t style="fill:context-stroke">	context-stroke
+fill,stroke	<svg fill=nonsense stroke="#0f0"><path id=t>	rgb(0, 0, 0)	rgb(0, 255, 0)
+fill-rule,clip-rule,paint-order	<svg fill-rule=evenodd clip-rule=evenodd paint-order="stroke markers"><path id=t>	evenodd	evenodd	stroke markers
+d	<svg><path id=t d="M0 0 h10 v10 z">	path("M 0 0 H 10 V 10 Z")
+d	<svg><path id=t d="M0 0" style="d:path('M1 1L2 2')">	path("M 1 1 L 2 2")
+d	<svg><path id=t d="M0 0" style="d:none">	none
+marker-start,marker-mid,marker-end	<svg marker=url(#x) style="marker:url(#a)"><path id=t marker-end=none>	url("#a")	url("#a")	none
+stop-color,stop-opacity	<svg><linearGradient color=red><stop id=t stop-color=currentColor stop-opacity=30%>	rgb(255, 0, 0)	0.3
+flood-color,flood-opacity,lighting-color	<svg><filter><feFlood id=t flood-color=lime flood-opacity=.5 lighting-color=red>	rgb(0, 255, 0)	0.5	rgb(255, 0, 0)
+font-size,letter-spacing	<svg><text id=t font-size=20 letter-spacing=2>	20px	2px
+font-size	<svg font-size=20><text id=t font-size=150%>	30px
+baseline-shift,dominant-baseline,alignment-baseline,text-anchor	<svg text-anchor=middle dominant-baseline=central><text><tspan id=t baseline-shift=super alignment-baseline=middle>	super	central	middle	middle
+baseline-shift	<svg><text><tspan id=t baseline-shift=5>	5px
+transform	<svg><g id=t transform="translate(10) rotate(90)">	translate(10px, 0px) rotate(90deg)
+transform	<svg><g id=t transform="translate(10)" style="transform:none">	none
+transform-origin,transform-box	<svg><g id=t transform-origin="10 20">	10px 20px	view-box
+vector-effect,shape-rendering,color-interpolation,color-interpolation-filters	<svg shape-rendering=crispEdges color-interpolation=linearRGB><path id=t vector-effect=non-scaling-stroke>	non-scaling-stroke	crispedges	linearrgb	linearrgb
+opacity,display,visibility,overflow-x	<svg><g id=t opacity=.5 display=block visibility=hidden overflow=visible>	0.5	block	hidden	visible
+opacity	<style>g{opacity:.2}</style><svg><g id=t opacity=.5>	0.2
+width,height	<svg id=t width=100 height=50%>	100px	50%
+width,height	<svg id=t width=100 style="width:20px">	20px	auto
+clip-path,mask-image,filter	<svg><g id=t clip-path=url(#a) mask=url(#b) filter=url(#c)>	url("#a")	url("#b")	url("#c")
+stroke-width,r	<div style="zoom:2"><svg><circle id=t r=10 stroke-width=3>	3px	10px

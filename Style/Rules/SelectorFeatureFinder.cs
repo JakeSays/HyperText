@@ -91,6 +91,10 @@ internal static class SelectorFeatureFinder
             case CssPseudoClass.FocusVisible:
             case CssPseudoClass.FocusWithin:
                 return SelectorFeatures.Focus;
+            case CssPseudoClass.TargetCurrent:
+            case CssPseudoClass.TargetBefore:
+            case CssPseudoClass.TargetAfter:
+                return SelectorFeatures.ScrollMarks;
             default:
                 // Everything else is a state of the element itself, or of its ancestors.
                 return SelectorFeatures.None;

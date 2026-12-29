@@ -1,9 +1,11 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
-using Std.Html.Css;
+using System.Text;
 using Std.Html.Layout.Boxes;
 using Std.Html.Layout.Inline;
+using Std.Html.Layout.Styles;
+using Std.Html.Layout.Text;
 
 namespace Std.Html.Layout.Positions;
 
@@ -22,7 +24,7 @@ internal static class PageSearch
     public static List<PageMatch> Find(PageText text, string searchedText, bool matchesCase, CultureInfo culture)
     {
         var matches = new List<PageMatch>();
-        var words = searchedText.Replace(NoBreakSpace, ' ');
+        var words = Simplify(searchedText);
         if (words.Length == 0)
         {
             return matches;
@@ -34,23 +36,65 @@ internal static class PageSearch
         var knownBlocks = new HashSet<LayoutBlock>();
         for (var i = 0; i < text.Parts.Count; i++)
         {
-            if (text.Parts[i].Content is { } content && knownBlocks.Add(content.Block))
+            if (text.Parts[i].Content is { } content && knownBlocks.Add(content.Block) && !IsClipped(text, content.Block))
             {
-                AddMatches(matches, content, i, words, options, culture.CompareInfo);
+                AddMatches(matches, content, i, text.FindDrawing(content.Block), words, options, culture.CompareInfo);
             }
         }
 
         return matches;
     }
 
-    private static void AddMatches(List<PageMatch> matches, InlineContent content, int part, string words, CompareOptions options, CompareInfo rules)
+    // Replaces characters that the keyboard does not have, even if the case matters. The length stays the same. The rules of the system for equal
+    // letters differ here, for example between versions of Windows.
+    private static string Simplify(string text)
     {
-        if (content.Block.Style.Text.Visibility is not CssValueKeyword.Visible)
+        const char LeftSingleQuote = '\u2018';
+        const char RightSingleQuote = '\u2019';
+        const char LeftDoubleQuote = '\u201C';
+        const char RightDoubleQuote = '\u201D';
+        const char HebrewSingleQuote = '\u05F3';
+        const char HebrewDoubleQuote = '\u05F4';
+        return text
+            .Replace(NoBreakSpace, ' ')
+            .Replace(LeftSingleQuote, '\'')
+            .Replace(RightSingleQuote, '\'')
+            .Replace(HebrewSingleQuote, '\'')
+            .Replace(LeftDoubleQuote, '"')
+            .Replace(RightDoubleQuote, '"')
+            .Replace(HebrewDoubleQuote, '"');
+    }
+
+    // Whether a box around the text cuts it off completely. Many newsletters contain a preview of the message in such a box.
+    private static bool IsClipped(PageText text, LayoutBlock block)
+    {
+        for (LayoutNode? box = block; box is not null; box = box.Parent ?? text.FindDrawing(box))
         {
-            return;
+            if (text.IsClosed(box))
+            {
+                return true;
+            }
+
+            if (box.IsAbsolute)
+            {
+                return false;
+            }
         }
 
-        var text = content.Text.Replace(NoBreakSpace, ' ');
+        return false;
+    }
+
+    private static void AddMatches(
+        List<PageMatch> matches,
+        InlineContent content,
+        int part,
+        LayoutNode? drawing,
+        string words,
+        CompareOptions options,
+        CompareInfo rules)
+    {
+        var origins = new List<int>();
+        var text = Simplify(FindVisibleText(content, origins));
         var start = 0;
         while (start < text.Length)
         {
@@ -60,9 +104,62 @@ internal static class PageSearch
                 return;
             }
 
-            var range = new TextRange(start + index, start + index + length);
-            matches.Add(new PageMatch(content.Block, range, part));
-            start = range.End;
+            var first = start + index;
+            var end = first + length;
+            if (options is not CompareOptions.None && !HasSameSounds(text, first, end, words))
+            {
+                start = first + 1;
+                continue;
+            }
+
+            var range = origins.Count == 0
+                ? new TextRange(first, end)
+                : new TextRange(origins[first], origins[end - 1] + 1);
+            matches.Add(new PageMatch(content.Block, range, part, drawing));
+            start = end;
         }
+    }
+
+    // A match can end between a Japanese letter and its mark.
+    private static bool HasSameSounds(string text, int start, int end, string words)
+    {
+        var last = end;
+        while (last < text.Length && KanaSounds.IsMark(text[last]))
+        {
+            last++;
+        }
+
+        return KanaSounds.AreEqual(text.AsSpan(start..last), words);
+    }
+
+    // The visible parts of the text. If some are hidden, the list contains the place of each remaining character in the whole text.
+    private static string FindVisibleText(InlineContent content, List<int> origins)
+    {
+        if (!content.Items.Exists(IsHidden))
+        {
+            return content.Text;
+        }
+
+        var result = new StringBuilder();
+        foreach (var item in content.Items)
+        {
+            if (IsHidden(item))
+            {
+                continue;
+            }
+
+            for (var i = item.Start; i < item.End; i++)
+            {
+                result.Append(content.Text[i]);
+                origins.Add(i);
+            }
+        }
+
+        return result.ToString();
+    }
+
+    private static bool IsHidden(InlineItem item)
+    {
+        return item.Kind is InlineItemKind.Text && (!item.Node.IsVisible || item.Node.Style.IsInert);
     }
 }

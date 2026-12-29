@@ -112,6 +112,34 @@ public sealed class SvgPathSegment : IEquatable<SvgPathSegment>
         return isValid;
     }
 
+    // Adds the numbers of two commands with a weight for each of them. The result is null if the commands are different ones.
+    internal SvgPathSegment? Mix(SvgPathSegment other, double weight, double otherWeight)
+    {
+        if (Command != other.Command)
+        {
+            return null;
+        }
+
+        var values = ImmutableArray.CreateBuilder<double>(Values.Length);
+        for (var i = 0; i < Values.Length; i++)
+        {
+            const double Middle = 0.5;
+            var value = (Values[i] * weight) + (other.Values[i] * otherWeight);
+
+            // The flags of an arc do not have values between 0 and 1.
+            if (Kind is 'A' && i is 3 or 4)
+            {
+                value = value >= Middle
+                    ? 1
+                    : 0;
+            }
+
+            values.Add(double.Clamp(value, double.MinValue, double.MaxValue));
+        }
+
+        return new SvgPathSegment(Command, values.MoveToImmutable());
+    }
+
     /// <summary>Compares the letter and the numbers.</summary>
     /// <param name="other">The command to compare with.</param>
     /// <returns>True if they are equal.</returns>

@@ -5,6 +5,8 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Headless;
 using Avalonia.Input;
+using Avalonia.Input.Raw;
+using Avalonia.Interactivity;
 using Avalonia.Media;
 using Avalonia.Platform;
 using Avalonia.Threading;
@@ -21,7 +23,8 @@ internal sealed class ViewerWindow
 
     private readonly Window _window;
 
-    public HtmlViewer Viewer { get; } = new();
+    // The habits of the operating system must not have an influence on the tests.
+    public HtmlViewer Viewer { get; } = new() { SelectSpacesAfterWords = false };
 
     public ScrollViewer Scroller { get; }
 
@@ -62,6 +65,27 @@ internal sealed class ViewerWindow
         });
     }
 
+    // Waits until the message has received all of its files.
+    public async Task WaitForFiles()
+    {
+        const int MaximumWaitCount = 200;
+        const int WaitTime = 10;
+        for (var i = 0; i < MaximumWaitCount && Viewer.IsLoadingResources; i++)
+        {
+            await Task.Delay(WaitTime, TestContext.Current.CancellationToken);
+            Dispatcher.UIThread.RunJobs();
+        }
+
+        Assert.False(Viewer.IsLoadingResources);
+    }
+
+    // Draws the next frame, so that movements continue.
+    public static void DrawFrame()
+    {
+        AvaloniaHeadlessPlatform.ForceRenderTimerTick();
+        Dispatcher.UIThread.RunJobs();
+    }
+
     // Draws the window, and returns the color at a point of the viewer.
     public Color FindPixel(double x, double y)
     {
@@ -83,6 +107,76 @@ internal sealed class ViewerWindow
         _window.KeyPress(key, (RawInputModifiers)modifiers, PhysicalKey.None, null);
         _window.KeyRelease(key, (RawInputModifiers)modifiers, PhysicalKey.None, null);
         Dispatcher.UIThread.RunJobs();
+    }
+
+    public void Type(string text)
+    {
+        _window.KeyTextInput(text);
+        Dispatcher.UIThread.RunJobs();
+    }
+
+    // The point is relative to the viewer.
+    public void MoveMouse(double x, double y)
+    {
+        _window.MouseMove(Viewer.TranslatePoint(new Point(x, y), _window)!.Value);
+        Dispatcher.UIThread.RunJobs();
+    }
+
+    // Moves the mouse while its button is down. This drags the selection if the user has pressed that.
+    public void DragMouse(double x, double y, KeyModifiers modifiers = KeyModifiers.None)
+    {
+        _window.MouseMove(Viewer.TranslatePoint(new Point(x, y), _window)!.Value, RawInputModifiers.LeftMouseButton | (RawInputModifiers)modifiers);
+        Dispatcher.UIThread.RunJobs();
+    }
+
+    // The point is relative to the viewer. A positive number of steps moves the message toward its end.
+    public void TurnWheel(double x, double y, double steps, KeyModifiers modifiers = KeyModifiers.None)
+    {
+        _window.MouseWheel(Viewer.TranslatePoint(new Point(x, y), _window)!.Value, new Vector(0, -steps), (RawInputModifiers)modifiers);
+        Dispatcher.UIThread.RunJobs();
+    }
+
+    // The point is relative to the viewer.
+    public void PressMouse(double x, double y, KeyModifiers modifiers = KeyModifiers.None)
+    {
+        _window.MouseDown(Viewer.TranslatePoint(new Point(x, y), _window)!.Value, MouseButton.Left, (RawInputModifiers)modifiers);
+        Dispatcher.UIThread.RunJobs();
+    }
+
+    // The point is relative to the viewer.
+    public void ReleaseMouse(double x, double y, KeyModifiers modifiers = KeyModifiers.None)
+    {
+        _window.MouseUp(Viewer.TranslatePoint(new Point(x, y), _window)!.Value, MouseButton.Left, (RawInputModifiers)modifiers);
+        Dispatcher.UIThread.RunJobs();
+    }
+
+    // Drags something from outside over the viewer. The result tells what would happen to it at this place.
+    public DragDropEffects Drag(double x, double y, IDataTransfer data, DragDropEffects effects = DragDropEffects.Copy)
+    {
+        return SendDrag(x, y, RawDragEventType.DragOver, data, effects);
+    }
+
+    public void Drop(double x, double y, IDataTransfer data, DragDropEffects effects = DragDropEffects.Copy)
+    {
+        SendDrag(x, y, RawDragEventType.Drop, data, effects);
+    }
+
+    // The event at the window has the final effect.
+    private DragDropEffects SendDrag(double x, double y, RawDragEventType type, IDataTransfer data, DragDropEffects effects)
+    {
+        var result = DragDropEffects.None;
+        _window.AddHandler(DragDrop.DragEnterEvent, ReadEffect, RoutingStrategies.Bubble, true);
+        _window.AddHandler(DragDrop.DragOverEvent, ReadEffect, RoutingStrategies.Bubble, true);
+        _window.DragDrop(Viewer.TranslatePoint(new Point(x, y), _window)!.Value, type, data, effects);
+        Dispatcher.UIThread.RunJobs();
+        _window.RemoveHandler(DragDrop.DragEnterEvent, ReadEffect);
+        _window.RemoveHandler(DragDrop.DragOverEvent, ReadEffect);
+        return result;
+
+        void ReadEffect(object? sender, DragEventArgs e)
+        {
+            result = e.DragEffects;
+        }
     }
 
     // The point is relative to the viewer.

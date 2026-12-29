@@ -27,7 +27,7 @@ internal static class SvgGradients
     // How many stops replace a transition in another color space
     private const int StepCount = 16;
 
-    // The rectangle is that of the shape. The result is null if the gradient has no effect, so that another color applies.
+    // The rectangle is that of the shape. The result is null if the gradient does not have an effect, so that another color applies.
     public static PaintFill? Create(SvgScene scene, SvgGradientElement gradient, PaintRect bounds)
     {
         var chain = SvgScene.FindChain(gradient);
@@ -51,7 +51,10 @@ internal static class SvgGradients
             transform *= new Matrix3x2(bounds.Width, 0, 0, bounds.Height, bounds.Left, bounds.Top);
         }
 
-        var reader = new SvgLengthReader(scene.Styles, gradient, style, isRelative ? Vector2.One : viewport);
+        var percentageBase = isRelative
+            ? Vector2.One
+            : viewport;
+        var reader = new SvgLengthReader(scene.Styles, gradient, style, percentageBase);
         var stops = FindStops(scene, chain, style.Shape.ColorInterpolation is CssValueKeyword.Linearrgb);
         var spread = chain.Find(static element => HasAttribute(element, SpreadAttribute))?.SpreadMethod switch
         {

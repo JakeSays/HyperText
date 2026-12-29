@@ -131,6 +131,27 @@ public sealed class LineUpdateTests
         page.Check();
     }
 
+    // Only the height of a block around the text changes, but some places in the lines depend on it.
+    [Theory]
+    [InlineData("<span style=\"position: relative; top: 10%\">moved</span>")]
+    [InlineData("<span style=\"position: relative; bottom: 10%\">moved</span>")]
+    [InlineData("<img style=\"width: 10px; height: 10%\">")]
+    [InlineData("<span style=\"display: inline-block; height: 10%\">box</span>")]
+    [InlineData("<span style=\"display: inline-block\"><span style=\"display: inline-block; height: 10%\">box</span></span>")]
+    public void PercentagesFollowHeight(string content)
+    {
+        var lines = string.Join("<br>", Enumerable.Range(0, 8).Select(number => $"{number} {content}"));
+        using var page = new UpdatedPage(
+            "<div style=\"display: flex; flex-direction: column; height: 300px\"><div id=first style=\"height: 200px\"></div>"
+                + $"<div style=\"flex: 1; min-height: 0\"><div id=text style=\"height: 100%\">{lines}</div></div></div>");
+        page.GetElement("first").SetAttribute(HtmlAttribute.Style, "height: 20px");
+        page.Update();
+        page.Check();
+        page.GetElement("first").SetAttribute(HtmlAttribute.Style, "height: 280px");
+        page.Update();
+        page.Check();
+    }
+
     [Fact]
     public void LinesInOldDocumentAreLikeNewPage()
     {

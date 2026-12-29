@@ -14,5 +14,8 @@
         <InternalsVisibleTo Include="Std.Html.Controls" />
         <InternalsVisibleTo Include="Std.Html.Editing" />
         <InternalsVisibleTo Include="Std.Html.Editing.Tests" />
+        <InternalsVisibleTo Include="html-fuzzer" />
+        <InternalsVisibleTo Include="test-app" />
+        <InternalsVisibleTo Include="Std.Html.Fuzzer.Tests" />
     </ItemGroup>
 </Project>

@@ -8,6 +8,7 @@ using System.Collections.Immutable;
 using Std.Html.Css;
 using Std.Html.Layout.Boxes;
 using Std.Html.Layout.Geometry;
+using Std.Html.Layout.Styles;
 using Std.Html.Layout.Text;
 using Std.Html.Style;
 using Std.Html.Style.Values;
@@ -66,9 +67,12 @@ internal sealed class MenuListTraits : FieldTraits
         }
 
         var width = 0f;
-        foreach (var option in _options)
+        if (!box.Containment.HasFlag(Containment.Size))
         {
-            width = MathF.Max(width, CharacterWidths.Measure(box.Tree.Fonts, style, TextTransformer.Transform(option, style)));
+            foreach (var option in _options)
+            {
+                width = MathF.Max(width, CharacterWidths.Measure(box.Tree.Fonts, style, TextTransformer.Transform(option, style)));
+            }
         }
 
         var space = GetStartSpace(style) + GetEndSpace(style, box.Tree.ScreenScale);

@@ -5,10 +5,12 @@
 
 using System;
 using System.Collections.Generic;
-using System.Globalization;
 using System.Text;
 using Std.Html.Css;
+using Std.Html.Layout.Boxes;
 using Std.Html.Layout.Geometry;
+using Std.Html.Layout.Ruby;
+using Std.Html.Layout.Styles;
 using Std.Html.Layout.Text;
 
 namespace Std.Html.Layout.Inline;
@@ -51,26 +53,79 @@ internal sealed class Justification
     private Justification(string text, LayoutUnit freeSpace)
     {
         _text = text;
-        _freeSpace = (long)freeSpace.RawValue * AdvancePerPart;
+        SetFreeSpace(freeSpace);
     }
 
     // Widens the parts of the line. Returns false if the line lacks a place for additional space.
-    public static bool Justify(LineInfo line, string text, LayoutUnit freeSpace)
+    public static bool Justify(LineInfo line, LayoutUnit freeSpace)
+    {
+        return Distribute(line, freeSpace, false, true) is not null;
+    }
+
+    // The same for a line in a ruby column. Both ends keep half of the distance between two letters free, and the result is its size.
+    public static LayoutUnit? JustifyRuby(LineInfo line, LayoutUnit freeSpace)
+    {
+        return Distribute(line, freeSpace, true, true);
+    }
+
+    // The free space at each end of a base text after justification, or null for an empty text. The line does not change.
+    public static LayoutUnit? FindRubyInset(LineInfo baseLine, LayoutUnit freeSpace)
+    {
+        return Distribute(baseLine, freeSpace, true, false);
+    }
+
+    private static LayoutUnit? Distribute(LineInfo line, LayoutUnit freeSpace, bool keepsEndsFree, bool changesLine)
     {
         if (line.IsEmpty || freeSpace <= LayoutUnit.Zero || line.JustifiedEnd == line.Start.Text)
         {
-            return false;
+            return null;
         }
 
-        var justification = new Justification(text, freeSpace);
+        var justification = new Justification(line.Content.Text, freeSpace);
         justification.CountPlaces(line);
         if (justification._count == 0)
         {
-            return false;
+            return keepsEndsFree
+                ? freeSpace / 2
+                : null;
         }
 
-        justification.Apply(line.Parts, line.JustifiedEnd);
-        return true;
+        var inset = LayoutUnit.Zero;
+        if (keepsEndsFree)
+        {
+            inset = freeSpace / (justification._count + 1);
+            if (line.Role is LineRole.RubyAnnotation)
+            {
+                // Not more than one letter as large as those of the base text
+                inset = LayoutUnit.Min(LayoutUnit.FromPixels(2 * line.Style.WholeFontSize), inset);
+            }
+
+            justification.SetFreeSpace(freeSpace - inset);
+        }
+
+        if (changesLine)
+        {
+            justification.Apply(line.Parts, line.JustifiedEnd);
+        }
+
+        return inset / 2;
+    }
+
+    // Items that do not belong to an element cannot become wider.
+    private static CssValueKeyword FindMethod(LinePart part)
+    {
+        return part.Item is { Kind: InlineItemKind.OpenRubyColumn, Node: not LayoutInline { IsRuby: true } }
+            ? CssValueKeyword.None
+            : part.Item.Style.Text.TextJustify;
+    }
+
+    // Combined characters count like any Japanese letter.
+    private static char FindCharacter(InlineItem atomicItem)
+    {
+        const char HiraganaLetter = '\u3042';
+        return atomicItem.Node is LayoutBlock { IsCombinedText: true }
+            ? HiraganaLetter
+            : InlineItemsBuilder.ObjectReplacement;
     }
 
     private static CharacterKind FindKind(int character)
@@ -108,34 +163,18 @@ internal sealed class Justification
             (>= 0xE0000 and <= 0xE0FFF);
     }
 
+    private void SetFreeSpace(LayoutUnit freeSpace)
+    {
+        _freeSpace = (long)freeSpace.RawValue * AdvancePerPart;
+        if (_count > 0)
+        {
+            _sharedSpace = (int)(_freeSpace / _count);
+        }
+    }
+
     private void CountPlaces(LineInfo line)
     {
-        var parts = line.Parts;
-        var hyphen = parts[^1].Hyphen;
-        if (line.IsRightToLeft)
-        {
-            if (hyphen is not null)
-            {
-                CountPlaces(parts[^1].Item.Style.Text.TextJustify, hyphen.Text, true);
-            }
-
-            for (var i = parts.Count - 1; i >= 0; i--)
-            {
-                CountPlaces(parts[i], line.JustifiedEnd, true);
-            }
-        }
-        else
-        {
-            foreach (var part in parts)
-            {
-                CountPlaces(part, line.JustifiedEnd, false);
-            }
-
-            if (hyphen is not null)
-            {
-                CountPlaces(parts[^1].Item.Style.Text.TextJustify, hyphen.Text, false);
-            }
-        }
+        CountPlaces(line.Parts, line.JustifiedEnd, line.IsRightToLeft);
 
         // The place at the end of the line does not count.
         if (_isAfterPlace && _count > 0)
@@ -152,6 +191,40 @@ internal sealed class Justification
         _previousKind = CharacterKind.Normal;
     }
 
+    private void CountPlaces(List<LinePart> parts, int end, bool isRightToLeft)
+    {
+        if (parts.Count == 0)
+        {
+            return;
+        }
+
+        var hyphen = parts[^1].Hyphen;
+        if (isRightToLeft)
+        {
+            if (hyphen is not null)
+            {
+                CountPlaces(FindMethod(parts[^1]), hyphen.Text, true);
+            }
+
+            for (var i = parts.Count - 1; i >= 0; i--)
+            {
+                CountPlaces(parts[i], end, true);
+            }
+        }
+        else
+        {
+            foreach (var part in parts)
+            {
+                CountPlaces(part, end, false);
+            }
+
+            if (hyphen is not null)
+            {
+                CountPlaces(FindMethod(parts[^1]), hyphen.Text, false);
+            }
+        }
+    }
+
     private void CountPlaces(LinePart part, int end, bool isRightToLeft)
     {
         if (part.Start >= end || part.HasOnlyHangingSpaces)
@@ -159,14 +232,26 @@ internal sealed class Justification
             return;
         }
 
-        var method = part.Item.Style.Text.TextJustify;
+        var method = FindMethod(part);
         if (part.Shape is not null)
         {
             CountPlaces(method, _text.AsSpan()[part.Start..Math.Min(part.End, end)], isRightToLeft);
         }
+        else if (part.RubyColumn is { BaseLine: var baseLine })
+        {
+            if (part.InlineSize > baseLine.Width)
+            {
+                // The annotation is wider, so space between the letters of the base text does not change the width of the column.
+                CountPlaces(method, InlineItemsBuilder.ObjectReplacement);
+            }
+            else if (baseLine.Parts.Count > 0)
+            {
+                CountPlaces(baseLine.Parts, Math.Min(baseLine.Parts[^1].End, end), baseLine.IsRightToLeft);
+            }
+        }
         else if (part.Item.Kind is InlineItemKind.Atomic)
         {
-            CountPlaces(method, InlineItemsBuilder.ObjectReplacement);
+            CountPlaces(method, FindCharacter(part.Item));
         }
     }
 
@@ -177,14 +262,14 @@ internal sealed class Justification
             while (!text.IsEmpty)
             {
                 CountPlaces(method, ReadCharacter(text));
-                text = text[StringInfo.GetNextTextElementLength(text)..];
+                text = text[TextElements.FindLength(text)..];
             }
 
             return;
         }
 
         var starts = new List<int>();
-        for (var i = 0; i < text.Length; i += StringInfo.GetNextTextElementLength(text[i..]))
+        for (var i = 0; i < text.Length; i += TextElements.FindLength(text[i..]))
         {
             starts.Add(i);
         }
@@ -267,18 +352,21 @@ internal sealed class Justification
             : new GlyphSpacing(1, 1);
     }
 
-    private void Apply(List<LinePart> parts, int end)
+    // Returns the space after the last character.
+    private int Apply(List<LinePart> parts, int end)
     {
+        var lastSpacing = 0;
         foreach (var part in parts)
         {
             if (part.HasOnlyHangingSpaces)
             {
-                return;
+                break;
             }
 
-            var method = part.Item.Style.Text.TextJustify;
+            var method = FindMethod(part);
             if (part.Shape is { } shape)
             {
+                lastSpacing = 0;
                 part.Shape = shape.AddSpacing(GetSpacing);
                 part.InlineSize = part.Shape.SnappedWidth;
                 if (part.IsHyphenated)
@@ -288,18 +376,44 @@ internal sealed class Justification
 
                 GlyphSpacing GetSpacing(int index, bool isCursive)
                 {
-                    return index < end
+                    var characterSpacing = index < end
                         ? GetNextSpacing(method, ReadCharacter(_text.AsSpan(index)))
                         : default;
+                    lastSpacing = characterSpacing.After;
+                    return characterSpacing;
                 }
             }
             else if (part.Item.Kind is InlineItemKind.Atomic)
             {
-                var spacing = GetNextSpacing(method, InlineItemsBuilder.ObjectReplacement);
+                lastSpacing = 0;
+                var spacing = GetNextSpacing(method, FindCharacter(part.Item));
                 part.SpacingBefore = LayoutUnit.FromRawValue(spacing.Before / AdvancePerPart);
                 part.InlineSize += part.SpacingBefore + LayoutUnit.FromRawValue(spacing.After / AdvancePerPart);
             }
+            else if (part.RubyColumn is { } column)
+            {
+                lastSpacing = ApplyToColumn(part, column, method, end);
+            }
         }
+
+        return lastSpacing;
+    }
+
+    private int ApplyToColumn(LinePart part, RubyColumn column, CssValueKeyword method, int end)
+    {
+        var baseLine = column.BaseLine;
+        if (part.InlineSize != baseLine.Width)
+        {
+            part.SpacingBefore = LayoutUnit.FromRawValue(GetNextSpacing(method, InlineItemsBuilder.ObjectReplacement).Before / AdvancePerPart);
+            part.InlineSize += part.SpacingBefore;
+            return 0;
+        }
+
+        var lastSpacing = Apply(baseLine.Parts, end);
+        baseLine.Width = baseLine.ComputeWidth();
+        part.InlineSize = LayoutUnit.Max(part.InlineSize, baseLine.Width);
+        column.LastCharacterSpacing = LayoutUnit.FromRawValue(lastSpacing / AdvancePerPart);
+        return lastSpacing;
     }
 
     private GlyphSpacing GetNextSpacing(CssValueKeyword method, int character)
@@ -319,7 +433,7 @@ internal sealed class Justification
         return new GlyphSpacing(before, after);
     }
 
-    // The last place gets the rest, so that no space is lost through rounding.
+    // The last place gets the rest, so that rounding does not lose any space.
     private int TakeShare()
     {
         _isAfterPlace = true;

@@ -19,9 +19,13 @@ public sealed partial class SvgPathElement
     public ImmutableArray<SvgPathSegment> PathData
     {
         get => SvgPathSegment.ParseList(GetText(PathAttribute));
-        set => SetOptionalText(PathAttribute, value is { IsDefault: false } and [{ Kind: 'M' }, ..]
-            ? SvgValues.Join(value)
-            : null);
+        set
+        {
+            var text = value is { IsDefault: false } and [{ Kind: 'M' }, ..]
+                ? SvgValues.Join(value)
+                : null;
+            SetOptionalText(PathAttribute, text);
+        }
     }
 
     /// <summary>Calculates a simple form of the same path.</summary>

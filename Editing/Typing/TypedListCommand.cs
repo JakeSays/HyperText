@@ -14,6 +14,11 @@ internal sealed class TypedListCommand : ContentCommand
         _listTag = listTag;
     }
 
+    internal override int CountAddedLevels(EditSession session)
+    {
+        return ListCommand.AddedLevelCount;
+    }
+
     protected override void Change(EditSession session)
     {
         new ContentRemover(session).RemoveParagraphContent();

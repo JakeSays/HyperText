@@ -17,7 +17,7 @@ internal sealed class ImageCommand : ContentCommand
     // The picture if nothing else is selected, or null
     public static ImageElement? FindSelected(EditSession session)
     {
-        if (session.IsCollapsed)
+        if (session.IsCollapsed || session.FindCells() is not null)
         {
             return null;
         }

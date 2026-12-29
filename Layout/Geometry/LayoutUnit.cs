@@ -15,7 +15,7 @@ internal readonly struct LayoutUnit : IEquatable<LayoutUnit>, IComparable<Layout
     public static readonly LayoutUnit Maximum = new(int.MaxValue);
     public static readonly LayoutUnit Minimum = new(int.MinValue);
 
-    // A little less than the maximum, so that adding a rounding error does not reach it.
+    // A little less than the maximum, so that a result with a rounding error stays below it.
     public static readonly LayoutUnit NearlyMaximum = new(int.MaxValue - (PartsPerPixel / 2));
 
     // Stands for a size that is not known yet.

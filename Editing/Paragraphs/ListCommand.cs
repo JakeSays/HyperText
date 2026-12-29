@@ -7,11 +7,23 @@ namespace Std.Html.Editing.Paragraphs;
 // Turns the selected paragraphs into a list, or a list into normal paragraphs.
 internal sealed class ListCommand : ContentCommand
 {
+    // A list, its item, and an element with the style of the paragraph
+    public const int AddedLevelCount = 3;
+
     private readonly HtmlTag _listTag;
 
     public ListCommand(HtmlTag listTag)
     {
         _listTag = listTag;
+    }
+
+    // The command can also remove a list, which is always possible.
+    internal override int CountAddedLevels(EditSession session)
+    {
+        var editor = new ListEditor(session);
+        return new BlockEditor(session).FindSelected().TrueForAll(paragraph => editor.FindItem(paragraph) is not null)
+            ? 0
+            : AddedLevelCount;
     }
 
     public static void Toggle(EditSession session, HtmlTag listTag)
@@ -22,9 +34,13 @@ internal sealed class ListCommand : ContentCommand
         var keeper = new SelectionKeeper(session);
         if (paragraphs.TrueForAll(paragraph => editor.FindItem(paragraph)?.ParentElement?.Tag == listTag))
         {
-            foreach (var item in editor.FindOuterItems(paragraphs))
+            foreach (var paragraph in paragraphs)
             {
-                editor.Remove(item);
+                // Several paragraphs can be in the same item.
+                if (editor.FindItem(blocks.Refresh(paragraph)) is { } listItem)
+                {
+                    editor.Remove(listItem);
+                }
             }
         }
         else if (session.IsCollapsed && editor.FindItem(paragraphs[0]) is { } item)

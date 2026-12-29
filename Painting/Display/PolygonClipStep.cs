@@ -7,7 +7,7 @@ internal sealed class PolygonClipStep : PaintStep
 {
     public Vector2[] Points { get; }
 
-    // Without soft edges, two areas with the same color meet without a visible line between them.
+    // If the edges are not soft, the line between two areas with the same color is not visible.
     public bool HasSoftEdges { get; }
 
     // Whether the next steps are only visible outside of the area.

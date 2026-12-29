@@ -54,7 +54,7 @@ internal static class SvgStrokes
         return dashes.DrainToImmutable();
     }
 
-    // The attribute "pathLength" gives the whole path another length, and the dashes relate to that one.
+    // With the attribute "pathLength", the whole path has another length, and the dashes relate to that.
     private static float FindDashFactor(SvgNode node)
     {
         if (node is not SvgShape { Path: { } path } || node.Element.GetAttributeWithNamespace(null, PathLengthAttribute) is not { } text)

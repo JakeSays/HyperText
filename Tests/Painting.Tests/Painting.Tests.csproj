@@ -11,4 +11,14 @@
     <ItemGroup>
         <ProjectReference Include="../../Painting/Std.Html.Painting.csproj" />
     </ItemGroup>
+
+    <ItemGroup>
+        <Compile Include="../Layout.Tests/AhemFontProvider.cs" Link="Scrolling/AhemFontProvider.cs" />
+        <Compile Include="../Layout.Tests/AhemFormulaFont.cs" Link="Scrolling/AhemFormulaFont.cs" />
+        <Compile Include="../Layout.Tests/ElementPlaces.cs" Link="Scrolling/ElementPlaces.cs" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <None Include="TestData/**" CopyToOutputDirectory="PreserveNewest" />
+    </ItemGroup>
 </Project>

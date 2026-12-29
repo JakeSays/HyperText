@@ -57,9 +57,14 @@ internal sealed class XmlValidator
         // one node more.
         var maximumNodeCount = Math.Min(_options.MaximumNodeCount + 1, markup.Length + _options.MaximumExpandedLength) + AdditionalNodeCount;
         var validator = new TreeValidator(null);
-        return validator.FindProblem(root) ?? (validator.NodeCount > maximumNodeCount
+        if (validator.FindProblem(root) is { } problem)
+        {
+            return problem;
+        }
+
+        return validator.NodeCount > maximumNodeCount
             ? $"The tree has {validator.NodeCount} nodes instead of at most {maximumNodeCount}."
-            : null);
+            : null;
     }
 
     // The markup of a valid document stands for the same document.

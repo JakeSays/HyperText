@@ -1,9 +1,11 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using Std.Html.Dom;
 using Std.Html.Dom.Elements;
 using Std.Html.Editing.Commands;
 using Std.Html.Editing.Content;
+using Std.Html.Editing.Tables;
 
 namespace Std.Html.Editing.Formats;
 
@@ -42,10 +44,10 @@ internal sealed class FormatEditor
         if (_session.IsCollapsed)
         {
             var caret = _session.Start;
-            var block = Tree.FindBlock(caret.Node);
+            var container = _session.FindLink(_session.FindContainer()) ?? Tree.FindBlock(caret.Node);
             foreach (var format in CharacterFormats.All)
             {
-                _session.Pending.Set(caret, format, format.FindValueIn(Tree, block));
+                _session.Pending.Set(caret, format, format.FindValueIn(Tree, container));
             }
 
             return;
@@ -59,10 +61,39 @@ internal sealed class FormatEditor
 
         foreach (var format in CharacterFormats.All)
         {
-            RemoveSetters(format, leaves);
+            RemoveSetters(format, leaves, null, true);
         }
 
+        RemoveSetters(SourceCodeFormat.Instance, leaves);
+        ResetLinks(leaves);
         Complete(leaves);
+    }
+
+    // The links around some leaves get the usual look of a link, unless they also contain other text.
+    private void ResetLinks(List<Node> leaves)
+    {
+        var selected = new HashSet<Node>(leaves);
+        var known = new HashSet<Element>();
+        foreach (var leaf in leaves)
+        {
+            if (_session.FindLink(leaf) is { } link && known.Add(link) && !HasOtherText(link, selected))
+            {
+                DecorationFormat.Reset(link);
+            }
+        }
+    }
+
+    private bool HasOtherText(Element element, HashSet<Node> leaves)
+    {
+        foreach (var node in element.Descendants)
+        {
+            if (Tree.Classify(node) is ContentKind.Text && !leaves.Contains(node))
+            {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     // Applies a format to some texts, which have to be selected completely.
@@ -87,6 +118,11 @@ internal sealed class FormatEditor
     // Splits the texts at the ends of the selection, so that it consists of whole texts.
     private List<Node> SeparateSelection()
     {
+        if (_session.FindCells() is not null)
+        {
+            return _session.FindSelectedLeaves();
+        }
+
         using var range = _session.Document.CreateRange();
         range.SetEnd(_session.End.Node, _session.End.Offset);
         range.SetStart(_session.Start.Node, _session.Start.Offset);
@@ -121,8 +157,8 @@ internal sealed class FormatEditor
     }
 
     // Removes the format from the elements around some texts. The rest of the content of these elements keeps its look, except for
-    // the selected leaves.
-    private void RemoveSetters(CharacterFormat format, List<Node> leaves, List<Node>? selectedLeaves = null)
+    // the selected leaves. The usual look of an element can stay.
+    private void RemoveSetters(CharacterFormat format, List<Node> leaves, List<Node>? selectedLeaves = null, bool keepsUsualLook = false)
     {
         var setters = new List<Element>();
         foreach (var leaf in leaves)
@@ -131,6 +167,11 @@ internal sealed class FormatEditor
             {
                 AddSetters(format, leaf, setters);
             }
+        }
+
+        if (keepsUsualLook)
+        {
+            setters.RemoveAll(format.IsUsual);
         }
 
         var selected = new HashSet<Node>(selectedLeaves ?? leaves);
@@ -146,7 +187,7 @@ internal sealed class FormatEditor
                     && known.Add(node);
                 if (isOther)
                 {
-                    others.Add(new FormattedLeaf(node, format.FindValue(Tree, node)));
+                    others.Add(new FormattedLeaf(node, format.FindExactValue(Tree, node)));
                 }
             }
         }
@@ -206,7 +247,7 @@ internal sealed class FormatEditor
         {
             if (other != format)
             {
-                values.Add(other, [.. leaves.Select(leaf => new FormattedLeaf(leaf, other.FindValue(Tree, leaf)))]);
+                values.Add(other, [.. leaves.Select(leaf => new FormattedLeaf(leaf, other.FindExactValue(Tree, leaf)))]);
             }
         }
 
@@ -227,7 +268,7 @@ internal sealed class FormatEditor
                 index++;
             }
 
-            Wrap(format, value, FindOthers(format, value, group));
+            Wrap(format, value, group.FindAll(leaf => Accepts(format, leaf) && format.FindExactValue(Tree, leaf) != value));
         }
     }
 
@@ -441,8 +482,9 @@ internal sealed class FormatEditor
                     return false;
                 case ContentKind.Hidden:
                 case ContentKind.Symbol:
-                default:
                     break;
+                default:
+                    throw new InvalidOperationException("The kind of the content is not defined.");
             }
         }
 
@@ -464,6 +506,9 @@ internal sealed class FormatEditor
     // Joins equal neighbors, and selects the same text again.
     private void Complete(List<Node> leaves)
     {
+        var range = _session.FindCells();
+        var oldStart = _session.Start;
+        var oldEnd = _session.End;
         var first = leaves[0];
         var last = leaves[^1];
         var lastLength = Paragraph.GetLength(last);
@@ -476,6 +521,12 @@ internal sealed class FormatEditor
             }
         }
 
+        if (range is not null)
+        {
+            _session.SelectCells(range);
+            return;
+        }
+
         var start = first is Text
             ? joiner.FindNewPosition(new DomPosition(first, 0))
             : DomPosition.GetBefore(first);
@@ -483,6 +534,26 @@ internal sealed class FormatEditor
             ? joiner.FindNewPosition(new DomPosition(last, lastLength))
             : DomPosition.GetAfter(last);
         _session.Select(start, end);
+        if (_session.FindCells() is { } cells)
+        {
+            // One end was outside of the table, and has to stay there. Otherwise, more cells would be selected than before. The texts with the ends can be
+            // parts of others now.
+            var outerStart = joiner.FindNewPosition(oldStart);
+            var outerEnd = joiner.FindNewPosition(oldEnd);
+            var newStart = IsOutside(cells, outerStart)
+                ? outerStart
+                : start;
+            var newEnd = IsOutside(cells, outerEnd)
+                ? outerEnd
+                : end;
+            _session.Select(newStart, newEnd);
+        }
+    }
+
+    // An element that disappeared was beside a changed text, so a place in it does not count.
+    private bool IsOutside(CellRange cells, DomPosition position)
+    {
+        return _session.Root.Contains(position.Node) && !cells.Contains(position.Node);
     }
 
     private readonly struct FormattedLeaf

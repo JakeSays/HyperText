@@ -4,7 +4,6 @@
 // Modifications Copyright (c) Jake Helfert.
 
 using System;
-using System.Globalization;
 using Std.Html.Layout.Geometry;
 
 namespace Std.Html.Layout.Text;
@@ -75,15 +74,7 @@ internal sealed partial class ShapedText
 
     private static int CountLetters(string text, int start, int end)
     {
-        var count = 0;
-        var index = start;
-        while (index < end)
-        {
-            index += StringInfo.GetNextTextElementLength(text.AsSpan(index, end - index));
-            count++;
-        }
-
-        return Math.Max(count, 1);
+        return Math.Max(TextElements.Count(text.AsSpan()[start..end]), 1);
     }
 
     private static int SkipLetters(string text, int start, int end, int count)
@@ -91,7 +82,7 @@ internal sealed partial class ShapedText
         var index = start;
         for (var i = 0; i < count && index < end; i++)
         {
-            index += StringInfo.GetNextTextElementLength(text.AsSpan(index, end - index));
+            index += TextElements.FindLength(text.AsSpan(index, end - index));
         }
 
         return index;

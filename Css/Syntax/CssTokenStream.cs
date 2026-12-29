@@ -87,6 +87,13 @@ internal sealed class CssTokenStream
         return _tokenizer.GetText(start, length);
     }
 
+    // Adds everything that the original text lacks at the end of the input. The result has the same meaning in another place.
+    public string GetCompleteText(ReadOnlySpan<char> text)
+    {
+        EnsureNext();
+        return CssUnfinishedText.Complete(text, _tokenizer.IsAtEnd);
+    }
+
     public bool ContainsAttributeText(CssSourceRange range)
     {
         foreach (var attributeRange in _attributeRanges)

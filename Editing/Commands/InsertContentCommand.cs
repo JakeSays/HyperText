@@ -1,3 +1,4 @@
+using System;
 using System.Text;
 using Std.Html.Dom;
 using Std.Html.Dom.Elements;
@@ -17,6 +18,22 @@ internal sealed class InsertContentCommand : ContentCommand
     public InsertContentCommand(string markup)
     {
         _markup = markup;
+    }
+
+    // The number of levels in the content, and one more for a paragraph around it. If the message has enough room anyway, this is only an upper
+    // limit, because it is much faster.
+    public static int CountLevels(EditSession session, string markup)
+    {
+        const char TagStart = '<';
+        var maximum = markup.AsSpan().Count(TagStart) + 1;
+        return session.Tree.Depth + maximum <= session.Options.MaximumTreeDepth
+            ? maximum
+            : NestingLevels.FindDeepest(CreateContent(session.Document, markup)) + 1;
+    }
+
+    internal override int CountAddedLevels(EditSession session)
+    {
+        return CountLevels(session, _markup);
     }
 
     protected override void Change(EditSession session)

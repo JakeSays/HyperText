@@ -44,7 +44,7 @@ public sealed class TypingTests
         });
     }
 
-    // The spell checker remembers the words of the message, and these are gone together with the old one.
+    // The checked words of the old message are not in memory anymore.
     [Fact]
     public Task MessageCanChangeWhileUserTypes()
     {

@@ -2,9 +2,15 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Threading;
+using Std.Html.Css;
+using Std.Html.Css.Values;
 using Std.Html.Dom;
+using Std.Html.Dom.Addresses;
+using Std.Html.Dom.Elements;
 using Std.Html.Layout.Boxes;
+using Std.Html.Painting.Backgrounds;
 using Std.Html.Painting.Pages;
+using Std.Html.Style;
 using Std.Html.Style.Images;
 
 namespace Std.Html.Painting.Images;
@@ -21,7 +27,7 @@ internal sealed class ImageStore : ImageProvider
     private static readonly Lazy<ImageFile?> Icon = new(() => LoadIcon(IconName));
     private static readonly Lazy<ImageFile?> LargeIcon = new(() => LoadIcon(LargeIconName));
 
-    private readonly Document _document;
+    private readonly Document? _document;
 
     // The host can add an image while another thread still creates the boxes.
     private readonly Lock _lock = new();
@@ -30,11 +36,14 @@ internal sealed class ImageStore : ImageProvider
     private readonly Dictionary<string, ImageFile?> _images = new(StringComparer.Ordinal);
     private readonly Dictionary<string, ImageRequest> _requests = new(StringComparer.Ordinal);
 
+    // The SVG files whose elements the page uses
+    private readonly Dictionary<string, SvgFile> _drawings = new(StringComparer.Ordinal);
+
     // The files that only this message has. A copy of its content needs them.
     private readonly Dictionary<string, ReadOnlyMemory<byte>> _files = new(StringComparer.Ordinal);
 
-    // The animations of all images. Those inside of SVG files are not included, so they only show their first frame.
-    private readonly List<ImageAnimation> _animations = [];
+    // The widths in the layout for images whose file depends on it, in CSS pixels
+    private readonly Dictionary<Element, float> _layoutWidths = [];
 
     // Chooses between the images for different screens. The owner replaces it when the size of the window changes.
     public ImageSourceSelector Selector { get; set; }
@@ -63,11 +72,58 @@ internal sealed class ImageStore : ImageProvider
     // An animated image is visible again. This happens on the thread that draws the page.
     public event Action? AnimationAppeared;
 
-    public ImageStore(Document document, ImageSourceSelector selector, ImageFileSettings fileSettings)
+    // Whether animated images only consist of their first frame, for example on paper.
+    public bool HasStillImages { get; set; }
+
+    // Whether the style sheets of SVG files can move something. Otherwise, the files look as if their animations were finished.
+    public bool PlaysAnimations { get; set; }
+
+    // How often an animation of these style sheets repeats at most, or null if they decide
+    public int? MaximumIterationCount { get; set; }
+
+    // The setting for "prefers-reduced-motion" in the style sheets of SVG files
+    public bool HasReducedMotion { get; set; }
+
+    public bool HasAnimations => GetAnimations().Length > 0;
+
+    // The document only matters for "image-orientation".
+    public ImageStore(ImageSourceSelector selector, ImageFileSettings fileSettings, Document? document = null)
     {
-        _document = document;
         Selector = selector;
         FileSettings = fileSettings;
+        _document = document;
+    }
+
+    // Uses the images of another store that are there already.
+    public void CopyImages(ImageStore other)
+    {
+        var images = new List<KeyValuePair<string, ImageFile?>>();
+        lock (other._lock)
+        {
+            images.AddRange(other._images);
+        }
+
+        lock (_lock)
+        {
+            foreach (var (address, image) in images)
+            {
+                if (image is not null && !_images.ContainsKey(address))
+                {
+                    _images.Add(address, CopyImage(image));
+                }
+            }
+        }
+    }
+
+    // Pixels never change, but an SVG file is a document that only belongs to one page.
+    private ImageFile? CopyImage(ImageFile image)
+    {
+        return image switch
+        {
+            SvgFile drawing => drawing.CreateCopy(this),
+            BitmapFile bitmap when HasStillImages => bitmap.WithoutAnimation(),
+            _ => image,
+        };
     }
 
     // Adds a file that the host has loaded. The address has to be that of the request. The result is null if the file does not contain an
@@ -133,10 +189,24 @@ internal sealed class ImageStore : ImageProvider
 
     public ImageAnimation[] GetAnimations()
     {
+        var animations = new List<ImageAnimation>();
         lock (_lock)
         {
-            return [.. _animations];
+            foreach (var image in _images.Values)
+            {
+                if (image?.Animation is { } animation)
+                {
+                    animations.Add(animation);
+                }
+            }
         }
+
+        return [.. animations];
+    }
+
+    public void NotifyAnimationAppeared()
+    {
+        AnimationAppeared?.Invoke();
     }
 
     // The element displays its alternative text instead of the image.
@@ -153,13 +223,14 @@ internal sealed class ImageStore : ImageProvider
         }
 
         var image = ImageDecoder.Decode(file, FileSettings.Limits.MaximumPixelCount);
+        if (HasStillImages)
+        {
+            return image?.WithoutAnimation();
+        }
+
         if (image?.Animation is { } animation)
         {
-            animation.Appeared += () => AnimationAppeared?.Invoke();
-            lock (_lock)
-            {
-                _animations.Add(animation);
-            }
+            animation.Appeared += NotifyAnimationAppeared;
         }
 
         return image;
@@ -170,6 +241,7 @@ internal sealed class ImageStore : ImageProvider
         lock (_lock)
         {
             _images[address] = image;
+            _drawings.Remove(address);
             _requests.Remove(address);
         }
     }
@@ -200,9 +272,33 @@ internal sealed class ImageStore : ImageProvider
         }
     }
 
+    public override bool HasPicture(Element element)
+    {
+        return Selector.FindSource(element) is not null;
+    }
+
+    public override bool NeedsLayoutWidth(Element element)
+    {
+        return Selector.NeedsLayoutWidth(element);
+    }
+
+    public override ReplacedContent? FindContent(Element element, float layoutWidth)
+    {
+        _layoutWidths[element] = layoutWidth;
+        return FindContent(element);
+    }
+
     public override ReplacedContent? FindContent(Element element)
     {
-        if (Selector.FindSource(element) is not { } source)
+        float? layoutWidth = _layoutWidths.TryGetValue(element, out var width)
+            ? width
+            : null;
+        if (layoutWidth is null && NeedsLayoutWidth(element))
+        {
+            return null;
+        }
+
+        if (Selector.FindSource(element, layoutWidth) is not { } source)
         {
             return null;
         }
@@ -214,14 +310,36 @@ internal sealed class ImageStore : ImageProvider
         }
 
         // The host can perhaps recognize an address even if it is not valid.
-        var address = _document.ResolveAddress(text)?.Href ?? text;
+        var address = element.Document.ResolveAddress(text)?.Href ?? text;
         var request = new ImageRequest(text, RemoveFragment(address), FindSize(element, HtmlAttribute.Width), FindSize(element, HtmlAttribute.Height));
-        return Find(request, source.Density);
+        var content = Find(request, FindFragment(address), source.Density, (element.RenderingData as ElementStyle)?.Style);
+        return element is ObjectElement or EmbedElement && content?.Image is SvgFileView file
+            ? file.Frame.CreateContent(source.Density)
+            : content;
     }
 
-    public override ReplacedContent? FindImage(string address)
+    public override ReplacedContent? FindImage(string address, ComputedStyle? style = null)
     {
-        return Find(new ImageRequest(address, RemoveFragment(address), null, null), 1);
+        return Find(new ImageRequest(address, RemoveFragment(address), null, null), FindFragment(address), 1, style);
+    }
+
+    public override ReplacedContent? FindImage(CssValue value, ComputedStyle style)
+    {
+        if (value is CssUrlValue url)
+        {
+            return FindImage(url.Address, style);
+        }
+
+        if (StyleImage.Find(value, style, this) is not { } image)
+        {
+            return null;
+        }
+
+        // The layout adds the zoom to the size itself. As in Chrome, an element with a gradient does not get any size from it.
+        var file = image.File ?? new StyledImageFile(image, style, FileSettings.Limits);
+        return image.HasFile
+            ? image.NaturalSize.Scale(1 / style.EffectiveZoom, file)
+            : new ReplacedContent(0, 0, null, null, file);
     }
 
     private static bool IsRemote(string address)
@@ -237,6 +355,15 @@ internal sealed class ImageStore : ImageProvider
         return index < 0
             ? address
             : address[..index];
+    }
+
+    // The part of the file that an address selects, or an empty text
+    private static string FindFragment(string address)
+    {
+        var index = address.IndexOf(FragmentMark);
+        return index < 0
+            ? ""
+            : address[(index + 1)..];
     }
 
     private static ImageFile? LoadIcon(string name)
@@ -259,28 +386,78 @@ internal sealed class ImageStore : ImageProvider
             : null;
     }
 
-    private ReplacedContent? Find(ImageRequest request, float density)
+    // An SVG file with elements that the page uses, such as filters. The image with the same address is another object, because that changes
+    // with each of its sizes. The result is null if the file is missing or does not contain SVG.
+    public SvgFile? FindDrawing(string address)
+    {
+        lock (_lock)
+        {
+            if (_drawings.TryGetValue(address, out var drawing))
+            {
+                return drawing;
+            }
+
+            if (FindFile(new ImageRequest(address, address, null, null), out var image) && image is SvgFile file && file.CreateCopy(this, address) is { } copy)
+            {
+                _drawings.Add(address, copy);
+                return copy;
+            }
+        }
+
+        return null;
+    }
+
+    // The result is false if the host has not delivered the file yet. The caller has the lock.
+    private bool FindFile(ImageRequest request, out ImageFile? image)
+    {
+        if (_images.TryGetValue(request.Address, out image))
+        {
+            return true;
+        }
+
+        if (!DataAddress.IsData(request.Address))
+        {
+            _requests.TryAdd(request.Address, request);
+            return false;
+        }
+
+        image = DataAddress.FindContent(request.Address) is { } file
+            ? Decode(file, DataAddress.HasSvgType(request.Address))
+            : null;
+        _images.Add(request.Address, image);
+        return true;
+    }
+
+    private ReplacedContent? Find(ImageRequest request, string fragment, float density, ComputedStyle? style)
     {
         ImageFile? image;
         lock (_lock)
         {
-            if (!_images.TryGetValue(request.Address, out image))
+            if (!FindFile(request, out image))
             {
-                if (!DataAddress.IsData(request.Address))
-                {
-                    _requests.TryAdd(request.Address, request);
-                    return IsBlocking
-                        ? ReplacedContent.Unavailable
-                        : null;
-                }
-
-                image = DataAddress.FindContent(request.Address) is { } file
-                    ? Decode(file, DataAddress.HasSvgType(request.Address))
+                return IsBlocking
+                    ? ReplacedContent.Unavailable
                     : null;
-                _images.Add(request.Address, image);
             }
         }
 
+        var ignoresDirection = style?.Shape.ImageOrientation is CssKeywordValue { Keyword: CssValueKeyword.None };
+        if (ignoresDirection && image is BitmapFile bitmap && CanIgnoreDirection(request.Address))
+        {
+            image = bitmap.WithoutTurn();
+        }
+        else if (image is SvgFile drawing)
+        {
+            image = drawing.FindPart(fragment);
+        }
+
         return image?.CreateContent(density) ?? ReplacedContent.Unavailable;
+    }
+
+    // As in browsers, a page cannot find out about the direction in the files of other servers.
+    private bool CanIgnoreDirection(string address)
+    {
+        return !IsRemote(address)
+            || (WebAddress.Parse(address) is { } imageAddress && WebAddress.Parse(_document?.Address ?? "")?.Origin == imageAddress.Origin);
     }
 }

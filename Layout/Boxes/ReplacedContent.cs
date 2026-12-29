@@ -1,5 +1,6 @@
 using System.Numerics;
 using Std.Html.Layout.Geometry;
+using Std.Html.Layout.Styles;
 
 namespace Std.Html.Layout.Boxes;
 
@@ -9,14 +10,19 @@ internal sealed class ReplacedContent
     // An image that the host has not loaded yet
     public static readonly ReplacedContent Missing = new(0, 0);
 
-    // An image that does not exist, or that the user does not want to load
+    // An image that does not exist, or that the user has blocked
     public static readonly ReplacedContent Unavailable = new(0, 0);
 
-    // An image without any size of its own, which fills the place that it gets.
+    // An image that fills the place that it gets, because its file does not define any size
     public static readonly ReplacedContent Undefined = new(null, null, 0, 0);
 
     private readonly float? _ratioWidth;
     private readonly float? _ratioHeight;
+
+    // The two images of a mixture, which can depend on the box in different ways, and how much the second one counts
+    private readonly ReplacedContent? _firstPart;
+    private readonly ReplacedContent? _secondPart;
+    private readonly float _secondWeight;
 
     public float? Width { get; }
 
@@ -39,22 +45,51 @@ internal sealed class ReplacedContent
         Image = image;
     }
 
+    private ReplacedContent(object? image, ReplacedContent first, ReplacedContent second, float secondWeight)
+        : this(Mix(first.Width, second.Width, secondWeight), Mix(first.Height, second.Height, secondWeight), null, null, image)
+    {
+        _firstPart = first;
+        _secondPart = second;
+        _secondWeight = secondWeight;
+    }
+
+    // The size of a mixture of two images is between those of both.
+    public static ReplacedContent Mix(ReplacedContent first, ReplacedContent second, float secondWeight, object? image)
+    {
+        return new ReplacedContent(image, first, second, secondWeight);
+    }
+
     public PhysicalSize? FindRatio()
     {
         return HasRatio
-            ? new PhysicalSize(LayoutUnit.FromPixels(_ratioWidth!.Value), LayoutUnit.FromPixels(_ratioHeight!.Value))
+            ? AspectRatio.Approximate(_ratioWidth!.Value, _ratioHeight!.Value)
             : null;
+    }
+
+    public bool HasSameSize(ReplacedContent other)
+    {
+        return Width == other.Width && Height == other.Height && _ratioWidth == other._ratioWidth && _ratioHeight == other._ratioHeight;
     }
 
     // The same image with another size. The ratio does not change.
     public ReplacedContent Scale(float factor, object? image = null)
     {
+        if (_firstPart is not null && _secondPart is not null)
+        {
+            return Mix(_firstPart.Scale(factor), _secondPart.Scale(factor), _secondWeight, image ?? Image);
+        }
+
         return new ReplacedContent(Width * factor, Height * factor, _ratioWidth, _ratioHeight, image ?? Image);
     }
 
     // The size of the image if nothing else defines it. A missing length follows from the ratio, or else it is that of the box.
     public Vector2 FindSize(Vector2 box)
     {
+        if (_firstPart is not null && _secondPart is not null)
+        {
+            return Vector2.Lerp(_firstPart.FindSize(box), _secondPart.FindSize(box), _secondWeight);
+        }
+
         if (Width is { } width)
         {
             var otherHeight = HasRatio
@@ -91,5 +126,12 @@ internal sealed class ReplacedContent
     public float GetHeight(float width)
     {
         return width * _ratioHeight!.Value / _ratioWidth!.Value;
+    }
+
+    private static float? Mix(float? first, float? second, float secondWeight)
+    {
+        return first is null && second is null
+            ? null
+            : float.Lerp(first ?? 0, second ?? 0, secondWeight);
     }
 }

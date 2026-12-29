@@ -10,6 +10,7 @@ using Std.Html.Layout.Fragments;
 using Std.Html.Layout.Geometry;
 using Std.Html.Layout.Positions;
 using Std.Html.Layout.Text;
+using Std.Html.Style;
 
 namespace Std.Html.Layout.Inline;
 
@@ -28,7 +29,7 @@ internal sealed class LineChild
     // The width with margins, which moves the next part.
     public LayoutUnit InlineSize { get; set; }
 
-    // The distance between the left edge with and without the margin
+    // The distance from the left edge of the margin to that of the box
     public LayoutUnit MarginLeft { get; set; }
 
     // The text or box that this stands for, or null for an inline element.
@@ -37,13 +38,15 @@ internal sealed class LineChild
     public ShapedText? Shape { get; set; }
 
     // The characters of a text or line break. A line break does not have glyphs.
-    public TextRange Characters { get; private set; }
+    public TextRange Characters { get; set; }
 
     // The text of a hyphen or an ellipsis
     public string? GeneratedText { get; private set; }
 
-    // The block whose style an ellipsis has, or null for everything else.
+    // The block that an ellipsis belongs to, or null for everything else, and the style of the line with the ellipsis
     public LayoutBlock? EllipsisBlock { get; private set; }
+
+    public ComputedStyle? EllipsisStyle { get; private set; }
 
     // Whether the part is behind an ellipsis. It still counts for the size of the elements around it.
     public bool IsHidden { get; set; }
@@ -52,6 +55,9 @@ internal sealed class LineChild
 
     // The place of a floating box in the formatting context
     public FlowOffset FlowOffset { get; set; }
+
+    // The distance of emphasis marks from the upper and the lower edge of the text. It is negative if the marks are within the font.
+    public LineMetrics MarkDistance { get; set; }
 
     // The direction of the text, or null for the start of an element.
     public byte? BidiLevel { get; private set; }
@@ -73,9 +79,15 @@ internal sealed class LineChild
 
     public bool IsAbsolute => Item?.Kind is InlineItemKind.Absolute;
 
+    // Whether this only marks the start or the end of a base text or of an annotation.
+    public bool IsRubyPlaceholder => Item?.Kind is InlineItemKind.RubyPlaceholder;
+
+    // The style of the text or box, or null while the box does not exist yet
+    public ComputedStyle? Style => Result?.Fragment.Style ?? EllipsisStyle ?? Item?.Style;
+
     public bool HasContent => IsText || Result is not null;
 
-    // Whether the part takes room in the line.
+    // Whether the part needs room in the line.
     public bool HasInflowContent => IsText || (Result is not null && !IsFloat);
 
     // Whether this only marks the start of an element, whose box is not finished yet.
@@ -148,6 +160,19 @@ internal sealed class LineChild
         };
     }
 
+    // The start or the end of a ruby text. Its margins are negative if an annotation hangs over the neighboring text.
+    public static LineChild CreateRubyPlaceholder(LinePart part)
+    {
+        var width = part.InlineSize + part.Margins.InlineSum;
+        return new LineChild
+        {
+            Item = part.Item,
+            InlineSize = width,
+            BidiLevel = part.Item.BidiLevel,
+            Rect = new LogicalRect(new LogicalOffset(part.Margins.InlineStart, LayoutUnit.Zero), new LogicalSize(width, LayoutUnit.Zero)),
+        };
+    }
+
     // An invisible character that has a direction
     public static LineChild CreateMark(InlineItem item)
     {
@@ -175,11 +200,12 @@ internal sealed class LineChild
     }
 
     // The text at the end of a line that is cut off
-    public static LineChild CreateEllipsis(LayoutBlock block, string text, ShapedText shape, LogicalRect rect)
+    public static LineChild CreateEllipsis(LayoutBlock block, ComputedStyle style, string text, ShapedText shape, LogicalRect rect)
     {
         return new LineChild
         {
             EllipsisBlock = block,
+            EllipsisStyle = style,
             Shape = shape,
             GeneratedText = text,
             InlineSize = rect.Size.Inline,
@@ -187,7 +213,7 @@ internal sealed class LineChild
         };
     }
 
-    // The same text with fewer letters
+    // The same text with fewer letters. As in Chrome, its emphasis marks are at the usual distance again.
     public LineChild CreatePart(ShapedText shape)
     {
         var width = shape.SnappedWidth;
@@ -207,6 +233,21 @@ internal sealed class LineChild
     public void Move(LogicalOffset distance)
     {
         _rect.Offset += distance;
+    }
+
+    // Adds free space before and after the text or box.
+    public void Widen(LayoutUnit left, LayoutUnit right)
+    {
+        InlineSize += left + right;
+        if (Shape is not null)
+        {
+            Shape = Shape.AddEdgeSpaces(left, right);
+            _rect.Size = new LogicalSize(InlineSize, _rect.Size.Block);
+        }
+        else if (Result is not null)
+        {
+            _rect.Offset += new LogicalOffset(left, LayoutUnit.Zero);
+        }
     }
 
     // The size of a box is that of its fragment.

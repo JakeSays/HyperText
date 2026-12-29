@@ -76,32 +76,6 @@ internal sealed class ListEditor
         return JoinNeighbors(list, style);
     }
 
-    // A list that only contains one paragraph
-    private Element CreateList(Paragraph paragraph, HtmlTag listTag)
-    {
-        var block = _blocks.Separate(paragraph);
-        Element item;
-        if (block is ListItemElement)
-        {
-            // Some messages contain items that are not in a list.
-            item = block;
-        }
-        else if (block is DivElement or ParagraphElement)
-        {
-            item = BlockEditor.Rename(block, HtmlTag.Li);
-        }
-        else
-        {
-            item = _session.Document.CreateElement(HtmlTag.Li);
-            StructureEditor.Wrap(item, [block]);
-        }
-
-        var list = _session.Document.CreateElement(listTag);
-        StructureEditor.Wrap(list, [item]);
-        _blocks.MakeRoom(list);
-        return list;
-    }
-
     // Exchanges the list around an item for one of the other kind. The other items keep theirs.
     public void ChangeKind(ListItemElement item, HtmlTag listTag)
     {
@@ -122,15 +96,10 @@ internal sealed class ListEditor
     // Turns an item into normal paragraphs, from any level.
     public void Remove(ListItemElement item)
     {
-        while (IsNested(item))
-        {
-            Lift(item);
-        }
-
-        Lift(item);
+        new ListItemRemover(_session, this).Remove(item);
     }
 
-    // Moves an item one level up. On the first level, it becomes a normal paragraph.
+    // Moves an item one level up, together with those inside of it. On the first level, it becomes a normal paragraph.
     public void Lift(ListItemElement item)
     {
         var list = item.ParentElement!;
@@ -194,82 +163,24 @@ internal sealed class ListEditor
         return node is OrderedListElement or UnorderedListElement;
     }
 
-    private static bool IsNested(ListItemElement item)
+    // The element for a new paragraph in a container. A list only contains items.
+    public static HtmlTag GetContentTag(Element container)
     {
-        var parent = item.Parent!.Parent;
-        return IsList(parent) || (parent is ListItemElement && IsList(parent.Parent));
+        return IsList(container)
+            ? HtmlTag.Li
+            : HtmlTag.Div;
     }
 
-    private void LiftOutOfItem(ListItemElement item, Element list, ListItemElement outer)
+    // The last child, apart from spaces
+    public static Node? FindLastChild(Element element)
     {
-        InheritedFormat.KeepAll(_session.Tree, item, outer.ParentElement!);
-        KeepFormatsAfter(item, item);
-        KeepFormatsAfter(list, item);
-
-        // What follows the item stays below it.
-        if (item.NextElementSibling is not null)
+        var node = element.LastChild;
+        while (node is Text text && string.IsNullOrWhiteSpace(text.Data))
         {
-            var rest = StructureEditor.CloneEmpty(list);
-            rest.RemoveAttribute(HtmlAttribute.Start);
-            while (item.NextSibling is { } sibling)
-            {
-                rest.AppendChild(sibling);
-            }
-
-            item.AppendChild(rest);
+            node = node.PreviousSibling;
         }
 
-        while (list.NextSibling is { } sibling)
-        {
-            item.AppendChild(sibling);
-        }
-
-        outer.Parent!.InsertBefore(item, outer.NextSibling);
-        if (list.FirstElementChild is null)
-        {
-            list.Remove();
-        }
-
-        if (_session.Structure.IsWithoutContent(outer))
-        {
-            outer.Remove();
-        }
-    }
-
-    // Prepares everything after a node for a move into an element with other formats.
-    private void KeepFormatsAfter(Node start, Element newParent)
-    {
-        for (var node = start.NextSibling; node is not null; node = node.NextSibling)
-        {
-            if (node is Element element)
-            {
-                InheritedFormat.KeepAll(_session.Tree, element, newParent);
-            }
-        }
-    }
-
-    private void LiftOutOfList(ListItemElement item, Element list)
-    {
-        var number = FindNumber(item, list);
-        var hasRest = item.NextElementSibling is not null;
-        InheritedFormat.KeepAll(_session.Tree, item, list.ParentElement!);
-        _blocks.Isolate(item, item, list.Parent!);
-        if (hasRest && list.NextSibling is Element rest && rest.Tag == list.Tag)
-        {
-            if (rest.FirstElementChild is not (ListItemElement or OrderedListElement or UnorderedListElement))
-            {
-                // This is not a list anymore, but text that was between the items.
-                StructureEditor.Unwrap(rest);
-            }
-            else if (rest is OrderedListElement orderedList)
-            {
-                // The numbers go on after the paragraph.
-                SetStart(orderedList, number);
-            }
-        }
-
-        ReplaceByBlocks(item);
-        StructureEditor.Unwrap(list);
+        return node;
     }
 
     public static void SetStart(OrderedListElement list, int number)
@@ -284,8 +195,8 @@ internal sealed class ListEditor
         }
     }
 
-    // The number before an item
-    private static int FindNumber(ListItemElement item, Element list)
+    // The number before an item. For an inner list, it is that of the next item.
+    public static int FindNumber(Element item, Element list)
     {
         var number = list is OrderedListElement { Start: var start }
             ? start
@@ -302,7 +213,7 @@ internal sealed class ListEditor
     }
 
     // Replaces an item by its content. Text gets elements of its own.
-    private void ReplaceByBlocks(ListItemElement item)
+    public void ReplaceByBlocks(ListItemElement item)
     {
         item.RemoveAttribute(HtmlAttribute.Value);
         item.RemoveAttribute(HtmlAttribute.Type);
@@ -354,6 +265,131 @@ internal sealed class ListEditor
         }
 
         StructureEditor.Unwrap(item);
+    }
+
+    // A list that only contains one paragraph
+    private Element CreateList(Paragraph paragraph, HtmlTag listTag)
+    {
+        var block = _blocks.Separate(paragraph);
+        Element item;
+        if (block is ListItemElement)
+        {
+            // Some messages contain items that are not in a list.
+            item = block;
+        }
+        else if (block is DivElement or ParagraphElement)
+        {
+            item = BlockEditor.Rename(block, HtmlTag.Li);
+        }
+        else
+        {
+            item = _session.Document.CreateElement(HtmlTag.Li);
+            StructureEditor.Wrap(item, [block]);
+        }
+
+        var list = _session.Document.CreateElement(listTag);
+        StructureEditor.Wrap(list, [item]);
+        _blocks.MakeRoom(list);
+        return list;
+    }
+
+    private void LiftOutOfItem(ListItemElement item, Element list, ListItemElement outer)
+    {
+        var lastLine = _session.Paragraphs.FindAllIn(item)[^1];
+        var nextLine = _session.Paragraphs.FindNext(lastLine);
+        InheritedFormat.KeepAll(_session.Tree, item, outer.ParentElement!);
+        KeepFormatsAfter(item, item);
+        KeepFormatsAfter(list, item);
+
+        // What follows the item stays below it.
+        if (item.NextElementSibling is not null)
+        {
+            var rest = StructureEditor.CloneEmpty(list);
+            rest.RemoveAttribute(HtmlAttribute.Start);
+            while (item.NextSibling is { } sibling)
+            {
+                rest.AppendChild(sibling);
+            }
+
+            item.AppendChild(rest);
+        }
+
+        while (list.NextSibling is { } sibling)
+        {
+            item.AppendChild(sibling);
+        }
+
+        if (nextLine is not null)
+        {
+            // The text after the list is directly after that of the item now.
+            _session.KeepApart(lastLine, nextLine);
+        }
+
+        outer.Parent!.InsertBefore(item, outer.NextSibling);
+        if (list.FirstElementChild is null)
+        {
+            list.Remove();
+        }
+
+        if (_session.Structure.IsWithoutContent(outer))
+        {
+            outer.Remove();
+        }
+    }
+
+    // Prepares everything after a node for a move into an element with other formats.
+    private void KeepFormatsAfter(Node start, Element newParent)
+    {
+        for (var node = start.NextSibling; node is not null; node = node.NextSibling)
+        {
+            if (node is Element element)
+            {
+                InheritedFormat.KeepAll(_session.Tree, element, newParent);
+            }
+        }
+    }
+
+    private void LiftOutOfList(ListItemElement item, Element list)
+    {
+        var number = FindNumber(item, list);
+        var hasRest = item.NextElementSibling is not null;
+        InheritedFormat.KeepAll(_session.Tree, item, list.ParentElement!);
+        _blocks.Isolate(item, item, list.Parent!);
+        Element? nextList = null;
+        if (hasRest && list.NextSibling is Element rest && rest.Tag == list.Tag)
+        {
+            if (rest.FirstElementChild is not (ListItemElement or OrderedListElement or UnorderedListElement))
+            {
+                // This is not a list anymore, but text that was between the items.
+                StructureEditor.Unwrap(rest);
+            }
+            else
+            {
+                nextList = rest;
+            }
+        }
+
+        if (FindLastChild(item) is Element innerList && innerList.Tag == list.Tag)
+        {
+            // The items below this one move to its level, so they are in the same list as the ones after it.
+            if (nextList is null)
+            {
+                nextList = innerList;
+            }
+            else
+            {
+                Move(innerList, nextList, nextList.FirstChild);
+            }
+        }
+
+        if (nextList is OrderedListElement orderedList)
+        {
+            // The numbers go on after the paragraph.
+            SetStart(orderedList, number);
+        }
+
+        ReplaceByBlocks(item);
+        StructureEditor.Unwrap(list);
     }
 
     // Joins a list with ones of the same kind directly beside it. If there is a style, they also need the same one. The result is the
@@ -410,7 +446,8 @@ internal sealed class ListEditor
     // The list beside a place, if only spaces are between
     private static Element? FindNeighbor(Node? start, bool isForward)
     {
-        for (var node = start; node is not null; node = isForward ? node.NextSibling : node.PreviousSibling)
+        var node = start;
+        while (node is not null)
         {
             if (node is Element element)
             {
@@ -423,20 +460,12 @@ internal sealed class ListEditor
             {
                 return null;
             }
+
+            node = isForward
+                ? node.NextSibling
+                : node.PreviousSibling;
         }
 
         return null;
-    }
-
-    // The last child, apart from spaces
-    private static Node? FindLastChild(Element element)
-    {
-        var node = element.LastChild;
-        while (node is Text text && string.IsNullOrWhiteSpace(text.Data))
-        {
-            node = node.PreviousSibling;
-        }
-
-        return node;
     }
 }

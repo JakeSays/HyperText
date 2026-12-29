@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Numerics;
 using Std.Html.Dom.Svg;
+using Std.Html.Layout.Boxes;
 using Std.Html.Painting.Geometry;
 using Std.Html.Style;
 
@@ -12,6 +13,7 @@ internal sealed class SvgText : SvgNode
 {
     private readonly SvgScene _scene;
     private List<SvgTextFragment>? _fragments;
+    private LayoutBlock? _block;
     private PaintRect? _bounds;
     private bool _hasBounds;
 
@@ -19,7 +21,20 @@ internal sealed class SvgText : SvgNode
 
     // The parts of the text in the order from the left to the right. The font depends on the size on the screen, so they do not
     // exist before.
-    public List<SvgTextFragment> Fragments => _fragments ??= SvgTextLayout.Create(_scene, this);
+    public List<SvgTextFragment> Fragments => _fragments ??= CreateFragments();
+
+    // The block with the characters of the text
+    public LayoutBlock Block
+    {
+        get
+        {
+            _fragments ??= CreateFragments();
+            return _block!;
+        }
+    }
+
+    // Whether the text is a copy that belongs to the element "use". The document contains it only once.
+    public bool IsCopy { get; }
 
     public override PaintRect? FillBounds
     {
@@ -40,10 +55,11 @@ internal sealed class SvgText : SvgNode
         ? bounds.Expand(Resolve(Style.Shape.StrokeWidth, SvgAxis.Diagonal))
         : FillBounds;
 
-    public SvgText(SvgScene scene, SvgElement element, ComputedStyle style, Vector2 viewport, SvgContainer? parent)
+    public SvgText(SvgScene scene, SvgElement element, ComputedStyle style, Vector2 viewport, SvgContainer? parent, bool isCopy)
         : base(element, style, viewport, parent)
     {
         _scene = scene;
+        IsCopy = isCopy;
         Root = new SvgTextSpan(scene, this, element, style, null);
     }
 
@@ -65,9 +81,16 @@ internal sealed class SvgText : SvgNode
             : scale;
     }
 
+    private List<SvgTextFragment> CreateFragments()
+    {
+        var fragments = SvgTextLayout.Create(_scene, this, out var block);
+        _block = block;
+        return fragments;
+    }
+
     private PaintRect? FindBounds()
     {
-        // A text without visible letters still has a place for the bounds of its parent.
+        // Even if none of its letters is visible, a text has a place for the bounds of its parent.
         PaintRect? bounds = Root.Content.Exists(static item => item is SvgTextSpan)
             ? default(PaintRect)
             : null;

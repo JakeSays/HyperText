@@ -15,7 +15,7 @@ using Std.Html.Painting.Geometry;
 namespace Std.Html.Painting.Backgrounds;
 
 // Finds the size, the place and the repetition of a background image. Most sizes exist in two forms: the exact one of the
-// layout, and one on whole pixels. The second one lets the images meet the borders without a gap.
+// layout, and one on whole pixels. The second one lets the images meet the borders exactly.
 internal sealed class BackgroundGeometry
 {
     private PhysicalRect _exactArea;
@@ -46,13 +46,13 @@ internal sealed class BackgroundGeometry
     {
     }
 
-    // The natural size is in pixels of the screen. The window is the area for fixed images. The hidden sides are those with a
-    // border that nothing shines through.
+    // The natural size is in pixels of the screen. The window is the area of a fixed image, or null if the image is not fixed. The hidden
+    // sides are those with a border that nothing shines through.
     public static BackgroundGeometry Create(
         BackgroundLayer layer,
         BackgroundArea area,
         ReplacedContent naturalSize,
-        PhysicalSize window,
+        PhysicalRect? window,
         BoxSides hiddenSides)
     {
         var geometry = new BackgroundGeometry();
@@ -60,13 +60,13 @@ internal sealed class BackgroundGeometry
         return geometry;
     }
 
-    private void Calculate(BackgroundLayer layer, BackgroundArea area, ReplacedContent naturalSize, PhysicalSize window, BoxSides hiddenSides)
+    private void Calculate(BackgroundLayer layer, BackgroundArea area, ReplacedContent naturalSize, PhysicalRect? window, BoxSides hiddenSides)
     {
         PhysicalRect exactPositioning;
         PhysicalRect snappedPositioning;
-        if (layer.IsFixed)
+        if (window is { } visibleArea)
         {
-            exactPositioning = new PhysicalRect(default, window);
+            exactPositioning = visibleArea;
             snappedPositioning = exactPositioning;
             _exactArea = area.PaintRect;
             SnappedArea = ToPhysical(PaintRect.Snap(area.PaintRect));
@@ -75,7 +75,7 @@ internal sealed class BackgroundGeometry
         {
             _exactArea = ShrinkToBox(area.PaintRect, layer.Clip, area, out var snappedArea);
             SnappedArea = snappedArea;
-            if (layer.Clip is CssValueKeyword.BorderBox && area.FollowsBorders)
+            if (layer.Clip is CssValueKeyword.BorderBox && area.Kind is BackgroundAreaKind.Box)
             {
                 // The image ends at the border, or else its last pixels would mix with the first ones of the next tile.
                 var hiddenBorders = SelectSides(area.Borders, hiddenSides);
@@ -109,7 +109,7 @@ internal sealed class BackgroundGeometry
             case CssValueKeyword.FillBox:
             case CssValueKeyword.PaddingBox:
                 var paddingRect = rect.Shrink(borders);
-                snappedRect = area.FollowsBorders
+                snappedRect = area.Kind is BackgroundAreaKind.Box
                     ? ToPhysical(PaintRect.Snap(rect)).Shrink(TruncateBorders(borders))
                     : ToPhysical(PaintRect.Snap(paddingRect));
                 return paddingRect;
@@ -134,7 +134,7 @@ internal sealed class BackgroundGeometry
             return;
         }
 
-        // An image without a size of its own fills the box on whole pixels.
+        // An image that lacks a size of its own fills the box on whole pixels.
         var areaSize = naturalSize.IsUndefined
             ? snappedSize
             : exactSize;
@@ -214,9 +214,10 @@ internal sealed class BackgroundGeometry
                 return length;
             }
 
-            return LayoutUnit.Max(one, isCover
+            var usedLength = isCover
                 ? length
-                : LayoutUnit.FromPixels(length.ToNearestInteger()));
+                : LayoutUnit.FromPixels(length.ToNearestInteger());
+            return LayoutUnit.Max(one, usedLength);
         }
     }
 
@@ -250,7 +251,17 @@ internal sealed class BackgroundGeometry
 
         if (repeat is not CssValueKeyword.NoRepeat)
         {
-            _phase.Left = -(repeat is CssValueKeyword.Round ? snappedPosition : exactPosition);
+            var usedPosition = repeat is CssValueKeyword.Round
+                ? snappedPosition
+                : exactPosition;
+            _phase.Left = -usedPosition;
+            return;
+        }
+
+        if (layer.FillsArea)
+        {
+            _phase.Left = -exactPosition;
+            _spacing.Width = _exactArea.Size.Width;
             return;
         }
 
@@ -303,7 +314,17 @@ internal sealed class BackgroundGeometry
 
         if (repeat is not CssValueKeyword.NoRepeat)
         {
-            _phase.Top = -(repeat is CssValueKeyword.Round ? snappedPosition : exactPosition);
+            var usedPosition = repeat is CssValueKeyword.Round
+                ? snappedPosition
+                : exactPosition;
+            _phase.Top = -usedPosition;
+            return;
+        }
+
+        if (layer.FillsArea)
+        {
+            _phase.Top = -exactPosition;
+            _spacing.Height = _exactArea.Size.Height;
             return;
         }
 
@@ -359,9 +380,12 @@ internal sealed class BackgroundGeometry
         }
 
         var remainder = value.RawValue % divisor.RawValue;
-        return LayoutUnit.FromRawValue(remainder < 0
-            ? remainder + divisor.RawValue
-            : remainder);
+        if (remainder < 0)
+        {
+            remainder += divisor.RawValue;
+        }
+
+        return LayoutUnit.FromRawValue(remainder);
     }
 
     private static PhysicalStrut SelectSides(PhysicalStrut borders, BoxSides sides)

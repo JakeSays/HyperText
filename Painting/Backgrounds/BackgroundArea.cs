@@ -1,5 +1,6 @@
 using Std.Html.Layout.Geometry;
 using Std.Html.Painting.Boxes;
+using Std.Html.Painting.Geometry;
 
 namespace Std.Html.Painting.Backgrounds;
 
@@ -20,11 +21,16 @@ internal readonly struct BackgroundArea
     // The sides that belong to this part of the box
     public BoxSides Sides { get; }
 
-    // Whether the images fit exactly between the borders. This is only possible if both areas are the same.
-    public bool FollowsBorders { get; }
+    public BackgroundAreaKind Kind { get; }
+
+    // For a box that can scroll, everything that the user can scroll to, together with a border around it. Images can move with it.
+    public PhysicalRect? ScrolledContent { get; }
+
+    // The part of the box that displays this content
+    public RoundedRect ScrollClip { get; }
 
     public BackgroundArea(PhysicalRect rect, PhysicalStrut borders, PhysicalStrut padding, BoxSides sides = BoxSides.All)
-        : this(rect, rect, borders, padding, sides, true)
+        : this(rect, rect, borders, padding, sides, BackgroundAreaKind.Box)
     {
     }
 
@@ -34,13 +40,47 @@ internal readonly struct BackgroundArea
         PhysicalStrut borders,
         PhysicalStrut padding,
         BoxSides sides,
-        bool followsBorders)
+        BackgroundAreaKind kind)
+        : this(paintRect, positioningRect, borders, padding, sides, kind, null, default)
+    {
+    }
+
+    private BackgroundArea(
+        PhysicalRect paintRect,
+        PhysicalRect positioningRect,
+        PhysicalStrut borders,
+        PhysicalStrut padding,
+        BoxSides sides,
+        BackgroundAreaKind kind,
+        PhysicalRect? scrolledContent,
+        RoundedRect scrollClip)
     {
         PaintRect = paintRect;
         PositioningRect = positioningRect;
         Borders = borders;
         Padding = padding;
         Sides = sides;
-        FollowsBorders = followsBorders;
+        Kind = kind;
+        ScrolledContent = scrolledContent;
+        ScrollClip = scrollClip;
+    }
+
+    // The same images in another rectangle
+    public BackgroundArea WithPaintRect(PhysicalRect paintRect)
+    {
+        return new BackgroundArea(paintRect, PositioningRect, Borders, Padding, Sides, Kind, ScrolledContent, ScrollClip);
+    }
+
+    public BackgroundArea WithScrolledContent(PhysicalRect scrolledContent, RoundedRect scrollClip)
+    {
+        return new BackgroundArea(PaintRect, PositioningRect, Borders, Padding, Sides, Kind, scrolledContent, scrollClip);
+    }
+
+    // The same place, but the images continue below the border, because it does not cover them.
+    public BackgroundArea SeparateFromBorder()
+    {
+        return Kind is BackgroundAreaKind.Box
+            ? new BackgroundArea(PaintRect, PositioningRect, Borders, Padding, Sides, BackgroundAreaKind.Part, ScrolledContent, ScrollClip)
+            : this;
     }
 }

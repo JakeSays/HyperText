@@ -1,0 +1,16 @@
+<Project>
+    <!--
+        Copies the native library "dav1d" beside the application, for AVIF pictures. The project file of an application has to import this file.
+        On Linux, the package of the system contains the library.
+    -->
+    <Target Name="AddDav1d" BeforeTargets="AssignTargetPaths">
+        <PropertyGroup>
+            <Dav1dRuntime>$(RuntimeIdentifier)</Dav1dRuntime>
+            <Dav1dRuntime Condition="'$(Dav1dRuntime)' == ''">$(NETCoreSdkRuntimeIdentifier)</Dav1dRuntime>
+        </PropertyGroup>
+        <ItemGroup>
+            <Dav1dFile Include="$(MSBuildThisFileDirectory)$(Dav1dRuntime)/*dav1d.*" />
+            <None Include="@(Dav1dFile)" Link="%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+        </ItemGroup>
+    </Target>
+</Project>

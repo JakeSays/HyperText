@@ -19,6 +19,14 @@ internal abstract class LayoutContainer : LayoutNode
         ? null
         : _children[^1];
 
+    // The name for style sheets if this is a part of a form field, or null
+    public string? PartName { get; set; }
+
+    // Whether boxes with "position: fixed" inside relate to this part, and not to the window.
+    public abstract bool ContainsFixedBoxes { get; }
+
+    public abstract bool ContainsAbsoluteBoxes { get; }
+
     protected LayoutContainer(LayoutTree tree, Node? source, ComputedStyle style, CssPseudoElement? pseudoElement)
         : base(tree, source, style, pseudoElement)
     {

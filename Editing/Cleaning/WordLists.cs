@@ -89,7 +89,10 @@ internal sealed class WordLists
     {
         var text = marker.Trim('(', ')', '.');
         var isNumber = text.Length > 0 && text.Length < marker.Length && IsNumber(text);
-        var list = document.CreateElement(isNumber ? HtmlTag.Ol : HtmlTag.Ul);
+        var tag = isNumber
+            ? HtmlTag.Ol
+            : HtmlTag.Ul;
+        var list = document.CreateElement(tag);
         if (!isNumber)
         {
             return list;

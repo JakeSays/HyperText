@@ -1,4 +1,6 @@
 using Std.Html.Css;
+using Std.Html.Layout.Boxes;
+using Std.Html.Painting.Fonts;
 using Std.Html.Parsing;
 using Std.Html.Style;
 
@@ -21,6 +23,24 @@ internal sealed class RenderingLimits
 
     // The time and the memory for the rules between the cells of a grid are proportional to their number.
     public const long DefaultMaximumRuledCellCount = 1_000_000;
+
+    // The same limit as in Chrome
+    public const long DefaultMaximumFontSize = 128 * 1024 * 1024;
+
+    // A design with all weights in both slants has 18 of them.
+    public const int DefaultMaximumFontVariantCount = 100;
+
+    public const int DefaultMaximumColumnCount = LayoutTree.DefaultMaximumColumnCount;
+
+    // The time for sorting planes in space can grow with the square of their number.
+    public const int DefaultMaximumPlaneCount = 1000;
+
+    // Usually, a second layout is enough for styles that depend on the size of an element.
+    public const int DefaultMaximumLayoutPassCount = 20;
+
+    public const int DefaultMaximumPositionCount = LayoutTree.DefaultMaximumPositionCount;
+
+    public const int DefaultMaximumCachedTextLength = ShapeCache.DefaultMaximumCharacterCount;
 
     public static readonly RenderingLimits Default = new();
 
@@ -46,6 +66,28 @@ internal sealed class RenderingLimits
     // grids are not visible.
     public long MaximumRuledCellCount { get; }
 
+    // How many bytes a font of a style sheet can have after its decompression
+    public long MaximumFontSize { get; }
+
+    // How many combinations of weights, widths and other axes a variable font can have in a document. All others look like the usual one.
+    public int MaximumFontVariantCount { get; }
+
+    // How many columns the layout can create for the screen or for one page. The last one contains the rest.
+    public int MaximumColumnCount { get; }
+
+    // How many planes a box with "transform-style: preserve-3d" can have, and how often they can cut each other. If there are more, a plane does not
+    // cover another one because of its depth.
+    public int MaximumPlaneCount { get; }
+
+    // How many layouts there can be for one update of the page. Rules in "@container" depend on sizes from a layout, and their styles need another one.
+    public int MaximumLayoutPassCount { get; }
+
+    // How many positions the layout tries out for a box with the property "position-try-fallbacks", including the first one
+    public int MaximumPositionCount { get; }
+
+    // How many characters stay in memory together with their glyphs, so that the next layout only needs those that changed
+    public int MaximumCachedTextLength { get; }
+
     public RenderingLimits(
         StyleOptions? styles = null,
         CssParserOptions? styleSheets = null,
@@ -54,8 +96,22 @@ internal sealed class RenderingLimits
         int maximumShapeCount = DefaultMaximumShapeCount,
         int maximumImageDepth = DefaultMaximumImageDepth,
         int maximumFilterDepth = DefaultMaximumFilterDepth,
-        long maximumRuledCellCount = DefaultMaximumRuledCellCount)
+        long maximumRuledCellCount = DefaultMaximumRuledCellCount,
+        long maximumFontSize = DefaultMaximumFontSize,
+        int maximumFontVariantCount = DefaultMaximumFontVariantCount,
+        int maximumColumnCount = DefaultMaximumColumnCount,
+        int maximumPlaneCount = DefaultMaximumPlaneCount,
+        int maximumLayoutPassCount = DefaultMaximumLayoutPassCount,
+        int maximumPositionCount = DefaultMaximumPositionCount,
+        int maximumCachedTextLength = DefaultMaximumCachedTextLength)
     {
+        MaximumCachedTextLength = maximumCachedTextLength;
+        MaximumPositionCount = maximumPositionCount;
+        MaximumLayoutPassCount = maximumLayoutPassCount;
+        MaximumPlaneCount = maximumPlaneCount;
+        MaximumColumnCount = maximumColumnCount;
+        MaximumFontSize = maximumFontSize;
+        MaximumFontVariantCount = maximumFontVariantCount;
         MaximumRuledCellCount = maximumRuledCellCount;
         MaximumFilterDepth = maximumFilterDepth;
         MaximumImageDepth = maximumImageDepth;

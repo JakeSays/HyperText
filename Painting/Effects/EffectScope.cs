@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Std.Html.Dom.Svg;
+using Std.Html.Painting.Svg;
 
 namespace Std.Html.Painting.Effects;
 
@@ -9,7 +10,7 @@ internal sealed class EffectScope
     public EffectTarget Target { get; }
 
     // The clip paths that are too complex for a path, for example because they contain text
-    public List<SvgClipPathElement> ClipMasks { get; }
+    public List<SvgReference<SvgClipPathElement>> ClipMasks { get; }
 
     public bool HasMask { get; }
 
@@ -19,8 +20,18 @@ internal sealed class EffectScope
     // Whether the element is on another layer for its filter.
     public bool HasFilter { get; }
 
-    public EffectScope(EffectTarget target, List<SvgClipPathElement> clipMasks, bool hasMask, bool hasLayer, bool hasFilter = false)
+    // Whether the layer of the element also contains what is behind it.
+    public bool HasBackdrop { get; }
+
+    public EffectScope(
+        EffectTarget target,
+        List<SvgReference<SvgClipPathElement>> clipMasks,
+        bool hasMask,
+        bool hasLayer,
+        bool hasFilter = false,
+        bool hasBackdrop = false)
     {
+        HasBackdrop = hasBackdrop;
         HasFilter = hasFilter;
         Target = target;
         ClipMasks = clipMasks;

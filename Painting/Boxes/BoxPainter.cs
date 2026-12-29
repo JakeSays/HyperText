@@ -4,6 +4,7 @@
 // Modifications Copyright (c) Jake Helfert.
 
 using System;
+using Std.Html.Layout.Boxes;
 using Std.Html.Layout.Fragments;
 using Std.Html.Layout.Geometry;
 using Std.Html.Layout.Styles;
@@ -20,13 +21,15 @@ internal sealed class BoxPainter
 {
     private readonly DisplayListBuilder _list;
     private readonly BackgroundPainter _backgrounds;
+    private readonly ImageProvider _images;
     private readonly ControlPainter _controls;
 
-    public BoxPainter(DisplayListBuilder list, BackgroundPainter backgrounds)
+    public BoxPainter(DisplayListBuilder list, BackgroundPainter backgrounds, ImageProvider images)
     {
         _controls = new ControlPainter(list);
         _list = list;
         _backgrounds = backgrounds;
+        _images = images;
     }
 
     // The border can be missing, because a table with shared borders draws them itself. The symbol is directly above the
@@ -38,12 +41,18 @@ internal sealed class BoxPainter
         bool hasBorder = true,
         Action? drawText = null,
         Action? drawSymbol = null,
-        PhysicalRect borderGap = default)
+        PhysicalRect borderGap = default,
+        PhysicalStrut? sharedBorders = null)
     {
         var rect = area.PaintRect;
         var sides = area.Sides;
-        ShadowPainter.DrawOuter(_list, style, rect, sides);
-        var bleedAvoidance = hasBackground
+        ShadowPainter.DrawOuter(_list, style, rect, sides, hasBackground);
+        var borderImage = hasBorder && !BorderPath.Exists(style)
+            ? BorderImage.Find(style, _images)
+            : null;
+
+        // Round corners do not have an effect on the image, so it must not be cut together with the background.
+        var bleedAvoidance = hasBackground && borderImage is null
             ? FindBleedAvoidance(style, sides, hasBorder)
             : BleedAvoidance.None;
         if (bleedAvoidance is BleedAvoidance.ClipLayer)
@@ -59,7 +68,7 @@ internal sealed class BoxPainter
         }
 
         drawSymbol?.Invoke();
-        ShadowPainter.DrawInner(_list, style, rect, sides);
+        ShadowPainter.DrawInner(_list, style, rect, sides, sharedBorders);
         if (hasBorder)
         {
             var hasGap = !borderGap.IsEmpty;
@@ -69,7 +78,15 @@ internal sealed class BoxPainter
                 _list.ClipOut(new RoundedRect(PaintRect.Snap(borderGap)));
             }
 
-            BorderPainter.Draw(_list, style, rect, sides, bleedAvoidance);
+            if (borderImage is null)
+            {
+                BorderPainter.Draw(_list, style, rect, sides, bleedAvoidance);
+            }
+            else
+            {
+                BorderImagePainter.Draw(_list, style, borderImage, area);
+            }
+
             if (hasGap)
             {
                 _list.Restore();
@@ -83,7 +100,7 @@ internal sealed class BoxPainter
         }
     }
 
-    // Draws a form field. The theme does so, except for the parts that it leaves to the style.
+    // Draws a form field. The theme does so, except for the parts that belong to the style.
     public void DrawControl(BoxFragment box, BackgroundArea area)
     {
         var style = box.Style;
@@ -91,7 +108,7 @@ internal sealed class BoxPainter
         if (ControlPainter.IsDrawnByTheme(style))
         {
             ShadowPainter.DrawOuter(_list, style, area.PaintRect, area.Sides);
-            _controls.Draw(box, rect);
+            _controls.Draw(box, rect, area.PaintRect.Offset);
             ShadowPainter.DrawInner(_list, style, area.PaintRect, area.Sides);
             return;
         }

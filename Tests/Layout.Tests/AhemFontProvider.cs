@@ -1,5 +1,7 @@
 using System;
+using System.Collections.Generic;
 using System.Collections.Immutable;
+using Std.Html.Layout.Formulas;
 using Std.Html.Layout.Geometry;
 using Std.Html.Layout.Text;
 using Std.Html.Style;
@@ -13,6 +15,9 @@ internal sealed class AhemFontProvider : FontProvider
     private const float AscentRatio = 0.8f;
     private const float DescentRatio = 0.2f;
 
+    // Lines stay the same as long as their glyphs refer to the same fonts.
+    private readonly Dictionary<float, AhemFont> _fonts = [];
+
     public override FontMetrics GetMetrics(ComputedStyle style)
     {
         var size = GetFontSize(style);
@@ -22,6 +27,8 @@ internal sealed class AhemFontProvider : FontProvider
             LayoutUnit.FromPixels(ascent),
             LayoutUnit.FromPixels(descent),
             LayoutUnit.FromPixels(ascent + descent),
+            GetSquareMetrics(size),
+            size * AscentRatio,
             size * AscentRatio,
             GetAdvance(style) / (float)ShapedText.AdvancePartsPerPixel,
             size,
@@ -29,7 +36,7 @@ internal sealed class AhemFontProvider : FontProvider
             MathF.Round(size, MidpointRounding.AwayFromZero));
     }
 
-    public override ShapedText Shape(string text, int start, int end, ComputedStyle style, bool isRightToLeft)
+    public override ShapedText Shape(string text, int start, int end, ComputedStyle style, bool isRightToLeft, LineEdges edges = LineEdges.None)
     {
         var width = GetAdvance(style);
         var glyphs = new ShapedGlyph[end - start];
@@ -44,8 +51,70 @@ internal sealed class AhemFontProvider : FontProvider
             glyphs[i] = new ShapedGlyph(text[character], advance, character, true);
         }
 
-        var run = new GlyphRun(this, GetMetrics(style), false, glyphs, null);
+        var size = GetFontSize(style);
+        if (!_fonts.TryGetValue(size, out var font))
+        {
+            font = new AhemFont(size);
+            _fonts.Add(size, font);
+        }
+
+        var run = new GlyphRun(font, GetMetrics(style), false, glyphs, null);
         return new ShapedText(start, end, isRightToLeft, ImmutableArray.Create(new GlyphPart(run)));
+    }
+
+    // Each letter fills its square. The letter "p" only has the part below the baseline.
+    public override LogicalRect FindInk(ShapedText text)
+    {
+        var left = float.MaxValue;
+        var right = float.MinValue;
+        var top = 0f;
+        var bottom = 0f;
+        var position = 0f;
+        foreach (var part in text.Parts)
+        {
+            var size = ((AhemFont)part.Run.Font!).Size;
+            foreach (var glyph in part.Glyphs)
+            {
+                var advance = glyph.Advance / (float)ShapedText.AdvancePartsPerPixel;
+                if (advance > 0 && glyph.Index is not ' ' and not '\u00A0')
+                {
+                    // The font library measures whole pixels, and moves the horizontal edges to the nearest pixel.
+                    left = MathF.Min(left, position);
+                    right = MathF.Max(right, position + MathF.Ceiling(size));
+                    bottom = MathF.Max(bottom, MathF.Round(size * DescentRatio));
+                    top = glyph.Index is 'p'
+                        ? top
+                        : MathF.Min(top, -MathF.Round(size * AscentRatio));
+                }
+
+                position += advance;
+            }
+        }
+
+        if (left > right)
+        {
+            return default;
+        }
+
+        var start = new LogicalOffset(LayoutUnit.Floor(left), LayoutUnit.Floor(top));
+        return new LogicalRect(start, new LogicalSize(LayoutUnit.Ceiling(right) - start.Inline, LayoutUnit.Ceiling(bottom) - start.Block));
+    }
+
+    public override float GetAutomaticSpacing(ComputedStyle style)
+    {
+        const float Part = 8;
+        return GetFontSize(style) / Part;
+    }
+
+    // The tests do not have annotations at decorated text.
+    public override LineMetrics MeasureDecorations(ComputedStyle style)
+    {
+        return default;
+    }
+
+    public override PunctuationKind GetPunctuationKind(ComputedStyle style, char character)
+    {
+        return AsianPunctuation.GetKind(character);
     }
 
     public override string GetHyphen(ComputedStyle style)
@@ -56,6 +125,23 @@ internal sealed class AhemFontProvider : FontProvider
     public override string GetEllipsis(ComputedStyle style)
     {
         return "\u2026";
+    }
+
+    public override EmphasisMark GetEmphasisMark(ComputedStyle style, string sign)
+    {
+        var size = MathF.Round(GetFontSize(style) / 2, MidpointRounding.AwayFromZero);
+        return new EmphasisMark(sign, GetSquareMetrics(size), null, 0, GlyphPose.Turned);
+    }
+
+    public override FormulaFont GetFormulaFont(ComputedStyle style)
+    {
+        return new AhemFormulaFont(this, style);
+    }
+
+    private static LineMetrics GetSquareMetrics(float size)
+    {
+        var ascent = LayoutUnit.Round(size * AscentRatio);
+        return new LineMetrics(ascent, LayoutUnit.Round(size) - ascent);
     }
 
     // The width of a character. The font library works with 64ths of a pixel, and with a scale that it rounds.
@@ -78,5 +164,15 @@ internal sealed class AhemFontProvider : FontProvider
     private static bool IsInvisible(char character)
     {
         return character is '\u00AD' or (>= '\u200B' and <= '\u200F') or (>= '\u202A' and <= '\u202E') or (>= '\u2060' and <= '\u2069');
+    }
+
+    private sealed class AhemFont
+    {
+        public float Size { get; }
+
+        public AhemFont(float size)
+        {
+            Size = size;
+        }
     }
 }

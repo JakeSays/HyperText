@@ -1,3 +1,4 @@
+using Std.Html.Editing.Content;
 using Std.Html.Editing.History;
 
 namespace Std.Html.Editing.Commands;
@@ -7,7 +8,8 @@ internal abstract class ContentCommand : EditCommand
 {
     internal sealed override bool CanExecute(MessageEditor editor)
     {
-        return editor.Session.HasSelection && CanChange(editor.Session);
+        var session = editor.Session;
+        return session.HasSelection && HasRoom(session) && CanChange(session);
     }
 
     internal sealed override void Execute(MessageEditor editor)
@@ -27,6 +29,12 @@ internal abstract class ContentCommand : EditCommand
         });
     }
 
+    // How many elements the command can add around the selected content at most, for example a list and its item.
+    internal virtual int CountAddedLevels(EditSession session)
+    {
+        return 0;
+    }
+
     protected virtual bool CanChange(EditSession session)
     {
         return true;
@@ -38,4 +46,13 @@ internal abstract class ContentCommand : EditCommand
     }
 
     protected abstract void Change(EditSession session);
+
+    // Whether the parser would keep the structure of the result. Usually, not even the deepest place of the message is close to the limit.
+    private bool HasRoom(EditSession session)
+    {
+        var maximum = session.Options.MaximumTreeDepth - CountAddedLevels(session);
+        return maximum == session.Options.MaximumTreeDepth
+            || session.Tree.Depth <= maximum
+            || NestingLevels.FindDeepestSelected(session) <= maximum;
+    }
 }

@@ -9,8 +9,13 @@ internal sealed class BlendFilter : PaintFilter
     public PaintBlendMode Mode { get; }
 
     public BlendFilter(PaintFilter? foreground, PaintFilter? background, PaintBlendMode mode, PaintRect? area)
-        : base([foreground, background], area)
+        : base([foreground, background], area, isLimitedToLayer: IsLimitedToLayer(foreground, mode))
     {
         Mode = mode;
+    }
+
+    private static bool IsLimitedToLayer(PaintFilter? foreground, PaintBlendMode mode)
+    {
+        return mode is PaintBlendMode.SourceIn && foreground is not { HasOwnContent: true };
     }
 }

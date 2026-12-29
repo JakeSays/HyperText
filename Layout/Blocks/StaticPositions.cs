@@ -22,7 +22,7 @@ internal static class StaticPositions
     public static LayoutUnit GetLineOffset(ComputedStyle style, FlowOffset origin, ExclusionSpace exclusionSpace, LayoutUnit availableSize)
     {
         var isRightToLeft = style.Direction.IsRightToLeft;
-        var opportunity = exclusionSpace.FindOpportunity(origin, availableSize, isRightToLeft, LayoutUnit.Zero);
+        var opportunity = exclusionSpace.FindOpportunity(origin, availableSize, isRightToLeft, LayoutUnit.Zero).Rect;
         var lineOffset = BoxEdges.GetLineOffset(style.Text.TextAlign, isRightToLeft, opportunity.InlineSize);
         var offset = isRightToLeft
             ? availableSize - (opportunity.LineEnd - origin.Line) + opportunity.InlineSize - lineOffset

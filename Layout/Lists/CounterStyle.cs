@@ -1,11 +1,11 @@
 using System;
 using System.Collections.Immutable;
-using System.Globalization;
 using System.Text;
 using Std.Html.Css;
 using Std.Html.Css.Rules;
 using Std.Html.Css.Values;
 using Std.Html.Layout.Boxes;
+using Std.Html.Layout.Text;
 
 namespace Std.Html.Layout.Lists;
 
@@ -39,7 +39,7 @@ internal sealed class CounterStyle
     // The name of the style for all numbers that this one does not cover
     public string FallbackName { get; } = UsualFallback;
 
-    // The painter draws the usual bullets without a font.
+    // The usual bullets do not need a font.
     public LayoutTextKind? Symbol { get; }
 
     // The function "symbols()"
@@ -63,8 +63,14 @@ internal sealed class CounterStyle
         Suffix = " ";
     }
 
-    // A rule of a style sheet. Everything that the rule does not have comes from the style that it extends.
-    public CounterStyle(CssDescriptorRule rule, CounterStyle? extended, CounterAlgorithm? predefinedAlgorithm, LayoutTextKind? symbol)
+    // A rule of a style sheet. Everything that the rule does not have comes from the style that it extends. The context is for calculations
+    // with lengths, which are not in the predefined styles.
+    public CounterStyle(
+        CssDescriptorRule rule,
+        CounterStyle? extended,
+        CounterAlgorithm? predefinedAlgorithm,
+        LayoutTextKind? symbol,
+        CssValueContext? context)
     {
         Symbol = symbol;
         if (extended is not null)
@@ -88,8 +94,8 @@ internal sealed class CounterStyle
         }
         else
         {
-            _algorithm = predefinedAlgorithm ?? FindAlgorithm(rule.Find(CssDescriptor.System), ref _firstNumber);
-            ReadSymbols(rule, out _symbols, out _weights);
+            _algorithm = predefinedAlgorithm ?? FindAlgorithm(rule.Find(CssDescriptor.System), context, ref _firstNumber);
+            ReadSymbols(rule, context, out _symbols, out _weights);
         }
 
         switch (rule.Find(CssDescriptor.Negative))
@@ -106,13 +112,13 @@ internal sealed class CounterStyle
 
         if (rule.Find(CssDescriptor.Pad) is CssPairValue pad)
         {
-            _minimumLength = ToInteger(pad.First, 0);
+            _minimumLength = ToInteger(pad.First, 0, context);
             _filler = GetText(pad.Second);
         }
 
         if (rule.Find(CssDescriptor.Range) is { } ranges)
         {
-            _ranges = ReadRanges(ranges);
+            _ranges = ReadRanges(ranges, context);
         }
 
         if (rule.Find(CssDescriptor.Prefix) is { } prefix)
@@ -139,7 +145,7 @@ internal sealed class CounterStyle
             : null;
     }
 
-    // The text without prefix and suffix, or null if the style does not cover the number.
+    // The text between the prefix and the suffix, or null if the style does not cover the number.
     public string? FindText(int number)
     {
         if (_minimumLength > MaximumLength || !IsInRange(number) || FindPlainText(number) is not { } plainText)
@@ -172,17 +178,17 @@ internal sealed class CounterStyle
 
     private static int CountCharacters(string text)
     {
-        return new StringInfo(text).LengthInTextElements;
+        return TextElements.Count(text);
     }
 
-    private static CounterAlgorithm FindAlgorithm(CssValue? system, ref int firstNumber)
+    private static CounterAlgorithm FindAlgorithm(CssValue? system, CssValueContext? context, ref int firstNumber)
     {
         switch (system)
         {
             case null:
                 return CounterAlgorithm.Symbolic;
             case CssPairValue { First: CssKeywordValue fixedSystem } pair:
-                firstNumber = ToInteger(pair.Second, 1);
+                firstNumber = ToInteger(pair.Second, 1, context);
                 return GetAlgorithm(fixedSystem.Keyword);
             case CssKeywordValue keyword:
                 return GetAlgorithm(keyword.Keyword);
@@ -205,7 +211,11 @@ internal sealed class CounterStyle
         };
     }
 
-    private static void ReadSymbols(CssDescriptorRule rule, out ImmutableArray<string> symbols, out ImmutableArray<int> weights)
+    private static void ReadSymbols(
+        CssDescriptorRule rule,
+        CssValueContext? context,
+        out ImmutableArray<string> symbols,
+        out ImmutableArray<int> weights)
     {
         var symbolList = ImmutableArray.CreateBuilder<string>();
         var weightList = ImmutableArray.CreateBuilder<int>();
@@ -214,7 +224,7 @@ internal sealed class CounterStyle
             foreach (var item in ((CssListValue)rule.Find(CssDescriptor.AdditiveSymbols)!).Values)
             {
                 var pair = (CssPairValue)item;
-                weightList.Add(ToInteger(pair.First, 0));
+                weightList.Add(ToInteger(pair.First, 0, context));
                 symbolList.Add(GetText(pair.Second));
             }
         }
@@ -230,7 +240,7 @@ internal sealed class CounterStyle
         weights = weightList.DrainToImmutable();
     }
 
-    private static ImmutableArray<CounterRange> ReadRanges(CssValue value)
+    private static ImmutableArray<CounterRange> ReadRanges(CssValue value, CssValueContext? context)
     {
         if (value is not CssListValue list)
         {
@@ -241,22 +251,22 @@ internal sealed class CounterStyle
         foreach (var item in list.Values)
         {
             var pair = (CssPairValue)item;
-            ranges.Add(new CounterRange(ToInteger(pair.First, int.MinValue), ToInteger(pair.Second, int.MaxValue)));
+            ranges.Add(new CounterRange(ToInteger(pair.First, int.MinValue, context), ToInteger(pair.Second, int.MaxValue, context)));
         }
 
         return ranges.MoveToImmutable();
     }
 
     // The default is for the word "infinite".
-    private static int ToInteger(CssValue value, int defaultNumber)
+    private static int ToInteger(CssValue value, int defaultNumber, CssValueContext? context)
     {
-        var number = value switch
-        {
-            CssNumericValue plain => plain.Number,
-            CssMathValue calculation => calculation.FindKnownNumber() ?? defaultNumber,
-            _ => defaultNumber,
-        };
-        return (int)double.Clamp(Math.Floor(number + 0.5), int.MinValue, int.MaxValue);
+        var computed = context is null
+            ? value
+            : value.Compute(context);
+        var number = computed is CssNumericValue plain
+            ? plain.Number
+            : defaultNumber;
+        return CounterChange.Round(number);
     }
 
     private static string GetText(CssValue symbol)
@@ -323,7 +333,12 @@ internal sealed class CounterStyle
         {
             case CounterAlgorithm.Cyclic:
                 var remainder = (int)(((long)number - 1) % _symbols.Length);
-                return _symbols[remainder < 0 ? remainder + _symbols.Length : remainder];
+                if (remainder < 0)
+                {
+                    remainder += _symbols.Length;
+                }
+
+                return _symbols[remainder];
             case CounterAlgorithm.Fixed:
                 var index = (long)number - _firstNumber;
                 return index >= 0 && index < _symbols.Length

@@ -8,7 +8,7 @@ using Std.Html.Layout.Geometry;
 
 namespace Std.Html.Layout.Text;
 
-// How far something reaches above and below a baseline.
+// The height of something above and below a baseline
 internal struct LineMetrics : IEquatable<LineMetrics>
 {
     // The metrics of nothing at all. Every union with others results in the others.

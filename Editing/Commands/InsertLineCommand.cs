@@ -14,12 +14,13 @@ internal sealed class InsertLineCommand : ContentCommand
 
     protected override void Change(EditSession session)
     {
+        var replacesSelection = !session.IsCollapsed;
         new ContentRemover(session).RemoveSelection();
         var formats = session.Pending.FindAll(session.Start);
         var editor = new LineEditor(session);
         if (_isParagraph)
         {
-            editor.InsertParagraph();
+            editor.InsertParagraph(!replacesSelection);
         }
         else
         {

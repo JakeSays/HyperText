@@ -13,8 +13,8 @@ using Std.Html.Dom.Forms;
 
 namespace Std.Html.Layout.Forms;
 
-// Divides the text of a field for a date or a time into its parts, in the order that is usual in the language of the user. A
-// part without a value displays a hint such as "mm".
+// Divides the text of a field for a date or a time into its parts, in the order that is usual in the language of the user. An
+// empty part displays a hint such as "mm".
 internal sealed class DateFieldFormat
 {
     private const string LiteralName = "-webkit-datetime-edit-text";
@@ -31,21 +31,20 @@ internal sealed class DateFieldFormat
     private const int Noon = 12;
     private const int FullMonthLength = 4;
     private const int ShortMonthLength = 3;
+    private const int UsualDigitCount = 2;
 
     private readonly ImmutableArray<DateFieldPart>.Builder _parts = ImmutableArray.CreateBuilder<DateFieldPart>();
     private readonly InputElement _input;
+    private readonly DateParts _date;
     private readonly FieldTexts _texts;
     private readonly DateTimeFormatInfo _format;
-
-    // The numbers in the value. The list is empty if the user has not chosen a date yet.
-    private readonly ImmutableArray<int> _numbers;
 
     private DateFieldFormat(InputElement input, FieldTexts texts)
     {
         _input = input;
+        _date = input.DateParts;
         _texts = texts;
-        _format = texts.Culture.DateTimeFormat;
-        _numbers = ParseNumbers(input.Value);
+        _format = FindFormat(texts.Culture);
     }
 
     public static ImmutableArray<DateFieldPart> CreateParts(InputElement input, FieldTexts texts)
@@ -55,24 +54,22 @@ internal sealed class DateFieldFormat
         return format._parts.DrainToImmutable();
     }
 
-    private static ImmutableArray<int> ParseNumbers(string value)
+    // HTML only knows the Gregorian calendar, but some countries usually have another one.
+    private static DateTimeFormatInfo FindFormat(CultureInfo culture)
     {
-        var numbers = ImmutableArray.CreateBuilder<int>();
-        var digits = new StringBuilder();
-        foreach (var character in value + " ")
+        if (culture.DateTimeFormat.Calendar is GregorianCalendar)
         {
-            if (char.IsAsciiDigit(character))
-            {
-                digits.Append(character);
-            }
-            else if (digits.Length > 0)
-            {
-                numbers.Add(int.Parse(digits.ToString(), CultureInfo.InvariantCulture));
-                digits.Clear();
-            }
+            return culture.DateTimeFormat;
         }
 
-        return numbers.DrainToImmutable();
+        if (culture.OptionalCalendars.OfType<GregorianCalendar>().FirstOrDefault() is not { } calendar)
+        {
+            return DateTimeFormatInfo.InvariantInfo;
+        }
+
+        var format = (DateTimeFormatInfo)culture.DateTimeFormat.Clone();
+        format.Calendar = calendar;
+        return format;
     }
 
     private string FindPattern()
@@ -86,29 +83,9 @@ internal sealed class DateFieldFormat
             FieldKind.Month => _format.YearMonthPattern,
             FieldKind.Week => _texts.WeekPattern,
             FieldKind.Time => timePattern,
-            FieldKind.LocalDateTime => $"{_format.ShortDatePattern}, {timePattern}",
+            FieldKind.LocalDateTime => _format.ShortDatePattern + _texts.DateTimeSeparator + timePattern,
             _ => throw new InvalidOperationException($"The field '{_input.FieldKind}' does not contain a date."),
         };
-    }
-
-    // The value of a date consists of the year, the month, the day, and the time. Other fields have only some of them.
-    private int? FindNumber(int datePosition, int timePosition)
-    {
-        var index = _input.FieldKind switch
-        {
-            FieldKind.Time => timePosition,
-            FieldKind.LocalDateTime when timePosition >= 0 => timePosition + 3,
-            _ => datePosition,
-        };
-        if (_numbers.IsEmpty || index < 0)
-        {
-            return null;
-        }
-
-        // Seconds are optional.
-        return index < _numbers.Length
-            ? _numbers[index]
-            : 0;
     }
 
     private void AddParts(string pattern)
@@ -154,7 +131,7 @@ internal sealed class DateFieldFormat
     {
         if (text.Length > 0)
         {
-            _parts.Add(new DateFieldPart(LiteralName, text.ToString(), []));
+            _parts.Add(new DateFieldPart(LiteralName, text.ToString()));
             text.Clear();
         }
     }
@@ -164,86 +141,82 @@ internal sealed class DateFieldFormat
         switch (letter)
         {
             case 'd':
-                AddNumber("day", FindNumber(2, -1), LargestDay, _texts.DayHint);
+                AddNumber("day", DatePart.Day, LargestDay, _texts.DayHint);
                 break;
             case 'M' when length >= ShortMonthLength:
-                AddMonthName(length >= FullMonthLength ? _format.MonthNames : _format.AbbreviatedMonthNames);
+                var monthNames = length >= FullMonthLength
+                    ? _format.MonthNames
+                    : _format.AbbreviatedMonthNames;
+                AddMonthName(monthNames);
                 break;
             case 'M':
-                AddNumber("month", FindNumber(1, -1), LargestMonth, _texts.MonthHint);
+                AddNumber("month", DatePart.Month, LargestMonth, _texts.MonthHint);
                 break;
             case 'y':
                 var hasLetters = _input.FieldKind is FieldKind.Date or FieldKind.LocalDateTime;
-                AddNumber("year", FindNumber(0, -1), LargestYear, hasLetters ? _texts.YearHint : YearHint, YearHint.Length);
+                var yearHint = hasLetters
+                    ? _texts.YearHint
+                    : YearHint;
+                AddNumber("year", DatePart.Year, LargestYear, yearHint, YearHint.Length);
                 break;
             case 'w':
-                AddNumber("week", FindNumber(1, -1), LargestWeek, ShortHint);
+                AddNumber("week", DatePart.Week, LargestWeek, ShortHint);
                 break;
             case 'H':
-                AddNumber("hour", FindNumber(-1, 0), LargestHour, ShortHint);
+                AddNumber("hour", DatePart.Hour, LargestHour, ShortHint);
                 break;
             case 'h':
-                var hour = FindNumber(-1, 0) is { } number
-                    ? ((number + Noon - 1) % Noon) + 1
-                    : (int?)null;
-                AddNumber("hour", hour, Noon, ShortHint);
+                AddNumber("hour", DatePart.HourOfHalf, Noon, ShortHint);
                 break;
             case 'm':
-                AddNumber("minute", FindNumber(-1, 1), LargestSixtieth, ShortHint);
+                AddNumber("minute", DatePart.Minute, LargestSixtieth, ShortHint);
                 break;
             case 's':
-                AddNumber("second", FindNumber(-1, 2), LargestSixtieth, ShortHint);
+                AddNumber("second", DatePart.Second, LargestSixtieth, ShortHint);
                 if (_input.CountsMilliseconds)
                 {
-                    _parts.Add(new DateFieldPart(LiteralName, _texts.Culture.NumberFormat.NumberDecimalSeparator, []));
-                    AddNumber("millisecond", FindNumber(-1, 3), LargestMillisecond, MillisecondHint, MillisecondHint.Length);
+                    _parts.Add(new DateFieldPart(LiteralName, _texts.Culture.NumberFormat.NumberDecimalSeparator));
+                    AddNumber("millisecond", DatePart.Millisecond, LargestMillisecond, MillisecondHint, MillisecondHint.Length);
                 }
 
                 break;
             case 't':
-                AddDayHalf();
+                AddName("ampm", DatePart.DayHalf, _date.Find(DatePart.DayHalf), [_format.AMDesignator, _format.PMDesignator]);
                 break;
             default:
                 throw new ArgumentOutOfRangeException(nameof(letter), letter, "The letter is not defined.");
         }
     }
 
-    private void AddNumber(string name, int? number, int maximum, string hint, int digitCount = 2)
+    private void AddNumber(string name, DatePart unit, int maximum, string hint, int digitCount = UsualDigitCount)
     {
         var format = "D" + digitCount.ToString(CultureInfo.InvariantCulture);
-        var text = number?.ToString(format, CultureInfo.InvariantCulture) ?? hint;
-        _parts.Add(CreateField(name, text, [hint, maximum.ToString(format, CultureInfo.InvariantCulture)]));
+        var text = _date.Find(unit)?.ToString(format, CultureInfo.InvariantCulture) ?? hint;
+        AddField(name, text, unit, maximum, digitCount, [], [hint, maximum.ToString(format, CultureInfo.InvariantCulture)]);
     }
 
     private void AddMonthName(string[] names)
     {
-        ImmutableArray<string> alternatives = [.. names.Where(static name => name.Length > 0)];
-        var text = FindNumber(1, -1) is { } month and > 0
-            ? alternatives[month - 1]
-            : null;
-        AddName("month", text, alternatives);
+        // Some calendars have 13 months, so the last name can be empty.
+        ImmutableArray<string> months = [.. names.Take(LargestMonth)];
+        var index = _date.Find(DatePart.Month) is { } month and > 0
+            ? month - 1
+            : default(int?);
+        AddName("month", DatePart.Month, index, months);
     }
 
-    private void AddDayHalf()
-    {
-        var text = FindNumber(-1, 0) switch
-        {
-            null => null,
-            < Noon => _format.AMDesignator,
-            _ => _format.PMDesignator,
-        };
-        AddName("ampm", text, [_format.AMDesignator, _format.PMDesignator]);
-    }
-
-    private void AddName(string name, string? text, ImmutableArray<string> alternatives)
+    private void AddName(string name, DatePart unit, int? index, ImmutableArray<string> names)
     {
         const char HintCharacter = '-';
-        var hint = new string(HintCharacter, alternatives.Max(static item => item.Length));
-        _parts.Add(CreateField(name, text ?? hint, alternatives.Add(hint)));
+        var hint = new string(HintCharacter, names.Max(static item => item.Length));
+        var text = index is { } number
+            ? names[number]
+            : hint;
+        AddField(name, text, unit, names.Length, 0, names, names.Add(hint));
     }
 
-    private static DateFieldPart CreateField(string name, string text, ImmutableArray<string> alternatives)
+    private void AddField(string name, string text, DatePart unit, int maximum, int digitCount, ImmutableArray<string> names, ImmutableArray<string> alternatives)
     {
-        return new DateFieldPart($"-webkit-datetime-edit-{name}-field", text, alternatives);
+        _parts.Add(new DateFieldPart($"-webkit-datetime-edit-{name}-field", text, unit, maximum, digitCount, names, alternatives));
     }
 }

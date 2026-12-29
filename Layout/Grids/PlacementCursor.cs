@@ -170,7 +170,10 @@ internal sealed class PlacementCursor
         var line = _canSkipToNextEnd && _overlappingAreas.Count > 0
             ? _overlappingAreas.Peek().End.MajorLine
             : _position.MajorLine + 1;
-        _position = new GridPosition(line, resetsMinorLine ? 0 : _position.MinorLine);
+        var minorLine = resetsMinorLine
+            ? 0
+            : _position.MinorLine;
+        _position = new GridPosition(line, minorLine);
         _canSkipToNextEnd = true;
     }
 }

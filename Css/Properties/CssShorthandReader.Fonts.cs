@@ -196,8 +196,9 @@ internal sealed partial class CssShorthandReader
 
     private void AddSynthesis(CssPropertyId property, bool isAllowed)
     {
-        Add(property, isAllowed
+        var value = isAllowed
             ? Automatic
-            : None);
+            : None;
+        Add(property, value);
     }
 }

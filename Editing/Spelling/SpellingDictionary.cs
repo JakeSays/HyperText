@@ -85,7 +85,10 @@ internal sealed class SpellingDictionary
         }
 
         // A word can have several entries, for example an additional one for compounds.
-        var entries = _words[string.IsNullOrEmpty(result.Root) ? word : result.Root];
+        var root = string.IsNullOrEmpty(result.Root)
+            ? word
+            : result.Root;
+        var entries = _words[root];
         foreach (var entry in entries)
         {
             if (!entry.ContainsFlag(_words.Affix.NoSuggest))

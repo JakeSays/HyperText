@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Std.Html.Dom;
 using Std.Html.Dom.Elements;
 using Std.Html.Editing.Commands;
@@ -28,6 +29,11 @@ internal sealed class BlockEditor
     // The selected paragraphs. The last one does not count if the selection ends at its start.
     public List<Paragraph> FindSelected()
     {
+        if (_session.FindCells() is { } range)
+        {
+            return [.. range.Cells.SelectMany(cell => _session.Paragraphs.FindAllIn(cell.Element))];
+        }
+
         if (_session.Paragraphs.FindVisible(_session.Start) is not { } first)
         {
             return [];
@@ -78,6 +84,12 @@ internal sealed class BlockEditor
         var block = paragraph.Block;
         if (IsAlone(paragraph))
         {
+            if (paragraph.Leaves.Count == 0 && paragraph.Break is null)
+            {
+                // An empty item only has a height because of its bullet, and other blocks need a line break for that.
+                block.AppendChild(_session.Document.CreateElement(HtmlTag.Br));
+            }
+
             return block;
         }
 
@@ -96,7 +108,7 @@ internal sealed class BlockEditor
             return block;
         }
 
-        var wrapper = _session.Document.CreateElement(ListEditor.IsList(block) ? HtmlTag.Li : HtmlTag.Div);
+        var wrapper = _session.Document.CreateElement(ListEditor.GetContentTag(block));
         StructureEditor.Wrap(wrapper, nodes);
         CompleteItem(wrapper);
         MakeRoom(wrapper);

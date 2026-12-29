@@ -5,12 +5,12 @@
 
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using System.Numerics;
 using Std.Html.Css;
 using Std.Html.Layout.Geometry;
 using Std.Html.Painting.Display;
 using Std.Html.Painting.Geometry;
+using Std.Html.Painting.Skia;
 using Std.Html.Style;
 
 namespace Std.Html.Painting.Boxes;
@@ -92,7 +92,7 @@ internal sealed class BorderPainter
         // With soft edges, for sides with different colors
         Soft,
 
-        // Without soft edges, because a line between equal colors would become visible.
+        // The edges must not be soft, because a line between equal colors would become visible.
         Hard,
     }
 
@@ -103,7 +103,35 @@ internal sealed class BorderPainter
         BoxSides sides = BoxSides.All,
         BleedAvoidance bleedAvoidance = BleedAvoidance.None)
     {
-        var edges = BorderEdge.Create(style, sides);
+        if (BorderPath.Find(style, rect) is { } path)
+        {
+            path.Draw(list);
+            return;
+        }
+
+        Draw(list, style, rect, sides, bleedAvoidance, BorderEdge.Create(style, sides));
+    }
+
+    // Draws the border as a mask, for a background that is only visible in its place. The colors of the border do not matter.
+    public static void DrawMask(DisplayListBuilder list, ComputedStyle style, PhysicalRect rect, BoxSides sides, BleedAvoidance bleedAvoidance)
+    {
+        if (BorderPath.Find(style, rect) is { } path)
+        {
+            path.DrawMask(list);
+            return;
+        }
+
+        Draw(list, style, rect, sides, bleedAvoidance, Array.ConvertAll(BorderEdge.Create(style, sides), static edge => edge.ToMask()));
+    }
+
+    private static void Draw(
+        DisplayListBuilder list,
+        ComputedStyle style,
+        PhysicalRect rect,
+        BoxSides sides,
+        BleedAvoidance bleedAvoidance,
+        BorderEdge[] edges)
+    {
         if (!Array.Exists(edges, static edge => edge.IsVisible))
         {
             return;
@@ -170,7 +198,7 @@ internal sealed class BorderPainter
     // Draws a border that is the same on all sides with one or two steps.
     private bool DrawSimple()
     {
-        if (!_hasUniformColor || !_hasUniformStyle || !_inner.IsRenderable)
+        if (!_hasUniformColor || !_hasUniformStyle || !_inner.IsRenderable || !_inner.HasRoundCurves)
         {
             return false;
         }
@@ -258,15 +286,44 @@ internal sealed class BorderPainter
     // less opaque come first, inside of the layers of the others.
     private void DrawGroups()
     {
-        var groups = Enum.GetValues<BoxSide>()
-            .Where(side => _edges[(int)side].IsVisible)
-            .OrderBy(side => GetStyleOrder(_edges[(int)side].LineStyle))
-            .ThenBy(GetSideOrder)
-            .GroupBy(side => _edges[(int)side].Color.Alpha)
-            .OrderByDescending(group => group.Key)
-            .Select(group => (Alpha: group.Key, Sides: group.ToList()))
-            .ToList();
+        var sides = new List<BoxSide>(_edges.Length);
+        for (var side = BoxSide.Top; (int)side < _edges.Length; side++)
+        {
+            if (_edges[(int)side].IsVisible)
+            {
+                sides.Add(side);
+            }
+        }
+
+        sides.Sort(CompareSides);
+        var groups = new List<(float Alpha, List<BoxSide> Sides)>(1);
+        foreach (var side in sides)
+        {
+            var alpha = _edges[(int)side].Color.Alpha;
+            if (groups.Count == 0 || groups[^1].Alpha != alpha)
+            {
+                groups.Add((alpha, new List<BoxSide>(sides.Count)));
+            }
+
+            groups[^1].Sides.Add(side);
+        }
+
         DrawGroup(groups, 0, 1);
+    }
+
+    private int CompareSides(BoxSide first, BoxSide second)
+    {
+        var firstEdge = _edges[(int)first];
+        var secondEdge = _edges[(int)second];
+        var order = secondEdge.Color.Alpha.CompareTo(firstEdge.Color.Alpha);
+        if (order == 0)
+        {
+            order = GetStyleOrder(firstEdge.LineStyle).CompareTo(GetStyleOrder(secondEdge.LineStyle));
+        }
+
+        return order == 0
+            ? GetSideOrder(first).CompareTo(GetSideOrder(second))
+            : order;
     }
 
     // Returns the sides that are complete.
@@ -342,10 +399,7 @@ internal sealed class BorderPainter
         if (IsCurved(side, edge.LineStyle))
         {
             _list.Save();
-            ClipSide(
-                side,
-                HasSameColorAtCorner(side, firstNeighbor) ? CornerCut.Hard : CornerCut.Soft,
-                HasSameColorAtCorner(side, secondNeighbor) ? CornerCut.Hard : CornerCut.Soft);
+            ClipSide(side, FindCurvedCut(side, firstNeighbor), FindCurvedCut(side, secondNeighbor));
             if (!_inner.IsRenderable)
             {
                 _list.ClipOut(AdjustInnerShape(side));
@@ -376,21 +430,43 @@ internal sealed class BorderPainter
         var top = (int)rect.Top;
         var right = (int)rect.Right;
         var bottom = (int)rect.Bottom;
-        BorderLines.Draw(
-            _list,
-            side is BoxSide.Right ? right - edge.Width : left,
-            side is BoxSide.Bottom ? bottom - edge.Width : top,
-            side is BoxSide.Left ? left + edge.Width : right,
-            side is BoxSide.Top ? top + edge.Width : bottom,
-            side,
-            color,
-            edge.LineStyle,
-            firstCut is CornerCut.None ? 0 : _edges[(int)firstNeighbor].Width,
-            secondCut is CornerCut.None ? 0 : _edges[(int)secondNeighbor].Width);
+        switch (side)
+        {
+            case BoxSide.Top:
+                bottom = top + edge.Width;
+                break;
+            case BoxSide.Right:
+                left = right - edge.Width;
+                break;
+            case BoxSide.Bottom:
+                top = bottom - edge.Width;
+                break;
+            case BoxSide.Left:
+                right = left + edge.Width;
+                break;
+            default:
+                throw new ArgumentOutOfRangeException(nameof(side), side, "The side is not defined.");
+        }
+
+        var firstWidth = firstCut is CornerCut.None
+            ? 0
+            : _edges[(int)firstNeighbor].Width;
+        var secondWidth = secondCut is CornerCut.None
+            ? 0
+            : _edges[(int)secondNeighbor].Width;
+        BorderLines.Draw(_list, left, top, right, bottom, side, color, edge.LineStyle, firstWidth, secondWidth);
         if (isClipped)
         {
             _list.Restore();
         }
+    }
+
+    // The edge between two sides with the same color must not be visible.
+    private CornerCut FindCurvedCut(BoxSide side, BoxSide neighbor)
+    {
+        return HasSameColorAtCorner(side, neighbor)
+            ? CornerCut.Hard
+            : CornerCut.Soft;
     }
 
     private bool IsCurved(BoxSide side, CssValueKeyword lineStyle)
@@ -410,7 +486,7 @@ internal sealed class BorderPainter
             BoxSide.Left => radii.BottomLeft != Vector2.Zero || radii.TopLeft != Vector2.Zero,
             _ => throw new ArgumentOutOfRangeException(nameof(side), side, "The side is not defined."),
         };
-        return hasInnerDetail || isInnerEdgeCurved;
+        return hasInnerDetail || isInnerEdgeCurved || !_inner.HasRoundCurves;
     }
 
     private CornerCut FindCut(BoxSide side, BoxSide neighbor, BoxSides completeSides)
@@ -512,6 +588,11 @@ internal sealed class BorderPainter
     // The length of the line around a shape. The formula of Ramanujan is exact enough for the corners.
     private static float MeasureOutline(RoundedRect shape)
     {
+        if (shape.NeedsPath)
+        {
+            return SkiaPaths.GetLength(shape.CreatePath());
+        }
+
         var length = 2 * (shape.Rect.Width + shape.Rect.Height);
         foreach (var radius in (ReadOnlySpan<Vector2>)[shape.Radii.TopLeft, shape.Radii.TopRight, shape.Radii.BottomRight, shape.Radii.BottomLeft])
         {
@@ -527,6 +608,12 @@ internal sealed class BorderPainter
     // the first corner to its inside, then to the inside of the second corner, and to its outside.
     private void ClipSide(BoxSide side, CornerCut firstCut, CornerCut secondCut)
     {
+        if (_outer is { IsRounded: true, Curves: { IsRoundOrFuller: false } curves })
+        {
+            new CurvedSideClipper(_list, _outer, _inner, curves).Clip(side, firstCut is CornerCut.Soft, secondCut is CornerCut.Soft, NeedsCuts(side));
+            return;
+        }
+
         const float Extension = 0.1f;
         Vector2[] outerPoints = [_outer.Rect.TopLeft, _outer.Rect.TopRight, _outer.Rect.BottomRight, _outer.Rect.BottomLeft];
         Vector2[] innerPoints = [_inner.Rect.TopLeft, _inner.Rect.TopRight, _inner.Rect.BottomRight, _inner.Rect.BottomLeft];
@@ -641,6 +728,12 @@ internal sealed class BorderPainter
         }
     }
 
+    // Whether the corners between this side and its neighbors have to be cut diagonally.
+    private bool NeedsCuts(BoxSide side)
+    {
+        return !_hasUniformColor || !_hasUniformStyle || _edges[(int)side].LineStyle is CssValueKeyword.Groove or CssValueKeyword.Ridge;
+    }
+
     // The point where two lines cross, or the given point if they are parallel.
     private static Vector2 Intersect(Vector2 firstStart, Vector2 firstEnd, Vector2 secondStart, Vector2 secondEnd, Vector2 parallelResult)
     {
@@ -661,6 +754,11 @@ internal sealed class BorderPainter
     private RoundedRect AdjustInnerShape(BoxSide side)
     {
         const float Tolerance = 0.1f;
+        if (_inner.Curves is { IsRoundOrFuller: false })
+        {
+            return _inner;
+        }
+
         var rect = _inner.Rect;
         var radii = _inner.Radii;
         var left = rect.Left;
@@ -689,8 +787,8 @@ internal sealed class BorderPainter
 
             var height = MathF.Max(rect.Height, MathF.Max(leftRadius.Y, rightRadius.Y));
             return isTop
-                ? new RoundedRect(new PaintRect(left, top, right, top + height), new CornerRadii(leftRadius, rightRadius, default, default))
-                : new RoundedRect(new PaintRect(left, bottom - height, right, bottom), new CornerRadii(default, default, rightRadius, leftRadius));
+                ? Create(new PaintRect(left, top, right, top + height), new CornerRadii(leftRadius, rightRadius, default, default))
+                : Create(new PaintRect(left, bottom - height, right, bottom), new CornerRadii(default, default, rightRadius, leftRadius));
         }
 
         var isLeft = side is BoxSide.Left;
@@ -713,7 +811,13 @@ internal sealed class BorderPainter
 
         var width = MathF.Max(rect.Width, MathF.Max(topRadius.X, bottomRadius.X));
         return isLeft
-            ? new RoundedRect(new PaintRect(left, top, left + width, bottom), new CornerRadii(topRadius, default, default, bottomRadius))
-            : new RoundedRect(new PaintRect(right - width, top, right, bottom), new CornerRadii(default, topRadius, bottomRadius, default));
+            ? Create(new PaintRect(left, top, left + width, bottom), new CornerRadii(topRadius, default, default, bottomRadius))
+            : Create(new PaintRect(right - width, top, right, bottom), new CornerRadii(default, topRadius, bottomRadius, default));
+
+        // The shape does not follow the outside of the border anymore.
+        RoundedRect Create(PaintRect shapeRect, CornerRadii shapeRadii)
+        {
+            return new RoundedRect(shapeRect, shapeRadii, _inner.Curves?.WithOrigin(shapeRect, shapeRadii));
+        }
     }
 }

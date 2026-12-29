@@ -14,6 +14,8 @@ internal static class DefaultStyleSheets
     private static readonly Lazy<CssStyleSheet> QuirksSheet = new(() => Read("Quirks.css"));
     private static readonly Lazy<CssStyleSheet> SvgSheet = new(() => Read("Svg.css"));
     private static readonly Lazy<CssStyleSheet> MathMlSheet = new(() => Read("MathMl.css"));
+    private static readonly Lazy<CssStyleSheet> ScrollControlsSheet = new(() => Read("ScrollControls.css"));
+    private static readonly Lazy<CssStyleSheet> FieldControlsSheet = new(() => Read("FieldControls.css"));
     private static readonly Lazy<CssStyleSheet> CounterStylesSheet = new(() => Read("CounterStyles.css"));
 
     public static CssStyleSheet Html => HtmlSheet.Value;
@@ -24,7 +26,13 @@ internal static class DefaultStyleSheets
 
     public static CssStyleSheet MathMl => MathMlSheet.Value;
 
-    // The numbers and bullets of lists, such as "lower-roman". The rules do not take part in the cascade.
+    // The rules for scroll buttons and marks. They only count for elements that have such parts.
+    public static CssStyleSheet ScrollControls => ScrollControlsSheet.Value;
+
+    // The rules for form fields that the user can fill out
+    public static CssStyleSheet FieldControls => FieldControlsSheet.Value;
+
+    // The numbers and bullets of lists, such as "lower-roman". The rules are not a part of the cascade.
     public static CssStyleSheet CounterStyles => CounterStylesSheet.Value;
 
     private static CssStyleSheet Read(string name)

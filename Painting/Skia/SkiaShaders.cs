@@ -2,6 +2,7 @@ using System;
 using System.Numerics;
 using SkiaSharp;
 using Std.Html.Painting.Display;
+using Std.Html.Painting.Geometry;
 
 namespace Std.Html.Painting.Skia;
 
@@ -48,7 +49,7 @@ internal static class SkiaShaders
 
         using var colorSpace = SKColorSpace.CreateSrgb();
 
-        // Skia does not create a gradient without any extent. Only the last color is visible then.
+        // Skia does not create a gradient with an extent of zero. Only the last color is visible then.
         return CreateGradient(gradient, matrix, colors, colorSpace, positions) ?? SKShader.CreateColor(colors[^1], colorSpace);
     }
 
@@ -103,45 +104,85 @@ internal static class SkiaShaders
         return recording.ToShader(SKShaderTileMode.Repeat, SKShaderTileMode.Repeat, SKFilterMode.Linear, SKMatrix.Identity, bounds);
     }
 
-    private static SKShader? CreatePattern(PatternFill pattern)
+    private static SKShader CreatePattern(PatternFill pattern)
+    {
+        return pattern switch
+        {
+            { Image: BitmapImage bitmap } => CreateBitmapPattern(pattern, bitmap),
+            { Image: DrawnImage drawn } => CreateDrawnPattern(pattern, drawn),
+            { Gradient: { } gradient } => CreateGradientPattern(pattern, gradient),
+            _ => throw new ArgumentException("The kind of image is not defined.", nameof(pattern)),
+        };
+    }
+
+    private static SKShader CreateBitmapPattern(PatternFill pattern, BitmapImage bitmap)
     {
         var tile = pattern.Tile;
-        var hasGaps = pattern.Distance.X != tile.Width || pattern.Distance.Y != tile.Height;
-        if (pattern.Image is BitmapImage image && !hasGaps)
+        var whole = new PaintRect(0, 0, bitmap.Width, bitmap.Height);
+        var source = pattern.Source ?? whole;
+        var sampling = SkiaConversions.GetSampling(pattern.IsPixelated);
+        using var frame = bitmap.GetCurrentFrame();
+        if (source == whole && !HasGaps(pattern))
         {
-            var scale = SKMatrix.CreateScaleTranslation(tile.Width / image.Width, tile.Height / image.Height, tile.Left, tile.Top);
-            using var frame = image.GetCurrentFrame();
-            return frame.Pixels.ToShader(SKShaderTileMode.Repeat, SKShaderTileMode.Repeat, SkiaConversions.GetSampling(pattern.IsPixelated), scale);
+            var scale = tile.Size / whole.Size;
+            var matrix = SKMatrix.CreateScaleTranslation(scale.X, scale.Y, tile.Left, tile.Top);
+            return frame.Pixels.ToShader(SKShaderTileMode.Repeat, SKShaderTileMode.Repeat, sampling, matrix);
         }
 
-        // The picture has the size of a tile with the gap after it.
+        using var recorder = new SKPictureRecorder();
+        var canvas = recorder.BeginRecording(FindTileBounds(pattern, source));
+        canvas.DrawPart(frame.Pixels, source, new PaintRect(0, 0, source.Width, source.Height), pattern.IsPixelated);
+        return CreateScaledPattern(pattern, recorder, source);
+    }
+
+    private static SKShader CreateGradientPattern(PatternFill pattern, GradientFill gradient)
+    {
+        var source = pattern.Source ?? new PaintRect(0, 0, pattern.Tile.Width, pattern.Tile.Height);
+        using var recorder = new SKPictureRecorder();
+        var canvas = recorder.BeginRecording(FindTileBounds(pattern, source));
+        using var paint = new SKPaint();
+        using var shader = CreateGradient(gradient, SKMatrix.CreateTranslation(-source.Left, -source.Top));
+        paint.Shader = shader;
+        canvas.DrawRect(new SKRect(0, 0, source.Width, source.Height), paint);
+        return CreateScaledPattern(pattern, recorder, source);
+    }
+
+    // A tile with the gap after it, in the pixels of the image
+    private static SKRect FindTileBounds(PatternFill pattern, PaintRect source)
+    {
+        var size = pattern.Distance * source.Size / pattern.Tile.Size;
+        return new SKRect(0, 0, size.X, size.Y);
+    }
+
+    private static SKShader CreateScaledPattern(PatternFill pattern, SKPictureRecorder recorder, PaintRect source)
+    {
+        var tile = pattern.Tile;
+        var scale = tile.Size / source.Size;
+        using var recording = recorder.EndRecording();
+        return recording.ToShader(
+            SKShaderTileMode.Repeat,
+            SKShaderTileMode.Repeat,
+            SKFilterMode.Linear,
+            SKMatrix.CreateScaleTranslation(scale.X, scale.Y, tile.Left, tile.Top),
+            FindTileBounds(pattern, source));
+    }
+
+    // The steps of a drawing do not have a resolution, so the recording has the size of the tile on the screen.
+    private static SKShader CreateDrawnPattern(PatternFill pattern, DrawnImage drawn)
+    {
+        var tile = pattern.Tile;
+        var source = pattern.Source ?? new PaintRect(0, 0, drawn.Width, drawn.Height);
         var bounds = new SKRect(0, 0, pattern.Distance.X, pattern.Distance.Y);
         using var recorder = new SKPictureRecorder();
         var canvas = recorder.BeginRecording(bounds);
-        var area = new SKRect(0, 0, tile.Width, tile.Height);
-        if (pattern.Image is BitmapImage bitmap)
+        if (HasGaps(pattern) || pattern.Source is not null)
         {
-            using var frame = bitmap.GetCurrentFrame();
-            canvas.DrawImage(frame.Pixels, area, SkiaConversions.GetSampling(pattern.IsPixelated));
-        }
-        else if (pattern.Image is DrawnImage drawn)
-        {
-            if (hasGaps)
-            {
-                canvas.ClipRect(area);
-            }
-
-            canvas.Scale(tile.Width / drawn.Width, tile.Height / drawn.Height);
-            SkiaPainter.Draw(canvas, drawn.Drawing);
-        }
-        else if (pattern.Gradient is { } gradient)
-        {
-            using var paint = new SKPaint();
-            using var shader = CreateGradient(gradient, SKMatrix.Identity);
-            paint.Shader = shader;
-            canvas.DrawRect(area, paint);
+            canvas.ClipRect(new SKRect(0, 0, tile.Width, tile.Height));
         }
 
+        canvas.Scale(tile.Width / source.Width, tile.Height / source.Height);
+        canvas.Translate(-source.Left, -source.Top);
+        SkiaPainter.Draw(canvas, drawn.GetCurrentDrawing());
         using var recording = recorder.EndRecording();
         return recording.ToShader(
             SKShaderTileMode.Repeat,
@@ -149,5 +190,10 @@ internal static class SkiaShaders
             SKFilterMode.Linear,
             SKMatrix.CreateTranslation(tile.Left, tile.Top),
             bounds);
+    }
+
+    private static bool HasGaps(PatternFill pattern)
+    {
+        return pattern.Distance != pattern.Tile.Size;
     }
 }

@@ -15,6 +15,7 @@ using Std.Html.Layout.Inline;
 using Std.Html.Layout.Styles;
 using Std.Html.Painting.Geometry;
 using Std.Html.Painting.Layers;
+using Std.Html.Painting.Planes;
 
 namespace Std.Html.Painting.Outlines;
 
@@ -42,6 +43,22 @@ internal sealed class OutlineCollector
     {
         var collector = Create(node);
         collector.AddInline(block, offset, node, collector.IsLink(node));
+        return collector._rects;
+    }
+
+    // Everything that belongs to a link: its box, and the content that hangs over the edges
+    public static List<PhysicalRect> FindLinkAreas(BoxFragment box, PhysicalOffset offset)
+    {
+        var collector = new OutlineCollector(true);
+        collector.Add(box, offset, true);
+        return collector._rects;
+    }
+
+    // The same for an inline element
+    public static List<PhysicalRect> FindLinkAreas(BoxFragment block, PhysicalOffset offset, LayoutNode node)
+    {
+        var collector = new OutlineCollector(true);
+        collector.AddInline(block, offset, node, true);
         return collector._rects;
     }
 
@@ -99,7 +116,7 @@ internal sealed class OutlineCollector
         {
             if (includesAbsolute || !child.Fragment.Node.IsAbsolute)
             {
-                AddDescendant(child.Fragment, offset + child.Offset, includesAbsolute);
+                AddDescendant(box, offset, child.Fragment, offset + child.Offset, includesAbsolute);
             }
         }
     }
@@ -132,7 +149,7 @@ internal sealed class OutlineCollector
         {
             if (child.Fragment.Node.IsAbsolute && FindContainer(child.Fragment.Node) == node)
             {
-                AddDescendant(child.Fragment, offset + child.Offset, true);
+                AddDescendant(block, offset, child.Fragment, offset + child.Offset, true);
             }
         }
     }
@@ -141,7 +158,7 @@ internal sealed class OutlineCollector
     private static LayoutNode? FindContainer(LayoutNode node)
     {
         LayoutNode? container = node.Parent;
-        while (container is not null and not LayoutInline { ContainsAbsoluteBoxes: true } and not LayoutBox { Style.IsPositioned: true })
+        while (container is not null and not LayoutInline { ContainsAbsoluteBoxes: true } and not LayoutBox { ContainsAbsoluteBoxes: true })
         {
             container = container.Parent;
         }
@@ -159,6 +176,7 @@ internal sealed class OutlineCollector
             switch (item.Kind)
             {
                 case LineItemKind.Line:
+                case LineItemKind.Annotation:
                     break;
                 case LineItemKind.Text:
                 case LineItemKind.GeneratedText:
@@ -175,7 +193,7 @@ internal sealed class OutlineCollector
                     }
                     else
                     {
-                        AddDescendant(item.Box, offset + item.Rect.Offset, includesAbsolute);
+                        AddDescendant(block, offset, item.Box, offset + item.Rect.Offset, includesAbsolute);
                     }
 
                     i += item.DescendantCount;
@@ -215,14 +233,15 @@ internal sealed class OutlineCollector
             }
             else
             {
-                AddDescendant(inner.Box, offset + inner.Rect.Offset, includesAbsolute);
+                AddDescendant(block, offset, inner.Box, offset + inner.Rect.Offset, includesAbsolute);
             }
 
             i += inner.DescendantCount;
         }
     }
 
-    private void AddDescendant(BoxFragment box, PhysicalOffset offset, bool includesAbsolute)
+    // The parent is the box around the descendant.
+    private void AddDescendant(BoxFragment parent, PhysicalOffset parentOffset, BoxFragment box, PhysicalOffset offset, bool includesAbsolute)
     {
         if (box.Node is LayoutListMarker)
         {
@@ -242,7 +261,7 @@ internal sealed class OutlineCollector
             return;
         }
 
-        var matrix = TransformFactory.Create(box.Style, new PhysicalRect(offset, box.Size));
+        var matrix = PlaneTransform.FindMatrix(parent, parentOffset, box, offset);
         for (var i = start; i < _rects.Count; i++)
         {
             _rects[i] = PaintRect.FromExactRect(_rects[i]).Transform(matrix).ToPhysicalRect();

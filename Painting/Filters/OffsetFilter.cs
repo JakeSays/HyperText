@@ -12,4 +12,9 @@ internal sealed class OffsetFilter : PaintFilter
     {
         Offset = offset;
     }
+
+    protected override PaintRect Extend(PaintRect source)
+    {
+        return source.Move(Offset.X, Offset.Y);
+    }
 }

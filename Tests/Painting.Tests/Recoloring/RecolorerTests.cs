@@ -117,7 +117,10 @@ public sealed class RecolorerTests
     {
         var address = CreateAddress($"<rect width='40' height='40' fill='{fill}'/>");
         var steps = Render($"<div style='background: url({address})'>a</div>");
-        Assert.Equal(isUnchanged ? PaintColor.Black : LightText, FindTexts(steps)[0]);
+        var expected = isUnchanged
+            ? PaintColor.Black
+            : LightText;
+        Assert.Equal(expected, FindTexts(steps)[0]);
     }
 
     // A dark logo would disappear on the dark page. A light one already is on a dark area.

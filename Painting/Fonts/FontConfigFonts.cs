@@ -10,7 +10,7 @@ using SkiaSharp;
 
 namespace Std.Html.Painting.Fonts;
 
-// Finds fonts on Linux in the same way as Chromium. The interface of Skia accepts more substitutes, so the results would
+// Finds fonts on Linux with the rules of Chromium. The interface of Skia allows more substitutes, so the results would
 // differ.
 internal sealed class FontConfigFonts : SystemFonts
 {
@@ -44,12 +44,15 @@ internal sealed class FontConfigFonts : SystemFonts
 
             NativeFontConfig.Add(pattern, NativeFontConfig.Weight, FindWeight(traits.Weight));
             NativeFontConfig.Add(pattern, NativeFontConfig.Width, PatternWidths[(int)traits.Width - 1]);
-            NativeFontConfig.Add(pattern, NativeFontConfig.Slant, traits.IsItalic ? ItalicSlant : 0);
+            var slant = traits.IsItalic
+                ? ItalicSlant
+                : 0;
+            NativeFontConfig.Add(pattern, NativeFontConfig.Slant, slant);
             NativeFontConfig.Add(pattern, NativeFontConfig.Scalable, true);
             NativeFontConfig.Add(pattern, NativeFontConfig.FontWrapper, "SFNT");
             NativeFontConfig.Substitute(pattern);
 
-            // The settings can replace the family by another one, and then this is the one to look for.
+            // The settings can replace the family by another one, and then the search is for this one.
             var usedFamily = NativeFontConfig.GetText(pattern, NativeFontConfig.Family) ?? "";
             match = NativeFontConfig.Match(pattern);
             if (match != 0 && IsAcceptable(match, usedFamily, name))
@@ -90,8 +93,14 @@ internal sealed class FontConfigFonts : SystemFonts
         }
     }
 
-    public override SKTypeface? FindFallback(int character, FontTraits traits, string language)
+    public override SKTypeface? FindByFullName(string name)
     {
+        return FindByName(NativeFontConfig.PostScriptName, name) ?? FindByName(NativeFontConfig.FullName, name);
+    }
+
+    public override SKTypeface? FindFallback(FallbackRequest request)
+    {
+        var language = request.SearchLanguage;
         if (!_fallbacks.TryGetValue(language, out var fonts))
         {
             fonts = CreateFallbacks(language);
@@ -100,7 +109,7 @@ internal sealed class FontConfigFonts : SystemFonts
 
         foreach (var font in fonts)
         {
-            if (NativeFontConfig.HasCharacter(font.Characters, character))
+            if (NativeFontConfig.HasCharacter(font.Characters, request.Character))
             {
                 return LoadFont(font.Path, font.Index);
             }
@@ -109,7 +118,7 @@ internal sealed class FontConfigFonts : SystemFonts
         return null;
     }
 
-    // Fontconfig always finds some font, even if it does not have anything in common with the one that was asked for.
+    // Fontconfig always finds some font, even if it does not have anything in common with the requested one.
     private static bool IsAcceptable(nint match, string usedFamily, string family)
     {
         var isGeneral = family.Length == 0 || IsSame(family, "sans") || IsSame(family, "serif") || IsSame(family, "monospace");
@@ -173,7 +182,7 @@ internal sealed class FontConfigFonts : SystemFonts
         NativeFontConfig.Substitute(pattern);
         if (language.Length == 0)
         {
-            // Without this, the language of the user would have an influence.
+            // The language of the user would have an influence otherwise.
             NativeFontConfig.Remove(pattern, NativeFontConfig.Language);
         }
 
@@ -196,6 +205,27 @@ internal sealed class FontConfigFonts : SystemFonts
         }
 
         return fonts;
+    }
+
+    // In contrast to the search for a family, fontconfig does not suggest a substitute here.
+    private SKTypeface? FindByName(string property, string name)
+    {
+        var pattern = NativeFontConfig.CreatePattern();
+        NativeFontConfig.Add(pattern, property, name);
+        NativeFontConfig.Add(pattern, NativeFontConfig.Scalable, true);
+        var set = NativeFontConfig.ListAll(pattern, NativeFontConfig.File, NativeFontConfig.Index);
+        NativeFontConfig.DestroyPattern(pattern);
+        if (set == 0)
+        {
+            return null;
+        }
+
+        var patterns = NativeFontConfig.GetPatterns(set);
+        var typeface = patterns.Length == 0
+            ? null
+            : LoadFont(patterns[0]);
+        NativeFontConfig.DestroySet(set);
+        return typeface;
     }
 
     private SKTypeface? LoadFont(nint pattern)

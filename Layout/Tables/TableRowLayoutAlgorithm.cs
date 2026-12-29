@@ -18,7 +18,7 @@ internal static class TableRowLayoutAlgorithm
     public static LayoutResult Layout(LayoutTableRow row, ConstraintSpace space, BoxGeometry geometry)
     {
         var plan = space.TableOfRow!.Rows[space.TableIndex];
-        var builder = new BoxFragmentBuilder(row, space, geometry);
+        var builder = new BoxFragmentBuilder(row, space, geometry) { IsHidden = plan.IsCollapsed };
         var baseline = plan.Baseline;
         if (baseline is null)
         {
@@ -66,7 +66,9 @@ internal static class TableRowLayoutAlgorithm
                 baseline,
                 cellPlan.IsInitialBlockSizeIndefinite,
                 table.HasBlockSize,
-                space.IsMeasuring);
+                false);
+            cellSpace.IsMeasuring = space.IsMeasuring;
+            cellSpace.SharesAnnotationSpace = space.SharesAnnotationSpace;
             var result = cell.Layout(cellSpace);
             var offset = table.Columns[cellPlan.StartColumn].Offset - table.BorderSpacing.Inline;
             builder?.AddResult(result, new LogicalOffset(offset, LayoutUnit.Zero));

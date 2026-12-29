@@ -12,6 +12,9 @@ internal enum WordBreakMode : byte
     // Not between ideographs
     KeepAll,
 
+    // In Japanese text only between phrases, and as usual in all other languages
+    Phrase,
+
     // After every character
     BreakCharacter,
 }

@@ -108,7 +108,7 @@ internal sealed class EditorToolbar : WrapPanel
         AddToggle(CreateDecorated("S", TextDecorations.Strikethrough), "Strikethrough", EditCommands.ToggleStrikeThrough, static state => state.Text.StrikeThrough);
         AddToggle("x²", "Superscript", EditCommands.ToggleSuperscript, static state => state.Text.Superscript);
         AddToggle("x₂", "Subscript", EditCommands.ToggleSubscript, static state => state.Text.Subscript);
-        AddColors("A", "Text color", static color => color is { } usedColor ? EditCommands.SetTextColor(usedColor) : EditCommands.SetTextColor(Color.Black));
+        AddColors("A", "Text color", static color => EditCommands.SetTextColor(color ?? Color.Black));
         AddColors("🖍", "Highlight", EditCommands.SetHighlight);
         AddAlignment("⇤", "Align left", ParagraphAlignment.Left);
         AddAlignment("↔", "Center", ParagraphAlignment.Center);

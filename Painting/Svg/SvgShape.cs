@@ -17,7 +17,7 @@ internal sealed class SvgShape : SvgNode
     private readonly PaintRect? _fillBounds;
     private PaintRect? _strokeBounds;
 
-    // The path is null if the shape is not visible at all, for example a circle without a radius.
+    // The path is null if the shape is not visible at all, for example a circle whose radius is zero.
     public PaintPath? Path { get; }
 
     public StrokeStyle Stroke => field ??= SvgStrokes.Create(this);
@@ -47,9 +47,20 @@ internal sealed class SvgShape : SvgNode
     // From the coordinates of the shape to those in which the line has its fixed width. These only contain the screen scale.
     public Matrix3x2 FindFixedStrokeTransform()
     {
-        var transform = FindScreenTransform() * Matrix3x2.CreateScale(1 / Style.EffectiveZoom);
+        var transform = FindScreenTransform() * Matrix3x2.CreateScale(FindImageScale() / Style.EffectiveZoom);
         transform.Translation = Vector2.Zero;
         return transform;
+    }
+
+    private Vector2 FindImageScale()
+    {
+        var outermost = Parent;
+        while (outermost?.Parent is { } parent)
+        {
+            outermost = parent;
+        }
+
+        return (outermost as SvgRoot)?.ImageScale ?? Vector2.One;
     }
 
     // How much larger a symbol becomes because of the width of the line

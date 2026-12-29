@@ -76,6 +76,7 @@ internal sealed class LineBreakClasses
             "OP" => LineBreakClass.OpenPunctuation,
             "PO" => LineBreakClass.PostfixNumeric,
             "PR" => LineBreakClass.PrefixNumeric,
+            "QU" => LineBreakClass.Quotation,
             "SA" => LineBreakClass.ComplexContext,
             "SY" => LineBreakClass.BreakSymbol,
             _ => throw new InvalidDataException($"The class '{abbreviation}' is not defined."),

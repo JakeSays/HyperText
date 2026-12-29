@@ -42,12 +42,12 @@ internal sealed class SvgTextLayout
     }
 
     // The fragments are in the order from the left to the right.
-    public static List<SvgTextFragment> Create(SvgScene scene, SvgText text)
+    public static List<SvgTextFragment> Create(SvgScene scene, SvgText text, out LayoutBlock block)
     {
-        return new SvgTextLayout(scene, text).Create();
+        return new SvgTextLayout(scene, text).Create(out block);
     }
 
-    private List<SvgTextFragment> Create()
+    private List<SvgTextFragment> Create(out LayoutBlock block)
     {
         SetScale(_text.Root, _text.FindScreenScale());
         var content = CreateBlock(null).InlineContent;
@@ -86,6 +86,7 @@ internal sealed class SvgTextLayout
         }
 
         SvgTextPlacement.Place(_scene, _fragments, attributes);
+        block = content.Block;
         return visibleFragments;
     }
 

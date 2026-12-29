@@ -1,3 +1,4 @@
+using System;
 using System.Runtime.InteropServices;
 
 namespace Std.Html.Painting.Fonts;
@@ -16,6 +17,8 @@ internal static partial class NativeFontConfig
     public const string Weight = "weight";
     public const string Width = "width";
     public const string CharacterSet = "charset";
+    public const string FullName = "fullname";
+    public const string PostScriptName = "postscriptname";
 
     // The name on Linux. The number is that of the interface, which has not changed for decades.
     private const string LibraryName = "libfontconfig.so.1";
@@ -47,7 +50,10 @@ internal static partial class NativeFontConfig
 
     public static void Add(nint pattern, string property, bool value)
     {
-        FcPatternAddBool(pattern, property, value ? 1 : 0);
+        var number = value
+            ? 1
+            : 0;
+        FcPatternAddBool(pattern, property, number);
     }
 
     public static void Remove(nint pattern, string property)
@@ -106,6 +112,21 @@ internal static partial class NativeFontConfig
     public static nint Sort(nint pattern)
     {
         return FcFontSort(0, pattern, 0, 0, out _);
+    }
+
+    // The fonts that have all properties of the pattern, in any order. The new patterns only contain the other properties. The caller has to
+    // destroy the result.
+    public static nint ListAll(nint pattern, params ReadOnlySpan<string> properties)
+    {
+        var objects = FcObjectSetCreate();
+        foreach (var property in properties)
+        {
+            FcObjectSetAdd(objects, property);
+        }
+
+        var set = FcFontList(0, pattern, objects);
+        FcObjectSetDestroy(objects);
+        return set;
     }
 
     public static void DestroySet(nint set)
@@ -173,4 +194,16 @@ internal static partial class NativeFontConfig
 
     [LibraryImport(LibraryName)]
     private static partial void FcFontSetDestroy(nint set);
+
+    [LibraryImport(LibraryName)]
+    private static partial nint FcFontList(nint configuration, nint pattern, nint objects);
+
+    [LibraryImport(LibraryName)]
+    private static partial nint FcObjectSetCreate();
+
+    [LibraryImport(LibraryName, StringMarshalling = StringMarshalling.Utf8)]
+    private static partial int FcObjectSetAdd(nint objects, string property);
+
+    [LibraryImport(LibraryName)]
+    private static partial void FcObjectSetDestroy(nint objects);
 }

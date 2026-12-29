@@ -25,7 +25,7 @@ internal sealed class CssMathAnchor : CssMathNode
     public override bool IsIndependent => false;
 
     public CssMathAnchor(bool isSize, string? name, CssValue? side, CssValue? fallback)
-        : base(IsLength(fallback) ? CssMathCategory.Length : CssMathCategory.LengthPercentage)
+        : base(GetCategory(fallback))
     {
         IsSize = isSize;
         Name = name;
@@ -38,9 +38,18 @@ internal sealed class CssMathAnchor : CssMathNode
         return null;
     }
 
-    // The layout does not support anchors yet, so the other element never exists.
     public override CssMathNode Compute(CssValueContext context)
     {
+        if (context.FindAnchorLength(this) is { } length)
+        {
+            return CssMathNumber.Create(length, CssUnit.Pixel);
+        }
+
+        if (Fallback is null)
+        {
+            context.RejectAnchor();
+        }
+
         return Fallback?.Compute(context) switch
         {
             CssNumericValue number => CssMathNumber.Create(number.Number, number.Unit),
@@ -85,6 +94,13 @@ internal sealed class CssMathAnchor : CssMathNode
         }
 
         output.Append(')');
+    }
+
+    private static CssMathCategory GetCategory(CssValue? fallback)
+    {
+        return IsLength(fallback)
+            ? CssMathCategory.Length
+            : CssMathCategory.LengthPercentage;
     }
 
     private static bool IsLength(CssValue? fallback)

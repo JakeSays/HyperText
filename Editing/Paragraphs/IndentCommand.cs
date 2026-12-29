@@ -16,6 +16,13 @@ internal sealed class IndentCommand : ContentCommand
         _isOutdent = isOutdent;
     }
 
+    internal override int CountAddedLevels(EditSession session)
+    {
+        return _isOutdent
+            ? 0
+            : ListCommand.AddedLevelCount;
+    }
+
     protected override bool CanChange(EditSession session)
     {
         if (!_isOutdent)
@@ -59,9 +66,9 @@ internal sealed class IndentCommand : ContentCommand
         {
             editor.Lift(item);
         }
-        else if (!editor.Nest(item) && item.ParentElement is { Parent: not ListItemElement } list)
+        else if (!editor.Nest(item) && item.ParentElement is { Parent: not (ListItemElement or OrderedListElement or UnorderedListElement) } list)
         {
-            // The first item does not have another one above, so the whole list moves.
+            // The first item does not have another one above, so the whole list moves. An inner list only moves together with the item above it.
             Indentation.Set(session, list, Indentation.Find(session, list) + Indentation.Step);
         }
     }

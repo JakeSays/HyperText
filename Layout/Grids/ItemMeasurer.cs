@@ -6,6 +6,7 @@
 using System;
 using Std.Html.Css;
 using Std.Html.Layout.Constraints;
+using Std.Html.Layout.Forms;
 using Std.Html.Layout.Fragments;
 using Std.Html.Layout.Geometry;
 using Std.Html.Layout.Sizing;
@@ -127,9 +128,10 @@ internal sealed class ItemMeasurer
         var minimum = _isInlineSize
             ? _style.LogicalMinWidth
             : _style.LogicalMinHeight;
+        var contentStyle = LayoutFieldset.FindContentBox(_item.Box)!.Style;
         var isScrollable = _isInlineSize
-            ? _style.IsScrollableInline
-            : _style.IsScrollableBlock;
+            ? contentStyle.IsScrollableInline
+            : contentStyle.IsScrollableBlock;
         return minimum.HasAuto
             && !isScrollable
             && _itemAxis.HasTraits(TrackTraits.AutomaticMinimum)

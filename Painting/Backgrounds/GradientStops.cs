@@ -24,6 +24,9 @@ internal sealed class GradientStops
 {
     // How many stops replace a transition in another color space
     private const int StepCount = 16;
+
+    // The same if the transition goes around the circle of hues, where the screen cannot show all colors
+    private const int HueStepCount = 64;
     private const float FullPercentage = 100;
 
     private readonly List<(float Position, CssColor Color)> _stops = [];
@@ -37,7 +40,7 @@ internal sealed class GradientStops
     {
     }
 
-    // The length is that of the gradient in pixels. Positions of a conic gradient are angles, so the length does not matter.
+    // The length is that of the gradient in pixels, or the degrees of the whole circle for a conic gradient.
     public static GradientStops Create(CssGradientValue gradient, ComputedStyle style, float length)
     {
         var result = new GradientStops();
@@ -84,9 +87,10 @@ internal sealed class GradientStops
 
     public PaintColor LastColor => PaintColor.Create(_stops[^1].Color);
 
-    // A circle cannot start with a negative radius, so the gradient has to start at the center.
-    public void CutNegativePositions(CssColorInterpolation method)
+    // A circle cannot start with a negative radius, so the gradient has to start at the center. All transitions are simple here.
+    public void CutNegativePositions()
     {
+        var method = new CssColorInterpolation(CssColorSpace.Srgb, CssHueInterpolation.Shorter);
         for (var i = 0; i < _stops.Count; i++)
         {
             var (position, color) = _stops[i];
@@ -111,7 +115,7 @@ internal sealed class GradientStops
     }
 
     // The color space for the transitions. Colors in the forms of the past use the usual one of the screen.
-    public static CssColorInterpolation FindMethod(CssGradientValue gradient)
+    private static CssColorInterpolation FindMethod(CssGradientValue gradient)
     {
         if (gradient.Interpolation is { } interpolation)
         {
@@ -120,7 +124,7 @@ internal sealed class GradientStops
 
         foreach (var stop in gradient.Stops)
         {
-            if (stop.Color is CssColorValue color && !CssColorSpaces.IsLegacy(color.Color.Space))
+            if (stop.Color is CssColorValue { Color.IsLegacy: false })
             {
                 return CssColorInterpolation.Default;
             }
@@ -168,12 +172,46 @@ internal sealed class GradientStops
                 continue;
             }
 
-            // A position without a color moves the middle of the transition.
+            // A position that lacks a color moves the middle of the transition.
             var next = (Position: positions[i + 1], Color: FindColor(gradient.Stops[i + 1].Color!, style));
             AddHint(positions[i], next.Position, next.Color, method);
         }
 
+        CompleteColors(method.Space);
         AddTransitions(method);
+    }
+
+    // The missing parts of a color come from its neighbors. Between two of them, the stop has two colors.
+    private void CompleteColors(CssColorSpace space)
+    {
+        if (_stops.Count == 1)
+        {
+            return;
+        }
+
+        var stops = new List<(float Position, CssColor Color)>(_stops.Count);
+        for (var i = 0; i < _stops.Count; i++)
+        {
+            var (position, color) = _stops[i];
+            CssColor? before = i > 0
+                ? color.Complete(_stops[i - 1].Color, space) ?? color
+                : null;
+            CssColor? after = i < _stops.Count - 1
+                ? color.Complete(_stops[i + 1].Color, space) ?? color
+                : null;
+            if (before is { } left)
+            {
+                stops.Add((position, left));
+            }
+
+            if (after is { } right && right != before)
+            {
+                stops.Add((position, right));
+            }
+        }
+
+        _stops.Clear();
+        _stops.AddRange(stops);
     }
 
     private static float[] FindPositions(ImmutableArray<CssColorStop> stops, float length)
@@ -227,7 +265,6 @@ internal sealed class GradientStops
 
     private static float FindPosition(CssValue value, float length)
     {
-        const float FullCircle = 360;
         if (value is CssNumericValue number)
         {
             if (number.IsPercentage)
@@ -237,7 +274,7 @@ internal sealed class GradientStops
 
             if (CssUnits.GetCategory(number.Unit) is CssMathCategory.Angle)
             {
-                return (float)(number.Number * CssUnits.GetCanonicalFactor(number.Unit)) / FullCircle;
+                return (float)(number.Number * CssUnits.GetCanonicalFactor(number.Unit)) / length;
             }
         }
 
@@ -300,23 +337,27 @@ internal sealed class GradientStops
         }
     }
 
-    // Skia only knows the simplest way between two colors: the numbers of the screen without a relation to the opacity.
+    // Skia only knows the simplest way between two colors: the numbers of the screen, which do not depend on the opacity.
     private void AddTransitions(CssColorInterpolation method)
     {
+        var stepCount = CssColorSpaces.HasChroma(method.Space)
+            ? HueStepCount
+            : StepCount;
         for (var i = _stops.Count - 1; i > 0; i--)
         {
             var (start, startColor) = _stops[i - 1];
             var (end, endColor) = _stops[i];
-            var isSimple = start == end || startColor == endColor || (method.Space is CssColorSpace.Srgb && startColor.Alpha == endColor.Alpha);
+            var hasOneColor = startColor == endColor && method.Hue is not CssHueInterpolation.Longer;
+            var isSimple = start == end || hasOneColor || (method.Space is CssColorSpace.Srgb && startColor.Alpha == endColor.Alpha);
             if (isSimple)
             {
                 continue;
             }
 
-            var steps = new List<(float Position, CssColor Color)>(StepCount - 1);
-            for (var k = 1; k < StepCount; k++)
+            var steps = new List<(float Position, CssColor Color)>(stepCount - 1);
+            for (var k = 1; k < stepCount; k++)
             {
-                var part = (float)k / StepCount;
+                var part = (float)k / stepCount;
                 steps.Add((float.Lerp(start, end, part), CssColor.Interpolate(method, startColor, endColor, part)));
             }
 

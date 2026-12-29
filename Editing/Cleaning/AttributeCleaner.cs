@@ -65,6 +65,7 @@ internal static class AttributeCleaner
                 case HtmlAttribute.Action:
                 case HtmlAttribute.Background:
                 case HtmlAttribute.Cite:
+                case HtmlAttribute.Data when source is ObjectElement:
                 case HtmlAttribute.Formaction:
                 case HtmlAttribute.Href:
                 case HtmlAttribute.Longdesc:

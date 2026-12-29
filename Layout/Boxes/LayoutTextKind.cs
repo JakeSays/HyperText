@@ -10,7 +10,7 @@ internal enum LayoutTextKind : byte
     // The element "wbr", where a line can end within a word
     BreakOpportunity,
 
-    // The marks of list items, which the painter draws without a font
+    // The marks of list items, which do not need a font
     Disc,
     Circle,
     Square,

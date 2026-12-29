@@ -2,6 +2,7 @@ using System;
 using Std.Html.Css.Selectors;
 using Std.Html.Dom;
 using Std.Html.Layout.Constraints;
+using Std.Html.Layout.Fragmentation;
 using Std.Html.Layout.Fragments;
 using Std.Html.Layout.Geometry;
 using Std.Html.Layout.Sizing;
@@ -32,7 +33,7 @@ internal sealed class LayoutTableColumn : LayoutBox
         }
     }
 
-    protected override LayoutResult Layout(ConstraintSpace space, BoxGeometry geometry)
+    protected override LayoutResult Layout(ConstraintSpace space, BoxGeometry geometry, BreakInput input)
     {
         throw new InvalidOperationException("A column does not have a layout.");
     }

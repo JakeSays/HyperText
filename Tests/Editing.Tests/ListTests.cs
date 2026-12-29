@@ -31,7 +31,11 @@ public sealed class ListTests
     [InlineData("<ul><li>a</li><li>b[]</li><li>c</li></ul>", "<ul><li>a</li></ul><div>b[]</div><ul><li>c</li></ul>")]
     [InlineData("<ul><li>[a</li><li>b]</li></ul>", "<div>[a</div><div>b]</div>")]
     [InlineData("<ul><li>a<ul><li>b[]</li></ul></li></ul>", "<ul><li>a</li></ul><div>b[]</div>")]
-    [InlineData("<ul><li>a[]<ul><li>b</li></ul></li></ul>", "<div>a[]</div><ul><li>b</li></ul>")]
+    // The items below another one keep their level.
+    [InlineData("<ul><li>a[]<ul><li>b</li></ul></li></ul>", "<div>a[]</div><ul><ul><li>b</li></ul></ul>")]
+    [InlineData("<ul><li>[a<ul><li>b]</li></ul></li><li>c</li></ul>", "<div>[a</div><div>b]</div><ul><li>c</li></ul>")]
+    [InlineData("<ul><li>a<ul><li>b[]</li></ul>c</li></ul>", "<ul><li>a</li></ul><div>b[]</div><ul><li>c</li></ul>")]
+    [InlineData("<ul>\n<li>a\n<ul>\n<li>b[]</li>\n</ul>\n</li>\n</ul>", "<ul><li>a\n</li></ul><div>b[]</div>")]
     public void RemovesList(string markup, string expected)
     {
         EditedMessage.Check(markup, expected, EditCommands.ToggleBulletedList);
@@ -43,6 +47,19 @@ public sealed class ListTests
     [InlineData("<ul><li>[a</li><li>b]</li></ul>", "<ol><li>[a</li><li>b]</li></ol>")]
     [InlineData("<ol><li>a</li><li>b[]</li><li>c</li></ol>", "<ol><li>a</li></ol><div>b[]</div><ol start=\"2\"><li>c</li></ol>")]
     [InlineData("<div>[a</div><ul><li>b]</li></ul>", "<ol><li>[a</li><li>b]</li></ol>")]
+    // The numbers go on after the paragraph, on each level.
+    [InlineData(
+        "<ol><li>a<ol><li>b</li><li>c[]</li><li>d</li></ol></li><li>e</li></ol>",
+        "<ol><li>a<ol><li>b</li></ol></li></ol><div>c[]</div><ol start=\"2\"><ol start=\"2\"><li>d</li></ol><li>e</li></ol>")]
+    [InlineData(
+        "<ol><li>a</li><ol><li>b[]</li><li>c</li></ol><li>d</li></ol>",
+        "<ol><li>a</li></ol><div>b[]</div><ol start=\"2\"><ol><li>c</li></ol><li>d</li></ol>")]
+    [InlineData(
+        "<ol><li>a</li><li>b[]<ol><li>c</li></ol></li><li>d</li></ol>",
+        "<ol><li>a</li></ol><div>b[]</div><ol start=\"2\"><ol><li>c</li></ol><li>d</li></ol>")]
+    [InlineData(
+        "<ol><li style=\"color: red\">a<ol><li>b[]</li><li>c</li></ol></li></ol>",
+        "<ol><li style=\"color: red\">a</li></ol><div style=\"color: rgb(255, 0, 0)\">b[]</div><ol start=\"2\"><ol style=\"color: rgb(255, 0, 0)\"><li>c</li></ol></ol>")]
     public void TogglesNumbers(string markup, string expected)
     {
         EditedMessage.Check(markup, expected, EditCommands.ToggleNumberedList);
@@ -102,6 +119,8 @@ public sealed class ListTests
     [InlineData("<ul><li>a</li><li>[b</li><li>c]</li></ul>", "<ul><li>a<ul><li>[b</li><li>c]</li></ul></li></ul>")]
     [InlineData("<ul><li>a</li><li>b[]<ul><li>c</li></ul></li></ul>", "<ul><li>a<ul><li>b[]<ul><li>c</li></ul></li></ul></li></ul>")]
     [InlineData("<ul><li>a[]</li></ul>", "<ul style=\"margin-left: 40px\"><li>a[]</li></ul>")]
+    [InlineData("<ul><li>a<ul><li>b[]</li></ul></li></ul>", "<ul><li>a<ul><li>b[]</li></ul></li></ul>")]
+    [InlineData("<ul><li>a</li><ul><li>b[]</li></ul></ul>", "<ul><li>a</li><ul><li>b[]</li></ul></ul>")]
     [InlineData("<div>a[]</div>", "<div style=\"margin-left: 40px\">a[]</div>")]
     [InlineData("<div dir=\"rtl\" style=\"margin-right: 40px\">a[]</div>", "<div dir=\"rtl\" style=\"margin-right: 80px\">a[]</div>")]
     public void Indents(string markup, string expected)
@@ -114,6 +133,10 @@ public sealed class ListTests
     [InlineData("<ul><li>a<ul><li>b[]</li><li>c</li></ul></li><li>d</li></ul>", "<ul><li>a</li><li>b[]<ul><li>c</li></ul></li><li>d</li></ul>")]
     [InlineData("<ul><li>a</li><ul><li>b[]</li><li>c</li></ul></ul>", "<ul><li>a</li><li>b[]</li><ul><li>c</li></ul></ul>")]
     [InlineData("<ul><li>a[]</li></ul>", "<div>a[]</div>")]
+    // The items below another one move along with it.
+    [InlineData("<ol><li>a[]<ol><li>b</li></ol></li><li>c</li></ol>", "<div>a[]</div><ol><li>b</li><li>c</li></ol>")]
+    [InlineData("<ol><li>a</li><li>b[]<ol><li>c</li></ol></li></ol>", "<ol><li>a</li></ol><div>b[]</div><ol start=\"2\"><li>c</li></ol>")]
+    [InlineData("<ul><li>a<ul><li>b[]</li></ul>c</li></ul>", "<ul><li>a</li><li>b[]<br>c</li></ul>")]
     [InlineData("<div style=\"margin-left: 80px\">a[]</div>", "<div style=\"margin-left: 40px\">a[]</div>")]
     [InlineData("<div style=\"margin-left: 40px\">a[]</div>", "<div>a[]</div>")]
     [InlineData("<blockquote style=\"margin: 0 0 0 40px; border: none\"><div>a</div><div>b[]</div></blockquote>", "<blockquote style=\"margin: 0 0 0 40px; border: none\"><div>a</div></blockquote><div>b[]</div>")]
@@ -125,6 +148,9 @@ public sealed class ListTests
     [Theory]
     [InlineData("<ul><li>a</li><li>[]<br></li></ul>", "<ul><li>a</li></ul><div>[]<br></div>")]
     [InlineData("<ul><li>a<ul><li>b</li><li>[]<br></li></ul></li></ul>", "<ul><li>a<ul><li>b</li></ul></li><li>[]<br></li></ul>")]
+    [InlineData("<ul><li>a</li><li>[]<br></li><li>b</li></ul>", "<ul><li>a</li></ul><div>[]<br></div><ul><li>b</li></ul>")]
+    [InlineData("<ul><li>a</li><li>[b]</li><li>c</li></ul>", "<ul><li>a</li></ul><div>[]<br></div><ul><li>c</li></ul>")]
+    [InlineData("<dl><dt>a</dt><dd>[]<br></dd><dt>b</dt></dl>", "<dl><dt>a</dt></dl><div>[]<br></div><dl><dt>b</dt></dl>")]
     public void EnterInEmptyItemLeavesList(string markup, string expected)
     {
         EditedMessage.Check(markup, expected, EditCommands.InsertParagraph);
@@ -132,6 +158,7 @@ public sealed class ListTests
 
     [Theory]
     [InlineData("<ul><li>a</li><li>[]b</li></ul>", "<ul><li>a</li></ul><div>[]b</div>")]
+    [InlineData("<ul><li>a</li><li>[]</li></ul>", "<ul><li>a</li></ul><div>[]<br></div>")]
     [InlineData("<ul><li>a<ul><li>[]b</li></ul></li></ul>", "<ul><li>a</li><li>[]b</li></ul>")]
     [InlineData("<ul><li><div>a</div><div>[]b</div></li></ul>", "<ul><li><div>a[]b</div></li></ul>")]
     public void BackspaceRemovesBullet(string markup, string expected)

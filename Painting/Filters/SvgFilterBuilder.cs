@@ -107,17 +107,17 @@ internal sealed class SvgFilterBuilder
         return _lastResult;
     }
 
-    // Without a name, the input is the result before this element.
+    // If the name is missing, the input is the result before this element.
     private FilterResult FindInput(string name)
     {
         return _results.GetValueOrDefault(name) ?? _lastResult ?? _source;
     }
 
-    // The result is null for an element that has no effect at all.
+    // The result is null for an element that does not have any effect.
     private FilterResult? Create(SvgFilterPrimitiveElement element)
     {
         var style = _scene.Styles.GetStyle(element).Style;
-        var isLinear = style.Shape.ColorInterpolationFilters is not CssValueKeyword.Srgb;
+        var isLinear = IsLinear(element, style);
         switch (element)
         {
             case SvgFilterBlendElement blend:
@@ -186,6 +186,21 @@ internal sealed class SvgFilterBuilder
         }
     }
 
+    // Whether an element calculates with the light instead of the usual colors. As in Chromium, only attributes count if the element is not displayed, and
+    // the usual colors are the default then.
+    private bool IsLinear(SvgFilterPrimitiveElement element, ComputedStyle style)
+    {
+        const string Attribute = "color-interpolation-filters";
+        const string LinearValue = "linearRGB";
+        if (SvgScene.IsRendered(element))
+        {
+            return style.Shape.ColorInterpolationFilters is not CssValueKeyword.Srgb;
+        }
+
+        var value = FindText(element, Attribute) ?? FindText(_element, Attribute);
+        return value is not null && value.AsSpan().Trim().Equals(LinearValue, StringComparison.OrdinalIgnoreCase);
+    }
+
     private FilterResult Create(
         SvgFilterPrimitiveElement element,
         FilterResult input,
@@ -229,11 +244,21 @@ internal sealed class SvgFilterBuilder
             0,
             FullSize,
             _target.FilterViewport);
-        return PaintRect.FromSize(
-            x is null ? region.Left : rect.Left,
-            y is null ? region.Top : rect.Top,
-            width is null ? region.Width : rect.Width,
-            height is null ? region.Height : rect.Height);
+
+        // Each missing attribute has the value of the whole area.
+        var usedLeft = x is null
+            ? region.Left
+            : rect.Left;
+        var usedTop = y is null
+            ? region.Top
+            : rect.Top;
+        var usedWidth = width is null
+            ? region.Width
+            : rect.Width;
+        var usedHeight = height is null
+            ? region.Height
+            : rect.Height;
+        return PaintRect.FromSize(usedLeft, usedTop, usedWidth, usedHeight);
     }
 
     // The visible part of the area, in the coordinates of the layer
@@ -354,7 +379,7 @@ internal sealed class SvgFilterBuilder
         }
     }
 
-    // A wrong number of values has no effect.
+    // A wrong number of values does not have any effect.
     private static ImmutableArray<float> FindMatrix(SvgFilterColorMatrixElement element)
     {
         var values = element.Values;
@@ -494,7 +519,7 @@ internal sealed class SvgFilterBuilder
         return new FilterResult(filter, isLinear, subregion, false, isPrivate);
     }
 
-    // Without a constant, Chromium treats the surface as dull.
+    // If the constant is missing, Chromium treats the surface as dull.
     private FilterResult CreateSpecularLighting(SvgFilterSpecularLightingElement element, ComputedStyle style, bool isLinear)
     {
         const float MaximumShininess = 128;
@@ -636,17 +661,18 @@ internal sealed class SvgFilterBuilder
 
     private PaintFilter? CreateFileFilter(SvgFilterImageElement element, PaintRect destination, PaintRect area)
     {
+        // An SVG file first gets a size with its own ratio, so that it can fit like a picture with pixels.
         if (_scene.Images.FindContent(element) is not { Image: ImageFile file }
-            || file.GetImage(destination.Size, _target.FilterScale, false) is not { } image)
+            || file.GetImage(file.CreateContent(1).FindSize(destination.Size), _target.FilterScale, false) is not { } image)
         {
             return null;
         }
 
         var source = new PaintRect(0, 0, image.Width, image.Height);
         var place = destination;
+        SvgViewBoxes.FitImage(element.AspectRatio, ref source, ref place);
         if (image is BitmapImage bitmap)
         {
-            SvgViewBoxes.FitImage(element.AspectRatio, ref source, ref place);
             var visiblePlace = place.Intersect(area);
             var scale = source.Size / place.Size;
             var offset = source.TopLeft + ((visiblePlace.TopLeft - place.TopLeft) * scale);

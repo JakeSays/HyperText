@@ -13,6 +13,7 @@ public sealed class InsertContentTests
     [InlineData("<div>a[]</div>", "<a href=\"y\">x</a>", "<div>a<a href=\"y\">x[]</a></div>")]
     [InlineData("<div><a href=\"y\">a[]</a></div>", "x", "<div><a href=\"y\">a</a>x[]</div>")]
     [InlineData("<div><a href=\"y\">a[]b</a></div>", "<a href=\"z\">x</a>", "<div><a href=\"y\">a</a><a href=\"z\">x[]</a><a href=\"y\">b</a></div>")]
+    [InlineData("<div><a name=\"y\">a[]b</a></div>", "<a href=\"z\">x</a>", "<div><a name=\"y\">a</a><a href=\"z\">x[]</a><a name=\"y\">b</a></div>")]
     [InlineData("<div>a[]b</div>", "<img src=\"y\">", "<div>a<img src=\"y\">[]b</div>")]
     [InlineData("[]", "x", "<div>x[]</div>")]
     public void InsertsPartsOfALine(string markup, string content, string expected)
@@ -33,7 +34,42 @@ public sealed class InsertContentTests
     [InlineData("<div>a[]</div>", "x<p>y</p>z", "<div>ax</div><p>y</p><div>z[]</div>")]
     [InlineData("<p style=\"color: red\">a[]</p>", "x<p>y</p>z", "<p style=\"color: red\">ax</p><p>y</p><p style=\"color: red\">z[]</p>")]
     [InlineData("[]", "<p>x</p>", "<p>x[]</p>")]
+    [InlineData("[]", "<div class=\"y\"></div><p>x</p>", "<div class=\"y\"></div><p>x[]</p>")]
+    [InlineData(
+        "<a href=\"y\"><p>a[]b</p></a>",
+        "<p>c</p><p><a href=\"z\">x</a></p>",
+        "<p><a href=\"y\">a</a>c</p><p><a href=\"z\">x[]</a><a href=\"y\">b</a></p>")]
     public void InsertsParagraphs(string markup, string content, string expected)
+    {
+        EditedMessage.Check(markup, expected, new InsertContentCommand(content));
+    }
+
+    // A link around whole paragraphs moves into their lines, so that the line with the caret stays a single one.
+    [Theory]
+    [InlineData(
+        "<a href=\"y\"><p>a[]b</p></a>",
+        "<a href=\"z\">x</a>",
+        "<p><a href=\"y\">a</a><a href=\"z\">x[]</a><a href=\"y\">b</a></p>")]
+    [InlineData(
+        "<a href=\"y\"><p>a[]</p></a>",
+        "<a href=\"z\">x</a>",
+        "<p><a href=\"y\">a</a><a href=\"z\">x[]</a></p>")]
+    [InlineData(
+        "<a href=\"y\" id=\"i\" style=\"color: red\"><p>c</p>\n<p>a[]b</p>d<br>e</a>",
+        "1<a href=\"z\">x</a>2",
+        "<p><a href=\"y\" style=\"color: red\" id=\"i\">c</a></p>\n<p><a href=\"y\" style=\"color: red\">a</a>1<a href=\"z\">x</a>2[]"
+            + "<a href=\"y\" style=\"color: red\">b</a></p><a href=\"y\" style=\"color: red\">d<br>e</a>")]
+    [InlineData(
+        "<a href=\"y\"><b><div>a[]b</div></b><img src=\"i\"></a>",
+        "<a href=\"z\">x</a>",
+        "<b><div><a href=\"y\">a</a><a href=\"z\">x[]</a><a href=\"y\">b</a></div></b><a href=\"y\"><img src=\"i\"></a>")]
+    [InlineData(
+        "<a href=\"y\"><table><tbody><tr><td>c</td><td>a[]b</td></tr></tbody></table></a>",
+        "<a href=\"z\">x</a>",
+        "<table><tbody><tr><td><a href=\"y\">c</a></td><td><a href=\"y\">a</a><a href=\"z\">x[]</a><a href=\"y\">b</a></td></tr></tbody></table>")]
+    // Content that lacks links leaves the old link as it is.
+    [InlineData("<a href=\"y\"><p>a[]b</p></a>", "x", "<a href=\"y\"><p>ax[]b</p></a>")]
+    public void LinkMovesIntoLines(string markup, string content, string expected)
     {
         EditedMessage.Check(markup, expected, new InsertContentCommand(content));
     }

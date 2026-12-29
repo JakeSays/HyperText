@@ -6,7 +6,6 @@ using Std.Html.Layout.Geometry;
 using Std.Html.Painting.Display;
 using Std.Html.Painting.Fonts;
 using Std.Html.Painting.Text;
-using Std.Html.Style;
 using Std.Html.Style.Values;
 
 namespace Std.Html.Painting.Svg;
@@ -18,10 +17,11 @@ internal sealed class SvgDecorationPainter
     private readonly ImmutableArray<TextDecoration> _decorations;
     private readonly DecoratingBox[] _boxes;
 
-    // The origin is the upper left corner of the text, and the baseline is the start of the letters.
+    // The origin is the upper left corner of the text, and the baseline is the start of the letters. The series is null if it does not have an effect.
     public SvgDecorationPainter(
         DisplayListBuilder list,
-        ComputedStyle style,
+        DecorationSeries? series,
+        SvgTextFragment fragment,
         SkiaFontProvider fonts,
         List<SvgTextPaint> paints,
         Vector2 origin,
@@ -29,10 +29,16 @@ internal sealed class SvgDecorationPainter
         ImmutableArray<GlyphBlock> glyphs,
         Vector2 baseline)
     {
+        var style = fragment.Span.ScaledStyle;
         _decorations = style.Text.Decorations;
         var offset = new PhysicalOffset(LayoutUnit.FromPixels(origin.X), LayoutUnit.FromPixels(origin.Y));
         _boxes = new DecoratingBox[_decorations.Length];
         Array.Fill(_boxes, new DecoratingBox(offset, style, fonts));
+        for (var i = 0; series is not null && i < _boxes.Length; i++)
+        {
+            _boxes[i] = new DecoratingBox(_boxes[i], series.FindPart(fragment.VisualIndex, i));
+        }
+
         _painter = new DecorationPainter(list, style, offset, width, default, [], glyphs, baseline, _boxes[0].Font.Ascent, paints);
     }
 

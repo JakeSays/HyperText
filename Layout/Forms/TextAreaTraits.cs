@@ -7,6 +7,7 @@ using System;
 using Std.Html.Css;
 using Std.Html.Layout.Boxes;
 using Std.Html.Layout.Geometry;
+using Std.Html.Layout.Scrolling;
 using Std.Html.Layout.Styles;
 
 namespace Std.Html.Layout.Forms;
@@ -35,7 +36,7 @@ internal sealed class TextAreaTraits : FieldTraits
 
         var size = LayoutUnit.FromPixels(MathF.Ceiling(CharacterWidths.GetAverage(box.Tree.Fonts, box.Style) * _columnCount));
         return box.Style.HasBlockScrollbar
-            ? size + box.Tree.ScrollbarSize
+            ? size + ScrollbarRules.FindUsualThickness(box)
             : size;
     }
 
@@ -52,7 +53,7 @@ internal sealed class TextAreaTraits : FieldTraits
             ? box.Style.Box.OverflowX
             : box.Style.Box.OverflowY;
         return overflow is CssValueKeyword.Scroll
-            ? size + box.Tree.ScrollbarSize
+            ? size + ScrollbarRules.FindUsualThickness(box)
             : size;
     }
 }

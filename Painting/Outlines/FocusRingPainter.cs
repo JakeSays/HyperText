@@ -30,14 +30,31 @@ internal static class FocusRingPainter
         var width = strokeWidth / 3 * 2;
         var innerWidth = (int)MathF.Ceiling(strokeWidth / 3);
         var ringDistance = FindDistance(style, distance);
-        var radii = FindRadii(style, box, distance);
         var outerColor = style.IsDark
             ? PaintColor.Create(CssColor.CreateFromBytes(DarkColor))
             : PaintColor.White;
-        DrawLine(list, rects, width, ringDistance + innerWidth, radii, outerColor);
+        if (BorderPath.Find(style, box) is { } path)
+        {
+            list.DrawOutline(path.Expand(ringDistance + innerWidth), width, null, outerColor);
+            list.DrawOutline(path.Expand(ringDistance), width, null, FindColor(style));
+            return;
+        }
+
+        var radii = FindRadii(style, box, distance);
+        var curves = FindCurves(style, box);
+        DrawLine(list, rects, width, ringDistance + innerWidth, radii, curves, outerColor);
 
         // This line also covers a part of the other one, so that both touch each other.
-        DrawLine(list, rects, width, ringDistance, radii, FindColor(style));
+        DrawLine(list, rects, width, ringDistance, radii, curves, FindColor(style));
+    }
+
+    // The form of the corners, or null if they are round. The result starts with the radii at the edge of the box.
+    private static CornerCurves? FindCurves(ComputedStyle style, PhysicalRect box)
+    {
+        var border = BorderShapes.GetBorder(style, box, BoxSides.All);
+        return border.HasRoundCurves
+            ? null
+            : border.Curves?.WithOrigin(border.Rect, FindRadii(style, box, 0));
     }
 
     // The ring around a part of an image map can have any shape, and only consists of a single line.
@@ -117,7 +134,14 @@ internal static class FocusRingPainter
         }
     }
 
-    private static void DrawLine(DisplayListBuilder list, List<PaintRect> rects, float width, int distance, CornerRadii radii, PaintColor color)
+    private static void DrawLine(
+        DisplayListBuilder list,
+        List<PaintRect> rects,
+        float width,
+        int distance,
+        CornerRadii radii,
+        CornerCurves? curves,
+        PaintColor color)
     {
         var edge = RightAnglePath.Create(rects, distance, 0);
         if (edge.IsEmpty)
@@ -127,7 +151,8 @@ internal static class FocusRingPainter
 
         if (edge.Rectangle is { } rect)
         {
-            list.DrawOutline(new RoundedRect(rect, radii), width, null, color);
+            var usedCurves = curves?.WithOrigin(rect.Expand(-distance), curves.OriginRadii);
+            list.DrawOutline(new RoundedRect(rect, radii, usedCurves), width, null, color);
         }
         else if (radii.Equals(new CornerRadii(radii.TopLeft.X)))
         {

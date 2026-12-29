@@ -12,6 +12,7 @@
     </ItemGroup>
 
     <ItemGroup>
+        <ProjectReference Include="../../Css/Std.Html.Css.csproj" />
         <ProjectReference Include="../../Parsing/Std.Html.Parsing.csproj" />
     </ItemGroup>
 

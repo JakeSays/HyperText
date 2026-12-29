@@ -15,8 +15,10 @@ namespace Std.Html.Editing.Formats;
 internal sealed class InheritedFormat : CharacterFormat
 {
     // A font is bold from this weight on.
-    private const float BoldWeight = 600;
+    private const float MinimumBoldWeight = 600;
 
+    private const float NormalWeight = 400;
+    private const float BoldWeight = 700;
     private const string On = "on";
 
     public static readonly InheritedFormat Bold = new(
@@ -25,7 +27,9 @@ internal sealed class InheritedFormat : CharacterFormat
         null,
         HtmlTag.B,
         "normal",
-        static style => style.Font.FontWeight >= BoldWeight ? On : null);
+        static style => style.Font.FontWeight >= MinimumBoldWeight
+            ? On
+            : null);
 
     public static readonly InheritedFormat Italic = new(
         CssPropertyId.FontStyle,
@@ -33,7 +37,9 @@ internal sealed class InheritedFormat : CharacterFormat
         null,
         HtmlTag.I,
         "normal",
-        static style => style.Font.FontStyle is CssKeywordValue { Keyword: CssValueKeyword.Normal or CssValueKeyword.Initial } ? null : On);
+        static style => style.Font.FontStyle is CssKeywordValue { Keyword: CssValueKeyword.Normal or CssValueKeyword.Initial }
+            ? null
+            : On);
 
     public static readonly InheritedFormat Font = new(
         CssPropertyId.FontFamily,
@@ -41,7 +47,9 @@ internal sealed class InheritedFormat : CharacterFormat
         HtmlAttribute.Face,
         null,
         null,
-        static style => style.Font.FontFamily is CssKeywordValue { Keyword: CssValueKeyword.Initial } ? null : style.Font.FontFamily.ToString());
+        static style => style.Font.FontFamily is CssKeywordValue { Keyword: CssValueKeyword.Initial }
+            ? null
+            : style.Font.FontFamily.ToString());
 
     public static readonly InheritedFormat Size = new(
         CssPropertyId.FontSize,
@@ -103,9 +111,9 @@ internal sealed class InheritedFormat : CharacterFormat
 
         foreach (var format in (InheritedFormat[])[Bold, Italic, Font, Size, Color])
         {
-            var value = format.FindValueIn(tree, parent);
-            if (value != format.FindValueIn(tree, newParent)
-                && value == format.FindValueIn(tree, element)
+            var value = format.FindExactValueIn(tree, parent);
+            if (value != format.FindExactValueIn(tree, newParent)
+                && value == format.FindExactValueIn(tree, element)
                 && !StyleText.IsSet(element, format.PropertyName))
             {
                 format.SetOn(element, value);
@@ -121,26 +129,12 @@ internal sealed class InheritedFormat : CharacterFormat
         foreach (var format in (InheritedFormat[])[Bold, Italic, Font, Size, Color])
         {
             var isDefined = format.IsDefinedOutside(block, newBlock) || (includesNewBlock && format.IsDefinedOutside(newBlock, block));
-            var value = format.FindValueIn(tree, block);
-            if (isDefined && value != format.FindValueIn(tree, newBlock))
+            var value = format.FindExactValueIn(tree, block);
+            if (isDefined && value != format.FindExactValueIn(tree, newBlock))
             {
                 format.SetOn(element, value);
             }
         }
-    }
-
-    // Whether the style of a block sets the format, or that of an element around it which does not contain the other block.
-    private bool IsDefinedOutside(Element block, Element otherBlock)
-    {
-        for (var element = block; element is not null && !element.Contains(otherBlock); element = element.ParentElement)
-        {
-            if (StyleText.Find(element, PropertyName) is not null)
-            {
-                return true;
-            }
-        }
-
-        return false;
     }
 
     // Removes everything from the style of an element that it would inherit anyway.
@@ -154,37 +148,35 @@ internal sealed class InheritedFormat : CharacterFormat
 
         foreach (var format in (InheritedFormat[])[Bold, Italic, Font, Size, Color])
         {
-            if (StyleText.Find(element, format.PropertyName) is not null && format.FindValueIn(tree, element) == format.FindValueIn(tree, parent))
+            if (StyleText.Find(element, format.PropertyName) is not null && format.FindExactValueIn(tree, element) == format.FindExactValueIn(tree, parent))
             {
                 StyleText.Set(element, format.PropertyName, null);
             }
         }
     }
 
-    private void SetOn(Element element, string? value)
-    {
-        if (FindText(value) is { } text)
-        {
-            StyleText.Set(element, PropertyName, text);
-        }
-    }
-
-    // The value of the property, or null if the format cannot be switched off
-    private string? FindText(string? value)
-    {
-        const string BoldValue = "bold";
-        const string ItalicValue = "italic";
-        var onValue = _property is CssPropertyId.FontWeight
-            ? BoldValue
-            : ItalicValue;
-        return value is On
-            ? onValue
-            : value ?? _offValue;
-    }
-
     public override string? FindValueIn(ContentTree tree, Element container)
     {
         return _findValue(tree.GetStyle(container));
+    }
+
+    // Fonts can have more weights than normal and bold.
+    public override string? FindExactValueIn(ContentTree tree, Element container)
+    {
+        if (_property is not CssPropertyId.FontWeight)
+        {
+            return FindValueIn(tree, container);
+        }
+
+        var weight = tree.GetStyle(container).Font.FontWeight;
+        if (weight == NormalWeight)
+        {
+            return null;
+        }
+
+        return weight == BoldWeight
+            ? On
+            : weight.ToString(CultureInfo.InvariantCulture);
     }
 
     public override string? Normalize(string? value)
@@ -228,7 +220,7 @@ internal sealed class InheritedFormat : CharacterFormat
 
     public override Element? CreateWrapper(Document document, string? value)
     {
-        if (value is not null && _wrapperTag is { } tag)
+        if (value is On && _wrapperTag is { } tag)
         {
             return document.CreateElement(tag);
         }
@@ -250,9 +242,14 @@ internal sealed class InheritedFormat : CharacterFormat
         // If the text does not define a font, it has the one around it, which can be that of the reader.
         const string Inherited = "inherit";
         var normalValue = Normalize(value);
-        if (FindValueIn(tree, wrapper) != normalValue)
+        if (!HasValue())
         {
-            StyleText.Force(wrapper, PropertyName, FindText(value) ?? Inherited, () => FindValueIn(tree, wrapper) == normalValue);
+            StyleText.Force(wrapper, PropertyName, FindText(value) ?? Inherited, HasValue);
+        }
+
+        bool HasValue()
+        {
+            return FindValueIn(tree, wrapper) == normalValue || FindExactValueIn(tree, wrapper) == normalValue;
         }
     }
 
@@ -270,5 +267,40 @@ internal sealed class InheritedFormat : CharacterFormat
     {
         const int Digits = 2;
         return MathF.Round(pixels, Digits).ToString(CultureInfo.InvariantCulture) + "px";
+    }
+
+    // Whether the style of a block sets the format, or that of an element around it which does not contain the other block.
+    private bool IsDefinedOutside(Element block, Element otherBlock)
+    {
+        for (var element = block; element is not null && !element.Contains(otherBlock); element = element.ParentElement)
+        {
+            if (StyleText.Find(element, PropertyName) is not null)
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    private void SetOn(Element element, string? value)
+    {
+        if (FindText(value) is { } text)
+        {
+            StyleText.Set(element, PropertyName, text);
+        }
+    }
+
+    // The value of the property, or null if the format cannot be switched off
+    private string? FindText(string? value)
+    {
+        const string BoldValue = "bold";
+        const string ItalicValue = "italic";
+        var onValue = _property is CssPropertyId.FontWeight
+            ? BoldValue
+            : ItalicValue;
+        return value is On
+            ? onValue
+            : value ?? _offValue;
     }
 }

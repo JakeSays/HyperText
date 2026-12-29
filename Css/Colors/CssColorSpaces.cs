@@ -114,7 +114,19 @@ internal static class CssColorSpaces
         {
             CssColorSpace.Hsl or CssColorSpace.Hwb => CssColorParts.First,
             CssColorSpace.Lch or CssColorSpace.Oklch => CssColorParts.Third,
-            _ => CssColorParts.None,
+            CssColorSpace.Rgb or
+            CssColorSpace.Srgb or
+            CssColorSpace.SrgbLinear or
+            CssColorSpace.DisplayP3 or
+            CssColorSpace.DisplayP3Linear or
+            CssColorSpace.A98Rgb or
+            CssColorSpace.ProphotoRgb or
+            CssColorSpace.Rec2020 or
+            CssColorSpace.XyzD50 or
+            CssColorSpace.XyzD65 or
+            CssColorSpace.Lab or
+            CssColorSpace.Oklab => CssColorParts.None,
+            _ => throw new ArgumentOutOfRangeException(nameof(space), space, "The color space is not defined."),
         };
     }
 
@@ -127,7 +139,15 @@ internal static class CssColorSpaces
             CssColorSpace.Lch or CssColorSpace.Oklch => LchChannels,
             CssColorSpace.Hsl => HslChannels,
             CssColorSpace.Hwb => HwbChannels,
-            _ => RgbChannels,
+            CssColorSpace.Rgb or
+            CssColorSpace.Srgb or
+            CssColorSpace.SrgbLinear or
+            CssColorSpace.DisplayP3 or
+            CssColorSpace.DisplayP3Linear or
+            CssColorSpace.A98Rgb or
+            CssColorSpace.ProphotoRgb or
+            CssColorSpace.Rec2020 => RgbChannels,
+            _ => throw new ArgumentOutOfRangeException(nameof(space), space, "The color space is not defined."),
         };
     }
 
@@ -141,7 +161,16 @@ internal static class CssColorSpaces
             CssColorSpace.Lch => LchScale,
             CssColorSpace.Oklch => OklchScale,
             CssColorSpace.Hsl or CssColorSpace.Hwb => HueScale,
-            _ => UnitScale,
+            CssColorSpace.Srgb or
+            CssColorSpace.SrgbLinear or
+            CssColorSpace.DisplayP3 or
+            CssColorSpace.DisplayP3Linear or
+            CssColorSpace.A98Rgb or
+            CssColorSpace.ProphotoRgb or
+            CssColorSpace.Rec2020 or
+            CssColorSpace.XyzD50 or
+            CssColorSpace.XyzD65 => UnitScale,
+            _ => throw new ArgumentOutOfRangeException(nameof(space), space, "The color space is not defined."),
         };
     }
 

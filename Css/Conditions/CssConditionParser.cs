@@ -200,7 +200,7 @@ internal abstract class CssConditionParser
             }
         }
 
-        var text = Stream.GetText(start, Stream.Position - start).ToString();
+        var text = Stream.GetCompleteText(Stream.GetText(start, Stream.Position - start));
         Stream.SkipWhiteSpace();
         return new CssUnknownCondition(text);
     }

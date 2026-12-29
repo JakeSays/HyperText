@@ -33,6 +33,23 @@ public sealed class KeyboardSelectionTests
         });
     }
 
+    // The letter is in a block of its own, but still a part of the text.
+    [Fact]
+    public Task LargeFirstLetterIsPartOfTheSelection()
+    {
+        const string Markup = "<style>div::first-letter { float: left; font-size: 40px; line-height: 40px }</style>" + Lines;
+        return ViewerWindow.Run(Markup, window =>
+        {
+            window.Click(0, 10);
+            window.Press(Key.Right, KeyModifiers.Shift);
+            Assert.Equal("o", window.Viewer.SelectedText);
+            window.Press(Key.Right, KeyModifiers.Shift);
+            Assert.Equal("on", window.Viewer.SelectedText);
+            window.Viewer.SelectAll();
+            Assert.StartsWith("one two three", window.Viewer.SelectedText, StringComparison.Ordinal);
+        });
+    }
+
     [Fact]
     public Task WordsExtendTheSelection()
     {
@@ -67,10 +84,32 @@ public sealed class KeyboardSelectionTests
     {
         return ViewerWindow.Run(Lines, window =>
         {
+            // On Windows, both the mouse and the keyboard go to the start of the next word.
+            window.Viewer.SelectSpacesAfterWords = OperatingSystem.IsWindows();
             window.Click(5, 30, 2);
             Assert.Equal("four", window.Viewer.SelectedText.TrimEnd());
             window.Press(Key.Right, KeyModifiers.Shift | Word);
             Assert.Equal("four five", window.Viewer.SelectedText.TrimEnd());
+        });
+    }
+
+    // The second line is the last one, so nothing is after its last word. A selection with the mouse then leaves out the spaces.
+    [Theory]
+    [InlineData(false, "four", "six")]
+    [InlineData(true, "four ", "six")]
+    public Task DoubleClickSelectsWord(bool includesSpaces, string first, string last)
+    {
+        return ViewerWindow.Run(Lines, window =>
+        {
+            window.Viewer.SelectSpacesAfterWords = includesSpaces;
+            window.Click(5, 30, 2);
+            Assert.Equal(first, window.Viewer.SelectedText);
+            window.Press(Key.End, KeyModifiers.Shift);
+            Assert.Equal("four five six", window.Viewer.SelectedText);
+            window.Viewer.ClearSelection();
+            window.Press(Key.End);
+            window.Click(60, 30, 2);
+            Assert.Equal(last, window.Viewer.SelectedText);
         });
     }
 

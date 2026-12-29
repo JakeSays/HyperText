@@ -14,11 +14,14 @@ using Avalonia.Layout;
 using Avalonia.Media;
 using Avalonia.Platform.Storage;
 using Avalonia.Threading;
+using Std.Html.Controls.Fields;
 using Std.Html.Controls.Messages;
 using Std.Html.Controls.Viewer;
 using Std.Html.Editing.Cleaning;
 using Std.Html.TestApp.Editor;
 using Std.Html.TestApp.Messages;
+using Std.Html.TestApp.Printing;
+using Std.Html.TestApp.Settings;
 using Std.Html.TestApp.Tree;
 
 namespace Std.Html.TestApp;
@@ -37,7 +40,7 @@ internal sealed class MainWindow : Window
     private static readonly double[] ZoomFactors = [0.5, 0.75, 1, 1.25, 1.5, 2, 3];
     private static readonly double[] Widths = [0, 320, 480, 600, 800, 1000];
 
-    // How often animated images play. Without a number, the image itself decides.
+    // How often animated images play. If the number is null, the image itself decides.
     private static readonly int?[] LoopCounts = [null, 1, 2, 3, 10];
 
     private readonly HtmlViewer _viewer = new();
@@ -49,13 +52,15 @@ internal sealed class MainWindow : Window
     private readonly TextBlock _status = new() { Margin = new Thickness(SpaceSize, SpaceSize / 2) };
     private readonly TextBlock _link = new() { Margin = new Thickness(SpaceSize, SpaceSize / 2), TextTrimming = TextTrimming.CharacterEllipsis };
     private readonly TextBox _source = new() { IsReadOnly = true, AcceptsReturn = true, FontFamily = FontFamily.Parse("monospace") };
-    private readonly TreeView _tree = new();
+    private readonly DocumentTree _tree = new();
+    private readonly TimePanel _times;
     private readonly Button _remoteButton = new() { Content = "Show remote pictures", IsEnabled = false };
     private readonly CheckBox _cssBox = new() { Content = "Keep original CSS in replies" };
     private readonly Button _chromeButton = new() { Content = "Open in Chrome", IsEnabled = false };
     private readonly Button _replyButton = new() { Content = "Reply", IsEnabled = false };
     private readonly Button _forwardButton = new() { Content = "Forward", IsEnabled = false };
     private readonly Button _editButton = new() { Content = "Edit", IsEnabled = false };
+    private readonly Button _printButton = new() { Content = "Print", IsEnabled = false };
 
     private OpenedMessage? _message;
     private MessageResources? _resources;
@@ -64,11 +69,13 @@ internal sealed class MainWindow : Window
     public MainWindow()
     {
         _search = new SearchBar(_viewer);
+        _times = new TimePanel(_viewer);
         Title = "Std.Html TestApp";
         Width = WindowWidth;
         Height = WindowHeight;
         Content = CreateContent();
         _viewer.LinkActivated += OnLinkActivated;
+        _viewer.FormSubmitted += OnFormSubmitted;
         _viewer.PropertyChanged += OnViewerChanged;
         _viewer.SelectionChanged += (_, _) => DescribeSelection();
         AddHandler(KeyDownEvent, OnShortcut, RoutingStrategies.Tunnel);
@@ -78,6 +85,7 @@ internal sealed class MainWindow : Window
         _replyButton.Click += async (_, _) => await OpenEditor(EditorPurpose.Reply);
         _forwardButton.Click += async (_, _) => await OpenEditor(EditorPurpose.Forward);
         _editButton.Click += async (_, _) => await OpenEditor(EditorPurpose.Edit);
+        _printButton.Click += (_, _) => Print();
         DragDrop.SetAllowDrop(this, true);
         AddHandler(DragDrop.DropEvent, OnDrop);
     }
@@ -110,14 +118,16 @@ internal sealed class MainWindow : Window
         return new DockPanel { Children = { toolbar, statusLine, body } };
     }
 
-    private StackPanel CreateToolbar()
+    private WrapPanel CreateToolbar()
     {
         var openButton = new Button { Content = "Open message…" };
         openButton.Click += async (_, _) => await ChooseFiles();
         var folderButton = new Button { Content = "Open folder…" };
         folderButton.Click += async (_, _) => await ChooseFolder();
         var newButton = new Button { Content = "New message" };
-        newButton.Click += async (_, _) => await new EditorWindow().Start();
+        newButton.Click += async (_, _) => await new EditorWindow(_viewer).Start();
+        var settingsButton = new Button { Content = "Settings…" };
+        settingsButton.Click += (_, _) => OpenSettings();
         var zoomBox = new ComboBox { ItemsSource = Array.ConvertAll(ZoomFactors, factor => $"{factor:P0}"), SelectedIndex = Array.IndexOf(ZoomFactors, 1) };
         zoomBox.SelectionChanged += (_, _) => _viewer.Zoom = ZoomFactors[zoomBox.SelectedIndex];
         var widthBox = new ComboBox { ItemsSource = Array.ConvertAll(Widths, DescribeWidth), SelectedIndex = 0 };
@@ -133,12 +143,15 @@ internal sealed class MainWindow : Window
             : UnsupportedDarkMode.ShowAsDesigned;
         var animationBox = new CheckBox { Content = "Animations", IsChecked = true };
         animationBox.IsCheckedChanged += (_, _) => _viewer.PlayAnimations = animationBox.IsChecked is true;
+        var formBox = new CheckBox { Content = "Forms" };
+        ToolTip.SetTip(formBox, "Fill out the forms in messages");
+        formBox.IsCheckedChanged += (_, _) => _viewer.InputEnabled = formBox.IsChecked is true;
         var loopBox = new ComboBox { ItemsSource = Array.ConvertAll(LoopCounts, DescribeLoops), SelectedIndex = 0 };
         loopBox.SelectionChanged += (_, _) => _viewer.AnimationLoopCount = LoopCounts[loopBox.SelectedIndex];
-        return new StackPanel
+        return new WrapPanel
         {
-            Orientation = Orientation.Horizontal,
-            Spacing = SpaceSize,
+            ItemSpacing = SpaceSize,
+            LineSpacing = SpaceSize,
             Margin = new Thickness(SpaceSize),
             Children =
             {
@@ -148,25 +161,28 @@ internal sealed class MainWindow : Window
                 _replyButton,
                 _forwardButton,
                 _editButton,
+                _printButton,
                 _cssBox,
                 _remoteButton,
-                CreateLabel("Zoom"),
-                zoomBox,
-                CreateLabel("Width"),
-                widthBox,
+                AddLabel("Zoom", zoomBox),
+                AddLabel("Width", widthBox),
                 darkBox,
                 recolorBox,
                 animationBox,
                 loopBox,
+                formBox,
+                settingsButton,
                 _chromeButton,
                 _search,
             },
         };
     }
 
-    private static TextBlock CreateLabel(string text)
+    // Both stay together at the end of a line.
+    private static StackPanel AddLabel(string text, Control field)
     {
-        return new TextBlock { Text = text, VerticalAlignment = VerticalAlignment.Center };
+        var label = new TextBlock { Text = text, VerticalAlignment = VerticalAlignment.Center };
+        return new StackPanel { Orientation = Orientation.Horizontal, Spacing = SpaceSize, Children = { label, field } };
     }
 
     private static string DescribeWidth(double width)
@@ -213,8 +229,6 @@ internal sealed class MainWindow : Window
         };
         var header = new StackPanel { Margin = new Thickness(SpaceSize), Children = { _title, _description } };
         DockPanel.SetDock(header, Dock.Top);
-        _tree.ItemTemplate = new FuncTreeDataTemplate<TreeEntry>((entry, _) => new TextBlock { Text = entry?.Text }, entry => entry.Children);
-        _tree.ContainerPrepared += (_, e) => OpenFirstEntries(e.Container);
         return new TabControl
         {
             Items =
@@ -222,17 +236,9 @@ internal sealed class MainWindow : Window
                 new TabItem { Header = "Message", Content = new DockPanel { Children = { header, scroller } } },
                 new TabItem { Header = "Source", Content = _source },
                 new TabItem { Header = "Tree", Content = _tree },
+                new TabItem { Header = "Times", Content = _times },
             },
         };
-    }
-
-    private static void OpenFirstEntries(Control container)
-    {
-        if (container is TreeViewItem { DataContext: TreeEntry { IsInitiallyOpen: true } } item)
-        {
-            item.ContainerPrepared += (_, e) => OpenFirstEntries(e.Container);
-            item.IsExpanded = true;
-        }
     }
 
     private async Task ChooseFiles()
@@ -358,11 +364,13 @@ internal sealed class MainWindow : Window
         _title.Text = message.Title;
         _description.Text = message.Description;
         _source.Text = message.Markup;
+        _times.ChangeMessage(message.Markup);
         _remoteButton.IsEnabled = true;
         _chromeButton.IsEnabled = true;
         _replyButton.IsEnabled = true;
         _forwardButton.IsEnabled = true;
         _editButton.IsEnabled = true;
+        _printButton.IsEnabled = true;
         var start = TimeProvider.System.GetTimestamp();
         var outcome = await _viewer.Load(message.Markup, message.Address);
         if (outcome is LoadOutcome.Canceled || _message != message)
@@ -371,9 +379,7 @@ internal sealed class MainWindow : Window
         }
 
         var time = TimeProvider.System.GetElapsedTime(start);
-        _tree.ItemsSource = _viewer.Document is { } document
-            ? new List<TreeEntry> { new(document) }
-            : null;
+        _tree.Show(_viewer.Document);
         _status.Text = $"{time.TotalMilliseconds:0} ms, {message.Markup.Length:N0} characters, {outcome}";
         _search.Repeat();
     }
@@ -384,6 +390,19 @@ internal sealed class MainWindow : Window
         {
             _search.Open();
             e.Handled = true;
+        }
+        else if (e is { Key: Key.P, KeyModifiers: KeyModifiers.Control })
+        {
+            Print();
+            e.Handled = true;
+        }
+    }
+
+    private void Print()
+    {
+        if (_message is not null)
+        {
+            new PrintWindow(_viewer, _message.Title, PrintHeader.Create(_message)).Show();
         }
     }
 
@@ -423,8 +442,22 @@ internal sealed class MainWindow : Window
             var css = _cssBox.IsChecked is true
                 ? QuotedCss.KeepOriginal
                 : QuotedCss.Override;
-            await new EditorWindow().Start(_message, _resources, purpose, css);
+            await new EditorWindow(_viewer).Start(_message, _resources, purpose, css);
         }
+    }
+
+    // Other limits need a new start of the message.
+    private void OpenSettings()
+    {
+        var window = new SettingsWindow(_viewer);
+        window.Applied += async (_, _) =>
+        {
+            if (_list.SelectedItem is MessageEntry entry)
+            {
+                await Open(entry);
+            }
+        };
+        window.Show();
     }
 
     // The width for the message, or zero for that of the window
@@ -450,5 +483,11 @@ internal sealed class MainWindow : Window
     private void OnLinkActivated(object? sender, LinkEventArgs e)
     {
         _status.Text = $"Link: {e.Address}";
+    }
+
+    // The data does not go anywhere.
+    private void OnFormSubmitted(object? sender, FormSubmittedEventArgs e)
+    {
+        _status.Text = $"Form: {e.Submission.Address.Href}";
     }
 }

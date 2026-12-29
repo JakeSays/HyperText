@@ -10,6 +10,7 @@ namespace Std.Html.Editing.Tables;
 internal sealed class TableEditor
 {
     private readonly EditSession _session;
+    private readonly CellFactory _factory;
     private readonly TableGrid _grid;
 
     // The selected part of the table
@@ -25,6 +26,7 @@ internal sealed class TableEditor
     public TableEditor(EditSession session, TableSelection selection)
     {
         _session = session;
+        _factory = new CellFactory(session);
         _grid = new TableGrid(selection.Table);
         var cells = _grid.Cells.FindAll(cell => selection.Cells.Contains(cell.Element));
         _firstRow = cells.Min(static cell => cell.Row);
@@ -67,12 +69,12 @@ internal sealed class TableEditor
                 continue;
             }
 
-            var newCell = CreateCell(cell);
+            var newCell = _factory.Create(cell);
             newCell.RemoveAttribute(HtmlAttribute.Colspan);
             InsertBeside(newCell, cell.Element, isAfter);
         }
 
-        InsertColumnElement(model, isAfter);
+        ColumnElements.Insert(_grid.Table, model, isAfter);
         var grid = new TableGrid(_grid.Table);
         if (widths is not null)
         {
@@ -97,14 +99,14 @@ internal sealed class TableEditor
         {
             if (cell.Row < _firstRow && cell.RowEnd > _firstRow)
             {
-                SetRowCount(cell, cell.RowCount - (int.Min(cell.RowEnd, end) - _firstRow));
+                cell.SetRowCount(cell.RowCount - (int.Min(cell.RowEnd, end) - _firstRow));
             }
         }
 
         // The rest of a deleted cell starts in the next row. Several of them can move to the same place there, so their order matters.
         foreach (var cell in _grid.Cells.Where(cell => cell.Row >= _firstRow && cell.Row < end && cell.RowEnd > end).OrderBy(static cell => cell.Column))
         {
-            SetRowCount(cell, cell.RowEnd - end);
+            cell.SetRowCount(cell.RowEnd - end);
             var next = _grid.Cells.Find(other => other.Row == end && other.Column > cell.Column);
             _grid.Rows[end].InsertBefore(cell.Element, next?.Element);
         }
@@ -143,11 +145,11 @@ internal sealed class TableEditor
             }
             else if (count > 0)
             {
-                SetColumnCount(cell.Element, cell.ColumnCount - count);
+                cell.SetColumnCount(cell.ColumnCount - count);
             }
         }
 
-        DeleteColumnElements(end);
+        ColumnElements.Delete(_grid.Table, _firstColumn, end);
         RemoveEmptyRows();
         var grid = new TableGrid(_grid.Table);
         if (widths is not null)
@@ -205,11 +207,11 @@ internal sealed class TableEditor
 
             if (cell.Row < index && cell.RowEnd > index)
             {
-                SetRowCount(cell, cell.RowCount + 1);
+                cell.SetRowCount(cell.RowCount + 1);
             }
             else
             {
-                var newCell = CreateCell(cell);
+                var newCell = _factory.Create(cell);
                 newCell.RemoveAttribute(HtmlAttribute.Rowspan);
                 row.AppendChild(newCell);
             }
@@ -234,110 +236,6 @@ internal sealed class TableEditor
     {
         return _grid.Rows[row].Parent is TableSectionElement { Tag: HtmlTag.Thead }
             || _grid.Cells.Where(cell => cell.Row == row).All(static cell => cell.Element.Tag is HtmlTag.Th);
-    }
-
-    // An empty cell with the look of another one
-    private Element CreateCell(GridCell model)
-    {
-        var cell = StructureEditor.CloneEmpty(model.Element);
-        Node line = _session.Document.CreateElement(HtmlTag.Br);
-        if (_session.Paragraphs.FindFirstIn(model.Element) is { } paragraph && _session.Tree.FindFrame(paragraph.Block) == model.Element)
-        {
-            var leaf = paragraph.Leaves.Count > 0
-                ? paragraph.Leaves[0]
-                : paragraph.Break;
-            for (var element = leaf?.ParentElement; element is not null && element != model.Element; element = element.ParentElement)
-            {
-                if (IsLook(element))
-                {
-                    var wrapper = StructureEditor.CloneEmpty(element);
-                    wrapper.AppendChild(line);
-                    line = wrapper;
-                }
-            }
-        }
-
-        cell.AppendChild(line);
-        return cell;
-    }
-
-    // Whether an element only decides about the look of the text in it.
-    private bool IsLook(Element element)
-    {
-        return _session.Tree.Classify(element) is ContentKind.Inline
-            ? element is not AnchorElement
-            : element is DivElement or ParagraphElement or HeadingElement && !MessageParts.IsPart(element);
-    }
-
-    private static void SetRowCount(GridCell cell, int count)
-    {
-        // Zero means the rest of the section, however many rows it has.
-        if (cell.Element.RowSpan == 0)
-        {
-            return;
-        }
-
-        if (count == 1)
-        {
-            cell.Element.RemoveAttribute(HtmlAttribute.Rowspan);
-        }
-        else
-        {
-            cell.Element.RowSpan = count;
-        }
-    }
-
-    private static void SetColumnCount(TableCellElement cell, int count)
-    {
-        if (count == 1)
-        {
-            cell.RemoveAttribute(HtmlAttribute.Colspan);
-        }
-        else
-        {
-            cell.ColumnSpan = count;
-        }
-    }
-
-    private void InsertColumnElement(int model, bool isAfter)
-    {
-        if (GridColumn.FindAll(_grid.Table).Find(column => column.Start <= model && column.End > model) is not { } column)
-        {
-            return;
-        }
-
-        if (column.Count > 1)
-        {
-            column.Element.Span = column.Count + 1;
-            return;
-        }
-
-        InsertBeside(StructureEditor.CloneEmpty(column.Element), column.Element, isAfter);
-    }
-
-    private void DeleteColumnElements(int end)
-    {
-        foreach (var column in GridColumn.FindAll(_grid.Table))
-        {
-            var count = int.Min(column.End, end) - int.Max(column.Start, _firstColumn);
-            if (count <= 0)
-            {
-                continue;
-            }
-
-            if (count < column.Count)
-            {
-                column.Element.Span = column.Count - count;
-                continue;
-            }
-
-            var group = column.Element.Parent as TableColumnElement;
-            column.Element.Remove();
-            if (group is not null && group.FirstElementChild is null)
-            {
-                group.Remove();
-            }
-        }
     }
 
     // Removes rows that do not have a cell anymore. A row that a cell of another row covers has to stay.
@@ -390,17 +288,9 @@ internal sealed class TableEditor
 
     private void Select(Element cell)
     {
-        if (_session.Paragraphs.FindFirstIn(cell) is not { } first)
+        if (_session.Paragraphs.FindAllIn(cell) is { Count: > 0 } paragraphs)
         {
-            return;
+            _session.Select(paragraphs[0].FindPosition(0), paragraphs[^1].FindPosition(paragraphs[^1].Length));
         }
-
-        var last = first;
-        while (_session.Paragraphs.FindNext(last) is { } next && cell.Contains(next.Block))
-        {
-            last = next;
-        }
-
-        _session.Select(first.FindPosition(0), last.FindPosition(last.Length));
     }
 }

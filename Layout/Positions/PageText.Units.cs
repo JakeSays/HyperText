@@ -47,6 +47,21 @@ internal sealed partial class PageText
             : null;
     }
 
+    // The place after the spaces that follow the position in the same line of the text
+    public DomPosition SkipSpaces(DomPosition position)
+    {
+        if (FindPosition(position) is not { } place || place.Part >= _parts.Count || _parts[place.Part].Content is not { } content)
+        {
+            return position;
+        }
+
+        var start = _parts[place.Part].FindRange(place.Offset, place.Offset).Start;
+        var end = WordRules.SkipSpaces(content.Text, start);
+        return end == start
+            ? position
+            : content.Map.FindPosition(end, true) ?? position;
+    }
+
     private static TextRange FindParagraph(string text, int offset)
     {
         const char LineBreak = '\n';
@@ -54,6 +69,11 @@ internal sealed partial class PageText
             ? 0
             : text.LastIndexOf(LineBreak, offset - 1) + 1;
         var end = text.IndexOf(LineBreak, offset);
-        return new TextRange(start, end < 0 ? text.Length : end);
+        if (end < 0)
+        {
+            end = text.Length;
+        }
+
+        return new TextRange(start, end);
     }
 }

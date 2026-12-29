@@ -7,6 +7,7 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using Std.Html.Css;
+using Std.Html.Dom.Svg;
 using Std.Html.Layout.Boxes;
 using Std.Html.Layout.Fragments;
 using Std.Html.Layout.Geometry;
@@ -16,6 +17,9 @@ using Std.Html.Layout.Styles;
 using Std.Html.Painting.Display;
 using Std.Html.Painting.Geometry;
 using Std.Html.Painting.Layers;
+using Std.Html.Painting.Planes;
+using Std.Html.Painting.Svg;
+using Std.Html.Style;
 
 namespace Std.Html.Painting.Pages;
 
@@ -24,17 +28,29 @@ namespace Std.Html.Painting.Pages;
 internal sealed class MarkPainter
 {
     private readonly DisplayListBuilder _list = new(RenderingLimits.Default);
+    private readonly RenderedPage _page;
     private readonly PageMarks _marks;
     private readonly MarkColors _colors;
 
     // Receives the marked rectangles in place of the list, if the caller only needs their places.
     private readonly List<PaintRect>? _rects;
 
-    private MarkPainter(PageMarks marks, MarkColors colors, List<PaintRect>? rects)
+    // The colors of the document for selected content
+    private readonly SelectionStyles _selectionStyles;
+
+    // Draws texts on top of their mark. Most pages do not need it.
+    private DocumentPainter? _texts;
+
+    // Draws the marks in SVG images.
+    private SvgMarkPainter? _shapes;
+
+    private MarkPainter(RenderedPage page, PageMarks marks, MarkColors colors, List<PaintRect>? rects)
     {
+        _page = page;
         _marks = marks;
         _colors = colors;
         _rects = rects;
+        _selectionStyles = new SelectionStyles(page.Tree.Engine);
     }
 
     // The result is null if nothing is marked.
@@ -45,8 +61,8 @@ internal sealed class MarkPainter
             return null;
         }
 
-        var painter = new MarkPainter(marks, colors, null);
-        painter.DrawBox(page.Root, default);
+        var painter = new MarkPainter(page, marks, colors, null);
+        painter.DrawBox(page.Root, default, PlaneTransform.Container);
         return painter._list.Build();
     }
 
@@ -54,50 +70,74 @@ internal sealed class MarkPainter
     public static List<PaintRect> FindRects(RenderedPage page, PageMarks marks)
     {
         var rects = new List<PaintRect>();
-        new MarkPainter(marks, new MarkColors(PaintColor.Black, PaintColor.Black, PaintColor.Black, PaintColor.Black), rects).DrawBox(page.Root, default);
+        var colors = new MarkColors(PaintColor.Black, PaintColor.Black, PaintColor.Black, PaintColor.Black);
+        new MarkPainter(page, marks, colors, rects).DrawBox(page.Root, default, PlaneTransform.Container);
         return rects;
     }
 
-    private void DrawBox(BoxFragment box, PhysicalOffset offset)
+    // Draws the marks of the HTML in an SVG image. The current coordinates are those of its box.
+    public void DrawForeignObject(SvgForeignObject element)
+    {
+        DrawBox(element.Box, element.Offset, PlaneTransform.Container);
+    }
+
+    // The current coordinates are those on the outer plane.
+    private void DrawBox(BoxFragment box, PhysicalOffset offset, PlaneTransform outerPlane)
     {
         if (!_marks.Touches(box.Node) || !RuntimeHelpers.TryEnsureSufficientExecutionStack())
         {
             return;
         }
 
-        var rect = new PhysicalRect(offset, box.Size);
-        if (_marks.ContainsImage(box.Node))
+        var plane = outerPlane.Enter(box, offset);
+        if (plane.IsSingular && _rects is null)
         {
-            Draw(rect, MarkKind.Selection);
+            return;
         }
 
-        var hasTransform = StackingRules.HasTransform(box.Style) && !box.Node.IsAnonymous;
+        var matrix = plane.FindMatrixTo(outerPlane);
+        var rect = new PhysicalRect(offset, box.Size);
+        if (_marks.ContainsBox(box.Node))
+        {
+            DrawSelectedBox(rect, box.Node);
+        }
+
         var clip = BoxClips.FindOverflowClip(box, offset);
-        var changesList = hasTransform || clip is not null;
+        var changesList = !matrix.IsIdentity || clip is not null;
         if (changesList)
         {
             _list.Save();
         }
 
-        if (hasTransform)
-        {
-            _list.Transform(TransformFactory.Create(box.Style, rect));
-        }
-
+        _list.Transform(matrix);
         if (clip is { } shape)
         {
             _list.Clip(shape);
         }
 
+        var innerPlane = plane.SharesSpace
+            ? plane
+            : plane.StartFromPlane();
         foreach (var child in box.Children)
         {
-            DrawBox(child.Fragment, offset + child.Offset);
+            DrawBox(child.Fragment, offset + child.Offset, innerPlane);
         }
 
-        DrawLines(box, offset);
+        DrawLines(box, offset, innerPlane);
+        if (box.Node is LayoutReplaced { Source: SvgRootElement svg })
+        {
+            _shapes ??= new SvgMarkPainter(this, _list, _page, _marks, _colors, _selectionStyles, _rects);
+            _shapes.Draw(svg, PaintRect.Snap(rect.Shrink(box.Borders + box.Padding)).TopLeft);
+        }
+
         if (_marks.HasCaret(box.Node))
         {
-            Draw(_marks.Caret.Move(offset), MarkKind.Caret);
+            var caret = _marks.Caret.Move(offset);
+            Draw(caret, MarkKind.Caret);
+            if (_marks.IsCaretBehindText && _rects is null)
+            {
+                DrawTexts(box, offset, caret);
+            }
         }
 
         if (changesList)
@@ -106,7 +146,74 @@ internal sealed class MarkPainter
         }
     }
 
-    private void DrawLines(BoxFragment box, PhysicalOffset offset)
+    // Draws the letters in an area again, because the caret covers them.
+    private void DrawTexts(BoxFragment block, PhysicalOffset offset, PhysicalRect area)
+    {
+        for (var i = 0; i < block.Lines.Length; i++)
+        {
+            var item = block.Lines[i];
+            if (item is { Kind: LineItemKind.Text or LineItemKind.GeneratedText, IsHidden: false } && item.Rect.Move(offset).Intersects(area))
+            {
+                DrawText(block, i, offset, area, item.Style);
+            }
+        }
+    }
+
+    // Draws the letters of a text in an area again.
+    private void DrawText(BoxFragment block, int index, PhysicalOffset offset, PhysicalRect area, ComputedStyle style)
+    {
+        var rect = PaintRect.Snap(area);
+        var color = _page.IsRecolored
+            ? _page.FindTextColor(PaintColor.Create(style.TextColor), rect.Center)
+            : default(PaintColor?);
+        _texts ??= DocumentPainter.CreateForTexts(_list, _page);
+        _list.Save();
+        _list.Clip(rect);
+        _texts.DrawText(block, index, offset, style, color);
+        _list.Restore();
+    }
+
+    // The colors of the document for selected content, or null for the usual ones. After a change of all colors for a dark window, they do not fit.
+    private SelectionStyle? FindSelectionStyle(LayoutNode node)
+    {
+        return _page.IsRecolored || _rects is not null
+            ? null
+            : _selectionStyles.Find(node.Source);
+    }
+
+    // Draws the mark of an image or of the cell of a table.
+    private void DrawSelectedBox(PhysicalRect rect, LayoutNode node)
+    {
+        if (FindSelectionStyle(node) is not { HasColors: true } style)
+        {
+            Draw(rect, MarkKind.Selection);
+            return;
+        }
+
+        var color = PaintColor.Create(style.BackgroundColor.Resolve(style.TextColor ?? node.Style.TextColor));
+        _list.Fill(PaintRect.Snap(rect), SelectionStyles.MakeTransparent(color));
+    }
+
+    private void DrawSelectedText(BoxFragment block, int index, PhysicalOffset offset, PhysicalRect rect, SelectionStyle selection)
+    {
+        var item = block.Lines[index];
+        if (selection.HasColors)
+        {
+            _list.Fill(PaintRect.Snap(rect), PaintColor.Create(selection.BackgroundColor.Resolve(selection.TextColor ?? item.Style.TextColor)));
+        }
+        else
+        {
+            Draw(rect, MarkKind.Selection);
+        }
+
+        // The usual color lets the user see the letters behind it.
+        if (selection.HasColors || selection.ChangesText)
+        {
+            DrawText(block, index, offset, rect, _selectionStyles.CreateTextStyle(item.Style, selection));
+        }
+    }
+
+    private void DrawLines(BoxFragment box, PhysicalOffset offset, PlaneTransform plane)
     {
         var marks = _marks.FindMarks(box.Node);
         var line = default(LineItem);
@@ -117,17 +224,18 @@ internal sealed class MarkPainter
             switch (item.Kind)
             {
                 case LineItemKind.Line:
+                case LineItemKind.Annotation:
                     line = item;
                     lineIndex = i;
                     break;
                 case LineItemKind.Box:
-                    if (_marks.ContainsImage(item.Node))
+                    if (_marks.ContainsBox(item.Node))
                     {
-                        Draw(ExpandToLine(item.Rect, line, item).Move(offset), MarkKind.Selection);
+                        DrawSelectedBox(ExpandToLine(item.Rect, line, item).Move(offset), item.Node);
                     }
                     else if (item.Box is { IsInlineBox: false } atomicBox)
                     {
-                        DrawBox(atomicBox, offset + item.Rect.Offset);
+                        DrawBox(atomicBox, offset + item.Rect.Offset, plane);
                     }
 
                     break;
@@ -135,7 +243,7 @@ internal sealed class MarkPainter
                     if (marks is not null && !item.IsHidden)
                     {
                         var isLast = IsLastText(box, i, lineIndex + line.DescendantCount);
-                        DrawText(marks, (LayoutBlock)box.Node, line, item, isLast, offset);
+                        DrawMarks(marks, box, line, i, isLast, offset);
                     }
 
                     break;
@@ -147,17 +255,22 @@ internal sealed class MarkPainter
         }
     }
 
-    // Whether this is the last text of the line in the order of reading.
+    // Whether this is the last text of the line in the order of reading. An annotation does not end a line.
     private static bool IsLastText(BoxFragment box, int index, int lineEnd)
     {
         var end = box.Lines[index].Characters.End;
         var i = index;
-        while (i >= 1 && box.Lines[i].Kind is not LineItemKind.Line)
+        while (i >= 1 && box.Lines[i].Kind is not (LineItemKind.Line or LineItemKind.Annotation))
         {
             i--;
         }
 
-        for (i++; i <= lineEnd; i++)
+        if (box.Lines[i].Kind is LineItemKind.Annotation)
+        {
+            return false;
+        }
+
+        for (i++; i <= lineEnd && box.Lines[i].Kind is not LineItemKind.Annotation; i++)
         {
             if (box.Lines[i].Kind is LineItemKind.Text && box.Lines[i].Characters.End > end)
             {
@@ -168,8 +281,10 @@ internal sealed class MarkPainter
         return true;
     }
 
-    private void DrawText(List<PageMark> marks, LayoutBlock block, LineItem line, LineItem item, bool isLast, PhysicalOffset offset)
+    // Draws the marks of a text. The index is that of the text in the lines of the box.
+    private void DrawMarks(List<PageMark> marks, BoxFragment box, LineItem line, int index, bool isLast, PhysicalOffset offset)
     {
+        var item = box.Lines[index];
         if (item.Style.Text.Visibility is not CssValueKeyword.Visible)
         {
             return;
@@ -179,14 +294,17 @@ internal sealed class MarkPainter
         {
             var start = Math.Max(mark.Range.Start, item.Characters.Start);
             var end = Math.Min(mark.Range.End, item.Characters.End);
-            if (start >= end || (mark.Kind is MarkKind.Selection && item.Style.User.UserSelect is CssValueKeyword.None))
+            if (start >= end || (mark.Kind is MarkKind.Selection && !item.Style.IsSelectable))
             {
                 continue;
             }
 
-            var rect = FindTextRect(block, line, item, mark, isLast).Move(offset);
+            var rect = FindTextRect((LayoutBlock)box.Node, line, item, mark, isLast).Move(offset);
             switch (mark.Kind)
             {
+                case MarkKind.Selection when FindSelectionStyle(item.Node) is { } selection:
+                    DrawSelectedText(box, index, offset, rect, selection);
+                    break;
                 case MarkKind.Misspelling when _rects is null && item.Style.Direction.IsHorizontal:
                     DrawWave(rect, item.Rect.Move(offset).Bottom, item);
                     break;

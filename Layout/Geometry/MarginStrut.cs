@@ -19,6 +19,12 @@ internal struct MarginStrut : IEquatable<MarginStrut>
     // Whether margins of the default style sheet do not count, because this is the start of such a box.
     public bool IsQuirkyContainerStart { get; set; }
 
+    // Whether all margins disappear, because this is the start of a page that the content did not demand.
+    public bool DiscardsMargins { get; set; }
+
+    // Whether further margins do not count, because this is the start of a box with the property "margin-trim".
+    public bool TrimsMargins { get; set; }
+
     public readonly LayoutUnit Sum => LayoutUnit.Max(_quirkyMargin, _positiveMargin) + _negativeMargin;
 
     // The sum for the end of a box in an old document, where margins of the default style sheet do not count.
@@ -28,7 +34,7 @@ internal struct MarginStrut : IEquatable<MarginStrut>
 
     public void Append(LayoutUnit margin, bool isQuirky)
     {
-        if (IsQuirkyContainerStart && isQuirky)
+        if ((IsQuirkyContainerStart && isQuirky) || DiscardsMargins || TrimsMargins)
         {
             return;
         }
@@ -52,7 +58,9 @@ internal struct MarginStrut : IEquatable<MarginStrut>
         return _positiveMargin == other._positiveMargin
             && _negativeMargin == other._negativeMargin
             && _quirkyMargin == other._quirkyMargin
-            && IsQuirkyContainerStart == other.IsQuirkyContainerStart;
+            && IsQuirkyContainerStart == other.IsQuirkyContainerStart
+            && DiscardsMargins == other.DiscardsMargins
+            && TrimsMargins == other.TrimsMargins;
     }
 
     public override readonly bool Equals(object? obj)
@@ -62,7 +70,7 @@ internal struct MarginStrut : IEquatable<MarginStrut>
 
     public override readonly int GetHashCode()
     {
-        return HashCode.Combine(_positiveMargin, _negativeMargin, _quirkyMargin, IsQuirkyContainerStart);
+        return HashCode.Combine(_positiveMargin, _negativeMargin, _quirkyMargin, IsQuirkyContainerStart, DiscardsMargins, TrimsMargins);
     }
 
     public override readonly string ToString()

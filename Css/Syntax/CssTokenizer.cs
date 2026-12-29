@@ -42,6 +42,8 @@ internal sealed class CssTokenizer
     // Only the descriptor "unicode-range" allows these tokens. Everywhere else, "u+a" can be a part of a selector.
     public bool AllowsUnicodeRanges { get; set; }
 
+    public bool IsAtEnd => Position >= _source.Length;
+
     public CssTokenizer(string source, int position = 0)
     {
         _source = source;

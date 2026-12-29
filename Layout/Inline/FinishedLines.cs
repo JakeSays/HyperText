@@ -12,6 +12,9 @@ internal sealed class FinishedLines
 
     public InlineContent Content { get; }
 
+    // Whether something in the lines can scroll, or gets its final place from a scroll position.
+    public bool DependsOnScrolling => _box.DependsOnScrolling;
+
     public LineWidths Widths { get; }
 
     public ImmutableArray<LineStart> Starts { get; }
@@ -29,7 +32,7 @@ internal sealed class FinishedLines
     public static FinishedLines? Create(InlineContent content, LineWidths widths, ImmutableArray<LineStart> starts, BoxFragment box)
     {
         var itemIndexes = ImmutableArray.CreateBuilder<int>(starts.Length);
-        for (var i = 0; i < box.Lines.Length; i += box.Lines[i].DescendantCount + 1)
+        for (var i = 0; i < box.OriginalLines.Length; i += box.OriginalLines[i].DescendantCount + 1)
         {
             itemIndexes.Add(i);
         }
@@ -41,7 +44,7 @@ internal sealed class FinishedLines
 
     public LineItem GetLine(int index)
     {
-        return _box.Lines[_itemIndexes[index]];
+        return _box.OriginalLines[_itemIndexes[index]];
     }
 
     // The lines together with everything in them
@@ -50,7 +53,7 @@ internal sealed class FinishedLines
         var start = _itemIndexes[firstLine];
         var end = firstLine + count < _itemIndexes.Length
             ? _itemIndexes[firstLine + count]
-            : _box.Lines.Length;
-        return _box.Lines.Slice(start, end - start);
+            : _box.OriginalLines.Length;
+        return _box.OriginalLines.Slice(start, end - start);
     }
 }

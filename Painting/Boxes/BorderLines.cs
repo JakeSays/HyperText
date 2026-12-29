@@ -327,7 +327,10 @@ internal static class BorderLines
         int thickness,
         bool isDotted)
     {
-        var middle = (isHorizontal ? top : left) + (thickness / 2);
+        var firstEdge = isHorizontal
+            ? top
+            : left;
+        var middle = firstEdge + (thickness / 2);
         var start = isHorizontal
             ? new Vector2(left, middle)
             : new Vector2(middle, top);
@@ -362,7 +365,7 @@ internal static class BorderLines
         list.DrawLine(start, end, thickness, dashes, color);
     }
 
-    // For narrow lines, both ends need a whole dot, and the gaps beside them take up the rest. Skia only knows equal gaps, so
+    // For narrow lines, both ends need a whole dot, and the rest belongs to the gaps beside them. Skia only knows equal gaps, so
     // the dots at the ends are drawn separately.
     private static void AddDotsAtEnds(
         DisplayListBuilder list,
@@ -441,6 +444,9 @@ internal static class BorderLines
     // Divides a number and rounds the result away from zero.
     private static int RoundAway(int width, int divisor)
     {
-        return (width > 0 ? width + 1 : width - 1) / divisor;
+        var addition = width > 0
+            ? 1
+            : -1;
+        return (width + addition) / divisor;
     }
 }

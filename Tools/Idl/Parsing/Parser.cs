@@ -2074,8 +2074,12 @@ internal sealed class Parser
     {
         var start = _current;
         var text = Advance().Text.ToString();
+        if (text.StartsWith('_'))
+        {
+            text = text[1..];
+        }
 
-        return new Identifier(text.StartsWith('_') ? text[1..] : text, Location(start));
+        return new Identifier(text, Location(start));
     }
 
     /// <summary>

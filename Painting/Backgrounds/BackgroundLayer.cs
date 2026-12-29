@@ -32,10 +32,20 @@ internal sealed class BackgroundLayer
 
     public CssValueKeyword Clip { get; }
 
+    // Whether the image is also visible in the text if it is only visible in the place of the border.
+    public bool IncludesText { get; private set; }
+
     public bool IsFixed { get; private set; }
+
+    // Whether the image moves with the content if the user scrolls the box.
+    public bool IsLocal { get; private set; }
 
     // For a mask, this combines the layer with those below.
     public PaintBlendMode BlendMode { get; private set; }
+
+    // Whether the drawn area is that of the whole box, even if the image is smaller and does not repeat. The operation of a mask also changes the empty places
+    // around its image.
+    public bool FillsArea { get; private set; }
 
     // What the opacity of a mask comes from: "alpha", "luminance", or "match-source"
     public CssValueKeyword MaskMode { get; private set; }
@@ -113,6 +123,7 @@ internal sealed class BackgroundLayer
         var images = style.BackgroundImage;
         for (var i = 0; i < CountLayers(images); i++)
         {
+            var attachment = FindKeyword(style.BackgroundAttachment, i, CssValueKeyword.Scroll);
             var layer = new BackgroundLayer(
                 FindItem(images, i),
                 FindItem(style.BackgroundPositionX, i),
@@ -122,7 +133,9 @@ internal sealed class BackgroundLayer
                 FindKeyword(style.BackgroundOrigin, i, CssValueKeyword.PaddingBox),
                 FindClip(style, i))
             {
-                IsFixed = FindKeyword(style.BackgroundAttachment, i, CssValueKeyword.Scroll) is CssValueKeyword.Fixed,
+                IncludesText = FindItem(style.BackgroundClip, i) is CssPairValue,
+                IsFixed = attachment is CssValueKeyword.Fixed,
+                IsLocal = attachment is CssValueKeyword.Local,
                 BlendMode = BlendModes.Create(FindKeyword(style.BackgroundBlendMode, i, CssValueKeyword.Normal)),
             };
             layers.Add(layer);
@@ -139,6 +152,10 @@ internal sealed class BackgroundLayer
         var count = CountLayers(images);
         for (var i = 0; i < count; i++)
         {
+            // Nothing is below the last layer, so its operation does not have an effect.
+            var blendMode = i == count - 1
+                ? PaintBlendMode.Normal
+                : BlendModes.CreateComposite(FindKeyword(style.MaskComposite, i, CssValueKeyword.Add));
             var layer = new BackgroundLayer(
                 FindItem(images, i),
                 FindItem(style.WebkitMaskPositionX, i),
@@ -148,10 +165,8 @@ internal sealed class BackgroundLayer
                 FindKeyword(style.MaskOrigin, i, CssValueKeyword.BorderBox),
                 FindKeyword(style.MaskClip, i, CssValueKeyword.BorderBox))
             {
-                // Nothing is below the last layer, so its operation does not have an effect.
-                BlendMode = i == count - 1
-                    ? PaintBlendMode.Normal
-                    : BlendModes.CreateComposite(FindKeyword(style.MaskComposite, i, CssValueKeyword.Add)),
+                BlendMode = blendMode,
+                FillsArea = blendMode is not PaintBlendMode.Normal,
                 MaskMode = FindKeyword(style.MaskMode, i, CssValueKeyword.MatchSource),
             };
             layers.Add(layer);

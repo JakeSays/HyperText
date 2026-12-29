@@ -4,6 +4,7 @@
 // Modifications Copyright (c) Jake Helfert.
 
 using Std.Html.Css.Properties;
+using Std.Html.Layout.Boxes;
 using Std.Html.Layout.Geometry;
 using Std.Html.Layout.Styles;
 using Std.Html.Style;
@@ -19,6 +20,42 @@ internal static class RelativePositions
         return style.IsRelative
             ? direction.ToLogical(ComputeInsets(style, direction.ToPhysical(availableSize))).StartOffset
             : default;
+    }
+
+    // How far a finished box moved in its container. A percentage relates to the content of the container on all pages.
+    public static PhysicalOffset FindPhysicalOffset(BoxFragment box, BoxFragment container)
+    {
+        if (!box.Style.IsRelative || container.Node is not LayoutBox containerBox)
+        {
+            return default;
+        }
+
+        // The page or column itself is not one of several fragments.
+        var direction = container.Style.Direction;
+        var size = container.GetSize(direction);
+        if (!containerBox.GetParts().IsEmpty)
+        {
+            size.Block = containerBox.Style.LogicalHeight.HasAuto
+                ? LayoutUnit.Indefinite
+                : containerBox.GetTotalBlockSize(direction);
+        }
+
+        size = size.Shrink(direction.ToLogical(container.Borders + container.Padding + container.ScrollbarRoom));
+        var insets = ComputeInsets(box.Style, direction.ToPhysical(size));
+        return new PhysicalOffset(insets.Left, insets.Top);
+    }
+
+    // How far an inline element and those around it moved in their block. Percentages do not count, because the size of the block is not known here.
+    public static LogicalOffset FindInlineOffset(LayoutInline inline, CssWritingDirection direction)
+    {
+        var availableSize = new LogicalSize(LayoutUnit.Zero, LayoutUnit.Indefinite);
+        var offset = default(LogicalOffset);
+        for (var node = inline; node is not null; node = node.Parent as LayoutInline)
+        {
+            offset += GetOffset(node.Style, direction, availableSize);
+        }
+
+        return offset;
     }
 
     // The same for a part of a line, where positions always start on the left side.

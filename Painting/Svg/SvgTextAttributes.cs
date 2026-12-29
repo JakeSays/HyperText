@@ -3,6 +3,7 @@
 // found in the LICENSE file.
 // Modifications Copyright (c) Jake Helfert.
 
+using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Text;
@@ -93,13 +94,18 @@ internal sealed class SvgTextAttributes
                     break;
                 case InlineItemKind.Control:
                 case InlineItemKind.Atomic:
+                case InlineItemKind.InitialLetter:
                 case InlineItemKind.BlockInInline:
                 case InlineItemKind.Float:
                 case InlineItemKind.Absolute:
                 case InlineItemKind.ListMarker:
                 case InlineItemKind.BidiControl:
-                default:
+                case InlineItemKind.OpenRubyColumn:
+                case InlineItemKind.CloseRubyColumn:
+                case InlineItemKind.RubyPlaceholder:
                     break;
+                default:
+                    throw new InvalidOperationException("The kind of the item is not defined.");
             }
         }
 

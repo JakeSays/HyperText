@@ -36,10 +36,43 @@ public abstract partial class MessageControl
 
         var marks = new PageMarks();
         selection.AddTo(marks);
+        return IsMarked(point, page, marks);
+    }
+
+    private protected bool IsMarked(Point point, RenderedPage page, PageMarks marks)
+    {
         var scaling = GetScaling();
         var place = new Vector2((float)(point.X * scaling), (float)(point.Y * scaling));
         return MarkPainter.FindRects(page, marks).Exists(rect =>
             place.X >= rect.Left && place.X < rect.Right && place.Y >= rect.Top && place.Y < rect.Bottom);
+    }
+
+    // Whether the mouse is so far away from the place where the user has pressed it that this is a movement. Hands are never completely still.
+    private protected bool IsMovement(PointerPressedEventArgs press, PointerEventArgs e)
+    {
+        const double MinimumDistance = 4;
+        var distance = e.GetPosition(this) - press.GetPosition(this);
+        return Math.Abs(distance.X) >= MinimumDistance || Math.Abs(distance.Y) >= MinimumDistance;
+    }
+
+    // What happens to dropped content. Moving is only usual within the same message, and everything else stays where it comes from.
+    private protected static DragDropEffects FindDropEffect(DragEventArgs e, bool isFromMessage)
+    {
+        var copies = OperatingSystem.IsMacOS()
+            ? KeyModifiers.Alt
+            : KeyModifiers.Control;
+        var effects = isFromMessage && !e.KeyModifiers.HasFlag(copies)
+            ? (ReadOnlySpan<DragDropEffects>)[DragDropEffects.Move, DragDropEffects.Copy]
+            : [DragDropEffects.Copy, DragDropEffects.Link, DragDropEffects.Move];
+        foreach (var effect in effects)
+        {
+            if (e.DragEffects.HasFlag(effect))
+            {
+                return effect;
+            }
+        }
+
+        return DragDropEffects.None;
     }
 
     // The user has clicked the selection, but did not move it.
@@ -52,15 +85,12 @@ public abstract partial class MessageControl
     // The result tells whether the mouse moves something that the user has pressed.
     private bool ContinueSelectionDrag(PointerEventArgs e)
     {
-        // Hands are never completely still.
-        const double MinimumDistance = 4;
         if (_selectionPress is not { } press)
         {
             return false;
         }
 
-        var distance = e.GetPosition(this) - press.GetPosition(this);
-        if (Math.Abs(distance.X) >= MinimumDistance || Math.Abs(distance.Y) >= MinimumDistance)
+        if (IsMovement(press, e))
         {
             _selectionPress = null;
             _ = DragSelection(press);

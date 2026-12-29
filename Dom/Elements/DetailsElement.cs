@@ -8,6 +8,9 @@ public sealed partial class DetailsElement
 {
     private readonly ToggleReporter _reporter;
 
+    // Whether the document contains a title. Otherwise, browsers display one of their own.
+    internal bool HasSummary => FindChild(HtmlTag.Summary) is not null;
+
     internal DetailsElement(Document document, ElementName name, AttributeSet attributes)
         : base(document, name, attributes)
     {

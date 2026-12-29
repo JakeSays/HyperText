@@ -12,6 +12,6 @@ internal enum SpaceCollapse : byte
     // The space at the end is removed, because it would be at the end of a line.
     Collapsed,
 
-    // The item does not count, and the one before it decides.
+    // The item does not count, but the one before it does.
     Opaque,
 }

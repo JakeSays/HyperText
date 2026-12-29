@@ -16,6 +16,10 @@ internal sealed class FontRendering : IEquatable<FontRendering>
     // Whether the sizes of letters do not depend on the grid of pixels at all.
     public bool HasExactPositions { get; }
 
+    // Whether the widths of all letters grow evenly with their size. Some fonts of Windows have small pictures of their letters, whose widths are whole
+    // pixels.
+    public bool HasLinearWidths => HasExactPositions && !OperatingSystem.IsWindows();
+
     // The settings for a screen with the usual density
     public FontRendering Unadapted { get; }
 

@@ -67,7 +67,7 @@ internal static class CharacterWidths
             return Measure(fonts, style, Digit);
         }
 
-        // Only the upper half of a pixel gets rounded, because fields would be narrower without this.
+        // Only the upper half of a pixel gets rounded, because fields would be narrower otherwise.
         var width = metrics.AverageCharacterWidth;
         return MathF.Max(width, MathF.Round(width, MidpointRounding.AwayFromZero));
     }
@@ -81,7 +81,7 @@ internal static class CharacterWidths
             : 0;
     }
 
-    // The width of a text in one line. Each word counts alone, without the smaller distance that some letters have to a space.
+    // The width of a text in one line. Each word counts alone, so the smaller distance that some letters have to a space is not included.
     public static float Measure(FontProvider fonts, ComputedStyle style, string text)
     {
         var width = 0f;

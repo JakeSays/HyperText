@@ -12,7 +12,7 @@ internal enum SizeKeyword
     MinContent,
     MaxContent,
 
-    // The minimum size of the content without regard to the aspect ratio. This is the smallest size of a box with a ratio.
+    // The minimum size of the content, as if the aspect ratio did not exist. This is the smallest size of a box with a ratio.
     MinIntrinsic,
 
     // The size of the content for "flex-basis"

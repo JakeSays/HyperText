@@ -21,11 +21,10 @@ internal sealed class LineGroupFragment : Fragment
 
     public void AddItemsTo(ImmutableArray<LineItem>.Builder items, LogicalOffset offset)
     {
-        var distance = new PhysicalOffset(
-            Style.Text.Direction is CssValueKeyword.Rtl
-                ? -offset.Inline
-                : offset.Inline,
-            offset.Block - _group.OldBlockOffset);
+        var left = Style.Text.Direction is CssValueKeyword.Rtl
+            ? -offset.Inline
+            : offset.Inline;
+        var distance = new PhysicalOffset(left, offset.Block - _group.OldBlockOffset);
         var block = (LayoutBlock)Node;
         foreach (var item in _group.Items)
         {

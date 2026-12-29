@@ -12,9 +12,10 @@ internal static class CharacterReferenceEncoder
         var output = new ArrayBufferWriter<byte>(text.Length + 1);
         foreach (var part in EncodedPart.Split(text, encoding))
         {
-            output.Write(part.MissingCharacter is { } character
+            var bytes = part.MissingCharacter is { } character
                 ? Encoding.ASCII.GetBytes(string.Create(CultureInfo.InvariantCulture, $"&#{character.Value};"))
-                : part.Bytes);
+                : part.Bytes;
+            output.Write(bytes);
         }
 
         return output.WrittenSpan.ToArray();

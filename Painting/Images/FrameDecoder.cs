@@ -18,10 +18,14 @@ internal abstract class FrameDecoder
     // How often the file should play, or null if it never ends.
     public int? LoopCount { get; }
 
-    protected FrameDecoder(TimeSpan[] durations, int? loopCount)
+    // Where the first row and the first column of the pixels in the file belong. The decoded frames already are upright.
+    public SKEncodedOrigin Origin { get; }
+
+    protected FrameDecoder(TimeSpan[] durations, int? loopCount, SKEncodedOrigin origin)
     {
         Durations = [.. Array.ConvertAll(durations, AdaptDuration)];
         LoopCount = loopCount;
+        Origin = origin;
     }
 
     // The result is null if the frame is damaged.

@@ -54,6 +54,11 @@ internal static class OutlinePainter
             return;
         }
 
+        if (BorderPath.Find(style, rects[0])?.DrawOutline(list, width, distance) is true)
+        {
+            return;
+        }
+
         var firstRect = snappedRects[0];
         if (snappedRects.TrueForAll(rect => Contains(firstRect, rect)))
         {

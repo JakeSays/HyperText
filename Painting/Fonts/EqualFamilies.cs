@@ -7,7 +7,7 @@ using System;
 
 namespace Std.Html.Painting.Fonts;
 
-// Families whose letters have the same sizes. One of them can take the place of another without a change of the layout. The
+// Families whose letters have the same sizes. If one of them replaces another, the layout stays the same. The
 // list is that of Chromium, so that the same fonts are used on Linux.
 internal static class EqualFamilies
 {

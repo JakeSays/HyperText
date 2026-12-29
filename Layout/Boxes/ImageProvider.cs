@@ -1,4 +1,6 @@
+using Std.Html.Css.Values;
 using Std.Html.Dom;
+using Std.Html.Style;
 
 namespace Std.Html.Layout.Boxes;
 
@@ -17,8 +19,32 @@ internal class ImageProvider
         return null;
     }
 
-    // An image of a style sheet, such as the marker of a list
-    public virtual ReplacedContent? FindImage(string address)
+    // Whether an element such as "object" displays a picture, and not the content inside of its tag.
+    public virtual bool HasPicture(Element element)
+    {
+        return false;
+    }
+
+    // Whether the file of an element depends on its width in the layout. Such an image does not have any natural size.
+    public virtual bool NeedsLayoutWidth(Element element)
+    {
+        return false;
+    }
+
+    // The same content for an element with this width, in CSS pixels. The provider uses the width again until there is another one.
+    public virtual ReplacedContent? FindContent(Element element, float layoutWidth)
+    {
+        return FindContent(element);
+    }
+
+    // An image of a style sheet, such as the marker of a list. The style can demand the pixels as they are in the file.
+    public virtual ReplacedContent? FindImage(string address, ComputedStyle? style = null)
+    {
+        return null;
+    }
+
+    // The same for a value that can also describe the image itself, such as a gradient. The style contains its other colors and the resolution.
+    public virtual ReplacedContent? FindImage(CssValue value, ComputedStyle style)
     {
         return null;
     }

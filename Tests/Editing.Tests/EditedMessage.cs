@@ -109,10 +109,18 @@ internal sealed class EditedMessage : IDisposable
         var selection = Document.Selection;
         var anchor = selection.Anchor!.Value;
         var focus = selection.Focus!.Value;
-        var isForward = anchor.CompareTo(focus) <= 0;
         var copy = (Element)Body.Clone(true);
-        InsertMark(copy, isForward ? focus : anchor, EndMark);
-        InsertMark(copy, isForward ? anchor : focus, StartMark);
+        if (anchor.CompareTo(focus) <= 0)
+        {
+            InsertMark(copy, focus, EndMark);
+            InsertMark(copy, anchor, StartMark);
+        }
+        else
+        {
+            InsertMark(copy, anchor, EndMark);
+            InsertMark(copy, focus, StartMark);
+        }
+
         return copy.InnerHtml;
     }
 

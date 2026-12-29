@@ -34,23 +34,23 @@ internal sealed class ClipHitTester
     {
         if (value is CssUrlValue url)
         {
-            return _scene.FindResource<SvgClipPathElement>(context, url) is not { } clipPath || IsInside(target, clipPath, point);
+            return _scene.References.FindResource<SvgClipPathElement>(context, url) is not { } clipPath || IsInside(target, clipPath, point);
         }
 
         return EffectPainter.FindClipShape(target, value) is not { } path || SkiaPaths.Contains(path, point);
     }
 
-    private bool IsInside(EffectTarget target, SvgClipPathElement clipPath, Vector2 point)
+    private bool IsInside(EffectTarget target, SvgReference<SvgClipPathElement> clipPath, Vector2 point)
     {
         if (!RuntimeHelpers.TryEnsureSufficientExecutionStack()
-            || !IsInside(target, clipPath, _scene.Styles.GetStyle(clipPath).Style.Effect.ClipPath, point)
-            || !Matrix3x2.Invert(EffectPainter.FindClipTransform(_scene, target, clipPath), out var inverse))
+            || !IsInside(target, clipPath.Element, clipPath.Scene.Styles.GetStyle(clipPath.Element).Style.Effect.ClipPath, point)
+            || !Matrix3x2.Invert(EffectPainter.FindClipTransform(target, clipPath), out var inverse))
         {
             return false;
         }
 
         var clipPoint = Vector2.Transform(point, inverse);
-        return EffectPainter.FindClipShapes(_scene, clipPath).Exists(node => IsInShape(node, clipPoint));
+        return EffectPainter.FindClipShapes(clipPath).Exists(node => IsInShape(node, clipPoint));
     }
 
     private bool IsInShape(SvgNode node, Vector2 parentPoint)

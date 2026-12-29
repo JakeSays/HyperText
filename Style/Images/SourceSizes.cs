@@ -18,16 +18,17 @@ internal static class SourceSizes
 {
     private const string Automatic = "auto";
 
-    // The result is in CSS pixels. Without a valid size, it is the width of the window.
-    public static float FindWidth(string? text, StyleEnvironment environment, CssParserContext context)
+    // The result is in CSS pixels. If a valid size is missing, it is the width of the window. The word "auto" stands for the width in the layout, if
+    // that is known.
+    public static float FindWidth(string? text, StyleEnvironment environment, CssParserContext context, float? layoutWidth = null)
     {
         return text is null
             ? environment.Media.Width
-            : FindSize(text, new MediaEvaluator(environment), context) ?? environment.Media.Width;
+            : FindSize(text, new MediaEvaluator(environment), context, layoutWidth) ?? environment.Media.Width;
     }
 
     // Finds the first size whose condition applies.
-    private static float? FindSize(string text, MediaEvaluator evaluator, CssParserContext context)
+    private static float? FindSize(string text, MediaEvaluator evaluator, CssParserContext context, float? layoutWidth)
     {
         var stream = new CssTokenStream(text, 0, context.Options, []);
         var reader = new CssValueReader(stream, context, CssValueMode.Standard);
@@ -36,6 +37,11 @@ internal static class SourceSizes
             stream.SkipWhiteSpace();
             if (IsAutomatic(stream))
             {
+                if (layoutWidth is not null)
+                {
+                    return layoutWidth;
+                }
+
                 // Only an image that is loaded later can have the size of the layout. The next size is for all others.
                 stream.ReadAndSkipWhiteSpace();
             }

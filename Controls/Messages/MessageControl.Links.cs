@@ -2,22 +2,33 @@ using Avalonia.Input;
 using Std.Html.Dom;
 using Std.Html.Dom.Elements;
 using Std.Html.Dom.Svg;
+using Std.Html.Layout.Boxes;
+using Std.Html.Layout.Scrolling;
 using Std.Html.Painting.Pages;
 
 namespace Std.Html.Controls.Messages;
 
-// The mouse and the links
+// The mouse, and the links and other elements that react to a click
 public abstract partial class MessageControl
 {
-    // The link that the user pressed. Moving away before the release cancels the activation.
-    private Element? _pressedLink;
+    // The element that the user pressed. Moving away before the release cancels the activation.
+    private Element? _pressedElement;
+
+    // The innermost element that the user pressed the last time, even if a click on it does not have an effect. The keys for scrolling relate to it.
+    private protected Element? LastPressedElement { get; private set; }
 
     /// <summary>Displays the address of the link under the mouse, or continues a selection.</summary>
     /// <param name="e">The place of the mouse.</param>
     protected override void OnPointerMoved(PointerEventArgs e)
     {
         base.OnPointerMoved(e);
-        if (ContinueSelectionDrag(e))
+        if (_scrollbarPress is { } press)
+        {
+            ContinueScrollbarPress(press, e.GetPosition(this));
+            return;
+        }
+
+        if (ContinueFieldPress(e) || ContinueSelectionDrag(e))
         {
             return;
         }
@@ -28,17 +39,7 @@ public abstract partial class MessageControl
             return;
         }
 
-        if (FindHit(e.GetPosition(this)) is not { } hit)
-        {
-            ClearHover();
-            return;
-        }
-
-        var link = FindLink(hit);
-        HoveredLink = link is null
-            ? null
-            : GetAddress(link);
-        Cursor = FindCursor(hit, e.KeyModifiers);
+        Hover(e);
     }
 
     /// <summary>Resets the link under the mouse.</summary>
@@ -54,16 +55,36 @@ public abstract partial class MessageControl
     protected override void OnPointerPressed(PointerPressedEventArgs e)
     {
         base.OnPointerPressed(e);
-        _pressedLink = null;
+        _pressedElement = null;
         _pressedAnimation = null;
         _isAnimationClick = false;
         _selectionPress = null;
-        if (!e.GetCurrentPoint(this).Properties.IsLeftButtonPressed || FindHit(e.GetPosition(this)) is not { } hit)
+        PrepareTouch(e);
+        if (FindHit(e.GetPosition(this)) is not { } hit)
+        {
+            return;
+        }
+
+        if (hit.Scrollbar is { } scrollbar)
+        {
+            e.Handled = PressScrollbar(e, scrollbar);
+            return;
+        }
+
+        if (!e.GetCurrentPoint(this).Properties.IsLeftButtonPressed)
         {
             return;
         }
 
         Focus(NavigationMethod.Pointer);
+        LastPressedElement = hit.Element;
+        ChangeActiveTarget(CreateTarget(hit));
+        if (PressPart(hit) || PressField(hit, e))
+        {
+            e.Handled = true;
+            return;
+        }
+
         var animation = FindAnimation(hit);
         if (animation is not null && e.KeyModifiers is KeyModifiers.Shift)
         {
@@ -74,19 +95,19 @@ public abstract partial class MessageControl
             return;
         }
 
-        _pressedLink = ActivatesLinks(e.KeyModifiers)
-            ? FindLink(hit)
+        _pressedElement = ActivatesLinks(e.KeyModifiers)
+            ? FindActiveElement(hit)
             : null;
-        _pressedAnimation = _pressedLink is null
+        _pressedAnimation = _pressedElement is null
             ? animation
             : null;
-        OnLinkPressed(_pressedLink, hit.FindPosition());
+        OnElementPressed(_pressedElement, hit.FindPosition());
         var isSingleClick = e is { ClickCount: 1, KeyModifiers: KeyModifiers.None };
-        if (_pressedLink is null && isSingleClick && IsSelected(e.GetPosition(this)))
+        if (_pressedElement is null && isSingleClick && IsSelected(e.GetPosition(this)))
         {
             _selectionPress = e;
         }
-        else if (_pressedLink is null)
+        else if (_pressedElement is null || (isSingleClick && AllowsSelection(_pressedElement)))
         {
             StartDrag(e);
         }
@@ -99,6 +120,32 @@ public abstract partial class MessageControl
     protected override void OnPointerReleased(PointerReleasedEventArgs e)
     {
         base.OnPointerReleased(e);
+        if (_scrollbarPress is not null)
+        {
+            EndScrollbarPress();
+            e.Handled = true;
+            return;
+        }
+
+        ChangeActiveTarget(null);
+        if (_pressedPart is not null)
+        {
+            var releasedHit = e.InitialPressMouseButton is MouseButton.Left
+                ? FindHit(e.GetPosition(this))
+                : null;
+            ReleasePart(releasedHit);
+            e.Handled = true;
+            return;
+        }
+
+        if (ReleaseField(e))
+        {
+            // The mouse can be at another place now, but nothing followed it while the user pressed the field.
+            Hover(e);
+            e.Handled = true;
+            return;
+        }
+
         if (_selectionPress is { } press)
         {
             _selectionPress = null;
@@ -106,19 +153,23 @@ public abstract partial class MessageControl
         }
 
         EndDrag();
-        var link = _pressedLink;
+        var element = _pressedElement;
         var animation = _pressedAnimation;
-        _pressedLink = null;
+        _pressedElement = null;
         _pressedAnimation = null;
         if (e.InitialPressMouseButton is not MouseButton.Left || FindHit(e.GetPosition(this)) is not { } hit)
         {
             return;
         }
 
-        if (link is not null && FindLink(hit) == link)
+        if (element is not null && FindActiveElement(hit) == element)
         {
+            // The user can select the text of some elements.
             e.Handled = true;
-            Activate(link);
+            if (!AllowsSelection(element) || !HasSelection)
+            {
+                Activate(element);
+            }
         }
         else if (animation is not null && (_isAnimationClick || !HasSelection) && FindAnimation(hit) == animation)
         {
@@ -127,9 +178,44 @@ public abstract partial class MessageControl
         }
     }
 
-    // The user pressed the mouse button on a link, or on something else if the link is null.
-    private protected virtual void OnLinkPressed(Element? link, DomPosition? position)
+    // The user pressed the mouse button. The result tells whether this was on a form field that reacts to it.
+    private protected virtual bool PressField(PageHit hit, PointerPressedEventArgs e)
     {
+        return false;
+    }
+
+    // The result tells whether the user still presses a form field.
+    private protected virtual bool ContinueFieldPress(PointerEventArgs e)
+    {
+        return false;
+    }
+
+    // The result tells whether the user has pressed a form field before.
+    private protected virtual bool ReleaseField(PointerReleasedEventArgs e)
+    {
+        return false;
+    }
+
+    // Another control uses the mouse now.
+    private protected virtual void EndFieldPress()
+    {
+    }
+
+    // The user pressed the mouse button on a link or a similar element, or on something else if the element is null.
+    private protected virtual void OnElementPressed(Element? element, DomPosition? position)
+    {
+    }
+
+    // The closest element around the place that reacts to a click, or null
+    private protected virtual Element? FindActiveElement(PageHit hit)
+    {
+        return FindLink(hit);
+    }
+
+    // Whether the user can select text with the mouse if the selection starts in this element.
+    private protected virtual bool AllowsSelection(Element pressedElement)
+    {
+        return false;
     }
 
     // Whether a click opens a link, or only selects something.
@@ -147,18 +233,10 @@ public abstract partial class MessageControl
     // what the message contains.
     private protected static string GetAddress(Element link)
     {
-        var text = GetAddressText(link);
+        var text = InnerLinks.FindAddressText(link) ?? "";
         return InnerLinks.FindFragment(link, text) is { } fragment
             ? $"#{fragment}"
             : link.Document.ResolveAddress(text)?.Href ?? text;
-    }
-
-    // The attribute of a link in an SVG image can have a prefix.
-    private static string GetAddressText(Element link)
-    {
-        return link is SvgAnchorElement shape
-            ? shape.Href
-            : link.GetAttribute(HtmlAttribute.Href) ?? "";
     }
 
     private static Element? FindLink(PageHit hit)
@@ -171,42 +249,62 @@ public abstract partial class MessageControl
     private static Element? FindLink(Element element)
     {
         Node? node = element;
-        while (node is not null)
+        while (node is not null && !IsLink(node))
         {
-            var isLink = node is AnchorElement or AreaElement
-                ? ((Element)node).HasAttribute(HtmlAttribute.Href)
-                : node is SvgAnchorElement { Href: not "" };
-            if (isLink)
-            {
-                return (Element)node;
-            }
-
             node = node.GetComposedParent();
         }
 
-        return null;
+        return (Element?)node;
     }
 
-    // The host opens all links, except for those to another place in the message.
-    private protected void Activate(Element link)
+    private protected static bool IsLink(Node node)
     {
-        if (InnerLinks.FindFragment(link, GetAddressText(link)) is not { } fragment)
+        return node is AnchorElement or AreaElement
+            ? ((Element)node).HasAttribute(HtmlAttribute.Href)
+            : node is SvgAnchorElement { Href: not "" };
+    }
+
+    // Does what the user expects of a click on the element. The host opens all links, except for those to another place in the message.
+    private protected virtual void Activate(Element element)
+    {
+        if (InnerLinks.FindFragment(element, InnerLinks.FindAddressText(element) ?? "") is not { } fragment)
         {
-            LinkActivated?.Invoke(this, new LinkEventArgs(link, GetAddress(link), link.TextContent?.Trim() ?? ""));
+            LinkActivated?.Invoke(this, new LinkEventArgs(element, GetAddress(element), element.TextContent?.Trim() ?? ""));
             return;
         }
 
-        switch (InnerLinks.FindTarget(link.Document, fragment))
+        // The new style can move the target.
+        var target = InnerLinks.FindTarget(element.Document, fragment);
+        ChangeTarget(target as Element);
+        if (target is Element hiddenTarget)
+        {
+            Reveal(hiddenTarget);
+        }
+
+        switch (target)
         {
             case Document document:
                 ScrollTo(0);
                 OnMoved(new DomPosition(document, 0));
                 break;
-            case Element element when CreatePlaces()?.FindStart(element) is { } place:
-                ScrollTo(FindBounds(place).Top);
-                OnMoved(DomPosition.GetBefore(element));
+            case Element visibleTarget when CreatePlaces()?.FindStart(visibleTarget) is { } place:
+                ShowTarget(visibleTarget, place);
+                OnMoved(DomPosition.GetBefore(visibleTarget));
                 break;
         }
+    }
+
+    // The box that an element moves with
+    private LayoutNode? FindSurroundingNode(Element element)
+    {
+        return CurrentPage?.Text.FindBox(element) is { } node
+            ? ScrollContainers.FindContainingNode(node)
+            : null;
+    }
+
+    // Displays the element if it is a part of closed details.
+    private protected virtual void Reveal(Element target)
+    {
     }
 
     // The user is at another place of the message now.
@@ -219,11 +317,5 @@ public abstract partial class MessageControl
         return FindUpdatedPage() is { } page && CreateFinder() is { } finder
             ? new ElementPlaces(page, finder)
             : null;
-    }
-
-    private void ClearHover()
-    {
-        HoveredLink = null;
-        Cursor = null;
     }
 }

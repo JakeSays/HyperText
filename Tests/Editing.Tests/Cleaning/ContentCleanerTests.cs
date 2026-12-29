@@ -7,6 +7,7 @@ public sealed class ContentCleanerTests
     private const string Doctype = "<!DOCTYPE html>";
 
     [Theory]
+    [InlineData("<xmp>a<b>\nc</xmp>", "<pre>a&lt;b&gt;\nc</pre>")]
     [InlineData("<style>p { color: red }</style><p>a</p>", "<p style=\"color: red\">a</p>")]
     [InlineData("<style>p { color: red }</style><p style=\"color: blue\">a</p>", "<p style=\"color: blue\">a</p>")]
     [InlineData("<style>p { color: red !important }</style><p style=\"color: blue\">a</p>", "<p style=\"color: red\">a</p>")]
@@ -18,6 +19,22 @@ public sealed class ContentCleanerTests
     public void MovesRulesIntoAttributes(string markup, string expected)
     {
         Assert.Equal(expected, CleanedMessage.Clean(Doctype + markup));
+    }
+
+    // A picture becomes a usual image, and its text stays available for programs that do not display it. Everything else that a browser could display there
+    // is gone, and the content of the tag stays.
+    [Theory]
+    [InlineData("<object data=\"b.png\" type=\"image/png\" width=\"9\" title=\"t\">a <b>b</b></object>", "<img width=\"9\" title=\"t\" alt=\"a b\" src=\"https://a.example/b.png\">")]
+    [InlineData("<object data=\"b.svg\"><img src=\"c.png\" alt=\"a\"></object>", "<img alt=\"a\" src=\"https://a.example/b.svg\">")]
+    [InlineData("<object data=\"b.png\" classid=\"c\">a</object>", "a")]
+    [InlineData("<object data=\"b.html\">a</object>", "a")]
+    [InlineData("<object data=\"data:image/png,b\">a</object>", "a")]
+    [InlineData("<object data=\"b.html\"></object>", "")]
+    [InlineData("<embed src=\"b.png\"><embed src=\"b.html\">", "<img src=\"https://a.example/b.png\">")]
+    [InlineData("<style>embed { width: 40px; height: 20px }</style><embed src=\"b\" type=\"image/gif\">", "<img style=\"height: 20px; width: 40px\" src=\"https://a.example/b\">")]
+    public void PicturesOfObjectsBecomeImages(string markup, string expected)
+    {
+        Assert.Equal(expected, CleanedMessage.Clean(Doctype + markup, address: "https://a.example/"));
     }
 
     // In another message, the root element and the window have other sizes.

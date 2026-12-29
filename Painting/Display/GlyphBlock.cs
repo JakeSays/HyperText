@@ -1,3 +1,5 @@
+using System;
+using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Numerics;
 using SkiaSharp;
@@ -10,7 +12,20 @@ namespace Std.Html.Painting.Display;
 // The glyphs of a text in one font, with their places. The painter uses it several times if the text has shadows.
 internal sealed class GlyphBlock
 {
-    public SKTextBlob Blob { get; }
+    // The places are relative to the start of the text on the baseline. For upright glyphs in a vertical line, they are those on the screen,
+    // while everything else belongs to the line before it is turned.
+    private readonly SKPoint[] _places;
+
+    // The characters of the glyphs, or null on the screen
+    private readonly GlyphCharacters? _characters;
+    private readonly float _widthScale;
+
+    public SizedFont Font { get; }
+
+    public ushort[] Glyphs { get; }
+
+    // The glyphs for Skia, or null if there are none.
+    public SKTextBlob? Blob { get; }
 
     // The area of the glyphs around the start of the text on the baseline
     public PaintRect Bounds { get; }
@@ -18,11 +33,70 @@ internal sealed class GlyphBlock
     // Whether these are Chinese, Japanese or Korean characters. A line below them does not leave gaps.
     public bool IsIdeographic { get; }
 
-    private GlyphBlock(SKTextBlob blob, PaintRect bounds, bool isIdeographic)
+    // How the glyphs stand in a vertical line.
+    public GlyphPose Pose { get; }
+
+    private GlyphBlock(GlyphRun run, SizedFont font, ushort[] glyphs, SKPoint[] places, GlyphCharacters? characters, float start, float end)
+        : this(font, run.Pose, glyphs, places, characters, start, end, run.WidthScale)
     {
-        Blob = blob;
-        Bounds = bounds;
-        IsIdeographic = isIdeographic;
+        IsIdeographic = run.IsIdeographic;
+    }
+
+    // The start and the end are distances on the baseline.
+    private GlyphBlock(
+        SizedFont font,
+        GlyphPose pose,
+        ushort[] glyphs,
+        SKPoint[] places,
+        GlyphCharacters? characters,
+        float start,
+        float end,
+        float widthScale = 1)
+    {
+        Font = font;
+        Glyphs = glyphs;
+        _places = places;
+        _characters = characters;
+        Pose = pose;
+        _widthScale = widthScale;
+        Blob = CreateBlob(font.SkiaFont);
+        var isUpright = pose is GlyphPose.Upright or GlyphPose.UprightSlanted;
+        var line = isUpright
+            ? new PaintRect(0, start, 0, end)
+            : new PaintRect(start, 0, end, 0);
+        var bounds = characters is null
+            ? FindLargestBounds(line)
+            : FindExactBounds(line);
+        if (Pose is GlyphPose.UprightSlanted or GlyphPose.TurnedSlanted)
+        {
+            bounds = bounds.Expand(font.Size);
+        }
+
+        Bounds = isUpright
+            ? UprightGlyphs.TurnToLine(bounds)
+            : bounds;
+    }
+
+    // Emphasis marks, whose middle is at the given distances from the start of the text. The origin of the block is on the baseline of the marks.
+    public static GlyphBlock CreateMarks(EmphasisMark mark, SizedFont font, List<float> middles, float letterSpacing)
+    {
+        // As in Chrome, marks that are not upright lack the slant of an oblique font in vertical lines.
+        var isUpright = mark.Pose is GlyphPose.Upright or GlyphPose.UprightSlanted;
+        var pose = isUpright
+            ? mark.Pose
+            : GlyphPose.Turned;
+        var center = font.FindCenter(mark.Glyph);
+        var glyphs = new ushort[middles.Count];
+        var places = new SKPoint[middles.Count];
+        for (var i = 0; i < glyphs.Length; i++)
+        {
+            glyphs[i] = mark.Glyph;
+            places[i] = isUpright
+                ? UprightGlyphs.FindPlace(font.Metrics, middles[i], new GlyphOffset(-center.X, -center.Y))
+                : new SKPoint(middles[i] - center.X - (letterSpacing / 2), 0);
+        }
+
+        return new GlyphBlock(font, pose, glyphs, places, null, middles[0], middles[^1]);
     }
 
     // The blocks of a text, one for each font. The text keeps them, because an editor draws most texts again after each key press.
@@ -56,33 +130,57 @@ internal sealed class GlyphBlock
                 continue;
             }
 
-            var indices = new ushort[glyphs.Length];
+            if (glyphs.IsEmpty)
+            {
+                continue;
+            }
+
+            var numbers = new ushort[glyphs.Length];
             var places = new SKPoint[glyphs.Length];
-            var start = advance;
+            var start = advance / PartsPerPixel;
             for (var i = 0; i < glyphs.Length; i++)
             {
                 var offset = part.Run.Offsets?[part.Start + i] ?? default;
-                indices[i] = glyphs[i].Index;
-                places[i] = new SKPoint((advance / PartsPerPixel) + offset.X, offset.Y);
+                numbers[i] = glyphs[i].Index;
+                places[i] = part.Run.IsUpright
+                    ? UprightGlyphs.FindPlace(font.Metrics, advance / PartsPerPixel, offset)
+                    : new SKPoint((advance / PartsPerPixel) + offset.X, offset.Y);
                 advance += glyphs[i].Advance;
             }
 
-            using var builder = new SKTextBlobBuilder();
-            builder.AddPositionedRun(indices, font.SkiaFont, places);
-            if (builder.Build() is { } blob)
-            {
-                var bounds = FindBounds(font, places, start / PartsPerPixel, advance / PartsPerPixel);
-                blocks.Add(new GlyphBlock(blob, bounds, part.Run.IsIdeographic));
-            }
+            var characters = GlyphCharacters.Create(text, part);
+            blocks.Add(new GlyphBlock(part.Run, font, numbers, places, characters, start, advance / PartsPerPixel));
         }
 
         return blocks.DrainToImmutable();
     }
 
+    // The same glyphs with another font for Skia, which has to use the same numbers for them. A PDF file has its own version of each font.
+    public SKTextBlob? CreateBlob(SKFont font)
+    {
+        using var narrowFont = _widthScale == 1
+            ? null
+            : Font.CreateSkiaFont(font.Typeface);
+        narrowFont?.ScaleX = _widthScale;
+        using var builder = new SKTextBlobBuilder();
+        if (_characters is null)
+        {
+            builder.AddPositionedRun(Glyphs, narrowFont ?? font, _places);
+            return builder.Build();
+        }
+
+        var run = builder.AllocatePositionedTextRun(narrowFont ?? font, Glyphs.Length, _characters.Bytes.Length);
+        Glyphs.CopyTo(run.Glyphs);
+        _places.CopyTo(run.Positions);
+        _characters.Bytes.CopyTo(run.Text);
+        _characters.Starts.CopyTo(run.Clusters);
+        return builder.Build();
+    }
+
     // Finds the places where a line below the text would cross letters. The result has pairs of a start and an end.
     public ImmutableArray<Vector2> FindIntersections(float top, float bottom)
     {
-        var numbers = Blob.GetIntercepts(top, bottom);
+        var numbers = Blob?.GetIntercepts(top, bottom) ?? [];
         var places = ImmutableArray.CreateBuilder<Vector2>(numbers.Length / 2);
         for (var i = 0; i + 1 < numbers.Length; i += 2)
         {
@@ -92,26 +190,46 @@ internal sealed class GlyphBlock
         return places.DrainToImmutable();
     }
 
-    // The largest box of all glyphs in the font around each place. The exact box would take too long to find.
-    private static PaintRect FindBounds(SizedFont font, SKPoint[] places, float start, float end)
+    // The box around the glyphs. A printed page only contains the text if this box is on it.
+    private PaintRect FindExactBounds(PaintRect line)
     {
-        var top = 0f;
-        var bottom = 0f;
-        foreach (var place in places)
+        var boxes = new SKRect[Glyphs.Length];
+        Font.SkiaFont.GetGlyphWidths(Glyphs, new float[Glyphs.Length], boxes);
+
+        // Spaces do not have a box, but they are a part of the text as well.
+        const float LineHeight = 1;
+        var bounds = line.Width > 0
+            ? new PaintRect(line.Left, line.Top - LineHeight, line.Right, line.Bottom)
+            : new PaintRect(line.Left, line.Top, line.Right + LineHeight, line.Bottom);
+        for (var i = 0; i < boxes.Length; i++)
         {
-            top = float.Min(top, place.Y);
-            bottom = float.Max(bottom, place.Y);
-            start = float.Min(start, place.X);
-            end = float.Max(end, place.X);
+            var box = boxes[i];
+            bounds = bounds.Unite(new PaintRect(box.Left, box.Top, box.Right, box.Bottom).Move(_places[i].X, _places[i].Y));
+        }
+
+        return bounds;
+    }
+
+    // The largest box of all glyphs in the font around each place. Finding the exact box would need too much time.
+    private PaintRect FindLargestBounds(PaintRect line)
+    {
+        var bounds = line;
+        foreach (var place in _places)
+        {
+            bounds = new PaintRect(
+                float.Min(bounds.Left, place.X),
+                float.Min(bounds.Top, place.Y),
+                float.Max(bounds.Right, place.X),
+                float.Max(bounds.Bottom, place.Y));
         }
 
         // Some fonts do not tell the box, or it is wrong, so at least the size of the font is added on each side.
-        var metrics = font.SkiaFont.Metrics;
-        var size = font.Size;
+        var metrics = Font.SkiaFont.Metrics;
+        var size = Font.Size;
         return new PaintRect(
-            start + float.Min(metrics.XMin, -size),
-            top + float.Min(metrics.Top, -2 * size),
-            end + float.Max(metrics.XMax, size),
-            bottom + float.Max(metrics.Bottom, size));
+            bounds.Left + float.Min(metrics.XMin, -size),
+            bounds.Top + float.Min(metrics.Top, -2 * size),
+            bounds.Right + float.Max(metrics.XMax, size),
+            bounds.Bottom + float.Max(metrics.Bottom, size));
     }
 }

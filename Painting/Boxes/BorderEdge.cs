@@ -44,6 +44,9 @@ internal readonly struct BorderEdge
     // Whether nothing of the background is visible behind the border.
     public bool ObscuresBackground => ObscuresBackgroundEdge && LineStyle is not CssValueKeyword.Double;
 
+    // Whether the lines have gaps, or else they fill the whole area of the border.
+    public bool HasGaps => UsedWidth > 0 && LineStyle is CssValueKeyword.Dotted or CssValueKeyword.Dashed or CssValueKeyword.Double;
+
     private bool HasVisibleColorAndStyle => LineStyle is not CssValueKeyword.None and not CssValueKeyword.Hidden && !Color.IsTransparent;
 
     public BorderEdge(int width, PaintColor color, CssValueKeyword lineStyle, bool isPresent)
@@ -95,6 +98,12 @@ internal readonly struct BorderEdge
             ? UsedWidth / 3f
             : UsedWidth * 2f / 3f;
         return (int)MathF.Round(width, MidpointRounding.AwayFromZero);
+    }
+
+    // The same side in black, even if the border is transparent. This is a mask for a background that is only visible in the place of the border.
+    public BorderEdge ToMask()
+    {
+        return new BorderEdge(Width, PaintColor.Black, LineStyle, UsedWidth > 0);
     }
 
     public BorderEdge Limit(int maximumWidth)

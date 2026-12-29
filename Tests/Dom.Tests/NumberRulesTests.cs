@@ -20,9 +20,10 @@ public sealed class NumberRulesTests
     public void AnIntegerCanHaveTextAroundIt(string? text, long? expected)
     {
         Assert.Equal(expected, NumberRules.ParseInteger(text));
-        Assert.Equal(expected < 0
+        var expectedNonNegative = expected < 0
             ? null
-            : expected, NumberRules.ParseNonNegativeInteger(text));
+            : expected;
+        Assert.Equal(expectedNonNegative, NumberRules.ParseNonNegativeInteger(text));
     }
 
     [Theory]

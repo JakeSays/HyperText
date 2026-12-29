@@ -28,7 +28,7 @@ internal readonly struct CascadeLevel
                     : other.Block.Origin;
                 return Block.Origin < origin;
             case CssValueKeyword.RevertLayer:
-                return Block.Origin != other.Block.Origin || Block.TreeDepth != other.Block.TreeDepth || Block.Layer != other.Block.Layer;
+                return Block.IsInLowerLayer(other.Block);
             case CssValueKeyword.RevertRule:
                 return Block.Block != other.Block.Block;
             default:

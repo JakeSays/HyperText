@@ -128,9 +128,10 @@ internal sealed partial class ShapedText
                     return false;
                 }
 
-                _glyph = GetGlyphBeforeFirst() + (_isFromLeft
+                var step = _isFromLeft
                     ? 1
-                    : -1);
+                    : -1;
+                _glyph = GetGlyphBeforeFirst() + step;
             }
 
             return true;

@@ -5,6 +5,7 @@
 
 using System;
 using System.Collections.Immutable;
+using Std.Html.Css.Properties;
 using Std.Html.Css.Syntax;
 
 namespace Std.Html.Css.Selectors;
@@ -14,6 +15,9 @@ internal sealed partial class CssSelectorParser
 {
     private readonly CssTokenStream _stream;
     private readonly bool _isHtmlDocument;
+
+    // Whether this is a default style sheet, which can also use some states that only exist for it.
+    private readonly bool _isBuiltIn;
     private readonly CssNamespaces _namespaces;
 
     // In a test of "@supports", an unknown part inside of ":is()" makes the whole selector unsupported.
@@ -31,6 +35,7 @@ internal sealed partial class CssSelectorParser
     {
         _stream = stream;
         _isHtmlDocument = context.IsHtmlDocument;
+        _isBuiltIn = context.ValueMode is CssValueMode.BuiltIn;
         _namespaces = namespaces;
         _isSupportTest = isSupportTest;
     }

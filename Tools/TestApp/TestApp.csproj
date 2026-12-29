@@ -14,7 +14,11 @@
 
     <ItemGroup>
         <ProjectReference Include="../../Controls/Std.Html.Controls.csproj" />
+        <ProjectReference Include="../../Css/Std.Html.Css.csproj" />
         <ProjectReference Include="../../Dom/Std.Html.Dom.csproj" />
+        <ProjectReference Include="../../Layout/Std.Html.Layout.csproj" />
+        <ProjectReference Include="../../Painting/Std.Html.Painting.csproj" />
+        <ProjectReference Include="../../Style/Std.Html.Style.csproj" />
     </ItemGroup>
 
     <ItemGroup>

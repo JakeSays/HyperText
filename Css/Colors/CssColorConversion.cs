@@ -108,7 +108,19 @@ internal static class CssColorConversion
             CssColorSpace.Oklab when source is CssColorSpace.Oklch => ConvertPolarToLab(channels),
             CssColorSpace.Lch when source is CssColorSpace.Lab => ConvertLabToPolar(channels),
             CssColorSpace.Oklch when source is CssColorSpace.Oklab => ConvertLabToPolar(channels),
-            _ => ConvertFromXyz(target, ConvertToXyz(source, channels)),
+            CssColorSpace.SrgbLinear or
+            CssColorSpace.DisplayP3 or
+            CssColorSpace.DisplayP3Linear or
+            CssColorSpace.A98Rgb or
+            CssColorSpace.ProphotoRgb or
+            CssColorSpace.Rec2020 or
+            CssColorSpace.XyzD50 or
+            CssColorSpace.XyzD65 or
+            CssColorSpace.Lab or
+            CssColorSpace.Oklab or
+            CssColorSpace.Lch or
+            CssColorSpace.Oklch => ConvertFromXyz(target, ConvertToXyz(source, channels)),
+            _ => throw new ArgumentOutOfRangeException(nameof(target), target, "The color space is not defined."),
         };
     }
 
@@ -127,7 +139,18 @@ internal static class CssColorConversion
             CssColorSpace.SrgbLinear => InverseSrgbFunction.Apply(channels),
             CssColorSpace.Hsl => ConvertHslToSrgb(channels),
             CssColorSpace.Hwb => ConvertHwbToSrgb(channels),
-            _ => InverseSrgbFunction.Apply(InverseSrgbMatrix.Apply(ConvertToXyz(source, channels))),
+            CssColorSpace.DisplayP3 or
+            CssColorSpace.DisplayP3Linear or
+            CssColorSpace.A98Rgb or
+            CssColorSpace.ProphotoRgb or
+            CssColorSpace.Rec2020 or
+            CssColorSpace.XyzD50 or
+            CssColorSpace.XyzD65 or
+            CssColorSpace.Lab or
+            CssColorSpace.Oklab or
+            CssColorSpace.Lch or
+            CssColorSpace.Oklch => InverseSrgbFunction.Apply(InverseSrgbMatrix.Apply(ConvertToXyz(source, channels))),
+            _ => throw new ArgumentOutOfRangeException(nameof(source), source, "The color space is not defined."),
         };
     }
 

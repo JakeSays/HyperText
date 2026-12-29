@@ -6,19 +6,18 @@ using Std.Html.Style;
 
 namespace Std.Html.Painting.Fonts;
 
-// The weight, the width and the slant that a style asks for. Together with a family, they select a font.
+// The weight, the width and the slant that a style demands. Together with a family, they select a font.
 internal readonly struct FontTraits : IEquatable<FontTraits>
 {
-    // The slant of an italic font in degrees
-    private const double ItalicAngle = 14;
-
     public int Weight { get; }
 
     public SKFontStyleWidth Width { get; }
 
     public bool IsItalic { get; }
 
-    public SKFontStyle SkiaStyle => new(Weight, (int)Width, IsItalic ? SKFontStyleSlant.Italic : SKFontStyleSlant.Upright);
+    public SKFontStyle SkiaStyle => IsItalic
+        ? new SKFontStyle(Weight, (int)Width, SKFontStyleSlant.Italic)
+        : new SKFontStyle(Weight, (int)Width, SKFontStyleSlant.Upright);
 
     public FontTraits(int weight, SKFontStyleWidth width, bool isItalic)
     {
@@ -66,7 +65,7 @@ internal readonly struct FontTraits : IEquatable<FontTraits>
         return style switch
         {
             CssKeywordValue { Keyword: CssValueKeyword.Italic or CssValueKeyword.Oblique } => true,
-            CssListValue { Values: [_, CssNumericValue angle] } => angle.Number == ItalicAngle,
+            CssListValue { Values: [_, CssNumericValue angle] } => angle.Number > 0,
             _ => false,
         };
     }

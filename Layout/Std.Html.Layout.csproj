@@ -6,7 +6,7 @@
     </ItemGroup>
 
     <ItemGroup>
-        <EmbeddedResource Include="Resources/*" LogicalName="%(Filename)%(Extension)" />
+        <EmbeddedResource Include="Resources/*;Resources/Hyphenation/*.hyb" Exclude="Resources/*.license.txt" LogicalName="%(Filename)%(Extension)" />
     </ItemGroup>
 
     <ItemGroup>
@@ -16,5 +16,7 @@
         <InternalsVisibleTo Include="Std.Html.Controls" />
         <InternalsVisibleTo Include="Std.Html.Editing" />
         <InternalsVisibleTo Include="Std.Html.Editing.Tests" />
+        <InternalsVisibleTo Include="html-benchmarks" />
+        <InternalsVisibleTo Include="test-app" />
     </ItemGroup>
 </Project>

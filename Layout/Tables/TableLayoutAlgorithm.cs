@@ -3,13 +3,17 @@
 // found in the LICENSE file.
 // Modifications Copyright (c) Jake Helfert.
 
+using System;
 using System.Collections.Generic;
 using System.Collections.Immutable;
 using Std.Html.Css;
 using Std.Html.Css.Properties;
+using Std.Html.Dom.MathMl;
 using Std.Html.Layout.Absolute;
 using Std.Html.Layout.Boxes;
 using Std.Html.Layout.Constraints;
+using Std.Html.Layout.Formulas;
+using Std.Html.Layout.Fragmentation;
 using Std.Html.Layout.Fragments;
 using Std.Html.Layout.Geometry;
 using Std.Html.Layout.Sizing;
@@ -25,15 +29,23 @@ internal sealed class TableLayoutAlgorithm
     private readonly ConstraintSpace _space;
     private readonly BoxFragmentBuilder _builder;
     private readonly BoxStrut _borderPadding;
+
+    // The border and the padding together with the room for scroll bars. As in Chrome, the columns do not leave this room free, but it moves them.
+    private readonly BoxStrut _edges;
     private readonly LogicalSize _spacing;
     private readonly CssWritingDirection _direction;
 
-    public TableLayoutAlgorithm(LayoutTable table, ConstraintSpace space, BoxGeometry geometry)
+    // Whether the table can continue on another page, or started on an earlier one.
+    private readonly bool _isInvolved;
+
+    public TableLayoutAlgorithm(LayoutTable table, ConstraintSpace space, BoxGeometry geometry, BreakInput input = default)
     {
         _table = table;
         _space = space;
-        _builder = new BoxFragmentBuilder(table, space, geometry);
+        _isInvolved = BoxBreaks.IsInvolved(space, input.Token);
+        _builder = new BoxFragmentBuilder(table, space, geometry, input);
         _borderPadding = geometry.BorderPadding;
+        _edges = geometry.Edges;
         _spacing = table.BorderSpacing;
         _direction = table.Style.Direction;
     }
@@ -62,24 +74,50 @@ internal sealed class TableLayoutAlgorithm
         return TableWidths.ComputeMinMaxSizes(_table, _space, _borderPadding);
     }
 
-    public LayoutResult Layout()
+    // Only the end of the layout shows whether the table ends on this page. If this makes a difference, the layout runs again.
+    public static LayoutResult Layout(LayoutTable table, ConstraintSpace space, BoxGeometry geometry, BreakInput input)
     {
+        var result = new TableLayoutAlgorithm(table, space, geometry, input).Layout(input, false, out var needsLayoutAsLast);
+        return needsLayoutAsLast
+            ? new TableLayoutAlgorithm(table, space, geometry, input).Layout(input, true, out _)
+            : result;
+    }
+
+    private LayoutResult Layout(BreakInput input, bool isKnownToEnd, out bool needsLayoutAsLast)
+    {
+        needsLayoutAsLast = false;
         var widths = new TableWidths(_table, _space, _borderPadding);
         var columns = widths.CreateLocations(false);
         var gridInlineSize = widths.IsGridEmpty
             ? widths.EmptySize
             : widths.GetTableSize(columns);
         var captions = LayoutCaptions(out var captionsSize);
-        var measurement = new TableMeasurement(_table, columns, gridInlineSize - _borderPadding.InlineSum);
-        var minimumGridSize = DistributeBlockSize(measurement, gridInlineSize - _borderPadding.InlineSum, captionsSize);
+        var previous = input.Token?.Data as TableContinuation;
+        var contentInlineSize = gridInlineSize - _borderPadding.InlineSum;
+        var measurement = previous?.Measurement ?? new TableMeasurement(_table, columns, contentInlineSize);
+        var minimumGridSize = DistributeBlockSize(measurement, contentInlineSize, captionsSize, previous is not null);
 
-        // Hidden columns take part in the measurement, but do not have a width in the result.
+        // Hidden columns count for the measurement, but do not have a width in the result.
         if (widths.HasCollapsedColumns)
         {
             columns = widths.CreateLocations(true);
         }
 
-        return CreateFragment(columns, measurement, captions, minimumGridSize, widths.IsGridEmpty ? default : _spacing);
+        var spacing = widths.IsGridEmpty
+            ? default
+            : _spacing;
+        if (!_isInvolved)
+        {
+            return CreateFragment(columns, measurement, captions, minimumGridSize, spacing);
+        }
+
+        var plan = previous is not null && previous.Plan.Columns.AsSpan().SequenceEqual(columns.AsSpan())
+            ? previous.Plan
+            : CreatePlan(columns, measurement, spacing);
+        var part = new TablePartLayout(_table, _builder, input.EarlyBreak, measurement, plan, minimumGridSize, isKnownToEnd);
+        var result = part.Layout();
+        needsLayoutAsLast = part.NeedsLayoutAsLast;
+        return result;
     }
 
     private List<CaptionResult> LayoutCaptions(out LayoutUnit blockSize)
@@ -89,12 +127,10 @@ internal sealed class TableLayoutAlgorithm
         var inlineSize = _builder.Size.Inline;
         foreach (var caption in _table.Grid.Captions)
         {
-            var builder = new ConstraintSpaceBuilder(_table.Style, caption.Style, _table.Tree, true, _space.IsMeasuring)
-            {
-                AvailableSize = new LogicalSize(inlineSize, LayoutUnit.Indefinite),
-                InlineAutoBehavior = AutoSizeBehavior.StretchImplicit,
-            };
-            var result = caption.Layout(builder.Build());
+            // On a page, this is just about the height that is left for the rows.
+            var space = TableSpaces.CreateForCaption(_table, caption, inlineSize, _space.IsMeasuring || _isInvolved);
+            space.SharesAnnotationSpace = _space.SharesAnnotationSpace;
+            var result = caption.Layout(space);
             var size = result.Fragment.GetSize(_direction);
             var margins = BoxEdges.ComputeMargins(caption.Style, inlineSize, _direction);
             margins = BoxEdges.ResolveAutoMargins(margins, caption.Style, _table.Style, inlineSize, size.Inline);
@@ -105,8 +141,9 @@ internal sealed class TableLayoutAlgorithm
         return captions;
     }
 
-    // Applies the height that the style defines. Returns the smallest height of the table without its captions.
-    private LayoutUnit DistributeBlockSize(TableMeasurement measurement, LayoutUnit inlineSize, LayoutUnit captionsSize)
+    // Applies the height that the style defines, unless this happened on an earlier page. Returns the smallest height of the table, in which
+    // the captions do not count.
+    private LayoutUnit DistributeBlockSize(TableMeasurement measurement, LayoutUnit inlineSize, LayoutUnit captionsSize, bool isDistributed)
     {
         var styledSize = ComputeStyledBlockSize(inlineSize, captionsSize);
         var minimumSize = LayoutUnit.Zero;
@@ -115,7 +152,7 @@ internal sealed class TableLayoutAlgorithm
         {
             minimumSize = styledSize;
             var size = (styledSize - _borderPadding.BlockSum).ClampNegativeToZero();
-            if (size > measurement.MinimumBlockSize)
+            if (size > measurement.MinimumBlockSize && !isDistributed)
             {
                 TableRowSizes.DistributeToSections(_spacing.Block, size, measurement.Sections, measurement.Rows);
             }
@@ -174,11 +211,19 @@ internal sealed class TableLayoutAlgorithm
         _builder.BlockOffset = _space.FlowOffset.Block;
         var gridStart = AddCaptions(captions, CssValueKeyword.Top, LayoutUnit.Zero);
         var sectionsEnd = AddSections(columns, measurement, gridStart, spacing);
-        var gridSize = sectionsEnd + _borderPadding.BlockEnd - gridStart;
+        var gridSize = sectionsEnd + _edges.BlockEnd - gridStart;
         var inflation = (minimumGridSize - gridSize).ClampNegativeToZero();
         gridSize += inflation;
         var blockSize = AddCaptions(captions, CssValueKeyword.Bottom, gridStart + gridSize).ClampNegativeToZero();
         var intrinsicSize = blockSize - inflation;
+        if (_table is { Source: MathMlElement { Name.LocalName: "mtable" }, PseudoElement: null })
+        {
+            // The middle of a matrix is at the height of the lines of fractions.
+            var baseline = (blockSize / 2) + new FormulaMetrics(_table.Style, _table.Tree.Fonts).AxisHeight;
+            _builder.FirstBaseline = baseline;
+            _builder.LastBaseline = baseline;
+        }
+
         _builder.IntrinsicBlockSize = intrinsicSize;
         if (_space.IsFixedBlockSize)
         {
@@ -190,14 +235,7 @@ internal sealed class TableLayoutAlgorithm
         var inlineSize = _builder.Size.Inline;
         _builder.Size = new LogicalSize(inlineSize, blockSize);
         var gridRect = new LogicalRect(new LogicalOffset(LayoutUnit.Zero, gridStart), new LogicalSize(inlineSize, gridSize));
-        var borders = _table.Borders;
-        _builder.Table = new TableParts(
-            gridRect,
-            columns,
-            CreateColumnBoxes(columns),
-            gridSize - (spacing.Block * 2) - _borderPadding.BlockSum,
-            spacing,
-            borders.IsCollapsed ? borders : null);
+        _builder.Table = new TableParts(_table, gridRect, columns);
         _builder.TableColumnCount = columns.Length;
         OutOfFlowLayout.Run(_builder);
         return _builder.Build();
@@ -228,26 +266,15 @@ internal sealed class TableLayoutAlgorithm
         LogicalSize spacing)
     {
         var plan = CreatePlan(columns, measurement, spacing);
-        var inlineSize = (_builder.Size.Inline - _borderPadding.InlineSum - (spacing.Inline * 2)).ClampNegativeToZero();
-        var blockOffset = gridStart + _borderPadding.BlockStart;
+        var blockOffset = gridStart + _edges.BlockStart;
         var sections = _table.Grid.Sections;
         for (var i = 0; i < sections.Count; i++)
         {
-            // A section without rows does not have a distance to its neighbors.
-            var hasRows = measurement.Sections[i].RowCount > 0;
-            var builder = new ConstraintSpaceBuilder(_direction, true)
-            {
-                AvailableSize = new LogicalSize(inlineSize, hasRows ? LayoutUnit.Indefinite : measurement.Sections[i].BlockSize),
-                PercentageSize = new LogicalSize(inlineSize, LayoutUnit.Indefinite),
-                IsFixedInlineSize = true,
-                IsFixedBlockSize = !hasRows,
-            };
-            var space = builder.Build();
-            space.IsMeasuring = _space.IsMeasuring;
-            space.TableOfSection = plan;
-            space.TableIndex = i;
+            var space = TableSpaces.CreateForSection(_builder, plan, i, measurement.Sections[i].BlockSize);
             var result = sections[i].Layout(space);
             var box = result.Box;
+
+            // A section that lacks rows does not have a distance to its neighbors.
             var offset = box.HasContent
                 ? blockOffset + spacing.Block
                 : blockOffset;
@@ -261,7 +288,7 @@ internal sealed class TableLayoutAlgorithm
                 _builder.LastBaseline = offset + last;
             }
 
-            _builder.AddResult(result, new LogicalOffset(_borderPadding.InlineStart + spacing.Inline, offset));
+            _builder.AddResult(result, new LogicalOffset(_edges.InlineStart + spacing.Inline, offset));
             blockOffset = offset + box.GetSize(_direction).Block;
         }
 
@@ -290,9 +317,12 @@ internal sealed class TableLayoutAlgorithm
                 var cell = measurement.Cells[k];
                 var blockSize = GetCellBlockSize(cell, measurement.Rows, i, spacing.Block);
                 var hasGrown = blockSize > cell.MinimumBlockSize;
+                var spannedSize = cell.RowSpan > 1
+                    ? blockSize
+                    : LayoutUnit.Indefinite;
                 cells.Add(new TableCellPlan(
                     cell.Borders,
-                    cell.RowSpan > 1 ? blockSize : LayoutUnit.Indefinite,
+                    spannedSize,
                     cell.Column,
                     !cell.IsConstrained && !(hasGrown && hasBlockSize),
                     cell.HasPercentageDescendant));
@@ -333,34 +363,6 @@ internal sealed class TableLayoutAlgorithm
         }
 
         return size;
-    }
-
-    // The groups come before the columns in them, because their background is behind.
-    private ImmutableArray<TableColumnBox> CreateColumnBoxes(ImmutableArray<TableColumnLocation> columns)
-    {
-        if (_table.Grid.Columns.Count == 0 || columns.IsEmpty)
-        {
-            return [];
-        }
-
-        var boxes = new List<TableColumnBox>();
-        _table.Grid.VisitColumns(columns.Length, Add);
-        boxes.Sort(static (left, right) => left.StartColumn == right.StartColumn
-            ? right.Column.IsGroup.CompareTo(left.Column.IsGroup)
-            : left.StartColumn.CompareTo(right.StartColumn));
-        return [.. boxes];
-
-        void Add(LayoutTableColumn column, int start, int span)
-        {
-            if (span == 0)
-            {
-                return;
-            }
-
-            var end = columns[start + span - 1];
-            var size = end.Offset + end.Size - columns[start].Offset;
-            boxes.Add(new TableColumnBox(column, start, span, columns[start].Offset - columns[0].Offset, size));
-        }
     }
 
     private readonly struct CaptionResult

@@ -31,9 +31,10 @@ public sealed class ResourceLoadingTests
 
         public void Deliver(string text, byte[]? content)
         {
-            _requests[text].SetResult(content is null
+            var result = content is null
                 ? null
-                : new ResourceContent(content));
+                : new ResourceContent(content);
+            _requests[text].SetResult(result);
         }
     }
 
@@ -67,7 +68,7 @@ public sealed class ResourceLoadingTests
             Assert.True(viewer.IsLoadingResources);
 
             provider.Deliver("cid:late", CreatePicture());
-            await WaitUntilComplete(viewer);
+            await window.WaitForFiles();
             Assert.Equal([true, false], reports);
             Assert.Equal(Colors.Red, window.FindPixel(5, 5));
         });
@@ -80,7 +81,7 @@ public sealed class ResourceLoadingTests
         {
             window.Viewer.ResourceProvider = new SlowProvider();
             await window.Viewer.Load("<p>text</p>");
-            await WaitUntilComplete(window.Viewer);
+            await window.WaitForFiles();
             window.Viewer.Clear();
             Assert.False(window.Viewer.IsLoadingResources);
         });
@@ -103,18 +104,8 @@ public sealed class ResourceLoadingTests
             Dispatcher.UIThread.RunJobs();
             Assert.True(window.Viewer.IsLoadingResources);
             provider.Deliver("cid:second", CreatePicture());
-            await WaitUntilComplete(window.Viewer);
+            await window.WaitForFiles();
         });
-    }
-
-    private static async Task WaitUntilComplete(Messages.MessageControl viewer)
-    {
-        for (var i = 0; i < 200 && viewer.IsLoadingResources; i++)
-        {
-            await Task.Delay(10, TestContext.Current.CancellationToken);
-        }
-
-        Assert.False(viewer.IsLoadingResources);
     }
 
     private static byte[] CreatePicture()

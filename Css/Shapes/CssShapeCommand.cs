@@ -62,15 +62,17 @@ internal sealed class CssShapeCommand
             return;
         }
 
-        output.Append(IsRelative
+        var destination = IsRelative
             ? " by "
-            : " to ");
+            : " to ";
+        output.Append(destination);
         End.AppendTo(output);
         for (var i = 0; i < ControlPoints.Length; i++)
         {
-            output.Append(i == 0
+            var separator = i == 0
                 ? " with "
-                : " / ");
+                : " / ";
+            output.Append(separator);
             ControlPoints[i].AppendTo(output, IsRelative);
         }
 

@@ -235,9 +235,10 @@ internal sealed class AddressParser
             return StepResult.Continue;
         }
 
-        return ReadAgain(_base.Scheme is WebAddress.FileScheme
+        var state = _base.Scheme is WebAddress.FileScheme
             ? AddressParserState.File
-            : AddressParserState.Relative);
+            : AddressParserState.Relative;
+        return ReadAgain(state);
     }
 
     private StepResult ReadSpecialRelativeOrAuthority(int character)
@@ -327,9 +328,12 @@ internal sealed class AddressParser
         if (character is '@')
         {
             var text = TakeBuffer();
-            AddCredentials(_hasAt
-                ? EncodedAt + text
-                : text);
+            if (_hasAt)
+            {
+                text = EncodedAt + text;
+            }
+
+            AddCredentials(text);
             _hasAt = true;
             return StepResult.Continue;
         }
@@ -620,9 +624,10 @@ internal sealed class AddressParser
         else
         {
             var isDrive = _address.Scheme is WebAddress.FileScheme && _address.Segments.Count == 0 && IsDriveLetter(segment);
-            _address.Segments.Add(isDrive
+            var addedSegment = isDrive
                 ? $"{segment[0]}:"
-                : segment);
+                : segment;
+            _address.Segments.Add(addedSegment);
         }
 
         BeginQueryOrFragment(character);

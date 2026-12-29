@@ -1,0 +1,312 @@
+abc	4	12	abc 0
+abc	22	12	abc 1
+abc	35	12	abc 3
+abc	60	14	abc 3
+abc	120	14	abc 3
+abc	300	12	abc 3
+abc	12	24	abc 3
+abc	31	26	abc 3
+abc	22	42	abc 3
+abc	105	55	abc 3
+abc	300	55	abc 3
+abc	22	90	abc 3
+abc	200	250	abc 3
+<p>abc</p><p>de</p>	4	12	abc 0
+<p>abc</p><p>de</p>	22	12	abc 1
+<p>abc</p><p>de</p>	35	12	abc 3
+<p>abc</p><p>de</p>	60	14	abc 3
+<p>abc</p><p>de</p>	120	14	abc 3
+<p>abc</p><p>de</p>	300	12	abc 3
+<p>abc</p><p>de</p>	12	24	de 0
+<p>abc</p><p>de</p>	31	26	de 0
+<p>abc</p><p>de</p>	22	42	de 2
+<p>abc</p><p>de</p>	105	55	de 2
+<p>abc</p><p>de</p>	300	55	de 2
+<p>abc</p><p>de</p>	22	90	de 2
+<p>abc</p><p>de</p>	200	250	de 2
+<div>a<br>bc<br><br>d</div>	4	12	a 0
+<div>a<br>bc<br><br>d</div>	22	12	a 1
+<div>a<br>bc<br><br>d</div>	35	12	a 1
+<div>a<br>bc<br><br>d</div>	60	14	a 1
+<div>a<br>bc<br><br>d</div>	120	14	a 1
+<div>a<br>bc<br><br>d</div>	300	12	a 1
+<div>a<br>bc<br><br>d</div>	12	24	bc 0
+<div>a<br>bc<br><br>d</div>	31	26	bc 2
+<div>a<br>bc<br><br>d</div>	22	42	d 1
+<div>a<br>bc<br><br>d</div>	105	55	d 1
+<div>a<br>bc<br><br>d</div>	300	55	d 1
+<div>a<br>bc<br><br>d</div>	22	90	d 1
+<div>a<br>bc<br><br>d</div>	200	250	d 1
+<p>a<b>bc</b>d</p>	4	12	a 0
+<p>a<b>bc</b>d</p>	22	12	bc 0
+<p>a<b>bc</b>d</p>	35	12	bc 2
+<p>a<b>bc</b>d</p>	60	14	d 1
+<p>a<b>bc</b>d</p>	120	14	d 1
+<p>a<b>bc</b>d</p>	300	12	d 1
+<p>a<b>bc</b>d</p>	12	24	d 1
+<p>a<b>bc</b>d</p>	31	26	d 1
+<p>a<b>bc</b>d</p>	22	42	d 1
+<p>a<b>bc</b>d</p>	105	55	d 1
+<p>a<b>bc</b>d</p>	300	55	d 1
+<p>a<b>bc</b>d</p>	22	90	d 1
+<p>a<b>bc</b>d</p>	200	250	d 1
+<p>a<b style='padding: 0 20px'>bc</b>d</p>	4	12	a 0
+<p>a<b style='padding: 0 20px'>bc</b>d</p>	22	12	bc 0
+<p>a<b style='padding: 0 20px'>bc</b>d</p>	35	12	bc 0
+<p>a<b style='padding: 0 20px'>bc</b>d</p>	60	14	d 0
+<p>a<b style='padding: 0 20px'>bc</b>d</p>	120	14	d 1
+<p>a<b style='padding: 0 20px'>bc</b>d</p>	300	12	d 1
+<p>a<b style='padding: 0 20px'>bc</b>d</p>	12	24	d 1
+<p>a<b style='padding: 0 20px'>bc</b>d</p>	31	26	d 1
+<p>a<b style='padding: 0 20px'>bc</b>d</p>	22	42	d 1
+<p>a<b style='padding: 0 20px'>bc</b>d</p>	105	55	d 1
+<p>a<b style='padding: 0 20px'>bc</b>d</p>	300	55	d 1
+<p>a<b style='padding: 0 20px'>bc</b>d</p>	22	90	d 1
+<p>a<b style='padding: 0 20px'>bc</b>d</p>	200	250	d 1
+<p dir=rtl>abc</p>	4	12	abc 3
+<p dir=rtl>abc</p>	22	12	abc 3
+<p dir=rtl>abc</p>	35	12	abc 3
+<p dir=rtl>abc</p>	60	14	abc 3
+<p dir=rtl>abc</p>	120	14	abc 3
+<p dir=rtl>abc</p>	300	12	abc 3
+<p dir=rtl>abc</p>	12	24	abc 3
+<p dir=rtl>abc</p>	31	26	abc 3
+<p dir=rtl>abc</p>	22	42	abc 3
+<p dir=rtl>abc</p>	105	55	abc 3
+<p dir=rtl>abc</p>	300	55	abc 3
+<p dir=rtl>abc</p>	22	90	abc 3
+<p dir=rtl>abc</p>	200	250	abc 3
+<p>ab<bdo dir=rtl>cde</bdo>fg</p>	4	12	ab 0
+<p>ab<bdo dir=rtl>cde</bdo>fg</p>	22	12	ab 1
+<p>ab<bdo dir=rtl>cde</bdo>fg</p>	35	12	cde 2
+<p>ab<bdo dir=rtl>cde</bdo>fg</p>	60	14	fg 0
+<p>ab<bdo dir=rtl>cde</bdo>fg</p>	120	14	fg 2
+<p>ab<bdo dir=rtl>cde</bdo>fg</p>	300	12	fg 2
+<p>ab<bdo dir=rtl>cde</bdo>fg</p>	12	24	fg 2
+<p>ab<bdo dir=rtl>cde</bdo>fg</p>	31	26	fg 2
+<p>ab<bdo dir=rtl>cde</bdo>fg</p>	22	42	fg 2
+<p>ab<bdo dir=rtl>cde</bdo>fg</p>	105	55	fg 2
+<p>ab<bdo dir=rtl>cde</bdo>fg</p>	300	55	fg 2
+<p>ab<bdo dir=rtl>cde</bdo>fg</p>	22	90	fg 2
+<p>ab<bdo dir=rtl>cde</bdo>fg</p>	200	250	fg 2
+<p style='text-align: right'>abc</p>	4	12	abc 0
+<p style='text-align: right'>abc</p>	22	12	abc 0
+<p style='text-align: right'>abc</p>	35	12	abc 0
+<p style='text-align: right'>abc</p>	60	14	abc 0
+<p style='text-align: right'>abc</p>	120	14	abc 0
+<p style='text-align: right'>abc</p>	300	12	abc 0
+<p style='text-align: right'>abc</p>	12	24	abc 3
+<p style='text-align: right'>abc</p>	31	26	abc 3
+<p style='text-align: right'>abc</p>	22	42	abc 3
+<p style='text-align: right'>abc</p>	105	55	abc 3
+<p style='text-align: right'>abc</p>	300	55	abc 3
+<p style='text-align: right'>abc</p>	22	90	abc 3
+<p style='text-align: right'>abc</p>	200	250	abc 3
+<p style='text-align: center'>abc</p>	4	12	abc 0
+<p style='text-align: center'>abc</p>	22	12	abc 0
+<p style='text-align: center'>abc</p>	35	12	abc 0
+<p style='text-align: center'>abc</p>	60	14	abc 0
+<p style='text-align: center'>abc</p>	120	14	abc 0
+<p style='text-align: center'>abc</p>	300	12	abc 3
+<p style='text-align: center'>abc</p>	12	24	abc 3
+<p style='text-align: center'>abc</p>	31	26	abc 3
+<p style='text-align: center'>abc</p>	22	42	abc 3
+<p style='text-align: center'>abc</p>	105	55	abc 3
+<p style='text-align: center'>abc</p>	300	55	abc 3
+<p style='text-align: center'>abc</p>	22	90	abc 3
+<p style='text-align: center'>abc</p>	200	250	abc 3
+<p style='width: 50px'>aaa bbb cc</p>	4	12	aaa bbb cc 0
+<p style='width: 50px'>aaa bbb cc</p>	22	12	aaa bbb cc 1
+<p style='width: 50px'>aaa bbb cc</p>	35	12	aaa bbb cc 3
+<p style='width: 50px'>aaa bbb cc</p>	60	14	aaa bbb cc 3
+<p style='width: 50px'>aaa bbb cc</p>	120	14	aaa bbb cc 3
+<p style='width: 50px'>aaa bbb cc</p>	300	12	aaa bbb cc 3
+<p style='width: 50px'>aaa bbb cc</p>	12	24	aaa bbb cc 4
+<p style='width: 50px'>aaa bbb cc</p>	31	26	aaa bbb cc 6
+<p style='width: 50px'>aaa bbb cc</p>	22	42	aaa bbb cc 10
+<p style='width: 50px'>aaa bbb cc</p>	105	55	aaa bbb cc 10
+<p style='width: 50px'>aaa bbb cc</p>	300	55	aaa bbb cc 10
+<p style='width: 50px'>aaa bbb cc</p>	22	90	aaa bbb cc 10
+<p style='width: 50px'>aaa bbb cc</p>	200	250	aaa bbb cc 10
+<ul><li>ab<li>cd</ul>	4	12	ab 0
+<ul><li>ab<li>cd</ul>	22	12	ab 0
+<ul><li>ab<li>cd</ul>	35	12	ab 0
+<ul><li>ab<li>cd</ul>	60	14	ab 1
+<ul><li>ab<li>cd</ul>	120	14	ab 2
+<ul><li>ab<li>cd</ul>	300	12	ab 2
+<ul><li>ab<li>cd</ul>	12	24	cd 0
+<ul><li>ab<li>cd</ul>	31	26	cd 0
+<ul><li>ab<li>cd</ul>	22	42	cd 2
+<ul><li>ab<li>cd</ul>	105	55	cd 2
+<ul><li>ab<li>cd</ul>	300	55	cd 2
+<ul><li>ab<li>cd</ul>	22	90	cd 2
+<ul><li>ab<li>cd</ul>	200	250	cd 2
+<table><tr><td>ab<td>cd<tr><td>ef<td>gh</table>	4	12	<body> 0
+<table><tr><td>ab<td>cd<tr><td>ef<td>gh</table>	22	12	ab 1
+<table><tr><td>ab<td>cd<tr><td>ef<td>gh</table>	35	12	cd 0
+<table><tr><td>ab<td>cd<tr><td>ef<td>gh</table>	60	14	<body> 1
+<table><tr><td>ab<td>cd<tr><td>ef<td>gh</table>	120	14	<body> 1
+<table><tr><td>ab<td>cd<tr><td>ef<td>gh</table>	300	12	<body> 1
+<table><tr><td>ab<td>cd<tr><td>ef<td>gh</table>	12	24	ef 0
+<table><tr><td>ab<td>cd<tr><td>ef<td>gh</table>	31	26	ef 2
+<table><tr><td>ab<td>cd<tr><td>ef<td>gh</table>	22	42	<body> 0
+<table><tr><td>ab<td>cd<tr><td>ef<td>gh</table>	105	55	<body> 1
+<table><tr><td>ab<td>cd<tr><td>ef<td>gh</table>	300	55	<body> 1
+<table><tr><td>ab<td>cd<tr><td>ef<td>gh</table>	22	90	<body> 0
+<table><tr><td>ab<td>cd<tr><td>ef<td>gh</table>	200	250	<body> 1
+<table style='border-spacing: 20px'><tr><td>ab<td>cd</table>	4	12	<body> 0
+<table style='border-spacing: 20px'><tr><td>ab<td>cd</table>	22	12	ab 0
+<table style='border-spacing: 20px'><tr><td>ab<td>cd</table>	35	12	ab 0
+<table style='border-spacing: 20px'><tr><td>ab<td>cd</table>	60	14	cd 0
+<table style='border-spacing: 20px'><tr><td>ab<td>cd</table>	120	14	<body> 1
+<table style='border-spacing: 20px'><tr><td>ab<td>cd</table>	300	12	<body> 1
+<table style='border-spacing: 20px'><tr><td>ab<td>cd</table>	12	24	ab 0
+<table style='border-spacing: 20px'><tr><td>ab<td>cd</table>	31	26	ab 0
+<table style='border-spacing: 20px'><tr><td>ab<td>cd</table>	22	42	ab 2
+<table style='border-spacing: 20px'><tr><td>ab<td>cd</table>	105	55	cd 2
+<table style='border-spacing: 20px'><tr><td>ab<td>cd</table>	300	55	<body> 1
+<table style='border-spacing: 20px'><tr><td>ab<td>cd</table>	22	90	<body> 0
+<table style='border-spacing: 20px'><tr><td>ab<td>cd</table>	200	250	<body> 1
+<div style='display: flex; justify-content: space-between'><i>ab</i><i>cd</i></div>	4	12	ab 0
+<div style='display: flex; justify-content: space-between'><i>ab</i><i>cd</i></div>	22	12	ab 1
+<div style='display: flex; justify-content: space-between'><i>ab</i><i>cd</i></div>	35	12	ab 2
+<div style='display: flex; justify-content: space-between'><i>ab</i><i>cd</i></div>	60	14	ab 2
+<div style='display: flex; justify-content: space-between'><i>ab</i><i>cd</i></div>	120	14	ab 2
+<div style='display: flex; justify-content: space-between'><i>ab</i><i>cd</i></div>	300	12	cd 0
+<div style='display: flex; justify-content: space-between'><i>ab</i><i>cd</i></div>	12	24	ab 2
+<div style='display: flex; justify-content: space-between'><i>ab</i><i>cd</i></div>	31	26	ab 2
+<div style='display: flex; justify-content: space-between'><i>ab</i><i>cd</i></div>	22	42	ab 2
+<div style='display: flex; justify-content: space-between'><i>ab</i><i>cd</i></div>	105	55	ab 2
+<div style='display: flex; justify-content: space-between'><i>ab</i><i>cd</i></div>	300	55	cd 2
+<div style='display: flex; justify-content: space-between'><i>ab</i><i>cd</i></div>	22	90	ab 2
+<div style='display: flex; justify-content: space-between'><i>ab</i><i>cd</i></div>	200	250	cd 2
+<div><span style='float: right'>ab</span>cd</div>	4	12	cd 0
+<div><span style='float: right'>ab</span>cd</div>	22	12	cd 1
+<div><span style='float: right'>ab</span>cd</div>	35	12	cd 2
+<div><span style='float: right'>ab</span>cd</div>	60	14	cd 2
+<div><span style='float: right'>ab</span>cd</div>	120	14	cd 2
+<div><span style='float: right'>ab</span>cd</div>	300	12	cd 2
+<div><span style='float: right'>ab</span>cd</div>	12	24	cd 2
+<div><span style='float: right'>ab</span>cd</div>	31	26	cd 2
+<div><span style='float: right'>ab</span>cd</div>	22	42	cd 2
+<div><span style='float: right'>ab</span>cd</div>	105	55	cd 2
+<div><span style='float: right'>ab</span>cd</div>	300	55	cd 2
+<div><span style='float: right'>ab</span>cd</div>	22	90	cd 2
+<div><span style='float: right'>ab</span>cd</div>	200	250	cd 2
+<p>ab<img width=30 height=30>cd</p>	4	12	ab 0
+<p>ab<img width=30 height=30>cd</p>	22	12	ab 1
+<p>ab<img width=30 height=30>cd</p>	35	12	<p> 1
+<p>ab<img width=30 height=30>cd</p>	60	14	cd 0
+<p>ab<img width=30 height=30>cd</p>	120	14	cd 2
+<p>ab<img width=30 height=30>cd</p>	300	12	cd 2
+<p>ab<img width=30 height=30>cd</p>	12	24	ab 0
+<p>ab<img width=30 height=30>cd</p>	31	26	<p> 1
+<p>ab<img width=30 height=30>cd</p>	22	42	cd 2
+<p>ab<img width=30 height=30>cd</p>	105	55	cd 2
+<p>ab<img width=30 height=30>cd</p>	300	55	cd 2
+<p>ab<img width=30 height=30>cd</p>	22	90	cd 2
+<p>ab<img width=30 height=30>cd</p>	200	250	cd 2
+<div style='padding: 30px'>ab</div>	4	12	ab 0
+<div style='padding: 30px'>ab</div>	22	12	ab 0
+<div style='padding: 30px'>ab</div>	35	12	ab 0
+<div style='padding: 30px'>ab</div>	60	14	ab 0
+<div style='padding: 30px'>ab</div>	120	14	ab 0
+<div style='padding: 30px'>ab</div>	300	12	ab 0
+<div style='padding: 30px'>ab</div>	12	24	ab 0
+<div style='padding: 30px'>ab</div>	31	26	ab 0
+<div style='padding: 30px'>ab</div>	22	42	ab 0
+<div style='padding: 30px'>ab</div>	105	55	ab 2
+<div style='padding: 30px'>ab</div>	300	55	ab 2
+<div style='padding: 30px'>ab</div>	22	90	ab 2
+<div style='padding: 30px'>ab</div>	200	250	ab 2
+<div style='height: 60px'>ab</div><div>cd</div>	4	12	ab 0
+<div style='height: 60px'>ab</div><div>cd</div>	22	12	ab 1
+<div style='height: 60px'>ab</div><div>cd</div>	35	12	ab 2
+<div style='height: 60px'>ab</div><div>cd</div>	60	14	ab 2
+<div style='height: 60px'>ab</div><div>cd</div>	120	14	ab 2
+<div style='height: 60px'>ab</div><div>cd</div>	300	12	ab 2
+<div style='height: 60px'>ab</div><div>cd</div>	12	24	ab 2
+<div style='height: 60px'>ab</div><div>cd</div>	31	26	ab 2
+<div style='height: 60px'>ab</div><div>cd</div>	22	42	ab 2
+<div style='height: 60px'>ab</div><div>cd</div>	105	55	ab 2
+<div style='height: 60px'>ab</div><div>cd</div>	300	55	ab 2
+<div style='height: 60px'>ab</div><div>cd</div>	22	90	cd 2
+<div style='height: 60px'>ab</div><div>cd</div>	200	250	cd 2
+<div>ab<div style='margin: 20px'>cd</div>ef</div>	4	12	ab 0
+<div>ab<div style='margin: 20px'>cd</div>ef</div>	22	12	ab 1
+<div>ab<div style='margin: 20px'>cd</div>ef</div>	35	12	ab 2
+<div>ab<div style='margin: 20px'>cd</div>ef</div>	60	14	ab 2
+<div>ab<div style='margin: 20px'>cd</div>ef</div>	120	14	ab 2
+<div>ab<div style='margin: 20px'>cd</div>ef</div>	300	12	ab 2
+<div>ab<div style='margin: 20px'>cd</div>ef</div>	12	24	cd 0
+<div>ab<div style='margin: 20px'>cd</div>ef</div>	31	26	cd 0
+<div>ab<div style='margin: 20px'>cd</div>ef</div>	22	42	cd 0
+<div>ab<div style='margin: 20px'>cd</div>ef</div>	105	55	ef 0
+<div>ab<div style='margin: 20px'>cd</div>ef</div>	300	55	ef 0
+<div>ab<div style='margin: 20px'>cd</div>ef</div>	22	90	ef 2
+<div>ab<div style='margin: 20px'>cd</div>ef</div>	200	250	ef 2
+<pre style='font: 10px Ahem'>ab&#10;&#10;cd</pre>	4	12	ab||cd 0
+<pre style='font: 10px Ahem'>ab&#10;&#10;cd</pre>	22	12	ab||cd 1
+<pre style='font: 10px Ahem'>ab&#10;&#10;cd</pre>	35	12	ab||cd 2
+<pre style='font: 10px Ahem'>ab&#10;&#10;cd</pre>	60	14	ab||cd 2
+<pre style='font: 10px Ahem'>ab&#10;&#10;cd</pre>	120	14	ab||cd 2
+<pre style='font: 10px Ahem'>ab&#10;&#10;cd</pre>	300	12	ab||cd 2
+<pre style='font: 10px Ahem'>ab&#10;&#10;cd</pre>	12	24	ab||cd 3
+<pre style='font: 10px Ahem'>ab&#10;&#10;cd</pre>	31	26	ab||cd 3
+<pre style='font: 10px Ahem'>ab&#10;&#10;cd</pre>	22	42	ab||cd 6
+<pre style='font: 10px Ahem'>ab&#10;&#10;cd</pre>	105	55	ab||cd 6
+<pre style='font: 10px Ahem'>ab&#10;&#10;cd</pre>	300	55	ab||cd 6
+<pre style='font: 10px Ahem'>ab&#10;&#10;cd</pre>	22	90	ab||cd 6
+<pre style='font: 10px Ahem'>ab&#10;&#10;cd</pre>	200	250	ab||cd 6
+<p style='letter-spacing: 10px'>abc</p>	4	12	abc 0
+<p style='letter-spacing: 10px'>abc</p>	22	12	abc 1
+<p style='letter-spacing: 10px'>abc</p>	35	12	abc 1
+<p style='letter-spacing: 10px'>abc</p>	60	14	abc 3
+<p style='letter-spacing: 10px'>abc</p>	120	14	abc 3
+<p style='letter-spacing: 10px'>abc</p>	300	12	abc 3
+<p style='letter-spacing: 10px'>abc</p>	12	24	abc 3
+<p style='letter-spacing: 10px'>abc</p>	31	26	abc 3
+<p style='letter-spacing: 10px'>abc</p>	22	42	abc 3
+<p style='letter-spacing: 10px'>abc</p>	105	55	abc 3
+<p style='letter-spacing: 10px'>abc</p>	300	55	abc 3
+<p style='letter-spacing: 10px'>abc</p>	22	90	abc 3
+<p style='letter-spacing: 10px'>abc</p>	200	250	abc 3
+<p style='line-height: 40px'>ab<br>cd</p>	4	12	ab 0
+<p style='line-height: 40px'>ab<br>cd</p>	22	12	ab 1
+<p style='line-height: 40px'>ab<br>cd</p>	35	12	ab 2
+<p style='line-height: 40px'>ab<br>cd</p>	60	14	ab 2
+<p style='line-height: 40px'>ab<br>cd</p>	120	14	ab 2
+<p style='line-height: 40px'>ab<br>cd</p>	300	12	ab 2
+<p style='line-height: 40px'>ab<br>cd</p>	12	24	ab 0
+<p style='line-height: 40px'>ab<br>cd</p>	31	26	ab 2
+<p style='line-height: 40px'>ab<br>cd</p>	22	42	ab 1
+<p style='line-height: 40px'>ab<br>cd</p>	105	55	cd 2
+<p style='line-height: 40px'>ab<br>cd</p>	300	55	cd 2
+<p style='line-height: 40px'>ab<br>cd</p>	22	90	cd 2
+<p style='line-height: 40px'>ab<br>cd</p>	200	250	cd 2
+<div style='writing-mode: vertical-rl; height: 100px'>ab<br>cd</div>	4	12	cd 2
+<div style='writing-mode: vertical-rl; height: 100px'>ab<br>cd</div>	22	12	ab 0
+<div style='writing-mode: vertical-rl; height: 100px'>ab<br>cd</div>	35	12	ab 0
+<div style='writing-mode: vertical-rl; height: 100px'>ab<br>cd</div>	60	14	ab 0
+<div style='writing-mode: vertical-rl; height: 100px'>ab<br>cd</div>	120	14	ab 0
+<div style='writing-mode: vertical-rl; height: 100px'>ab<br>cd</div>	300	12	ab 0
+<div style='writing-mode: vertical-rl; height: 100px'>ab<br>cd</div>	12	24	cd 2
+<div style='writing-mode: vertical-rl; height: 100px'>ab<br>cd</div>	31	26	ab 0
+<div style='writing-mode: vertical-rl; height: 100px'>ab<br>cd</div>	22	42	ab 2
+<div style='writing-mode: vertical-rl; height: 100px'>ab<br>cd</div>	105	55	ab 0
+<div style='writing-mode: vertical-rl; height: 100px'>ab<br>cd</div>	300	55	ab 0
+<div style='writing-mode: vertical-rl; height: 100px'>ab<br>cd</div>	22	90	ab 2
+<div style='writing-mode: vertical-rl; height: 100px'>ab<br>cd</div>	200	250	ab 0
+<div style='writing-mode: vertical-lr; height: 100px'>ab<br>cd</div>	4	12	ab 0
+<div style='writing-mode: vertical-lr; height: 100px'>ab<br>cd</div>	22	12	cd 0
+<div style='writing-mode: vertical-lr; height: 100px'>ab<br>cd</div>	35	12	cd 2
+<div style='writing-mode: vertical-lr; height: 100px'>ab<br>cd</div>	60	14	cd 2
+<div style='writing-mode: vertical-lr; height: 100px'>ab<br>cd</div>	120	14	cd 2
+<div style='writing-mode: vertical-lr; height: 100px'>ab<br>cd</div>	300	12	cd 2
+<div style='writing-mode: vertical-lr; height: 100px'>ab<br>cd</div>	12	24	ab 2
+<div style='writing-mode: vertical-lr; height: 100px'>ab<br>cd</div>	31	26	cd 2
+<div style='writing-mode: vertical-lr; height: 100px'>ab<br>cd</div>	22	42	cd 2
+<div style='writing-mode: vertical-lr; height: 100px'>ab<br>cd</div>	105	55	cd 2
+<div style='writing-mode: vertical-lr; height: 100px'>ab<br>cd</div>	300	55	cd 2
+<div style='writing-mode: vertical-lr; height: 100px'>ab<br>cd</div>	22	90	cd 2
+<div style='writing-mode: vertical-lr; height: 100px'>ab<br>cd</div>	200	250	cd 2

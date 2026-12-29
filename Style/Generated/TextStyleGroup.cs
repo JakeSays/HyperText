@@ -70,8 +70,6 @@ internal sealed partial class TextStyleGroup
 
     public CssValue TextShadow { get; set; } = CssKeywordValue.Create(CssValueKeyword.Initial);
 
-    public CssValueKeyword TextSpacingTrim { get; set; }
-
     public CssValueKeyword TextTransform { get; set; }
 
     public StyleLength TextUnderlineOffset { get; set; }
@@ -127,7 +125,6 @@ internal sealed partial class TextStyleGroup
             || !CssValue.AreEqual(TextIndent, other.TextIndent)
             || TextJustify != other.TextJustify
             || TextOrientation != other.TextOrientation
-            || TextSpacingTrim != other.TextSpacingTrim
             || TextTransform != other.TextTransform
             || !CssValue.AreEqual(TextUnderlinePosition, other.TextUnderlinePosition)
             || TextWrapMode != other.TextWrapMode

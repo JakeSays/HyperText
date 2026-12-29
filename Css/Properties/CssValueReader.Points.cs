@@ -3,6 +3,7 @@
 // found in the LICENSE file.
 // Modifications Copyright (c) Jake Helfert.
 
+using Std.Html.Css.Math;
 using Std.Html.Css.Syntax;
 using Std.Html.Css.Values;
 
@@ -120,7 +121,7 @@ internal sealed partial class CssValueReader
     {
         return ReadKeyword(start, CssValueKeyword.Center, end) is { } keyword
             ? PositionValues.ConvertAxis(keyword)
-            : ReadLengthOrPercentage(CssNumberRange.All);
+            : ReadLengthOrPercentage(CssNumberRange.All, options: CssMathOptions.FreeSpace);
     }
 
     // Each direction is only possible once.
@@ -128,7 +129,7 @@ internal sealed partial class CssValueReader
     {
         if (!IsAtIdentifier())
         {
-            return ReadLengthOrPercentage(CssNumberRange.All, hasUnitlessQuirk);
+            return ReadLengthOrPercentage(CssNumberRange.All, hasUnitlessQuirk, CssMathOptions.FreeSpace);
         }
 
         switch (PeekKeyword())

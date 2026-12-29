@@ -15,6 +15,12 @@ internal sealed class ListMarkerCommand : ContentCommand
         _style = style;
     }
 
+    // Paragraphs outside of a list become one.
+    internal override int CountAddedLevels(EditSession session)
+    {
+        return ListCommand.AddedLevelCount;
+    }
+
     protected override void Change(EditSession session)
     {
         var editor = new ListEditor(session);

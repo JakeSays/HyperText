@@ -309,9 +309,10 @@ internal static class HostParser
         {
             if (i == longestStart)
             {
-                output.Append(i == 0
+                var separator = i == 0
                     ? "::"
-                    : ":");
+                    : ":";
+                output.Append(separator);
                 i += longestLength - 1;
                 continue;
             }

@@ -22,5 +22,7 @@
         <InternalsVisibleTo Include="Std.Html.Parsing.Tests" />
         <!-- The fuzzer's tests damage a tree on purpose. -->
         <InternalsVisibleTo Include="Std.Html.Fuzzer.Tests" />
+        <!-- Its tree shows the computed styles of the elements. -->
+        <InternalsVisibleTo Include="test-app" />
     </ItemGroup>
 </Project>

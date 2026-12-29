@@ -1,0 +1,96 @@
+# The fonts of Chrome for the general names of CSS. Each line has the system, the script, the name, and the fonts.
+# The first font that is installed counts. The name "initial" stands for text without a font.
+Linux Common initial Times New Roman
+Linux Common serif Times New Roman
+Linux Common sans-serif Arial
+Linux Common monospace Monospace
+Linux Common cursive Comic Sans MS
+Linux Common fantasy Impact
+Linux Common math Latin Modern Math
+Linux Japanese initial Noto Sans JP, Noto Sans CJK JP, Times New Roman
+Linux Japanese serif Noto Serif JP, Noto Serif CJK JP, Times New Roman
+Linux Japanese sans-serif Noto Sans JP, Noto Sans CJK JP, Arial
+Linux Japanese monospace Noto Sans Mono CJK JP
+Linux Korean initial Noto Sans KR, Noto Sans CJK KR, Times New Roman
+Linux Korean serif Noto Serif KR, Noto Serif CJK KR, Times New Roman
+Linux Korean sans-serif Noto Sans KR, Noto Sans CJK KR, Arial
+Linux SimplifiedChinese initial Noto Sans SC, Noto Sans CJK SC, Times New Roman
+Linux SimplifiedChinese serif Noto Serif SC, Noto Serif CJK SC, Times New Roman
+Linux SimplifiedChinese sans-serif Noto Sans SC, Noto Sans CJK SC, Arial
+Linux TraditionalChinese initial Noto Sans TC, Noto Sans CJK TC, Times New Roman
+Linux TraditionalChinese serif Noto Serif TC, Noto Serif CJK TC, Times New Roman
+Linux TraditionalChinese sans-serif Noto Sans TC, Noto Sans CJK TC, Arial
+Linux Devanagari initial Noto Sans Devanagari
+Linux Devanagari serif Noto Serif Devanagari
+Linux Devanagari sans-serif Noto Sans Devanagari
+Linux Devanagari monospace Noto Sans Mono
+Linux Nastaliq initial Noto Nastaliq Urdu
+Linux Nastaliq serif Noto Nastaliq Urdu
+Linux Nastaliq sans-serif Noto Nastaliq Urdu
+Windows Common initial Times New Roman
+Windows Common serif Times New Roman
+Windows Common sans-serif Arial
+Windows Common monospace Consolas
+Windows Common cursive Comic Sans MS
+Windows Common fantasy Impact
+Windows Common math Cambria Math
+Windows Japanese initial Noto Sans JP, Noto Sans CJK JP, Meiryo, Yu Gothic
+Windows Japanese serif Noto Serif JP, Noto Serif CJK JP, Yu Mincho, MS PMincho
+Windows Japanese sans-serif Noto Sans JP, Noto Sans CJK JP, Meiryo, Yu Gothic
+Windows Japanese monospace BIZ UDGothic, MS Gothic
+Windows Korean initial Noto Sans KR, Noto Sans CJK KR, Malgun Gothic
+Windows Korean serif Noto Serif KR, Noto Serif CJK KR, Batang
+Windows Korean sans-serif Noto Sans KR, Noto Sans CJK KR, Malgun Gothic
+Windows Korean monospace Gulimche
+Windows Korean cursive Gungsuh
+Windows SimplifiedChinese initial Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei
+Windows SimplifiedChinese serif Noto Serif SC, Noto Serif CJK SC, Simsun
+Windows SimplifiedChinese sans-serif Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei
+Windows SimplifiedChinese monospace NSimsun
+Windows SimplifiedChinese cursive KaiTi
+Windows TraditionalChinese initial Noto Sans TC, Noto Sans CJK TC, Microsoft JhengHei
+Windows TraditionalChinese serif Noto Serif TC, Noto Serif CJK TC, PMingLiU
+Windows TraditionalChinese sans-serif Noto Sans TC, Noto Sans CJK TC, Microsoft JhengHei
+Windows TraditionalChinese monospace MingLiU
+Windows TraditionalChinese cursive DFKai-SB
+Windows Devanagari initial Nirmala UI
+Windows Devanagari serif Nirmala UI
+Windows Devanagari sans-serif Nirmala UI
+Windows Devanagari monospace Consolas
+Windows Arabic sans-serif Segoe UI
+Windows Arabic monospace Courier New
+Windows Nastaliq initial Noto Nastaliq Urdu, Aldhabi, Urdu Typesetting, Segoe UI
+Windows Nastaliq serif Noto Nastaliq Urdu, Aldhabi, Urdu Typesetting, Segoe UI
+Windows Nastaliq sans-serif Noto Nastaliq Urdu, Aldhabi, Urdu Typesetting, Segoe UI
+Windows Nastaliq monospace Courier New
+Windows Cyrillic monospace Courier New
+Windows Greek monospace Courier New
+MacOS Common initial Times
+MacOS Common serif Times
+MacOS Common sans-serif Helvetica
+MacOS Common monospace Menlo
+MacOS Common cursive Apple Chancery
+MacOS Common fantasy Papyrus
+MacOS Common math STIX Two Math
+MacOS Japanese initial Hiragino Kaku Gothic ProN
+MacOS Japanese serif Hiragino Mincho ProN
+MacOS Japanese sans-serif Hiragino Kaku Gothic ProN
+MacOS Japanese monospace Osaka-Mono, BIZ UDGothic, Menlo
+MacOS Korean initial Apple SD Gothic Neo
+MacOS Korean serif AppleMyungjo
+MacOS Korean sans-serif Apple SD Gothic Neo
+MacOS SimplifiedChinese initial PingFang SC, STHeiti
+MacOS SimplifiedChinese serif Songti SC
+MacOS SimplifiedChinese sans-serif PingFang SC, STHeiti
+MacOS SimplifiedChinese cursive Kaiti SC
+MacOS TraditionalChinese initial PingFang TC, Heiti TC
+MacOS TraditionalChinese serif Songti TC
+MacOS TraditionalChinese sans-serif PingFang TC, Heiti TC
+MacOS TraditionalChinese cursive Kaiti TC
+MacOS Devanagari initial Devanagari MT
+MacOS Devanagari serif Devanagari MT
+MacOS Devanagari sans-serif Kohinoor Devanagari
+MacOS Devanagari monospace Menlo
+MacOS Nastaliq initial Noto Nastaliq Urdu
+MacOS Nastaliq serif Noto Nastaliq Urdu
+MacOS Nastaliq sans-serif Noto Nastaliq Urdu

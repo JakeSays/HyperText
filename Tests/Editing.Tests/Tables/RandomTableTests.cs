@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Text;
 using Std.Html.Dom.Elements;
 using Std.Html.Editing.Commands;
@@ -34,11 +35,114 @@ public sealed class RandomTableTests
         }
     }
 
+    // Merged cells cover the whole rectangle, and all other cells stay where they are.
+    [Fact]
+    public void MergesCells()
+    {
+        const int Count = 1000;
+        for (var seed = 0; seed < Count; seed++)
+        {
+            var random = new Random(seed);
+            var markup = CreateMarkup(random);
+            using var message = new EditedMessage(markup);
+            var table = (TableElement)message.Body.FirstElementChild!;
+            var grid = new TableGrid(table);
+            var first = grid.Cells[random.Next(grid.Cells.Count)];
+            var second = grid.Cells[random.Next(grid.Cells.Count)];
+            message.Document.Selection.SetBaseAndExtent(first.Element.FirstChild!, 0, second.Element.FirstChild!, 1);
+            if (first == second)
+            {
+                Assert.False(EditCommands.MergeCells.CanExecute(message.Editor));
+                continue;
+            }
+
+            var range = message.Editor.Session.FindCells()!;
+            var rows = Describe(grid).ConvertAll(static row => row.ToCharArray());
+            for (var row = range.FirstRow; row < range.RowEnd; row++)
+            {
+                rows[row].AsSpan(range.FirstColumn, range.ColumnEnd - range.FirstColumn).Fill(range.Cells[0].Element.TextContent![0]);
+            }
+
+            RemoveRepeatedRows(rows, range.FirstRow, range.RowEnd);
+            RemoveRepeatedColumns(rows, range.FirstColumn, range.ColumnEnd);
+            message.Editor.Execute(EditCommands.MergeCells);
+            AssertEqual(rows.ConvertAll(static row => new string(row)), Describe(new TableGrid(table)), markup);
+            Assert.All(new TableGrid(table).Cells, static cell => Assert.Equal(cell.Element.RowSpan, cell.RowCount));
+        }
+    }
+
+    // The parts are at the place of the old cell, and all other cells only become larger.
+    [Fact]
+    public void SplitsCells()
+    {
+        const int Count = 1000;
+        const int MaximumPartCount = 4;
+        for (var seed = 0; seed < Count; seed++)
+        {
+            var random = new Random(seed);
+            var markup = CreateMarkup(random);
+            using var message = new EditedMessage(markup);
+            var table = (TableElement)message.Body.FirstElementChild!;
+            var grid = new TableGrid(table);
+            var cell = grid.Cells[random.Next(grid.Cells.Count)];
+            var rowCount = 1 + random.Next(MaximumPartCount);
+            var columnCount = 1 + random.Next(MaximumPartCount);
+            message.Document.Selection.Collapse(cell.Element.FirstChild!, 0);
+            message.Editor.Execute(EditCommands.SplitCells(rowCount, columnCount));
+
+            var newRowCount = int.Max(0, rowCount - cell.RowCount);
+            var newColumnCount = int.Max(0, columnCount - cell.ColumnCount);
+            var newGrid = new TableGrid(table);
+            var rows = Describe(newGrid);
+            Assert.Equal(grid.Cells.Count + (rowCount * columnCount) - 1, newGrid.Cells.Count);
+            Assert.Equal(grid.Rows.Count + newRowCount, rows.Count);
+            Assert.Equal(grid.ColumnCount + newColumnCount, newGrid.ColumnCount);
+            Assert.Equal(newGrid.Rows.Count * newGrid.ColumnCount, newGrid.Cells.Sum(static part => part.RowCount * part.ColumnCount));
+            rows.RemoveRange(cell.RowEnd, newRowCount);
+            rows = rows.ConvertAll(row => row.Remove(cell.ColumnEnd, newColumnCount));
+            AssertEqual(Describe(grid).ConvertAll(Clear), rows.ConvertAll(Clear), markup);
+
+            string Clear(string row)
+            {
+                return row.Replace(cell.Element.TextContent![0], NoCell);
+            }
+        }
+    }
+
+    // These tables do not have empty places. If all cells of a row start above it, the row has the same letters as the one above.
+    private static void RemoveRepeatedRows(List<char[]> rows, int start, int end)
+    {
+        for (var row = end - 1; row > start; row--)
+        {
+            if (rows[row].SequenceEqual(rows[row - 1]))
+            {
+                rows.RemoveAt(row);
+            }
+        }
+    }
+
+    private static void RemoveRepeatedColumns(List<char[]> rows, int start, int end)
+    {
+        for (var column = end - 1; column > start; column--)
+        {
+            if (rows.TrueForAll(row => row[column] == row[column - 1]))
+            {
+                for (var row = 0; row < rows.Count; row++)
+                {
+                    rows[row] = [.. rows[row][..column], .. rows[row][(column + 1)..]];
+                }
+            }
+        }
+    }
+
     private static void CheckInsertion(EditedMessage message, string markup, GridCell cell, bool isAfter)
     {
         var table = (TableElement)message.Body.FirstElementChild!;
         var rows = Describe(new TableGrid(table));
-        message.Editor.Execute(isAfter ? EditCommands.InsertRowBelow : EditCommands.InsertRowAbove);
+        var rowCommand = isAfter
+            ? EditCommands.InsertRowBelow
+            : EditCommands.InsertRowAbove;
+        message.Editor.Execute(rowCommand);
         var newRow = isAfter
             ? cell.RowEnd
             : cell.Row;
@@ -48,7 +152,10 @@ public sealed class RandomTableTests
         AssertEqual(rows, changedRows, markup);
         message.Editor.Execute(EditCommands.Undo);
 
-        message.Editor.Execute(isAfter ? EditCommands.InsertColumnAfter : EditCommands.InsertColumnBefore);
+        var columnCommand = isAfter
+            ? EditCommands.InsertColumnAfter
+            : EditCommands.InsertColumnBefore;
+        message.Editor.Execute(columnCommand);
         var newColumn = isAfter
             ? cell.ColumnEnd
             : cell.Column;
@@ -107,7 +214,10 @@ public sealed class RandomTableTests
             for (var column = 0; column < grid.ColumnCount; column++)
             {
                 var text = grid.FindCell(row, column)?.Element.TextContent;
-                line.Append(string.IsNullOrEmpty(text) ? NoCell : text[0]);
+                var letter = string.IsNullOrEmpty(text)
+                    ? NoCell
+                    : text[0];
+                line.Append(letter);
             }
 
             rows.Add(line.ToString());

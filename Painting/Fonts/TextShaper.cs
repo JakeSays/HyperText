@@ -6,7 +6,9 @@
 using System;
 using System.Collections.Generic;
 using System.Collections.Immutable;
+using System.Text;
 using HarfBuzzSharp;
+using Std.Html.Css;
 using Std.Html.Layout.Text;
 using Buffer = HarfBuzzSharp.Buffer;
 
@@ -16,13 +18,23 @@ namespace Std.Html.Painting.Fonts;
 internal sealed class TextShaper
 {
     private const float PartsPerPixel = 1 << 16;
-    private const char EmojiSelector = '\uFE0F';
     private const char LineSeparator = '\u2028';
     private const char ParagraphSeparator = '\u2029';
 
     private readonly Buffer _buffer = new();
     private readonly List<Piece> _pieces = [];
     private readonly HashSet<int> _askedCharacters = [];
+
+    // How the characters of the current text stand in their line.
+    private TextOrientation _orientation;
+
+    // The range of the current text, and which of its edges are at the edge of a line
+    private int _start;
+    private int _end;
+    private LineEdges _edges;
+
+    // Makes punctuation marks narrower, or null if the current part of the text does not have any.
+    private PunctuationSpacing? _punctuation;
 
     // The parts of the last text. A paragraph usually needs several calls, one for each element in it.
     private string _lastText = "";
@@ -31,16 +43,43 @@ internal sealed class TextShaper
     // The last text with spaces for some separators, because a few fonts have signs for them.
     private string _visibleText = "";
 
+    // The last text in upper or lower case. A paragraph with small capitals needs it for each group of letters.
+    private string _changedText = "";
+    private string _changedSource = "";
+    private string _changedLanguage = "";
+    private LetterCase _changedCase;
+
     // The glyphs from earlier layouts, or null if nobody edits the document
     private ShapeCache? _cache;
 
-    public void KeepShapes()
+    // Whether the glyphs remember their text, for a PDF file.
+    private readonly bool _keepsText;
+    private readonly int _maximumCachedLength;
+
+    public TextShaper(bool keepsText, int maximumCachedLength)
     {
-        _cache ??= new ShapeCache();
+        _keepsText = keepsText;
+        _maximumCachedLength = maximumCachedLength;
     }
 
-    public ShapedText Shape(string text, int start, int end, StyledFont font, bool isRightToLeft)
+    public void KeepShapes()
     {
+        _cache ??= new ShapeCache(_maximumCachedLength);
+    }
+
+    public ShapedText Shape(
+        string text,
+        int start,
+        int end,
+        StyledFont font,
+        TextOrientation orientation,
+        bool isRightToLeft,
+        LineEdges edges = LineEdges.None)
+    {
+        _orientation = orientation;
+        _start = start;
+        _end = end;
+        _edges = edges;
         if (!ReferenceEquals(text, _lastText))
         {
             _lastText = text;
@@ -48,46 +87,42 @@ internal sealed class TextShaper
             _visibleText = text.Replace(LineSeparator, ' ').Replace(ParagraphSeparator, ' ');
         }
 
-        if (_cache is null || !ShapeCache.IsIndependent(_visibleText, start, end))
+        if (_cache is null || !ShapeCache.IsIndependent(_visibleText, start, end, edges))
         {
             return ShapeVisibleText(_visibleText, start, end, font, isRightToLeft);
         }
 
         var part = _visibleText.AsSpan(start, end - start);
-        if (_cache.Find(part, start, font, isRightToLeft, _lastRuns) is { } cachedShape)
+        if (_cache.Find(part, start, font, orientation, isRightToLeft, _lastRuns) is { } cachedShape)
         {
             return cachedShape;
         }
 
         var shape = ShapeVisibleText(_visibleText, start, end, font, isRightToLeft);
-        _cache.Add(part.ToString(), shape, font, _lastRuns);
+        _cache.Add(part.ToString(), shape, font, orientation, _lastRuns);
         return shape;
     }
 
     private ShapedText ShapeVisibleText(string text, int start, int end, StyledFont font, bool isRightToLeft)
     {
         _pieces.Clear();
-        var usesSmallCapitals = font.UsesSmallCapitals;
-        var capitalText = usesSmallCapitals
-            ? text.ToUpperInvariant()
-            : text;
         foreach (var run in _lastRuns)
         {
-            var part = new TextRun(Math.Max(run.Start, start), Math.Min(run.End, end), run.Script, run.IsEmoji);
+            var part = run.Slice(Math.Max(run.Start, start), Math.Min(run.End, end), _orientation is TextOrientation.Upright);
             if (part.Start >= part.End)
             {
                 continue;
             }
 
-            if (!usesSmallCapitals || run.IsEmoji)
+            if (_orientation is not TextOrientation.Mixed)
             {
                 ShapeRun(text, part, font, isRightToLeft);
                 continue;
             }
 
-            foreach (var casePart in SplitCases(text, capitalText, part, font.HasSmallUppercase))
+            foreach (var turnedPart in UprightCharacters.Split(text, part))
             {
-                ShapeRun(casePart.IsSmall ? capitalText : text, casePart, font, isRightToLeft);
+                ShapeRun(text, turnedPart, font, isRightToLeft);
             }
         }
 
@@ -107,44 +142,149 @@ internal sealed class TextShaper
         return new ShapedText(start, end, isRightToLeft, parts.MoveToImmutable());
     }
 
-    // Splits a text between letters that become small capital ones and all others.
-    private static List<TextRun> SplitCases(string text, string capitalText, TextRun run, bool hasSmallUppercase)
+    // Splits a text between letters with a capital form and all other characters, for small capitals.
+    private static List<TextRange> SplitCases(string text, List<TextRange> ranges)
     {
-        var parts = new List<TextRun>();
-        var start = run.Start;
-        var isSmall = IsSmall(start);
-        for (var i = run.Start + 1; i < run.End; i++)
+        var parts = new List<TextRange>();
+        foreach (var range in ranges)
         {
-            if (IsSmall(i) == isSmall)
+            var start = range.Start;
+            bool? hasCapital = null;
+            var length = 1;
+            for (var i = start; i < range.End; i += length)
             {
-                continue;
+                var character = EmojiScanner.GetCharacter(text, i, range.End);
+                length = EmojiScanner.GetLength(character);
+                if (UnicodeFunctions.Default.GetCombiningClass(character) != UnicodeCombiningClass.NotReordered)
+                {
+                    // An accent belongs to the letter before it.
+                    continue;
+                }
+
+                // Half of a pair does not have a capital form.
+                var isNextWithCapital = Rune.TryCreate(character, out var rune) && CaseMapping.ChangesInUpperCase(rune);
+                if (hasCapital is { } isLastWithCapital && isLastWithCapital != isNextWithCapital)
+                {
+                    parts.Add(new TextRange(start, i, isLastWithCapital));
+                    start = i;
+                }
+
+                hasCapital = isNextWithCapital;
             }
 
-            parts.Add(new TextRun(start, i, run.Script, false, isSmall));
-            start = i;
-            isSmall = !isSmall;
+            parts.Add(new TextRange(start, range.End, hasCapital ?? false));
         }
 
-        parts.Add(new TextRun(start, run.End, run.Script, false, isSmall));
         return parts;
+    }
 
-        bool IsSmall(int index)
+    private static string ChangeCase(string text, LetterCase letterCase, string language)
+    {
+        return letterCase switch
         {
-            return text[index] != capitalText[index] || (hasSmallUppercase && char.IsUpper(text[index]));
+            LetterCase.Unchanged => text,
+            LetterCase.Upper => CaseMapping.ToUpper(text, language),
+            LetterCase.Lower => CaseMapping.ToLower(text, language),
+            _ => throw new ArgumentOutOfRangeException(nameof(letterCase), letterCase, "The case is not defined."),
+        };
+    }
+
+    // Adds a part of the text to the buffer of HarfBuzz.
+    private void AddText(string text, TextRange range, LetterCase letterCase, string language)
+    {
+        if (letterCase is LetterCase.Unchanged)
+        {
+            _buffer.AddUtf16(text.AsSpan(), range.Start, range.End - range.Start);
+            return;
+        }
+
+        if (!ReferenceEquals(text, _changedSource) || letterCase != _changedCase || language != _changedLanguage)
+        {
+            _changedText = ChangeCase(text, letterCase, language);
+            _changedSource = text;
+            _changedCase = letterCase;
+            _changedLanguage = language;
+        }
+
+        if (_changedText.Length == text.Length)
+        {
+            _buffer.AddUtf16(_changedText.AsSpan(), range.Start, range.End - range.Start);
+            return;
+        }
+
+        // The capital of some characters consists of several ones. The German sharp "s" becomes "SS", for example, and both letters belong to the same place
+        // in the text. The empty parts contain the characters before and after the range, on which the form of a letter can depend.
+        _buffer.AddUtf16(text.AsSpan(), range.Start, 0);
+        var length = 1;
+        for (var i = range.Start; i < range.End; i += length)
+        {
+            length = EmojiScanner.GetLength(EmojiScanner.GetCharacter(text, i, range.End));
+            foreach (var character in ChangeCase(text.Substring(i, length), letterCase, language).EnumerateRunes())
+            {
+                _buffer.Add((uint)character.Value, (uint)i);
+            }
+        }
+
+        _buffer.AddUtf16(text.AsSpan(), range.End, 0);
+    }
+
+    // Shapes characters with the same script and orientation.
+    private void ShapeRun(string text, TextRun run, StyledFont font, bool isRightToLeft)
+    {
+        var style = font.EmojiStyle;
+        if (style is EmojiStyle.Any && HasSelectors(text.AsSpan(run.Start, run.End - run.Start)))
+        {
+            style = EmojiStyle.Selected;
+        }
+
+        _punctuation = font.AllowsNarrowPunctuation && AsianPunctuation.CanChange(text.AsSpan(run.Start, run.End - run.Start))
+            ? new PunctuationSpacing(text)
+            : null;
+        var pending = new List<TextRange> { new(run.Start, run.End) };
+        pending = ShapeWithAllFonts(text, run, pending, font, style, isRightToLeft);
+        if (pending.Count > 0 && style is not EmojiStyle.Any)
+        {
+            // The wrong form is better than nothing.
+            pending = ShapeWithAllFonts(text, run, pending, font, EmojiStyle.Any, isRightToLeft);
+        }
+
+        // The first font has a sign for missing characters.
+        if (pending.Count > 0)
+        {
+            Shape(text, run, pending, font, font.Primary, EmojiStyle.Any, isRightToLeft, true);
         }
     }
 
-    private void ShapeRun(string text, TextRun run, StyledFont font, bool isRightToLeft)
+    // Whether the text contains characters that choose between the forms of others.
+    private static bool HasSelectors(ReadOnlySpan<char> text)
     {
-        // The mark after a character asks for a colorful picture, even if a font for text has a simple form of it.
-        var needsColor = run.IsEmoji && text.AsSpan(run.Start, run.End - run.Start).Contains(EmojiSelector);
-        var pending = new List<TextRange> { new(run.Start, run.End) };
+        const char FirstSelector = '\uFE00';
+        const char LastSelector = '\uFE0F';
+
+        // The first half of the selectors for ideographs
+        const char SelectorSurrogate = '\uDB40';
+        return text.ContainsAnyInRange(FirstSelector, LastSelector) || text.Contains(SelectorSurrogate);
+    }
+
+    // Uses the fonts of the style, and then others of the system. The result contains everything that all of them lack.
+    private List<TextRange> ShapeWithAllFonts(
+        string text,
+        TextRun run,
+        List<TextRange> pending,
+        StyledFont font,
+        EmojiStyle style,
+        bool isRightToLeft)
+    {
+        _askedCharacters.Clear();
         for (var i = 0; i < font.FamilyCount && pending.Count > 0; i++)
         {
-            var family = font.GetFamily(i, run.IsSmall);
-            if (!needsColor || family.Face.HasColors)
+            if (font.GetFamily(i) is { } family)
             {
-                pending = Shape(text, run, pending, font, family, isRightToLeft, false);
+                pending = Shape(text, run, pending, font, family, style, isRightToLeft, false);
+            }
+            else
+            {
+                RequestFont(text, pending, font.GetCandidate(i));
             }
         }
 
@@ -152,36 +292,35 @@ internal sealed class TextShaper
         while (pending.Count > 0 && FindMissingCharacter(text, pending) is { } character)
         {
             _askedCharacters.Add(character);
-            if (font.FindFallback(character, run.IsEmoji, run.IsSmall) is { } fallback)
+            var isPicture = font.EmojiStyle switch
             {
-                pending = Shape(text, run, pending, font, fallback, isRightToLeft, false);
+                EmojiStyle.Picture => run.IsEmoji || EmojiScanner.IsEmoji(character),
+                EmojiStyle.Text => run.IsEmoji && HasSelectors(text.AsSpan(run.Start, run.End - run.Start)),
+                EmojiStyle.Any or EmojiStyle.Selected or EmojiStyle.Recommended => run.IsEmoji,
+                _ => throw new InvalidOperationException($"The style {font.EmojiStyle} is not defined."),
+            };
+            if (font.FindFallback(character, isPicture) is { } fallback)
+            {
+                pending = Shape(text, run, pending, font, fallback, style, isRightToLeft, false);
             }
         }
 
-        // Without any colorful font, the simple form is better than nothing.
-        for (var i = 0; needsColor && i < font.FamilyCount && pending.Count > 0; i++)
-        {
-            pending = Shape(text, run, pending, font, font.GetFamily(i, run.IsSmall), isRightToLeft, false);
-        }
-
-        // The first font has a sign for missing characters.
-        if (pending.Count > 0)
-        {
-            Shape(text, run, pending, font, font.Primary, isRightToLeft, true);
-        }
+        return pending;
     }
 
-    // The next character that the search for a font did not have yet, or null if all of them were tried.
-    private int? FindMissingCharacter(string text, List<TextRange> ranges)
+    // Requests the file of a font if it is for any of the characters. Only the first font for a character is necessary, so a character that
+    // has already led to a request does not count.
+    private void RequestFont(string text, List<TextRange> ranges, FontCandidate font)
     {
+        var isNecessary = false;
         foreach (var range in ranges)
         {
             for (var i = range.Start; i < range.End; i++)
             {
                 var character = EmojiScanner.GetCharacter(text, i, range.End);
-                if (!_askedCharacters.Contains(character))
+                if (font.IsFor(character))
                 {
-                    return character;
+                    isNecessary |= _askedCharacters.Add(character);
                 }
 
                 if (character > char.MaxValue)
@@ -191,7 +330,43 @@ internal sealed class TextShaper
             }
         }
 
-        return null;
+        if (isNecessary)
+        {
+            font.Request();
+        }
+    }
+
+    // The next character that the search for a font did not have yet, or null if all of them were tried. A letter leads to a better font than a sign
+    // or a punctuation mark before it, because the font for the sign alone often lacks the letter or has another design.
+    private int? FindMissingCharacter(string text, List<TextRange> ranges)
+    {
+        var first = default(int?);
+        foreach (var range in ranges)
+        {
+            for (var i = range.Start; i < range.End; i++)
+            {
+                var character = EmojiScanner.GetCharacter(text, i, range.End);
+                if (!_askedCharacters.Contains(character))
+                {
+                    var isBest = first is null
+                        ? LikelyScripts.IsLetter(character)
+                        : LikelyScripts.Find(character) is not null;
+                    if (isBest)
+                    {
+                        return character;
+                    }
+
+                    first ??= character;
+                }
+
+                if (character > char.MaxValue)
+                {
+                    i++;
+                }
+            }
+        }
+
+        return first;
     }
 
     // Returns the ranges for which the font lacks characters.
@@ -201,32 +376,122 @@ internal sealed class TextShaper
         List<TextRange> ranges,
         StyledFont font,
         SizedFont sizedFont,
+        EmojiStyle style,
         bool isRightToLeft,
         bool isLast)
     {
         var missing = new List<TextRange>();
-        foreach (var range in ranges)
+        var capitals = font.GetCapitals(sizedFont.Face, run.Script);
+        var parts = capitals is { SplitsCases: true }
+            ? SplitCases(text, ranges)
+            : ranges;
+        foreach (var range in parts)
         {
             _buffer.ClearContents();
-            _buffer.Direction = isRightToLeft
-                ? Direction.RightToLeft
-                : Direction.LeftToRight;
-            _buffer.Script = run.Script;
-            _buffer.Language = font.Language;
-            _buffer.AddUtf16(text.AsSpan(), range.Start, range.End - range.Start);
-            sizedFont.ShapingFont.Shape(_buffer, font.Features);
-            AddGlyphs(text, range, sizedFont, run.Script, isRightToLeft, isLast, missing);
+            _buffer.Direction = FindDirection(run.IsUpright, isRightToLeft);
+            SetLanguage(text.AsSpan(range.Start, range.End - range.Start), run, font);
+            AddText(text, range, capitals?.FindCase(range.HasCapital) ?? LetterCase.Unchanged, font.LanguageName);
+            var usedFont = capitals?.IsSmall(range.HasCapital) is true
+                ? font.GetSmallFont(sizedFont)
+                : sizedFont;
+            var capitalFeatures = capitals?.FindFeatures(range.HasCapital) ?? CssValueKeyword.Normal;
+            usedFont.GetShapingFont(style).Shape(_buffer, FindFeatures(range, run, font, usedFont, capitalFeatures));
+            AddGlyphs(text, range, usedFont, run, FindPose(font, run), isRightToLeft, isLast, missing);
+            if (missing.Count > 0 || range.Start != parts[^1].Start)
+            {
+                _punctuation?.KeepKinds();
+            }
         }
 
         return missing;
     }
 
-    // Splits the result into parts with and without glyphs. The glyphs of a cluster always stay together.
+    // The rules of HarfBuzz for Korean text combine the single letters of a syllable. For whole syllables they are not necessary, and in the version of
+    // HarfBuzzSharp they switch off the feature "calt" in addition, which adjusts the spaces between words in some fonts. In Chrome, the feature
+    // is on.
+    private void SetLanguage(ReadOnlySpan<char> text, TextRun run, StyledFont font)
+    {
+        var hasOnlySyllables = run.Script == Script.Hangul && !HasSingleLetters(text);
+        _buffer.Script = hasOnlySyllables
+            ? Script.Common
+            : run.Script;
+        _buffer.Language = hasOnlySyllables
+            ? font.KoreanLanguage
+            : font.Language;
+    }
+
+    // Whether a Korean text contains parts of syllables or the marks for their tone.
+    private static bool HasSingleLetters(ReadOnlySpan<char> text)
+    {
+        return text.ContainsAnyInRange('\u1100', '\u11FF')
+            || text.ContainsAnyInRange('\u302E', '\u302F')
+            || text.ContainsAnyInRange('\uA960', '\uA97F')
+            || text.ContainsAnyInRange('\uD7B0', '\uD7FF');
+    }
+
+    private Feature[] FindFeatures(TextRange range, TextRun run, StyledFont font, SizedFont sizedFont, CssValueKeyword capitals)
+    {
+        var features = sizedFont.Features.GetFeatures(_orientation, capitals);
+        if (_punctuation is null)
+        {
+            return features;
+        }
+
+        var edges = LineEdges.None;
+        if (range.Start == _start)
+        {
+            edges |= _edges & (LineEdges.StartsLine | LineEdges.TrimsStart);
+        }
+
+        if (range.End == _end)
+        {
+            edges |= _edges & LineEdges.TrimsEnd;
+        }
+
+        var sizes = sizedFont.GetPunctuationSizes(run.IsUpright, font.Language, font.LanguageName);
+        return _punctuation.AddFeatures(range.Start, range.End, sizedFont, sizes, features, edges, run.IsUpright);
+    }
+
+    private static Direction FindDirection(bool isUpright, bool isRightToLeft)
+    {
+        if (isUpright)
+        {
+            return isRightToLeft
+                ? Direction.BottomToTop
+                : Direction.TopToBottom;
+        }
+
+        return isRightToLeft
+            ? Direction.RightToLeft
+            : Direction.LeftToRight;
+    }
+
+    private GlyphPose FindPose(StyledFont font, TextRun run)
+    {
+        if (_orientation is TextOrientation.Horizontal)
+        {
+            return GlyphPose.Turned;
+        }
+
+        if (run.IsUpright)
+        {
+            return font.HasNegativeSlant
+                ? GlyphPose.UprightSlanted
+                : GlyphPose.Upright;
+        }
+
+        return font.HasNegativeSlant
+            ? GlyphPose.TurnedSlanted
+            : GlyphPose.Turned;
+    }
+
+    // Splits the result where the font starts or stops to have glyphs. The glyphs of a cluster always stay together.
     private void AddGlyphs(
         string text,
         TextRange range,
         SizedFont font,
-        Script script,
+        TextRun run,
+        GlyphPose pose,
         bool isRightToLeft,
         bool isLast,
         List<TextRange> missing)
@@ -269,14 +534,15 @@ internal sealed class TextShaper
                 return;
             }
 
-            _pieces.Add(new Piece(characters.Start, CreateRun(font, script, infos[start..end], places[start..end])));
+            _pieces.Add(new Piece(characters.Start, CreateRun(font, run, pose, infos[start..end], places[start..end])));
         }
     }
 
     private static bool IsMissing(string text, GlyphInfo glyph, SizedFont font)
     {
         const char IdeographicSpace = '\u3000';
-        return glyph.Codepoint == 0 || (glyph.Codepoint == font.SpaceGlyph && text[(int)glyph.Cluster] == IdeographicSpace);
+        return glyph.Codepoint is 0 or GlyphFinder.WrongForm
+            || (glyph.Codepoint == font.SpaceGlyph && text[(int)glyph.Cluster] == IdeographicSpace);
     }
 
     // The characters of some neighboring glyphs. In text from right to left, the first character has the last glyph.
@@ -296,14 +562,23 @@ internal sealed class TextShaper
         return new TextRange((int)glyphs[start].Cluster, last);
     }
 
-    private static GlyphRun CreateRun(SizedFont font, Script script, ReadOnlySpan<GlyphInfo> glyphs, ReadOnlySpan<GlyphPosition> positions)
+    // In HarfBuzz, the distance to a glyph below is negative.
+    private GlyphRun CreateRun(
+        SizedFont font,
+        TextRun run,
+        GlyphPose pose,
+        ReadOnlySpan<GlyphInfo> glyphs,
+        ReadOnlySpan<GlyphPosition> positions)
     {
         var shapedGlyphs = new ShapedGlyph[glyphs.Length];
         GlyphOffset[]? offsets = null;
         for (var i = 0; i < glyphs.Length; i++)
         {
-            var isSafe = (glyphs[i].GlyphFlags & GlyphFlags.UnsafeToBreak) == 0;
-            shapedGlyphs[i] = new ShapedGlyph((ushort)glyphs[i].Codepoint, positions[i].XAdvance, (int)glyphs[i].Cluster, isSafe);
+            var isSafe = (glyphs[i].GlyphFlags & GlyphFlags.UnsafeToBreak) == 0 && _punctuation?.IsConnected((int)glyphs[i].Cluster) is not true;
+            var advance = run.IsUpright
+                ? -positions[i].YAdvance
+                : positions[i].XAdvance;
+            shapedGlyphs[i] = new ShapedGlyph((ushort)glyphs[i].Codepoint, advance, (int)glyphs[i].Cluster, isSafe);
             if (positions[i].XOffset != 0 || positions[i].YOffset != 0)
             {
                 offsets ??= new GlyphOffset[glyphs.Length];
@@ -311,7 +586,10 @@ internal sealed class TextShaper
             }
         }
 
-        return new GlyphRun(font, font.Metrics, IsCursive(script), shapedGlyphs, offsets, IsIdeographic(script));
+        var text = _keepsText
+            ? _lastText
+            : null;
+        return new GlyphRun(font, font.Metrics, IsCursive(run.Script), shapedGlyphs, offsets, IsIdeographic(run.Script), text, pose);
     }
 
     private static bool IsIdeographic(Script script)
@@ -340,10 +618,14 @@ internal sealed class TextShaper
 
         public int End { get; }
 
-        public TextRange(int start, int end)
+        // Whether these are letters with a capital form. This is only known if small capitals need it.
+        public bool HasCapital { get; }
+
+        public TextRange(int start, int end, bool hasCapital = false)
         {
             Start = start;
             End = end;
+            HasCapital = hasCapital;
         }
     }
 

@@ -327,7 +327,11 @@ internal sealed partial class CssValueReader
         var values = ImmutableArray.CreateBuilder<CssValue>();
         AddKeyword(values, outside);
         AddKeyword(values, inside);
-        AddKeyword(values, isListItem ? CssValueKeyword.ListItem : null);
+        if (isListItem)
+        {
+            AddKeyword(values, CssValueKeyword.ListItem);
+        }
+
         return values.Count == 1
             ? values[0]
             : new CssListValue(CssListSeparator.Space, values.DrainToImmutable());
@@ -461,9 +465,14 @@ internal sealed partial class CssValueReader
     private CssValue? ReadClip()
     {
         const int SideCount = 4;
-        return ReadKeyword(CssValueKeyword.Auto) ?? (PeekFunction() is CssValueKeyword.Rect
+        if (ReadKeyword(CssValueKeyword.Auto) is { } keyword)
+        {
+            return keyword;
+        }
+
+        return PeekFunction() is CssValueKeyword.Rect
             ? ReadFunction(ReadArguments)
-            : default(CssValue));
+            : null;
 
         CssFunctionValue? ReadArguments()
         {

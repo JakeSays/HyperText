@@ -102,9 +102,10 @@ internal static class NumberRules
             return false;
         }
 
-        var position = SkipDigits(text, text[0] is '-'
+        var start = text[0] is '-'
             ? 1
-            : 0);
+            : 0;
+        var position = SkipDigits(text, start);
         if (position < text.Length && text[position] is '.')
         {
             var end = SkipDigits(text, position + 1);

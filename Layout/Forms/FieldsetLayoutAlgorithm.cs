@@ -8,6 +8,7 @@ using Std.Html.Css;
 using Std.Html.Layout.Absolute;
 using Std.Html.Layout.Boxes;
 using Std.Html.Layout.Constraints;
+using Std.Html.Layout.Fragmentation;
 using Std.Html.Layout.Fragments;
 using Std.Html.Layout.Geometry;
 using Std.Html.Layout.Sizing;
@@ -28,19 +29,27 @@ internal sealed class FieldsetLayoutAlgorithm
     private readonly BoxStrut _padding;
     private readonly BoxStrut _borderPadding;
     private readonly LogicalSize _childAvailableSize;
+    private readonly EarlyBreak? _earlyBreak;
+
+    // Where the element continues on paper, or null at its start
+    private readonly BlockBreakToken? _token;
     private LayoutUnit _intrinsicBlockSize;
 
-    public FieldsetLayoutAlgorithm(LayoutFieldset box, ConstraintSpace space, BoxGeometry geometry)
+    public FieldsetLayoutAlgorithm(LayoutFieldset box, ConstraintSpace space, BoxGeometry geometry, BreakInput input)
     {
         _box = box;
         _style = box.Style;
         _space = space;
-        _builder = new BoxFragmentBuilder(box, space, geometry);
+        _earlyBreak = input.EarlyBreak;
+        _token = input.Token is { IsBreakInside: true }
+            ? input.Token
+            : null;
+        _builder = new BoxFragmentBuilder(box, space, geometry, input);
         _borders = geometry.Border;
         _padding = geometry.Padding;
         _borderPadding = geometry.BorderPadding;
-        _childAvailableSize = BoxSizes.ComputeChildAvailableSize(space, box, geometry.BorderBoxSize, _borderPadding);
-        _intrinsicBlockSize = _borders.BlockStart;
+        _childAvailableSize = BoxSizes.ComputeChildAvailableSize(space, box, geometry);
+        _intrinsicBlockSize = _builder.ContentEdges.BlockStart;
     }
 
     public LayoutResult Layout()
@@ -49,21 +58,61 @@ internal sealed class FieldsetLayoutAlgorithm
         var minimumSize = LayoutUnit.Zero;
         if (_box.Legend is { } legend)
         {
-            LayoutLegend(legend);
-            var legendSize = _intrinsicBlockSize - _borders.BlockStart;
-            minimumSize = _borderPadding.BlockSum + legendSize;
+            // The title is on the first page, but it reduces the height for the content on all of them.
+            LayoutUnit legendSize;
+            if (_token is { Data: LayoutUnit previousSize })
+            {
+                legendSize = previousSize;
+            }
+            else
+            {
+                LayoutLegend(legend);
+                legendSize = _intrinsicBlockSize - _borders.BlockStart;
+            }
+
+            _builder.Breaks?.Data = legendSize;
+            if (!_box.Containment.HasFlag(Containment.BlockSize))
+            {
+                minimumSize = _borderPadding.BlockSum + legendSize;
+            }
+
             if (!contentSize.Block.IsIndefinite)
             {
                 contentSize.Block = LayoutUnit.Max(contentSize.Block - legendSize, _padding.BlockSum);
             }
         }
 
-        LayoutContent(contentSize);
+        var isInvolved = BoxBreaks.IsInvolved(_space, _token);
+        if (_token is { ChildTokens.IsEmpty: true, HasSeenAllChildren: true })
+        {
+            _builder.Breaks!.HasSeenAllChildren = true;
+        }
+        else if (!LayoutContent(contentSize))
+        {
+            return _builder.Abort(LayoutStatus.NeedsEarlierBreak);
+        }
+
         var inlineSize = _builder.InitialSize.Inline;
-        var intrinsicSize = BoxSizes.AdjustIntrinsicBlockSize(_space, _box, _borderPadding, _intrinsicBlockSize + _borders.BlockEnd);
-        var blockSize = BoxSizes.ComputeBlockSize(_space, _box, _borderPadding, intrinsicSize, inlineSize);
+        var previousBlockSize = _token?.ConsumedBlockSize ?? LayoutUnit.Zero;
+        var intrinsicSize = BoxSizes.AdjustIntrinsicBlockSize(
+            _space,
+            _box,
+            _borderPadding,
+            _intrinsicBlockSize + _borders.BlockEnd,
+            null,
+            _token is not null);
+        var blockSize = BoxSizes.ComputeBlockSize(_space, _box, _builder.TotalBorderPadding, previousBlockSize + intrinsicSize, inlineSize);
         _builder.IntrinsicBlockSize = intrinsicSize;
         _builder.Size = new LogicalSize(inlineSize, LayoutUnit.Max(blockSize, minimumSize));
+        if (isInvolved)
+        {
+            var status = BoxBreaks.Finish(_builder);
+            if (status is not BreakStatus.Continue)
+            {
+                return _builder.Abort(status);
+            }
+        }
+
         OutOfFlowLayout.Run(_builder);
 
         // The height of the content depends on that of the element, so a percentage there counts as one in the content.
@@ -75,6 +124,11 @@ internal sealed class FieldsetLayoutAlgorithm
 
     public MinMaxSizesResult ComputeMinMaxSizes()
     {
+        if (_box.Containment.HasFlag(Containment.InlineSize) && BoxSizes.FindContentIndependentSizes(_box, _borderPadding) is { } independentSizes)
+        {
+            return independentSizes;
+        }
+
         var sizes = default(MinMaxSizes);
         if (_box.Legend is { } legend)
         {
@@ -151,10 +205,12 @@ internal sealed class FieldsetLayoutAlgorithm
     {
         var percentageSize = BoxSizes.ComputeChildPercentageSize(_space, _box, _childAvailableSize);
         var margins = BoxEdges.ComputeMargins(legend.Style, percentageSize.Inline, _space.Direction);
-        var builder = new ConstraintSpaceBuilder(_style, legend.Style, legend.Tree, true, _space.IsMeasuring)
+        var builder = new ConstraintSpaceBuilder(_style, legend.Style, legend.Tree, true)
         {
+            IsContainerMeasuring = _space.IsMeasuring,
             AvailableSize = _childAvailableSize,
             PercentageSize = percentageSize,
+            SharesAnnotationSpace = _space.SharesAnnotationSpace,
         };
         var result = legend.Layout(builder.Build());
         var size = result.Fragment.GetSize(_space.Direction);
@@ -179,9 +235,21 @@ internal sealed class FieldsetLayoutAlgorithm
         _builder.AddResult(result, new LogicalOffset(inlineOffset, blockOffset));
     }
 
-    private void LayoutContent(LogicalSize size)
+    // Returns false if an earlier break is better.
+    private bool LayoutContent(LogicalSize size)
     {
-        var result = LayoutContentBox(size);
+        var content = _box.Content;
+        if (_earlyBreak is not null && _earlyBreak.IsBefore(content))
+        {
+            ChildBreaks.AddBreakBefore(content, _builder, BreakAppeal.Perfect, false);
+            UseRestOfPage();
+            return true;
+        }
+
+        var token = _token?.ChildTokens is [BlockBreakToken contentToken, ..]
+            ? contentToken
+            : null;
+        var result = LayoutContentBox(size, token);
 
         // If only the maximum height is known and the content is higher, the content scrolls within this height.
         var maximumSize = size.Block.IsIndefinite
@@ -194,9 +262,30 @@ internal sealed class FieldsetLayoutAlgorithm
                 maximumSize = LayoutUnit.Max(maximumSize - _intrinsicBlockSize - _borders.BlockEnd, _padding.BlockSum);
             }
 
-            if (result.Fragment.GetSize(_space.Direction).Block >= maximumSize)
+            var totalSize = result.Fragment.GetSize(_space.Direction).Block + (token?.ConsumedBlockSize ?? LayoutUnit.Zero);
+            if (totalSize >= maximumSize || _token is { IsAtBlockEnd: true })
             {
-                result = LayoutContentBox(new LogicalSize(size.Inline, maximumSize));
+                result = LayoutContentBox(new LogicalSize(size.Inline, maximumSize), token);
+            }
+        }
+
+        if (_space.Fragmentainer is not null && _earlyBreak is null)
+        {
+            var status = ChildBreaks.BreakBeforeIfNecessary(
+                content,
+                result,
+                _builder,
+                BoxBreaks.GetOffset(_builder, true) + _intrinsicBlockSize,
+                false);
+            if (status is BreakStatus.BrokeBefore)
+            {
+                UseRestOfPage();
+                return true;
+            }
+
+            if (status is not BreakStatus.Continue)
+            {
+                return false;
             }
         }
 
@@ -214,20 +303,36 @@ internal sealed class FieldsetLayoutAlgorithm
 
         _builder.UsesLastBaseline |= box.UsesLastBaseline;
         _intrinsicBlockSize += box.GetSize(_space.Direction).Block;
+        _builder.Breaks?.HasSeenAllChildren = true;
+        return true;
     }
 
-    private LayoutResult LayoutContentBox(LogicalSize size)
+    // Nothing else can be on the rest of the page, so it belongs to the element.
+    private void UseRestOfPage()
+    {
+        _intrinsicBlockSize += (BoxBreaks.GetSpaceLeft(_builder, true) - _intrinsicBlockSize).ClampNegativeToZero();
+    }
+
+    private LayoutResult LayoutContentBox(LogicalSize size, BlockBreakToken? token)
     {
         var content = _box.Content;
-        var builder = new ConstraintSpaceBuilder(_style, content.Style, content.Tree, true, _space.IsMeasuring)
+        var builder = new ConstraintSpaceBuilder(_style, content.Style, content.Tree, true)
         {
+            IsContainerMeasuring = _space.IsMeasuring,
             AvailableSize = size,
             PercentageSize = _space.PercentageSize,
             InlineAutoBehavior = AutoSizeBehavior.StretchImplicit,
             IsFixedBlockSize = !size.Block.IsIndefinite,
+            SharesAnnotationSpace = _space.SharesAnnotationSpace,
         };
         var space = builder.Build();
         space.UsesInlineBlockBaseline = _space.UsesInlineBlockBaseline;
-        return content.Layout(space);
+        if (_space.IsFragmentationDisabled)
+        {
+            space = space.CloneWithoutFragmentation();
+        }
+
+        space.Fragmentainer = ChildBreaks.CreateSpace(_builder, content, _intrinsicBlockSize);
+        return content.Layout(space, new BreakInput(token, _earlyBreak?.FindInside(content)));
     }
 }

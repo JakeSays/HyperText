@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Immutable;
 using Std.Html.Css;
 
 namespace Std.Html.Painting.Fonts;
@@ -6,13 +7,7 @@ namespace Std.Html.Painting.Fonts;
 // The fonts that the host chose for the general names of CSS, such as "serif". The defaults are those of Chrome.
 internal sealed class FontSettings : IEquatable<FontSettings>
 {
-    private const string DefaultSerif = "Times New Roman";
-    private const string DefaultSansSerif = "Arial";
-    private const string DefaultCursive = "Comic Sans MS";
-    private const string DefaultFantasy = "Impact";
-    private const string DefaultMath = "Latin Modern Math";
-
-    // The font for text without any other font
+    // The font for text if nothing else defines one
     public string Standard { get; }
 
     public string Serif { get; }
@@ -31,39 +26,34 @@ internal sealed class FontSettings : IEquatable<FontSettings>
     public string SystemInterface { get; }
 
     public FontSettings(
-        string standard = DefaultSerif,
-        string serif = DefaultSerif,
-        string sansSerif = DefaultSansSerif,
+        string? standard = null,
+        string? serif = null,
+        string? sansSerif = null,
         string? monospace = null,
-        string cursive = DefaultCursive,
-        string fantasy = DefaultFantasy,
-        string math = DefaultMath,
+        string? cursive = null,
+        string? fantasy = null,
+        string? math = null,
         string? systemInterface = null)
     {
-        Standard = standard;
-        Serif = serif;
-        SansSerif = sansSerif;
-        Monospace = monospace ?? FindMonospace();
-        Cursive = cursive;
-        Fantasy = fantasy;
-        Math = math;
+        Standard = standard ?? GetDefault(CssValueKeyword.Initial);
+        Serif = serif ?? GetDefault(CssValueKeyword.Serif);
+        SansSerif = sansSerif ?? GetDefault(CssValueKeyword.SansSerif);
+        Monospace = monospace ?? GetDefault(CssValueKeyword.Monospace);
+        Cursive = cursive ?? GetDefault(CssValueKeyword.Cursive);
+        Fantasy = fantasy ?? GetDefault(CssValueKeyword.Fantasy);
+        Math = math ?? GetDefault(CssValueKeyword.Math);
         SystemInterface = systemInterface ?? FindSystemInterface();
     }
 
-    public string GetFamily(CssValueKeyword name)
+    // The first installed font counts. As in Chrome, the choice of the host does not count for a script with fonts of its own.
+    public ImmutableArray<string> GetFamilies(CssValueKeyword name, FontScript script)
     {
-        return name switch
-        {
-            CssValueKeyword.Serif => Serif,
-            CssValueKeyword.SansSerif => SansSerif,
-            CssValueKeyword.Monospace => Monospace,
-            CssValueKeyword.Cursive => Cursive,
-            CssValueKeyword.Fantasy => Fantasy,
-            CssValueKeyword.Math => Math,
-            CssValueKeyword.SystemUi => SystemInterface,
-            CssValueKeyword.WebkitBody or CssValueKeyword.Initial => Standard,
-            _ => throw new ArgumentOutOfRangeException(nameof(name), name, "The name does not stand for a font."),
-        };
+        var usualName = name is CssValueKeyword.WebkitBody
+            ? CssValueKeyword.Initial
+            : name;
+        return script is not FontScript.Common && DefaultFonts.Find(script, usualName) is { IsEmpty: false } fonts
+            ? fonts
+            : [GetFamily(name)];
     }
 
     public bool Equals(FontSettings? other)
@@ -89,16 +79,9 @@ internal sealed class FontSettings : IEquatable<FontSettings>
         return HashCode.Combine(Standard, Serif, SansSerif, Monospace, Cursive, Fantasy, Math, SystemInterface);
     }
 
-    private static string FindMonospace()
+    private static string GetDefault(CssValueKeyword name)
     {
-        if (OperatingSystem.IsWindows())
-        {
-            return "Consolas";
-        }
-
-        return OperatingSystem.IsMacOS()
-            ? "Menlo"
-            : "Monospace";
+        return DefaultFonts.Find(FontScript.Common, name)[0];
     }
 
     private static string FindSystemInterface()
@@ -111,5 +94,21 @@ internal sealed class FontSettings : IEquatable<FontSettings>
         return OperatingSystem.IsMacOS()
             ? ".AppleSystemUIFont"
             : "sans";
+    }
+
+    private string GetFamily(CssValueKeyword name)
+    {
+        return name switch
+        {
+            CssValueKeyword.Serif => Serif,
+            CssValueKeyword.SansSerif => SansSerif,
+            CssValueKeyword.Monospace => Monospace,
+            CssValueKeyword.Cursive => Cursive,
+            CssValueKeyword.Fantasy => Fantasy,
+            CssValueKeyword.Math => Math,
+            CssValueKeyword.SystemUi => SystemInterface,
+            CssValueKeyword.WebkitBody or CssValueKeyword.Initial => Standard,
+            _ => throw new ArgumentOutOfRangeException(nameof(name), name, "The name does not stand for a font."),
+        };
     }
 }

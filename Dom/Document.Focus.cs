@@ -57,6 +57,16 @@ public sealed partial class Document
     // What the last call of the method "Focus" said about it.
     internal bool? IsFocusVisible { get; private set; }
 
+    // The user works with the keyboard now, so the ring around the element with the focus becomes visible, even if it was a click that moved the focus there.
+    internal void ShowFocus()
+    {
+        if (IsFocusVisible is false)
+        {
+            IsFocusVisible = true;
+            NotifyFocusChanged(FocusTarget, FocusTarget);
+        }
+    }
+
     // The new element is focusable, or a dialog box that lacks anything better.
     internal void MoveFocus(Element? target, FocusOptions? options)
     {

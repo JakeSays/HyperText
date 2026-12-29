@@ -3303,9 +3303,9 @@ internal sealed partial class StyleBuilder
                 break;
             case CssPropertyId.TextSpacingTrim:
                 var textSpacingTrimValue = ToKeyword(value);
-                if (Text.TextSpacingTrim != textSpacingTrimValue)
+                if (Font.TextSpacingTrim != textSpacingTrimValue)
                 {
-                    ChangeText().TextSpacingTrim = textSpacingTrimValue;
+                    ChangeFont().TextSpacingTrim = textSpacingTrimValue;
                 }
 
                 break;
@@ -6719,10 +6719,10 @@ internal sealed partial class StyleBuilder
 
                 break;
             case CssPropertyId.TextSpacingTrim:
-                var textSpacingTrimValue = source.Text.TextSpacingTrim;
-                if (Text.TextSpacingTrim != textSpacingTrimValue)
+                var textSpacingTrimValue = source.Font.TextSpacingTrim;
+                if (Font.TextSpacingTrim != textSpacingTrimValue)
                 {
-                    ChangeText().TextSpacingTrim = textSpacingTrimValue;
+                    ChangeFont().TextSpacingTrim = textSpacingTrimValue;
                 }
 
                 break;

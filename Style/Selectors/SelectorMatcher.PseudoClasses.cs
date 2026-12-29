@@ -4,6 +4,7 @@ using Std.Html.Dom;
 using Std.Html.Dom.Elements;
 using Std.Html.Dom.Forms;
 using Std.Html.Dom.Svg;
+using Std.Html.Style.Rules;
 
 namespace Std.Html.Style.Selectors;
 
@@ -22,7 +23,7 @@ internal sealed partial class SelectorMatcher
 
     public bool IsActive(Element element)
     {
-        return ElementStates.Includes(element, _states.ActiveElement);
+        return _states.IsActive(element);
     }
 
     private bool MatchesPseudoClass(CssPseudoClassSelector selector, Element element, SelectorContext context)
@@ -78,7 +79,7 @@ internal sealed partial class SelectorMatcher
                 // The control does not remember which links the user opened.
                 return false;
             case CssPseudoClass.Hover:
-                return ElementStates.Includes(element, _states.HoveredElement);
+                return _states.IsHovered(element);
             case CssPseudoClass.Active:
                 return IsActive(element);
             case CssPseudoClass.Focus:
@@ -86,7 +87,19 @@ internal sealed partial class SelectorMatcher
             case CssPseudoClass.FocusVisible:
                 return _document.HasFocus && _document.FocusTarget == element && IsFocusVisible(element);
             case CssPseudoClass.FocusWithin:
-                return _document.HasFocus && ElementStates.Includes(element, _document.FocusTarget);
+                return _document.HasFocus && ElementStates.Includes(element, _states.PartFocus?.Owner ?? _document.FocusTarget);
+            case CssPseudoClass.HasDataList:
+                return element is InputElement { DataList: not null };
+            case CssPseudoClass.CurrentOption:
+                return _states.CurrentOption == element;
+            case CssPseudoClass.Target:
+                return _states.Targets.Contains(element);
+            case CssPseudoClass.TargetCurrent:
+                return HasState(element, PartState.Current);
+            case CssPseudoClass.TargetBefore:
+                return HasState(element, PartState.BeforeCurrent);
+            case CssPseudoClass.TargetAfter:
+                return HasState(element, PartState.AfterCurrent);
             case CssPseudoClass.Defined:
                 return element is not HtmlElement || !element.CanBeCustom || element.IsCustom;
             case CssPseudoClass.State:
@@ -94,6 +107,12 @@ internal sealed partial class SelectorMatcher
             default:
                 return element is HtmlElement htmlElement && MatchesFieldState(selector.PseudoClass, htmlElement);
         }
+    }
+
+    // Whether a link in an element with "scroll-target-group" has a state of scroll marks.
+    private bool HasState(Element element, PartState state)
+    {
+        return (_states.FindPart(new StyleTarget(element)) & state) != 0;
     }
 
     // The states of form fields, dialogs and similar elements.
@@ -271,13 +290,32 @@ internal sealed partial class SelectorMatcher
     // Searches for an element that matches a selector such as "> img", which relates to this element.
     private bool HasRelative(CssSelectorList selectors, Element element, SelectorContext context)
     {
+        // The parser does not allow ":has()" inside of another one, but "&" can still stand for one.
+        if (_isInRelative)
+        {
+            return false;
+        }
+
+        _isInRelative = true;
+        var isFound = FindsRelative(selectors, element, context);
+        _isInRelative = false;
+        return isFound;
+    }
+
+    private bool FindsRelative(CssSelectorList selectors, Element element, SelectorContext context)
+    {
+        // For the style sheets in a shadow tree, the content of the host is this tree.
+        var isHost = IsHost(element, context);
+        var root = isHost
+            ? element.ShadowRoot!
+            : (ContainerNode)element;
         foreach (var selector in selectors.Selectors)
         {
             var combinator = selector.Compounds[^1].Combinator;
             var isBesideAnchor = combinator is CssCombinator.NextSibling or CssCombinator.SubsequentSibling;
             var isFound = isBesideAnchor
-                ? HasRelativeSibling(selector, element, context)
-                : HasRelativeDescendant(selector, element, element, context);
+                ? !isHost && HasRelativeSibling(selector, element, context)
+                : HasRelativeDescendant(selector, root, element, context);
             if (isFound)
             {
                 return true;
@@ -310,7 +348,7 @@ internal sealed partial class SelectorMatcher
         return false;
     }
 
-    private bool HasRelativeDescendant(CssSelector selector, Element root, Element anchor, SelectorContext context)
+    private bool HasRelativeDescendant(CssSelector selector, ContainerNode root, Element anchor, SelectorContext context)
     {
         foreach (var node in root.Descendants)
         {
@@ -345,9 +383,13 @@ internal sealed partial class SelectorMatcher
         return true;
     }
 
-    private static bool MatchesLanguage(ImmutableArray<string> ranges, Element element)
+    private bool MatchesLanguage(ImmutableArray<string> ranges, Element element)
     {
-        var language = FindLanguage(element);
+        if (FindLanguage(element) is not { } language)
+        {
+            return false;
+        }
+
         foreach (var range in ranges)
         {
             if (LanguageRange.Matches(range, language))
@@ -359,28 +401,44 @@ internal sealed partial class SelectorMatcher
         return false;
     }
 
-    // The language of the closest ancestor that has one. The result is empty if none of them does.
-    private static string FindLanguage(Element element)
+    // The language of the closest ancestor that has one, or else that of the document. The result is null if nothing defines a language.
+    private string? FindLanguage(Element element)
     {
         for (Node? node = element; node is not null; node = node.ParentOrHost)
         {
-            if (node is not Element current)
+            if (node is Element current && FindOwnLanguage(current) is { } language)
             {
-                continue;
-            }
-
-            foreach (var attribute in current.Attributes.Entries)
-            {
-                var isLanguage = attribute.Name.Attribute is HtmlAttribute.Lang
-                    || (attribute.Name is { LocalName: "lang", NamespaceAddress: NamespaceAddresses.Xml });
-                if (isLanguage)
-                {
-                    return attribute.Value;
-                }
+                return language;
             }
         }
 
-        return "";
+        if (_languageChangeCount != _document.ChangeCount)
+        {
+            _languageChangeCount = _document.ChangeCount;
+            _documentLanguage = DocumentLanguage.Find(_document);
+        }
+
+        return _documentLanguage;
+    }
+
+    // The attribute of XML is more important than that of HTML, which only counts for HTML and SVG elements.
+    private static string? FindOwnLanguage(Element element)
+    {
+        string? language = null;
+        foreach (var attribute in element.Attributes.Entries)
+        {
+            if (attribute.Name is { LocalName: "lang", NamespaceAddress: NamespaceAddresses.Xml })
+            {
+                return attribute.Value;
+            }
+
+            if (attribute.Name.Attribute is HtmlAttribute.Lang && element is HtmlElement or SvgElement)
+            {
+                language = attribute.Value;
+            }
+        }
+
+        return language;
     }
 
     private static bool MatchesDirection(ImmutableArray<string> arguments, Element element)

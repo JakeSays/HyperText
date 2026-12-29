@@ -92,9 +92,10 @@ internal sealed class FormDataCollector
                 break;
             case FieldKind.Hidden:
                 var isCharacterSet = AsciiLetters.AreEqualIgnoringCase(name, CharacterSetName);
-                Data.Append(name, isCharacterSet
+                var hiddenValue = isCharacterSet
                     ? GetEncodingName()
-                    : input.Value);
+                    : input.Value;
+                Data.Append(name, hiddenValue);
                 AddDirection(input, input.DirectionName);
                 break;
             case FieldKind.Text:
@@ -155,9 +156,10 @@ internal sealed class FormDataCollector
 
         foreach (var file in input.Files)
         {
-            Data.Append(name, file, file.RelativePath is ""
+            var path = file.RelativePath is ""
                 ? null
-                : file.RelativePath);
+                : file.RelativePath;
+            Data.Append(name, file, path);
         }
     }
 
@@ -182,9 +184,10 @@ internal sealed class FormDataCollector
     {
         if (name is not "")
         {
-            Data.Append(name, DirectionRules.IsRightToLeft(field)
+            var direction = DirectionRules.IsRightToLeft(field)
                 ? "rtl"
-                : "ltr");
+                : "ltr";
+            Data.Append(name, direction);
         }
     }
 }

@@ -21,9 +21,12 @@ internal sealed class PatternFill : PaintFill
     // Whether enlarged pixels keep their sharp edges.
     public bool IsPixelated { get; }
 
+    // The part of the image or gradient that repeats, in its own pixels, or null for all of it. In that case, a gradient has the size of a tile.
+    public PaintRect? Source { get; }
+
     public override DisplayList? Drawing => Image?.Drawing;
 
-    public PatternFill(PaintImage? image, GradientFill? gradient, PaintRect tile, Vector2 distance, bool isPixelated)
+    public PatternFill(PaintImage? image, GradientFill? gradient, PaintRect tile, Vector2 distance, bool isPixelated, PaintRect? source = null)
     {
         if (image is null == gradient is null)
         {
@@ -35,5 +38,6 @@ internal sealed class PatternFill : PaintFill
         Tile = tile;
         Distance = distance;
         IsPixelated = isPixelated;
+        Source = source;
     }
 }

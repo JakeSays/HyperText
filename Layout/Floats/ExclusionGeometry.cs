@@ -9,10 +9,10 @@ using Std.Html.Layout.Geometry;
 namespace Std.Html.Layout.Floats;
 
 // The free areas beside floating boxes. A shelf is an area that is open at the bottom, so further boxes can still limit it.
-// Below the last box, a shelf with the full width remains. A box that reaches into a shelf closes the part above it.
+// Below the last box, a shelf with the full width remains. A box that extends into a shelf closes the part above it.
 internal sealed class ExclusionGeometry
 {
-    private readonly List<Shelf> _shelves = [new Shelf(LayoutUnit.Minimum)];
+    private readonly List<Shelf> _shelves;
 
     // Sorted by their start
     private readonly List<ClosedArea> _closedAreas = [];
@@ -20,9 +20,17 @@ internal sealed class ExclusionGeometry
     // This object only contains the boxes from here on.
     public LayoutUnit Limit { get; }
 
-    public ExclusionGeometry(LayoutUnit limit)
+    // Whether the free areas also contain the boxes at their sides. This is only necessary if one of the boxes has a shape.
+    public bool KeepsShapes { get; }
+
+    public ExclusionGeometry(LayoutUnit limit, bool keepsShapes)
     {
         Limit = limit;
+        KeepsShapes = keepsShapes;
+        var shapes = keepsShapes
+            ? new ShapedAreas()
+            : null;
+        _shelves = [new Shelf(LayoutUnit.Minimum, shapes)];
     }
 
     public void Add(ExclusionArea area)
@@ -72,29 +80,29 @@ internal sealed class ExclusionGeometry
         }
     }
 
-    public FlowRect FindOpportunity(FlowOffset offset, LayoutUnit availableSize, bool isRightToLeft, LayoutUnit minimumSize)
+    public FreeArea FindOpportunity(FlowOffset offset, LayoutUnit availableSize, bool isRightToLeft, LayoutUnit minimumSize)
     {
         foreach (var opportunity in EnumerateOpportunities(offset, availableSize, isRightToLeft))
         {
-            var hasFullSize = opportunity.InlineSize == availableSize && opportunity.LineStart == offset.Line;
-            if (opportunity.InlineSize >= minimumSize || hasFullSize)
+            var hasFullSize = opportunity.Rect.InlineSize == availableSize && opportunity.Rect.LineStart == offset.Line;
+            if (opportunity.Rect.InlineSize >= minimumSize || hasFullSize)
             {
                 return opportunity;
             }
         }
 
-        return new FlowRect(
+        return new FreeArea(new FlowRect(
             new FlowOffset(LayoutUnit.Minimum, LayoutUnit.Minimum),
-            new FlowOffset(LayoutUnit.Maximum, LayoutUnit.Maximum));
+            new FlowOffset(LayoutUnit.Maximum, LayoutUnit.Maximum)));
     }
 
-    public List<FlowRect> FindOpportunities(FlowOffset offset, LayoutUnit availableSize, bool isRightToLeft)
+    public List<FreeArea> FindOpportunities(FlowOffset offset, LayoutUnit availableSize, bool isRightToLeft)
     {
         return [.. EnumerateOpportunities(offset, availableSize, isRightToLeft)];
     }
 
     // Both lists are sorted, so this merges them by the position where an area starts.
-    private IEnumerable<FlowRect> EnumerateOpportunities(FlowOffset offset, LayoutUnit availableSize, bool isRightToLeft)
+    private IEnumerable<FreeArea> EnumerateOpportunities(FlowOffset offset, LayoutUnit availableSize, bool isRightToLeft)
     {
         var shelfIndex = 0;
         var areaIndex = 0;
@@ -132,7 +140,7 @@ internal sealed class ExclusionGeometry
         }
     }
 
-    // Closes the part of a shelf above a box, if boxes on both sides reach down there and the new box is in the way.
+    // Closes the part of a shelf above a box, if boxes on both sides extend down there and the new box is in the way.
     private void Close(Shelf shelf, ExclusionArea area)
     {
         var start = area.Rect.BlockStart;
@@ -204,29 +212,38 @@ internal sealed class ExclusionGeometry
 
         public List<Edge> RightEdges { get; private set; } = [];
 
-        public Shelf(LayoutUnit blockOffset)
+        // All boxes that ever limited this shelf, or null if none of the document has a shape
+        public ShapedAreas? Shapes { get; }
+
+        // Whether one of these boxes has a shape.
+        public bool HasShapes { get; private set; }
+
+        public Shelf(LayoutUnit blockOffset, ShapedAreas? shapes)
         {
             BlockOffset = blockOffset;
+            Shapes = shapes;
         }
 
         public Shelf Clone()
         {
-            return new Shelf(BlockOffset)
+            return new Shelf(BlockOffset, Shapes?.Clone())
             {
                 LineLeft = LineLeft,
                 LineRight = LineRight,
                 LeftEdges = [.. LeftEdges],
                 RightEdges = [.. RightEdges],
+                HasShapes = HasShapes,
             };
         }
 
-        // The shelf that remains below an offset, where some of the boxes have already ended.
+        // The shelf that remains below an offset, where some of the boxes have already ended. Their shapes do not matter for the lines there.
         public Shelf CreateBelow(LayoutUnit offset)
         {
-            var shelf = new Shelf(offset)
+            var shelf = new Shelf(offset, Shapes)
             {
                 LeftEdges = LeftEdges.FindAll(edge => edge.End > offset),
                 RightEdges = RightEdges.FindAll(edge => edge.End > offset),
+                HasShapes = HasShapes,
             };
             if (shelf.LeftEdges.Count > 0)
             {
@@ -243,6 +260,8 @@ internal sealed class ExclusionGeometry
 
         public void Limit(ExclusionArea area)
         {
+            Shapes?.Add(area);
+            HasShapes |= area.Shape is not null;
             var edge = new Edge(area.Rect.BlockStart, area.Rect.BlockEnd);
             if (area.Side is FloatSide.Left)
             {
@@ -280,7 +299,7 @@ internal sealed class ExclusionGeometry
             return HasSolidEdge(LeftEdges, start, end) && HasSolidEdge(RightEdges, start, end);
         }
 
-        public FlowRect CreateOpportunity(FlowOffset offset, LayoutUnit availableSize, bool isRightToLeft)
+        public FreeArea CreateOpportunity(FlowOffset offset, LayoutUnit availableSize, bool isRightToLeft)
         {
             var left = LayoutUnit.Max(LineLeft, offset.Line);
             var right = LayoutUnit.Min(LineRight, offset.Line + availableSize);
@@ -293,9 +312,18 @@ internal sealed class ExclusionGeometry
                 right = LayoutUnit.Max(right, left);
             }
 
-            return new FlowRect(
+            var rect = new FlowRect(
                 new FlowOffset(left, LayoutUnit.Max(BlockOffset, offset.Block)),
                 new FlowOffset(right, LayoutUnit.Maximum));
+            return new FreeArea(rect, CopyShapes());
+        }
+
+        // The shelf changes when another box follows, but the areas that it handed out stay the same.
+        public ShapedAreas? CopyShapes()
+        {
+            return HasShapes
+                ? Shapes?.Clone()
+                : null;
         }
     }
 
@@ -304,12 +332,14 @@ internal sealed class ExclusionGeometry
     {
         private readonly List<Edge> _leftEdges;
         private readonly List<Edge> _rightEdges;
+        private readonly ShapedAreas? _shapes;
 
         public FlowRect Rect { get; }
 
         public ClosedArea(Shelf shelf, LayoutUnit end)
         {
             Rect = new FlowRect(new FlowOffset(shelf.LineLeft, shelf.BlockOffset), new FlowOffset(shelf.LineRight, end));
+            _shapes = shelf.CopyShapes();
             _leftEdges = [.. shelf.LeftEdges];
             _rightEdges = [.. shelf.RightEdges];
         }
@@ -324,11 +354,11 @@ internal sealed class ExclusionGeometry
             return HasSolidEdge(_leftEdges, start, Rect.BlockEnd) && HasSolidEdge(_rightEdges, start, Rect.BlockEnd);
         }
 
-        public FlowRect CreateOpportunity(FlowOffset offset, LayoutUnit availableSize)
+        public FreeArea CreateOpportunity(FlowOffset offset, LayoutUnit availableSize)
         {
             var start = new FlowOffset(LayoutUnit.Max(Rect.LineStart, offset.Line), LayoutUnit.Max(Rect.BlockStart, offset.Block));
             var end = new FlowOffset(LayoutUnit.Min(Rect.LineEnd, offset.Line + availableSize), Rect.BlockEnd);
-            return new FlowRect(start, end);
+            return new FreeArea(new FlowRect(start, end), _shapes);
         }
     }
 }

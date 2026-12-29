@@ -8,6 +8,8 @@ using Std.Html.Css;
 using Std.Html.Css.Colors;
 using Std.Html.Css.Properties;
 using Std.Html.Css.Values;
+using Std.Html.Dom;
+using Std.Html.Style.Animations;
 using Std.Html.Style.CustomProperties;
 
 namespace Std.Html.Style.Cascade;
@@ -23,7 +25,7 @@ internal sealed partial class StyleCascade
 
     // The custom properties and attributes that are being computed right now. If one of them occurs again, everything from
     // there on is a circle, and none of these properties is valid.
-    private readonly List<string> _openReferences = [];
+    private readonly List<(string Name, ContainerNode? Tree)> _openReferences = [];
     private int _circleStart = int.MaxValue;
 
     private bool IsInCircle => _circleStart < _openReferences.Count;
@@ -35,13 +37,15 @@ internal sealed partial class StyleCascade
         _openReferences.Clear();
         _circleStart = int.MaxValue;
         _pendingValue = null;
+        _call = null;
+        _callCount = 0;
     }
 
     // Stores all custom properties of the element in the style.
     private void ApplyVariables()
     {
         var inherited = _parent.CustomProperties.ToChild();
-        if (_customWinners.Count == 0)
+        if (_customWinners.Count == 0 && _effects is null)
         {
             _builder.CustomProperties = inherited;
             return;
@@ -49,7 +53,7 @@ internal sealed partial class StyleCascade
 
         var inheritedValues = inherited.Inherited.ToBuilder();
         var ownValues = inherited.Own.ToBuilder();
-        foreach (var name in _customWinners.Keys)
+        foreach (var name in FindCustomNames())
         {
             var values = _definitions.FindProperty(name) is { IsInherited: false }
                 ? ownValues
@@ -67,21 +71,37 @@ internal sealed partial class StyleCascade
         _builder.CustomProperties = new CustomPropertyValues(inheritedValues.ToImmutable(), ownValues.ToImmutable());
     }
 
-    // The value of a custom property for this element. The name starts with "--".
+    // The value of a custom property for this element, or of a variable in the current function. The name starts with "--".
     private SubstitutedText? FindVariable(string name)
     {
-        if (_customValues.TryGetValue(name, out var value))
+        if (FindFunctionVariable(name, out var value) || _customValues.TryGetValue(name, out value))
         {
             return value;
         }
 
-        if (!_customWinners.TryGetValue(name, out var winner))
+        if (_finishedStyle is not null)
+        {
+            return _finishedStyle.CustomProperties.Find(name) ?? FindInitialVariable(name);
+        }
+
+        var hasDeclaration = _customWinners.TryGetValue(name, out var winner);
+        var hasEffect = _effects?.Contains(new PropertyKey(name)) is true;
+        if (!hasDeclaration && !hasEffect)
         {
             value = FindDefault(name);
         }
         else if (OpenReference(name))
         {
-            value = ComputeVariable(name, winner);
+            // The properties of the element do not see the variables of a function.
+            var call = _call;
+            var tree = _tree;
+            _call = null;
+            value = hasDeclaration
+                ? ComputeVariable(name, winner)
+                : FindDefault(name);
+            value = ApplyEffects(name, value);
+            _call = call;
+            _tree = tree;
             CloseReference();
         }
         else
@@ -94,17 +114,17 @@ internal sealed partial class StyleCascade
         return value;
     }
 
-    // The result is false if the reference is a part of itself.
-    private bool OpenReference(string name)
+    // The result is false if the reference is a part of itself. Functions of different trees can have the same name.
+    private bool OpenReference(string name, ContainerNode? tree = null)
     {
-        var index = _openReferences.IndexOf(name);
+        var index = _openReferences.IndexOf((name, tree));
         if (index >= 0)
         {
             _circleStart = int.Min(_circleStart, index);
             return false;
         }
 
-        _openReferences.Add(name);
+        _openReferences.Add((name, tree));
         return true;
     }
 
@@ -123,6 +143,7 @@ internal sealed partial class StyleCascade
         var level = winner.Level;
         while (declaration is not null)
         {
+            _tree = _levels[level].Block.Tree;
             var text = SubstituteVariable(declaration.Value, out var keyword);
             switch (keyword)
             {
@@ -154,18 +175,15 @@ internal sealed partial class StyleCascade
         }
 
         keyword = null;
-        if (!unparsed.HasReferences)
-        {
-            return new SubstitutedText(unparsed.Text, false);
-        }
-
-        if (SubstituteText(unparsed.Text) is not { } output || IsInCircle)
+        var text = unparsed.HasReferences
+            ? SubstituteText(unparsed.Text)?.ToText()
+            : new SubstitutedText(unparsed.Text, false);
+        if (text is null || IsInCircle)
         {
             return null;
         }
 
         // A single word such as "inherit" has its usual meaning, even if it comes from another variable.
-        var text = output.ToText();
         if (CssIdentifierRules.IsUniversalKeyword(text.Text))
         {
             keyword = CssValueReader.FindKeyword(text.Text);
@@ -189,30 +207,48 @@ internal sealed partial class StyleCascade
                 : FindDefault(name);
         }
 
+        return ComputeText(value, text.HasAttributeText);
+    }
+
+    private SubstitutedText? ComputeText(CssValue value, bool hasAttributeText)
+    {
         _builder.Context.DependsOnFont = false;
-        var computed = CssColorComputer.IsColor(value)
-            ? CssColorComputer.Compute(value, _builder.Context)
-            : value.Compute(_builder.Context);
+        var computed = ComputeWithoutZoom(value);
 
         // The size of the font cannot depend on a value that depends on this size.
         return _builder.Context.DependsOnFont && !_isFontFinished
             ? null
-            : new SubstitutedText(computed.ToString(), text.HasAttributeText);
+            : new SubstitutedText(computed.ToString(), hasAttributeText);
+    }
+
+    // The property that contains the text applies the zoom. Besides, elements with another zoom can inherit the text.
+    private CssValue ComputeWithoutZoom(CssValue value)
+    {
+        const float NoZoom = 1;
+        var context = _builder.Context;
+        var zoom = context.Zoom;
+        context.Zoom = NoZoom;
+        var computed = CssColorComputer.IsColor(value)
+            ? CssColorComputer.Compute(value, context)
+            : value.Compute(context);
+        context.Zoom = zoom;
+        return computed;
     }
 
     // The value of an element that does not have a declaration for the property.
     private SubstitutedText? FindDefault(string name)
     {
         var isInherited = _definitions.FindProperty(name) is not { IsInherited: false };
-        return (isInherited
+        var inheritedValue = isInherited
             ? _parent.CustomProperties.Find(name)
-            : null) ?? FindInitialVariable(name);
+            : null;
+        return inheritedValue ?? FindInitialVariable(name);
     }
 
     private SubstitutedText? FindInitialVariable(string name)
     {
         return _definitions.FindProperty(name) is { InitialValue: { } value }
-            ? new SubstitutedText(value.Compute(_builder.Context).ToString(), false)
+            ? new SubstitutedText(ComputeWithoutZoom(value).ToString(), false)
             : null;
     }
 

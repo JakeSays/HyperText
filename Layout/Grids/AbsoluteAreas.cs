@@ -18,6 +18,16 @@ internal sealed class AbsoluteAreas
         _grid = grid;
     }
 
+    // The area with all tracks of the grid
+    public LogicalRect GetGridArea()
+    {
+        var columns = _grid.Tracks.GetTracks(GridAxis.Columns);
+        var rows = _grid.Tracks.GetTracks(GridAxis.Rows);
+        var start = new LogicalOffset(columns.GetLineStart(0), rows.GetLineStart(0));
+        var size = new LogicalSize(columns.GetLineEnd(columns.EndLine) - start.Inline, rows.GetLineEnd(rows.EndLine) - start.Block);
+        return new LogicalRect(start, size);
+    }
+
     // If the style lacks a line for an edge, the edge is that of the grid with its padding, which is the second argument.
     public LogicalRect GetArea(LayoutBox box, LogicalRect paddingBox)
     {

@@ -57,6 +57,18 @@ public sealed class MenuLabels
     /// <summary>Deletes the columns with selected cells.</summary>
     public string DeleteColumns { get; set; } = "Delete columns";
 
+    /// <summary>Makes one cell of the selected ones.</summary>
+    public string MergeCells { get; set; } = "Merge cells";
+
+    /// <summary>Divides the selected merged cells into their rows and columns again.</summary>
+    public string UnmergeCells { get; set; } = "Unmerge cells";
+
+    /// <summary>Divides each selected cell into two cells beside each other.</summary>
+    public string SplitIntoColumns { get; set; } = "Split into two columns";
+
+    /// <summary>Divides each selected cell into two cells below each other.</summary>
+    public string SplitIntoRows { get; set; } = "Split into two rows";
+
     /// <summary>Deletes the whole table.</summary>
     public string DeleteTable { get; set; } = "Delete table";
 }

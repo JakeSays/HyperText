@@ -53,11 +53,16 @@ internal sealed class TableConstraints
     // Whether a row of this plan and a row of another one have the same place and size for each cell.
     public bool HasSameRow(TableConstraints other, int index, int otherIndex)
     {
-        return HasSameTable(other) && AreRowsEqual(other, index, otherIndex);
+        return (this == other && index == otherIndex) || (HasSameTable(other) && AreRowsEqual(other, index, otherIndex));
     }
 
     public bool HasSameSection(TableConstraints other, int index, int otherIndex)
     {
+        if (this == other && index == otherIndex)
+        {
+            return true;
+        }
+
         var section = Sections[index];
         var otherSection = other.Sections[otherIndex];
         if (!HasSameTable(other)

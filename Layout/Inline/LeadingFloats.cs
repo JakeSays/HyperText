@@ -10,6 +10,9 @@ internal sealed class LeadingFloats
 
     public List<PlacedFloat> Floats { get; } = [];
 
+    // The last item with such a box
+    public int LastItem { get; set; }
+
     // The first item after the boxes
     public int EndItem { get; set; }
 }

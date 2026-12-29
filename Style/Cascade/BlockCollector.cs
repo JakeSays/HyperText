@@ -10,6 +10,8 @@ using Std.Html.Css.Values;
 using Std.Html.Dom;
 using Std.Html.Dom.Elements;
 using Std.Html.Style.Attributes;
+using Std.Html.Style.Containers;
+using Std.Html.Style.Images;
 using Std.Html.Style.Rules;
 using Std.Html.Style.Selectors;
 
@@ -37,6 +39,8 @@ internal sealed class BlockCollector
 
     private readonly StyleRules _rules;
     private readonly SelectorMatcher _matcher;
+    private readonly ContainerStates _containers;
+    private readonly PictureSizes _pictures;
     private readonly CssParserContext _parserContext;
 
     // Many elements have the same attributes, and then share the blocks.
@@ -48,12 +52,30 @@ internal sealed class BlockCollector
     private StyleBlock? _linkBlock;
     private StyleBlock? _activeLinkBlock;
 
+    // The rules for scroll buttons, scroll marks and their group, with the number of hosts around the tree of each. Whether they match depends on the style of the element.
+    private readonly List<(StyleRule Rule, int Depth)> _controlRules = [];
+
+    // The rules of the default style sheet for a field that the theme draws
+    private readonly List<StyleRule> _themeRules = [];
+
+    // The number of hosts around the last element
+    private int _depth;
+    private bool _includesStartingStyles;
+
     public List<MatchedBlock> ElementBlocks { get; } = [];
 
     public List<PartBlocks> Parts { get; } = [];
 
-    public BlockCollector(StyleRules rules, SelectorMatcher matcher, CssParserContext parserContext)
+    // Whether a rule is for the scroll marks of the columns in the last element.
+    public bool HasColumnMarks => _controlRules.Exists(static item => item.Rule.PseudoElementOwner is CssPseudoElement.Column);
+
+    // Whether one of the rules for the last element is in "@starting-style".
+    public bool HasStartingStyles { get; private set; }
+
+    public BlockCollector(StyleRules rules, SelectorMatcher matcher, ContainerStates containers, PictureSizes pictures, CssParserContext parserContext)
     {
+        _pictures = pictures;
+        _containers = containers;
         _rules = rules;
         _matcher = matcher;
         _parserContext = parserContext;
@@ -66,13 +88,18 @@ internal sealed class BlockCollector
         _activeLinkBlock = CreateLinkBlock(body?.GetAttribute(HtmlAttribute.Alink));
     }
 
-    // The results stay valid until the next call.
-    public void Collect(Element element)
+    // The results stay valid until the next call. The rules in "@starting-style" only count on request.
+    public void Collect(Element element, bool includesStartingStyles = false)
     {
+        _includesStartingStyles = includesStartingStyles;
+        HasStartingStyles = false;
         ElementBlocks.Clear();
         Parts.Clear();
+        _controlRules.Clear();
+        _themeRules.Clear();
         var tree = element.GetRoot() as ContainerNode;
         var depth = CountHosts(tree);
+        _depth = depth;
         AddMatching(_rules.BuiltIn, element, depth);
         AddMatching(_rules.User, element, depth);
         AddAttributes(element, depth);
@@ -97,6 +124,51 @@ internal sealed class BlockCollector
         foreach (var part in Parts)
         {
             part.Blocks.Sort(Order);
+        }
+    }
+
+    // Adds the rules that only count if the theme draws the last element, which its style decides.
+    public void AddThemeRules(Element element)
+    {
+        if (_themeRules.Count == 0)
+        {
+            return;
+        }
+
+        foreach (var rule in _themeRules)
+        {
+            if (_matcher.FindScopeDistance(rule, element) is { } distance)
+            {
+                Add(rule, element, _depth, distance);
+            }
+        }
+
+        foreach (var part in Parts)
+        {
+            part.Blocks.Sort(Order);
+        }
+    }
+
+    // Adds the scroll buttons, the scroll marks and their group to the parts of the last element. The direction is that of its style. The number of columns comes from the last
+    // layout.
+    public void AddControls(Element element, ElementStates states, CssWritingDirection direction)
+    {
+        if (_controlRules.Count == 0)
+        {
+            return;
+        }
+
+        foreach (var button in ScrollControl.Buttons)
+        {
+            AddControl(ScrollControl.CreateTarget(element, button), states, direction);
+        }
+
+        AddControl(ScrollControl.CreateTarget(element, CssPseudoElement.ScrollMarkerGroup), states, direction);
+        AddControl(ScrollControl.CreateTarget(element, CssPseudoElement.ScrollMarker), states, direction);
+        var columnCount = states.FindColumnCount(element);
+        for (var i = 0; i < columnCount; i++)
+        {
+            AddControl(ScrollControl.CreateTarget(element, CssPseudoElement.ScrollMarker, i), states, direction);
         }
     }
 
@@ -136,11 +208,11 @@ internal sealed class BlockCollector
         {
             if (rule.IsSimple)
             {
-                Add(rule, depth, MatchedBlock.NoScope);
+                Add(rule, element, depth, MatchedBlock.NoScope);
             }
             else if (_matcher.FindScopeDistance(rule, element) is { } distance)
             {
-                Add(rule, depth, distance);
+                Add(rule, element, depth, distance);
             }
         }
 
@@ -151,10 +223,53 @@ internal sealed class BlockCollector
     {
         foreach (var rule in rules)
         {
-            if (_matcher.FindScopeDistance(rule, element) is { } distance)
+            if (rule.PseudoElement is not null && ScrollControl.IsControl(rule.PseudoElement.PseudoElement))
             {
-                Add(rule, depth, distance);
+                _controlRules.Add((rule, depth));
             }
+            else if (rule.IsForTheme)
+            {
+                _themeRules.Add(rule);
+            }
+            else if (_matcher.FindScopeDistance(rule, element) is { } distance)
+            {
+                Add(rule, element, depth, distance);
+            }
+        }
+    }
+
+    // Collects the blocks for a scroll button, a mark or a group. The part only exists if the document contains a rule for it.
+    private void AddControl(StyleTarget target, ElementStates states, CssWritingDirection direction)
+    {
+        var element = target.Element;
+        var part = new PartBlocks(target.Owner, target.PseudoElement!.Value, target.Name);
+        _matcher.ChangeControl(new ScrollControl(target.PseudoElement.Value, target.Owner, states.FindPart(target), direction));
+        foreach (var (rule, depth) in _controlRules)
+        {
+            AddControlRule(part, rule, element, depth);
+        }
+
+        if (part.Blocks.Count > 0)
+        {
+            foreach (var rule in _rules.ScrollControls.FindCandidates(element, _matcher).PartRules)
+            {
+                AddControlRule(part, rule, element, _depth);
+            }
+
+            part.Blocks.Sort(Order);
+            Parts.Add(part);
+        }
+
+        _matcher.ChangeControl(null);
+    }
+
+    private void AddControlRule(PartBlocks part, StyleRule rule, Element element, int depth)
+    {
+        if (rule.PseudoElementOwner == part.Owner
+            && _matcher.FindScopeDistance(rule, element) is { } distance
+            && CreateBlock(rule, element, depth, distance) is { } block)
+        {
+            part.Blocks.Add(block);
         }
     }
 
@@ -182,54 +297,85 @@ internal sealed class BlockCollector
         }
     }
 
-    private void Add(StyleRule rule, int depth, int distance)
+    // The selector matches, but the conditions of "@container" can still exclude the rule.
+    private void Add(StyleRule rule, Element element, int depth, int distance)
     {
-        var layer = rule.Layer?.Order ?? MatchedBlock.NoLayer;
-        var block = new MatchedBlock(rule.Block, rule.Origin, depth, layer, rule.Specificity, distance, rule.Position);
+        if (CreateBlock(rule, element, depth, distance) is not { } block)
+        {
+            return;
+        }
+
         if (rule.PseudoElement is null)
         {
             ElementBlocks.Add(block);
         }
         else
         {
-            GetPart(rule.PseudoElement.PseudoElement, rule.PseudoElement.Name).Blocks.Add(block);
+            GetPart(rule.PseudoElementOwner, rule.PseudoElement.PseudoElement, rule.PseudoElement.Name).Blocks.Add(block);
         }
     }
 
-    // Every list item has a marker, even if the document does not define a style for it.
-    public void AddMarker()
+    // The result is null if the rule does not count at the moment.
+    private MatchedBlock? CreateBlock(StyleRule rule, Element element, int depth, int distance)
     {
-        GetPart(CssPseudoElement.Marker, MarkerName);
+        if (rule.IsStartingStyle)
+        {
+            HasStartingStyles = true;
+            if (!_includesStartingStyles)
+            {
+                return null;
+            }
+        }
+
+        if (rule.Containers is not null && !_containers.Matches(rule.Containers, element, rule.PseudoElement is not null))
+        {
+            return null;
+        }
+
+        var layer = rule.Layer?.Order ?? MatchedBlock.NoLayer;
+        return new MatchedBlock(rule.Block, rule.Origin, depth, layer, rule.Specificity, distance, rule.Position, rule.Context.Tree);
     }
 
-    private PartBlocks GetPart(CssPseudoElement pseudoElement, string name)
+    // Every list item has a marker, even if the document does not define a style for it. The owner is a part such as "::before", or null for the
+    // element itself.
+    public static PartBlocks CreateMarker(CssPseudoElement? owner)
+    {
+        // A rule in the default style sheet would create a marker for all elements.
+        var part = new PartBlocks(owner, CssPseudoElement.Marker, MarkerName);
+        part.Blocks.Add(new MatchedBlock(MarkerBlock, StyleOrigin.BuiltIn, 0, MatchedBlock.NoLayer, CssSpecificity.Zero, MatchedBlock.NoScope, 0));
+        return part;
+    }
+
+    // The group of the scroll marks if the document does not contain a rule for it
+    public static PartBlocks CreateMarkGroup()
+    {
+        return new PartBlocks(null, CssPseudoElement.ScrollMarkerGroup, ScrollControl.FindName(CssPseudoElement.ScrollMarkerGroup));
+    }
+
+    private PartBlocks GetPart(CssPseudoElement? owner, CssPseudoElement pseudoElement, string name)
     {
         // Old documents use other names for these two parts.
         switch (name)
         {
             case "-webkit-input-placeholder":
-                return GetPart(CssPseudoElement.Placeholder, "placeholder");
-            case "-webkit-file-upload-button":
-                return GetPart(CssPseudoElement.FileSelectorButton, "file-selector-button");
+                return GetPart(owner, CssPseudoElement.Placeholder, "placeholder");
+            case FieldPartNames.OldFileButton:
+                return GetPart(owner, CssPseudoElement.FileSelectorButton, FieldPartNames.FileButton);
             default:
                 break;
         }
 
         foreach (var part in Parts)
         {
-            if (part.PseudoElement == pseudoElement && part.Name == name)
+            if (part.Owner == owner && part.PseudoElement == pseudoElement && part.Name == name)
             {
                 return part;
             }
         }
 
-        var newPart = new PartBlocks(pseudoElement, name);
-        if (pseudoElement is CssPseudoElement.Marker)
-        {
-            // A rule in the default style sheet would create a marker for all elements.
-            newPart.Blocks.Add(new MatchedBlock(MarkerBlock, StyleOrigin.BuiltIn, 0, MatchedBlock.NoLayer, CssSpecificity.Zero, MatchedBlock.NoScope, 0));
-        }
-
+        var newPart = pseudoElement is CssPseudoElement.Marker
+            ? CreateMarker(owner)
+            : new PartBlocks(owner, pseudoElement, name);
         Parts.Add(newPart);
         return newPart;
     }
@@ -247,6 +393,11 @@ internal sealed class BlockCollector
         }
 
         AddBlock(GetAttributeBlock(element));
+        if (element is ImageElement image)
+        {
+            AddBlock(_pictures.FindBlock(image));
+        }
+
         switch (element.Tag)
         {
             case HtmlTag.Td:
@@ -267,9 +418,10 @@ internal sealed class BlockCollector
 
         if (element is HtmlElement htmlElement && HasAutomaticDirection(htmlElement))
         {
-            AddBlock(DirectionRules.IsRightToLeft(element)
+            var directionBlock = DirectionRules.IsRightToLeft(element)
                 ? RightToLeftBlock
-                : LeftToRightBlock);
+                : LeftToRightBlock;
+            AddBlock(directionBlock);
         }
 
         void AddBlock(StyleBlock? block)
@@ -350,7 +502,8 @@ internal sealed class BlockCollector
 
         if (block is not null)
         {
-            ElementBlocks.Add(new MatchedBlock(block, StyleOrigin.Author, depth, MatchedBlock.InlineLayer, CssSpecificity.Zero, 0, 0));
+            var tree = element.GetRoot() as ContainerNode;
+            ElementBlocks.Add(new MatchedBlock(block, StyleOrigin.Author, depth, MatchedBlock.InlineLayer, CssSpecificity.Zero, 0, 0, tree));
         }
     }
 }

@@ -34,7 +34,7 @@ internal sealed class SvgPatterns
         return SvgScene.FindChain(pattern).Find(static element => element.FirstElementChild is not null);
     }
 
-    // The rectangle is that of the shape. The result is null if the pattern has no effect, so that another color applies.
+    // The rectangle is that of the shape. The result is null if the pattern does not have an effect, so that another color applies.
     public PaintFill? GetFill(SvgPatternElement pattern, PaintRect bounds, bool isMask)
     {
         var key = (pattern, bounds, isMask);

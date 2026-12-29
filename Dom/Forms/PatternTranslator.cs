@@ -196,17 +196,19 @@ internal sealed class PatternTranslator
         isValid = true;
         if (Read('^'))
         {
-            _output.Append(_isMultiline
+            var lineStart = _isMultiline
                 ? "(?<=\\A|[\\n\\r\\u2028\\u2029])"
-                : "\\A");
+                : "\\A";
+            _output.Append(lineStart);
             return true;
         }
 
         if (Read('$'))
         {
-            _output.Append(_isMultiline
+            var lineEnd = _isMultiline
                 ? "(?=\\z|[\\n\\r\\u2028\\u2029])"
-                : "\\z");
+                : "\\z";
+            _output.Append(lineEnd);
             return true;
         }
 
@@ -527,9 +529,10 @@ internal sealed class PatternTranslator
         _position++;
         if (Read('{') && ReadUntil('}', out var name) && UnicodeProperties.Find(name) is { } property)
         {
-            set = new PatternSet(isInverted
+            var propertyCharacters = isInverted
                 ? property.Invert()
-                : property);
+                : property;
+            set = new PatternSet(propertyCharacters);
         }
 
         return true;
@@ -771,9 +774,10 @@ internal sealed class PatternTranslator
             }
             else if (ReadSetCharacter(out var character))
             {
-                word.Append(character is >= char.MinValue and <= char.MaxValue
+                var text = character is >= char.MinValue and <= char.MaxValue
                     ? ((char)character).ToString()
-                    : char.ConvertFromUtf32(character));
+                    : char.ConvertFromUtf32(character);
+                word.Append(text);
             }
             else
             {

@@ -1,5 +1,7 @@
+using System.Linq;
 using Std.Html.Css.Selectors;
 using Std.Html.Style.Cascade;
+using Std.Html.Style.Containers;
 using Std.Html.Style.Selectors;
 
 namespace Std.Html.Style.Rules;
@@ -22,51 +24,74 @@ internal sealed class StyleRule
 
     public StyleScope? Scope { get; }
 
+    // The conditions of "@container" around the rule, or null if there are none.
+    public ContainerGroup? Containers { get; }
+
+    // Whether the rule only counts for the start of transitions on new elements.
+    public bool IsStartingStyle { get; }
+
     // The place among all rules of the tree
     public int Position { get; }
 
     // The part of the element that the rule is for, such as "::before". It is null for the element itself.
     public CssPseudoElementSelector? PseudoElement { get; }
 
+    // The part around this one, for example in "::before::marker", or null
+    public CssPseudoElement? PseudoElementOwner { get; }
+
     // Whether the name and the attributes of an element are enough to know that the rule applies.
     public bool IsSimple { get; }
 
+    // Whether the rule is only for a field that the theme draws. This depends on the style of the field.
+    public bool IsForTheme { get; }
+
     public CssCompoundSelector Subject => Selector.Compounds[0];
 
-    public StyleRule(
-        CssSelector selector,
-        SelectorContext context,
-        StyleBlock block,
-        StyleOrigin origin,
-        CssSpecificity specificity,
-        CascadeLayer? layer,
-        StyleScope? scope,
-        int position)
+    // The compound for the element itself if the last one is only for a part of it, or null. In "input::placeholder", this is "input".
+    public CssCompoundSelector? PartOwner => Subject.Combinator is CssCombinator.InnerElement
+        ? Selector.Compounds[1]
+        : null;
+
+    public StyleRule(CssSelector selector, StyleBlock block, StyleOrigin origin, CssSpecificity specificity, RulePlace place, int position)
     {
         Selector = selector;
-        Context = context;
         Block = block;
         Origin = origin;
         Specificity = specificity;
-        Layer = layer;
-        Scope = scope;
+        Context = place.Context;
+        Layer = place.Layer;
+        Scope = place.Scope;
+        Containers = place.Containers;
+        IsStartingStyle = place.IsStartingStyle;
         Position = position;
-        PseudoElement = FindPseudoElement(selector.Compounds[0]);
-        IsSimple = scope is null && PseudoElement is null && selector.Compounds.Length == 1 && HasOnlyFixedParts(selector.Compounds[0]);
+        PseudoElement = FindPseudoElement(selector.Compounds[0], null);
+        PseudoElementOwner = PseudoElement is null
+            ? null
+            : FindPseudoElement(selector.Compounds[0], PseudoElement)?.PseudoElement;
+        IsSimple = Scope is null && PseudoElement is null && selector.Compounds.Length == 1 && HasOnlyFixedParts(selector.Compounds[0]);
+        IsForTheme = PseudoElement is not null
+            && selector.Compounds[0].Selectors.Any(static item => item is CssPseudoClassSelector { PseudoClass: CssPseudoClass.InThemedField });
     }
 
-    private static CssPseudoElementSelector? FindPseudoElement(CssCompoundSelector compound)
+    // The last part of the compound, or the last one before another part
+    private static CssPseudoElementSelector? FindPseudoElement(CssCompoundSelector compound, CssPseudoElementSelector? next)
     {
+        CssPseudoElementSelector? result = null;
         foreach (var selector in compound.Selectors)
         {
+            if (selector == next)
+            {
+                break;
+            }
+
             // These two are for elements in another tree, and not for a part of an element.
             if (selector is CssPseudoElementSelector { PseudoElement: not (CssPseudoElement.Slotted or CssPseudoElement.Part) } pseudoElement)
             {
-                return pseudoElement;
+                result = pseudoElement;
             }
         }
 
-        return null;
+        return result;
     }
 
     private static bool HasOnlyFixedParts(CssCompoundSelector compound)

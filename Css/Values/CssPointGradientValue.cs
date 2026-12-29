@@ -58,10 +58,10 @@ internal sealed class CssPointGradientValue : CssGradientValue
 
     public override void AppendTo(StringBuilder output)
     {
-        output.Append("-webkit-gradient(");
-        output.Append(StartRadius is null
-            ? "linear, "
-            : "radial, ");
+        var start = StartRadius is null
+            ? "-webkit-gradient(linear, "
+            : "-webkit-gradient(radial, ";
+        output.Append(start);
         AppendPoint(output, StartX, StartY, StartRadius);
         output.Append(", ");
         AppendPoint(output, EndX, EndY, EndRadius);

@@ -14,15 +14,21 @@ internal readonly struct TextRun
     // Whether the characters are colorful pictures.
     public bool IsEmoji { get; }
 
-    // Whether the letters appear as small capital ones.
-    public bool IsSmall { get; }
+    // Whether the characters follow each other from the top to the bottom, in a vertical line.
+    public bool IsUpright { get; }
 
-    public TextRun(int start, int end, Script script, bool isEmoji, bool isSmall = false)
+    public TextRun(int start, int end, Script script, bool isEmoji, bool isUpright = false)
     {
         Start = start;
         End = end;
         Script = script;
         IsEmoji = isEmoji;
-        IsSmall = isSmall;
+        IsUpright = isUpright;
+    }
+
+    // Some of the characters in another orientation
+    public TextRun Slice(int start, int end, bool isUpright)
+    {
+        return new TextRun(start, end, Script, IsEmoji, isUpright);
     }
 }

@@ -5,7 +5,7 @@ namespace Std.Html.Fuzzer;
 // Markup that has special rules in the decoder, the tokenizer or the tree builder. Each character stands for one byte.
 internal static class MarkupPieces
 {
-    public static ImmutableArray<string> All { get; } =
+    private static readonly ImmutableArray<string> All =
     [
         // Elements with rules about what they contain or close.
         "<a href=x>", "</a>", "<b>", "</b>", "<i>", "</i>", "<font color=red>", "</font>", "<nobr>", "</nobr>", "<p>", "</p>", "<div>", "</div>", "<br>", "</br>",
@@ -43,4 +43,7 @@ internal static class MarkupPieces
         "\0", "\r", "\r\n", "\n", "\t", "\f", "\u001B", "\u00A0", "\u00ED\u00A0\u0080", "\u00F0\u009F\u0098\u0080", "\u00F0\u009F", "\u0081", "\u008F", "\u00FF",
         "\u00EF\u00BB\u00BF", "\u00FE\u00FF", "\u00FF\u00FE", "\u001B$B", "\u001B(B", "\u001B(I",
     ];
+
+    // The parts are tags.
+    public static InputFormat Format { get; } = new(All, "<", ">");
 }

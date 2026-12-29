@@ -5,9 +5,11 @@
 
 using Std.Html.Css.Properties;
 using Std.Html.Layout.Floats;
+using Std.Html.Layout.Fragmentation;
 using Std.Html.Layout.Geometry;
 using Std.Html.Layout.Grids;
 using Std.Html.Layout.Tables;
+using Std.Html.Layout.Text;
 
 namespace Std.Html.Layout.Constraints;
 
@@ -48,6 +50,9 @@ internal sealed class ConstraintSpace
 
     // Whether the result only serves to find a size. The cache keeps such results apart from the final one.
     public bool IsMeasuring { get; set; }
+
+    // Whether the container needs the size of the box before its own layout. This is not the case if something around the container needs it.
+    public bool IsOwnMeasurement { get; set; }
 
     // Whether the baseline of the box is that of an "inline-block".
     public bool UsesInlineBlockBaseline { get; set; }
@@ -101,6 +106,38 @@ internal sealed class ConstraintSpace
     // The finished tracks of a subgrid, or null for every other box
     public GridSubtree? GridSubtree { get; set; }
 
+    // The page that the box is on, or null if the box cannot break. This is always the case on the screen.
+    public FragmentainerSpace? Fragmentainer { get; set; }
+
+    // Whether the box could break, but must not do so because it hides everything below its end.
+    public bool IsFragmentationDisabled { get; private set; }
+
+    // The edges of the paper beside the box, or null for everything in the document
+    public PaperEdges? PaperEdges { get; set; }
+
+    // The number of lines that are still within the limit of "-webkit-line-clamp", or null for a box outside of such a block. See LineClampState.
+    public int? RemainingLines { get; set; }
+
+    // The space above and below the letters that the box, or a line, has to remove. See TextBoxTrimState.
+    public TextBoxTrims TextBoxTrims { get; set; }
+
+    // Whether the margins at the end of the box must not leave it, because the end of an ancestor with the property "margin-trim" is there.
+    public bool TrimsEndMargins { get; set; }
+
+    // The free space above the box, or above a line, that annotations can use. For a line, a negative number is the height of the annotations below
+    // the line before that are already in the way.
+    public LayoutUnit AnnotationSpace { get; set; }
+
+    // Whether annotations in the box can use its margins and the free space beside its neighbors. As in Chrome, all boxes inherit this from their
+    // containers. It is false while a table cell gets measured, and in absolute boxes whose height depends on their content.
+    public bool SharesAnnotationSpace { get; set; }
+
+    // How far the neighbors of an operator in a formula are above and below the baseline, if the operator grows with them, or null
+    public LineMetrics? StretchedHeight { get; set; }
+
+    // The same for the width of the parts above and below the operator
+    public LayoutUnit? StretchedWidth { get; set; }
+
     // The height that percentages of images relate to. It differs from the usual one in table cells.
     public LayoutUnit ReplacedChildPercentageBlockSize
     {
@@ -132,8 +169,25 @@ internal sealed class ConstraintSpace
 
     public bool IsBlockStretched => BlockAutoBehavior is not AutoSizeBehavior.FitContent;
 
+    // Whether the first guess for the position leaves out the margins, as in Chromium. With them, it is right more often, which saves time on the
+    // screen. On a page, however, the result can depend on the guess: a floating box that fits there can stay on the page.
+    public bool ExpectsNoMargins { get; set; }
+
+    // Whether earlier results do not count because their guess was wrong. Chromium knows most positions from the layout for the screen, so its
+    // first guess for a page would have been right.
+    public bool IgnoresWrongGuesses { get; set; }
+
     // The position for floating boxes while the position of the box is not known.
-    public LayoutUnit ExpectedBlockOffset => ForcedBlockOffset ?? OptimisticBlockOffset ?? (FlowOffset.Block + MarginStrut.Sum);
+    public LayoutUnit ExpectedBlockOffset
+    {
+        get
+        {
+            var margin = ExpectsNoMargins
+                ? LayoutUnit.Zero
+                : MarginStrut.Sum;
+            return ForcedBlockOffset ?? OptimisticBlockOffset ?? (FlowOffset.Block + margin);
+        }
+    }
 
     public ConstraintSpace(CssWritingDirection direction)
     {
@@ -143,6 +197,14 @@ internal sealed class ConstraintSpace
     public ConstraintSpace Clone()
     {
         return (ConstraintSpace)MemberwiseClone();
+    }
+
+    public ConstraintSpace CloneWithoutFragmentation()
+    {
+        var space = Clone();
+        space.Fragmentainer = null;
+        space.IsFragmentationDisabled = true;
+        return space;
     }
 
     public bool HasSameInlineRules(ConstraintSpace other)
@@ -179,9 +241,30 @@ internal sealed class ConstraintSpace
             && AdjoiningObjects == other.AdjoiningObjects
             && IsPushedByFloats == other.IsPushedByFloats
             && HasAncestorClearancePastFloats == other.HasAncestorClearancePastFloats
+            && RemainingLines == other.RemainingLines
+            && TextBoxTrims == other.TextBoxTrims
+            && TrimsEndMargins == other.TrimsEndMargins
+            && AnnotationSpace == other.AnnotationSpace
+            && SharesAnnotationSpace == other.SharesAnnotationSpace
+            && StretchedHeight == other.StretchedHeight
+            && StretchedWidth == other.StretchedWidth
             && _replacedChildPercentageBlockSize == other._replacedChildPercentageBlockSize
             && Equals(GridSubtree, other.GridSubtree)
+            && HasSamePage(other)
             && HasSameTable(other);
+    }
+
+    // The place on the page needs a comparison of its own, because it does not matter for a box that fits.
+    private bool HasSamePage(ConstraintSpace other)
+    {
+        if (IsFragmentationDisabled != other.IsFragmentationDisabled)
+        {
+            return false;
+        }
+
+        return Fragmentainer is null || other.Fragmentainer is null
+            ? Fragmentainer == other.Fragmentainer
+            : Fragmentainer.HasSameContext(other.Fragmentainer);
     }
 
     private bool HasSameTable(ConstraintSpace other)

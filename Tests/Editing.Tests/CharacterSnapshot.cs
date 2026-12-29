@@ -1,5 +1,7 @@
+using System;
 using System.Collections.Generic;
 using System.Collections.Immutable;
+using System.Linq;
 using System.Text;
 using Std.Html.Dom;
 using Std.Html.Editing.Commands;
@@ -26,19 +28,26 @@ internal sealed class CharacterSnapshot
 
     public CharacterSnapshot(EditSession session)
     {
-        var start = session.Start;
-        var end = session.End;
+        // Selected cells are selected as a whole, and others can be between them.
+        var cells = session.FindCells();
+        var start = cells is null
+            ? session.Start
+            : new DomPosition(cells.Cells[0].Element, 0);
+        var end = cells is null
+            ? session.End
+            : new DomPosition(cells.Cells[^1].Element, cells.Cells[^1].Element.GetLength());
         for (var paragraph = session.Paragraphs.FindFirst(); paragraph is not null; paragraph = session.Paragraphs.FindNext(paragraph))
         {
             foreach (var leaf in paragraph.Leaves)
             {
+                var canBeSelected = cells is null || cells.Contains(leaf);
                 if (leaf is not Text text)
                 {
                     var isBeforeStart = DomPosition.GetBefore(leaf).CompareTo(start) < 0;
                     _startIndex += isBeforeStart
                         ? 1
                         : 0;
-                    Add(Paragraph.Symbol, [], !isBeforeStart && DomPosition.GetAfter(leaf).CompareTo(end) <= 0);
+                    Add(Paragraph.Symbol, [], canBeSelected && !isBeforeStart && DomPosition.GetAfter(leaf).CompareTo(end) <= 0);
                     continue;
                 }
 
@@ -52,7 +61,7 @@ internal sealed class CharacterSnapshot
                         _startIndex += isBeforeStart
                             ? 1
                             : 0;
-                        Add(text.Data[i], formats, !isBeforeStart && new DomPosition(text, i + 1).CompareTo(end) <= 0);
+                        Add(text.Data[i], formats, canBeSelected && !isBeforeStart && new DomPosition(text, i + 1).CompareTo(end) <= 0);
                     }
                 }
             }
@@ -119,6 +128,34 @@ internal sealed class CharacterSnapshot
         }
 
         return null;
+    }
+
+    // The same for a command that moves text. The order of the characters does not matter.
+    public string? FindDifferenceAfterMove(CharacterSnapshot before)
+    {
+        var characters = DescribeSorted();
+        var oldCharacters = before.DescribeSorted();
+        var difference = characters.Except(oldCharacters).Concat(oldCharacters.Except(characters)).FirstOrDefault();
+        if (difference is not null)
+        {
+            return $"Only one state contains {difference}.";
+        }
+
+        return characters.SequenceEqual(oldCharacters)
+            ? null
+            : "The numbers of some characters are different.";
+    }
+
+    private List<string> DescribeSorted()
+    {
+        var characters = new List<string>();
+        for (var i = 0; i < _characters.Count; i++)
+        {
+            characters.Add($"{_characters[i]} {string.Join(" / ", _formats[i])}");
+        }
+
+        characters.Sort(StringComparer.Ordinal);
+        return characters;
     }
 
     private void Add(char character, string?[] formats, bool isSelected)

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using Std.Html.Dom;
 using Std.Html.Dom.Elements;
+using Std.Html.Dom.MathMl;
 using Std.Html.Dom.Svg;
 using Std.Html.Editing.Content;
 using Std.Html.Editing.Formats;
@@ -9,7 +10,7 @@ using Std.Html.Editing.Paragraphs;
 
 namespace Std.Html.Editing.Cleaning;
 
-// Reduces clean content from the clipboard to what belongs into a message: text with its formats, lists, tables and images. The layout
+// Reduces clean content from the clipboard to what belongs into a message: text with its formats, lists, tables, images and formulas. The layout
 // of a web page does not work in the middle of a text, and form fields do not have any purpose there.
 internal sealed class PasteFilter
 {
@@ -108,8 +109,30 @@ internal sealed class PasteFilter
         return false;
     }
 
+    // Whether an element belongs to a formula. Its kind decides about the arrangement of its content, so it stays.
+    private static bool IsInFormula(Element element)
+    {
+        var current = element;
+        while (current is MathMlElement)
+        {
+            if (current.Name.LocalName == "math")
+            {
+                return true;
+            }
+
+            current = current.ParentElement;
+        }
+
+        return false;
+    }
+
     private void Replace(Element element)
     {
+        if (IsInFormula(element))
+        {
+            return;
+        }
+
         // The display does not stay, so the element has to tell whether this is a block.
         var isDisplayedAsBlock = StyleText.Find(element, Display) is "block" or "flex" or "grid" or "table" or "list-item" or "flow-root" or "flow";
         var isDisplayedInLine = StyleText.Find(element, Display) is "inline";
@@ -126,6 +149,11 @@ internal sealed class PasteFilter
                     StructureEditor.Unwrap(element);
                 }
 
+                break;
+            case HtmlTag.Listing:
+            case HtmlTag.Plaintext:
+            case HtmlTag.Xmp:
+                BlockEditor.Rename(element, HtmlTag.Pre);
                 break;
             case HtmlTag.Div or HtmlTag.P when isDisplayedInLine:
                 BlockEditor.Rename(element, HtmlTag.Span);

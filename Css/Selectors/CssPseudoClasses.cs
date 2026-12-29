@@ -57,6 +57,7 @@ internal static class CssPseudoClasses
             CssPseudoClass.FocusWithin or CssPseudoClass.Hover => pseudoElement is CssPseudoElement.ScrollMarkerGroup,
             CssPseudoClass.TargetCurrent or CssPseudoClass.TargetBefore or CssPseudoClass.TargetAfter => pseudoElement is CssPseudoElement.ScrollMarker,
             CssPseudoClass.Disabled or CssPseudoClass.Enabled => pseudoElement is CssPseudoElement.ScrollButton,
+            CssPseudoClass.InThemedField => pseudoElement is CssPseudoElement.InnerElement,
             _ => false,
         };
     }
@@ -91,10 +92,13 @@ internal static class CssPseudoClasses
             "-internal-autofill-previewed" => CssPseudoClass.Internal,
             "-internal-autofill-selected" => CssPseudoClass.Internal,
             "-internal-dialog-in-top-layer" => CssPseudoClass.Internal,
+            "-internal-has-datalist" => CssPseudoClass.HasDataList,
             "-internal-menulist-popover-with-menulist-anchor" => CssPseudoClass.Internal,
+            "-internal-multi-select-focus" => CssPseudoClass.CurrentOption,
             "-internal-popover-in-top-layer" => CssPseudoClass.Internal,
             "-internal-relative-anchor" => CssPseudoClass.Internal,
             "-internal-select-has-slotted-button" => CssPseudoClass.Internal,
+            "-internal-shadow-host-has-non-auto-appearance" => CssPseudoClass.InThemedField,
             "-internal-text-field" => CssPseudoClass.Internal,
             "-webkit-any-link" => CssPseudoClass.AnyLink,
             "-webkit-autofill" => CssPseudoClass.Autofill,

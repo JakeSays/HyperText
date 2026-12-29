@@ -7,12 +7,15 @@ using System;
 using System.Collections.Generic;
 using System.Collections.Immutable;
 using Std.Html.Css.Properties;
+using Std.Html.Layout.Anchors;
 using Std.Html.Layout.Blocks;
 using Std.Html.Layout.Boxes;
 using Std.Html.Layout.Constraints;
 using Std.Html.Layout.Floats;
 using Std.Html.Layout.Geometry;
 using Std.Html.Layout.Inline;
+using Std.Html.Layout.Ruby;
+using Std.Html.Layout.Fragmentation;
 using Std.Html.Layout.Styles;
 using Std.Html.Style;
 
@@ -21,6 +24,11 @@ namespace Std.Html.Layout.Fragments;
 // Collects the result of a layout while it is running. A line uses the same object again if it has to start over.
 internal abstract class FragmentBuilder
 {
+    // The parts of the content that are or contain anchors, or null
+    private List<LogicalChild>? _anchorSources;
+
+    private List<OutOfFlowBox>? _outOfFlowCandidates;
+
     public LayoutNode Node { get; }
 
     public ComputedStyle Style { get; }
@@ -64,18 +72,43 @@ internal abstract class FragmentBuilder
 
     public bool MayHaveDescendantAboveStart { get; set; }
 
+    // Whether absolute boxes in the content wait for the end of all pages or columns, or would do so if the height of the columns were known.
+    public bool HasPostponedBoxes { get; set; }
+
+    // Whether this or something in the content can scroll, or gets its final place from a scroll position.
+    public bool DependsOnScrolling { get; set; }
+
     public bool IsInitialBlockSizeIndefinite { get; protected set; }
 
     public LayoutUnit? ClearanceAfterLine { get; set; }
 
+    public LayoutUnit? EndTrim { get; set; }
+
+    public LayoutUnit AnnotationOverflow { get; set; }
+
+    public LayoutUnit AnnotationSpace { get; set; }
+
+    public LayoutUnit AnnotationOffset { get; set; }
+
     public int TableColumnCount { get; set; }
+
+    public int? RemainingLines { get; set; }
 
     public virtual bool DependsOnPercentageBlockSize => HasPercentageDescendant;
 
     public virtual bool DependsOnAvailableBlockSize => HasStretchedDescendant;
 
-    // The absolute boxes in the content that do not have their place yet
-    public List<OutOfFlowBox> OutOfFlowCandidates { get; } = [];
+    // The height that was missing for a part of the content in a column, or null
+    public abstract LayoutUnit? SpaceShortage { get; }
+
+    // The height of the highest part of the content that must not break, but only in the first layout of columns
+    public abstract LayoutUnit UnbreakableSize { get; }
+
+    // Whether the content has absolute boxes that do not have their place yet.
+    public bool HasOutOfFlowCandidates => _outOfFlowCandidates is { Count: > 0 };
+
+    // The absolute boxes in the content that do not have their place yet. Most boxes do not contain any, so the list only exists on demand.
+    public List<OutOfFlowBox> OutOfFlowCandidates => _outOfFlowCandidates ??= [];
 
     protected FragmentBuilder(LayoutNode node, ComputedStyle style, ConstraintSpace space, CssWritingDirection direction)
     {
@@ -103,16 +136,73 @@ internal abstract class FragmentBuilder
         return new LayoutResult(this, status, null);
     }
 
+    // Ends the layout because the end of a page requires another one.
+    public LayoutResult Abort(BreakStatus status)
+    {
+        return status switch
+        {
+            BreakStatus.NeedsEarlierBreak => Abort(LayoutStatus.NeedsEarlierBreak),
+            BreakStatus.DisablesFragmentation => Abort(LayoutStatus.DisablesFragmentation),
+            _ => throw new ArgumentOutOfRangeException(nameof(status), status, "The layout can go on."),
+        };
+    }
+
     public ImmutableArray<OutOfFlowBox> CreateOutOfFlowBoxes(PhysicalSize size)
     {
         // The next user can have another direction, so the coordinates have to be complete.
-        return OutOfFlowCandidates.Count == 0
-            ? []
-            : [.. OutOfFlowCandidates];
+        return HasOutOfFlowCandidates
+            ? [.. OutOfFlowCandidates]
+            : [];
     }
 
-    // Collects the absolute boxes from a part of a line. The origin is the position of this fragment in the line.
-    public void AddLineChild(LineChild child, LogicalOffset origin, LayoutUnit lineHeight)
+    // The anchors in the content, after the size is known
+    public ImmutableArray<AnchorPlace> FindAnchors()
+    {
+        if (_anchorSources is null)
+        {
+            return [];
+        }
+
+        var size = Direction.ToPhysical(Size);
+        var collector = new AnchorCollector(Node, size);
+        foreach (var source in _anchorSources)
+        {
+            collector.Add(source.Fragment, Direction.ToPhysical(source.Offset, size, source.Fragment.Size));
+        }
+
+        return collector.Finish();
+    }
+
+    // Collects the absolute boxes from some parts of a line. The origin is the position of this fragment in the line.
+    public void AddLineChildren(List<LineChild> children, int start, int end, LogicalOffset origin, LayoutUnit lineHeight)
+    {
+        var index = start;
+        while (index < end)
+        {
+            // Everything in an element is already a part of its box.
+            var child = children[index];
+            AddLineChild(child, origin, lineHeight);
+            index += Math.Max(child.Count, 1);
+        }
+    }
+
+    // The same for annotations, unless another box contains them
+    public void AddAnnotations(List<PlacedRubyColumn> columns, LogicalOffset origin, LayoutUnit lineHeight)
+    {
+        foreach (var column in columns)
+        {
+            if (column.IsCollected)
+            {
+                continue;
+            }
+
+            AddLineChildren(column.Children, 0, column.Children.Count, origin, lineHeight);
+            column.IsCollected = true;
+            AddAnnotations(column.InnerColumns, origin, lineHeight);
+        }
+    }
+
+    private void AddLineChild(LineChild child, LogicalOffset origin, LayoutUnit lineHeight)
     {
         var offset = child.Rect.Offset - origin;
         if (child.IsAbsolute)
@@ -126,6 +216,34 @@ internal abstract class FragmentBuilder
                 ? new LogicalOffset(relativeOffset.Inline, -relativeOffset.Block)
                 : relativeOffset;
             PropagateFrom(result.Fragment, offset - relativeOffset, absoluteOffset);
+            AddAnchors(result.Fragment, offset);
+        }
+    }
+
+    // Remembers a part of the content for the boxes that relate to it.
+    protected void AddAnchors(Fragment child, LogicalOffset offset)
+    {
+        // A column can still get absolute boxes later.
+        if (Node.Tree.HasAnchors && (AnchorCollector.HasAnchors(child) || child.Node is LayoutBlock { IsColumnContent: true }))
+        {
+            _anchorSources ??= [];
+            _anchorSources.Add(new LogicalChild(child, offset));
+        }
+    }
+
+    protected void MoveOutOfFlowCandidates(LogicalOffset distance)
+    {
+        for (var i = 0; i < _outOfFlowCandidates?.Count; i++)
+        {
+            _outOfFlowCandidates[i] = _outOfFlowCandidates[i].Move(distance);
+        }
+    }
+
+    protected void MoveAnchors(LogicalOffset distance)
+    {
+        for (var i = 0; i < _anchorSources?.Count; i++)
+        {
+            _anchorSources[i] = new LogicalChild(_anchorSources[i].Fragment, _anchorSources[i].Offset + distance);
         }
     }
 
@@ -136,8 +254,8 @@ internal abstract class FragmentBuilder
         var direction = box.Style.Box.OriginalDisplay.IsInline
             ? new CssWritingDirection(Space.Direction.WritingMode, item.IsRightToLeft)
             : Space.Direction;
-        var inlineEdge = StaticPositions.FindInlineEdge(box.Style, null, direction, direction.IsRightToLeft);
-        var blockEdge = StaticPositions.FindBlockEdge(box.Style, null, direction);
+        var inlineEdge = StaticPositions.FindInlineEdge(box.OriginalStyle, null, direction, direction.IsRightToLeft);
+        var blockEdge = StaticPositions.FindBlockEdge(box.OriginalStyle, null, direction);
         offset.Block += blockEdge switch
         {
             StaticEdge.Start => LayoutUnit.Zero,
@@ -157,6 +275,8 @@ internal abstract class FragmentBuilder
             OutOfFlowCandidates.Add(item.Convert(OutOfFlowDirection, child.Size).Propagate(offset, relativeOffset));
         }
 
+        DependsOnScrolling |= child.DependsOnScrolling;
+        HasPostponedBoxes |= child.HasPostponedBoxes && Space.Fragmentainer is not null;
         var isAbsolute = child is BoxFragment && child.Style.IsAbsolute;
         if (child.DependsOnPercentageBlockSize && !isAbsolute)
         {

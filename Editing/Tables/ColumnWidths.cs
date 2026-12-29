@@ -1,9 +1,6 @@
-using System;
 using System.Collections.Generic;
-using System.Globalization;
 using System.Linq;
 using Std.Html.Dom;
-using Std.Html.Editing.Formats;
 
 namespace Std.Html.Editing.Tables;
 
@@ -11,9 +8,6 @@ namespace Std.Html.Editing.Tables;
 // they are, because browsers and mail programs adjust them to the width of the table.
 internal static class ColumnWidths
 {
-    private const string PropertyName = "width";
-    private const char Unit = '%';
-
     // The width of each column, or null if the table does not define all of them in percent
     public static List<double>? Find(TableGrid grid)
     {
@@ -62,31 +56,16 @@ internal static class ColumnWidths
 
     private static double? Read(Element element)
     {
-        return Parse(StyleText.Find(element, PropertyName) ?? element.GetAttribute(HtmlAttribute.Width));
-    }
-
-    private static double? Parse(string? text)
-    {
-        return text?.Trim() is { Length: > 1 } value
-            && value[^1] == Unit
-            && double.TryParse(value.AsSpan(0, value.Length - 1), NumberStyles.Float, CultureInfo.InvariantCulture, out var percentage)
-            ? percentage
+        return TableLength.Find(element) is { IsPercentage: true } width
+            ? width.Number
             : null;
     }
 
     // Only changes widths that are in percent already.
     private static void Write(Element element, double percentage)
     {
-        const int Digits = 2;
-        var text = double.Round(percentage, Digits).ToString(CultureInfo.InvariantCulture) + Unit;
-        if (Parse(StyleText.Find(element, PropertyName)) is not null)
-        {
-            StyleText.Set(element, PropertyName, text);
-        }
-
-        if (Parse(element.GetAttribute(HtmlAttribute.Width)) is not null)
-        {
-            element.SetAttribute(HtmlAttribute.Width, text);
-        }
+        TableLength.Change(element, width => width.IsPercentage
+            ? percentage
+            : width.Number);
     }
 }

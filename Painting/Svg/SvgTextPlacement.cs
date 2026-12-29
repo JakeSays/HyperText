@@ -402,7 +402,7 @@ internal sealed class SvgTextPlacement
         }
         else if (_places.FindLastIndex(static other => !other.IsHidden && !other.IsMiddle) is var lastIndex && lastIndex >= index)
         {
-            // Chromium takes the last visible letter of the whole text here, not that of the element without a path.
+            // In Chromium, the last visible letter of the whole text counts here, not that of the element whose path is missing.
             var last = _places[lastIndex];
             end = new Vector2(last.X, last.Y);
             if (IsHorizontal)
@@ -462,9 +462,10 @@ internal sealed class SvgTextPlacement
             else
             {
                 place.X = Limit(point.X + place.X);
-                place.Y = Limit(IsUpward
+                var baseline = IsUpward
                     ? point.Y + half
-                    : point.Y - half);
+                    : point.Y - half;
+                place.Y = Limit(baseline);
             }
 
             return;

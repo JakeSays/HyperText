@@ -67,29 +67,35 @@ internal readonly struct SharedEdge
             : GetRank(first.LineStyle).CompareTo(GetRank(second.LineStyle));
     }
 
-    // Finds which part of the places at both ends belongs to this border.
-    public void FindJoints(out SharedJoint start, out SharedJoint end)
+    // Finds which part of the places at both ends belongs to this border. At the start or at the end of a page, the rows on the other side are
+    // not there.
+    public void FindJoints(bool isAtPageStart, bool isAtPageEnd, out SharedJoint start, out SharedJoint end)
     {
         var perRow = _borders.EdgesPerRow;
         if (IsInline)
         {
-            start = CreateJoint(Move(-2), this, Move(-perRow - 1), Move(-1), true);
-            end = CreateJoint(this, Move(2), Move(-perRow + 1), Move(1), false);
+            var isAtBreak = isAtPageStart || isAtPageEnd;
+            start = CreateJoint(Move(-2), this, Move(-perRow - 1, isAtPageStart), Move(-1, isAtPageEnd), true, isAtBreak);
+            end = CreateJoint(this, Move(2), Move(-perRow + 1, isAtPageStart), Move(1, isAtPageEnd), false, isAtBreak);
         }
         else
         {
-            start = CreateJoint(Move(-1), Move(1), Move(-perRow), this, true);
-            end = CreateJoint(Move(perRow - 1), Move(perRow + 1), this, Move(perRow), false);
+            start = CreateJoint(Move(-1), Move(1), Move(-perRow, isAtPageStart), this, true, isAtPageStart);
+            end = CreateJoint(Move(perRow - 1), Move(perRow + 1), this, Move(perRow, isAtPageEnd), false, isAtPageEnd);
         }
     }
 
-    private SharedEdge Move(int distance)
+    private SharedEdge Move(int distance, bool isOnOtherPage = false)
     {
-        return new SharedEdge(_borders, Index + distance);
+        const int NoEdge = -1;
+        var index = isOnOtherPage
+            ? NoEdge
+            : Index + distance;
+        return new SharedEdge(_borders, index);
     }
 
-    // The four borders are those before and after the place, and those above and below it.
-    private SharedJoint CreateJoint(SharedEdge before, SharedEdge after, SharedEdge over, SharedEdge under, bool isStart)
+    // The four borders are those before and after the place, and those above and below it. At a break, the place does not have a height.
+    private SharedJoint CreateJoint(SharedEdge before, SharedEdge after, SharedEdge over, SharedEdge under, bool isStart, bool isAtBreak)
     {
         var inlineResult = Compare(before, after);
         var blockResult = Compare(over, under);
@@ -108,7 +114,10 @@ internal readonly struct SharedEdge
         var isWinner = IsInline
             ? result != -1 && inlineResult != otherSide
             : result != 1 && blockResult != otherSide;
-        return new SharedJoint(new LogicalSize(blockWinner.Width, inlineWinner.Width), isWinner);
+        var blockSize = isAtBreak
+            ? LayoutUnit.Zero
+            : inlineWinner.Width;
+        return new SharedJoint(new LogicalSize(blockWinner.Width, blockSize), isWinner);
     }
 
     // The order of the styles is that of Chromium, which differs from the one for the choice between cells.

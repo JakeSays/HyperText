@@ -32,9 +32,10 @@ internal static class NumberFieldSize
 
         var minimum = Measure(input.Minimum);
         var maximum = Measure(input.Maximum);
-        var size = Measure(IsNumber(step)
+        var validStep = IsNumber(step)
             ? step!
-            : UsualStep);
+            : UsualStep;
+        var size = Measure(validStep);
         var digitCount = int.Max(int.Max(minimum.Before, maximum.Before), size.Before);
         var fractionCount = int.Max(int.Max(minimum.After, maximum.After), size.After);
         return fractionCount > 0
@@ -47,7 +48,7 @@ internal static class NumberFieldSize
         return text is not null && double.TryParse(text, NumberStyles.Float, CultureInfo.InvariantCulture, out var number) && double.IsFinite(number);
     }
 
-    // Counts the characters without the exponent. A number with a positive exponent only counts its digits, as in Chromium.
+    // Counts the characters before the exponent. A number with a positive exponent only counts its digits, as in Chromium.
     private static NumberLength Measure(string text)
     {
         var parts = text.Split('e', 'E');

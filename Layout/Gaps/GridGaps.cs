@@ -17,6 +17,12 @@ internal sealed class GridGaps : GapGeometry
     private readonly GridSubtree _grid;
     private readonly int _columnCount;
     private readonly int _rowCount;
+
+    // The number of the first gap between rows on this page, and zero on the screen
+    private readonly int _firstRowGap;
+
+    // The number of gaps between rows on all pages, or null on the screen
+    private readonly int? _totalRowGapCount;
     private GridGapLines? _columnGaps;
     private GridGapLines? _rowGaps;
 
@@ -24,13 +30,17 @@ internal sealed class GridGaps : GapGeometry
     private int[]? _columnEnds;
     private int[]? _rowEnds;
 
+    public GridGapLines RowGaps => GetGaps(GridAxis.Rows);
+
     public override LogicalRect Content
     {
         get
         {
             var columns = _grid.Tracks.GetTracks(GridAxis.Columns);
             var rows = _grid.Tracks.GetTracks(GridAxis.Rows);
-            return new LogicalRect(new LogicalOffset(columns.StartOffset, rows.StartOffset), new LogicalSize(columns.GetSize(), rows.GetSize()));
+            return IsPart
+                ? new LogicalRect(new LogicalOffset(columns.StartOffset, RowGaps.Start), new LogicalSize(columns.GetSize(), RowGaps.End - RowGaps.Start))
+                : new LogicalRect(new LogicalOffset(columns.StartOffset, rows.StartOffset), new LogicalSize(columns.GetSize(), rows.GetSize()));
         }
     }
 
@@ -50,11 +60,47 @@ internal sealed class GridGaps : GapGeometry
         }
     }
 
+    // Whether these are only the gaps on one page.
+    private bool IsPart { get; }
+
     public GridGaps(GridSubtree grid)
     {
         _grid = grid;
         _columnCount = grid.Tracks.GetTracks(GridAxis.Columns).EndLine;
         _rowCount = grid.Tracks.GetTracks(GridAxis.Rows).EndLine;
+    }
+
+    private GridGaps(GridGaps source, GridGapLines rowGaps, int firstRowGap)
+        : this(source._grid)
+    {
+        IsPart = true;
+        _firstRowGap = firstRowGap;
+        _totalRowGapCount = source.GetValueCount(GridAxis.Rows);
+        _rowGaps = rowGaps;
+        _columnGaps = source._columnGaps;
+        _columnEnds = source._columnEnds;
+        _rowEnds = source._rowEnds;
+    }
+
+    // The gaps on one page. The places are those of the gaps between rows, and of the edges of the content.
+    public GridGaps CreatePart(int firstRowGap, List<LayoutUnit> centers, LayoutUnit start, LayoutUnit end)
+    {
+        return new GridGaps(this, new GridGapLines(RowGaps, firstRowGap, centers, start, end), firstRowGap);
+    }
+
+    // Whether an item is on both sides of a gap between two rows.
+    public bool IsCovered(int rowGap)
+    {
+        var line = RowGaps.GetLine(rowGap);
+        foreach (var area in _grid.Placement.Areas)
+        {
+            if (area.Rows.Start < line && area.Rows.End > line)
+            {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     public override int GetCount(GridAxis axis)
@@ -74,15 +120,28 @@ internal sealed class GridGaps : GapGeometry
 
     public override int GetValueIndex(GridAxis axis, int gap)
     {
-        return gap;
+        return axis is GridAxis.Rows
+            ? _firstRowGap + gap
+            : gap;
+    }
+
+    public override int GetValueCount(GridAxis axis)
+    {
+        return axis is GridAxis.Rows
+            ? _totalRowGapCount ?? RowGaps.Count
+            : GetCount(axis);
     }
 
     // As in Chromium, a collapsed track counts as a part, although there is not a gap beside it.
     public override GapState GetState(GridAxis axis, int gap, int part)
     {
-        var partCount = axis is GridAxis.Columns
-            ? _rowCount
-            : _columnCount;
+        var partCount = _columnCount;
+        if (axis is GridAxis.Columns)
+        {
+            partCount = _rowCount;
+            part += _firstRowGap;
+        }
+
         if (part >= partCount)
         {
             return GapState.None;

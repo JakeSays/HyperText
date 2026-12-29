@@ -18,8 +18,9 @@ public sealed partial class SvgAnchorElement
 
         // Old images choose a new window with an attribute of the XLink standard.
         var opensNewWindow = Target is "" && GetAttributeWithNamespace(NamespaceAddresses.XLink, ShowAttribute) is NewWindowKeyword;
-        OpenLink(address, opensNewWindow
+        var windowName = opensNewWindow
             ? Element.NewWindowName
-            : GetAttribute(HtmlAttribute.Target));
+            : GetAttribute(HtmlAttribute.Target);
+        OpenLink(address, windowName);
     }
 }

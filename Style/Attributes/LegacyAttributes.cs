@@ -60,9 +60,10 @@ internal static partial class LegacyAttributes
         switch (attribute.Name.Attribute)
         {
             case HtmlAttribute.Align:
-                output.AddText(CssPropertyId.TextAlign, IsWord(value, Middle)
+                var alignment = IsWord(value, Middle)
                     ? Center
-                    : value);
+                    : value;
+                output.AddText(CssPropertyId.TextAlign, alignment);
                 break;
             case HtmlAttribute.Hidden:
                 if (IsWord(value, "until-found"))
@@ -139,9 +140,10 @@ internal static partial class LegacyAttributes
         var isPlainText = IsWord(value, "plaintext-only");
         if (isEditable || isPlainText)
         {
-            output.Add(CssPropertyId.WebkitUserModify, isEditable
+            var userModify = isEditable
                 ? CssValueKeyword.ReadWrite
-                : CssValueKeyword.ReadWritePlaintextOnly);
+                : CssValueKeyword.ReadWritePlaintextOnly;
+            output.Add(CssPropertyId.WebkitUserModify, userModify);
             output.Add(CssPropertyId.OverflowWrap, CssValueKeyword.BreakWord);
             output.Add(CssPropertyId.LineBreak, CssValueKeyword.AfterWhiteSpace);
         }

@@ -9,6 +9,6 @@ internal enum LineBreakMode : byte
     // To find the width of the longest word
     MinimumSize,
 
-    // To find the width without any optional line break
+    // To find the width if the text only breaks at the necessary places
     MaximumSize,
 }

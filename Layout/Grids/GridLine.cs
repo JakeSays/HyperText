@@ -76,7 +76,10 @@ internal readonly struct GridLine
             }
         }
 
-        return new GridLine(isSpan ? GridLineKind.Span : GridLineKind.Line, number, name);
+        var kind = isSpan
+            ? GridLineKind.Span
+            : GridLineKind.Line;
+        return new GridLine(kind, number, name);
     }
 
     // A calculation can result in zero, although a line with this number does not exist.

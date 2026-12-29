@@ -82,7 +82,10 @@ internal static class StyleText
         if (value is not null)
         {
             // An existing property keeps its place, because the order can matter for shorthands.
-            declarations.Insert(index < 0 ? declarations.Count : Math.Min(index, declarations.Count), $"{property}: {value}");
+            var place = index < 0
+                ? declarations.Count
+                : Math.Min(index, declarations.Count);
+            declarations.Insert(place, $"{property}: {value}");
         }
         else if (index < 0)
         {

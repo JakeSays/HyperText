@@ -1,7 +1,7 @@
 using Std.Html.Dom;
 using Std.Html.Editing.Cleaning;
+using Std.Html.Painting.Pages;
 using Std.Html.Parsing;
-using Std.Html.Style;
 using Std.Html.Style.Environment;
 using Xunit;
 
@@ -21,9 +21,14 @@ public sealed class OriginalCopierTests
     [InlineData("a<img src=\"https://b.example/c.gif\" width=\"1\" height=\"1\" style=\"display: none\">", "<div>a</div></div>")]
     [InlineData("<a name=\"b\">c</a>", "<div><span id=\"b\">c</span></div></div>")]
     [InlineData("<pre>\n\na</pre>", "<div><pre><br>a</pre></div></div>")]
+    [InlineData("<xmp>a<b></xmp>", "<div><pre>a&lt;b&gt;</pre></div></div>")]
     [InlineData("<picture><source srcset=\"b.png 400w, c.png 2x\" sizes=\"50vw\"><img src=\"d.png\"></picture>", "<div><picture><source srcset=\"https://a.example/b.png 400w, https://a.example/c.png 2x\" sizes=\"50vw\"><img src=\"https://a.example/d.png\"></picture></div></div>")]
     [InlineData("<p style=\"position: fixed; background: url(b.png); mso-x: 1\">a</p>", "<div><p style=\"position: absolute; background: url(&quot;https://a.example/b.png&quot;); mso-x: 1\">a</p></div></div>")]
     [InlineData("<div class=\"htmlcontrol-quote b\">a</div>", "<div><div class=\"b\">a</div></div></div>")]
+    [InlineData("<object data=\"b.html\"><p>a</p></object>", "<div><p>a</p></div></div>")]
+    // A picture becomes a usual image.
+    [InlineData("<object data=\"b.png\" class=\"c\" name=\"d\" style=\"float: left\"><p>a</p></object>", "<div><img class=\"c\" alt=\"a\" src=\"https://a.example/b.png\" style=\"float: left\"></div></div>")]
+    [InlineData("a<embed src=\"b\" type=\"image/png\" width=\"1\" height=\"1\"><embed src=\"b.html\">", "<div>a<span style=\"height: 1px; width: 1px; display: inline-block\"></span></div></div>")]
     public void ContentStays(string markup, string expected)
     {
         Assert.Equal(RootStart + expected, Copy(markup, false));
@@ -87,7 +92,8 @@ public sealed class OriginalCopierTests
     {
         var document = new HtmlParser(new HtmlParserOptions()).ParseDocument(markup, TestContext.Current.CancellationToken).Document;
         document.Address = "https://a.example/";
-        using var styles = new StyleEngine(document, new StyleEnvironment(new MediaEnvironment()));
-        return OriginalCopier.CreateCopy(styles, isDraft, TestContext.Current.CancellationToken);
+        using var renderer = new PageRenderer(document, new StyleEnvironment(new MediaEnvironment()));
+        renderer.Styles.Update(TestContext.Current.CancellationToken);
+        return OriginalCopier.CreateCopy(renderer.Styles, renderer.Images.Selector, isDraft, TestContext.Current.CancellationToken);
     }
 }

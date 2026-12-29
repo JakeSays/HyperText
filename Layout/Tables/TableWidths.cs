@@ -40,7 +40,7 @@ internal sealed class TableWidths
 
     public bool HasCollapsedColumns { get; }
 
-    // The width of a table without columns
+    // The width of a table that does not have columns
     public LayoutUnit EmptySize
     {
         get
@@ -243,8 +243,8 @@ internal sealed class TableWidths
         while (container?.FindContainingBox() is { } next && box.IsAbsolute)
         {
             var isContainer = box.Style.IsFixed
-                ? container.Style.HasTransform
-                : container.Style.IsPositioned;
+                ? container.ContainsFixedBoxes
+                : container.ContainsAbsoluteBoxes;
             if (isContainer)
             {
                 return container;

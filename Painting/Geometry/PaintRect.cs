@@ -8,6 +8,8 @@ namespace Std.Html.Painting.Geometry;
 // An area in device pixels. The edges can be between two pixels.
 internal readonly struct PaintRect : IEquatable<PaintRect>
 {
+    public static readonly PaintRect Everything = new(float.MinValue, float.MinValue, float.MaxValue, float.MaxValue);
+
     public float Left { get; }
 
     public float Top { get; }
@@ -52,7 +54,7 @@ internal readonly struct PaintRect : IEquatable<PaintRect>
         return new PaintRect(rect.Left.ToSingle(), rect.Top.ToSingle(), rect.Right.ToSingle(), rect.Bottom.ToSingle());
     }
 
-    // Moves the edges to whole pixels, so that neighboring boxes meet without a gap.
+    // Moves the edges to whole pixels, so that neighboring boxes touch each other.
     public static PaintRect Snap(PhysicalRect rect)
     {
         return FromSize(
@@ -113,6 +115,12 @@ internal readonly struct PaintRect : IEquatable<PaintRect>
             : new PaintRect(MathF.Min(Left, other.Left), MathF.Min(Top, other.Top), MathF.Max(Right, other.Right), MathF.Max(Bottom, other.Bottom));
     }
 
+    // The smallest area around this one and a point, even if this one is empty
+    public PaintRect Include(Vector2 point)
+    {
+        return new PaintRect(MathF.Min(Left, point.X), MathF.Min(Top, point.Y), MathF.Max(Right, point.X), MathF.Max(Bottom, point.Y));
+    }
+
     public PaintRect Intersect(PaintRect other)
     {
         var result = new PaintRect(
@@ -154,7 +162,7 @@ internal readonly struct PaintRect : IEquatable<PaintRect>
             if (point.W <= 0)
             {
                 // The corner is behind the viewer, so any place is possible.
-                return new PaintRect(float.MinValue, float.MinValue, float.MaxValue, float.MaxValue);
+                return Everything;
             }
 
             var place = new Vector2(point.X, point.Y) / point.W;

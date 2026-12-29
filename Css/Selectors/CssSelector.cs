@@ -17,6 +17,23 @@ internal sealed class CssSelector
     // In ":has(> a)", the selector relates to the element with the ":has()". The leftmost compound then has a combinator too.
     public bool IsRelative => Compounds[^1].Combinator is not CssCombinator.None;
 
+    // Whether the selector finds a part of an element, such as "p::before".
+    public bool HasPseudoElement
+    {
+        get
+        {
+            foreach (var selector in Compounds[0].Selectors)
+            {
+                if (selector is CssPseudoElementSelector)
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+    }
+
     public CssNestingKind NestingKind
     {
         get
@@ -85,8 +102,9 @@ internal sealed class CssSelector
             CssCombinator.None or CssCombinator.Part or CssCombinator.SlottedElement or CssCombinator.InnerElement => "",
             _ => throw new ArgumentOutOfRangeException(nameof(combinator), combinator, "The combinator is not defined."),
         };
-        output.Append(isAtStart
+        var visibleText = isAtStart
             ? text.TrimStart()
-            : text);
+            : text;
+        output.Append(visibleText);
     }
 }

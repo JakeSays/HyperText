@@ -8,6 +8,7 @@ using System.Linq;
 using Std.Html.Css;
 using Std.Html.Layout.Boxes;
 using Std.Html.Layout.Constraints;
+using Std.Html.Layout.Forms;
 using Std.Html.Layout.Geometry;
 using Std.Html.Layout.Sizing;
 using Std.Html.Layout.Styles;
@@ -101,13 +102,12 @@ internal sealed partial class FlexLayoutAlgorithm
             box,
             _flex,
             alignment,
+            measurer,
             baseSize - measurer.MainBorderPadding,
             limits,
-            measurer.MainBorderPadding,
             new FlexEdges(physicalMargins, _flex.IsColumn),
             maximumContribution,
             isInitialBlockSizeIndefinite,
-            measurer.HasContentBasis,
             _space.Direction);
     }
 
@@ -117,21 +117,23 @@ internal sealed partial class FlexLayoutAlgorithm
     }
 
     // An item is never smaller than its content, unless the content can scroll.
-    private bool HasAutomaticMinimum(LayoutBox box)
+    public bool HasAutomaticMinimum(LayoutBox box)
     {
         var style = box.Style.Box;
+        var contentStyle = LayoutFieldset.FindContentBox(box)!.Style.Box;
         var overflow = _flex.IsHorizontal
-            ? style.OverflowX
-            : style.OverflowY;
+            ? contentStyle.OverflowX
+            : contentStyle.OverflowY;
         var minimum = _flex.IsHorizontal
             ? style.MinWidth
             : style.MinHeight;
         return !_flex.IsWebkitBox
+            && !box.Containment.HasFlag(Containment.Size)
             && overflow is not (CssValueKeyword.Auto or CssValueKeyword.Scroll or CssValueKeyword.Hidden)
             && minimum.HasAuto;
     }
 
-    // The measurement of the content takes time, and only counts if the item becomes smaller than its base size.
+    // The measurement of the content is slow, and only counts if the item becomes smaller than its base size.
     private bool CanShrink(LayoutBox box, FlexItemMeasurer measurer, LayoutUnit baseSize, bool isAlone)
     {
         var minimum = _flex.IsHorizontal

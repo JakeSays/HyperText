@@ -3,6 +3,7 @@
 // found in the LICENSE file.
 // Modifications Copyright (c) Jake Helfert.
 
+using System;
 using System.Collections.Immutable;
 using Std.Html.Css.Values;
 
@@ -162,7 +163,8 @@ internal sealed partial class CssValueReader
             AreaKind.SelfBlock => second is AreaKind.SelfInline,
             AreaKind.StartEnd => second is AreaKind.StartEnd,
             AreaKind.SelfStartEnd => second is AreaKind.SelfStartEnd,
-            _ => false,
+            AreaKind.None or AreaKind.General or AreaKind.Vertical or AreaKind.Inline or AreaKind.SelfInline => false,
+            _ => throw new ArgumentOutOfRangeException(nameof(first), first, "The kind of area is not defined."),
         };
     }
 

@@ -151,11 +151,14 @@ internal sealed class TableMeasurement
         }
 
         blockSize = baseline.ExtendRow(blockSize);
+        LayoutUnit? rowBaseline = baseline.DependsOnPercentages
+            ? null
+            : baseline.GetBaseline(blockSize);
         return new TableRowSize(
             blockSize,
             startCell,
             Cells.Count - startCell,
-            baseline.DependsOnPercentages ? null : baseline.GetBaseline(blockSize),
+            rowBaseline,
             percentage,
             isConstrained,
             hasSpanStart,

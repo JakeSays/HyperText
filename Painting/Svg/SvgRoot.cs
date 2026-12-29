@@ -12,10 +12,14 @@ internal sealed class SvgRoot : SvgContainer
     // The size of the box in CSS pixels
     public Vector2 Size { get; }
 
-    public SvgRoot(SvgRootElement element, ComputedStyle style, Vector2 viewport, Vector2 size, Matrix3x2 viewBoxTransform)
+    // How much another page distorts the finished image
+    public Vector2 ImageScale { get; }
+
+    public SvgRoot(SvgRootElement element, ComputedStyle style, Vector2 viewport, Vector2 size, Matrix3x2 viewBoxTransform, Vector2 imageScale)
         : base(element, style, viewport, null)
     {
         Size = size;
+        ImageScale = imageScale;
         _viewBoxTransform = viewBoxTransform;
     }
 

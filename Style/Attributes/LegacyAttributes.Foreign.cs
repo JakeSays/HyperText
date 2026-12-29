@@ -8,6 +8,7 @@ using Std.Html.Css.Syntax;
 using Std.Html.Css.Values;
 using Std.Html.Dom;
 using Std.Html.Dom.Svg;
+using Std.Html.Style.Formulas;
 
 namespace Std.Html.Style.Attributes;
 
@@ -111,16 +112,19 @@ internal static partial class LegacyAttributes
         {
             // If the text contains an error, the commands before it are still visible.
             var segments = SvgPathSegment.ParseList(attribute.Value);
-            output.Add(CssPropertyId.D, segments.IsEmpty ? CssKeywordValue.Create(CssValueKeyword.None) : new CssPathValue(segments));
+            CssValue path = segments.IsEmpty
+                ? CssKeywordValue.Create(CssValueKeyword.None)
+                : new CssPathValue(segments);
+            output.Add(CssPropertyId.D, path);
         }
     }
 
-    // Gradients and patterns have another name for the same thing.
+    // The attribute has another name in gradients and patterns.
     private static bool IsTransform(Element element, string name)
     {
         return name switch
         {
-            "transform" => element is SvgGraphicsElement,
+            "transform" => element is SvgGraphicsElement or SvgClipPathElement,
             "gradientTransform" => element is SvgGradientElement,
             "patternTransform" => element is SvgPatternElement,
             _ => false,
@@ -187,7 +191,7 @@ internal static partial class LegacyAttributes
             case "dir" when IsWord(value, "rtl"):
                 output.Add(CssPropertyId.Direction, CssValueKeyword.Rtl);
                 break;
-            case "mathsize":
+            case "mathsize" when !IsFontSizeKeyword(value):
                 output.AddText(CssPropertyId.FontSize, value, CssParserContext.Default);
                 break;
             case "mathcolor":
@@ -208,7 +212,88 @@ internal static partial class LegacyAttributes
             case "mathvariant" when element.Name.LocalName is "mi" && IsWord(value, "normal"):
                 output.Add(CssPropertyId.TextTransform, CssValueKeyword.None);
                 break;
+            default:
+                AddFormulaLength(element, attribute, output);
+                break;
         }
+    }
+
+    // The lengths that only some elements have
+    private static void AddFormulaLength(Element element, ElementAttribute attribute, DeclarationBuilder output)
+    {
+        var value = attribute.Value;
+        switch (element.Name.LocalName, attribute.Name.LocalName)
+        {
+            case ("mfrac", "linethickness"):
+                output.AddFormulaLength(FormulaAttribute.LineThickness, value, true, true);
+                break;
+            case ("mo", "lspace"):
+                output.AddFormulaLength(FormulaAttribute.LeadingSpace, value, true, true);
+                break;
+            case ("mo", "rspace"):
+                output.AddFormulaLength(FormulaAttribute.TrailingSpace, value, true, true);
+                break;
+            case ("mo", "minsize"):
+                output.AddFormulaLength(FormulaAttribute.MinimumSize, value, true, true);
+                break;
+            case ("mo", "maxsize"):
+                output.AddFormulaLength(FormulaAttribute.MaximumSize, value, true, true);
+                break;
+            case ("mpadded" or "mspace", "width"):
+                if (DeclarationBuilder.ReadLength(value, false, false) is { } width)
+                {
+                    output.Add(CssPropertyId.Width, width);
+                }
+
+                break;
+            case ("mpadded", "height"):
+                output.AddFormulaLength(FormulaAttribute.Height, value, false, false);
+                break;
+            case ("mpadded", "depth"):
+                output.AddFormulaLength(FormulaAttribute.Depth, value, false, false);
+                break;
+            case ("mpadded", "lspace"):
+                output.AddFormulaLength(FormulaAttribute.LeadingSpace, value, false, false);
+                break;
+            case ("mpadded", "voffset"):
+                output.AddFormulaLength(FormulaAttribute.VerticalOffset, value, false, true);
+                break;
+            case ("mspace", "height"):
+                output.AddFormulaLength(FormulaAttribute.Height, value, false, false);
+                AddSpaceHeight(element, output);
+                break;
+            case ("mspace", "depth"):
+                AddSpaceHeight(element, output);
+                break;
+        }
+    }
+
+    // A space in a formula is as high as its parts above and below the baseline together.
+    private static void AddSpaceHeight(Element element, DeclarationBuilder output)
+    {
+        var heightText = element.GetAttribute("height") ?? "";
+        var depthText = element.GetAttribute("depth") ?? "";
+        var height = DeclarationBuilder.ReadLength(heightText, false, false);
+        var depth = DeclarationBuilder.ReadLength(depthText, false, false);
+        if (height is not null && depth is not null)
+        {
+            output.AddText(CssPropertyId.Height, $"calc({heightText} + {depthText})", CssParserContext.Default);
+        }
+        else if ((height ?? depth) is { } length)
+        {
+            output.Add(CssPropertyId.Height, length);
+        }
+    }
+
+    // The words of the property "font-size" are not valid in the attribute.
+    private static bool IsFontSizeKeyword(string value)
+    {
+        return IsWord(value, "medium")
+            || IsWord(value, "smaller")
+            || IsWord(value, "larger")
+            || IsWord(value, "math")
+            || value.EndsWith("large", StringComparison.OrdinalIgnoreCase)
+            || value.EndsWith("small", StringComparison.OrdinalIgnoreCase);
     }
 
     // A level with a sign is relative to that of the parent.

@@ -4,6 +4,7 @@
 // Modifications Copyright (c) Jake Helfert.
 
 using System;
+using System.Collections.Immutable;
 using System.Linq;
 using Std.Html.Layout.Geometry;
 using Std.Html.Painting.Display;
@@ -15,8 +16,14 @@ namespace Std.Html.Painting.Boxes;
 // Draws the shadows of boxes.
 internal static class ShadowPainter
 {
-    // Draws the shadows outside of the box. They are never visible behind the box, even if it is transparent.
-    public static void DrawOuter(DisplayListBuilder list, ComputedStyle style, PhysicalRect rect, BoxSides sides = BoxSides.All)
+    // Draws the shadows outside of the box. They are never visible behind the box, even if it is transparent. The background of the body can fill the page
+    // instead of the box.
+    public static void DrawOuter(
+        DisplayListBuilder list,
+        ComputedStyle style,
+        PhysicalRect rect,
+        BoxSides sides = BoxSides.All,
+        bool hasBackground = true)
     {
         var shadows = Shadow.Create(style.Effect.BoxShadow, style);
         if (!shadows.Any(static shadow => !shadow.IsInset))
@@ -24,14 +31,25 @@ internal static class ShadowPainter
             return;
         }
 
+        if (BorderPath.Find(style, rect) is { } path)
+        {
+            DrawOuter(list, path, shadows);
+            return;
+        }
+
         var border = BorderShapes.GetBorder(style, rect, sides);
-        var hasOpaqueBackground = style.Resolve(style.Background.BackgroundColor).IsOpaque;
+        var hasOpaqueBackground = hasBackground && style.Resolve(style.Background.BackgroundColor).IsOpaque;
         list.Save();
 
-        // Behind an opaque background, the shadow can be a little larger. This avoids gaps at the soft edges.
-        list.ClipOut(hasOpaqueBackground
-            ? border.Expand(new EdgeWidths(-1))
-            : border);
+        // Behind an opaque background, the shadow can be a little larger. This avoids gaps at the soft edges. The exact form of round corners does not
+        // matter there.
+        var innerBorder = border.HasRoundCurves
+            ? new RoundedRect(border.Rect, border.Radii)
+            : border;
+        var hiddenShape = hasOpaqueBackground
+            ? innerBorder.Expand(new EdgeWidths(-1))
+            : border;
+        list.ClipOut(hiddenShape);
         foreach (var shadow in shadows)
         {
             if (shadow.IsInset || shadow.Color.IsTransparent || border.Rect.Expand(shadow.Spread).IsEmpty)
@@ -40,10 +58,10 @@ internal static class ShadowPainter
             }
 
             list.Save();
-            var shape = new RoundedRect(HideMissingSides(list, border.Rect, shadow, sides), border.Radii);
+            var shape = border.WithRect(HideMissingSides(list, border.Rect, shadow, sides));
             var shadowShape = shadow.Spread == 0
                 ? shape
-                : shape.ExpandForShadow(shadow.Spread);
+                : shape.ExpandForShadow(new EdgeWidths(shadow.Spread));
             list.Fill(shadowShape.Move(shadow.Offset.X, shadow.Offset.Y), shadow.Color, shadow.Deviation);
             list.Restore();
         }
@@ -51,9 +69,34 @@ internal static class ShadowPainter
         list.Restore();
     }
 
-    // Draws the shadows inside of the border.
-    public static void DrawInner(DisplayListBuilder list, ComputedStyle style, PhysicalRect rect, BoxSides sides = BoxSides.All)
+    private static void DrawOuter(DisplayListBuilder list, BorderPath border, ImmutableArray<Shadow> shadows)
     {
+        list.Save();
+        list.ClipOut(border.Outer);
+        foreach (var shadow in shadows)
+        {
+            if (!shadow.IsInset && !shadow.Color.IsTransparent)
+            {
+                list.Fill(border.Expand(shadow.Spread).Move(shadow.Offset.X, shadow.Offset.Y), shadow.Color, shadow.Deviation);
+            }
+        }
+
+        list.Restore();
+    }
+
+    // Draws the shadows inside of the border. In a table with shared borders, the width of the border is another one than that of the style, and rows and
+    // sections do not have borders at all.
+    public static void DrawInner(
+        DisplayListBuilder list,
+        ComputedStyle style,
+        PhysicalRect rect,
+        BoxSides sides = BoxSides.All,
+        PhysicalStrut? sharedBorders = null)
+    {
+        var path = BorderPath.Find(style, rect);
+        var inner = sharedBorders is { } borders
+            ? new RoundedRect(PaintRect.Snap(rect.Shrink(borders)))
+            : BorderShapes.GetInnerBorder(style, rect, sides);
         foreach (var shadow in Shadow.Create(style.Effect.BoxShadow, style))
         {
             if (!shadow.IsInset || shadow.Color.IsTransparent)
@@ -61,12 +104,11 @@ internal static class ShadowPainter
                 continue;
             }
 
-            var bounds = BorderShapes.GetInnerBorder(style, rect, sides);
-            var innerRect = ExtendMissingSides(bounds.Rect, shadow, sides);
-            var hole = new RoundedRect(innerRect, bounds.Radii);
-            if (shadow.Spread != 0)
+            var bounds = path?.Inner ?? inner;
+            var hole = path?.ShrinkInside(shadow.Spread) ?? bounds.WithRect(ExtendMissingSides(bounds.Rect, shadow, sides));
+            if (shadow.Spread != 0 && path is null)
             {
-                hole = hole.ExpandForShadow(-shadow.Spread);
+                hole = hole.ExpandForShadow(new EdgeWidths(-shadow.Spread));
             }
 
             if (hole.IsEmpty)
@@ -100,20 +142,22 @@ internal static class ShadowPainter
         }
 
         var extent = (2 * shadow.Blur) + shadow.Spread;
-        list.Clip(border.Expand(new EdgeWidths(
-            sides.HasFlag(BoxSides.Top) ? MathF.Max(0, extent - shadow.Offset.Y) : 0,
-            sides.HasFlag(BoxSides.Right) ? MathF.Max(0, extent + shadow.Offset.X) : 0,
-            sides.HasFlag(BoxSides.Bottom) ? MathF.Max(0, extent + shadow.Offset.Y) : 0,
-            sides.HasFlag(BoxSides.Left) ? MathF.Max(0, extent - shadow.Offset.X) : 0)));
+        var visibleWidths = new EdgeWidths(
+            MathF.Max(0, extent - shadow.Offset.Y),
+            MathF.Max(0, extent + shadow.Offset.X),
+            MathF.Max(0, extent + shadow.Offset.Y),
+            MathF.Max(0, extent - shadow.Offset.X));
+        list.Clip(border.Expand(visibleWidths.KeepSides(sides)));
         return ExtendMissingSides(border, shadow, sides);
     }
 
     private static PaintRect ExtendMissingSides(PaintRect rect, Shadow shadow, BoxSides sides)
     {
-        return rect.Expand(new EdgeWidths(
-            sides.HasFlag(BoxSides.Top) ? 0 : MathF.Max(shadow.Offset.Y, 0) + shadow.Blur,
-            sides.HasFlag(BoxSides.Right) ? 0 : shadow.Blur - MathF.Min(shadow.Offset.X, 0),
-            sides.HasFlag(BoxSides.Bottom) ? 0 : shadow.Blur - MathF.Min(shadow.Offset.Y, 0),
-            sides.HasFlag(BoxSides.Left) ? 0 : MathF.Max(shadow.Offset.X, 0) + shadow.Blur));
+        var widths = new EdgeWidths(
+            MathF.Max(shadow.Offset.Y, 0) + shadow.Blur,
+            shadow.Blur - MathF.Min(shadow.Offset.X, 0),
+            shadow.Blur - MathF.Min(shadow.Offset.Y, 0),
+            MathF.Max(shadow.Offset.X, 0) + shadow.Blur);
+        return rect.Expand(widths.KeepSides(BoxSides.All & ~sides));
     }
 }

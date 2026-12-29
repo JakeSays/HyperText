@@ -7,7 +7,7 @@ namespace Std.Html.Layout.Lists;
 // Everything that an element does to one counter: the properties "counter-reset", "counter-increment" and "counter-set".
 internal sealed class CounterChange
 {
-    // The name of the counter that list items have without a style sheet
+    // The name of the counter that all list items have by default
     public const string ListItemName = "list-item";
 
     public string Name { get; }
@@ -20,7 +20,7 @@ internal sealed class CounterChange
     public int? Number { get; private set; }
 
     // The number of a new counter, or the difference from the previous number
-    public int CombinedNumber => Number ?? Add(Start ?? 0, Increment ?? 0);
+    public int CombinedNumber => Number ?? Step(Start ?? 0, Increment ?? 0);
 
     private CounterChange(string name)
     {
@@ -67,6 +67,22 @@ internal sealed class CounterChange
         return (int)long.Clamp((long)first + second, int.MinValue, int.MaxValue);
     }
 
+    // Changes the number of a counter. As the standard demands, a step that leaves the range of integers does not have any effect.
+    public static int Step(int number, int increment)
+    {
+        var result = (long)number + increment;
+        return result is < int.MinValue or > int.MaxValue
+            ? number
+            : (int)result;
+    }
+
+    // The result of a calculation can have decimal places, but a counter only has whole numbers. A half becomes the next larger number.
+    public static int Round(double number)
+    {
+        const double Half = 0.5;
+        return (int)double.Clamp(double.Floor(number + Half), int.MinValue, int.MaxValue);
+    }
+
     private static CounterChange GetChange(List<CounterChange> changes, string name)
     {
         var change = Find(changes, name);
@@ -104,6 +120,6 @@ internal sealed class CounterChange
             CssMathValue calculation => calculation.FindKnownNumber() ?? 0,
             _ => 0,
         };
-        return (int)double.Clamp(double.Floor(number + 0.5), int.MinValue, int.MaxValue);
+        return Round(number);
     }
 }

@@ -26,6 +26,11 @@ internal sealed class DirectionCommand : ContentCommand
             : WritingDirection.LeftToRight;
     }
 
+    internal override int CountAddedLevels(EditSession session)
+    {
+        return 1;
+    }
+
     protected override void Change(EditSession session)
     {
         var blocks = new BlockEditor(session);

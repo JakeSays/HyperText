@@ -23,6 +23,14 @@ internal readonly struct CssWritingDirection : IEquatable<CssWritingDirection>
         IsRightToLeft = isRightToLeft;
     }
 
+    // Whether the start is on the right or at the bottom, for the horizontal or for the vertical direction.
+    public bool IsReversed(bool isHorizontal)
+    {
+        return isHorizontal == IsHorizontal
+            ? HasReversedLines
+            : HasReversedBlocks;
+    }
+
     // Finds the actual place of a side, direction or corner.
     public CssLogicalSide Resolve(CssLogicalSide side)
     {

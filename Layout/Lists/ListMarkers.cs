@@ -60,7 +60,7 @@ internal static class ListMarkers
         if (content is LineFragment line)
         {
             // A line that only exists because of a floating box does not count.
-            return line.IsEmpty && line.HasNextLine
+            return line.IsEmpty && line.Next is not null
                 ? null
                 : line.Metrics.Ascent;
         }
@@ -96,13 +96,14 @@ internal static class ListMarkers
         }
     }
 
-    // Adds the marker, with its baseline on that of the content. If the marker is higher, the content moves down.
+    // Adds the marker, with its baseline on that of the content. If the marker is higher, the content moves down, unless its place is fixed.
     public static void Add(
         LayoutListMarker marker,
         LayoutResult result,
         BoxStrut borderPadding,
         LogicalSize availableSize,
         LayoutUnit baseline,
+        bool isContentFixed,
         ref LogicalOffset contentOffset,
         BoxFragmentBuilder builder)
     {
@@ -111,7 +112,7 @@ internal static class ListMarkers
         var metrics = AtomicInlines.GetMetrics(result.Box, direction, default, builder.Style.HasCentralBaseline);
         var offset = new LogicalOffset(GetInlineOffset(marker, size.Inline), contentOffset.Block);
         var distance = baseline - metrics.Ascent;
-        if (distance >= LayoutUnit.Zero)
+        if (distance >= LayoutUnit.Zero || isContentFixed)
         {
             offset.Block += distance;
         }
@@ -139,7 +140,7 @@ internal static class ListMarkers
 
         var isRightToLeft = marker.Style.Direction.IsRightToLeft;
         var origin = new FlowOffset(builder.LineOffset + borderPadding.InlineStart, itemOffset + blockOffset);
-        var opportunity = builder.Space.ExclusionSpace.FindOpportunity(origin, availableSize.Inline, isRightToLeft, LayoutUnit.Zero);
+        var opportunity = builder.Space.ExclusionSpace.FindOpportunity(origin, availableSize.Inline, isRightToLeft, LayoutUnit.Zero).Rect;
         var distance = isRightToLeft
             ? origin.Line + availableSize.Inline - opportunity.LineEnd
             : opportunity.LineStart - origin.Line;

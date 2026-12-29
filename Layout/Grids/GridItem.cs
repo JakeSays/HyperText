@@ -7,6 +7,7 @@ using Std.Html.Css;
 using Std.Html.Css.Values;
 using Std.Html.Layout.Boxes;
 using Std.Html.Layout.Geometry;
+using Std.Html.Layout.Styles;
 using Std.Html.Style;
 
 namespace Std.Html.Layout.Grids;
@@ -58,14 +59,23 @@ internal sealed class GridItem
         IsParallel = grid.Direction.IsParallelTo(box.Style.Direction);
         var hasSubgridColumns = false;
         var hasSubgridRows = false;
-        if (box.Kind is LayoutBoxKind.Grid && !IsIndependent(box.Style))
+
+        // What is separate from everything outside cannot be a subgrid.
+        if (box.Kind is LayoutBoxKind.Grid && !box.IsIsolated && !ContainmentRules.IsSizeContainer(box.Style))
         {
             hasSubgridColumns = IsSubgridList(box.Style.Flex.GridTemplateColumns);
             hasSubgridRows = IsSubgridList(box.Style.Flex.GridTemplateRows);
         }
 
-        _columns = new ItemAxis(box, GridAxis.Columns, parent, grid, IsParallel ? hasSubgridColumns : hasSubgridRows, sizesColumns);
-        _rows = new ItemAxis(box, GridAxis.Rows, parent, grid, IsParallel ? hasSubgridRows : hasSubgridColumns, sizesRows);
+        // The columns of an item with vertical lines are in the rows of the grid.
+        var isColumnSubgrid = IsParallel
+            ? hasSubgridColumns
+            : hasSubgridRows;
+        var isRowSubgrid = IsParallel
+            ? hasSubgridRows
+            : hasSubgridColumns;
+        _columns = new ItemAxis(box, GridAxis.Columns, parent, grid, isColumnSubgrid, sizesColumns);
+        _rows = new ItemAxis(box, GridAxis.Rows, parent, grid, isRowSubgrid, sizesRows);
     }
 
     public ItemAxis GetAxis(GridAxis axis)
@@ -116,13 +126,13 @@ internal sealed class GridItem
     // The tracks that the subgrid uses, in its own direction. The span is automatic for tracks of its own.
     public GridArea GetSubgridArea()
     {
-        var area = new GridArea(
-            _columns.IsSubgridded
-                ? _columns.Span
-                : GridSpan.SingleAutomatic,
-            _rows.IsSubgridded
-                ? _rows.Span
-                : GridSpan.SingleAutomatic);
+        var columns = _columns.IsSubgridded
+            ? _columns.Span
+            : GridSpan.SingleAutomatic;
+        var rows = _rows.IsSubgridded
+            ? _rows.Span
+            : GridSpan.SingleAutomatic;
+        var area = new GridArea(columns, rows);
         return IsParallel
             ? area
             : area.Transpose();
@@ -137,35 +147,6 @@ internal sealed class GridItem
         return size == LayoutUnit.Maximum
             ? LayoutUnit.Zero
             : size;
-    }
-
-    // Whether the style separates the content of the box from everything outside. Such a box cannot be a subgrid.
-    private static bool IsIndependent(ComputedStyle style)
-    {
-        return HasWord(style.Rare.Contain, CssValueKeyword.Layout)
-            || HasWord(style.Rare.Contain, CssValueKeyword.Paint)
-            || HasWord(style.Rare.Contain, CssValueKeyword.Strict)
-            || HasWord(style.Rare.Contain, CssValueKeyword.Content)
-            || HasWord(style.Rare.ContainerType, CssValueKeyword.Size)
-            || HasWord(style.Rare.ContainerType, CssValueKeyword.InlineSize);
-    }
-
-    private static bool HasWord(CssValue value, CssValueKeyword keyword)
-    {
-        if (value is not CssListValue list)
-        {
-            return value is CssKeywordValue word && word.Keyword == keyword;
-        }
-
-        foreach (var item in list.Values)
-        {
-            if (HasWord(item, keyword))
-            {
-                return true;
-            }
-        }
-
-        return false;
     }
 
     private static bool IsSubgridList(CssValue value)

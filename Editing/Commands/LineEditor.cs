@@ -34,11 +34,11 @@ internal sealed class LineEditor
         SetCaret(DomPosition.GetAfter(lineBreak));
     }
 
-    // Starts a new paragraph with the content after the caret.
-    public void InsertParagraph()
+    // Starts a new paragraph with the content after the caret. At the start of the first table, this can also be a line before the table.
+    public void InsertParagraph(bool canLeaveTable = true)
     {
         var paragraph = _session.PrepareParagraph(out var index);
-        if (index == 0 && FindTableAtStart(paragraph) is { } table)
+        if (canLeaveTable && index == 0 && FindTableAtStart(paragraph) is { } table)
         {
             InsertLineBefore(table);
             return;
@@ -61,12 +61,60 @@ internal sealed class LineEditor
         if (paragraph.IsEmpty && lists.FindItem(paragraph) is { } item && IsOnlyLine(paragraph, item))
         {
             // The user is done with the list.
+            var keeper = new SelectionKeeper(_session);
             lists.Lift(item);
-            SetCaret(_session.Start);
+            keeper.Restore();
+            return;
+        }
+
+        if (paragraph.IsEmpty && paragraph.Block is { Tag: HtmlTag.Dt or HtmlTag.Dd, Parent: Element { Tag: HtmlTag.Dl } definitions } && IsOnlyLine(paragraph, paragraph.Block))
+        {
+            LeaveDefinitions(paragraph.Block, definitions);
             return;
         }
 
         Split(paragraph, index);
+    }
+
+    // Divides the line at the caret, which is at the start of the second part at the end. This is the same everywhere, in contrast to
+    // the Enter key.
+    public void SplitLine()
+    {
+        var paragraph = _session.PrepareParagraph(out var index);
+        Split(paragraph, index);
+    }
+
+    // Whether the content of the block belongs together, so that another block of the same kind can follow it.
+    public bool IsSplittable(Element block)
+    {
+        if (block == _session.Root || _session.Tree.IsFrame(block))
+        {
+            return false;
+        }
+
+        if (block is ListItemElement or ParagraphElement or HeadingElement or PreformattedElement)
+        {
+            return true;
+        }
+
+        // An element around several blocks is a part of the message, and the new line belongs to the same part.
+        return block is DivElement or { Tag: HtmlTag.Address or HtmlTag.Dt or HtmlTag.Dd }
+            && !MessageParts.IsPart(block)
+            && !ContainsBlock(block);
+    }
+
+    // Turns an empty line of a list of definitions into a normal one.
+    private void LeaveDefinitions(Element line, Element definitions)
+    {
+        new BlockEditor(_session).Isolate(line, line, definitions.Parent!);
+        StructureEditor.Unwrap(definitions);
+        var block = BlockEditor.Rename(line, HtmlTag.Div);
+        if (block.FirstChild is null)
+        {
+            block.AppendChild(_session.Document.CreateElement(HtmlTag.Br));
+        }
+
+        SetCaret(new DomPosition(block, 0));
     }
 
     // The outermost table if it is the first thing in the message and starts with the paragraph, or null
@@ -98,14 +146,6 @@ internal sealed class LineEditor
         SetCaret(new DomPosition(line, 0));
     }
 
-    // Divides the line at the caret, which is at the start of the second part at the end. This is the same everywhere, in contrast to
-    // the Enter key.
-    public void SplitLine()
-    {
-        var paragraph = _session.PrepareParagraph(out var index);
-        Split(paragraph, index);
-    }
-
     private void Split(Paragraph paragraph, int index)
     {
         // An empty cell of a table has a height, but does not have a line yet.
@@ -116,9 +156,14 @@ internal sealed class LineEditor
             paragraph = _session.Paragraphs.FindFirstIn(block)!;
         }
 
-        if (IsSplittable(block))
+        if (paragraph.IsEmpty && block is HeadingElement && IsOnlyLine(paragraph, block))
         {
-            SplitBlock(paragraph, index);
+            AddLineAfter(block);
+        }
+        else if (IsSplittable(block))
+        {
+            _session.RemoveUselessBreak(paragraph);
+            SplitBlock(_session.Paragraphs.Find(paragraph.FindPosition(index)), index);
         }
         else
         {
@@ -126,30 +171,20 @@ internal sealed class LineEditor
         }
     }
 
+    // Normal text follows a heading, also an empty one.
+    private void AddLineAfter(Element heading)
+    {
+        var line = _session.CreateLine();
+        heading.Parent!.InsertBefore(line, heading.NextSibling);
+        _session.ApplyDefaultFormat(line);
+        SetCaret(new DomPosition(line, 0));
+    }
+
     // Whether an element does not contain any other paragraph.
     private bool IsOnlyLine(Paragraph paragraph, Element element)
     {
         return _session.Paragraphs.FindFirstIn(element)?.IsSame(paragraph) is true
             && (_session.Paragraphs.FindNext(paragraph) is not { } next || !element.Contains(next.Block));
-    }
-
-    // Whether the content of the block belongs together, so that another block of the same kind can follow it.
-    public bool IsSplittable(Element block)
-    {
-        if (block == _session.Root || _session.Tree.IsFrame(block))
-        {
-            return false;
-        }
-
-        if (block is ListItemElement or ParagraphElement or HeadingElement or PreformattedElement)
-        {
-            return true;
-        }
-
-        // An element around several blocks is a part of the message, and the new line belongs to the same part.
-        return block is DivElement or { Tag: HtmlTag.Address or HtmlTag.Dt or HtmlTag.Dd }
-            && !MessageParts.IsPart(block)
-            && !ContainsBlock(block);
     }
 
     private bool ContainsBlock(Element block)
@@ -246,7 +281,7 @@ internal sealed class LineEditor
     {
         var blocks = new BlockEditor(_session);
         var container = paragraph.Block;
-        var block = _session.Document.CreateElement(ListEditor.IsList(container) ? HtmlTag.Li : HtmlTag.Div);
+        var block = _session.Document.CreateElement(ListEditor.GetContentTag(container));
         if (paragraph.IsEmpty)
         {
             var lastNode = StructureEditor.IsolateParagraph(paragraph)[^1];
@@ -335,9 +370,13 @@ internal sealed class LineEditor
     private static List<Node> CollectSiblings(Node? start, bool isForward)
     {
         var nodes = new List<Node>();
-        for (var node = start; node is not null; node = isForward ? node.NextSibling : node.PreviousSibling)
+        var node = start;
+        while (node is not null)
         {
             nodes.Add(node);
+            node = isForward
+                ? node.NextSibling
+                : node.PreviousSibling;
         }
 
         return nodes;

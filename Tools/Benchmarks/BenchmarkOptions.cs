@@ -14,8 +14,12 @@ internal sealed class BenchmarkOptions
         Measures the time and the memory that operations on HTML messages need.
         The input consists of the .eml and .html files in the directories. The output only contains totals.
 
+        --kind <kind>: what to measure (trees if not given)
+            trees: operations on the trees of all messages, such as parsing, copying and changing
+            pages: the stages between a message and its first picture, for each message
+            typing: the time between an input of the user and the next picture, for each message
         --count <count>: how many files to use, evenly spread over all of them (2000 if not given)
-        --seconds <count>: how long to repeat each operation (1 if not given)
+        --seconds <count>: how long to repeat each operation on trees (1 if not given)
         """;
 
     private const int DefaultFileCount = 2_000;
@@ -29,11 +33,14 @@ internal sealed class BenchmarkOptions
 
     public TimeSpan Duration { get; }
 
-    public BenchmarkOptions(ImmutableArray<string> directories, int fileCount, TimeSpan duration)
+    public BenchmarkKind Kind { get; }
+
+    public BenchmarkOptions(ImmutableArray<string> directories, int fileCount, TimeSpan duration, BenchmarkKind kind = BenchmarkKind.Trees)
     {
         Directories = directories;
         FileCount = fileCount;
         Duration = duration;
+        Kind = kind;
     }
 
     public static bool Parse(string[] arguments, [NotNullWhen(true)] out BenchmarkOptions? options, [NotNullWhen(false)] out string? problem)
@@ -43,6 +50,7 @@ internal sealed class BenchmarkOptions
         var directories = new List<string>();
         var fileCount = DefaultFileCount;
         var seconds = DefaultSeconds;
+        var kind = BenchmarkKind.Trees;
         for (var i = 0; i < arguments.Length; i++)
         {
             var argument = arguments[i];
@@ -60,6 +68,7 @@ internal sealed class BenchmarkOptions
             {
                 "--count" => ParseCount(value, MaximumFileCount, out fileCount),
                 "--seconds" => ParseCount(value, MaximumSeconds, out seconds),
+                "--kind" => ParseKind(value, out kind),
                 _ => false,
             };
             if (!isValid)
@@ -75,8 +84,27 @@ internal sealed class BenchmarkOptions
             return false;
         }
 
-        options = new BenchmarkOptions([.. directories], fileCount, TimeSpan.FromSeconds(seconds));
+        options = new BenchmarkOptions([.. directories], fileCount, TimeSpan.FromSeconds(seconds), kind);
         return true;
+    }
+
+    private static bool ParseKind(string text, out BenchmarkKind kind)
+    {
+        switch (text)
+        {
+            case "trees":
+                kind = BenchmarkKind.Trees;
+                return true;
+            case "pages":
+                kind = BenchmarkKind.Pages;
+                return true;
+            case "typing":
+                kind = BenchmarkKind.Typing;
+                return true;
+            default:
+                kind = default;
+                return false;
+        }
     }
 
     private static bool ParseCount(string text, int maximum, out int count)

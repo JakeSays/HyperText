@@ -1,12 +1,15 @@
+using System.Collections.Generic;
 using Std.Html.Css;
 using Std.Html.Css.Selectors;
 using Std.Html.Dom;
 using Std.Html.Dom.Elements;
 using Std.Html.Dom.Svg;
 using Std.Html.Layout.Blocks;
+using Std.Html.Layout.Columns;
 using Std.Html.Layout.Constraints;
 using Std.Html.Layout.Flexbox;
 using Std.Html.Layout.Forms;
+using Std.Html.Layout.Fragmentation;
 using Std.Html.Layout.Fragments;
 using Std.Html.Layout.Geometry;
 using Std.Html.Layout.Grids;
@@ -26,10 +29,20 @@ internal class LayoutBlock : LayoutBox
     // Whether all content is in lines. An empty block also counts.
     public bool HasInlineChildren { get; protected set; } = true;
 
+    // The anonymous box around the content of an element with columns, or null for all other boxes. Each column is one fragment of it.
+    public LayoutBlock? ColumnContent { get; }
+
+    public bool IsColumnContent => Parent is LayoutBlock { ColumnContent: { } content } && content == this;
+
+    // The style that decides about the children of this block. In columns, this is that of the element.
+    public ComputedStyle ContentStyle => IsColumnContent
+        ? Parent!.Style
+        : Style;
+
     // Whether this block interrupts an inline element.
     public bool IsBlockInInline { get; }
 
-    public bool IsListItem => Style.Box.Display.IsListItem && PseudoElement is null;
+    public bool IsListItem => Style.Box.Display.IsListItem && PseudoElement is null or CssPseudoElement.Before or CssPseudoElement.After;
 
     // The number or bullet outside of the text, if this is a list item with one.
     public LayoutListMarker? Marker => Children is [LayoutListMarker marker, ..]
@@ -42,11 +55,20 @@ internal class LayoutBlock : LayoutBox
     // Whether at least one of the texts has a value for "ChunkStarts".
     public bool HasTextChunks { get; set; }
 
+    // Whether "::first-letter" of this block applies to a letter in it.
+    public bool HasFirstLetter { get; set; }
+
     // What is special about the block if it is a form field or a part of one, or null
     public FieldTraits? Traits { get; set; }
 
-    // Whether the block has a line without any content. The user needs a place for the cursor in an empty editor.
-    public bool HasLineIfEmpty => Traits is { KeepsLineIfEmpty: true } || IsEmptyEditor;
+    // Whether the block has a line even if it is empty. The user needs a place for the cursor in an empty editor.
+    public bool HasLineIfEmpty => IsColumnContent
+        ? ((LayoutBlock)Parent!).HasLineIfEmpty
+        : Traits is { KeepsLineIfEmpty: true } || IsEmptyEditor;
+
+    public override bool IsQuirkyContainer => IsColumnContent
+        ? ((LayoutBlock)Parent!).IsQuirkyContainer
+        : base.IsQuirkyContainer;
 
     private bool IsEmptyEditor => Source is HtmlElement { ContentEditable: EditingMode.Editable or EditingMode.PlainText } element
         && PseudoElement is null
@@ -58,6 +80,15 @@ internal class LayoutBlock : LayoutBox
         || Parent.Children[0] == this
         || (Parent.Children[0] is LayoutListMarker && Parent.Children[1] == this)
         || IsFlexOrGridItem;
+
+    // Whether this is a first letter with the property "initial-letter". The box is only as large as the visible part of its text.
+    public bool IsInitialLetter { get; set; }
+
+    // Whether the characters in this box share the place of a single one in a vertical line, because of the property "text-combine-upright".
+    public bool IsCombinedText { get; set; }
+
+    // The width and the height of the place for combined characters
+    public LayoutUnit CombinedTextSize => LayoutUnit.Round(Style.Font.FontSize);
 
     // The text and the inline boxes in one sequence. This only exists for a block with lines.
     public InlineContent InlineContent => _inlineContent ??= new InlineContent(this);
@@ -71,6 +102,20 @@ internal class LayoutBlock : LayoutBox
     // The places of the items from the last layout of a grid that is not a subgrid. Most often, the next one needs the same.
     public GridPlacement? GridPlacement { get; set; }
 
+    // The items of a flexbox or grid in the order that the property "reading-flow" defines, or null for the order of the document
+    public List<LayoutBox>? ReadingItems { get; set; }
+
+    // The content of a "fieldset" element contains the boxes that relate to the element.
+    public override bool ContainsFixedBoxes => Parent is LayoutFieldset fieldset && fieldset.Content == this
+        ? fieldset.ContainsFixedBoxes
+        : base.ContainsFixedBoxes;
+
+    public override bool ContainsAbsoluteBoxes => Parent is LayoutFieldset fieldset && fieldset.Content == this
+        ? fieldset.ContainsAbsoluteBoxes
+        : base.ContainsAbsoluteBoxes;
+
+    protected override bool CanBreak => Kind is not LayoutBoxKind.ListMarker;
+
     public LayoutBlock(
         LayoutTree tree,
         Node? source,
@@ -81,10 +126,22 @@ internal class LayoutBlock : LayoutBox
         : base(tree, source, style, kind, pseudoElement)
     {
         IsBlockInInline = isBlockInInline;
+        if (CanHaveColumns())
+        {
+            ColumnContent = new LayoutBlock(tree, null, tree.Styles.GetAnonymousBlock(style)) { HasInlineChildren = false };
+            HasInlineChildren = false;
+            Append(ColumnContent);
+        }
     }
 
     public override void Add(LayoutNode child)
     {
+        if (ColumnContent is not null)
+        {
+            AddToColumns(child);
+            return;
+        }
+
         if (Kind is LayoutBoxKind.Flex or LayoutBoxKind.Grid)
         {
             AddItem(child);
@@ -143,14 +200,21 @@ internal class LayoutBlock : LayoutBox
         return Traits?.FindBlockSize(this, hasChildSizes) ?? LayoutUnit.Indefinite;
     }
 
-    protected override LayoutResult Layout(ConstraintSpace space, BoxGeometry geometry)
+    protected override LayoutResult Layout(ConstraintSpace space, BoxGeometry geometry, BreakInput input)
     {
-        return Kind switch
+        if (Kind is LayoutBoxKind.Flex)
         {
-            LayoutBoxKind.Flex => new FlexLayoutAlgorithm(this, space, geometry).Layout(),
-            LayoutBoxKind.Grid => new GridLayoutAlgorithm(this, space, geometry).Layout(),
-            _ => BlockLayoutAlgorithm.Layout(this, space, geometry),
-        };
+            return FlexLayoutAlgorithm.Layout(this, space, geometry, input);
+        }
+
+        if (Kind is LayoutBoxKind.Grid)
+        {
+            return GridLayoutAlgorithm.Layout(this, space, geometry, input);
+        }
+
+        return ColumnContent is null
+            ? BlockLayoutAlgorithm.Layout(this, space, geometry, input)
+            : ColumnLayoutAlgorithm.Layout(this, space, geometry, input);
     }
 
     protected override MinMaxSizesResult MeasureContent(
@@ -159,12 +223,19 @@ internal class LayoutBlock : LayoutBox
         LayoutUnit floatLeftSize,
         LayoutUnit floatRightSize)
     {
-        return Kind switch
+        if (Kind is LayoutBoxKind.Flex)
         {
-            LayoutBoxKind.Flex => new FlexLayoutAlgorithm(this, space, geometry).ComputeMinMaxSizes(),
-            LayoutBoxKind.Grid => new GridLayoutAlgorithm(this, space, geometry).ComputeMinMaxSizes(),
-            _ => new BlockLayoutAlgorithm(this, space, geometry).ComputeMinMaxSizes(floatLeftSize, floatRightSize),
-        };
+            return new FlexLayoutAlgorithm(this, space, geometry).ComputeMinMaxSizes();
+        }
+
+        if (Kind is LayoutBoxKind.Grid)
+        {
+            return new GridLayoutAlgorithm(this, space, geometry, Containment.HasFlag(Containment.InlineSize)).ComputeMinMaxSizes();
+        }
+
+        return ColumnContent is null
+            ? new BlockLayoutAlgorithm(this, space, geometry).ComputeMinMaxSizes(floatLeftSize, floatRightSize)
+            : new ColumnLayoutAlgorithm(this, space, geometry).ComputeMinMaxSizes();
     }
 
     // The limits of a grid decide how many columns "repeat(auto-fill, …)" creates, and those of a flexbox where a column ends. So the
@@ -178,12 +249,13 @@ internal class LayoutBlock : LayoutBox
 
         var hasVariableHeight = Style.LogicalMinHeight.HasPercentageOrStretch || Style.LogicalMaxHeight.HasPercentageOrStretch;
         var hasVariableWidth = Style.LogicalMinWidth.HasPercentageOrStretch || Style.LogicalMaxWidth.HasPercentageOrStretch;
-        return Kind switch
+        if (Kind is LayoutBoxKind.Flex)
         {
-            LayoutBoxKind.Flex => !hasVariableHeight || new FlexStyle(Style) is not { IsColumn: true, HasSeveralLines: true },
-            LayoutBoxKind.Grid => !hasVariableWidth && (Style.LogicalAspectRatio is null || !hasVariableHeight),
-            _ => true,
-        };
+            return !hasVariableHeight || new FlexStyle(Style) is not { IsColumn: true, HasSeveralLines: true };
+        }
+
+        return Kind is not LayoutBoxKind.Grid
+            || (!hasVariableWidth && (Style.LogicalAspectRatio is null || !hasVariableHeight));
     }
 
     protected override bool FindFormattingContext()
@@ -198,14 +270,42 @@ internal class LayoutBlock : LayoutBox
             || IsFloatingOrAbsolute
             || IsScrollContainer
             || IsFlexOrGridItem
+            || IsFormulaPart
             || IsDocumentElement
             || IsSemiReplaced
-            || Parent is null
+            || Parent is null or LayoutReplaced
             || Parent.Style.Text.WritingMode != Style.Text.WritingMode
             || display.Inside is CssValueKeyword.FlowRoot
             || !BoxAlignment.Create(Style.Flex.AlignContent).IsNormal
             || Style.HasLineClamp
-            || Style.HasColumns;
+            || IsIsolated
+            || ContainmentRules.IsSizeContainer(Style)
+            || Style.HasColumns
+            || Style.Column.ColumnSpan is CssValueKeyword.All
+            || IsColumnContent;
+    }
+
+    // Ruby text, formulas and form fields cannot have columns, except for buttons. In a "fieldset" element, the box around the content has them.
+    private bool CanHaveColumns()
+    {
+        return Style.HasColumns
+            && Kind is not LayoutBoxKind.Flex and not LayoutBoxKind.Grid and not LayoutBoxKind.ListMarker
+            && this is not LayoutFieldset
+            && !IsSvgText
+            && Style.Box.Display.Inside is not CssValueKeyword.Ruby and not CssValueKeyword.Math
+            && (!IsSemiReplaced || Source is ButtonElement);
+    }
+
+    private void AddToColumns(LayoutNode child)
+    {
+        if (child is not LayoutListMarker)
+        {
+            ColumnContent!.Add(child);
+            return;
+        }
+
+        child.Parent = this;
+        Children.Insert(0, child);
     }
 
     private void AddItem(LayoutNode child)

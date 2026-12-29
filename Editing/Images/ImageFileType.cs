@@ -1,5 +1,6 @@
 using System;
 using Std.Html.Painting.Images;
+using Std.Html.Painting.Images.Avif;
 
 namespace Std.Html.Editing.Images;
 
@@ -10,6 +11,7 @@ internal sealed class ImageFileType
     private static readonly ImageFileType Jpeg = new("image/jpeg", "jpg");
     private static readonly ImageFileType Gif = new("image/gif", "gif");
     private static readonly ImageFileType WebP = new("image/webp", "webp");
+    private static readonly ImageFileType Avif = new("image/avif", "avif");
     private static readonly ImageFileType Bitmap = new("image/bmp", "bmp");
     private static readonly ImageFileType Icon = new("image/x-icon", "ico");
     private static readonly ImageFileType Svg = new("image/svg+xml", "svg");
@@ -60,6 +62,11 @@ internal sealed class ImageFileType
         if (file.StartsWith("RIFF"u8) && file.Length > FormatStart && file[FormatStart..].StartsWith("WEBP"u8))
         {
             return WebP;
+        }
+
+        if (AvifFileReader.IsAvif(file))
+        {
+            return Avif;
         }
 
         return IsSvg(file)

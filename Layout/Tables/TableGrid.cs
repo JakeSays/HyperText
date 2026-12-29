@@ -13,8 +13,9 @@ namespace Std.Html.Layout.Tables;
 // The children of a table in the order of the layout: the first header is at the top, and the first footer at the bottom.
 internal sealed class TableGrid
 {
-    private readonly LayoutTableSection? _header;
-    private readonly LayoutTableSection? _footer;
+    public LayoutTableSection? Header { get; }
+
+    public LayoutTableSection? Footer { get; }
 
     public List<LayoutBlock> Captions { get; } = [];
 
@@ -33,13 +34,13 @@ internal sealed class TableGrid
                     break;
                 case LayoutTableSection section:
                     var kind = section.Style.Box.Display.Outside;
-                    if (kind is CssValueKeyword.TableHeaderGroup && _header is null)
+                    if (kind is CssValueKeyword.TableHeaderGroup && Header is null)
                     {
-                        _header = section;
+                        Header = section;
                     }
-                    else if (kind is CssValueKeyword.TableFooterGroup && _footer is null)
+                    else if (kind is CssValueKeyword.TableFooterGroup && Footer is null)
                     {
-                        _footer = section;
+                        Footer = section;
                     }
                     else
                     {
@@ -55,21 +56,21 @@ internal sealed class TableGrid
             }
         }
 
-        if (_header is not null)
+        if (Header is not null)
         {
-            Sections.Insert(0, _header);
+            Sections.Insert(0, Header);
         }
 
-        if (_footer is not null)
+        if (Footer is not null)
         {
-            Sections.Add(_footer);
+            Sections.Add(Footer);
         }
     }
 
-    // Whether the section takes part in the distribution of additional height before the header and the footer do.
+    // Whether the section gets additional height before the header and the footer do.
     public bool IsBody(LayoutTableSection section)
     {
-        return section != _header && section != _footer;
+        return section != Header && section != Footer;
     }
 
     // Goes over the elements for columns. The visitor gets the first column and the number of columns of each. A group is visited

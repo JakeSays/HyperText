@@ -7,6 +7,7 @@ using Std.Html.Controls.Messages;
 using Std.Html.Controls.Resources;
 using Std.Html.Dom;
 using Std.Html.Dom.Elements;
+using Std.Html.Dom.Svg;
 using Std.Html.Editing.Cleaning;
 using Std.Html.Editing.Content;
 using Std.Html.Editing.Formats;
@@ -15,6 +16,7 @@ using Std.Html.Editing.Outgoing;
 using Std.Html.Painting.Images;
 using Std.Html.Painting.Pages;
 using Std.Html.Parsing;
+using Std.Html.Style.Rules;
 
 namespace Std.Html.Controls.Editor;
 
@@ -88,7 +90,10 @@ public sealed partial class HtmlEditor
         var visibleNodes = VisibleContentFinder.Find(page).Nodes;
         foreach (var node in message.Document.Body!.Descendants)
         {
-            var isVisible = node is not (Text or ImageElement) || (page.Text.FindBox(node) is { } box && visibleNodes.Contains(box));
+            // The finder only knows an SVG image as a whole, so its texts always stay in it.
+            var isVisible = node is not (Text or ImageElement)
+                || IsInDrawing(node)
+                || (page.Text.FindBox(node) is { } box && visibleNodes.Contains(box));
             if (!isVisible)
             {
                 hiddenNodes.Add(node);
@@ -96,6 +101,17 @@ public sealed partial class HtmlEditor
         }
 
         return hiddenNodes;
+    }
+
+    private static bool IsInDrawing(Node node)
+    {
+        var ancestor = node.Parent;
+        while (ancestor is not null and not SvgRootElement)
+        {
+            ancestor = ancestor.Parent;
+        }
+
+        return ancestor is not null;
     }
 
     // Displays a message with a clean copy of another one.
@@ -150,7 +166,7 @@ public sealed partial class HtmlEditor
             var copy = css switch
             {
                 QuotedCss.Override => new ContentCleaner(message.Styles, page, message.Images.Selector, isDraft).CreateCopy(cancellationToken),
-                QuotedCss.KeepOriginal => OriginalCopier.CreateCopy(message.Styles, isDraft, cancellationToken),
+                QuotedCss.KeepOriginal => OriginalCopier.CreateCopy(message.Styles, message.Images.Selector, isDraft, cancellationToken),
                 _ => throw new ArgumentOutOfRangeException(nameof(css), css, "The value is not defined."),
             };
             filter?.Invoke(copy);
@@ -160,8 +176,8 @@ public sealed partial class HtmlEditor
         }
     }
 
-    // The original looks as it does for the user, but always in its light version. The size of the text is the usual one, and the style
-    // sheet of the host does not apply, because the reader of the new message has other settings.
+    // The original looks as it does for the user, but always in its light version, and with finished animations. The size of the text is the usual
+    // one, and the style sheet of the host does not apply, because the reader of the new message has other settings.
     private PageSettings CreateOriginalSettings()
     {
         const double UsualScaling = 1;
@@ -176,7 +192,12 @@ public sealed partial class HtmlEditor
             null,
             current.Fonts,
             UsualFontSize,
-            null);
+            null,
+            false,
+            null,
+            current.ScrollbarKind,
+            false,
+            current.FieldTexts);
     }
 
     // Loads the style sheets that the original refers to with the help of the host. Each of them can refer to others.
@@ -210,7 +231,7 @@ public sealed partial class HtmlEditor
             for (var i = 0; i < addresses.Count; i++)
             {
                 var text = contents[i] is { } content
-                    ? StyleSheetDecoder.Decode(content)
+                    ? StyleSheetDecoder.Decode(content.Data.Span, content.Charset)
                     : null;
                 message.Styles.AddExternalSheet(addresses[i], text);
             }

@@ -20,4 +20,9 @@ internal sealed class ShadowFilter : PaintFilter
         Deviation = deviation;
         Color = color;
     }
+
+    protected override PaintRect Extend(PaintRect source)
+    {
+        return source.Unite(AddBlur(source.Move(Offset.X, Offset.Y), Deviation));
+    }
 }

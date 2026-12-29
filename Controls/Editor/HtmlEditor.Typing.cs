@@ -44,8 +44,8 @@ public sealed partial class HtmlEditor
     /// The place of the caret in the control, for example for a popup with suggestions. It is null if something is selected, or if the
     /// message does not have a place for a caret. After a change, the caret only gets its new place with the next layout.
     /// </summary>
-    public Rect? CaretBounds => _caretList is not null && Document?.Selection.IsCollapsed is true
-        ? _caretBounds
+    public Rect? CaretBounds => _blinkingCaret.List is not null && Document?.Selection.IsCollapsed is true
+        ? LastCaretBounds
         : null;
 
     /// <summary>Whether the message does not contain any text, picture, table or line. A signature counts as text.</summary>

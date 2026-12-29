@@ -1,5 +1,6 @@
 # Style sheets, often with errors, and what Chrome 159 makes of them. The fields are separated by tabs:
 # style sheet, rules in the format of StyleSheetText
+# If the end of a string is missing at the end of the style sheet, our parser adds it. Chrome does not.
 @container style(,--a: b){a !b{position: fixed@supports not{--a:;@page a{@right-bottom{@top-left{}};float:left;dir	@container style(,--a: b){}
 @function --f(--a, --a){}@scope (a::before){--d: "a;position:absolute;clear: --f(1, 2);}	@function --f(--a *:null, --a *:null) *{}
 @font-palette-values --a{base-palette: light;base-palette: light;}@position-try --a{}@layer a.;	@font-palette-values --a{base-palette:light;}@position-try --a{}
@@ -208,7 +209,7 @@ font-fa:ce{}@view-transition{types: none atypes: A a;	@view-transition {}
 @position-try --a{resize:both;float:/**/left/**/;--A: x !i	@position-try --a{}
 @import url('a.css') layer;@scope to (b){@namespace n;<!--}@font-feature-values a b, c{@character-variant{a:1 2}@styleset{ g : 1 ; }}	@import a.css||null|;@scope null|b{}@font-feature-values "a b", c{character-variant a:1,2;styleset g:1;}
 @media (color-gamut: p3){@property --a{syntax:'<image>';inherits:true;initial-value: 1px}}@view-transition{types: a, b;}@namespace ;	@media (color-gamut: p3){}@view-transition {}
-*{--A: x !imporant;clar: env(a, b);}@scope to (b){@page :foo{}--a:;--d: "a;--a{b};}	*{}@scope null|b{{--a:;--d:"a;--a{b};};}}
+*{--A: x !imporant;clar: env(a, b);}@scope to (b){@page :foo{}--a:;--d: "a;--a{b};}	*{}@scope null|b{{--a:;--d:"a;--a{b};}";}}
 @namspace n;@page auto{@t	@page auto{}
 > c{clear: attr(x);text-align:-webkit-center;}a:hover{}box-sizing: border-boxa	a:hover{}
 @font-face{src: url(a) tech(foo), url(b) tech(color-COLRv1, palettes);unicode-range: U+110000;}@import 'a.css';	@font-face{src:url("b") tech(color-colrv1, palettes);}
@@ -217,7 +218,7 @@ font-fa:ce{}@view-transition{types: none atypes: A a;	@view-transition {}
 ;@view-transition{ty+pes: none atypes a b;}@namespace 'u';	@namespace |u;
 @position-try --A{}	@position-try --A{}
 @font-face{font-style: oblique;font-style:oblique 100deg;}	@font-face{font-style:oblique;}
-@layer a, b;*{--d: "a;float:/**/left/**/@counter-st	@layer a,b;*{--d:"a;float:/**/left/**/@counter-st;}
+@layer a, b;*{--d: "a;float:/**/left/**/@counter-st	@layer a,b;*{--d:"a;float:/**/left/**/@counter-st";}
 --x{}@scope {hyphens:manual;resize:both;@namespace n url('u');overflow-x: hidden;}@property --a{syntax: '<length>+ | <color>';inherits:false;initial-value: 1px}	--x{}@scope null|null{{hyphens:manual;resize:both;overflow-x:hidden;}}@property --a{<length>+ | <color>|False|initial}
 @media (MIN-WIDTH:1px){@page :foo{direction:rtl;@right-bottom{@top-left{}};}}	@media (min-width: 1px){}
 @import 'a' supports();@page :first{box-sizing:border-box;}	@page :first{box-sizing:border-box;}
@@ -330,12 +331,12 @@ a:hover{float:left right;clear: if(media(print): left; else: right);}	a:hover{cl
 @property --a b{syntax: '<length>#';inherits:true;initial-value: 1 2}@function --f(--a:){result: inherit;result:;result: 5;result:6;}	@function --f(--a *:) *{{result:6;}}
 @media print@media (width: 1){@media not all and (color){@media (resolution: 2x){}}}	@media not all{@media not all and (color){@media (resolution: 2x){}}}
 @supports (float:var(--x)){a:{float:left right;}}@page :{@right-bottom{@top-left{}};}@view-transition{types: none;}	@supports (float:var(--x)){}@view-transition {}
-@property --a{syntax:' * ';inherits:false;initial-value: red}a b:is(c){--d: "a@property --a{syntax: 'a | b';inheritsfalse;initial-value:}}*{}	@property --a{*|False|initial}a b:is(c){--d:"a@property --a{syntax: 'a | b';inheritsfalse;initial-value:}}*{};}
+@property --a{syntax:' * ';inherits:false;initial-value: red}a b:is(c){--d: "a@property --a{syntax: 'a | b';inheritsfalse;initial-value:}}*{}	@property --a{*|False|initial}a b:is(c){--d:"a@property --a{syntax: 'a | b';inheritsfalse;initial-value:}}*{}";}
 @supports selector(){--x:hover{position:absolute;float left;}}	@supports selector(){}
 @media (100px < width <= 200px){box-sizing: border-box;--a:;;@font-feature-values 'a b'{}pointer-events:none;;}	@media (100px < width <= 200px){}
 @view-transition{types: none;}@starting-style{@position-try {float:left;fl\6fat: left;float:left;}:scope{visibility: hidden;direction:rtl;a:hover;clear:;}}	@view-transition {}@starting-style{:scope{visibility:hidden;direction:rtl;}}
 @font-face{font-feature-settings: 'abc';font-variant: normal, small-caps;src: url(a) format(svg), url(b) format('WOFF2');font-display: foo;}	@font-face{font-variant:normal, small-caps;src:url("b") format("WOFF2");}
-a{--d: "a;@function --f(){result: inherit;--x: 1 !important;float:left;result: 5;result:6;}--a:;;}--x:hover{}	a{--d:"a;@function --f(){result: inherit;--x: 1 !important;float:left;result: 5;result:6;}--a:;;}--x:hover{};}
+a{--d: "a;@function --f(){result: inherit;--x: 1 !important;float:left;result: 5;result:6;}--a:;;}--x:hover{}	a{--d:"a;@function --f(){result: inherit;--x: 1 !important;float:left;result: 5;result:6;}--a:;;}--x:hover{}";}
 @starting-style{float: wrong;}@font-face{font-family:var(--x);line-gap-override: normal;font-weight: 100 a;}@property --{}	@starting-style{}@font-face{line-gap-override:normal;}
 a{resize:both;--c: a;b;position: fixed;}@position-try --\}31{}	a{resize:both;--c:a;position:fixed;}@position-try --\}31{}
 &:hover{}@namespace url('u' integrity('b'));@font-face{}	&:hover{}@font-face{}
@@ -389,7 +390,7 @@ a:hovaer{#a.b{--c: a;b;float:left!important;}}@layer/ a.b.c, d;@media (foo(bar))
 @function --f() returns foo{result: 1;result: inherit;result: {a}}@function --f( --a : {a,b} ){}@position-try --a b{--e:!important;--a: b;}	@function --f() foo{{result:{a};}}@function --f(--a *:{a,b}) *{}
 @layer initial;@font-face{}@view-transition{types: A a;navigation: none;types: initial;}	@layer initial;@font-face{}@view-transition {navigation:none;types:A a;}
 a1{a:{}--a: bfloat:left;@property --a{syntax: '<length>+ | <color>';inherits:false;initial-value: 'a'}}@media;	a1{--a:bfloat:left;}
-& &{--d: "aunknown: 1}@property --\31{syntax: '<foo>';inherits:false;initial-value:}@import 'a' layer print, screen;	& &{--d:"aunknown: 1}@property --\31{syntax: '<foo>';inherits:false;initial-value:}@import 'a' layer print, screen;;}
+& &{--d: "aunknown: 1}@property --\31{syntax: '<foo>';inherits:false;initial-value:}@import 'a' layer print, screen;	& &{--d:"aunknown: 1}@property --\31{syntax: '<foo>';inherits:false;initial-value:}@import 'a' layer print, screen;";}
 @font-face{--a:b;}@viewport{}	@font-face{}
 @starting-style{clear: both !important;@font-face{font-weight: bold;font-style: oblique 10deg 20deg;font-display: swap;}direction:rtl;}@keyframes initial{}	@starting-style{}
 @supports (float:left) and (not (clear:both)){float left;}	@supports (float:left) and (not (clear:both)){}

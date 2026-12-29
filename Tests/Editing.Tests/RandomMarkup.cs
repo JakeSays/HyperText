@@ -145,7 +145,10 @@ internal sealed class RandomMarkup
             _markup.Append("<tr>");
             for (var column = 0; column < ColumnCount; column++)
             {
-                _markup.Append(IsChosen(6) ? "<td colspan=2>" : "<td>");
+                var startTag = IsChosen(6)
+                    ? "<td colspan=2>"
+                    : "<td>";
+                _markup.Append(startTag);
                 if (IsChosen(3))
                 {
                     AddBlocks(depth + 1);

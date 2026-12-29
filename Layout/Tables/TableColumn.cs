@@ -36,7 +36,7 @@ internal sealed class TableColumn
 
     public bool IsFixed => IsConstrained && Percentage is null && Maximum is not null;
 
-    // A column without an element
+    // A column that does not have an element
     public TableColumn(bool isFixedLayout)
     {
         _isFixedLayout = isFixedLayout;

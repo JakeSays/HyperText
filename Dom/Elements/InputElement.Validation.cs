@@ -53,12 +53,14 @@ public sealed partial class InputElement
             return false;
         }
 
-        return kind switch
+        if (kind is FieldKind.CheckBox)
         {
-            FieldKind.CheckBox => !IsChecked,
-            FieldKind.File => Files.IsEmpty,
-            _ => value is "" && !IsActuallyReadOnly && !IsActuallyDisabled,
-        };
+            return !IsChecked;
+        }
+
+        return kind is FieldKind.File
+            ? Files.IsEmpty
+            : value is "" && !IsActuallyReadOnly && !IsActuallyDisabled;
     }
 
     private ValidityProblems FindTextProblems(FieldKind kind, string value)

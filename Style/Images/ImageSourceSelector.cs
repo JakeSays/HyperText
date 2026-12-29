@@ -1,7 +1,9 @@
+using System;
 using System.Collections.Generic;
 using Std.Html.Css;
 using Std.Html.Css.Conditions;
 using Std.Html.Dom;
+using Std.Html.Dom.Addresses;
 using Std.Html.Dom.Elements;
 using Std.Html.Dom.Forms;
 using Std.Html.Dom.Svg;
@@ -13,27 +15,54 @@ namespace Std.Html.Style.Images;
 // "picture". The choice is that of Chromium: the smallest image that has enough pixels for the screen.
 internal sealed class ImageSourceSelector
 {
+    private const string Automatic = "auto";
+    private const string Lazy = "lazy";
+
     private readonly StyleEnvironment _environment;
     private readonly CssParserContext _context;
     private readonly MediaEvaluator _evaluator;
+    private readonly ImageFormats _formats;
 
     // How many pixels of the screen a CSS pixel has
     public float PixelRatio => _environment.Media.PixelRatio;
 
-    public ImageSourceSelector(StyleEnvironment environment, CssParserContext context)
+    public ImageSourceSelector(StyleEnvironment environment, CssParserContext context, ImageFormats formats)
     {
         _environment = environment;
         _context = context;
+        _formats = formats;
         _evaluator = new MediaEvaluator(environment);
     }
 
-    // The address of an image or of a button with an image. The result is null if the element does not have an address at all.
-    public ImageCandidate? FindSource(Element element)
+    // Whether the layout decides about the file of an image. The loading of such an image starts after the layout, as the author allows this
+    // with the attribute "loading".
+    public bool NeedsLayoutWidth(Element element)
+    {
+        if (element is not ImageElement image || !AllowsAutomaticSize(image))
+        {
+            return false;
+        }
+
+        var source = FindPictureSource(image);
+        var sourceSet = (source ?? (Element)image).GetAttribute(HtmlAttribute.Srcset);
+        return IsAutomatic(FindSizes(image, source))
+            && sourceSet is not null
+            && SourceSetParser.Parse(sourceSet).Exists(static candidate => candidate.Width is not null);
+    }
+
+    // The address of an image, of a button with an image, of a picture in an "object" or "embed", or of the poster for a video. The result is null if
+    // the element does not have such an address at all. The width is that of the image in the layout, in CSS pixels, or null if it is not known.
+    public ImageCandidate? FindSource(Element element, float? layoutWidth = null)
     {
         return element switch
         {
-            ImageElement image => FindImageSource(image),
+            ImageElement image => FindImageSource(image, layoutWidth),
             InputElement { FieldKind: FieldKind.Image } input => input.GetAttribute(HtmlAttribute.Src) is { } address
+                ? new ImageCandidate(address)
+                : null,
+            ObjectElement when string.IsNullOrEmpty(element.GetAttribute(HtmlAttribute.Classid)) => FindFile(element, HtmlAttribute.Data),
+            EmbedElement => FindFile(element, HtmlAttribute.Src),
+            VideoElement => element.GetAttribute(HtmlAttribute.Poster) is { Length: > 0 } address
                 ? new ImageCandidate(address)
                 : null,
             SvgImageElement { Href: var address } => new ImageCandidate(address),
@@ -42,29 +71,8 @@ internal sealed class ImageSourceSelector
         };
     }
 
-    private ImageCandidate? FindImageSource(ImageElement image)
-    {
-        if (FindPictureSource(image) is { } source)
-        {
-            return source;
-        }
-
-        var address = image.GetAttribute(HtmlAttribute.Src);
-        if (image.GetAttribute(HtmlAttribute.Srcset) is not { } sourceSet)
-        {
-            return address is null
-                ? null
-                : new ImageCandidate(address);
-        }
-
-        var usualSource = string.IsNullOrEmpty(address)
-            ? null
-            : new ImageCandidate(address);
-        return FindBest(SourceSetParser.Parse(sourceSet), image.GetAttribute(HtmlAttribute.Sizes), usualSource);
-    }
-
-    // The first "source" before the image that applies
-    private ImageCandidate? FindPictureSource(ImageElement image)
+    // The first "source" before the image that applies, or null if the image is not in a "picture" or uses its own attributes
+    public SourceElement? FindPictureSource(ImageElement image)
     {
         if (image.Parent is not PictureElement picture)
         {
@@ -80,15 +88,81 @@ internal sealed class ImageSourceSelector
 
             if (child is SourceElement source
                 && source.GetAttribute(HtmlAttribute.Srcset) is { Length: > 0 } sourceSet
-                && IsSupportedType(source.GetAttribute(HtmlAttribute.Type))
+                && _formats.Supports(source.GetAttribute(HtmlAttribute.Type))
                 && MatchesMedia(source)
-                && FindBest(SourceSetParser.Parse(sourceSet), source.GetAttribute(HtmlAttribute.Sizes), null) is { } best)
+                && SourceSetParser.Parse(sourceSet).Count > 0)
             {
-                return best;
+                return source;
             }
         }
 
         return null;
+    }
+
+    // The file of an element that could also display something else than a picture, such as another page. As in Chrome, the type comes from the
+    // attribute or from the end of the address, because the file is not there yet.
+    private ImageCandidate? FindFile(Element element, HtmlAttribute attribute)
+    {
+        var address = element.GetAttribute(attribute) ?? "";
+        var type = element.GetAttribute(HtmlAttribute.Type);
+        if (string.IsNullOrEmpty(type))
+        {
+            type = FileTypes.FindAddressType(element.Document.ResolveAddress(address)?.Href ?? address);
+        }
+
+        return type.Length > 0 && _formats.Supports(type)
+            ? new ImageCandidate(address)
+            : null;
+    }
+
+    private static bool AllowsAutomaticSize(ImageElement image)
+    {
+        return Lazy.Equals(image.GetAttribute(HtmlAttribute.Loading), StringComparison.OrdinalIgnoreCase)
+            && IsAutomatic(image.GetAttribute(HtmlAttribute.Sizes));
+    }
+
+    private static bool IsAutomatic(string? sizes)
+    {
+        return sizes is not null
+            && (sizes.Equals(Automatic, StringComparison.OrdinalIgnoreCase) || sizes.StartsWith(Automatic + ",", StringComparison.OrdinalIgnoreCase));
+    }
+
+    // If the image has an automatic size, the attribute can be missing for the element "source".
+    private static string? FindSizes(ImageElement image, SourceElement? source)
+    {
+        if (source is null)
+        {
+            return image.GetAttribute(HtmlAttribute.Sizes);
+        }
+
+        var usualSizes = AllowsAutomaticSize(image)
+            ? Automatic
+            : null;
+        return source.GetAttribute(HtmlAttribute.Sizes) ?? usualSizes;
+    }
+
+    private ImageCandidate? FindImageSource(ImageElement image, float? layoutWidth)
+    {
+        var usedWidth = AllowsAutomaticSize(image)
+            ? layoutWidth
+            : null;
+        if (FindPictureSource(image) is { } source)
+        {
+            return FindBest(SourceSetParser.Parse(source.GetAttribute(HtmlAttribute.Srcset)!), FindSizes(image, source), usedWidth, null);
+        }
+
+        var address = image.GetAttribute(HtmlAttribute.Src);
+        if (image.GetAttribute(HtmlAttribute.Srcset) is not { } sourceSet)
+        {
+            return address is null
+                ? null
+                : new ImageCandidate(address);
+        }
+
+        var usualSource = string.IsNullOrEmpty(address)
+            ? null
+            : new ImageCandidate(address);
+        return FindBest(SourceSetParser.Parse(sourceSet), FindSizes(image, null), usedWidth, usualSource);
     }
 
     private bool MatchesMedia(SourceElement source)
@@ -96,39 +170,10 @@ internal sealed class ImageSourceSelector
         return source.GetAttribute(HtmlAttribute.Media) is not { } media || _evaluator.Matches(CssMediaQueryList.Parse(media, _context));
     }
 
-    // Skia decodes all of these formats. An empty type is also fine.
-    private static bool IsSupportedType(string? type)
+    private ImageCandidate? FindBest(List<ImageCandidate> candidates, string? sizes, float? layoutWidth, ImageCandidate? usualSource)
     {
-        if (type is null)
-        {
-            return true;
-        }
-
-        var separator = type.IndexOf(';');
-        var name = separator < 0
-            ? type
-            : type[..separator];
-        return name.Trim().ToLowerInvariant() is
-            "" or
-            "image/jpeg" or
-            "image/pjpeg" or
-            "image/jpg" or
-            "image/png" or
-            "image/x-png" or
-            "image/apng" or
-            "image/gif" or
-            "image/webp" or
-            "image/avif" or
-            "image/bmp" or
-            "image/x-icon" or
-            "image/vnd.microsoft.icon" or
-            "image/svg+xml";
-    }
-
-    private ImageCandidate? FindBest(List<ImageCandidate> candidates, string? sizes, ImageCandidate? usualSource)
-    {
-        // The attribute "src" does not have a width, so it does not take part in a choice by width.
-        var hasWidths = candidates.Exists(candidate => candidate.Width is not null);
+        // The attribute "src" does not have a width, so it does not count in a choice by width.
+        var hasWidths = candidates.Exists(static candidate => candidate.Width is not null);
         if (usualSource is not null && !hasWidths)
         {
             candidates.Add(usualSource);
@@ -140,7 +185,7 @@ internal sealed class ImageSourceSelector
         }
 
         var displayWidth = hasWidths
-            ? SourceSizes.FindWidth(sizes, _environment, _context)
+            ? SourceSizes.FindWidth(sizes, _environment, _context, layoutWidth)
             : 0;
         ImageCandidate? best = null;
         foreach (var candidate in candidates)
@@ -155,7 +200,7 @@ internal sealed class ImageSourceSelector
         return best;
     }
 
-    // Images with too few pixels are only used if there is no other one.
+    // Images with too few pixels are only used if all images are like this.
     private bool IsBetter(float density, float bestDensity)
     {
         var necessaryDensity = _environment.Media.PixelRatio;

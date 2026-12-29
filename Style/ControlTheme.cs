@@ -5,6 +5,7 @@ using Std.Html.Css.Values;
 using Std.Html.Dom;
 using Std.Html.Dom.Elements;
 using Std.Html.Dom.Forms;
+using Std.Html.Style.Selectors;
 using Std.Html.Style.Values;
 
 namespace Std.Html.Style;
@@ -65,6 +66,13 @@ internal static class ControlTheme
             return builder.HasAuthorBox
                 ? ControlAppearance.None
                 : ControlAppearance.PushButton;
+        }
+
+        if (ScrollControl.IsButton(part))
+        {
+            return builder.HasAuthorBox
+                ? ControlAppearance.None
+                : ControlAppearance.Button;
         }
 
         return name switch

@@ -1,5 +1,7 @@
 using System;
+using Std.Html.Layout.Forms;
 using Std.Html.Layout.Geometry;
+using Std.Html.Layout.Scrolling;
 using Std.Html.Painting.Fonts;
 using Std.Html.Painting.Recoloring;
 using Std.Html.Style.Environment;
@@ -41,6 +43,21 @@ internal sealed class PageSettings : IEquatable<PageSettings>
     // The background of a short message fills all of the visible part.
     public PhysicalSize PaintSize => new(LayoutSize.Width, LayoutUnit.FromPixels((float)Math.Ceiling(WindowHeight * Scaling)));
 
+    // Whether the animations of style sheets play. Otherwise, the message looks as if they were finished.
+    public bool PlaysAnimations { get; }
+
+    // How often they repeat at most, or null if the style sheet decides
+    public int? AnimationLoopCount { get; }
+
+    // The look of the scroll bars of boxes in the message
+    public ScrollbarKind ScrollbarKind { get; }
+
+    // Whether the user can fill out forms.
+    public bool InputEnabled { get; }
+
+    // The words in form fields
+    public FieldTexts FieldTexts { get; }
+
     public PageSettings(
         double width,
         double windowHeight,
@@ -50,8 +67,18 @@ internal sealed class PageSettings : IEquatable<PageSettings>
         DarkPalette? darkPalette,
         FontSettings fonts,
         double fontSize,
-        string? styleSheet)
+        string? styleSheet,
+        bool playsAnimations,
+        int? animationLoopCount,
+        ScrollbarKind scrollbarKind,
+        bool inputEnabled,
+        FieldTexts fieldTexts)
     {
+        ScrollbarKind = scrollbarKind;
+        InputEnabled = inputEnabled;
+        FieldTexts = fieldTexts;
+        PlaysAnimations = playsAnimations;
+        AnimationLoopCount = animationLoopCount;
         Width = width;
         WindowHeight = windowHeight;
         Scaling = scaling;
@@ -72,7 +99,8 @@ internal sealed class PageSettings : IEquatable<PageSettings>
             (float)(Width / Zoom),
             (float)(WindowHeight / Zoom),
             pixelRatio: pixelRatio,
-            isDark: IsDark);
+            isDark: IsDark,
+            hasReducedMotion: !PlaysAnimations);
         return new StyleEnvironment(media, null, measurer, (float)FontSize, zoom: pixelRatio);
     }
 
@@ -87,7 +115,12 @@ internal sealed class PageSettings : IEquatable<PageSettings>
             && Equals(DarkPalette, other.DarkPalette)
             && Fonts.Equals(other.Fonts)
             && FontSize == other.FontSize
-            && StyleSheet == other.StyleSheet;
+            && StyleSheet == other.StyleSheet
+            && PlaysAnimations == other.PlaysAnimations
+            && AnimationLoopCount == other.AnimationLoopCount
+            && ScrollbarKind == other.ScrollbarKind
+            && InputEnabled == other.InputEnabled
+            && FieldTexts == other.FieldTexts;
     }
 
     public override bool Equals(object? obj)
@@ -97,6 +130,14 @@ internal sealed class PageSettings : IEquatable<PageSettings>
 
     public override int GetHashCode()
     {
-        return HashCode.Combine(Width, WindowHeight, Scaling, Zoom, IsDark, HashCode.Combine(DarkPalette, Fonts, StyleSheet), FontSize);
+        return HashCode.Combine(
+            Width,
+            WindowHeight,
+            Scaling,
+            Zoom,
+            IsDark,
+            HashCode.Combine(DarkPalette, Fonts, StyleSheet),
+            FontSize,
+            HashCode.Combine(PlaysAnimations, AnimationLoopCount, ScrollbarKind, InputEnabled, FieldTexts));
     }
 }

@@ -8,6 +8,6 @@ internal enum InlineTextKind : byte
     // A tab, or an invisible character that influences the line breaks
     FlowControl,
 
-    // The bullet of a list, which the painter draws without a font
+    // The bullet of a list, which does not need a font
     SymbolMarker,
 }

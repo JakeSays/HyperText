@@ -13,4 +13,9 @@ internal sealed class BlurFilter : PaintFilter
     {
         Deviation = deviation;
     }
+
+    protected override PaintRect Extend(PaintRect source)
+    {
+        return AddBlur(source, Deviation);
+    }
 }

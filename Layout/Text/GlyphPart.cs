@@ -36,22 +36,25 @@ internal readonly struct GlyphPart
         return Run.Glyphs[Start + index].Character + _distance;
     }
 
-    // The glyphs for some of the characters. They are always beside each other.
-    public GlyphPart Slice(int startCharacter, int endCharacter)
+    // The glyphs for some of the characters. They are always beside each other, because the characters have the order of the text or the opposite one.
+    public GlyphPart Slice(int startCharacter, int endCharacter, bool isRightToLeft)
     {
-        var first = 0;
-        while (first < Count && (GetCharacter(first) < startCharacter || GetCharacter(first) >= endCharacter))
-        {
-            first++;
-        }
+        var left = isRightToLeft
+            ? endCharacter
+            : startCharacter;
+        var right = isRightToLeft
+            ? startCharacter
+            : endCharacter;
+        var first = CountGlyphsBefore(left, isRightToLeft);
+        return new GlyphPart(Run, Start + first, CountGlyphsBefore(right, isRightToLeft) - first, _distance);
+    }
 
-        var last = Count;
-        while (last > first && (GetCharacter(last - 1) < startCharacter || GetCharacter(last - 1) >= endCharacter))
-        {
-            last--;
-        }
-
-        return new GlyphPart(Run, Start + first, last - first, _distance);
+    // Whether a glyph is on the left side of the place in front of a character.
+    public bool IsBefore(int index, int character, bool isRightToLeft)
+    {
+        return isRightToLeft
+            ? GetCharacter(index) >= character
+            : GetCharacter(index) < character;
     }
 
     // The same glyphs for characters at other places of the text
@@ -85,6 +88,27 @@ internal readonly struct GlyphPart
             && glyph.IsSafeToBreakBefore == otherGlyph.IsSafeToBreakBefore
             && offset.X == otherOffset.X
             && offset.Y == otherOffset.Y;
+    }
+
+    // A run can have a million glyphs and as many lines, so this must not look at all of them.
+    private int CountGlyphsBefore(int character, bool isRightToLeft)
+    {
+        var low = 0;
+        var high = Count;
+        while (low < high)
+        {
+            var middle = low + ((high - low) / 2);
+            if (IsBefore(middle, character, isRightToLeft))
+            {
+                low = middle + 1;
+            }
+            else
+            {
+                high = middle;
+            }
+        }
+
+        return low;
     }
 
     private GlyphOffset GetOffset(int index)

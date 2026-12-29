@@ -16,6 +16,9 @@ namespace Std.Html.Layout.Inline;
 // A part of the inline content of a block: a piece of text with the same style, a box, or the start or end of an element.
 internal sealed class InlineItem
 {
+    // The style in the first line if it differs from that of the node, or null
+    private ComputedStyle? _lineStyle;
+
     public InlineItemKind Kind { get; }
 
     public InlineTextKind TextKind { get; set; }
@@ -32,7 +35,7 @@ internal sealed class InlineItem
 
     public LayoutNode Node { get; }
 
-    public ComputedStyle Style => Node.Style;
+    public ComputedStyle Style => _lineStyle ?? Node.Style;
 
     public SpaceCollapse EndCollapse { get; set; }
 
@@ -45,7 +48,7 @@ internal sealed class InlineItem
     // Whether the item does not make a line visible.
     public bool IsEmpty { get; set; }
 
-    // Whether the item also can be in a block without lines.
+    // Whether the item can also be in a block that does not have lines.
     public bool IsBlockLevel { get; set; }
 
     // Whether an inline element needs a box, because its text alone does not tell its effect on the line.
@@ -79,6 +82,7 @@ internal sealed class InlineItem
             case InlineItemKind.Text:
             case InlineItemKind.Control:
             case InlineItemKind.Atomic:
+            case InlineItemKind.InitialLetter:
             case InlineItemKind.BlockInInline:
                 break;
             case InlineItemKind.OpenTag:
@@ -95,6 +99,9 @@ internal sealed class InlineItem
                 break;
             case InlineItemKind.ListMarker:
             case InlineItemKind.BidiControl:
+            case InlineItemKind.OpenRubyColumn:
+            case InlineItemKind.CloseRubyColumn:
+            case InlineItemKind.RubyPlaceholder:
                 IsEmpty = true;
                 break;
             default:
@@ -111,6 +118,21 @@ internal sealed class InlineItem
         End = offset;
         Shape = null;
         return rest;
+    }
+
+    // Creates the same item for the first line, where it has another style, and where "text-transform" can change the number of characters.
+    public InlineItem CreateForFirstLine(ComputedStyle style, int start, int end)
+    {
+        var item = (InlineItem)MemberwiseClone();
+        item._lineStyle = style;
+        item.Start = start;
+        item.End = end;
+        if (Kind is InlineItemKind.OpenTag)
+        {
+            item.NeedsFragment |= ((LayoutInline)Node).NeedsFragmentFor(style);
+        }
+
+        return item;
     }
 
     public override string ToString()

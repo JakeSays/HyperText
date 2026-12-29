@@ -15,9 +15,6 @@ namespace Std.Html.Style.Scoping;
 // nothing but valid rules, because a text that only another program understands could affect the rest of the other document.
 internal sealed class StyleScoper
 {
-    // Style sheets can import each other in a circle.
-    private const int MaximumImportDepth = 32;
-
     private const char BlockStart = '{';
     private const char BlockEnd = '}';
 
@@ -182,7 +179,7 @@ internal sealed class StyleScoper
     // The rules of the other file replace the reference.
     private void WriteImport(CssImportRule import)
     {
-        if (_importDepth >= MaximumImportDepth
+        if (_importDepth >= _engine.Options.MaximumImportDepth
             || StyleAddresses.Resolve(_engine.Document, import.Address) is not { } address
             || _engine.ExternalSheets.Find(address) is not { } sheet)
         {

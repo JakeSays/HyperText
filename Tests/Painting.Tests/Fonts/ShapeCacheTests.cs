@@ -74,7 +74,32 @@ public sealed class ShapeCacheTests
     [InlineData("\u0628\u064Eone", 2, 5, false)]
     public void ConnectedLettersInfluenceTheirNeighbors(string text, int start, int end, bool isIndependent)
     {
-        Assert.Equal(isIndependent, ShapeCache.IsIndependent(text, start, end));
+        Assert.Equal(isIndependent, ShapeCache.IsIndependent(text, start, end, LineEdges.None));
+    }
+
+    [Theory]
+    [InlineData("a\u300Cb\u300D", 1, 4, 0, true)]
+    [InlineData("(\u300Cb\u300D", 1, 4, 0, false)]
+    [InlineData("a\u300Cb\u300D)", 1, 4, 0, false)]
+    [InlineData("(b)", 1, 2, 0, true)]
+    [InlineData("a\u300Cb\u300D", 1, 4, 1, true)]
+    [InlineData("a\u300Cb\u300D", 1, 4, 2, false)]
+    [InlineData("a\u300Cb\u300D", 1, 4, 4, false)]
+    [InlineData("abc", 1, 2, 4, true)]
+    public void PunctuationDependsOnNeighborsAndEdges(string text, int start, int end, int edges, bool isIndependent)
+    {
+        Assert.Equal(isIndependent, ShapeCache.IsIndependent(text, start, end, (LineEdges)edges));
+    }
+
+    // Beyond the limit, the cache starts again, so it only affects the speed.
+    [Theory]
+    [InlineData(0)]
+    [InlineData(5)]
+    public void LimitDoesNotChangeGlyphs(int maximumLength)
+    {
+        var fonts = new SkiaFontProvider(maximumCachedLength: maximumLength);
+        fonts.KeepShapes();
+        CheckAllParts(fonts, "ab, ab ab", false);
     }
 
     private static SkiaFontProvider CreateFonts()

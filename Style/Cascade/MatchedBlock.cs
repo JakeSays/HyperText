@@ -1,16 +1,23 @@
 using System;
 using Std.Html.Css.Selectors;
+using Std.Html.Dom;
 
 namespace Std.Html.Style.Cascade;
 
 // Declarations that apply to an element, together with everything that decides which of them wins.
 internal readonly struct MatchedBlock : IEquatable<MatchedBlock>
 {
-    // The order of a "style" attribute among the layers. It is above all of them.
-    public const int InlineLayer = int.MaxValue;
+    // The order of the changes that another position makes to the values of all others
+    public const int FlipLayer = int.MaxValue;
+
+    // The order of an "@position-try" rule among the layers. The change comes after it.
+    public const int PositionLayer = FlipLayer - 1;
+
+    // The order of a "style" attribute. It is above all layers of the style sheets.
+    public const int InlineLayer = PositionLayer - 1;
 
     // The order of rules that do not belong to a layer.
-    public const int NoLayer = int.MaxValue - 1;
+    public const int NoLayer = InlineLayer - 1;
 
     // The distance of rules that do not belong to a scope. Every scope is closer.
     public const int NoScope = int.MaxValue;
@@ -33,8 +40,20 @@ internal readonly struct MatchedBlock : IEquatable<MatchedBlock>
     // The place among all rules of the tree. A later one wins.
     public int Position { get; }
 
-    public MatchedBlock(StyleBlock block, StyleOrigin origin, int treeDepth, int layer, CssSpecificity specificity, int scopeDistance, int position)
+    // The document or shadow root with the style sheet, or null for the default ones and that of the host. The names of functions relate to it.
+    public ContainerNode? Tree { get; }
+
+    public MatchedBlock(
+        StyleBlock block,
+        StyleOrigin origin,
+        int treeDepth,
+        int layer,
+        CssSpecificity specificity,
+        int scopeDistance,
+        int position,
+        ContainerNode? tree = null)
     {
+        Tree = tree;
         Block = block;
         Origin = origin;
         TreeDepth = treeDepth;
@@ -49,9 +68,10 @@ internal readonly struct MatchedBlock : IEquatable<MatchedBlock>
     {
         if (Origin != other.Origin)
         {
-            return isImportant
-                ? other.Origin.CompareTo(Origin)
-                : Origin.CompareTo(other.Origin);
+            // The method "CompareTo" of an enum would create objects.
+            return Origin > other.Origin == isImportant
+                ? -1
+                : 1;
         }
 
         if (TreeDepth != other.TreeDepth)
@@ -81,10 +101,24 @@ internal readonly struct MatchedBlock : IEquatable<MatchedBlock>
             : Position.CompareTo(other.Position);
     }
 
+    // Whether the usual declarations of this block lose because of their layer or their origin. Those with "!important" are in reverse
+    // order, but a word such as "revert-layer" still relates to this one.
+    public bool IsInLowerLayer(in MatchedBlock other)
+    {
+        if (Origin != other.Origin)
+        {
+            return Origin < other.Origin;
+        }
+
+        return TreeDepth != other.TreeDepth
+            ? TreeDepth > other.TreeDepth
+            : Layer < other.Layer;
+    }
+
     // The specificity does not matter here: blocks in the same order with the same layers have the same result.
     public bool Equals(MatchedBlock other)
     {
-        return Block == other.Block && Origin == other.Origin && TreeDepth == other.TreeDepth && Layer == other.Layer;
+        return Block == other.Block && Origin == other.Origin && TreeDepth == other.TreeDepth && Layer == other.Layer && Tree == other.Tree;
     }
 
     public override bool Equals(object? obj)

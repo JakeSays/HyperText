@@ -1,4 +1,5 @@
 using Std.Html.Dom;
+using Std.Html.Editing.Content;
 
 namespace Std.Html.Editing.Commands;
 
@@ -20,7 +21,12 @@ internal sealed class MoveSelectionCommand : ContentCommand
     // The content cannot move into itself.
     protected override bool CanChange(EditSession session)
     {
-        return !session.IsCollapsed && (_target.CompareTo(session.Start) < 0 || _target.CompareTo(session.End) > 0);
+        var isInSelection = session.FindCells() is { } range
+            ? range.Contains(_target.Node)
+            : _target.CompareTo(session.Start) >= 0 && _target.CompareTo(session.End) <= 0;
+        return !session.IsCollapsed
+            && !isInSelection
+            && NestingLevels.Count(_target.Node) + InsertContentCommand.CountLevels(session, _markup) <= session.Options.MaximumTreeDepth;
     }
 
     protected override void Change(EditSession session)

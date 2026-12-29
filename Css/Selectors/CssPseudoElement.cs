@@ -29,6 +29,12 @@ internal enum CssPseudoElement : byte
     PickerIcon,
     Placeholder,
     ScrollButton,
+
+    // The four boxes for "::scroll-button()". A selector only contains the general element above, with a direction as its argument.
+    ScrollButtonBlockStart,
+    ScrollButtonInlineStart,
+    ScrollButtonInlineEnd,
+    ScrollButtonBlockEnd,
     ScrollMarker,
     ScrollMarkerGroup,
     SearchText,

@@ -155,16 +155,26 @@ public sealed partial class InputElement
         _isChecked = null;
         _isCheckedStateDirty = false;
         _files = [];
-        IsLastChangeByUser = false;
+        _dateParts = null;
+        HasBadInput = false;
+        ForgetTypedText();
         WasChangedByUser = false;
         Document.CompleteStateChange(this);
         RadioGroups.SeparateIfNecessary(this);
     }
 
+    internal override void ChangeValueByUser(string text)
+    {
+        base.ChangeValueByUser(text);
+        HasBadInput = FieldKind is FieldKind.Number && text is not "" && Value is "";
+    }
+
     private protected override void ReplaceValue(string value)
     {
         _value = Sanitize(value);
-        IsLastChangeByUser = false;
+        _dateParts = null;
+        HasBadInput = false;
+        ForgetTypedText();
         Document.CompleteStateChange(this);
     }
 
@@ -209,6 +219,7 @@ public sealed partial class InputElement
             return;
         }
 
+        _dateParts = null;
         Document.HasRadioButtons |= newKind is FieldKind.RadioButton;
         var hadValue = FieldRules.GetValueMode(oldKind) is FieldValueMode.Value;
         var mode = FieldRules.GetValueMode(newKind);

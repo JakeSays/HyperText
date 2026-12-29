@@ -1,5 +1,8 @@
+using Std.Html.Css;
 using Std.Html.Css.Selectors;
 using Std.Html.Dom;
+using Std.Html.Dom.Elements;
+using Std.Html.Layout.Constraints;
 using Std.Html.Layout.Styles;
 using Std.Html.Style;
 using Std.Html.Style.Values;
@@ -11,15 +14,60 @@ internal sealed class LayoutInline : LayoutContainer
 {
     public override bool IsInlineLevel => true;
 
-    // Whether absolute boxes inside relate to this element.
-    public bool ContainsAbsoluteBoxes => Style.IsPositioned;
+    // Inline elements ignore transforms.
+    public override bool ContainsFixedBoxes => Style.HasFilter;
 
-    // Whether the element needs a fragment of its own in each line. Without borders and the like, its content is enough.
-    public bool NeedsFragment => Style.HasBoxDecoration || Style.HasMarginOrPadding || Style.HasGroupEffect || ContainsAbsoluteBoxes;
+    public override bool ContainsAbsoluteBoxes => Style.IsPositioned || ContainsFixedBoxes;
+
+    // Whether the element contains text with annotations above or below it, like the element "ruby".
+    public bool IsRuby => Style.Box.Display is { IsInline: true, Inside: CssValueKeyword.Ruby };
+
+    // Whether the element is such an annotation, like the element "rt".
+    public bool IsRubyAnnotation => Style.Box.Display.Outside is CssValueKeyword.RubyText;
+
+    // Whether the element needs a fragment of its own in each line. If it does not have borders and the like, its content is enough.
+    public bool NeedsFragment => NeedsFragmentFor(Style);
+
+    // A PDF file needs the areas of links.
+    private bool IsPrintedLink => Tree.IsPrint && Source is AnchorElement && PseudoElement is null;
+
+    // Whether this is generated content in a ruby annotation. In Chrome, such content always has a fragment, and the padding of the annotation then does
+    // not count.
+    private bool IsAnnotationPart
+    {
+        get
+        {
+            if (PseudoElement is not (CssPseudoElement.Before or CssPseudoElement.After))
+            {
+                return false;
+            }
+
+            var element = Parent as LayoutInline;
+            while (element is { IsRubyAnnotation: false })
+            {
+                element = element.Parent as LayoutInline;
+            }
+
+            return element is not null;
+        }
+    }
 
     public LayoutInline(LayoutTree tree, Node? source, ComputedStyle style, CssPseudoElement? pseudoElement = null)
         : base(tree, source, style, pseudoElement)
     {
+    }
+
+    // The same with the style of the first line, which can differ
+    public bool NeedsFragmentFor(ComputedStyle style)
+    {
+        return style.HasBoxDecoration
+            || style.HasMarginOrPadding
+            || style.HasGroupEffect
+            || style.TextBoxTrims is not TextBoxTrims.None
+            || ContainsAbsoluteBoxes
+            || IsPrintedLink
+            || IsAnchor
+            || IsAnnotationPart;
     }
 
     // A block inside of an inline element gets an anonymous block, which is a line of its own.

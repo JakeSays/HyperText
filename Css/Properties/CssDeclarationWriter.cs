@@ -11,7 +11,7 @@ namespace Std.Html.Css.Properties;
 // Writes declarations as the text of a "style" attribute. It uses shorthands such as "margin" and "border", because the result
 // is shorter, and because some mail programs do not know the properties for single parts.
 //
-// An implicit declaration only completes a shorthand. It tells that the property has its initial value without a declaration.
+// An implicit declaration only completes a shorthand. It tells that the property has its initial value although the declaration is missing.
 internal sealed class CssDeclarationWriter
 {
     // An implicit declaration of these properties helps to write a shorthand.

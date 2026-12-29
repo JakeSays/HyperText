@@ -15,7 +15,7 @@ public sealed class ImageAnimationTests
     private static readonly SKColor Green = new(0, 0xFF, 0);
     private static readonly SKColor Blue = new(0, 0, 0xFF);
 
-    private readonly ImageAnimation _animation = Create(0);
+    private readonly FrameAnimation _animation = Create(0);
     private TimeSpan _now;
 
     [Fact]
@@ -136,14 +136,14 @@ public sealed class ImageAnimationTests
         Assert.Equal(Red, Draw(_animation));
     }
 
-    private static ImageAnimation Create(int? repetitions)
+    private static FrameAnimation Create(int? repetitions)
     {
         const long MaximumPixelCount = 1000;
         var file = new GifBuilder(2, 2, repetitions).Add(1, FrameTime).Add(2, FrameTime).Add(3, FrameTime).Build();
         return ImageDecoder.Decode(file, MaximumPixelCount)!.Animation!;
     }
 
-    private static SKColor Draw(ImageAnimation animation)
+    private static SKColor Draw(FrameAnimation animation)
     {
         using var frame = animation.GetCurrentFrame();
         using var bitmap = SKBitmap.FromImage(frame.Pixels);
@@ -151,7 +151,7 @@ public sealed class ImageAnimationTests
     }
 
     // Draws the image for the first time.
-    private void Start(ImageAnimation animation)
+    private void Start(FrameAnimation animation)
     {
         Draw(animation);
         Assert.False(animation.Update(_now, true, null));
@@ -159,7 +159,7 @@ public sealed class ImageAnimationTests
     }
 
     // Lets the time pass until the next frame. Another thread prepares it, which needs a moment.
-    private void Continue(ImageAnimation animation, int? loopCount = null, bool playsAutomatically = true)
+    private void Continue(FrameAnimation animation, int? loopCount = null, bool playsAutomatically = true)
     {
         const int MaximumSeconds = 10;
         _now += TimeSpan.FromMilliseconds(FrameTime);

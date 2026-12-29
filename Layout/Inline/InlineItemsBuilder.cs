@@ -9,6 +9,7 @@ using System.Text;
 using Std.Html.Css;
 using Std.Html.Css.Values;
 using Std.Html.Layout.Boxes;
+using Std.Html.Layout.Constraints;
 using Std.Html.Layout.Positions;
 using Std.Html.Layout.Styles;
 using Std.Html.Layout.Text;
@@ -44,8 +45,14 @@ internal sealed class InlineItemsBuilder
     private readonly LayoutTree _tree;
     private readonly TextMapBuilder? _map;
 
+    // Whether all characters share the place of a single one, so that they stay in one line.
+    private bool _isCombinedText;
+
+    // The number of ruby elements and annotations around the current place
+    private int _rubyDepth;
+
     // The last character before the current content, for "text-transform: capitalize"
-    private char _previousCharacter = ' ';
+    private Rune _previousCharacter = TextTransformer.Space;
 
     public List<InlineItem> Items => _items;
 
@@ -56,11 +63,25 @@ internal sealed class InlineItemsBuilder
 
     public bool HasFloats { get; private set; }
 
+    public bool HasInitialLetter { get; private set; }
+
     // Whether the order of the characters on the screen can differ from that in the text.
     public bool NeedsBidi { get; private set; }
 
     // Whether each paragraph finds its direction from its text.
     public bool HasPlainTextDirection { get; private set; }
+
+    // Whether an element has its edges in each of its lines.
+    public bool HasClonedEdges { get; private set; }
+
+    // Whether ruby annotations or emphasis marks need room above or below the lines.
+    public bool HasAnnotations { get; private set; }
+
+    // Whether the content has ruby elements, even if they lack annotations.
+    public bool HasRuby { get; private set; }
+
+    // Whether a line break in the text only results in a space, as in ruby text. See https://drafts.csswg.org/css-ruby/#anon-gen-unbreak.
+    private bool IgnoresLineBreaks => _isCombinedText || _rubyDepth > 0;
 
     // The map also collects where the characters come from. The layout does not need this.
     public InlineItemsBuilder(LayoutTree tree, TextMapBuilder? map = null)
@@ -71,6 +92,7 @@ internal sealed class InlineItemsBuilder
 
     public void Add(LayoutBlock block)
     {
+        _isCombinedText = block.IsCombinedText;
         EnterBlock(block);
         foreach (var child in block.Children)
         {
@@ -124,6 +146,10 @@ internal sealed class InlineItemsBuilder
             case LayoutBlock { IsBlockInInline: true }:
                 AddBlockInInline(node, parent);
                 break;
+            case LayoutBlock { IsInitialLetter: true }:
+                AddOpaque(InlineItemKind.InitialLetter, node, ObjectReplacement);
+                HasInitialLetter = true;
+                break;
             case LayoutBox:
                 AddAtomic(node);
                 break;
@@ -150,7 +176,15 @@ internal sealed class InlineItemsBuilder
     {
         if (node.Kind is LayoutTextKind.BreakOpportunity)
         {
-            AddBreakOpportunity(node);
+            if (_isCombinedText)
+            {
+                AddPlainText([ZeroWidthSpace], node, InlineItemKind.Text);
+            }
+            else
+            {
+                AddBreakOpportunity(node);
+            }
+
             return;
         }
 
@@ -196,7 +230,7 @@ internal sealed class InlineItemsBuilder
         {
             AddPreserved(text, node);
         }
-        else if (node.Style.PreservesBreaks)
+        else if (node.Style.PreservesBreaks && !IgnoresLineBreaks)
         {
             AddWithBreaks(text, node);
         }
@@ -408,7 +442,7 @@ internal sealed class InlineItemsBuilder
     // A line can end after spaces at its start, which the rules for line breaks do not allow.
     private void AddLeadingSpaces(ReadOnlySpan<char> text, LayoutText node, ref int start)
     {
-        if (!node.Style.WrapsLines || start >= text.Length || text[start] != ' ')
+        if (!node.Style.WrapsLines || _isCombinedText || start >= text.Length || text[start] != ' ')
         {
             return;
         }
@@ -451,6 +485,12 @@ internal sealed class InlineItemsBuilder
 
     private void AddForcedBreak(LayoutText node, bool collapsesSpaces)
     {
+        if (IgnoresLineBreaks)
+        {
+            AddPlainText(" ", node, InlineItemKind.Text);
+            return;
+        }
+
         if (collapsesSpaces)
         {
             RemoveTrailingSpaceIfExists();
@@ -571,7 +611,11 @@ internal sealed class InlineItemsBuilder
             EnterBidi(null, block, style, LeftToRightIsolate, RightToLeftIsolate, EndOfIsolate);
         }
 
-        switch (style.Box.UnicodeBidi)
+        // A text with an old encoding can already have the order of the screen.
+        var unicodeBidi = style.HasVisualOrder
+            ? CssValueKeyword.BidiOverride
+            : style.Box.UnicodeBidi;
+        switch (unicodeBidi)
         {
             case CssValueKeyword.Normal:
             case CssValueKeyword.Embed:
@@ -590,6 +634,8 @@ internal sealed class InlineItemsBuilder
                 throw new InvalidOperationException("The value of the property \"unicode-bidi\" is not defined.");
         }
 
+        HasAnnotations |= style.HasEmphasisMarks;
+
         // A list item is as high as a line, even if it is empty.
         if (block.IsListItem && style.List.ListStyleType is not CssKeywordValue { Keyword: CssValueKeyword.None })
         {
@@ -600,7 +646,10 @@ internal sealed class InlineItemsBuilder
     private void EnterInline(LayoutInline node)
     {
         var style = node.Style;
-        switch (style.Box.UnicodeBidi)
+        var unicodeBidi = style.HasVisualOrder
+            ? CssValueKeyword.Normal
+            : style.Box.UnicodeBidi;
+        switch (unicodeBidi)
         {
             case CssValueKeyword.Normal:
                 break;
@@ -625,7 +674,14 @@ internal sealed class InlineItemsBuilder
                 throw new InvalidOperationException("The value of the property \"unicode-bidi\" is not defined.");
         }
 
+        HasAnnotations |= style.HasEmphasisMarks;
+        if (node.IsRubyAnnotation)
+        {
+            EnterAnnotation(node);
+        }
+
         AddOpaque(InlineItemKind.OpenTag, node);
+        HasClonedEdges |= style.Border.BoxDecorationBreak is CssValueKeyword.Clone;
         var box = new OpenBox(_items.Count - 1, style, _tree.Fonts.GetMetrics(style));
 
         // An element needs a box if something inside is at another height.
@@ -635,14 +691,86 @@ internal sealed class InlineItemsBuilder
         }
 
         _openBoxes.Add(box);
+        if (node.IsRuby)
+        {
+            OpenRubyColumn(node, node);
+            _rubyDepth++;
+        }
+        else if (node.IsRubyAnnotation)
+        {
+            AddOpaque(InlineItemKind.RubyPlaceholder, node);
+        }
+    }
+
+    // An annotation outside of a ruby element belongs to an empty base text.
+    private void EnterAnnotation(LayoutInline annotation)
+    {
+        HasAnnotations = true;
+        _rubyDepth++;
+        var parent = annotation.Parent!;
+        if (parent is LayoutInline { IsRuby: true })
+        {
+            AddOpaque(InlineItemKind.RubyPlaceholder, parent);
+        }
+        else
+        {
+            OpenRubyColumn(parent, annotation);
+        }
+    }
+
+    // Each annotation ends a column. Another one starts right away, and disappears again if the ruby element does not have more content.
+    private void ExitAnnotation(LayoutInline annotation)
+    {
+        _rubyDepth--;
+        var parent = annotation.Parent!;
+        AddOpaque(InlineItemKind.CloseRubyColumn, parent, EndOfIsolate);
+        if (parent is LayoutInline { IsRuby: true })
+        {
+            OpenRubyColumn(parent, parent);
+        }
+    }
+
+    // The direction is that of the second node.
+    private void OpenRubyColumn(LayoutNode node, LayoutNode directedNode)
+    {
+        HasRuby = true;
+        NeedsBidi = true;
+        var isolate = directedNode.Style.Direction.IsRightToLeft
+            ? RightToLeftIsolate
+            : LeftToRightIsolate;
+        AddOpaque(InlineItemKind.OpenRubyColumn, node, isolate);
+        AddOpaque(InlineItemKind.RubyPlaceholder, node);
+    }
+
+    private void CloseRuby(LayoutInline ruby)
+    {
+        _rubyDepth--;
+        if (_items is [.., { Kind: InlineItemKind.CloseRubyColumn }, { Kind: InlineItemKind.OpenRubyColumn } emptyColumn, { Kind: InlineItemKind.RubyPlaceholder }])
+        {
+            _text.Remove(emptyColumn.Start, emptyColumn.Length);
+            _map?.RemoveGenerated(emptyColumn.Length);
+            _items.RemoveRange(_items.Count - 2, 2);
+            return;
+        }
+
+        AddOpaque(InlineItemKind.CloseRubyColumn, ruby, EndOfIsolate);
     }
 
     private void ExitInline(LayoutInline node)
     {
+        if (node.IsRuby)
+        {
+            CloseRuby(node);
+        }
+        else if (node.IsRubyAnnotation)
+        {
+            AddOpaque(InlineItemKind.RubyPlaceholder, node);
+        }
+
         var index = _openBoxes[^1].ItemIndex;
         _openBoxes.RemoveAt(_openBoxes.Count - 1);
 
-        // An empty element also needs a box, because the page can ask for its position.
+        // An empty element also needs a box, because the page can need its position.
         if (!_items[index].NeedsFragment)
         {
             var last = _items.Count - 1;
@@ -655,6 +783,11 @@ internal sealed class InlineItemsBuilder
         }
 
         AddOpaque(InlineItemKind.CloseTag, node);
+        if (node.IsRubyAnnotation)
+        {
+            ExitAnnotation(node);
+        }
+
         Exit(node);
     }
 
@@ -784,6 +917,7 @@ internal sealed class InlineItemsBuilder
                 || !child._style.Edge.MarginBottom.IsZeroPixels
                 || !child._style.Edge.MarginLeft.IsZeroPixels;
             return hasMargin
+                || child._style.TextBoxTrims is not TextBoxTrims.None
                 || child._style.Box.VerticalAlign is not { IsKeyword: true, Keyword: CssValueKeyword.Baseline }
                 || _metrics.Ascent != child._metrics.Ascent
                 || _metrics.Descent != child._metrics.Descent;

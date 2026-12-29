@@ -62,6 +62,8 @@ internal sealed partial class FontStyleGroup
 
     public StyleLength TextSizeAdjust { get; set; }
 
+    public CssValueKeyword TextSpacingTrim { get; set; }
+
     public StyleLength WordSpacing { get; set; }
 
     public FontStyleGroup Clone()
@@ -102,6 +104,7 @@ internal sealed partial class FontStyleGroup
             || LetterSpacing != other.LetterSpacing
             || TextRendering != other.TextRendering
             || TextSizeAdjust != other.TextSizeAdjust
+            || TextSpacingTrim != other.TextSpacingTrim
             || WordSpacing != other.WordSpacing)
         {
             return StyleChange.Layout;

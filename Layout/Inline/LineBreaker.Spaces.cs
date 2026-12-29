@@ -3,6 +3,7 @@
 // found in the LICENSE file.
 // Modifications Copyright (c) Jake Helfert.
 
+using System.Collections.Generic;
 using Std.Html.Layout.Geometry;
 using Std.Html.Layout.Styles;
 using Std.Html.Layout.Text;
@@ -12,6 +13,9 @@ namespace Std.Html.Layout.Inline;
 // The spaces at the end of a line.
 internal sealed partial class LineBreaker
 {
+    // The ruby columns around the part with the space at the end of the line, from the inside to the outside
+    private readonly List<LinePart> _trailingSpaceColumns = [];
+
     private void HandleTrailingSpaces(InlineItem item, ShapedText shape)
     {
         if (!_wraps)
@@ -125,7 +129,15 @@ internal sealed partial class LineBreaker
             part.InlineSize = LayoutUnit.Zero;
         }
 
-        if (wasSaturated)
+        foreach (var columnPart in _trailingSpaceColumns)
+        {
+            var column = columnPart.RubyColumn!;
+            column.BaseLine.Width = column.BaseLine.ComputeWidth();
+            column.BaseLine.UpdateTextAlign();
+            columnPart.InlineSize = column.Width;
+        }
+
+        if (wasSaturated || _trailingSpaceColumns.Count > 0)
         {
             _position = _line.ComputeWidth();
         }
@@ -160,13 +172,22 @@ internal sealed partial class LineBreaker
             return LayoutUnit.Zero;
         }
 
-        return _shapeWithoutSpace is null
+        var width = _shapeWithoutSpace is null
             ? _trailingSpacePart.InlineSize
             : _trailingSpacePart.InlineSize - _shapeWithoutSpace.SnappedWidth;
+        foreach (var part in _trailingSpaceColumns)
+        {
+            // A wide annotation can still need the room of the space.
+            var column = part.RubyColumn!;
+            width = part.InlineSize - LayoutUnit.Max(column.BaseLine.Width - width, column.Annotation.Width);
+        }
+
+        return width;
     }
 
     private void FindTrailingSpace()
     {
+        _trailingSpaceColumns.Clear();
         if (_trailingSpace is not TrailingSpaceState.Unknown and not TrailingSpaceState.Collapsible)
         {
             _trailingSpacePart = null;
@@ -174,10 +195,34 @@ internal sealed partial class LineBreaker
         }
 
         _trailingSpace = TrailingSpaceState.None;
-        var parts = _line.Parts;
+        if (!FindTrailingSpace(_line))
+        {
+            _trailingSpacePart = null;
+        }
+    }
+
+    // Returns false if the line does not have any content that decides about the space.
+    private bool FindTrailingSpace(LineInfo line)
+    {
+        var parts = line.Parts;
         for (var i = parts.Count - 1; i >= 0; i--)
         {
             var part = parts[i];
+            if (part.RubyColumn is { BaseLine: var baseLine })
+            {
+                if (!FindTrailingSpace(baseLine))
+                {
+                    continue;
+                }
+
+                if (_trailingSpacePart is not null)
+                {
+                    _trailingSpaceColumns.Add(part);
+                }
+
+                return true;
+            }
+
             if (part.Item.EndCollapse is SpaceCollapse.Opaque
                 || (part.Item.Kind is InlineItemKind.Text && part.Length == 0)
                 || part.Item.IsForcedBreak)
@@ -207,17 +252,18 @@ internal sealed partial class LineBreaker
                     }
 
                     _trailingSpace = TrailingSpaceState.Collapsible;
-                    return;
+                    return true;
                 }
             }
 
-            break;
+            _trailingSpacePart = null;
+            return true;
         }
 
-        _trailingSpacePart = null;
+        return false;
     }
 
-    // The glyphs of a part without its end. The last letters can look different after that.
+    // The glyphs of a part that has lost its end. The last letters can look different after that.
     private ShapedText ShapeEnd(LinePart part, int end)
     {
         var shape = part.Shape!;

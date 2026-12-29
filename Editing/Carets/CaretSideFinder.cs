@@ -10,8 +10,8 @@ using Std.Html.Layout.Inline;
 
 namespace Std.Html.Editing.Carets;
 
-// Finds the place of the caret where texts with different directions meet. The end of a text against the direction of the paragraph is where
-// the paragraph goes on. Otherwise, the caret would jump to the other side of the text with every space, which follows the paragraph.
+// Finds the place of the caret where texts with different directions meet. The paragraph goes on at the end of a text, even if the text has the
+// other direction. Otherwise, the caret would jump to the other side of the text with every space, which follows the paragraph.
 internal sealed class CaretSideFinder
 {
     // The texts and boxes of the line from the left to the right
@@ -19,13 +19,23 @@ internal sealed class CaretSideFinder
 
     private readonly bool _isRightToLeft;
 
-    public CaretSideFinder(BoxFragment box, int lineIndex)
+    public CaretSideFinder(BoxFragment box, int lineIndex, int itemIndex)
     {
         _isRightToLeft = box.Style.Direction.IsRightToLeft;
         for (var i = lineIndex + 1; i <= lineIndex + box.Lines[lineIndex].DescendantCount; i++)
         {
             var item = box.Lines[i];
-            if (IsLeaf(item))
+            if (item.Kind is LineItemKind.Annotation)
+            {
+                // Each annotation is a line of its own. Only the one with the item counts.
+                if (i > itemIndex)
+                {
+                    break;
+                }
+
+                _leaves.Clear();
+            }
+            else if (IsLeaf(item))
             {
                 _leaves.Add(item);
             }
@@ -55,6 +65,7 @@ internal sealed class CaretSideFinder
         return item.Kind switch
         {
             LineItemKind.Line => false,
+            LineItemKind.Annotation => false,
             LineItemKind.Text => true,
             LineItemKind.GeneratedText => true,
             LineItemKind.Box => item is { Box.IsInlineBox: false, Node.IsFloatingOrAbsolute: false },

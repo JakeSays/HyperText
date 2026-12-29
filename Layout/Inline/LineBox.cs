@@ -3,7 +3,9 @@
 // found in the LICENSE file.
 // Modifications Copyright (c) Jake Helfert.
 
+using System.Collections.Generic;
 using Std.Html.Layout.Geometry;
+using Std.Html.Layout.Ruby;
 
 namespace Std.Html.Layout.Inline;
 
@@ -36,6 +38,12 @@ internal sealed class LineBox
     // The number of the box around this one, starting at one, or zero.
     public int ParentNumber { get; set; }
 
+    // The margins above and below the element. They only matter for annotations.
+    public BoxStrut Margins { get; }
+
+    // The ruby columns in the element together with their annotations, or null
+    public List<PlacedRubyColumn>? RubyColumns { get; private set; }
+
     public LayoutUnit LeftEdgeSize => MarginLeft + Borders.InlineStart + Padding.InlineStart;
 
     public LayoutUnit RightEdgeSize => MarginRight + Borders.InlineEnd + Padding.InlineEnd;
@@ -55,9 +63,9 @@ internal sealed class LineBox
             : state.HasEndEdge;
         Borders = CutEdges(state.Borders, isRightToLeft);
         Padding = CutEdges(state.Padding, isRightToLeft);
-        var margins = CutEdges(state.Margins, isRightToLeft);
-        MarginLeft = margins.InlineStart;
-        MarginRight = margins.InlineEnd;
+        Margins = CutEdges(state.Margins, isRightToLeft);
+        MarginLeft = Margins.InlineStart;
+        MarginRight = Margins.InlineEnd;
     }
 
     private LineBox(LineBox other, int start, int end)
@@ -69,6 +77,19 @@ internal sealed class LineBox
         Borders = other.Borders;
         Padding = other.Padding;
         ParentNumber = other.ParentNumber;
+    }
+
+    // Collects the ruby columns that are completely in the element. An annotation can also be outside of the element with its base text.
+    public void AddRubyColumns(List<PlacedRubyColumn> columns)
+    {
+        foreach (var column in columns)
+        {
+            if (Start <= column.Start && column.End <= End && column.Node.IsInside(Item.Node))
+            {
+                RubyColumns ??= [];
+                RubyColumns.Add(column);
+            }
+        }
     }
 
     // Creates a box for another piece of the same element, to the right of this one. The right edge moves there.

@@ -5,9 +5,11 @@
 
 using System.Collections.Generic;
 using System.Text;
-using Std.Html.Css;
+using Std.Html.Css.Selectors;
 using Std.Html.Css.Values;
+using Std.Html.Dom.Elements;
 using Std.Html.Layout.Boxes;
+using Std.Html.Layout.Fragments;
 using Std.Html.Layout.Geometry;
 using Std.Html.Layout.Styles;
 using Std.Html.Layout.Text;
@@ -21,24 +23,33 @@ internal sealed class LineTruncator
     private readonly List<LineChild> _children;
     private readonly LineBoxStack _boxes;
     private readonly LayoutBlock _block;
+    private readonly ComputedStyle _style;
     private readonly bool _isRightToLeft;
     private readonly LayoutUnit _availableWidth;
     private readonly LineMetrics _metrics;
-    private readonly string _text;
-    private readonly ShapedText _shape;
 
-    private LayoutUnit EllipsisWidth => _shape.SnappedWidth;
+    // The text after the line, from the left to the right. A text with two directions consists of several parts.
+    private readonly List<EllipsisPart> _parts = [];
 
-    private LineTruncator(LineInfo line, LayoutBlock block, FontProvider fonts, List<LineChild> children, LineBoxStack boxes)
+    private readonly LayoutUnit _ellipsisWidth;
+
+    private LineTruncator(LineInfo line, LayoutBlock block, FontProvider fonts, List<LineChild> children, LineBoxStack boxes, bool isClamped)
     {
         _children = children;
         _boxes = boxes;
         _block = block;
+        _style = line.Style;
         _isRightToLeft = line.IsRightToLeft;
         _availableWidth = line.AvailableWidth - line.TextIndent;
         _metrics = fonts.GetMetrics(line.Style).GetLineMetrics(boxes.HasCentralBaseline);
-        _text = GetText(GetStyle(block).Box.TextOverflow, fonts, line.Style);
-        _shape = fonts.Shape(_text, 0, _text.Length, line.Style, _isRightToLeft);
+        var text = isClamped
+            ? fonts.GetEllipsis(line.Style)
+            : GetText(GetStyle(block).Box.TextOverflow, fonts, line.Style);
+        AddParts(text, fonts);
+        foreach (var part in _parts)
+        {
+            _ellipsisWidth += part.Shape.SnappedWidth;
+        }
     }
 
     // Whether a line that does not fit into the block ends with an ellipsis.
@@ -50,29 +61,50 @@ internal sealed class LineTruncator
         }
 
         var style = GetStyle(block);
-        return style.HasClippedOverflow
-            && style.Box.TextOverflow is CssStringValue or CssKeywordValue { Keyword: CssValueKeyword.Ellipsis }
-            && !block.IsWindowScroller;
+        return GetScroller(block).HasClippedOverflow && style.HasEllipsis && !block.IsWindowScroller && !ContainsCaret(block);
     }
 
-    // The width is that of the line. The result can be larger, because the first letter always stays visible.
+    // The width is that of the line. The result can be larger, because the first letter always stays visible. The last argument is true for a line
+    // that the property "-webkit-line-clamp" limits, even if the line itself is not too long.
     public static LayoutUnit Truncate(
         LineInfo line,
         LayoutBlock block,
         FontProvider fonts,
         List<LineChild> children,
         LineBoxStack boxes,
-        LayoutUnit width)
+        LayoutUnit width,
+        bool isClamped)
     {
-        return new LineTruncator(line, block, fonts, children, boxes).Truncate(width);
+        return new LineTruncator(line, block, fonts, children, boxes, isClamped).Truncate(width);
     }
 
     // The content of a block with other blocks in it is in an anonymous one, which does not inherit this property.
     private static ComputedStyle GetStyle(LayoutBlock block)
     {
-        return block.IsAnonymousBlock
-            ? block.Parent!.Style
-            : block.Style;
+        if (block.IsAnonymousBlock && !block.IsColumnContent && block.Parent is LayoutBlock parent)
+        {
+            return parent.ContentStyle;
+        }
+
+        return block.ContentStyle;
+    }
+
+    // The style of the box that cuts off the lines. The text of a "textarea" element is in a block of its own, but the element itself scrolls.
+    private static ComputedStyle GetScroller(LayoutBlock block)
+    {
+        return block is { PseudoElement: CssPseudoElement.InnerElement, Source: TextAreaElement, Parent: LayoutBlock area }
+            ? area.ContentStyle
+            : GetStyle(block);
+    }
+
+    private static bool ContainsCaret(LayoutBlock block)
+    {
+        if (block.Tree.CaretElement is not { } element)
+        {
+            return false;
+        }
+
+        return block.Source == element || (block.IsAnonymousBlock && block.Parent?.Source == element);
     }
 
     private static string GetText(CssValue value, FontProvider fonts, ComputedStyle style)
@@ -102,6 +134,36 @@ internal sealed class LineTruncator
         }
 
         return output.ToString();
+    }
+
+    private void AddParts(string text, FontProvider fonts)
+    {
+        if (BidiAlgorithm.IsLeftToRight(text))
+        {
+            _parts.Add(new EllipsisPart(text, fonts.Shape(text, 0, text.Length, _style, _isRightToLeft)));
+            return;
+        }
+
+        var levels = BidiAlgorithm.ComputeLevels(text, _isRightToLeft);
+        var starts = new List<int>();
+        var partLevels = new List<byte>();
+        for (var i = 0; i < levels.Length; i++)
+        {
+            if (i == 0 || levels[i] != levels[i - 1])
+            {
+                starts.Add(i);
+                partLevels.Add(levels[i]);
+            }
+        }
+
+        foreach (var index in BidiAlgorithm.FindVisualOrder([.. partLevels]))
+        {
+            var end = index + 1 < starts.Count
+                ? starts[index + 1]
+                : text.Length;
+            var part = text[starts[index]..end];
+            _parts.Add(new EllipsisPart(part, fonts.Shape(part, 0, part.Length, _style, int.IsOddInteger(partLevels[index]))));
+        }
     }
 
     private LayoutUnit Truncate(LayoutUnit width)
@@ -150,8 +212,9 @@ internal sealed class LineTruncator
     // Returns true if the ellipsis has to follow this child.
     private bool TruncateChild(LineChild child, bool isFirst, LayoutUnit width, out LineChild? truncatedChild)
     {
+        // The box of an empty element already exists now, but the ellipsis only follows text and images.
         truncatedChild = null;
-        if (!child.HasInflowContent)
+        if (!child.HasInflowContent || child.Result?.Fragment is BoxFragment { IsInlineBox: true })
         {
             return false;
         }
@@ -168,7 +231,7 @@ internal sealed class LineTruncator
             return false;
         }
 
-        freeSpace -= EllipsisWidth;
+        freeSpace -= _ellipsisWidth;
         if (freeSpace >= size)
         {
             return true;
@@ -218,10 +281,30 @@ internal sealed class LineTruncator
     private LayoutUnit AddEllipsis(LineChild lastChild, LayoutUnit width)
     {
         var offset = _isRightToLeft
-            ? lastChild.Rect.Offset.Inline - EllipsisWidth
+            ? lastChild.Rect.Offset.Inline - _ellipsisWidth
             : lastChild.Rect.Offset.Inline + lastChild.InlineSize;
-        var rect = new LogicalRect(new LogicalOffset(offset, -_metrics.Ascent), new LogicalSize(EllipsisWidth, _metrics.Height));
-        _children.Add(LineChild.CreateEllipsis(_block, _text, _shape, rect));
-        return LayoutUnit.Max(offset + EllipsisWidth, width);
+        var partOffset = offset;
+        foreach (var part in _parts)
+        {
+            var size = new LogicalSize(part.Shape.SnappedWidth, _metrics.Height);
+            var rect = new LogicalRect(new LogicalOffset(partOffset, -_metrics.Ascent), size);
+            _children.Add(LineChild.CreateEllipsis(_block, _style, part.Text, part.Shape, rect));
+            partOffset += size.Inline;
+        }
+
+        return LayoutUnit.Max(offset + _ellipsisWidth, width);
+    }
+
+    private readonly struct EllipsisPart
+    {
+        public string Text { get; }
+
+        public ShapedText Shape { get; }
+
+        public EllipsisPart(string text, ShapedText shape)
+        {
+            Text = text;
+            Shape = shape;
+        }
     }
 }

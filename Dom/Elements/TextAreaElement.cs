@@ -50,7 +50,7 @@ public sealed partial class TextAreaElement
     internal override void Reset()
     {
         _value = null;
-        IsLastChangeByUser = false;
+        ForgetTypedText();
         WasChangedByUser = false;
         Document.CompleteStateChange(this);
     }
@@ -58,7 +58,7 @@ public sealed partial class TextAreaElement
     private protected override void ReplaceValue(string value)
     {
         _value = value;
-        IsLastChangeByUser = false;
+        ForgetTypedText();
         Document.CompleteStateChange(this);
     }
 

@@ -80,15 +80,29 @@ internal readonly struct LetterSpacing
             : spacing.ToSingle(fontSize);
     }
 
+    // The characters that browsers ignore by default, and a few others that never have a width. As in Chrome, control characters count as visible. See
+    // https://www.unicode.org/reports/tr44/#Default_Ignorable_Code_Point.
     private static bool IsInvisible(char character)
     {
         return character is
-            < ' ' or
-            (>= '\u007F' and < '\u00A0') or
+            '\f' or
+            '\r' or
             '\u00AD' or
+            '\u034F' or
+            '\u061C' or
+            '\u115F' or
+            '\u1160' or
+            '\u17B4' or
+            '\u17B5' or
+            (>= '\u180B' and <= '\u180F') or
             (>= '\u200B' and <= '\u200F') or
             (>= '\u202A' and <= '\u202E') or
+            (>= '\u2060' and <= '\u206F') or
+            '\u3164' or
+            (>= '\uFE00' and <= '\uFE0F') or
             '\uFEFF' or
+            '\uFFA0' or
+            (>= '\uFFF0' and <= '\uFFF8') or
             '\uFFFC';
     }
 }

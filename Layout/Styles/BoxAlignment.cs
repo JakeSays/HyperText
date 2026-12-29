@@ -4,7 +4,7 @@ using Std.Html.Css.Values;
 
 namespace Std.Html.Layout.Styles;
 
-// The value of a property such as "align-self" or "justify-content": a position, and what happens if the box is too large.
+// The value of a property such as "align-self" or "justify-content": a position, and a rule for boxes that are too large.
 internal readonly struct BoxAlignment : IEquatable<BoxAlignment>
 {
     // The word for the position, such as "center" or "space-between". For the last baseline, this is "last".

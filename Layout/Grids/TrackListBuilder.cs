@@ -32,7 +32,10 @@ internal sealed class TrackListBuilder
 
     public TrackList Build()
     {
-        for (var i = _isSubgrid ? 1 : 0; i < _values.Length; i++)
+        var firstValue = _isSubgrid
+            ? 1
+            : 0;
+        for (var i = firstValue; i < _values.Length; i++)
         {
             switch (_values[i])
             {

@@ -9,7 +9,7 @@ internal readonly struct ItemSide
 
     public bool IsLeft { get; }
 
-    // Whether the edge is where the item starts for a reader.
+    // Whether the item starts at this edge for a reader.
     public bool IsStart => IsLeft != Item.IsRightToLeft;
 
     public ItemSide(LineItem item, bool isLeft)

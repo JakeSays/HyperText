@@ -71,9 +71,10 @@ internal readonly struct PaintColor : IEquatable<PaintColor>
         }
 
         var maximum = FindMaximum();
-        return Shade(maximum == 0
+        var factor = maximum == 0
             ? 0
-            : MathF.Max(0, (maximum - ShadeDistance) / maximum));
+            : MathF.Max(0, (maximum - ShadeDistance) / maximum);
+        return Shade(factor);
     }
 
     // The brightness for the eye, from 0 to 1

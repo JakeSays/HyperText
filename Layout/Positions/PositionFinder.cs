@@ -3,9 +3,8 @@
 // found in the LICENSE file.
 // Modifications Copyright (c) Jake Helfert.
 
-using System;
 using System.Runtime.CompilerServices;
-using Std.Html.Css;
+using Std.Html.Css.Properties;
 using Std.Html.Dom;
 using Std.Html.Dom.Elements;
 using Std.Html.Layout.Boxes;
@@ -20,9 +19,6 @@ internal static class PositionFinder
     // A point is a rectangle with the size of one pixel.
     public static readonly PhysicalSize Pixel = new(LayoutUnit.FromPixels(1), LayoutUnit.FromPixels(1));
 
-    // Above the first line and below the last one, only Windows considers how far to the side the point is.
-    private static readonly bool UsesLineEdges = !OperatingSystem.IsWindows();
-
     // The point starts at the corner of the box. The result is null if the box does not contain any content of the document.
     public static DomPosition? Find(BoxFragment box, PhysicalOffset point)
     {
@@ -33,7 +29,7 @@ internal static class PositionFinder
 
         if (box.Node is LayoutReplaced)
         {
-            return FindBesideImage(box, point, LayoutUnit.Zero, box.Style.Direction.ToLogical(box.Size).Block);
+            return FindBesideImage(box, point, LayoutUnit.Zero, box.Style.Direction.ToLogical(box.Size).Block, box.Style.Direction.IsRightToLeft);
         }
 
         if (!box.Lines.IsEmpty)
@@ -46,13 +42,15 @@ internal static class PositionFinder
             return position;
         }
 
-        var isBlockContainer = box.Node is LayoutBlock block && (block.Kind is not (LayoutBoxKind.Flex or LayoutBoxKind.Grid) || block.Children.Count == 1);
-        return isBlockContainer
+        // As in Chrome, a flexbox with at most one element counts as a usual block.
+        var isSimpleFlexbox = box.Node is LayoutBlock { Kind: LayoutBoxKind.Flex, Source: Element element, PseudoElement: null }
+            && element.FirstElementChild == element.LastElementChild;
+        return isSimpleFlexbox || HasStackedBlocks(box.Node)
             ? FindInBlocks(box, point)
             : FindInClosestChild(box, point);
     }
 
-    // The same for a text that is at the point. The box is the one with the lines.
+    // The same for a text that is at the point. The box contains the lines.
     public static DomPosition? FindInText(LayoutText text, BoxFragment box, PhysicalOffset point)
     {
         for (var i = 0; i < box.Lines.Length; i += box.Lines[i].DescendantCount + 1)
@@ -104,15 +102,15 @@ internal static class PositionFinder
             : DomPosition.GetAfter(node);
     }
 
-    // The top and the bottom are those of the line around the image.
-    public static DomPosition? FindBesideImage(BoxFragment box, PhysicalOffset point, LayoutUnit top, LayoutUnit bottom)
+    // The top, the bottom and the direction are those of the line around the image.
+    public static DomPosition? FindBesideImage(BoxFragment box, PhysicalOffset point, LayoutUnit top, LayoutUnit bottom, bool isRightToLeft)
     {
         if (box.Node is not { Source: { } source, PseudoElement: null })
         {
             return null;
         }
 
-        var direction = box.Style.Direction;
+        var direction = new CssWritingDirection(box.Style.Direction.WritingMode, isRightToLeft);
         var place = direction.ToLogical(point, box.Size, default);
         if (place.Block < top)
         {
@@ -173,6 +171,12 @@ internal static class PositionFinder
         return null;
     }
 
+    // Whether the content of a box consists of lines, or of blocks below each other. The items of a flexbox and the parts of a formula can be anywhere.
+    private static bool HasStackedBlocks(LayoutNode node)
+    {
+        return node is LayoutBlock { Kind: not (LayoutBoxKind.Flex or LayoutBoxKind.Grid) } and not LayoutFormula { IsTextual: false };
+    }
+
     private static bool HasSource(LayoutNode node)
     {
         return node is { Source: not null, PseudoElement: null };
@@ -185,7 +189,7 @@ internal static class PositionFinder
             return node;
         }
 
-        if (node is LayoutContainer container && RuntimeHelpers.TryEnsureSufficientExecutionStack())
+        if (node is LayoutContainer container and not LayoutReplaced && RuntimeHelpers.TryEnsureSufficientExecutionStack())
         {
             foreach (var child in container.Children)
             {
@@ -201,7 +205,7 @@ internal static class PositionFinder
 
     private static LayoutNode? FindLastWithSource(LayoutNode node)
     {
-        if (node is LayoutContainer container && RuntimeHelpers.TryEnsureSufficientExecutionStack())
+        if (node is LayoutContainer container and not LayoutReplaced && RuntimeHelpers.TryEnsureSufficientExecutionStack())
         {
             for (var i = container.Children.Count - 1; i >= 0; i--)
             {
@@ -265,7 +269,7 @@ internal static class PositionFinder
 
     private static bool IsUsualCandidate(BoxFragment box)
     {
-        return box.Size.Height > LayoutUnit.Zero && box.Style.Text.Visibility is CssValueKeyword.Visible && !box.Node.IsFloatingOrAbsolute;
+        return box.Size.Height > LayoutUnit.Zero && box.Node.IsVisible && !box.Node.IsFloatingOrAbsolute;
     }
 
     private static DomPosition? FindInClosestChild(BoxFragment box, PhysicalOffset point)
@@ -279,8 +283,8 @@ internal static class PositionFinder
             if (!isUsual)
             {
                 // Other boxes only count if nothing better exists.
-                var isEmpty = child.Fragment.Children.IsEmpty && child.Fragment.Node is not LayoutBlock { Kind: not (LayoutBoxKind.Flex or LayoutBoxKind.Grid) };
-                if (hasUsualCandidate || child.Fragment.Style.Text.Visibility is not CssValueKeyword.Visible || isEmpty)
+                var isEmpty = child.Fragment.Children.IsEmpty && !HasStackedBlocks(child.Fragment.Node);
+                if (hasUsualCandidate || !child.Fragment.Node.IsVisible || isEmpty)
                 {
                     continue;
                 }
@@ -363,7 +367,7 @@ internal static class PositionFinder
             }
         }
 
-        if (!UsesLineEdges)
+        if (!box.Node.Tree.UsesLineEdges)
         {
             return lineAfter?.FindClosest(point) ?? lineBefore?.FindClosest(point);
         }

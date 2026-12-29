@@ -20,7 +20,7 @@ internal sealed class MarkerTexts
     public MarkerTexts(ContentTree tree)
     {
         _tree = tree;
-        _styles = new CounterStyles(tree.Definitions);
+        _styles = new CounterStyles(tree.Definitions, tree.Environment);
     }
 
     // The text before the first line of a paragraph. The other lines get spaces with the same length. The caller has to do this for all

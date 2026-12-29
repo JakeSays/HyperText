@@ -5,6 +5,7 @@ using Std.Html.Layout.Geometry;
 using Std.Html.Painting.Backgrounds;
 using Std.Html.Painting.Boxes;
 using Std.Html.Painting.Geometry;
+using Std.Html.Painting.Pages;
 using Std.Html.Painting.Svg;
 
 namespace Std.Html.Painting.Effects;
@@ -30,6 +31,15 @@ internal sealed class SvgEffectTarget : EffectTarget
 
     public override float FunctionScale => 1 / Style.EffectiveZoom;
 
+    public override BackgroundArea BorderArea
+    {
+        get
+        {
+            var rect = FindZoomedRect(CssValueKeyword.StrokeBox);
+            return new BackgroundArea(rect, rect, default, default, BoxSides.All, BackgroundAreaKind.Part);
+        }
+    }
+
     public SvgEffectTarget(SvgNode node)
         : base(node.Element, node.Style)
     {
@@ -52,10 +62,19 @@ internal sealed class SvgEffectTarget : EffectTarget
 
     public override BackgroundArea FindMaskArea(BackgroundLayer layer)
     {
-        var paintRect = FindZoomedRect(layer.Clip is CssValueKeyword.NoClip or CssValueKeyword.Text
+        var clip = layer.Clip is CssValueKeyword.NoClip or CssValueKeyword.Text
             ? CssValueKeyword.StrokeBox
-            : layer.Clip);
-        return new BackgroundArea(paintRect, FindZoomedRect(layer.Origin), default, default, BoxSides.All, false);
+            : layer.Clip;
+        var paintRect = FindZoomedRect(clip);
+        if (layer.Clip is CssValueKeyword.NoClip && _node is SvgForeignObject foreignObject)
+        {
+            // The content can be larger than the box.
+            var offset = foreignObject.Offset;
+            var visibleArea = PageMeasurer.MeasureVisibleArea(foreignObject.Box).Move(offset.Left.ToSingle(), offset.Top.ToSingle());
+            paintRect = visibleArea.Unite(PaintRect.FromExactRect(paintRect)).RoundUp().ToPhysicalRect();
+        }
+
+        return new BackgroundArea(paintRect, FindZoomedRect(layer.Origin), default, default, BoxSides.All, BackgroundAreaKind.Part);
     }
 
     private PhysicalRect FindZoomedRect(CssValueKeyword box)

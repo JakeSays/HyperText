@@ -5,7 +5,9 @@
 
 using Std.Html.Layout.Floats;
 using Std.Html.Layout.Geometry;
+using Std.Html.Layout.Ruby;
 using Std.Html.Layout.Styles;
+using Std.Html.Layout.Text;
 using Std.Html.Style;
 
 namespace Std.Html.Layout.Inline;
@@ -60,9 +62,19 @@ internal sealed partial class LineBreaker
             {
                 return;
             }
+
+            if (excess < LayoutUnit.Zero && part.CanBreakInside && part.RubyColumn is { } column)
+            {
+                // The break after a later part is not possible anymore, because that part is not in the line.
+                breakBefore = 0;
+                if (BreakInside(i, column))
+                {
+                    return;
+                }
+            }
         }
 
-        // Without the indentation, the first line has more room. This only counts if a floating box is beside it.
+        // The first line has more room if its indentation disappears. This only counts if a floating box is beside it.
         if (!_appliedIndent.IsZero && excess > LayoutUnit.Zero && _isFirstLine && _leadingFloats.Floats.Count > 0)
         {
             _position -= _appliedIndent;
@@ -75,6 +87,13 @@ internal sealed partial class LineBreaker
             }
         }
 
+        if (_finder.Mode is WordBreakMode.Phrase && !_ignoresPhrases && _mode is LineBreakMode.Content)
+        {
+            _ignoresPhrases = true;
+            StartAgain();
+            return;
+        }
+
         if (!_breaksWords && canBreakWords)
         {
             _breaksWords = true;
@@ -84,6 +103,8 @@ internal sealed partial class LineBreaker
 
         // Nothing fits, so the line is too wide. It ends at the first opportunity.
         _line.HasOverflow = true;
+        AllowsScores = false;
+        AllowsBalancing = false;
         if (hyphenatedPart is { } index && index < parts.Count)
         {
             _position += AddHyphen(index);
@@ -92,6 +113,13 @@ internal sealed partial class LineBreaker
         if (breakBefore > 0)
         {
             RewindAfterOverflow(breakBefore);
+            return;
+        }
+
+        if (parts is [.., { RubyColumn.End: not null }])
+        {
+            // The rest of the column has to be in the next line, although this one did not become shorter.
+            _state = LineState.Done;
             return;
         }
 
@@ -155,16 +183,35 @@ internal sealed partial class LineBreaker
         return false;
     }
 
+    // Ends the line within a ruby column. Everything after the column belongs to the next line, even if the column does not become narrower.
+    private bool BreakInside(int index, RubyColumn column)
+    {
+        var width = column.BaseLine.Width;
+        Rewind(index);
+        HandleRuby(width);
+        var baseLine = _line.Parts[^1].RubyColumn!.BaseLine;
+        var isShorter = baseLine.Width > LayoutUnit.Zero && baseLine.Width != width;
+        if (!isShorter && (index > 0 || baseLine.Next is null))
+        {
+            return false;
+        }
+
+        _state = LineState.Done;
+        return true;
+    }
+
     // The last part became shorter. Spaces after it still belong to the line.
     private void FinishAfterCut(LinePart part)
     {
-        _position = _line.ComputeWidth();
+        _position = _line.ComputeWidth() + _clonedStartSize;
         _current = part.EndPosition;
         HandleTrailingSpaces(part.Item, part.Item.Shape!);
     }
 
     private void StartAgain()
     {
+        AllowsScores = false;
+        AllowsBalancing = false;
         _state = LineState.Continue;
         if (_line.Parts.Count > 0)
         {
@@ -236,7 +283,10 @@ internal sealed partial class LineBreaker
             }
 
             _state = LineState.Done;
-            Rewind(openTagCount > 0 ? end : i);
+            var firstRemovedPart = openTagCount > 0
+                ? end
+                : i;
+            Rewind(firstRemovedPart);
             return;
         }
 
@@ -248,7 +298,7 @@ internal sealed partial class LineBreaker
         }
 
         _trailingSpace = TrailingSpaceState.Unknown;
-        _position = _line.ComputeWidth();
+        _position = _line.ComputeWidth() + _clonedStartSize;
         _state = LineState.Done;
         _line.IsLastLine |= IsAtEnd;
     }
@@ -272,7 +322,13 @@ internal sealed partial class LineBreaker
         else
         {
             _current = _line.Start;
+            if (parts is [{ RubyColumn: { } column }, ..])
+            {
+                _ruby = column.Start;
+            }
+
             _trailingSpace = TrailingSpaceState.Leading;
+            _mayHaveEndOverhang = false;
             parts.Clear();
         }
 
@@ -288,7 +344,12 @@ internal sealed partial class LineBreaker
             RestoreHyphen();
         }
 
+        // As in Chrome, the edges of an element that starts in this line count twice.
         _position = _line.ComputeWidth();
+        if (_content.HasClonedEdges && _parent is null)
+        {
+            AddClonedEdges();
+        }
     }
 
     private void RewindFloats(int end)
@@ -343,7 +404,7 @@ internal sealed partial class LineBreaker
 
             if (item.Kind is InlineItemKind.CloseTag)
             {
-                return item.Node.Parent!.Style;
+                return _content.GetOuterStyle(item);
             }
         }
 

@@ -1,6 +1,7 @@
 using Std.Html.Css.Properties;
 using Std.Html.Layout.Boxes;
 using Std.Html.Layout.Geometry;
+using Std.Html.Layout.Styles;
 
 namespace Std.Html.Layout.Fragments;
 
@@ -21,28 +22,56 @@ internal readonly struct OutOfFlowBox
     // How far relative positions moved the inline element.
     public LogicalOffset InlineContainerOffset { get; }
 
+    // Whether the first content of the box has to stay on the page where the box starts, even if this content is too high.
+    public bool RequiresContentBeforeBreaking { get; }
+
     public OutOfFlowBox(
         LayoutBox box,
         StaticPosition position,
         CssWritingDirection direction,
         LayoutInline? inlineContainer = null,
-        LogicalOffset inlineContainerOffset = default)
+        LogicalOffset inlineContainerOffset = default,
+        bool requiresContentBeforeBreaking = false)
     {
         Box = box;
         Position = position;
         Direction = direction;
         InlineContainer = inlineContainer;
         InlineContainerOffset = inlineContainerOffset;
+        RequiresContentBeforeBreaking = requiresContentBeforeBreaking;
     }
 
     public OutOfFlowBox Move(LogicalOffset distance)
     {
-        return new OutOfFlowBox(Box, Position.Move(distance), Direction, InlineContainer, InlineContainerOffset);
+        return Copy(Position.Move(distance), Direction, InlineContainer, InlineContainerOffset);
+    }
+
+    // Looks for an inline element around the box that defines its position. A box in another absolute box does not pass the lines around the
+    // latter, so nothing else notices this element.
+    public OutOfFlowBox FindContainer()
+    {
+        var node = Box.Parent;
+        while (InlineContainer is null && node is not null)
+        {
+            var isContainer = Box.Style.IsFixed
+                ? node.ContainsFixedBoxes
+                : node.ContainsAbsoluteBoxes;
+            if (isContainer)
+            {
+                return node is LayoutInline inline
+                    ? Copy(Position, Direction, inline, RelativePositions.FindInlineOffset(inline, Direction))
+                    : this;
+            }
+
+            node = node.Parent;
+        }
+
+        return this;
     }
 
     public OutOfFlowBox SetInlineContainer(LayoutInline container)
     {
-        return new OutOfFlowBox(Box, Position, Direction, container, InlineContainerOffset);
+        return Copy(Position, Direction, container, InlineContainerOffset);
     }
 
     // Uses the coordinates of another direction.
@@ -54,7 +83,7 @@ internal readonly struct OutOfFlowBox
         }
 
         var offset = direction.ToLogical(Direction.ToPhysical(InlineContainerOffset, default, default), default, default);
-        return new OutOfFlowBox(Box, Position.Convert(Direction, direction, outerSize), direction, InlineContainer, offset);
+        return Copy(Position.Convert(Direction, direction, outerSize), direction, InlineContainer, offset);
     }
 
     // Adds the offset of the content that contains the box. The relative part only counts for a box inside of the moved content.
@@ -62,9 +91,18 @@ internal readonly struct OutOfFlowBox
     {
         if (InlineContainer is not null)
         {
-            return new OutOfFlowBox(Box, Position.Move(offset), Direction, InlineContainer, InlineContainerOffset + relativeOffset);
+            return Copy(Position.Move(offset), Direction, InlineContainer, InlineContainerOffset + relativeOffset);
         }
 
         return Move(offset + relativeOffset);
+    }
+
+    private OutOfFlowBox Copy(
+        StaticPosition position,
+        CssWritingDirection direction,
+        LayoutInline? inlineContainer,
+        LogicalOffset inlineContainerOffset)
+    {
+        return new OutOfFlowBox(Box, position, direction, inlineContainer, inlineContainerOffset, RequiresContentBeforeBreaking);
     }
 }

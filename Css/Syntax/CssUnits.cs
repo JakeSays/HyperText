@@ -72,7 +72,13 @@ internal static class CssUnits
             CssMathCategory.Time => CssUnit.Second,
             CssMathCategory.Frequency => CssUnit.Hertz,
             CssMathCategory.Resolution => CssUnit.DotsPerPixel,
-            _ => CssUnit.Unknown,
+            CssMathCategory.Percentage or
+            CssMathCategory.LengthPercentage or
+            CssMathCategory.AnglePercentage or
+            CssMathCategory.Intermediate or
+            CssMathCategory.Identifier or
+            CssMathCategory.Other => CssUnit.Unknown,
+            _ => throw new ArgumentOutOfRangeException(nameof(category), category, "The category is not defined."),
         };
     }
 

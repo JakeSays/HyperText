@@ -75,6 +75,9 @@ internal sealed class ImageOverview
                 : 0;
         }
 
-        return new ImageOverview(visible / copy.Pixels.Length, visible > 0 ? dark / visible : 0);
+        var darkShare = visible > 0
+            ? dark / visible
+            : 0;
+        return new ImageOverview(visible / copy.Pixels.Length, darkShare);
     }
 }

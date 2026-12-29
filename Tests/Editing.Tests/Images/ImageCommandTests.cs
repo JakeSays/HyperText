@@ -9,8 +9,8 @@ public sealed class ImageCommandTests
     private const string Address = "cid:a";
 
     [Theory]
-    [InlineData("<p>a[]b</p>", "<p>a<img src=\"cid:a\" alt=\"c\" width=\"100\" style=\"width: 100px; height: 50px\" height=\"50\">[]b</p>")]
-    [InlineData("<p>[a]</p>", "<p><img src=\"cid:a\" alt=\"c\" width=\"100\" style=\"width: 100px; height: 50px\" height=\"50\">[]</p>")]
+    [InlineData("<p>a[]b</p>", "<p>a<img src=\"cid:a\" alt=\"c\" width=\"100\" height=\"50\" style=\"width: 100px; height: 50px\">[]b</p>")]
+    [InlineData("<p>[a]</p>", "<p><img src=\"cid:a\" alt=\"c\" width=\"100\" height=\"50\" style=\"width: 100px; height: 50px\">[]</p>")]
     public void InsertsPicture(string markup, string expected)
     {
         EditedMessage.Check(markup, expected, new InsertImageCommand(Address, 100, 50, 300, "c"));
@@ -21,7 +21,7 @@ public sealed class ImageCommandTests
     {
         EditedMessage.Check(
             "<p>[]<br></p>",
-            "<p><img src=\"cid:a\" alt=\"\" width=\"300\" style=\"width: 300px; height: 150px\" height=\"150\">[]</p>",
+            "<p><img src=\"cid:a\" alt=\"\" width=\"300\" height=\"150\" style=\"width: 300px; height: 150px\">[]</p>",
             new InsertImageCommand(Address, 1000, 500, 300, null));
     }
 

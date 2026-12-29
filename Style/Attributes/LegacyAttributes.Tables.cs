@@ -32,9 +32,10 @@ internal static partial class LegacyAttributes
                 output.AddBorderColor(CssKeywordValue.Create(CssValueKeyword.Inherit));
                 break;
             case null when GetBorderWidth(table) > 0:
-                AddCellBorder(HasBorderColor(table)
+                var cellBorder = HasBorderColor(table)
                     ? CssValueKeyword.Solid
-                    : CssValueKeyword.Inset, output);
+                    : CssValueKeyword.Inset;
+                AddCellBorder(cellBorder, output);
                 break;
         }
 
@@ -184,9 +185,10 @@ internal static partial class LegacyAttributes
 
         if (GetBorderWidth(table) > 0)
         {
-            output.AddBorderStyle(HasBorderColor(table)
+            var tableBorder = HasBorderColor(table)
                 ? CssValueKeyword.Solid
-                : CssValueKeyword.Outset);
+                : CssValueKeyword.Outset;
+            output.AddBorderStyle(tableBorder);
         }
         else if (GetRules(table) is not null)
         {
@@ -210,9 +212,10 @@ internal static partial class LegacyAttributes
 
         void AddSide(CssPropertyId property, char side)
         {
-            output.Add(property, sides.Contains(side)
+            var sideStyle = sides.Contains(side)
                 ? CssValueKeyword.Solid
-                : CssValueKeyword.Hidden);
+                : CssValueKeyword.Hidden;
+            output.Add(property, sideStyle);
         }
     }
 

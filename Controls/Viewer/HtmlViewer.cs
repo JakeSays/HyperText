@@ -5,6 +5,7 @@ using Avalonia.Input;
 using Avalonia.Layout;
 using Avalonia.VisualTree;
 using Std.Html.Controls.Messages;
+using Std.Html.Dom.Elements;
 using Std.Html.Parsing;
 
 namespace Std.Html.Controls.Viewer;
@@ -37,7 +38,7 @@ public sealed partial class HtmlViewer : MessageControl
     /// <returns>Whether the control displays all of the message.</returns>
     public Task<LoadOutcome> Load(ReadOnlyMemory<byte> content, string? charset, string? address = null)
     {
-        return LoadMessage(_ => Task.Run(() => new MessageSource(HtmlDecoder.Decode(content.Span, charset).Text)), address);
+        return LoadMessage(_ => Task.Run(() => new MessageSource(HtmlDecoder.Decode(content.Span, charset))), address);
     }
 
     /// <summary>Removes the current message, and stops the preparation of another one.</summary>
@@ -48,7 +49,49 @@ public sealed partial class HtmlViewer : MessageControl
 
     private protected override bool ProcessKey(KeyEventArgs e)
     {
-        return base.ProcessKey(e) || ProcessSelectionKey(e) || ProcessLinkKey(e) || ProcessScrollKey(e);
+        if (CurrentField is not null && Document is { IsFocusVisible: false } document)
+        {
+            document.ShowFocus();
+            UpdatePage();
+        }
+
+        if (_fieldEditor is { } editor)
+        {
+            if (_listPopup is { } suggestions && ProcessSuggestionKey(suggestions, e))
+            {
+                return true;
+            }
+
+            // All other keys produce text, or belong to the input method.
+            var leavesText = e.Key is Key.Tab or Key.PageUp or Key.PageDown && editor.CompositionStart is null;
+            return ProcessTextKey(editor, e) || (leavesText && (ProcessFocusKey(e) || ProcessScrollKey(e)));
+        }
+
+        if (_dateEditor is { } dateEditor && ProcessDateKey(dateEditor, e))
+        {
+            return true;
+        }
+
+        if (CurrentField is SelectElement select)
+        {
+            if (_listPopup is { } popup)
+            {
+                return ProcessPopupKey(popup, select, e);
+            }
+
+            if (ProcessListKey(select, e))
+            {
+                return true;
+            }
+
+            if (e.Key is Key.Space)
+            {
+                // Within a word, the space arrives later as text. In all other cases, it must not scroll the message.
+                return !_typeAhead.IsActive;
+            }
+        }
+
+        return ProcessFieldKey(e) || base.ProcessKey(e) || ProcessSelectionKey(e) || ProcessFocusKey(e) || ProcessScrollKey(e);
     }
 
     // Moves the end of the selection. If nothing is selected, it starts where the user clicked.
@@ -76,8 +119,14 @@ public sealed partial class HtmlViewer : MessageControl
         };
     }
 
+    // A box in the message comes first if the focus is in it, or if the user has clicked it.
     private bool Scroll(Key key, bool isBackward)
     {
+        if (FindScrollStart() is { } start && ScrollBoxWithKey(start, key, isBackward))
+        {
+            return true;
+        }
+
         var direction = key is Key.Left or Key.Right
             ? Orientation.Horizontal
             : Orientation.Vertical;

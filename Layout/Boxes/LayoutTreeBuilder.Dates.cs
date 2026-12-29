@@ -29,7 +29,7 @@ internal sealed partial class LayoutTreeBuilder
         if (style.FindInnerElement(PartNames.DateEditor) is { } editorStyle)
         {
             var width = MeasureDate(parts, editorStyle);
-            AddPart(input, _tree.Styles.CreateWithInlineSize(editorStyle, width), container, editor =>
+            AddPart(input, _tree.Styles.CreateWithInlineSize(editorStyle, width), PartNames.DateEditor, container, editor =>
             {
                 AddPart(input, style, PartNames.DateParts, editor, wrapper => AddDateParts(parts, input, style, wrapper));
             });

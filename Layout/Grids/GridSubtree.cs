@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Immutable;
+using Std.Html.Layout.Geometry;
 
 namespace Std.Html.Layout.Grids;
 
@@ -27,6 +28,14 @@ internal sealed class GridSubtree : IEquatable<GridSubtree>
         {
             HasIndefiniteSet |= subgrid.HasIndefiniteSet;
         }
+    }
+
+    // The same grid after a break on paper changed the size of a row. As in Chromium, the subgrids do not notice this.
+    public GridSubtree MoveRows(int firstSet, LayoutUnit distance, bool isSingleSet = false)
+    {
+        var tracks = Tracks.Copy();
+        tracks.SetTracks(tracks.GetTracks(GridAxis.Rows).Move(firstSet, distance, isSingleSet));
+        return new GridSubtree(tracks, Placement, Subgrids);
     }
 
     public bool Equals(GridSubtree? other)

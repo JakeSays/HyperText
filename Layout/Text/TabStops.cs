@@ -1,3 +1,4 @@
+using Std.Html.Css.Selectors;
 using Std.Html.Layout.Boxes;
 using Std.Html.Layout.Geometry;
 using Std.Html.Style;
@@ -21,10 +22,13 @@ internal readonly struct TabStops
         _spaceWidth = spaceWidth;
     }
 
-    // The font is that of the block, so that the text in all lines has the same places.
-    public static TabStops Create(LayoutTree tree, ComputedStyle blockStyle, ComputedStyle style)
+    // The font is that of the block, so that the text in all lines has the same places. The box of a first letter has those of the text around it.
+    public static TabStops Create(LayoutBlock block, ComputedStyle style)
     {
-        var spaceWidth = tree.Fonts.GetMetrics(blockStyle).SpaceWidth;
+        var blockStyle = block is { PseudoElement: CssPseudoElement.FirstLetter, Parent: { } parent }
+            ? parent.Style
+            : block.Style;
+        var spaceWidth = block.Tree.Fonts.GetTabSpaceWidth(blockStyle);
         var tabSize = style.Text.TabSize;
         var width = tabSize.Kind is StyleLengthKind.Number
             ? tabSize.Number * LetterSpacing.GetSpaceWidth(blockStyle, spaceWidth)

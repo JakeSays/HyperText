@@ -19,5 +19,6 @@
     <ItemGroup>
         <InternalsVisibleTo Include="Std.Html.Controls" />
         <InternalsVisibleTo Include="Std.Html.Editing.Tests" />
+        <InternalsVisibleTo Include="html-benchmarks" />
     </ItemGroup>
 </Project>

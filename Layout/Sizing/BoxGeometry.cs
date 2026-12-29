@@ -12,12 +12,19 @@ internal readonly struct BoxGeometry
 
     public BoxStrut Padding { get; }
 
+    // The room for scroll bars between the border and the padding. A size in the style includes it.
+    public BoxStrut ScrollbarRoom { get; }
+
     public BoxStrut BorderPadding => Border + Padding;
 
-    public BoxGeometry(LogicalSize borderBoxSize, BoxStrut border, BoxStrut padding)
+    // Everything around the content
+    public BoxStrut Edges => Border + Padding + ScrollbarRoom;
+
+    public BoxGeometry(LogicalSize borderBoxSize, BoxStrut border, BoxStrut padding, BoxStrut scrollbarRoom = default)
     {
         BorderBoxSize = borderBoxSize;
         Border = border;
         Padding = padding;
+        ScrollbarRoom = scrollbarRoom;
     }
 }

@@ -8,6 +8,7 @@ using System.Collections.Immutable;
 using System.Linq;
 using System.Numerics;
 using Std.Html.Painting.Geometry;
+using Std.Html.Painting.Planes;
 using Std.Html.Painting.Skia;
 
 namespace Std.Html.Painting.Pages;
@@ -23,9 +24,13 @@ internal sealed class HitPoint
     // The exact place
     public Vector2 Point { get; }
 
-    private HitPoint(Vector2 point, ImmutableArray<Vector2> corners)
+    // Leads from the coordinates of the page to those of this point.
+    public Matrix4x4 FromPage { get; }
+
+    private HitPoint(Vector2 point, ImmutableArray<Vector2> corners, Matrix4x4 fromPage)
     {
         Point = point;
+        FromPage = fromPage;
         _corners = corners;
         var minimum = corners[0];
         var maximum = corners[0];
@@ -39,16 +44,23 @@ internal sealed class HitPoint
         _isUpright = IsUpright(corners[0], corners[1]) && IsUpright(corners[1], corners[2]);
     }
 
+    // A point of the page
     public static HitPoint Create(Vector2 point)
+    {
+        return Create(point, Matrix4x4.Identity);
+    }
+
+    private static HitPoint Create(Vector2 point, Matrix4x4 fromPage)
     {
         var x = MathF.Floor(point.X);
         var y = MathF.Floor(point.Y);
-        return new HitPoint(point, [new(x, y), new(x + 1, y), new(x + 1, y + 1), new(x, y + 1)]);
+        return new HitPoint(point, [new(x, y), new(x + 1, y), new(x + 1, y + 1), new(x, y + 1)], fromPage);
     }
 
     public HitPoint Move(Vector2 distance)
     {
-        return new HitPoint(Point + distance, [.. _corners.Select(corner => corner + distance)]);
+        var matrix = FromPage * Matrix4x4.CreateTranslation(distance.X, distance.Y, 0);
+        return new HitPoint(Point + distance, [.. _corners.Select(corner => corner + distance)], matrix);
     }
 
     // The same place in the coordinates of a shape. The pixel only stays exact if it becomes smaller.
@@ -65,24 +77,23 @@ internal sealed class HitPoint
         var bounds = _bounds.Transform(matrix);
         var isSmaller = bounds.Width < SmallestWholeSize || bounds.Height < SmallestWholeSize;
         bounds = bounds.RoundToLayoutUnits();
+        var fromPage = FromPage * new Matrix4x4(matrix);
         return isSmaller
-            ? new HitPoint(point, [bounds.TopLeft, bounds.TopRight, bounds.BottomRight, bounds.BottomLeft])
-            : Create(point);
+            ? new HitPoint(point, [bounds.TopLeft, bounds.TopRight, bounds.BottomRight, bounds.BottomLeft], fromPage)
+            : Create(point, fromPage);
     }
 
     // The same place in the coordinates of a transformed box. The result is null if the user looks at the edge of the box, or if
     // the box is behind the user there.
     public HitPoint? TransformBack(Matrix4x4 matrix)
     {
+        if (matrix.IsIdentity)
+        {
+            return this;
+        }
+
         // The box is flat, so only the points in its area matter.
-        matrix.M13 = 0;
-        matrix.M23 = 0;
-        matrix.M43 = 0;
-        matrix.M31 = 0;
-        matrix.M32 = 0;
-        matrix.M33 = 1;
-        matrix.M34 = 0;
-        if (!Matrix4x4.Invert(matrix, out var inverse) || !Project(Point, inverse, out var point))
+        if (!Matrix4x4.Invert(PlaneTransform.Flatten(matrix), out var inverse) || !Project(Point, inverse, out var point))
         {
             return null;
         }
@@ -98,7 +109,14 @@ internal sealed class HitPoint
             corners.Add(place);
         }
 
-        return new HitPoint(point, corners.MoveToImmutable());
+        return new HitPoint(point, corners.MoveToImmutable(), FromPage * inverse);
+    }
+
+    // How close a point on a box is to the user. The matrix leads from the box to its container.
+    public float FindDepth(Matrix4x4 matrix)
+    {
+        var place = Vector4.Transform(new Vector4(Point, 0, 1), matrix);
+        return place.Z / place.W;
     }
 
     // Whether the area contains a part of the pixel.
@@ -128,10 +146,21 @@ internal sealed class HitPoint
         return true;
     }
 
-    // Whether the area contains the middle of the pixel. If the corners are not round, a part of the pixel is enough.
+    // Whether the area contains the middle or a corner of the pixel.
     public bool Touches(RoundedRect shape)
     {
-        return Touches(shape.Rect) && (!shape.IsRounded || SkiaPaths.Contains(PaintPath.CreateRounded(shape), _bounds.Center));
+        if (!Touches(shape.Rect))
+        {
+            return false;
+        }
+
+        if (!shape.IsRounded)
+        {
+            return true;
+        }
+
+        var path = shape.CreatePath();
+        return SkiaPaths.Contains(path, _bounds.Center) || _corners.Any(corner => SkiaPaths.Contains(path, corner));
     }
 
     private bool IsSeparated(PaintRect rect, Vector2 axis)
@@ -153,7 +182,8 @@ internal sealed class HitPoint
         }
     }
 
-    private static bool Project(Vector2 point, Matrix4x4 matrix, out Vector2 result)
+    // The result tells whether the user sees the front of the plane at this point.
+    public static bool Project(Vector2 point, Matrix4x4 matrix, out Vector2 result)
     {
         var place = Vector4.Transform(new Vector4(point, 0, 1), matrix);
         result = new Vector2(place.X, place.Y) / place.W;

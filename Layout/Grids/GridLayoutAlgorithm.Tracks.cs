@@ -66,7 +66,7 @@ internal sealed partial class GridLayoutAlgorithm
     private LayoutUnit MeasureTracks(GridSizingNode node, GridAxis axis, SizingConstraint constraint)
     {
         ComputeUsedSizes(node, axis, constraint);
-        return axis.GetSum(_borderPadding) + node.Tracks.FindSizingTracks(axis)!.GetTotalSize();
+        return axis.GetSum(_edges) + node.Tracks.FindSizingTracks(axis)!.GetTotalSize();
     }
 
     // Calls the action for each subgrid that is an item of this grid. The width of a subgrid with its own columns can only be measured after
@@ -84,7 +84,10 @@ internal sealed partial class GridLayoutAlgorithm
             var subgrid = node.Subgrids[index];
             index++;
             var itemInGrid = new ItemInGrid(item, node.Tracks, Direction);
-            action(CreateSubgridAlgorithm(itemInGrid, canMeasure ? subgrid : null), subgrid, itemInGrid);
+            var measuredSubgrid = canMeasure
+                ? subgrid
+                : null;
+            action(CreateSubgridAlgorithm(itemInGrid, measuredSubgrid), subgrid, itemInGrid);
         }
     }
 
@@ -106,7 +109,8 @@ internal sealed partial class GridLayoutAlgorithm
         }
 
         var blockSize = BoxSizes.ComputeInitialBlockSize(space, box, borderPadding, LayoutUnit.Indefinite, inlineSize);
-        return new GridLayoutAlgorithm(box, space, new BoxGeometry(new LogicalSize(inlineSize, blockSize), border, padding));
+        var scrollbarRoom = BoxSizes.FindScrollbarRoom(space, box, borderPadding, inlineSize);
+        return new GridLayoutAlgorithm(box, space, new BoxGeometry(new LogicalSize(inlineSize, blockSize), border, padding, scrollbarRoom));
 
         MinMaxSizesResult Measure()
         {
@@ -160,12 +164,12 @@ internal sealed partial class GridLayoutAlgorithm
 
         if (!tracks.HasTraits(TrackTraits.Indefinite))
         {
-            tracks.PlaceSets(_style, _availableSize, _borderPadding);
+            tracks.PlaceSets(_style, _availableSize, _edges);
         }
         else
         {
             node.Tree.HasSubgridWithIndefiniteTracks |= subgrid is not null;
-            tracks.PlaceInitialSets(axis.GetStart(_borderPadding));
+            tracks.PlaceInitialSets(axis.GetStart(_edges));
         }
 
         if (node.Tracks.FindBaselines(axis) is not null)
@@ -197,7 +201,7 @@ internal sealed partial class GridLayoutAlgorithm
             itemAxis.LastRange,
             GridSizingTracks.ResolveGap(_style, _availableSize, axis, parentTracks.Gap),
             BoxEdges.ComputeOwnMargins(_space, Style),
-            _borderPadding,
+            _edges,
             axis,
             itemAxis.IsReversed);
     }
@@ -237,7 +241,7 @@ internal sealed partial class GridLayoutAlgorithm
                 var oldSizes = checksItems
                     ? FindRowSizes(node, tracks)
                     : [];
-                tracks.PlaceSets(_style, _availableSize, _borderPadding);
+                tracks.PlaceSets(_style, _availableSize, _edges);
                 if (checksItems)
                 {
                     needsAnotherPass = !oldSizes.SequenceEqual(FindRowSizes(node, tracks));

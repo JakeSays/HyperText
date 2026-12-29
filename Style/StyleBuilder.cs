@@ -7,8 +7,11 @@ using Std.Html.Css.Properties;
 using Std.Html.Css.Syntax;
 using Std.Html.Css.Values;
 using Std.Html.Dom;
+using Std.Html.Style.Anchors;
 using Std.Html.Style.CustomProperties;
 using Std.Html.Style.Environment;
+using Std.Html.Style.Formulas;
+using Std.Html.Style.Rules;
 using Std.Html.Style.Values;
 
 namespace Std.Html.Style;
@@ -80,7 +83,24 @@ internal sealed partial class StyleBuilder
     // Whether the element is a part of ruby text.
     public bool IsInRuby { get; set; }
 
+    // The document or shadow root with the declaration of "animation-name", or null for the style sheet of the host
+    public ContainerNode? AnimationTree { get; set; }
+
+    // Where the names of anchors come from
+    public AnchorTrees AnchorTrees { get; set; }
+
+    // The lengths from the attributes of an element in a formula, or null if it does not have any
+    public FormulaSizes? FormulaSizes { get; private set; }
+
+    // Whether a declaration contains the place or the size of an anchor.
+    public bool UsesAnchors => _context.UsesAnchors || _initial.UsesAnchors;
+
+    // Whether a declaration such as "border: inherit" uses a value that is not inherited otherwise.
+    public bool UsesParentValues { get; private set; }
+
     public float EffectiveZoom => _context.Zoom;
+
+    public CssColor TextColor => Text.Color.Resolve(default);
 
     public bool IsDark => _context.IsDark;
 
@@ -97,7 +117,17 @@ internal sealed partial class StyleBuilder
         _isQuirksMode = isQuirksMode;
         _context = new ElementValueContext(environment, element, root, parent);
         CustomProperties = parent.CustomProperties;
+
+        // A changed copy of a style still refers to the same anchors.
+        AnchorTrees = initial.AnchorTrees;
+        FormulaSizes = initial.FormulaSizes;
         ShareGroups(parent, initial);
+    }
+
+    // This has to follow after the font, because most of the lengths depend on it.
+    public void SetFormulaLengths(ImmutableArray<FormulaLength> lengths)
+    {
+        FormulaSizes = new FormulaSizes(lengths, ToLength);
     }
 
     // Creates the style with the initial value of every property.
@@ -123,13 +153,23 @@ internal sealed partial class StyleBuilder
     }
 
     // Creates the style that the root element inherits. The user can choose the size of the font, and the zoom of the page.
-    public static ComputedStyle CreateDefault(StyleEnvironment environment)
+    public static ComputedStyle CreateDefault(StyleEnvironment environment, Document document)
     {
         var builder = new StyleBuilder(environment, null, ComputedStyle.Initial, ComputedStyle.Initial, null, false);
         builder._context.Zoom = environment.Zoom;
         if (environment.FontSize != builder.Font.FontSize || environment.Zoom != builder._initial.EffectiveZoom)
         {
             builder.SetInitialFont(environment.FontSize);
+        }
+
+        if (DocumentLanguage.Find(document) is { Length: > 0 } language)
+        {
+            builder.ChangeFont().WebkitLocale = new CssStringValue(language);
+        }
+
+        if (document.IsVisuallyOrdered)
+        {
+            builder.ChangeUser().WebkitRtlOrdering = CssValueKeyword.Visual;
         }
 
         builder.ScaleLengths();
@@ -155,12 +195,45 @@ internal sealed partial class StyleBuilder
 
     public void Inherit(CssPropertyId property)
     {
+        UsesParentValues |= (CssProperties.GetTraits(property) & CssPropertyTraits.Inherited) == 0;
         CopyFrom(property, _parent);
     }
 
     public void Reset(CssPropertyId property)
     {
         CopyFrom(property, _initial);
+    }
+
+    // Sets a value from the end of a cascade, for example one between two others. Its lengths are pixels of the screen, which already contain the zoom.
+    public void SetComputed(CssPropertyId property, CssValue value)
+    {
+        const float NoZoom = 1;
+        var zoom = _context.Zoom;
+        _context.Zoom = NoZoom;
+        switch (property)
+        {
+            case CssPropertyId.FontSize:
+                // In contrast to all others, this one is the size before the zoom.
+                var font = ChangeFont();
+                font.SpecifiedSize = float.Max(0, ToPixels(value));
+                font.SizeIndex = null;
+                font.IsAbsoluteSize = true;
+                break;
+            case CssPropertyId.Color:
+                SetTextColor(value);
+                break;
+            default:
+                SetValue(property, value);
+                break;
+        }
+
+        _context.Zoom = zoom;
+    }
+
+    // The opposite: the value of a property as it is now.
+    public CssValue GetComputed(CssPropertyId property)
+    {
+        return new ComputedStyle(this).GetAnimatedValue(property);
     }
 
     // All properties of the font are set now. The others can relate to its size.
@@ -183,12 +256,18 @@ internal sealed partial class StyleBuilder
             ChangeFont().FontSize = size;
         }
 
-        _context.Font = Font;
+        _context.SetFont(Font);
+        _context.HasUprightLetters = Text.HasUprightLetters;
     }
 
     public void FinishLineHeight()
     {
-        _context.LineHeight = Text.LineHeight;
+        _context.SetLineHeight(Text.LineHeight);
+    }
+
+    public void FinishWritingMode()
+    {
+        _context.IsVertical = Text.WritingMode is not CssValueKeyword.HorizontalTb;
     }
 
     // Selects the light or the dark variant of colors. The element lists the variants that it supports, or relies on those of the page.
@@ -273,27 +352,34 @@ internal sealed partial class StyleBuilder
         font.FontSize = size * EffectiveZoom;
         font.SizeIndex = FontSizes.MediumIndex;
         font.IsAbsoluteSize = false;
-        _context.Font = font;
+        _context.SetFont(font);
     }
 
-    // The host can define another font for menus and similar places than for controls such as buttons.
+    // Menus, controls such as buttons, and dialogs can have different fonts.
     private void SetSystemFont(CssPropertyId property, CssValueKeyword name)
     {
-        var isControl = name is CssValueKeyword.WebkitMiniControl or CssValueKeyword.WebkitSmallControl or CssValueKeyword.WebkitControl;
         switch (property)
         {
             case CssPropertyId.FontSize:
                 var font = ChangeFont();
-                font.SpecifiedSize = isControl
-                    ? _environment.ControlFontSize
-                    : _environment.MenuFontSize;
+                font.SpecifiedSize = name switch
+                {
+                    CssValueKeyword.WebkitMiniControl or CssValueKeyword.WebkitSmallControl or CssValueKeyword.WebkitControl => _environment.ControlFontSize,
+                    CssValueKeyword.Menu or CssValueKeyword.SmallCaption or CssValueKeyword.StatusBar => _environment.MenuFontSize,
+                    CssValueKeyword.Caption or CssValueKeyword.Icon or CssValueKeyword.MessageBox => _environment.FontSize,
+                    _ => throw new ArgumentOutOfRangeException(nameof(name), name, "The name does not stand for a font of the system."),
+                };
                 font.SizeIndex = null;
                 font.IsAbsoluteSize = true;
                 break;
             case CssPropertyId.FontFamily:
-                var family = isControl
-                    ? _environment.ControlFontFamily
-                    : _environment.MenuFontFamily;
+                var family = name switch
+                {
+                    CssValueKeyword.WebkitMiniControl or CssValueKeyword.WebkitSmallControl or CssValueKeyword.WebkitControl => _environment.ControlFontFamily,
+                    CssValueKeyword.Menu or CssValueKeyword.SmallCaption or CssValueKeyword.StatusBar => _environment.MenuFontFamily,
+                    CssValueKeyword.Caption or CssValueKeyword.Icon or CssValueKeyword.MessageBox => StyleEnvironment.DialogFontFamily,
+                    _ => throw new ArgumentOutOfRangeException(nameof(name), name, "The name does not stand for a font of the system."),
+                };
                 ChangeFont().FontFamily = new CssListValue(CssListSeparator.Comma, [new CssFontFamilyValue(family)]);
                 break;
             default:
@@ -374,7 +460,7 @@ internal sealed partial class StyleBuilder
             {
                 CssValueKeyword.Larger => FontSizes.Enlarge(parentFont.SpecifiedSize),
                 CssValueKeyword.Smaller => FontSizes.Reduce(parentFont.SpecifiedSize),
-                CssValueKeyword.Math => parentFont.SpecifiedSize,
+                CssValueKeyword.Math => parentFont.SpecifiedSize * FindScriptFactor(),
                 _ => throw new InvalidOperationException($"The value '{value}' is not a font size."),
             };
             return font.FontSize;
@@ -393,6 +479,16 @@ internal sealed partial class StyleBuilder
         font.IsAbsoluteSize = !isRelative || parentFont.IsAbsoluteSize;
         font.SpecifiedSize = float.Max(0, length.Resolve(parentFont.SpecifiedSize));
         return font.FontSize;
+    }
+
+    // Indices and exponents in a formula are smaller than the text around them.
+    private float FindScriptFactor()
+    {
+        var parentDepth = _parent.User.MathDepth;
+        var depth = User.MathDepth;
+        return depth == parentDepth
+            ? 1
+            : ScriptScale.FindFactor(_environment.Fonts.FindScriptScale(_parent.Font), parentDepth, depth);
     }
 
     private CssValue ToValue(CssValue value)
@@ -430,9 +526,12 @@ internal sealed partial class StyleBuilder
 
         // Chromium only computes calculations with the precision of the layout.
         var pixels = height.Resolve(Font.FontSize);
-        return StyleLength.CreatePixels(value is CssMathValue
-            ? float.Floor(pixels * LayoutUnits) / LayoutUnits
-            : pixels);
+        if (value is CssMathValue)
+        {
+            pixels = float.Floor(pixels * LayoutUnits) / LayoutUnits;
+        }
+
+        return StyleLength.CreatePixels(pixels);
     }
 
     private float ToPixels(CssValue value)

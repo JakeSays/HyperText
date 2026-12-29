@@ -3,6 +3,7 @@ using Std.Html.Css;
 using Std.Html.Css.Selectors;
 using Std.Html.Dom;
 using Std.Html.Layout.Constraints;
+using Std.Html.Layout.Fragmentation;
 using Std.Html.Layout.Fragments;
 using Std.Html.Layout.Geometry;
 using Std.Html.Layout.Sizing;
@@ -40,6 +41,8 @@ internal sealed class LayoutTable : LayoutBox
         : new LogicalSize(
             LayoutUnit.FromPixels(Style.List.WebkitBorderHorizontalSpacing),
             LayoutUnit.FromPixels(Style.List.WebkitBorderVerticalSpacing));
+
+    protected override bool CanBreak => true;
 
     public LayoutTable(LayoutTree tree, Node? source, ComputedStyle style, CssPseudoElement? pseudoElement = null)
         : base(tree, source, style, LayoutBoxKind.Table, pseudoElement)
@@ -81,9 +84,9 @@ internal sealed class LayoutTable : LayoutBox
         return new TableLayoutAlgorithm(this, space, geometry).ComputeCaptionBlockSize();
     }
 
-    protected override LayoutResult Layout(ConstraintSpace space, BoxGeometry geometry)
+    protected override LayoutResult Layout(ConstraintSpace space, BoxGeometry geometry, BreakInput input)
     {
-        return new TableLayoutAlgorithm(this, space, geometry).Layout();
+        return TableLayoutAlgorithm.Layout(this, space, geometry, input);
     }
 
     protected override MinMaxSizesResult MeasureContent(

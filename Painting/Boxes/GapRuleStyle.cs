@@ -6,6 +6,8 @@
 using System;
 using Std.Html.Css;
 using Std.Html.Css.Values;
+using Std.Html.Layout.Boxes;
+using Std.Html.Layout.Fragments;
 using Std.Html.Layout.Gaps;
 using Std.Html.Layout.Geometry;
 using Std.Html.Layout.Grids;
@@ -21,6 +23,9 @@ internal sealed class GapRuleStyle
 {
     private readonly ComputedStyle _style;
     private readonly GapValues _widths;
+
+    // As in Chromium, only the gaps on this page count for a rule in the other direction that extends to this one.
+    private readonly GapValues _crossingWidths;
     private readonly GapValues _lineStyles;
     private readonly GapValues _colors;
 
@@ -40,14 +45,19 @@ internal sealed class GapRuleStyle
 
     public StyleLength JunctionEnd { get; }
 
-    public GapRuleStyle(ComputedStyle style, GridAxis axis, GapGeometry gaps)
+    public GapRuleStyle(BoxFragment box, GridAxis axis, GapGeometry gaps)
     {
-        _style = style;
-        var column = style.Column;
-        var count = gaps.GetCount(axis);
+        _style = box.Style;
+        var column = _style.Column;
+        var lastGaps = axis is GridAxis.Rows
+            ? FindLastGaps(box, gaps)
+            : gaps;
+        var count = lastGaps.GetValueCount(axis);
+        var countHere = gaps.GetCount(axis);
         CssValueKeyword visibility;
         if (axis is GridAxis.Columns)
         {
+            _crossingWidths = new GapValues(column.ColumnRuleWidth, countHere);
             _widths = new GapValues(column.ColumnRuleWidth, count);
             _lineStyles = new GapValues(column.ColumnRuleStyle, count);
             _colors = new GapValues(column.ColumnRuleColor, count);
@@ -60,6 +70,7 @@ internal sealed class GapRuleStyle
         }
         else
         {
+            _crossingWidths = new GapValues(column.RowRuleWidth, countHere);
             _widths = new GapValues(column.RowRuleWidth, count);
             _lineStyles = new GapValues(column.RowRuleStyle, count);
             _colors = new GapValues(column.RowRuleColor, count);
@@ -74,12 +85,22 @@ internal sealed class GapRuleStyle
         Visibility = visibility is CssValueKeyword.Normal
             ? gaps.NormalVisibility
             : visibility;
+        if (Break is CssValueKeyword.Normal)
+        {
+            Break = gaps.GetNormalBreak(axis);
+        }
     }
 
     // The argument is the place in the lists of the style.
     public LayoutUnit GetWidth(int index)
     {
         return ToWidth(_widths.GetValue(index));
+    }
+
+    // The width for a rule in the other direction. The argument is the number of the gap on this page.
+    public LayoutUnit GetCrossingWidth(int gap)
+    {
+        return ToWidth(_crossingWidths.GetValue(gap));
     }
 
     // As with the shared borders of a table, the line belongs to both sides.
@@ -123,6 +144,21 @@ internal sealed class GapRuleStyle
         }
 
         return -smallestInset;
+    }
+
+    // The gaps on the last page of the box that has any
+    private static GapGeometry FindLastGaps(BoxFragment box, GapGeometry gaps)
+    {
+        var parts = ((LayoutBox)box.Node).GetParts();
+        for (var i = parts.Length; i >= 1; i--)
+        {
+            if (parts[i - 1].Box.Gaps is { } lastGaps)
+            {
+                return lastGaps;
+            }
+        }
+
+        return gaps;
     }
 
     private static LayoutUnit ToWidth(CssValue value)

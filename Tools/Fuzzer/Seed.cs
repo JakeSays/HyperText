@@ -24,13 +24,14 @@ internal sealed class Seed
         Charset = charset;
     }
 
-    public static List<string> FindFiles(ImmutableArray<string> directories)
+    // Finds messages and pages, and if necessary, files with another extension.
+    public static List<string> FindFiles(ImmutableArray<string> directories, string otherExtension = PageExtension)
     {
         var paths = new List<string>();
         foreach (var directory in directories)
         {
             var files = Directory.EnumerateFiles(directory, "*", SearchOption.AllDirectories)
-                .Where(path => Path.GetExtension(path) is MessageExtension or PageExtension);
+                .Where(path => Path.GetExtension(path) is MessageExtension or PageExtension || Path.GetExtension(path) == otherExtension);
             paths.AddRange(files);
         }
 

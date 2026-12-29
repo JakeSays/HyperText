@@ -32,7 +32,7 @@ internal sealed class SvgTextPathLine : IDisposable
         _isReversed = isReversed;
     }
 
-    // The result is null if there is no path. The letters are not visible then.
+    // The result is null if the path is missing. The letters are not visible then.
     public static SvgTextPathLine? Create(SvgScene scene, SvgTextSpan span)
     {
         var element = (SvgTextPathElement)span.Element;

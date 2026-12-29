@@ -1,5 +1,7 @@
+using System;
 using System.Collections.Generic;
 using Avalonia.Input;
+using Avalonia.Input.Platform;
 using Avalonia.VisualTree;
 
 namespace Std.Html.Controls.Messages;
@@ -29,6 +31,14 @@ public abstract partial class MessageControl
         }
 
         return false;
+    }
+
+    // Whether the Backspace and the Delete key relate to the rest of the line. On macOS, this is the command key alone.
+    private protected static bool DeletesLine(PlatformHotkeyConfiguration shortcuts, KeyModifiers modifiers)
+    {
+        return OperatingSystem.IsMacOS()
+            ? modifiers == shortcuts.CommandModifiers
+            : modifiers == (shortcuts.CommandModifiers | KeyModifiers.Shift);
     }
 
     // The result tells whether the control uses the key.

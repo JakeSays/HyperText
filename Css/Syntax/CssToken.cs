@@ -135,7 +135,29 @@ internal readonly struct CssToken : IEquatable<CssToken>
             CssTokenKind.Dimension => HasSameNumber(other) && Text.Equals(other.Text),
             CssTokenKind.Number or CssTokenKind.Percentage => HasSameNumber(other),
             CssTokenKind.UnicodeRange => _value == other._value,
-            _ => true,
+            CssTokenKind.BadUrl or
+            CssTokenKind.IncludeMatch or
+            CssTokenKind.DashMatch or
+            CssTokenKind.PrefixMatch or
+            CssTokenKind.SuffixMatch or
+            CssTokenKind.SubstringMatch or
+            CssTokenKind.Column or
+            CssTokenKind.WhiteSpace or
+            CssTokenKind.CommentOpen or
+            CssTokenKind.CommentClose or
+            CssTokenKind.Colon or
+            CssTokenKind.Semicolon or
+            CssTokenKind.Comma or
+            CssTokenKind.LeftParenthesis or
+            CssTokenKind.RightParenthesis or
+            CssTokenKind.LeftBracket or
+            CssTokenKind.RightBracket or
+            CssTokenKind.LeftBrace or
+            CssTokenKind.RightBrace or
+            CssTokenKind.BadString or
+            CssTokenKind.EndOfFile or
+            CssTokenKind.Comment => true,
+            _ => throw new InvalidOperationException("The kind of the token is not defined."),
         };
     }
 
@@ -201,30 +223,54 @@ internal readonly struct CssToken : IEquatable<CssToken>
             case CssTokenKind.String:
                 CssTextFormat.AppendString(output, Text.Span);
                 break;
-            default:
+            case CssTokenKind.BadUrl:
+            case CssTokenKind.IncludeMatch:
+            case CssTokenKind.DashMatch:
+            case CssTokenKind.PrefixMatch:
+            case CssTokenKind.SuffixMatch:
+            case CssTokenKind.SubstringMatch:
+            case CssTokenKind.Column:
+            case CssTokenKind.WhiteSpace:
+            case CssTokenKind.CommentOpen:
+            case CssTokenKind.CommentClose:
+            case CssTokenKind.Colon:
+            case CssTokenKind.Semicolon:
+            case CssTokenKind.Comma:
+            case CssTokenKind.LeftParenthesis:
+            case CssTokenKind.RightParenthesis:
+            case CssTokenKind.LeftBracket:
+            case CssTokenKind.RightBracket:
+            case CssTokenKind.LeftBrace:
+            case CssTokenKind.RightBrace:
+            case CssTokenKind.BadString:
+            case CssTokenKind.EndOfFile:
+            case CssTokenKind.Comment:
                 output.Append(GetFixedText(Kind));
                 break;
+            default:
+                throw new InvalidOperationException("The kind of the token is not defined.");
         }
     }
 
     // Whether these two tokens would become others if they followed each other directly. A comment between them helps.
     public bool NeedsSeparator(CssToken next)
     {
-        switch (Kind)
+        if (Kind is CssTokenKind.Identifier)
         {
-            case CssTokenKind.Identifier:
-                return next.Kind is CssTokenKind.LeftParenthesis || IsJoinedToWord(next);
-            case CssTokenKind.Number:
-                return next.IsDelimiter('%') || (!next.IsDelimiter('-') && IsJoinedToWord(next));
-            case CssTokenKind.AtKeyword:
-            case CssTokenKind.Hash:
-            case CssTokenKind.Dimension:
-                return IsJoinedToWord(next);
-            case CssTokenKind.Delimiter:
-                return NeedsSeparatorAfterDelimiter(next);
-            default:
-                return false;
+            return next.Kind is CssTokenKind.LeftParenthesis || IsJoinedToWord(next);
         }
+
+        if (Kind is CssTokenKind.Number)
+        {
+            return next.IsDelimiter('%') || (!next.IsDelimiter('-') && IsJoinedToWord(next));
+        }
+
+        if (Kind is CssTokenKind.Delimiter)
+        {
+            return NeedsSeparatorAfterDelimiter(next);
+        }
+
+        return Kind is CssTokenKind.AtKeyword or CssTokenKind.Hash or CssTokenKind.Dimension && IsJoinedToWord(next);
     }
 
     public bool IsDelimiter(char character)

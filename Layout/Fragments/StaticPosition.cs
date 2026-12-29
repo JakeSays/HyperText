@@ -12,16 +12,24 @@ internal readonly struct StaticPosition
 
     public StaticEdge BlockEdge { get; }
 
-    public StaticPosition(LogicalOffset offset, StaticEdge inlineEdge = StaticEdge.Start, StaticEdge blockEdge = StaticEdge.Start)
+    // Whether the property "align-self" moves the box along the lines, as in a flexbox with a column
+    public bool IsAlignedInline { get; }
+
+    public StaticPosition(
+        LogicalOffset offset,
+        StaticEdge inlineEdge = StaticEdge.Start,
+        StaticEdge blockEdge = StaticEdge.Start,
+        bool isAlignedInline = false)
     {
         Offset = offset;
         InlineEdge = inlineEdge;
         BlockEdge = blockEdge;
+        IsAlignedInline = isAlignedInline;
     }
 
     public StaticPosition Move(LogicalOffset distance)
     {
-        return new StaticPosition(Offset + distance, InlineEdge, BlockEdge);
+        return new StaticPosition(Offset + distance, InlineEdge, BlockEdge, IsAlignedInline);
     }
 
     // The same place in a box with another direction. Both directions have the same outer size.
@@ -45,7 +53,11 @@ internal readonly struct StaticPosition
         var blockEdge = target.IsHorizontal
             ? verticalEdge
             : horizontalEdge;
-        return new StaticPosition(offset, Flip(inlineEdge, target.HasReversedLines), Flip(blockEdge, target.HasReversedBlocks));
+        return new StaticPosition(
+            offset,
+            Flip(inlineEdge, target.HasReversedLines),
+            Flip(blockEdge, target.HasReversedBlocks),
+            IsAlignedInline == source.IsParallelTo(target));
     }
 
     private static StaticEdge Flip(StaticEdge edge, bool isReversed)

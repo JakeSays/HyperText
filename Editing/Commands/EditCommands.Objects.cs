@@ -29,6 +29,18 @@ public static partial class EditCommands
     /// <summary>Deletes all columns with selected cells. If these are all columns, the table disappears.</summary>
     public static EditCommand DeleteColumns { get; } = new TableCommand(static table => table.DeleteColumns());
 
+    /// <summary>
+    /// Makes one cell of the selected ones, which always are a rectangle. The new cell has the content of all of them. This is not possible for
+    /// cells of different parts of the table, for example the head and the body.
+    /// </summary>
+    public static EditCommand MergeCells { get; } = new MergeCellsCommand();
+
+    /// <summary>
+    /// Divides the selected merged cells, so that each row and column at their place has a cell of its own again. The content stays in the first
+    /// one.
+    /// </summary>
+    public static EditCommand UnmergeCells { get; } = new SplitCellsCommand(null, null);
+
     /// <summary>Deletes the table with the caret.</summary>
     public static EditCommand DeleteTable { get; } = new TableCommand(static table => table.DeleteTable());
 
@@ -47,6 +59,20 @@ public static partial class EditCommands
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(rowCount);
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(columnCount);
         return new InsertTableCommand(rowCount, columnCount);
+    }
+
+    /// <summary>
+    /// Divides each selected cell into several ones. The content stays in the first one. If necessary, the table gets more rows or columns at this
+    /// place, and the other cells there become merged ones, so that they still have the same place.
+    /// </summary>
+    /// <param name="rowCount">The number of new cells below each other.</param>
+    /// <param name="columnCount">The number of new cells beside each other.</param>
+    /// <returns>The command.</returns>
+    public static EditCommand SplitCells(int rowCount, int columnCount)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(rowCount);
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(columnCount);
+        return new SplitCellsCommand(rowCount, columnCount);
     }
 
     /// <summary>Changes the color behind the content of the selected cells.</summary>

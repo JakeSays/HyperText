@@ -1,15 +1,13 @@
 using System.Collections.Generic;
 using System.Numerics;
-using System.Text;
 using Std.Html.Css;
-using Std.Html.Css.Values;
 using Std.Html.Dom;
-using Std.Html.Dom.Addresses;
 using Std.Html.Dom.Geometry;
 using Std.Html.Dom.Svg;
 using Std.Html.Layout.Boxes;
 using Std.Html.Layout.Fragments;
 using Std.Html.Layout.Geometry;
+using Std.Html.Layout.Pagination;
 using Std.Html.Painting.Fonts;
 using Std.Html.Painting.Geometry;
 using Std.Html.Painting.Layers;
@@ -22,6 +20,10 @@ namespace Std.Html.Painting.Svg;
 internal sealed class SvgScene
 {
     private readonly Dictionary<SvgRootElement, Vector2> _rootSizes = [];
+    private readonly Dictionary<SvgRootElement, BoxFragment> _rootBoxes = [];
+
+    // The images whose HTML does not have boxes yet
+    private readonly Queue<SvgRootElement> _newRoots = [];
     private readonly Dictionary<SvgRootElement, SvgRoot> _roots = [];
     private readonly Dictionary<SvgElement, SvgContainer> _contents = [];
     private readonly Dictionary<SvgElement, SvgContainer> _singleElements = [];
@@ -40,22 +42,36 @@ internal sealed class SvgScene
 
     public RenderingLimits Limits { get; }
 
+    public PaperColors Paper { get; }
+
     // The filters around the current place. A filter can display an element, but not one that uses the same filter.
     public HashSet<SvgFilterElement> ActiveFilters { get; } = [];
 
-    // How many more elements can become visible. Everything after that is missing.
-    public int RemainingNodeCount { get; set; }
+    public SvgReferenceFinder References { get; }
 
-    // The same for the drawing. Symbols and masks draw their elements again at every place.
-    public int RemainingDrawingCount { get; set; }
+    public ShapeBudget Budget { get; }
 
-    private SvgScene(LayoutTree tree, SkiaFontProvider fonts, RenderingLimits limits)
+    private SvgScene(LayoutTree tree, SkiaFontProvider fonts, RenderingLimits limits, PaperColors paper)
     {
         Tree = tree;
         Fonts = fonts;
         Limits = limits;
-        RemainingNodeCount = limits.MaximumShapeCount;
-        RemainingDrawingCount = limits.MaximumShapeCount;
+        Paper = paper;
+        References = new SvgReferenceFinder(this);
+        Budget = new ShapeBudget(limits.MaximumShapeCount);
+        _cycles = new SvgCycleFinder(this);
+        Patterns = new SvgPatterns(this);
+    }
+
+    // The scene of an SVG file whose elements the page uses, for example its filters
+    public SvgScene(LayoutTree tree, SkiaFontProvider fonts, SvgScene page)
+    {
+        Tree = tree;
+        Fonts = fonts;
+        Limits = page.Limits;
+        Paper = page.Paper;
+        References = page.References;
+        Budget = page.Budget;
         _cycles = new SvgCycleFinder(this);
         Patterns = new SvgPatterns(this);
     }
@@ -63,8 +79,22 @@ internal sealed class SvgScene
     // The fragment is the result of the layout for the whole page.
     public static SvgScene Create(LayoutTree tree, BoxFragment page, SkiaFontProvider fonts, RenderingLimits limits)
     {
-        var scene = new SvgScene(tree, fonts, limits);
+        var scene = new SvgScene(tree, fonts, limits, PaperColors.Screen);
         scene.FindRootSizes(page);
+        scene.LayoutForeignObjects();
+        return scene;
+    }
+
+    // The same for a document in several printed pages
+    public static SvgScene Create(LayoutTree tree, PageSequence sequence, SkiaFontProvider fonts, RenderingLimits limits, PaperColors paper)
+    {
+        var scene = new SvgScene(tree, fonts, limits, paper);
+        foreach (var page in sequence.Pages)
+        {
+            scene.FindRootSizes(page.Content);
+        }
+
+        scene.LayoutForeignObjects();
         return scene;
     }
 
@@ -79,15 +109,24 @@ internal sealed class SvgScene
         var style = Styles.GetStyle(element).Style;
         var size = _rootSizes.GetValueOrDefault(element);
         var viewBox = FindRootViewBox(element, size);
-        var aspectRatio = element.ViewBox is null
+        var part = FindPart(element);
+        var ownAspectRatio = (part?.ViewBox ?? element.ViewBox) is null
             ? new SvgAspectRatio(SvgAlignment.None)
             : element.AspectRatio;
-        root = new SvgRoot(
-            element,
-            style,
-            FindContentViewport(viewBox, size),
-            size,
-            SvgViewBoxes.FindTransform(viewBox, aspectRatio, size));
+        var transform = SvgViewBoxes.FindTransform(viewBox, part?.AspectRatio ?? ownAspectRatio, size);
+        if (part?.Transform is { Matrix: var matrix })
+        {
+            var partTransform = new Matrix3x2(
+                (float)matrix.M11,
+                (float)matrix.M12,
+                (float)matrix.M21,
+                (float)matrix.M22,
+                (float)matrix.M41,
+                (float)matrix.M42);
+            transform = partTransform * transform;
+        }
+
+        root = new SvgRoot(element, style, FindContentViewport(viewBox, size), size, transform, Tree.ImageScale);
         _roots.Add(element, root);
         if (!SvgViewBoxes.IsEmpty(viewBox))
         {
@@ -95,6 +134,18 @@ internal sealed class SvgScene
         }
 
         return root;
+    }
+
+    // The texts in the box of an "svg" element, in the order of the document. Copies do not count, because the document only contains the original.
+    public List<SvgText> FindTexts(SvgRootElement element)
+    {
+        return FindNodes<SvgText>(element).FindAll(static text => !text.IsCopy);
+    }
+
+    // The blocks with the characters of these texts
+    public List<LayoutBlock> FindTextBlocks(SvgRootElement element)
+    {
+        return FindTexts(element).ConvertAll(static text => text.Block);
     }
 
     // The shapes in an element that others refer to, such as a pattern
@@ -133,10 +184,13 @@ internal sealed class SvgScene
         return container;
     }
 
-    // The boxes of the HTML in an image. The size is in pixels of the screen.
-    public BoxFragment? LayoutForeignObject(SvgForeignObjectElement element, PhysicalSize size)
+    // The boxes of the HTML in an image. The size is in pixels of the screen. The container is null for a copy.
+    public BoxFragment? LayoutForeignObject(SvgForeignObjectElement element, PhysicalSize size, SvgContainer? container)
     {
-        var box = Tree.LayoutForeignObject(element, size);
+        var image = container is null
+            ? null
+            : FindImage(container);
+        var box = Tree.LayoutForeignObject(element, size, image);
         if (box is not null)
         {
             FindRootSizes(box);
@@ -205,7 +259,7 @@ internal sealed class SvgScene
         return Matrix3x2.Identity;
     }
 
-    // An element such as a gradient does not have any bounds, so percentages usually do not have an effect.
+    // Gradients and similar elements do not have any bounds, so percentages usually do not have an effect.
     public Matrix3x2 FindResourceTransform(SvgElement element, ComputedStyle style)
     {
         if (!StackingRules.HasTransform(style))
@@ -217,43 +271,13 @@ internal sealed class SvgScene
         var box = style.Effect.TransformBox is CssValueKeyword.ViewBox
             ? new PaintRect(0, 0, viewport.X, viewport.Y)
             : default;
-        return SvgNode.FindStyleTransform(style, box);
+        return SvgNode.FindStyleTransform(element, style, box);
     }
 
-    // The same as the next method, but an element that contains itself does not count.
-    public TElement? FindResource<TElement>(Element context, CssUrlValue url)
-        where TElement : SvgElement
+    // Whether an element would have to draw itself again and again.
+    public bool HasCycle(SvgElement resource)
     {
-        return FindElement<TElement>(context, url) is { } element && !_cycles.HasCycle(element)
-            ? element
-            : null;
-    }
-
-    // Finds the element that a value such as "url(#gradient)" refers to. An element that is not displayed does not count.
-    public TElement? FindElement<TElement>(Element context, CssUrlValue url)
-        where TElement : SvgElement
-    {
-        return FindTarget(context, url) is TElement element && IsRendered(element)
-            ? element
-            : null;
-    }
-
-    // In contrast to other elements, a filter also has an effect inside of an element that is not displayed.
-    public static SvgFilterElement? FindFilter(Element context, CssUrlValue url)
-    {
-        return FindTarget(context, url) as SvgFilterElement;
-    }
-
-    private static Element? FindTarget(Element context, CssUrlValue url)
-    {
-        if (!url.IsLocal)
-        {
-            return null;
-        }
-
-        var id = url.Address[1..];
-        return context.FindReferencedElement(id)
-            ?? context.FindReferencedElement(Encoding.UTF8.GetString(PercentEncoder.Decode(Encoding.UTF8.GetBytes(id))));
+        return _cycles.HasCycle(resource);
     }
 
     // Whether neither the element nor any other around it is hidden with "display: none".
@@ -307,18 +331,101 @@ internal sealed class SvgScene
             : size;
     }
 
+    // What the address of the file selects, if the element is the root of an SVG file.
+    private SvgView? FindPart(SvgRootElement root)
+    {
+        return root == Tree.Document.DocumentElement
+            ? Tree.ImagePart
+            : null;
+    }
+
     // An SVG file that is an image fills the place that it gets, even if it only has a fixed size.
     private DomRectangle? FindRootViewBox(SvgRootElement root, Vector2 size)
     {
-        if (root.ViewBox is not null || Tree.ImageSize is null || root != Tree.Document.DocumentElement)
+        var viewBox = FindPart(root)?.ViewBox ?? root.ViewBox;
+        if (viewBox is not null || Tree.ImageSize is null || Tree.IsFrame || root != Tree.Document.DocumentElement)
         {
-            return root.ViewBox;
+            return viewBox;
         }
 
         var area = SvgTreeBuilder.FindArea(this, root, Styles.GetStyle(root).Style, size);
         return area.IsEmpty
             ? null
             : new DomRectangle(0, 0, area.Width, area.Height);
+    }
+
+    // Creates the boxes for the HTML in all images. They become a part of the tree, so that everything that depends on the layout of the page can use them.
+    private void LayoutForeignObjects()
+    {
+        while (_newRoots.TryDequeue(out var root))
+        {
+            if (!ContainsForeignObject(root))
+            {
+                continue;
+            }
+
+            var padding = _rootBoxes[root].Borders + _rootBoxes[root].Padding;
+            var origin = Matrix3x2.CreateTranslation(padding.Left.ToSingle(), padding.Top.ToSingle());
+            foreach (var element in FindNodes<SvgForeignObject>(root))
+            {
+                if (element.Box.Node.Parent is not null)
+                {
+                    Tree.ForeignBoxes.Add(new ForeignBox(element.Box, element.Offset, element.BoxTransform * element.FindScreenTransform() * origin));
+                }
+            }
+        }
+    }
+
+    private static bool ContainsForeignObject(SvgRootElement root)
+    {
+        foreach (var node in root.Descendants)
+        {
+            if (node is SvgForeignObjectElement)
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    // All nodes of one kind in the box of an "svg" element, in the order of the document
+    private List<TNode> FindNodes<TNode>(SvgRootElement element)
+        where TNode : SvgNode
+    {
+        var result = new List<TNode>();
+        var nodes = new Stack<SvgNode>();
+        nodes.Push(GetRoot(element));
+        while (nodes.TryPop(out var node))
+        {
+            if (node is TNode match)
+            {
+                result.Add(match);
+            }
+            else if (node is SvgContainer { Children: var children })
+            {
+                for (var i = children.Count; i >= 1; i--)
+                {
+                    nodes.Push(children[i - 1]);
+                }
+            }
+        }
+
+        return result;
+    }
+
+    // The box with a shape, or null if the shape belongs to a pattern or something else that others refer to
+    private LayoutReplaced? FindImage(SvgContainer container)
+    {
+        SvgNode node = container;
+        while (node is { Parent: { } parent } and not SvgResource)
+        {
+            node = parent;
+        }
+
+        return node is SvgRoot { Element: SvgRootElement root }
+            ? _rootBoxes[root].Node as LayoutReplaced
+            : null;
     }
 
     private SvgRoot? FindOuterRoot(SvgElement element)
@@ -345,6 +452,8 @@ internal sealed class SvgScene
             {
                 var content = new PhysicalRect(default, current.Size).Shrink(current.Borders + current.Padding).Size;
                 _rootSizes[root] = new Vector2(content.Width.ToSingle(), content.Height.ToSingle()) / current.Style.EffectiveZoom;
+                _rootBoxes[root] = current;
+                _newRoots.Enqueue(root);
                 continue;
             }
 

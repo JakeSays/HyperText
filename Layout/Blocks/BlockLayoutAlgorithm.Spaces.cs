@@ -8,6 +8,7 @@ using Std.Html.Css.Properties;
 using Std.Html.Layout.Boxes;
 using Std.Html.Layout.Constraints;
 using Std.Html.Layout.Floats;
+using Std.Html.Layout.Fragmentation;
 using Std.Html.Layout.Geometry;
 using Std.Html.Layout.Sizing;
 using Std.Html.Layout.Styles;
@@ -20,7 +21,7 @@ internal sealed partial class BlockLayoutAlgorithm
     // Measures the smallest and the largest useful width of the content.
     public MinMaxSizesResult ComputeMinMaxSizes(LayoutUnit floatLeftSize, LayoutUnit floatRightSize)
     {
-        if (BoxSizes.FindContentIndependentSizes(_box, _borderPadding) is { } independentSizes)
+        if (BoxSizes.FindContentIndependentSizes(_box, _edges) is { } independentSizes)
         {
             return independentSizes;
         }
@@ -39,7 +40,7 @@ internal sealed partial class BlockLayoutAlgorithm
         }
 
         var sizes = measurement.Sizes;
-        sizes.Add(_borderPadding.InlineSum);
+        sizes.Add(_edges.InlineSum);
         return new MinMaxSizesResult(sizes, measurement.DependsOnBlockConstraints);
     }
 
@@ -74,7 +75,7 @@ internal sealed partial class BlockLayoutAlgorithm
             return;
         }
 
-        if (node is not LayoutBox child || child.IsAbsolute || child.Kind is LayoutBoxKind.ListMarker)
+        if (node is not LayoutBox child || child.IsAbsolute || child.Kind is LayoutBoxKind.ListMarker || child.IsSpannerInColumns)
         {
             return;
         }
@@ -137,13 +138,30 @@ internal sealed partial class BlockLayoutAlgorithm
             : _percentageSize;
     }
 
-    private InflowChildData ComputeChildData(InflowPosition position, LayoutBox? child, bool isNewContext)
+    private InflowChildData ComputeChildData(InflowPosition position, LayoutBox? child, bool isNewContext, BlockBreakToken? token)
     {
         var lineOffset = LayoutUnit.Zero;
         var margins = child is null
             ? default
             : ComputeChildMargins(child, isNewContext, out lineOffset);
         var marginStrut = position.MarginStrut;
+        var blockOffset = position.BlockOffset;
+        if (token is not null)
+        {
+            margins = BreakMargins.Adjust(margins, token);
+            if (token.IsForced)
+            {
+                // The margins at the start of the page count if the style demands the break.
+                marginStrut = default;
+            }
+
+            if (_builder.IsPage || _token!.MonolithicOverflow.IsZero)
+            {
+                // The outermost box that still has content from the page before in it moves below that content.
+                blockOffset += token.MonolithicOverflow;
+            }
+        }
+
         if (child is not null)
         {
             marginStrut.Append(margins.BlockStart, child.Style.HasQuirkyMargin(CssLogicalSide.BlockStart));
@@ -153,12 +171,17 @@ internal sealed partial class BlockLayoutAlgorithm
             }
         }
 
+        if (_marginTrims.IsAtEnd)
+        {
+            marginStrut = default;
+        }
+
         var offset = new FlowOffset(
             _space.FlowOffset.Line
-                + _borderPadding.GetLineLeft(_isRightToLeft)
+                + _edges.GetLineLeft(_isRightToLeft)
                 + lineOffset
                 + margins.GetLineLeft(_isRightToLeft),
-            FlowBlockOffset + position.BlockOffset);
+            FlowBlockOffset + blockOffset);
         return new InflowChildData(offset, marginStrut, margins);
     }
 
@@ -212,17 +235,22 @@ internal sealed partial class BlockLayoutAlgorithm
         return BoxSizes.ComputeInlineSize(space, child, borderPadding);
     }
 
+    private BoxAlignment ResolveJustifySelf(LayoutBox child)
+    {
+        return child.Style.ResolveJustifySelf(_box.ContentStyle, CssValueKeyword.Normal);
+    }
+
     // Whether the child can be somewhere else than at the start of the line. The old attribute "align" of the container results
     // in special values of "text-align".
     private bool IsAligned(LayoutBox child)
     {
-        return !child.Style.ResolveJustifySelf(_style, CssValueKeyword.Normal).IsNormal
+        return !ResolveJustifySelf(child).IsNormal
             || _style.Text.TextAlign is CssValueKeyword.WebkitLeft or CssValueKeyword.WebkitCenter or CssValueKeyword.WebkitRight;
     }
 
     private LayoutUnit GetAlignmentOffset(LayoutBox child, LayoutUnit availableSize, BoxStrut margins, LayoutUnit size)
     {
-        var alignment = child.Style.ResolveJustifySelf(_style, CssValueKeyword.Normal);
+        var alignment = ResolveJustifySelf(child);
         var position = alignment.Position;
         var isSafe = true;
         if (alignment.IsNormal)
@@ -282,7 +310,12 @@ internal sealed partial class BlockLayoutAlgorithm
             return AutoSizeBehavior.StretchImplicit;
         }
 
-        var alignment = child.Style.ResolveJustifySelf(_style, CssValueKeyword.Normal);
+        if (_box is LayoutTableCell { IsInFormula: true })
+        {
+            return AutoSizeBehavior.FitContent;
+        }
+
+        var alignment = ResolveJustifySelf(child);
         if (alignment.Position is CssValueKeyword.Stretch)
         {
             return AutoSizeBehavior.StretchExplicit;
@@ -301,6 +334,7 @@ internal sealed partial class BlockLayoutAlgorithm
 
     private ConstraintSpace CreateChildSpace(
         LayoutBox? child,
+        BlockBreakToken? token,
         InflowChildData childData,
         LogicalSize availableSize,
         bool isNewContext,
@@ -308,8 +342,9 @@ internal sealed partial class BlockLayoutAlgorithm
         bool hasClearancePastFloats = false)
     {
         var childStyle = child?.Style ?? _style;
-        var builder = new ConstraintSpaceBuilder(_style, childStyle, _box.Tree, isNewContext, _space.IsMeasuring)
+        var builder = new ConstraintSpaceBuilder(_style, childStyle, _box.Tree, isNewContext)
         {
+            IsContainerMeasuring = _space.IsMeasuring,
             InlineAutoBehavior = child is null
                 ? AutoSizeBehavior.StretchImplicit
                 : FindAutoBehavior(child),
@@ -324,7 +359,9 @@ internal sealed partial class BlockLayoutAlgorithm
         SetIgnoredMargins(child, childStyle, builder);
         var space = builder.Build();
         space.UsesInlineBlockBaseline = _space.UsesInlineBlockBaseline;
+        space.SharesAnnotationSpace = _space.SharesAnnotationSpace;
         space.IsPushedByFloats = childData.IsPushedByFloats;
+        space.ExpectsNoMargins = _space.Fragmentainer is not null;
         if (_space.TableCell is { } cell)
         {
             space.IsTableCellChild = true;
@@ -335,16 +372,43 @@ internal sealed partial class BlockLayoutAlgorithm
                 && childStyle.HasBlockScrollbar;
         }
 
-        SetOffsets(child, childData, space, childOffset, hasClearancePastFloats);
+        SetOffsets(child, token, childData, space, childOffset, hasClearancePastFloats);
+        if (child is not null && _textTrims.IsActive)
+        {
+            space.TextBoxTrims = _textTrims.CreateForBlock(child);
+        }
+
         if (!isNewContext)
         {
+            if (_lineClamp.RemainingLines is not null && (_textTrims.HasEnd || _space.TextBoxTrims.HasFlag(TextBoxTrims.LimitEnd)))
+            {
+                space.TextBoxTrims |= TextBoxTrims.LimitEnd;
+            }
+
             space.MarginStrut = childData.MarginStrut;
             space.FlowOffset = childData.EstimatedOffset;
             space.ExclusionSpace = _builder.ExclusionSpace;
+            space.RemainingLines = _lineClamp.RemainingLines;
+            space.TrimsEndMargins = _marginTrims.ContainsEnd(child);
+            if (child is null || _space.Fragmentainer is not { IsBalanced: true })
+            {
+                space.AnnotationSpace = childData.AnnotationSpace;
+            }
+
             if (_builder.BlockOffset is null)
             {
                 space.AdjoiningObjects = _builder.AdjoiningObjects;
             }
+        }
+
+        if (_space.Fragmentainer is not null)
+        {
+            var offset = isNewContext
+                ? childOffset!.Value
+                : space.ExpectedBlockOffset;
+            // An element with "column-span: all" would leave a transformed box, although everything inside relates to this box.
+            var allowsSpanners = !isNewContext && child is not { ContainsFixedBoxes: true };
+            space.Fragmentainer = ChildBreaks.CreateSpace(_builder, child, offset - _space.ExpectedBlockOffset, allowsSpanners);
         }
 
         return space;
@@ -352,18 +416,34 @@ internal sealed partial class BlockLayoutAlgorithm
 
     private void SetOffsets(
         LayoutBox? child,
+        BlockBreakToken? token,
         InflowChildData childData,
         ConstraintSpace space,
         LayoutUnit? childOffset,
         bool hasClearancePastFloats)
     {
         var isResolved = _builder.BlockOffset is not null;
+        var lastResult = _space.Fragmentainer is null
+            ? child?.LastResult
+            : child?.FindLastPart(token);
+        if (_space.Fragmentainer is not null && lastResult?.LayoutNumber != child?.Tree.LayoutNumber)
+        {
+            // In columns, the first guess has an influence on the breaks. So a page after a change must not use guesses from before.
+            lastResult = null;
+        }
+
         if (!isResolved)
         {
             space.ForcedBlockOffset = _space.ForcedBlockOffset;
             space.OptimisticBlockOffset = _space.OptimisticBlockOffset;
+            space.IgnoresWrongGuesses = _space.IgnoresWrongGuesses;
+            if (_marginTrims.IsAtEnd)
+            {
+                // The child does not know the margins before this block, but it has to expect the same position.
+                space.OptimisticBlockOffset ??= _space.ExpectedBlockOffset;
+            }
         }
-        else if (child?.LastResult?.Space is { } oldSpace && (oldSpace.ForcedBlockOffset ?? oldSpace.OptimisticBlockOffset) is { } oldOffset)
+        else if (lastResult?.Space is { } oldSpace && (oldSpace.ForcedBlockOffset ?? oldSpace.OptimisticBlockOffset) is { } oldOffset)
         {
             // The margins of the content are probably the same as last time.
             space.OptimisticBlockOffset = oldOffset + childData.EstimatedOffset.Block - oldSpace.FlowOffset.Block;
@@ -375,7 +455,7 @@ internal sealed partial class BlockLayoutAlgorithm
         }
 
         space.HasAncestorClearancePastFloats = hasClearancePastFloats || (!isResolved && _space.HasAncestorClearancePastFloats);
-        if (space.IsNewFormattingContext)
+        if (space.IsNewFormattingContext || token is { IsBreakInside: true })
         {
             return;
         }
@@ -412,12 +492,12 @@ internal sealed partial class BlockLayoutAlgorithm
         }
 
         var sides = LogicalSides.None;
-        if (_borderPadding.BlockStart.IsZero)
+        if (_edges.BlockStart.IsZero)
         {
             sides |= LogicalSides.BlockStart;
         }
 
-        if (_borderPadding.BlockEnd.IsZero)
+        if (_edges.BlockEnd.IsZero)
         {
             sides |= LogicalSides.BlockEnd;
         }

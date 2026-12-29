@@ -2,6 +2,7 @@ using System;
 using System.Buffers;
 using System.Globalization;
 using System.Text;
+using Std.Html.Layout.Text;
 
 namespace Std.Html.Editing.Content;
 
@@ -11,7 +12,7 @@ internal static class Graphemes
     // The end of the character that starts at the index
     public static int FindNext(string text, int index)
     {
-        return index + StringInfo.GetNextTextElementLength(text.AsSpan(index));
+        return index + TextElements.FindLength(text.AsSpan(index));
     }
 
     // The start of the character that ends at the index
@@ -31,7 +32,8 @@ internal static class Graphemes
         }
     }
 
-    // The start of what Backspace removes. This is a single accent if the user has typed it on its own, but always a whole emoji.
+    // The start of what Backspace removes. This is a single accent or connected consonant, which the user has typed on its own, but always a
+    // whole emoji.
     public static int FindBackspaceStart(string text, int index)
     {
         var start = FindPrevious(text, index);
@@ -41,8 +43,11 @@ internal static class Graphemes
             return start;
         }
 
-        return Rune.GetUnicodeCategory(last) is UnicodeCategory.NonSpacingMark or UnicodeCategory.SpacingCombiningMark
-            && !IsPartOfEmoji(element)
+        var isSingle = Rune.GetUnicodeCategory(last) is
+            UnicodeCategory.NonSpacingMark or
+            UnicodeCategory.SpacingCombiningMark or
+            UnicodeCategory.OtherLetter;
+        return isSingle && !IsPartOfEmoji(element)
             ? index - length
             : start;
     }

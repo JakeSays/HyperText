@@ -28,6 +28,11 @@ public sealed partial class HtmlEditor
     public override void Render(DrawingContext context)
     {
         base.Render(context);
+        if (_columnLine is not null)
+        {
+            DrawColumnLine(context, _columnLine);
+        }
+
         if (_picture is not { } picture || !IsFocused)
         {
             return;
@@ -52,7 +57,7 @@ public sealed partial class HtmlEditor
     {
         var point = e.GetPosition(this);
         var isUsual = e.GetCurrentPoint(this).Properties.IsLeftButtonPressed && e.KeyModifiers is KeyModifiers.None;
-        if (isUsual && (StartResizing(point) || SelectPicture(point)))
+        if (isUsual && (StartResizing(point) || StartColumnResizing(point) || SelectPicture(point)))
         {
             Focus(NavigationMethod.Pointer);
             e.Handled = true;
@@ -75,10 +80,21 @@ public sealed partial class HtmlEditor
             return;
         }
 
+        if (_columnLine is not null)
+        {
+            ContinueColumnResizing(_columnLine, point);
+            e.Handled = true;
+            return;
+        }
+
         base.OnPointerMoved(e);
         if (FindHandle(point) is { } handle)
         {
             Cursor = PageCursors.Create(handle.Cursor);
+        }
+        else if (!e.Properties.IsLeftButtonPressed && FindColumnLine(point) is not null)
+        {
+            Cursor = PageCursors.Create(StandardCursorType.SizeWestEast);
         }
     }
 
@@ -86,6 +102,13 @@ public sealed partial class HtmlEditor
     /// <param name="e">The place of the mouse and the button.</param>
     protected override void OnPointerReleased(PointerReleasedEventArgs e)
     {
+        if (_columnLine is not null)
+        {
+            CompleteColumnResizing(_columnLine);
+            e.Handled = true;
+            return;
+        }
+
         if (_handle is null)
         {
             base.OnPointerReleased(e);
@@ -108,6 +131,7 @@ public sealed partial class HtmlEditor
     {
         base.OnPointerCaptureLost(e);
         StopResizing();
+        StopColumnResizing();
     }
 
     private ImageElement? FindSelectedPicture()

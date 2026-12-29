@@ -232,7 +232,7 @@ internal sealed partial class CssValueReader
         if (parser.Read() is { } node && categories.Contains(node.Category))
         {
             _stream.SkipWhiteSpace();
-            return new CssMathValue(node, range);
+            return new CssMathValue(node, range, options.HasFlag(CssMathOptions.FreeSpace));
         }
 
         _stream.Restore(start);

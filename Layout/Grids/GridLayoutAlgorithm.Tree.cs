@@ -18,6 +18,11 @@ internal sealed partial class GridLayoutAlgorithm
     private List<LayoutBox> FindChildren(List<LayoutBox>? absoluteBoxes)
     {
         var children = new List<LayoutBox>();
+        if (_ignoresItems)
+        {
+            return children;
+        }
+
         var needsOrder = false;
         foreach (var node in _box.Children)
         {
@@ -177,7 +182,7 @@ internal sealed partial class GridLayoutAlgorithm
     {
         var columnRepetitions = FindRepetitions(GridAxis.Columns, parent?.FindSpan(GridAxis.Columns)?.Size);
         var rowRepetitions = FindRepetitions(GridAxis.Rows, parent?.FindSpan(GridAxis.Rows)?.Size);
-        var canKeep = parent is null;
+        var canKeep = parent is null && !_ignoresItems;
         if (canKeep
             && _box.GridPlacement is { } last
             && last.Lines.ColumnRepetitions == columnRepetitions
@@ -235,9 +240,12 @@ internal sealed partial class GridLayoutAlgorithm
             foreach (var track in repeater.Sizes)
             {
                 var trackSize = FindFixedSize(track, availableSize);
-                size += gap + (repeater.IsAutomatic
-                    ? LayoutUnit.Max(trackSize, LayoutUnit.FromPixels(1))
-                    : trackSize);
+                if (repeater.IsAutomatic)
+                {
+                    trackSize = LayoutUnit.Max(trackSize, LayoutUnit.FromPixels(1));
+                }
+
+                size += gap + trackSize;
             }
 
             if (repeater.IsAutomatic)

@@ -46,10 +46,14 @@ internal readonly struct DashPattern
 
         float dash = width;
         var gap = dash;
-        if (!isDotted)
+        if (!isDotted && width >= ShortDashWidth)
         {
-            dash *= width >= ShortDashWidth ? 2 : 3;
-            gap *= width >= ShortDashWidth ? 1 : 2;
+            dash *= 2;
+        }
+        else if (!isDotted)
+        {
+            dash *= 3;
+            gap *= 2;
         }
 
         if (lineLength <= dash * 2)
@@ -57,7 +61,10 @@ internal readonly struct DashPattern
             return null;
         }
 
-        var smallestLength = (2 * dash) + (isClosed ? 2 * gap : gap);
+        var gapCount = isClosed
+            ? 2
+            : 1;
+        var smallestLength = (2 * dash) + (gapCount * gap);
         if (lineLength <= smallestLength)
         {
             // There is only room for two dashes.
@@ -72,7 +79,7 @@ internal readonly struct DashPattern
 
     private static DashPattern CreateDots(int width, int lineLength, bool isClosed)
     {
-        // Without this, a rounding error could remove the last dot.
+        // A rounding error could remove the last dot otherwise.
         const float Tolerance = 0.01f;
         var distance = width * 2;
         return lineLength < distance
@@ -88,7 +95,9 @@ internal readonly struct DashPattern
             : lineLength + gap;
         var minimumCount = MathF.Floor(availableLength / (dash + gap));
         var maximumCount = minimumCount + 1;
-        var closedGaps = isClosed ? 0 : 1;
+        var closedGaps = isClosed
+            ? 0
+            : 1;
         var maximumGap = (lineLength - (minimumCount * dash)) / (minimumCount - closedGaps);
         var minimumGap = (lineLength - (maximumCount * dash)) / (maximumCount - closedGaps);
         return minimumGap <= 0 || MathF.Abs(maximumGap - gap) < MathF.Abs(minimumGap - gap)

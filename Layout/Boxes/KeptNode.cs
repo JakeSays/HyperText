@@ -18,8 +18,24 @@ internal sealed class KeptNode : ElementLayoutData
 
     public int QuoteDepthAfter { get; }
 
-    public KeptNode(LayoutNode node, int? itemNumber, bool hasQuotationMarks, int quoteDepthBefore, int quoteDepthAfter)
+    // Whether the element is at the start of a block with a style for its first letter or its first line. The element depends on this style and
+    // on its place, so it always has to become new.
+    public bool IsInFirstLine { get; }
+
+    // Whether ruby annotations or emphasis marks are in the element. The lines of the whole document make room for them.
+    public bool HasAnnotations { get; }
+
+    public KeptNode(
+        LayoutNode node,
+        int? itemNumber,
+        bool hasQuotationMarks,
+        int quoteDepthBefore,
+        int quoteDepthAfter,
+        bool isInFirstLine,
+        bool hasAnnotations)
     {
+        HasAnnotations = hasAnnotations;
+        IsInFirstLine = isInFirstLine;
         Node = node;
         ItemNumber = itemNumber;
         HasQuotationMarks = hasQuotationMarks;

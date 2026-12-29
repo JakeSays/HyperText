@@ -24,4 +24,7 @@ internal enum SelectorFeatures : byte
 
     // The properties of the surrounding container, as for "@container"
     Containers = 1 << 6,
+
+    // Which scroll mark belongs to the visible content, as for ":target-current"
+    ScrollMarks = 1 << 7,
 }

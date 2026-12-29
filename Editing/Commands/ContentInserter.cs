@@ -1,9 +1,11 @@
+using System;
 using System.Collections.Generic;
 using Std.Html.Dom;
 using Std.Html.Dom.Elements;
 using Std.Html.Editing.Content;
 using Std.Html.Editing.Formats;
 using Std.Html.Editing.Paragraphs;
+using Text = Std.Html.Dom.Text;
 
 namespace Std.Html.Editing.Commands;
 
@@ -36,6 +38,11 @@ internal sealed class ContentInserter
             {
                 _newElements.Add(element);
             }
+        }
+
+        if (ContainsLink(content))
+        {
+            MoveLinkIntoLines();
         }
 
         if (BlockTags.ContainsBlock(content))
@@ -80,7 +87,7 @@ internal sealed class ContentInserter
 
         var paragraph = _session.PrepareParagraph(out var index);
         var position = _session.LeaveLink(paragraph, index);
-        if (_session.FindLink(position.Node) is { } link && ContainsLink(content))
+        if (ContainsLink(content) && FindAnchor(position.Node) is { } link)
         {
             position = SplitLink(link, position);
         }
@@ -107,6 +114,125 @@ internal sealed class ContentInserter
         foreach (var node in content.Descendants)
         {
             if (node is AnchorElement)
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    // The link around a node, or the target of a link, which is the same kind of element
+    private AnchorElement? FindAnchor(Node node)
+    {
+        for (var current = node; current is not null && current != _session.Root; current = current.Parent)
+        {
+            if (current is AnchorElement anchor)
+            {
+                return anchor;
+            }
+        }
+
+        return null;
+    }
+
+    // A link around whole paragraphs has to end where another link starts, and this would divide the line with the caret. So the content of each
+    // line gets a link of its own before.
+    private void MoveLinkIntoLines()
+    {
+        if (FindAnchor(_session.Start.Node) is not { } link || !ContainsBlock(link))
+        {
+            return;
+        }
+
+        var keeper = new SelectionKeeper(_session);
+        var newLinks = new List<Element>();
+        AddLinks(link, link, newLinks);
+        StructureEditor.Unwrap(link);
+        if (newLinks.Count > 0 && link.GetAttribute(HtmlAttribute.Id) is { } identifier)
+        {
+            newLinks[0].SetAttribute(HtmlAttribute.Id, identifier);
+        }
+
+        keeper.Restore();
+    }
+
+    private void AddLinks(Element container, AnchorElement link, List<Element> newLinks)
+    {
+        var nodes = new List<Node>();
+        var child = container.FirstChild;
+        while (child is not null)
+        {
+            var next = child.NextSibling;
+            var kind = _session.Tree.Classify(child);
+            if (child is Element element && (kind is ContentKind.Block || ContainsBlock(element)))
+            {
+                AddLink(nodes, link, newLinks);
+                AddLinks(element, link, newLinks);
+            }
+            else if (kind is not ContentKind.Hidden || nodes.Count > 0)
+            {
+                nodes.Add(child);
+            }
+
+            child = next;
+        }
+
+        AddLink(nodes, link, newLinks);
+    }
+
+    // Puts a copy of the link around a part of a line. The spaces between two paragraphs do not need one. The list is empty after this.
+    private void AddLink(List<Node> nodes, AnchorElement link, List<Element> newLinks)
+    {
+        if (nodes.Exists(HasContent))
+        {
+            var newLink = StructureEditor.CloneEmpty(link);
+            StructureEditor.Wrap(newLink, nodes);
+            newLinks.Add(newLink);
+        }
+
+        nodes.Clear();
+    }
+
+    // Whether a part of a line contains anything that can be a link.
+    private bool HasContent(Node node)
+    {
+        if (IsVisible(node))
+        {
+            return true;
+        }
+
+        if (node is ContainerNode container)
+        {
+            foreach (var descendant in container.Descendants)
+            {
+                if (IsVisible(descendant))
+                {
+                    return true;
+                }
+            }
+        }
+
+        return false;
+    }
+
+    private bool IsVisible(Node node)
+    {
+        return _session.Tree.Classify(node) switch
+        {
+            ContentKind.Text => !Paragraphs.IsBlank((Text)node),
+            ContentKind.Symbol or ContentKind.BlockSymbol => true,
+            ContentKind.Hidden or ContentKind.Inline or ContentKind.LineBreak or ContentKind.Block => false,
+            _ => throw new InvalidOperationException("The kind of the content is not defined."),
+        };
+    }
+
+    // Whether an element contains blocks, judged by the styles.
+    private bool ContainsBlock(Element element)
+    {
+        foreach (var node in element.Descendants)
+        {
+            if (_session.Tree.Classify(node) is ContentKind.Block)
             {
                 return true;
             }
@@ -144,6 +270,16 @@ internal sealed class ContentInserter
         else
         {
             reference = StructureEditor.IsolateParagraph(next)[0];
+        }
+
+        if (ContainsLink(content) && FindAnchor(container) is { } link)
+        {
+            var place = SplitLink(link, DomPosition.GetBefore(reference));
+            container = (ContainerNode)place.Node;
+            reference = StructureEditor.FindChild(container, place.Offset);
+
+            // The line with the caret is in another element now.
+            _session.SetCaret(next.FindPosition(0));
         }
 
         var nodes = new List<Node>();
@@ -343,10 +479,7 @@ internal sealed class ContentInserter
             return;
         }
 
-        var first = _session.Tree.Classify(blocks[0]) is ContentKind.BlockSymbol
-            ? Paragraphs.Find(DomPosition.GetBefore(blocks[0]))
-            : Paragraphs.FindFirstIn(blocks[0]);
-        if (first is null || Paragraphs.FindPrevious(first) is not { } previous)
+        if (FindFirstLine(blocks) is not { } first || Paragraphs.FindPrevious(first) is not { } previous)
         {
             return;
         }
@@ -365,15 +498,30 @@ internal sealed class ContentInserter
         keeper.Restore();
     }
 
+    // The first line in some blocks. Empty blocks do not have any.
+    private Paragraph? FindFirstLine(List<Element> blocks)
+    {
+        foreach (var block in blocks)
+        {
+            var line = _session.Tree.Classify(block) is ContentKind.BlockSymbol
+                ? Paragraphs.Find(DomPosition.GetBefore(block))
+                : Paragraphs.FindFirstIn(block);
+            if (line is not null)
+            {
+                return line;
+            }
+        }
+
+        return null;
+    }
+
     // Nothing can be in a line with a table or a horizontal line.
     private bool CanJoin(Paragraph first, Paragraph second)
     {
-        return _session.Tree.FindFrame(first.Block) == _session.Tree.FindFrame(second.Block) && !IsBlockSymbol(first) && !IsBlockSymbol(second);
-    }
-
-    private bool IsBlockSymbol(Paragraph paragraph)
-    {
-        return paragraph.Leaves.Count == 1 && _session.Tree.Classify(paragraph.Leaves[0]) is ContentKind.BlockSymbol;
+        var paragraphs = _session.Paragraphs;
+        return _session.Tree.FindFrame(first.Block) == _session.Tree.FindFrame(second.Block)
+            && !paragraphs.IsBlockSymbol(first)
+            && !paragraphs.IsBlockSymbol(second);
     }
 
     private DomRange CreateRange(DomPosition position)

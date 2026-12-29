@@ -6,6 +6,7 @@
 using Std.Html.Layout.Floats;
 using Std.Html.Layout.Fragments;
 using Std.Html.Layout.Geometry;
+using Std.Html.Layout.Ruby;
 using Std.Html.Layout.Text;
 
 namespace Std.Html.Layout.Inline;
@@ -53,11 +54,17 @@ internal sealed class LinePart
     // The distance to the content before, which results from "text-align: justify".
     public LayoutUnit SpacingBefore { get; set; }
 
+    // The base text and the annotation if the part stands for a whole ruby column, or null
+    public RubyColumn? RubyColumn { get; set; }
+
+    // How far the annotation of the ruby column can hang over the text after it
+    public LayoutUnit PendingEndOverhang { get; set; }
+
     public bool CanBreakAfter { get; set; }
 
     public bool CanBreakInside { get; set; }
 
-    // Whether the line can end between any two letters if there is no other way.
+    // Whether the line can end between any two letters if another way does not exist.
     public bool BreaksAnywhere { get; }
 
     // Whether something visible is in the line up to here.

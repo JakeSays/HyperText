@@ -12,6 +12,7 @@ public sealed class PasteFilterTests
     [InlineData("<div style=\"display: flex; position: relative; color: red\">a</div>", "<div style=\"color: red\">a</div>")]
     [InlineData("<section><p>a</p><p>b</p></section>", "<p>a</p><p>b</p>")]
     [InlineData("<article>a</article>", "<div>a</div>")]
+    [InlineData("<listing>a\nb</listing>", "<pre>a\nb</pre>")]
     [InlineData("<span>a</span><label>b</label>", "ab")]
     [InlineData("<span style=\"display: block\">a</span><span style=\"display: block\">b</span>", "<div>a</div><div>b</div>")]
     [InlineData("<button>a</button><input value=\"b\"><select><option>c</select>", "a")]

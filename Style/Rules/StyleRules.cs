@@ -25,11 +25,18 @@ internal sealed class StyleRules
     // The texts of style sheets are often the same after a change of the document.
     private readonly Dictionary<string, CssStyleSheet> _parsedSheets;
     private readonly List<MediaResult> _mediaResults = [];
+    private readonly int _maximumImportDepth;
 
     // The default style sheets, and that of the host. They apply to every tree.
     public RuleIndex BuiltIn { get; }
 
     public RuleIndex User { get; }
+
+    // The default rules for scroll buttons and marks
+    public RuleIndex ScrollControls => field ??= CreateIndex([DefaultStyleSheets.ScrollControls], StyleOrigin.BuiltIn);
+
+    // The fonts, animations and similar rules of the document and of the host
+    public StyleDefinitions Definitions => field ??= GetIndex(_document).Definitions.AddUserRules(User.Definitions);
 
     // Everything that a style sheet of the document or of the host depends on. The default ones are not included.
     public SelectorFeatures Features { get; private set; }
@@ -40,22 +47,17 @@ internal sealed class StyleRules
         MediaEvaluator mediaEvaluator,
         StyleSheetStore store,
         CssStyleSheet? userSheet,
-        Dictionary<string, CssStyleSheet> parsedSheets)
+        Dictionary<string, CssStyleSheet> parsedSheets,
+        bool inputEnabled,
+        int maximumImportDepth)
     {
+        _maximumImportDepth = maximumImportDepth;
         _document = document;
         _parserContext = parserContext;
         _mediaEvaluator = mediaEvaluator;
         _store = store;
         _parsedSheets = parsedSheets;
-        List<CssStyleSheet> defaultSheets = [DefaultStyleSheets.Html];
-        if (parserContext.IsQuirksMode)
-        {
-            defaultSheets.Add(DefaultStyleSheets.Quirks);
-        }
-
-        defaultSheets.Add(DefaultStyleSheets.Svg);
-        defaultSheets.Add(DefaultStyleSheets.MathMl);
-        BuiltIn = CreateIndex(defaultSheets, StyleOrigin.BuiltIn);
+        BuiltIn = CreateDefaultIndex(inputEnabled);
         List<CssStyleSheet> userSheets = userSheet is null
             ? []
             : [userSheet];
@@ -73,6 +75,58 @@ internal sealed class StyleRules
         }
 
         return index;
+    }
+
+    // Finds the "@keyframes" rule for a name in a style sheet of a tree, which becomes the tree of the rule. The trees around it count as well, and
+    // finally the style sheet of the host.
+    public CssKeyframesRule? FindAnimation(string name, ref ContainerNode? tree)
+    {
+        while (tree is not null)
+        {
+            if (GetIndex(tree).Definitions.FindAnimation(name) is { } rule)
+            {
+                return rule;
+            }
+
+            tree = (tree as ShadowRoot)?.Host?.GetRoot() as ContainerNode;
+        }
+
+        return User.Definitions.FindAnimation(name);
+    }
+
+    // Finds a function for a style sheet of a tree. The trees around it count as well, and finally the style sheet of the host.
+    public ScopedFunction? FindFunction(string name, ContainerNode? tree)
+    {
+        while (tree is not null)
+        {
+            if (GetIndex(tree).Definitions.FindFunction(name) is { } function)
+            {
+                return new ScopedFunction(function, tree);
+            }
+
+            tree = (tree as ShadowRoot)?.Host?.GetRoot() as ContainerNode;
+        }
+
+        return User.Definitions.FindFunction(name) is { } userFunction
+            ? new ScopedFunction(userFunction, null)
+            : null;
+    }
+
+    // Finds the "@position-try" rule for a name in a style sheet of a tree, which becomes the tree of the rule. The document has the tree null here. The trees
+    // around it count as well, and finally the style sheet of the host.
+    public CssPositionTryRule? FindPosition(string name, ref ShadowRoot? tree)
+    {
+        while (tree is not null)
+        {
+            if (GetIndex(tree).Definitions.FindPosition(name) is { } rule)
+            {
+                return rule;
+            }
+
+            tree = tree.Host?.GetRoot() as ShadowRoot;
+        }
+
+        return Definitions.FindPosition(name);
     }
 
     // Whether the result of a media query is another one now.
@@ -116,9 +170,36 @@ internal sealed class StyleRules
         return sheets;
     }
 
+    private RuleIndex CreateDefaultIndex(bool inputEnabled)
+    {
+        if (DefaultRuleIndex.Find(_parserContext.IsQuirksMode, inputEnabled, _mediaEvaluator) is not { } defaultIndex)
+        {
+            List<CssStyleSheet> sheets = [DefaultStyleSheets.Html];
+            if (_parserContext.IsQuirksMode)
+            {
+                sheets.Add(DefaultStyleSheets.Quirks);
+            }
+
+            sheets.Add(DefaultStyleSheets.Svg);
+            sheets.Add(DefaultStyleSheets.MathMl);
+            if (inputEnabled)
+            {
+                sheets.Add(DefaultStyleSheets.FieldControls);
+            }
+
+            var index = CreateIndex(sheets, StyleOrigin.BuiltIn);
+            defaultIndex = new DefaultRuleIndex(index, _parserContext.IsQuirksMode, inputEnabled, _mediaResults);
+            defaultIndex.Share();
+            _mediaResults.Clear();
+        }
+
+        _mediaResults.AddRange(defaultIndex.MediaResults);
+        return defaultIndex.CreateIndex();
+    }
+
     private RuleIndex CreateIndex(List<CssStyleSheet> sheets, StyleOrigin origin)
     {
-        var collector = new RuleCollector(_document, _mediaEvaluator, _store);
+        var collector = new RuleCollector(_document, _mediaEvaluator, _store, _maximumImportDepth);
         foreach (var sheet in sheets)
         {
             collector.Add(sheet, origin, null, null);
@@ -129,7 +210,7 @@ internal sealed class StyleRules
 
     private RuleIndex CreateIndex(ContainerNode tree)
     {
-        var collector = new RuleCollector(_document, _mediaEvaluator, _store);
+        var collector = new RuleCollector(_document, _mediaEvaluator, _store, _maximumImportDepth);
         foreach (var node in tree.Descendants)
         {
             if (node is Element element && IsStyleSheet(element) && FindSheet(element) is { } sheet && Applies(element, collector))

@@ -5,6 +5,7 @@
 
 using System;
 using System.Collections.Immutable;
+using System.Diagnostics;
 using Std.Html.Layout.Geometry;
 
 namespace Std.Html.Layout.Text;
@@ -19,8 +20,8 @@ internal sealed partial class ShapedText
     private const int LayoutUnitBits = 6;
     private const int ExtraBits = AdvanceBits - LayoutUnitBits;
 
-    // For each character from the left to the right: the position of the left edge, whether a glyph starts there, and whether a
-    // break is possible there without shaping again.
+    // For each character from the left to the right: the position of the left edge, whether a glyph starts there, and whether the
+    // glyphs stay the same if the line breaks there.
     private LayoutUnit[]? _positions;
     private bool[]? _starts;
     private bool[]? _safeStarts;
@@ -34,7 +35,7 @@ internal sealed partial class ShapedText
 
     public bool IsRightToLeft { get; }
 
-    // The glyphs from the left to the right
+    // The glyphs from the left to the right. Each part has at least one.
     public ImmutableArray<GlyphPart> Parts { get; }
 
     // The sum of all advances, in 65,536ths of a pixel
@@ -47,7 +48,7 @@ internal sealed partial class ShapedText
     // What the painter has created for the glyphs, so that it can use this again. The layout does not look at it.
     public object? Drawing { get; set; }
 
-    // Whether the text can begin a line without shaping again.
+    // Whether the glyphs stay the same if the text begins a line.
     public bool IsStartSafeToBreak
     {
         get
@@ -72,6 +73,7 @@ internal sealed partial class ShapedText
         Parts = parts;
         foreach (var part in parts)
         {
+            Debug.Assert(part.Count > 0, "A part does not have any glyph.");
             foreach (var glyph in part.Glyphs)
             {
                 Advance += glyph.Advance;
@@ -137,6 +139,30 @@ internal sealed partial class ShapedText
         };
     }
 
+    // The same glyphs for the text before "text-transform" changed the number of its characters. The array contains the place of each character
+    // in that text.
+    public ShapedText RestoreCharacters(string text, int start, int end, int[] origins)
+    {
+        var parts = ImmutableArray.CreateBuilder<GlyphPart>(Parts.Length);
+        foreach (var part in Parts)
+        {
+            var glyphs = part.Glyphs.ToArray();
+            for (var i = 0; i < glyphs.Length; i++)
+            {
+                glyphs[i] = glyphs[i].MoveTo(origins[part.GetCharacter(i)]);
+            }
+
+            var run = part.Run;
+            var offsets = run.Offsets?.AsSpan(part.Start, part.Count).ToArray();
+            var runText = run.Text is null
+                ? null
+                : text;
+            parts.Add(new GlyphPart(run.Replace(glyphs, offsets, runText)));
+        }
+
+        return new ShapedText(start, end, IsRightToLeft, parts.MoveToImmutable());
+    }
+
     public ShapedText Slice(int start, int end)
     {
         if (start == Start && end == End)
@@ -144,14 +170,19 @@ internal sealed partial class ShapedText
             return this;
         }
 
-        var parts = ImmutableArray.CreateBuilder<GlyphPart>(Parts.Length);
-        foreach (var part in Parts)
+        var parts = ImmutableArray.CreateBuilder<GlyphPart>(1);
+        var left = IsRightToLeft
+            ? end
+            : start;
+        for (var i = CountPartsBefore(left); i < Parts.Length; i++)
         {
-            var slice = part.Slice(start, end);
-            if (slice.Count > 0)
+            var slice = Parts[i].Slice(start, end, IsRightToLeft);
+            if (slice.Count == 0)
             {
-                parts.Add(slice);
+                break;
             }
+
+            parts.Add(slice);
         }
 
         return new ShapedText(start, end, IsRightToLeft, parts.DrainToImmutable());
@@ -195,7 +226,7 @@ internal sealed partial class ShapedText
             : distance;
     }
 
-    // The width of the characters from the given one to the end, without rounding
+    // The exact width of the characters from the given one to the end
     public float GetWidthFrom(int character)
     {
         long advance = 0;
@@ -307,7 +338,7 @@ internal sealed partial class ShapedText
             : lastEdge;
     }
 
-    // The first position from the given one on where a line can start without shaping again
+    // The first position from the given one on where a line can start with the same glyphs
     public int FindNextSafeBreak(int character)
     {
         EnsurePositions();
@@ -362,14 +393,94 @@ internal sealed partial class ShapedText
                 if (spacing.Before != 0)
                 {
                     offsets ??= new GlyphOffset[glyphs.Length];
-                    offsets[i] = new GlyphOffset(offsets[i].X + (spacing.Before / (float)AdvancePartsPerPixel), offsets[i].Y);
+                    offsets[i] = offsets[i].Move(spacing.Before / (float)AdvancePartsPerPixel, part.Run.IsUpright);
                 }
             }
 
-            parts.Add(part.Replace(new GlyphRun(part.Run.Font, part.Run.Metrics, part.Run.IsCursive, glyphs, offsets, part.Run.IsIdeographic)));
+            parts.Add(part.Replace(part.Run.Replace(glyphs, offsets, part.Run.Text)));
         }
 
         return new ShapedText(Start, End, IsRightToLeft, parts.MoveToImmutable());
+    }
+
+    // Adds free space on the left and on the right side of the text.
+    public ShapedText AddEdgeSpaces(LayoutUnit left, LayoutUnit right)
+    {
+        var parts = Parts;
+        if (left > LayoutUnit.Zero)
+        {
+            var first = parts[0];
+            var glyphs = first.Glyphs.ToArray();
+            var offsets = first.Run.Offsets?.AsSpan(first.Start, first.Count).ToArray() ?? new GlyphOffset[glyphs.Length];
+
+            // Only the last glyph of a character has its width.
+            var index = 0;
+            while (index + 1 < glyphs.Length && glyphs[index].Character == glyphs[index + 1].Character)
+            {
+                index++;
+            }
+
+            glyphs[index] = glyphs[index].Widen(left.RawValue << ExtraBits);
+            offsets[index] = offsets[index].Move(left.ToSingle(), first.Run.IsUpright);
+            parts = parts.SetItem(0, first.Replace(first.Run.Replace(glyphs, offsets, first.Run.Text)));
+        }
+
+        if (right > LayoutUnit.Zero)
+        {
+            var last = parts[^1];
+            var glyphs = last.Glyphs.ToArray();
+            glyphs[^1] = glyphs[^1].Widen(right.RawValue << ExtraBits);
+            var offsets = last.Run.Offsets?.AsSpan(last.Start, last.Count).ToArray();
+            parts = parts.SetItem(parts.Length - 1, last.Replace(last.Run.Replace(glyphs, offsets, last.Run.Text)));
+        }
+
+        return new ShapedText(Start, End, IsRightToLeft, parts);
+    }
+
+    // Makes all glyphs of a horizontal text narrower.
+    public ShapedText Narrow(float scale)
+    {
+        var parts = ImmutableArray.CreateBuilder<GlyphPart>(Parts.Length);
+        foreach (var part in Parts)
+        {
+            var glyphs = part.Glyphs.ToArray();
+            for (var i = 0; i < glyphs.Length; i++)
+            {
+                var advance = (int)(glyphs[i].Advance * scale);
+                glyphs[i] = glyphs[i].Widen(advance - glyphs[i].Advance);
+            }
+
+            var offsets = part.Run.Offsets?.AsSpan(part.Start, part.Count).ToArray();
+            for (var i = 0; i < offsets?.Length; i++)
+            {
+                offsets[i] = new GlyphOffset(offsets[i].X * scale, offsets[i].Y);
+            }
+
+            parts.Add(part.Replace(part.Run.Narrow(glyphs, offsets, scale)));
+        }
+
+        return new ShapedText(Start, End, IsRightToLeft, parts.MoveToImmutable());
+    }
+
+    // The number of parts that are completely on the left side of the place in front of a character
+    private int CountPartsBefore(int character)
+    {
+        var low = 0;
+        var high = Parts.Length;
+        while (low < high)
+        {
+            var middle = low + ((high - low) / 2);
+            if (Parts[middle].IsBefore(Parts[middle].Count - 1, character, IsRightToLeft))
+            {
+                low = middle + 1;
+            }
+            else
+            {
+                high = middle;
+            }
+        }
+
+        return low;
     }
 
     private int GetVisualIndex(int offset)
@@ -405,7 +516,7 @@ internal sealed partial class ShapedText
                 var index = GetVisualIndex(part.GetCharacter(i) - Start);
                 if (next <= index)
                 {
-                    // Characters without a glyph share the position of the one that has it.
+                    // Several characters can share a glyph, and then they also share its position.
                     var gapPosition = IsRightToLeft
                         ? RoundUp(advance)
                         : lastPosition;

@@ -66,6 +66,27 @@ internal class GridTracks : IEquatable<GridTracks>
             return this;
         }
 
+        return Clone();
+    }
+
+    // The same tracks after a break on paper changed the size of a set. Everything from this set moves, or only the set itself, which becomes
+    // larger or smaller then.
+    public GridTracks Move(int firstSet, LayoutUnit distance, bool isSingleSet)
+    {
+        var copy = Clone();
+        var end = isSingleSet
+            ? firstSet + 1
+            : _offsets.Count;
+        for (var i = firstSet; i < end; i++)
+        {
+            copy._offsets[i] += distance;
+        }
+
+        return copy;
+    }
+
+    private GridTracks Clone()
+    {
         var copy = new GridTracks(Axis, Ranges)
         {
             Gap = Gap,
@@ -74,6 +95,9 @@ internal class GridTracks : IEquatable<GridTracks>
         copy._offsets.AddRange(_offsets);
         copy._trackCounts.AddRange(_trackCounts);
         copy._lastIndefiniteSets.AddRange(_lastIndefiniteSets);
+        copy._startMargin = _startMargin;
+        copy._endMargin = _endMargin;
+        copy._gapDifference = _gapDifference;
         return copy;
     }
 
@@ -210,9 +234,15 @@ internal class GridTracks : IEquatable<GridTracks>
         var endInset = axis.GetEnd(margin) + axis.GetEnd(borderPadding);
         var parentStartMargin = GetStartMargin(sets.Start);
         var parentEndMargin = GetEndMargin(sets.End);
+        var outerStartMargin = isReversed
+            ? parentEndMargin
+            : parentStartMargin;
+        var outerEndMargin = isReversed
+            ? parentStartMargin
+            : parentEndMargin;
         result._gapDifference = gapDifference + _gapDifference;
-        result._startMargin = startMargin + startInset + (isReversed ? parentEndMargin : parentStartMargin);
-        result._endMargin = endInset + (isReversed ? parentStartMargin : parentEndMargin);
+        result._startMargin = startMargin + startInset + outerStartMargin;
+        result._endMargin = endInset + outerEndMargin;
         result.AddSubgridOffsets(this, sets, isReversed, startMargin, startInset, endInset, gapDifference);
         result.AddSubgridSizes(this, sets, isReversed);
         return result;
@@ -312,9 +342,10 @@ internal class GridTracks : IEquatable<GridTracks>
     {
         if (_lastIndefiniteSets.Count > 0)
         {
-            _lastIndefiniteSets.Add(size is null
+            var lastIndefiniteSet = size is null
                 ? _offsets.Count - 1
-                : _lastIndefiniteSets[^1]);
+                : _lastIndefiniteSets[^1];
+            _lastIndefiniteSets.Add(lastIndefiniteSet);
         }
 
         _offsets.Add(_offsets[^1] + (size ?? LayoutUnit.Zero));
@@ -336,9 +367,10 @@ internal class GridTracks : IEquatable<GridTracks>
         traits = TrackTraits.None;
         for (var i = 0; i < count; i++)
         {
-            var range = Ranges[isReversed
+            var index = isReversed
                 ? lastRange - i
-                : firstRange + i].Move(line, set);
+                : firstRange + i;
+            var range = Ranges[index].Move(line, set);
             ranges.Add(range);
             line = range.End;
             set = range.EndSet;
@@ -376,9 +408,10 @@ internal class GridTracks : IEquatable<GridTracks>
                 ? gapDifference - endInset
                 : gapDifference / 2;
             _offsets.Add(offset);
-            _trackCounts.Add(parent._trackCounts[isReversed
+            var parentIndex = isReversed
                 ? index + 1
-                : index]);
+                : index;
+            _trackCounts.Add(parent._trackCounts[parentIndex]);
         }
     }
 
@@ -398,9 +431,10 @@ internal class GridTracks : IEquatable<GridTracks>
 
             // The number only changes after a set whose size is not known.
             var isIndefinite = parent._lastIndefiniteSets[index + 1] != parent._lastIndefiniteSets[index];
-            _lastIndefiniteSets.Add(isIndefinite
+            var lastIndefiniteSet = isIndefinite
                 ? i
-                : _lastIndefiniteSets[^1]);
+                : _lastIndefiniteSets[^1];
+            _lastIndefiniteSets.Add(lastIndefiniteSet);
         }
     }
 

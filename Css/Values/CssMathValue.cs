@@ -18,14 +18,19 @@ internal sealed class CssMathValue : CssValue
     // The result can be outside of the range, and becomes a valid number then.
     public CssNumberRange Range { get; }
 
+    // Whether percentages can relate to a negative length, for example in "background-position". The smaller one of two percentages is the larger length then,
+    // so a function such as "min()" has to wait for the length, which only the layout knows.
+    public bool CanHaveNegativeBase { get; }
+
     public CssMathCategory Category => Node.Category;
 
     public override bool IsIndependent => Node.IsIndependent;
 
-    public CssMathValue(CssMathNode node, CssNumberRange range)
+    public CssMathValue(CssMathNode node, CssNumberRange range, bool canHaveNegativeBase = false)
     {
         Node = node;
         Range = range;
+        CanHaveNegativeBase = canHaveNegativeBase;
     }
 
     public double? FindKnownNumber()
@@ -39,16 +44,24 @@ internal sealed class CssMathValue : CssValue
     public override CssValue Compute(CssValueContext context)
     {
         var node = Node.Compute(context);
-        if (node.FindKnownNumber() is not { } number)
+        var value = node == Node
+            ? this
+            : new CssMathValue(node, Range, CanHaveNegativeBase);
+        return (CssValue?)value.FindResult() ?? value;
+    }
+
+    // The result of the calculation, or null if it depends on something else.
+    public CssNumericValue? FindResult()
+    {
+        var dependsOnBase = CanHaveNegativeBase && Node is CssMathOperation { ComparesPercentages: true };
+        if (dependsOnBase || Node.FindKnownNumber() is not { } number)
         {
-            return node == Node
-                ? this
-                : new CssMathValue(node, Range);
+            return null;
         }
 
-        var unit = node.Category is CssMathCategory.Percentage
+        var unit = Category is CssMathCategory.Percentage
             ? CssUnit.Percentage
-            : CssUnits.GetCanonicalUnit(node.Category);
+            : CssUnits.GetCanonicalUnit(Category);
         return CssNumericValue.Create(Limit(number), unit);
     }
 

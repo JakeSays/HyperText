@@ -52,6 +52,13 @@ internal static class SvgPaints
         return order.DrainToImmutable();
     }
 
+    // Whether the inside of a shape or of a letter covers a part of its line.
+    public static bool HasStrokeBelowFill(ComputedStyle style)
+    {
+        var order = FindOrder(style);
+        return order.IndexOf(CssValueKeyword.Stroke) < order.IndexOf(CssValueKeyword.Fill);
+    }
+
     // Whether the value is the word "none".
     public static bool IsNone(CssValue paint)
     {

@@ -1,0 +1,4 @@
+<Project>
+    <!-- Our own applications and tests display AVIF pictures on all systems. -->
+    <Import Project="Painting/Native/Dav1d.targets" Condition="'$(OutputType)' == 'Exe' Or '$(OutputType)' == 'WinExe'" />
+</Project>

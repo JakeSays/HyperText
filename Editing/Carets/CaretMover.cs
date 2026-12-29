@@ -57,7 +57,9 @@ internal sealed class CaretMover
             case CaretMovement.PreviousWord:
                 return MoveInText(caret, false, static (text, index) => TextWords.FindStart(text, index));
             case CaretMovement.NextWord:
-                return MoveInText(caret, true, OperatingSystem.IsWindows() ? TextWords.FindNextStart : TextWords.FindEnd);
+                return OperatingSystem.IsWindows()
+                    ? MoveInText(caret, true, TextWords.FindNextStart)
+                    : MoveInText(caret, true, TextWords.FindEnd);
             case CaretMovement.LineStart:
                 return MoveInLine(caret, false);
             case CaretMovement.LineEnd:
@@ -98,7 +100,10 @@ internal sealed class CaretMover
     private DomPosition FindEnd(Paragraph paragraph, bool isStart)
     {
         var text = new VisibleText(_tree, paragraph);
-        return text.FindPosition(isStart ? 0 : text.Characters.Length);
+        var index = isStart
+            ? 0
+            : text.Characters.Length;
+        return text.FindPosition(index);
     }
 
     private CaretPosition MoveInText(CaretPosition caret, bool isForward, Func<string, int, int> findIndex)

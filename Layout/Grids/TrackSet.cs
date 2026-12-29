@@ -53,9 +53,10 @@ internal sealed class TrackSet
         GrowthLimit = Size.IsMaximumFixed
             ? Size.Maximum.ToLayoutUnit(availableSize) * trackCount
             : LayoutUnit.Indefinite;
-        SetBaseSize(Size.IsMinimumFixed
+        var minimum = Size.IsMinimumFixed
             ? Size.Minimum.ToLayoutUnit(availableSize) * trackCount
-            : LayoutUnit.Zero);
+            : LayoutUnit.Zero;
+        SetBaseSize(minimum);
     }
 
     public void SetBaseSize(LayoutUnit size)

@@ -63,9 +63,10 @@ internal sealed class RecordingElement : CustomElement
 
     protected internal override void OnDisabledChanged(bool isDisabled)
     {
-        _recorder.Record(Element, isDisabled
+        var state = isDisabled
             ? "disabled"
-            : "enabled");
+            : "enabled";
+        _recorder.Record(Element, state);
     }
 
     protected internal override void OnFormReset()

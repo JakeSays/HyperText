@@ -50,8 +50,8 @@ public abstract partial class MessageControl
     }
 
     /// <summary>
-    /// Marks every occurrence of a text, and scrolls to the first one after the start of the selection. The search ignores
-    /// accents. The marks stay until <see cref="ClearSearch" />.
+    /// Marks every occurrence of a text, and scrolls to the first one after the caret or after the start of the selection. The search ignores
+    /// accents. The marks stay until <see cref="ClearSearch" />, or until the control displays another message.
     /// </summary>
     /// <param name="text">The text. An empty one removes the marks.</param>
     /// <param name="matchesCase">Whether small and capital letters are different. Accents then matter as well.</param>
@@ -175,6 +175,7 @@ public abstract partial class MessageControl
         CurrentMatch = int.Clamp(CurrentMatch, int.Min(MatchCount, 1), MatchCount);
     }
 
+    // The first match after the start of the selection or after the caret
     private int FindFirstMatch()
     {
         if (_matches.Count == 0)
@@ -182,15 +183,13 @@ public abstract partial class MessageControl
             return 0;
         }
 
-        if (FindSelection() is { } selection)
+        if (_message is { Page.Text: { } text, Document.Selection: { Anchor: { } anchor, Focus: { } focus } })
         {
-            for (var i = 0; i < _matches.Count; i++)
-            {
-                if (_matches[i].Part >= selection.Start.Part)
-                {
-                    return i + 1;
-                }
-            }
+            var start = text.AreInOrder(anchor, focus)
+                ? anchor
+                : focus;
+            var index = _matches.FindIndex(match => FindPlace(match) is { } place && text.AreInOrder(start, place.Start));
+            return int.Max(index, 0) + 1;
         }
 
         return 1;
@@ -209,7 +208,7 @@ public abstract partial class MessageControl
             var kind = i + 1 == CurrentMatch
                 ? MarkKind.CurrentMatch
                 : MarkKind.Match;
-            marks.Add(_matches[i].Block, _matches[i].Range, kind);
+            marks.Add(_matches[i].Block, _matches[i].Range, kind, _matches[i].Drawing);
         }
     }
 
@@ -222,7 +221,7 @@ public abstract partial class MessageControl
 
         var marks = new PageMarks();
         var match = _matches[CurrentMatch - 1];
-        marks.Add(match.Block, match.Range, MarkKind.CurrentMatch);
+        marks.Add(match.Block, match.Range, MarkKind.CurrentMatch, match.Drawing);
         if (MarkPainter.FindRects(page, marks) is not [var rect, ..])
         {
             return;
@@ -232,6 +231,6 @@ public abstract partial class MessageControl
         const double Margin = 40;
         var scaling = GetScaling();
         var place = new Rect(rect.Left / scaling, rect.Top / scaling, rect.Width / scaling, rect.Height / scaling);
-        ShowArea(place.Inflate(Margin));
+        ShowArea(ShowInBoxes(match.Drawing ?? match.Block, place, Margin).Inflate(Margin));
     }
 }

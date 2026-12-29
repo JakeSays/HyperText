@@ -1,6 +1,4 @@
 using System;
-using System.Collections.Generic;
-using System.IO;
 using System.Linq;
 using Xunit;
 
@@ -8,24 +6,11 @@ namespace Std.Html.Layout.Tests;
 
 public sealed class GridTests
 {
-    // Each line contains a document and the places of its elements in Chrome 159. The first lines show one part of the grid layout each, and
-    // the others are random.
+    // The first lines show one part of the grid layout each, and the others are random.
     [Fact]
     public void GridsAreLikeInChrome()
     {
-        const int DisplayedCount = 5;
-        var differences = new List<string>();
-        foreach (var line in File.ReadLines(Path.Combine(AppContext.BaseDirectory, "TestData", "Grids.txt")))
-        {
-            var fields = line.Split('\t');
-            var actual = ElementPlaces.Describe(fields[0]);
-            if (actual != fields[1])
-            {
-                differences.Add($"{fields[0]}\n    Chrome {fields[1]}\n    actual {actual}");
-            }
-        }
-
-        Assert.True(differences.Count == 0, string.Join('\n', differences.Take(DisplayedCount)));
+        ElementPlaces.CheckFile("Grids.txt");
     }
 
     // Percentages, automatic heights and nested grids need several passes, whose number must not multiply with each level.

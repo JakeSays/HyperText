@@ -4,7 +4,10 @@
 // Modifications Copyright (c) Jake Helfert.
 
 using System;
+using System.Collections.Generic;
+using Std.Html.Layout.Boxes;
 using Std.Html.Layout.Geometry;
+using Std.Html.Layout.Ruby;
 using Std.Html.Layout.Styles;
 using Std.Html.Layout.Text;
 
@@ -49,11 +52,17 @@ internal sealed partial class LineBreaker
         }
 
         RemoveHyphen();
+        if (_mayHaveEndOverhang)
+        {
+            _position -= RubyOverhangs.ApplyEnd(_line, item, shape);
+        }
+
         var part = AddItem(item);
         part.CreatesLine = true;
         if (_wraps)
         {
-            if (_mode is not LineBreakMode.MinimumSize || !MeasureWords(part, item, shape))
+            // An inner line needs the glyphs.
+            if (_mode is not LineBreakMode.MinimumSize || _parent is not null || !MeasureWords(part, item, shape))
             {
                 HandleWrappingText(part, item, shape);
             }
@@ -70,6 +79,12 @@ internal sealed partial class LineBreaker
 
     private void HandleWrappingText(LinePart part, InlineItem item, ShapedText shape)
     {
+        if (_end is { } end)
+        {
+            HandleTextUpTo(end, part, item, shape);
+            return;
+        }
+
         var fits = BreakText(part, item, shape, RemainingWidth, RemainingWidth);
         _position += part.InlineSize;
         MoveAfter(part);
@@ -83,7 +98,7 @@ internal sealed partial class LineBreaker
             return;
         }
 
-        // Without glyphs, the only way is to cut the word.
+        // If the glyphs are not known, the only way is to cut the word.
         if (part.Shape is null)
         {
             HandleOverflow();
@@ -93,9 +108,9 @@ internal sealed partial class LineBreaker
         if (part.HasOnlyHangingSpaces)
         {
             _state = LineState.Trailing;
-            if (item.Style.PreservesSpaces && IsSpace(_text[part.End - 1]))
+            if (item.Style.PreservesSpaces && IsSpace(_text[part.End - 1]) && (_parent is null || _line.Parts.Count > 1))
             {
-                // The spaces are added again as such, without their width.
+                // The spaces are added again as such, and their width does not count then.
                 Rewind(_line.Parts.Count - 1);
             }
 
@@ -121,17 +136,7 @@ internal sealed partial class LineBreaker
     // Finds the part of the text that fits. Returns false if the result is too wide. The second width also has room for a hyphen.
     private bool BreakText(LinePart part, InlineItem item, ShapedText shape, LayoutUnit availableWidth, LayoutUnit widthWithHyphen)
     {
-        var wrappedLineStart = _line.Start.Text > 0 && !_isAfterForcedBreak
-            ? _line.Start.Text
-            : -1;
-        var breaker = new TextBreaker(
-            shape,
-            _text,
-            _finder,
-            Reshape,
-            wrappedLineStart,
-            !NeedsExactEnd(item),
-            _canBreakWords && !_breaksWords);
+        var breaker = CreateTextBreaker(item, shape);
         TextBreakResult result;
         LayoutUnit size;
         while (true)
@@ -156,7 +161,7 @@ internal sealed partial class LineBreaker
             var room = widthWithHyphen - size;
             if (!result.IsOverflowing && size <= availableWidth && room >= LayoutUnit.Zero && hyphenSize > room)
             {
-                // The text would fit without its hyphen.
+                // Only the hyphen does not fit.
                 availableWidth -= hyphenSize;
                 TakeHyphenAway();
                 continue;
@@ -185,11 +190,40 @@ internal sealed partial class LineBreaker
 
         part.CanBreakInside = !result.IsOverflowing;
         return size <= widthWithHyphen;
+    }
 
-        ShapedText Reshape(int start, int end)
-        {
-            return _letterSpacing.Apply(_content.Fonts.Shape(_text, start, end, item.Style, item.IsRightToLeft), _text, false);
-        }
+    private TextBreaker CreateTextBreaker(InlineItem item, ShapedText shape)
+    {
+        var wrappedLineStart = _line.Start.Text > 0 && !_isAfterForcedBreak
+            ? _line.Start.Text
+            : -1;
+        // Only one of these objects exists at a time, so they can share the function.
+        _brokenItem = item;
+        _reshape ??= Reshape;
+        return new TextBreaker(
+            shape,
+            _text,
+            _finder,
+            _hyphenator,
+            _reshape,
+            item.Style.Font.TextSpacingTrim,
+            wrappedLineStart,
+            !NeedsExactEnd(item),
+            _canBreakWords && !_breaksWords);
+    }
+
+    private ShapedText Reshape(int start, int end, LineEdges edges)
+    {
+        return Reshape(_brokenItem!, start, end, edges);
+    }
+
+    private ShapedText Reshape(InlineItem item, int start, int end, LineEdges edges)
+    {
+        // The base text of a ruby column starts with the style of the block, whatever the style of its own is.
+        var letterSpacing = item.Style == _style
+            ? _letterSpacing
+            : LetterSpacing.Create(item.Style);
+        return letterSpacing.Apply(_content.Fonts.Shape(_text, start, end, item.Style, item.IsRightToLeft, edges), _text, false);
     }
 
     // A faster way for a text that does not need its exact end.
@@ -213,7 +247,7 @@ internal sealed partial class LineBreaker
         return true;
     }
 
-    // Finds the longest word without creating a line for each. Returns false if this is not possible.
+    // Finds the longest word, and does not create a line for each one. Returns false if this is not possible.
     private bool MeasureWords(LinePart part, InlineItem item, ShapedText shape)
     {
         var start = part.Start;
@@ -224,7 +258,8 @@ internal sealed partial class LineBreaker
         }
 
         // The first word belongs to the word before it, so it is not possible to put all words in one part.
-        if (!_line.TextIndent.IsZero || _position != _line.TextIndent)
+        var isFirstWord = !_line.TextIndent.IsZero || _position != _line.TextIndent;
+        if (isFirstWord)
         {
             end = start + 1;
         }
@@ -260,14 +295,18 @@ internal sealed partial class LineBreaker
 
             if (visibleEnd > start)
             {
-                var wordSize = shape.GetWidth(start, visibleEnd);
-                if (canBreakAfter && _text[visibleEnd - 1] == SoftHyphen)
+                var hasHyphen = canBreakAfter && _text[visibleEnd - 1] == SoftHyphen;
+                var places = _hyphenator?.FindAll(_text.AsSpan(start..visibleEnd));
+                if (places is { Count: > 0 } && isFirstWord)
                 {
-                    part.Hyphen ??= _content.CreateHyphen(item.Style);
-                    wordSize += part.Hyphen.InlineSize;
+                    next = start + places[^1];
+                    visibleEnd = next;
+                    places = null;
+                    hasHyphen = true;
+                    canBreakAfter = true;
                 }
 
-                size = LayoutUnit.Max(size, wordSize);
+                size = LayoutUnit.Max(size, MeasureWord(part, item, shape, start, visibleEnd, places, hasHyphen));
             }
 
             start = next;
@@ -308,6 +347,36 @@ internal sealed partial class LineBreaker
         return true;
     }
 
+    // The width of the longest part of a word. The places are where it can break, from the end to the start.
+    private LayoutUnit MeasureWord(LinePart part, InlineItem item, ShapedText shape, int start, int end, List<int>? places, bool hasHyphen)
+    {
+        var placeCount = places?.Count ?? 0;
+        if (hasHyphen || placeCount > 0)
+        {
+            part.Hyphen ??= _content.CreateHyphen(item.Style);
+        }
+
+        var size = LayoutUnit.Zero;
+        var partEnd = end;
+        for (var i = 0; i <= placeCount; i++)
+        {
+            var partStart = i < placeCount
+                ? start + places![i]
+                : start;
+            var partSize = shape.GetWidth(partStart, partEnd);
+            if (hasHyphen)
+            {
+                partSize += part.Hyphen!.InlineSize;
+            }
+
+            size = LayoutUnit.Max(size, partSize);
+            partEnd = partStart;
+            hasHyphen = true;
+        }
+
+        return size;
+    }
+
     // Whether the exact width of the last letters matters: their form can depend on the text that continues in the next line.
     private bool NeedsExactEnd(InlineItem item)
     {
@@ -321,27 +390,37 @@ internal sealed partial class LineBreaker
             return _finder.IsBreakable(item.End);
         }
 
+        if (_content.HasRuby && CountRubyControls(item) is > 0 and var controlCount)
+        {
+            return CanBreakBeforeRubyControls(item, controlCount);
+        }
+
         // A box allows a break before it. An image that has to stay on the line has another character in the text.
-        return (GetCharacter(item.End) == InlineItemsBuilder.ObjectReplacement && IsBeforeAtomicItem(item))
-            || _finder.IsBreakable(item.End);
+        if (GetCharacter(item.End) != InlineItemsBuilder.ObjectReplacement || FindAtomicAfter(item) is not { } atomicItem)
+        {
+            return _finder.IsBreakable(item.End);
+        }
+
+        return atomicItem.Node is not LayoutBlock { IsCombinedText: true } combinedText
+            || IsBreakable(_text[item.Start..item.End], combinedText.InlineContent.Text);
     }
 
-    private bool IsBeforeAtomicItem(InlineItem item)
+    private InlineItem? FindAtomicAfter(InlineItem item)
     {
         for (var i = item.Index + 1; i < _items.Count; i++)
         {
             if (_items[i].Kind is InlineItemKind.Atomic)
             {
-                return true;
+                return _items[i];
             }
 
             if (_items[i].End > item.End)
             {
-                return false;
+                return null;
             }
         }
 
-        return false;
+        return null;
     }
 
     private bool IsAllSpaces(int start, int end)
@@ -413,12 +492,12 @@ internal sealed partial class LineBreaker
         switch (_text[item.Start])
         {
             case '\t':
-                var stops = TabStops.Create(_content.Block.Tree, _content.Block.Style, item.Style);
+                var stops = TabStops.Create(_content.Block, item.Style);
                 var shape = ShapedText.CreateTabs(
                     item.Start,
                     item.End,
                     item.IsRightToLeft,
-                    stops.GetWidth(_position + ComputeFloatOffset()),
+                    stops.GetWidth(_position + ComputeFloatOffset() + _tabOffset),
                     stops.Width);
                 HandleText(item, shape);
                 break;
@@ -463,6 +542,15 @@ internal sealed partial class LineBreaker
 
         if (item is not null)
         {
+            if (_line.Parts.Count > 0
+                && item.Node is LayoutText { Kind: LayoutTextKind.LineBreak }
+                && ExclusionSpace.NeedsClearancePastPage(item.Style.GetClearSides(_space.Direction.IsRightToLeft)))
+            {
+                // The break waits for the page where the floating box ends. The text before it does not have to.
+                _state = LineState.Done;
+                return;
+            }
+
             var part = AddItem(item);
             part.CreatesLine = true;
             part.HasOnlyHangingSpaces = true;

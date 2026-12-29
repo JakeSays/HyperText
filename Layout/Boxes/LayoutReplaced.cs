@@ -3,6 +3,7 @@ using Std.Html.Css.Selectors;
 using Std.Html.Css.Values;
 using Std.Html.Dom;
 using Std.Html.Layout.Constraints;
+using Std.Html.Layout.Fragmentation;
 using Std.Html.Layout.Fragments;
 using Std.Html.Layout.Geometry;
 using Std.Html.Layout.Sizing;
@@ -14,29 +15,39 @@ namespace Std.Html.Layout.Boxes;
 // An image or something else with a size of its own.
 internal sealed class LayoutReplaced : LayoutBox
 {
+    // Whether the width of the box decides about the file of the image.
+    private readonly bool _needsLayoutWidth;
+
     // What the box displays. The content is null while the host has not delivered an image yet.
-    public ReplacedContent? Content { get; }
+    public ReplacedContent? Content { get; private set; }
 
-    public LayoutUnit? NaturalInlineSize => Style.Direction.IsHorizontal
-        ? NaturalWidth
-        : NaturalHeight;
+    public LayoutUnit? NaturalInlineSize => Containment.HasFlag(Containment.InlineSize)
+        ? FindStyledContentInlineSize().ClampIndefiniteToZero()
+        : FindNaturalSize(Style.Direction.IsHorizontal);
 
-    public LayoutUnit? NaturalBlockSize => Style.Direction.IsHorizontal
-        ? NaturalHeight
-        : NaturalWidth;
+    public LayoutUnit? NaturalBlockSize => Containment.HasFlag(Containment.BlockSize)
+        ? FindStyledContentBlockSize().ClampIndefiniteToZero()
+        : FindNaturalSize(!Style.Direction.IsHorizontal);
 
     private LayoutUnit? NaturalWidth => Content?.Width is { } width
-        ? LayoutUnit.FromPixels(width * Style.EffectiveZoom)
+        ? LayoutUnit.Round(width * Style.EffectiveZoom)
         : null;
 
     private LayoutUnit? NaturalHeight => Content?.Height is { } height
-        ? LayoutUnit.FromPixels(height * Style.EffectiveZoom)
+        ? LayoutUnit.Round(height * Style.EffectiveZoom)
         : null;
 
-    public LayoutReplaced(LayoutTree tree, Node? source, ComputedStyle style, ReplacedContent? content, CssPseudoElement? pseudoElement = null)
+    public LayoutReplaced(
+        LayoutTree tree,
+        Node? source,
+        ComputedStyle style,
+        ReplacedContent? content,
+        CssPseudoElement? pseudoElement = null,
+        bool needsLayoutWidth = false)
         : base(tree, source, style, LayoutBoxKind.Replaced, pseudoElement)
     {
         Content = content;
+        _needsLayoutWidth = needsLayoutWidth;
     }
 
     // The ratio of the style if it does not contain the word "auto", or else that of the content.
@@ -48,12 +59,36 @@ internal sealed class LayoutReplaced : LayoutBox
             return styleRatio;
         }
 
-        if (Content?.FindRatio() is { } ratio)
+        var ignoresContent = (Containment & Containment.Size) != Containment.None;
+        if (!ignoresContent && Content?.FindRatio() is { } ratio)
         {
-            return Style.Direction.ToLogical(ratio);
+            return Style.Direction.ToLogical(FindViewBox()?.Size ?? ratio);
         }
 
         return styleRatio;
+    }
+
+    // The part of the image that is there for the layout and the painter, relative to the whole image with its natural size. The result is null if
+    // that is the whole image.
+    public PhysicalRect? FindViewBox()
+    {
+        return Content?.Image is not null && NaturalWidth is { } width && NaturalHeight is { } height
+            ? ObjectViewBox.Find(Style, new PhysicalSize(width, height))
+            : null;
+    }
+
+    private LayoutUnit? FindNaturalSize(bool isWidth)
+    {
+        if (FindViewBox() is { } viewBox)
+        {
+            return isWidth
+                ? viewBox.Size.Width
+                : viewBox.Size.Height;
+        }
+
+        return isWidth
+            ? NaturalWidth
+            : NaturalHeight;
     }
 
     public override void Add(LayoutNode child)
@@ -61,8 +96,17 @@ internal sealed class LayoutReplaced : LayoutBox
         throw new InvalidOperationException("The content does not come from the document.");
     }
 
-    protected override LayoutResult Layout(ConstraintSpace space, BoxGeometry geometry)
+    protected override LayoutResult Layout(ConstraintSpace space, BoxGeometry geometry, BreakInput input)
     {
+        if (_needsLayoutWidth && Source is Element image)
+        {
+            var contentSize = Style.Direction.IsHorizontal
+                ? geometry.BorderBoxSize.Inline - geometry.BorderPadding.InlineSum
+                : geometry.BorderBoxSize.Block - geometry.BorderPadding.BlockSum;
+            var width = LayoutUnit.FromPixels(contentSize.ToSingle() / Style.EffectiveZoom).ToNearestInteger();
+            Content = Tree.Images.FindContent(image, width) ?? ReplacedContent.Missing;
+        }
+
         var builder = new BoxFragmentBuilder(this, space, geometry)
         {
             LineOffset = space.FlowOffset.Line,

@@ -24,6 +24,11 @@ internal readonly struct PageTextPart
         ? text.Length
         : 1;
 
+    // The first character of the node after this part
+    public int NodeEnd => Content is null
+        ? Length
+        : Content.Map.Units[FirstUnit + UnitCount - 1].NodeEnd;
+
     public PageTextPart(Node node, LayoutNode box, InlineContent? content = null, int firstUnit = 0, int unitCount = 0)
     {
         Node = node;

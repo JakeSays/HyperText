@@ -109,9 +109,10 @@ public sealed partial class SelectElement
     {
         get
         {
-            var size = GetNonNegativeInteger(HtmlAttribute.Size, IsMultiple
+            var defaultSize = IsMultiple
                 ? DefaultListSize
-                : 1);
+                : 1;
+            var size = GetNonNegativeInteger(HtmlAttribute.Size, defaultSize);
             return int.Max(size, 1);
         }
     }

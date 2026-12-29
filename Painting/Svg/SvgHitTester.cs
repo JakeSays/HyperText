@@ -29,7 +29,7 @@ internal sealed class SvgHitTester
     }
 
     // The point is relative to the content of the box, in pixels of the screen. The hit is that of the box, and the result
-    // contains the shape instead. The result is null if there is no shape at the point.
+    // contains the shape instead. The result is null if the point is beside all shapes.
     public PageHit? Find(SvgRootElement element, HitPoint point, PageHit boxHit)
     {
         var root = _scene.GetRoot(element);
@@ -134,7 +134,7 @@ internal sealed class SvgHitTester
                 && IsInsideClipPaths(span, point);
             if (isHit)
             {
-                return boxHit.WithElement(span.Element, span.Style);
+                return boxHit.WithElement(span.Element, span.Style).WithText();
             }
         }
 

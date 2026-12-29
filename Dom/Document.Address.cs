@@ -36,6 +36,9 @@ public sealed partial class Document
     /// </summary>
     public Encoding Encoding { get; set; } = Encoding.UTF8;
 
+    // Whether Hebrew text already has the order of the screen. Only this old encoding is like that, and its variant with "-I" at the end is not.
+    internal bool IsVisuallyOrdered => Encoding.WebName.Equals("ISO-8859-8", StringComparison.OrdinalIgnoreCase);
+
     // The result is null if the text is not an address, or if it is relative and the document lacks an address.
     internal WebAddress? ResolveAddress(string text)
     {

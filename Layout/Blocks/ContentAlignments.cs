@@ -46,9 +46,9 @@ internal static class ContentAlignments
             return;
         }
 
-        if (builder.FirstBaseline is null)
+        if (builder.FirstBaseline is null || builder.Box!.Containment.HasFlag(Containment.Layout))
         {
-            var baseline = contentSize - builder.BorderPadding.BlockEnd;
+            var baseline = contentSize - builder.Edges.BlockEnd;
             builder.FirstBaseline = baseline;
             builder.LastBaseline = baseline;
         }

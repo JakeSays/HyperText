@@ -28,9 +28,10 @@ public partial class Element
 
     private protected void SetFlag(HtmlAttribute attribute, bool isPresent)
     {
-        SetOptionalAttribute(attribute, isPresent
+        var value = isPresent
             ? ""
-            : null);
+            : null;
+        SetOptionalAttribute(attribute, value);
     }
 
     // A text that is not an address stays as it is.
@@ -63,9 +64,10 @@ public partial class Element
     // As in browsers, a value outside of the range does not cause an error here.
     private protected void SetNonNegativeInteger(HtmlAttribute attribute, int value, int defaultValue)
     {
-        SetInteger(attribute, value < 0
+        var validValue = value < 0
             ? defaultValue
-            : value);
+            : value;
+        SetInteger(attribute, validValue);
     }
 
     private protected int GetClampedInteger(HtmlAttribute attribute, int defaultValue, int minimum, int maximum)
@@ -85,9 +87,10 @@ public partial class Element
 
     private protected void SetPositiveInteger(HtmlAttribute attribute, int value, int defaultValue)
     {
-        SetInteger(attribute, value <= 0
+        var validValue = value <= 0
             ? defaultValue
-            : value);
+            : value;
+        SetInteger(attribute, validValue);
     }
 
     // For the size of a text field, which cannot be zero.

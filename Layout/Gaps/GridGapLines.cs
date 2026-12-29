@@ -16,6 +16,9 @@ internal sealed class GridGapLines
     private readonly List<int> _lines = [];
     private readonly List<LayoutUnit> _centers = [];
 
+    // The set of tracks before each gap
+    private readonly List<int> _setsBefore = [];
+
     // The edges of the content. Both are zero if all tracks are collapsed.
     public LayoutUnit Start { get; }
 
@@ -30,6 +33,7 @@ internal sealed class GridGapLines
         Size = tracks.Gap;
         var positions = FindPositions(tracks);
         var hasTrack = false;
+        var previousSet = 0;
         foreach (var range in tracks.Ranges)
         {
             if (range.IsCollapsed)
@@ -43,9 +47,11 @@ internal sealed class GridGapLines
                 {
                     _lines.Add(line);
                     _centers.Add(LayoutUnit.FromPixels(positions[line].ToSingle() - (Size.ToSingle() / 2)));
+                    _setsBefore.Add(previousSet);
                 }
 
                 hasTrack = true;
+                previousSet = range.FirstSet + ((line - range.Start) % range.SetCount);
             }
         }
 
@@ -56,9 +62,25 @@ internal sealed class GridGapLines
         }
     }
 
+    // Some of the gaps between rows, which are on the same page
+    public GridGapLines(GridGapLines source, int firstGap, List<LayoutUnit> centers, LayoutUnit start, LayoutUnit end)
+    {
+        Size = source.Size;
+        Start = start;
+        End = end;
+        _centers = centers;
+        _lines = source._lines.GetRange(firstGap, centers.Count);
+        _setsBefore = source._setsBefore.GetRange(firstGap, centers.Count);
+    }
+
     public int GetLine(int gap)
     {
         return _lines[gap];
+    }
+
+    public int GetSetBefore(int gap)
+    {
+        return _setsBefore[gap];
     }
 
     public LayoutUnit GetCenter(int gap)

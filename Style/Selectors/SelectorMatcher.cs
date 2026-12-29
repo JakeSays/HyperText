@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Collections.Immutable;
+using System.Linq;
 using Std.Html.Css.Selectors;
 using Std.Html.Dom;
 using Std.Html.Dom.Elements;
@@ -23,6 +24,20 @@ internal sealed partial class SelectorMatcher
     private long _changeCount;
     private int _visitCount;
 
+    // Whether the matcher currently searches for elements of ":has()"
+    private bool _isInRelative;
+
+    // The language that the head of the document defines, and the number of changes until then
+    private string? _documentLanguage;
+    private long _languageChangeCount = -1;
+
+    // The part of a scroll bar that the matcher currently checks, or null. In that case, a selector such as "::-webkit-scrollbar" also matches.
+    private ScrollbarState? _scrollbar;
+    private ScrollbarPart _scrollbarPart;
+
+    // The scroll button or mark that the matcher currently checks, or null
+    private ScrollControl? _control;
+
     // Old pages ignore the case of IDs and classes.
     private bool IgnoresCase => _document.Mode is DocumentMode.Quirks;
 
@@ -33,6 +48,19 @@ internal sealed partial class SelectorMatcher
         _document = document;
         _states = states;
         _maximumVisitCount = maximumVisitCount;
+    }
+
+    // Decides which scroll bar the next selectors relate to, or removes it again.
+    public void ChangeScrollbar(ScrollbarState? scrollbar, ScrollbarPart part)
+    {
+        _scrollbar = scrollbar;
+        _scrollbarPart = part;
+    }
+
+    // Decides which scroll button or mark the next selectors relate to, or removes it again. Selectors for them only match while there is one.
+    public void ChangeControl(ScrollControl? control)
+    {
+        _control = control;
     }
 
     public bool Matches(CssSelectorList selectors, Element element, SelectorContext context)
@@ -70,6 +98,7 @@ internal sealed partial class SelectorMatcher
                 CssClassSelector className => MatchesClass(className.ClassName, element),
                 CssIdSelector id => MatchesId(id.Id, element),
                 CssAttributeSelector attribute => MatchesAttribute(attribute, element),
+                CssPseudoClassSelector { PseudoClass: CssPseudoClass.Is or CssPseudoClass.Where, Selectors: { } arguments } => MatchesAnyFixedParts(arguments, element),
                 CssInvalidSelector => false,
                 _ => true,
             };
@@ -80,6 +109,20 @@ internal sealed partial class SelectorMatcher
         }
 
         return true;
+    }
+
+    // One of the selectors has to match, and its last compound relates to the element.
+    private bool MatchesAnyFixedParts(CssSelectorList selectors, Element element)
+    {
+        foreach (var selector in selectors.Selectors)
+        {
+            if (MatchesFixedParts(selector.Compounds[0], element))
+            {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     // The number of steps from the element to the root of the closest scope in which the rule applies. A rule outside of scopes
@@ -213,10 +256,10 @@ internal sealed partial class SelectorMatcher
                     next = FindParent(current, context);
                     break;
                 case CssCombinator.NextSibling:
-                    next = current.PreviousElementSibling;
+                    next = FindPreviousSibling(current, context);
                     break;
                 case CssCombinator.SubsequentSibling:
-                    next = current.PreviousElementSibling;
+                    next = FindPreviousSibling(current, context);
                     while (next is not null && !MatchesAt(index + 1, next))
                     {
                         next = next.PreviousElementSibling;
@@ -310,15 +353,27 @@ internal sealed partial class SelectorMatcher
         }
     }
 
-    // In a shadow tree, the host is above the top elements.
+    // In a shadow tree, the host is above the top elements. The elements around the host are not visible there.
     private static Element? FindParent(Element element, SelectorContext context)
     {
+        if (IsHost(element, context))
+        {
+            return null;
+        }
+
         return element.Parent switch
         {
             Element parent => parent,
             ShadowRoot root when root == context.Tree => root.Host,
             _ => null,
         };
+    }
+
+    private static Element? FindPreviousSibling(Element element, SelectorContext context)
+    {
+        return IsHost(element, context)
+            ? null
+            : element.PreviousElementSibling;
     }
 
     // The slot of a certain tree that displays the element. A slot can be inside of another host and be displayed there again.
@@ -347,16 +402,21 @@ internal sealed partial class SelectorMatcher
 
     private bool MatchesCompound(CssCompoundSelector compound, Element element, SelectorContext context, bool allowsPseudoElement)
     {
-        // From inside of the shadow tree, the host is only visible to selectors such as ":host".
-        if (element.ShadowRoot is { } shadowRoot && shadowRoot == context.Tree && !FindsHost(compound))
+        if (IsHost(element, context))
         {
-            return false;
+            return MatchesHost(compound, element, context, allowsPseudoElement) is true;
         }
 
+        var isScrollbar = false;
+        var isControl = false;
+        string? fieldPart = null;
         foreach (var selector in compound.Selectors)
         {
             var isMatch = selector switch
             {
+                CssPseudoClassSelector state when isScrollbar => MatchesScrollbar(state),
+                CssPseudoClassSelector state when isControl => MatchesControl(state),
+                CssPseudoClassSelector state when fieldPart is not null => MatchesFieldPart(state, element, fieldPart),
                 CssTypeSelector type => MatchesType(type, element),
                 CssClassSelector className => MatchesClass(className.ClassName, element),
                 CssIdSelector id => MatchesId(id.Id, element),
@@ -371,43 +431,100 @@ internal sealed partial class SelectorMatcher
             {
                 return false;
             }
+
+            if (selector is CssPseudoElementSelector { PseudoElement: var part, Name: var name })
+            {
+                isScrollbar |= IsScrollbar(part);
+                isControl |= ScrollControl.IsControl(part);
+                if (part is CssPseudoElement.InnerElement or CssPseudoElement.FileSelectorButton)
+                {
+                    fieldPart = FieldPartNames.Normalize(name);
+                }
+            }
         }
 
         return true;
     }
 
-    // Whether the compound can match the host of the shadow tree that the style sheet is in.
-    private static bool FindsHost(CssCompoundSelector compound)
+    // Whether the pseudo-classes after a pseudo-element are about a scroll bar, and not about the element.
+    private bool IsScrollbar(CssPseudoElement pseudoElement)
     {
-        foreach (var selector in compound.Selectors)
+        return pseudoElement switch
         {
-            var findsHost = selector switch
-            {
-                CssPseudoClassSelector { PseudoClass: CssPseudoClass.Host or CssPseudoClass.HostContext or CssPseudoClass.Scope } => true,
-                CssPseudoClassSelector { Selectors: { } arguments } => FindsHost(arguments),
-                CssNestingSelector => true,
-                _ => false,
-            };
-            if (findsHost)
-            {
-                return true;
-            }
-        }
-
-        return false;
+            CssPseudoElement.Resizer or CssPseudoElement.ScrollbarCorner => true,
+            CssPseudoElement.Scrollbar or CssPseudoElement.ScrollbarButton or CssPseudoElement.ScrollbarThumb or CssPseudoElement.ScrollbarTrack
+                or CssPseudoElement.ScrollbarTrackPiece => _scrollbar is not null,
+            _ => false,
+        };
     }
 
-    private static bool FindsHost(CssSelectorList selectors)
+    private bool MatchesScrollbar(CssPseudoClassSelector selector)
     {
-        foreach (var selector in selectors.Selectors)
+        if (selector is not { PseudoClass: CssPseudoClass.Not, Selectors: { } excluded })
         {
-            if (FindsHost(selector.Compounds[0]))
+            return _scrollbar?.Matches(selector.PseudoClass, _scrollbarPart) is true;
+        }
+
+        foreach (var other in excluded.Selectors)
+        {
+            var isMatch = other.Compounds is [{ Selectors: var states }]
+                && states.All(state => state is CssPseudoClassSelector pseudoClass && MatchesScrollbar(pseudoClass));
+            if (isMatch)
             {
-                return true;
+                return false;
             }
         }
 
-        return false;
+        return true;
+    }
+
+    // The same for a scroll button or mark
+    private bool MatchesControl(CssPseudoClassSelector selector)
+    {
+        return HasArguments(selector)
+            ? MatchesArguments(selector, MatchesControl)
+            : _control?.Matches(selector.PseudoClass) is true;
+    }
+
+    // The same for a part of a form field, such as the button of a slider
+    private bool MatchesFieldPart(CssPseudoClassSelector selector, Element element, string part)
+    {
+        if (HasArguments(selector))
+        {
+            return MatchesArguments(selector, argument => MatchesFieldPart(argument, element, part));
+        }
+
+        return selector.PseudoClass switch
+        {
+            CssPseudoClass.Hover => _states.IsHovered(element, part),
+            CssPseudoClass.Active => _states.IsActive(element, part),
+
+            // In most fields, only the field itself has the focus.
+            CssPseudoClass.Focus or CssPseudoClass.FocusVisible or CssPseudoClass.FocusWithin =>
+                _document.HasFocus && _states.FocusedFieldPart is { } focusedPart && focusedPart.Element == element && focusedPart.Name == part,
+
+            // The style engine only uses such a rule if the theme draws the field.
+            CssPseudoClass.InThemedField => true,
+            _ => false,
+        };
+    }
+
+    private static bool HasArguments(CssPseudoClassSelector selector)
+    {
+        return selector.PseudoClass is CssPseudoClass.Not or CssPseudoClass.Is or CssPseudoClass.Where;
+    }
+
+    // Behind a pseudo-element, only other pseudo-classes are possible in the arguments of ":not()" and similar ones.
+    private static bool MatchesArguments(CssPseudoClassSelector selector, Func<CssPseudoClassSelector, bool> matchesState)
+    {
+        var matchesAny = false;
+        foreach (var argument in selector.Selectors?.Selectors ?? [])
+        {
+            matchesAny |= argument.Compounds is [{ Selectors: var states }]
+                && states.All(state => state is CssPseudoClassSelector pseudoClass && matchesState(pseudoClass));
+        }
+
+        return matchesAny != selector.PseudoClass is CssPseudoClass.Not;
     }
 
     private bool MatchesType(CssTypeSelector selector, Element element)
@@ -513,6 +630,7 @@ internal sealed partial class SelectorMatcher
         {
             CssPseudoElement.Slotted => selector.Selectors is { } argument && Matches(argument, element, new SelectorContext(element.GetRoot() as ContainerNode)),
             CssPseudoElement.Part => HasParts(element, selector.Arguments, context.Tree),
+            CssPseudoElement.ScrollButton or CssPseudoElement.ScrollMarker or CssPseudoElement.ScrollMarkerGroup => _control?.Matches(selector) is true,
             _ => true,
         };
     }
@@ -551,9 +669,10 @@ internal sealed partial class SelectorMatcher
         foreach (var entry in mapping.Split(','))
         {
             var separator = entry.IndexOf(':');
-            var inner = AsciiWhiteSpace.Trim(separator < 0
+            var innerText = separator < 0
                 ? entry
-                : entry[..separator]);
+                : entry[..separator];
+            var inner = AsciiWhiteSpace.Trim(innerText);
             if (parts.Contains(inner))
             {
                 output.Add(AsciiWhiteSpace.Trim(entry[(separator + 1)..]));

@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using Std.Html.Fuzzer.Styles;
 using Xunit;
 
 namespace Std.Html.Fuzzer.Tests;
@@ -11,10 +12,12 @@ public sealed class FuzzerToolTests : IDisposable
     private readonly StringWriter _errors = new();
 
     // A fixed range of cases, so that the result is the same in every run.
-    [Fact]
-    public void TheParserSurvivesChangedMessages()
+    [Theory]
+    [InlineData("html")]
+    [InlineData("css")]
+    public void TheParserSurvivesChangedInput(string kind)
     {
-        var exitCode = Run(_failures.Path, "--count", "3000");
+        var exitCode = Run(_failures.Path, "--kind", kind, "--count", "3000");
         Assert.True(exitCode is ExitCode.Success, _output.ToString());
         Assert.Contains("3000 cases, 0 failures", _output.ToString());
         Assert.Empty(Directory.GetFiles(_failures.Path));
@@ -22,20 +25,31 @@ public sealed class FuzzerToolTests : IDisposable
 
     // With a time limit of zero, every case fails.
     [Fact]
-    public void AFailedCaseIsSaved()
+    public void AFailedMessageIsSaved()
     {
-        var options = new FuzzerOptions(_failures.Path, [], 5, 1, 1, TimeSpan.Zero);
+        var options = new FuzzerOptions(_failures.Path, [], InputKind.Html, 5, 1, 1, TimeSpan.Zero);
         var session = new FuzzSession(options, _output);
         Assert.Equal(ExitCode.FailureFound, session.Run());
-        var expected = new CaseFactory(new SeedSource([])).Create(5);
+        var expected = new MessageCaseFactory(new SeedSource([])).Create(5);
         Assert.Equal(expected.Bytes, File.ReadAllBytes(Path.Combine(_failures.Path, "case-5.html")));
+        Assert.Contains("time limit", File.ReadAllText(Path.Combine(_failures.Path, "case-5.txt")));
+    }
+
+    [Fact]
+    public void AFailedStyleSheetIsSaved()
+    {
+        var options = new FuzzerOptions(_failures.Path, [], InputKind.Css, 5, 1, 1, TimeSpan.Zero);
+        var session = new FuzzSession(options, _output);
+        Assert.Equal(ExitCode.FailureFound, session.Run());
+        var expected = new StyleCaseFactory(new StyleSeedSource([])).Create(5);
+        Assert.Equal(expected.Bytes, File.ReadAllBytes(Path.Combine(_failures.Path, "case-5.css")));
         Assert.Contains("time limit", File.ReadAllText(Path.Combine(_failures.Path, "case-5.txt")));
     }
 
     [Fact]
     public void ARunStopsAfterManyFailures()
     {
-        var options = new FuzzerOptions(_failures.Path, [], 1, 10_000, 2, TimeSpan.Zero);
+        var options = new FuzzerOptions(_failures.Path, [], InputKind.Html, 1, 10_000, 2, TimeSpan.Zero);
         var session = new FuzzSession(options, _output);
         Assert.Equal(ExitCode.FailureFound, session.Run());
 

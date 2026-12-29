@@ -151,9 +151,10 @@ internal static class ImageMaps
             }
 
             var start = part.IndexOfAny(NumberStart);
-            numbers.Add(start < 0
+            var number = start < 0
                 ? 0
-                : (float)(NumberRules.ParseNumber(part[start..].ToString()) ?? 0));
+                : NumberRules.ParseNumber(part[start..].ToString()) ?? 0;
+            numbers.Add((float)number);
         }
 
         return numbers;

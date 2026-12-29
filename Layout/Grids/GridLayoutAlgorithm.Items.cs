@@ -5,9 +5,11 @@
 
 using System;
 using System.Collections.Generic;
+using Std.Html.Css;
 using Std.Html.Layout.Absolute;
 using Std.Html.Layout.Boxes;
 using Std.Html.Layout.Constraints;
+using Std.Html.Layout.Fragmentation;
 using Std.Html.Layout.Fragments;
 using Std.Html.Layout.Geometry;
 using Std.Html.Layout.Sizing;
@@ -50,8 +52,8 @@ internal sealed partial class GridLayoutAlgorithm
         return CreateSpace(item, size, fixedSize, null, true);
     }
 
-    // The space for the final layout of an item
-    private ConstraintSpace CreateLayoutSpace(ItemInGrid itemInGrid, GridSubtree? subtree, out LogicalRect area)
+    // The space for the final layout of an item. The last argument is a part of the height that the item cannot use on paper.
+    public ConstraintSpace CreateLayoutSpace(ItemInGrid itemInGrid, GridSubtree? subtree, out LogicalRect area, LayoutUnit missingSize = default)
     {
         var item = itemInGrid.Item;
         var columns = itemInGrid.GetTracks(GridAxis.Columns, Direction);
@@ -61,6 +63,11 @@ internal sealed partial class GridLayoutAlgorithm
             columns.GetSetOffset(item.GetAxis(columns.Axis).Sets.Start),
             rows.GetSetOffset(item.GetAxis(rows.Axis).Sets.Start));
         area = new LogicalRect(offset, size);
+        if (!missingSize.IsZero && !size.Block.IsIndefinite)
+        {
+            size.Block = (size.Block - missingSize).ClampNegativeToZero();
+        }
+
         var fixedSize = LogicalSize.Indefinite;
         if (item.IsSubgrid)
         {
@@ -126,7 +133,8 @@ internal sealed partial class GridLayoutAlgorithm
     // The first size contains the tracks of the item, or is indefinite. The second one is that of the item itself, as far as it is fixed.
     private ConstraintSpace CreateSpace(GridItem item, LogicalSize areaSize, LogicalSize fixedSize, GridSubtree? subtree, bool isMeasuring)
     {
-        var builder = ConstraintSpaceBuilder.CreateForGridItem(Direction, item.Box.Style.Direction, isMeasuring || _space.IsMeasuring);
+        var builder = ConstraintSpaceBuilder.CreateForGridItem(Direction, item.Box.Style.Direction, isMeasuring);
+        builder.IsContainerMeasuring = _space.IsMeasuring;
         var availableSize = areaSize;
         if (!fixedSize.Inline.IsIndefinite)
         {
@@ -146,15 +154,18 @@ internal sealed partial class GridLayoutAlgorithm
         builder.BlockAutoBehavior = item.GetAxis(GridAxis.Rows).AutoBehavior;
         var space = builder.Build();
         space.GridSubtree = subtree;
+        space.SharesAnnotationSpace = _space.SharesAnnotationSpace;
         return space;
     }
 
-    private void PlaceItems(List<GridItem> items, GridSubtree subtree)
+    // Lays out all items, and ignores breaks. The last argument gets the number, the result and the place of each item, and the size of its area.
+    private GridBaselines PlaceItems(List<GridItem> items, GridSubtree subtree, Action<int, LayoutResult, LogicalOffset, LogicalSize> add)
     {
         var baselines = new GridBaselines(Style, Direction);
         var subgridIndex = 0;
-        foreach (var item in items)
+        for (var i = 0; i < items.Count; i++)
         {
+            var item = items[i];
             GridSubtree? subgrid = null;
             if (item.IsSubgrid)
             {
@@ -164,12 +175,18 @@ internal sealed partial class GridLayoutAlgorithm
 
             var space = CreateLayoutSpace(new ItemInGrid(item, subtree.Tracks, Direction), subgrid, out var area);
             var margins = BoxEdges.ComputeMargins(space, item.Box.Style, Direction);
+            if (_breakValues is not null && !item.Box.IsMonolithic)
+            {
+                space = space.CloneWithoutFragmentation();
+            }
+
             var result = item.Box.Layout(space);
+            AddBreakValues(item, result);
             var size = result.Fragment.GetSize(Direction);
             var offset = area.Offset + new LogicalOffset(
                 GetOffset(GridAxis.Columns, area.Size.Inline, size.Inline, margins.InlineStart, margins.InlineEnd),
                 GetOffset(GridAxis.Rows, area.Size.Block, size.Block, margins.BlockStart, margins.BlockEnd));
-            _builder.AddResult(result, offset, area.Size);
+            add(i, result, offset, area.Size);
             baselines.Add(item, result.Box, offset.Block);
 
             LayoutUnit GetOffset(GridAxis axis, LayoutUnit areaSize, LayoutUnit itemSize, LayoutUnit marginStart, LayoutUnit marginEnd)
@@ -181,27 +198,38 @@ internal sealed partial class GridLayoutAlgorithm
             }
         }
 
-        if (_box.Traits is { HidesBaseline: true })
+        return baselines;
+    }
+
+    // The values of the items count for their whole row.
+    private void AddBreakValues(GridItem item, LayoutResult result)
+    {
+        if (_breakValues is null)
         {
             return;
         }
 
-        baselines.AddRows(subtree.Tracks);
-        _builder.FirstBaseline = baselines.First;
-        _builder.LastBaseline = baselines.Last;
+        var style = item.Box.Style.Column;
+        var before = BreakValues.Join(style.BreakBefore, result.Breaks?.BreakBefore ?? CssValueKeyword.Auto);
+        var after = BreakValues.Join(style.BreakAfter, result.Breaks?.BreakAfter ?? CssValueKeyword.Auto);
+        var sets = item.GetAxis(GridAxis.Rows).Sets;
+        _breakValues[sets.Start] = BreakValues.Join(_breakValues[sets.Start], before);
+        _breakValues[sets.End] = BreakValues.Join(_breakValues[sets.End], after);
     }
 
-    // The place of an absolute box whose style lacks an offset. If the box relates to the grid, this is in its area.
-    private void AddAbsoluteBox(LayoutBox box, AbsoluteAreas areas)
+    // The place of an absolute box whose style lacks an offset. If the box relates to the grid, this is in its area. The height is that of the
+    // whole grid.
+    public StaticPosition FindStaticPosition(LayoutBox box, AbsoluteAreas areas, LayoutUnit blockSize)
     {
         var item = new GridItem(box, Style, Style);
-        var border = _builder.Border;
+        var border = _builder.Border + _builder.ScrollbarRoom;
+        var gridSize = new LogicalSize(_builder.InitialSize.Inline, blockSize);
         var area = OutOfFlowLayout.IsContainer(_box, box)
-            ? areas.GetArea(box, new LogicalRect(border.StartOffset, _builder.Size.Shrink(border)))
-            : new LogicalRect(_borderPadding.StartOffset, _builder.Size.Shrink(_borderPadding));
+            ? areas.GetArea(box, new LogicalRect(border.StartOffset, gridSize.Shrink(border)))
+            : new LogicalRect(_edges.StartOffset, gridSize.Shrink(_edges));
         var inlineEdge = FindStaticEdge(item.GetAxis(GridAxis.Columns).Alignment);
         var blockEdge = FindStaticEdge(item.GetAxis(GridAxis.Rows).Alignment);
         var offset = area.Offset + new LogicalOffset(GetEdgeOffset(inlineEdge, area.Size.Inline), GetEdgeOffset(blockEdge, area.Size.Block));
-        _builder.OutOfFlowCandidates.Add(new OutOfFlowBox(box, new StaticPosition(offset, inlineEdge, blockEdge), _builder.Direction));
+        return new StaticPosition(offset, inlineEdge, blockEdge);
     }
 }

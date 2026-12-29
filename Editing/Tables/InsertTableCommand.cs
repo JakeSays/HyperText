@@ -21,6 +21,12 @@ internal sealed class InsertTableCommand : ContentCommand
         _columnCount = columnCount;
     }
 
+    // A paragraph, the table, its body, a row, a cell, and the line break in it
+    internal override int CountAddedLevels(EditSession session)
+    {
+        return 6;
+    }
+
     protected override void Change(EditSession session)
     {
         new ContentRemover(session).RemoveSelection();

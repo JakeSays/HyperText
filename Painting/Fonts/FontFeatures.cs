@@ -3,7 +3,9 @@
 // found in the LICENSE file.
 // Modifications Copyright (c) Jake Helfert.
 
+using System;
 using System.Collections.Generic;
+using System.Collections.Immutable;
 using HarfBuzzSharp;
 using Std.Html.Css;
 using Std.Html.Css.Values;
@@ -14,19 +16,32 @@ namespace Std.Html.Painting.Fonts;
 // Translates the properties for details of a font, such as "font-variant-ligatures", to the features of font files.
 internal static class FontFeatures
 {
-    public static Feature[] Create(FontStyleGroup font)
+    public static FeatureSet Create(FontStyleGroup font)
+    {
+        return new FeatureSet(Create(font, false), Create(font, true));
+    }
+
+    private static Feature[] Create(FontStyleGroup font, bool isVertical)
     {
         var features = new List<Feature>();
         if (font.FontKerning is CssValueKeyword.None)
         {
-            Add(features, "kern", 0);
+            // In vertical lines, this only has an effect on upright characters, as in Chrome.
+            var kerning = isVertical
+                ? "vkrn"
+                : "kern";
+            Add(features, kerning, 0);
         }
 
         AddLigatures(features, font);
-        AddCapitals(features, font.FontVariantCaps);
         AddEastAsian(features, font.FontVariantEastAsian);
         AddNumbers(features, font.FontVariantNumeric);
         AddSettings(features, font.FontFeatureSettings);
+        if (font.TextSpacingTrim is not CssValueKeyword.SpaceAll && !HasWidthSetting(font.FontFeatureSettings, isVertical))
+        {
+            Add(features, PunctuationSizes.GetContextualFeature(isVertical));
+        }
+
         if (font.FontVariantPosition is CssValueKeyword.Sub)
         {
             Add(features, "subs");
@@ -34,6 +49,41 @@ internal static class FontFeatures
         else if (font.FontVariantPosition is CssValueKeyword.Super)
         {
             Add(features, "sups");
+        }
+
+        return [.. features];
+    }
+
+    // The features for a value of the property "font-variant-caps"
+    public static Feature[] CreateCapitals(CssValueKeyword value)
+    {
+        string[] names = value switch
+        {
+            CssValueKeyword.Normal => [],
+            CssValueKeyword.SmallCaps => ["smcp"],
+            CssValueKeyword.AllSmallCaps => ["smcp", "c2sc"],
+            CssValueKeyword.PetiteCaps => ["pcap"],
+            CssValueKeyword.AllPetiteCaps => ["pcap", "c2pc"],
+            CssValueKeyword.Unicase => ["unic"],
+            CssValueKeyword.TitlingCaps => ["titl"],
+            _ => throw new ArgumentOutOfRangeException(nameof(value), value, "The value of the property \"font-variant-caps\" is not defined."),
+        };
+        var features = new List<Feature>();
+        foreach (var name in names)
+        {
+            Add(features, name);
+        }
+
+        return [.. features];
+    }
+
+    // The features of a rule "@font-face"
+    public static ImmutableArray<Feature> CreateSettings(CssValue? settings)
+    {
+        var features = new List<Feature>();
+        if (settings is not null)
+        {
+            AddSettings(features, settings);
         }
 
         return [.. features];
@@ -71,39 +121,6 @@ internal static class FontFeatures
             || (isFast && !Contains(ligatures, CssValueKeyword.Contextual)))
         {
             Add(features, "calt", 0);
-        }
-    }
-
-    private static void AddCapitals(List<Feature> features, CssValueKeyword capitals)
-    {
-        if (capitals is CssValueKeyword.SmallCaps or CssValueKeyword.AllSmallCaps)
-        {
-            Add(features, "smcp");
-        }
-
-        if (capitals is CssValueKeyword.AllSmallCaps)
-        {
-            Add(features, "c2sc");
-        }
-
-        if (capitals is CssValueKeyword.PetiteCaps or CssValueKeyword.AllPetiteCaps)
-        {
-            Add(features, "pcap");
-        }
-
-        if (capitals is CssValueKeyword.AllPetiteCaps)
-        {
-            Add(features, "c2pc");
-        }
-
-        if (capitals is CssValueKeyword.Unicase)
-        {
-            Add(features, "unic");
-        }
-
-        if (capitals is CssValueKeyword.TitlingCaps)
-        {
-            Add(features, "titl");
         }
     }
 
@@ -146,6 +163,33 @@ internal static class FontFeatures
                 features.Add(new Feature(Tag.Parse(setting.Tag), (uint)value.Number));
             }
         }
+    }
+
+    // Whether the author already chooses the width of punctuation marks.
+    private static bool HasWidthSetting(CssValue settings, bool isVertical)
+    {
+        if (settings is not CssListValue list)
+        {
+            return false;
+        }
+
+        foreach (var item in list.Values)
+        {
+            if (item is not CssFontSettingValue { Value: CssNumericValue value } setting)
+            {
+                continue;
+            }
+
+            var isWidth = isVertical
+                ? setting.Tag is "vhal" or "vpal"
+                : setting.Tag is "halt" or "palt";
+            if (setting.Tag == PunctuationSizes.GetContextualFeature(isVertical) || (isWidth && value.Number != 0))
+            {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     private static void AddIf(List<Feature> features, CssValue variants, CssValueKeyword keyword, string tag)

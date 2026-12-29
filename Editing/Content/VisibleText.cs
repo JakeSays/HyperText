@@ -54,7 +54,10 @@ internal sealed class VisibleText
                     RemoveLast(characters);
                 }
 
-                characters.Append(isSpace ? Space : character);
+                var visibleCharacter = isSpace
+                    ? Space
+                    : character;
+                characters.Append(visibleCharacter);
                 _origins.Add(new DomPosition(text, i));
                 endsWithSpace = isSpace;
                 isAfterSpace = isSpace || (keepsBreaks && character == LineBreak);

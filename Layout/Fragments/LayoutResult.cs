@@ -3,9 +3,13 @@
 // found in the LICENSE file.
 // Modifications Copyright (c) Jake Helfert.
 
+using Std.Html.Css;
+using Std.Html.Layout.Boxes;
 using Std.Html.Layout.Constraints;
 using Std.Html.Layout.Floats;
+using Std.Html.Layout.Fragmentation;
 using Std.Html.Layout.Geometry;
+using Std.Html.Layout.Styles;
 
 namespace Std.Html.Layout.Fragments;
 
@@ -21,6 +25,10 @@ internal sealed class LayoutResult
 
     // The number of the layout of the page that created this result
     public int LayoutNumber { get; }
+
+    // How often the tree had put absolute boxes into finished columns before this result. The boxes change the fragments, so an earlier result
+    // must not be used again.
+    public int ColumnNumber { get; }
 
     public Fragment Fragment => _fragment!;
 
@@ -65,14 +73,54 @@ internal sealed class LayoutResult
     // The space after a line that ends with "<br clear=...>"
     public LayoutUnit? ClearanceAfterLine { get; }
 
+    // How much of the line does not count for the height of the block, because of the property "text-box-trim". It is null for every line but the
+    // last one.
+    public LayoutUnit? EndTrim { get; }
+
+    // How far the annotations of a line hang over its end. The next line has to leave room for them.
+    public LayoutUnit AnnotationOverflow { get; }
+
+    // The free space at the end of a line, or of the last line in a block, that the annotations of the next line can use.
+    public LayoutUnit AnnotationSpace { get; }
+
+    // How far a line moved because of its annotations. The distance is negative if the line moved up.
+    public LayoutUnit AnnotationOffset { get; }
+
     // The number of columns of a table
     public int TableColumnCount { get; }
 
+    // The number of lines after the box that are still within the limit of "-webkit-line-clamp"
+    public int? RemainingLines { get; }
+
+    // What the container needs to know about breaks in the box, or null if the box cannot break.
+    public BreakResult? Breaks { get; }
+
+    // The smallest height that was missing for a part of the content, or null if everything fits into the column. This is also for lines,
+    // because floating boxes in them can break.
+    public LayoutUnit? SpaceShortage { get; }
+
+    // The height of the highest part of the content that must not break, but only in the first layout of columns
+    public LayoutUnit UnbreakableSize { get; }
+
     public LayoutResult(FragmentBuilder builder, LayoutStatus status, Fragment? fragment)
     {
+        if (builder is BoxFragmentBuilder { Breaks: { } breaks })
+        {
+            if (builder.Node is LayoutBox box && box.Containment.HasFlag(Containment.Layout))
+            {
+                // Breaks before the first child and after the last one do not concern anything outside.
+                breaks.ReplaceBreakValues(CssValueKeyword.Auto, CssValueKeyword.Auto);
+            }
+
+            Breaks = new BreakResult(breaks, builder.Space.Fragmentainer is not null, fragment is BoxFragment { Part.Token: not null });
+        }
+
         _fragment = fragment;
         Status = status;
+        SpaceShortage = builder.SpaceShortage;
+        UnbreakableSize = builder.UnbreakableSize;
         LayoutNumber = builder.Node.Tree.LayoutNumber;
+        ColumnNumber = builder.Node.Tree.ColumnNumber;
         Space = builder.Space;
         LineOffset = builder.LineOffset;
         BlockOffset = builder.BlockOffset;
@@ -88,7 +136,12 @@ internal sealed class LayoutResult
         HasStretchedDescendant = builder.HasStretchedDescendant;
         IsInitialBlockSizeIndefinite = builder.IsInitialBlockSizeIndefinite;
         ClearanceAfterLine = builder.ClearanceAfterLine;
+        EndTrim = builder.EndTrim;
+        AnnotationOverflow = builder.AnnotationOverflow;
+        AnnotationSpace = builder.AnnotationSpace;
+        AnnotationOffset = builder.AnnotationOffset;
         TableColumnCount = builder.TableColumnCount;
+        RemainingLines = builder.RemainingLines;
     }
 
     // An earlier result for a box that moved as a whole.
@@ -97,6 +150,7 @@ internal sealed class LayoutResult
         _fragment = other._fragment;
         Status = other.Status;
         LayoutNumber = other.LayoutNumber;
+        ColumnNumber = other.ColumnNumber;
         Space = space;
         LineOffset = space.FlowOffset.Line;
         BlockOffset = blockOffset;
@@ -114,6 +168,31 @@ internal sealed class LayoutResult
         HasPercentageDescendant = other.HasPercentageDescendant;
         HasStretchedDescendant = other.HasStretchedDescendant;
         IsInitialBlockSizeIndefinite = other.IsInitialBlockSizeIndefinite;
+        AnnotationSpace = other.AnnotationSpace;
         TableColumnCount = other.TableColumnCount;
+        RemainingLines = other.RemainingLines;
+        Breaks = other.Breaks;
+        SpaceShortage = other.SpaceShortage;
+        UnbreakableSize = other.UnbreakableSize;
+    }
+
+    // A line of text from an earlier attempt that is now at another place. Nothing but text is around it.
+    public LayoutResult(LineFragment line, ConstraintSpace space, LayoutUnit lineOffset, LayoutUnit blockOffset)
+    {
+        _fragment = line;
+        Status = LayoutStatus.Success;
+        LayoutNumber = line.Node.Tree.LayoutNumber;
+        ColumnNumber = line.Node.Tree.ColumnNumber;
+        Space = space;
+        LineOffset = lineOffset;
+        BlockOffset = blockOffset;
+        LineBlockOffset = blockOffset;
+        ExclusionSpace = space.ExclusionSpace;
+    }
+
+    // Where the box continues on the next page, or null if the box is complete or this is a line.
+    public BlockBreakToken? FindBlockToken()
+    {
+        return (_fragment as BoxFragment)?.Part?.Token;
     }
 }

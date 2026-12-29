@@ -7,6 +7,7 @@ using Std.Html.Css;
 using Std.Html.Layout.Boxes;
 using Std.Html.Layout.Constraints;
 using Std.Html.Layout.Geometry;
+using Std.Html.Layout.Scrolling;
 using Std.Html.Layout.Sizing;
 using Std.Html.Layout.Styles;
 using Std.Html.Style;
@@ -14,7 +15,7 @@ using Std.Html.Style.Values;
 
 namespace Std.Html.Layout.Flexbox;
 
-// Computes the size of one item along the line of a flexbox: the one that the style asks for, and its limits. The lines of the
+// Computes the size of one item along the line of a flexbox: the one that the style demands, and its limits. The lines of the
 // item can run along those of the flexbox or across them, so either the width or the height of the item counts. All sizes
 // contain the border and the padding.
 internal sealed class FlexItemMeasurer
@@ -25,8 +26,11 @@ internal sealed class FlexItemMeasurer
     private readonly ConstraintSpace _layoutSpace;
     private readonly BoxStrut _borderPadding;
     private readonly bool _isInline;
+    private readonly Scrollbars _scrollbars;
+    private readonly int _scrollbarChangeCount;
     private LayoutUnit? _styledSize;
     private bool _dependsOnContent;
+    private bool _usesInlineSizes;
 
     // The space for lengths. It does not contain any decision about the size of the item.
     public ConstraintSpace BasisSpace { get; }
@@ -37,6 +41,9 @@ internal sealed class FlexItemMeasurer
     public LayoutUnit MainBorderPadding => _isInline
         ? _borderPadding.InlineSum
         : _borderPadding.BlockSum;
+
+    // Whether the sizes are wrong now, because scroll bars in the item have appeared or disappeared after the start of the measurement.
+    public bool HasNewScrollbars => _box.Scrollbars != _scrollbars || (_usesInlineSizes && _box.ScrollbarChangeCount != _scrollbarChangeCount);
 
     // Whether the width of the item and its aspect ratio define its height.
     public bool HasBlockSizeFromRatio => !_isInline
@@ -53,6 +60,8 @@ internal sealed class FlexItemMeasurer
         _layoutSpace = layoutSpace;
         _borderPadding = BoxEdges.ComputeBorders(basisSpace, box) + BoxEdges.ComputePadding(basisSpace, box.Style);
         _isInline = box.Style.Direction.IsHorizontal == flex.IsHorizontal;
+        _scrollbars = box.Scrollbars;
+        _scrollbarChangeCount = box.ScrollbarChangeCount;
     }
 
     // The size before the distribution of the free space
@@ -83,7 +92,7 @@ internal sealed class FlexItemMeasurer
         return size;
     }
 
-    // The width or height in the style, or the largest possible size without one
+    // The width or height in the style, or else the largest possible size
     public LayoutUnit FindStyledMainSize()
     {
         if (_styledSize is { } knownSize)
@@ -97,7 +106,7 @@ internal sealed class FlexItemMeasurer
         {
             size = _isInline
                 ? new InlineSizeResolver(BasisSpace, _box.Style, _borderPadding, MeasureInline).ResolveMain(length, null)
-                : new BlockSizeResolver(BasisSpace, _box.Style, _borderPadding, MeasureBlock).ResolveMain(length, null);
+                : new BlockSizeResolver(BasisSpace, _box.Style, _borderPadding, new BlockContentSize(MeasureBlock)).ResolveMain(length, null);
         }
 
         _styledSize = size.IsIndefinite
@@ -118,12 +127,12 @@ internal sealed class FlexItemMeasurer
         return LayoutUnit.Min(FindStyledMainSize(), size);
     }
 
-    // The limits without the border and the padding
+    // The limits minus the border and the padding
     public MinMaxSizes ComputeLimits(LayoutUnit? automaticMinimum)
     {
         var sizes = _isInline
             ? BoxSizes.ComputeMinMaxInlineSizes(BasisSpace, _box, _borderPadding, null, MeasureInline, true, autoMinimumSize: automaticMinimum)
-            : BoxSizes.ComputeMinMaxBlockSizes(BasisSpace, _box, _borderPadding, null, MeasureBlock, autoMinimumSize: automaticMinimum);
+            : BoxSizes.ComputeMinMaxBlockSizes(BasisSpace, _box, _borderPadding, null, new BlockContentSize(MeasureBlock), autoMinimumSize: automaticMinimum);
         return new MinMaxSizes(sizes.Minimum - MainBorderPadding, sizes.Maximum - MainBorderPadding);
     }
 
@@ -138,7 +147,8 @@ internal sealed class FlexItemMeasurer
     {
         if (!_isInline)
         {
-            return new BlockSizeResolver(BasisSpace, _box.Style, _borderPadding, MeasureBlockContent, autoSize: autoSize).ResolveMain(length, autoKeyword);
+            var content = new BlockContentSize(MeasureBlockContent);
+            return new BlockSizeResolver(BasisSpace, _box.Style, _borderPadding, content, autoSize: autoSize).ResolveMain(length, autoKeyword);
         }
 
         var size = new InlineSizeResolver(BasisSpace, _box.Style, _borderPadding, MeasureInlineContent, autoSize).ResolveMain(length, autoKeyword);
@@ -170,6 +180,7 @@ internal sealed class FlexItemMeasurer
 
     private MinMaxSizesResult MeasureInline(ContentSizeKind kind)
     {
+        _usesInlineSizes = true;
         return _box.ComputeMinMaxSizes(_box.Style.Direction, kind, _layoutSpace);
     }
 
@@ -196,8 +207,9 @@ internal sealed class FlexItemMeasurer
             }
         }
 
-        // The result of the layout stays in the box, so further calls do not take any time.
-        var size = BoxSizes.FindContentIndependentBlockSize(_box, _borderPadding, false);
+        // The result of the layout stays in the box, so further calls are fast.
+        var scrollbarRoom = _box.Style.Direction.ToLogical(ScrollbarRules.FindRoom(_box));
+        var size = BoxSizes.FindContentIndependentBlockSize(_box, _borderPadding + scrollbarRoom, false);
         if (size.IsIndefinite)
         {
             size = _box.Layout(_layoutSpace).IntrinsicBlockSize;

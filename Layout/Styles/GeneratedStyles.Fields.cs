@@ -19,12 +19,21 @@ internal sealed partial class GeneratedStyles
 {
     private const double FullPercentage = 100;
 
-    // The box with the text of a text field. It has the properties of the field that matter for text.
-    public ComputedStyle CreateInnerEditor(ComputedStyle field, FontMetrics metrics, bool hasSeveralLines)
+    // The box with the text of a text field. It has the properties of the field that matter for text. The user has to see the whole text of the field with the focus,
+    // and spaces that disappear would be confusing in a text that the user can change.
+    public ComputedStyle CreateInnerEditor(ComputedStyle field, FontMetrics metrics, bool hasSeveralLines, bool hasFocus, bool isEditable)
     {
-        var builder = CreateChild(field, hasSeveralLines ? StyleDisplay.Block : StyleDisplay.FlowRoot);
+        var display = hasSeveralLines
+            ? StyleDisplay.Block
+            : StyleDisplay.FlowRoot;
+        var builder = CreateChild(field, display);
         var box = builder.ChangeBox();
         box.UnicodeBidi = field.Box.UnicodeBidi;
+        if (!hasFocus)
+        {
+            box.TextOverflow = field.Box.TextOverflow;
+        }
+
         if (field.Rare.FieldSizing is not CssValueKeyword.Fixed)
         {
             // The cursor needs a place.
@@ -41,6 +50,11 @@ internal sealed partial class GeneratedStyles
 
         if (hasSeveralLines)
         {
+            if (isEditable && field.CollapsesSpaces)
+            {
+                builder.ChangeText().WhiteSpaceCollapse = CssValueKeyword.Preserve;
+            }
+
             return new ComputedStyle(builder);
         }
 
@@ -48,9 +62,9 @@ internal sealed partial class GeneratedStyles
         text.WhiteSpaceCollapse = CssValueKeyword.Preserve;
         text.TextWrapMode = CssValueKeyword.Nowrap;
         text.OverflowWrap = CssValueKeyword.Normal;
-        box.TextOverflow = field.Box.TextOverflow;
         box.OverflowX = CssValueKeyword.Scroll;
         box.OverflowY = CssValueKeyword.Scroll;
+        builder.ChangeScroll().ScrollbarWidth = CssValueKeyword.None;
 
         // A small line height would cut off the letters, and a high field does not need any.
         var lineHeight = field.GetLineHeight(metrics).ToInteger();
@@ -185,6 +199,7 @@ internal sealed partial class GeneratedStyles
         box.OverflowX = fieldset.Box.OverflowX;
         box.OverflowY = fieldset.Box.OverflowY;
         box.UnicodeBidi = fieldset.Box.UnicodeBidi;
+        builder.ChangeScroll().ScrollbarGutter = fieldset.Scroll.ScrollbarGutter;
         var edges = builder.ChangeEdge();
         edges.PaddingTop = fieldset.Edge.PaddingTop;
         edges.PaddingRight = fieldset.Edge.PaddingRight;
@@ -211,7 +226,13 @@ internal sealed partial class GeneratedStyles
         flex.JustifyContent = fieldset.Flex.JustifyContent;
         flex.JustifyItems = fieldset.Flex.JustifyItems;
         flex.RowGap = fieldset.Flex.RowGap;
-        CopyGapRules(fieldset.Column, builder.ChangeColumn());
+        var column = builder.ChangeColumn();
+        column.ColumnCount = fieldset.Column.ColumnCount;
+        column.ColumnFill = fieldset.Column.ColumnFill;
+        column.ColumnHeight = fieldset.Column.ColumnHeight;
+        column.ColumnWidth = fieldset.Column.ColumnWidth;
+        column.ColumnWrap = fieldset.Column.ColumnWrap;
+        CopyGapRules(fieldset.Column, column);
         return new ComputedStyle(builder);
     }
 
@@ -260,6 +281,22 @@ internal sealed partial class GeneratedStyles
             builder.ChangeBox().Height = length;
         }
 
+        return new ComputedStyle(builder);
+    }
+
+    // The same box, but the user cannot see it.
+    public ComputedStyle CreateInvisible(ComputedStyle style)
+    {
+        var builder = Copy(style);
+        builder.ChangeText().Visibility = CssValueKeyword.Hidden;
+        return new ComputedStyle(builder);
+    }
+
+    // The same box, but its long lines simply end at the edge.
+    public ComputedStyle CreateWithoutEllipsis(ComputedStyle style)
+    {
+        var builder = Copy(style);
+        builder.ChangeBox().TextOverflow = CssKeywordValue.Create(CssValueKeyword.Clip);
         return new ComputedStyle(builder);
     }
 

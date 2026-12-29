@@ -7,7 +7,10 @@ using System;
 using Std.Html.Css.Properties;
 using Std.Html.Layout.Boxes;
 using Std.Html.Layout.Constraints;
+using Std.Html.Layout.Forms;
+using Std.Html.Layout.Fragmentation;
 using Std.Html.Layout.Geometry;
+using Std.Html.Layout.Scrolling;
 using Std.Html.Layout.Styles;
 using Std.Html.Style;
 
@@ -17,11 +20,13 @@ namespace Std.Html.Layout.Sizing;
 internal static class BoxSizes
 {
     // The size as far as it does not depend on the layout of the content. The width is not known if it is just about the
-    // minimum and the maximum width of the content.
-    public static BoxGeometry ComputeInitialGeometry(ConstraintSpace space, LayoutBox box, bool isIntrinsic = false)
+    // minimum and the maximum width of the content. A resumed box started on an earlier page.
+    public static BoxGeometry ComputeInitialGeometry(ConstraintSpace space, LayoutBox box, bool isIntrinsic = false, bool isResumed = false)
     {
         var border = BoxEdges.ComputeBorders(space, box);
-        var padding = BoxEdges.ComputePadding(space, box.Style);
+        var padding = box.Kind is LayoutBoxKind.TableSection or LayoutBoxKind.TableRow
+            ? default
+            : BoxEdges.ComputePadding(space, box.Style);
         var borderPadding = border + padding;
         if (box is LayoutReplaced replaced)
         {
@@ -34,8 +39,12 @@ internal static class BoxSizes
         var inlineSize = isIntrinsic
             ? LayoutUnit.Indefinite
             : ComputeInlineSize(space, box, borderPadding);
-        var blockSize = ComputeInitialBlockSize(space, box, borderPadding, FindDefaultBlockSize(space, box, borderPadding), inlineSize);
-        return new BoxGeometry(new LogicalSize(inlineSize, blockSize), border, padding);
+        var scrollbarRoom = FindScrollbarRoom(space, box, borderPadding, inlineSize);
+        var defaultSize = isResumed
+            ? LayoutUnit.Indefinite
+            : FindDefaultBlockSize(space, box, borderPadding + scrollbarRoom);
+        var blockSize = ComputeInitialBlockSize(space, box, borderPadding, defaultSize, inlineSize);
+        return new BoxGeometry(new LogicalSize(inlineSize, blockSize), border, padding, scrollbarRoom);
     }
 
     public static LayoutUnit ComputeInlineSize(ConstraintSpace space, LayoutBox box, BoxStrut borderPadding)
@@ -160,11 +169,11 @@ internal static class BoxSizes
         LayoutBox box,
         BoxStrut borderPadding,
         SizeKeyword? autoMinimum,
-        Func<ContentSizeKind, LayoutUnit> measure,
+        BlockContentSize content,
         LayoutUnit? availableSize = null,
         LayoutUnit? autoMinimumSize = null)
     {
-        var resolver = new BlockSizeResolver(space, box.Style, borderPadding, measure, availableSize, autoSize: autoMinimumSize);
+        var resolver = new BlockSizeResolver(space, box.Style, borderPadding, content, availableSize, autoSize: autoMinimumSize);
         var sizes = new MinMaxSizes(resolver.ResolveMinimum(autoMinimum), resolver.ResolveMaximum());
         if ((autoMinimum is not null || autoMinimumSize is not null) && box.Style.LogicalMinHeight.HasAuto)
         {
@@ -173,7 +182,7 @@ internal static class BoxSizes
 
         if (box.Kind is LayoutBoxKind.Table)
         {
-            sizes.Encompass(measure(ContentSizeKind.Intrinsic));
+            sizes.Encompass(content.Measure(ContentSizeKind.Intrinsic));
         }
 
         sizes.Maximum = LayoutUnit.Max(sizes.Maximum, sizes.Minimum);
@@ -244,14 +253,18 @@ internal static class BoxSizes
         SizeKeyword? minimumKeyword = usesAspectRatio && dependsOnContent && !intrinsicSize.IsIndefinite && !style.IsScrollableBlock
             ? SizeKeyword.MinIntrinsic
             : null;
-        var resolver = new BlockSizeResolver(space, style, borderPadding, Measure, availableSize);
+        var contentSize = usesAspectRatio
+            ? AspectRatioSizes.GetBlockSize(borderPadding, ratio!.Value, style.IsBorderBoxForAspectRatio, inlineSize)
+            : intrinsicSize;
+        var content = new BlockContentSize(contentSize, intrinsicSize);
+        var resolver = new BlockSizeResolver(space, style, borderPadding, content, availableSize);
         var size = resolver.ResolveMain(height, autoKeyword);
         if (size.IsIndefinite)
         {
             return size;
         }
 
-        var sizes = ComputeMinMaxBlockSizes(space, box, borderPadding, minimumKeyword, Measure, availableSize);
+        var sizes = ComputeMinMaxBlockSizes(space, box, borderPadding, minimumKeyword, content, availableSize);
 
         // The content of an item in a flexbox can push it apart when the page ends within it.
         if (space.EncompassesIntrinsicSize && !intrinsicSize.IsIndefinite)
@@ -260,13 +273,6 @@ internal static class BoxSizes
         }
 
         return sizes.Clamp(size);
-
-        LayoutUnit Measure(ContentSizeKind kind)
-        {
-            return kind is ContentSizeKind.Content && usesAspectRatio
-                ? AspectRatioSizes.GetBlockSize(borderPadding, ratio!.Value, style.IsBorderBoxForAspectRatio, inlineSize)
-                : intrinsicSize;
-        }
     }
 
     // The smallest and the largest width that a child needs from its container.
@@ -307,14 +313,17 @@ internal static class BoxSizes
     }
 
     // The available space for the content of a box
-    public static LogicalSize ComputeChildAvailableSize(
-        ConstraintSpace space,
-        LayoutBox box,
-        LogicalSize borderBoxSize,
-        BoxStrut borderPadding)
+    public static LogicalSize ComputeChildAvailableSize(ConstraintSpace space, LayoutBox box, BoxGeometry geometry)
     {
-        var size = borderBoxSize.Shrink(borderPadding);
-        if (space.IsAnonymous || (box.IsAnonymousBlock && size.Block.IsIndefinite))
+        var size = geometry.BorderBoxSize.Shrink(geometry.Edges);
+        if (space.IsAnonymous)
+        {
+            // On a printed page, a header can be above the content.
+            size.Block = space.Fragmentainer is { Kind: FragmentainerKind.Column }
+                ? space.AvailableSize.Block
+                : space.PercentageSize.Block;
+        }
+        else if (box.IsAnonymousBlock && size.Block.IsIndefinite)
         {
             size.Block = space.AvailableSize.Block;
         }
@@ -340,7 +349,7 @@ internal static class BoxSizes
         ConstraintSpace space,
         LayoutBox box,
         LogicalSize childAvailableSize,
-        BoxStrut borderPadding)
+        BoxGeometry geometry)
     {
         if (space.IsAnonymous || box.IsAnonymousBlock)
         {
@@ -354,8 +363,8 @@ internal static class BoxSizes
 
         if (space.IsTableCell && box.Style.LogicalHeight.IsPixels)
         {
-            var size = ComputeStyledBlockSize(space, box, borderPadding, LayoutUnit.Indefinite, LayoutUnit.Indefinite);
-            return new LogicalSize(childAvailableSize.Inline, (size - borderPadding.BlockSum).ClampNegativeToZero());
+            var size = ComputeStyledBlockSize(space, box, geometry.BorderPadding, LayoutUnit.Indefinite, LayoutUnit.Indefinite);
+            return new LogicalSize(childAvailableSize.Inline, (size - geometry.Edges.BlockSum).ClampNegativeToZero());
         }
 
         return AdjustPercentageSize(box, childAvailableSize, space.ReplacedChildPercentageBlockSize);
@@ -365,18 +374,19 @@ internal static class BoxSizes
     public static LayoutUnit AdjustIntrinsicBlockSize(
         ConstraintSpace space,
         LayoutBox box,
-        BoxStrut borderPadding,
+        BoxStrut edges,
         LayoutUnit intrinsicSize,
-        LayoutUnit? bodyMarginSum = null)
+        LayoutUnit? bodyMarginSum = null,
+        bool isResumed = false)
     {
-        var defaultSize = FindContentIndependentBlockSize(box, borderPadding, true);
+        var defaultSize = FindContentIndependentBlockSize(box, edges, true);
         if (!defaultSize.IsIndefinite)
         {
             return defaultSize;
         }
 
         // In old documents, the page fills the window.
-        if (box.FillsWindow && box.Style.LogicalHeight.IsAuto && !space.AvailableSize.Block.IsIndefinite)
+        if (!isResumed && box.FillsWindow && box.Style.LogicalHeight.IsAuto && !space.AvailableSize.Block.IsIndefinite)
         {
             var margins = bodyMarginSum ?? BoxEdges.ComputeOwnMargins(space, box.Style).BlockSum;
             return LayoutUnit.Max(intrinsicSize, (space.AvailableSize.Block - margins).ClampNegativeToZero());
@@ -386,25 +396,51 @@ internal static class BoxSizes
     }
 
     // The height of a box such as a text field, which does not depend on its content. For all others, it is indefinite.
-    public static LayoutUnit FindContentIndependentBlockSize(LayoutBox box, BoxStrut borderPadding, bool hasChildSizes)
+    public static LayoutUnit FindContentIndependentBlockSize(LayoutBox box, BoxStrut edges, bool hasChildSizes)
     {
-        var size = box.FindDefaultContentBlockSize(hasChildSizes);
+        var size = box.FindStyledContentBlockSize();
+        if (size.IsIndefinite)
+        {
+            size = box.FindDefaultContentBlockSize(hasChildSizes);
+        }
+
+        // The rows of a grid count even if they are empty.
+        if (size.IsIndefinite && box.Kind is not LayoutBoxKind.Grid && box.Containment.HasFlag(Containment.BlockSize))
+        {
+            size = LayoutUnit.Zero;
+        }
+
         return size.IsIndefinite
             ? size
-            : size + borderPadding.BlockSum;
+            : size + edges.BlockSum - FindIncludedScrollbars(box).BlockSum;
+    }
+
+    // The default size of a text area already contains the room for its scroll bars, whether they are there or not. A list has less room for its lines instead.
+    private static BoxStrut FindIncludedScrollbars(LayoutBox box)
+    {
+        return box is LayoutBlock { Traits: TextAreaTraits or ListBoxTraits }
+            ? box.Style.Direction.ToLogical(ScrollbarRules.FindRoom(box))
+            : default;
     }
 
     // The minimum and maximum width of a box such as a text field or an empty box. For all others, the result is null.
-    public static MinMaxSizesResult? FindContentIndependentSizes(LayoutBox box, BoxStrut borderPadding)
+    public static MinMaxSizesResult? FindContentIndependentSizes(LayoutBox box, BoxStrut edges)
     {
-        var size = box.FindDefaultContentInlineSize();
-        if (!size.IsIndefinite)
+        var size = box.FindStyledContentInlineSize();
+        if (size.IsIndefinite)
         {
-            return new MinMaxSizesResult(new MinMaxSizes(size + borderPadding.InlineSum));
+            size = box.FindDefaultContentInlineSize();
         }
 
-        return box.Children.Count == 0
-            ? new MinMaxSizesResult(new MinMaxSizes(borderPadding.InlineSum))
+        if (!size.IsIndefinite)
+        {
+            return new MinMaxSizesResult(new MinMaxSizes(size + edges.InlineSum - FindIncludedScrollbars(box).InlineSum));
+        }
+
+        // The columns of a grid and the gaps between other columns count even if all of them are empty.
+        var ignoresContent = box.Containment.HasFlag(Containment.InlineSize) && box is not LayoutBlock { Kind: LayoutBoxKind.Grid } and not LayoutBlock { ColumnContent: not null };
+        return ignoresContent || box.Children.Count == 0
+            ? new MinMaxSizesResult(new MinMaxSizes(edges.InlineSum))
             : null;
     }
 
@@ -526,8 +562,45 @@ internal static class BoxSizes
         };
     }
 
+    // The room for the current scroll bars. In a narrow box, they are as wide as the content at most.
+    public static BoxStrut FindScrollbarRoom(ConstraintSpace space, LayoutBox box, BoxStrut borderPadding, LayoutUnit inlineSize)
+    {
+        if (space.IsAnonymous || !box.IsScrollContainer)
+        {
+            return default;
+        }
+
+        var room = space.Direction.ToLogical(ScrollbarRules.FindRoom(box));
+        if (inlineSize.IsIndefinite || room.InlineSum.IsZero)
+        {
+            return room;
+        }
+
+        var contentSize = inlineSize - borderPadding.InlineSum;
+        if (room.InlineSum <= contentSize)
+        {
+            return room;
+        }
+
+        if (!room.InlineStart.IsZero && !room.InlineEnd.IsZero)
+        {
+            room.InlineStart = contentSize / 2;
+            room.InlineEnd = contentSize - room.InlineStart;
+        }
+        else if (!room.InlineEnd.IsZero)
+        {
+            room.InlineEnd = contentSize;
+        }
+        else
+        {
+            room.InlineStart = contentSize;
+        }
+
+        return room;
+    }
+
     // In old documents, percentages in the page relate to the window although the height of the page depends on its content.
-    private static LayoutUnit FindDefaultBlockSize(ConstraintSpace space, LayoutBox box, BoxStrut borderPadding)
+    private static LayoutUnit FindDefaultBlockSize(ConstraintSpace space, LayoutBox box, BoxStrut edges)
     {
         if (!box.FillsWindow)
         {
@@ -535,7 +608,7 @@ internal static class BoxSizes
         }
 
         var size = space.AvailableSize.Block - BoxEdges.ComputeOwnMargins(space, box.Style).BlockSum;
-        return LayoutUnit.Max(size.ClampNegativeToZero(), borderPadding.BlockSum);
+        return LayoutUnit.Max(size.ClampNegativeToZero(), edges.BlockSum);
     }
 
     private static LogicalSize AdjustPercentageSize(LayoutBox box, LogicalSize size, LayoutUnit parentBlockSize)

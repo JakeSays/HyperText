@@ -72,7 +72,7 @@ internal sealed class SvgCycleFinder
         switch (value)
         {
             case CssUrlValue url:
-                return _scene.FindElement<TResource>(node.Element, url) is { } resource && HasCycle(resource);
+                return _scene.References.FindElement<TResource>(node.Element, url) is { } resource && resource.Scene.HasCycle(resource.Element);
             case CssListValue list:
                 foreach (var item in list.Values)
                 {

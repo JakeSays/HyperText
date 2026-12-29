@@ -57,6 +57,11 @@ internal sealed class ParagraphStyleCommand : ContentCommand
         return ParagraphStyle.Normal;
     }
 
+    internal override int CountAddedLevels(EditSession session)
+    {
+        return 1;
+    }
+
     protected override void Change(EditSession session)
     {
         var blocks = new BlockEditor(session);

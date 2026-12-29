@@ -5,6 +5,7 @@ using Std.Html.Layout.Geometry;
 using Std.Html.Layout.Positions;
 using Std.Html.Painting.Display;
 using Std.Html.Painting.Recoloring;
+using Std.Html.Painting.Scrolling;
 using Std.Html.Painting.Svg;
 
 namespace Std.Html.Painting.Pages;
@@ -30,8 +31,14 @@ internal sealed class RenderedPage
     // The shapes of the SVG images
     public SvgScene Shapes { get; }
 
+    // Whether the colors on the screen are not those of the document.
+    public bool IsRecolored => _backdrops is not null;
+
     // The text for the selection and the search. Most pages never need it.
-    public PageText Text => field ??= PageText.Create(Tree, Root);
+    public PageText Text => field ??= PageText.Create(Tree, Root, Shapes.FindTextBlocks);
+
+    // The boxes that can scroll
+    public PageScrollers Scrollers => field ??= new PageScrollers(Root);
 
     public RenderedPage(LayoutTree tree, BoxFragment root, PhysicalSize size, DisplayList displayList, SvgScene shapes, BackdropMap? backdrops)
     {

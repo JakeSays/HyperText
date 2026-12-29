@@ -117,7 +117,10 @@ internal sealed class SuggestionFinder
             var result = AdaptCapitals(word, form);
             if (!suggestions.Exists(suggestion => suggestion.Word == result))
             {
-                suggestions.Add(new Suggestion(result, form == candidate.Word ? candidate.Score : Rate(typed, form)));
+                var score = form == candidate.Word
+                    ? candidate.Score
+                    : Rate(typed, form);
+                suggestions.Add(new Suggestion(result, score));
             }
         }
 

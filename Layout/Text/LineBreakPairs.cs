@@ -19,7 +19,7 @@ internal static class LineBreakPairs
 
     private static readonly ThreadLocal<LineBreakRuleSets> SharedRules = new(() => new LineBreakRuleSets());
 
-    // The results for characters below U+0100. Zero stands for a pair that no text needed yet.
+    // The results for characters below U+0100. Zero stands for a pair whose result is not known yet.
     private static readonly byte[] Table = new byte[TableSize * TableSize];
 
     public static LineBreakRuleSets RuleSets => SharedRules.Value!;
@@ -130,7 +130,7 @@ internal static class LineBreakPairs
         }
         else
         {
-            var rules = RuleSets.Find("", LineBreakStrictness.Default);
+            var rules = RuleSets.Find("", LineBreakStrictness.Default, false);
             isBreakable = rules.FindNext([previous, current], 0, out _) == 1;
         }
 

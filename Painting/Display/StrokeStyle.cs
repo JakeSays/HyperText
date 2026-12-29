@@ -17,7 +17,7 @@ internal sealed class StrokeStyle
     // A sharp corner that is longer than this many widths of the line is cut off.
     public float MiterLimit { get; }
 
-    // The lengths of the dashes and the gaps in turn, or empty for a line without gaps. The count is even.
+    // The lengths of the dashes and the gaps in turn, or empty for a continuous line. The count is even.
     public ImmutableArray<float> Dashes { get; }
 
     // Where in the pattern the line starts
@@ -26,7 +26,7 @@ internal sealed class StrokeStyle
     // The size of the curves that replace the corners of the path, or zero
     public float CornerRadius { get; }
 
-    // How far the line reaches at most from the path
+    // The largest distance of an edge of the line from the path
     public float Extent
     {
         get
@@ -67,7 +67,7 @@ internal sealed class StrokeStyle
         DashOffset = dashOffset;
     }
 
-    // The same line without gaps
+    // The same line, but continuous
     public StrokeStyle WithoutDashes()
     {
         return new StrokeStyle(Width, Cap, Join, MiterLimit, [], 0);

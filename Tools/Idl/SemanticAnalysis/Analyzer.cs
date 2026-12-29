@@ -315,9 +315,10 @@ internal sealed class Analyzer
                 inherits = NamedReference(syntax.Inherits, syntax.Location);
             }
 
-            AppendMembers(members, syntax.Members, null, syntax.IsPartial
+            var attributes = syntax.IsPartial
                 ? syntax.ExtendedAttributes
-                : default);
+                : default;
+            AppendMembers(members, syntax.Members, null, attributes);
         }
 
         // Mixin members land after everything the interface declared itself. The statements are
@@ -542,12 +543,13 @@ internal sealed class Analyzer
                 ConvertTypeUse(i.ValueType), attributes)
             { Origin = origin },
 
+            // The parameters of a member without a list stay undefined.
+            AsyncIterableMemberSyntax { HasArgumentList: false } a => new AsyncIterableDefinition(a.Location,
+                ConvertOptional(a.KeyType), ConvertTypeUse(a.ValueType), default, attributes)
+            { Origin = origin },
+
             AsyncIterableMemberSyntax a => new AsyncIterableDefinition(a.Location,
-                ConvertOptional(a.KeyType), ConvertTypeUse(a.ValueType),
-                a.HasArgumentList
-                    ? ConvertParameters(a.Arguments)
-                    : default,
-                attributes)
+                ConvertOptional(a.KeyType), ConvertTypeUse(a.ValueType), ConvertParameters(a.Arguments), attributes)
             { Origin = origin },
 
             MaplikeMemberSyntax m => new MaplikeDefinition(m.Location, ConvertTypeUse(m.KeyType),

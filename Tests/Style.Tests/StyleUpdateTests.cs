@@ -1,7 +1,9 @@
 using System;
+using Std.Html.Css.Selectors;
 using Std.Html.Dom.Elements;
 using Std.Html.Parsing;
 using Std.Html.Style.Environment;
+using Std.Html.Style.Selectors;
 using Std.Html.Style.Values;
 using Xunit;
 
@@ -26,6 +28,9 @@ public sealed class StyleUpdateTests
     [InlineData("scroll-margin-top:3px", "Invisible")]
     [InlineData("--name:value", "Invisible")]
     [InlineData("cursor:auto", "None")]
+    [InlineData("opacity:0.5", "Paint")]
+    [InlineData("transform:scale(2)", "Layout")]
+    [InlineData("filter:blur(1px)", "Layout")]
     public void ReportsEffectOfChange(string style, string expected)
     {
         using var document = new StyledDocument("<p id=t>x");
@@ -33,6 +38,17 @@ public sealed class StyleUpdateTests
         document.Find("t").SetAttribute("style", style);
 
         Assert.Equal(Enum.Parse<StyleChange>(expected), document.Update());
+    }
+
+    // The fixed boxes in the element already belong to it.
+    [Fact]
+    public void OtherTransformOnlyNeedsDrawing()
+    {
+        using var document = new StyledDocument("<p id=t style='transform:scale(2)'>x");
+
+        document.Find("t").SetAttribute("style", "rotate:10deg");
+
+        Assert.Equal(StyleChange.Paint, document.Update());
     }
 
     [Fact]
@@ -179,14 +195,14 @@ public sealed class StyleUpdateTests
     {
         using var document = new StyledDocument("<style>div:hover{color:red}p:active{width:3px}</style><div id=a><p id=t>x</div><div id=b>x</div>");
 
-        document.Engine.ChangePointerTargets(document.Find("t"), document.Find("t"));
+        document.Engine.ChangePointerTargets(document.CreateTarget("t"), document.CreateTarget("t"));
 
         Assert.Equal(StyleChange.Layout, document.Update());
         Assert.Equal("rgb(255, 0, 0)", document.GetValue("a", "color"));
         Assert.Equal("rgb(0, 0, 0)", document.GetValue("b", "color"));
         Assert.Equal("3px", document.GetValue("t", "width"));
 
-        document.Engine.ChangePointerTargets(document.Find("b"), null);
+        document.Engine.ChangePointerTargets(document.CreateTarget("b"), null);
 
         Assert.Equal("rgb(0, 0, 0)", document.GetValue("a", "color"));
         Assert.Equal("rgb(255, 0, 0)", document.GetValue("b", "color"));
@@ -199,9 +215,82 @@ public sealed class StyleUpdateTests
     {
         using var document = new StyledDocument("<p id=t>x");
 
-        document.Engine.ChangePointerTargets(document.Find("t"), null);
+        document.Engine.ChangePointerTargets(document.CreateTarget("t"), null);
 
         Assert.Equal(StyleChange.None, document.Update());
+    }
+
+    // The part of a field under the mouse has a state of its own, and the parts around it have the same state.
+    [Fact]
+    public void PointerChangesPartOfField()
+    {
+        const string Thumb = "-webkit-slider-thumb";
+        const string Track = "-webkit-slider-runnable-track";
+        const string Rules = "<style>input{color:black}::-webkit-slider-thumb:hover{color:red}::-webkit-slider-runnable-track:hover{width:3px}"
+            + "::-webkit-slider-thumb:not(:hover):active{color:blue}::-webkit-slider-thumb:focus{color:lime}</style>";
+        using var document = new StyledDocument($"{Rules}<input id=t type=range><input id=o type=range>");
+        document.Document.HasFocus = true;
+        ((HtmlElement)document.Find("t")).Focus();
+
+        document.Engine.ChangePointerTargets(document.CreateTarget("t"), null);
+        Assert.Equal("rgb(0, 0, 0)", document.FindPartValue("t", Thumb, "color"));
+
+        document.Engine.ChangePointerTargets(document.CreateTarget("t", Track), null);
+        Assert.Equal("rgb(0, 0, 0)", document.FindPartValue("t", Thumb, "color"));
+        Assert.Equal("3px", document.FindPartValue("t", Track, "width"));
+
+        document.Engine.ChangePointerTargets(document.CreateTarget("t", Thumb, Track), null);
+        Assert.Equal("rgb(255, 0, 0)", document.FindPartValue("t", Thumb, "color"));
+        Assert.Equal("3px", document.FindPartValue("t", Track, "width"));
+        Assert.Equal("rgb(0, 0, 0)", document.FindPartValue("o", Thumb, "color"));
+
+        document.Engine.ChangePointerTargets(null, document.CreateTarget("t", Thumb, Track));
+        Assert.Equal("rgb(0, 0, 255)", document.FindPartValue("t", Thumb, "color"));
+    }
+
+    // Old documents use another name for this button.
+    [Theory]
+    [InlineData("::file-selector-button")]
+    [InlineData("::-webkit-file-upload-button")]
+    public void PointerChangesFileButton(string part)
+    {
+        using var document = new StyledDocument($"<style>{part}:hover{{color:red}}</style><input id=t type=file>");
+
+        document.Engine.ChangePointerTargets(document.CreateTarget("t", FieldPartNames.FileButton), null);
+
+        Assert.Equal("rgb(255, 0, 0)", document.FindPartValue("t", CssPseudoElement.FileSelectorButton, "color"));
+    }
+
+    // If the mouse points at a label, its field has the same state.
+    [Fact]
+    public void PointerAtLabelChangesField()
+    {
+        using var document = new StyledDocument(
+            "<style>input:hover{color:red}input:active{width:3px}p:hover{color:blue}</style><label id=l for=t>x</label><p id=p><input id=t>");
+
+        document.Engine.ChangePointerTargets(document.CreateTarget("l"), document.CreateTarget("l"));
+
+        Assert.Equal("rgb(255, 0, 0)", document.GetValue("t", "color"));
+        Assert.Equal("3px", document.GetValue("t", "width"));
+        Assert.Equal("rgb(0, 0, 0)", document.GetValue("p", "color"));
+
+        document.Engine.ChangePointerTargets(null, null);
+
+        Assert.Equal("rgb(0, 0, 0)", document.GetValue("t", "color"));
+    }
+
+    // If the document switches the theme off, the bar has gradients. The document can always define other colors.
+    [Theory]
+    [InlineData("", "none", "20px")]
+    [InlineData("appearance: none", "linear-gradient", "0px")]
+    [InlineData("border: 1px solid", "linear-gradient", "0px")]
+    [InlineData("--x: 1", "url", "20px", "::-webkit-meter-bar{background:url(x)}")]
+    public void ThemeDecidesAboutMeter(string style, string expectedImage, string expectedRadius, string rules = "")
+    {
+        const string Bar = "-webkit-meter-bar";
+        using var document = new StyledDocument($"<style>{rules}</style><meter id=t style='{style}' value=1></meter>");
+        Assert.StartsWith(expectedImage, document.FindPartValue("t", Bar, "background-image"), StringComparison.Ordinal);
+        Assert.Equal(expectedRadius, document.FindPartValue("t", Bar, "border-top-left-radius"));
     }
 
     [Fact]

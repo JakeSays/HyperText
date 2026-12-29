@@ -1,5 +1,6 @@
 using System;
 using SkiaSharp;
+using Std.Html.Painting.Fonts.Windows;
 
 namespace Std.Html.Painting.Fonts;
 
@@ -8,6 +9,11 @@ internal abstract class SystemFonts
 {
     public static SystemFonts Create()
     {
+        if (OperatingSystem.IsWindows())
+        {
+            return new WindowsFonts();
+        }
+
         return OperatingSystem.IsLinux() && NativeFontConfig.IsAvailable
             ? new FontConfigFonts()
             : new SkiaSystemFonts();
@@ -17,6 +23,9 @@ internal abstract class SystemFonts
     // stands for the usual font of the system.
     public abstract SKTypeface? FindFamily(string name, FontTraits traits);
 
-    // Finds a font that has a character. The language decides between fonts for the same character.
-    public abstract SKTypeface? FindFallback(int character, FontTraits traits, string language);
+    // Finds a single font by its complete name, such as "Arial Bold Italic", or by its name in PostScript.
+    public abstract SKTypeface? FindByFullName(string name);
+
+    // Finds a font that has a character.
+    public abstract SKTypeface? FindFallback(FallbackRequest request);
 }

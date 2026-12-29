@@ -1,0 +1,163 @@
+using System;
+using Avalonia.Input;
+using Std.Html.Controls.Fields;
+using Std.Html.Dom.Forms;
+using Std.Html.Editing.Fields;
+using Std.Html.Layout.Forms;
+using Std.Html.Painting.Pages;
+using Std.Html.Style;
+using InputElement = Std.Html.Dom.Elements.InputElement;
+
+namespace Std.Html.Controls.Viewer;
+
+// Changing dates and times. One part of them, such as the month, is the current one, and the arrow keys and the Tab key go to the others.
+public sealed partial class HtmlViewer
+{
+    // The date field that has the focus, or null
+    private DateEditor? _dateEditor;
+
+    private DatePopup? _datePopup;
+
+    private void FollowDateFocus()
+    {
+        var field = CurrentField as InputElement;
+        if (field is not null && !FieldRules.IsDate(field.FieldKind))
+        {
+            field = null;
+        }
+
+        if (field == _dateEditor?.Field)
+        {
+            return;
+        }
+
+        var previousEditor = _dateEditor;
+        _dateEditor = field is null
+            ? null
+            : new DateEditor(field, FieldLabels.Texts);
+        previousEditor?.Complete();
+        ShowDatePart();
+    }
+
+    private void UseDate(Action<DateEditor> action)
+    {
+        if (_dateEditor is { } editor)
+        {
+            UseField(() =>
+            {
+                action(editor);
+                ShowDatePart();
+            });
+        }
+    }
+
+    // The current part gets its look from the style sheets.
+    private void ShowDatePart()
+    {
+        CurrentMessage?.Styles.ChangeFocusedPart(_dateEditor?.Field, _dateEditor?.CurrentName);
+    }
+
+    private void PressDate(InputElement field, PageHit hit)
+    {
+        var name = FindPartName(hit);
+        if (name is PartNames.PickerIndicator)
+        {
+            OpenDates(field);
+        }
+        else if (name is not null)
+        {
+            UseDate(editor => editor.MoveTo(name));
+        }
+    }
+
+    // The result tells whether the date uses the key. The digits and letters arrive later as text.
+    private bool ProcessDateKey(DateEditor editor, KeyEventArgs e)
+    {
+        var isPlain = e.KeyModifiers is KeyModifiers.None;
+        var opensPopup = e.Key switch
+        {
+            Key.F4 or Key.Space => isPlain,
+            Key.Down => e.KeyModifiers is KeyModifiers.Alt,
+            _ => false,
+        };
+        if (opensPopup)
+        {
+            OpenDates(editor.Field);
+            return true;
+        }
+
+        if (e.Key is Key.Tab && (isPlain || e.KeyModifiers is KeyModifiers.Shift))
+        {
+            var direction = isPlain
+                ? 1
+                : -1;
+            return MoveInDate(editor, direction);
+        }
+
+        if (!isPlain)
+        {
+            return false;
+        }
+
+        var forwardStep = FieldLabels.Culture.TextInfo.IsRightToLeft
+            ? -1
+            : 1;
+        switch (e.Key)
+        {
+            case Key.Right:
+                MoveInDate(editor, forwardStep);
+                return true;
+            case Key.Left:
+                MoveInDate(editor, -forwardStep);
+                return true;
+            case Key.Up:
+                UseDate(static editor => editor.Step(1));
+                return true;
+            case Key.Down:
+                UseDate(static editor => editor.Step(-1));
+                return true;
+            case Key.Back or Key.Delete:
+                UseDate(static editor => editor.Clear());
+                return true;
+            default:
+                return false;
+        }
+    }
+
+    // The result is false at the end of the date.
+    private bool MoveInDate(DateEditor editor, int distance)
+    {
+        var isMoved = false;
+        UseDate(_ => isMoved = editor.Move(distance));
+        return isMoved;
+    }
+
+    private void OpenDates(InputElement field)
+    {
+        CloseDates();
+        if (field.IsReadOnly || FindStopBounds(new StyleTarget(field)) is not { } bounds)
+        {
+            return;
+        }
+
+        var popup = new DatePopup(this, bounds, field, FieldLabels);
+        popup.ValueChanged += (_, _) => UseDate(editor => editor.Replace(popup.Value));
+        popup.Closed += (_, _) =>
+        {
+            if (_datePopup == popup)
+            {
+                _datePopup = null;
+                Focus();
+            }
+        };
+        _datePopup = popup;
+        popup.Open();
+    }
+
+    private void CloseDates()
+    {
+        var popup = _datePopup;
+        _datePopup = null;
+        popup?.Close();
+    }
+}

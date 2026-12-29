@@ -4,6 +4,7 @@ using Std.Html.Dom.Elements;
 using Std.Html.Editing.Content;
 using Std.Html.Editing.Formats;
 using Std.Html.Editing.Paragraphs;
+using Std.Html.Editing.Tables;
 using Std.Html.Layout.Positions;
 
 namespace Std.Html.Editing.Commands;
@@ -20,10 +21,14 @@ internal sealed class ContentRemover
         _session = session;
     }
 
-    // Deletes everything that is selected. The caret is at this place at the end.
+    // Deletes everything that is selected. The caret is at this place at the end. Selected cells only lose their content.
     public void RemoveSelection()
     {
-        if (!_session.IsCollapsed)
+        if (_session.FindCells() is { } range)
+        {
+            ClearCells(range);
+        }
+        else if (!_session.IsCollapsed)
         {
             Remove(_session.Start, _session.End);
         }
@@ -114,6 +119,30 @@ internal sealed class ContentRemover
         }
     }
 
+    // Removes a paragraph together with its block, if the block does not contain anything else.
+    public void RemoveParagraph(Paragraph paragraph, Node caretPlace)
+    {
+        foreach (var node in StructureEditor.IsolateParagraph(paragraph))
+        {
+            node.Remove();
+        }
+
+        _session.Structure.RemoveEmptyBlocks(paragraph.Block, caretPlace);
+    }
+
+    private void ClearCells(CellRange range)
+    {
+        var first = range.Cells[0].Element;
+        var formats = FindFormats(new DomPosition(first, 0), new DomPosition(first, first.GetLength()));
+        foreach (var cell in range.Cells)
+        {
+            Clear(cell.Element);
+        }
+
+        _session.SetCaret(_session.EnsureParagraph(new DomPosition(first, 0)).FindPosition(0));
+        KeepFormats(formats);
+    }
+
     // At the start of a line, the user sees the bullet or the border of the quote before the caret. The result tells whether the line had
     // one.
     private bool LeaveContainer(Paragraph paragraph)
@@ -125,6 +154,12 @@ internal sealed class ContentRemover
         if (!isBesideBullet && (item is not null || quotes.FindQuote(paragraph) is null))
         {
             return false;
+        }
+
+        if (paragraph.Leaves.Count == 0 && paragraph.Break is null)
+        {
+            // The new element for the line only has a height with a line break.
+            _session.EnsureLine(new DomPosition(paragraph.Block, 0));
         }
 
         var keeper = new SelectionKeeper(_session);
@@ -142,24 +177,31 @@ internal sealed class ContentRemover
     }
 
     // The formats of the first text between two positions
-    private Dictionary<CharacterFormat, string?> FindFormats(DomPosition start, DomPosition end)
+    private List<RemovedFormat> FindFormats(DomPosition start, DomPosition end)
     {
-        var formats = new Dictionary<CharacterFormat, string?>();
+        var formats = new List<RemovedFormat>();
         if (Paragraphs.FindFirstText(start, end) is not { } text)
         {
             return formats;
         }
 
+        var tree = _session.Tree;
+        var link = _session.FindLink(text);
         foreach (var format in CharacterFormats.All)
         {
-            formats.Add(format, format.FindValue(_session.Tree, text));
+            var value = format.FindValue(tree, text);
+            var isFromLink = link is not null && value == format.FindValueIn(tree, link);
+            var valueOutside = isFromLink
+                ? format.FindValueIn(tree, link!.ParentElement!)
+                : value;
+            formats.Add(new RemovedFormat(format, value, valueOutside));
         }
 
         return formats;
     }
 
-    // Text that the user types instead of the deleted one gets the same look.
-    private void KeepFormats(Dictionary<CharacterFormat, string?> formats)
+    // Text that the user types instead of the deleted one gets the same look. If a whole link is gone, its color and line do not belong to that.
+    private void KeepFormats(List<RemovedFormat> formats)
     {
         if (!_session.IsCollapsed)
         {
@@ -167,12 +209,16 @@ internal sealed class ContentRemover
         }
 
         var container = _session.FindContainer();
-        foreach (var (format, value) in formats)
+        var isInLink = _session.FindLink(container) is not null;
+        if (formats.TrueForAll(format => format.Format.FindValueIn(_session.Tree, container) == format.FindValue(isInLink)))
         {
-            if (format.FindValueIn(_session.Tree, container) != value)
-            {
-                _session.Pending.Set(_session.Start, format, value);
-            }
+            return;
+        }
+
+        // Some formats also change others: small raised letters can have a size of their own. So the new text needs all of them.
+        foreach (var format in formats)
+        {
+            _session.Pending.Set(_session.Start, format.Format, format.FindValue(isInLink));
         }
     }
 
@@ -217,23 +263,26 @@ internal sealed class ContentRemover
         var position = range.Start;
         var paragraph = _session.EnsureParagraph(position);
         var isBefore = paragraph.End.CompareTo(position) <= 0;
-        _session.SetCaret(isBefore
+        var caret = isBefore
             ? paragraph.End
-            : paragraph.FindPosition(0));
+            : paragraph.FindPosition(0);
+        _session.SetCaret(caret);
     }
 
     private void JoinWithPrevious(Paragraph previous, Paragraph paragraph)
     {
         var tree = _session.Tree;
-        if (IsBlockSymbol(previous))
-        {
-            RemoveNode(previous.Leaves[0]);
-            return;
-        }
-
         if (tree.FindFrame(previous.Block) == tree.FindFrame(paragraph.Block))
         {
-            Remove(previous.End, paragraph.Start);
+            if (Paragraphs.IsBlockSymbol(previous))
+            {
+                RemoveNode(previous.Leaves[0]);
+            }
+            else
+            {
+                Remove(previous.End, paragraph.Start);
+            }
+
             return;
         }
 
@@ -257,15 +306,17 @@ internal sealed class ContentRemover
     private void JoinWithNext(Paragraph paragraph, Paragraph next)
     {
         var tree = _session.Tree;
-        if (IsBlockSymbol(next))
-        {
-            RemoveNode(next.Leaves[0]);
-            return;
-        }
-
         if (tree.FindFrame(next.Block) == tree.FindFrame(paragraph.Block))
         {
-            Remove(paragraph.End, next.Start);
+            if (Paragraphs.IsBlockSymbol(next))
+            {
+                RemoveNode(next.Leaves[0]);
+            }
+            else
+            {
+                Remove(paragraph.End, next.Start);
+            }
+
             return;
         }
 
@@ -275,11 +326,6 @@ internal sealed class ContentRemover
         }
     }
 
-    private bool IsBlockSymbol(Paragraph paragraph)
-    {
-        return paragraph.Leaves.Count == 1 && _session.Tree.Classify(paragraph.Leaves[0]) is ContentKind.BlockSymbol;
-    }
-
     private void RemoveNode(Node node)
     {
         var parent = node.Parent!;
@@ -287,13 +333,13 @@ internal sealed class ContentRemover
         _session.Structure.RemoveEmptyBlocks(_session.Structure.RemoveEmptyInlines(parent));
     }
 
-    // The outermost table around the first block that does not contain the second one
+    // The outermost table around the first block that does not contain the second one. An element with columns, such as a flexbox, is the same for the user.
     private Element? FindTableWithout(Element inner, Element other)
     {
         Element? result = null;
         for (var element = inner; element is not null && element != _session.Root && !element.Contains(other); element = element.ParentElement)
         {
-            if (element is TableElement)
+            if (element is TableElement || _session.Tree.HasColumns(element))
             {
                 result = element;
             }
@@ -337,8 +383,10 @@ internal sealed class ContentRemover
 
         // Nothing can be on the same line as a block symbol, such as a horizontal line.
         var canJoin = tree.FindFrame(first.Block) == tree.FindFrame(last.Block)
-            && !(IsBlockSymbol(first) && startIndex > 0)
-            && !(IsBlockSymbol(last) && endIndex == 0);
+            && !(Paragraphs.IsBlockSymbol(first) && startIndex > 0)
+            && !(Paragraphs.IsBlockSymbol(last) && endIndex == 0);
+        var previous = Paragraphs.FindPrevious(first);
+        var next = Paragraphs.FindNext(last);
         _session.ProtectLater(last.Block);
         RemoveNodesBetween(first, last, canJoin);
         RemoveCharacters(last, 0, endIndex);
@@ -346,6 +394,7 @@ internal sealed class ContentRemover
         if (canJoin)
         {
             Join(range, startIndex == 0);
+            KeepNeighborsApart(previous, last, next, range);
         }
         else
         {
@@ -353,6 +402,21 @@ internal sealed class ContentRemover
         }
 
         Complete(range);
+    }
+
+    // A block between two lines of text ends the first line. If the block is gone, a line break has to do the same.
+    private void KeepNeighborsApart(Paragraph? previous, Paragraph last, Paragraph? next, DomRange range)
+    {
+        if (previous is not null && _session.KeepApart(previous, last) is { } lineBreak && range.Start == DomPosition.GetBefore(lineBreak))
+        {
+            var place = DomPosition.GetAfter(lineBreak);
+            range.SetStart(place.Node, place.Offset);
+        }
+
+        if (next?.Leaves.Find(_session.Root.Contains) is { } leaf && Paragraphs.Find(range.Start).Leaves.Contains(leaf))
+        {
+            _session.StartLine(leaf, null);
+        }
     }
 
     // Deletes the content between two paragraphs. The parts of a table only lose their content, unless the whole table is between.
@@ -421,7 +485,7 @@ internal sealed class ContentRemover
         var structure = _session.Structure;
         var first = Paragraphs.Find(range.Start);
         var last = Paragraphs.Find(range.End);
-        if (first.IsSame(last) || IsBlockSymbol(last))
+        if (first.IsSame(last) || Paragraphs.IsBlockSymbol(last))
         {
             // The whole second line was selected, and there is only a horizontal line or the like at its place now.
             return;
@@ -490,17 +554,6 @@ internal sealed class ContentRemover
         return node.NextSibling;
     }
 
-    // Removes a paragraph together with its block, if the block does not contain anything else.
-    public void RemoveParagraph(Paragraph paragraph, Node caretPlace)
-    {
-        foreach (var node in StructureEditor.IsolateParagraph(paragraph))
-        {
-            node.Remove();
-        }
-
-        _session.Structure.RemoveEmptyBlocks(paragraph.Block, caretPlace);
-    }
-
     private void Complete(DomRange range)
     {
         _session.EnsureLine(range.Start);
@@ -509,5 +562,30 @@ internal sealed class ContentRemover
         var index = paragraph.FindIndex(range.Start);
         _session.Spaces.Balance(paragraph, index, index);
         _session.SetCaret(paragraph.FindPosition(index));
+    }
+
+    // A format of deleted text
+    private readonly struct RemovedFormat
+    {
+        private readonly string? _value;
+
+        // The value that the text would have had outside of its link
+        private readonly string? _valueOutside;
+
+        public CharacterFormat Format { get; }
+
+        public RemovedFormat(CharacterFormat format, string? value, string? valueOutside)
+        {
+            Format = format;
+            _value = value;
+            _valueOutside = valueOutside;
+        }
+
+        public string? FindValue(bool isInLink)
+        {
+            return isInLink
+                ? _value
+                : _valueOutside;
+        }
     }
 }

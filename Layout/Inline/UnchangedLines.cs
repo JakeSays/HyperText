@@ -35,7 +35,7 @@ internal sealed class UnchangedLines
         _firstAfterChange = FindFirstLine(starts, _change.OldEnd + CharactersBesideBreak);
     }
 
-    // Returns null if the earlier lines have another width or direction, or if there are not any.
+    // Returns null if the earlier lines have another width or direction, or if there are not any. In balanced text, a change also affects the lines before.
     public static UnchangedLines? Create(InlineContent content, LineWidths widths)
     {
         if (content.FinishedLines is not { } lines
@@ -43,6 +43,7 @@ internal sealed class UnchangedLines
             || lines.Content.Block.Style != content.Block.Style
             || lines.Content.IsRightToLeft != content.IsRightToLeft
             || content.HasPlainTextDirection
+            || content.Block.Style.Text.TextWrapStyle is CssValueKeyword.Balance or CssValueKeyword.Pretty
             || content.Block.Style.Text.WritingMode is not CssValueKeyword.HorizontalTb)
         {
             return null;

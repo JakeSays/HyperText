@@ -67,9 +67,10 @@ internal sealed class GridSizingTracks : GridTracks
         var ranges = ImmutableArray.CreateBuilder<TrackRange>(Ranges.Length);
         foreach (var range in Ranges)
         {
-            ranges.Add(range.IsCollapsed
+            var newRange = range.IsCollapsed
                 ? range
-                : range.SetTraits(CreateSets(range, style, size)));
+                : range.SetTraits(CreateSets(range, style, size));
+            ranges.Add(newRange);
         }
 
         SetTraits(ranges.MoveToImmutable());
@@ -81,9 +82,10 @@ internal sealed class GridSizingTracks : GridTracks
         StartSets(LayoutUnit.Zero, true);
         foreach (var set in _sets)
         {
-            AddSet(set.TrackCount, set.Size.IsDefinite
+            LayoutUnit? size = set.Size.IsDefinite
                 ? set.BaseSize + (Gap * set.TrackCount)
-                : null);
+                : null;
+            AddSet(set.TrackCount, size);
         }
     }
 
@@ -93,9 +95,10 @@ internal sealed class GridSizingTracks : GridTracks
         StartSets(offset, true);
         foreach (var set in _sets)
         {
-            AddSet(set.TrackCount, set.GrowthLimit.IsIndefinite
+            LayoutUnit? size = set.GrowthLimit.IsIndefinite
                 ? null
-                : set.GrowthLimit + (Gap * set.TrackCount));
+                : set.GrowthLimit + (Gap * set.TrackCount);
+            AddSet(set.TrackCount, size);
         }
     }
 

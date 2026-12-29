@@ -116,6 +116,38 @@ internal ref struct SvgReader
         return _text[start.._position];
     }
 
+    // Everything between a parenthesis at the position and the one that belongs to it. There can be other pairs in the text.
+    public bool ReadParentheses(out ReadOnlySpan<char> content)
+    {
+        content = default;
+        if (Next is not '(')
+        {
+            return false;
+        }
+
+        var depth = 0;
+        for (var i = _position; i < _text.Length; i++)
+        {
+            if (_text[i] is '(')
+            {
+                depth++;
+            }
+            else if (_text[i] is ')')
+            {
+                depth--;
+            }
+
+            if (depth == 0)
+            {
+                content = _text[(_position + 1)..i];
+                _position = i + 1;
+                return true;
+            }
+        }
+
+        return false;
+    }
+
     private readonly int SkipDigits(int start)
     {
         var end = start;

@@ -54,6 +54,9 @@ internal sealed class RandomCommand
         new("row below", EditCommands.InsertRowBelow, true),
         new("column before", EditCommands.InsertColumnBefore, true),
         new("column after", EditCommands.InsertColumnAfter, true),
+        new("merge cells", EditCommands.MergeCells),
+        new("unmerge cells", EditCommands.UnmergeCells, true),
+        new("split cells", EditCommands.SplitCells(2, 2), true),
         new("no rows", EditCommands.DeleteRows, null),
         new("no columns", EditCommands.DeleteColumns, null),
         new("no table", EditCommands.DeleteTable, null),
@@ -103,8 +106,18 @@ internal sealed class RandomCommand
     // Whether the text stays the same.
     public bool KeepsText { get; }
 
+    // Whether the text can have another order, but stays the same otherwise.
+    public bool MovesText { get; }
+
     // The formats that can change anywhere
     public ImmutableArray<CharacterFormat> IgnoredFormats { get; }
+
+    private RandomCommand(string label, EditCommand command)
+    {
+        Label = label;
+        Command = command;
+        MovesText = true;
+    }
 
     private RandomCommand(string label, EditCommand command, string? replacement)
     {

@@ -8,6 +8,7 @@ using Std.Html.Dom;
 using Std.Html.Dom.Elements;
 using Std.Html.Layout.Boxes;
 using Std.Html.Layout.Constraints;
+using Std.Html.Layout.Fragmentation;
 using Std.Html.Layout.Fragments;
 using Std.Html.Layout.Geometry;
 using Std.Html.Layout.Sizing;
@@ -45,6 +46,14 @@ internal sealed class LayoutFieldset : LayoutBlock
             : LayoutBoxKind.Block;
     }
 
+    // The box that scrolls or has columns if an element has such a style. The result is null if the node is not a box.
+    public static LayoutBox? FindContentBox(LayoutNode node)
+    {
+        return node is LayoutFieldset fieldset
+            ? fieldset.Content
+            : node as LayoutBox;
+    }
+
     // The first "legend" element counts, if it is a normal box.
     public bool AcceptsLegend(LayoutNode node)
     {
@@ -59,9 +68,9 @@ internal sealed class LayoutFieldset : LayoutBlock
         legend.Parent = this;
     }
 
-    protected override LayoutResult Layout(ConstraintSpace space, BoxGeometry geometry)
+    protected override LayoutResult Layout(ConstraintSpace space, BoxGeometry geometry, BreakInput input)
     {
-        return new FieldsetLayoutAlgorithm(this, space, geometry).Layout();
+        return new FieldsetLayoutAlgorithm(this, space, geometry, input).Layout();
     }
 
     protected override MinMaxSizesResult MeasureContent(
@@ -70,7 +79,7 @@ internal sealed class LayoutFieldset : LayoutBlock
         LayoutUnit floatLeftSize,
         LayoutUnit floatRightSize)
     {
-        return new FieldsetLayoutAlgorithm(this, space, geometry).ComputeMinMaxSizes();
+        return new FieldsetLayoutAlgorithm(this, space, geometry, default).ComputeMinMaxSizes();
     }
 
     protected override bool FindFormattingContext()

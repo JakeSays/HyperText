@@ -18,6 +18,8 @@ internal sealed class UpdatedPage : IDisposable
 
     public Document Document { get; }
 
+    public StyleEngine Styles => _styles;
+
     public LayoutTree Tree { get; }
 
     public BoxFragment Fragment { get; private set; }

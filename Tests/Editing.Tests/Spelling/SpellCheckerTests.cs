@@ -48,6 +48,14 @@ public sealed class SpellCheckerTests : IDisposable
         Assert.Equal("мир", FindErrors(checker, "hello hallo привет мир"));
     }
 
+    // Only the results so far are not in memory anymore.
+    [Fact]
+    public void LimitDoesNotChangeErrors()
+    {
+        var checker = new SpellChecker([CreateDictionary()], null, 1);
+        Assert.Equal("helo|wrld|helo", FindErrors(checker, "helo hello wrld helo hello"));
+    }
+
     [Fact]
     public void IgnoredWordIsCorrect()
     {

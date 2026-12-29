@@ -69,13 +69,13 @@ internal sealed class SvgFillFactory
 
     private PaintFill? CreateFromElement(SvgNode node, CssUrlValue url, bool isMask)
     {
-        if (_scene.FindElement<SvgGradientElement>(node.Element, url) is { } gradient)
+        if (_scene.References.FindElement<SvgGradientElement>(node.Element, url) is { } gradient)
         {
-            return SvgGradients.Create(_scene, gradient, node.FillBounds ?? default);
+            return SvgGradients.Create(gradient.Scene, gradient.Element, node.FillBounds ?? default);
         }
 
-        return _scene.FindResource<SvgPatternElement>(node.Element, url) is { } pattern
-            ? _scene.Patterns.GetFill(pattern, node.FillBounds ?? default, isMask)
+        return _scene.References.FindResource<SvgPatternElement>(node.Element, url) is { } pattern
+            ? pattern.Scene.Patterns.GetFill(pattern.Element, node.FillBounds ?? default, isMask)
             : null;
     }
 

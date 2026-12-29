@@ -51,14 +51,16 @@ public sealed class ElementStateTests
             switch (node)
             {
                 case DetailsElement details:
-                    states.Add(details.IsOpen
+                    var visibility = details.IsOpen
                         ? "open"
-                        : "closed");
+                        : "closed";
+                    states.Add(visibility);
                     break;
                 case InputElement input:
-                    states.Add(input.IsChecked
+                    var choice = input.IsChecked
                         ? "on"
-                        : "off");
+                        : "off";
+                    states.Add(choice);
                     break;
                 case SelectElement select:
                     var chosen = string.Join(',', select.SelectedOptions.Select(option => ((OptionElement)option).Text));

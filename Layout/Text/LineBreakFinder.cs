@@ -1,5 +1,7 @@
 using System;
+using System.Collections.Generic;
 using System.Globalization;
+using Std.Html.Layout.Dictionaries;
 
 namespace Std.Html.Layout.Text;
 
@@ -9,8 +11,7 @@ internal sealed class LineBreakFinder
     private const char SoftHyphen = '\u00AD';
     private const char Hyphen = '\u2010';
     private const char EnDash = '\u2013';
-    private const char NoBreakSpace = '\u00A0';
-    private const char NarrowNoBreakSpace = '\u202F';
+    private const char IdeographicSpace = '\u3000';
 
     // The combining marks start here. Below, each character stands for itself.
     private const char FirstMark = '\u0300';
@@ -19,11 +20,16 @@ internal sealed class LineBreakFinder
 
     private readonly string _text;
     private string _language = "";
+    private WordBreakMode _mode;
     private int _start;
 
-    // Two breaks of the Unicode rules without another one between them. The second is negative if there is no result yet.
+    // Two neighboring breaks of the Unicode rules. The second is negative until the next break is known.
     private int _ruleBreak;
     private int _nextRuleBreak = -1;
+
+    // The words between these two breaks if the language does not have spaces there, or else null. The list has the breaks between them so far.
+    private IWordFinder? _words;
+    private readonly List<int> _wordBreaks = [];
 
     // Text before this position does not matter.
     public int Start
@@ -31,15 +37,38 @@ internal sealed class LineBreakFinder
         get => _start;
         set
         {
-            if (_start != value)
+            if (_start == value)
             {
-                _start = value;
+                return;
+            }
+
+            _start = value;
+            if (_words is not null && value > _ruleBreak && value < _nextRuleBreak)
+            {
+                // The next break of the rules stays the same. Another search for it would be too slow in a long text that lacks spaces.
+                _ruleBreak = value;
+                FindWords();
+            }
+            else
+            {
                 _nextRuleBreak = -1;
             }
         }
     }
 
-    public WordBreakMode Mode { get; set; }
+    public WordBreakMode Mode
+    {
+        get => _mode;
+        set
+        {
+            if (_mode is WordBreakMode.Phrase != value is WordBreakMode.Phrase)
+            {
+                _nextRuleBreak = -1;
+            }
+
+            _mode = value;
+        }
+    }
 
     public LineBreakStrictness Strictness { get; private set; }
 
@@ -101,10 +130,10 @@ internal sealed class LineBreakFinder
         return Math.Max(index, minimum);
     }
 
+    // The rules of Unicode already allow a break after most of the other spaces, and forbid it at those of a fixed width between digits.
     private static bool IsOtherSpace(char character)
     {
-        return character is not ' ' and not NoBreakSpace and not NarrowNoBreakSpace
-            && CharUnicodeInfo.GetUnicodeCategory(character) is UnicodeCategory.SpaceSeparator;
+        return character == IdeographicSpace;
     }
 
     private static LineBreakClass FindClass(char previous, char character)
@@ -155,7 +184,7 @@ internal sealed class LineBreakFinder
 
         while (index < position || index == Start)
         {
-            index += StringInfo.GetNextTextElementLength(_text.AsSpan(index));
+            index += TextElements.FindLength(_text.AsSpan(index));
         }
 
         return index;
@@ -246,10 +275,10 @@ internal sealed class LineBreakFinder
         var isKnown = _nextRuleBreak >= 0 && _ruleBreak < position;
         if (isKnown && position <= _nextRuleBreak)
         {
-            return position == _nextRuleBreak;
+            return position == _nextRuleBreak || IsBetweenWords(position);
         }
 
-        var rules = LineBreakPairs.RuleSets.Find(_language, Strictness);
+        var rules = LineBreakPairs.RuleSets.Find(_language, Strictness, Mode is WordBreakMode.Phrase);
         var text = _text.AsSpan(Start);
         _ruleBreak = isKnown
             ? _nextRuleBreak
@@ -264,11 +293,36 @@ internal sealed class LineBreakFinder
 
             if (_nextRuleBreak >= position)
             {
-                return _nextRuleBreak == position;
+                FindWords();
+                return _nextRuleBreak == position || IsBetweenWords(position);
             }
 
             _ruleBreak = _nextRuleBreak;
         }
+    }
+
+    private void FindWords()
+    {
+        _words = Mode is WordBreakMode.Phrase && LineBreakRuleSets.HasPhrases(_language)
+            ? JapanesePhrases.Create(_text, _ruleBreak, _nextRuleBreak)
+            : null;
+        _words ??= DictionaryWords.Create(_text, _ruleBreak, _nextRuleBreak);
+        _wordBreaks.Clear();
+    }
+
+    private bool IsBetweenWords(int position)
+    {
+        if (_words is null)
+        {
+            return false;
+        }
+
+        while (_wordBreaks.Count == 0 || _wordBreaks[^1] < position)
+        {
+            _wordBreaks.Add(_words.FindNext(_text));
+        }
+
+        return _wordBreaks.BinarySearch(position) >= 0;
     }
 
     // Goes back to a place that is a break in all contexts: a space between western letters, or between two ideographs.
@@ -279,7 +333,9 @@ internal sealed class LineBreakFinder
         {
             var current = _text[index];
             var previous = _text[index - 1];
-            var isBetweenIdeographs = current is >= FirstIdeograph and <= LastIdeograph && previous is >= FirstIdeograph and <= LastIdeograph;
+            var isBetweenIdeographs = Mode is not WordBreakMode.Phrase
+                && current is >= FirstIdeograph and <= LastIdeograph
+                && previous is >= FirstIdeograph and <= LastIdeograph;
             var isAfterSpace = previous == ' '
                 && char.IsAsciiLetterOrDigit(current)
                 && index - 1 > Start

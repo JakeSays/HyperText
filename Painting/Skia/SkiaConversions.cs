@@ -27,6 +27,11 @@ internal static class SkiaConversions
         return new SKPoint(point.X, point.Y);
     }
 
+    public static Vector2 ToVector(this SKPoint point)
+    {
+        return new Vector2(point.X, point.Y);
+    }
+
     public static SKColorF ToSkia(this PaintColor color)
     {
         return new SKColorF(color.Channels.X, color.Channels.Y, color.Channels.Z, color.Alpha);
@@ -113,6 +118,22 @@ internal static class SkiaConversions
             PaintBlendMode.Add => SKBlendMode.Plus,
             _ => throw new ArgumentOutOfRangeException(nameof(mode), mode, "The mode is not defined."),
         };
+    }
+
+    // Draws a part of an image, but not the pixels around it. Skia would otherwise mix them with those at the edges.
+    public static void DrawPart(this SKCanvas canvas, SKImage image, PaintRect source, PaintRect destination, bool isPixelated, SKPaint? paint = null)
+    {
+        var sampling = GetSampling(isPixelated);
+        var whole = new PaintRect(0, 0, image.Width, image.Height);
+        var pixels = source.RoundUp().Intersect(whole);
+        if (pixels == whole || pixels.IsEmpty)
+        {
+            canvas.DrawImage(image, source.ToSkia(), destination.ToSkia(), sampling, paint);
+            return;
+        }
+
+        using var part = image.Subset(SKRectI.Create((int)pixels.Left, (int)pixels.Top, (int)pixels.Width, (int)pixels.Height));
+        canvas.DrawImage(part, source.Move(-pixels.Left, -pixels.Top).ToSkia(), destination.ToSkia(), sampling, paint);
     }
 
     public static SKSamplingOptions GetSampling(bool isPixelated)

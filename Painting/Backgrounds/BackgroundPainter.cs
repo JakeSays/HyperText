@@ -9,9 +9,12 @@ using Std.Html.Css;
 using Std.Html.Css.Values;
 using Std.Html.Layout.Boxes;
 using Std.Html.Layout.Geometry;
+using Std.Html.Layout.Styles;
 using Std.Html.Painting.Boxes;
 using Std.Html.Painting.Display;
 using Std.Html.Painting.Geometry;
+using Std.Html.Painting.Pages;
+using Std.Html.Painting.Svg;
 using Std.Html.Style;
 
 namespace Std.Html.Painting.Backgrounds;
@@ -21,12 +24,22 @@ internal sealed class BackgroundPainter
 {
     private readonly DisplayListBuilder _list;
     private readonly ImageProvider _images;
-    private readonly PhysicalSize _window;
+    private readonly PaperColors _paper;
 
-    public BackgroundPainter(DisplayListBuilder list, ImageProvider images, PhysicalSize window)
+    // The visible part of the page
+    private readonly PhysicalRect _window;
+
+    // Whether a transformation applies to the current box. Its images move with it then, even if their style attaches them to the window.
+    public bool IsTransformed { get; set; }
+
+    // Whether an image so far stays at its place in the window when the user scrolls.
+    public bool HasFixedImages { get; private set; }
+
+    public BackgroundPainter(DisplayListBuilder list, SvgScene scene, PhysicalRect window)
     {
         _list = list;
-        _images = images;
+        _images = scene.Images;
+        _paper = scene.Paper;
         _window = window;
     }
 
@@ -39,14 +52,20 @@ internal sealed class BackgroundPainter
         BleedAvoidance bleedAvoidance = BleedAvoidance.None,
         Action? drawText = null)
     {
-        if (area.PaintRect.IsEmpty)
+        if (area.PaintRect.IsEmpty || !BackgroundLayer.HasBackground(style))
         {
             return;
+        }
+
+        if (!IsNone(boxStyle.Border.BorderImageSource) || boxStyle.List.BorderCollapse is CssValueKeyword.Collapse)
+        {
+            area = area.SeparateFromBorder();
         }
 
         var layers = BackgroundLayer.Create(style.Background);
         var color = PaintColor.Create(style.Resolve(style.Background.BackgroundColor));
         var hasBlending = layers.Exists(static layer => layer.BlendMode is not PaintBlendMode.Normal && !IsNone(layer.Image));
+        var isHidden = _paper.HidesBackground(boxStyle);
         if (hasBlending)
         {
             _list.BeginLayer(1);
@@ -55,7 +74,18 @@ internal sealed class BackgroundPainter
         for (var i = layers.Count - 1; i >= 0; i--)
         {
             var isLast = i == layers.Count - 1;
-            DrawLayer(style, boxStyle, area, layers[i], isLast ? color : default, bleedAvoidance, drawText);
+            var layerColor = isLast
+                ? color
+                : default;
+            if (!isHidden)
+            {
+                DrawLayer(style, boxStyle, area, layers[i], FindImage(style, layers[i]), layerColor, bleedAvoidance, drawText);
+            }
+            else if (!layerColor.IsTransparent || !IsNone(layers[i].Image))
+            {
+                // White still covers what is below the box, just like the background would.
+                DrawLayer(style, boxStyle, area, layers[i], null, PaintColor.White, bleedAvoidance, drawText);
+            }
         }
 
         if (hasBlending)
@@ -69,8 +99,13 @@ internal sealed class BackgroundPainter
     {
         if (!area.PaintRect.IsEmpty)
         {
-            DrawLayer(style, style, area, layer, default, BleedAvoidance.None, null);
+            DrawLayer(style, style, area.SeparateFromBorder(), layer, FindImage(style, layer), default, BleedAvoidance.None, null);
         }
+    }
+
+    private StyleImage? FindImage(ComputedStyle style, BackgroundLayer layer)
+    {
+        return StyleImage.Find(layer.Image, style, _images);
     }
 
     private static bool IsNone(CssValue image)
@@ -83,58 +118,128 @@ internal sealed class BackgroundPainter
         ComputedStyle boxStyle,
         BackgroundArea area,
         BackgroundLayer layer,
+        StyleImage? image,
         PaintColor color,
         BleedAvoidance bleedAvoidance,
         Action? drawText)
     {
-        var image = StyleImage.Find(layer.Image, style, _images);
         if (image is null && color.IsTransparent)
         {
             return;
         }
 
-        var isRounded = BorderShapes.HasRadius(boxStyle) && bleedAvoidance is not BleedAvoidance.ClipOnly and not BleedAvoidance.ClipLayer;
-        var shape = FindShape(boxStyle, area, layer.Clip, isRounded, bleedAvoidance);
-        if (image is null && layer.Clip is not CssValueKeyword.Text and not CssValueKeyword.BorderArea)
+        var isScrolled = layer.IsLocal && area.ScrolledContent is not null;
+        if (isScrolled)
+        {
+            _list.Save();
+            _list.Clip(area.ScrollClip);
+            area = new BackgroundArea(area.ScrolledContent!.Value, area.Borders, area.Padding);
+        }
+
+        DrawLayerContent(style, boxStyle, area, layer, image, color, bleedAvoidance, drawText, isScrolled);
+        if (isScrolled)
+        {
+            _list.Restore();
+        }
+    }
+
+    // The form of the border does not matter for a background that moves with the content of its box.
+    private void DrawLayerContent(
+        ComputedStyle style,
+        ComputedStyle boxStyle,
+        BackgroundArea area,
+        BackgroundLayer layer,
+        StyleImage? image,
+        PaintColor color,
+        BleedAvoidance bleedAvoidance,
+        Action? drawText,
+        bool isScrolled)
+    {
+        var usedClip = area.Kind is BackgroundAreaKind.Document or BackgroundAreaKind.Paper
+            ? CssValueKeyword.BorderBox
+            : layer.Clip;
+
+        // The corners of the whole box can be cut already.
+        var isCut = usedClip is CssValueKeyword.BorderBox && bleedAvoidance is BleedAvoidance.ClipOnly or BleedAvoidance.ClipLayer;
+        var isRounded = area.Kind is not BackgroundAreaKind.Paper
+            && usedClip is not CssValueKeyword.NoClip
+            && !isCut
+            && !isScrolled
+            && BorderShapes.HasRadius(boxStyle);
+        var isBorderArea = usedClip is CssValueKeyword.BorderArea;
+        var borderPath = isScrolled || area.Kind is BackgroundAreaKind.Document or BackgroundAreaKind.Paper
+            ? null
+            : BorderPath.Find(boxStyle, area.PaintRect);
+        var shape = borderPath is null
+            ? FindShape(boxStyle, area, usedClip, isRounded, bleedAvoidance)
+            : FindShape(borderPath, area, isBorderArea);
+        var imageArea = borderPath is null
+            ? area
+            : area.SeparateFromBorder().WithPaintRect(shape.Rect.ToPhysicalRect());
+        if (image is null && !isBorderArea && usedClip is not CssValueKeyword.Text && shape.Path is null)
         {
             _list.Fill(shape, color);
             return;
         }
 
-        var isMasked = layer.Clip is CssValueKeyword.Text or CssValueKeyword.BorderArea;
+        // A border that lacks gaps only needs the area between its two edges.
+        var hasGaps = borderPath is not null || Array.Exists(BorderEdge.Create(boxStyle, area.Sides), static edge => edge.HasGaps);
+        var isMasked = usedClip is CssValueKeyword.Text || (isBorderArea && (layer.IncludesText || hasGaps));
+        var blendMode = image is null
+            ? PaintBlendMode.Normal
+            : layer.BlendMode;
         if (isMasked)
         {
-            _list.BeginLayer(1);
+            // Only the masked part of the image mixes with the layers below.
+            _list.BeginLayer(1, blendMode);
+            blendMode = PaintBlendMode.Normal;
         }
 
         _list.Save();
-        if (shape.IsRounded || layer.Clip is CssValueKeyword.PaddingBox or CssValueKeyword.ContentBox or CssValueKeyword.FillBox)
+        if (shape.IsRounded || usedClip is CssValueKeyword.PaddingBox or CssValueKeyword.ContentBox or CssValueKeyword.FillBox)
         {
             _list.Clip(shape);
+        }
+
+        if (isBorderArea && !isMasked)
+        {
+            _list.Clip(BorderShapes.GetBorder(boxStyle, area.PaintRect, area.Sides));
+            _list.ClipOut(BorderShapes.GetInnerBorder(boxStyle, area.PaintRect, area.Sides));
         }
 
         _list.Fill(shape.Rect, color);
         if (image is not null)
         {
-            DrawImage(style, area, layer, image);
+            DrawImage(style, imageArea, layer, image, blendMode);
         }
 
         _list.Restore();
         if (isMasked)
         {
             _list.BeginLayer(1, PaintBlendMode.Mask);
-            if (layer.Clip is CssValueKeyword.Text)
+            if (isBorderArea)
+            {
+                BorderPainter.DrawMask(_list, boxStyle, area.PaintRect, area.Sides, bleedAvoidance);
+            }
+
+            if (!isBorderArea || layer.IncludesText)
             {
                 drawText?.Invoke();
-            }
-            else
-            {
-                BorderPainter.Draw(_list, boxStyle, area.PaintRect, area.Sides);
             }
 
             _list.Restore();
             _list.Restore();
         }
+    }
+
+    // The background is only visible inside of a border with a form of its own, but never outside of the box. If it belongs to the border, it can also
+    // be outside, because the lines of the border can be there.
+    private static RoundedRect FindShape(BorderPath border, BackgroundArea area, bool isBorderArea)
+    {
+        var rect = PaintRect.Snap(area.PaintRect);
+        return isBorderArea
+            ? new RoundedRect(rect.Unite(border.Outer.Rect.RoundUp()))
+            : new RoundedRect(rect, border.Background.CreatePath());
     }
 
     // The visible shape of the background
@@ -186,15 +291,19 @@ internal sealed class BackgroundPainter
             strut.Left.ToNearestInteger());
     }
 
-    private void DrawImage(ComputedStyle style, BackgroundArea area, BackgroundLayer layer, StyleImage image)
+    private void DrawImage(ComputedStyle style, BackgroundArea area, BackgroundLayer layer, StyleImage image, PaintBlendMode blendMode)
     {
-        var geometry = BackgroundGeometry.Create(layer, area, image.NaturalSize, _window, FindHiddenSides(style, area.Sides));
+        PhysicalRect? window = layer.IsFixed && !IsTransformed
+            ? _window
+            : null;
+        HasFixedImages |= window is not null;
+        var geometry = BackgroundGeometry.Create(layer, area, image.NaturalSize, window, FindHiddenSides(style, area.Sides));
         if (geometry.SnappedArea.IsEmpty || geometry.TileSize.IsEmpty)
         {
             return;
         }
 
-        if (layer.BlendMode is PaintBlendMode.Normal)
+        if (blendMode is PaintBlendMode.Normal)
         {
             DrawTiles(style, geometry, image);
             return;
@@ -203,7 +312,7 @@ internal sealed class BackgroundPainter
         // The operation only applies to the area of the image.
         _list.Save();
         _list.Clip(PaintRect.FromExactRect(geometry.SnappedArea));
-        _list.BeginLayer(1, layer.BlendMode);
+        _list.BeginLayer(1, blendMode);
         DrawTiles(style, geometry, image);
         _list.Restore();
         _list.Restore();
@@ -231,7 +340,7 @@ internal sealed class BackgroundPainter
         var tile = geometry.FirstTile;
         var exactArea = geometry.ExactArea;
         var isSingle = tile.Left <= exactArea.Left && tile.Top <= exactArea.Top && tile.Right >= exactArea.Right && tile.Bottom >= exactArea.Bottom;
-        var isPixelated = style.Shape.ImageRendering is CssValueKeyword.Pixelated;
+        var isPixelated = style.HasSharpPixels;
         var tileRect = PaintRect.FromExactRect(tile);
         if (image.File is not { } file)
         {

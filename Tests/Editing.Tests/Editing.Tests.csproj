@@ -9,7 +9,12 @@
     </ItemGroup>
 
     <ItemGroup>
+        <None Include="TestData/**" CopyToOutputDirectory="PreserveNewest" />
+    </ItemGroup>
+
+    <ItemGroup>
         <Compile Include="../Layout.Tests/AhemFontProvider.cs" Link="AhemFontProvider.cs" />
+        <Compile Include="../Layout.Tests/AhemFormulaFont.cs" Link="AhemFormulaFont.cs" />
     </ItemGroup>
 
     <ItemGroup>

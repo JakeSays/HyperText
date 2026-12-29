@@ -1,3 +1,4 @@
+using Std.Html.Layout.Boxes;
 using Std.Html.Parsing;
 using Xunit;
 
@@ -52,6 +53,17 @@ public sealed class TreeUpdateTests
         page.Check();
     }
 
+    // The only column of the table is hidden, so the table always has the same width. Its row still becomes higher in a narrow container.
+    [Fact]
+    public void HiddenColumnFollowsContainer()
+    {
+        using var page = new UpdatedPage(
+            "<div style=\"width: min-content\"><div id=x style=\"width: 300px\"></div><table><col style=\"visibility: collapse\"><td>aaaa aaaa aaaa</table></div>");
+        page.GetElement("x").SetAttribute("style", "width: 60px");
+        page.Update();
+        page.Check();
+    }
+
     [Theory]
     // The numbers of the following items
     [InlineData("<ol><div id=x></div><li>a<li>b</ol>", "<li>new")]
@@ -60,6 +72,8 @@ public sealed class TreeUpdateTests
     // The quotation marks after an open one
     [InlineData("<p id=x></p><p><q>a <q>b</q></q></p>", "<b class=open></b>")]
     [InlineData("<p id=x><q>a</q></p><p>b</p><p><q>c</q></p>", "<b class=open></b>")]
+    [InlineData("<p id=x style=\"contain: style\"></p><p><q>a <q>b</q></q></p>", "<b class=open></b>")]
+    [InlineData("<p id=x></p><p style=\"contain: style\"><q>a <q>b</q></q></p>", "<b class=open></b>")]
     // The numbers of counters, which any element before can change
     [InlineData("<p id=x></p><p class=number>a</p><p class=number>b</p>", "<b class=count></b>")]
     [InlineData("<p class=count></p><p>a</p><p id=x></p>", "<b class=number></b>")]
@@ -79,9 +93,31 @@ public sealed class TreeUpdateTests
     // Absolute boxes that relate to a box outside of the element
     [InlineData("<div style=\"position: relative\"><p id=x>a</p><p><b style=\"position: absolute; bottom: 0\">b</b></p></div>", "a<br>b")]
     [InlineData("<details open><summary>a</summary><p id=x>b</p></details>", "<i>c</i>")]
+    // The first letter and the first line, which can go to another element
+    [InlineData("<div class=first><p id=x></p><p>text</p></div>", "a")]
+    [InlineData("<div class=first><b id=x></b><i>text</i></div>", "a")]
+    [InlineData("<div class=first><b id=x></b><div><p>text</p></div></div>", "a")]
+    [InlineData("<div class=first><p>text <b id=x>a</b></p></div>", "bc<br>d")]
+    [InlineData("<div class=first><div class=first id=x>text</div></div>", "")]
+    [InlineData("<ul class=first style=\"list-style: inside\"><li><p id=x></p><p>text</p></ul>", "a")]
+    // The number of lines that are still within the limit
+    [InlineData("<div class=limited><p id=x>a</p><p>b<br>c</p><p>d</p></div>", "a<br>b")]
+    [InlineData("<div class=limited>a<br>b<p id=x></p></div>", "c")]
+    [InlineData("<div class=limited>a<br>b<br>c<p id=x></p><div style=\"border: 1px solid\"><p><i></i></p>d</div></div>", "e")]
+    // A large first letter, which is also beside the next block
+    [InlineData("<div class=large><b id=x></b>text<p>more</p></div>", "a")]
+    [InlineData("<div class=large id=x>text</div><div>one</div><div style=\"clear: left\">two</div>", "a<br>b")]
+    // The last line with content, which loses the space below it
+    [InlineData("<div class=trimmed><p>a</p><p id=x>b</p></div>", "")]
+    [InlineData("<div class=trimmed>a<br><b id=x><i style=\"display: block\">b</i></b></div>", "c")]
+    // The margins of an item that lacks lines, which count before and after it
+    [InlineData("<div id=x style=\"border: 1px solid\"></div><ul><li><p></p></ul>text", "a<ul><li><p></p></ul>")]
     public void ChangedContentIsLikeNewPage(string markup, string newContent)
     {
-        const string StyleSheet = ".open::before { content: open-quote } .count { counter-increment: n } .number::before { content: counter(n) }";
+        const string StyleSheet = ".open::before { content: open-quote } .count { counter-increment: n } .number::before { content: counter(n) }"
+            + ".first::first-letter { float: left; font-size: 30px } .first::first-line { letter-spacing: 2px }"
+            + ".limited { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2 }"
+            + ".large::first-letter { initial-letter: 3 } .trimmed { line-height: 40px; text-box: trim-both cap alphabetic }";
         using var page = new UpdatedPage(markup, StyleSheet);
         var oldContent = page.GetElement("x").InnerHtml;
         page.GetElement("x").InnerHtml = newContent;
@@ -92,6 +128,17 @@ public sealed class TreeUpdateTests
         page.GetElement("x").InnerHtml = oldContent;
         page.Update();
         page.Check();
+    }
+
+    // A box from the last tree gets a block as its container instead of a flexbox.
+    [Fact]
+    public void BoxForgetsItsContainer()
+    {
+        using var page = new UpdatedPage("<div style=\"display: flex\"><div id=x style=\"display: contents\"><p>text</p></div><div id=target></div></div>");
+        page.GetElement("target").AppendChild(page.GetElement("x"));
+        page.Update();
+        page.Check();
+        Assert.False(page.GetBox("target").Children[0] is LayoutBox { CreatesFormattingContext: true });
     }
 
     [Theory]
@@ -118,11 +165,32 @@ public sealed class TreeUpdateTests
     [InlineData("<table><td><div style=\"display: inline-flex\"><i>some</i><div style=\"flex-shrink: 0; margin: 5%\">more<br>words</div></div><td>other words that fill the table</table>")]
     [InlineData("<table><td><div style=\"display: inline-block; writing-mode: vertical-lr; padding: 10%\">vertical</div><td>other words that fill the table</table>")]
     [InlineData("<table height=50><td height=30>text <b style=\"display: inline-block; writing-mode: vertical-lr\">some words that are vertical</b><td>other words</table>")]
+    [InlineData("<div style=\"columns: 80px\"><p>some words that need several lines</p><h1 style=\"column-span: all\">title</h1><p>more words</p></div>")]
+    [InlineData("<div style=\"columns: 3; column-fill: auto; height: 30px\"><div style=\"position: relative\">some words that need several lines <b style=\"position: absolute; bottom: 0\">b</b></div></div>")]
+    [InlineData("<div style=\"display: flex\"><div style=\"columns: 2; column-fill: auto\">some words</div><div>words that define the height</div></div>")]
+    [InlineData("<table><td style=\"columns: 2; column-fill: auto; height: 30px\">some words<td>words that define the height<tr><td rowspan=0>more words</table>")]
     public void NewWidthIsLikeNewPage(string markup)
     {
         using var page = new UpdatedPage(markup);
         page.ChangeWidth(200);
         page.Check();
+        page.ChangeWidth(600);
+        page.Check();
+    }
+
+    // In old documents, percentages can relate to the height of the window.
+    [Theory]
+    [InlineData("some words before the image<img style=\"min-height: 100%\">")]
+    [InlineData("a<div style=\"min-height: 100%\"></div>")]
+    [InlineData("<div style=\"display: grid; min-height: 100%\"><img style=\"height: 50%\"></div>")]
+    public void NewWidthOfOldDocumentIsLikeNewPage(string markup)
+    {
+        using var page = new UpdatedPage(markup, "body { columns: 3 }", documentType: "");
+        page.ChangeWidth(200);
+        page.Check();
+
+        // Only the anonymous boxes are new now.
+        page.Tree.Update(TestContext.Current.CancellationToken);
         page.ChangeWidth(600);
         page.Check();
     }

@@ -9,6 +9,7 @@ using Std.Html.Css.Properties;
 using Std.Html.Layout.Boxes;
 using Std.Html.Layout.Constraints;
 using Std.Html.Layout.Floats;
+using Std.Html.Layout.Fragmentation;
 using Std.Html.Layout.Fragments;
 using Std.Html.Layout.Geometry;
 using Std.Html.Layout.Inline;
@@ -23,7 +24,12 @@ internal sealed partial class BlockLayoutAlgorithm
     // Remembers where an absolute box would be. Its containing block lays it out later.
     private void HandleAbsolute(InflowPosition position, LayoutBox child)
     {
-        var offset = new LogicalOffset(_borderPadding.InlineStart, position.BlockOffset);
+        if (BreakBeforeLooseBox(child))
+        {
+            return;
+        }
+
+        var offset = new LogicalOffset(_edges.InlineStart, position.BlockOffset);
         if (_builder.BlockOffset is not null)
         {
             offset.Block += position.MarginStrut.Sum;
@@ -40,15 +46,16 @@ internal sealed partial class BlockLayoutAlgorithm
             }
 
             var origin = new FlowOffset(
-                _space.FlowOffset.Line + _borderPadding.GetLineLeft(_isRightToLeft),
+                _space.FlowOffset.Line + _edges.GetLineLeft(_isRightToLeft),
                 (_builder.BlockOffset ?? _space.ExpectedBlockOffset) + offset.Block);
             offset.Inline += StaticPositions.GetLineOffset(_style, origin, _builder.ExclusionSpace, _childAvailableSize.Inline);
             staticPosition = new StaticPosition(offset);
         }
         else
         {
-            var inlineEdge = StaticPositions.FindInlineEdge(child.Style, _style, _space.Direction);
-            var blockEdge = StaticPositions.FindBlockEdge(child.Style, null, _space.Direction);
+            // Another position beside an anchor can exchange the alignments, but it is not chosen yet.
+            var inlineEdge = StaticPositions.FindInlineEdge(child.OriginalStyle, _style, _space.Direction);
+            var blockEdge = StaticPositions.FindBlockEdge(child.OriginalStyle, null, _space.Direction);
             offset.Inline += inlineEdge switch
             {
                 StaticEdge.Start => LayoutUnit.Zero,
@@ -59,22 +66,33 @@ internal sealed partial class BlockLayoutAlgorithm
             staticPosition = new StaticPosition(offset, inlineEdge, blockEdge);
         }
 
-        _builder.OutOfFlowCandidates.Add(new OutOfFlowBox(child, staticPosition, _builder.Direction));
+        _builder.AddAbsoluteBox(child, staticPosition);
     }
 
-    private void HandleFloat(InflowPosition position, LayoutBox child)
+    // The token is null unless the box started on an earlier page or had to wait for this one.
+    private void HandleFloat(InflowPosition position, LayoutBox child, BlockBreakToken? token)
     {
-        var origin = new FlowOffset(
-            _space.FlowOffset.Line + _borderPadding.GetLineLeft(_isRightToLeft),
-            _builder.BlockOffset is null
-                ? _space.ExpectedBlockOffset
-                : GetNextBorderEdge(position));
+        if (BreakBeforeLooseBox(child))
+        {
+            return;
+        }
+
+        var originalOffset = _builder.BlockOffset is null
+            ? _space.ExpectedBlockOffset
+            : GetNextBorderEdge(position);
+        var origin = new FlowOffset(_space.FlowOffset.Line + _edges.GetLineLeft(_isRightToLeft), originalOffset);
+        if (token is not null)
+        {
+            // Only what hangs over from the page before within the box itself moves it down.
+            origin.Block += token.MonolithicOverflow - _token!.MonolithicOverflow;
+        }
+
         if (_builder.BlockOffset is null)
         {
-            var isLeft = child.Style.GetFloatSide(_isRightToLeft) is FloatSide.Left;
-            _builder.AddAdjoiningObjects(isLeft
+            var adjoiningFloat = child.Style.GetFloatSide(_isRightToLeft) is FloatSide.Left
                 ? AdjoiningObjects.LeftFloat
-                : AdjoiningObjects.RightFloat);
+                : AdjoiningObjects.RightFloat;
+            _builder.AddAdjoiningObjects(adjoiningFloat);
             if (_space.ForcedBlockOffset is null)
             {
                 _abortsOnNewOffset = true;
@@ -82,15 +100,23 @@ internal sealed partial class BlockLayoutAlgorithm
         }
 
         var exclusionSpace = _builder.ExclusionSpace;
-        var floating = FloatPlacement.Place(
-            child,
-            _box,
-            _space.Direction,
-            origin,
-            _childAvailableSize,
-            FindPercentageSize(child),
-            ref exclusionSpace);
+        var placement = new FloatPlacement(child, _box, _space.Direction, origin, _childAvailableSize, FindPercentageSize(child))
+        {
+            Page = ChildBreaks.CreateSpace(_builder, null, -_space.ExpectedBlockOffset),
+            Token = token,
+            SharesAnnotationSpace = _space.SharesAnnotationSpace,
+        };
+        var floating = placement.Place(ref exclusionSpace);
         _builder.ExclusionSpace = exclusionSpace;
+        _builder.Breaks?.ReportShortage(floating.SpaceShortage);
+        _builder.Breaks?.ReportUnbreakableSize(floating.UnbreakableSize);
+        if (floating.IsOnNextPage)
+        {
+            // The content after the box can still be on this page.
+            _builder.Breaks!.AddToken(floating.Token!, true);
+            return;
+        }
+
         var blockOffset = _builder.BlockOffset ?? _space.ExpectedBlockOffset;
         var size = floating.Result.Fragment.GetSize(_space.Direction);
         var offset = new LogicalOffset(
@@ -100,10 +126,10 @@ internal sealed partial class BlockLayoutAlgorithm
     }
 
     // A child whose content is independent of everything outside. It has to fit beside the floating boxes.
-    private bool HandleNewFormattingContext(LayoutBox child, ref InflowPosition position)
+    private LayoutStatus HandleNewFormattingContext(LayoutBox child, BlockBreakToken? token, ref InflowPosition position)
     {
-        var childData = ComputeChildData(position, child, true);
-        var originLine = _space.FlowOffset.Line + _borderPadding.GetLineLeft(_isRightToLeft);
+        var childData = ComputeChildData(position, child, true, token);
+        var originLine = _space.FlowOffset.Line + _edges.GetLineLeft(_isRightToLeft);
 
         // If the child is the first one, its margin can collapse with that of this block. This is only possible if the child is
         // not below a floating box, however.
@@ -138,7 +164,7 @@ internal sealed partial class BlockLayoutAlgorithm
 
             if (!ResolveBlockOffset(ref position, estimatedOffset, _space.ForcedBlockOffset))
             {
-                return false;
+                return LayoutStatus.BlockOffsetResolved;
             }
 
             estimatedOffset = _builder.BlockOffset!.Value;
@@ -146,7 +172,7 @@ internal sealed partial class BlockLayoutAlgorithm
 
         // If the child does not fit beside the floating boxes, its margin does not collapse. The first attempt stops then.
         var stopsIfCleared = !childData.Margins.BlockStart.IsZero && !isMarginSeparated && hasDefinedOffset;
-        var placed = PlaceNewFormattingContext(child, childData, new FlowOffset(originLine, estimatedOffset), stopsIfCleared);
+        var placed = PlaceNewFormattingContext(child, token, childData, new FlowOffset(originLine, estimatedOffset), stopsIfCleared);
         if (placed is null)
         {
             if (hasDefinedOffset)
@@ -156,40 +182,73 @@ internal sealed partial class BlockLayoutAlgorithm
                 ResolveBlockOffset(ref position, separateOffset, null);
                 if ((isAlreadyResolved || hasAdjoiningFloats) && oldOffset != _builder.BlockOffset)
                 {
-                    return false;
+                    return LayoutStatus.BlockOffsetResolved;
                 }
             }
 
-            placed = PlaceNewFormattingContext(child, childData, new FlowOffset(originLine, separateOffset), false);
+            estimatedOffset = separateOffset;
+            placed = PlaceNewFormattingContext(child, token, childData, new FlowOffset(originLine, separateOffset), false);
         }
 
         var result = placed!.Value.Result;
+        if (_space.Fragmentainer is not null)
+        {
+            var childOffset = placed.Value.Offset.Block;
+            var hasSeparation = _canBreakBeforeNext || childOffset > estimatedOffset || result.IsPushedByFloats;
+            var status = BreakBeforeIfNecessary(child, result, ref position, childOffset, hasSeparation);
+            if (status is not BreakStatus.Continue)
+            {
+                return status is BreakStatus.BrokeBefore
+                    ? LayoutStatus.Success
+                    : LayoutStatus.NeedsEarlierBreak;
+            }
+        }
+
         var size = result.Fragment.GetSize(_space.Direction);
         var offset = new LogicalOffset(
             GetInlineOffset(placed.Value.Offset.Line, _builder.LineOffset, size.Inline),
             placed.Value.Offset.Block - _builder.BlockOffset!.Value);
         if (!PlaceMarkerBeside(result, ref offset, ref position))
         {
-            return false;
+            return LayoutStatus.BlockOffsetResolved;
         }
 
         PropagateBaseline(result.Box, placed.Value.Margins, offset.Block);
         _builder.AddResult(result, offset);
-        position = ComputePosition(position, child, childData, placed.Value.Offset.Block, offset, result, false);
-        return true;
+        if (token is not { IsInParallelFlow: true })
+        {
+            position = ComputePosition(position, child, childData, placed.Value.Offset.Block, offset, result, false);
+        }
+
+        _lineClamp.Update(result, position);
+        _textTrims.Update(child);
+        _canBreakBeforeNext |= ChildBreaks.SeparatesNextChild(result, _space, token);
+        return LayoutStatus.Success;
     }
 
     // Tries the areas beside and below the floating boxes, one after the other.
-    private PlacedChild? PlaceNewFormattingContext(LayoutBox child, InflowChildData childData, FlowOffset origin, bool stopsIfCleared)
+    private PlacedChild? PlaceNewFormattingContext(
+        LayoutBox child,
+        BlockBreakToken? token,
+        InflowChildData childData,
+        FlowOffset origin,
+        bool stopsIfCleared)
     {
         var childStyle = child.Style;
-        origin = origin.MoveBelow(_builder.ExclusionSpace.GetClearance(childStyle.GetClearSides(_isRightToLeft)));
+        if (token is not { IsBreakInside: true })
+        {
+            origin = origin.MoveBelow(_builder.ExclusionSpace.GetClearance(childStyle.GetClearSides(_isRightToLeft)));
+            origin = origin.MoveBelow(_builder.ExclusionSpace.GetInitialLetterClearance(FloatSides.Both));
+        }
+
+        var input = CreateInput(child, token);
         var margins = childData.Margins;
         var leftMargin = margins.GetLineLeft(_isRightToLeft);
         var rightMargin = margins.GetLineRight(_isRightToLeft);
         var lineEnd = origin.Line + _childAvailableSize.Inline;
-        foreach (var opportunity in _builder.ExclusionSpace.FindOpportunities(origin, _childAvailableSize.Inline, _isRightToLeft))
+        foreach (var area in _builder.ExclusionSpace.FindOpportunities(origin, _childAvailableSize.Inline, _isRightToLeft))
         {
+            var opportunity = area.Rect;
             if (stopsIfCleared && origin.Block < opportunity.BlockStart)
             {
                 return null;
@@ -207,8 +266,9 @@ internal sealed partial class BlockLayoutAlgorithm
                 : LayoutUnit.Min(opportunity.LineEnd, lineEnd - rightMargin.ClampNegativeToZero());
             var opportunitySize = (right - left).ClampNegativeToZero();
             var availableSize = (opportunitySize + margins.InlineSum).ClampNegativeToZero();
-            var space = CreateChildSpace(child, childData, new LogicalSize(availableSize, _childAvailableSize.Block), true);
-            var result = child.Layout(space);
+            var childSize = new LogicalSize(availableSize, _childAvailableSize.Block);
+            var space = CreateChildSpace(child, token, childData, childSize, true, opportunity.BlockStart);
+            var result = child.Layout(space, input);
             var size = result.Fragment.GetSize(_space.Direction);
             if (size.Block > opportunity.BlockSize)
             {
@@ -240,7 +300,7 @@ internal sealed partial class BlockLayoutAlgorithm
 
             if (isStartAuto || isEndAuto)
             {
-                var offset = GetInlineOffset(line, _builder.LineOffset, size.Inline) - _borderPadding.InlineStart;
+                var offset = GetInlineOffset(line, _builder.LineOffset, size.Inline) - _edges.InlineStart;
                 resolvedMargins = margins;
                 if (isStartAuto)
                 {
@@ -259,8 +319,8 @@ internal sealed partial class BlockLayoutAlgorithm
         throw new InvalidOperationException("The last area always has the full width.");
     }
 
-    // A block in the same formatting context, or a line. The child is null for a line.
-    private bool HandleInflow(LayoutBox? child, LineLayoutContext? lineContext, ref InflowPosition position)
+    // A block in the same formatting context, or a line. The child is null for a line. The context tells where a line starts.
+    private LayoutStatus HandleInflow(LayoutBox? child, BlockBreakToken? token, LineLayoutContext? lineContext, ref InflowPosition position)
     {
         // If the child moves below floating boxes that depend on the position of this block, the position is final now.
         var hasClearancePastFloats = _builder.BlockOffset is null && child is not null && HasClearancePastFloats(child);
@@ -269,28 +329,41 @@ internal sealed partial class BlockLayoutAlgorithm
         {
             if (!ResolveBlockOffset(ref position))
             {
-                return false;
+                return LayoutStatus.BlockOffsetResolved;
             }
 
             forcedOffset = _builder.ExclusionSpace.GetClearance(child!.Style.GetClearSides(_isRightToLeft));
         }
 
-        var childData = ComputeChildData(position, child, false);
+        var childData = ComputeChildData(position, child, false, token);
         childData.IsPushedByFloats = hasClearancePastFloats;
-        var space = CreateChildSpace(child, childData, _childAvailableSize, false, forcedOffset, hasClearancePastFloats);
-        var result = LayoutInflow(child, space, lineContext);
-        return FinishInflow(child, lineContext, space, hasClearancePastFloats, result, childData, ref position);
+        childData.AnnotationSpace = child is null
+            ? position.AnnotationSpace
+            : position.SiblingAnnotationSpace;
+        var space = CreateChildSpace(child, token, childData, _childAvailableSize, false, forcedOffset, hasClearancePastFloats);
+        var result = LayoutInflow(child, token, space, lineContext);
+        return FinishInflow(child, token, lineContext, space, hasClearancePastFloats, result, childData, ref position);
     }
 
-    private LayoutResult LayoutInflow(LayoutBox? child, ConstraintSpace space, LineLayoutContext? lineContext)
+    private LayoutResult LayoutInflow(LayoutBox? child, BlockBreakToken? token, ConstraintSpace space, LineLayoutContext? lineContext)
     {
-        return child is null
-            ? _box.InlineContent.LayoutLine(space, lineContext!)
-            : child.Layout(space);
+        if (child is not null)
+        {
+            return child.Layout(space, CreateInput(child, token));
+        }
+
+        space.TextBoxTrims |= _textTrims.CreateForLine(lineContext!.Start);
+        return _box.InlineContent.LayoutLine(space, lineContext);
     }
 
-    private bool FinishInflow(
+    private BreakInput CreateInput(LayoutBox child, BlockBreakToken? token)
+    {
+        return new BreakInput(token, _earlyBreak?.FindInside(child), null, _spannerPath?.FindInside(child));
+    }
+
+    private LayoutStatus FinishInflow(
         LayoutBox? child,
+        BlockBreakToken? token,
         LineLayoutContext? lineContext,
         ConstraintSpace space,
         bool hasClearancePastFloats,
@@ -322,7 +395,7 @@ internal sealed partial class BlockLayoutAlgorithm
 
             if (!ResolveBlockOffset(ref position, offset, null))
             {
-                return false;
+                return LayoutStatus.BlockOffsetResolved;
             }
         }
 
@@ -336,7 +409,7 @@ internal sealed partial class BlockLayoutAlgorithm
         {
             if (!ResolveBlockOffset(ref position))
             {
-                return false;
+                return LayoutStatus.BlockOffsetResolved;
             }
         }
         else if (result.HasModifiedMarginStrut)
@@ -361,7 +434,7 @@ internal sealed partial class BlockLayoutAlgorithm
             && !isSelfCollapsing
             && !ResolveBlockOffset(ref position, childOffset.Value, _space.ForcedBlockOffset))
         {
-            return false;
+            return LayoutStatus.BlockOffsetResolved;
         }
 
         if (hasSelfCollapsingClearance)
@@ -381,17 +454,42 @@ internal sealed partial class BlockLayoutAlgorithm
         const int MaximumRepetitions = 2;
         for (var i = 0; i < MaximumRepetitions; i++)
         {
-            if (childOffset is null || (result.Status is LayoutStatus.Success && !(i == 0 && needsSecondLayout)))
+            if (childOffset is null || (result.Status is not LayoutStatus.BlockOffsetResolved && !(i == 0 && needsSecondLayout)))
             {
                 break;
             }
 
+            // As in Chrome, a line does not use the space above it if its layout has to be repeated.
             childData.IsPushedByFloats = result.IsPushedByFloats;
-            var newSpace = CreateChildSpace(child, childData, _childAvailableSize, false, childOffset);
-            result = LayoutInflow(child, newSpace, lineContext);
+            childData.AnnotationSpace = position.SiblingAnnotationSpace;
+            var newSpace = CreateChildSpace(child, token, childData, _childAvailableSize, false, childOffset);
+            newSpace.IgnoresWrongGuesses |= newSpace.ExpectsNoMargins && result.Status is LayoutStatus.BlockOffsetResolved;
+            result = LayoutInflow(child, token, newSpace, lineContext);
             if (result.Status is LayoutStatus.BlockOffsetResolved)
             {
                 childOffset = result.BlockOffset;
+            }
+        }
+
+        if (_space.Fragmentainer is not null)
+        {
+            var status = BreakBeforeInflow(child, lineContext, result, childOffset, ref position);
+            if (status is BreakStatus.BrokeBefore && child is null && _textTrims.CanShortenColumn)
+            {
+                _textTrims.KeepLastLine(lineContext!);
+                return LayoutStatus.MissesEndTrim;
+            }
+
+            if (status is BreakStatus.BrokeBefore || result.Space.TextBoxTrims.HasFlag(TextBoxTrims.LineEnd))
+            {
+                _textTrims.ClearEnd();
+            }
+
+            if (status is not BreakStatus.Continue)
+            {
+                return status is BreakStatus.BrokeBefore
+                    ? LayoutStatus.Success
+                    : LayoutStatus.NeedsEarlierBreak;
             }
         }
 
@@ -413,7 +511,7 @@ internal sealed partial class BlockLayoutAlgorithm
 
         if (!PlaceMarkerBeside(result, ref logicalOffset, ref position))
         {
-            return false;
+            return LayoutStatus.BlockOffsetResolved;
         }
 
         if (result.Fragment is LineFragment line)
@@ -426,8 +524,60 @@ internal sealed partial class BlockLayoutAlgorithm
         }
 
         _builder.AddResult(result, logicalOffset);
-        position = ComputePosition(position, child, childData, childOffset, logicalOffset, result, hasSelfCollapsingClearance);
-        return true;
+        BreakToken? incomingToken = child is null
+            ? lineContext!.Start
+            : token;
+        if (incomingToken is not { IsInParallelFlow: true })
+        {
+            position = ComputePosition(position, child, childData, childOffset, logicalOffset, result, hasSelfCollapsingClearance);
+        }
+
+        _lineClamp.Update(result, position);
+        if (child is null)
+        {
+            _textTrims.Update(lineContext!, result);
+        }
+        else
+        {
+            _textTrims.Update(child);
+        }
+
+        _canBreakBeforeNext |= ChildBreaks.SeparatesNextChild(result, _space, token);
+        return LayoutStatus.Success;
+    }
+
+    // Decides about a break before a block in the same formatting context or a line, after its position is known.
+    private BreakStatus BreakBeforeInflow(
+        LayoutBox? child,
+        LineLayoutContext? lineContext,
+        LayoutResult result,
+        LayoutUnit? childOffset,
+        ref InflowPosition position)
+    {
+        // A line that only goes on with a box from the page before does not push anything to the next page.
+        if (_builder.BlockOffset is not null && childOffset is { } offset && lineContext?.Start is not { IsInParallelFlow: true })
+        {
+            var isLinePushed = result.LineBlockOffset > offset;
+            var hasSeparation = _canBreakBeforeNext || (!_builder.IsPushedByFloats && (result.IsPushedByFloats || isLinePushed));
+            var innerResult = result.Status is LayoutStatus.Success && result.Fragment is LineFragment { BlockInInline: { } block }
+                ? block
+                : result;
+            var status = BreakBeforeIfNecessary(child, innerResult, ref position, result.LineBlockOffset ?? offset, hasSeparation);
+            if (status is not BreakStatus.Continue)
+            {
+                return status;
+            }
+        }
+
+        if (lineContext?.ParallelTokens is { } tokens)
+        {
+            foreach (var token in tokens)
+            {
+                _builder.Breaks!.AddToken(token, true);
+            }
+        }
+
+        return BreakStatus.Continue;
     }
 
     private InflowPosition ComputePosition(
@@ -440,6 +590,7 @@ internal sealed partial class BlockLayoutAlgorithm
         bool hasSelfCollapsingClearance)
     {
         LayoutUnit blockOffset;
+        var annotationSpace = LayoutUnit.Zero;
         if (result.IsSelfCollapsing)
         {
             // An empty child does not need any room, but the property "clear" can move the following ones.
@@ -452,8 +603,20 @@ internal sealed partial class BlockLayoutAlgorithm
         }
         else
         {
-            var size = result.Fragment.GetSize(_space.Direction).Block;
-            blockOffset = logicalOffset.Block + size + (result.ClearanceAfterLine ?? LayoutUnit.Zero).ClampNegativeToZero();
+            var clearance = result.ClearanceAfterLine ?? LayoutUnit.Zero;
+            blockOffset = logicalOffset.Block + result.Fragment.GetSize(_space.Direction).Block;
+            if (result.EndTrim is { } endTrim)
+            {
+                blockOffset += clearance - endTrim;
+            }
+            else
+            {
+                // Annotations below the line can still share their space with the next line or with the padding of this block.
+                blockOffset += LayoutUnit.Max(result.AnnotationOverflow, clearance);
+                annotationSpace = result.AnnotationOverflow > LayoutUnit.Zero
+                    ? -(result.AnnotationOverflow - clearance).ClampNegativeToZero()
+                    : result.AnnotationSpace;
+            }
         }
 
         var margins = result.EndMarginStrut;
@@ -466,10 +629,20 @@ internal sealed partial class BlockLayoutAlgorithm
             {
                 NotifyMarginStrutModified();
             }
+
+            if (result.FindBlockToken() is { IsAtBlockEnd: false })
+            {
+                // The margin belongs to the last fragment.
+                margins = default;
+            }
         }
 
+        margins = _marginTrims.Update(child, result.IsSelfCollapsing, margins);
         var hadClearance = hasSelfCollapsingClearance || (position.HadSelfCollapsingClearance && result.IsSelfCollapsing);
-        return new InflowPosition(blockOffset, margins, hadClearance);
+        var siblingSpace = child is not null && _space.SharesAnnotationSpace
+            ? annotationSpace.ClampNegativeToZero()
+            : LayoutUnit.Zero;
+        return new InflowPosition(blockOffset, margins, hadClearance, annotationSpace, siblingSpace);
     }
 
     private bool HasClearancePastFloats(LayoutBox child)
@@ -511,7 +684,7 @@ internal sealed partial class BlockLayoutAlgorithm
             return false;
         }
 
-        ListMarkers.Add(marker, markerResult, _borderPadding, _childAvailableSize, baseline, ref offset, _builder);
+        ListMarkers.Add(marker, markerResult, _edges, _childAvailableSize, baseline, _textTrims.HasStart, ref offset, _builder);
         return true;
     }
 
@@ -520,6 +693,9 @@ internal sealed partial class BlockLayoutAlgorithm
         var marker = _builder.ListMarker!;
         _builder.ListMarker = null;
         var result = ListMarkers.Layout(marker, _box, _space);
+
+        // The margins before an item that lacks lines count again after it, as in Chrome. With other ones, the cached result is wrong.
+        NotifyMarginStrutModified();
         if (!ResolveBlockOffset(ref position))
         {
             return false;

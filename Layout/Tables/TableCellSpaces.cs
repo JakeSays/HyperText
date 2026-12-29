@@ -17,7 +17,7 @@ namespace Std.Html.Layout.Tables;
 // Creates the space for a cell.
 internal static class TableCellSpaces
 {
-    // The height is indefinite as long as the row does not have one.
+    // The height is indefinite until that of the row is known.
     public static ConstraintSpace Create(
         LayoutTableCell cell,
         ComputedStyle tableStyle,
@@ -41,15 +41,31 @@ internal static class TableCellSpaces
         builder.IsFixedBlockSize = !blockSize.IsIndefinite;
         builder.IsInitialBlockSizeIndefinite = isInitialBlockSizeIndefinite;
         var hasSharedBorders = tableStyle.List.BorderCollapse is CssValueKeyword.Collapse;
-        var isParallel = tableStyle.Direction.IsParallelTo(style.Direction);
+        var cellBaseline = tableStyle.Direction.IsParallelTo(style.Direction)
+            ? baseline
+            : null;
         var space = builder.Build();
         space.TableCell = new TableCellConstraints(
             style.Direction.ToLogical(tableStyle.Direction.ToPhysical(borders)),
             startColumn,
-            isParallel ? baseline : null,
+            cellBaseline,
             hasSharedBorders,
             !hasSharedBorders && style.List.EmptyCells is CssValueKeyword.Hide,
-            hasTableBlockSize || style.LogicalHeight.IsPixels);
+            hasTableBlockSize || style.LogicalHeight.IsPixels,
+            AreAllHidden(columns.AsSpan(startColumn, endColumn - startColumn + 1)));
         return space;
+    }
+
+    private static bool AreAllHidden(ReadOnlySpan<TableColumnLocation> columns)
+    {
+        foreach (var column in columns)
+        {
+            if (!column.IsCollapsed)
+            {
+                return false;
+            }
+        }
+
+        return true;
     }
 }

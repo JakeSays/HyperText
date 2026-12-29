@@ -59,9 +59,10 @@ internal static partial class LegacyAttributes
             case HtmlTag.Hr:
                 return AddLineAttribute(element, attribute, output);
             case HtmlTag.Br when name is HtmlAttribute.Clear:
-                output.AddText(CssPropertyId.Clear, IsWord(attribute.Value, "all")
+                var clear = IsWord(attribute.Value, "all")
                     ? "both"
-                    : attribute.Value);
+                    : attribute.Value;
+                output.AddText(CssPropertyId.Clear, clear);
                 return true;
             case HtmlTag.Ul when name is HtmlAttribute.Type:
             case HtmlTag.Ol when name is HtmlAttribute.Type:

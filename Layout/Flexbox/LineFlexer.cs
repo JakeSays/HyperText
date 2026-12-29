@@ -9,8 +9,8 @@ using Std.Html.Layout.Geometry;
 
 namespace Std.Html.Layout.Flexbox;
 
-// Distributes the free space of a line to its items, or takes the missing space away from them. The size of each item has
-// limits, so this can take several rounds.
+// Distributes the free space of a line to its items, or removes the missing space from them. The size of each item has
+// limits, so this can need several rounds.
 internal sealed class LineFlexer
 {
     private readonly List<FlexItem> _items;
@@ -101,7 +101,7 @@ internal sealed class LineFlexer
     // Returns true if another round is necessary.
     private bool Distribute()
     {
-        // Factors with a sum below one only take a part of the free space.
+        // Factors with a sum below one only use a part of the free space.
         if (_factorSum is > 0 and < 1)
         {
             var part = LayoutUnit.FromPixels(_initialFreeSpace.ToDouble() * _factorSum);
@@ -119,7 +119,7 @@ internal sealed class LineFlexer
             return false;
         }
 
-        // Each item takes its share of what the items after it left, so nothing gets lost by rounding.
+        // Each item gets its share of the space that is still left, so nothing gets lost by rounding.
         var violationSum = LayoutUnit.Zero;
         for (var i = _items.Count; i >= 1; i--)
         {

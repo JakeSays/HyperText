@@ -5,11 +5,7 @@
 
 using System;
 using System.Numerics;
-using Std.Html.Css;
-using Std.Html.Css.Colors;
-using Std.Html.Css.Values;
 using Std.Html.Dom.Elements;
-using Std.Html.Layout.Boxes;
 using Std.Html.Layout.Forms;
 using Std.Html.Layout.Fragments;
 using Std.Html.Layout.Geometry;
@@ -18,6 +14,7 @@ using Std.Html.Painting.Backgrounds;
 using Std.Html.Painting.Boxes;
 using Std.Html.Painting.Display;
 using Std.Html.Painting.Geometry;
+using Std.Html.Painting.Scrolling;
 using Std.Html.Style;
 using Std.Html.Style.Values;
 
@@ -27,19 +24,15 @@ namespace Std.Html.Painting.Forms;
 internal sealed class ControlPainter
 {
     private const float CheckMarkSize = 13;
-    private const float TrackThickness = 8;
-    private const float ThumbThickness = 16;
     private const float FieldRadius = 2;
-    private const float TrackRadius = 40;
-
-    // Below this difference between the accent color and the color around it, the other design has better colors.
-    private const float SmallestContrast = 3;
 
     private readonly DisplayListBuilder _list;
+    private readonly TrackPainter _tracks;
 
     public ControlPainter(DisplayListBuilder list)
     {
         _list = list;
+        _tracks = new TrackPainter(list);
     }
 
     // Whether the border of the style is also visible. For most fields, the theme draws another one.
@@ -98,11 +91,22 @@ internal sealed class ControlPainter
             : PaintRect.Snap(rect);
     }
 
-    // Draws the background and the border of a field if the theme defines them.
-    public void Draw(BoxFragment box, PaintRect rect)
+    // The width of a line of the theme in whole pixels
+    public static float GetLineWidth(float width, float zoom)
+    {
+        return MathF.Max(MathF.Floor(width * zoom), 1);
+    }
+
+    public static RoundedRect Round(PaintRect rect, float radius)
+    {
+        return new RoundedRect(rect, new CornerRadii(radius)).ConstrainRadii();
+    }
+
+    // Draws the background and the border of a field if the theme defines them. The rectangle consists of whole pixels, in contrast to the offset, which is the
+    // place of the field on the page.
+    public void Draw(BoxFragment box, PaintRect rect, PhysicalOffset offset)
     {
         var style = box.Style;
-        var colors = FindColors(box);
         switch (style.Rare.ControlAppearance)
         {
             case ControlAppearance.CheckBox:
@@ -114,33 +118,35 @@ internal sealed class ControlPainter
             case ControlAppearance.Button:
             case ControlAppearance.PushButton:
             case ControlAppearance.ColorButton:
-                DrawButton(rect, style, colors);
+                DrawButton(rect, style, ControlColorFinder.Find(box));
                 break;
             case ControlAppearance.TextField:
             case ControlAppearance.TextArea:
             case ControlAppearance.SearchField:
-                DrawTextField(rect, style, colors, true);
+                DrawTextField(rect, style, ControlColorFinder.Find(box), true);
                 break;
             case ControlAppearance.MenuList:
                 if (!BorderShapes.HasRadius(style))
                 {
-                    DrawTextField(rect, style, colors, !style.Borders.IsZero);
+                    DrawTextField(rect, style, ControlColorFinder.Find(box), !style.Borders.IsZero);
                 }
 
                 DrawArrow(box, rect);
                 break;
             case ControlAppearance.ProgressBar:
-                DrawProgress(box, rect);
+                _tracks.DrawProgress(box, rect);
                 break;
             case ControlAppearance.Slider:
-                DrawSlider(box, rect);
+                _tracks.DrawSlider(box, rect, offset);
                 break;
             case ControlAppearance.SliderThumb:
-                DrawThumb(box, rect);
+                _tracks.DrawThumb(box, rect);
                 break;
             case ControlAppearance.SearchCancelButton:
+                DrawCancelMark(FindContentRect(box, rect), ControlColorFinder.Find(box));
+                break;
             case ControlAppearance.SpinButton:
-                // These are only visible while the user edits the field.
+                DrawSpinButton(box, rect);
                 break;
             default:
                 throw new ArgumentException("The theme does not draw this field.", nameof(box));
@@ -156,14 +162,32 @@ internal sealed class ControlPainter
                 DrawArrow(box, rect);
                 break;
             case ControlAppearance.CalendarButton:
-                ControlSymbols.DrawCalendar(_list, FindContentRect(box, rect), FindColors(box).Symbol);
+                ControlSymbols.DrawCalendar(_list, FindContentRect(box, rect), ControlColorFinder.Find(box).Symbol);
                 break;
             case ControlAppearance.ClockButton:
-                ControlSymbols.DrawClock(_list, FindContentRect(box, rect), FindColors(box).Symbol);
+                ControlSymbols.DrawClock(_list, FindContentRect(box, rect), ControlColorFinder.Find(box).Symbol);
+                break;
+            case ControlAppearance.None:
+            case ControlAppearance.Button:
+            case ControlAppearance.PushButton:
+            case ControlAppearance.ColorButton:
+            case ControlAppearance.CheckBox:
+            case ControlAppearance.RadioButton:
+            case ControlAppearance.ListBox:
+            case ControlAppearance.MenuList:
+            case ControlAppearance.Meter:
+            case ControlAppearance.ProgressBar:
+            case ControlAppearance.SearchField:
+            case ControlAppearance.TextField:
+            case ControlAppearance.TextArea:
+            case ControlAppearance.Slider:
+            case ControlAppearance.SliderThumb:
+            case ControlAppearance.SearchCancelButton:
+            case ControlAppearance.SpinButton:
+                // These are complete already.
                 break;
             default:
-                // All other fields are complete already.
-                break;
+                throw new ArgumentException("The appearance is not defined.", nameof(box));
         }
     }
 
@@ -175,68 +199,6 @@ internal sealed class ControlPainter
             rect.Top + edges.Top.ToSingle(),
             rect.Right - edges.Right.ToSingle(),
             rect.Bottom - edges.Bottom.ToSingle());
-    }
-
-    private static bool IsDisabled(BoxFragment box)
-    {
-        return box.Node.Source is HtmlElement { IsActuallyDisabled: true };
-    }
-
-    private static ControlColors FindColors(BoxFragment box)
-    {
-        return ControlColors.Find(box.Style.IsDark, IsDisabled(box));
-    }
-
-    // The colors for the neighborhood of the accent color. If the difference is too small, those of the other design are better.
-    private static ControlColors FindColors(BoxFragment box, bool isOnFill)
-    {
-        var colors = FindColors(box);
-        if (FindAccent(box) is not { } accent)
-        {
-            return colors;
-        }
-
-        var isDark = box.Style.IsDark;
-        var otherColors = ControlColors.Find(!isDark, false);
-        var contrast = GetContrast(accent, isOnFill ? colors.UsualFill : colors.UsualBackground);
-        var otherContrast = GetContrast(accent, isOnFill ? otherColors.UsualFill : otherColors.UsualBackground);
-        return contrast < SmallestContrast && contrast < otherContrast
-            ? otherColors
-            : colors;
-    }
-
-    private static float GetContrast(PaintColor first, PaintColor second)
-    {
-        const float Offset = 0.05f;
-        var firstLuminance = first.GetLuminance() + Offset;
-        var secondLuminance = second.GetLuminance() + Offset;
-        return firstLuminance > secondLuminance
-            ? firstLuminance / secondLuminance
-            : secondLuminance / firstLuminance;
-    }
-
-    // The property "accent-color", or null if the document does not define it. A disabled field always has the usual color.
-    private static PaintColor? FindAccent(BoxFragment box)
-    {
-        var style = box.Style;
-        if (IsDisabled(box) || style.User.AccentColor is CssKeywordValue { Keyword: CssValueKeyword.Auto })
-        {
-            return null;
-        }
-
-        return CssColorComputer.FindColor(style.User.AccentColor, style.Resolve(style.Text.Color)) is { } color
-            ? PaintColor.Create(color).WithAlpha(1)
-            : null;
-    }
-
-    private static float GetLineWidth(float width, float zoom)
-    {
-        return MathF.Max(MathF.Floor(width * zoom), 1);
-    }
-
-    private static RoundedRect Round(PaintRect rect, float radius)
-    {
-        return new RoundedRect(rect, new CornerRadii(radius)).ConstrainRadii();
     }
 
     private void DrawButton(PaintRect rect, ComputedStyle style, ControlColors colors)
@@ -311,13 +273,17 @@ internal sealed class ControlPainter
         var isUndefined = input is { IsIndeterminate: true };
         var isChecked = input is { IsChecked: true };
         var colors = isChecked
-            ? FindColors(box, false)
-            : FindColors(box);
+            ? ControlColorFinder.FindForAccent(box, false)
+            : ControlColorFinder.Find(box);
+        var accent = ControlColorFinder.FindAccent(box, colors, colors.Accent);
+        var borderColor = isChecked
+            ? accent
+            : colors.Border;
         var mark = BeginMark(box, rect);
-        var isVisible = DrawMarkBase(box, mark, FieldRadius, colors, isChecked, !isChecked && !isUndefined);
+        var isVisible = DrawMarkBase(mark, FieldRadius, colors, borderColor, !isChecked && !isUndefined);
         if (isVisible && (isChecked || isUndefined))
         {
-            _list.Fill(Round(mark, FieldRadius), FindAccent(box) ?? colors.Accent);
+            _list.Fill(Round(mark, FieldRadius), accent);
         }
 
         if (isVisible && isUndefined)
@@ -343,27 +309,28 @@ internal sealed class ControlPainter
         const float DotEdge = 0.2f;
         var isChecked = box.Node.Source is InputElement { IsChecked: true };
         var colors = isChecked
-            ? FindColors(box, false)
-            : FindColors(box);
+            ? ControlColorFinder.FindForAccent(box, false)
+            : ControlColorFinder.Find(box);
+        var accent = ControlColorFinder.FindAccent(box, colors, colors.Accent);
+        var borderColor = isChecked
+            ? accent
+            : colors.Border;
         var mark = BeginMark(box, rect);
         var radius = mark.Width / 2;
-        if (DrawMarkBase(box, mark, radius, colors, isChecked, true) && isChecked)
+        if (DrawMarkBase(mark, radius, colors, borderColor, true) && isChecked)
         {
-            _list.Fill(Round(mark.Expand(-mark.Width * DotEdge), radius), FindAccent(box) ?? colors.Accent);
+            _list.Fill(Round(mark.Expand(-mark.Width * DotEdge), radius), accent);
         }
 
         _list.Restore();
     }
 
     // Draws the background and the border of a check box or radio button. Returns false if nothing else has room in it.
-    private bool DrawMarkBase(BoxFragment box, PaintRect mark, float radius, ControlColors colors, bool isChecked, bool hasBorder)
+    private bool DrawMarkBase(PaintRect mark, float radius, ControlColors colors, PaintColor borderColor, bool hasBorder)
     {
         const float SmallestSize = 2;
         const float BackgroundInset = 0.2f;
         const float HalfLine = 0.5f;
-        var borderColor = isChecked
-            ? FindAccent(box) ?? colors.Accent
-            : colors.Border;
         if (mark.Width <= SmallestSize)
         {
             _list.Fill(mark, borderColor);
@@ -384,6 +351,67 @@ internal sealed class ControlPainter
         }
 
         return true;
+    }
+
+    // The cross that clears a search field. It is a bit smaller than the box, and its lines end with right angles.
+    private void DrawCancelMark(PaintRect rect, ControlColors colors)
+    {
+        const float LineEnd = 0.39f;
+        const float LineEdge = 0.08f;
+        const float Crossing = 2 * LineEdge;
+        const float Outside = LineEnd + LineEdge;
+        const float Inside = LineEnd - LineEdge;
+        ReadOnlySpan<Vector2> corners =
+        [
+            new(-Inside, -Outside), new(0, -Crossing), new(Inside, -Outside), new(Outside, -Inside), new(Crossing, 0), new(Outside, Inside),
+            new(Inside, Outside), new(0, Crossing), new(-Inside, Outside), new(-Outside, Inside), new(-Crossing, 0), new(-Outside, -Inside),
+        ];
+        var size = MathF.Min(rect.Width, rect.Height);
+        var points = new Vector2[corners.Length];
+        for (var i = 0; i < points.Length; i++)
+        {
+            points[i] = rect.Center + (corners[i] * size);
+        }
+
+        _list.Save();
+        _list.ClipPolygon(points, true);
+        _list.Fill(rect, new LinearGradientFill(default, new Vector2(0, rect.Height), colors.CancelMark, GradientSpread.Pad), rect.TopLeft);
+        _list.Restore();
+    }
+
+    // The two arrows of a field for numbers. The upper one increases the number, or the right one in vertical text.
+    private void DrawSpinButton(BoxFragment box, PaintRect rect)
+    {
+        var state = ControlColorFinder.FindState(box);
+        var isAtIncrease = box.Node.Tree.Engine.IsAtIncrease;
+        var increaseState = isAtIncrease
+            ? state
+            : ControlState.Normal;
+        var decreaseState = isAtIncrease
+            ? ControlState.Normal
+            : state;
+        var colors = new ScrollbarColors(box.Style);
+        if (box.Style.Direction.IsHorizontal)
+        {
+            var height = MathF.Floor(rect.Height / 2);
+            var up = PaintRect.FromSize(rect.Left, rect.Top, rect.Width, height);
+            DrawSpinArrow(up, false, true, increaseState, colors);
+            DrawSpinArrow(up.Move(0, height), false, false, decreaseState, colors);
+            return;
+        }
+
+        var width = MathF.Floor(rect.Width / 2);
+        var left = PaintRect.FromSize(rect.Left, rect.Top, width, rect.Height);
+        DrawSpinArrow(left, true, true, decreaseState, colors);
+        DrawSpinArrow(left.Move(width, 0), true, false, increaseState, colors);
+    }
+
+    private void DrawSpinArrow(PaintRect rect, bool isHorizontal, bool isBack, ControlState state, ScrollbarColors colors)
+    {
+        var color = state is ControlState.Hovered or ControlState.Pressed
+            ? colors.HoveredThumb
+            : colors.Thumb;
+        ArrowButtonPainter.Draw(_list, rect, isHorizontal, isBack, state is ControlState.Pressed, colors.Track, color);
     }
 
     // The arrow at the end of a list that only displays one option
@@ -448,157 +476,5 @@ internal sealed class ControlPainter
             ? PaintPath.CreateLines([arrow.TopRight, new Vector2(arrow.Left, middle), arrow.BottomRight])
             : PaintPath.CreateLines([arrow.TopLeft, new Vector2(arrow.Right, middle), arrow.BottomLeft]);
         _list.DrawPath(path, PaintColor.Create(style.Resolve(style.Text.Color)), LineWidth);
-    }
-
-    // The part of a slider or bar around its center line. The end is the place up to which the value reaches, or null for all.
-    private static PaintRect AlignTrack(PaintRect rect, bool isHorizontal, bool isReversed, float thickness, float? end = null)
-    {
-        var half = thickness / 2;
-        var center = rect.Center;
-        if (isHorizontal)
-        {
-            var left = end is { } leftEnd && isReversed
-                ? leftEnd + half
-                : rect.Left;
-            var right = end is { } rightEnd && !isReversed
-                ? rightEnd + half
-                : rect.Right;
-            return new PaintRect(left, MathF.Max(rect.Top, center.Y - half), right, MathF.Min(rect.Bottom, center.Y + half));
-        }
-
-        var top = end is { } topEnd && isReversed
-            ? topEnd + half
-            : rect.Top;
-        var bottom = end is { } bottomEnd && !isReversed
-            ? bottomEnd + half
-            : rect.Bottom;
-        return new PaintRect(MathF.Max(rect.Left, center.X - half), top, MathF.Min(rect.Right, center.X + half), bottom);
-    }
-
-    private void DrawSlider(BoxFragment box, PaintRect rect)
-    {
-        var style = box.Style;
-        var isHorizontal = style.Direction.IsHorizontal;
-        var isReversed = style.Direction.HasReversedLines;
-        var colors = IsDisabled(box)
-            ? FindColors(box)
-            : FindColors(box, true);
-        var thickness = TrackThickness * style.EffectiveZoom;
-        var track = AlignTrack(rect, isHorizontal, isReversed, thickness);
-
-        // The button covers the ends of the track completely.
-        track = isHorizontal
-            ? new PaintRect(track.Left + 1, track.Top, track.Right - 1, track.Bottom)
-            : new PaintRect(track.Left, track.Top + 1, track.Right, track.Bottom - 1);
-        var shape = Round(track, TrackRadius);
-        _list.Fill(shape, colors.Fill);
-        var thumb = FindThumb(box, default);
-        var end = isHorizontal
-            ? rect.Left + thumb.X
-            : rect.Top + thumb.Y;
-        _list.Save();
-        _list.Clip(new RoundedRect(AlignTrack(rect, isHorizontal, isReversed, thickness, end)));
-        _list.Fill(shape, FindAccent(box) ?? colors.SliderAccent);
-        _list.Restore();
-        DrawTrackBorder(track, style, colors);
-    }
-
-    private void DrawThumb(BoxFragment box, PaintRect rect)
-    {
-        const float Inset = 0.5f;
-        var radius = MathF.Max(rect.Width, rect.Height) / 2;
-        var colors = IsDisabled(box)
-            ? FindColors(box)
-            : FindColors(box, true);
-        _list.Fill(Round(rect.Expand(-Inset), radius), FindAccent(box) ?? colors.SliderAccent);
-    }
-
-    private void DrawTrackBorder(PaintRect track, ComputedStyle style, ControlColors colors)
-    {
-        var width = GetLineWidth(1, style.EffectiveZoom);
-        _list.DrawOutline(Round(track.Expand(-width / 2), TrackRadius), width, null, colors.SliderBorder);
-    }
-
-    // The place of the button in the slider. Without a button, the value starts at the start.
-    private static Vector2 FindThumb(BoxFragment box, Vector2 offset)
-    {
-        foreach (var child in box.Children)
-        {
-            var childOffset = offset + new Vector2(child.Offset.Left.ToSingle(), child.Offset.Top.ToSingle());
-            if (child.Fragment.Node is LayoutBlock { Traits.ThumbPosition: not null })
-            {
-                return new Vector2(MathF.Round(childOffset.X, MidpointRounding.AwayFromZero), MathF.Round(childOffset.Y, MidpointRounding.AwayFromZero));
-            }
-
-            var thumb = FindThumb(child.Fragment, childOffset);
-            if (thumb != Vector2.Zero)
-            {
-                return thumb;
-            }
-        }
-
-        return Vector2.Zero;
-    }
-
-    private void DrawProgress(BoxFragment box, PaintRect rect)
-    {
-        // The length of the moving part if the end is not known
-        const float ActivityBlockCount = 5;
-        const float SmallestLength = 2;
-        if (rect.IsEmpty)
-        {
-            return;
-        }
-
-        var style = box.Style;
-        var isHorizontal = style.Direction.IsHorizontal;
-        var colors = FindColors(box, true);
-        var thickness = (isHorizontal ? rect.Height : rect.Width) * TrackThickness / ThumbThickness;
-        var track = AlignTrack(rect, isHorizontal, false, thickness);
-        var shape = Round(track, TrackRadius);
-        _list.Save();
-        if (style.Direction.HasReversedLines)
-        {
-            var center = new Vector3(rect.Center, 0);
-            _list.Transform(isHorizontal
-                ? Matrix4x4.CreateScale(-1, 1, 1, center)
-                : Matrix4x4.CreateScale(1, -1, 1, center));
-        }
-
-        _list.Fill(shape, colors.Fill);
-        var position = box.Node.Source is ProgressElement progress
-            ? progress.Position
-            : 0;
-        var isKnown = position >= 0;
-        var fullLength = isHorizontal
-            ? rect.Width
-            : rect.Height;
-        var length = isKnown
-            ? MathF.Truncate((float)(fullLength * position))
-            : MathF.Truncate(fullLength / ActivityBlockCount);
-        if (length > 0)
-        {
-            length = MathF.Max(length, SmallestLength);
-        }
-
-        var valueRect = isHorizontal
-            ? PaintRect.FromSize(rect.Left, rect.Top, length, rect.Height)
-            : PaintRect.FromSize(rect.Left, rect.Top, rect.Width, length);
-        var value = AlignTrack(valueRect, isHorizontal, false, thickness);
-        var accent = FindAccent(box) ?? colors.Accent;
-        if (isKnown)
-        {
-            _list.Save();
-            _list.Clip(shape);
-            _list.Fill(value, accent);
-            _list.Restore();
-        }
-        else
-        {
-            _list.Fill(Round(value, TrackRadius), accent);
-        }
-
-        DrawTrackBorder(track, style, colors);
-        _list.Restore();
     }
 }

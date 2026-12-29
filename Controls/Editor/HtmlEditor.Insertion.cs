@@ -121,7 +121,7 @@ public sealed partial class HtmlEditor
             if (page.Text.FindBox(node) is LayoutBlock { LatestResult: { } result })
             {
                 var box = result.Box;
-                var width = box.Size.Width - box.Borders.HorizontalSum - box.Padding.HorizontalSum;
+                var width = box.Size.Width - box.Borders.HorizontalSum - box.ScrollbarRoom.HorizontalSum - box.Padding.HorizontalSum;
                 return width.ToSingle() / page.Tree.PageScale;
             }
         }

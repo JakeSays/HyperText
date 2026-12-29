@@ -51,7 +51,8 @@ internal static class ImageAddresses
         {
             var isAddress = attribute.Name.Attribute switch
             {
-                HtmlAttribute.Src => element is ImageElement or InputElement,
+                HtmlAttribute.Src => element is ImageElement or InputElement or EmbedElement,
+                HtmlAttribute.Data => element is ObjectElement,
                 HtmlAttribute.Href => element is SvgImageElement,
                 HtmlAttribute.Background => true,
                 HtmlAttribute.Poster => true,

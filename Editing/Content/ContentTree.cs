@@ -2,8 +2,10 @@ using System.Collections.Generic;
 using Std.Html.Css;
 using Std.Html.Dom;
 using Std.Html.Dom.Elements;
+using Std.Html.Dom.MathMl;
 using Std.Html.Dom.Svg;
 using Std.Html.Style;
+using Std.Html.Style.Environment;
 using Std.Html.Style.Rules;
 
 namespace Std.Html.Editing.Content;
@@ -17,14 +19,33 @@ internal sealed class ContentTree
     // Texts and pictures that a person cannot see, although they have a normal style, for example because they are cut off. This needs the
     // layout, so the caller has to find them.
     private readonly HashSet<Node> _hiddenNodes;
+    private int _depth;
+    private long _depthChangeCount;
 
     // The element that contains the whole message
     public Element Root { get; }
 
     public Document Document => Root.Document;
 
+    // The level of the deepest element in the message. Several buttons need it after each change.
+    public int Depth
+    {
+        get
+        {
+            if (_depth == 0 || _depthChangeCount != Document.ChangeCount)
+            {
+                _depth = NestingLevels.FindDeepest(Root);
+                _depthChangeCount = Document.ChangeCount;
+            }
+
+            return _depth;
+        }
+    }
+
     // The counter styles and the like from the style sheets
     public StyleDefinitions Definitions => _styles.Definitions;
+
+    public StyleEnvironment Environment => _styles.Environment;
 
     public ContentTree(StyleEngine styles, Element root)
         : this(styles, root, [])
@@ -189,9 +210,13 @@ internal sealed class ContentTree
         }
 
         // Each item of a flexbox is a column or a row of its own.
-        return element.ParentElement is { } parent
-            && parent != Root
-            && GetStyle(parent).Box.Display.Inside is CssValueKeyword.Flex or CssValueKeyword.Grid or CssValueKeyword.WebkitBox;
+        return element.ParentElement is { } parent && parent != Root && HasColumns(parent);
+    }
+
+    // Whether the style of an element puts its children beside each other.
+    public bool HasColumns(Element element)
+    {
+        return GetStyle(element).Box.Display.Inside is CssValueKeyword.Flex or CssValueKeyword.Grid or CssValueKeyword.WebkitBox;
     }
 
     // Whether an element is a part of a table that contains text.
@@ -239,6 +264,7 @@ internal sealed class ContentTree
             case InlineFrameElement:
             case EmbedElement:
             case ObjectElement:
+            case MathMlElement { Name.LocalName: "math" }:
                 return true;
             default:
                 return false;

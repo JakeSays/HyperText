@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using Std.Html.Dom;
 using Std.Html.Dom.Elements;
 using Std.Html.Editing.Commands;
 using Std.Html.Editing.Content;
@@ -24,6 +23,11 @@ internal sealed class TableSelection
     // Finds the innermost table that contains the whole selection, or null.
     public static TableSelection? Find(EditSession session)
     {
+        if (session.FindCells() is { } range)
+        {
+            return new TableSelection(range.Grid.Table, range.Cells.ConvertAll(static cell => cell.Element));
+        }
+
         var paragraphs = new BlockEditor(session).FindSelected();
         if (paragraphs.Count == 0)
         {
@@ -46,26 +50,12 @@ internal sealed class TableSelection
         var cells = new List<TableCellElement>();
         foreach (var paragraph in paragraphs)
         {
-            if (FindCell(table, paragraph.Block) is { } cell && (cells.Count == 0 || cells[^1] != cell))
+            if (CellRange.FindCell(table, paragraph.Block) is { } cell && (cells.Count == 0 || cells[^1] != cell))
             {
                 cells.Add(cell);
             }
         }
 
         return cells;
-    }
-
-    // The cell of a table that contains an element, which can also be in an inner table
-    private static TableCellElement? FindCell(TableElement table, Element element)
-    {
-        for (var current = element; current is not null && current != table; current = current.ParentElement)
-        {
-            if (current is TableCellElement { Parent: TableRowElement row } cell && (row.Parent == table || row.Parent?.Parent == table))
-            {
-                return cell;
-            }
-        }
-
-        return null;
     }
 }

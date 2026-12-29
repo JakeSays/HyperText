@@ -4,6 +4,7 @@ using System.Numerics;
 using Std.Html.Painting.Filters;
 using Std.Html.Painting.Geometry;
 using Std.Html.Painting.Pages;
+using Std.Html.Painting.Skia;
 
 namespace Std.Html.Painting.Display;
 
@@ -12,8 +13,7 @@ internal sealed class DisplayListBuilder
 {
     private readonly List<PaintStep> _steps = [];
 
-    // For each open save step or layer: its index, and the number of drawing steps before it
-    private readonly Stack<(int Index, int DrawingCount)> _openSteps = new();
+    private readonly Stack<OpenStep> _openSteps = new();
     private int _drawingCount;
 
     private readonly RenderingLimits _limits;
@@ -22,6 +22,7 @@ internal sealed class DisplayListBuilder
     private long _shapeCount;
     private long _innerShapeCount;
     private int _depth;
+    private bool _hasBackdrop;
 
     // An image or a pattern that would exceed the limits is left out.
     public DisplayListBuilder(RenderingLimits limits)
@@ -32,6 +33,35 @@ internal sealed class DisplayListBuilder
     public DisplayList Build()
     {
         return new DisplayList([.. _steps], _shapeCount, _depth);
+    }
+
+    public DisplayListMark Mark()
+    {
+        return new DisplayListMark(_steps.Count, _shapeCount, _drawingCount);
+    }
+
+    // Removes everything after a mark and returns it as a list of its own. All layers and saved states since the mark must be complete.
+    public DisplayList Cut(DisplayListMark start)
+    {
+        var content = _drawingCount == start.DrawingCount
+            ? DisplayList.Empty
+            : new DisplayList([.. _steps.GetRange(start.StepCount, _steps.Count - start.StepCount)], _shapeCount - start.ShapeCount, _depth);
+        _steps.RemoveRange(start.StepCount, _steps.Count - start.StepCount);
+        _shapeCount = start.ShapeCount;
+        _drawingCount = start.DrawingCount;
+        return content;
+    }
+
+    // Whether the limits allow to draw a list once more.
+    public bool AllowsCopy(DisplayList list)
+    {
+        if (_innerShapeCount + list.ShapeCount > _limits.MaximumShapeCount)
+        {
+            return false;
+        }
+
+        _innerShapeCount += list.ShapeCount;
+        return true;
     }
 
     public void Add(DrawingStep step)
@@ -53,6 +83,29 @@ internal sealed class DisplayListBuilder
         _steps.Add(step);
     }
 
+    // Draws everything in another list at the current place.
+    public void Add(DisplayList list)
+    {
+        if (list.Steps.IsEmpty)
+        {
+            return;
+        }
+
+        _shapeCount += list.ShapeCount;
+        _depth = int.Max(_depth, list.Depth);
+        _drawingCount++;
+        _steps.AddRange(list.Steps);
+    }
+
+    public void Add(LinkStep link)
+    {
+        if (!link.Area.IsEmpty)
+        {
+            _drawingCount++;
+            _steps.Add(link);
+        }
+    }
+
     public void Fill(PaintRect rect, PaintColor color)
     {
         Fill(new RoundedRect(rect), color);
@@ -62,7 +115,7 @@ internal sealed class DisplayListBuilder
     {
         if (!shape.IsEmpty && !color.IsTransparent)
         {
-            Add(new FillStep(shape, new SolidFill(color), default, blur, hasSoftEdges));
+            Add(new FillStep(shape.FixPath(), new SolidFill(color), default, blur, hasSoftEdges));
         }
     }
 
@@ -86,6 +139,12 @@ internal sealed class DisplayListBuilder
         if (inner.IsEmpty)
         {
             Fill(outer, color, blur);
+            return;
+        }
+
+        if ((outer.NeedsPath || inner.NeedsPath) && SkiaPaths.Subtract(outer.CreatePath(), [inner.CreatePath()]) is { } path)
+        {
+            Fill(new RoundedRect(outer.Rect, path), color, blur);
             return;
         }
 
@@ -132,7 +191,7 @@ internal sealed class DisplayListBuilder
     {
         if (!color.IsTransparent)
         {
-            Add(new OutlineStep(shape, width, dashes, color, hasSoftEdges));
+            Add(new OutlineStep(shape.FixPath(), width, dashes, color, hasSoftEdges));
         }
     }
 
@@ -159,6 +218,47 @@ internal sealed class DisplayListBuilder
         Open(new LayerStep(1, PaintBlendMode.Normal, false, filter));
     }
 
+    // The next steps are on top of a changed copy of everything that is below them.
+    public void BeginLayer(float opacity, PaintBlendMode blendMode, Backdrop backdrop)
+    {
+        if (_innerShapeCount + backdrop.Filter.Weight > _limits.MaximumShapeCount)
+        {
+            BeginLayer(opacity, blendMode);
+            return;
+        }
+
+        _innerShapeCount += backdrop.Filter.Weight;
+        _hasBackdrop = true;
+        Open(new LayerStep(opacity, blendMode, backdrop: new Backdrop(backdrop.Filter, backdrop.Shape.FixPath())));
+    }
+
+    // If a layer since the last save step has a backdrop, the save step becomes a layer. The backdrop then only contains what was drawn since that step.
+    public void LimitBackdrops()
+    {
+        if (!_hasBackdrop)
+        {
+            return;
+        }
+
+        var index = _openSteps.Peek().Index;
+        if (_steps[index] is SaveStep && _steps.FindIndex(index, static step => step is LayerStep { Backdrop: not null }) >= 0)
+        {
+            _steps[index] = new LayerStep(1, PaintBlendMode.Normal);
+        }
+    }
+
+    // If something since the last save step mixes its colors with those behind it, the save step becomes a layer. The colors from before that step do not count then.
+    public void IsolateBlending()
+    {
+        var openStep = _openSteps.Peek();
+        if (openStep.HasBlending && _steps[openStep.Index] is SaveStep)
+        {
+            _steps[openStep.Index] = new LayerStep(1, PaintBlendMode.Normal);
+            _openSteps.Pop();
+            _openSteps.Push(new OpenStep(openStep.Index, openStep.DrawingCount, false));
+        }
+    }
+
     // Everything outside of the next steps disappears from the current layer.
     public void BeginMask()
     {
@@ -169,13 +269,19 @@ internal sealed class DisplayListBuilder
     // An empty mask still matters, because it hides everything.
     public void Restore()
     {
-        var (index, drawingCount) = _openSteps.Pop();
+        var openStep = _openSteps.Pop();
+        var index = openStep.Index;
         var hasEffect = _steps[index] is LayerStep layer
-            && (BlendModes.ChangesEmptyPlaces(layer.BlendMode) || layer.Filter is { HasOwnContent: true });
-        if (_drawingCount == drawingCount && !hasEffect)
+            && (BlendModes.ChangesEmptyPlaces(layer.BlendMode) || layer is { Filter.HasOwnContent: true } or { Backdrop: not null });
+        if (_drawingCount == openStep.DrawingCount && !hasEffect)
         {
             _steps.RemoveRange(index, _steps.Count - index);
             return;
+        }
+
+        if (_steps[index] is LayerStep { BlendMode: not (PaintBlendMode.Normal or PaintBlendMode.Mask) } || (openStep.HasBlending && _steps[index] is SaveStep))
+        {
+            MarkBlending();
         }
 
         _drawingCount++;
@@ -189,16 +295,15 @@ internal sealed class DisplayListBuilder
 
     public void Clip(RoundedRect shape)
     {
-        _steps.Add(new ClipStep(shape, false, true));
+        _steps.Add(new ClipStep(shape.FixPath(), false, true));
     }
 
-    // The edges of a rectangle are usually on whole pixels. The gaps in an underline are not, and Chrome cuts them without soft
-    // edges.
+    // The edges of a rectangle are usually on whole pixels. The gaps in an underline are not, but their edges are not soft in Chrome.
     public void ClipOut(RoundedRect shape)
     {
         if (!shape.IsEmpty)
         {
-            _steps.Add(new ClipStep(shape, true, shape.IsRounded));
+            _steps.Add(new ClipStep(shape.FixPath(), true, shape.IsRounded));
         }
     }
 
@@ -227,7 +332,34 @@ internal sealed class DisplayListBuilder
 
     private void Open(PaintStep step)
     {
-        _openSteps.Push((_steps.Count, _drawingCount));
+        _openSteps.Push(new OpenStep(_steps.Count, _drawingCount, false));
         _steps.Add(step);
+    }
+
+    private void MarkBlending()
+    {
+        if (_openSteps.TryPop(out var outerStep))
+        {
+            _openSteps.Push(new OpenStep(outerStep.Index, outerStep.DrawingCount, true));
+        }
+    }
+
+    // A save step or layer whose end is still missing
+    private readonly struct OpenStep
+    {
+        public int Index { get; }
+
+        // The number of drawing steps before it
+        public int DrawingCount { get; }
+
+        // Whether something in it mixes its colors with those behind it
+        public bool HasBlending { get; }
+
+        public OpenStep(int index, int drawingCount, bool hasBlending)
+        {
+            Index = index;
+            DrawingCount = drawingCount;
+            HasBlending = hasBlending;
+        }
     }
 }

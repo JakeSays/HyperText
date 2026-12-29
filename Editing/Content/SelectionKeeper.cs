@@ -27,7 +27,10 @@ internal sealed class SelectionKeeper
     public void Restore(NeighborJoiner? joiner = null)
     {
         var start = FindPosition(_start, joiner);
-        _session.Select(start, _isCollapsed ? start : FindPosition(_end, joiner));
+        var end = _isCollapsed
+            ? start
+            : FindPosition(_end, joiner);
+        _session.Select(start, end);
     }
 
     private Place FindPlace(DomPosition position)

@@ -15,14 +15,18 @@ internal sealed class ImageStep : DrawingStep
     // Whether enlarged pixels keep their sharp edges.
     public bool IsPixelated { get; }
 
+    // Whether the pixels at the edges must not mix with those around the part.
+    public bool IsSeparate { get; }
+
     public override DisplayList? InnerDrawing => Image.Drawing;
 
-    public ImageStep(PaintImage image, PaintRect source, PaintRect destination, bool isPixelated)
+    public ImageStep(PaintImage image, PaintRect source, PaintRect destination, bool isPixelated, bool isSeparate = false)
         : base(destination)
     {
         Image = image;
         Source = source;
         Destination = destination;
         IsPixelated = isPixelated;
+        IsSeparate = isSeparate;
     }
 }

@@ -176,7 +176,11 @@ internal readonly struct CssColor : IEquatable<CssColor>
                 channels with { Z = InterpolateHue(startChannels.Z, endChannels.Z, position, method.Hue) },
             _ => channels,
         };
-        var alpha = float.Lerp(completeStart.Alpha, completeEnd.Alpha, position);
+
+        // The interpolation of two equal numbers can be a little smaller than both, and the color would not be opaque anymore.
+        var alpha = completeStart.Alpha == completeEnd.Alpha
+            ? completeStart.Alpha
+            : float.Lerp(completeStart.Alpha, completeEnd.Alpha, position);
         var result = Create(
             method.Space,
             GetPart(channels.X, CssColorParts.First),
@@ -191,6 +195,15 @@ internal readonly struct CssColor : IEquatable<CssColor>
                 ? null
                 : number;
         }
+    }
+
+    // The color beside another one in a gradient, which replaces the missing parts. The result is null if nothing is missing.
+    public CssColor? Complete(CssColor neighbor, CssColorSpace space)
+    {
+        var converted = ConvertForInterpolation(space);
+        return converted.MissingParts is CssColorParts.None
+            ? null
+            : converted.FillFrom(neighbor.ConvertForInterpolation(space));
     }
 
     public CssColor MultiplyAlpha(float factor)
@@ -495,7 +508,8 @@ internal readonly struct CssColor : IEquatable<CssColor>
         {
             CssColorParts.First => new Vector3(1, alpha, alpha),
             CssColorParts.Third => new Vector3(alpha, alpha, 1),
-            _ => new Vector3(alpha),
+            CssColorParts.None => new Vector3(alpha),
+            _ => throw new InvalidOperationException("The hue is not at a possible place."),
         };
     }
 

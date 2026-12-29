@@ -1,8 +1,10 @@
 using System.Collections.Generic;
 using Std.Html.Layout.Boxes;
 using Std.Html.Layout.Constraints;
+using Std.Html.Layout.Floats;
 using Std.Html.Layout.Geometry;
 using Std.Html.Layout.Inline;
+using Std.Html.Layout.Ruby;
 using Std.Html.Layout.Text;
 using Std.Html.Style;
 
@@ -11,8 +13,14 @@ namespace Std.Html.Layout.Fragments;
 // Collects the result of the layout of a line.
 internal sealed class LineFragmentBuilder : FragmentBuilder
 {
+    private LayoutUnit? _spaceShortage;
+    private LayoutUnit _unbreakableSize;
+
     // The parts of the line. Their positions start at the top left corner of the line.
     public List<LineChild> Children { get; } = [];
+
+    // All ruby columns of the line, including those in annotations, or null
+    public List<PlacedRubyColumn>? Annotations { get; set; }
 
     public LineMetrics Metrics { get; set; } = LineMetrics.Empty;
 
@@ -23,28 +31,45 @@ internal sealed class LineFragmentBuilder : FragmentBuilder
     // Whether nothing is in the line, so it does not need any room.
     public bool IsEmpty { get; set; }
 
-    public bool HasNextLine { get; set; }
+    // Whether spaces at the end of the text are outside of the line.
+    public bool HasHangingSpaces { get; set; }
+
+    // Where the next line starts, or null if this is the last one.
+    public LineContinuation? Next { get; set; }
+
+    // Whether the line only contains a box that continues from the page before.
+    public bool IsInParallelFlow { get; set; }
 
     // Whether the line has the full width of the block and only contains text and boxes that are a part of the text.
     public bool IsIndependent { get; set; }
 
     public LayoutResult? BlockInInline { get; set; }
 
+    public override LayoutUnit? SpaceShortage => _spaceShortage;
+
+    public override LayoutUnit UnbreakableSize => _unbreakableSize;
+
     public LineFragmentBuilder(LayoutBlock block, ComputedStyle style, ConstraintSpace space)
         : base(block, style, space, space.Direction.LineDirection)
     {
     }
 
+    // Columns have to be high enough for the floating box, or have to become higher for it.
+    public void ReportFloat(PlacedFloat box)
+    {
+        _unbreakableSize = LayoutUnit.Max(_unbreakableSize, box.UnbreakableSize);
+        if (box.SpaceShortage is { } shortage)
+        {
+            _spaceShortage = LayoutUnit.Min(_spaceShortage ?? shortage, shortage);
+        }
+    }
+
     public LayoutResult Build()
     {
-        var index = 0;
-        while (index < Children.Count)
+        AddLineChildren(Children, 0, Children.Count, default, LineHeight);
+        if (Annotations is not null)
         {
-            var child = Children[index];
-            AddLineChild(child, default, LineHeight);
-            index += child.Count > 1
-                ? child.Count
-                : 1;
+            AddAnnotations(Annotations, default, LineHeight);
         }
 
         return new LayoutResult(this, LayoutStatus.Success, new LineFragment(this));

@@ -93,7 +93,7 @@ internal static class TableRowSizes
             return;
         }
 
-        // First, rows with a percentage get their height. What remains goes to the rows without a height, if there are some.
+        // First, rows with a percentage get their height. What remains goes to the rows that lack a height, if there are some.
         if (percentageRows.Count > 0)
         {
             var amount = LayoutUnit.Min(totalDeficit, rest);
@@ -228,7 +228,7 @@ internal static class TableRowSizes
         }
     }
 
-    // Sections without a height, or else those with one in pixels, or else those with a percentage.
+    // Sections that lack a height, or else those with one in pixels, or else those with a percentage.
     private static List<TableSectionSize> FindGrowingSections(List<TableSectionSize> sections, bool hasBody)
     {
         var candidates = hasBody

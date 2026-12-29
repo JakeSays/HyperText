@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using Std.Html.Css.Rules;
 using Std.Html.Layout.Boxes;
 using Std.Html.Style;
+using Std.Html.Style.Environment;
 using Std.Html.Style.Rules;
 
 namespace Std.Html.Layout.Lists;
@@ -41,15 +42,17 @@ internal sealed class CounterStyles
     private static readonly Lazy<FrozenDictionary<string, CounterStyle>> PredefinedStyles = new(CreatePredefinedStyles);
 
     private readonly StyleDefinitions _definitions;
+    private readonly MediaValueContext _context;
 
     // The styles of the document that were necessary until now
     private readonly Dictionary<string, CounterStyle> _styles = new(StringComparer.Ordinal);
 
     private static CounterStyle Decimal => PredefinedStyles.Value[DecimalName];
 
-    public CounterStyles(StyleDefinitions definitions)
+    public CounterStyles(StyleDefinitions definitions, StyleEnvironment environment)
     {
         _definitions = definitions;
+        _context = new MediaValueContext(environment);
     }
 
     // Every unknown name stands for the usual numbers.
@@ -71,7 +74,7 @@ internal sealed class CounterStyles
             {
                 for (var i = start; i < chain.Count; i++)
                 {
-                    _styles.Add(chain[i].Name, new CounterStyle(chain[i], Decimal, null, null));
+                    _styles.Add(chain[i].Name, new CounterStyle(chain[i], Decimal, null, null, _context));
                 }
 
                 chain.RemoveRange(start, chain.Count - start);
@@ -92,14 +95,14 @@ internal sealed class CounterStyles
 
         for (var i = chain.Count; i >= 1; i--)
         {
-            style = new CounterStyle(chain[i - 1], style, null, null);
+            style = new CounterStyle(chain[i - 1], style, null, null, _context);
             _styles.Add(chain[i - 1].Name, style);
         }
 
         return style ?? Decimal;
     }
 
-    // The text of a number, without the prefix and suffix. Styles can hand over the numbers that they do not cover.
+    // The text of a number, between the prefix and the suffix. Styles can hand over the numbers that they do not cover.
     public string CreateText(CounterStyle style, int number)
     {
         var text = style.FindText(number);
@@ -138,7 +141,7 @@ internal sealed class CounterStyles
             LayoutTextKind? symbol = Symbols.TryGetValue(definition.Name, out var knownSymbol)
                 ? knownSymbol
                 : null;
-            styles.Add(definition.Name, new CounterStyle(definition, extended, algorithm, symbol));
+            styles.Add(definition.Name, new CounterStyle(definition, extended, algorithm, symbol, null));
         }
 
         return styles.ToFrozenDictionary(StringComparer.Ordinal);

@@ -11,10 +11,12 @@ using Std.Html.Css.Properties;
 using Std.Html.Css.Values;
 using Std.Html.Layout.Boxes;
 using Std.Html.Layout.Constraints;
+using Std.Html.Layout.Fragmentation;
 using Std.Html.Layout.Fragments;
 using Std.Html.Layout.Geometry;
 using Std.Html.Layout.Lists;
 using Std.Html.Layout.Positions;
+using Std.Html.Layout.Ruby;
 using Std.Html.Layout.Sizing;
 using Std.Html.Layout.Styles;
 using Std.Html.Layout.Text;
@@ -28,8 +30,15 @@ internal sealed class InlineContent
 {
     private const char NoBreakSpace = '\u00A0';
 
+    // Only for the first line: the usual content of the block, the styles of the elements that the line changes, and the place of each character
+    // in the usual text. The last one is null if both texts have the same length.
+    private readonly InlineContent? _usualContent;
+    private readonly Dictionary<LayoutNode, ComputedStyle>? _lineStyles;
+    private readonly int[]? _origins;
+
     private bool _isPrepared;
     private TextMap? _map;
+    private LineCache? _lineCache;
 
     // The same text before the last change, as long as this one has never been laid out
     private InlineContent? _previous;
@@ -38,6 +47,12 @@ internal sealed class InlineContent
     public LayoutBlock Block { get; }
 
     public FontProvider Fonts => Block.Tree.Fonts;
+
+    // The style of the lines. This is that of the block, or that of "::first-line".
+    public ComputedStyle Style { get; }
+
+    // The same content with the styles of the first line, or null if this line looks like all others
+    public InlineContent? FirstLine { get; private set; }
 
     public List<InlineItem> Items { get; }
 
@@ -58,6 +73,18 @@ internal sealed class InlineContent
     // Whether each paragraph finds its direction from its text.
     public bool HasPlainTextDirection => Block.Style.Box.UnicodeBidi is CssValueKeyword.Plaintext;
 
+    // Whether an element has its edges in each of its lines, because of "box-decoration-break: clone".
+    public bool HasClonedEdges { get; }
+
+    // Whether the first line contains a letter with the property "initial-letter".
+    public bool HasInitialLetter { get; }
+
+    // Whether ruby annotations or emphasis marks need room above or below the lines.
+    public bool HasAnnotations { get; }
+
+    // Whether the content has ruby elements, even if they lack annotations.
+    public bool HasRuby { get; }
+
     // The direction of the first paragraph
     public bool IsRightToLeft { get; private set; }
 
@@ -72,18 +99,28 @@ internal sealed class InlineContent
         }
     }
 
+    // The lines from earlier attempts to find the height of columns
+    public LineCache LineCache => _lineCache ??= new LineCache();
+
     // Where the characters come from. Only the selection and the like need this, so it does not exist before.
     public TextMap Map => _map ??= CreateMap();
 
     public InlineContent(LayoutBlock block)
     {
         Block = block;
+
+        // The place beside an anchor does not matter for the content.
+        Style = block.OriginalStyle;
         var builder = new InlineItemsBuilder(block.Tree);
         builder.Add(block);
         Items = builder.Items;
         Text = builder.Text;
         IsBlockLevel = builder.IsBlockLevel;
         NeedsBidi = builder.NeedsBidi;
+        HasClonedEdges = builder.HasClonedEdges;
+        HasInitialLetter = builder.HasInitialLetter;
+        HasAnnotations = builder.HasAnnotations;
+        HasRuby = builder.HasRuby;
         KeepsImagesTogether = block.Tree.IsQuirksMode && block.Kind is LayoutBoxKind.TableCell && block.Style.LogicalWidth.IsKeyword;
         TextForMeasuring = KeepsImagesTogether
             ? ReplaceImages()
@@ -91,6 +128,40 @@ internal sealed class InlineContent
         if (block.Tree.KeepsBoxes)
         {
             ReplacePrevious();
+        }
+    }
+
+    // Creates the content for the first line. As in Chrome, "text-transform" changes the whole text, even if elements in it have another value.
+    private InlineContent(InlineContent usualContent, ComputedStyle style)
+    {
+        _usualContent = usualContent;
+        _isPrepared = true;
+        Block = usualContent.Block;
+        Style = style;
+        Text = usualContent.Text;
+        IsBlockLevel = usualContent.IsBlockLevel;
+        NeedsBidi = usualContent.NeedsBidi;
+        IsRightToLeft = usualContent.IsRightToLeft;
+        HasClonedEdges = usualContent.HasClonedEdges;
+        HasInitialLetter = usualContent.HasInitialLetter;
+        HasAnnotations = usualContent.HasAnnotations;
+        HasRuby = usualContent.HasRuby;
+        KeepsImagesTogether = usualContent.KeepsImagesTogether;
+        if (style.Text.TextTransform != Block.Style.Text.TextTransform)
+        {
+            Text = TextTransformer.Transform(usualContent.Text, style);
+            _origins = TextTransformer.FindOrigins(usualContent.Text, style, Text);
+        }
+
+        _lineStyles = new Dictionary<LayoutNode, ComputedStyle> { { Block, style } };
+        Items = CreateLineItems(usualContent.Items, _lineStyles);
+        TextForMeasuring = KeepsImagesTogether
+            ? ReplaceImages()
+            : Text;
+        var hasOtherGlyphs = Text != usualContent.Text || style.Font.Compare(Block.Style.Font) is StyleChange.Paint or StyleChange.Layout;
+        if (hasOtherGlyphs)
+        {
+            ShapeText();
         }
     }
 
@@ -125,8 +196,14 @@ internal sealed class InlineContent
     // The start tags before an item whose end tags are not before it.
     public List<InlineItem> FindOpenTags(int endItem)
     {
+        return FindOpenTags(0, endItem);
+    }
+
+    // The same, but the tags before the start are not included. That has to be outside of all elements that end later.
+    public List<InlineItem> FindOpenTags(int startItem, int endItem)
+    {
         var openTags = new List<InlineItem>();
-        for (var i = 0; i < endItem; i++)
+        for (var i = startItem; i < endItem; i++)
         {
             if (Items[i].Kind is InlineItemKind.OpenTag)
             {
@@ -139,6 +216,174 @@ internal sealed class InlineContent
         }
 
         return openTags;
+    }
+
+    // The style that counts again after the end of an element
+    public ComputedStyle GetOuterStyle(InlineItem closeTag)
+    {
+        var parent = closeTag.Node.Parent!;
+        return _lineStyles?.GetValueOrDefault(parent) ?? parent.Style;
+    }
+
+    // The next line after one with this content starts with the usual styles again.
+    public LineContinuation CreateContinuation(
+        InlinePosition position,
+        ComputedStyle style,
+        bool isAfterForcedBreak,
+        bool isPastFirstLine,
+        BlockBreakToken? blockToken,
+        RubyContinuation? ruby)
+    {
+        if (_usualContent is null)
+        {
+            return new LineContinuation(position, style, isAfterForcedBreak, isPastFirstLine, blockToken, ruby);
+        }
+
+        var openTags = FindOpenTags(position.Item);
+        var usualStyle = openTags.Count == 0
+            ? Block.Style
+            : openTags[^1].Node.Style;
+        var usualRuby = ruby?.MoveTo(GetUsualPosition(ruby.AnnotationPosition));
+        return new LineContinuation(GetUsualPosition(position), usualStyle, isAfterForcedBreak, isPastFirstLine, blockToken, usualRuby);
+    }
+
+    // The style at the start of a line. The line before knows the usual one.
+    public ComputedStyle FindStyle(int item, ComputedStyle usualStyle)
+    {
+        if (_usualContent is null)
+        {
+            return usualStyle;
+        }
+
+        var openTags = FindOpenTags(item);
+        return openTags.Count == 0
+            ? Style
+            : openTags[^1].Style;
+    }
+
+    // The place in the usual content of the block
+    public InlinePosition GetUsualPosition(InlinePosition position)
+    {
+        return new InlinePosition(position.Item, GetUsualCharacter(position.Text));
+    }
+
+    // The place in this content for one in the usual content
+    public InlinePosition FindPosition(InlinePosition usualPosition)
+    {
+        if (_origins is null)
+        {
+            return usualPosition;
+        }
+
+        return new InlinePosition(usualPosition.Item, FindCharacter(_origins, usualPosition.Text));
+    }
+
+    // The first character that comes from the given place or from one after it, or a negative number
+    private static int FindCharacter(int[] origins, int usualCharacter)
+    {
+        for (var i = 0; i < origins.Length; i++)
+        {
+            if (origins[i] >= usualCharacter)
+            {
+                return i;
+            }
+        }
+
+        return -1;
+    }
+
+    // The finished line refers to the usual text of the block, because everything else does.
+    public void RestoreCharacters(List<LineChild> children)
+    {
+        if (_origins is null)
+        {
+            return;
+        }
+
+        foreach (var child in children)
+        {
+            if (child is not { IsText: true, GeneratedText: null })
+            {
+                continue;
+            }
+
+            var start = GetUsualCharacter(child.Characters.Start);
+            var end = GetUsualCharacter(child.Characters.End);
+            child.Characters = new TextRange(start, end);
+            child.Shape = child.Shape?.RestoreCharacters(_usualContent!.Text, start, end, _origins);
+        }
+    }
+
+    // A line can also end between two characters that stand for the same one, such as "SS" for "ß". The next line then starts after it.
+    private int GetUsualCharacter(int character)
+    {
+        if (_origins is null)
+        {
+            return character;
+        }
+
+        while (character > 0 && character < _origins.Length - 1 && _origins[character] == _origins[character - 1])
+        {
+            character++;
+        }
+
+        return _origins[character];
+    }
+
+    private List<InlineItem> CreateLineItems(List<InlineItem> usualItems, Dictionary<LayoutNode, ComputedStyle> lineStyles)
+    {
+        // The elements around the current place, with their style in the line, or null if the line does not change it
+        var styles = new Stack<ComputedStyle?>();
+        styles.Push(Style);
+        var items = new List<InlineItem>(usualItems.Count);
+        foreach (var item in usualItems)
+        {
+            var style = item.Style;
+            switch (item.Kind)
+            {
+                case InlineItemKind.OpenTag:
+                    var elementStyle = styles.Peek() is { } parentStyle
+                        ? FirstLineStyles.Find((LayoutInline)item.Node, parentStyle)
+                        : null;
+                    if (elementStyle is not null)
+                    {
+                        lineStyles[item.Node] = elementStyle;
+                    }
+
+                    styles.Push(elementStyle);
+                    style = elementStyle ?? style;
+                    break;
+                case InlineItemKind.CloseTag:
+                    style = styles.Pop() ?? style;
+                    break;
+                case InlineItemKind.Text:
+                case InlineItemKind.Control:
+                case InlineItemKind.OpenRubyColumn:
+                case InlineItemKind.CloseRubyColumn:
+                case InlineItemKind.RubyPlaceholder:
+                    style = styles.Peek() ?? style;
+                    break;
+                case InlineItemKind.Atomic:
+                case InlineItemKind.InitialLetter:
+                case InlineItemKind.BlockInInline:
+                case InlineItemKind.Float:
+                case InlineItemKind.Absolute:
+                case InlineItemKind.ListMarker:
+                case InlineItemKind.BidiControl:
+                    break;
+                default:
+                    throw new InvalidOperationException($"The kind {item.Kind} is not defined.");
+            }
+
+            items.Add(item.CreateForFirstLine(style, FindCharacter(item.Start), FindCharacter(item.End)));
+        }
+
+        return items;
+    }
+
+    private int FindCharacter(int usualCharacter)
+    {
+        return FindPosition(new InlinePosition(0, usualCharacter)).Text;
     }
 
     // The texts remember their last content. This also works for an anonymous block, which is a new object in every tree.
@@ -188,6 +433,15 @@ internal sealed class InlineContent
         }
 
         ShapeText();
+        if (Block.IsCombinedText)
+        {
+            CombinedText.Fit(this);
+        }
+
+        if (Block.CanContainFirstLine && FirstLineStyles.Find(Block) is { } firstLineStyle)
+        {
+            FirstLine = new InlineContent(this, firstLineStyle);
+        }
     }
 
     // Splits the items where the direction changes.
@@ -276,15 +530,23 @@ internal sealed class InlineContent
         var tree = Block.Tree;
         var allowsFirstSpace = Block.Style.PreservesSpaces || Block.IsSvgText;
         var index = 0;
+        var startsParagraph = true;
         while (index < Items.Count)
         {
             var first = Items[index];
             if (first.Kind is not InlineItemKind.Text || first.Length == 0)
             {
                 index++;
+                if (first.Length > 0 && !first.IsFloatOrAbsolute)
+                {
+                    startsParagraph = first.IsForcedBreak;
+                }
+
                 continue;
             }
 
+            var edges = FindEdges(first, startsParagraph);
+            startsParagraph = false;
             if (first.TextKind is InlineTextKind.SymbolMarker)
             {
                 var width = ListMarkers.GetSymbolWidth(tree, (LayoutText)first.Node);
@@ -300,7 +562,7 @@ internal sealed class InlineContent
                 last--;
             }
 
-            var shape = Fonts.Shape(Text, first.Start, Items[last].End, first.Style, first.IsRightToLeft);
+            var shape = Fonts.Shape(Text, first.Start, Items[last].End, first.Style, first.IsRightToLeft, edges);
             shape = LetterSpacing.Create(first.Style).Apply(shape, Text, allowsFirstSpace);
             for (; index < endIndex; index++)
             {
@@ -311,6 +573,21 @@ internal sealed class InlineContent
                 }
             }
         }
+
+        AutomaticSpacing.Apply(this);
+    }
+
+    // A punctuation mark at the start of a paragraph can lose the empty half of its square.
+    private LineEdges FindEdges(InlineItem item, bool startsParagraph)
+    {
+        if (!startsParagraph)
+        {
+            return LineEdges.None;
+        }
+
+        return item.Style.Font.TextSpacingTrim is CssValueKeyword.TrimStart && AsianPunctuation.IsOpen(Text[item.Start])
+            ? LineEdges.StartsLine | LineEdges.TrimsStart
+            : LineEdges.StartsLine;
     }
 
     private int FindEndForShaping(int index)
@@ -327,17 +604,22 @@ internal sealed class InlineContent
                     && (item.TextKind is InlineTextKind.SymbolMarker
                         || item.BidiLevel != first.BidiLevel
                         || item.Style.Font.Compare(first.Style.Font) is StyleChange.Paint or StyleChange.Layout
+                        || item.Style.Text.TextOrientation != first.Style.Text.TextOrientation
                         || (item.Style != first.Style && item.Node is LayoutText { HasOwnFont: true })
                         || Text[item.Start] == ZeroWidthNonJoiner),
                 InlineItemKind.OpenTag => SeparatesText(item.Style, CssLogicalSide.InlineStart),
                 InlineItemKind.CloseTag => SeparatesText(item.Style, CssLogicalSide.InlineEnd),
                 InlineItemKind.Control => true,
                 InlineItemKind.Atomic => true,
+                InlineItemKind.InitialLetter => true,
                 InlineItemKind.BlockInInline => true,
                 InlineItemKind.Float => true,
                 InlineItemKind.Absolute => true,
                 InlineItemKind.ListMarker => true,
                 InlineItemKind.BidiControl => true,
+                InlineItemKind.OpenRubyColumn => true,
+                InlineItemKind.CloseRubyColumn => true,
+                InlineItemKind.RubyPlaceholder => true,
                 _ => throw new InvalidOperationException($"The kind {item.Kind} is not defined."),
             };
             if (isEnd)

@@ -23,6 +23,9 @@ public sealed class LineTests
     [InlineData("<ul><li>a[]<ul><li>b</li></ul></li></ul>", "<ul><li>a</li><li>[]<br><ul><li>b</li></ul></li></ul>")]
     [InlineData("<h1>a[]b</h1>", "<h1>a</h1><h1>[]b</h1>")]
     [InlineData("<h1>ab[]</h1>", "<h1>ab</h1><div>[]<br></div>")]
+    [InlineData("<h1>ab[]<br></h1>", "<h1>ab</h1><div>[]<br></div>")]
+    [InlineData("<h1>[]<br></h1>", "<h1><br></h1><div>[]<br></div>")]
+    [InlineData("<h1>[ab]</h1><p>c</p>", "<h1><br></h1><div>[]<br></div><p>c</p>")]
     [InlineData("<h1><i>[]ab</i></h1>", "<h1><i><br></i></h1><h1><i>[]ab</i></h1>")]
     public void SplitsBlock(string markup, string expected)
     {
@@ -39,6 +42,9 @@ public sealed class LineTests
     [InlineData("a[]b<div>c</div>", "a<div>[]b</div><div>c</div>")]
     [InlineData("a<table><tbody><tr><td>[]</td></tr></tbody></table>", "a<table><tbody><tr><td><br><div>[]<br></div></td></tr></tbody></table>")]
     [InlineData("<table><tbody><tr><td>a[]b</td></tr></tbody></table>", "<table><tbody><tr><td>a<div>[]b</div></td></tr></tbody></table>")]
+    // At the start of the first table, there is a new line before the table, unless something was selected.
+    [InlineData("<table><tbody><tr><td>[]a</td></tr></tbody></table>", "<div>[]<br></div><table><tbody><tr><td>a</td></tr></tbody></table>")]
+    [InlineData("<table><tbody><tr><td>[a]</td></tr></tbody></table>", "<table><tbody><tr><td><br><div>[]<br></div></td></tr></tbody></table>")]
     [InlineData("<div><div>a</div>b[]c</div>", "<div><div>a</div>b<div>[]c</div></div>")]
     [InlineData("<div class=\"htmlcontrol-signature\">a[]b</div>", "<div class=\"htmlcontrol-signature\">a<div>[]b</div></div>")]
     public void AddsBlock(string markup, string expected)

@@ -8,12 +8,12 @@ using Avalonia.Layout;
 using Avalonia.Media;
 using Avalonia.Threading;
 using Std.Html.Controls.Clipboard;
-using Std.Html.Css;
 using Std.Html.Dom;
 using Std.Html.Editing.Carets;
 using Std.Html.Editing.Images;
 using Std.Html.Layout.Geometry;
 using Std.Html.Layout.Positions;
+using Std.Html.Layout.Styles;
 using Std.Html.Painting.Display;
 using Std.Html.Painting.Pages;
 using Std.Html.Parsing;
@@ -71,11 +71,17 @@ public abstract partial class MessageControl
 
     /// <summary>
     /// The selected text, with a line break between blocks and a tab between the cells of a table. It is empty if nothing is
-    /// selected.
+    /// selected, or only a part of a password.
     /// </summary>
     public string SelectedText => FindSelection() is { } selection
         ? GetPlainText(selection)
-        : "";
+        : SelectedFieldText ?? "";
+
+    // Whether a double click selects the spaces after a word as well. This is usual on Windows, also in Chrome.
+    internal bool SelectSpacesAfterWords { get; set; } = OperatingSystem.IsWindows();
+
+    // The selected text of the form field that the user works with, or null if nothing is selected in it
+    private protected virtual string? SelectedFieldText => null;
 
     /// <summary>The user or the host selected something else.</summary>
     public event EventHandler? SelectionChanged;
@@ -107,6 +113,16 @@ public abstract partial class MessageControl
     /// <returns>The end of the operation.</returns>
     public async Task Copy()
     {
+        if (SelectedFieldText is { } fieldText)
+        {
+            if (fieldText.Length > 0)
+            {
+                await CopyText(fieldText);
+            }
+
+            return;
+        }
+
         if (_message is null || FindSelection() is not { } selection || TopLevel.GetTopLevel(this)?.Clipboard is not { } clipboard)
         {
             return;
@@ -145,7 +161,10 @@ public abstract partial class MessageControl
     protected override void OnPointerCaptureLost(PointerCaptureLostEventArgs e)
     {
         base.OnPointerCaptureLost(e);
+        ChangeActiveTarget(null);
         _selectionPress = null;
+        EndScrollbarPress();
+        EndFieldPress();
         EndDrag();
     }
 
@@ -187,7 +206,12 @@ public abstract partial class MessageControl
             return null;
         }
 
-        return PageSelection.Create(page.Text, anchor, focus);
+        return CreateSelection(page.Text, anchor, focus);
+    }
+
+    private protected virtual PageSelection? CreateSelection(PageText text, DomPosition anchor, DomPosition focus)
+    {
+        return PageSelection.Create(text, anchor, focus);
     }
 
     private protected PageHit? FindHit(Point point)
@@ -204,7 +228,17 @@ public abstract partial class MessageControl
     // The place for the selection at a point, or null if the user cannot select anything there.
     private protected virtual DomPosition? FindSelectablePosition(Point point, bool isStart)
     {
-        if (FindHit(point) is not { } hit || (isStart && hit.Node.Style.User.UserSelect is CssValueKeyword.None) || hit.FindPosition() is not { } position)
+        if (CurrentPage is not { } page || FindHit(point) is not { } hit || (isStart && !hit.Style.IsSelectable))
+        {
+            return null;
+        }
+
+        if (hit.FindPositionInDrawing(page.Shapes) is { } shapePosition)
+        {
+            return shapePosition;
+        }
+
+        if (hit.FindPosition() is not { } position)
         {
             return null;
         }
@@ -239,7 +273,15 @@ public abstract partial class MessageControl
         _drag = continues && document.Selection.Anchor is { } anchor
             ? SelectionDrag.Continue(anchor)
             : SelectionDrag.Create(page.Text, position, clickCount);
-        _drag.Select(page.Text, position);
+        if (clickCount == 2 && !continues && SelectSpacesAfterWords)
+        {
+            _drag.SelectWithSpaces(page.Text);
+        }
+        else
+        {
+            _drag.Select(page.Text, position);
+        }
+
         ReportSelection();
     }
 
@@ -247,7 +289,7 @@ public abstract partial class MessageControl
     {
         _dragPoint = e.GetPosition(TopLevel.GetTopLevel(this));
         ExtendSelection(e.GetPosition(this));
-        if (FindDragExcess() == default)
+        if (FindDragExcess() == default && FindSelectedContainer(e.GetPosition(this), out _) is null)
         {
             _scrollTimer?.Stop();
             return;
@@ -265,6 +307,13 @@ public abstract partial class MessageControl
     // The further the mouse is away from the edge, the faster the message moves.
     private void ScrollToMouse()
     {
+        if (_drag is not null && TopLevel.GetTopLevel(this)?.TranslatePoint(_dragPoint, this) is { } mouse && ScrollSelectedBox(mouse))
+        {
+            UpdateLayout();
+            ExtendSelection(mouse);
+            return;
+        }
+
         var excess = FindDragExcess();
         if (_drag is null || excess == default)
         {
@@ -337,7 +386,7 @@ public abstract partial class MessageControl
     // The document already contains the new selection.
     private protected virtual void ReportSelection()
     {
-        HasSelection = FindSelection() is not null;
+        HasSelection = FindSelection() is not null || SelectedFieldText is not null;
         UpdateMarks();
         SelectionChanged?.Invoke(this, EventArgs.Empty);
     }
@@ -360,7 +409,7 @@ public abstract partial class MessageControl
         AddMatches(marks);
         FindSelection()?.AddTo(marks);
         AddMarks(page, marks);
-        var selectionColor = IsFocused
+        var selectionColor = IsKeyboardFocusWithin
             ? SelectionColor
             : InactiveSelectionColor;
         return PaintMarks(page, marks, selectionColor);
@@ -371,7 +420,7 @@ public abstract partial class MessageControl
     {
     }
 
-    private protected static DisplayList? PaintMarks(RenderedPage page, PageMarks marks, Color color)
+    internal static DisplayList? PaintMarks(RenderedPage page, PageMarks marks, Color color)
     {
         var usedColor = CreateColor(color);
         return MarkPainter.Paint(page, marks, new MarkColors(usedColor, CreateColor(MatchColor), CreateColor(CurrentMatchColor), usedColor));

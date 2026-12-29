@@ -15,7 +15,7 @@ using Std.Html.Painting.Layers;
 
 namespace Std.Html.Painting.Boxes;
 
-// Draws the lines between the columns and rows of a grid or of a flexbox.
+// Draws the lines between the columns and rows of a grid, of a flexbox, or of an element with "column-count" or "column-width".
 internal static class GapRulePainter
 {
     public static void Draw(DisplayListBuilder list, BoxFragment box, GapGeometry gaps, PhysicalOffset offset)
@@ -30,9 +30,13 @@ internal static class GapRulePainter
             list.Clip(area);
         }
 
+        offset -= box.Scroll?.Position ?? default;
         var hasColumnsOnTop = box.Style.Column.RuleOverlap is CssValueKeyword.ColumnOverRow;
-        DrawRules(hasColumnsOnTop ? GridAxis.Rows : GridAxis.Columns);
-        DrawRules(hasColumnsOnTop ? GridAxis.Columns : GridAxis.Rows);
+        var lowerAxis = hasColumnsOnTop
+            ? GridAxis.Rows
+            : GridAxis.Columns;
+        DrawRules(lowerAxis);
+        DrawRules(lowerAxis.Opposite);
         if (clip is not null)
         {
             list.Restore();

@@ -36,7 +36,9 @@ internal static class GradientFactory
 
     private static PaintFill CreateLinear(CssLinearGradientValue gradient, ComputedStyle style, Vector2 size)
     {
-        var (start, end) = FindEnds(gradient, size);
+        var line = FindLine(gradient, size);
+        var start = line.Start;
+        var end = line.End;
         var stops = GradientStops.Create(gradient, style, Vector2.Distance(start, end));
         if (stops.Normalize() is not { } normalizedStops)
         {
@@ -56,12 +58,17 @@ internal static class GradientFactory
             : GradientSpread.Pad;
     }
 
-    private static (Vector2 Start, Vector2 End) FindEnds(CssLinearGradientValue gradient, Vector2 size)
+    private static GradientLine FindLine(CssLinearGradientValue gradient, Vector2 size)
     {
         if (gradient.Angle is { } angle)
         {
             var degrees = FindDegrees(angle);
-            return FindEnds(gradient.IsPrefixed ? RightAngle - degrees : degrees, size);
+            if (gradient.IsPrefixed)
+            {
+                degrees = RightAngle - degrees;
+            }
+
+            return FindLine(degrees, size);
         }
 
         var horizontal = gradient.HorizontalSide?.Keyword;
@@ -69,11 +76,28 @@ internal static class GradientFactory
         if (gradient.IsPrefixed)
         {
             // The old function tells where the gradient starts.
-            var start = new Vector2(horizontal is CssValueKeyword.Right ? size.X : 0, vertical is CssValueKeyword.Bottom ? size.Y : 0);
-            var end = new Vector2(
-                horizontal is null ? start.X : size.X - start.X,
-                vertical is null && horizontal is not null ? start.Y : size.Y - start.Y);
-            return (start, end);
+            var start = Vector2.Zero;
+            if (horizontal is CssValueKeyword.Right)
+            {
+                start.X = size.X;
+            }
+
+            if (vertical is CssValueKeyword.Bottom)
+            {
+                start.Y = size.Y;
+            }
+
+            var end = size - start;
+            if (horizontal is null)
+            {
+                end.X = start.X;
+            }
+            else if (vertical is null)
+            {
+                end.Y = start.Y;
+            }
+
+            return new GradientLine(start, end);
         }
 
         if (horizontal is not null && vertical is not null)
@@ -88,21 +112,22 @@ internal static class GradientFactory
                 (CssValueKeyword.Left, CssValueKeyword.Top) => FullCircle - slope,
                 _ => throw new InvalidOperationException("The corner is not defined."),
             };
-            return FindEnds(degrees, size);
+            return FindLine(degrees, size);
         }
 
-        return FindEnds(horizontal switch
+        // The default direction is that to the bottom.
+        var sideDegrees = (horizontal, vertical) switch
         {
-            CssValueKeyword.Right => RightAngle,
-            CssValueKeyword.Left => 3 * RightAngle,
-            _ => vertical is CssValueKeyword.Top
-                ? 0
-                : 2 * RightAngle,
-        }, size);
+            (CssValueKeyword.Right, _) => RightAngle,
+            (CssValueKeyword.Left, _) => 3 * RightAngle,
+            (_, CssValueKeyword.Top) => 0,
+            _ => 2 * RightAngle,
+        };
+        return FindLine(sideDegrees, size);
     }
 
-    // The ends of the line through the center, so that the colors at the corners are the first and the last one.
-    private static (Vector2 Start, Vector2 End) FindEnds(float degrees, Vector2 size)
+    // The line goes through the center. Its ends are placed so that the colors at the corners are the first and the last one.
+    private static GradientLine FindLine(float degrees, Vector2 size)
     {
         var angle = degrees % FullCircle;
         if (angle < 0)
@@ -113,13 +138,13 @@ internal static class GradientFactory
         switch (angle)
         {
             case 0:
-                return (new Vector2(0, size.Y), Vector2.Zero);
+                return new GradientLine(new Vector2(0, size.Y), Vector2.Zero);
             case RightAngle:
-                return (Vector2.Zero, new Vector2(size.X, 0));
+                return new GradientLine(Vector2.Zero, new Vector2(size.X, 0));
             case 2 * RightAngle:
-                return (Vector2.Zero, new Vector2(0, size.Y));
+                return new GradientLine(Vector2.Zero, new Vector2(0, size.Y));
             case 3 * RightAngle:
-                return (new Vector2(size.X, 0), Vector2.Zero);
+                return new GradientLine(new Vector2(size.X, 0), Vector2.Zero);
             default:
                 break;
         }
@@ -127,11 +152,21 @@ internal static class GradientFactory
         var slope = MathF.Tan((RightAngle - angle) * MathF.PI / (FullCircle / 2));
         var perpendicularSlope = -1 / slope;
         var half = size / 2;
-        var corner = new Vector2(angle < 2 * RightAngle ? half.X : -half.X, angle is < RightAngle or > 3 * RightAngle ? half.Y : -half.Y);
+        var corner = half;
+        if (angle > 2 * RightAngle)
+        {
+            corner.X = -half.X;
+        }
+
+        if (angle is > RightAngle and < 3 * RightAngle)
+        {
+            corner.Y = -half.Y;
+        }
+
         var constant = corner.Y - (perpendicularSlope * corner.X);
         var endX = constant / (slope - perpendicularSlope);
         var endY = (perpendicularSlope * endX) + constant;
-        return (new Vector2(half.X - endX, half.Y + endY), new Vector2(half.X + endX, half.Y - endY));
+        return new GradientLine(new Vector2(half.X - endX, half.Y + endY), new Vector2(half.X + endX, half.Y - endY));
     }
 
     private static PaintFill CreateRadial(CssRadialGradientValue gradient, ComputedStyle style, Vector2 size)
@@ -146,7 +181,7 @@ internal static class GradientFactory
 
         if (!gradient.IsRepeating)
         {
-            stops.CutNegativePositions(GradientStops.FindMethod(gradient));
+            stops.CutNegativePositions();
         }
 
         var start = radii.X * stops.First;
@@ -203,9 +238,10 @@ internal static class GradientFactory
             return distance;
         }
 
-        return new Vector2(isClosest
+        var radius = isClosest
             ? MathF.Min(distance.X, distance.Y)
-            : MathF.Max(distance.X, distance.Y));
+            : MathF.Max(distance.X, distance.Y);
+        return new Vector2(radius);
     }
 
     private static Vector2 FindCornerRadii(Vector2 center, Vector2 size, bool isCircle, bool isClosest)
@@ -215,7 +251,10 @@ internal static class GradientFactory
         foreach (var other in (ReadOnlySpan<Vector2>)[new(size.X, 0), size, new(0, size.Y)])
         {
             var otherDistance = Vector2.Distance(center, other);
-            if (isClosest ? otherDistance < distance : otherDistance > distance)
+            var isBetter = isClosest
+                ? otherDistance < distance
+                : otherDistance > distance;
+            if (isBetter)
             {
                 corner = other;
                 distance = otherDistance;
@@ -246,7 +285,7 @@ internal static class GradientFactory
         var rotation = gradient.Angle is { } angle
             ? FindDegrees(angle)
             : 0;
-        var stops = GradientStops.Create(gradient, style, 0);
+        var stops = GradientStops.Create(gradient, style, FullCircle);
         if (!gradient.IsRepeating)
         {
             // Skia extends the first and the last color itself.
@@ -257,9 +296,20 @@ internal static class GradientFactory
             }
         }
 
-        return stops.Normalize() is { } normalizedStops
-            ? new ConicGradientFill(center, rotation, stops.First * FullCircle, stops.Last * FullCircle, normalizedStops, FindSpread(gradient))
-            : new SolidFill(stops.LastColor);
+        if (stops.Normalize() is { } normalizedStops)
+        {
+            return new ConicGradientFill(
+                center,
+                rotation,
+                stops.First * FullCircle,
+                stops.Last * FullCircle,
+                normalizedStops,
+                FindSpread(gradient));
+        }
+
+        return gradient.IsRepeating
+            ? new SolidFill(stops.LastColor)
+            : new ConicGradientFill(center, rotation, 0, FullCircle, stops.CreateHardEdge(stops.First), GradientSpread.Pad);
     }
 
     private static PaintFill CreateOld(CssPointGradientValue gradient, ComputedStyle style, Vector2 size)

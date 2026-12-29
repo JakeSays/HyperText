@@ -112,6 +112,14 @@ internal sealed class StyleAdjuster
         if (!_builder.Box.Display.IsNone)
         {
             AdjustDisplay(isRoot, element is not MathMlElement);
+
+            // A cell in a formula contains an anonymous row, so its children are blocks like those of every row.
+            var isInFormulaCell = _layoutParent.Box.Display.Outside is CssValueKeyword.TableCell
+                && element.GetComposedParent() is MathMlElement { Name.LocalName: "mtd" };
+            if (isInFormulaCell && !_builder.Box.Display.IsContents)
+            {
+                SetDisplay(_builder.Box.Display.ToBlock());
+            }
         }
 
         if (element is SvgElement)
@@ -203,15 +211,13 @@ internal sealed class StyleAdjuster
 
     private void AdjustPart(CssPseudoElement part)
     {
-        if (part is CssPseudoElement.FirstLetter)
-        {
-            SetDisplay(IsFloating()
-                ? StyleDisplay.Block
-                : StyleDisplay.Inline);
-        }
-        else if (part is CssPseudoElement.Backdrop && !IsOutOfFlow())
+        if (part is CssPseudoElement.Backdrop && !IsOutOfFlow())
         {
             _builder.ChangeBox().Position = CssValueKeyword.Absolute;
+        }
+        else if (part is CssPseudoElement.ScrollMarkerGroup && !_builder.Box.Display.IsNone)
+        {
+            SetDisplay(_builder.Box.Display.ToBlock());
         }
         else if (part is CssPseudoElement.Before or CssPseudoElement.After && _builder.Rare.Content is CssKeywordValue)
         {
@@ -226,6 +232,14 @@ internal sealed class StyleAdjuster
         if (!_builder.Box.Display.IsNone)
         {
             AdjustDisplay(false, true, part is CssPseudoElement.InnerElement or CssPseudoElement.FileSelectorButton or CssPseudoElement.Placeholder);
+            if (part is CssPseudoElement.FirstLetter)
+            {
+                // The letter cannot float anymore if it is in ruby text.
+                var letterDisplay = IsFloating()
+                    ? StyleDisplay.Block
+                    : StyleDisplay.Inline;
+                SetDisplay(letterDisplay);
+            }
         }
 
         AdjustOverflow();
@@ -269,6 +283,7 @@ internal sealed class StyleAdjuster
                 }
 
                 break;
+            case ControlAppearance.Button:
             case ControlAppearance.CalendarButton:
             case ControlAppearance.ClockButton:
             case ControlAppearance.None:
@@ -286,10 +301,11 @@ internal sealed class StyleAdjuster
         box.Height = length;
     }
 
-    // A marker is either a part of the text, or a box beside it. The spaces at its end always count.
+    // A marker is either a part of the text, or a box beside it. The spaces at its end always count in the box.
     private void AdjustMarker()
     {
-        if (_layoutParent.Box.Display is { IsInline: true, IsListItem: true } || _layoutParent.List.ListStylePosition is CssValueKeyword.Inside)
+        var isInText = _layoutParent.Box.Display is { IsInline: true, IsListItem: true, Inside: CssValueKeyword.Flow };
+        if (isInText || _layoutParent.List.ListStylePosition is CssValueKeyword.Inside)
         {
             return;
         }
@@ -397,20 +413,22 @@ internal sealed class StyleAdjuster
         var display = _builder.Box.Display;
         if (isRoot || (!display.IsContents && (IsOutOfFlow() || IsFloating())))
         {
-            SetDisplay(isRoot && display.IsContents
+            var blockDisplay = isRoot && display.IsContents
                 ? StyleDisplay.Block
-                : display.ToBlock());
+                : display.ToBlock();
+            SetDisplay(blockDisplay);
         }
 
         if (resetsMath && _builder.Box.Display.Inside is CssValueKeyword.Math)
         {
-            SetDisplay(_builder.Box.Display.IsBlock
+            var usualDisplay = _builder.Box.Display.IsBlock
                 ? StyleDisplay.Block
-                : StyleDisplay.Inline);
+                : StyleDisplay.Inline;
+            SetDisplay(usualDisplay);
         }
 
         // The children of a flexible box or of a grid are blocks. The old flexible box puts its inline children into one block.
-        // Form fields arrange their parts without looking at their own type.
+        // The type of a form field does not have any influence on its parts.
         var parentInside = _layoutParent.Box.Display.Inside;
         if (parentInside is CssValueKeyword.Flex or CssValueKeyword.Grid or CssValueKeyword.Math
             && !isFieldPart
@@ -561,7 +579,7 @@ internal sealed class StyleAdjuster
     }
 
     // An "<svg>" element in HTML is a box like an image. All other SVG elements are only shapes in it.
-    private static bool IsOutermostSvg(Element element)
+    public static bool IsOutermostSvg(Element element)
     {
         return element is SvgRootElement && element.GetComposedParent() is not SvgElement { Name.LocalName: not "foreignObject" };
     }
@@ -578,7 +596,9 @@ internal sealed class StyleAdjuster
         var decorations = isSeparate
             ? []
             : _layoutParent.Text.Decorations;
-        if (_builder.Decoration.TextDecorationLine is not StyleTextLines.None)
+
+        // Only an element with a box can have lines of its own. See https://drafts.csswg.org/css-text-decor/#line-decoration.
+        if (_builder.Decoration.TextDecorationLine is not StyleTextLines.None && !display.IsContents)
         {
             decorations = decorations.Add(CreateDecoration());
         }
@@ -601,12 +621,28 @@ internal sealed class StyleAdjuster
     private TextDecoration CreateDecoration()
     {
         var decoration = _builder.Decoration;
-        var textColor = _builder.Text.Color.Resolve(default);
+        var color = decoration.TextDecorationColor == StyleColor.Current
+            ? FindLetterColor()
+            : decoration.TextDecorationColor;
         return new TextDecoration(
             decoration.TextDecorationLine,
             decoration.TextDecorationStyle,
-            decoration.TextDecorationColor.Resolve(textColor),
+            color.Resolve(_builder.Text.Color.Resolve(default)),
             decoration.TextDecorationThickness,
-            _builder.Text.TextUnderlineOffset);
+            _builder.Text.TextUnderlineOffset,
+            decoration.TextDecorationInset,
+            _builder.Border.BoxDecorationBreak is CssValueKeyword.Clone);
+    }
+
+    // The color of the line around letters, or else the color inside of them
+    private StyleColor FindLetterColor()
+    {
+        var text = _builder.Text;
+        var hasStroke = text.WebkitTextStrokeWidth > 0
+            && text.WebkitTextStrokeColor != StyleColor.Current
+            && text.WebkitTextStrokeColor.Resolve(default).Alpha > 0;
+        return hasStroke
+            ? text.WebkitTextStrokeColor
+            : text.WebkitTextFillColor;
     }
 }

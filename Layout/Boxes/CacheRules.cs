@@ -7,6 +7,7 @@ using Std.Html.Layout.Blocks;
 using Std.Html.Layout.Constraints;
 using Std.Html.Layout.Floats;
 using Std.Html.Layout.Forms;
+using Std.Html.Layout.Fragmentation;
 using Std.Html.Layout.Fragments;
 using Std.Html.Layout.Geometry;
 using Std.Html.Layout.Sizing;
@@ -53,6 +54,129 @@ internal static class CacheRules
         return HasSameSize(box, result, space, geometry.Value);
     }
 
+    // Whether nothing but the place of the box is different. The size of a box that can break is that of one page, so it does not tell more.
+    public static bool HasSameSpace(LayoutBox box, LayoutResult result, ConstraintSpace space, ref BoxGeometry? geometry)
+    {
+        var oldSpace = result.Space;
+        return space.HasSameContext(oldSpace)
+            && space.HasSameInlineRules(oldSpace)
+            && space.HasSameBlockRules(oldSpace)
+            && (space.HasSameSizes(oldSpace) || !CanSizeChange(box, result, space, oldSpace))
+            && HasSameSize(box, result, space, ref geometry);
+    }
+
+    // Whether the last part of a box is as high as before. Such a box can be in a row that grows with it: the container finds out how high the
+    // box is, and then assigns exactly this height. If the box started again for that, each level of nested grids would double the time.
+    public static bool HasSameLastPart(LayoutBox box, LayoutResult result, ConstraintSpace space, BlockBreakToken? token, ref BoxGeometry? geometry)
+    {
+        var oldSpace = result.Space;
+        if (token is not { IsBreakInside: true }
+            || !space.EncompassesIntrinsicSize
+            || result.FindBlockToken() is not null
+            || result.HasPercentageDescendant
+            || result.Fragment.DependsOnPercentageBlockSize
+            || space.AvailableSize.Inline != oldSpace.AvailableSize.Inline
+            || space.PercentageSize.Inline != oldSpace.PercentageSize.Inline
+            || !space.HasSameContext(oldSpace)
+            || !space.HasSameInlineRules(oldSpace)
+            || !space.HasSameBlockRules(oldSpace))
+        {
+            return false;
+        }
+
+        // The rows and lines of the content are the same since the first part, so only the end of the box could be at another place.
+        geometry ??= BoxSizes.ComputeInitialGeometry(space, box, false, true);
+        var borderPadding = geometry.Value.BorderPadding;
+        var size = result.Box.GetSize(space.Direction);
+        var totalBlockSize = result.Box.Part!.PreviousBlockSize + size.Block;
+        var oldMinimum = BoxSizes.ComputeBlockSize(oldSpace, box, borderPadding, LayoutUnit.Zero, size.Inline);
+        var newMinimum = BoxSizes.ComputeBlockSize(space, box, borderPadding, LayoutUnit.Zero, size.Inline);
+        return geometry.Value.BorderBoxSize.Inline == size.Inline && oldMinimum < totalBlockSize && newMinimum <= totalBlockSize;
+    }
+
+    // Whether the fragment of a box can appear on the same page again, or on another one with the same rest.
+    public static bool IsPartValid(LayoutBox box, LayoutResult result, ConstraintSpace space, BlockBreakToken? token, bool isBroken)
+    {
+        if (result.LayoutNumber != box.Tree.LayoutNumber || result.Breaks is not { SpannerPath: null, StaysInFlow: false } breaks)
+        {
+            return false;
+        }
+
+        if (result.Box.HasPostponedBoxes && result.ColumnNumber != box.Tree.ColumnNumber)
+        {
+            return false;
+        }
+
+        if (token is { IsBreakInside: true } && result.Box.Part!.PreviousToken != token)
+        {
+            // The part before this one is different now, because the columns became higher.
+            return false;
+        }
+
+        if (token is { IsBreakBefore: true } && breaks.Appeal is not BreakAppeal.Perfect)
+        {
+            // The next page can have more room, so another break is possible.
+            return false;
+        }
+
+        if (isBroken && result.ExclusionSpace.HasBreak)
+        {
+            return false;
+        }
+
+        var oldPage = result.Space.Fragmentainer;
+        if (space.Fragmentainer is not { } page || page.HasSamePlace(oldPage!))
+        {
+            return true;
+        }
+
+        if (!page.HasKnownSize && oldPage!.HasKnownSize)
+        {
+            // Only the first layout of columns collects the height of everything that must not break.
+            return false;
+        }
+
+        var isEmpty = result.BlockOffset is null && result.IsSelfCollapsing;
+        if (page.HasKnownSize && !oldPage!.HasKnownSize && (isEmpty || result.Box.HasPostponedBoxes))
+        {
+            // That layout does not break absolute boxes, and it does not tell where an empty block starts.
+            return false;
+        }
+
+        // The columns in a box depend on the rest of the page around it.
+        return !isBroken
+            && !breaks.IsBlockSizeClamped
+            && !breaks.IsTruncated
+            && result.SpaceShortage is null
+            && box is not LayoutBlock { ColumnContent: not null };
+    }
+
+    // Whether everything still fits if the box is at another place of a page now.
+    public static bool FitsAgain(LayoutBox box, LayoutResult oldResult, LayoutResult result, ConstraintSpace space, bool isBroken)
+    {
+        if (isBroken || space.Fragmentainer is not { } page || page.HasSamePlace(oldResult.Space.Fragmentainer!))
+        {
+            return true;
+        }
+
+        if (!page.HasKnownSize)
+        {
+            return true;
+        }
+
+        var contextOffset = page.Offset - space.ExpectedBlockOffset;
+        var isEmpty = result.BlockOffset is null && result.IsSelfCollapsing;
+        var hasLooseFloats = isEmpty || (box is LayoutBlock { HasLines: true } && !result.Fragment.IsFormattingContextRoot);
+        if (hasLooseFloats
+            && !result.ExclusionSpace.HasSameAreas(space.ExclusionSpace)
+            && contextOffset + result.ExclusionSpace.GetClearance(FloatSides.Both) > page.BlockSize)
+        {
+            return false;
+        }
+
+        return isEmpty || contextOffset + (result.BlockOffset ?? LayoutUnit.Zero) + result.Breaks!.BlockSize <= page.BlockSize;
+    }
+
     // Whether the result can depend on the order of the measurements before it. The rules of Chromium overlook some dependencies, and Chrome
     // displays the results of this. A single layout has to do the same. But a page after a change must look like a new one, so a later layout
     // cannot use such a result again.
@@ -63,8 +187,26 @@ internal static class CacheRules
             return true;
         }
 
-        // These percentages relate to the width of the container, also if the lines of the box are vertical.
         var space = result.Space;
+        if (result.IsSelfCollapsing && space.RemainingLines <= 0)
+        {
+            // After the last line that "-webkit-line-clamp" permits, an empty block loses its margins, but a block that moves has them again.
+            return true;
+        }
+
+        if (box is LayoutBlock { ColumnContent: not null } && (space.IsFixedBlockSize || space.IsBlockStretched))
+        {
+            // Columns can fill the height that the container has chosen, and then the height of the content is not their own one.
+            return true;
+        }
+
+        if (box.Kind is LayoutBoxKind.Replaced && box.Tree.IsQuirksMode && (box.Style.LogicalMinHeight.HasPercentage || box.Style.LogicalMaxHeight.HasPercentage))
+        {
+            // The available height counts for these limits, and it is not known in the first layout of columns.
+            return true;
+        }
+
+        // These percentages relate to the width of the container, also if the lines of the box are vertical.
         return (space.IsOrthogonalRoot || space.IsBlockStretched) && (HasPercentageMargin(box.Style) || HasPercentagePadding(box.Style));
     }
 
@@ -95,8 +237,9 @@ internal static class CacheRules
             }
         }
 
-        if (result.HasModifiedMarginStrut && !hasSameMargins)
+        if (!hasSameMargins && (result.HasModifiedMarginStrut || box.Tree.HasAnnotations))
         {
+            // Annotations of the first line can use the space of the margins.
             return false;
         }
 
@@ -105,8 +248,8 @@ internal static class CacheRules
             return false;
         }
 
-        var oldFloatEnd = oldSpace.ExclusionSpace.GetClearance(FloatSides.Both);
-        var newFloatEnd = space.ExclusionSpace.GetClearance(FloatSides.Both);
+        var oldFloatEnd = oldSpace.ExclusionSpace.GetFullClearance();
+        var newFloatEnd = space.ExclusionSpace.GetFullClearance();
         if (result.IsSelfCollapsing)
         {
             if (result.IsPushedByFloats)
@@ -116,13 +259,18 @@ internal static class CacheRules
 
             var oldOffset = oldSpace.ExpectedBlockOffset;
             var newOffset = space.ExpectedBlockOffset;
+            if (space.IgnoresWrongGuesses && !oldSpace.IgnoresWrongGuesses && result.Fragment.HasAdjoiningDescendants && oldOffset != newOffset)
+            {
+                return false;
+            }
+
             if (result.Fragment.HasAdjoiningDescendants && (oldOffset < oldFloatEnd || newOffset < newFloatEnd))
             {
                 return false;
             }
 
             // Margins inside of the box gave each floating box a height of its own, but the final position is the same for all.
-            var isNewlyForced = space.ForcedBlockOffset is not null && oldSpace.ForcedBlockOffset is null;
+            var isNewlyForced = space.ForcedBlockOffset is not null && oldSpace is { ForcedBlockOffset: null, ExpectsNoMargins: false };
             if (isNewlyForced && result.HasModifiedMarginStrut && result.Fragment.HasAdjoiningDescendants)
             {
                 return false;
@@ -185,9 +333,14 @@ internal static class CacheRules
             return false;
         }
 
-        if (box.Kind is LayoutBoxKind.Table)
+        if (box is LayoutTable table)
         {
-            return space.HasSameBlockRules(oldSpace) && !CanBlockSizeChange(box, result, space, oldSpace);
+            // Hidden columns do not count for the width of the table, but their cells count for the height of the rows. So these heights can be different.
+            var hasSameHiddenCells = space.AvailableSize.Inline == oldSpace.AvailableSize.Inline
+                || !table.Columns.Exists(static column => column.IsCollapsed);
+            return hasSameHiddenCells
+                && space.HasSameBlockRules(oldSpace)
+                && !CanBlockSizeChange(box, result, space, oldSpace);
         }
 
         var blockSize = geometry.BorderBoxSize.Block;

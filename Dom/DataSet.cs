@@ -98,9 +98,10 @@ public sealed class DataSet : IEnumerable<KeyValuePair<string, string>>
                 i++;
             }
 
-            result.Append(isEscaped
+            var letter = isEscaped
                 ? char.ToUpperInvariant(name[i])
-                : name[i]);
+                : name[i];
+            result.Append(letter);
         }
 
         return result.ToString();

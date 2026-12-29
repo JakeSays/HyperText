@@ -115,7 +115,7 @@ internal sealed partial class ContentCleaner
     }
 
     // The copy of an image always has the picture that the user sees, even if the original offers several ones.
-    private void CopyImage(ImageElement image, ComputedStyle style, ContainerNode target)
+    private void CopyImage(Element image, ComputedStyle style, ContainerNode target)
     {
         var isVisible = _text.FindBox(image) is not { } box || _visibleNodes.Contains(box);
         if (!isVisible || IsTracker(style))
@@ -131,7 +131,9 @@ internal sealed partial class ContentCleaner
 
         _hasAbsoluteBoxes |= style.Box.Position is CssValueKeyword.Absolute or CssValueKeyword.Fixed;
         _hasFloatingBoxes |= style.Box.Float is not CssValueKeyword.None;
-        var copy = CreateCopy(image, image.Name);
+        var copy = image is ImageElement
+            ? CreateCopy(image, image.Name)
+            : EmbeddedPicture.CreateImage(image, _isDraft);
         CopyStyle(image, style, copy);
         if (_imageSources.FindSource(image) is { } source && AttributeCleaner.CompleteAddress(_document, source.Address) is { } address)
         {
@@ -159,7 +161,7 @@ internal sealed partial class ContentCleaner
     }
 
     // An empty element with the size of a removed image, so that everything else stays in its place
-    public static Element CreateSpacer(ImageElement image, ComputedStyle style, StyleInliner inliner)
+    public static Element CreateSpacer(Element image, ComputedStyle style, StyleInliner inliner)
     {
         var spacer = image.Document.CreateElement(HtmlTag.Span);
         var declarations = inliner.FindDeclarations(image, true);

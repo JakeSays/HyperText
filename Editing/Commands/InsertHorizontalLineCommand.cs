@@ -13,6 +13,12 @@ internal sealed class InsertHorizontalLineCommand : ContentCommand
         new ContentInserter(session).Insert(content);
     }
 
+    // The line, or a paragraph and the line break in it
+    internal override int CountAddedLevels(EditSession session)
+    {
+        return 2;
+    }
+
     protected override void Change(EditSession session)
     {
         Insert(session);

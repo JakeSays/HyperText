@@ -42,6 +42,21 @@ internal sealed class CssSelectorList
         return maximum;
     }
 
+    // The weight of "&" in the rules inside of one with these selectors. It cannot stand for a part of an element such as "::before".
+    public CssSpecificity GetParentSpecificity(CssSpecificity outerSpecificity)
+    {
+        var maximum = CssSpecificity.Zero;
+        foreach (var selector in Selectors)
+        {
+            if (!selector.HasPseudoElement)
+            {
+                maximum = CssSpecificity.Max(maximum, selector.GetSpecificity(outerSpecificity));
+            }
+        }
+
+        return maximum;
+    }
+
     public void AppendTo(StringBuilder output)
     {
         for (var i = 0; i < Selectors.Length; i++)

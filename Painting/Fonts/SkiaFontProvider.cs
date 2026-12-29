@@ -1,10 +1,18 @@
+using System;
 using System.Collections.Generic;
+using Std.Html.Css;
+using Std.Html.Layout.Formulas;
+using Std.Html.Layout.Geometry;
+using Std.Html.Layout.Styles;
 using Std.Html.Layout.Text;
+using Std.Html.Painting.Fonts.Formulas;
+using Std.Html.Painting.Fonts.Web;
+using Std.Html.Painting.Text;
 using Std.Html.Style;
 
 namespace Std.Html.Painting.Fonts;
 
-// Gives the layout access to the fonts of the system. Each document has its own provider, and all of them share the library.
+// Provides the fonts of the system and of the message for the layout. Each document has its own provider, and all of them share the library.
 internal sealed class SkiaFontProvider : FontProvider
 {
     private const string Hyphen = "\u2010";
@@ -12,26 +20,39 @@ internal sealed class SkiaFontProvider : FontProvider
     private const string Ellipsis = "\u2026";
     private const string ThreeDots = "...";
 
-    private readonly FontLibrary _library;
+    // The fonts of the document, or null if its style sheets do not contain any
+    private readonly WebFontCollection? _webFonts;
     private readonly FontSettings _settings;
     private readonly FontRendering _rendering;
-    private readonly TextShaper _shaper = new();
+    private readonly TextShaper _shaper;
+    private readonly bool _keepsText;
 
     // Elements with the same font share the group of properties, so its identity is a fast key.
     private readonly Dictionary<FontStyleGroup, StyledFont> _fonts = new(ReferenceEqualityComparer.Instance);
 
-    public SkiaFontProvider(FontSettings? settings = null, FontRendering? rendering = null, FontLibrary? library = null)
+    // The same for the fonts of formulas
+    private readonly Dictionary<FontStyleGroup, SkiaFormulaFont> _formulaFonts = new(ReferenceEqualityComparer.Instance);
+
+    // A PDF file needs the text of the glyphs, and the screen does not. The maximum is the number of characters whose glyphs stay in memory for the next layout.
+    public SkiaFontProvider(
+        FontSettings? settings = null,
+        FontRendering? rendering = null,
+        WebFontCollection? webFonts = null,
+        bool keepsText = false,
+        int maximumCachedLength = ShapeCache.DefaultMaximumCharacterCount)
     {
+        _webFonts = webFonts;
+        _keepsText = keepsText;
+        _shaper = new TextShaper(keepsText, maximumCachedLength);
         _settings = settings ?? new FontSettings();
         _rendering = rendering ?? FontRendering.Default;
-        _library = library ?? FontLibrary.Shared;
     }
 
     public StyledFont GetFont(FontStyleGroup group)
     {
         if (!_fonts.TryGetValue(group, out var font))
         {
-            font = new StyledFont(_library, _settings, _rendering, group);
+            font = new StyledFont(FontLibrary.Shared, _webFonts, _settings, _rendering, group);
             _fonts.Add(group, font);
         }
 
@@ -40,17 +61,67 @@ internal sealed class SkiaFontProvider : FontProvider
 
     public override FontMetrics GetMetrics(ComputedStyle style)
     {
-        return GetFont(style.Font).Primary.Metrics;
+        var font = GetFont(style.Font);
+        if (font.HasMissingFiles)
+        {
+            font.RequestFamily(' ');
+        }
+
+        return font.Primary.Metrics;
     }
 
-    public override ShapedText Shape(string text, int start, int end, ComputedStyle style, bool isRightToLeft)
+    public override float GetTabSpaceWidth(ComputedStyle style)
     {
-        return _shaper.Shape(text, start, end, GetFont(style.Font), isRightToLeft);
+        return GetFont(style.Font).FindSpaceFont().Metrics.SpaceWidth;
+    }
+
+    public override ShapedText Shape(string text, int start, int end, ComputedStyle style, bool isRightToLeft, LineEdges edges = LineEdges.None)
+    {
+        return _shaper.Shape(text, start, end, GetFont(style.Font), FindOrientation(style), isRightToLeft, edges);
+    }
+
+    public override LogicalRect FindInk(ShapedText text)
+    {
+        var bounds = GlyphInk.FindBounds(text);
+        var start = new LogicalOffset(LayoutUnit.Floor(bounds.Left), LayoutUnit.Floor(bounds.Top));
+        return new LogicalRect(start, new LogicalSize(LayoutUnit.Ceiling(bounds.Right) - start.Inline, LayoutUnit.Ceiling(bounds.Bottom) - start.Block));
     }
 
     public override void KeepShapes()
     {
         _shaper.KeepShapes();
+    }
+
+    public override float GetAutomaticSpacing(ComputedStyle style)
+    {
+        const int Ideograph = 0x6C34;
+        const float Part = 8;
+        var font = GetFont(style.Font).Primary;
+        var glyph = font.SkiaFont.GetGlyph(Ideograph);
+        var width = glyph == 0
+            ? font.Size
+            : font.GetAdvance(glyph) / (float)ShapedText.AdvancePartsPerPixel;
+        return width / Part;
+    }
+
+    public override LineMetrics MeasureDecorations(ComputedStyle style)
+    {
+        if (DecorationPainter.MeasureLines(style.Text.Decorations, new DecoratingBox(default, style, this)) is not { } bounds)
+        {
+            return default;
+        }
+
+        var ascent = GetMetrics(style).GetTextMetrics(style.HasCentralBaseline).Ascent;
+        return new LineMetrics(
+            (ascent - LayoutUnit.Floor(bounds.Top)).ClampNegativeToZero(),
+            (LayoutUnit.Ceiling(bounds.Bottom) - ascent).ClampNegativeToZero());
+    }
+
+    public override PunctuationKind GetPunctuationKind(ComputedStyle style, char character)
+    {
+        var font = GetFont(style.Font);
+        var isUpright = FindOrientation(style) is not TextOrientation.Horizontal;
+        return font.Primary.GetPunctuationSizes(isUpright, font.Language, font.LanguageName).GetKind(character);
     }
 
     public override string GetHyphen(ComputedStyle style)
@@ -65,5 +136,64 @@ internal sealed class SkiaFontProvider : FontProvider
         return GetFont(style.Font).Primary.Contains(Ellipsis[0])
             ? Ellipsis
             : ThreeDots;
+    }
+
+    public override EmphasisMark GetEmphasisMark(ComputedStyle style, string sign)
+    {
+        var marks = GetFont(style.Font).Marks;
+        var orientation = FindOrientation(style);
+        if (!marks.TryGetValue((sign, orientation), out var mark))
+        {
+            mark = CreateEmphasisMark(style, sign);
+            marks.Add((sign, orientation), mark);
+        }
+
+        return mark;
+    }
+
+    public override FormulaFont GetFormulaFont(ComputedStyle style)
+    {
+        if (!_formulaFonts.TryGetValue(style.Font, out var font))
+        {
+            font = new SkiaFormulaFont(GetFont(style.Font), _shaper, _keepsText);
+            _formulaFonts.Add(style.Font, font);
+        }
+
+        return font;
+    }
+
+    // The sign can be any text, but only its first glyph counts.
+    private EmphasisMark CreateEmphasisMark(ComputedStyle style, string sign)
+    {
+        const float SizeFactor = 0.5f;
+        if (sign.Length > 0)
+        {
+            foreach (var part in Shape(sign, 0, sign.Length, style, false).Parts)
+            {
+                if (part.Run.Font is SizedFont font && !part.Glyphs.IsEmpty)
+                {
+                    var markFont = font.Resize(MathF.Round(style.Font.FontSize * SizeFactor, MidpointRounding.AwayFromZero));
+                    return new EmphasisMark(sign, markFont.Metrics.GetSquareMetrics(false), markFont, part.Glyphs[0].Index, part.Run.Pose);
+                }
+            }
+        }
+
+        return new EmphasisMark(sign, default, null, 0, GlyphPose.Turned);
+    }
+
+    private static TextOrientation FindOrientation(ComputedStyle style)
+    {
+        if (style.Text.WritingMode is not (CssValueKeyword.VerticalRl or CssValueKeyword.VerticalLr))
+        {
+            return TextOrientation.Horizontal;
+        }
+
+        return style.Text.TextOrientation switch
+        {
+            CssValueKeyword.Mixed => TextOrientation.Mixed,
+            CssValueKeyword.Upright => TextOrientation.Upright,
+            CssValueKeyword.Sideways => TextOrientation.Horizontal,
+            _ => throw new InvalidOperationException("The value of the property \"text-orientation\" is not defined."),
+        };
     }
 }

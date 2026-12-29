@@ -36,6 +36,39 @@ public sealed class BenchmarkToolTests : IDisposable
         Assert.Equal("", _errors.ToString());
     }
 
+    // The second message does not have enough text for typing.
+    [Theory]
+    [InlineData(BenchmarkKind.Pages, "2 messages, ", "change of styles ", " elements share a style on average.")]
+    [InlineData(BenchmarkKind.Typing, "1 messages, ", "key press ", "undo of paste ")]
+    internal void EveryStageIsReported(BenchmarkKind kind, string count, string firstStage, string lastStage)
+    {
+        File.WriteAllText(Path.Combine(_directory, "a.html"), "<!DOCTYPE html><style>p { color: red }</style><p>one <b>two</b><p>a longer text for the caret");
+        File.WriteAllText(Path.Combine(_directory, "b.html"), "<p>short");
+        var options = new BenchmarkOptions([_directory], 10, TimeSpan.Zero, kind);
+        Assert.Equal(ExitCode.Success, new BenchmarkTool(_output, _errors).Run(options));
+        var output = _output.ToString();
+        Assert.StartsWith(count, output);
+        Assert.Contains(firstStage, output);
+        Assert.Contains(lastStage, output);
+    }
+
+    [Fact]
+    public void TableContainsMedianOfEachMessage()
+    {
+        var clock = new StageClock();
+        clock.Start();
+        clock.End("one");
+        clock.End("two");
+        clock.End("one");
+        Assert.Equal(["one", "two"], clock.Stages);
+        var table = new TimeTable();
+        table.Add(clock);
+        table.Add(clock);
+        Assert.Equal(2, table.MessageCount);
+        table.Write(_output);
+        Assert.Equal(3, _output.ToString().TrimEnd().Split('\n').Length);
+    }
+
     // Otherwise each round would measure another tree.
     [Fact]
     public void TheOperationsRestoreTheTrees()

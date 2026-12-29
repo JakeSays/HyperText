@@ -115,7 +115,15 @@ internal sealed class CssPseudoClassSelector : CssSimpleSelector
                 output.Append(", ");
             }
 
-            CssTextFormat.AppendIdentifier(output, Arguments[i]);
+            // Only ":lang()" can have an empty argument.
+            if (Arguments[i].Length == 0)
+            {
+                output.Append("\"\"");
+            }
+            else
+            {
+                CssTextFormat.AppendIdentifier(output, Arguments[i]);
+            }
         }
 
         output.Append(')');

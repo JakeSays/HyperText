@@ -23,6 +23,11 @@ internal sealed class InsertImageCommand : ContentCommand
         _alternativeText = alternativeText;
     }
 
+    internal override int CountAddedLevels(EditSession session)
+    {
+        return 1;
+    }
+
     protected override void Change(EditSession session)
     {
         new ContentRemover(session).RemoveSelection();

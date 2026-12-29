@@ -71,7 +71,7 @@ internal sealed class FlexLineBalancer
         return (ulong)Math.Max(size.RawValue, 0);
     }
 
-    // Numbers without a sign must not become smaller than zero.
+    // Unsigned numbers must not become smaller than zero.
     private static ulong Subtract(ulong first, ulong second)
     {
         return first > second
@@ -177,7 +177,7 @@ internal sealed class FlexLineBalancer
         return bestScore;
     }
 
-    // The number of lines if each one takes as many items as possible.
+    // The number of lines if each one contains as many items as possible.
     private int CountLines(ulong lineSize)
     {
         var count = 1;

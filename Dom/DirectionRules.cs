@@ -81,9 +81,10 @@ internal static class DirectionRules
     {
         if (GetFieldText(element) is { } text)
         {
-            return FindDirection(text) ?? (text is ""
+            // An empty text does not have a direction, and other neutral ones are from left to right.
+            return text is ""
                 ? null
-                : false);
+                : FindDirection(text) ?? false;
         }
 
         if (element is SlotElement { HasAssignedNodes: true } slot)

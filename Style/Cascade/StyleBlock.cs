@@ -1,5 +1,6 @@
 using System.Collections.Immutable;
 using Std.Html.Css.Properties;
+using Std.Html.Style.Formulas;
 
 namespace Std.Html.Style.Cascade;
 
@@ -9,11 +10,20 @@ internal sealed class StyleBlock
 {
     public ImmutableArray<CssDeclaration> Declarations { get; }
 
+    // The lengths in the attributes of a formula that are not properties
+    public ImmutableArray<FormulaLength> FormulaLengths { get; }
+
     public bool HasImportant { get; }
 
     public StyleBlock(ImmutableArray<CssDeclaration> declarations)
+        : this(declarations, [])
+    {
+    }
+
+    public StyleBlock(ImmutableArray<CssDeclaration> declarations, ImmutableArray<FormulaLength> formulaLengths)
     {
         Declarations = declarations;
+        FormulaLengths = formulaLengths;
         foreach (var declaration in declarations)
         {
             HasImportant |= declaration.IsImportant;

@@ -5,6 +5,7 @@
 
 using System;
 using System.Collections.Generic;
+using Std.Html.Css.Properties;
 using Std.Html.Dom;
 using Std.Html.Dom.Elements;
 using Std.Html.Layout.Boxes;
@@ -27,6 +28,9 @@ internal sealed class LinePositionFinder
 
     private readonly List<LineItem> _floats = [];
 
+    // The annotations of the line. Each of them is a line of its own.
+    private readonly List<LinePositionFinder> _annotations = [];
+
     // Whether anything in the line can contain a position.
     public bool HasContent => _leaves.Count > 0;
 
@@ -36,9 +40,18 @@ internal sealed class LinePositionFinder
         _content = ((LayoutBlock)box.Node).InlineContent;
         _line = box.Lines[lineIndex];
         _isRightToLeft = box.Style.Direction.IsRightToLeft;
-        for (var i = lineIndex + 1; i <= lineIndex + _line.DescendantCount; i++)
+        var i = lineIndex + 1;
+        while (i <= lineIndex + _line.DescendantCount)
         {
             var item = box.Lines[i];
+            if (item.Kind is LineItemKind.Annotation)
+            {
+                _annotations.Add(new LinePositionFinder(box, i));
+                i += item.DescendantCount + 1;
+                continue;
+            }
+
+            i++;
             if (!IsLeaf(item))
             {
                 continue;
@@ -119,6 +132,14 @@ internal sealed class LinePositionFinder
             }
         }
 
+        foreach (var annotation in _annotations)
+        {
+            if (annotation.FindInText(node, point) is { } position)
+            {
+                return position;
+            }
+        }
+
         return null;
     }
 
@@ -187,6 +208,7 @@ internal sealed class LinePositionFinder
         switch (item.Kind)
         {
             case LineItemKind.Line:
+            case LineItemKind.Annotation:
             case LineItemKind.GeneratedText:
                 return false;
             case LineItemKind.Text:
@@ -254,18 +276,19 @@ internal sealed class LinePositionFinder
         if (box.Node is LayoutReplaced)
         {
             var lineRect = box.Style.Direction.ToLogical(_line.Rect.Move(default(PhysicalOffset) - leaf.Rect.Offset), leaf.Rect.Size);
-            return PositionFinder.FindBesideImage(box, localPoint, lineRect.Offset.Block, lineRect.BlockEnd);
+            return PositionFinder.FindBesideImage(box, localPoint, lineRect.Offset.Block, lineRect.BlockEnd, leaf.IsRightToLeft);
         }
 
         return box.Node is LayoutBlock { IsBlockInInline: true }
             ? PositionFinder.Find(box, localPoint)
-            : FindOutsideOfBox(box, localPoint) ?? PositionFinder.Find(box, localPoint);
+            : FindOutsideOfBox(box, localPoint, leaf.IsRightToLeft) ?? PositionFinder.Find(box, localPoint);
     }
 
-    // A point outside of a box in a line is at one of its ends. The result is null for a point inside of the box.
-    private static DomPosition? FindOutsideOfBox(BoxFragment box, PhysicalOffset point)
+    // A point outside of a box in a line is at one of its ends. The direction is that of the text around the box, which can differ from the one in the box.
+    // The result is null for a point inside of the box.
+    private static DomPosition? FindOutsideOfBox(BoxFragment box, PhysicalOffset point, bool isRightToLeft)
     {
-        var direction = box.Style.Direction;
+        var direction = new CssWritingDirection(box.Style.Direction.WritingMode, isRightToLeft);
         var place = direction.ToLogical(point, box.Size, default);
         var size = direction.ToLogical(box.Size);
         if (place.Inline < LayoutUnit.Zero)
@@ -364,7 +387,10 @@ internal sealed class LinePositionFinder
                 : null;
         }
 
-        return FindInDocument(leaf, isAtStart ? leaf.Characters.Start : leaf.Characters.End);
+        var character = isAtStart
+            ? leaf.Characters.Start
+            : leaf.Characters.End;
+        return FindInDocument(leaf, character);
     }
 
     // Two texts can meet at the place. The result is in the one that the leaf belongs to.

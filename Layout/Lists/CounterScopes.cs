@@ -6,6 +6,7 @@
 using System;
 using System.Collections.Generic;
 using Std.Html.Dom.Elements;
+using Std.Html.Layout.Styles;
 using Std.Html.Style;
 
 namespace Std.Html.Layout.Lists;
@@ -99,7 +100,7 @@ internal sealed class CounterScopes
 
     public static bool HasStyleContainment(ComputedStyle style)
     {
-        return StyleContainment.Contains(style.Rare.Contain);
+        return style.Containment.HasFlag(Containment.Style);
     }
 
     private static bool HasListCounter(CounterOrigin origin)
@@ -159,7 +160,7 @@ internal sealed class CounterScopes
         Add(origin, CounterChange.ListItemName, start);
     }
 
-    // A new counter takes the place of that of an earlier sibling.
+    // A new counter replaces that of an earlier sibling.
     private void Add(CounterOrigin origin, string name, int number)
     {
         if (!_counters.TryGetValue(name, out var counters))
@@ -188,7 +189,7 @@ internal sealed class CounterScopes
         var last = counters[^1]!;
         last.Number = replaces
             ? number
-            : CounterChange.Add(last.Number, number);
+            : CounterChange.Step(last.Number, number);
     }
 
     // Removes the counters whose elements are not around the current one, and not before it either.

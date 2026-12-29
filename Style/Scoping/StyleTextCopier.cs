@@ -122,9 +122,33 @@ internal sealed class StyleTextCopier
                 }
 
                 break;
-            default:
+            case CssTokenKind.Identifier:
+            case CssTokenKind.AtKeyword:
+            case CssTokenKind.Hash:
+            case CssTokenKind.Delimiter:
+            case CssTokenKind.Number:
+            case CssTokenKind.Percentage:
+            case CssTokenKind.Dimension:
+            case CssTokenKind.IncludeMatch:
+            case CssTokenKind.DashMatch:
+            case CssTokenKind.PrefixMatch:
+            case CssTokenKind.SuffixMatch:
+            case CssTokenKind.SubstringMatch:
+            case CssTokenKind.Column:
+            case CssTokenKind.UnicodeRange:
+            case CssTokenKind.WhiteSpace:
+            case CssTokenKind.CommentOpen:
+            case CssTokenKind.CommentClose:
+            case CssTokenKind.Colon:
+            case CssTokenKind.Semicolon:
+            case CssTokenKind.Comma:
+            case CssTokenKind.String:
+            case CssTokenKind.BadString:
+            case CssTokenKind.EndOfFile:
                 _output.Append(text);
                 break;
+            default:
+                throw new InvalidOperationException("The kind of the token is not defined.");
         }
     }
 

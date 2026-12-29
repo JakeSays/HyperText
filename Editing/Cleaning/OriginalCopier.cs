@@ -9,6 +9,7 @@ using Std.Html.Editing.Content;
 using Std.Html.Editing.Formats;
 using Std.Html.Editing.Paragraphs;
 using Std.Html.Style;
+using Std.Html.Style.Images;
 using Std.Html.Style.Rules;
 using Std.Html.Style.Scoping;
 
@@ -41,6 +42,7 @@ internal sealed class OriginalCopier
     ];
 
     private readonly StyleEngine _styles;
+    private readonly ImageSourceSelector _imageSources;
     private readonly StyleInliner _inliner;
     private readonly Document _document;
     private readonly bool _isDraft;
@@ -54,9 +56,10 @@ internal sealed class OriginalCopier
     // Writes the "style" attributes, and the style sheets that already belong to a part of a draft
     private readonly StyleScoper _writer;
 
-    private OriginalCopier(StyleEngine styles, bool isDraft)
+    private OriginalCopier(StyleEngine styles, ImageSourceSelector imageSources, bool isDraft)
     {
         _styles = styles;
+        _imageSources = imageSources;
         _inliner = new StyleInliner(styles);
         _document = styles.Document;
         _isDraft = isDraft;
@@ -66,9 +69,9 @@ internal sealed class OriginalCopier
     }
 
     // The copy is not in the tree of the document. A draft becomes the whole new message, and not a part of it.
-    public static DocumentFragment CreateCopy(StyleEngine styles, bool isDraft, CancellationToken cancellationToken)
+    public static DocumentFragment CreateCopy(StyleEngine styles, ImageSourceSelector imageSources, bool isDraft, CancellationToken cancellationToken)
     {
-        var copier = new OriginalCopier(styles, isDraft);
+        var copier = new OriginalCopier(styles, imageSources, isDraft);
         copier.Copy(cancellationToken);
         return copier._result;
     }
@@ -209,40 +212,62 @@ internal sealed class OriginalCopier
         }
     }
 
+    // The picture of an "object" or "embed". The rules for these elements do not apply to the new one.
+    private Element CreatePicture(Element element, string address)
+    {
+        var image = EmbeddedPicture.CreateImage(element, _isDraft);
+        image.SetAttribute(HtmlAttribute.Src, address);
+        if (_inliner.FindStyleText(element) is { } style)
+        {
+            image.SetAttribute(HtmlAttribute.Style, style);
+        }
+
+        return image;
+    }
+
     private void CopyElement(Element element, ContainerNode target)
     {
-        if (ContentCleaner.IsRemoved(element))
+        var pictureAddress = element is ObjectElement or EmbedElement && _imageSources.FindSource(element) is { } source
+            ? AttributeCleaner.CompleteAddress(_document, source.Address)
+            : null;
+        if (pictureAddress is null && ContentCleaner.IsRemoved(element))
         {
             return;
         }
 
-        if (element is ImageElement image && _styles.GetStyle(element).Style is var style && ContentCleaner.IsTracker(style))
+        var isImage = element is ImageElement || pictureAddress is not null;
+        if (isImage && _styles.GetStyle(element).Style is var imageStyle && ContentCleaner.IsTracker(imageStyle))
         {
             // Such an image can keep other content apart by a pixel.
-            if (!style.Box.Display.IsNone && style.Box.Position is not (CssValueKeyword.Absolute or CssValueKeyword.Fixed))
+            if (!imageStyle.Box.Display.IsNone && imageStyle.Box.Position is not (CssValueKeyword.Absolute or CssValueKeyword.Fixed))
             {
-                target.AppendChild(ContentCleaner.CreateSpacer(image, style, _inliner));
+                target.AppendChild(ContentCleaner.CreateSpacer(element, imageStyle, _inliner));
             }
 
             return;
         }
 
+        if (pictureAddress is not null)
+        {
+            target.AppendChild(CreatePicture(element, pictureAddress));
+            return;
+        }
+
         if (element.Tag is HtmlTag.Noscript or HtmlTag.Object or HtmlTag.Slot)
         {
-            // Only the content matters. The user sees the content of an object instead of its file.
+            // Only the content matters. If the file of an object is not a picture, the user sees its content instead.
             PushContent(element, target);
             return;
         }
 
-        var isPlace = element is AnchorElement link && !AttributeCleaner.HasAddress(link);
-        var copy = isPlace
-            ? _document.CreateElement(HtmlTag.Span)
-            : _document.CreateElement(element.Name);
+        var copy = CreateReplacement(element);
+        var isReplaced = copy is not null;
+        copy ??= _document.CreateElement(element.Name);
         CopyAttributes(element, copy);
-        if (isPlace && _inliner.FindStyleText(element) is { } placeStyle)
+        if (isReplaced && _inliner.FindStyleText(element) is { } style)
         {
-            // The rules for anchors do not apply to the other element.
-            copy.SetAttribute(HtmlAttribute.Style, placeStyle);
+            // The rules for the original element do not apply to the other one.
+            copy.SetAttribute(HtmlAttribute.Style, style);
         }
         else if (_hasLinkColor && element is AnchorElement && !HasOwnColor(element))
         {
@@ -258,6 +283,19 @@ internal sealed class OriginalCopier
 
         target.AppendChild(copy);
         PushContent(element, copy);
+    }
+
+    // An element of another kind for the copy, or null if the copy has the same kind
+    private Element? CreateReplacement(Element element)
+    {
+        if (element is AnchorElement link && !AttributeCleaner.HasAddress(link))
+        {
+            return _document.CreateElement(HtmlTag.Span);
+        }
+
+        return ContentCleaner.IsOldPreformatted(element)
+            ? _document.CreateElement(HtmlTag.Pre)
+            : null;
     }
 
     private void CopyAttributes(Element element, Element copy)

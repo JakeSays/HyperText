@@ -130,10 +130,16 @@ internal sealed class RandomEditor
         }
 
         var isCollapsed = session.IsCollapsed;
+        var maximumDepth = FindMaximumDepth(session, command.Command);
         editor.Execute(command.Command);
         if (FindProblem(session.Root, session.Document.Selection) is { } problem)
         {
             return problem;
+        }
+
+        if (session.Tree.Depth > maximumDepth)
+        {
+            return $"The depth is {session.Tree.Depth} and not at most {maximumDepth}.";
         }
 
         if (!isCollapsed && command.Replacement is { } replacement && new CharacterSnapshot(session).AllText != before.Replace(replacement))
@@ -146,6 +152,11 @@ internal sealed class RandomEditor
             return difference;
         }
 
+        if (command.MovesText && new CharacterSnapshot(session).FindDifferenceAfterMove(before) is { } otherDifference)
+        {
+            return otherDifference;
+        }
+
         if (command.Format is { } format && before.HasSelectedText)
         {
             var state = new FormatReader(session).FindState(format, command.Value);
@@ -156,6 +167,16 @@ internal sealed class RandomEditor
         }
 
         return null;
+    }
+
+    // The deepest level that the message may have after a command. An empty message gets its first line with any command, and a new paragraph its
+    // line break. Writing and deleting are always possible, also with formats that the user has chosen before.
+    private static int FindMaximumDepth(EditSession session, EditCommand command)
+    {
+        const int LineLevelCount = 2;
+        return session.Pending.Place is null && command is ContentCommand contentCommand && contentCommand.CountAddedLevels(session) is > 0 and var count
+            ? session.Tree.Depth + count + LineLevelCount
+            : int.MaxValue;
     }
 
     // The values of a format in the selection, each with the elements around the first text that has it

@@ -26,6 +26,21 @@ internal sealed class LinkCommand : ContentCommand
             : text;
     }
 
+    internal override int CountAddedLevels(EditSession session)
+    {
+        // A new text has the font, the size and the weight of the old one, and each of them can need an element.
+        const int LevelsForText = 4;
+        const int LevelsForAddress = 1;
+        if (_address is null)
+        {
+            return 0;
+        }
+
+        return _text is null
+            ? LevelsForAddress
+            : LevelsForText;
+    }
+
     protected override bool CanChange(EditSession session)
     {
         return _address is not null
@@ -182,9 +197,10 @@ internal sealed class LinkCommand : ContentCommand
     private static string FindSelectedText(EditSession session)
     {
         var text = new StringBuilder();
+        var hasWholeTexts = session.FindCells() is not null;
         var start = session.Start;
         var end = session.End;
-        foreach (var leaf in session.Paragraphs.FindLeaves(start, end))
+        foreach (var leaf in session.FindSelectedLeaves())
         {
             if (leaf is not Text node)
             {
@@ -192,10 +208,10 @@ internal sealed class LinkCommand : ContentCommand
                 continue;
             }
 
-            var first = node == start.Node
+            var first = node == start.Node && !hasWholeTexts
                 ? start.Offset
                 : 0;
-            var last = node == end.Node
+            var last = node == end.Node && !hasWholeTexts
                 ? end.Offset
                 : node.Length;
             text.Append(node.Data, first, last - first);

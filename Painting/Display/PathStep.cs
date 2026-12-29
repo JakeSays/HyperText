@@ -27,6 +27,6 @@ internal sealed class PathStep : DrawingStep
 
     private static PaintRect FindBounds(PaintPath path, StrokeStyle? stroke)
     {
-        return path.FindBounds().Expand((stroke?.Extent ?? 0) + 1);
+        return path.FindBounds().Expand(stroke?.Extent ?? 0);
     }
 }

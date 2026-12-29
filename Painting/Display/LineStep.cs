@@ -30,6 +30,6 @@ internal sealed class LineStep : DrawingStep
     {
         var minimum = Vector2.Min(start, end);
         var maximum = Vector2.Max(start, end);
-        return new PaintRect(minimum.X, minimum.Y, maximum.X, maximum.Y).Expand((width / 2) + 1);
+        return new PaintRect(minimum.X, minimum.Y, maximum.X, maximum.Y).Expand(width / 2);
     }
 }

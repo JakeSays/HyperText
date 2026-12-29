@@ -18,66 +18,65 @@ internal static class TextRunFinder
         }
 
         var runs = new List<TextRun>();
-        var runStart = 0;
+        var scripts = new ScriptRunFinder(text);
         var script = Script.Common;
-        var isEmoji = false;
+        var scriptEnd = 0;
         var index = 0;
         while (index < end)
         {
-            if (script == Script.Latin && !isEmoji)
+            var emojiStart = FindEmoji(text, index, out var emojiEnd);
+            while (index < emojiStart)
             {
-                index = int.Max(FindLatinEnd(text, index), index);
-                if (index == end)
+                while (scriptEnd <= index)
                 {
-                    break;
+                    scriptEnd = scripts.FindEnd(out script);
                 }
+
+                var runEnd = int.Min(scriptEnd, emojiStart);
+                runs.Add(new TextRun(index, runEnd, script, false));
+                index = runEnd;
             }
 
-            var emojiEnd = EmojiScanner.FindEnd(text, index, end);
-            if (emojiEnd > index)
+            if (index < emojiEnd)
             {
-                if (!isEmoji && index > runStart)
-                {
-                    runs.Add(new TextRun(runStart, index, script, false));
-                    runStart = index;
-                }
-
-                isEmoji = true;
+                runs.Add(new TextRun(index, emojiEnd, Script.Common, true));
                 index = emojiEnd;
-                continue;
             }
-
-            if (isEmoji)
-            {
-                runs.Add(new TextRun(runStart, index, Script.Common, true));
-                runStart = index;
-                isEmoji = false;
-            }
-
-            // Spaces and punctuation belong to the text around them.
-            var character = EmojiScanner.GetCharacter(text, index, end);
-            var characterScript = UnicodeFunctions.Default.GetScript(character);
-            var isNeutral = characterScript == Script.Common || characterScript == Script.Inherited || characterScript == Script.Unknown;
-            if (!isNeutral && characterScript != script)
-            {
-                if (script != Script.Common && index > runStart)
-                {
-                    runs.Add(new TextRun(runStart, index, script, false));
-                    runStart = index;
-                }
-
-                script = characterScript;
-            }
-
-            index += EmojiScanner.GetLength(character);
-        }
-
-        if (runStart < end)
-        {
-            runs.Add(new TextRun(runStart, end, isEmoji ? Script.Common : script, isEmoji));
         }
 
         return runs;
+    }
+
+    // Finds the next emoji and all others that directly follow it. If there are none, the start is the end of the text.
+    private static int FindEmoji(string text, int index, out int emojiEnd)
+    {
+        var end = text.Length;
+        var start = index;
+        while (start < end)
+        {
+            start = int.Max(FindLatinEnd(text, start), start);
+            if (start == end)
+            {
+                break;
+            }
+
+            emojiEnd = EmojiScanner.FindEnd(text, start, end);
+            if (emojiEnd == start)
+            {
+                start += EmojiScanner.GetLength(EmojiScanner.GetCharacter(text, start, end));
+                continue;
+            }
+
+            while (emojiEnd < end && EmojiScanner.FindEnd(text, emojiEnd, end) is var next && next > emojiEnd)
+            {
+                emojiEnd = next;
+            }
+
+            return start;
+        }
+
+        emojiEnd = end;
+        return end;
     }
 
     private static bool IsLatin(ReadOnlySpan<char> text)

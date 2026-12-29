@@ -1,8 +1,12 @@
 using Std.Html.Css;
 using Std.Html.Css.Colors;
 using Std.Html.Css.Properties;
+using Std.Html.Css.Syntax;
 using Std.Html.Css.Values;
+using Std.Html.Dom;
+using Std.Html.Style.Anchors;
 using Std.Html.Style.CustomProperties;
+using Std.Html.Style.Formulas;
 using Std.Html.Style.Values;
 
 namespace Std.Html.Style;
@@ -34,6 +38,35 @@ internal sealed partial class ComputedStyle
 
     public CssWritingDirection Direction => new(Text.WritingMode, Text.Direction is CssValueKeyword.Rtl);
 
+    // Whether there are sizes between a word such as "auto" and a length for animations.
+    public bool AllowsKeywordSizes => User.InterpolateSize is CssValueKeyword.AllowKeywords;
+
+    // Whether a declaration uses the value of the parent for a property that children do not inherit otherwise, as in "border: inherit".
+    public bool UsesParentValues { get; }
+
+    // The document or shadow root whose style sheets contain the animations, or null for the style sheet of the host
+    public ContainerNode? AnimationTree { get; }
+
+    // Where the names of anchors come from
+    public AnchorTrees AnchorTrees { get; } = AnchorTrees.None;
+
+    // The lengths from the attributes of an element in a formula, or null if it does not have any
+    public FormulaSizes? FormulaSizes { get; }
+
+    // Whether a value contains the place or the size of an anchor. The layout creates another style with the actual lengths then.
+    public bool UsesAnchors { get; }
+
+    // Whether an effect makes the element the container of all absolute and fixed boxes in it.
+    private bool HasContainerEffect => !IsNone(Effect.Transform)
+        || !IsNone(Effect.Translate)
+        || !IsNone(Effect.Rotate)
+        || !IsNone(Effect.Scale)
+        || !IsNone(Effect.Perspective)
+        || !IsNone(Effect.Filter)
+        || !IsNone(Effect.BackdropFilter)
+        || !IsNone(Rare.OffsetPath)
+        || Effect.TransformStyle is CssValueKeyword.Preserve3d;
+
     public ComputedStyle(StyleBuilder builder)
     {
         ShareGroups(builder);
@@ -41,6 +74,11 @@ internal sealed partial class ComputedStyle
         EffectiveZoom = builder.EffectiveZoom;
         IsDark = builder.IsDark;
         IsInRuby = builder.IsInRuby;
+        UsesParentValues = builder.UsesParentValues;
+        AnimationTree = builder.AnimationTree;
+        AnchorTrees = builder.AnchorTrees;
+        FormulaSizes = builder.FormulaSizes;
+        UsesAnchors = builder.UsesAnchors;
     }
 
     private ComputedStyle()
@@ -69,12 +107,19 @@ internal sealed partial class ComputedStyle
         };
     }
 
+    private static bool IsNone(CssValue value)
+    {
+        return value is CssKeywordValue { Keyword: CssValueKeyword.None };
+    }
+
     // The usual shape of the marks depends on the direction of the lines.
     private CssValue AddEmphasisShape(CssValue value)
     {
-        var shape = CssKeywordValue.Create(Text.WritingMode is CssValueKeyword.HorizontalTb
+        var isHorizontal = Text.WritingMode is CssValueKeyword.HorizontalTb or CssValueKeyword.SidewaysLr or CssValueKeyword.SidewaysRl;
+        var shapeKeyword = isHorizontal
             ? CssValueKeyword.Dot
-            : CssValueKeyword.Sesame);
+            : CssValueKeyword.Sesame;
+        var shape = CssKeywordValue.Create(shapeKeyword);
         return value switch
         {
             CssKeywordValue { Keyword: CssValueKeyword.Filled } => shape,
@@ -88,6 +133,38 @@ internal sealed partial class ComputedStyle
         return color.Resolve(TextColor);
     }
 
+    // The computed value that animations start from. The size of the font is that before the zoom and all limits.
+    public CssValue GetAnimatedValue(CssPropertyId property)
+    {
+        return property is CssPropertyId.FontSize
+            ? CssNumericValue.Create(Font.SpecifiedSize, CssUnit.Pixel)
+            : GetValue(property);
+    }
+
+    // Whether children have the same style with both, unless a declaration mentions a value of the parent.
+    public bool HasSameInheritance(ComputedStyle other)
+    {
+        return this == other
+            || (EffectiveZoom == other.EffectiveZoom
+                && IsDark == other.IsDark
+                && IsInRuby == other.IsInRuby
+                && Box.Display == other.Box.Display
+                && CssValue.AreEqual(Flex.JustifyItems, other.Flex.JustifyItems)
+                && Font.Compare(other.Font) is StyleChange.None
+                && List.Compare(other.List) is StyleChange.None
+                && Shape.Compare(other.Shape) is StyleChange.None
+                && Text.Compare(other.Text) is StyleChange.None
+                && User.Compare(other.User) is StyleChange.None
+                && Text.Decorations == other.Text.Decorations
+                && CustomPropertyValues.AreEqual(CustomProperties, other.CustomProperties));
+    }
+
+    // Whether all properties of an element with several positions have the same values. Everything else is equal then in any case.
+    public bool HasSameValues(ComputedStyle other)
+    {
+        return this == other || CompareGroups(other) is StyleChange.None;
+    }
+
     public StyleChange Compare(ComputedStyle other)
     {
         if (this == other)
@@ -95,12 +172,20 @@ internal sealed partial class ComputedStyle
             return StyleChange.None;
         }
 
-        if (EffectiveZoom != other.EffectiveZoom || IsInRuby != other.IsInRuby)
+        // The values do not contain the functions for anchors and the rules for other positions, so nobody knows whether these are still the same.
+        var hasUnknownPosition = UsesAnchors || other.UsesAnchors || !IsNone(Rare.PositionTryFallbacks);
+        if (hasUnknownPosition || EffectiveZoom != other.EffectiveZoom || IsInRuby != other.IsInRuby || !AnchorTrees.HasSameTrees(other.AnchorTrees))
         {
             return StyleChange.Layout;
         }
 
         var change = CompareGroups(other);
+        if (change is StyleChange.Layout || HasContainerEffect != other.HasContainerEffect || !Equals(FormulaSizes, other.FormulaSizes))
+        {
+            // The value of an effect only matters for drawing, but its start and its end can move other boxes.
+            return StyleChange.Layout;
+        }
+
         var hasNewLook = Text.Decorations != other.Text.Decorations
             || Rare.ControlAppearance != other.Rare.ControlAppearance
             || IsDark != other.IsDark;

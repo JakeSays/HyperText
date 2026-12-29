@@ -15,7 +15,7 @@ internal sealed class SizeDiffuser
     private long _nextThreshold;
     private long _count;
 
-    // The size of a share without a part of the remainder
+    // The size of a share before it gets a part of the remainder
     public LayoutUnit BaseSize { get; }
 
     public SizeDiffuser(LayoutUnit size, int count)

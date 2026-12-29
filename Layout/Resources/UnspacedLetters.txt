@@ -1,0 +1,30 @@
+# The letters, digits and punctuation marks with the width of an ideograph that do not get a space beside one, from the data of Unicode 17.0.0.
+# Each line is the first and the last character. All numbers are hexadecimal.
+3001 3003
+303D 303D
+30FB 30FB
+FE10 FE16
+FE19 FE19
+FE30 FE30
+FE45 FE46
+FE49 FE4C
+FE50 FE52
+FE54 FE57
+FE5F FE61
+FE68 FE68
+FE6A FE6B
+FF01 FF03
+FF05 FF07
+FF0A FF0A
+FF0C FF0C
+FF0E FF1B
+FF1F FF3A
+FF3C FF3C
+FF41 FF5A
+FF61 FF61
+FF64 FFBE
+FFC2 FFC7
+FFCA FFCF
+FFD2 FFD7
+FFDA FFDC
+16FE2 16FE2

@@ -36,8 +36,8 @@ internal sealed class GapRuleFinder
         _box = box;
         _gaps = gaps;
         _axis = axis;
-        _style = new GapRuleStyle(box.Style, axis, gaps);
-        _crossingStyle = new GapRuleStyle(box.Style, axis.Opposite, gaps);
+        _style = new GapRuleStyle(box, axis, gaps);
+        _crossingStyle = new GapRuleStyle(box, axis.Opposite, gaps);
     }
 
     public static List<GapRule> Find(BoxFragment box, GapGeometry gaps, GridAxis axis)
@@ -45,7 +45,10 @@ internal sealed class GapRuleFinder
         var finder = new GapRuleFinder(box, gaps, axis);
         for (var i = 0; i < gaps.GetCount(axis); i++)
         {
-            finder.AddRules(i);
+            if (gaps.CanHaveRule(axis, i))
+            {
+                finder.AddRules(i);
+            }
         }
 
         return finder._rules;
@@ -54,8 +57,8 @@ internal sealed class GapRuleFinder
     // An area in the box that contains all rules
     public static PhysicalRect FindBounds(BoxFragment box, GapGeometry gaps)
     {
-        var columns = new GapRuleStyle(box.Style, GridAxis.Columns, gaps);
-        var rows = new GapRuleStyle(box.Style, GridAxis.Rows, gaps);
+        var columns = new GapRuleStyle(box, GridAxis.Columns, gaps);
+        var rows = new GapRuleStyle(box, GridAxis.Rows, gaps);
         var inlineOutset = (columns.FindLargestWidth() / 2) + rows.FindLargestOutset(gaps.GetCrossingSize(GridAxis.Rows));
         var blockOutset = (rows.FindLargestWidth() / 2) + columns.FindLargestOutset(gaps.GetCrossingSize(GridAxis.Columns));
         var content = gaps.Content;
@@ -162,8 +165,14 @@ internal sealed class GapRuleFinder
         var endCrossing = _crossings[end];
         var startCap = IsCap(gap, start);
         var endCap = IsCap(gap, end);
-        var startInset = GetInset(startCap ? _style.CapStart : _style.JunctionStart, startCrossing, startCap);
-        var endInset = GetInset(endCap ? _style.CapEnd : _style.JunctionEnd, endCrossing, endCap);
+        var startValue = startCap
+            ? _style.CapStart
+            : _style.JunctionStart;
+        var endValue = endCap
+            ? _style.CapEnd
+            : _style.JunctionEnd;
+        var startInset = GetInset(startValue, startCrossing, startCap);
+        var endInset = GetInset(endValue, endCrossing, endCap);
         var ruleStart = startCrossing.Offset + (startCrossing.Size / 2) + startInset;
         var ruleSize = endCrossing.Offset - ruleStart - ((endCrossing.Size / 2) + endInset);
         var acrossStart = _gaps.GetCenter(_axis, gap) - (width / 2);
@@ -207,7 +216,7 @@ internal sealed class GapRuleFinder
         }
 
         var crossingWidth = crossing.CrossingGap is { } gap
-            ? _crossingStyle.GetWidth(gap)
+            ? _crossingStyle.GetCrossingWidth(gap)
             : LayoutUnit.Zero;
         return -(crossing.PercentageBase / 2) - (crossingWidth / 2);
     }

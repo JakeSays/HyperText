@@ -11,7 +11,6 @@ internal sealed class PngFrameDecoder : FrameDecoder
 {
     private readonly byte[] _file;
     private readonly ImmutableArray<PngFrame> _frames;
-    private readonly SKEncodedOrigin _origin;
     private readonly SKColorSpace _colorSpace = SKColorSpace.CreateSrgb();
 
     // The data of the header for the whole image
@@ -33,13 +32,12 @@ internal sealed class PngFrameDecoder : FrameDecoder
         SKSizeI size,
         int? loopCount,
         SKEncodedOrigin origin)
-        : base([.. ImmutableArray.CreateRange(frames, static frame => frame.Duration)], loopCount)
+        : base([.. ImmutableArray.CreateRange(frames, static frame => frame.Duration)], loopCount, origin)
     {
         _file = file;
         _header = header;
         _sharedChunks = sharedChunks;
         _frames = frames;
-        _origin = origin;
         _canvas = CreateBitmap(size.Width, size.Height);
     }
 
@@ -66,7 +64,7 @@ internal sealed class PngFrameDecoder : FrameDecoder
             if (_nextIndex == index)
             {
                 using var copy = _canvas.Copy();
-                image = ImageDecoder.CreateImage(copy, _origin);
+                image = ImageDecoder.CreateImage(copy, Origin);
             }
 
             if (previous is not null)
@@ -94,7 +92,7 @@ internal sealed class PngFrameDecoder : FrameDecoder
         }
 
         using var pixels = CreateBitmap(frame.Area.Width, frame.Area.Height);
-        if (!ImageDecoder.HasPixels(codec.GetPixels(pixels.Info, pixels.GetPixels())))
+        if (!ImageDecoder.HasPixels(codec.GetPixels(PngColors.FindFormat(_file, pixels.Info), pixels.GetPixels())))
         {
             return false;
         }

@@ -42,6 +42,11 @@ internal sealed partial class CssSelectorParser
             return null;
         }
 
+        if (pseudoClass is CssPseudoClass.CurrentOption or CssPseudoClass.HasDataList or CssPseudoClass.InThemedField && !_isBuiltIn)
+        {
+            return null;
+        }
+
         return ReadPseudoClass(pseudoClass, name, hasArguments);
     }
 
@@ -100,9 +105,12 @@ internal sealed partial class CssSelectorParser
                 return ReadPosition(pseudoClass, name);
             case CssPseudoClass.Dir:
             case CssPseudoClass.State:
-            case CssPseudoClass.Lang:
                 return ReadIdentifier() is { } argument
                     ? new CssPseudoClassSelector(pseudoClass, name, [argument])
+                    : null;
+            case CssPseudoClass.Lang:
+                return ReadLanguages() is { } languages
+                    ? new CssPseudoClassSelector(pseudoClass, name, languages)
                     : null;
             case CssPseudoClass.ActiveViewTransitionType:
                 return ReadIdentifiers() is { } arguments
@@ -152,6 +160,24 @@ internal sealed partial class CssSelectorParser
         return _stream.Peek().Kind is CssTokenKind.Identifier
             ? _stream.ReadAndSkipWhiteSpace().Text.ToString()
             : null;
+    }
+
+    // Reads the argument of ":lang()". A language with a "*" has to be in quotation marks.
+    private ImmutableArray<string>? ReadLanguages()
+    {
+        var languages = ImmutableArray.CreateBuilder<string>();
+        do
+        {
+            if (_stream.Peek().Kind is not (CssTokenKind.Identifier or CssTokenKind.String))
+            {
+                return null;
+            }
+
+            languages.Add(_stream.ReadAndSkipWhiteSpace().Text.ToString());
+        }
+        while (ReadComma());
+
+        return languages.DrainToImmutable();
     }
 
     // Reads identifiers that are separated by commas.

@@ -7,6 +7,7 @@ using Std.Html.Css.Rules;
 using Std.Html.Css.Values;
 using Std.Html.Dom;
 using Std.Html.Dom.Elements;
+using Std.Html.Dom.MathMl;
 using Std.Html.Editing.Paragraphs;
 
 namespace Std.Html.Editing.Cleaning;
@@ -83,6 +84,35 @@ internal sealed class PasteStyles
         CssPropertyId.WhiteSpaceCollapse,
     ];
 
+    // The attributes for the arrangement and the look of a formula
+    private static readonly ImmutableHashSet<string> FormulaAttributes =
+    [
+        "accent",
+        "accentunder",
+        "alttext",
+        "columnspan",
+        "depth",
+        "display",
+        "displaystyle",
+        "form",
+        "largeop",
+        "linethickness",
+        "lspace",
+        "mathbackground",
+        "mathcolor",
+        "mathsize",
+        "mathvariant",
+        "maxsize",
+        "minsize",
+        "movablelimits",
+        "notation",
+        "rspace",
+        "scriptlevel",
+        "stretchy",
+        "symmetric",
+        "voffset",
+    ];
+
     private readonly PasteMode _mode;
 
     // The inherited properties that an element or one around it sets. Even a usual value matters there.
@@ -120,7 +150,9 @@ internal sealed class PasteStyles
         var names = new List<AttributeName>();
         foreach (var attribute in element.Attributes.Entries)
         {
-            if (!IsAllowed(element, attribute.Name.Attribute))
+            var isAllowed = IsAllowed(element, attribute.Name.Attribute)
+                || (element is MathMlElement && FormulaAttributes.Contains(attribute.Name.LocalName));
+            if (!isAllowed)
             {
                 names.Add(attribute.Name);
             }

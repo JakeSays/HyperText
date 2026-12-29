@@ -65,14 +65,14 @@ internal readonly struct CornerRadii : IEquatable<CornerRadii>
             ExpandCorner(BottomLeft, widths.Left, widths.Bottom));
     }
 
-    // The radii of a shadow that is larger than its box. The corners of nearly sharp boxes stay nearly sharp.
-    public CornerRadii ExpandForShadow(float distance, float width, float height)
+    // The radii of a shadow that is larger than its box, or of an area around a box. The corners of nearly sharp boxes stay nearly sharp.
+    public CornerRadii ExpandForShadow(EdgeWidths distances, Vector2 size)
     {
         return new CornerRadii(
-            ExpandShadowCorner(TopLeft, distance, width, height),
-            ExpandShadowCorner(TopRight, distance, width, height),
-            ExpandShadowCorner(BottomRight, distance, width, height),
-            ExpandShadowCorner(BottomLeft, distance, width, height));
+            ExpandShadowCorner(TopLeft, new Vector2(distances.Left, distances.Top), size),
+            ExpandShadowCorner(TopRight, new Vector2(distances.Right, distances.Top), size),
+            ExpandShadowCorner(BottomRight, new Vector2(distances.Right, distances.Bottom), size),
+            ExpandShadowCorner(BottomLeft, new Vector2(distances.Left, distances.Bottom), size));
     }
 
     public bool Equals(CornerRadii other)
@@ -92,21 +92,27 @@ internal readonly struct CornerRadii : IEquatable<CornerRadii>
 
     private static Vector2 ExpandCorner(Vector2 radius, float width, float height)
     {
-        return new Vector2(
-            radius.X > 0 ? MathF.Max(radius.X + width, 0) : 0,
-            radius.Y > 0 ? MathF.Max(radius.Y + height, 0) : 0);
+        return new Vector2(Expand(radius.X, width), Expand(radius.Y, height));
+
+        // A sharp corner stays sharp.
+        static float Expand(float length, float distance)
+        {
+            return length > 0
+                ? MathF.Max(length + distance, 0)
+                : 0;
+        }
     }
 
     // The formula of the standard "CSS Backgrounds and Borders", section "Corner Shaping"
-    private static Vector2 ExpandShadowCorner(Vector2 radius, float distance, float width, float height)
+    private static Vector2 ExpandShadowCorner(Vector2 radius, Vector2 distance, Vector2 size)
     {
-        if (radius == Vector2.Zero || distance == 0)
+        if (radius == Vector2.Zero || distance == Vector2.Zero)
         {
             return radius;
         }
 
-        var coverage = 2 * MathF.Min(radius.X / width, radius.Y / height);
-        var result = new Vector2(ExpandShadowRadius(radius.X, distance, coverage), ExpandShadowRadius(radius.Y, distance, coverage));
+        var coverage = 2 * MathF.Min(radius.X / size.X, radius.Y / size.Y);
+        var result = new Vector2(ExpandShadowRadius(radius.X, distance.X, coverage), ExpandShadowRadius(radius.Y, distance.Y, coverage));
         return Vector2.Max(result, Vector2.Zero);
     }
 

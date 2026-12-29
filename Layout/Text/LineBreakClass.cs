@@ -1,6 +1,6 @@
 namespace Std.Html.Layout.Text;
 
-// The line breaking classes of Unicode that matter for the property "word-break".
+// The line breaking classes of Unicode that matter for the properties "word-break" and "hyphens".
 internal enum LineBreakClass : byte
 {
     // Any other class
@@ -23,5 +23,6 @@ internal enum LineBreakClass : byte
     OpenPunctuation,
     PostfixNumeric,
     PrefixNumeric,
+    Quotation,
     BreakSymbol,
 }

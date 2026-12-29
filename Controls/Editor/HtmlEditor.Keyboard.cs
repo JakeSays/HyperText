@@ -1,5 +1,3 @@
-using System;
-using System.Text;
 using Avalonia.Input;
 using Avalonia.Input.Platform;
 using Avalonia.VisualTree;
@@ -61,20 +59,6 @@ public sealed partial class HtmlEditor
             || ProcessEditKey(shortcuts, e);
     }
 
-    private static string RemoveControlCharacters(string? text)
-    {
-        var result = new StringBuilder();
-        foreach (var character in text ?? "")
-        {
-            if (!char.IsControl(character))
-            {
-                result.Append(character);
-            }
-        }
-
-        return result.ToString();
-    }
-
     private bool ProcessClipboardKey(PlatformHotkeyConfiguration shortcuts, KeyEventArgs e)
     {
         if (Matches(shortcuts.Cut, e))
@@ -122,7 +106,9 @@ public sealed partial class HtmlEditor
             return false;
         }
 
+        var previousFocus = Document?.Selection.Focus;
         MoveCaret(movement, extendsSelection);
+        SpeakMovement(movement, extendsSelection, previousFocus);
         return true;
     }
 
@@ -153,15 +139,8 @@ public sealed partial class HtmlEditor
         }
 
         Execute(command);
+        SpeakFormat(command);
         return true;
-    }
-
-    // On macOS, this is the command key alone.
-    private static bool DeletesLine(PlatformHotkeyConfiguration shortcuts, KeyModifiers modifiers)
-    {
-        return OperatingSystem.IsMacOS()
-            ? modifiers == shortcuts.CommandModifiers
-            : modifiers == (shortcuts.CommandModifiers | KeyModifiers.Shift);
     }
 
     // Deletes everything between the caret and one end of the line on the screen.
@@ -169,13 +148,27 @@ public sealed partial class HtmlEditor
     {
         if (Document?.Selection.IsCollapsed is true)
         {
-            MoveCaret(isForward ? CaretMovement.LineEnd : CaretMovement.LineStart, true);
+            var movement = isForward
+                ? CaretMovement.LineEnd
+                : CaretMovement.LineStart;
+            MoveCaret(movement, true);
         }
 
         // If the caret is at this end already, the edge between two lines disappears.
-        Execute(isForward
+        var command = isForward
             ? EditCommands.DeleteForward
-            : EditCommands.DeleteBackward);
+            : EditCommands.DeleteBackward;
+        ExecuteDeletion(command);
+    }
+
+    private void ExecuteDeletion(EditCommand command)
+    {
+        var text = FindDeletedText(command);
+        Execute(command);
+        if (text is not null)
+        {
+            Peer?.Speak(text);
+        }
     }
 
     private bool ProcessEditKey(PlatformHotkeyConfiguration shortcuts, KeyEventArgs e)
@@ -225,9 +218,12 @@ public sealed partial class HtmlEditor
         {
             // The user is probably correcting the word.
             ReportTyping();
+            ExecuteDeletion(command);
+            return true;
         }
 
         Execute(command);
+        SpeakLine();
         return true;
     }
 }

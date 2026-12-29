@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
+using Std.Html.Fuzzer.Styles;
 
 namespace Std.Html.Fuzzer;
 
@@ -29,9 +30,9 @@ internal sealed class FuzzSession
     public ExitCode Run()
     {
         var startTime = Stopwatch.GetTimestamp();
-        var seeds = new SeedSource(_options.SeedDirectories);
-        _output.WriteLine($"{seeds.FileCount} seed files");
-        var workers = StartWorkers(seeds);
+        var factory = CreateFactory();
+        _output.WriteLine($"{factory.SeedFileCount} seed files");
+        var workers = StartWorkers(factory);
         foreach (var worker in workers)
         {
             while (!worker.Wait(CheckInterval))
@@ -50,10 +51,19 @@ internal sealed class FuzzSession
             : ExitCode.FailureFound;
     }
 
-    private List<FuzzWorker> StartWorkers(SeedSource seeds)
+    private CaseFactory CreateFactory()
+    {
+        return _options.Kind switch
+        {
+            InputKind.Html => new MessageCaseFactory(new SeedSource(_options.SeedDirectories)),
+            InputKind.Css => new StyleCaseFactory(new StyleSeedSource(_options.SeedDirectories)),
+            _ => throw new InvalidOperationException($"The kind {_options.Kind} is not supported."),
+        };
+    }
+
+    private List<FuzzWorker> StartWorkers(CaseFactory factory)
     {
         var queue = new CaseQueue(_options.FirstNumber, _options.CaseCount);
-        var factory = new CaseFactory(seeds);
         var runner = new CaseRunner(_options.TimeLimit);
         var workers = new List<FuzzWorker>();
         for (var i = 0; i < _options.ThreadCount; i++)

@@ -16,12 +16,14 @@ namespace Std.Html.Layout.Inline;
 // The content of one line, before its parts have a place.
 internal sealed class LineInfo
 {
-    private readonly InlineContent _content;
+    public InlineContent Content { get; }
 
     public List<LinePart> Parts { get; } = [];
 
-    // The style of the block. The first line can have another one.
-    public ComputedStyle Style { get; }
+    // The style of the block. The first line can have another one, and so do the lines in a ruby column.
+    public ComputedStyle Style { get; set; }
+
+    public LineRole Role { get; set; }
 
     public InlinePosition Start { get; }
 
@@ -39,6 +41,30 @@ internal sealed class LineInfo
     public LayoutUnit HangingWidth { get; private set; }
 
     public LayoutUnit TextIndent { get; set; }
+
+    // How far the text is below the start of the line, because a large first letter needs room above it
+    public LayoutUnit InitialLetterAdjustment { get; set; }
+
+    // The same for ruby annotations and emphasis marks above the text. The number is negative if the line can use free space of the line before.
+    public LayoutUnit AnnotationAdjustment { get; set; }
+
+    // How far the line starts below its usual place. The area of a large first letter can also contain annotations.
+    public LayoutUnit BlockStartAdjustment => AnnotationAdjustment < LayoutUnit.Zero
+        ? AnnotationAdjustment + InitialLetterAdjustment
+        : LayoutUnit.Max(AnnotationAdjustment, InitialLetterAdjustment);
+
+    // The part of this distance that only results from the annotations
+    public LayoutUnit AnnotationOffset => AnnotationAdjustment < LayoutUnit.Zero
+        ? AnnotationAdjustment + InitialLetterAdjustment
+        : (AnnotationAdjustment - InitialLetterAdjustment).ClampNegativeToZero();
+
+    // How far a large first letter moves together with the text because of annotations
+    public LayoutUnit InitialLetterOffset => AnnotationAdjustment < LayoutUnit.Zero
+        ? LayoutUnit.Min(AnnotationOffset, LayoutUnit.Zero)
+        : AnnotationOffset;
+
+    // The height of the area for a first letter with the property "initial-letter", or zero
+    public LayoutUnit InitialLetterBlockSize { get; set; }
 
     // The position in the formatting context
     public FlowOffset Offset { get; set; }
@@ -81,31 +107,106 @@ internal sealed class LineInfo
     // Whether the width of the last letters matters.
     public bool NeedsExactEnd { get; }
 
+    // Whether an annotation in the line can hang over the text beside it. The width then is not simply the sum of the widths of all parts.
+    public bool MayHaveRubyOverhang { get; set; }
+
     public LayoutUnit VisibleWidth => Width - HangingWidth;
 
-    // The first character after the line
-    public int EndText
+    // The first item and character after the line
+    public InlinePosition EndPosition
     {
         get
         {
             if (Next is not null)
             {
-                return Next.Position.Text;
+                return Next.Position;
             }
 
-            return EndItem > 0 && EndItem < _content.Items.Count
-                ? _content.Items[EndItem].Start
-                : _content.Text.Length;
+            return EndItem > 0 && EndItem < Content.Items.Count
+                ? new InlinePosition(EndItem, Content.Items[EndItem].Start)
+                : new InlinePosition(Content.Items.Count, Content.Text.Length);
         }
     }
 
-    public LineInfo(InlineContent content, ComputedStyle style, InlinePosition start, bool isFirstLine)
+    public int EndText => EndPosition.Text;
+
+    public LineInfo(InlineContent content, InlinePosition start, bool isFirstLine)
     {
-        _content = content;
-        Style = style;
+        Content = content;
+        Style = content.Style;
         Start = start;
         IsFirstLine = isFirstLine;
         NeedsExactEnd = FindNeedForExactEnd();
+    }
+
+    // The first character of the text and the boxes in the line
+    public int FindContentStart()
+    {
+        foreach (var part in Parts)
+        {
+            if (part.Item.Kind is InlineItemKind.Text or InlineItemKind.Control or InlineItemKind.Atomic && part.Item.Length > 0)
+            {
+                return part.Start;
+            }
+
+            if (part.RubyColumn is { BaseLine: var baseLine } && baseLine.FindContentStart() is var start && start != baseLine.EndText)
+            {
+                return start;
+            }
+        }
+
+        return EndText;
+    }
+
+    // The first character after the text and the boxes in the line. A line break at the end does not have to count.
+    public int FindContentEnd(bool ignoresLineBreak = false)
+    {
+        for (var i = Parts.Count - 1; i >= 0; i--)
+        {
+            var part = Parts[i];
+            if (ignoresLineBreak && (part.Item.IsForcedBreak || (part.Item.Kind is InlineItemKind.Text && part.Length == 0)))
+            {
+                continue;
+            }
+
+            if (part.Item.Kind is InlineItemKind.Text or InlineItemKind.Control or InlineItemKind.Atomic)
+            {
+                return part.End;
+            }
+
+            if (part.RubyColumn is { BaseLine: var baseLine } && baseLine.FindContentEnd(ignoresLineBreak) is var end && end != baseLine.Start.Text)
+            {
+                return end;
+            }
+        }
+
+        return Start.Text;
+    }
+
+    // The number of glyphs and boxes in the line. Annotations do not count.
+    public int CountGlyphs()
+    {
+        var count = 0;
+        foreach (var part in Parts)
+        {
+            if (part.Shape is { } shape)
+            {
+                foreach (var glyphs in shape.Parts)
+                {
+                    count += glyphs.Count;
+                }
+            }
+            else if (part.Result is not null)
+            {
+                count++;
+            }
+            else if (part.RubyColumn is { } column)
+            {
+                count += column.BaseLine.CountGlyphs();
+            }
+        }
+
+        return count;
     }
 
     // The sum of the widths of all parts
@@ -130,7 +231,7 @@ internal sealed class LineInfo
         }
 
         HangingWidth = LayoutUnit.Zero;
-        JustifiedEnd = FindVisibleEnd();
+        JustifiedEnd = FindContentEnd();
     }
 
     private static bool IsHangingSpace(char character)
@@ -142,6 +243,11 @@ internal sealed class LineInfo
     private CssValueKeyword FindTextAlign()
     {
         var textAlign = Style.Text.TextAlign;
+        if (Role is LineRole.RubyBase || (Role is LineRole.RubyAnnotation && IsAnnotationJustified(textAlign)))
+        {
+            return CssValueKeyword.Justify;
+        }
+
         if (!IsLastLine)
         {
             return textAlign;
@@ -156,6 +262,13 @@ internal sealed class LineInfo
         return textAlign is CssValueKeyword.Justify
             ? CssValueKeyword.Start
             : textAlign;
+    }
+
+    // The usual value of "ruby-align" only counts if the element does not have an alignment of its own.
+    private bool IsAnnotationJustified(CssValueKeyword textAlign)
+    {
+        return Style.Text.RubyAlign is CssValueKeyword.SpaceBetween
+            || (Style.Text.RubyAlign is CssValueKeyword.SpaceAround && textAlign is CssValueKeyword.Start or CssValueKeyword.Justify);
     }
 
     private bool FindNeedForExactEnd()
@@ -188,19 +301,6 @@ internal sealed class LineInfo
         }
     }
 
-    private int FindVisibleEnd()
-    {
-        for (var i = Parts.Count - 1; i >= 0; i--)
-        {
-            if (Parts[i].Item.Kind is InlineItemKind.Text or InlineItemKind.Control or InlineItemKind.Atomic)
-            {
-                return Parts[i].End;
-            }
-        }
-
-        return Start.Text;
-    }
-
     // Also finds the end of the text before the spaces.
     private LayoutUnit ComputeHangingWidth()
     {
@@ -228,7 +328,7 @@ internal sealed class LineInfo
                     continue;
                 }
 
-                while (end > part.Start && IsHangingSpace(_content.Text[end - 1]))
+                while (end > part.Start && IsHangingSpace(Content.Text[end - 1]))
                 {
                     end--;
                 }

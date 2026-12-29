@@ -12,7 +12,7 @@ public sealed partial class HtmlEditor
 {
     private protected override Point FindMenuPoint()
     {
-        return _caretBounds.BottomLeft;
+        return LastCaretBounds.BottomLeft;
     }
 
     // A click outside of the selection moves the caret, or selects a picture.
@@ -23,7 +23,9 @@ public sealed partial class HtmlEditor
             return;
         }
 
-        var isSelected = !session.IsCollapsed && session.Start.CompareTo(position) <= 0 && session.End.CompareTo(position) >= 0;
+        var isSelected = session.FindCells() is { } cells
+            ? cells.Contains(position.Node)
+            : !session.IsCollapsed && session.Start.CompareTo(position) <= 0 && session.End.CompareTo(position) >= 0;
         if (!isSelected)
         {
             session.SetCaret(position);
@@ -60,10 +62,16 @@ public sealed partial class HtmlEditor
 
     private void AddTableMenu(MenuBuilder menu)
     {
+        const int PartCount = 2;
         menu.Add(MenuLabels.InsertRowAbove, () => Execute(EditCommands.InsertRowAbove));
         menu.Add(MenuLabels.InsertRowBelow, () => Execute(EditCommands.InsertRowBelow));
         menu.Add(MenuLabels.InsertColumnBefore, () => Execute(EditCommands.InsertColumnBefore));
         menu.Add(MenuLabels.InsertColumnAfter, () => Execute(EditCommands.InsertColumnAfter));
+        menu.StartGroup();
+        menu.Add(MenuLabels.MergeCells, () => Execute(EditCommands.MergeCells), CanExecute(EditCommands.MergeCells));
+        menu.Add(MenuLabels.UnmergeCells, () => Execute(EditCommands.UnmergeCells), CanExecute(EditCommands.UnmergeCells));
+        menu.Add(MenuLabels.SplitIntoColumns, () => Execute(EditCommands.SplitCells(1, PartCount)));
+        menu.Add(MenuLabels.SplitIntoRows, () => Execute(EditCommands.SplitCells(PartCount, 1)));
         menu.StartGroup();
         menu.Add(MenuLabels.DeleteRows, () => Execute(EditCommands.DeleteRows));
         menu.Add(MenuLabels.DeleteColumns, () => Execute(EditCommands.DeleteColumns));

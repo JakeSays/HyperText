@@ -74,7 +74,8 @@ internal sealed class ItemAxis
     // The parent is the grid that contains the item. It can be a subgrid of the other grid, whose direction counts for everything.
     public ItemAxis(LayoutBox box, GridAxis axis, ComputedStyle parent, ComputedStyle grid, bool isSubgridded, bool sizesTracks)
     {
-        var style = box.Style;
+        // Another position beside an anchor can exchange the alignments of an absolute box, but it is not chosen yet.
+        var style = box.OriginalStyle;
         var direction = grid.Direction;
         IsSubgridded = isSubgridded;
         _sizesTracks = sizesTracks;
@@ -182,12 +183,14 @@ internal sealed class ItemAxis
         }
 
         var isColumn = axis is GridAxis.Columns;
-        var isStartAuto = (isColumn
+        var startMargin = isColumn
             ? box.Style.GetMarginInlineStart(grid)
-            : box.Style.GetMarginBlockStart(grid)).IsAuto;
-        var isEndAuto = (isColumn
+            : box.Style.GetMarginBlockStart(grid);
+        var endMargin = isColumn
             ? box.Style.GetMarginInlineEnd(grid)
-            : box.Style.GetMarginBlockEnd(grid)).IsAuto;
+            : box.Style.GetMarginBlockEnd(grid);
+        var isStartAuto = startMargin.IsAuto;
+        var isEndAuto = endMargin.IsAuto;
         if (isStartAuto)
         {
             return isEndAuto

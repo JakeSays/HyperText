@@ -34,7 +34,10 @@ using System.Text;
 using Std.Html.Css;
 using Std.Html.Dom;
 using Std.Html.Dom.Elements;
+using Std.Html.Dom.MathMl;
+using Std.Html.Dom.Svg;
 using Std.Html.Layout.Boxes;
+using Std.Html.Layout.Formulas;
 using Std.Html.Layout.Inline;
 using Std.Html.Layout.Styles;
 using Std.Html.Style;
@@ -48,6 +51,7 @@ internal sealed class PlainTextBuilder
     private const char Tab = '\t';
 
     private readonly StringBuilder _output = new();
+    private readonly PageSelection _selection;
     private readonly PageText _page;
     private readonly bool _usesOriginalCase;
     private readonly Node _startNode;
@@ -55,6 +59,7 @@ internal sealed class PlainTextBuilder
     private readonly int _startOffset;
     private readonly int _endOffset;
     private readonly int _startPart;
+    private readonly int _endPart;
 
     // The nodes that do not have anything visible after them. They do not need a line break at their end.
     private readonly HashSet<Node> _lastNodes = [];
@@ -65,14 +70,18 @@ internal sealed class PlainTextBuilder
     private bool _hasText;
     private bool _isStarted;
 
-    private PlainTextBuilder(PageText page, PageTextPosition start, PageTextPosition end, bool usesOriginalCase)
+    private PlainTextBuilder(PageSelection selection, bool usesOriginalCase)
     {
-        _page = page;
+        var start = selection.Start;
+        var end = selection.End;
+        _selection = selection;
+        _page = selection.Text;
         _usesOriginalCase = usesOriginalCase;
         _startPart = start.Part;
-        _startNode = page.Parts[start.Part].Node;
+        _startNode = _page.Parts[start.Part].Node;
         _startOffset = start.Offset;
-        _endNode = page.Parts[end.Part].Node;
+        _endPart = end.Part;
+        _endNode = _page.Parts[end.Part].Node;
         _endOffset = end.Offset;
     }
 
@@ -84,7 +93,7 @@ internal sealed class PlainTextBuilder
             return "";
         }
 
-        var builder = new PlainTextBuilder(range.Text, range.Start, range.End, usesOriginalCase);
+        var builder = new PlainTextBuilder(range, usesOriginalCase);
         builder.CollectLastNodes(range.Text.Document);
         builder.Visit(range.Text.Document, false);
         return builder._output.ToString();
@@ -107,7 +116,7 @@ internal sealed class PlainTextBuilder
         for (var i = children.Count - 1; i >= 0; i--)
         {
             CollectLastNodes(children[i]);
-            if (_page.FindBox(children[i]) is not null)
+            if (_page.FindTextNode(children[i]) is not null)
             {
                 break;
             }
@@ -117,16 +126,28 @@ internal sealed class PlainTextBuilder
     // The result is false after the end of the selection.
     private bool Visit(Node node, bool isClipped)
     {
-        if (!RuntimeHelpers.TryEnsureSufficientExecutionStack())
+        if (_selection.IsExcluded(node) || !RuntimeHelpers.TryEnsureSufficientExecutionStack())
         {
             return true;
         }
 
-        var box = _page.FindBox(node);
+        var box = _page.FindTextNode(node);
 
-        // An image without a file can be empty, but still separates the texts around it.
+        // An image can be empty because its file is missing, but it still separates the texts around it.
         var isClosed = box is not null && node is not ImageElement && _page.IsClosed(box);
         isClipped = isClosed || (isClipped && box is not { IsAbsolute: true });
+        if (_usesOriginalCase && node is MathMlElement formula && box is LayoutFormula { IsRoot: true } && IsWhole(_page.FindParts(node)))
+        {
+            // Chrome puts each sign on a line of its own, but nobody could read such a formula.
+            _isStarted = true;
+            if (!isClipped && box is { IsVisible: true, Style.IsSelectable: true })
+            {
+                AddFormula(formula, box);
+            }
+
+            return _endPart >= _page.FindParts(node).End;
+        }
+
         _isStarted |= node == _startNode;
         if (!_isStarted)
         {
@@ -141,12 +162,12 @@ internal sealed class PlainTextBuilder
 
         if (box is null)
         {
-            // The children of an element with "display: contents" are visible.
-            return node is not (Document or Element { RenderingData: ElementStyle { Style.Box.Display.IsContents: true } })
+            // The children of an element with "display: contents" are visible. A group in an SVG image can contain texts.
+            return node is not (Document or SvgElement or Element { RenderingData: ElementStyle { Style.Box.Display.IsContents: true } })
                 || VisitChildren(node, box, isClipped);
         }
 
-        if (box.Style.User.UserSelect is not CssValueKeyword.None)
+        if (box.Style.IsSelectable)
         {
             Handle(node, box, isClipped);
         }
@@ -161,6 +182,35 @@ internal sealed class PlainTextBuilder
         return continues && node != _endNode;
     }
 
+    // Whether the selection contains everything in an element with some parts of the page.
+    private bool IsWhole(TextRange parts)
+    {
+        if (parts.IsEmpty)
+        {
+            return false;
+        }
+
+        var startsBefore = _startPart < parts.Start || (_startPart == parts.Start && _startOffset == 0);
+        var last = parts.End - 1;
+        return startsBefore && (_endPart > last || (_endPart == last && _endOffset == _page.Parts[last].Length));
+    }
+
+    private void AddFormula(MathMlElement formula, LayoutNode box)
+    {
+        var text = FormulaText.Create(formula);
+        if (text.Length == 0)
+        {
+            return;
+        }
+
+        Enter(formula, box);
+        _output.Append(text);
+        _lastCharacter = text[^1];
+        _hasContent = true;
+        _hasText = true;
+        Leave(formula, box);
+    }
+
     private bool VisitChildren(Node node, LayoutNode? box, bool isClipped)
     {
         var hasChildren = false;
@@ -173,7 +223,7 @@ internal sealed class PlainTextBuilder
             }
 
             hasChildren = true;
-            hasVisibleEnd = _page.FindBox(child) is not null;
+            hasVisibleEnd = _page.FindTextNode(child) is not null;
         }
 
         var isBlock = box is LayoutBox and not LayoutReplaced && box.Parent is not null and not LayoutInline;
@@ -201,8 +251,8 @@ internal sealed class PlainTextBuilder
                 Add(Newline);
                 break;
             case ImageElement or FormFieldElement or LegendElement or MeterElement or ProgressElement:
-            case var _ when box is LayoutReplaced:
-                if (!isClipped && box.Style.Text.Visibility is CssValueKeyword.Visible)
+            case not SvgRootElement when box is LayoutReplaced:
+                if (!isClipped && box.IsVisible)
                 {
                     _hasContent = true;
                     _lastCharacter = '\0';
@@ -331,7 +381,22 @@ internal sealed class PlainTextBuilder
     private void AddText(Dom.Text node)
     {
         var parts = _page.FindParts(node);
-        if (parts.IsEmpty || _page.Parts[parts.Start] is not { Content: { } content } part)
+        if (parts.IsEmpty)
+        {
+            return;
+        }
+
+        if (_page.FindLetter(node) is { } letter)
+        {
+            AddText(node, letter);
+        }
+
+        AddText(node, _page.Parts[parts.Start]);
+    }
+
+    private void AddText(Dom.Text node, PageTextPart part)
+    {
+        if (part.Content is not { } content)
         {
             return;
         }
@@ -343,7 +408,7 @@ internal sealed class PlainTextBuilder
             ? _endOffset
             : node.Length;
         var style = part.Box.Style;
-        if (style.Text.Visibility is not CssValueKeyword.Visible)
+        if (!part.Box.IsVisible)
         {
             return;
         }

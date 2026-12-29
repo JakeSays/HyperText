@@ -10,10 +10,14 @@ internal sealed class ClipChain
 
     public RoundedRect Shape { get; }
 
+    // The number of areas in the chain
+    public int Count { get; }
+
     public ClipChain(ClipChain? parent, RoundedRect shape)
     {
         Parent = parent;
         Shape = shape;
+        Count = (parent?.Count ?? 0) + 1;
     }
 
     // Adds all clippings, from the outermost to the innermost.

@@ -20,14 +20,16 @@ internal sealed class SvgTreeBuilder
     private readonly SvgScene _scene;
 
     // The elements around the current one, including those that display copies
-    private readonly List<SvgElement> _path = [];
+    private readonly List<SvgElement> _path;
 
     // Whether the current elements are a copy for "use". They inherit their style from another place then.
     private bool _isCopy;
 
-    public SvgTreeBuilder(SvgScene scene)
+    // The path is only necessary for the elements of another file. It contains those around the copy.
+    public SvgTreeBuilder(SvgScene scene, List<SvgElement>? path = null)
     {
         _scene = scene;
+        _path = path ?? [];
     }
 
     // Adds nodes for everything in the element of the container.
@@ -90,12 +92,12 @@ internal sealed class SvgTreeBuilder
     {
         var style = FindStyle(element, parentStyle);
         var display = style.Box.Display;
-        if (display.IsNone || _scene.RemainingNodeCount <= 0)
+        if (display.IsNone || _scene.Budget.NodeCount <= 0)
         {
             return;
         }
 
-        _scene.RemainingNodeCount--;
+        _scene.Budget.NodeCount--;
         switch (element)
         {
             case SvgUseElement use:
@@ -118,12 +120,12 @@ internal sealed class SvgTreeBuilder
                 AddChildren(element, group, style);
                 break;
             case SvgTextElement:
-                var text = new SvgText(_scene, element, style, container.ContentViewport, container);
+                var text = new SvgText(_scene, element, style, container.ContentViewport, container, _isCopy);
                 container.Children.Add(text);
                 AddTextContent(text.Root, style);
                 break;
             case SvgImageElement image:
-                container.Children.Add(new SvgImage(image, style, container.ContentViewport, container, _scene.Images.FindContent(image)));
+                container.Children.Add(new SvgImage(image, style, container.ContentViewport, container, _scene.References.FindImage(image, _isCopy)));
                 break;
             case SvgForeignObjectElement foreignObject:
                 AddForeignObject(foreignObject, container, style);
@@ -154,7 +156,10 @@ internal sealed class SvgTreeBuilder
         var size = Vector2.Max(reader.Resolve(style.Box.Width, style.Box.Height), Vector2.Zero);
         var zoom = style.EffectiveZoom;
         var boxSize = new PhysicalSize(LayoutUnit.FromPixels(size.X * zoom), LayoutUnit.FromPixels(size.Y * zoom));
-        if (_scene.LayoutForeignObject(element, boxSize) is { } box)
+        var originalContainer = _isCopy
+            ? null
+            : container;
+        if (_scene.LayoutForeignObject(element, boxSize, originalContainer) is { } box)
         {
             var area = PaintRect.FromSize(origin.X, origin.Y, size.X, size.Y);
             container.Children.Add(new SvgForeignObject(element, style, container.ContentViewport, container, area, box));
@@ -177,7 +182,7 @@ internal sealed class SvgTreeBuilder
                 continue;
             }
 
-            if (child is not SvgElement element || !IsTextPart(element, span) || !IsSupported(element) || _scene.RemainingNodeCount <= 0)
+            if (child is not SvgElement element || !IsTextPart(element, span) || !IsSupported(element) || _scene.Budget.NodeCount <= 0)
             {
                 continue;
             }
@@ -188,7 +193,7 @@ internal sealed class SvgTreeBuilder
                 continue;
             }
 
-            _scene.RemainingNodeCount--;
+            _scene.Budget.NodeCount--;
             var childSpan = new SvgTextSpan(_scene, span.Text, element, childStyle, span);
             span.Content.Add(childSpan);
             AddTextContent(childSpan, childStyle);
@@ -265,18 +270,30 @@ internal sealed class SvgTreeBuilder
             container.Children.Add(target);
         }
 
-        if (use.FindLinkTarget() is not SvgElement original || !IsCopyable(original) || !IsSupported(original))
+        if (_scene.References.FindOriginal(use, _isCopy) is not { Element: var original, Scene: var originalScene }
+            || !IsCopyable(original)
+            || !IsSupported(original))
         {
             return;
         }
 
         // An element cannot contain itself.
         var id = original.Id;
-        if (original == use || _path.Exists(ancestor => ancestor == original || ancestor.Id == id))
+        if (original == use || _path.Exists(ancestor => ancestor == original || (ancestor.Document == original.Document && ancestor.Id == id)))
         {
             return;
         }
 
+        // The styles of another file apply to its elements.
+        var builder = originalScene == _scene
+            ? this
+            : new SvgTreeBuilder(originalScene, _path);
+        builder.AddOriginal(use, original, target, style);
+    }
+
+    // The style is that of the element "use".
+    private void AddOriginal(SvgUseElement use, SvgElement original, SvgContainer container, ComputedStyle style)
+    {
         var wasCopy = _isCopy;
         _isCopy = true;
         _path.Add(use);
@@ -285,12 +302,12 @@ internal sealed class SvgTreeBuilder
             var originalStyle = _scene.Styles.GetCopyStyle(original, style);
             if (!originalStyle.Box.Display.IsNone)
             {
-                AddImage(original, target, originalStyle, FindText(use, "width"), FindText(use, "height"));
+                AddImage(original, container, originalStyle, FindText(use, "width"), FindText(use, "height"));
             }
         }
         else
         {
-            AddChild(original, target, style);
+            AddChild(original, container, style);
         }
 
         _path.RemoveAt(_path.Count - 1);

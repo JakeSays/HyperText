@@ -5,7 +5,7 @@ using Std.Html.Style;
 
 namespace Std.Html.Layout.Boxes;
 
-// The number or bullet beside a list item. It does not take part in the layout of the content, and the first line of the item
+// The number or bullet beside a list item. It does not belong to the layout of the content, and the first line of the item
 // defines its height.
 internal sealed class LayoutListMarker : LayoutBlock
 {

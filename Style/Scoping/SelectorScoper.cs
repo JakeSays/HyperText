@@ -139,7 +139,10 @@ internal sealed class SelectorScoper
         foreach (var selector in compound.Selectors)
         {
             var isType = selector is CssTypeSelector { LocalName: { } localName } && localName == name;
-            selectors.Add(isType ? new CssTypeSelector(null, null, ReplacementName, false) : selector);
+            var newSelector = isType
+                ? new CssTypeSelector(null, null, ReplacementName, false)
+                : selector;
+            selectors.Add(newSelector);
         }
 
         return new CssCompoundSelector([.. selectors], compound.Combinator, compound.IsImplicit);

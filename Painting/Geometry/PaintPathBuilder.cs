@@ -27,7 +27,16 @@ internal sealed class PaintPathBuilder
         _points.Add(point);
     }
 
-    // A quarter of an ellipse. The corner is where the lines at both ends would meet.
+    // The first two points only bend the curve.
+    public void CurveTo(Vector2 first, Vector2 second, Vector2 end)
+    {
+        _commands.Add(PathCommand.Curve);
+        _points.Add(first);
+        _points.Add(second);
+        _points.Add(end);
+    }
+
+    // A quarter of an ellipse. The lines at both ends would meet at the corner.
     public void ArcTo(Vector2 corner, Vector2 end)
     {
         _commands.Add(PathCommand.Arc);

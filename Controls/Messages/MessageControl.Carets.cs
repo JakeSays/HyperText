@@ -7,13 +7,19 @@ using Std.Html.Dom;
 using Std.Html.Dom.Elements;
 using Std.Html.Editing.Carets;
 using Std.Html.Editing.Content;
+using Std.Html.Layout.Boxes;
 using Std.Html.Layout.Geometry;
+using Std.Html.Layout.Positions;
+using Std.Html.Painting.Scrolling;
 
 namespace Std.Html.Controls.Messages;
 
 // The end of the selection that the keyboard moves. The editor also displays a caret there.
 public abstract partial class MessageControl
 {
+    // The distance between a place that the user should see and the edge of the visible part
+    private const double UsualMargin = 8;
+
     // The place of the caret if it is not clear from the selection, for example at the end of a wrapped line
     private CaretPosition? _caret;
 
@@ -84,6 +90,11 @@ public abstract partial class MessageControl
             var visibleHeight = FindScroller(Orientation.Vertical)?.Viewport.Height ?? Bounds.Height;
             var pageHeight = LayoutUnit.FromPixels((float)(visibleHeight * GetScaling()));
             target = mover.Move(caret, movement, pageHeight, ref _horizontalPlace);
+            var outerPosition = UndividedContent.Leave(target.Position, target.Position.CompareTo(caret.Position) > 0);
+            if (outerPosition != target.Position)
+            {
+                target = new CaretPosition(outerPosition);
+            }
         }
 
         var position = target.Position;
@@ -106,14 +117,30 @@ public abstract partial class MessageControl
     {
         if (FindCaret() is { } caret && CreateFinder()?.Find(caret) is { } place)
         {
-            BringCaretIntoView(FindBounds(place.PageRect));
+            ShowPlace(place.Box.Node, FindBounds(place.PageRect));
         }
     }
 
-    private protected void BringCaretIntoView(Rect bounds)
+    // Scrolls everything around a place in the message until the user can see it. The node is the innermost box around it.
+    private protected void ShowPlace(LayoutNode? node, Rect bounds, double margin = UsualMargin)
     {
-        const double Margin = 8;
-        ShowArea(bounds.Inflate(Margin));
+        ShowArea(ShowInBoxes(node, bounds, margin).Inflate(margin));
+    }
+
+    private protected void ShowElement(Element element, Rect bounds)
+    {
+        if (CurrentPage?.Text.FindBox(element) is { } node)
+        {
+            var margins = ScrollPlacements.FindMargins(node.Style);
+            var scaling = GetScaling();
+            bounds = bounds.Inflate(new Thickness(
+                margins.Left.ToDouble() / scaling,
+                margins.Top.ToDouble() / scaling,
+                margins.Right.ToDouble() / scaling,
+                margins.Bottom.ToDouble() / scaling));
+        }
+
+        ShowPlace(FindSurroundingNode(element), bounds);
     }
 
     // The place in the control
@@ -224,13 +251,13 @@ public abstract partial class MessageControl
     }
 
     // Whether the text beside the caret goes from the right to the left.
-    private bool IsRightToLeft()
+    private protected virtual bool IsRightToLeft()
     {
         return FindCaret() is { } caret && CreateFinder()?.Find(caret) is { IsRightToLeft: true };
     }
 
     // One pixel of the screen, or more if everything is larger
-    private float FindCaretWidth()
+    private protected float FindCaretWidth()
     {
         return MathF.Max(1, MathF.Round((float)GetScaling()));
     }

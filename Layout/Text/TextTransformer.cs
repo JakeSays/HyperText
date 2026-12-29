@@ -1,4 +1,5 @@
 using System;
+using System.Text;
 using Std.Html.Css;
 using Std.Html.Layout.Boxes;
 using Std.Html.Layout.Styles;
@@ -9,8 +10,11 @@ namespace Std.Html.Layout.Text;
 // Changes a text of the document before the layout, for "text-transform" and "-webkit-text-security".
 internal static class TextTransformer
 {
+    // The character before a text that starts with a new word
+    public static readonly Rune Space = new(' ');
+
     // The character before this text tells whether a word starts here.
-    public static string Transform(LayoutText node, char previous)
+    public static string Transform(LayoutText node, Rune previous)
     {
         return Transform(Hide(node.Text, node.Style.Text.WebkitTextSecurity), node.Style, previous);
     }
@@ -19,7 +23,11 @@ internal static class TextTransformer
     // the same length, because each character then has its own place.
     public static int[]? FindOrigins(LayoutText node, string transformedText)
     {
-        var text = node.Text;
+        return FindOrigins(node.Text, node.Style, transformedText);
+    }
+
+    public static int[]? FindOrigins(string text, ComputedStyle style, string transformedText)
+    {
         if (text.Length == transformedText.Length)
         {
             return null;
@@ -27,20 +35,27 @@ internal static class TextTransformer
 
         var origins = new int[transformedText.Length + 1];
         var position = 0;
-        for (var i = 0; i < text.Length; i++)
+        var start = 0;
+        while (start < text.Length)
         {
-            var length = char.IsHighSurrogate(text[i]) && i + 1 < text.Length
-                ? 2
-                : 1;
-            var count = Transform(text.Substring(i, length), node.Style).Length;
+            // The rules of some languages depend on the accents of a letter, so they stay together.
+            var length = TextElements.FindLength(text.AsSpan(start));
+            var count = Transform(text.Substring(start, length), style).Length;
             if (position + count > transformedText.Length)
             {
                 break;
             }
 
-            Array.Fill(origins, i, position, count);
+            for (var i = 0; i < count; i++)
+            {
+                var hasOrigin = count == length && !char.IsLowSurrogate(text[start + i]);
+                origins[position + i] = hasOrigin || i == 0
+                    ? start + i
+                    : origins[position + i - 1];
+            }
+
             position += count;
-            i += length - 1;
+            start += length;
         }
 
         // Some rules depend on the characters around. Then, the rest of the text is a single unit.
@@ -54,13 +69,17 @@ internal static class TextTransformer
 
     // The last character in a text or box, or null if it does not have any influence on the text after it. As in Chromium, the
     // text of a button counts, but an image counts as a space.
-    public static char? FindLastCharacter(LayoutNode node)
+    public static Rune? FindLastCharacter(LayoutNode node)
     {
         if (node is LayoutText text)
         {
-            return text.Text.Length == 0
-                ? null
-                : text.Text[^1];
+            if (text.Text.Length == 0)
+            {
+                return null;
+            }
+
+            Rune.DecodeLastFromUtf16(text.Text, out var last, out _);
+            return last;
         }
 
         if (node is LayoutContainer container)
@@ -76,17 +95,23 @@ internal static class TextTransformer
 
         return node is LayoutInline or { IsAbsolute: true }
             ? null
-            : ' ';
+            : Space;
+    }
+
+    public static string Transform(string text, ComputedStyle style)
+    {
+        return Transform(text, style, Space);
     }
 
     // A word starts at the start of the text if the previous character is a space.
-    public static string Transform(string text, ComputedStyle style, char previous = ' ')
+    private static string Transform(string text, ComputedStyle style, Rune previous)
     {
         switch (style.Text.TextTransform)
         {
             case CssValueKeyword.None:
-            case CssValueKeyword.MathAuto:
                 return text;
+            case CssValueKeyword.MathAuto:
+                return ItalicLetters.Transform(text);
             case CssValueKeyword.Uppercase:
                 return CaseMapping.ToUpper(text, style.Language);
             case CssValueKeyword.Lowercase:

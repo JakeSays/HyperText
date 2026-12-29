@@ -117,9 +117,10 @@ public partial class SvgElement
 
     private protected void SetBoolean(string attribute, bool value)
     {
-        SetText(attribute, value
+        var keyword = value
             ? TrueKeyword
-            : FalseKeyword);
+            : FalseKeyword;
+        SetText(attribute, keyword);
     }
 
     private protected TValue GetKeyword<TValue>(string attribute, SvgKeywordSet<TValue> keywords, TValue initialValue)

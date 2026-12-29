@@ -4,6 +4,7 @@
 // Modifications Copyright (c) Jake Helfert.
 
 using System.Collections.Generic;
+using Std.Html.Css;
 using Std.Html.Layout.Geometry;
 using Std.Html.Layout.Styles;
 using Std.Html.Layout.Text;
@@ -25,7 +26,7 @@ internal sealed class InlineBoxState
 
     public ComputedStyle Style { get; private set; }
 
-    // How far the content reaches above and below the baseline, and the same for the text of the element alone.
+    // The height of the content above and below the baseline, and the same for the text of the element alone.
     public LineMetrics Metrics { get; set; } = LineMetrics.Empty;
 
     public LineMetrics TextMetrics { get; private set; } = LineMetrics.Empty;
@@ -37,6 +38,9 @@ internal sealed class InlineBoxState
     public bool HasStartEdge { get; set; }
 
     public bool HasEndEdge { get; set; }
+
+    // Whether the element has both edges in each of its lines.
+    public bool HasClonedEdges => NeedsFragment && Style.Border.BoxDecorationBreak is CssValueKeyword.Clone;
 
     public BoxStrut Margins { get; set; }
 
@@ -95,9 +99,11 @@ internal sealed class InlineBoxState
         TextHeight = LayoutUnit.Zero;
     }
 
-    // Some characters can be from other fonts, which can be higher than the first one.
+    // Some characters can be from other fonts, which can be higher than the first one. As in Chrome, the baseline is that of the element here,
+    // even if the block has another one.
     public void AddFonts(ShapedText shape)
     {
+        var hasCentralBaseline = Style.HasCentralBaseline;
         FontMetrics? previous = null;
         foreach (var part in shape.Parts)
         {
@@ -106,7 +112,7 @@ internal sealed class InlineBoxState
                 continue;
             }
 
-            var metrics = font.GetLineMetrics(_hasCentralBaseline);
+            var metrics = font.GetLineMetrics(hasCentralBaseline);
             metrics.Add(metrics.GetLeading(font.LineSpacing));
             Unite(metrics);
             previous = font;
@@ -132,7 +138,7 @@ internal sealed class InlineBoxState
         Metrics = metrics;
     }
 
-    // The height of the letters without the line spacing
+    // The height of the letters alone. The line spacing is not included.
     public LineMetrics GetFontMetrics()
     {
         return _fonts.GetMetrics(Style).GetLineMetrics(_hasCentralBaseline);

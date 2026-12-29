@@ -37,6 +37,10 @@ public sealed class CharacterFormatTests
     [InlineData("<div style=\"text-decoration: underline\">a[b]c</div>", "<div><u>a</u>[b]<u>c</u></div>")]
     [InlineData("<div><span style=\"text-decoration: underline line-through\">[ab]</span></div>", "<div><span style=\"text-decoration: line-through\">[ab]</span></div>")]
     [InlineData("<div><a href=\"x\">[ab]</a></div>", "<div><a href=\"x\" style=\"text-decoration: none\">[ab]</a></div>")]
+    // The selection starts before the table and still does so afterward, because the whole cells would be selected otherwise.
+    [InlineData(
+        "[<table><tbody><tr><td>a</td><td>b<u>c]d</u></td></tr></tbody></table>",
+        "[<table><tbody><tr><td><u>a</u></td><td><u>bc]d</u></td></tr></tbody></table>")]
     public void TogglesUnderline(string markup, string expected)
     {
         EditedMessage.Check(markup, expected, EditCommands.ToggleUnderline);
@@ -46,6 +50,10 @@ public sealed class CharacterFormatTests
     [InlineData("<div>a[b]</div>", "<div>a<sup>[b]</sup></div>")]
     [InlineData("<div>a<sub>[b]</sub></div>", "<div>a<sup>[b]</sup></div>")]
     [InlineData("<div>a<sup>[b]</sup></div>", "<div>a[b]</div>")]
+    // The end of the selection is in an element that becomes a part of the one before it.
+    [InlineData(
+        "[<table><tbody><tr><td>a</td><td>b<sup>c<i></i>]</sup></td></tr></tbody></table>",
+        "[<table><tbody><tr><td><sup>a</sup></td><td><sup>bc]<i></i></sup></td></tr></tbody></table>")]
     public void TogglesSuperscript(string markup, string expected)
     {
         EditedMessage.Check(markup, expected, EditCommands.ToggleSuperscript);
@@ -103,11 +111,28 @@ public sealed class CharacterFormatTests
 
     [Theory]
     [InlineData("<div><b>a[<i>b</i>]</b></div>", "<div><b>a</b>[b]</div>")]
-    [InlineData("<div><a href=\"x\"><u><font color=\"red\" size=\"5\">[b]</font></u></a></div>", "<div><a href=\"x\" style=\"text-decoration: none\">[b]</a></div>")]
+    // A link looks like any other link then.
+    [InlineData("<div><a href=\"x\"><u><font color=\"red\" size=\"5\">[b]</font></u></a></div>", "<div><a href=\"x\">[b]</a></div>")]
+    [InlineData("<div><a href=\"x\" style=\"color: red; text-decoration: none\">[b]</a></div>", "<div><a href=\"x\">[b]</a></div>")]
+    [InlineData("<div><a href=\"x\">a<i>[b]</i></a></div>", "<div><a href=\"x\">a[b]</a></div>")]
     [InlineData("<h1>[a]</h1>", "<h1>[a]</h1>")]
+    [InlineData("<div>[a<code>b</code>c]</div>", "<div>[abc]</div>")]
+    [InlineData("<div><tt>a[b]c</tt></div>", "<div><tt>a</tt>[b]<tt>c</tt></div>")]
     public void ClearsFormat(string markup, string expected)
     {
         EditedMessage.Check(markup, expected, EditCommands.ClearFormat);
+    }
+
+    // The weight of the other text stays, even if it is neither the normal nor the bold one.
+    [Theory]
+    [InlineData(
+        "<div><span style=\"font-weight: 100\">a[b]c</span></div>",
+        "<div><span style=\"font-weight: 100\">a</span><b>[b]</b><span style=\"font-weight: 100\">c</span></div>")]
+    [InlineData("<div><span style=\"font-weight: 900\">a[b]</span></div>", "<div><span style=\"font-weight: 900\">a</span>[b]</div>")]
+    [InlineData("<div><b>a[b]</b></div>", "<div><b>a</b>[b]</div>")]
+    public void OtherTextKeepsWeight(string markup, string expected)
+    {
+        EditedMessage.Check(markup, expected, EditCommands.ToggleBold);
     }
 
     [Fact]

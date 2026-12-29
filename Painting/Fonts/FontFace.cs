@@ -1,7 +1,9 @@
 using System;
-using System.Runtime.InteropServices;
+using System.Collections.Concurrent;
+using System.Collections.Generic;
 using HarfBuzzSharp;
 using SkiaSharp;
+using Std.Html.Painting.Fonts.Formulas;
 
 namespace Std.Html.Painting.Fonts;
 
@@ -9,26 +11,47 @@ namespace Std.Html.Painting.Fonts;
 internal sealed class FontFace
 {
     private readonly Lazy<Face> _shapingFace;
-    private readonly Lazy<bool> _hasSmallCapitals;
+    private readonly ConcurrentDictionary<(Script Script, string Feature), bool> _features = new();
     private readonly Lazy<bool> _hasColors;
+    private readonly Lazy<bool> _hasFormulaTable;
+    private readonly Lazy<VerticalFontData> _verticalData;
 
     public SKTypeface Typeface { get; }
 
-    // Whether the font has small capital letters of its own. For all others, the usual capital letters become smaller.
-    public bool HasSmallCapitals => _hasSmallCapitals.Value;
+    // The sizes of characters in vertical lines
+    public VerticalFontData VerticalData => _verticalData.Value;
 
     // Whether the font contains colorful pictures.
     public bool HasColors => _hasColors.Value;
 
+    // Whether the font has the table for formulas.
+    public bool HasFormulaTable => _hasFormulaTable.Value;
+
     public FontFace(SKTypeface typeface)
     {
         Typeface = typeface;
-        _shapingFace = new Lazy<Face>(CreateShapingFace);
-        _hasSmallCapitals = new Lazy<bool>(() => FontFile.HasFeature(typeface, "smcp"));
+        _shapingFace = new Lazy<Face>(() => TableMemory.CreateFace(typeface));
+        _hasFormulaTable = new Lazy<bool>(() => FormulaTable.Exists(_shapingFace.Value));
         _hasColors = new Lazy<bool>(() => FontFile.HasColors(typeface));
+        _verticalData = new Lazy<VerticalFontData>(() => new VerticalFontData(typeface));
     }
 
-    // Creates the font for HarfBuzz. All results are in 65,536ths of a pixel.
+    // The fonts of the face can still exist at this time. The library only removes it together with the last one.
+    ~FontFace()
+    {
+        if (_shapingFace.IsValueCreated)
+        {
+            _shapingFace.Value.Dispose();
+        }
+    }
+
+    // Whether the font has other forms of letters for a feature such as "smcp" in a script.
+    public bool HasFeature(Script script, string feature)
+    {
+        return _features.GetOrAdd((script, feature), static (key, typeface) => FontFile.HasFeature(typeface, key.Script, key.Feature), Typeface);
+    }
+
+    // Creates the font for HarfBuzz. All results are in 65,536ths of a pixel. The caller has to dispose it.
     public Font CreateShapingFont(float size)
     {
         const int PartsPerPixel = 1 << 16;
@@ -36,30 +59,40 @@ internal sealed class FontFace
         var scale = (int)(size * PartsPerPixel);
         font.SetScale(scale, scale);
         font.SetFunctionsOpenType();
+        GC.KeepAlive(this);
         return font;
     }
 
-    private Face CreateShapingFace()
+    // The same font with nothing but these glyphs, which keep their numbers. The result is null if only the complete font can be used.
+    public SKTypeface? CreateSubset(HashSet<ushort> glyphs)
     {
-        return new Face(ReadTable);
+        if (!FontFile.AllowsSubset(Typeface))
+        {
+            return null;
+        }
+
+        // This needs all tables, so they should not stay in the memory for as long as the font exists.
+        using var face = TableMemory.CreateFace(Typeface);
+        return CreateTypeface(NativeSubsetter.CreateSubset(face, glyphs));
     }
 
-    // HarfBuzz only asks for the tables that it needs, so large fonts do not have to be in memory completely.
-    private Blob ReadTable(Face face, Tag tag)
+    // The font with fixed values for its axes. The result is null if this is not possible.
+    public FontFace? CreateVariant(SortedDictionary<uint, float> axes)
     {
-        var size = Typeface.GetTableSize(tag);
-        if (size == 0)
+        using var face = TableMemory.CreateFace(Typeface);
+        return CreateTypeface(NativeSubsetter.CreateVariant(face, axes)) is { } typeface
+            ? new FontFace(typeface)
+            : null;
+    }
+
+    private static SKTypeface? CreateTypeface(byte[]? file)
+    {
+        if (file is null)
         {
-            return Blob.Empty;
+            return null;
         }
 
-        var data = Marshal.AllocHGlobal(size);
-        if (!Typeface.TryGetTableData(tag, 0, size, data))
-        {
-            Marshal.FreeHGlobal(data);
-            return Blob.Empty;
-        }
-
-        return new Blob(data, size, MemoryMode.ReadOnly, () => Marshal.FreeHGlobal(data));
+        using var data = SKData.CreateCopy(file);
+        return SKTypeface.FromData(data);
     }
 }

@@ -1,0 +1,21 @@
+using Std.Html.Dom;
+using Std.Html.Layout.Boxes;
+
+namespace Std.Html.Layout.Anchors;
+
+// Tells the style engine about the places beside anchors, because children can inherit them.
+internal static class AnchoredStyles
+{
+    // The result tells whether another layout is necessary, because styles change after the last one, or because anchors have moved.
+    public static bool Update(LayoutTree tree)
+    {
+        var hasChanged = tree.MovedAnchorBoxes.Count > 0;
+        foreach (var box in tree.AnchoredBoxes)
+        {
+            hasChanged |= box is { PseudoElement: null, Source: Element element } && tree.Engine.ChangePosition(element, box.Style);
+        }
+
+        tree.AnchoredBoxes.Clear();
+        return hasChanged;
+    }
+}

@@ -8,7 +8,13 @@ namespace Std.Html.Layout.Boxes;
 
 internal sealed class LayoutText : LayoutNode
 {
+    // The part of this text after the first letter of the block, or null if the text was never cut
+    private LayoutText? _rest;
+
     public LayoutTextKind Kind { get; }
+
+    // The number of characters of the document before this text. It is zero, except after the first letter of a block.
+    public int SourceStart { get; private set; }
 
     // The text of the document, before "text-transform" and before the removal of spaces. It only changes together with the tree.
     public string Text { get; set; }
@@ -41,5 +47,14 @@ internal sealed class LayoutText : LayoutNode
     {
         Text = text;
         Kind = kind;
+    }
+
+    // Everything after the first characters. The result stays the same object, so that the next layout still finds its lines.
+    public LayoutText FindRest(int start)
+    {
+        _rest ??= new LayoutText(Tree, Source, Style, "", Kind, PseudoElement);
+        _rest.Text = Text[start..];
+        _rest.SourceStart = start;
+        return _rest;
     }
 }

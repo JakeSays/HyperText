@@ -1,4 +1,3 @@
-using System;
 using Std.Html.Dom;
 using Std.Html.Layout.Positions;
 
@@ -22,26 +21,37 @@ internal sealed class SelectionDrag
     public static SelectionDrag Create(PageText text, DomPosition position, int clickCount)
     {
         const int WordClicks = 2;
-        const int ParagraphClicks = 3;
-        var unit = Math.Clamp(clickCount, 1, ParagraphClicks) switch
+        var unit = clickCount switch
         {
+            < WordClicks => TextUnit.Letter,
             WordClicks => TextUnit.Word,
-            ParagraphClicks => TextUnit.Paragraph,
-            _ => TextUnit.Letter,
+            > WordClicks => TextUnit.Paragraph,
         };
-        return new SelectionDrag(unit, text.FindUnit(position, unit) ?? new PositionRange(position, position));
+        return new SelectionDrag(unit, FindRange(text, position, unit));
     }
 
     // Continues an existing selection, for example after a click while Shift is down.
     public static SelectionDrag Continue(DomPosition anchor)
     {
-        return new SelectionDrag(TextUnit.Letter, new PositionRange(anchor, anchor));
+        return new SelectionDrag(TextUnit.Letter, UndividedContent.Expand(new PositionRange(anchor, anchor)));
+    }
+
+    private static PositionRange FindRange(PageText text, DomPosition position, TextUnit unit)
+    {
+        return UndividedContent.Expand(text.FindUnit(position, unit) ?? new PositionRange(position, position));
+    }
+
+    // Selects the word at the start together with the spaces after it.
+    public void SelectWithSpaces(PageText text)
+    {
+        var end = text.SkipSpaces(_start.End);
+        text.Document.Selection.SetBaseAndExtent(_start.Start.Node, _start.Start.Offset, end.Node, end.Offset);
     }
 
     // Selects everything from the start to the position of the mouse.
     public void Select(PageText text, DomPosition position)
     {
-        var target = text.FindUnit(position, _unit) ?? new PositionRange(position, position);
+        var target = FindRange(text, position, _unit);
         var isBackward = !text.AreInOrder(_start.Start, target.Start);
         var anchor = isBackward
             ? _start.End

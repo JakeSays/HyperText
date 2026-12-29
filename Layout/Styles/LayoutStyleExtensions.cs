@@ -3,6 +3,7 @@ using System.Linq;
 using Std.Html.Css;
 using Std.Html.Css.Properties;
 using Std.Html.Css.Values;
+using Std.Html.Layout.Constraints;
 using Std.Html.Layout.Floats;
 using Std.Html.Layout.Geometry;
 using Std.Html.Layout.Text;
@@ -42,24 +43,72 @@ internal static class LayoutStyleExtensions
             ? style.Box.MaxHeight
             : style.Box.MaxWidth;
 
+        // Whether the margins of the content disappear at the start and at the end of a block.
+        public bool TrimsStartMargins => style.Rare.MarginTrim is CssKeywordValue { Keyword: CssValueKeyword.Block or CssValueKeyword.BlockStart };
+
+        public bool TrimsEndMargins => style.Rare.MarginTrim is CssKeywordValue { Keyword: CssValueKeyword.Block or CssValueKeyword.BlockEnd };
+
+        // The distance of a positioned box from one of the sides of the screen
+        public StyleLength FindInset(CssLogicalSide side)
+        {
+            return side switch
+            {
+                CssLogicalSide.Top => style.Box.Top,
+                CssLogicalSide.Right => style.Box.Right,
+                CssLogicalSide.Bottom => style.Box.Bottom,
+                CssLogicalSide.Left => style.Box.Left,
+                _ => throw new ArgumentOutOfRangeException(nameof(side), side, "The side is not one of the screen."),
+            };
+        }
+
         public bool IsAbsolute => style.Box.Position is CssValueKeyword.Absolute or CssValueKeyword.Fixed;
 
         public bool IsFixed => style.Box.Position is CssValueKeyword.Fixed;
 
         public bool IsRelative => style.Box.Position is CssValueKeyword.Relative;
 
-        // Whether absolute boxes inside relate to this one.
-        public bool IsPositioned => style.Box.Position is not CssValueKeyword.Static || style.HasTransform;
+        // Whether the element stays at an edge of the visible area. An element that lacks a distance from an edge is a usual one.
+        public bool IsSticky => style.Box.Position is CssValueKeyword.Sticky
+            && !(style.Box.Left.IsAuto && style.Box.Right.IsAuto && style.Box.Top.IsAuto && style.Box.Bottom.IsAuto);
 
+        // Whether a scroll container moves its content in a direction. If not, it only hides the content there.
+        public bool CanScroll(bool isHorizontal)
+        {
+            var overflow = isHorizontal
+                ? style.Box.OverflowX
+                : style.Box.OverflowY;
+            return overflow is CssValueKeyword.Auto or CssValueKeyword.Scroll or CssValueKeyword.Hidden;
+        }
+
+        public bool IsPositioned => style.Box.Position is not CssValueKeyword.Static || WillChange.ContainsPosition(style);
+
+        // Whether the element can have another place or shape than the layout defines. This only counts for boxes.
         public bool HasTransform => !IsNone(style.Effect.Transform)
+            || !IsNone(style.Effect.Translate)
+            || !IsNone(style.Effect.Rotate)
+            || !IsNone(style.Effect.Scale)
             || !IsNone(style.Effect.Perspective)
-            || !IsNone(style.Effect.Filter)
-            || !IsNone(style.Effect.BackdropFilter);
+            || !IsNone(style.Rare.OffsetPath)
+            || style.Effect.TransformStyle is CssValueKeyword.Preserve3d
+            || WillChange.ContainsTransform(style);
+
+        public bool HasFilter => !IsNone(style.Effect.Filter)
+            || !IsNone(style.Effect.BackdropFilter)
+            || WillChange.ContainsFilter(style);
+
+        // Whether the pixels of a larger image stay visible, so that nothing smooths their edges.
+        public bool HasSharpPixels => style.Shape.ImageRendering is CssValueKeyword.Pixelated or CssValueKeyword.CrispEdges;
+
+        public Containment Containment => ContainmentRules.Find(style);
+
+        // Whether the style leaves out the content of the element, although the element itself has a box.
+        public bool SkipsContent => style.Rare.ContentVisibility is CssValueKeyword.Hidden;
 
         // Whether an effect needs everything in the element at once.
         public bool HasGroupEffect => style.Effect.Opacity < 1
             || !IsNone(style.Effect.ClipPath)
             || !IsNone(style.Effect.MaskImage)
+            || !IsNone(style.Effect.WebkitMaskBoxImageSource)
             || style.Effect.MixBlendMode is not CssValueKeyword.Normal
             || style.Effect.Isolation is CssValueKeyword.Isolate;
 
@@ -84,9 +133,23 @@ internal static class LayoutStyleExtensions
             || !style.Edge.PaddingBottom.IsZeroPixels
             || !style.Edge.PaddingLeft.IsZeroPixels;
 
-        public bool HasLineClamp => style.Box.WebkitLineClamp.Kind is StyleLengthKind.Number;
+        // Whether the block has a limit for the number of its lines. This only works for an old flexible box with one column, which the style engine
+        // then turns into a usual block.
+        public bool HasLineClamp => style.Box.WebkitLineClamp.Kind is StyleLengthKind.Number
+            && style.Box.OriginalDisplay.Inside is CssValueKeyword.WebkitBox
+            && style.Box.Display.Inside is not CssValueKeyword.WebkitBox;
 
-        public bool HasColumns => !style.Column.ColumnCount.IsAuto || !style.Column.ColumnWidth.IsAuto;
+        // The ends of the text that lose the space above or below the letters
+        public TextBoxTrims TextBoxTrims => style.Rare.TextBoxTrim switch
+        {
+            CssValueKeyword.None => TextBoxTrims.None,
+            CssValueKeyword.TrimStart => TextBoxTrims.Start,
+            CssValueKeyword.TrimEnd => TextBoxTrims.End,
+            CssValueKeyword.TrimBoth => TextBoxTrims.Start | TextBoxTrims.End,
+            _ => throw new InvalidOperationException("The value of the property \"text-box-trim\" is not defined."),
+        };
+
+        public bool HasColumns => !style.Column.ColumnCount.IsAuto || !style.Column.ColumnWidth.IsAuto || !style.Column.ColumnHeight.IsAuto;
 
         // Whether there are lines in the gaps between columns or rows.
         public bool HasGapRule => HasVisibleRule(style.Column.ColumnRuleStyle) || HasVisibleRule(style.Column.RowRuleStyle);
@@ -103,13 +166,16 @@ internal static class LayoutStyleExtensions
 
         public bool IsScrollContainer => IsScrollable(style.Box.OverflowX) || IsScrollable(style.Box.OverflowY);
 
-        public bool IsScrollableInline => IsScrollable(style.Direction.IsHorizontal
-            ? style.Box.OverflowX
-            : style.Box.OverflowY);
+        public bool IsScrollableInline => style.Direction.IsHorizontal
+            ? IsScrollable(style.Box.OverflowX)
+            : IsScrollable(style.Box.OverflowY);
 
-        public bool IsScrollableBlock => IsScrollable(style.Direction.IsHorizontal
-            ? style.Box.OverflowY
-            : style.Box.OverflowX);
+        public bool IsScrollableBlock => style.Direction.IsHorizontal
+            ? IsScrollable(style.Box.OverflowY)
+            : IsScrollable(style.Box.OverflowX);
+
+        // The font size in whole pixels. As in Chrome, only the rules for ruby text use it.
+        public int WholeFontSize => (int)MathF.Round(style.Font.FontSize, MidpointRounding.AwayFromZero);
 
         // Whether the user can scroll along the blocks. With "overflow: hidden", only a script could do that.
         public bool HasBlockScrollbar
@@ -123,9 +189,33 @@ internal static class LayoutStyleExtensions
             }
         }
 
+        // Whether the box can cut off its content. The rows of a table and their groups always show everything.
+        public bool CanClip => style.Box.Display.Outside
+            is not (CssValueKeyword.TableRow or CssValueKeyword.TableRowGroup or CssValueKeyword.TableHeaderGroup or CssValueKeyword.TableFooterGroup);
+
         // Whether content outside of the box is cut off.
-        public bool HasClippedOverflow => style.Box.OverflowX is not CssValueKeyword.Visible
-            || style.Box.OverflowY is not CssValueKeyword.Visible;
+        public bool HasClippedOverflow => style.ClipsHorizontally || style.ClipsVertically;
+
+        // Whether a line that is cut off ends with an ellipsis or with another text.
+        public bool HasEllipsis => style.Box.TextOverflow is CssStringValue or CssKeywordValue { Keyword: CssValueKeyword.Ellipsis };
+
+        // The same as the property before, but only for "overflow"
+        public bool HidesOverflow => style.CanClip
+            && (style.Box.OverflowX is not CssValueKeyword.Visible || style.Box.OverflowY is not CssValueKeyword.Visible);
+
+        public bool ClipsHorizontally => style.CanClip
+            && (style.Box.OverflowX is not CssValueKeyword.Visible || style.Containment.HasFlag(Containment.Paint));
+
+        public bool ClipsVertically => style.CanClip
+            && (style.Box.OverflowY is not CssValueKeyword.Visible || style.Containment.HasFlag(Containment.Paint));
+
+        // Whether the user can neither select the content nor click on it, for example because of the attribute "inert".
+        public bool IsInert => style.User.Interactivity is CssValueKeyword.Inert;
+
+        public bool IsSelectable => style.User.UserSelect is not CssValueKeyword.None && !style.IsInert;
+
+        // Whether the letters of Hebrew text already have the order of the screen.
+        public bool HasVisualOrder => style.User.WebkitRtlOrdering is CssValueKeyword.Visual;
 
         public bool CollapsesSpaces => style.Text.WhiteSpaceCollapse is CssValueKeyword.Collapse or CssValueKeyword.PreserveBreaks;
 
@@ -145,6 +235,10 @@ internal static class LayoutStyleExtensions
         // The letters are centered on the baseline if the lines run down.
         public bool HasCentralBaseline => style.Direction.WritingMode is CssValueKeyword.VerticalRl or CssValueKeyword.VerticalLr
             && style.Text.TextOrientation is not CssValueKeyword.Sideways;
+
+        // Whether neighboring characters share the place of a single one in a vertical line.
+        public bool CombinesCharacters => style.Text.TextCombineUpright is CssValueKeyword.All
+            && style.Direction.WritingMode is CssValueKeyword.VerticalRl or CssValueKeyword.VerticalLr;
 
         // The language of the document, or an empty text.
         public string Language => style.Font.WebkitLocale is CssStringValue language
@@ -288,7 +382,7 @@ internal static class LayoutStyleExtensions
     {
         if (value is not CssListValue list)
         {
-            return value is CssKeywordValue { Keyword: CssValueKeyword.None };
+            return value is CssKeywordValue { Keyword: CssValueKeyword.None or CssValueKeyword.Initial };
         }
 
         foreach (var item in list.Values)
@@ -338,7 +432,7 @@ internal static class LayoutStyleExtensions
             return new BoxAlignment(normalPosition);
         }
 
-        // The position next to an anchor is the center as long as anchors are not supported.
+        // Only absolute boxes can be next to an anchor.
         return alignment.Position is CssValueKeyword.AnchorCenter
             ? new BoxAlignment(CssValueKeyword.Center, alignment.Overflow)
             : alignment;

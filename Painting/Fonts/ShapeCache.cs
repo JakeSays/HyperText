@@ -8,21 +8,43 @@ namespace Std.Html.Painting.Fonts;
 // The glyphs of whole lines and paragraphs. After a key press in a long text, only one of its lines needs other ones.
 internal sealed class ShapeCache
 {
-    // Enough for the longest messages. After that, the cache starts again.
-    private const int MaximumCharacterCount = 2_000_000;
+    // Enough for the longest messages
+    public const int DefaultMaximumCharacterCount = 2_000_000;
 
     private readonly Dictionary<StyledFont, Dictionary<string, CachedShape>> _shapes = new(ReferenceEqualityComparer.Instance);
+    private readonly int _maximumCharacterCount;
     private int _characterCount;
 
-    // Whether the characters beside a range cannot have any influence on its glyphs. In Arabic for example, letters connect with them.
-    public static bool IsIndependent(string text, int start, int end)
+    // Beyond the limit, the cache starts again.
+    public ShapeCache(int maximumCharacterCount)
     {
-        return IsSeparated(text, start - 1, -1) && IsSeparated(text, end, 1);
+        _maximumCharacterCount = maximumCharacterCount;
+    }
+
+    // Whether the characters beside a range cannot have any influence on its glyphs. In Arabic for example, letters connect with them.
+    // Punctuation marks can also have another width beside a parenthesis or at the edge of a line.
+    public static bool IsIndependent(string text, int start, int end, LineEdges edges)
+    {
+        if (!IsSeparated(text, start - 1, -1) || !IsSeparated(text, end, 1))
+        {
+            return false;
+        }
+
+        var hasNeighbors = (start > 0 && AsianPunctuation.GetKind(text[start - 1]) is not PunctuationKind.Other)
+            || (end < text.Length && AsianPunctuation.GetKind(text[end]) is not PunctuationKind.Other);
+        var isTrimmed = (edges & (LineEdges.TrimsStart | LineEdges.TrimsEnd)) != 0;
+        return (!isTrimmed && !hasNeighbors) || !AsianPunctuation.CanChange(text.AsSpan(start, end - start));
     }
 
     // The glyphs of the same text from another time, moved to the start. The scripts have to be equal, too, because digits have the script
     // of the letters before them.
-    public ShapedText? Find(ReadOnlySpan<char> text, int start, StyledFont font, bool isRightToLeft, List<TextRun> runs)
+    public ShapedText? Find(
+        ReadOnlySpan<char> text,
+        int start,
+        StyledFont font,
+        TextOrientation orientation,
+        bool isRightToLeft,
+        List<TextRun> runs)
     {
         if (!_shapes.TryGetValue(font, out var shapes))
         {
@@ -30,7 +52,10 @@ internal sealed class ShapeCache
         }
 
         var lookup = shapes.GetAlternateLookup<ReadOnlySpan<char>>();
-        if (!lookup.TryGetValue(text, out var entry) || entry.Shape.IsRightToLeft != isRightToLeft || !entry.HasSameRuns(runs, start))
+        if (!lookup.TryGetValue(text, out var entry)
+            || entry.Shape.IsRightToLeft != isRightToLeft
+            || entry.Orientation != orientation
+            || !entry.HasSameRuns(runs, start))
         {
             return null;
         }
@@ -40,9 +65,9 @@ internal sealed class ShapeCache
         return entry.Shape;
     }
 
-    public void Add(string text, ShapedText shape, StyledFont font, List<TextRun> runs)
+    public void Add(string text, ShapedText shape, StyledFont font, TextOrientation orientation, List<TextRun> runs)
     {
-        if (_characterCount + text.Length > MaximumCharacterCount)
+        if (_characterCount + text.Length > _maximumCharacterCount)
         {
             _shapes.Clear();
             _characterCount = 0;
@@ -55,7 +80,7 @@ internal sealed class ShapeCache
         }
 
         _characterCount += text.Length;
-        shapes[text] = new CachedShape(shape, runs);
+        shapes[text] = new CachedShape(shape, orientation, runs);
     }
 
     // Goes away from the range until a character is visible. HarfBuzz does the same to find out whether a letter connects.
@@ -89,9 +114,12 @@ internal sealed class ShapeCache
 
         public ShapedText Shape { get; set; }
 
-        public CachedShape(ShapedText shape, List<TextRun> runs)
+        public TextOrientation Orientation { get; }
+
+        public CachedShape(ShapedText shape, TextOrientation orientation, List<TextRun> runs)
         {
             Shape = shape;
+            Orientation = orientation;
             foreach (var run in runs)
             {
                 if (run.End > shape.Start && run.Start < shape.End)

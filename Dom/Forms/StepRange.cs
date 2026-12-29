@@ -39,6 +39,31 @@ internal sealed class StepRange
         return _step is { } step && Convert(value) is { } number && Remainder(number, step) != 0;
     }
 
+    public bool Allows(double value)
+    {
+        return !(value < Minimum) && !(value > Maximum) && !IsStepMismatch(value);
+    }
+
+    // The closest allowed value that is not below the number, or not above it if the search goes back. The result is null if there is none.
+    public double? FindAllowed(double number, bool isForward)
+    {
+        var start = isForward
+            ? double.Max(number, Minimum ?? number)
+            : double.Min(number, Maximum ?? number);
+        var result = start;
+        if (_step is { } step && Convert(start) is { } value)
+        {
+            var rounded = isForward
+                ? RoundUp(value, step)
+                : RoundDown(value, step);
+            result = (double)rounded!;
+        }
+
+        return result < Minimum || result > Maximum
+            ? null
+            : result;
+    }
+
     // Moves a value by some steps, as the buttons of a number field do. The result is null if nothing changes.
     public double? Move(double value, int stepCount)
     {

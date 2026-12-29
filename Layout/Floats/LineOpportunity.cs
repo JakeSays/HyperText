@@ -16,6 +16,9 @@ internal readonly struct LineOpportunity
 
     public LayoutUnit BlockOffset { get; }
 
+    // The height that the shapes of floating boxes have to leave free. It is zero until the line has content.
+    public LayoutUnit LineHeight { get; }
+
     public LayoutUnit AvailableSize => Right - Left;
 
     public LayoutUnit AvailableFloatSize => FloatRight - FloatLeft;
@@ -26,20 +29,31 @@ internal readonly struct LineOpportunity
         FloatRight = size;
     }
 
-    public LineOpportunity(FlowRect area, LayoutUnit blockLeft, LayoutUnit blockSize, bool isRightToLeft)
+    // The distance is that of the line from the start of the area.
+    public LineOpportunity(
+        FreeArea area,
+        LayoutUnit blockLeft,
+        LayoutUnit blockSize,
+        bool isRightToLeft,
+        LayoutUnit lineHeight = default,
+        LayoutUnit distance = default)
     {
-        FloatLeft = area.LineStart;
-        FloatRight = area.LineEnd;
-        BlockOffset = area.BlockStart;
+        FloatLeft = area.Rect.LineStart;
+        FloatRight = area.Rect.LineEnd;
+        BlockOffset = area.Rect.BlockStart + distance;
+        LineHeight = lineHeight;
+        var blockRight = blockLeft + blockSize;
+        var left = area.Shapes?.FindLeft(area.Rect, blockLeft, BlockOffset, lineHeight) ?? FloatLeft;
+        var right = area.Shapes?.FindRight(area.Rect, blockRight, BlockOffset, lineHeight) ?? FloatRight;
         if (isRightToLeft)
         {
-            Left = LayoutUnit.Min(LayoutUnit.Max(FloatLeft, blockLeft), FloatRight);
-            Right = FloatRight;
+            Left = LayoutUnit.Min(LayoutUnit.Max(left, blockLeft), right);
+            Right = right;
         }
         else
         {
-            Left = FloatLeft;
-            Right = LayoutUnit.Max(LayoutUnit.Min(FloatRight, blockLeft + blockSize), FloatLeft);
+            Left = left;
+            Right = LayoutUnit.Max(LayoutUnit.Min(right, blockRight), left);
         }
     }
 

@@ -5,6 +5,7 @@ using Std.Html.Dom.Elements;
 using Std.Html.Editing.Content;
 using Std.Html.Editing.Formats;
 using Std.Html.Editing.Paragraphs;
+using Std.Html.Editing.Tables;
 using Std.Html.Style;
 
 namespace Std.Html.Editing.Commands;
@@ -48,9 +49,10 @@ internal sealed class EditSession
                 return new DomPosition(Root, 0);
             }
 
-            return Limit(anchor.CompareTo(focus) <= 0
+            var first = anchor.CompareTo(focus) <= 0
                 ? anchor
-                : focus);
+                : focus;
+            return Limit(first);
         }
     }
 
@@ -64,9 +66,10 @@ internal sealed class EditSession
                 return new DomPosition(Root, 0);
             }
 
-            return Limit(anchor.CompareTo(focus) <= 0
+            var last = anchor.CompareTo(focus) <= 0
                 ? focus
-                : anchor);
+                : anchor;
+            return Limit(last);
         }
     }
 
@@ -89,6 +92,40 @@ internal sealed class EditSession
     public EditSession HideNodes(HashSet<Node> hiddenNodes)
     {
         return new EditSession(Tree.HideNodes(hiddenNodes), Options);
+    }
+
+    // The selected cells of a table, or null if the selection does not go from one cell to another
+    public CellRange? FindCells()
+    {
+        return HasSelection && !IsCollapsed
+            ? CellRange.Find(Root, Start, End)
+            : null;
+    }
+
+    // The texts and symbols that are selected. The first and the last one can also be selected only in part.
+    public List<Node> FindSelectedLeaves()
+    {
+        if (FindCells() is not { } range)
+        {
+            return Paragraphs.FindLeaves(Start, End);
+        }
+
+        var leaves = new List<Node>();
+        foreach (var cell in range.Cells)
+        {
+            leaves.AddRange(Paragraphs.FindLeaves(new DomPosition(cell.Element, 0), new DomPosition(cell.Element, cell.Element.GetLength())));
+        }
+
+        return leaves;
+    }
+
+    // Selects the same cells again after a change of their content.
+    public void SelectCells(CellRange range)
+    {
+        if (Paragraphs.FindAllIn(range.Start) is [var first, ..] && Paragraphs.FindAllIn(range.End) is [.., var last])
+        {
+            Select(first.FindPosition(0), last.FindPosition(last.Length));
+        }
     }
 
     public void SetCaret(DomPosition position)
@@ -303,6 +340,34 @@ internal sealed class EditSession
         }
 
         return false;
+    }
+
+    // Puts a line break between two paragraphs if only something that is gone now has kept them apart. The result is null if they still are.
+    public Element? KeepApart(Paragraph first, Paragraph second)
+    {
+        if (first.Leaves.FindLast(Root.Contains) is not { } last
+            || second.Leaves.Find(Root.Contains) is not { } next
+            || !Paragraphs.Find(DomPosition.GetBefore(next)).Leaves.Contains(last))
+        {
+            return null;
+        }
+
+        return StartLine(next, last);
+    }
+
+    // Starts a new line before a node. The line break goes as far outside as possible, but not outside of an element with the content before it.
+    public Element StartLine(Node node, Node? previous)
+    {
+        var block = Tree.FindBlock(node.Parent!);
+        var place = node;
+        while (place.Parent is { } parent && parent != block && (previous is null || !parent.Contains(previous)))
+        {
+            place = parent;
+        }
+
+        var lineBreak = Document.CreateElement(HtmlTag.Br);
+        place.Parent!.InsertBefore(lineBreak, place);
+        return lineBreak;
     }
 
     // Adds a line break to a line that would not have any height otherwise. The container is the place where the content was.

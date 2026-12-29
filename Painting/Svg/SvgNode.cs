@@ -53,8 +53,8 @@ internal abstract class SvgNode
         }
     }
 
-    // The smallest rectangle around the shapes without their lines, in the coordinates of the element. The value is null if
-    // there is no shape, so that this element does not count for the bounds of its parent.
+    // The smallest rectangle around the shapes themselves, in the coordinates of the element. Their lines do not count. The value is null if
+    // the element does not have any shape, so that it does not count for the bounds of its parent.
     public abstract PaintRect? FillBounds { get; }
 
     // The same with the lines
@@ -118,11 +118,12 @@ internal abstract class SvgNode
     }
 
     // The matrix of the property "transform" and those that are similar. The rectangle is in CSS pixels.
-    public static Matrix3x2 FindStyleTransform(ComputedStyle style, PaintRect box)
+    public static Matrix3x2 FindStyleTransform(SvgElement element, ComputedStyle style, PaintRect box)
     {
         // The lengths of the style contain the zoom, so the rectangle needs it as well.
         var zoom = style.EffectiveZoom;
-        var matrix = TransformFactory.Create(style, new PaintRect(box.Left * zoom, box.Top * zoom, box.Right * zoom, box.Bottom * zoom));
+        var usedBox = new PaintRect(box.Left * zoom, box.Top * zoom, box.Right * zoom, box.Bottom * zoom);
+        var matrix = TransformFactory.Create(style, usedBox, MotionPath.Create(element, style));
         return new Matrix3x2(matrix.M11, matrix.M12, matrix.M21, matrix.M22, matrix.M41 / zoom, matrix.M42 / zoom);
     }
 
@@ -134,7 +135,16 @@ internal abstract class SvgNode
     protected Matrix3x2 FindStyleTransform()
     {
         return StackingRules.HasTransform(Style)
-            ? FindStyleTransform(Style, FindReferenceBox(Style.Effect.TransformBox))
+            ? FindStyleTransform(Element, Style, FindReferenceBox(FindTransformBox()))
             : Matrix3x2.Identity;
+    }
+
+    // The width of a line that does not scale depends on the transformation, so its area cannot influence the transformation.
+    private CssValueKeyword FindTransformBox()
+    {
+        var box = Style.Effect.TransformBox;
+        return box is CssValueKeyword.StrokeBox or CssValueKeyword.BorderBox && Style.Geometry.VectorEffect is CssValueKeyword.NonScalingStroke
+            ? CssValueKeyword.FillBox
+            : box;
     }
 }

@@ -11,9 +11,10 @@ using Std.Html.Layout.Geometry;
 
 namespace Std.Html.Layout.Flexbox;
 
-// A child of a flexbox during the layout. The "main" size is the one along the line, and the "cross" size the other one.
+// A child of a flexbox during the layout. The "main" size is along the line, and the "cross" size the other one.
 internal sealed class FlexItem
 {
+    private readonly FlexItemMeasurer _measurer;
     private readonly LayoutUnit _borderPadding;
 
     public LayoutBox Box { get; }
@@ -53,6 +54,9 @@ internal sealed class FlexItem
     // Whether the base size depends on the content.
     public bool HasContentBasis { get; }
 
+    // Whether the sizes are wrong now, because of scroll bars that were not there before.
+    public bool HasNewScrollbars => _measurer.HasNewScrollbars;
+
     // The share of the free space that remains for this item and those before it.
     public double FreeSpaceFraction { get; set; }
 
@@ -78,15 +82,15 @@ internal sealed class FlexItem
         LayoutBox box,
         FlexStyle style,
         CssValueKeyword alignment,
+        FlexItemMeasurer measurer,
         LayoutUnit baseSize,
         MinMaxSizes limits,
-        LayoutUnit borderPadding,
         FlexEdges margins,
         LayoutUnit? maximumContribution,
         bool isInitialBlockSizeIndefinite,
-        bool hasContentBasis,
         CssWritingDirection containerDirection)
     {
+        _measurer = measurer;
         Box = box;
         Grow = style.GetGrow(box.Style);
         Shrink = style.GetShrink(box.Style);
@@ -94,12 +98,12 @@ internal sealed class FlexItem
         Limits = limits;
         HypotheticalSize = limits.Clamp(baseSize);
         FlexedSize = HypotheticalSize;
-        _borderPadding = borderPadding;
+        _borderPadding = measurer.MainBorderPadding;
         Margins = margins;
         MaximumContribution = maximumContribution;
         Alignment = alignment;
         IsInitialBlockSizeIndefinite = isInitialBlockSizeIndefinite;
-        HasContentBasis = hasContentBasis;
+        HasContentBasis = measurer.HasContentBasis;
         AutoMarginCount = CountAutoMargins(box, style.IsHorizontal);
         var baselineMode = Baselines.FindWritingMode(containerDirection, box.Style.Text.WritingMode, !style.IsColumn);
         BaselineDirection = new CssWritingDirection(baselineMode, false);

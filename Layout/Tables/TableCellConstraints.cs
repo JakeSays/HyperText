@@ -2,7 +2,7 @@ using Std.Html.Layout.Geometry;
 
 namespace Std.Html.Layout.Tables;
 
-// What a table decides for one of its cells.
+// The decisions of a table about one of its cells.
 internal sealed class TableCellConstraints
 {
     // The borders of the cell. If borders are shared between cells, these are halves of the shared ones.
@@ -21,14 +21,19 @@ internal sealed class TableCellConstraints
     // Whether the height of the table is limited. Then, scroll containers in the cell start with their smallest height.
     public bool IsRestrictedBlockSize { get; }
 
+    // Whether all columns of the cell are hidden.
+    public bool IsHidden { get; }
+
     public TableCellConstraints(
         BoxStrut borders,
         int columnIndex,
         LayoutUnit? alignmentBaseline,
         bool hasCollapsedBorders,
         bool hidesIfEmpty,
-        bool isRestrictedBlockSize)
+        bool isRestrictedBlockSize,
+        bool isHidden)
     {
+        IsHidden = isHidden;
         Borders = borders;
         ColumnIndex = columnIndex;
         AlignmentBaseline = alignmentBaseline;
@@ -44,6 +49,7 @@ internal sealed class TableCellConstraints
             && ColumnIndex == other.ColumnIndex
             && HasCollapsedBorders == other.HasCollapsedBorders
             && HidesIfEmpty == other.HidesIfEmpty
-            && IsRestrictedBlockSize == other.IsRestrictedBlockSize;
+            && IsRestrictedBlockSize == other.IsRestrictedBlockSize
+            && IsHidden == other.IsHidden;
     }
 }

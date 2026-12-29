@@ -1,12 +1,22 @@
+using System;
+
 namespace Std.Html.Style.Environment;
 
 // Everything outside of the document that its style depends on. The defaults are the same as in Chromium.
 internal sealed class StyleEnvironment
 {
+    // The font of dialogs, for example for "font: message-box". Its size is that of normal text.
+    public const string DialogFontFamily = "Arial";
+
     private const float DefaultFontSize = 16;
     private const float DefaultMonospaceFontSize = 13;
-    private const float DefaultControlFontSize = 40 / 3f;
-    private const string DefaultSystemFontFamily = "Arial";
+
+    // The text of buttons is two points smaller than normal text.
+    private const float ControlFontDistance = 8 / 3f;
+
+    // The menus of Windows
+    private const float WindowsMenuFontSize = 12;
+    private const string WindowsMenuFontFamily = "Segoe UI";
 
     public MediaEnvironment Media { get; }
 
@@ -24,7 +34,7 @@ internal sealed class StyleEnvironment
 
     public string ControlFontFamily { get; }
 
-    // The font of menus and dialogs, for example for "font: menu"
+    // The font of menus and status bars, for example for "font: menu"
     public float MenuFontSize { get; }
 
     public string MenuFontFamily { get; }
@@ -39,22 +49,28 @@ internal sealed class StyleEnvironment
         FontMeasurer? fonts = null,
         float fontSize = DefaultFontSize,
         float monospaceFontSize = DefaultMonospaceFontSize,
-        float controlFontSize = DefaultControlFontSize,
-        string controlFontFamily = DefaultSystemFontFamily,
-        float menuFontSize = DefaultFontSize,
-        string menuFontFamily = DefaultSystemFontFamily,
+        float? controlFontSize = null,
+        string controlFontFamily = DialogFontFamily,
+        float? menuFontSize = null,
+        string? menuFontFamily = null,
         float zoom = 1)
     {
+        var usualMenuFontSize = OperatingSystem.IsWindows()
+            ? WindowsMenuFontSize
+            : fontSize;
+        var usualMenuFontFamily = OperatingSystem.IsWindows()
+            ? WindowsMenuFontFamily
+            : DialogFontFamily;
         Zoom = zoom;
         Media = media ?? new MediaEnvironment();
         Colors = colors ?? SystemColors.Default;
         Fonts = fonts ?? FontMeasurer.Default;
         FontSize = fontSize;
         MonospaceFontSize = monospaceFontSize;
-        ControlFontSize = controlFontSize;
+        ControlFontSize = controlFontSize ?? fontSize - ControlFontDistance;
         ControlFontFamily = controlFontFamily;
-        MenuFontSize = menuFontSize;
-        MenuFontFamily = menuFontFamily;
+        MenuFontSize = menuFontSize ?? usualMenuFontSize;
+        MenuFontFamily = menuFontFamily ?? usualMenuFontFamily;
     }
 
     // The same fonts and colors for another window, such as the one of an SVG file
@@ -71,6 +87,22 @@ internal sealed class StyleEnvironment
             MenuFontSize,
             MenuFontFamily,
             zoom);
+    }
+
+    // The same settings with other sizes of characters, because the document contains fonts of its own
+    public StyleEnvironment WithFonts(FontMeasurer fonts)
+    {
+        return new StyleEnvironment(
+            Media,
+            Colors,
+            fonts,
+            FontSize,
+            MonospaceFontSize,
+            ControlFontSize,
+            ControlFontFamily,
+            MenuFontSize,
+            MenuFontFamily,
+            Zoom);
     }
 
     // Whether only the conditions of "@media" and the units of the window can have other results.

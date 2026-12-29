@@ -14,22 +14,40 @@ internal static class ImageSize
     // understand the attributes, and in others the style is more important.
     public static void Set(Element image, double? width, double? height)
     {
-        Set(image, HtmlAttribute.Width, WidthProperty, width);
-        Set(image, HtmlAttribute.Height, HeightProperty, height);
+        var widthText = FindText(width);
+        var heightText = FindText(height);
+        SetAttribute(image, HtmlAttribute.Width, widthText);
+        SetAttribute(image, HtmlAttribute.Height, heightText);
+        SetProperty(image, WidthProperty, widthText);
+        SetProperty(image, HeightProperty, heightText);
     }
 
-    private static void Set(Element image, HtmlAttribute attribute, string property, double? size)
+    // The attributes only allow whole pixels, and a picture never disappears completely.
+    private static string? FindText(double? size)
     {
-        if (size is null)
+        return size is { } value
+            ? double.Max(1, double.Round(value)).ToString(CultureInfo.InvariantCulture)
+            : null;
+    }
+
+    private static void SetAttribute(Element image, HtmlAttribute attribute, string? text)
+    {
+        if (text is null)
         {
             image.RemoveAttribute(attribute);
-            StyleText.Set(image, property, null);
-            return;
         }
+        else
+        {
+            image.SetAttribute(attribute, text);
+        }
+    }
 
-        // The attributes only allow whole pixels, and a picture never disappears completely.
-        var text = double.Max(1, double.Round(size.Value)).ToString(CultureInfo.InvariantCulture);
-        image.SetAttribute(attribute, text);
-        StyleText.Set(image, property, text + "px");
+    private static void SetProperty(Element image, string property, string? text)
+    {
+        const string Unit = "px";
+        var value = text is null
+            ? null
+            : text + Unit;
+        StyleText.Set(image, property, value);
     }
 }

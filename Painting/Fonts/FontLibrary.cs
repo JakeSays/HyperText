@@ -8,15 +8,13 @@ namespace Std.Html.Painting.Fonts;
 // The fonts of the system. The search for a font is slow, so all documents share one library.
 internal sealed class FontLibrary
 {
-    // The language that stands for colorful pictures in the search for a font
-    private const string EmojiLanguage = "und-Zsye";
-
     public static readonly FontLibrary Shared = new();
 
     private readonly Lock _lock = new();
     private readonly SystemFonts _system = SystemFonts.Create();
     private readonly Dictionary<FamilyKey, FontFace?> _families = [];
-    private readonly Dictionary<CharacterKey, FontFace?> _fallbacks = [];
+    private readonly Dictionary<string, FontFace?> _fullNames = new(StringComparer.OrdinalIgnoreCase);
+    private readonly Dictionary<FallbackRequest, FontFace?> _fallbacks = [];
     private readonly Dictionary<nint, FontFace> _faces = [];
 
     // Finds a font of the system by the name of its family. The result is null if there is none.
@@ -41,26 +39,37 @@ internal sealed class FontLibrary
         }
     }
 
-    // Finds a font that has a character, because the fonts of the document lack it.
-    public FontFace? FindFallback(int character, FontTraits traits, string language, bool isEmoji)
+    // Finds a single font for "local()" in a style sheet, for example "Arial Bold". The result is null if there is none.
+    public FontFace? FindByFullName(string name)
     {
-        var usedLanguage = isEmoji
-            ? EmojiLanguage
-            : language;
-        var key = new CharacterKey(character, traits, usedLanguage);
         lock (_lock)
         {
-            if (!_fallbacks.TryGetValue(key, out var face))
+            if (!_fullNames.TryGetValue(name, out var face))
             {
-                face = CreateFace(_system.FindFallback(character, traits, usedLanguage));
-                _fallbacks.Add(key, face);
+                face = CreateFace(_system.FindByFullName(name));
+                _fullNames.Add(name, face);
             }
 
             return face;
         }
     }
 
-    // The font for everything else. It always exists, but can be empty on a system without fonts.
+    // Finds a font that has a character, because the fonts of the document lack it.
+    public FontFace? FindFallback(FallbackRequest request)
+    {
+        lock (_lock)
+        {
+            if (!_fallbacks.TryGetValue(request, out var face))
+            {
+                face = CreateFace(_system.FindFallback(request));
+                _fallbacks.Add(request, face);
+            }
+
+            return face;
+        }
+    }
+
+    // The font for everything else. It always exists, but can be empty on a system that does not have fonts.
     public FontFace GetDefaultFace(FontTraits traits)
     {
         return FindFamily("", traits) ?? CreateDefaultFace();
@@ -115,35 +124,6 @@ internal sealed class FontLibrary
         public override int GetHashCode()
         {
             return HashCode.Combine(StringComparer.OrdinalIgnoreCase.GetHashCode(_name), _traits);
-        }
-    }
-
-    private readonly struct CharacterKey : IEquatable<CharacterKey>
-    {
-        private readonly int _character;
-        private readonly FontTraits _traits;
-        private readonly string _language;
-
-        public CharacterKey(int character, FontTraits traits, string language)
-        {
-            _character = character;
-            _traits = traits;
-            _language = language;
-        }
-
-        public bool Equals(CharacterKey other)
-        {
-            return _character == other._character && _traits.Equals(other._traits) && _language == other._language;
-        }
-
-        public override bool Equals(object? obj)
-        {
-            return obj is CharacterKey other && Equals(other);
-        }
-
-        public override int GetHashCode()
-        {
-            return HashCode.Combine(_character, _traits, _language);
         }
     }
 }

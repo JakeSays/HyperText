@@ -3,8 +3,7 @@ using System.Collections.Generic;
 using Avalonia.Input;
 using Std.Html.Css;
 using Std.Html.Css.Values;
-using Std.Html.Dom;
-using Std.Html.Layout.Boxes;
+using Std.Html.Layout.Styles;
 using Std.Html.Painting.Pages;
 
 namespace Std.Html.Controls.Messages;
@@ -25,9 +24,10 @@ internal static class PageCursors
             CssListValue { Values: [.., CssKeywordValue value] } => value.Keyword,
             _ => CssValueKeyword.Auto,
         };
-        return Create(keyword is CssValueKeyword.Auto or CssValueKeyword.Initial
+        var type = keyword is CssValueKeyword.Auto or CssValueKeyword.Initial
             ? FindUsualType(hit)
-            : GetType(keyword));
+            : GetType(keyword);
+        return Create(type);
     }
 
     public static Cursor Create(StandardCursorType type)
@@ -43,8 +43,7 @@ internal static class PageCursors
 
     private static StandardCursorType FindUsualType(PageHit hit)
     {
-        var isText = hit.Node is LayoutText { Source: Text } && hit.Node.Style.User.UserSelect is not CssValueKeyword.None;
-        return isText
+        return hit.IsText && hit.Style.IsSelectable
             ? StandardCursorType.Ibeam
             : StandardCursorType.Arrow;
     }

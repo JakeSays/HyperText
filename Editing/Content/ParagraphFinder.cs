@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using Std.Html.Css;
 using Std.Html.Dom;
@@ -170,9 +171,32 @@ internal sealed class ParagraphFinder
     // The first visible paragraph in an element, or null
     public Paragraph? FindFirstIn(Element element)
     {
+        if (CreateHolder(element) is { } holder)
+        {
+            return holder;
+        }
+
         return FindNextFrom(element.FirstChild) is { } paragraph && element.Contains(paragraph.Block)
             ? paragraph
             : null;
+    }
+
+    // All visible paragraphs in an element
+    public List<Paragraph> FindAllIn(Element element)
+    {
+        var paragraphs = new List<Paragraph>();
+        for (var paragraph = FindVisible(new DomPosition(element, 0)); paragraph is not null && element.Contains(paragraph.Block); paragraph = FindNext(paragraph))
+        {
+            paragraphs.Add(paragraph);
+        }
+
+        return paragraphs;
+    }
+
+    // Whether a paragraph only consists of something like a table or a horizontal line, which is always alone on its line.
+    public bool IsBlockSymbol(Paragraph paragraph)
+    {
+        return paragraph.Leaves.Count == 1 && _tree.Classify(paragraph.Leaves[0]) is ContentKind.BlockSymbol;
     }
 
     public Paragraph? FindFirst()
@@ -424,8 +448,9 @@ internal sealed class ParagraphFinder
                     break;
                 case ContentKind.Hidden:
                 case ContentKind.Inline:
-                default:
                     break;
+                default:
+                    throw new InvalidOperationException("The kind of the content is not defined.");
             }
 
             node = kind is ContentKind.Inline or ContentKind.Block
@@ -483,8 +508,9 @@ internal sealed class ParagraphFinder
                 case ContentKind.LineBreak:
                 case ContentKind.BlockSymbol:
                 case ContentKind.Block:
-                default:
                     return;
+                default:
+                    throw new InvalidOperationException("The kind of the content is not defined.");
             }
         }
     }
@@ -526,8 +552,9 @@ internal sealed class ParagraphFinder
                     return after;
                 case ContentKind.BlockSymbol:
                 case ContentKind.Block:
-                default:
                     return null;
+                default:
+                    throw new InvalidOperationException("The kind of the content is not defined.");
             }
         }
     }

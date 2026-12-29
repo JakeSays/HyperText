@@ -18,6 +18,9 @@ public abstract class TextFieldElement : FormFieldElement
     private bool _isSelectEventQueued;
     private bool _isChangeEventQueued;
 
+    // Null if the value is the text that the user has typed.
+    private string? _typedText;
+
     /// <summary>The current value.</summary>
     public abstract string Value { get; set; }
 
@@ -70,6 +73,9 @@ public abstract class TextFieldElement : FormFieldElement
 
     // Only a text that the user typed can be too long or too short.
     private protected bool IsLastChangeByUser { get; set; }
+
+    // The text that the user sees and types. It differs from the value as long as it is not a valid one, for example the start of a number.
+    internal string VisibleText => _typedText ?? Value;
 
     private int CurrentStart => int.Min(_selectionStart, Value.Length);
 
@@ -155,11 +161,30 @@ public abstract class TextFieldElement : FormFieldElement
     }
 
     // The control calls this for each key that the user presses, and reports the change with events itself.
-    internal void ChangeValueByUser(string value)
+    internal virtual void ChangeValueByUser(string text)
     {
-        ReplaceValue(value);
+        ReplaceValue(text);
+        _typedText = text == Value
+            ? null
+            : text;
         IsLastChangeByUser = true;
         WasChangedByUser = true;
+    }
+
+    // The user has selected another part of the visible text. Some types of fields do not report this.
+    internal void SelectByUser(int start, int end, SelectionDirection direction)
+    {
+        if (HasSelection)
+        {
+            ChangeSelection(start, end, direction);
+        }
+    }
+
+    // The field has a new value now, which is also the visible text.
+    private protected void ForgetTypedText()
+    {
+        _typedText = null;
+        IsLastChangeByUser = false;
     }
 
     // Changes the value, but does not move the cursor.

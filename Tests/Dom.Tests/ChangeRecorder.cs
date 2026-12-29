@@ -39,7 +39,10 @@ internal sealed class ChangeRecorder : DocumentObserver
         var removedNodes = nodes.ToArray();
         _reversals.Push(() =>
         {
-            if ((next?.PreviousSibling ?? (next is null ? parent.LastChild : null)) != previous)
+            var nodeBefore = next is null
+                ? parent.LastChild
+                : next.PreviousSibling;
+            if (nodeBefore != previous)
             {
                 throw new InvalidOperationException("The notice contains the wrong siblings.");
             }

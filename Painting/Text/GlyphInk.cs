@@ -1,6 +1,7 @@
 using System;
 using SkiaSharp;
 using Std.Html.Layout.Text;
+using Std.Html.Painting.Display;
 using Std.Html.Painting.Fonts;
 using Std.Html.Painting.Geometry;
 
@@ -24,9 +25,7 @@ internal static class GlyphInk
                 var offset = part.Run.Offsets?[part.Start + i] ?? default;
                 if (!bounds[i].IsEmpty)
                 {
-                    var place = bounds[i];
-                    place.Offset((advance / PartsPerPixel) + offset.X, offset.Y);
-                    result = result.Unite(new PaintRect(place.Left, place.Top, place.Right, place.Bottom));
+                    result = result.Unite(FindPlace(bounds[i], part.Run, advance / PartsPerPixel, offset));
                 }
 
                 advance += glyphs[i].Advance;
@@ -36,7 +35,20 @@ internal static class GlyphInk
         return result;
     }
 
-    // Parts without a font do not have any visible glyphs.
+    // The result has the coordinates of the line.
+    private static PaintRect FindPlace(SKRect bounds, GlyphRun run, float distance, GlyphOffset offset)
+    {
+        var place = run is { IsUpright: true, Metrics: { } metrics }
+            ? UprightGlyphs.FindPlace(metrics, distance, offset)
+            : new SKPoint(distance + offset.X, offset.Y);
+        bounds.Offset(place);
+        var rect = new PaintRect(bounds.Left, bounds.Top, bounds.Right, bounds.Bottom);
+        return run.IsUpright
+            ? UprightGlyphs.TurnToLine(rect)
+            : rect;
+    }
+
+    // Parts that lack a font do not have any visible glyphs.
     private static SKRect[] FindBounds(GlyphPart part)
     {
         var glyphs = part.Glyphs;

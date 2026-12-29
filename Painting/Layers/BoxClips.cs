@@ -3,7 +3,6 @@
 // found in the LICENSE file.
 // Modifications Copyright (c) Jake Helfert.
 
-using Std.Html.Css;
 using Std.Html.Css.Values;
 using Std.Html.Layout.Boxes;
 using Std.Html.Layout.Fragments;
@@ -11,6 +10,7 @@ using Std.Html.Layout.Geometry;
 using Std.Html.Layout.Styles;
 using Std.Html.Painting.Boxes;
 using Std.Html.Painting.Geometry;
+using Std.Html.Painting.Skia;
 using Std.Html.Style.Values;
 
 namespace Std.Html.Painting.Layers;
@@ -18,11 +18,12 @@ namespace Std.Html.Painting.Layers;
 // The areas to which boxes limit their content.
 internal static class BoxClips
 {
-    // The inside of the border if the box cuts off its content, or null. A direction with "visible" does not have a limit.
+    // The inside of the border if the box cuts off its content, or null. A direction with "visible" does not have a limit. On paper, content
+    // that cannot break hangs over the end of the page, so the clip is that of the whole box there.
     public static RoundedRect? FindOverflowClip(BoxFragment box, PhysicalOffset offset)
     {
         const float Infinity = 1e7f;
-        if (box.Node is not LayoutBox { IsWindowScroller: false, IsTablePart: false } && box.Node is not LayoutTableCell)
+        if (box.Node is not LayoutBox { IsWindowScroller: false } or LayoutTableSection or LayoutTableRow)
         {
             return null;
         }
@@ -33,17 +34,42 @@ internal static class BoxClips
             return null;
         }
 
-        var shape = BorderShapes.GetInnerBorder(style, new PhysicalRect(offset, box.Size), BoxSides.All);
+        // In a column, content of one part must not be visible above or below this part.
+        var isPart = !BoxParts.IsWhole(box) && !box.Node.Tree.IsPrint;
+        var boxRect = isPart
+            ? new PhysicalRect(offset, box.Size)
+            : BoxParts.FindWholeRect(box, offset);
+        var sides = isPart
+            ? BoxParts.FindSides(box)
+            : BoxSides.All;
+        var shape = box.Node is LayoutTableCell { HasSharedBorders: true }
+            ? new RoundedRect(PaintRect.Snap(boxRect.Shrink(box.Borders)))
+            : BorderShapes.GetInnerBorder(style, boxRect, sides);
+        if (!box.ScrollbarRoom.IsZero)
+        {
+            shape = RemoveScrollbars(shape, PaintRect.Snap(boxRect.Shrink(box.Borders + box.ScrollbarRoom)));
+        }
+
         var rect = shape.Rect;
-        var clipsX = style.Box.OverflowX is not CssValueKeyword.Visible;
-        var clipsY = style.Box.OverflowY is not CssValueKeyword.Visible;
-        return clipsX && clipsY
-            ? shape
-            : new RoundedRect(new PaintRect(
-                clipsX ? rect.Left : -Infinity,
-                clipsY ? rect.Top : -Infinity,
-                clipsX ? rect.Right : Infinity,
-                clipsY ? rect.Bottom : Infinity));
+        var clipsX = style.ClipsHorizontally;
+        var clipsY = style.ClipsVertically;
+        if (clipsX && clipsY && BorderPath.Find(style, boxRect) is { } path)
+        {
+            // The content ends at both edges: at the inside of the usual border, and at that with the other form.
+            return new RoundedRect(rect, SkiaPaths.Intersect(path.Inner.CreatePath(), PaintPath.CreateRectangle(rect)));
+        }
+
+        if (clipsX && clipsY)
+        {
+            return ClipMargin.Find(box) is { } margin
+                ? Expand(shape, boxRect.Shrink(box.Borders), margin, sides)
+                : shape;
+        }
+
+        // The other direction does not have a limit.
+        return clipsX
+            ? new RoundedRect(new PaintRect(rect.Left, -Infinity, rect.Right, Infinity))
+            : new RoundedRect(new PaintRect(-Infinity, rect.Top, Infinity, rect.Bottom));
     }
 
     // The area of the old property "clip", or null. It only works for absolute boxes, and also cuts off their borders.
@@ -62,6 +88,41 @@ internal static class BoxClips
         var clippedSize = new PhysicalSize((rightEdge - leftEdge).ClampNegativeToZero(), (bottomEdge - topEdge).ClampNegativeToZero());
         var rect = new PhysicalRect(new PhysicalOffset(leftEdge, topEdge), clippedSize).Move(offset);
         return new RoundedRect(PaintRect.Snap(rect));
+    }
+
+    // Limits the inside of a border to the part beside the scroll bars.
+    private static RoundedRect RemoveScrollbars(RoundedRect shape, PaintRect rect)
+    {
+        return shape.IsRounded
+            ? new RoundedRect(rect, SkiaPaths.Intersect(shape.CreatePath(), PaintPath.CreateRectangle(rect)))
+            : new RoundedRect(rect);
+    }
+
+    // Enlarges the inside of a border by the property "overflow-clip-margin". The rectangle is the same area with its exact size.
+    private static RoundedRect Expand(RoundedRect shape, PhysicalRect rect, PhysicalStrut margin, BoxSides sides)
+    {
+        var usedMargin = new PhysicalStrut(
+            Keep(margin.Top, BoxSides.Top),
+            Keep(margin.Right, BoxSides.Right),
+            Keep(margin.Bottom, BoxSides.Bottom),
+            Keep(margin.Left, BoxSides.Left));
+        if (!shape.IsRounded)
+        {
+            return new RoundedRect(PaintRect.Snap(rect.Expand(usedMargin)));
+        }
+
+        return shape.ExpandForShadow(new EdgeWidths(
+            usedMargin.Top.ToSingle(),
+            usedMargin.Right.ToSingle(),
+            usedMargin.Bottom.ToSingle(),
+            usedMargin.Left.ToSingle()));
+
+        LayoutUnit Keep(LayoutUnit width, BoxSides side)
+        {
+            return sides.HasFlag(side)
+                ? width
+                : LayoutUnit.Zero;
+        }
     }
 
     private static LayoutUnit FindEdge(CssValue value, LayoutUnit size, LayoutUnit defaultEdge)

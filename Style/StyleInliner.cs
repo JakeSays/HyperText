@@ -20,7 +20,7 @@ internal sealed class StyleInliner
         _engine = engine;
     }
 
-    // The inherited look of a text as declarations, for a copy without the elements around it. Usual values are left out.
+    // The inherited look of a text as declarations, for a copy that does not contain the elements around it. Usual values are left out.
     public static string? FindInheritedStyleText(ComputedStyle style, ImmutableArray<CssPropertyId> properties)
     {
         var declarations = new List<CssDeclaration>();
@@ -113,7 +113,7 @@ internal sealed class StyleInliner
     private CssValue MakeIndependent(Element element, ComputedStyle style, CssDeclaration declaration)
     {
         var property = declaration.Property;
-        if (property is CssPropertyId.BackgroundOrigin or CssPropertyId.BackgroundClip)
+        if (property is CssPropertyId.BackgroundOrigin or CssPropertyId.BackgroundClip or CssPropertyId.MaskOrigin or CssPropertyId.MaskClip)
         {
             return NormalizeBoxes(declaration.Value);
         }
@@ -125,8 +125,14 @@ internal sealed class StyleInliner
         }
 
         var value = _engine.RemoveDocumentUnits(element, style, declaration.Value);
-        return value != declaration.Value && property is CssPropertyId.FontSize
-            ? style.GetResolvedValue(property)
+        if (value != declaration.Value && property is CssPropertyId.FontSize)
+        {
+            return style.GetResolvedValue(property);
+        }
+
+        // Some mail programs do not understand calculations.
+        return value is CssMathValue calculation
+            ? calculation.FindResult() ?? value
             : CompleteAddresses(value);
     }
 

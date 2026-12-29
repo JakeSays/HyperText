@@ -106,7 +106,7 @@ internal readonly struct TableCellSize
         builder.AvailableSize = new LogicalSize(LayoutUnit.Indefinite, LayoutUnit.Indefinite);
         var space = builder.Build();
         var ownBorders = cell.Style.Direction.ToLogical(tableStyle.Direction.ToPhysical(borders));
-        space.TableCell = new TableCellConstraints(ownBorders, 0, null, false, false, false);
+        space.TableCell = new TableCellConstraints(ownBorders, 0, null, false, false, false, false);
         return cell.ComputeMinMaxSizes(tableStyle.Direction, ContentSizeKind.Intrinsic, space).Sizes;
     }
 }

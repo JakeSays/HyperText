@@ -56,8 +56,9 @@ internal sealed class Page
 
     private void RecordEvent(Event dispatchedEvent)
     {
-        Events.Add(dispatchedEvent.Target is Element { Id: not "" } element
+        var description = dispatchedEvent.Target is Element { Id: not "" } element
             ? $"{dispatchedEvent.Type} {element.Id}"
-            : dispatchedEvent.Type);
+            : dispatchedEvent.Type;
+        Events.Add(description);
     }
 }

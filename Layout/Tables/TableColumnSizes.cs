@@ -12,7 +12,7 @@ namespace Std.Html.Layout.Tables;
 // Distributes the width of a table to its columns.
 internal static class TableColumnSizes
 {
-    // The algorithm of CSS Tables: each guess gives the columns more than the one before. The result is between two guesses.
+    // The algorithm of CSS Tables: the columns are wider in each guess than in the one before. The result is between two guesses.
     public static LayoutUnit[] Distribute(LayoutUnit size, ReadOnlySpan<TableColumn> columns, bool canStretchConstrained)
     {
         var percentageColumns = default(ColumnGroup);
@@ -132,7 +132,7 @@ internal static class TableColumnSizes
         var last = -1;
         if (fixedCount > 0)
         {
-            // Without any other column, these take up the whole table.
+            // If there are only such columns, they fill the whole table.
             var targetSize = (size - percentageSize).ClampNegativeToZero();
             var isScaled = (fixedSize < targetSize && autoCount == 0) || fixedSize > size;
             var scale = isScaled
@@ -177,10 +177,13 @@ internal static class TableColumnSizes
             }
         }
 
-        // All other columns are equally wide. Columns with a width of zero stay empty, unless there are no others.
+        // All other columns are equally wide. Columns with a width of zero stay empty, unless all of them are like this.
         var rest = size - assignedSize;
         var usesEmptyColumns = emptyCount == columns.Count;
-        var restShare = LayoutUnit.FromPixels(rest.ToSingle() / (usesEmptyColumns ? emptyCount : autoCount));
+        var shareCount = usesEmptyColumns
+            ? emptyCount
+            : autoCount;
+        var restShare = LayoutUnit.FromPixels(rest.ToSingle() / shareCount);
         for (var i = 0; i < sizes.Length; i++)
         {
             if (columns[i].Percentage is not null

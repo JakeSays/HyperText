@@ -27,6 +27,17 @@ internal abstract class CssValueContext
     // A number from 0 up to 1, but never 1 itself. The same key always results in the same number.
     public abstract double GetRandomNumber(CssRandomKey key);
 
+    // The place or the size of another element, or null if such an element does not exist. Only the layout can find one.
+    public virtual double? FindAnchorLength(CssMathAnchor anchor)
+    {
+        return null;
+    }
+
+    // Makes the whole value invalid, because an anchor is missing and the function does not contain another length.
+    public virtual void RejectAnchor()
+    {
+    }
+
     // The absolute address, or null if the value is not a valid one.
     public abstract string? FindAddress(CssUrlValue url);
 }

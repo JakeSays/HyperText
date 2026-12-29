@@ -7,8 +7,8 @@ namespace Std.Html.Layout.Boxes;
 // Finds the natural size of an SVG image. The rest of the layout happens in the coordinates of the image.
 internal static class SvgContent
 {
-    // The attributes for the size are optional. The view box still provides a ratio then.
-    public static ReplacedContent Create(StyleEngine styles, SvgRootElement element, ComputedStyle style)
+    // The attributes for the size are optional. The view box still provides a ratio then. The address of a file can select a part with another view box.
+    public static ReplacedContent Create(StyleEngine styles, SvgRootElement element, ComputedStyle style, SvgView? part = null)
     {
         var width = FindSize(styles, element, style, "width");
         var height = FindSize(styles, element, style, "height");
@@ -17,7 +17,7 @@ internal static class SvgContent
             return new ReplacedContent(width, height);
         }
 
-        return element.ViewBox is { Width: > 0, Height: > 0 } viewBox
+        return (part?.ViewBox ?? element.ViewBox) is { Width: > 0, Height: > 0 } viewBox
             ? new ReplacedContent(width, height, (float)viewBox.Width, (float)viewBox.Height)
             : new ReplacedContent(width, height, 0, 0);
     }

@@ -4,6 +4,8 @@
 // Modifications Copyright (c) Jake Helfert.
 
 using System.Collections.Generic;
+using Std.Html.Css.Selectors;
+using Std.Html.Css.Values;
 using Std.Html.Dom;
 using Std.Html.Dom.Elements;
 using Std.Html.Style;
@@ -40,15 +42,16 @@ internal sealed class ListNumbers
     // The number of the next item. The caller has to do this for every item in the order of the document.
     public int AddItem(Element item, ComputedStyle style)
     {
-        var list = FindList(item);
-        var number = FindNumber(item, style, list);
-        _lastNumbers[list] = number;
-        for (var node = item.GetComposedParent(); node is not null && node != list; node = node.GetComposedParent())
-        {
-            _itemContainers.Add(node);
-        }
+        return AddItem(item.GetComposedParent(), FindList(item), item, style);
+    }
 
-        return number;
+    // The same for an item that is generated content of an element. The element can be the list.
+    public int AddPart(Element element, ComputedStyle style)
+    {
+        var list = IsList(element)
+            ? element
+            : FindOuterList(element) ?? element;
+        return AddItem(element, list, null, style);
     }
 
     // Whether an element contains items of a list outside of it. Their numbers depend on the items before the element.
@@ -64,11 +67,15 @@ internal sealed class ListNumbers
             : 1;
     }
 
-    // The list around the item. Without one, the numbers relate to the parent.
+    // The list around the item. If the item is not in a list, the numbers relate to the parent.
     private static Node FindList(Element item)
     {
-        var parent = item.GetComposedParent();
-        for (var node = parent; node is not null; node = node.GetComposedParent())
+        return FindOuterList(item) ?? item.GetComposedParent() ?? item;
+    }
+
+    private static Node? FindOuterList(Element element)
+    {
+        for (var node = element.GetComposedParent(); node is not null; node = node.GetComposedParent())
         {
             if (IsList(node))
             {
@@ -76,7 +83,7 @@ internal sealed class ListNumbers
             }
         }
 
-        return parent ?? item;
+        return null;
     }
 
     private static bool IsList(Node node)
@@ -89,10 +96,10 @@ internal sealed class ListNumbers
         return node is OrderedListElement or UnorderedListElement or MenuElement || CounterScopes.HasStyleContainment(style);
     }
 
-    // The items of a list, without those of the lists inside of it
+    // The items of a list, but not those of the lists inside of it
     private static int CountItems(OrderedListElement list)
     {
-        var count = 0;
+        var count = CountParts(list);
         var nodes = new Stack<Node>();
         nodes.Push(list);
         while (nodes.TryPop(out var parent))
@@ -109,6 +116,7 @@ internal sealed class ListNumbers
                     count++;
                 }
 
+                count += CountParts(child);
                 nodes.Push(child);
             }
         }
@@ -116,7 +124,43 @@ internal sealed class ListNumbers
         return count;
     }
 
-    private int FindNumber(Element item, ComputedStyle style, Node list)
+    // The items that are generated content of an element
+    private static int CountParts(Node node)
+    {
+        if (node.RenderingData is not ElementStyle style)
+        {
+            return 0;
+        }
+
+        var count = 0;
+        foreach (var part in style.PseudoElements)
+        {
+            var isItem = part.PseudoElement is CssPseudoElement.Before or CssPseudoElement.After
+                && part.Style.Box.Display.IsListItem
+                && part.Style.Rare.Content is not CssKeywordValue;
+            if (isItem)
+            {
+                count++;
+            }
+        }
+
+        return count;
+    }
+
+    // The item is null for generated content.
+    private int AddItem(Node? parent, Node list, Element? item, ComputedStyle style)
+    {
+        var number = FindNumber(item, style, list);
+        _lastNumbers[list] = number;
+        for (var node = parent; node is not null && node != list; node = node.GetComposedParent())
+        {
+            _itemContainers.Add(node);
+        }
+
+        return number;
+    }
+
+    private int FindNumber(Element? item, ComputedStyle style, Node list)
     {
         var step = GetStep(list);
         var change = CounterChange.Find(CounterChange.FindAll(style), CounterChange.ListItemName);

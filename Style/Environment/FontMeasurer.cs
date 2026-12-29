@@ -1,4 +1,5 @@
 using Std.Html.Css.Syntax;
+using Std.Html.Style.Formulas;
 
 namespace Std.Html.Style.Environment;
 
@@ -13,10 +14,10 @@ internal class FontMeasurer
     // The usual distance between lines, relative to the size of the font
     private const float UsualLineHeight = 1.15f;
 
-    // The unit is "ex", "cap", "ch" or "ic".
-    public virtual float GetUnitSize(FontStyleGroup font, CssUnit unit)
+    // The unit is "ex", "cap", "ch" or "ic". The last two are heights if the letters are upright in vertical lines.
+    public virtual float GetUnitSize(FontStyleGroup font, CssUnit unit, bool hasUprightLetters)
     {
-        return unit is CssUnit.Ex or CssUnit.Ch
+        return unit is CssUnit.Ex || (unit is CssUnit.Ch && !hasUprightLetters)
             ? font.FontSize * HalfSize
             : font.FontSize;
     }
@@ -25,5 +26,11 @@ internal class FontMeasurer
     public virtual float GetNormalLineHeight(FontStyleGroup font)
     {
         return font.FontSize * UsualLineHeight;
+    }
+
+    // The size of indices and exponents, or null if the font is not one for formulas.
+    public virtual ScriptScale? FindScriptScale(FontStyleGroup font)
+    {
+        return null;
     }
 }

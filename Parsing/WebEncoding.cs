@@ -34,13 +34,19 @@ internal sealed class WebEncoding : Encoding
 
     public static Encoding GetWebEncoding(CharacterEncoding encoding)
     {
-        return encoding switch
+        if (encoding is CharacterEncoding.Utf8 or CharacterEncoding.Replacement)
         {
-            CharacterEncoding.Utf8 or CharacterEncoding.Replacement => UTF8,
-            CharacterEncoding.Utf16LittleEndian => Unicode,
-            CharacterEncoding.Utf16BigEndian => BigEndianUnicode,
-            _ => new WebEncoding(encoding),
-        };
+            return UTF8;
+        }
+
+        if (encoding is CharacterEncoding.Utf16LittleEndian)
+        {
+            return Unicode;
+        }
+
+        return encoding is CharacterEncoding.Utf16BigEndian
+            ? BigEndianUnicode
+            : new WebEncoding(encoding);
     }
 
     public override Encoder GetEncoder()

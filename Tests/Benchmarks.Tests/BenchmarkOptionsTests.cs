@@ -13,6 +13,17 @@ public sealed class BenchmarkOptionsTests
         Assert.Equal(["mail"], options.Directories);
         Assert.Equal(2_000, options.FileCount);
         Assert.Equal(TimeSpan.FromSeconds(1), options.Duration);
+        Assert.Equal(BenchmarkKind.Trees, options.Kind);
+    }
+
+    [Theory]
+    [InlineData("trees", BenchmarkKind.Trees)]
+    [InlineData("pages", BenchmarkKind.Pages)]
+    [InlineData("typing", BenchmarkKind.Typing)]
+    internal void KindDecidesWhatToMeasure(string text, BenchmarkKind expected)
+    {
+        Assert.True(BenchmarkOptions.Parse(["mail", "--kind", text], out var options, out _));
+        Assert.Equal(expected, options.Kind);
     }
 
     [Fact]
@@ -32,6 +43,7 @@ public sealed class BenchmarkOptionsTests
     [InlineData("mail", "--count", "0")]
     [InlineData("mail", "--count", "x")]
     [InlineData("mail", "--seconds", "-1")]
+    [InlineData("mail", "--kind", "x")]
     [InlineData("mail", "--unknown", "5")]
     public void InvalidArgumentsAreReported(params string[] arguments)
     {

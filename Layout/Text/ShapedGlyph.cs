@@ -5,7 +5,7 @@ internal readonly struct ShapedGlyph
     // The number of the glyph in its font
     public ushort Index { get; }
 
-    // Whether text can be cut before this glyph without a change of the glyphs beside the cut.
+    // Whether the glyphs beside a cut stay the same if the text is cut before this one.
     public bool IsSafeToBreakBefore { get; }
 
     // The distance to the next glyph, in 65,536ths of a pixel
@@ -20,6 +20,12 @@ internal readonly struct ShapedGlyph
         Advance = advance;
         Character = character;
         IsSafeToBreakBefore = isSafeToBreakBefore;
+    }
+
+    // The same glyph for another character
+    public ShapedGlyph MoveTo(int character)
+    {
+        return new ShapedGlyph(Index, Advance, character, IsSafeToBreakBefore);
     }
 
     public ShapedGlyph Widen(int distance)

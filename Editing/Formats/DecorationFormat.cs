@@ -60,6 +60,18 @@ internal sealed class DecorationFormat : CharacterFormat
         return _tags.Contains(element.Tag);
     }
 
+    public override bool IsUsual(Element element)
+    {
+        return this == Underline && element is AnchorElement && element.HasAttribute(HtmlAttribute.Href);
+    }
+
+    // Restores the usual line of a link.
+    public static void Reset(AnchorElement link)
+    {
+        StyleText.Set(link, ShorthandName, null);
+        StyleText.Set(link, PropertyName, null);
+    }
+
     public override void RemoveFrom(ContentTree tree, Element element)
     {
         var isLink = element is AnchorElement;
@@ -72,7 +84,10 @@ internal sealed class DecorationFormat : CharacterFormat
 
             var words = new List<string>(value.Split(' '));
             words.RemoveAll(word => word.Equals(_word, StringComparison.OrdinalIgnoreCase));
-            StyleText.Set(element, property, words.Count == 0 ? null : string.Join(' ', words));
+            var rest = words.Count == 0
+                ? null
+                : string.Join(' ', words);
+            StyleText.Set(element, property, rest);
         }
 
         // The style sheet of the browser underlines links, and a style sheet of a quote can do so with any other element.

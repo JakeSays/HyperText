@@ -40,9 +40,10 @@ internal static class ItemBaselines
         var trackMargin = ownAxis.IsInMajorBaselineGroup
             ? tracks.GetStartMargin(sets.Start)
             : tracks.GetEndMargin(sets.End);
-        return trackMargin + (ownAxis.IsLastBaselineSpecified
+        var itemMargin = ownAxis.IsLastBaselineSpecified
             ? margins.BlockEnd
-            : margins.BlockStart);
+            : margins.BlockStart;
+        return trackMargin + itemMargin;
     }
 
     // Adds the baseline of a finished item to those of its tracks.

@@ -3,7 +3,7 @@ namespace Std.Html.Layout.Text;
 // The bidirectional classes of Unicode.
 internal enum BidiClass : byte
 {
-    // The table does not contain this value. It stands for a character without a lookup so far.
+    // The table does not contain this value. It stands for a character whose class is not known yet.
     Unknown,
     LeftToRight,
     RightToLeft,

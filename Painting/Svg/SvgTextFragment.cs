@@ -3,9 +3,11 @@
 // found in the LICENSE file.
 // Modifications Copyright (c) Jake Helfert.
 
+using System;
 using System.Numerics;
 using Std.Html.Css;
 using Std.Html.Layout.Geometry;
+using Std.Html.Layout.Positions;
 using Std.Html.Layout.Text;
 using Std.Html.Painting.Geometry;
 using Std.Html.Painting.Text;
@@ -53,6 +55,11 @@ internal sealed class SvgTextFragment
     // Whether the letters are beyond the end of the path.
     public bool IsHidden { get; set; }
 
+    // The length of the letters in the direction of the line, before "textLength" changes it
+    public float DrawnLength => IsHorizontal
+        ? Rect.Width / LengthScale
+        : Rect.Height / LengthScale;
+
     public float Height => (Span.Metrics.Ascent + Span.Metrics.Descent).ToSingle();
 
     public bool IsHorizontal => Span.ScaledStyle.Direction.IsHorizontal;
@@ -92,7 +99,49 @@ internal sealed class SvgTextFragment
         return ink.Move(Rect.Left, Rect.Top).Unite(Rect).Transform(transform);
     }
 
-    // From the place of the letters without rotation to that on the screen, before the change of the size
+    // From the coordinates of a horizontal line, in which the painter draws all letters, to those of the image. The line starts at the origin.
+    public Matrix3x2 FindLineTransform(out Vector2 origin)
+    {
+        const float QuarterTurn = MathF.PI / 2;
+        var transform = FindPaintTransform() * Matrix3x2.CreateScale(1 / Span.Scale);
+        if (IsHorizontal)
+        {
+            origin = Rect.TopLeft;
+            return transform;
+        }
+
+        origin = Vector2.Zero;
+        var rotation = IsUpward
+            ? Matrix3x2.CreateRotation(-QuarterTurn) * Matrix3x2.CreateTranslation(Rect.BottomLeft)
+            : Matrix3x2.CreateRotation(QuarterTurn) * Matrix3x2.CreateTranslation(Rect.TopRight);
+        return rotation * transform;
+    }
+
+    // The area of some characters in the coordinates of such a line, or null if the fragment does not contain any of them. The text is that of the block.
+    public PaintRect? FindArea(TextRange range, string text)
+    {
+        var start = Math.Max(range.Start, Shape.Start);
+        var end = Math.Min(range.End, Shape.End);
+        if (start >= end || IsHidden)
+        {
+            return null;
+        }
+
+        FindLineTransform(out var origin);
+        var first = Shape.GetCaretPosition(start, text).ToSingle();
+        var last = Shape.GetCaretPosition(end, text).ToSingle();
+        return new PaintRect(origin.X + MathF.Min(first, last), origin.Y, origin.X + MathF.Max(first, last), origin.Y + Height);
+    }
+
+    // The character whose start is closest to a point in the image
+    public int FindNearestCaret(Vector2 point, string text)
+    {
+        return Matrix3x2.Invert(FindLineTransform(out var origin), out var inverse)
+            ? Shape.FindNearestCaret(Vector2.Transform(point, inverse).X - origin.X, text)
+            : Shape.Start;
+    }
+
+    // From the place of the letters before the rotation to that on the screen. The size stays that of the font.
     public Matrix3x2 FindPaintTransform()
     {
         if (LengthScale == 1)

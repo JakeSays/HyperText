@@ -39,7 +39,7 @@ internal sealed class SelectorContext
     // The context for the rules inside of a style rule.
     public SelectorContext Nest(CssSelectorList parents)
     {
-        return new SelectorContext(Tree, parents, this, parents.GetMaximumSpecificity(ParentSpecificity), Scope);
+        return new SelectorContext(Tree, parents, this, parents.GetParentSpecificity(ParentSpecificity), Scope);
     }
 
     public SelectorContext WithScope(Element scope)

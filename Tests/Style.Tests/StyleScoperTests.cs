@@ -77,6 +77,7 @@ public sealed class StyleScoperTests
     [InlineData("p { background: image-set('b.png' 1x) }", ".q p { background: image-set(\"https://a.example/b.png\" 1x) }\n")]
     [InlineData("p { background: url(cid:b) } b { clip-path: url(#c) }", ".q p { background: url(\"cid:b\") }\n.q b { clip-path: url(\"#c\") }\n")]
     [InlineData("p { background: url(javascript:run) }", ".q p { background: url(\"\") }\n")]
+    [InlineData("@font-face { font-family: f; src: local(f), url(f.woff) format('woff') }", "@font-face { font-family: f; src: local(f), url(\"https://a.example/f.woff\") format('woff') }\n")]
     public void AddressesAreAbsolute(string text, string expected)
     {
         Assert.Equal(expected, Scope(text, address: "https://a.example/"));

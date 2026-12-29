@@ -15,12 +15,18 @@ using Std.Html.Layout.Boxes;
 using Std.Html.Layout.Fragments;
 using Std.Html.Layout.Geometry;
 using Std.Html.Layout.Inline;
+using Std.Html.Layout.Scrolling;
+using Std.Html.Layout.Styles;
+using Std.Html.Painting.Backgrounds;
 using Std.Html.Painting.Boxes;
 using Std.Html.Painting.Effects;
 using Std.Html.Painting.Geometry;
 using Std.Html.Painting.Layers;
+using Std.Html.Painting.Planes;
+using Std.Html.Painting.Scrolling;
 using Std.Html.Painting.Svg;
 using Std.Html.Style;
+using Std.Html.Style.Selectors;
 
 namespace Std.Html.Painting.Pages;
 
@@ -29,6 +35,11 @@ namespace Std.Html.Painting.Pages;
 internal sealed class PageHitTester
 {
     private readonly SvgScene _shapes;
+    private readonly LayerCollector _layers = new();
+
+    // The plane of the current layer, and the point in the coordinates of its container, or null if the layer does not share its space
+    private PlaneTransform _plane = PlaneTransform.Container;
+    private HitPoint? _spacePoint;
 
     private PageHitTester(SvgScene shapes)
     {
@@ -48,34 +59,124 @@ internal sealed class PageHitTester
         return new PageHitTester(shapes).FindInBoxLayer(new PaintLayer(element.Box, element.Offset, null, null), point, true, false);
     }
 
-    private PageHit? FindInLayer(PaintLayer layer, HitPoint point, bool isPage = false)
+    // The point is on the plane of the outer layer, or null if the user looks at the edge of this plane.
+    private PageHit? FindInLayer(PaintLayer layer, HitPoint? point, bool isPage = false)
     {
-        if (!RuntimeHelpers.TryEnsureSufficientExecutionStack() || !IsInside(layer.Clips, point))
+        if (!RuntimeHelpers.TryEnsureSufficientExecutionStack())
         {
             return null;
         }
 
-        var isStackingContext = isPage || layer.IsStackingContext;
-        if (isStackingContext && layer.Node is LayoutBox && StackingRules.HasTransform(layer.Node.Style))
+        if (layer.Kind is PaintLayerKind.Scrollbars)
         {
-            // A box that is turned to its edge cannot be hit.
-            var matrix = TransformFactory.Create(layer.Node.Style, new PhysicalRect(layer.Offset, layer.Box.Size));
-            if (point.TransformBack(matrix) is not { } innerPoint)
+            return point is not null && IsInside(layer.Clips, point)
+                ? FindScrollbar(layer.Box, layer.Offset, point)
+                : null;
+        }
+
+        _layers.SeparateClips(layer);
+        var outerPlane = _plane;
+        var outerPoint = _spacePoint;
+        PageHit? hit = null;
+        if (outerPoint is not null
+            && layer.Clips is null
+            && EnterLayer(outerPlane, layer) is { IsInSharedSpace: true, HasOwnPlane: true } spacePlane)
+        {
+            hit = FindOnPlane(layer, spacePlane, outerPoint, isPage);
+        }
+        else if (point is not null && IsInside(layer.Clips, point))
+        {
+            hit = FindOnPlane(layer, EnterLayer(outerPlane.StartFromPlane(), layer), point, isPage);
+            if (outerPoint is not null)
             {
-                return null;
+                hit = hit?.WithDepth(point.FindDepth(outerPlane.Matrix));
             }
-
-            point = innerPoint;
         }
 
-        if (layer.ItemIndex is null && !isPage && BoxClips.FindClip(layer.Box, layer.Offset) is { } clip && !point.Touches(clip.Rect))
+        _plane = outerPlane;
+        _spacePoint = outerPoint;
+        return hit;
+    }
+
+    private static PlaneTransform EnterLayer(PlaneTransform outerPlane, PaintLayer layer)
+    {
+        return layer.Kind is PaintLayerKind.Box
+            ? outerPlane.Enter(layer.Box, layer.Offset)
+            : outerPlane.Enter(layer.Node);
+    }
+
+    // The point is in the coordinates of the container.
+    private PageHit? FindOnPlane(PaintLayer layer, PlaneTransform plane, HitPoint containerPoint, bool isPage)
+    {
+        if (plane.IsSingular)
         {
             return null;
         }
 
-        return IsInsideClipPath(layer, point)
-            ? FindInBoxLayer(layer, point, isStackingContext, isPage)
+        // A box that is turned to its edge cannot be hit, but others in the same space can.
+        var innerPoint = containerPoint.TransformBack(plane.Matrix);
+        if (plane.SharesSpace)
+        {
+            _plane = plane;
+            _spacePoint = containerPoint;
+            return FindInSpace(layer, plane, innerPoint);
+        }
+
+        if (innerPoint is null)
+        {
+            return null;
+        }
+
+        _plane = plane.StartFromPlane();
+        _spacePoint = null;
+        if (layer.Kind is PaintLayerKind.Box && !isPage && BoxClips.FindClip(layer.Box, layer.Offset) is { } clip && !innerPoint.Touches(clip.Rect))
+        {
+            return null;
+        }
+
+        return IsInsideClipPath(layer, innerPoint)
+            ? FindInBoxLayer(layer, innerPoint, isPage || layer.IsStackingContext, isPage, plane.IsHidden)?.WithDepth(innerPoint.FindDepth(plane.Matrix))
             : null;
+    }
+
+    // Boxes that share their space can cover each other in any order. The point is null if the user looks at the edge of the box itself.
+    private PageHit? FindInSpace(PaintLayer layer, PlaneTransform plane, HitPoint? point)
+    {
+        PageHit? result = null;
+        var children = _layers.Collect(layer);
+        for (var i = children.Count - 1; i >= 0 && children[i].Index >= 0; i--)
+        {
+            result = SelectCloser(result, FindInLayer(children[i], point));
+        }
+
+        var ownPoint = plane.IsHidden
+            ? null
+            : point;
+        var depth = ownPoint?.FindDepth(plane.Matrix) ?? 0;
+        if (ownPoint is not null)
+        {
+            result = SelectCloser(result, FindInAllPhases(layer.Box, layer.Offset, ownPoint)?.WithDepth(depth));
+        }
+
+        for (var i = children.Count - 1; i >= 0; i--)
+        {
+            if (children[i].Index < 0)
+            {
+                result = SelectCloser(result, FindInLayer(children[i], point));
+            }
+        }
+
+        return ownPoint is null
+            ? result
+            : SelectCloser(result, FindBox(layer.Box, layer.Offset, ownPoint)?.WithDepth(depth));
+    }
+
+    // At the same depth, the first one is on top.
+    private static PageHit? SelectCloser(PageHit? first, PageHit? second)
+    {
+        return first is null || second?.Depth > first.Value.Depth
+            ? second
+            : first;
     }
 
     private bool IsInsideClipPath(PaintLayer layer, HitPoint point)
@@ -90,20 +191,27 @@ internal sealed class PageHitTester
 
         var box = layer.Box;
         var rect = new PhysicalRect(layer.Offset, box.Size);
-        if (layer.ItemIndex is { } index)
+        if (layer.LineParts is { } lineParts)
         {
-            var item = box.Lines[index];
+            // The first line decides about the clip path of all lines.
+            var item = box.Lines[lineParts[0]];
             box = item.Box!;
             rect = item.Rect.Move(layer.Offset);
         }
+        else if (layer.Kind is PaintLayerKind.EmptyElement)
+        {
+            rect = new PhysicalRect(layer.Offset, default);
+        }
 
-        return new ClipHitTester(_shapes).IsInside(new BoxEffectTarget(element, style, rect, box.Borders, box.Padding, null), point.Point);
+        var area = new BackgroundArea(rect, box.Borders, box.Padding);
+        return new ClipHitTester(_shapes).IsInside(new BoxEffectTarget(element, style, area, null), point.Point);
     }
 
-    private PageHit? FindInBoxLayer(PaintLayer layer, HitPoint point, bool isStackingContext, bool isPage)
+    // Even if the layer is hidden because of its back, the boxes in it can be visible.
+    private PageHit? FindInBoxLayer(PaintLayer layer, HitPoint point, bool isStackingContext, bool isPage, bool isHidden = false)
     {
         var children = isStackingContext
-            ? LayerCollector.Collect(layer)
+            ? _layers.Collect(layer)
             : [];
         for (var i = children.Count - 1; i >= 0 && children[i].Index >= 0; i--)
         {
@@ -113,12 +221,8 @@ internal sealed class PageHitTester
             }
         }
 
-        var contentHit = layer.ItemIndex is { } itemIndex
-            ? FindInInlineBox(layer.Box, layer.Offset, itemIndex, point, PaintPhase.Foreground)
-                ?? FindInInlineBox(layer.Box, layer.Offset, itemIndex, point, PaintPhase.Floats)
-                ?? FindInInlineBox(layer.Box, layer.Offset, itemIndex, point, PaintPhase.BlockBackgrounds)
-            : FindInAllPhases(layer.Box, layer.Offset, point);
-        if (contentHit is not null)
+        var isOutside = isHidden || layer.Kind is PaintLayerKind.EmptyElement || !IsInside(layer.ContentClips, point);
+        if (!isOutside && FindInOwnContent(layer, point) is { } contentHit)
         {
             return contentHit;
         }
@@ -131,9 +235,32 @@ internal sealed class PageHitTester
             }
         }
 
-        return layer.ItemIndex is null && !isPage
+        return layer.Kind is PaintLayerKind.Box && !isPage && !isOutside
             ? FindBox(layer.Box, layer.Offset, point)
             : null;
+    }
+
+    private PageHit? FindInOwnContent(PaintLayer layer, HitPoint point)
+    {
+        return layer.LineParts is null
+            ? FindInAllPhases(layer.Box, layer.Offset, point)
+            : FindInLineParts(layer, point, PaintPhase.Foreground)
+                ?? FindInLineParts(layer, point, PaintPhase.Floats)
+                ?? FindInLineParts(layer, point, PaintPhase.BlockBackgrounds);
+    }
+
+    private PageHit? FindInLineParts(PaintLayer layer, HitPoint point, PaintPhase phase)
+    {
+        var lineParts = layer.LineParts!;
+        for (var i = lineParts.Count - 1; i >= 0; i--)
+        {
+            if (FindInInlineBox(layer.Box, layer.Offset, lineParts[i], point, phase) is { } hit)
+            {
+                return hit;
+            }
+        }
+
+        return null;
     }
 
     private PageHit? FindInAllPhases(BoxFragment box, PhysicalOffset offset, HitPoint point)
@@ -147,6 +274,11 @@ internal sealed class PageHitTester
     // a table.
     private PageHit? FindBox(BoxFragment box, PhysicalOffset offset, HitPoint point)
     {
+        if (!ScrollbarPainter.AreOnTop(box) && FindScrollbar(box, offset, point) is { } scrollbarHit)
+        {
+            return scrollbarHit;
+        }
+
         if (box.Node is LayoutTableSection or LayoutTableRow || box.Node is { IsAnonymous: true } and not LayoutBlock { IsBlockInInline: true })
         {
             return null;
@@ -172,13 +304,41 @@ internal sealed class PageHitTester
         return hit;
     }
 
+    private static PageHit? FindScrollbar(BoxFragment box, PhysicalOffset offset, HitPoint point)
+    {
+        if (box.Scrollbars is Scrollbars.None || !AcceptsMouse(box.Style))
+        {
+            return null;
+        }
+
+        return FindInBar(true) ?? FindInBar(false);
+
+        PageHit? FindInBar(bool isHorizontal)
+        {
+            if (ScrollbarPlaces.Create(box, offset, isHorizontal) is not { } places)
+            {
+                return null;
+            }
+
+            var part = places.FindPart(point.Point);
+            if (part is ScrollbarPart.None)
+            {
+                return null;
+            }
+
+            var hit = new ScrollbarHit(places, part, point.FromPage);
+            return new PageHit(box.Node, box, point.Point - new Vector2(offset.Left.ToSingle(), offset.Top.ToSingle()), hit);
+        }
+    }
+
     // Shapes can also be outside of the box of their image.
     private PageHit? FindShape(SvgRootElement element, BoxFragment box, PhysicalRect rect, PageHit hit, HitPoint point)
     {
         var content = PaintRect.FromExactRect(rect.Shrink(box.Borders + box.Padding));
-        var style = box.Style;
-        var isClipped = style.Box.OverflowX is not CssValueKeyword.Visible || style.Box.OverflowY is not CssValueKeyword.Visible;
-        return isClipped && !content.Contains(point.Point)
+        var clip = ClipMargin.EndsAtContent(box)
+            ? content
+            : BoxClips.FindOverflowClip(box, rect.Offset)?.Rect;
+        return clip?.Contains(point.Point) is false
             ? null
             : new SvgHitTester(_shapes).Find(element, point.Move(-content.TopLeft), hit);
     }
@@ -186,7 +346,7 @@ internal sealed class PageHitTester
     // Whether the mouse can hit a box. Its content can have another value of the property.
     private static bool AcceptsMouse(ComputedStyle style)
     {
-        return style.Text.Visibility is CssValueKeyword.Visible && style.User.PointerEvents is not CssValueKeyword.None;
+        return style.Text.Visibility is CssValueKeyword.Visible && style.User.PointerEvents is not CssValueKeyword.None && !style.IsInert;
     }
 
     private static PageHit CreateHit(LayoutNode node, BoxFragment box, PhysicalOffset offset, HitPoint point)
@@ -242,7 +402,14 @@ internal sealed class PageHitTester
         }
 
         var isDrawn = phase is PaintPhase.BlockBackgrounds || (phase is PaintPhase.Foreground && box.Node is LayoutReplaced);
-        return FindInContent(box, offset, point, phase) ?? (isDrawn ? FindBox(box, offset, point) : null);
+        if (FindInContent(box, offset, point, phase) is { } hit)
+        {
+            return hit;
+        }
+
+        return isDrawn
+            ? FindBox(box, offset, point)
+            : null;
     }
 
     // The items are in the order of drawing, so the last one that fits is on top. The container is the node that has the box with
@@ -262,7 +429,7 @@ internal sealed class PageHitTester
         while (i < end)
         {
             var item = block.Lines[i];
-            if (phase is PaintPhase.Foreground && item.Kind is not LineItemKind.Line)
+            if (phase is PaintPhase.Foreground && item.Kind is not (LineItemKind.Line or LineItemKind.Annotation))
             {
                 result = FindElementWithoutBox(block, offset, container, previousNode, i, end, point) ?? result;
                 previousNode = item.Node;
@@ -285,6 +452,7 @@ internal sealed class PageHitTester
         switch (item.Kind)
         {
             case LineItemKind.Line:
+            case LineItemKind.Annotation:
                 return FindInItems(block, offset, block.Node, index + 1, index + 1 + item.DescendantCount, point, phase);
             case LineItemKind.Text:
             case LineItemKind.GeneratedText:
@@ -385,9 +553,14 @@ internal sealed class PageHitTester
             : null;
     }
 
-    // The mouse goes through the corners of a box if they are round.
+    // The mouse goes through the corners of a box if they are round, and through everything outside of a border with another form.
     private static bool IsInsideBorder(ComputedStyle style, PhysicalRect rect, HitPoint point)
     {
+        if (BorderPath.Find(style, rect) is { } path)
+        {
+            return point.Touches(path.Outer);
+        }
+
         return !BorderShapes.HasRadius(style) || point.Touches(BorderShapes.GetBorder(style, rect, BoxSides.All));
     }
 

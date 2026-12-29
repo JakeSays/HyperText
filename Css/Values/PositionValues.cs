@@ -80,7 +80,7 @@ internal static class PositionValues
     private static CssValue Calculate(CssValue first, CssValue second, CssMathOperator operation)
     {
         return CssMathBuilder.CreateArithmetic(CreateNode(first), CreateNode(second), operation) is { } result
-            ? new CssMathValue(result, CssNumberRange.All)
+            ? new CssMathValue(result, CssNumberRange.All, true)
             : first;
     }
 

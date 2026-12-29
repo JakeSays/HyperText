@@ -1,4 +1,5 @@
 using System.Collections.Immutable;
+using Std.Html.Css.Properties;
 using Std.Html.Layout.Geometry;
 
 namespace Std.Html.Layout.Inline;
@@ -25,6 +26,9 @@ internal sealed class LineGroup
 
     public LayoutUnit LastBaseline { get; }
 
+    // Whether something in the earlier block depends on a scroll position, although not necessarily in these lines.
+    public bool DependsOnScrolling => _lines.DependsOnScrolling;
+
     // The line after the group, or null if the group contains the last line of the block
     public LineContinuation? Next { get; }
 
@@ -47,6 +51,19 @@ internal sealed class LineGroup
         Next = firstLine + count < lines.Starts.Length
             ? lines.Starts[firstLine + count].Move(itemDistance, textDistance).CreateContinuation()
             : null;
+    }
+
+    // The common area of the lines in a block with the given width. It starts at the top of the group.
+    public LogicalRect FindArea(CssWritingDirection direction, LayoutUnit blockWidth)
+    {
+        var area = _lines.GetLine(_firstLine).Rect;
+        for (var i = 1; i < Count; i++)
+        {
+            area = area.UniteEvenIfEmpty(_lines.GetLine(_firstLine + i).Rect);
+        }
+
+        // All lines are horizontal, so the height of the block does not matter.
+        return direction.ToLogical(area.Move(new PhysicalOffset(LayoutUnit.Zero, -OldBlockOffset)), new PhysicalSize(blockWidth, LayoutUnit.Zero));
     }
 
     // Where a line of the group starts now

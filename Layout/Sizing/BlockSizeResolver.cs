@@ -21,7 +21,7 @@ internal readonly struct BlockSizeResolver
     private readonly BoxStrut _borderPadding;
 
     // The size of the content, or an indefinite size before the layout of the content.
-    private readonly Func<ContentSizeKind, LayoutUnit> _measure;
+    private readonly BlockContentSize _content;
     private readonly LayoutUnit _availableSize;
     private readonly LayoutUnit _percentageBase;
 
@@ -32,7 +32,7 @@ internal readonly struct BlockSizeResolver
         ConstraintSpace space,
         ComputedStyle style,
         BoxStrut borderPadding,
-        Func<ContentSizeKind, LayoutUnit> measure,
+        BlockContentSize content,
         LayoutUnit? availableSize = null,
         LayoutUnit? percentageBase = null,
         LayoutUnit? autoSize = null)
@@ -41,14 +41,14 @@ internal readonly struct BlockSizeResolver
         _space = space;
         _style = style;
         _borderPadding = borderPadding;
-        _measure = measure;
+        _content = content;
         _availableSize = availableSize ?? space.AvailableSize.Block;
         _percentageBase = percentageBase ?? space.PercentageSize.Block;
     }
 
     // The sizes before the layout of the content
     public BlockSizeResolver(ConstraintSpace space, ComputedStyle style, BoxStrut borderPadding, LayoutUnit? availableSize = null)
-        : this(space, style, borderPadding, _ => LayoutUnit.Indefinite, availableSize)
+        : this(space, style, borderPadding, new BlockContentSize(LayoutUnit.Indefinite, LayoutUnit.Indefinite), availableSize)
     {
     }
 
@@ -91,7 +91,7 @@ internal readonly struct BlockSizeResolver
                     percentageBase = LayoutUnit.Zero;
                     break;
                 case SizeRole.Main:
-                    return _measure(ContentSizeKind.Content);
+                    return _content.Measure(ContentSizeKind.Content);
                 case SizeRole.Maximum:
                     return LayoutUnit.Indefinite;
                 default:
@@ -149,15 +149,15 @@ internal readonly struct BlockSizeResolver
                 }
 
                 return role is SizeRole.Main
-                    ? _measure(ContentSizeKind.Content)
+                    ? _content.Measure(ContentSizeKind.Content)
                     : LayoutUnit.Indefinite;
             case SizeKeyword.Content:
             case SizeKeyword.MinContent:
             case SizeKeyword.MaxContent:
             case SizeKeyword.FitContent:
-                return _measure(ContentSizeKind.Content);
+                return _content.Measure(ContentSizeKind.Content);
             case SizeKeyword.MinIntrinsic:
-                return _measure(ContentSizeKind.Intrinsic);
+                return _content.Measure(ContentSizeKind.Intrinsic);
             default:
                 throw new ArgumentOutOfRangeException(nameof(keyword), keyword, "The word is not defined.");
         }

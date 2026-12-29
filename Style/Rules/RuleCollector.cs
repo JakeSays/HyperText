@@ -7,6 +7,7 @@ using Std.Html.Css.Rules;
 using Std.Html.Css.Selectors;
 using Std.Html.Dom;
 using Std.Html.Style.Cascade;
+using Std.Html.Style.Containers;
 using Std.Html.Style.Environment;
 using Std.Html.Style.Selectors;
 
@@ -19,7 +20,7 @@ internal sealed class RuleCollector
     private static readonly CssSelectorList ScopeSelector = CssSelectorParser.Parse(":where(:scope)", CssParserContext.Default, new CssNamespaces())!;
 
     // Style sheets can import each other in a circle.
-    private const int MaximumImportDepth = 32;
+    private readonly int _maximumImportDepth;
 
     private readonly Document _document;
     private readonly MediaEvaluator _mediaEvaluator;
@@ -28,8 +29,12 @@ internal sealed class RuleCollector
     private readonly List<LayeredRule<CssPropertyRule>> _properties = [];
     private readonly List<LayeredRule<CssDescriptorRule>> _counterStyles = [];
     private readonly List<LayeredRule<CssKeyframesRule>> _animations = [];
-    private readonly List<CssDescriptorRule> _fonts = [];
-    private readonly List<CssPageRule> _pages = [];
+    private readonly List<LayeredRule<CssFunctionRule>> _functions = [];
+    private readonly List<LayeredRule<CssPositionTryRule>> _positions = [];
+    private readonly List<LayeredRule<CssDescriptorRule>> _fonts = [];
+    private readonly List<LayeredRule<CssDescriptorRule>> _fontPalettes = [];
+    private readonly List<LayeredRule<CssFontFeatureValuesRule>> _fontFeatures = [];
+    private readonly List<LayeredRule<CssPageRule>> _pages = [];
 
     // The outermost layer, which contains all others. All rules outside of layers count as the last one of it.
     private readonly CascadeLayer _rootLayer = new();
@@ -43,8 +48,9 @@ internal sealed class RuleCollector
     // All conditions with their results. If none of the results changes, the rules stay valid for another device.
     public List<MediaResult> MediaResults { get; } = [];
 
-    public RuleCollector(Document document, MediaEvaluator mediaEvaluator, StyleSheetStore store)
+    public RuleCollector(Document document, MediaEvaluator mediaEvaluator, StyleSheetStore store, int maximumImportDepth)
     {
+        _maximumImportDepth = maximumImportDepth;
         _document = document;
         _mediaEvaluator = mediaEvaluator;
         _store = store;
@@ -60,7 +66,7 @@ internal sealed class RuleCollector
             ShadowRoot root => root.Host,
             _ => null,
         };
-        AddAll(sheet.Rules, new SelectorContext(tree), null, null);
+        AddAll(sheet.Rules, new RulePlace(new SelectorContext(tree)));
     }
 
     // Whether a style sheet with this "media" attribute applies.
@@ -78,7 +84,17 @@ internal sealed class RuleCollector
     public RuleIndex CreateIndex(bool isQuirksMode)
     {
         _rootLayer.AssignOrder(0);
-        var definitions = new StyleDefinitions(Sort(_properties), Sort(_counterStyles), Sort(_animations), _fonts, _pages);
+        var pages = _pages.ConvertAll(static page => new PageRule(page.Rule, page.Layer?.Order ?? MatchedBlock.NoLayer));
+        var definitions = new StyleDefinitions(
+            Sort(_properties),
+            Sort(_counterStyles),
+            Sort(_animations),
+            Sort(_functions),
+            Sort(_positions),
+            Sort(_fonts),
+            Sort(_fontPalettes),
+            Sort(_fontFeatures),
+            pages);
         return new RuleIndex(_rules, definitions, isQuirksMode);
     }
 
@@ -108,37 +124,46 @@ internal sealed class RuleCollector
         return output;
     }
 
-    private void AddAll(ImmutableArray<CssRule> rules, SelectorContext context, CascadeLayer? layer, StyleScope? scope)
+    private void AddAll(ImmutableArray<CssRule> rules, RulePlace place)
     {
         foreach (var rule in rules)
         {
-            Add(rule, context, layer, scope);
+            Add(rule, place);
         }
     }
 
-    private void Add(CssRule rule, SelectorContext context, CascadeLayer? layer, StyleScope? scope)
+    private void Add(CssRule rule, RulePlace place)
     {
+        var context = place.Context;
+        var layer = place.Layer;
         switch (rule)
         {
             case CssStyleRule style:
-                AddStyleRule(style.Selectors, style.Declarations, context, layer, scope);
+                AddStyleRule(style.Selectors, style.Declarations, place);
                 if (!style.Rules.IsEmpty)
                 {
-                    AddAll(style.Rules, context.Nest(style.Selectors), layer, scope);
+                    AddAll(style.Rules, place.WithContext(context.Nest(style.Selectors)));
                 }
 
                 break;
             case CssNestedDeclarations nested:
-                AddNestedDeclarations(nested, context, layer, scope);
+                AddNestedDeclarations(nested, place);
                 break;
             case CssMediaRule media when Matches(media.Queries):
-                AddAll(media.Rules, context, layer, scope);
+                AddAll(media.Rules, place);
                 break;
             case CssSupportsRule { IsSupported: true } supports:
-                AddAll(supports.Rules, context, layer, scope);
+                AddAll(supports.Rules, place);
+                break;
+            case CssContainerRule container:
+                // The conditions only matter to rules with selectors. Everything else, such as "@keyframes", exists in any case.
+                AddAll(container.Rules, place.WithContainers(new ContainerGroup(container.Queries, place.Containers, context.Tree)));
+                break;
+            case CssStartingStyleRule starting:
+                AddAll(starting.Rules, place.WithStartingStyle());
                 break;
             case CssLayerRule inner:
-                AddAll(inner.Rules, context, (layer ?? _rootLayer).AddChild(inner.Name), scope);
+                AddAll(inner.Rules, place.WithLayer((layer ?? _rootLayer).AddChild(inner.Name)));
                 break;
             case CssLayerOrderRule order:
                 foreach (var name in order.Names)
@@ -148,10 +173,16 @@ internal sealed class RuleCollector
 
                 break;
             case CssScopeRule inner:
-                AddAll(inner.Rules, context.RemoveParents(), layer, new StyleScope(scope, inner.Start, inner.End, context, _ownerParent));
+                AddAll(inner.Rules, place.WithScope(context.RemoveParents(), new StyleScope(place.Scope, inner.Start, inner.End, context, _ownerParent)));
                 break;
             case CssImportRule import:
-                AddImport(import, context, layer, scope);
+                AddImport(import, place);
+                break;
+            case CssFunctionRule function:
+                _functions.Add(new LayeredRule<CssFunctionRule>(function, layer));
+                break;
+            case CssPositionTryRule position:
+                _positions.Add(new LayeredRule<CssPositionTryRule>(position, layer));
                 break;
             case CssPropertyRule property:
                 _properties.Add(new LayeredRule<CssPropertyRule>(property, layer));
@@ -163,10 +194,16 @@ internal sealed class RuleCollector
                 _counterStyles.Add(new LayeredRule<CssDescriptorRule>(counterStyle, layer));
                 break;
             case CssDescriptorRule { Kind: CssRuleKind.FontFace } font:
-                _fonts.Add(font);
+                _fonts.Add(new LayeredRule<CssDescriptorRule>(font, layer));
+                break;
+            case CssDescriptorRule { Kind: CssRuleKind.FontPaletteValues } palette:
+                _fontPalettes.Add(new LayeredRule<CssDescriptorRule>(palette, layer));
+                break;
+            case CssFontFeatureValuesRule features:
+                _fontFeatures.Add(new LayeredRule<CssFontFeatureValuesRule>(features, layer));
                 break;
             case CssPageRule page:
-                _pages.Add(page);
+                _pages.Add(new LayeredRule<CssPageRule>(page, layer));
                 break;
             default:
                 // The condition is false, or the engine does not support the rule yet.
@@ -174,12 +211,7 @@ internal sealed class RuleCollector
         }
     }
 
-    private void AddStyleRule(
-        CssSelectorList selectors,
-        ImmutableArray<CssDeclaration> declarations,
-        SelectorContext context,
-        CascadeLayer? layer,
-        StyleScope? scope)
+    private void AddStyleRule(CssSelectorList selectors, ImmutableArray<CssDeclaration> declarations, RulePlace place)
     {
         _position++;
         if (declarations.IsEmpty)
@@ -190,42 +222,42 @@ internal sealed class RuleCollector
         var block = new StyleBlock(declarations);
         foreach (var selector in selectors.Selectors)
         {
-            var specificity = selector.GetSpecificity(context.ParentSpecificity);
-            _rules.Add(new StyleRule(selector, context, block, _origin, specificity, layer, scope, _position));
+            var specificity = selector.GetSpecificity(place.Context.ParentSpecificity);
+            _rules.Add(new StyleRule(selector, block, _origin, specificity, place, _position));
         }
     }
 
     // Declarations after a nested rule have the selectors of the rule around them.
-    private void AddNestedDeclarations(CssNestedDeclarations nested, SelectorContext context, CascadeLayer? layer, StyleScope? scope)
+    private void AddNestedDeclarations(CssNestedDeclarations nested, RulePlace place)
     {
-        if (!nested.IsInScope && context is { Parents: { } parents, Outer: { } outer })
+        if (!nested.IsInScope && place.Context is { Parents: { } parents, Outer: { } outer })
         {
-            AddStyleRule(parents, nested.Declarations, outer, layer, scope);
+            AddStyleRule(parents, nested.Declarations, place.WithContext(outer));
         }
         else
         {
-            AddStyleRule(ScopeSelector, nested.Declarations, context, layer, scope);
+            AddStyleRule(ScopeSelector, nested.Declarations, place);
         }
     }
 
-    private void AddImport(CssImportRule import, SelectorContext context, CascadeLayer? layer, StyleScope? scope)
+    private void AddImport(CssImportRule import, RulePlace place)
     {
-        if (!import.IsSupported || _importDepth >= MaximumImportDepth || !Matches(import.Media))
+        if (!import.IsSupported || _importDepth >= _maximumImportDepth || !Matches(import.Media))
         {
             return;
         }
 
         // The layer exists even if the style sheet is missing.
         var inner = import.Layer is null
-            ? layer
-            : (layer ?? _rootLayer).AddChild(import.Layer);
+            ? place.Layer
+            : (place.Layer ?? _rootLayer).AddChild(import.Layer);
         if (StyleAddresses.Resolve(_document, import.Address) is not { } address || _store.Find(address) is not { } sheet)
         {
             return;
         }
 
         _importDepth++;
-        AddAll(sheet.Rules, context, inner, scope);
+        AddAll(sheet.Rules, place.WithLayer(inner));
         _importDepth--;
     }
 

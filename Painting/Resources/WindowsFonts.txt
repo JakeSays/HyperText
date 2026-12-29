@@ -1,0 +1,82 @@
+# The fonts of Chrome on Windows for characters that the fonts of a style lack. Each line has the code of a script and its fonts. The first font
+# that is installed counts. Most codes are those of ISO 15924. The special ones are "Zsye" for colorful emoji, "Zsym" for emoji as simple signs,
+# "Sign" for other signs, "Zmth" for formulas, "Wide" and "WideHani" for fonts with many scripts.
+Arab Tahoma, Segoe UI
+Aran Noto Nastaliq Urdu, Aldhabi, Urdu Typesetting, Tahoma, Segoe UI
+Armn Segoe UI, Sylfaen
+Beng Nirmala UI, Vrinda
+Bopo Noto Sans TC, Noto Sans CJK TC, Microsoft JhengHei, PMingLiU
+Brah Segoe UI Historic
+Brai Segoe UI Symbol
+Bugi Leelawadee UI
+Cans Gadugi, Euphemia
+Cari Segoe UI Historic
+Cher Gadugi, Plantagenet
+Copt Segoe UI Symbol
+Cprt Segoe UI Historic
+Cyrl Times New Roman
+Deva Nirmala UI, Mangal
+Dsrt Segoe UI Symbol
+Egyp Segoe UI Historic
+Ethi Nyala, Abyssinica SIL, Ethiopia Jiret, Visual Geez Unicode, GF Zemen Unicode, Ebrima
+Geor Sylfaen, Segoe UI
+Glag Segoe UI Historic, Segoe UI Symbol
+Goth Segoe UI Historic, Segoe UI Symbol
+Grek Times New Roman
+Gujr Nirmala UI, Shruti
+Guru Nirmala UI, Raavi
+Hang Noto Sans KR, Noto Sans CJK KR, Malgun Gothic, Gulim
+Hans Noto Sans SC, Noto Sans CJK SC, Microsoft YaHei, SimSun
+Hant Noto Sans TC, Noto Sans CJK TC, Microsoft JhengHei, PMingLiU
+Hebr David, Segoe UI
+Hira Noto Sans JP, Noto Sans CJK JP, Meiryo, Yu Gothic, MS PGothic, Microsoft YaHei
+Armi Segoe UI Historic
+Phli Segoe UI Historic
+Prti Segoe UI Historic
+Java Javanese Text
+Kana Noto Sans JP, Noto Sans CJK JP, Meiryo, Yu Gothic, MS PGothic, Microsoft YaHei
+Khar Segoe UI Historic
+Khmr Leelawadee UI, Khmer UI, Khmer OS, MoolBoran, DaunPenh
+Knda Tunga, Nirmala UI
+Laoo Leelawadee UI, Lao UI, DokChampa, Saysettha OT, Phetsarath OT, Code2000
+Latn Times New Roman
+Lisu Segoe UI
+Lyci Segoe UI Historic
+Lydi Segoe UI Historic
+Merc Segoe UI Historic, Segoe UI Symbol
+Mlym Nirmala UI, Kartika
+Mong Mongolian Baiti
+Mtei Nirmala UI
+Mymr Myanmar Text, Padauk, Parabaik, Myanmar3, Code2000
+Nkoo Ebrima
+Ogam Segoe UI Historic, Segoe UI Symbol
+Olck Nirmala UI
+Ital Segoe UI Historic, Segoe UI Symbol
+Orkh Segoe UI Historic, Segoe UI Symbol
+Orya Kalinga, ori1Uni, Lohit Oriya, Nirmala UI
+Osma Ebrima
+Phag Microsoft PhagsPa
+Runr Segoe UI Historic, Segoe UI Symbol
+Sarb Segoe UI Historic
+Shaw Segoe UI Historic
+Sinh Iskoola Pota, AksharUnicode, Nirmala UI
+Sora Nirmala UI
+Syrc Estrangelo Edessa, Estrangelo Nisibin, Code2000
+Tale Microsoft Tai Le
+Talu Microsoft New Tai Lue
+Taml Nirmala UI, Latha
+Telu Nirmala UI, Gautami
+Tfng Ebrima
+Thaa MV Boli
+Thai Tahoma, Leelawadee UI, Leelawadee
+Tibt Microsoft Himalaya, Jomolhari, Tibetan Machine Uni
+Vaii Ebrima
+Xpeo Segoe UI Historic
+Xsux Segoe UI Historic
+Yiii Microsoft Yi Baiti, Nuosu SIL, Code2000
+Zsye Segoe UI Emoji, Segoe UI Symbol
+Zsym Segoe UI Symbol, Segoe UI Emoji
+Sign Segoe UI Symbol
+Zmth Cambria Math, Segoe UI Symbol, Code2000
+WideHani Arial Unicode MS, MS PGothic, SimSun, Gulim, PMingLiU, WenQuanYi Zen Hei, AR PL ShanHeiSun Uni, AR PL ZenKai Uni, Han Nom A, Code2000
+Wide Tahoma, Arial Unicode MS, Lucida Sans Unicode, Microsoft Sans Serif, Palatino Linotype, DejaVu Serif, DejaVu Sans, FreeSerif, FreeSans, Gentium, GentiumAlt, MS PGothic, SimSun, Gulim, PMingLiU, Code2000

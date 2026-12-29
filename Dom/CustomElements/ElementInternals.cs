@@ -253,9 +253,10 @@ public sealed partial class ElementInternals
 
     private void SetReference(HtmlAttribute attribute, Element? element)
     {
-        SetReferences(attribute, element is null
+        ImmutableArray<Element>? elements = element is null
             ? null
-            : [element]);
+            : [element];
+        SetReferences(attribute, elements);
     }
 
     private ImmutableArray<Element>? GetReferences(HtmlAttribute attribute)

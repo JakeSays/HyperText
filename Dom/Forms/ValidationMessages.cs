@@ -1,72 +1,78 @@
 using System;
+using System.Globalization;
 using Std.Html.Dom.Elements;
 
 namespace Std.Html.Dom.Forms;
 
-// Tells the user in English what is wrong with a value. The host can replace the texts.
+// Tells the user what is wrong with a value. The host can replace the texts.
 internal static class ValidationMessages
 {
     // Several things can be wrong, and the first one in this order counts.
-    public static string GetMessage(FormFieldElement field, ValidityProblems problems)
+    public static string GetMessage(FormFieldElement field, ValidityProblems problems, ValidationTexts texts)
     {
         if (problems.HasFlag(ValidityProblems.ValueMissing))
         {
-            return GetMissingMessage(field);
+            return GetMissingMessage(field, texts);
         }
 
         if (problems.HasFlag(ValidityProblems.TypeMismatch))
         {
             return field is InputElement { FieldKind: FieldKind.WebAddress }
-                ? "Enter a web address."
-                : "Enter an email address.";
+                ? texts.WrongWebAddress
+                : texts.WrongMailAddress;
         }
 
         if (problems.HasFlag(ValidityProblems.PatternMismatch))
         {
             return field.Title is ""
-                ? "Use the format that this field requires."
-                : $"Use the format that this field requires: {field.Title}";
+                ? texts.WrongFormat
+                : Insert(texts.WrongDescribedFormat, field.Title);
         }
 
         if (problems.HasFlag(ValidityProblems.TooLong))
         {
-            return "Enter a shorter text.";
+            return texts.TooLong;
         }
 
         if (problems.HasFlag(ValidityProblems.TooShort))
         {
-            return "Enter a longer text.";
+            return texts.TooShort;
         }
 
         if (problems.HasFlag(ValidityProblems.RangeUnderflow))
         {
-            return $"The value must be {(field as InputElement)?.Minimum} or more.";
+            return Insert(texts.TooSmall, (field as InputElement)?.Minimum);
         }
 
         if (problems.HasFlag(ValidityProblems.RangeOverflow))
         {
-            return $"The value must be {(field as InputElement)?.Maximum} or less.";
+            return Insert(texts.TooLarge, (field as InputElement)?.Maximum);
         }
 
         if (problems.HasFlag(ValidityProblems.StepMismatch))
         {
-            return "Enter one of the values that this field allows.";
+            return texts.WrongStep;
         }
 
         return problems.HasFlag(ValidityProblems.BadInput)
-            ? "Enter a valid value."
+            ? texts.WrongValue
             : throw new ArgumentOutOfRangeException(nameof(problems), problems, "The problem is not defined.");
     }
 
-    private static string GetMissingMessage(FormFieldElement field)
+    private static string GetMissingMessage(FormFieldElement field, ValidationTexts texts)
     {
         return field switch
         {
-            SelectElement => "Choose an item from the list.",
-            InputElement { FieldKind: FieldKind.CheckBox } => "Check this box to continue.",
-            InputElement { FieldKind: FieldKind.RadioButton } => "Choose one of these options.",
-            InputElement { FieldKind: FieldKind.File } => "Choose a file.",
-            _ => "Fill out this field.",
+            SelectElement => texts.MissingOption,
+            InputElement { FieldKind: FieldKind.CheckBox } => texts.UncheckedBox,
+            InputElement { FieldKind: FieldKind.RadioButton } => texts.MissingChoice,
+            InputElement { FieldKind: FieldKind.File } => texts.MissingFile,
+            _ => texts.MissingValue,
         };
+    }
+
+    private static string Insert(string text, string? content)
+    {
+        return string.Format(CultureInfo.CurrentCulture, text, content);
     }
 }

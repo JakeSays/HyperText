@@ -25,9 +25,10 @@ internal sealed class RecordingHost : DocumentHost
 
     protected internal override void ReportInvalidField(HtmlElement field, HtmlElement anchor, string message)
     {
-        Requests.Add(anchor == field
+        var request = anchor == field
             ? $"invalid {field.Id}"
-            : $"invalid {field.Id} at {anchor.Id}: {message}");
+            : $"invalid {field.Id} at {anchor.Id}: {message}";
+        Requests.Add(request);
     }
 
     protected internal override string GetValidationMessage(FormFieldElement field, ValidityProblems problems, string message)

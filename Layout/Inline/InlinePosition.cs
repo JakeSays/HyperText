@@ -17,6 +17,12 @@ internal readonly struct InlinePosition : IEquatable<InlinePosition>
         Text = text;
     }
 
+    // Whether neither the item nor the character is before those of the other position.
+    public bool IsAtOrAfter(InlinePosition other)
+    {
+        return Item >= other.Item && Text >= other.Text;
+    }
+
     public bool Equals(InlinePosition other)
     {
         return Item == other.Item && Text == other.Text;

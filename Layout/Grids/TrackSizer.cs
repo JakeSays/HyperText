@@ -355,7 +355,10 @@ internal sealed class TrackSizer
             }
             else
             {
-                DistributeEqually(extraSpace, kind, growingSets, setsBeyondLimit.Count == 0 ? growingSets : setsBeyondLimit);
+                var setsForRest = setsBeyondLimit.Count == 0
+                    ? growingSets
+                    : setsBeyondLimit;
+                DistributeEqually(extraSpace, kind, growingSets, setsForRest);
             }
 
             foreach (var set in growingSets)

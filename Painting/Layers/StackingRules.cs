@@ -2,6 +2,7 @@ using Std.Html.Css;
 using Std.Html.Css.Values;
 using Std.Html.Layout.Boxes;
 using Std.Html.Layout.Fragments;
+using Std.Html.Layout.Styles;
 using Std.Html.Style;
 
 namespace Std.Html.Painting.Layers;
@@ -25,16 +26,61 @@ internal static class StackingRules
         }
 
         var style = node.Style;
-        var hasIndex = !style.Box.ZIndex.IsAuto && (style.Box.Position is not CssValueKeyword.Static || node is LayoutBox { IsFlexOrGridItem: true });
-        return hasIndex
+        if (node is LayoutInline && !CanBeStackingContext(style))
+        {
+            return false;
+        }
+
+        var allowsIndex = style.Box.Position is not CssValueKeyword.Static || node is LayoutBox { IsFlexOrGridItem: true };
+        return (allowsIndex && !style.Box.ZIndex.IsAuto)
             || style.Box.Position is CssValueKeyword.Fixed or CssValueKeyword.Sticky
-            || style.Effect.Opacity < 1
-            || style.Effect.MixBlendMode is not CssValueKeyword.Normal
             || style.Effect.Isolation is CssValueKeyword.Isolate
+            || style.Effect.TransformStyle is CssValueKeyword.Preserve3d
+            || node is LayoutBox { IsIsolated: true } or LayoutBox { IsDocumentElement: true }
+            || HasEffect(node)
+            || WillChange.CreatesStackingContext(style, allowsIndex);
+    }
+
+    // As in Chromium, most properties in "will-change" are not enough for an inline element, because transforms do not have an effect on it.
+    private static bool CanBeStackingContext(ComputedStyle inlineStyle)
+    {
+        return inlineStyle.Box.Position is not CssValueKeyword.Static
+            || (!ReferenceEquals(inlineStyle.Effect, ComputedStyle.Initial.Effect)
+                && (HasGroupEffect(inlineStyle)
+                    || WillChange.CreatesGroup(inlineStyle)
+                    || inlineStyle.Effect.Isolation is CssValueKeyword.Isolate
+                    || HasValue(inlineStyle.Effect.BackdropFilter)));
+    }
+
+    // Whether something happens to the whole picture of the box after its content is drawn.
+    public static bool HasEffect(LayoutNode node)
+    {
+        var style = node.Style;
+        if (ReferenceEquals(style.Effect, ComputedStyle.Initial.Effect) && ReferenceEquals(style.Rare, ComputedStyle.Initial.Rare))
+        {
+            // Most boxes share these two objects, and this method runs several times for every box.
+            return false;
+        }
+
+        return HasGroupEffect(style)
+            || HasValue(style.Effect.BackdropFilter)
+            || (node is LayoutBox && (HasTransform(style) || HasPerspective(style) || HasHiddenBack(style) || HasValue(style.Rare.WebkitBoxReflect)));
+    }
+
+    // Whether the box changes the colors or the visible part of this picture.
+    public static bool HasGroupEffect(ComputedStyle style)
+    {
+        return style.Effect.Opacity < 1
+            || style.Effect.MixBlendMode is not CssValueKeyword.Normal
             || HasValue(style.Effect.ClipPath)
             || HasValue(style.Effect.MaskImage)
-            || HasValue(style.Effect.Filter)
-            || (node is LayoutBox && HasTransform(style));
+            || HasValue(style.Effect.WebkitMaskBoxImageSource)
+            || HasValue(style.Effect.Filter);
+    }
+
+    public static bool HasClipPath(ComputedStyle style)
+    {
+        return HasValue(style.Effect.ClipPath);
     }
 
     // Whether the box is a unit in its line, or an item of a flexbox or grid. Nothing of it is drawn before the rest.
@@ -46,10 +92,46 @@ internal static class StackingRules
     public static bool HasTransform(ComputedStyle style)
     {
         var effect = style.Effect;
-        return HasValue(effect.Transform) || HasValue(effect.Translate) || HasValue(effect.Rotate) || HasValue(effect.Scale) || HasValue(effect.Perspective);
+        return HasValue(effect.Transform) || HasValue(effect.Translate) || HasValue(effect.Rotate) || HasValue(effect.Scale) || HasMotion(style);
     }
 
-    // Boxes without an index are at the height of zero.
+    // Whether the box is somewhere on a path.
+    public static bool HasMotion(ComputedStyle style)
+    {
+        return HasValue(style.Rare.OffsetPath);
+    }
+
+    // Whether the user sees the transformed children of the box from a certain distance.
+    public static bool HasPerspective(ComputedStyle style)
+    {
+        return HasValue(style.Effect.Perspective);
+    }
+
+    // Whether the box disappears if it turns its back to the user.
+    public static bool HasHiddenBack(ComputedStyle style)
+    {
+        return style.Effect.BackfaceVisibility is CssValueKeyword.Hidden;
+    }
+
+    // Whether the children of the box are in the same space as the box itself. Everything that needs a finished picture of the box prevents this.
+    public static bool SharesSpace(ComputedStyle style)
+    {
+        var effect = style.Effect;
+        return effect.TransformStyle is CssValueKeyword.Preserve3d
+            && effect.Opacity >= 1
+            && effect.MixBlendMode is CssValueKeyword.Normal
+            && effect.Isolation is not CssValueKeyword.Isolate
+            && !HasValue(effect.Filter)
+            && !HasValue(effect.BackdropFilter)
+            && !HasValue(effect.ClipPath)
+            && !HasValue(effect.MaskImage)
+            && !HasValue(effect.WebkitMaskBoxImageSource)
+            && !HasValue(style.Rare.WebkitBoxReflect)
+            && !style.HasClippedOverflow
+            && !(style.IsAbsolute && style.Effect.Clip is not CssKeywordValue);
+    }
+
+    // An automatic index counts as zero.
     public static int GetIndex(LayoutNode node)
     {
         var isIndexUsed = node.Style.Box.Position is not CssValueKeyword.Static || node is LayoutBox { IsFlexOrGridItem: true };

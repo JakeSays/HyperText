@@ -10,12 +10,35 @@ internal sealed class BitmapFile : ImageFile
 {
     private readonly BitmapImage _image;
 
-    // Chooses the frame of an animated image, or null for a still one
-    public ImageAnimation? Animation => _image.Animation;
+    // Where the first row and the first column of the pixels in the file belong. The image already is upright.
+    private readonly SKEncodedOrigin _origin;
 
-    public BitmapFile(SKImage firstFrame, ImageAnimation? animation = null)
+    public override FrameAnimation? Animation => _image.Animation;
+
+    public BitmapFile(
+        SKImage firstFrame,
+        FrameAnimation? animation = null,
+        SKImage? jpegFile = null,
+        SKEncodedOrigin origin = SKEncodedOrigin.TopLeft)
     {
-        _image = new BitmapImage(firstFrame, animation);
+        _image = new BitmapImage(firstFrame, animation, jpegFile);
+        _origin = origin;
+    }
+
+    // The same image with its first frame only
+    public BitmapFile WithoutAnimation()
+    {
+        return Animation is null
+            ? this
+            : new BitmapFile(_image.FirstFrame, origin: _origin);
+    }
+
+    // The same image with the direction that the pixels have in the file
+    public ImageFile WithoutTurn()
+    {
+        return _origin is SKEncodedOrigin.TopLeft
+            ? this
+            : new UnturnedFile(_image, _origin);
     }
 
     // The pixels in the format PNG

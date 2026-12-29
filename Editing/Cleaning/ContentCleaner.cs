@@ -164,14 +164,16 @@ internal sealed partial class ContentCleaner
 
     private void CopyElement(Element element, CopyStep step)
     {
-        if (IsRemoved(element))
+        // If a box displays something else than a picture, it does not have any content.
+        var isPicture = element is ObjectElement or EmbedElement && _text.FindBox(element) is LayoutReplaced { Content: not null };
+        if (!isPicture && IsRemoved(element))
         {
             return;
         }
 
-        if (element.Tag is HtmlTag.Noscript or HtmlTag.Object or HtmlTag.Slot)
+        if (!isPicture && element.Tag is HtmlTag.Noscript or HtmlTag.Object or HtmlTag.Slot)
         {
-            // Only the content matters. The user sees the content of an object instead of its file.
+            // Only the content matters. If the file of an object is not a picture, the user sees its content instead.
             PushContent(element, step.Target, step.IsShown);
             return;
         }
@@ -182,9 +184,9 @@ internal sealed partial class ContentCleaner
             return;
         }
 
-        if (element is ImageElement image)
+        if (isPicture || element is ImageElement)
         {
-            CopyImage(image, style, step.Target);
+            CopyImage(element, style, step.Target);
             return;
         }
 
@@ -216,8 +218,19 @@ internal sealed partial class ContentCleaner
         }
     }
 
+    // Whether an element is one of the old kinds of "pre". The content of some of them can only be text, so the editor could not add a line break to it.
+    public static bool IsOldPreformatted(Element element)
+    {
+        return element.Tag is HtmlTag.Listing or HtmlTag.Plaintext or HtmlTag.Xmp;
+    }
+
     private ElementName FindName(Element element)
     {
+        if (IsOldPreformatted(element))
+        {
+            return ElementName.Create(MarkupNamespace.Html, "pre");
+        }
+
         // The default style sheet adds quotation marks to the element "q", so a message with other marks needs another element.
         var hasOtherMarks = element.Tag is HtmlTag.Q
             && (HasOwnPart(element, CssPseudoElement.Before) || HasOwnPart(element, CssPseudoElement.After));

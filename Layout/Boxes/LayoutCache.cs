@@ -3,8 +3,12 @@
 // found in the LICENSE file.
 // Modifications Copyright (c) Jake Helfert.
 
+using System;
 using System.Collections.Generic;
+using System.Runtime.InteropServices;
+using Std.Html.Css.Properties;
 using Std.Html.Layout.Constraints;
+using Std.Html.Layout.Fragmentation;
 using Std.Html.Layout.Fragments;
 using Std.Html.Layout.Geometry;
 using Std.Html.Layout.Sizing;
@@ -21,6 +25,9 @@ internal sealed class LayoutCache
     // The final result, or the last measured one before there is a final one
     private LayoutResult? _result;
 
+    // The results for a box that can continue on another page, one for each of its fragments
+    private List<LayoutResult>? _parts;
+
     // Results that only served to find a size. The newest is at the end.
     private List<LayoutResult>? _measuredResults;
     private List<MeasuredSizes>? _sizes;
@@ -31,6 +38,23 @@ internal sealed class LayoutCache
     public LayoutResult? FinalResult => _result is { Space.IsMeasuring: false }
         ? _result
         : null;
+
+    // Removes everything after a change of the style.
+    public void Clear()
+    {
+        _result = null;
+        _parts = null;
+        _measuredResults = null;
+        _sizes = null;
+        _constantSizes = null;
+    }
+
+    // Removes the smallest and the largest width.
+    public void ForgetSizes()
+    {
+        _sizes = null;
+        _constantSizes = null;
+    }
 
     // Looks for a result that is also valid for this space. The geometry remains for the layout if there is none.
     public LayoutResult? Find(LayoutBox box, ConstraintSpace space, ref BoxGeometry? geometry)
@@ -58,6 +82,84 @@ internal sealed class LayoutCache
         }
 
         _measuredResults.Add(result);
+    }
+
+    // The same for one fragment of a box that can break. After a repeated layout, many fragments are still on the same page.
+    public LayoutResult? FindPart(LayoutBox box, ConstraintSpace space, BreakInput input, ref BoxGeometry? geometry)
+    {
+        var isSpecial = input.EarlyBreak is not null || input.SpannerPath is not null || input.Token is { IsRepeated: true };
+        if (isSpecial || FindLastPart(input.Token) is not { } result)
+        {
+            return null;
+        }
+
+        var isBroken = _parts!.Count > 1 || result.FindBlockToken() is not null;
+        var isUnchanged = CacheRules.HasSameSpace(box, result, space, ref geometry)
+            || CacheRules.HasSameLastPart(box, result, space, input.Token, ref geometry);
+        if (!isUnchanged || !CacheRules.IsPartValid(box, result, space, input.Token, isBroken))
+        {
+            return null;
+        }
+
+        // The box can also move within its formatting context.
+        var movedResult = Move(box, result, space);
+        return movedResult is not null && CacheRules.FitsAgain(box, result, movedResult, space, isBroken)
+            ? movedResult
+            : null;
+    }
+
+    public LayoutResult? FindLastPart(BlockBreakToken? token)
+    {
+        var index = token?.NextFragmentIndex ?? 0;
+        return _parts is not null && index < _parts.Count
+            ? _parts[index]
+            : null;
+    }
+
+    public void AddPart(LayoutResult result, BlockBreakToken? token)
+    {
+        _parts ??= [];
+        var index = token?.NextFragmentIndex ?? 0;
+        if (index > _parts.Count)
+        {
+            // The first fragments belong to a layout that ignored the pages, so this one is not necessary.
+            return;
+        }
+
+        if (index == _parts.Count)
+        {
+            _parts.Add(result);
+            return;
+        }
+
+        _parts[index] = result;
+        if (result.FindBlockToken() is null)
+        {
+            _parts.RemoveRange(index + 1, _parts.Count - index - 1);
+        }
+    }
+
+    public ReadOnlySpan<LayoutResult> GetParts()
+    {
+        return CollectionsMarshal.AsSpan(_parts);
+    }
+
+    // The last fragment that contains something of the box itself. Only content that hangs over its end can be in further ones.
+    public BoxFragment GetEndPart()
+    {
+        var index = _parts!.Count - 1;
+        while (index > 0 && _parts[index].Box.Part!.PreviousToken is { IsAtBlockEnd: true })
+        {
+            index--;
+        }
+
+        return _parts[index].Box;
+    }
+
+    public LayoutUnit GetTotalBlockSize(CssWritingDirection direction)
+    {
+        var end = GetEndPart();
+        return end.Part!.PreviousBlockSize + end.GetSize(direction).Block;
     }
 
     // The smallest and the largest width. They usually do not depend on the height at all.

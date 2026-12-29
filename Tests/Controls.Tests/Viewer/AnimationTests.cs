@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
+using System.Text;
 using System.Threading.Tasks;
 using Avalonia;
 using Avalonia.Input;
@@ -147,6 +148,26 @@ public sealed class AnimationTests
         {
             await WaitFor(window, Blue);
             Assert.Equal([Blue], await CollectColors(window));
+        });
+    }
+
+    // An SVG file can contain animations of a style sheet, and images that move.
+    [Theory]
+    [InlineData("<style>rect { animation: a 100ms step-end infinite } @keyframes a { 0% { fill: red } 50% { fill: blue } }</style><rect width='40' height='40'/>")]
+    [InlineData("<image href='{0}' width='40' height='40'/>")]
+    public Task ClickStopsDrawing(string content)
+    {
+        var file = $"<svg xmlns='http://www.w3.org/2000/svg' width='{Size}' height='{Size}'>{content.Replace("{0}", Address, StringComparison.Ordinal)}</svg>";
+        var image = $"<img src='data:image/svg+xml;base64,{Convert.ToBase64String(Encoding.UTF8.GetBytes(file))}' style='display: block'>";
+        return ViewerWindow.Run(image, static async window =>
+        {
+            await WaitFor(window, Red);
+            await WaitFor(window, Blue);
+            window.Click(X, Y);
+            Assert.Single(await CollectColors(window));
+            window.Click(X, Y);
+            await WaitFor(window, Red);
+            await WaitFor(window, Blue);
         });
     }
 

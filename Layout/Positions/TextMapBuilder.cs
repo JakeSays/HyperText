@@ -20,6 +20,9 @@ internal sealed class TextMapBuilder
     // The start of each changed character in the node, or null if the text has the same length as the node
     private int[]? _nodeOffsets;
 
+    // The place in the node where the layout's part of it starts
+    private int _nodeStart;
+
     // The number of characters of the current node so far
     private int _position;
     private int _textLength;
@@ -37,6 +40,7 @@ internal sealed class TextMapBuilder
             ? node.Source
             : null;
         _nodeOffsets = nodeOffsets;
+        _nodeStart = (node as LayoutText)?.SourceStart ?? 0;
         _position = 0;
         _isOpen = false;
     }
@@ -45,6 +49,13 @@ internal sealed class TextMapBuilder
     public void AddGenerated(int count)
     {
         _textLength += count;
+        _isOpen = false;
+    }
+
+    // The last characters, which are not in the document, were not necessary.
+    public void RemoveGenerated(int count)
+    {
+        _textLength -= count;
         _isOpen = false;
     }
 
@@ -179,11 +190,11 @@ internal sealed class TextMapBuilder
             return;
         }
 
-        var unit = new TextMapUnit(kind, _node, nodeStart, nodeEnd, textStart, _textLength);
+        var unit = new TextMapUnit(kind, _node, _nodeStart + nodeStart, _nodeStart + nodeEnd, textStart, _textLength);
         if (_isOpen && _units[^1].CanJoin(unit))
         {
             var last = _units[^1];
-            last.NodeEnd = nodeEnd;
+            last.NodeEnd = unit.NodeEnd;
             last.TextEnd = _textLength;
             _units[^1] = last;
             return;

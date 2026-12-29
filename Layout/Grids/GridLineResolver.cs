@@ -65,12 +65,14 @@ internal sealed class GridLineResolver
     // The lines around an item. The span is automatic if the style leaves the place to the grid.
     public GridSpan Resolve(ComputedStyle item, GridAxis axis)
     {
-        var start = GridLine.Create(axis is GridAxis.Columns
+        var startValue = axis is GridAxis.Columns
             ? item.Flex.GridColumnStart
-            : item.Flex.GridRowStart);
-        var end = GridLine.Create(axis is GridAxis.Columns
+            : item.Flex.GridRowStart;
+        var endValue = axis is GridAxis.Columns
             ? item.Flex.GridColumnEnd
-            : item.Flex.GridRowEnd);
+            : item.Flex.GridRowEnd;
+        var start = GridLine.Create(startValue);
+        var end = GridLine.Create(endValue);
         if (start.IsSpan && end.IsSpan)
         {
             end = GridLine.Automatic;
@@ -241,9 +243,10 @@ internal sealed class GridLineResolver
             parentLines.Add(_parent.Lines.FindTrackLines(name, _parent.GetParentAxis(axis)), span.Start, span.End, -span.Start);
             foreach (var series in parentLines.Series)
             {
-                lines.Add(_parent.IsReversed(axis)
+                var ownSeries = _parent.IsReversed(axis)
                     ? series.Reverse(span.Size)
-                    : series);
+                    : series;
+                lines.Add(ownSeries);
             }
         }
 
@@ -305,7 +308,10 @@ internal sealed class GridLineResolver
         CollectAreaSpans(spans, name[..^suffix.Length], axis);
         foreach (var span in spans)
         {
-            lines.Add(new LineSeries(isStart ? span.Start : span.End));
+            var line = isStart
+                ? span.Start
+                : span.End;
+            lines.Add(new LineSeries(line));
         }
     }
 
@@ -315,9 +321,12 @@ internal sealed class GridLineResolver
         if (_style.Areas?.Areas.TryGetValue(name, out var area) is true)
         {
             var span = area.GetSpan(axis);
-            spans.Add(FindSubgridSize(axis) is { } size
-                ? span.Intersect(0, size)
-                : span);
+            if (FindSubgridSize(axis) is { } size)
+            {
+                span = span.Intersect(0, size);
+            }
+
+            spans.Add(span);
         }
 
         if (_parent?.FindSpan(axis) is not { } outerSpan)
@@ -335,9 +344,12 @@ internal sealed class GridLineResolver
             }
 
             var span = parentSpan.Intersect(outerSpan.Start, outerSpan.End).Move(-outerSpan.Start);
-            spans.Add(_parent.IsReversed(axis)
-                ? span.Reverse(outerSpan.Size)
-                : span);
+            if (_parent.IsReversed(axis))
+            {
+                span = span.Reverse(outerSpan.Size);
+            }
+
+            spans.Add(span);
         }
     }
 }

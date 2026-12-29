@@ -16,7 +16,7 @@ internal struct TableRowBaseline
     private LayoutUnit? _ascent;
     private LayoutUnit? _descent;
 
-    // Without a baseline, the end of the content of the cells takes its place.
+    // If the baseline is missing, the end of the content of the cells replaces it.
     private LayoutUnit? _fallbackDescent;
     private bool _dependsOnPercentages;
     private bool _fallbackDependsOnPercentages;

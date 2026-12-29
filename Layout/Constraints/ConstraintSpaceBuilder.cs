@@ -119,6 +119,17 @@ internal sealed class ConstraintSpaceBuilder
         }
     }
 
+    public bool SharesAnnotationSpace
+    {
+        set => _space.SharesAnnotationSpace = value;
+    }
+
+    // Whether the layout of the container is only a measurement.
+    public bool IsContainerMeasuring
+    {
+        set => _space.IsMeasuring |= value;
+    }
+
     public ConstraintSpaceBuilder(
         ComputedStyle containerStyle,
         ComputedStyle style,
@@ -154,6 +165,7 @@ internal sealed class ConstraintSpaceBuilder
             IsNewFormattingContext = isNewFormattingContext,
             IsOrthogonalRoot = !_isParallel,
             IsMeasuring = isMeasuring,
+            IsOwnMeasurement = isMeasuring,
         };
     }
 

@@ -17,6 +17,12 @@ input[type=hidden i], audio:not([controls]) {
     display: none !important;
 }
 
+/* Content that the user can only look at */
+
+[inert] {
+    interactivity: inert !important;
+}
+
 /* The page */
 
 :root {
@@ -146,6 +152,13 @@ tfoot {
 thead, tbody, tfoot {
     vertical-align: middle;
     border-color: inherit;
+}
+
+/* This lets the header and the footer of a table appear on every printed page. */
+@media print {
+    thead, tfoot {
+        break-inside: avoid;
+    }
 }
 
 tr {
@@ -337,6 +350,11 @@ img, video, canvas {
     overflow-clip-margin: content-box;
 }
 
+img:is([sizes="auto" i], [sizes^="auto," i]) {
+    contain: size !important;
+    contain-intrinsic-size: 300px 150px;
+}
+
 iframe, embed, object {
     overflow: clip !important;
     overflow-clip-margin: content-box !important;
@@ -369,6 +387,15 @@ details > summary:first-of-type {
 
 details[open] > summary:first-of-type {
     list-style-type: disclosure-open;
+}
+
+details::details-content {
+    display: block;
+    content-visibility: hidden;
+}
+
+details[open]::details-content {
+    content-visibility: visible;
 }
 
 dialog {
@@ -611,6 +638,14 @@ input:disabled, textarea:disabled {
     border-color: rgb(118 118 118 / 0.3);
 }
 
+input:is([type=checkbox i], [type=file i], [type=hidden i], [type=image i], [type=radio i], [type=range i]):disabled {
+    background-color: initial;
+}
+
+input[type=range i]:disabled {
+    color: #c5c5c5;
+}
+
 input:is([type=button i], [type=submit i], [type=reset i]):disabled, button:disabled {
     background-color: light-dark(rgb(239 239 239 / 0.3), rgb(19 1 1 / 0.3));
     border-color: light-dark(rgb(118 118 118 / 0.3), rgb(195 195 195 / 0.3));
@@ -626,6 +661,9 @@ input:is([type=button i], [type=submit i], [type=reset i]):active:enabled, butto
 input::placeholder, textarea::placeholder {
     display: block !important;
     color: #757575;
+    direction: inherit !important;
+    text-orientation: inherit !important;
+    writing-mode: inherit !important;
     -webkit-text-security: none;
 }
 
@@ -644,6 +682,7 @@ input::-webkit-textfield-decoration-container {
 
 input[type=search i]::-webkit-search-cancel-button {
     appearance: auto;
+    cursor: default;
     display: block;
     flex: none;
     margin-inline: 1px 3px;
@@ -652,6 +691,7 @@ input[type=search i]::-webkit-search-cancel-button {
 
 input[type=number i]::-webkit-inner-spin-button {
     appearance: auto;
+    cursor: default;
     display: inline-block;
     flex: none;
     align-self: stretch;
@@ -661,9 +701,10 @@ input[type=number i]::-webkit-inner-spin-button {
 /* The symbol beside a list of suggestions, or beside a date */
 
 input::-webkit-calendar-picker-indicator {
+    cursor: default;
     display: inline-block;
     inline-size: 0.66em;
-    block-size: 0.66em;
+    block-size: 1em;
     padding-block: 0.17em;
     padding-inline: 0.34em;
     opacity: 0;
@@ -722,6 +763,16 @@ input::-webkit-datetime-edit-week-field, input::-webkit-datetime-edit-year-field
     white-space: pre;
 }
 
+input::-webkit-datetime-edit-ampm-field:focus, input::-webkit-datetime-edit-day-field:focus,
+input::-webkit-datetime-edit-hour-field:focus, input::-webkit-datetime-edit-millisecond-field:focus,
+input::-webkit-datetime-edit-minute-field:focus, input::-webkit-datetime-edit-month-field:focus,
+input::-webkit-datetime-edit-second-field:focus, input::-webkit-datetime-edit-week-field:focus,
+input::-webkit-datetime-edit-year-field:focus {
+    background-color: light-dark(highlight, #99C8FF);
+    color: light-dark(highlighttext, #000);
+    outline: none;
+}
+
 input::-webkit-datetime-edit-text {
     display: inline;
     font: inherit !important;
@@ -757,6 +808,11 @@ input[type=range i]::-webkit-slider-container {
     display: flex;
     flex: 1;
     min-inline-size: 0;
+}
+
+/* The marks are below the track, and the track is still in the middle. */
+input[type=range i]:-internal-has-datalist::-webkit-slider-container {
+    min-block-size: 22px;
 }
 
 input[type=range i]::-webkit-slider-runnable-track {
@@ -882,22 +938,29 @@ meter {
 meter::-webkit-meter-inner-element {
     block-size: 100%;
     box-sizing: inherit;
-    display: block;
+    display: grid;
+    grid-template-rows: 1fr [line1] 2fr [line2] 1fr;
     inline-size: 100%;
     position: relative;
 }
 
 meter::-webkit-meter-bar {
-    background: light-dark(#efefef, #3b3b3b);
-    block-size: 50%;
-    border: thin solid light-dark(rgb(118 118 118 / 0.3), #858585);
-    border-radius: 20px;
+    align-self: unsafe center;
+    background: linear-gradient(to bottom, #ddd, #eee 20%, #ccc 45%, #ccc 55%, #ddd);
+    block-size: 100%;
     box-sizing: border-box;
     display: block;
+    grid-row-end: line2;
+    grid-row-start: line1;
     inline-size: 100%;
-    inset-block-start: 25%;
     overflow: hidden;
     position: absolute;
+}
+
+meter::-webkit-meter-bar:-internal-shadow-host-has-non-auto-appearance {
+    background: light-dark(#efefef, #3b3b3b);
+    border: thin solid light-dark(rgb(118 118 118 / 0.3), #858585);
+    border-radius: 20px;
 }
 
 meter::-webkit-meter-optimum-value, meter::-webkit-meter-suboptimum-value, meter::-webkit-meter-even-less-good-value {
@@ -907,15 +970,32 @@ meter::-webkit-meter-optimum-value, meter::-webkit-meter-suboptimum-value, meter
 }
 
 meter::-webkit-meter-optimum-value {
+    background: linear-gradient(to bottom, #ad7, #cea 20%, #7a3 45%, #7a3 55%, #ad7);
+}
+
+meter::-webkit-meter-optimum-value:-internal-shadow-host-has-non-auto-appearance {
     background: light-dark(#107c10, #74b374);
 }
 
 meter::-webkit-meter-suboptimum-value {
+    background: linear-gradient(to bottom, #fe7, #ffc 20%, #db3 45%, #db3 55%, #fe7);
+}
+
+meter::-webkit-meter-suboptimum-value:-internal-shadow-host-has-non-auto-appearance {
     background: light-dark(#ffb900, #f2c812);
 }
 
 meter::-webkit-meter-even-less-good-value {
+    background: linear-gradient(to bottom, #f77, #fcc 20%, #d44 45%, #d44 55%, #f77);
+}
+
+meter::-webkit-meter-even-less-good-value:-internal-shadow-host-has-non-auto-appearance {
     background: light-dark(#d83b01, #e98f6d);
+}
+
+/* The bar consists of backgrounds, which would be missing on paper otherwise. */
+meter::-webkit-meter-bar, meter::-webkit-meter-optimum-value, meter::-webkit-meter-suboptimum-value, meter::-webkit-meter-even-less-good-value {
+    print-color-adjust: exact;
 }
 
 progress::-webkit-progress-inner-element {
@@ -951,6 +1031,90 @@ meter, progress {
 
 progress {
     inline-size: 10em;
+}
+
+/* The boxes in the margins of printed pages */
+
+@page {
+    @top-left-corner {
+        text-align: right;
+        vertical-align: middle;
+    }
+
+    @top-left {
+        text-align: left;
+        vertical-align: middle;
+    }
+
+    @top-center {
+        text-align: center;
+        vertical-align: middle;
+    }
+
+    @top-right {
+        text-align: right;
+        vertical-align: middle;
+    }
+
+    @top-right-corner {
+        text-align: left;
+        vertical-align: middle;
+    }
+
+    @right-top {
+        text-align: center;
+        vertical-align: top;
+    }
+
+    @right-middle {
+        text-align: center;
+        vertical-align: middle;
+    }
+
+    @right-bottom {
+        text-align: center;
+        vertical-align: bottom;
+    }
+
+    @bottom-right-corner {
+        text-align: left;
+        vertical-align: middle;
+    }
+
+    @bottom-right {
+        text-align: right;
+        vertical-align: middle;
+    }
+
+    @bottom-center {
+        text-align: center;
+        vertical-align: middle;
+    }
+
+    @bottom-left {
+        text-align: left;
+        vertical-align: middle;
+    }
+
+    @bottom-left-corner {
+        text-align: right;
+        vertical-align: middle;
+    }
+
+    @left-bottom {
+        text-align: center;
+        vertical-align: bottom;
+    }
+
+    @left-middle {
+        text-align: center;
+        vertical-align: middle;
+    }
+
+    @left-top {
+        text-align: center;
+        vertical-align: top;
+    }
 }
 
 /* The focus */

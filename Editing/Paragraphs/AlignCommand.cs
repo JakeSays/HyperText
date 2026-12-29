@@ -49,6 +49,22 @@ internal sealed class AlignCommand : ContentCommand
         }
     }
 
+    // Only changes the style of the block if it would have another alignment otherwise.
+    public static void Set(ContentTree tree, Element block, ParagraphAlignment alignment)
+    {
+        block.RemoveAttribute(HtmlAttribute.Align);
+        StyleText.Set(block, PropertyName, null);
+        if (Find(tree, block) != alignment)
+        {
+            StyleText.Force(block, PropertyName, FindValue(alignment), () => Find(tree, block) == alignment);
+        }
+    }
+
+    internal override int CountAddedLevels(EditSession session)
+    {
+        return 1;
+    }
+
     protected override void Change(EditSession session)
     {
         var blocks = new BlockEditor(session);
@@ -59,19 +75,13 @@ internal sealed class AlignCommand : ContentCommand
                 return;
             }
 
-            var block = blocks.Separate(paragraph);
-            block.RemoveAttribute(HtmlAttribute.Align);
-            StyleText.Set(block, PropertyName, null);
-            if (Find(session.Tree, block) != _alignment)
-            {
-                StyleText.Force(block, PropertyName, FindValue(), () => Find(session.Tree, block) == _alignment);
-            }
+            Set(session.Tree, blocks.Separate(paragraph), _alignment);
         });
     }
 
-    private string FindValue()
+    private static string FindValue(ParagraphAlignment alignment)
     {
-        return _alignment switch
+        return alignment switch
         {
             ParagraphAlignment.Left => "left",
             ParagraphAlignment.Center => "center",

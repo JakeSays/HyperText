@@ -11,6 +11,12 @@ internal sealed class MediaEnvironment
 
     public float Height { get; }
 
+    // The size that units such as "vw" relate to. On paper, this is the area for the content on the first page. Everywhere else, it is that
+    // of the control.
+    public float ViewportWidth { get; private set; }
+
+    public float ViewportHeight { get; private set; }
+
     // The size of the screen
     public float DeviceWidth { get; }
 
@@ -40,12 +46,30 @@ internal sealed class MediaEnvironment
     {
         Width = width;
         Height = height;
+        ViewportWidth = width;
+        ViewportHeight = height;
         DeviceWidth = deviceWidth ?? width;
         DeviceHeight = deviceHeight ?? height;
         PixelRatio = pixelRatio;
         IsDark = isDark;
         IsPrint = isPrint;
         HasReducedMotion = hasReducedMotion;
+    }
+
+    // The same device with another size of the document
+    public MediaEnvironment WithSize(float width, float height)
+    {
+        return new MediaEnvironment(width, height, DeviceWidth, DeviceHeight, PixelRatio, IsDark, IsPrint, HasReducedMotion);
+    }
+
+    // The same device and document with another base for units such as "vw"
+    public MediaEnvironment WithViewport(float width, float height)
+    {
+        return new MediaEnvironment(Width, Height, DeviceWidth, DeviceHeight, PixelRatio, IsDark, IsPrint, HasReducedMotion)
+        {
+            ViewportWidth = width,
+            ViewportHeight = height,
+        };
     }
 
     // The same device for a user who prefers other colors

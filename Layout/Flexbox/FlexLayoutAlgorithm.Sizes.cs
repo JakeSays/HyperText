@@ -13,7 +13,7 @@ internal sealed partial class FlexLayoutAlgorithm
 {
     public MinMaxSizesResult ComputeMinMaxSizes()
     {
-        if (BoxSizes.FindContentIndependentSizes(_box, _borderPadding) is { } sizes)
+        if (BoxSizes.FindContentIndependentSizes(_box, _edges) is { } sizes)
         {
             return sizes;
         }
@@ -65,7 +65,7 @@ internal sealed partial class FlexLayoutAlgorithm
             sizes.Maximum += _lineGap * (lines.Count - 1);
         }
 
-        sizes.Add(_borderPadding.InlineSum);
+        sizes.Add(_edges.InlineSum);
         return new MinMaxSizesResult(sizes, true);
     }
 
@@ -128,7 +128,7 @@ internal sealed partial class FlexLayoutAlgorithm
     private MinMaxSizesResult Finish(MinMaxSizes sizes, bool dependsOnBlockConstraints)
     {
         sizes.Encompass(LayoutUnit.Zero);
-        sizes.Add(_borderPadding.InlineSum);
+        sizes.Add(_edges.InlineSum);
         return new MinMaxSizesResult(sizes, dependsOnBlockConstraints);
     }
 }

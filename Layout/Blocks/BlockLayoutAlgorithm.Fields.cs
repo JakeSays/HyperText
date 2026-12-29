@@ -26,26 +26,26 @@ internal sealed partial class BlockLayoutAlgorithm
         }
 
         var isNew = placeholder.CreatesFormattingContext;
-        var childData = ComputeChildData(position, placeholder, isNew);
-        var result = placeholder.Layout(CreateChildSpace(placeholder, childData, availableSize, isNew));
+        var childData = ComputeChildData(position, placeholder, isNew, null);
+        var result = placeholder.Layout(CreateChildSpace(placeholder, null, childData, availableSize, isNew, childData.EstimatedOffset.Block));
         if (result.Status is not LayoutStatus.Success)
         {
             return position;
         }
 
-        var offset = _borderPadding.StartOffset;
+        var offset = _edges.StartOffset;
         if (_builder.FirstBaseline is { } baseline && result.Box.FirstBaseline is { } ownBaseline && _box.Traits is TextFieldTraits)
         {
             offset.Block = baseline - ownBaseline;
-            if (!isFixed && offset.Block < _borderPadding.BlockStart)
+            if (!isFixed && offset.Block < _edges.BlockStart)
             {
                 // The hint is higher than the text, so the text moves down.
-                var newBaseline = ownBaseline + _borderPadding.BlockStart;
+                var newBaseline = ownBaseline + _edges.BlockStart;
                 var first = _builder.Children[0];
                 _builder.Children[0] = new LogicalChild(first.Fragment, first.Offset + new LogicalOffset(LayoutUnit.Zero, newBaseline - baseline));
                 _builder.FirstBaseline = newBaseline;
                 _builder.LastBaseline = newBaseline;
-                offset.Block = _borderPadding.BlockStart;
+                offset.Block = _edges.BlockStart;
             }
         }
 
@@ -56,6 +56,6 @@ internal sealed partial class BlockLayoutAlgorithm
         }
 
         var end = offset.Block + result.Fragment.GetSize(_space.Direction).Block;
-        return new InflowPosition(LayoutUnit.Max(position.BlockOffset, end), position.MarginStrut, position.HadSelfCollapsingClearance);
+        return position.MoveTo(LayoutUnit.Max(position.BlockOffset, end), position.MarginStrut);
     }
 }

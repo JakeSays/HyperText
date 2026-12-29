@@ -34,6 +34,12 @@ public sealed class RandomUpdateTests
         "<pre>first line\n  second\tline\n\nlast line</pre>",
         "<div style=\"margin: 20px 0\"><p>margins</p><div contenteditable></div></div>",
         "<div style=\"display: inline-block; width: 80px\">box with its own lines</div> beside the box",
+        "<div class=first>(letter and <b>first line</b> <i>of a block with several lines</i><p>and more</p></div>",
+        "<div class=first><div style=\"float: left\">float</div><p><b>letter</b> in an inner block</p>after it</div>",
+        "<div class=large><b>large</b> letter with several lines beside it and more below<p>and after it</p></div>",
+        "<div class=trimmed><p>trimmed text</p><div><p>with several lines in each of its inner blocks</p></div><p></p></div>",
+        "<div style=\"columns: 2\">some words that need several lines <h3 style=\"column-span: all\">title</h3><p>and more words below the title</p></div>",
+        "<div style=\"columns: 3; column-fill: auto; height: 30px\"><div style=\"position: relative\">some words <b style=\"position: absolute; bottom: 0\">absolute</b></div></div>",
     ];
 
     private static readonly string[] Texts = ["x", " ", "new words", "a longer text that probably needs a line of its own", "\n", "\u05D0"];
@@ -43,6 +49,7 @@ public sealed class RandomUpdateTests
         "", "display: block", "display: inline", "display: none", "padding: 4px", "float: right", "width: 90px", "position: relative; top: 2px", "font-size: 20px",
         "white-space: pre-wrap", "text-indent: 20px", "vertical-align: top", "margin-top: 30px", "direction: rtl", "text-align: center", "cursor: pointer",
         "display: grid", "grid-area: 2 / 2", "writing-mode: vertical-lr; padding: 5%", "height: 50%", "height: stretch", "margin: 5%",
+        "columns: 2", "columns: 3; height: 35px", "break-inside: avoid", "break-before: column", "column-span: all", "contain: layout", "contain: size",
     ];
 
     [Fact]
@@ -59,7 +66,9 @@ public sealed class RandomUpdateTests
     {
         const int PartCount = 4;
         const int StepCount = 8;
-        const string StyleSheet = ".before::before { content: 'before ' } .count { counter-increment: n } .number::before { content: counter(n) }";
+        const string StyleSheet = ".before::before { content: 'before ' } .count { counter-increment: n } .number::before { content: counter(n) }"
+            + " .first::first-letter { float: left; font-size: 30px } .first::first-line { font-size: 20px }"
+            + " .large::first-letter { initial-letter: 3 } .trimmed { line-height: 30px; text-box: trim-both cap alphabetic }";
         var markup = string.Concat(Enumerable.Range(0, PartCount).Select(_ => PickPart(random)));
         using var page = new UpdatedPage(markup, StyleSheet, width: 250);
         for (var i = 0; i < StepCount; i++)

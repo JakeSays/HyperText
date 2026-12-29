@@ -60,6 +60,25 @@ public sealed class GapRuleTests
         Assert.Equal(expected, FindRules($"<div style='{Flexbox}{style}'>{FlexItems}</div>"));
     }
 
+    // A box that continues in the next column counts all of its gaps, also the one at the end of the column. That one is not visible.
+    [Theory]
+    [InlineData("display: grid")]
+    [InlineData("display: flex; flex-direction: column")]
+    [InlineData("display: flex; flex-wrap: wrap")]
+    public void ListContinuesInNextColumn(string style)
+    {
+        const string Item = "<p style='width: 100px; height: 20px; margin: 0; break-inside: avoid'></p>";
+        const string Colors = "red, repeat(auto, lime), blue";
+        using var page = new DrawnPage($"""
+            <div style="columns: 2; column-gap: 0; column-fill: auto; width: 200px; height: 80px">
+              <div style="{style}; gap: 10px; row-rule: 10px solid; row-rule-color: {Colors}">{Item}{Item}{Item}{Item}{Item}</div>
+            </div>
+            """);
+
+        Assert.Equal("rrrrrrrrrrbbbbbbbbbb", page.DescribeRow(2, 20));
+        Assert.Equal("gggggggggg----------", page.DescribeRow(5, 20));
+    }
+
     // Gaps of two lines that overlap form one place at which a rule can end.
     [Fact]
     public void RulesEndAtOverlappingGaps()

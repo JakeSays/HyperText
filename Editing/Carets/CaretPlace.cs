@@ -1,5 +1,6 @@
 using Std.Html.Layout.Fragments;
 using Std.Html.Layout.Geometry;
+using Std.Html.Layout.Inline;
 using Std.Html.Style;
 
 namespace Std.Html.Editing.Carets;
@@ -24,6 +25,12 @@ internal sealed class CaretPlace
 
     public bool IsRightToLeft { get; }
 
+    // The text beside the caret, or null if there is none
+    public LineItem? Text { get; }
+
+    // The number of the character after the caret in the text of the box
+    public int Character { get; }
+
     public PhysicalRect PageRect => Rect.Move(BoxOffset);
 
     // The whole line on the page
@@ -39,6 +46,17 @@ internal sealed class CaretPlace
         Rect = rect;
         Style = style;
         IsRightToLeft = isRightToLeft;
+    }
+
+    // The caret in a line. The item is the text or the box beside it.
+    public CaretPlace(FragmentLink box, int line, PhysicalRect rect, LineItem item, int character, bool isRightToLeft)
+        : this(box.Fragment, box.Offset, line, rect, item.Style, isRightToLeft)
+    {
+        Character = character;
+        if (item.Kind is LineItemKind.Text)
+        {
+            Text = item;
+        }
     }
 
     public bool IsSameLine(CaretPlace other)

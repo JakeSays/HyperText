@@ -73,10 +73,10 @@ internal sealed class DictionarySource
         }
 
         var frequencyPath = FilePath + FrequencyExtension;
-        return SpellingDictionary.Parse(
-            File.ReadAllBytes(FilePath + RuleExtension),
-            File.ReadAllBytes(FilePath + WordExtension),
-            File.Exists(frequencyPath) ? WordFrequencies.Parse(File.ReadAllText(frequencyPath)) : null);
+        var ownFrequencies = File.Exists(frequencyPath)
+            ? WordFrequencies.Parse(File.ReadAllText(frequencyPath))
+            : null;
+        return SpellingDictionary.Parse(File.ReadAllBytes(FilePath + RuleExtension), File.ReadAllBytes(FilePath + WordExtension), ownFrequencies);
     }
 
     private static byte[] ReadResource(string extension)

@@ -18,9 +18,17 @@ internal sealed class FormatCommand : ContentCommand
         _isToggle = isToggle;
     }
 
+    internal override int CountAddedLevels(EditSession session)
+    {
+        return 1;
+    }
+
     protected override void Change(EditSession session)
     {
         var isOn = _isToggle && new FormatReader(session).FindState(_format, _format.Normalize(_value)) is FormatState.On;
-        new FormatEditor(session).Apply(_format, isOn ? null : _value);
+        var newValue = isOn
+            ? null
+            : _value;
+        new FormatEditor(session).Apply(_format, newValue);
     }
 }

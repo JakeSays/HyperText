@@ -21,7 +21,7 @@ internal static class EmojiScanner
     private const int LastTag = 0xE007E;
     private const int EndTag = 0xE007F;
 
-    // The characters that are pictures without a selector
+    // The characters that are pictures even if a selector is missing
     private static readonly Lazy<CharacterRanges> Pictures = Load("Emoji.txt");
 
     // The characters that can be pictures. Some of them, such as digits, are usually text.
@@ -29,6 +29,18 @@ internal static class EmojiScanner
 
     // Hands and people, which can have a skin tone. These are always pictures, unless a selector turns them into text.
     private static readonly Lazy<CharacterRanges> People = Load("EmojiPeople.txt");
+
+    // Whether a character can be a picture. This also includes digits.
+    public static bool IsEmoji(int character)
+    {
+        return Symbols.Value.Contains(character);
+    }
+
+    // Whether a character is a picture if the text does not contain a selector.
+    public static bool IsPicture(int character)
+    {
+        return Pictures.Value.Contains(character);
+    }
 
     // The end of the picture that starts at the index, or the index itself if the next character is normal text.
     public static int FindEnd(string text, int index, int end)

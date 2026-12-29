@@ -109,7 +109,7 @@ public abstract partial class MessageControl
         menu.Add(MenuLabels.CopyLinkAddress, () => _ = CopyText(GetAddress(link)));
     }
 
-    private async Task CopyText(string text)
+    private protected async Task CopyText(string text)
     {
         if (TopLevel.GetTopLevel(this)?.Clipboard is { } clipboard)
         {

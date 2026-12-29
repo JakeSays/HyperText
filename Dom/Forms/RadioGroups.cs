@@ -26,6 +26,39 @@ internal static class RadioGroups
         return null;
     }
 
+    public static bool AreInSameGroup(InputElement button, InputElement other)
+    {
+        var key = new RadioGroupKey(button);
+        return button == other || (key.IsGroup && other.FieldKind is FieldKind.RadioButton && new RadioGroupKey(other).Equals(key));
+    }
+
+    // The buttons after a button in its group, or those before it, starting with the closest one. After the last one, the first one follows.
+    public static List<InputElement> FindNeighbors(InputElement button, bool isForward)
+    {
+        var after = new List<InputElement>();
+        var before = new List<InputElement>();
+        foreach (var other in GetOthers(button))
+        {
+            var isBefore = other.ComparePosition(button).HasFlag(TreePositions.Following);
+            if (isBefore)
+            {
+                before.Add(other);
+            }
+            else
+            {
+                after.Add(other);
+            }
+        }
+
+        after.AddRange(before);
+        if (!isForward)
+        {
+            after.Reverse();
+        }
+
+        return after;
+    }
+
     // The attribute of a single button makes the choice necessary for the whole group.
     public static bool IsRequired(InputElement button)
     {

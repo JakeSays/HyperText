@@ -1,0 +1,22 @@
+# The signs of Indic scripts that connect two consonants, from DerivedCoreProperties.txt of Unicode 17.0.0 (InCB=Linker).
+# Each line is the first and the last character. All numbers are hexadecimal.
+94D 94D
+9CD 9CD
+ACD ACD
+B4D B4D
+C4D C4D
+D4D D4D
+1039 1039
+17D2 17D2
+1A60 1A60
+1B44 1B44
+1BAB 1BAB
+A9C0 A9C0
+AAF6 AAF6
+10A3F 10A3F
+11133 11133
+113D0 113D0
+1193E 1193E
+11A47 11A47
+11A99 11A99
+11F42 11F42

@@ -56,18 +56,16 @@ internal sealed class SkiaFilters : IDisposable
             : GetFilter(filter.Inputs[0]);
         switch (filter)
         {
-            case ColorMatrixFilter matrix:
-                return Create(SKColorFilter.CreateColorMatrix(matrix.Matrix.AsSpan()), first, filter.Area);
+            case ColorMatrixFilter colors:
+                return Create(SKColorFilter.CreateColorMatrix(colors.Matrix.AsSpan()), first, filter.Area);
             case ColorTableFilter table:
                 var tableFilter = SKColorFilter.CreateTable(table.Alpha.AsSpan(), table.Red.AsSpan(), table.Green.AsSpan(), table.Blue.AsSpan());
                 return Create(tableFilter, first, filter.Area);
             case ColorSpaceFilter space:
-                return Create(
-                    space.IsLinearResult
-                        ? SKColorFilter.CreateSrgbToLinearGamma()
-                        : SKColorFilter.CreateLinearToSrgbGamma(),
-                    first,
-                    filter.Area);
+                var spaceFilter = space.IsLinearResult
+                    ? SKColorFilter.CreateSrgbToLinearGamma()
+                    : SKColorFilter.CreateLinearToSrgbGamma();
+                return Create(spaceFilter, first, filter.Area);
             case FloodFilter flood:
                 return Create(SKColorFilter.CreateBlendMode(ToSkia(flood.Color), SKBlendMode.Src), first, filter.Area);
             case BlurFilter blur:
@@ -97,6 +95,8 @@ internal sealed class SkiaFilters : IDisposable
                 return filter.Area is { } offsetArea
                     ? SKImageFilter.CreateOffset(offset.Offset.X, offset.Offset.Y, first, offsetArea.ToSkia())
                     : SKImageFilter.CreateOffset(offset.Offset.X, offset.Offset.Y, first);
+            case MatrixFilter matrix:
+                return SKImageFilter.CreateMatrix(matrix.Matrix.ToSkia(), new SKSamplingOptions(SKFilterMode.Linear), first);
             case TileFilter tile:
                 return SKImageFilter.CreateTile(tile.Source.ToSkia(), tile.Destination.ToSkia(), first);
             case TurbulenceFilter turbulence:

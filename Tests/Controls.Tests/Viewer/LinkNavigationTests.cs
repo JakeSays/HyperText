@@ -67,7 +67,8 @@ public sealed class LinkNavigationTests
     public Task OnlyVisibleLinksHaveTheFocus()
     {
         const string Markup = "<a href='#1'>a</a><a href='#2' style='display: none'>b</a><a href='#3' style='visibility: hidden'>c</a><a href='#4' tabindex='-1'>d</a>"
-            + "<a href='#5'></a><a href='#6' tabindex='2'>e</a><a href='#7' tabindex='1'>f</a><a name='x'>g</a><a href='#8' style='display: block; height: 9px'></a>";
+            + "<a href='#5'></a><a href='#6' tabindex='2'>e</a><a href='#7' tabindex='1'>f</a><a name='x'>g</a><a href='#8' style='display: block; height: 9px'></a>"
+            + "<p style='position: absolute; left: 0; width: 99999px; position-visibility: no-overflow'><a href='#9'>h</a></p>";
         return ViewerWindow.Run(Markup, window =>
         {
             window.Viewer.Focus();
@@ -84,6 +85,63 @@ public sealed class LinkNavigationTests
         {
             window.Viewer.Focus();
             Assert.Equal(["#1", "#2"], FindLinks(window));
+        });
+    }
+
+    // The property "reading-flow" can follow the order on the screen.
+    [Theory]
+    [InlineData("display: flex; flex-direction: row-reverse", "#1 #2 #3 #4")]
+    [InlineData("display: flex; flex-direction: row-reverse; reading-flow: flex-visual", "#3 #2 #1 #4")]
+    [InlineData("display: flex; flex-direction: row-reverse; reading-flow: flex-flow", "#1 #2 #3 #4")]
+    [InlineData("display: flex; flex-wrap: wrap-reverse; width: 60px; reading-flow: flex-visual", "#3 #2 #1 #4")]
+    [InlineData("display: flex; flex-wrap: wrap-reverse; width: 60px; reading-flow: flex-flow", "#1 #2 #3 #4")]
+    [InlineData("display: grid; grid-template: 'c b' 'a .'; reading-flow: grid-rows", "#3 #2 #1 #4")]
+    [InlineData("display: grid; grid-template: 'c b' 'a .'; reading-flow: grid-columns", "#3 #1 #2 #4")]
+    [InlineData("display: grid; grid-template: 'c b' 'a .'; reading-flow: grid-order", "#1 #2 #3 #4")]
+    [InlineData("display: grid; grid-template: 'c b' 'a .'; reading-flow: flex-visual", "#1 #2 #3 #4")]
+    [InlineData("reading-flow: source-order; --order: -1", "#3 #1 #2 #4")]
+    [InlineData("--order: -1", "#1 #2 #3 #4")]
+    public Task DocumentDefinesOrder(string style, string expected)
+    {
+        const string Items = "<p style='grid-area: a; width: 50px'><a href='#1'>one</a></p>"
+            + "<p style='grid-area: b; width: 50px'><a href='#2'>two</a></p>"
+            + "<div style='display: contents; reading-order: var(--order, 0)'><p style='grid-area: c; width: 50px'><a href='#3'>three</a></p></div>";
+        return ViewerWindow.Run($"<div style=\"{style}\">{Items}</div><a href='#4'>four</a>", window =>
+        {
+            window.Viewer.Focus();
+            Assert.Equal(expected, string.Join(' ', FindLinks(window)));
+        });
+    }
+
+    // The number of a link only counts inside of the box around it.
+    [Fact]
+    public Task NumberCountsInsideOfOrderedBox()
+    {
+        const string Markup = "<div style='display: flex; reading-flow: flex-flow'><p><a href='#1'>a</a><a href='#2' tabindex='1'>b</a></p><p><a href='#3'>c</a></p></div>"
+            + "<a href='#4' tabindex='2'>d</a>";
+        return ViewerWindow.Run(Markup, window =>
+        {
+            window.Viewer.Focus();
+            Assert.Equal(["#4", "#2", "#1", "#3"], FindLinks(window));
+        });
+    }
+
+    [Theory]
+    [InlineData("<div inert><a href='#1'>one</a></div>")]
+    [InlineData("<div style='interactivity: inert'><a href='#1'>one</a></div>")]
+    [InlineData("<div style='interactivity: inert'><p><a href='#1'>one</a></p></div>")]
+    public Task InertLinkDoesNotReact(string markup)
+    {
+        const double X = 5;
+        const double Y = 10;
+        return ViewerWindow.Run($"<style>p {{ margin: 0 }}</style>{markup}<a href='#2'>two</a>", window =>
+        {
+            window.Viewer.LinkActivated += static (_, e) => Assert.Fail(e.Address);
+            window.Click(X, Y);
+            window.Viewer.SelectAll();
+            Assert.Equal("two", window.Viewer.SelectedText);
+            window.Viewer.ClearSelection();
+            Assert.Equal(["#2"], FindLinks(window));
         });
     }
 

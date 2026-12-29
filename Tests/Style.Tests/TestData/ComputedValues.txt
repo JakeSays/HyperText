@@ -80,6 +80,9 @@ width	<p id=t style="width:12pt">	16px
 width	<p id=t style="font-size:20px;width:2em">	40px
 width	<html style="font-size:10px"><p id=t style="font-size:20px;width:2rem">	20px
 width	<p id=t style="width:50vw">	400px
+width,height	<p id=t style="width:10vi;height:10vb">	80px	60px
+width,height	<p id=t style="writing-mode:vertical-rl;width:10vb;height:10vi">	80px	60px
+width,height	<div style="writing-mode:vertical-rl"><p id=t style="writing-mode:horizontal-tb;width:10vb;height:10vi">	60px	80px
 width	<p id=t style="width:10vh">	60px
 width	<p id=t style="width:calc(50% - 10px)">	calc(50% - 10px)
 width	<p id=t style="width:calc(50% + 0px)">	50%
@@ -147,9 +150,15 @@ width,height	<p id=t style="writing-mode:vertical-lr;inline-size:3px">	auto	3px
 min-width,min-height	<p id=t>	auto	auto
 border-top-left-radius	<p id=t style="border-radius:10px 20px/5px">	10px 5px
 background-position-x,background-position-y	<p id=t style="background-position:right 10px bottom">	calc(100% - 10px)	100%
+background-position-x,background-position-y	<p id=t style="background-position:min(0%,100%) max(0%,100%)">	min(0%, 100%)	max(0%, 100%)
+width	<p id=t style="width:calc(10% + 20%)">	30%
+opacity	<p id=t style="opacity:min(10%,20%)">	0.1
 background-size	<p id=t style="background-size:10px,cover">	10px auto, cover
 box-shadow	<p id=t style="color:red;box-shadow:1px 1px">	rgb(255, 0, 0) 1px 1px 0px 0px
 width,font-size,border-top-width	<p id=t style="zoom:2;width:10px;border-top:1px solid">	10px	16px	1px
+font-size,line-height	<div style="line-height:20px"><p id=t style="zoom:2;font-size:2em;line-height:2lh">	32px	40px
+width	<style>html{zoom:2;font:10px/30px Arial}</style><div style="zoom:3"><p id=t style="width:1rlh">	30px
+width	<style>@property --a{syntax:"<length>";inherits:true;initial-value:0px}</style><div style="--a:10px;zoom:2"><p id=t style="zoom:2;width:var(--a)">	10px
 -webkit-text-decorations-in-effect	<u><b id=t style="text-decoration:line-through">	underline line-through
 -webkit-text-decorations-in-effect	<u><b id=t style="display:inline-block">	none
 # Old attributes

@@ -1,0 +1,60 @@
+<img src=a>	a
+<img src=''>	
+<img>	
+<img src=a srcset='b 1x, c 2x'>	b
+<img src=a srcset='b 2x'>	a
+<img src=a srcset='b .5x, c 3x'>	a
+<img src=a srcset='b .5x'>	a
+<img srcset='b 2x, c 1.5x'>	c
+<img srcset='b, c 2x'>	b
+<img srcset='b,c 2x'>	b,c
+<img srcset='b, c'>	b
+<img srcset='b 1x, c 1x'>	b
+<img src=a srcset='b 0x'>	a
+<img src=a srcset='b -1x'>	a
+<img src=a srcset='b 1x 2x, c 2x'>	a
+<img src=a srcset='b 1y, c 3x'>	a
+<img src=a srcset='b (1x, 2x), c 2x'>	a
+<img src=a srcset=',,, b 1x,,'>	b
+<img src=a srcset='b 1e0x'>	b
+<img src=a srcset='b 1.x'>	a
+<img src=a srcset='b +1x'>	a
+<img src=a srcset='data:,x 1x, c 2x'>	data:,x
+<img src=a srcset='b&#9;1x&#10;,&#12;c 2x'>	b
+<img src=a sizes=100px srcset='b 100w, c 200w'>	b
+<img src=a sizes=100px srcset='b 50w, c 99w, d 150w'>	d
+<img src=a sizes=100px srcset='b 50w, c 60w'>	c
+<img src=a sizes=100px srcset='b 300w, c 400w'>	b
+<img src=a sizes=100px srcset='b 100w, c 1x'>	b
+<img src=a sizes=100px srcset='b 1x, c 100w'>	b
+<img src=a sizes=100px srcset='b 0w, c 200w'>	c
+<img src=a sizes=100px srcset='b 100w 50h, c 200w'>	b
+<img src=a sizes=100px srcset='b 50h'>	a
+<img src=a sizes=100px srcset='b 100.5w'>	a
+<img src=a sizes='(min-width: 1px) 50px, 200px' srcset='b 50w, c 200w'>	b
+<img src=a sizes='print 50px, 200px' srcset='b 50w, c 200w'>	c
+<img src=a sizes='x, 50px' srcset='b 50w, c 200w'>	b
+<img src=a sizes='-5px, 50px' srcset='b 50w, c 200w'>	b
+<img src=a sizes='50%, 50px' srcset='b 50w, c 200w'>	b
+<img src=a sizes='calc(25px * 2)' srcset='b 50w, c 200w'>	b
+<img src=a sizes='min(50px, 300px)' srcset='b 50w, c 200w'>	b
+<img src=a sizes='2em' srcset='b 32w, c 200w'>	b
+<img src=a sizes='0' srcset='b 32w, c 200w'>	b
+<img src=a width=50 srcset='b 50w, c 100000w'>	c
+<picture><source srcset=b><img src=a></picture>	b
+<picture><source><img src=a></picture>	a
+<picture><source srcset=''><img src=a></picture>	a
+<picture><source media=print srcset=b><source media=screen srcset=c><img src=a></picture>	c
+<picture><source media='(min-width: 1px)' srcset='b 1x, c 2x'><img src=a></picture>	b
+<picture><source media=nonsense srcset=b><img src=a></picture>	a
+<picture><source type=image/nonsense srcset=b><source type=image/png srcset=c><img src=a></picture>	c
+<picture><source type='image/gif; a=b' srcset=b><img src=a></picture>	b
+<picture><source type=video/mp4 srcset=b><img src=a></picture>	a
+<picture><img src=a><source srcset=b></picture>	a
+<picture><div><source srcset=b></div><img src=a></picture>	a
+<picture><source srcset=b><div><img src=a></div></picture>	a
+<picture><source sizes=50px srcset='b 50w, c 200w'><img src=a sizes=200px></picture>	b
+<picture><source srcset='b 50w, c 100000w'><img src=a sizes=50px></picture>	c
+<picture><source src=b><img src=a></picture>	a
+<picture><p></p><source srcset=b><img src=a></picture>	b
+<picture><source srcset=b><source srcset=c><img src=a></picture>	b

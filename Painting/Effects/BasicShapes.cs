@@ -53,8 +53,8 @@ internal static class BasicShapes
     {
         return shape switch
         {
-            CssInsetValue inset => CreateInset(inset, box),
-            CssEllipseValue ellipse => CreateEllipse(ellipse, box),
+            CssInsetValue inset => CreateInset(inset, box).CreatePath(),
+            CssEllipseValue ellipse => CreateEllipse(ellipse, FindCenter(ellipse, box.Size), box),
             CssPolygonValue polygon => CreatePolygon(polygon, box),
             CssPathValue path => PaintPath.Create(SvgPathNormalizer.Normalize(path.Segments))
                 .WithRule(path.IsEvenOdd)
@@ -64,6 +64,43 @@ internal static class BasicShapes
                 .Transform(Matrix3x2.CreateTranslation(box.TopLeft)),
             _ => throw new ArgumentException($"The value '{shape}' is not a shape.", nameof(shape)),
         };
+    }
+
+    public static RoundedRect CreateInset(CssInsetValue inset, PaintRect box)
+    {
+        var left = Resolve(inset.Distances.Left, box.Width);
+        var top = Resolve(inset.Distances.Top, box.Height);
+        var width = float.Max(box.Width - left - Resolve(inset.Distances.Right, box.Width), 0);
+        var height = float.Max(box.Height - top - Resolve(inset.Distances.Bottom, box.Height), 0);
+        var rect = PaintRect.FromSize(box.Left + left, box.Top + top, width, height);
+        if (inset.Corners is not { } corners)
+        {
+            return new RoundedRect(rect);
+        }
+
+        var radii = new CornerRadii(
+            FindRadius(corners.Horizontal.Top, corners.Vertical.Top, box.Size),
+            FindRadius(corners.Horizontal.Right, corners.Vertical.Right, box.Size),
+            FindRadius(corners.Horizontal.Bottom, corners.Vertical.Bottom, box.Size),
+            FindRadius(corners.Horizontal.Left, corners.Vertical.Left, box.Size));
+        return new RoundedRect(rect, radii).ConstrainRadii();
+    }
+
+    // The center of a circle or an ellipse in a box of this size
+    public static Vector2 FindCenter(CssEllipseValue ellipse, Vector2 size)
+    {
+        return ellipse.Center is { } point
+            ? FindPoint(point, size)
+            : size / 2;
+    }
+
+    public static Vector2 FindRadii(CssEllipseValue ellipse, Vector2 center, Vector2 size)
+    {
+        return ellipse.RadiusY is { } radiusY
+            ? new Vector2(
+                FindRadius(ellipse.RadiusX, center, size, center.X, size.X),
+                FindRadius(radiusY, center, size, center.Y, size.Y))
+            : new Vector2(FindCircleRadius(ellipse.RadiusX, center, size));
     }
 
     // A place in a box of this size
@@ -77,41 +114,15 @@ internal static class BasicShapes
         return StyleLength.Create(length).ToSingle(percentageBase);
     }
 
-    private static PaintPath CreateInset(CssInsetValue inset, PaintRect box)
-    {
-        var left = Resolve(inset.Distances.Left, box.Width);
-        var top = Resolve(inset.Distances.Top, box.Height);
-        var width = float.Max(box.Width - left - Resolve(inset.Distances.Right, box.Width), 0);
-        var height = float.Max(box.Height - top - Resolve(inset.Distances.Bottom, box.Height), 0);
-        var rect = PaintRect.FromSize(box.Left + left, box.Top + top, width, height);
-        if (inset.Corners is not { } corners)
-        {
-            return PaintPath.CreateRectangle(rect);
-        }
-
-        var radii = new CornerRadii(
-            FindRadius(corners.Horizontal.Top, corners.Vertical.Top, box.Size),
-            FindRadius(corners.Horizontal.Right, corners.Vertical.Right, box.Size),
-            FindRadius(corners.Horizontal.Bottom, corners.Vertical.Bottom, box.Size),
-            FindRadius(corners.Horizontal.Left, corners.Vertical.Left, box.Size));
-        return PaintPath.CreateRounded(new RoundedRect(rect, radii).ConstrainRadii());
-    }
-
     private static Vector2 FindRadius(CssValue horizontal, CssValue vertical, Vector2 size)
     {
         return new Vector2(Resolve(horizontal, size.X), Resolve(vertical, size.Y));
     }
 
-    private static PaintPath CreateEllipse(CssEllipseValue ellipse, PaintRect box)
+    // The center is relative to the box.
+    public static PaintPath CreateEllipse(CssEllipseValue ellipse, Vector2 center, PaintRect box)
     {
-        var center = ellipse.Center is { } point
-            ? FindPoint(point, box.Size)
-            : box.Size / 2;
-        var radius = ellipse.RadiusY is { } radiusY
-            ? new Vector2(
-                FindRadius(ellipse.RadiusX, center, box.Size, center.X, box.Width),
-                FindRadius(radiusY, center, box.Size, center.Y, box.Height))
-            : new Vector2(FindCircleRadius(ellipse.RadiusX, center, box.Size));
+        var radius = FindRadii(ellipse, center, box.Size);
         center += box.TopLeft;
         return PaintPath.CreateEllipse(new PaintRect(center.X - radius.X, center.Y - radius.Y, center.X + radius.X, center.Y + radius.Y));
     }
@@ -214,8 +225,11 @@ internal static class BasicShapes
                 var start = corner + (incoming * distance);
                 var end = corner + (outgoing * distance);
                 var isClockwise = (incoming.X * outgoing.Y) - (incoming.Y * outgoing.X) < 0;
+                var direction = isClockwise
+                    ? 1
+                    : 0;
                 segments.Add(new SvgPathSegment('L', [start.X, start.Y]));
-                segments.Add(new SvgPathSegment('A', [usedRadius, usedRadius, 0, 0, isClockwise ? 1 : 0, end.X, end.Y]));
+                segments.Add(new SvgPathSegment('A', [usedRadius, usedRadius, 0, 0, direction, end.X, end.Y]));
                 return;
             }
         }

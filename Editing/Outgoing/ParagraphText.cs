@@ -2,13 +2,15 @@ using System;
 using System.Text;
 using Std.Html.Dom;
 using Std.Html.Dom.Elements;
+using Std.Html.Dom.MathMl;
 using Std.Html.Editing.Content;
+using Std.Html.Layout.Formulas;
 using Text = Std.Html.Dom.Text;
 
 namespace Std.Html.Editing.Outgoing;
 
-// The characters of a paragraph for a plain text. Each link has its address behind it, and each picture is represented by its
-// description.
+// The characters of a paragraph for a plain text. Each link has its address behind it, each picture is represented by its
+// description, and each formula is in one line.
 internal sealed class ParagraphText
 {
     private const string SafeProtocol = "https://";
@@ -81,6 +83,9 @@ internal sealed class ParagraphText
                 break;
             case ImageElement image when image.GetAttribute(HtmlAttribute.Alt) is { } description && !string.IsNullOrWhiteSpace(description):
                 _output.Append('[').Append(description.Trim()).Append(']');
+                break;
+            case MathMlElement formula:
+                _output.Append(FormulaText.Create(formula));
                 break;
             default:
                 break;

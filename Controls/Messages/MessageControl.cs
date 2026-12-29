@@ -4,10 +4,11 @@ using Avalonia.Controls;
 using Avalonia.Layout;
 using Avalonia.Media;
 using Std.Html.Controls.Editor;
+using Std.Html.Controls.Fields;
 using Std.Html.Controls.Viewer;
 using Std.Html.Dom;
+using Std.Html.Layout.Scrolling;
 using Std.Html.Painting.Display;
-using Std.Html.Painting.Fonts;
 using Std.Html.Painting.Pages;
 using ResourceProvider = Std.Html.Controls.Resources.ResourceProvider;
 
@@ -117,6 +118,20 @@ public abstract partial class MessageControl : Control
     }
 
     /// <summary>
+    /// The words that form fields contain in addition to the content of the message. A host replaces them to translate them.
+    /// </summary>
+    public FieldLabels FieldLabels
+    {
+        get;
+        set
+        {
+            field = value;
+            InvalidateMeasure();
+            InvalidateVisual();
+        }
+    } = new();
+
+    /// <summary>
     /// The address of the link under the mouse, or null. An application should display it, because the text of a link can
     /// contain another address.
     /// </summary>
@@ -136,6 +151,9 @@ public abstract partial class MessageControl : Control
 
     // The page from the last layout, or null before the first one
     private protected RenderedPage? CurrentPage => _message?.Page;
+
+    // Whether the user can fill out forms.
+    private protected virtual bool FieldsEnabled => false;
 
     // Whether the document has not changed since the last layout.
     private bool IsPageUpToDate => _message is { Document: { } document, Page: not null } && document.ChangeCount == _pageChangeCount;
@@ -158,6 +176,10 @@ public abstract partial class MessageControl : Control
     {
         AffectsMeasure<MessageControl>(ZoomProperty, DefaultFontFamilyProperty, DefaultFontSizeProperty, UserStyleSheetProperty);
         AffectsMeasure<MessageControl>(ColorSchemeProperty, UnsupportedDarkModeProperty, DarkBackgroundProperty, DarkTextProperty);
+        AffectsMeasure<MessageControl>(PlayAnimationsProperty, AnimationLoopCountProperty);
+        AffectsRender<MessageControl>(PlayAnimationsProperty, AnimationLoopCountProperty);
+        AffectsMeasure<MessageControl>(OverlayScrollBarsProperty);
+        AffectsRender<MessageControl>(OverlayScrollBarsProperty);
         AffectsRender<MessageControl>(ZoomProperty, DefaultFontFamilyProperty, DefaultFontSizeProperty, UserStyleSheetProperty);
         AffectsRender<MessageControl>(ColorSchemeProperty, UnsupportedDarkModeProperty, DarkBackgroundProperty, DarkTextProperty);
         ClipToBoundsProperty.OverrideDefaultValue<MessageControl>(true);
@@ -168,7 +190,9 @@ public abstract partial class MessageControl : Control
     private protected MessageControl()
     {
         _animations = new AnimationPlayer(InvalidateVisual);
-        LayoutUpdated += (_, _) => FollowScrollAnchor();
+        _frameTimer.Tick += (_, _) => DrawFrame();
+        LayoutUpdated += (_, _) => OnLayoutUpdated();
+        StartTouch();
     }
 
     /// <summary>Draws the visible part of the message.</summary>
@@ -179,6 +203,7 @@ public abstract partial class MessageControl : Control
         {
             var area = new Rect(Bounds.Size);
             context.Custom(new PageDrawOperation(area, page.DisplayList, _markList, TopList, GetScaling(), _animations.Version));
+            StartAnimations(_message);
         }
     }
 
@@ -199,10 +224,12 @@ public abstract partial class MessageControl : Control
         RequestFiles(_message);
         var page = RenderPage(_message, _settings);
         _pageChangeCount = _message.Document.ChangeCount;
+        _isFollowingScroller = false;
         if (page != previousPage)
         {
             UpdateMarks();
             OnPageChanged();
+            Peer?.ScheduleUpdate();
         }
 
         var scaling = _settings.Scaling;
@@ -233,6 +260,7 @@ public abstract partial class MessageControl : Control
     {
         _displayedPage = _message?.Page;
         _displayedScaling = _settings?.Scaling ?? 1;
+        ArrangePeers(finalSize);
         return finalSize;
     }
 
@@ -272,6 +300,24 @@ public abstract partial class MessageControl : Control
             : _message?.Render(_settings ?? CreateSettings(Bounds.Width));
     }
 
+    // Runs after each layout of the window.
+    private void OnLayoutUpdated()
+    {
+        FollowScrollAnchor();
+        UpdateVisibleArea();
+        MoveMarkGroups();
+        if (_hasScrolledBox && _scrollbarPress is null)
+        {
+            _hasScrolledBox = false;
+            RepeatHover();
+        }
+
+        if (_isDrawnHidden && IsEffectivelyVisible)
+        {
+            InvalidateVisual();
+        }
+    }
+
     // Everything has a new place after a layout.
     private protected virtual void OnPageChanged()
     {
@@ -293,6 +339,9 @@ public abstract partial class MessageControl : Control
             _viewport = size;
             InvalidateMeasure();
         }
+
+        UpdateVisibleArea();
+        RepeatHover();
     }
 
     private static bool IsPositive(double number)
@@ -319,7 +368,24 @@ public abstract partial class MessageControl : Control
             : TopLevel.GetTopLevel(this)?.ClientSize.Height ?? FallbackHeight;
         var palette = CreatePalette();
         var isDark = ColorScheme is ColorScheme.Dark && (palette is null || SupportsDarkDesigns);
-        var fonts = new FontSettings(DefaultFontFamily);
-        return new PageSettings(width, height, GetScaling(), Zoom, isDark, palette, fonts, DefaultFontSize, UserStyleSheet);
+        var fonts = ApplicationFont.CreateSettings(DefaultFontFamily);
+        var scrollbarKind = OverlayScrollBars
+            ? ScrollbarKind.Overlay
+            : ScrollbarKind.Standard;
+        return new PageSettings(
+            width,
+            height,
+            GetScaling(),
+            Zoom,
+            isDark,
+            palette,
+            fonts,
+            DefaultFontSize,
+            UserStyleSheet,
+            PlayAnimations,
+            AnimationLoopCount,
+            scrollbarKind,
+            FieldsEnabled,
+            FieldLabels.Texts);
     }
 }

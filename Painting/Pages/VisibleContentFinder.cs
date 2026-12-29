@@ -11,9 +11,11 @@ using Std.Html.Layout.Boxes;
 using Std.Html.Layout.Fragments;
 using Std.Html.Layout.Geometry;
 using Std.Html.Layout.Inline;
+using Std.Html.Painting.Backgrounds;
 using Std.Html.Painting.Effects;
 using Std.Html.Painting.Geometry;
 using Std.Html.Painting.Layers;
+using Std.Html.Painting.Planes;
 using Std.Html.Style;
 using Std.Html.Style.Values;
 
@@ -55,13 +57,13 @@ internal sealed class VisibleContentFinder
         var finder = new VisibleContentFinder(page.Tree.PageScale);
 
         // The user cannot scroll to anything before the start of the page.
-        finder.AddBox(page.Root, default, Matrix4x4.Identity, new PaintRect(0, 0, Infinity, Infinity));
+        finder.AddBox(page.Root, default, PlaneTransform.Container, new PaintRect(0, 0, Infinity, Infinity));
         finder.AddCoveredTexts();
         return finder._content;
     }
 
-    // The clip is in the coordinates of the page, and the offset is in those before the matrix.
-    private void AddBox(BoxFragment box, PhysicalOffset offset, Matrix4x4 matrix, PaintRect clip)
+    // The clip is in the coordinates of the page, and the offset is in those of the plane.
+    private void AddBox(BoxFragment box, PhysicalOffset offset, PlaneTransform outerPlane, PaintRect clip)
     {
         if (!RuntimeHelpers.TryEnsureSufficientExecutionStack())
         {
@@ -70,12 +72,9 @@ internal sealed class VisibleContentFinder
         }
 
         var rect = new PhysicalRect(offset, box.Size);
-        var style = box.Style;
-        if (box.Node is LayoutBox && StackingRules.HasTransform(style))
-        {
-            matrix = TransformFactory.Create(style, rect) * matrix;
-        }
-
+        var plane = outerPlane.Enter(box, offset);
+        var matrix = plane.FlatMatrix;
+        var isHidden = plane.IsHidden || plane.IsSingular;
         if (BoxClips.FindClip(box, offset) is { } ownClip)
         {
             clip = clip.Intersect(ownClip.Rect.Transform(matrix));
@@ -90,7 +89,7 @@ internal sealed class VisibleContentFinder
 
         // The size of a missing image is not known.
         var isVisible = area.IsEmpty || area.Intersects(clip);
-        if (isVisible && IsDrawn(box.Node))
+        if (isVisible && !isHidden && IsDrawn(box.Node))
         {
             _content.Nodes.Add(box.Node);
         }
@@ -98,7 +97,7 @@ internal sealed class VisibleContentFinder
         clip = LimitToOverflow(box, offset, matrix, clip);
         foreach (var child in box.Children)
         {
-            AddBox(child.Fragment, offset + child.Offset, matrix, clip);
+            AddBox(child.Fragment, offset + child.Offset, plane, clip);
         }
 
         var lineHeight = LayoutUnit.Zero;
@@ -109,7 +108,11 @@ internal sealed class VisibleContentFinder
                 case LineItemKind.Line:
                     lineHeight = item.Rect.Size.Height;
                     break;
+                case LineItemKind.Annotation:
                 case LineItemKind.GeneratedText:
+                    break;
+                case LineItemKind.Text when !item.IsHidden && isHidden:
+                    AddHiddenLine(item, lineHeight);
                     break;
                 case LineItemKind.Text when !item.IsHidden:
                     AddText(item, lineHeight, offset, matrix, clip);
@@ -117,7 +120,7 @@ internal sealed class VisibleContentFinder
                 case LineItemKind.Text:
                     break;
                 case LineItemKind.Box when item is { IsHidden: false, Box: { IsInlineBox: false } innerBox }:
-                    AddBox(innerBox, offset + item.Rect.Offset, matrix, clip);
+                    AddBox(innerBox, offset + item.Rect.Offset, plane, clip);
                     break;
                 case LineItemKind.Box:
                     break;
@@ -220,7 +223,7 @@ internal sealed class VisibleContentFinder
             return clip;
         }
 
-        var target = new BoxEffectTarget(element, box.Style, rect, box.Borders, box.Padding, null);
+        var target = new BoxEffectTarget(element, box.Style, new BackgroundArea(rect, box.Borders, box.Padding), null);
         return EffectPainter.FindClipShape(target, box.Style.Effect.ClipPath) is { } path
             ? clip.Intersect(path.FindBounds().Transform(matrix))
             : clip;
@@ -263,7 +266,7 @@ internal sealed class VisibleContentFinder
 
     private bool IsDrawn(LayoutNode node)
     {
-        return node.Style.Text.Visibility is CssValueKeyword.Visible && FindOpacity(node) >= MinimumOpacity;
+        return node.IsVisible && FindOpacity(node) >= MinimumOpacity;
     }
 
     // The product of the opacities of a box and of all boxes around it. Anonymous boxes only copy inherited properties.
@@ -357,7 +360,7 @@ internal sealed class VisibleContentFinder
         for (var node = item.Node.Parent; node is not null; node = node.Parent)
         {
             var background = node.Style.Background;
-            if (HasImage(background.BackgroundImage) || IsLimitedToText(background.BackgroundClip))
+            if (HasImage(background.BackgroundImage) || HasImage(node.Style.Border.BorderImageSource) || IsLimitedToText(background.BackgroundClip))
             {
                 return false;
             }

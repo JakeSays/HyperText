@@ -6,9 +6,9 @@
 // Modifications Copyright (c) Jake Helfert.
 
 using System.Numerics;
-using Std.Html.Css;
 using Std.Html.Dom.Svg;
 using Std.Html.Layout.Boxes;
+using Std.Html.Layout.Styles;
 using Std.Html.Painting.Display;
 using Std.Html.Painting.Geometry;
 using Std.Html.Painting.Images;
@@ -46,15 +46,7 @@ internal sealed class SvgImage : SvgNode
             return null;
         }
 
-        var zoom = Style.EffectiveZoom;
-        var size = _bounds.Size;
-        if (_aspectRatio.Alignment is SvgAlignment.None)
-        {
-            // An SVG file first gets its natural size, and is distorted after that.
-            size = _file.CreateContent(1).FindSize(size);
-        }
-
-        if (_file.GetImage(size * zoom, zoom, Style.IsDark) is not { } image)
+        if (FindImage(_file) is not { } image)
         {
             return null;
         }
@@ -66,7 +58,22 @@ internal sealed class SvgImage : SvgNode
             SvgViewBoxes.FitImage(_aspectRatio, ref source, ref destination);
         }
 
-        return new ImageStep(image, source, destination, Style.Shape.ImageRendering is CssValueKeyword.Pixelated);
+        return new ImageStep(image, source, destination, Style.HasSharpPixels);
+    }
+
+    private PaintImage? FindImage(ImageFile file)
+    {
+        var zoom = Style.EffectiveZoom;
+        if (_aspectRatio.Alignment is not SvgAlignment.None || file is not SvgFileView drawing)
+        {
+            return file.GetImage(_bounds.Size * zoom, zoom, Style.IsDark);
+        }
+
+        // An SVG file first gets its natural size, and is distorted after that.
+        var size = file.CreateContent(1).FindSize(_bounds.Size);
+        return size is { X: > 0, Y: > 0 }
+            ? drawing.GetImage(size * zoom, _bounds.Size / size, zoom, Style.IsDark)
+            : null;
     }
 
     private Vector2 FindSize(ReplacedContent? content)

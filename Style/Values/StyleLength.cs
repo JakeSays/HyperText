@@ -124,7 +124,7 @@ internal readonly struct StyleLength : IEquatable<StyleLength>
             && Keyword == other.Keyword
             && Number == other.Number
             && Percentage == other.Percentage
-            && _calculation == other._calculation;
+            && AreEqual(_calculation, other._calculation);
     }
 
     public override bool Equals(object? obj)
@@ -134,7 +134,7 @@ internal readonly struct StyleLength : IEquatable<StyleLength>
 
     public override int GetHashCode()
     {
-        return HashCode.Combine(Kind, Keyword, Number, Percentage, _calculation);
+        return HashCode.Combine(Kind, Keyword, Number, Percentage);
     }
 
     public override string ToString()
@@ -150,6 +150,14 @@ internal readonly struct StyleLength : IEquatable<StyleLength>
     public static bool operator !=(StyleLength left, StyleLength right)
     {
         return !left.Equals(right);
+    }
+
+    // Each element has its own object, even if the calculation is the same.
+    private static bool AreEqual(CssMathValue? first, CssMathValue? second)
+    {
+        return first is null || second is null
+            ? first == second
+            : CssValue.AreEqual(first, second);
     }
 
     // In "calc-size()", only the first argument matters. It is often a word such as "auto".

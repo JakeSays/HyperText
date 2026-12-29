@@ -10,6 +10,7 @@ internal static class LanguageRange
 
     public static bool Matches(string range, string language)
     {
+        // Only an empty range matches an unknown language.
         if (range.Length == 0 || language.Length == 0)
         {
             return range.Length == language.Length;
@@ -17,6 +18,11 @@ internal static class LanguageRange
 
         var rangeParts = range.Split(Separator);
         var languageParts = language.Split(Separator);
+        if (!AreValid(rangeParts, true) || !AreValid(languageParts, false))
+        {
+            return false;
+        }
+
         if (rangeParts[0] is not Any && !AreEqual(rangeParts[0], languageParts[0]))
         {
             return false;
@@ -25,8 +31,15 @@ internal static class LanguageRange
         var languageIndex = 1;
         foreach (var part in rangeParts.AsSpan(1))
         {
+            // A part that can be anything still has to exist.
             if (part is Any)
             {
+                if (languageIndex == languageParts.Length)
+                {
+                    return false;
+                }
+
+                languageIndex++;
                 continue;
             }
 
@@ -48,6 +61,38 @@ internal static class LanguageRange
             }
 
             languageIndex++;
+        }
+
+        return true;
+    }
+
+    // The first part consists of letters, and the others can also contain digits. Something else is not a language.
+    private static bool AreValid(string[] parts, bool allowsAny)
+    {
+        const int MaximumLength = 8;
+        for (var i = 0; i < parts.Length; i++)
+        {
+            var part = parts[i];
+            if (part is Any && allowsAny)
+            {
+                continue;
+            }
+
+            if (part.Length is 0 or > MaximumLength)
+            {
+                return false;
+            }
+
+            foreach (var character in part)
+            {
+                var isValid = i == 0
+                    ? char.IsAsciiLetter(character)
+                    : char.IsAsciiLetterOrDigit(character);
+                if (!isValid)
+                {
+                    return false;
+                }
+            }
         }
 
         return true;

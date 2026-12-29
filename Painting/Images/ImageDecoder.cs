@@ -1,14 +1,25 @@
 using System;
 using SkiaSharp;
+using Std.Html.Painting.Images.Avif;
+using Std.Html.Style.Images;
 
 namespace Std.Html.Painting.Images;
 
 // Turns the bytes of a file into an image.
 internal static class ImageDecoder
 {
+    public static ImageFormats Formats { get; } = new(static () => Dav1dLibrary.Current is not null);
+
     // The result is null if the format is unknown, the file is damaged, or the image has too many pixels.
     public static BitmapFile? Decode(ReadOnlySpan<byte> file, long maximumPixelCount)
     {
+        if (AvifFileReader.IsAvif(file))
+        {
+            return AvifFrameDecoder.Create(file, maximumPixelCount) is { } avifDecoder
+                ? CreateFile(avifDecoder)
+                : null;
+        }
+
         using var data = SKData.CreateCopy(file);
         var codec = SKCodec.Create(data);
 
@@ -27,10 +38,14 @@ internal static class ImageDecoder
 
         using (codec)
         {
+            var origin = codec.EncodedFormat is SKEncodedImageFormat.Png
+                ? ExifDirection.FindInPng(file)
+                : codec.EncodedOrigin;
+
             // If the animation is damaged, the file still contains a picture for programs that do not know animations.
-            return PngAnimationReader.Read(file, codec.EncodedOrigin) is { } decoder && CreateFile(decoder) is { } image
+            return PngAnimationReader.Read(file, origin) is { } decoder && CreateFile(decoder) is { } image
                 ? image
-                : DecodeSinglePicture(codec);
+                : DecodeSinglePicture(codec, data, origin);
         }
     }
 
@@ -57,22 +72,37 @@ internal static class ImageDecoder
         }
 
         var animation = decoder.Durations.Length > 1
-            ? new ImageAnimation(decoder, firstFrame)
+            ? new FrameAnimation(decoder, firstFrame)
             : null;
-        return new BitmapFile(firstFrame, animation);
+        return new BitmapFile(firstFrame, animation, origin: decoder.Origin);
     }
 
-    private static BitmapFile? DecodeSinglePicture(SKCodec codec)
+    private static BitmapFile? DecodeSinglePicture(SKCodec codec, SKData file, SKEncodedOrigin origin)
     {
         using var colorSpace = SKColorSpace.CreateSrgb();
         var targetInfo = new SKImageInfo(codec.Info.Width, codec.Info.Height, SKColorType.Rgba8888, SKAlphaType.Premul, colorSpace);
         using var bitmap = new SKBitmap(targetInfo);
-        return HasPixels(codec.GetPixels(targetInfo, bitmap.GetPixels()))
-            ? new BitmapFile(CreateImage(bitmap, codec.EncodedOrigin))
+        var result = codec.GetPixels(PngColors.FindFormat(file.AsSpan(), targetInfo), bitmap.GetPixels());
+        if (!HasPixels(result))
+        {
+            return null;
+        }
+
+        var jpegFile = result is SKCodecResult.Success && IsPlainJpeg(codec)
+            ? SKImage.FromEncodedData(file)
             : null;
+        return new BitmapFile(CreateImage(bitmap, origin), null, jpegFile, origin);
     }
 
-    // A camera stores in the file how the user held it. Returns null if the picture already is upright.
+    // Whether other programs display the file like we do, even if they ignore the information about its colors and its direction.
+    private static bool IsPlainJpeg(SKCodec codec)
+    {
+        return codec.EncodedFormat is SKEncodedImageFormat.Jpeg
+            && codec.EncodedOrigin is SKEncodedOrigin.TopLeft
+            && codec.Info.ColorSpace is null or { IsSrgb: true };
+    }
+
+    // Returns null if the picture already is upright.
     private static SKBitmap? Turn(SKBitmap bitmap, SKEncodedOrigin origin)
     {
         if (origin is SKEncodedOrigin.TopLeft)
@@ -82,26 +112,14 @@ internal static class ImageDecoder
 
         var width = bitmap.Width;
         var height = bitmap.Height;
-        var swapsSides = origin is SKEncodedOrigin.LeftTop or SKEncodedOrigin.RightTop or SKEncodedOrigin.RightBottom or SKEncodedOrigin.LeftBottom;
-        var matrix = origin switch
-        {
-            SKEncodedOrigin.TopLeft => SKMatrix.Identity,
-            SKEncodedOrigin.TopRight => new SKMatrix(-1, 0, width, 0, 1, 0, 0, 0, 1),
-            SKEncodedOrigin.BottomRight => new SKMatrix(-1, 0, width, 0, -1, height, 0, 0, 1),
-            SKEncodedOrigin.BottomLeft => new SKMatrix(1, 0, 0, 0, -1, height, 0, 0, 1),
-            SKEncodedOrigin.LeftTop => new SKMatrix(0, 1, 0, 1, 0, 0, 0, 0, 1),
-            SKEncodedOrigin.RightTop => new SKMatrix(0, -1, height, 1, 0, 0, 0, 0, 1),
-            SKEncodedOrigin.RightBottom => new SKMatrix(0, -1, height, -1, 0, width, 0, 0, 1),
-            SKEncodedOrigin.LeftBottom => new SKMatrix(0, 1, 0, -1, 0, width, 0, 0, 1),
-            _ => SKMatrix.Identity,
-        };
-        var turnedInfo = swapsSides
+        var matrix = PictureDirection.GetMatrix(origin, width, height);
+        var turnedInfo = PictureDirection.SwapsSides(origin)
             ? bitmap.Info.WithSize(height, width)
             : bitmap.Info;
         var turned = new SKBitmap(turnedInfo);
         using var canvas = new SKCanvas(turned);
         canvas.Clear();
-        canvas.SetMatrix(matrix);
+        canvas.SetMatrix(new SKMatrix(matrix.M11, matrix.M21, matrix.M31, matrix.M12, matrix.M22, matrix.M32, 0, 0, 1));
         canvas.DrawBitmap(bitmap, 0, 0);
         return turned;
     }

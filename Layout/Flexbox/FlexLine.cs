@@ -13,14 +13,14 @@ internal sealed class FlexLine
 {
     public List<FlexItem> Items { get; }
 
-    // The sum of the sizes that the items would have without any distribution of the free space
+    // The sum of the sizes that the items would have before the distribution of the free space
     public LayoutUnit HypotheticalSize { get; }
 
     public LayoutUnit FreeSpace { get; set; }
 
     public LayoutUnit CrossSize { get; set; }
 
-    // The largest distance of a baseline from the start of the line, or null without any item that aligns with it
+    // The largest distance of a baseline from the start of the line, or null if none of the items aligns with it
     public LayoutUnit? MajorBaseline { get; set; }
 
     // The same for the items that count from the end of the line

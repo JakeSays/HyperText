@@ -4,6 +4,7 @@ using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Layout;
 using Avalonia.VisualTree;
+using Std.Html.Layout.Geometry;
 using Vector = Avalonia.Vector;
 
 namespace Std.Html.Controls.Messages;
@@ -12,6 +13,12 @@ namespace Std.Html.Controls.Messages;
 // that only moves to the side.
 public abstract partial class MessageControl
 {
+    // Whether the next layout is only necessary because an animation follows the scroll position
+    private bool _isFollowingScroller;
+
+    // The position of the container after the control has moved it to a certain place, for example because of a link
+    private double? _jumpPosition;
+
     // Returns the closest container that can move the message in a direction.
     private protected ScrollViewer? FindScroller(Orientation direction)
     {
@@ -37,17 +44,84 @@ public abstract partial class MessageControl
         return visibility is not ScrollBarVisibility.Disabled;
     }
 
-    // Moves a height of the message to the upper edge of the container.
-    private void ScrollTo(double top)
+    // Tells the message which part of it the user sees, because animations can depend on this.
+    private void UpdateVisibleArea()
     {
-        if (FindScroller(Orientation.Vertical) is { Content: Visual content } scroller
-            && this.TranslatePoint(new Point(0, top), content) is { } point)
+        if (_message is null || _settings is not { } settings || FindVisibleArea() is not { } area)
         {
-            scroller.Offset = scroller.Offset.WithY(Math.Clamp(point.Y, 0, scroller.ScrollBarMaximum.Y));
+            return;
+        }
+
+        var offset = new PhysicalOffset(LayoutUnit.FromPixels(area.X * settings.Scaling), LayoutUnit.FromPixels(area.Y * settings.Scaling));
+        var size = new PhysicalSize(LayoutUnit.FromPixels(area.Width * settings.Scaling), LayoutUnit.FromPixels(area.Height * settings.Scaling));
+        var isJump = FindScroller(Orientation.Vertical)?.Offset.Y == _jumpPosition;
+        if (!isJump)
+        {
+            // The user can return to the same place later.
+            _jumpPosition = null;
+        }
+
+        if (_message.ChangeVisibleArea(new PhysicalRect(offset, size), isJump))
+        {
+            _isFollowingScroller = true;
+            InvalidateMeasure();
+            InvalidateVisual();
+        }
+    }
+
+    // The visible part of the message, or null before the first layout. Another container around the message can hide a part of it, but the window of a
+    // page is always the whole container.
+    private Rect? FindVisibleArea()
+    {
+        if (_viewport.Width <= 0)
+        {
+            return null;
+        }
+
+        var horizontal = FindScroller(Orientation.Horizontal);
+        var vertical = FindScroller(Orientation.Vertical);
+        var left = horizontal is null
+            ? 0
+            : -(this.TranslatePoint(default, horizontal)?.X ?? 0);
+        var top = vertical is null
+            ? 0
+            : -(this.TranslatePoint(default, vertical)?.Y ?? 0);
+        return new Rect(left, top, horizontal?.Viewport.Width ?? _viewport.Width, _viewport.Height);
+    }
+
+    // Moves a height of the message to the upper edge of the container.
+    private void ScrollTo(double top, bool isSmooth = false)
+    {
+        ChangeWindowMovement(null);
+        if (FindScroller(Orientation.Vertical) is not { Content: Visual content } scroller
+            || this.TranslatePoint(new Point(0, top), content) is not { } point)
+        {
+            ShowArea(new Rect(0, Math.Max(0, top), 1, 1));
+            return;
+        }
+
+        var end = Math.Clamp(point.Y, 0, scroller.ScrollBarMaximum.Y);
+        if (isSmooth && PlayAnimations)
+        {
+            var movement = new SmoothMovement(
+                new PhysicalOffset(LayoutUnit.Zero, LayoutUnit.FromPixels(scroller.Offset.Y)),
+                new PhysicalOffset(LayoutUnit.Zero, LayoutUnit.FromPixels(end)));
+            ChangeWindowMovement(movement, top + end - point.Y);
+            RequestMovement();
         }
         else
         {
-            ShowArea(new Rect(0, top, 1, 1));
+            MoveWindow(end);
+        }
+    }
+
+    // Changes the position of the container.
+    private void MoveWindow(double position)
+    {
+        if (FindScroller(Orientation.Vertical) is { } scroller)
+        {
+            scroller.Offset = scroller.Offset.WithY(position);
+            _jumpPosition = scroller.Offset.Y;
         }
     }
 
@@ -61,6 +135,8 @@ public abstract partial class MessageControl
             // The request ends at the first container that moves, so the other one needs a request of its own.
             this.BringIntoView(visibleArea);
         }
+
+        _jumpPosition = FindScroller(Orientation.Vertical)?.Offset.Y;
     }
 
     private static void ScrollBy(ScrollViewer? scroller, Vector distance)

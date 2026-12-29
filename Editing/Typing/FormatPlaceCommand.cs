@@ -19,6 +19,11 @@ internal sealed class FormatPlaceCommand : ContentCommand
         _value = value;
     }
 
+    internal override int CountAddedLevels(EditSession session)
+    {
+        return 1;
+    }
+
     protected override void Change(EditSession session)
     {
         // The preparation of the paragraph can remove spaces in front of the place.

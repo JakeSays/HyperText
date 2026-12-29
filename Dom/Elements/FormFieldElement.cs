@@ -51,7 +51,7 @@ public abstract class FormFieldElement : HtmlElement
                 return _customError;
             }
 
-            var message = ValidationMessages.GetMessage(this, problems);
+            var message = ValidationMessages.GetMessage(this, problems, ValidationTexts.English);
             return Document.Host?.GetValidationMessage(this, problems, message) ?? message;
         }
     }
@@ -123,17 +123,29 @@ public abstract class FormFieldElement : HtmlElement
     // The events after each complete change of a field by the user.
     internal void ReportChangeByUser()
     {
-        var inputOptions = new EventOptions
+        ReportInputByUser();
+        ReportCompleteInput();
+    }
+
+    // The event for a part of a change, for example for each letter.
+    internal void ReportInputByUser()
+    {
+        var options = new EventOptions
         {
             Bubbles = true,
             IsComposed = true,
         };
-        DispatchTrustedEvent(new Event("input", inputOptions));
-        var changeOptions = new EventOptions
+        DispatchTrustedEvent(new Event("input", options));
+    }
+
+    // The event for the whole change, for example when the user leaves a text field.
+    internal void ReportCompleteInput()
+    {
+        var options = new EventOptions
         {
             Bubbles = true,
         };
-        DispatchTrustedEvent(new Event("change", changeOptions));
+        DispatchTrustedEvent(new Event("change", options));
     }
 
     private protected virtual ValidityProblems FindProblems()

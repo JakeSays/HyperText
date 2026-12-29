@@ -36,7 +36,7 @@ internal sealed class FlexStyle
     // Whether the items follow each other horizontally on the screen. This also depends on the direction of the text.
     public bool IsHorizontal { get; }
 
-    // The number of lines whose lengths should be nearly the same, or null if each line takes as many items as it can.
+    // The number of lines whose lengths should be nearly the same, or null if each line contains as many items as possible.
     public int? BalancedLineCount { get; }
 
     public FlexStyle(ComputedStyle style)
@@ -132,7 +132,7 @@ internal sealed class FlexStyle
     // "baseline" and "last".
     public CssValueKeyword ResolveAlignSelf(ComputedStyle item, bool isAbsolute = false)
     {
-        // A margin that takes the free space leaves nothing for the alignment.
+        // If a margin uses the free space, nothing is left for the alignment.
         var edge = item.Edge;
         var hasAutoMargin = IsHorizontal
             ? edge.MarginTop.IsAuto || edge.MarginBottom.IsAuto
@@ -204,9 +204,10 @@ internal sealed class FlexStyle
     {
         var ownSides = LogicalSides.InlineStart | LogicalSides.BlockStart;
         var sides = item.Direction.ToLogical(ownSides, _direction);
-        var isSameStart = sides.HasFlag(IsColumn
+        var crossStart = IsColumn
             ? LogicalSides.InlineStart
-            : LogicalSides.BlockStart);
+            : LogicalSides.BlockStart;
+        var isSameStart = sides.HasFlag(crossStart);
         return isSameStart == isStart
             ? CssValueKeyword.FlowStart
             : CssValueKeyword.FlowEnd;

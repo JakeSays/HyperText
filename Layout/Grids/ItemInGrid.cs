@@ -23,8 +23,9 @@ internal readonly struct ItemInGrid
     // The tracks that run along an axis of another grid
     public GridTracks GetTracks(GridAxis axis, CssWritingDirection direction)
     {
-        return _tracks.GetTracks(direction.IsParallelTo(_direction)
+        var gridAxis = direction.IsParallelTo(_direction)
             ? axis
-            : axis.Opposite);
+            : axis.Opposite;
+        return _tracks.GetTracks(gridAxis);
     }
 }

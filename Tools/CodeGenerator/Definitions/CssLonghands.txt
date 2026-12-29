@@ -444,7 +444,7 @@ text-overflow | page | clip | TextOverflow | box Value layout
 text-rendering | inherited priority=1 | auto | keywords auto geometricprecision optimizelegibility optimizespeed | font Keyword layout
 text-shadow | inherited current-color first-letter first-line marker cue highlight page | none | TextShadow | text Value paint
 text-size-adjust | inherited priority=2 | auto | TextSizeAdjust | font TextAdjustment layout
-text-spacing-trim | inherited priority=1 | normal | keywords normal space-all space-first trim-start | text Keyword layout
+text-spacing-trim | inherited priority=1 | normal | keywords normal space-all space-first trim-start | font Keyword layout
 text-transform | inherited first-letter first-line marker page | none | TextTransform | text Keyword layout
 text-underline-offset | inherited first-letter first-line highlight page | auto | TextUnderlineOffset | text Length paint
 text-underline-position | inherited first-letter first-line page | auto | TextUnderlinePosition | text Value layout

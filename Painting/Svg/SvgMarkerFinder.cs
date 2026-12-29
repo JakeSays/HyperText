@@ -134,7 +134,7 @@ internal sealed class SvgMarkerFinder
 
                 break;
             case PathCommand.Close:
-                // If the path is already at its start, the direction there is the one that counts.
+                // If the path is already at its start, the direction there counts.
                 position = _start;
                 start = _start - _origin;
                 if (_previousCommand is not PathCommand.Move && start == Vector2.Zero)

@@ -43,7 +43,8 @@ internal static class ReplacedSizes
             var limitBase = box.Tree.IsQuirksMode && !box.IsAbsolute
                 ? space.AvailableSize.Block
                 : space.PercentageSize.Block;
-            var limitResolver = new BlockSizeResolver(space, style, borderPadding, MeasureBlockSize, null, limitBase);
+            var content = new BlockContentSize(MeasureBlockSize);
+            var limitResolver = new BlockSizeResolver(space, style, borderPadding, content, null, limitBase);
             var minimum = limitResolver.ResolveMinimum();
             blockLimits = new MinMaxSizes(minimum, LayoutUnit.Max(minimum, limitResolver.ResolveMaximum()));
             if (space.IsFixedBlockSize)
@@ -55,7 +56,7 @@ internal static class ReplacedSizes
                 var autoKeyword = space.IsBlockStretched
                     ? SizeKeyword.Stretch
                     : SizeKeyword.FitContent;
-                var resolver = new BlockSizeResolver(space, style, borderPadding, MeasureBlockSize);
+                var resolver = new BlockSizeResolver(space, style, borderPadding, content);
                 var size = resolver.ResolveMain(style.LogicalHeight, autoKeyword);
                 if (!size.IsIndefinite)
                 {

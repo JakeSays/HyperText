@@ -68,6 +68,23 @@ public sealed partial class FormElement
         }
     }
 
+    // The first button that submits the form. A browser marks it as the default one.
+    internal HtmlElement? DefaultButton
+    {
+        get
+        {
+            foreach (var element in GetOwnedElements())
+            {
+                if (element is ButtonElement { Type: "submit" } or InputElement { FieldKind: FieldKind.Submit or FieldKind.Image })
+                {
+                    return (HtmlElement)element;
+                }
+            }
+
+            return null;
+        }
+    }
+
     /// <summary>
     /// Submits the form at once. This skips the check of the values and the event <c>submit</c>. The host decides whether
     /// the data goes anywhere.
@@ -152,6 +169,32 @@ public sealed partial class FormElement
         return CheckFields(true);
     }
 
+    // The user has pressed the Enter key in a field. This activates the default button. A form that lacks one only reacts if it consists of a single line of text, because
+    // otherwise the user is probably not finished yet.
+    internal void SubmitByEnter(HtmlElement field)
+    {
+        var button = DefaultButton;
+        if (button is not null)
+        {
+            button.ClickByUser(0, 0);
+            return;
+        }
+
+        var lineCount = 0;
+        foreach (var element in GetOwnedElements())
+        {
+            if (IsSingleLine(element))
+            {
+                lineCount++;
+            }
+        }
+
+        if (lineCount == 1 && IsSingleLine(field))
+        {
+            Submit(null);
+        }
+    }
+
     // The result of a user's action, with a check of the values and an event.
     internal void Submit(HtmlElement? submitter)
     {
@@ -234,6 +277,17 @@ public sealed partial class FormElement
         {
             _isCollecting = false;
         }
+    }
+
+    private static bool IsSingleLine(Element element)
+    {
+        return element is InputElement { FieldKind: var kind } && (FieldRules.IsText(kind) || kind is
+            FieldKind.Date or
+            FieldKind.Month or
+            FieldKind.Week or
+            FieldKind.Time or
+            FieldKind.LocalDateTime or
+            FieldKind.Number);
     }
 
     // The value of the button counts, and then the one of the form.
@@ -418,23 +472,6 @@ public sealed partial class FormElement
     }
 
     // Listeners can change the document, so this is a copy.
-    // The first button that submits the form. A browser marks it as the default one.
-    internal HtmlElement? DefaultButton
-    {
-        get
-        {
-            foreach (var element in GetOwnedElements())
-            {
-                if (element is ButtonElement { Type: "submit" } or InputElement { FieldKind: FieldKind.Submit or FieldKind.Image })
-                {
-                    return (HtmlElement)element;
-                }
-            }
-
-            return null;
-        }
-    }
-
     private List<HtmlElement> GetFields()
     {
         var fields = new List<HtmlElement>();

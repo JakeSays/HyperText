@@ -124,8 +124,9 @@ public sealed partial class HtmlEditor
         var languages = SpellingLanguages;
         var folders = DictionaryFolders;
         var path = PersonalDictionaryPath;
+        var maximumWordCount = Limits.MaximumCachedWordCount;
         var checker = CheckSpelling && _editor is not null
-            ? await Task.Run(() => SpellChecker.Create(languages, folders, path))
+            ? await Task.Run(() => SpellChecker.Create(languages, folders, path, maximumWordCount))
             : null;
         if (number == _checkerNumber)
         {

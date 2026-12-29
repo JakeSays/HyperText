@@ -11,14 +11,14 @@ using Std.Html.Css;
 using Std.Html.Painting.Boxes;
 using Std.Html.Painting.Display;
 using Std.Html.Painting.Effects;
+using Std.Html.Painting.Text;
+using Std.Html.Style;
 
 namespace Std.Html.Painting.Svg;
 
 // Draws the text of SVG images. The letters can have the same colors and lines as shapes.
 internal sealed class SvgTextPainter
 {
-    private const float QuarterTurn = MathF.PI / 2;
-
     private readonly DisplayListBuilder _list;
     private readonly SvgScene _scene;
     private readonly SvgFillFactory _fills;
@@ -27,6 +27,12 @@ internal sealed class SvgTextPainter
     // The elements around the current letters that change their look, for example with an opacity
     private readonly List<SvgTextSpan> _openSpans = [];
     private readonly Stack<EffectScope> _openEffects = new();
+
+    // The places of the ends of lines at the current text, or null if they are not known yet
+    private DecorationSeries? _series;
+
+    // The colors for the current letters if they are selected, or null
+    private SelectionStyle? _selection;
 
     public SvgTextPainter(DisplayListBuilder list, SvgScene scene, SvgFillFactory fills, EffectPainter effects)
     {
@@ -38,6 +44,7 @@ internal sealed class SvgTextPainter
 
     public void Draw(SvgText text, SvgPaintContext context)
     {
+        _series = null;
         foreach (var fragment in text.Fragments)
         {
             OpenSpans(fragment.Span, context);
@@ -48,6 +55,17 @@ internal sealed class SvgTextPainter
         }
 
         CloseSpans(0);
+    }
+
+    // Draws the letters of a fragment with the colors for selected text. The current coordinates are those of their line.
+    public void DrawSelected(SvgTextFragment fragment, SelectionStyle style)
+    {
+        if (Matrix3x2.Invert(fragment.FindLineTransform(out var origin), out var inverse))
+        {
+            _selection = style;
+            DrawLetters(fragment, SvgPaintContext.Default, inverse, origin);
+            _selection = null;
+        }
     }
 
     // Ends the effects of the elements that do not contain the next letters, and starts those that do.
@@ -86,24 +104,8 @@ internal sealed class SvgTextPainter
 
     private void Draw(SvgTextFragment fragment, SvgPaintContext context)
     {
-        // From the place of the letters to the coordinates of the image
-        var rect = fragment.Rect;
-        var transform = fragment.FindPaintTransform() * Matrix3x2.CreateScale(1 / fragment.Span.Scale);
-        var style = fragment.Span.ScaledStyle;
-        var origin = rect.TopLeft;
-        var width = rect.Width / fragment.LengthScale;
-        if (!fragment.IsHorizontal)
-        {
-            // Vertical lines are drawn like horizontal ones, and then turned.
-            var isUpward = style.Text.WritingMode is CssValueKeyword.SidewaysLr;
-            var rotation = isUpward
-                ? Matrix3x2.CreateRotation(-QuarterTurn) * Matrix3x2.CreateTranslation(rect.BottomLeft)
-                : Matrix3x2.CreateRotation(QuarterTurn) * Matrix3x2.CreateTranslation(rect.TopRight);
-            transform = rotation * transform;
-            origin = Vector2.Zero;
-            width = rect.Height / fragment.LengthScale;
-        }
-
+        // Vertical lines are drawn like horizontal ones, and then turned.
+        var transform = fragment.FindLineTransform(out var origin);
         if (!Matrix3x2.Invert(transform, out var inverse))
         {
             return;
@@ -111,6 +113,12 @@ internal sealed class SvgTextPainter
 
         _list.Save();
         _list.Transform(transform);
+        DrawLetters(fragment, context, inverse, origin);
+        _list.Restore();
+    }
+
+    private void DrawLetters(SvgTextFragment fragment, SvgPaintContext context, Matrix3x2 inverse, Vector2 origin)
+    {
         var glyphs = GlyphBlock.GetBlocks(fragment.Shape);
         var baseline = origin + new Vector2(0, fragment.Span.Metrics.Ascent.ToSingle());
         if (context.HasOnlyShapes)
@@ -122,19 +130,19 @@ internal sealed class SvgTextPainter
         }
         else
         {
-            var decorations = CreateDecorations(fragment, context, inverse, origin, width, glyphs, baseline);
+            var decorations = CreateDecorations(fragment, context, inverse, origin, fragment.DrawnLength, glyphs, baseline);
             decorations?.DrawBehindText();
             DrawGlyphs(fragment, context, inverse, glyphs, baseline);
             decorations?.DrawThroughText();
         }
-
-        _list.Restore();
     }
 
     private void DrawGlyphs(SvgTextFragment fragment, SvgPaintContext context, Matrix3x2 inverse, ImmutableArray<GlyphBlock> glyphs, Vector2 baseline)
     {
         var paints = FindPaints(fragment.Span, fragment.Span, context, inverse);
-        var shadows = Shadow.Create(fragment.Span.Style.Text.TextShadow, fragment.Span.Style);
+        var shadows = _scene.Paper.IsPaper || _selection is not null
+            ? []
+            : Shadow.Create(fragment.Span.Style.Text.TextShadow, fragment.Span.Style);
         for (var i = 0; i < paints.Count; i++)
         {
             // Only the lowest part has a shadow.
@@ -144,7 +152,8 @@ internal sealed class SvgTextPainter
                 {
                     foreach (var block in glyphs)
                     {
-                        _list.Add(new GlyphStep(block, baseline + shadow.Offset, new SolidFill(shadow.Color), 1, paints[i].Stroke, shadow.Deviation));
+                        var place = baseline + UprightGlyphs.FindShadowOffset(block.Pose, shadow.Offset);
+                        _list.Add(new GlyphStep(block, place, new SolidFill(shadow.Color), 1, paints[i].Stroke, shadow.Deviation));
                     }
                 }
             }
@@ -173,7 +182,10 @@ internal sealed class SvgTextPainter
         }
 
         var paints = FindPaints(span.FindDecorationNode(), span, context, inverse);
-        return new SvgDecorationPainter(_list, span.ScaledStyle, _scene.Fonts, paints, origin, width, glyphs, baseline);
+        var series = DecorationSeries.IsNecessary(span.ScaledStyle.Text.Decorations)
+            ? _series ??= DecorationSeries.Create(span.Text)
+            : null;
+        return new SvgDecorationPainter(_list, series, fragment, _scene.Fonts, paints, origin, width, glyphs, baseline);
     }
 
     // The colors for the letters and for the lines around them, in the order of drawing. The node can be another one than that of
@@ -187,7 +199,7 @@ internal sealed class SvgTextPainter
             switch (part)
             {
                 case CssValueKeyword.Fill:
-                    if (_fills.Create(node, shape.Fill, shape.FillOpacity, context, inverse) is { } fill)
+                    if (_fills.Create(node, _selection?.Fill ?? shape.Fill, shape.FillOpacity, context, inverse) is { } fill)
                     {
                         paints.Add(new SvgTextPaint(fill, null));
                     }
@@ -199,7 +211,8 @@ internal sealed class SvgTextPainter
                         ? 1
                         : span.Scale;
                     var stroke = SvgStrokes.Create(node, scale);
-                    if (stroke.Width > 0 && _fills.Create(node, shape.Stroke, shape.StrokeOpacity, context, inverse) is { } strokeFill)
+                    if (stroke.Width > 0
+                        && _fills.Create(node, _selection?.Stroke ?? shape.Stroke, shape.StrokeOpacity, context, inverse) is { } strokeFill)
                     {
                         paints.Add(new SvgTextPaint(strokeFill, stroke));
                     }

@@ -1,6 +1,6 @@
 namespace Std.Html.Layout.Forms;
 
-// Which lower edge of a box without a text stands on the baseline of the line.
+// Which lower edge of a box stands on the baseline of the line if the box does not contain text.
 internal enum BaselineEdge
 {
     Margin,

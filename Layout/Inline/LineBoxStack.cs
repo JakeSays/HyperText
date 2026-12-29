@@ -10,6 +10,7 @@ using Std.Html.Layout.Boxes;
 using Std.Html.Layout.Constraints;
 using Std.Html.Layout.Fragments;
 using Std.Html.Layout.Geometry;
+using Std.Html.Layout.Ruby;
 using Std.Html.Layout.Sizing;
 using Std.Html.Layout.Styles;
 using Std.Html.Layout.Text;
@@ -24,6 +25,7 @@ internal sealed class LineBoxStack
     private readonly FontProvider _fonts;
     private readonly List<InlineBoxState> _states = [];
     private readonly List<LineBox> _boxes = [];
+    private List<PlacedRubyColumn>? _rubyColumns;
     private bool _isEmptyLine;
     private bool _hasBlock;
 
@@ -32,6 +34,12 @@ internal sealed class LineBoxStack
 
     // Whether the baseline of the block is in the middle of the letters. All elements in the block have the same one.
     public bool HasCentralBaseline { get; }
+
+    public bool HasRubyColumns => _rubyColumns is { Count: > 0 };
+
+    // The ruby columns in the line. If the base text of a column contains others, the outer one is first. Those in annotations are not here. The list only
+    // exists on demand.
+    public List<PlacedRubyColumn> RubyColumns => _rubyColumns ??= [];
 
     public LineBoxStack(FontProvider fonts, bool hasCentralBaseline)
     {
@@ -73,7 +81,7 @@ internal sealed class LineBoxStack
                 state.Metrics = state.TextMetrics;
             }
 
-            state.HasStartEdge = false;
+            state.HasStartEdge &= state.HasClonedEdges;
         }
 
         if (Line.Style != lineStyle)
@@ -124,6 +132,7 @@ internal sealed class LineBoxStack
     {
         for (var i = _states.Count - 1; i >= 0; i--)
         {
+            _states[i].HasEndEdge |= _states[i].HasClonedEdges;
             End(i, space, children);
         }
 
@@ -229,7 +238,7 @@ internal sealed class LineBoxStack
         {
             child.MarginLeft = child.Rect.Offset.Inline;
             child.Move(new LogicalOffset(position, LayoutUnit.Zero));
-            if (child.HasContent || child.IsAbsolute || child.IsFloat)
+            if (child.HasContent || child.IsAbsolute || child.IsFloat || child.IsRubyPlaceholder)
             {
                 position += child.InlineSize;
             }
@@ -277,15 +286,51 @@ internal sealed class LineBoxStack
         return position;
     }
 
-    // Moves the elements with "position: relative", after everything else has its place.
-    public void ApplyRelativePositions(ConstraintSpace space, List<LineChild> children)
+    // The margins of the element around the whole line, or null if there is none or if it does not have any vertical edges. This is only necessary
+    // for annotations.
+    public BoxStrut? FindOuterMargins()
     {
-        if (_boxes.Count == 0)
+        if (_boxes is not [{ Start: 0 } box, ..])
+        {
+            return null;
+        }
+
+        var hasEdges = !box.Padding.BlockSum.IsZero
+            || !box.Borders.BlockSum.IsZero
+            || !box.Margins.BlockStart.IsZero
+            || !box.Margins.BlockEnd.IsZero;
+        return hasEdges
+            ? box.Margins
+            : null;
+    }
+
+    // Moves the boxes of the elements, whose content has already moved.
+    public void MoveBoxes(LogicalOffset distance)
+    {
+        foreach (var box in _boxes)
+        {
+            box.Rect = new LogicalRect(box.Rect.Offset + distance, box.Rect.Size);
+        }
+    }
+
+    // Moves the elements with "position: relative", after everything else has its place. An annotation also moves with its base text.
+    public void ApplyRelativePositions(ConstraintSpace space, List<LineChild> children, LogicalOffset outerDistance = default)
+    {
+        if (_boxes.Count == 0 && !HasRubyColumns && outerDistance == default)
         {
             return;
         }
 
         var distances = new LogicalOffset[children.Count];
+        if (outerDistance != default)
+        {
+            for (var i = 0; i < children.Count; i++)
+            {
+                children[i].Move(outerDistance);
+                distances[i] = outerDistance;
+            }
+        }
+
         foreach (var box in _boxes)
         {
             var distance = RelativePositions.GetLineOffset(box.Item.Style, space.Direction, space.AvailableSize);
@@ -304,6 +349,19 @@ internal sealed class LineBoxStack
         foreach (var box in _boxes)
         {
             box.Rect = new LogicalRect(box.Rect.Offset + distances[box.Start], box.Rect.Size);
+        }
+
+        if (_rubyColumns is null)
+        {
+            return;
+        }
+
+        foreach (var column in _rubyColumns)
+        {
+            var distance = column.Start < distances.Length
+                ? distances[column.Start]
+                : default;
+            column.Boxes.ApplyRelativePositions(space, column.Children, distance);
         }
     }
 
@@ -335,6 +393,14 @@ internal sealed class LineBoxStack
     // Creates the boxes of the elements, from the inside to the outside. Each one follows its start in the list.
     public void CreateFragments(ConstraintSpace space, List<LineChild> children, LayoutUnit lineHeight, bool isBlockInInline)
     {
+        if (_rubyColumns is not null)
+        {
+            foreach (var column in _rubyColumns)
+            {
+                column.Boxes.CreateFragments(space, column.Children, lineHeight, false);
+            }
+        }
+
         for (var i = 0; i < _boxes.Count; i++)
         {
             var box = _boxes[i];
@@ -348,7 +414,7 @@ internal sealed class LineBoxStack
                 continue;
             }
 
-            // Another element already took the start of this one.
+            // The start of this one already belongs to another element.
             children.Insert(box.Start, LineChild.CreateInlineBox(result, box.Rect, box.End - box.Start + 1));
             var position = box.Start + 1;
             for (var k = i; k < _boxes.Count; k++)
@@ -383,12 +449,10 @@ internal sealed class LineBoxStack
             HasRightEdge = box.HasRightEdge,
             HasOnlyBlock = isBlockInInline,
         };
-        var index = box.Start;
-        while (index < box.End)
+        builder.AddLineChildren(children, box.Start, box.End, box.Rect.Offset, lineHeight);
+        if (box.RubyColumns is not null)
         {
-            var child = children[index];
-            builder.AddLineChild(child, box.Rect.Offset, lineHeight);
-            index += Math.Max(child.Count, 1);
+            builder.AddAnnotations(box.RubyColumns, box.Rect.Offset, lineHeight);
         }
 
         return builder.Build();
@@ -415,13 +479,29 @@ internal sealed class LineBoxStack
         }
     }
 
+    // Removes the space above or below the letters. If the lines go up, the start of the block is below them.
+    public LineMetrics TrimText(LineMetrics metrics, ComputedStyle style, TextBoxTrims trims)
+    {
+        var trimsStart = trims.HasFlag(TextBoxTrims.Start);
+        var trimsEnd = trims.HasFlag(TextBoxTrims.End);
+        if (!trimsStart && !trimsEnd)
+        {
+            return metrics;
+        }
+
+        var font = _fonts.GetMetrics(style);
+        return style.Direction.HasFlippedLines
+            ? font.TrimEdges(metrics, style, trimsEnd, trimsStart)
+            : font.TrimEdges(metrics, style, trimsStart, trimsEnd);
+    }
+
     private void AddPlaceholder(InlineBoxState state, List<LineChild> children, bool hasVisibleStart)
     {
         var top = LayoutUnit.Zero;
         var height = LayoutUnit.Zero;
         if (!_isEmptyLine)
         {
-            var metrics = state.GetFontMetrics();
+            var metrics = TrimText(state.GetFontMetrics(), state.Style, state.Style.TextBoxTrims);
             top = -metrics.Ascent - state.Borders.BlockStart - state.Padding.BlockStart;
             height = metrics.Height + state.Borders.BlockSum + state.Padding.BlockSum;
         }
@@ -448,7 +528,12 @@ internal sealed class LineBoxStack
     {
         var placeholder = children[state.Start];
         var box = new LineBox(state, children.Count, placeholder.Rect.Size);
-        if (children.Count > state.Start + 1)
+        if (_rubyColumns is not null)
+        {
+            box.AddRubyColumns(_rubyColumns);
+        }
+
+        if (children.Count > state.Start + 1 || box.RubyColumns is not null)
         {
             _boxes.Add(box);
             return;
@@ -480,7 +565,7 @@ internal sealed class LineBoxStack
         var state = _states[index];
         AlignPending(state, children);
         var alignment = state.Style.Box.VerticalAlign;
-        var isBaseline = alignment is { IsKeyword: true, Keyword: CssValueKeyword.Baseline };
+        var isBaseline = alignment is { IsKeyword: true, Keyword: CssValueKeyword.Baseline } || state.Item?.Node is LayoutBlock { IsCombinedText: true };
         if (index == 0 || isBaseline || state.Start == children.Count)
         {
             return false;

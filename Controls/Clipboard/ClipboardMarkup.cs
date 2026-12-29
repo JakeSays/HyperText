@@ -31,25 +31,51 @@ internal static class ClipboardMarkup
     // The markup from another program. It can be a whole document or only a part of one.
     public static string Decode(byte[] content)
     {
+        return Decode(content, OperatingSystem.IsWindows());
+    }
+
+    // The form of Windows starts with a header.
+    public static string Decode(byte[] content, bool hasHeader)
+    {
         const string StartName = "StartHTML:";
         var start = 0;
-        if (OperatingSystem.IsWindows())
+        if (hasHeader)
         {
             // A negative number or a missing one means that the text lacks the elements around the selection.
             start = int.Max(0, FindNumber(content, StartName) ?? FindNumber(content, "StartFragment:") ?? 0);
         }
 
-        var text = content.AsSpan(int.Min(start, content.Length)).TrimEnd((byte)0);
+        var text = content.AsSpan(int.Min(start, content.Length));
 
         // On Linux, some programs use two bytes for each character.
         if (text.StartsWith(Encoding.Unicode.Preamble))
         {
-            return Encoding.Unicode.GetString(text[Encoding.Unicode.Preamble.Length..]);
+            return DecodeWideCharacters(text[Encoding.Unicode.Preamble.Length..]);
         }
 
-        return text.Contains((byte)0)
-            ? Encoding.Unicode.GetString(content)
-            : Encoding.UTF8.GetString(text);
+        var characters = text.TrimEnd((byte)0);
+        return characters.Contains((byte)0)
+            ? DecodeWideCharacters(text)
+            : Encoding.UTF8.GetString(characters);
+    }
+
+    // The second byte of most characters is zero, so only whole characters at the end can be removed.
+    private static string DecodeWideCharacters(ReadOnlySpan<byte> text)
+    {
+        return Encoding.Unicode.GetString(text).TrimEnd('\0');
+    }
+
+    // The text starts with the positions of its parts, counted in bytes. All numbers have the same length, so that the header has
+    // the same length as well.
+    public static byte[] EncodeForWindows(string markup)
+    {
+        const string DocumentStart = "<html><body>" + FragmentStart;
+        const string DocumentEnd = FragmentEnd + "</body></html>";
+        var headerLength = CreateHeader(0, 0, 0, 0).Length;
+        var fragmentStart = headerLength + DocumentStart.Length;
+        var fragmentEnd = fragmentStart + Encoding.UTF8.GetByteCount(markup);
+        var header = CreateHeader(headerLength, fragmentEnd + DocumentEnd.Length, fragmentStart, fragmentEnd);
+        return Encoding.UTF8.GetBytes(header + DocumentStart + markup + DocumentEnd);
     }
 
     // A number in the header of the Windows format
@@ -65,7 +91,12 @@ internal static class ClipboardMarkup
 
         var digits = header.AsSpan(index + name.Length);
         var end = digits.IndexOfAny('\r', '\n');
-        return int.TryParse(end < 0 ? digits : digits[..end], NumberStyles.Integer, CultureInfo.InvariantCulture, out var number)
+        if (end >= 0)
+        {
+            digits = digits[..end];
+        }
+
+        return int.TryParse(digits, NumberStyles.Integer, CultureInfo.InvariantCulture, out var number)
             ? number
             : null;
     }
@@ -80,19 +111,6 @@ internal static class ClipboardMarkup
         return OperatingSystem.IsMacOS()
             ? AppleName
             : UsualName;
-    }
-
-    // The text starts with the positions of its parts, counted in bytes. All numbers have the same length, so that the header has
-    // the same length as well.
-    private static byte[] EncodeForWindows(string markup)
-    {
-        const string DocumentStart = "<html><body>" + FragmentStart;
-        const string DocumentEnd = FragmentEnd + "</body></html>";
-        var headerLength = CreateHeader(0, 0, 0, 0).Length;
-        var fragmentStart = headerLength + DocumentStart.Length;
-        var fragmentEnd = fragmentStart + Encoding.UTF8.GetByteCount(markup);
-        var header = CreateHeader(headerLength, fragmentEnd + DocumentEnd.Length, fragmentStart, fragmentEnd);
-        return Encoding.UTF8.GetBytes(header + DocumentStart + markup + DocumentEnd);
     }
 
     private static string CreateHeader(int start, int end, int fragmentStart, int fragmentEnd)

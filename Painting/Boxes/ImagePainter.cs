@@ -10,10 +10,12 @@ using Std.Html.Css.Values;
 using Std.Html.Layout.Boxes;
 using Std.Html.Layout.Fragments;
 using Std.Html.Layout.Geometry;
+using Std.Html.Layout.Sizing;
 using Std.Html.Layout.Styles;
 using Std.Html.Painting.Display;
 using Std.Html.Painting.Geometry;
 using Std.Html.Painting.Images;
+using Std.Html.Painting.Layers;
 using Std.Html.Style;
 using Std.Html.Style.Values;
 
@@ -33,10 +35,20 @@ internal static class ImagePainter
         }
 
         var style = box.Style;
+        if (file is StyledImageFile styledFile)
+        {
+            file = styledFile.WithStyle(style);
+        }
+
         var imageRect = FindImageRect(style, contentRect, content);
         var destination = PaintRect.Snap(imageRect);
-        var visible = destination.Intersect(PaintRect.Snap(contentRect));
-        if (visible.IsEmpty || file.GetImage(destination.Size, style.EffectiveZoom, style.IsDark) is not { } image)
+        var endsAtContent = ClipMargin.EndsAtContent(fragment);
+        var visible = endsAtContent
+            ? destination.Intersect(PaintRect.Snap(contentRect))
+            : destination;
+        // A drawing fits to the exact size. The whole pixels only distort the finished image.
+        var exactSize = PaintRect.FromExactRect(imageRect).Size;
+        if (visible.IsEmpty || file.GetImage(exactSize, style.EffectiveZoom, style.IsDark) is not { } image)
         {
             return;
         }
@@ -48,38 +60,81 @@ internal static class ImagePainter
             (visible.Top - destination.Top) * scaleY,
             visible.Width * scaleX,
             visible.Height * scaleY);
-        var isRounded = BorderShapes.HasRadius(style);
-        if (isRounded)
+        // The corners of the border cut the image too.
+        var shape = endsAtContent
+            ? BorderShapes.FindContentShape(style, rect, fragment.Borders + fragment.Padding)
+            : BoxClips.FindOverflowClip(fragment, rect.Offset);
+        if (shape is not null)
         {
-            // The corners cut the image too.
-            var borders = fragment.Borders + fragment.Padding;
-            var widths = new EdgeWidths(
-                borders.Top.ToNearestInteger(),
-                borders.Right.ToNearestInteger(),
-                borders.Bottom.ToNearestInteger(),
-                borders.Left.ToNearestInteger());
             list.Save();
-            list.Clip(BorderShapes.GetExpandedBorder(style, rect, widths * -1, BoxSides.All));
+            list.Clip(shape.Value);
         }
 
-        list.Add(new ImageStep(image, source, visible, style.Shape.ImageRendering is CssValueKeyword.Pixelated));
-        if (isRounded)
+        list.Add(new ImageStep(image, source, visible, style.HasSharpPixels));
+        if (shape is not null)
         {
             list.Restore();
         }
     }
 
-    // The place of the whole image, for the properties "object-fit" and "object-position"
-    private static PhysicalRect FindImageRect(ComputedStyle style, PhysicalRect rect, ReplacedContent content)
+    // The place of the image of a box, whose rectangle includes the border. The result is empty if the image is missing.
+    public static PhysicalRect FindImageRect(LayoutReplaced box, BoxFragment fragment, PhysicalRect rect)
     {
+        return box.Content is { Image: ImageFile } content
+            ? FindImageRect(box.Style, rect.Shrink(fragment.Borders + fragment.Padding), content)
+            : default;
+    }
+
+    // The place of the whole image, for the properties "object-fit", "object-position" and "object-view-box"
+    public static PhysicalRect FindImageRect(ComputedStyle style, PhysicalRect rect, ReplacedContent content)
+    {
+        if (content.Image is SvgFileView { IsFrame: true })
+        {
+            return rect;
+        }
+
+        if (content.Width is not { } width || content.Height is not { } height)
+        {
+            return FindFittingRect(style, rect, content);
+        }
+
+        var zoom = style.EffectiveZoom;
+        var naturalSize = new PhysicalSize(LayoutUnit.Round(width * zoom), LayoutUnit.Round(height * zoom));
+        if (ObjectViewBox.Find(style, naturalSize) is not { } viewBox)
+        {
+            return FindFittingRect(style, rect, content);
+        }
+
+        // The chosen part fits into the box, and the rest of the image has the same scale around it.
+        var part = new ReplacedContent(viewBox.Size.Width.ToSingle() / zoom, viewBox.Size.Height.ToSingle() / zoom);
+        var partRect = FindFittingRect(style, rect, part);
+        if (partRect.IsEmpty)
+        {
+            return partRect;
+        }
+
+        var offset = new PhysicalOffset(
+            viewBox.Offset.Left.Scale(partRect.Size.Width, viewBox.Size.Width),
+            viewBox.Offset.Top.Scale(partRect.Size.Height, viewBox.Size.Height));
+        var size = new PhysicalSize(
+            naturalSize.Width.Scale(partRect.Size.Width, viewBox.Size.Width),
+            naturalSize.Height.Scale(partRect.Size.Height, viewBox.Size.Height));
+        return new PhysicalRect(partRect.Offset - offset, size);
+    }
+
+    private static PhysicalRect FindFittingRect(ComputedStyle style, PhysicalRect rect, ReplacedContent content)
+    {
+        // Images are in the center of their box by default.
+        const float CenterPercentage = 50;
         var size = FindImageSize(style, rect.Size, content);
-        var position = style.Effect.ObjectPosition as CssPairValue;
-        var x = position is null
-            ? StyleLength.CreatePercentage(50)
-            : StyleLength.Create(position.First);
-        var y = position is null
-            ? StyleLength.CreatePercentage(50)
-            : StyleLength.Create(position.Second);
+        var x = StyleLength.CreatePercentage(CenterPercentage);
+        var y = x;
+        if (style.Effect.ObjectPosition is CssPairValue position)
+        {
+            x = StyleLength.Create(position.First);
+            y = StyleLength.Create(position.Second);
+        }
+
         var offset = new PhysicalOffset(
             x.ToLayoutUnit(rect.Size.Width - size.Width),
             y.ToLayoutUnit(rect.Size.Height - size.Height));

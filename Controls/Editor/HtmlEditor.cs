@@ -192,7 +192,7 @@ public sealed partial class HtmlEditor : MessageControl
     protected override void OnLostFocus(FocusChangedEventArgs e)
     {
         base.OnLostFocus(e);
-        StopBlinking();
+        _blinkingCaret.Stop();
 
         // If the user only changes to another application, the address may be incomplete.
         if (e.NewFocusedElement is not null)
@@ -209,6 +209,7 @@ public sealed partial class HtmlEditor : MessageControl
         if (CurrentMessage is { Document: { } document } message && (Node?)document.Body is HtmlElement body)
         {
             _options.MaximumQuoteLevel = Limits.MaximumQuoteLevel;
+            _options.MaximumTreeDepth = Limits.Parser.MaximumTreeDepth;
             _editor = new MessageEditor(message.Styles, body, _options, new EditHistory(document, Limits.MaximumHistorySize));
             _editor.Session.SetCaret(new DomPosition(body, 0));
             ApplyFormatting();

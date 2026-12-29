@@ -30,9 +30,10 @@ internal sealed class LinkFormat : CharacterFormat
         return null;
     }
 
+    // This includes the target of a link, because a link cannot be inside of it either.
     public override bool IsSetBy(ContentTree tree, Element element)
     {
-        return element is AnchorElement && element.HasAttribute(HtmlAttribute.Href);
+        return element is AnchorElement;
     }
 
     public override bool IsPurpose(Element element)
@@ -45,6 +46,16 @@ internal sealed class LinkFormat : CharacterFormat
         foreach (var attribute in (HtmlAttribute[])[HtmlAttribute.Href, HtmlAttribute.Target, HtmlAttribute.Rel, HtmlAttribute.Title])
         {
             element.RemoveAttribute(attribute);
+        }
+
+        // Another element replaces this one, and it can only be the target of a link with an identifier.
+        if (element.GetAttribute(HtmlAttribute.Name) is { Length: > 0 } name)
+        {
+            element.RemoveAttribute(HtmlAttribute.Name);
+            if (!element.HasAttribute(HtmlAttribute.Id))
+            {
+                element.SetAttribute(HtmlAttribute.Id, name);
+            }
         }
     }
 

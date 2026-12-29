@@ -17,9 +17,10 @@ internal static class SvgKeywordReader
             var keywords = new List<SvgKeyword>();
             foreach (var item in fields[3].Split(' '))
             {
-                keywords.Add(item.Split(':') is [var text, var identifier]
+                var newKeyword = item.Split(':') is [var text, var identifier]
                     ? new SvgKeyword(text, identifier)
-                    : new SvgKeyword(item, new NameDefinition(item).Identifier));
+                    : new SvgKeyword(item, new NameDefinition(item).Identifier);
+                keywords.Add(newKeyword);
             }
 
             if (members.Find(member => !keywords.Exists(keyword => keyword.Text == member.Detail)) is { } wrongMember)

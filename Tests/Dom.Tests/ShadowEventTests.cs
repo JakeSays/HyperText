@@ -98,7 +98,10 @@ public sealed class ShadowEventTests
 
         _inner.DispatchEvent(CreateEvent(true));
         Assert.Equal("inner #root host outer document", paths[_inner]);
-        Assert.Equal(mode is ShadowRootMode.Closed ? "host outer document" : "inner #root host outer document", paths[_outer]);
+        var outerPath = mode is ShadowRootMode.Closed
+            ? "host outer document"
+            : "inner #root host outer document";
+        Assert.Equal(outerPath, paths[_outer]);
     }
 
     [Fact]

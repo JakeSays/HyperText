@@ -7,6 +7,7 @@ using Std.Html.Css;
 using Std.Html.Layout.Boxes;
 using Std.Html.Layout.Constraints;
 using Std.Html.Layout.Floats;
+using Std.Html.Layout.Fragmentation;
 using Std.Html.Layout.Fragments;
 using Std.Html.Layout.Geometry;
 using Std.Html.Layout.Sizing;
@@ -43,9 +44,57 @@ internal sealed partial class LineBreaker
             + BoxEdges.ComputePadding(space, style).InlineEnd;
     }
 
+    // Whether the element has its edges in each line, and not only in the first and in the last one.
+    private static bool HasClonedEdges(InlineItem item)
+    {
+        return item.Style.Border.BoxDecorationBreak is CssValueKeyword.Clone;
+    }
+
+    // Leaves room for the start edges of the elements that continue from the line before.
+    private void AddClonedEdges()
+    {
+        _clonedStartSize = LayoutUnit.Zero;
+        foreach (var item in _content.FindOpenTags(_current.Item))
+        {
+            if (!HasClonedEdges(item))
+            {
+                continue;
+            }
+
+            AllowsScores = false;
+            var part = new LinePart(item, item.Start, item.End, false, false, false);
+            if (ComputeEdges(item, _space, part))
+            {
+                _clonedStartSize += part.InlineSize;
+            }
+        }
+
+        _position += _clonedStartSize;
+        UpdateAvailableWidth();
+        FindClonedEndSize();
+    }
+
+    private void FindClonedEndSize()
+    {
+        _clonedEndSize = LayoutUnit.Zero;
+        if (!_content.HasClonedEdges)
+        {
+            return;
+        }
+
+        foreach (var item in _content.FindOpenTags(_current.Item))
+        {
+            if (HasClonedEdges(item))
+            {
+                _clonedEndSize += ComputeEndSize(_space, item.Style);
+            }
+        }
+    }
+
     private void HandleOpenTag(InlineItem item)
     {
         var part = AddItem(item);
+        AllowsScores &= !HasClonedEdges(item);
         if (ComputeEdges(item, _space, part))
         {
             // A negative margin can make room again.
@@ -59,6 +108,10 @@ internal sealed partial class LineBreaker
 
             _position += part.InlineSize;
             part.CreatesLine |= !item.IsEmpty;
+            if (HasClonedEdges(item))
+            {
+                _clonedEndSize += ComputeEndSize(_space, item.Style);
+            }
         }
 
         // Even if wrapping starts here, the text before does not allow a break at its end. Chromium intends to allow the break,
@@ -73,8 +126,13 @@ internal sealed partial class LineBreaker
         part.InlineSize = ComputeEndSize(_space, item.Style);
         _position += part.InlineSize;
         part.CreatesLine |= !item.IsEmpty;
+        if (HasClonedEdges(item))
+        {
+            _clonedEndSize -= part.InlineSize;
+        }
+
         var wrapped = _wraps;
-        SetStyle(item.Node.Parent!.Style);
+        SetStyle(_content.GetOuterStyle(item));
         MoveAfter(item);
         if (_line.Parts.Count < 2)
         {
@@ -83,6 +141,12 @@ internal sealed partial class LineBreaker
 
         // The end tag belongs to the text before it, so an opportunity for a break moves behind it.
         var previous = _line.Parts[^2];
+        if (previous.Item.Node is LayoutBlock { IsCombinedText: true })
+        {
+            part.CanBreakAfter = previous.CanBreakAfter;
+            return;
+        }
+
         if (previous.CanBreakAfter)
         {
             previous.CanBreakAfter = false;
@@ -118,7 +182,7 @@ internal sealed partial class LineBreaker
     {
         var remainingWidth = RemainingWidth;
         var ignoresOverflow = false;
-        if (_state is LineState.Continue && remainingWidth < LayoutUnit.Zero)
+        if (_state is LineState.Continue && remainingWidth < LayoutUnit.Zero && (_parent is null || _wraps))
         {
             var index = _current.Item;
             HandleOverflow();
@@ -147,10 +211,16 @@ internal sealed partial class LineBreaker
         }
 
         RemoveHyphen();
-        if (_mode is LineBreakMode.Content && !IsMeasuring)
+        var isInitialLetter = item.Kind is InlineItemKind.InitialLetter;
+        if ((_root._mode is LineBreakMode.Content && !IsMeasuring) || isInitialLetter)
         {
             var usesInlineBlockBaseline = item.Style.Geometry.BaselineSource is CssValueKeyword.Auto;
             part.Result = AtomicInlines.Layout(item.Box, _content.Block, _space, usesInlineBlockBaseline);
+            if (isInitialLetter)
+            {
+                AddOverhang(part);
+            }
+
             part.InlineSize = part.Result.Fragment.GetSize(direction).Inline + part.Margins.InlineSum;
         }
         else
@@ -165,6 +235,23 @@ internal sealed partial class LineBreaker
         MoveAfter(item);
     }
 
+    // See https://drafts.csswg.org/css-inline-3/#initial-letter-inline-position.
+    private void AddOverhang(LinePart part)
+    {
+        var overhang = InitialLetters.FindOverhang(part.Result!.Box, _content.Fonts);
+        var margins = part.Margins;
+        if (_space.Direction.IsRightToLeft)
+        {
+            margins.InlineEnd += overhang.InlineEnd;
+        }
+        else
+        {
+            margins.InlineStart += overhang.InlineStart;
+        }
+
+        part.Margins = margins;
+    }
+
     private bool CanBreakAfterAtomic(InlineItem item)
     {
         if (!_wraps)
@@ -172,14 +259,24 @@ internal sealed partial class LineBreaker
             return false;
         }
 
-        return item.End == _text.Length || !_content.KeepsImagesTogether || _mode is LineBreakMode.Content || !item.IsImage;
+        if (item.Node is not LayoutBlock { IsCombinedText: true } combinedText)
+        {
+            return item.End == _text.Length || !_content.KeepsImagesTogether || _mode is LineBreakMode.Content || !item.IsImage;
+        }
+
+        // The characters are a part of the text in this regard, although they have a box of their own.
+        var textAfter = GetCharacter(item.End) == InlineItemsBuilder.ObjectReplacement && FindAtomicAfter(item) is { Node: LayoutBlock { IsCombinedText: true } next }
+            ? next.InlineContent.Text
+            : _text[item.End..];
+        return IsBreakable(combinedText.InlineContent.Text, textAfter);
     }
 
     private void MeasureBox(InlineItem item, LinePart part)
     {
-        if (_mode is LineBreakMode.MaximumSize && MaximumSizes is not null)
+        // The outermost object collects the results, and the mode of an inner line only tells where that line ends.
+        if (_root is { _mode: LineBreakMode.MaximumSize, MaximumSizes: not null })
         {
-            part.InlineSize = MaximumSizes[item.Index];
+            part.InlineSize = _root.MaximumSizes[item.Index];
             return;
         }
 
@@ -194,20 +291,40 @@ internal sealed partial class LineBreaker
         };
         var result = BoxSizes.ComputeContribution(blockStyle, box, builder.Build());
         var margins = part.Margins.InlineSum;
-        if (_mode is not LineBreakMode.MinimumSize)
+        if (_root._mode is not LineBreakMode.MinimumSize)
         {
             part.InlineSize = result.Sizes.Maximum + margins;
             return;
         }
 
         part.InlineSize = result.Sizes.Minimum + margins;
-        DependsOnBlockConstraints |= result.DependsOnBlockConstraints;
-        MaximumSizes ??= new LayoutUnit[_items.Count];
-        MaximumSizes[item.Index] = result.Sizes.Maximum + margins;
+        _root.DependsOnBlockConstraints |= result.DependsOnBlockConstraints;
+        _root.MaximumSizes ??= new LayoutUnit[_items.Count];
+        _root.MaximumSizes[item.Index] = result.Sizes.Maximum + margins;
     }
 
-    // A block within an inline element is alone in its line.
-    private void HandleBlockInInline(InlineItem item)
+    // Goes on with a box that started on an earlier page. The text after it is already there or in another line.
+    private void ContinueBox(BlockBreakToken token)
+    {
+        var item = CurrentItem;
+        if (item.Kind is InlineItemKind.Float)
+        {
+            HandleFloat(item, token);
+        }
+        else
+        {
+            HandleBlockInInline(item, token);
+        }
+
+        _line.IsEmpty = true;
+        _line.EndItem = _current.Item;
+        _line.AvailableWidth = _availableWidth;
+        _line.Width = _position;
+        _line.Offset = new FlowOffset(_opportunity.Left, _opportunity.BlockOffset);
+    }
+
+    // A block within an inline element is alone in its line. The token is null unless the block started on an earlier page.
+    private void HandleBlockInInline(InlineItem item, BlockBreakToken? token)
     {
         if (_line.Parts.Count > 0)
         {
@@ -219,7 +336,7 @@ internal sealed partial class LineBreaker
         var part = AddItem(item);
         if (_mode is LineBreakMode.Content)
         {
-            var result = item.Box.Layout(_space);
+            var result = item.Box.Layout(CreateBlockSpace(), new BreakInput(token, null, null, SpannerPath?.FindInside(item.Box)));
             _line.BlockInInline = result;
             if (result.Status is not LayoutStatus.Success)
             {
@@ -230,6 +347,11 @@ internal sealed partial class LineBreaker
             part.InlineSize = result.Fragment.GetSize(_space.Direction).Inline;
             part.CreatesLine = !result.IsSelfCollapsing;
             part.Result = result;
+            if (result.FindBlockToken() is { IsAtBlockEnd: false } nextToken && _start is not { IsInParallelFlow: true })
+            {
+                // The next line starts with the rest of the block.
+                _blockToken = nextToken;
+            }
         }
         else
         {
@@ -241,8 +363,30 @@ internal sealed partial class LineBreaker
         _line.HasForcedBreak = true;
         _hasForcedBreak = true;
         _trailingSpace = TrailingSpaceState.None;
-        MoveAfter(item);
+        if (_blockToken is null)
+        {
+            MoveAfter(item);
+        }
+
         _state = LineState.Done;
+    }
+
+    // A line always follows after a block in an inline element, but can be empty. The layout only finds out later whether it is, and then requests
+    // the end of exactly this line.
+    private ConstraintSpace CreateBlockSpace()
+    {
+        const TextBoxTrims EndTrims = TextBoxTrims.End | TextBoxTrims.LineEnd;
+        var trims = _space.TextBoxTrims;
+        if ((trims & EndTrims) is TextBoxTrims.None)
+        {
+            return _space;
+        }
+
+        var space = _space.Clone();
+        space.TextBoxTrims = trims.HasFlag(TextBoxTrims.LineEnd)
+            ? trims & ~TextBoxTrims.LineEnd
+            : trims & ~(TextBoxTrims.End | TextBoxTrims.ColumnEnd);
+        return space;
     }
 
     private void HandleAbsolute(InlineItem item)
@@ -259,7 +403,8 @@ internal sealed partial class LineBreaker
         MoveAfter(item);
     }
 
-    private void HandleFloat(InlineItem item)
+    // The token is null unless the box started on an earlier page or had to wait for this one.
+    private void HandleFloat(InlineItem item, BlockBreakToken? token)
     {
         var index = _current.Item;
         var part = AddItem(item);
@@ -274,6 +419,13 @@ internal sealed partial class LineBreaker
             return;
         }
 
+        if (_parent is not null)
+        {
+            // The box finds its place when the outer line is complete.
+            part.HasWaitingFloats = true;
+            return;
+        }
+
         if (index < _leadingFloats.EndItem && _leadingFloatIndex < _leadingFloats.Floats.Count)
         {
             part.Float = _leadingFloats.Floats[_leadingFloatIndex];
@@ -284,7 +436,9 @@ internal sealed partial class LineBreaker
 
         // A box that does not fit beside the line waits until the end of the line, and then moves below it.
         var box = item.Box;
-        if (HasWaitingFloats || !FitsBesideLine(box))
+        var placement = CreateFloatPlacement(_content.Block, box, _space, _opportunity.BlockOffset);
+        placement.Token = token;
+        if (HasWaitingFloats || (token is null && !FitsBesideLine(box, placement)))
         {
             part.HasWaitingFloats = true;
             return;
@@ -292,29 +446,31 @@ internal sealed partial class LineBreaker
 
         part.ExclusionSpaceBeforeFloat = ExclusionSpace;
         var exclusionSpace = ExclusionSpace;
-        var origin = new FlowOffset(_space.FlowOffset.Line, _opportunity.BlockOffset);
-        part.Float = FloatPlacement.Place(
-            box,
-            _content.Block,
-            _space.Direction,
-            origin,
-            _space.AvailableSize,
-            FindPercentageSize(box),
-            ref exclusionSpace);
+        part.Float = placement.Place(ref exclusionSpace);
         ExclusionSpace = exclusionSpace;
-        UpdateOpportunity();
+        if (!part.Float.Value.IsOnNextPage)
+        {
+            UpdateOpportunity();
+        }
     }
 
-    private LogicalSize FindPercentageSize(LayoutBox box)
+    // Prepares finding a place for a floating box that is not above the given offset.
+    public static FloatPlacement CreateFloatPlacement(LayoutBlock block, LayoutBox box, ConstraintSpace space, LayoutUnit blockOffset)
     {
-        return box.Kind is LayoutBoxKind.Replaced
-            ? _space.ReplacedChildPercentageSize
-            : _space.PercentageSize;
+        var percentageSize = box.Kind is LayoutBoxKind.Replaced
+            ? space.ReplacedChildPercentageSize
+            : space.PercentageSize;
+        var origin = new FlowOffset(space.FlowOffset.Line, blockOffset);
+        return new FloatPlacement(box, block, space.Direction, origin, space.AvailableSize, percentageSize)
+        {
+            Page = space.Fragmentainer?.Move(-space.ExpectedBlockOffset),
+            SharesAnnotationSpace = space.SharesAnnotationSpace,
+        };
     }
 
-    private bool FitsBesideLine(LayoutBox box)
+    private bool FitsBesideLine(LayoutBox box, FloatPlacement placement)
     {
-        var size = FloatPlacement.MeasureInlineSize(box, _content.Block, _space.Direction, _space.AvailableSize, FindPercentageSize(box));
+        var size = placement.MeasureInlineSize();
 
         // The end tags that follow also need room.
         for (var i = _current.Item; i < _items.Count; i++)
@@ -343,7 +499,7 @@ internal sealed partial class LineBreaker
         var isRightToLeft = _space.Direction.IsRightToLeft;
         var origin = new FlowOffset(_space.FlowOffset.Line, _opportunity.BlockOffset);
         var area = ExclusionSpace.FindOpportunity(origin, _space.AvailableSize.Inline, isRightToLeft, LayoutUnit.Zero);
-        _opportunity = new LineOpportunity(area, _space.FlowOffset.Line, _space.AvailableSize.Inline, isRightToLeft);
+        _opportunity = new LineOpportunity(area, _space.FlowOffset.Line, _space.AvailableSize.Inline, isRightToLeft, _opportunity.LineHeight);
         UpdateAvailableWidth();
     }
 }

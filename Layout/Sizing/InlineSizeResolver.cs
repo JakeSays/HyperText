@@ -19,7 +19,7 @@ internal readonly struct InlineSizeResolver
     private readonly ComputedStyle _style;
     private readonly BoxStrut _borderPadding;
 
-    // Measures the content of the box, which can take a while.
+    // Measures the content of the box, which can be slow.
     private readonly Func<ContentSizeKind, MinMaxSizesResult> _measure;
 
     // The size with border and padding that "auto" stands for, or null if a word replaces it.
@@ -105,7 +105,10 @@ internal readonly struct InlineSizeResolver
             var contentSize = LayoutUnit.Zero;
             if (keyword is { } basis)
             {
-                contentSize = ResolveKeyword(treatsKeywordAsAuto ? SizeKeyword.Auto : basis, role, autoKeyword, mode, availableSize);
+                var usedKeyword = treatsKeywordAsAuto
+                    ? SizeKeyword.Auto
+                    : basis;
+                contentSize = ResolveKeyword(usedKeyword, role, autoKeyword, mode, availableSize);
                 if (contentSize.IsIndefinite)
                 {
                     return LayoutUnit.Indefinite;

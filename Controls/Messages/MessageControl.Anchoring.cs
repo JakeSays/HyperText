@@ -21,7 +21,8 @@ public abstract partial class MessageControl
     // Renders the message for the current settings. This is the last moment to look at the previous page, because both use the same boxes.
     private RenderedPage RenderPage(Message message, PageSettings settings)
     {
-        var isOutdated = !message.IsUpToDate(settings);
+        // If an animation follows the scroll position, a correction of the position would move the animation again.
+        var isOutdated = !message.IsUpToDate(settings) && !_isFollowingScroller;
         if (isOutdated && _scrollAnchor is null && message.Page is { } page && page == _displayedPage && IsPageUpToDate)
         {
             _scrollAnchor = FindScrollAnchor(page);

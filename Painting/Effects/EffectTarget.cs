@@ -1,3 +1,4 @@
+using System.Collections.Immutable;
 using System.Numerics;
 using Std.Html.Css;
 using Std.Html.Css.Values;
@@ -42,10 +43,26 @@ internal abstract class EffectTarget
     // The same for functions such as "blur()", whose lengths contain the zoom.
     public abstract float FunctionScale { get; }
 
+    // The place of the border. That of a shape is the area with its lines.
+    public abstract BackgroundArea BorderArea { get; }
+
+    // Whether the element can have a reflection beside it, which inline elements cannot.
+    public virtual bool AllowsReflection => false;
+
+    // The targets for masks. Each line of an inline element has a mask of its own, while the first line decides about everything else.
+    public virtual ImmutableArray<EffectTarget> MaskTargets => [this];
+
     protected EffectTarget(Element element, ComputedStyle style)
     {
         Element = element;
         Style = style;
+    }
+
+    // The same element for the property "backdrop-filter", which does not count anything outside of the box. As in Chrome, the property does not have
+    // an effect in SVG, and the result is null.
+    public virtual EffectTarget? FindBackdropTarget()
+    {
+        return null;
     }
 
     // The outline of a box such as "padding-box", in the current coordinates

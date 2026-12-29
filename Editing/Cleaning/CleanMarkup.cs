@@ -1,8 +1,8 @@
 using System;
 using System.Threading;
 using Std.Html.Dom;
+using Std.Html.Dom.Addresses;
 using Std.Html.Dom.Elements;
-using Std.Html.Painting.Images;
 using Std.Html.Parsing;
 
 namespace Std.Html.Editing.Cleaning;

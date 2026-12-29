@@ -68,7 +68,7 @@ internal class SvgContainer : SvgNode
         ContentTransform = viewBoxTransform * Matrix3x2.CreateTranslation(area.TopLeft);
         if (style.Box.OverflowX is CssValueKeyword.Hidden or CssValueKeyword.Clip or CssValueKeyword.Scroll)
         {
-            // An area without a size hides everything.
+            // An empty area hides everything.
             Clip = Matrix3x2.Invert(ContentTransform, out var inverse)
                 ? area.Transform(inverse)
                 : default;
@@ -102,7 +102,7 @@ internal class SvgContainer : SvgNode
         }
     }
 
-    // An area without a width still counts, for example that of a vertical line.
+    // An area whose width is zero still counts, for example that of a vertical line.
     private static PaintRect Unite(PaintRect? first, PaintRect second)
     {
         return first is { } rect

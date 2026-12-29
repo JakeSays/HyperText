@@ -159,7 +159,7 @@ internal sealed class Recolorer
                     ? new TransformedFill(inner, transformed.Matrix)
                     : null;
             case PatternFill { Gradient: { } gradient } pattern:
-                return new PatternFill(null, ConvertGradient(gradient, rect), pattern.Tile, pattern.Distance, pattern.IsPixelated);
+                return new PatternFill(null, ConvertGradient(gradient, rect), pattern.Tile, pattern.Distance, pattern.IsPixelated, pattern.Source);
             case PatternFill { Image: { } image } when ImageOverview.Create(image).IsBackground:
                 AddBackdrop(rect, new Backdrop(_colors));
                 return null;

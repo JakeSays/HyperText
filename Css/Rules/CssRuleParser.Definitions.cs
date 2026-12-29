@@ -95,7 +95,7 @@ internal sealed partial class CssRuleParser
             isSupported = parser.Read();
         }
 
-        condition = _stream.GetText(textStart, int.Max(_stream.Position - textStart, 0)).ToString();
+        condition = _stream.GetCompleteText(_stream.GetText(textStart, int.Max(_stream.Position - textStart, 0)));
         return isSupported;
     }
 

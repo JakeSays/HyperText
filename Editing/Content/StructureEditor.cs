@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using Std.Html.Dom;
 
@@ -210,8 +211,9 @@ internal sealed class StructureEditor
                     break;
                 case ContentKind.Hidden:
                 case ContentKind.Inline:
-                default:
                     break;
+                default:
+                    throw new InvalidOperationException("The kind of the content is not defined.");
             }
         }
 

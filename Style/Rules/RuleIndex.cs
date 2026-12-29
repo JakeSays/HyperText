@@ -24,6 +24,12 @@ internal sealed class RuleIndex
     // The candidates depend on nothing but the name and the attributes, and many elements have the same.
     private readonly Dictionary<(ElementName Name, AttributeSet Attributes), RuleCandidates> _candidates = [];
 
+    // The rules of the element that the index currently looks at
+    private readonly ImmutableArray<StyleRule>.Builder _elementCandidates = ImmutableArray.CreateBuilder<StyleRule>();
+    private readonly ImmutableArray<StyleRule>.Builder _partCandidates = ImmutableArray.CreateBuilder<StyleRule>();
+
+    private readonly bool _isEmpty;
+
     // The rules for elements outside of the tree: the host of a shadow tree, and the elements that its slots display.
     public ImmutableArray<StyleRule> HostRules { get; }
 
@@ -45,6 +51,7 @@ internal sealed class RuleIndex
         _rulesById = new Dictionary<string, List<StyleRule>>(comparer);
         _rulesByClass = new Dictionary<string, List<StyleRule>>(comparer);
         Definitions = definitions;
+        _isEmpty = rules.Count == 0;
         foreach (var rule in rules)
         {
             Features |= SelectorFeatureFinder.Find(rule);
@@ -56,8 +63,32 @@ internal sealed class RuleIndex
         PartRules = [.. _partRules];
     }
 
+    // The same rules for another document. The rules themselves never change, so several threads can use them.
+    public RuleIndex(RuleIndex other)
+    {
+        _rulesById = other._rulesById;
+        _rulesByClass = other._rulesByClass;
+        _rulesByName = other._rulesByName;
+        _otherRules = other._otherRules;
+        _hostRules = other._hostRules;
+        _slottedRules = other._slottedRules;
+        _partRules = other._partRules;
+        _isEmpty = other._isEmpty;
+        HostRules = other.HostRules;
+        SlottedRules = other.SlottedRules;
+        PartRules = other.PartRules;
+        Features = other.Features;
+        Definitions = other.Definitions;
+    }
+
     public RuleCandidates FindCandidates(Element element, SelectorMatcher matcher)
     {
+        // Most applications do not have a style sheet of their own.
+        if (_isEmpty)
+        {
+            return RuleCandidates.None;
+        }
+
         var key = (element.Name, element.Attributes);
         if (!_candidates.TryGetValue(key, out var candidates))
         {
@@ -98,6 +129,28 @@ internal sealed class RuleIndex
             }
         }
 
+        foreach (var selector in rule.PartOwner?.Selectors ?? [])
+        {
+            switch (selector)
+            {
+                case CssIdSelector idSelector:
+                    id = idSelector.Id;
+                    break;
+                case CssClassSelector classSelector:
+                    className = classSelector.ClassName;
+                    break;
+                case CssTypeSelector { LocalName: { } localName }:
+                    name = localName;
+                    break;
+            }
+        }
+
+        // A selector such as ":is(:host, p)" can match the host as well as other elements.
+        if (SelectorMatcher.FindsHost(rule.Subject))
+        {
+            _hostRules.Add(rule);
+        }
+
         var rules = _otherRules;
         if (id is not null)
         {
@@ -128,8 +181,8 @@ internal sealed class RuleIndex
 
     private RuleCandidates CreateCandidates(Element element, SelectorMatcher matcher)
     {
-        var elementRules = ImmutableArray.CreateBuilder<StyleRule>();
-        var partRules = ImmutableArray.CreateBuilder<StyleRule>();
+        _elementCandidates.Clear();
+        _partCandidates.Clear();
         if (element.Attributes.Id is { } id)
         {
             AddMatching(_rulesById.GetValueOrDefault(id));
@@ -142,20 +195,29 @@ internal sealed class RuleIndex
 
         AddMatching(_rulesByName.GetValueOrDefault(element.Name.LocalName));
         AddMatching(_otherRules);
-        return new RuleCandidates(elementRules.DrainToImmutable(), partRules.DrainToImmutable());
+        return _elementCandidates.Count == 0 && _partCandidates.Count == 0
+            ? RuleCandidates.None
+            : new RuleCandidates(_elementCandidates.ToImmutable(), _partCandidates.ToImmutable());
 
         void AddMatching(List<StyleRule>? rules)
         {
-            foreach (var rule in rules ?? [])
+            if (rules is null)
             {
-                if (!matcher.MatchesFixedParts(rule.Subject, element))
+                return;
+            }
+
+            foreach (var rule in rules)
+            {
+                var isCandidate = matcher.MatchesFixedParts(rule.Subject, element)
+                    && (rule.PartOwner is not { } owner || matcher.MatchesFixedParts(owner, element));
+                if (!isCandidate)
                 {
                     continue;
                 }
 
                 var output = rule.PseudoElement is null
-                    ? elementRules
-                    : partRules;
+                    ? _elementCandidates
+                    : _partCandidates;
                 output.Add(rule);
             }
         }

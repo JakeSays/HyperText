@@ -19,7 +19,7 @@ internal sealed class CodecFrameDecoder : FrameDecoder
 
     // The object is the owner of the codec from now on.
     public CodecFrameDecoder(SKCodec codec)
-        : base(Array.ConvertAll(codec.FrameInfo, static frame => TimeSpan.FromMilliseconds(frame.Duration)), GetLoopCount(codec))
+        : base(Array.ConvertAll(codec.FrameInfo, static frame => TimeSpan.FromMilliseconds(frame.Duration)), GetLoopCount(codec), codec.EncodedOrigin)
     {
         _codec = codec;
         _format = new SKImageInfo(codec.Info.Width, codec.Info.Height, SKColorType.Rgba8888, SKAlphaType.Premul, _colorSpace);
@@ -51,7 +51,7 @@ internal sealed class CodecFrameDecoder : FrameDecoder
             return null;
         }
 
-        var image = ImageDecoder.CreateImage(bitmap, _codec.EncodedOrigin);
+        var image = ImageDecoder.CreateImage(bitmap, Origin);
         if (_frames[index].DisposalMethod is SKCodecAnimationDisposalMethod.RestorePrevious)
         {
             // The next frame continues with the one before this.

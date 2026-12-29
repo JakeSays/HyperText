@@ -39,9 +39,13 @@ public partial class HtmlElement
             return true;
         }
 
-        set => SetAttribute(HtmlAttribute.Translate, value
-            ? YesKeyword
-            : NoKeyword);
+        set
+        {
+            var keyword = value
+                ? YesKeyword
+                : NoKeyword;
+            SetAttribute(HtmlAttribute.Translate, keyword);
+        }
     }
 
     /// <summary>Whether the <c>hidden</c> attribute hides the element.</summary>
@@ -78,9 +82,7 @@ public partial class HtmlElement
             FalseKeyword => false,
             _ => this is ImageElement || (this is AnchorElement && HasAttribute(HtmlAttribute.Href)),
         };
-        set => SetAttribute(HtmlAttribute.Draggable, value
-            ? TrueKeyword
-            : FalseKeyword);
+        set => SetTruth(HtmlAttribute.Draggable, value);
     }
 
     /// <summary>
@@ -90,9 +92,7 @@ public partial class HtmlElement
     public bool IsSpellChecked
     {
         get => FindInheritedFlag(HtmlAttribute.Spellcheck);
-        set => SetAttribute(HtmlAttribute.Spellcheck, value
-            ? TrueKeyword
-            : FalseKeyword);
+        set => SetTruth(HtmlAttribute.Spellcheck, value);
     }
 
     /// <summary>
@@ -112,9 +112,7 @@ public partial class HtmlElement
             return element?.GetKeyword(HtmlAttribute.Writingsuggestions) is not FalseKeyword;
         }
 
-        set => SetAttribute(HtmlAttribute.Writingsuggestions, value
-            ? TrueKeyword
-            : FalseKeyword);
+        set => SetTruth(HtmlAttribute.Writingsuggestions, value);
     }
 
     /// <summary>
@@ -154,9 +152,13 @@ public partial class HtmlElement
             return source?.GetKeyword(HtmlAttribute.Autocorrect) is not OffKeyword;
         }
 
-        set => SetAttribute(HtmlAttribute.Autocorrect, value
-            ? OnKeyword
-            : OffKeyword);
+        set
+        {
+            var keyword = value
+                ? OnKeyword
+                : OffKeyword;
+            SetAttribute(HtmlAttribute.Autocorrect, keyword);
+        }
     }
 
     /// <summary>What the <c>contenteditable</c> attribute of this element says.</summary>
@@ -247,6 +249,14 @@ public partial class HtmlElement
         {
             extras.IsClicking = false;
         }
+    }
+
+    private void SetTruth(HtmlAttribute attribute, bool value)
+    {
+        var keyword = value
+            ? TrueKeyword
+            : FalseKeyword;
+        SetAttribute(attribute, keyword);
     }
 
     private bool FindInheritedFlag(HtmlAttribute attribute)
