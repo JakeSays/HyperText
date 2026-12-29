@@ -245,6 +245,29 @@ public sealed class PaginationTests
         });
     }
 
+    // In the first encoding, Hebrew letters already have the order of the screen, so the first one is on the left. It has a red background here.
+    [Theory]
+    [InlineData("iso-8859-8", true)]
+    [InlineData("iso-8859-8-i", false)]
+    public Task PagesKeepTheOrderOfHebrewLetters(string charset, bool isFirstOnTheLeft)
+    {
+        return ViewerWindow.Run("", async window =>
+        {
+            const string Letters = "<div style='font: 40px/40px Arial'><b style='background: #f00'>\u00E0</b><b style='background: #00f'>\u00E1</b></div>";
+            const int ScreenResolution = 96;
+            var viewer = window.Viewer;
+            await viewer.Load(Encoding.Latin1.GetBytes(Reset + Letters), charset);
+            var options = CreateOptions();
+            options.PrintBackgrounds = true;
+            var color = PagePixels.FindColor(await viewer.Paginate(options, Token), 0, new PixelPoint(1, 1), ScreenResolution);
+            var expected = isFirstOnTheLeft
+                ? Colors.Red
+                : Colors.Blue;
+            Assert.Equal(expected, color);
+            Assert.Equal(expected, window.FindPixel(1, 1));
+        });
+    }
+
     [Theory]
     // Only the paragraphs between the marks remain, together with the elements around them.
     [InlineData("<p>a</p><p id=s style='height: 30px; background: #f00'>b</p><p id=e style='height: 20px; background: #00f'>c</p><p>d</p>", "red blue white")]

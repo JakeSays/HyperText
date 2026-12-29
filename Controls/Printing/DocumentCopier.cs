@@ -9,7 +9,6 @@ internal static class DocumentCopier
     public static Document Copy(Document document, bool isSelectionOnly)
     {
         var copy = (Document)document.Clone(true);
-        copy.Address = document.Address;
         if (isSelectionOnly && document.Selection is { RangeCount: > 0 } selection && selection.GetRangeAt(0) is { IsCollapsed: false } range)
         {
             RemoveUnselected(range.Start, range.End, copy);

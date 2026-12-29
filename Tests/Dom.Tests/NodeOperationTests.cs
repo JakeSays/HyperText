@@ -1,4 +1,5 @@
 using System;
+using System.Text;
 using Std.Html.Dom.Elements;
 using Xunit;
 
@@ -123,6 +124,16 @@ public sealed class NodeOperationTests
         Assert.True(copy.IsEqualTo(_document));
         Assert.Same(copy, copy.DocumentElement!.Document);
         Assert.False(((Document)_document.Clone(false)).HasChildren);
+    }
+
+    [Fact]
+    public void ACopyOfADocumentKeepsItsOrigin()
+    {
+        _document.Address = "https://example.com/a";
+        _document.Encoding = Encoding.Latin1;
+        var copy = (Document)_document.Clone(false);
+        Assert.Equal("https://example.com/a", copy.Address);
+        Assert.Same(Encoding.Latin1, copy.Encoding);
     }
 
     [Fact]

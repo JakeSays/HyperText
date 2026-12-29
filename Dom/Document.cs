@@ -398,6 +398,8 @@ public sealed partial class Document : ContainerNode
         return new Document(Format, ContentType, Microtasks)
         {
             Mode = Mode,
+            Encoding = Encoding,
+            Address = Address,
         };
     }
 
