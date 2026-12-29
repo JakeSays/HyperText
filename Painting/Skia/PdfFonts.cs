@@ -82,7 +82,7 @@ internal sealed class PdfFonts : IDisposable
                 case GlyphStep text:
                     ref var numbers = ref CollectionsMarshal.GetValueRefOrAddDefault(glyphs, text.Glyphs.Font.Face, out _);
                     numbers ??= [];
-                    numbers.UnionWith(text.Glyphs.Glyphs);
+                    numbers.UnionWith(text.Glyphs.PlainGlyphs);
                     break;
                 case ImageStep { Image: DrawnImage image }:
                     AddGlyphs(image.Drawing, glyphs);

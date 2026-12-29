@@ -87,7 +87,7 @@ internal sealed class Recolorer
                     : FindBackdrop(step).FindTextColor(color);
                 return textColor == color
                     ? step
-                    : new GlyphStep(glyphs.Glyphs, glyphs.Origin, new SolidFill(textColor), glyphs.Opacity, glyphs.Stroke, glyphs.Blur);
+                    : new GlyphStep(glyphs.Glyphs, glyphs.Origin, new SolidFill(textColor), glyphs.Opacity, glyphs.Stroke, glyphs.Blur, glyphs.IsShadow);
             case FillStep fill:
                 return ConvertFill(fill);
             case ImageStep image:

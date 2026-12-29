@@ -3,6 +3,7 @@ using System.Collections.Concurrent;
 using System.Collections.Generic;
 using HarfBuzzSharp;
 using SkiaSharp;
+using Std.Html.Painting.Fonts.Colors;
 using Std.Html.Painting.Fonts.Formulas;
 
 namespace Std.Html.Painting.Fonts;
@@ -12,6 +13,7 @@ internal sealed class FontFace
 {
     private readonly Lazy<Face> _shapingFace;
     private readonly ConcurrentDictionary<(Script Script, string Feature), bool> _features = new();
+    private readonly Lazy<ColorGlyphs?> _colorGlyphs;
     private readonly Lazy<bool> _hasColors;
     private readonly Lazy<bool> _hasFormulaTable;
     private readonly Lazy<VerticalFontData> _verticalData;
@@ -27,10 +29,22 @@ internal sealed class FontFace
     // Whether the font has the table for formulas.
     public bool HasFormulaTable => _hasFormulaTable.Value;
 
+    // The glyphs whose colors Skia cannot draw on this system, or null if it can draw everything in the font.
+    public ColorGlyphs? ColorGlyphs => _colorGlyphs.Value;
+
     public FontFace(SKTypeface typeface)
+        : this(typeface, ColorGlyphs.AreNecessary)
+    {
+    }
+
+    // The second parameter tells whether Skia needs help with the newer format for colorful glyphs.
+    public FontFace(SKTypeface typeface, bool needsColorGlyphs)
     {
         Typeface = typeface;
         _shapingFace = new Lazy<Face>(() => TableMemory.CreateFace(typeface));
+        _colorGlyphs = new Lazy<ColorGlyphs?>(() => needsColorGlyphs && FontFile.HasGradients(typeface)
+            ? new ColorGlyphs(typeface)
+            : null);
         _hasFormulaTable = new Lazy<bool>(() => FormulaTable.Exists(_shapingFace.Value));
         _hasColors = new Lazy<bool>(() => FontFile.HasColors(typeface));
         _verticalData = new Lazy<VerticalFontData>(() => new VerticalFontData(typeface));
@@ -49,6 +63,29 @@ internal sealed class FontFace
     public bool HasFeature(Script script, string feature)
     {
         return _features.GetOrAdd((script, feature), static (key, typeface) => FontFile.HasFeature(typeface, key.Script, key.Feature), Typeface);
+    }
+
+    // Finds the boxes around the visible parts of glyphs, relative to their places on the baseline. The font has to be one with this file.
+    public SKRect[] FindBoxes(SKFont font, ReadOnlySpan<ushort> glyphs)
+    {
+        var boxes = new SKRect[glyphs.Length];
+        font.GetGlyphWidths(glyphs, [], boxes, null);
+        if (ColorGlyphs is not { } colors)
+        {
+            return boxes;
+        }
+
+        var matrix = colors.CreateMatrix(font);
+        for (var i = 0; i < boxes.Length; i++)
+        {
+            if (colors.Contains(glyphs[i]))
+            {
+                // Skia also rounds the boxes of colorful glyphs to whole pixels.
+                boxes[i] = SKRectI.Ceiling(matrix.MapRect(colors.FindBox(glyphs[i])), true);
+            }
+        }
+
+        return boxes;
     }
 
     // Creates the font for HarfBuzz. All results are in 65,536ths of a pixel. The caller has to dispose it.

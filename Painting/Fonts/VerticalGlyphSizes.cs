@@ -14,16 +14,18 @@ internal sealed class VerticalGlyphSizes
     private const int PartsPerPixel = 1 << 16;
 
     private readonly VerticalFontData _data;
+    private readonly FontFace _face;
     private readonly SKFont _font;
     private readonly float _scale;
     private readonly float _ascent;
     private readonly float _height;
 
-    public VerticalGlyphSizes(VerticalFontData data, SKFont font)
+    public VerticalGlyphSizes(FontFace face, SKFont font)
     {
-        _data = data;
+        _data = face.VerticalData;
+        _face = face;
         _font = font;
-        _scale = font.Size / data.UnitsPerEm;
+        _scale = font.Size / _data.UnitsPerEm;
         var metrics = font.Metrics;
         var height = RoundedHeight.Create(-metrics.Ascent, metrics.Descent, font.LinearMetrics);
         _ascent = height.Ascent;
@@ -58,9 +60,8 @@ internal sealed class VerticalGlyphSizes
             return ToParts(_ascent);
         }
 
-        var bounds = new SKRect[1];
-        _font.GetGlyphWidths([(ushort)glyph], [], bounds, null);
-        return ToParts((_data.GetTopBearing(glyph) * _scale) - bounds[0].Top);
+        var box = _face.FindBoxes(_font, [(ushort)glyph])[0];
+        return ToParts((_data.GetTopBearing(glyph) * _scale) - box.Top);
     }
 
     private static int ToParts(float pixels)

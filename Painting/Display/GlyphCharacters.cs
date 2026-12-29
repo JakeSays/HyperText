@@ -68,6 +68,12 @@ internal sealed class GlyphCharacters
         return new GlyphCharacters(bytes[..length], glyphStarts);
     }
 
+    // The same characters for some of the glyphs. The characters of a missing glyph then belong to the one before it.
+    public GlyphCharacters Select(int[] glyphs)
+    {
+        return new GlyphCharacters(Bytes, Array.ConvertAll(glyphs, i => Starts[i]));
+    }
+
     // The end of the characters after the last one that has a glyph, in the text of the run
     private static int FindEnd(ShapedText shape, GlyphPart part, int last)
     {

@@ -289,7 +289,7 @@ internal sealed class SkiaFilters : IDisposable
     {
         var area = (filter.Area ?? default).ToSkia();
         using var recorder = new SKPictureRecorder();
-        SkiaPainter.Draw(recorder.BeginRecording(area), filter.Drawing);
+        SkiaPainter.DrawForPicture(recorder.BeginRecording(area), filter.Drawing);
         var picture = recorder.EndRecording();
         _parts.Add(picture);
         return SKImageFilter.CreatePicture(picture, area);

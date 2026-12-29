@@ -1,4 +1,3 @@
-using System;
 using SkiaSharp;
 using Std.Html.Layout.Text;
 using Std.Html.Painting.Display;
@@ -52,10 +51,9 @@ internal static class GlyphInk
     private static SKRect[] FindBounds(GlyphPart part)
     {
         var glyphs = part.Glyphs;
-        var bounds = new SKRect[glyphs.Length];
         if (part.Run.Font is not SizedFont font)
         {
-            return bounds;
+            return new SKRect[glyphs.Length];
         }
 
         var indices = new ushort[glyphs.Length];
@@ -64,7 +62,6 @@ internal static class GlyphInk
             indices[i] = glyphs[i].Index;
         }
 
-        font.SkiaFont.GetGlyphWidths(indices, Span<float>.Empty, bounds, null);
-        return bounds;
+        return font.FindBoxes(indices);
     }
 }

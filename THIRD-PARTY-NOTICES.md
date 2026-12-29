@@ -118,6 +118,8 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 Used in: `Css/Colors/CssColorMatrix.cs`, and these files of `Painting/`: `Fonts/EqualFamilies.cs`, `Fonts/FontConfigFonts.cs`, `Geometry/PathBounds.cs`, `Images/PngColors.cs` and `Pages/HitPoint.cs`. The file `PathBounds.cs` has the line `Copyright 2006 The Android Open Source Project`.
 
+Also used in: `Painting/Fonts/Colors/ColorLine.cs`, with the line `Copyright 2023 Google LLC`, and `Tests/Painting.Tests/TestData/Fonts/gradients.ttf`, which is a copy of a font from the tests of Skia
+
 The license is the one of Chromium above, with these lines in place of its first and of its name:
 
 ```
@@ -131,6 +133,38 @@ Copyright (c) 2011 Google Inc. All rights reserved.
 ## dav1d
 
 Used in: the native libraries in `Painting/Native/`, which are builds of its source. The license is in `Painting/Native/dav1d.license.txt`, and an application that contains one of the libraries has to include this text.
+
+## Fontations
+
+Used in: `Painting/Fonts/Colors/ColorLine.cs`
+
+```
+Copyright (c) 2019 Fontations Developers
+
+Permission is hereby granted, free of charge, to any
+person obtaining a copy of this software and associated
+documentation files (the "Software"), to deal in the
+Software without restriction, including without
+limitation the rights to use, copy, modify, merge,
+publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software
+is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice
+shall be included in all copies or substantial portions
+of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF
+ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED
+TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT
+SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+DEALINGS IN THE SOFTWARE.
+```
 
 ## OpenType Sanitizer
 
@@ -290,7 +324,8 @@ Also used in: the fonts in `Tests/Painting.Tests/TestData/Fonts/`. These have li
 1. `japanese.otf` and `korean.otf` are parts of Noto Sans CJK JP (© 2014-2021 Adobe), and `simple-emoji.ttf` a part of Noto Emoji (Copyright 2013, 2022 Google Inc.). They are under the SIL Open Font License, Version 1.1 (<https://openfontlicense.org>).
 2. `axes.ttf` is a part of Roboto Extremo (Copyright 2011, 2017 Google Inc.), a variant of Roboto, which was under the Apache License, Version 2.0, at that time.
 3. `colors.ttf` is a variant of Ahem, which belongs to the public domain.
-4. All others were made for the Web Platform Tests, and have the license below. `mark-a.ttf` and `mark-b.ttf` have the line `Copyright (c) 2008-2020 Mozilla Corporation`.
+4. `gradients.ttf` is under the license of Skia above.
+5. All others were made for the Web Platform Tests, and have the license below. `mark-a.ttf` and `mark-b.ttf` have the line `Copyright (c) 2008-2020 Mozilla Corporation`.
 
 ```
 The 3-Clause BSD License

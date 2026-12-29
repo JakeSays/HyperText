@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Collections.Immutable;
+using System.Linq;
 using System.Numerics;
 using SkiaSharp;
 using Std.Html.Layout.Text;
@@ -16,6 +17,9 @@ internal sealed class GlyphBlock
     // while everything else belongs to the line before it is turned.
     private readonly SKPoint[] _places;
 
+    // The places of the glyphs that Skia draws itself
+    private readonly SKPoint[] _plainPlaces;
+
     // The characters of the glyphs, or null on the screen
     private readonly GlyphCharacters? _characters;
     private readonly float _widthScale;
@@ -24,8 +28,14 @@ internal sealed class GlyphBlock
 
     public ushort[] Glyphs { get; }
 
-    // The glyphs for Skia, or null if there are none.
+    // The glyphs that Skia draws itself, which are nearly always all of them
+    public ushort[] PlainGlyphs { get; }
+
+    // The plain glyphs for Skia, or null if there are none.
     public SKTextBlob? Blob { get; }
+
+    // All other glyphs, or null if there are none.
+    public ColorGlyphRun? ColorGlyphs { get; }
 
     // The area of the glyphs around the start of the text on the baseline
     public PaintRect Bounds { get; }
@@ -55,10 +65,27 @@ internal sealed class GlyphBlock
     {
         Font = font;
         Glyphs = glyphs;
+        PlainGlyphs = glyphs;
         _places = places;
+        _plainPlaces = places;
         _characters = characters;
         Pose = pose;
         _widthScale = widthScale;
+        if (font.Face.ColorGlyphs is { } colors && Array.Exists(glyphs, colors.Contains))
+        {
+            var colorful = FindIndices(glyphs, colors.Contains);
+            var plain = FindIndices(glyphs, glyph => !colors.Contains(glyph));
+            using var narrowFont = CreateNarrowFont(font.SkiaFont);
+            ColorGlyphs = new ColorGlyphRun(
+                colors,
+                narrowFont ?? font.SkiaFont,
+                Array.ConvertAll(colorful, i => glyphs[i]),
+                Array.ConvertAll(colorful, i => places[i]));
+            PlainGlyphs = Array.ConvertAll(plain, i => glyphs[i]);
+            _plainPlaces = Array.ConvertAll(plain, i => places[i]);
+            _characters = characters?.Select(plain);
+        }
+
         Blob = CreateBlob(font.SkiaFont);
         var isUpright = pose is GlyphPose.Upright or GlyphPose.UprightSlanted;
         var line = isUpright
@@ -158,20 +185,22 @@ internal sealed class GlyphBlock
     // The same glyphs with another font for Skia, which has to use the same numbers for them. A PDF file has its own version of each font.
     public SKTextBlob? CreateBlob(SKFont font)
     {
-        using var narrowFont = _widthScale == 1
-            ? null
-            : Font.CreateSkiaFont(font.Typeface);
-        narrowFont?.ScaleX = _widthScale;
+        if (PlainGlyphs.Length == 0)
+        {
+            return null;
+        }
+
+        using var narrowFont = CreateNarrowFont(font);
         using var builder = new SKTextBlobBuilder();
         if (_characters is null)
         {
-            builder.AddPositionedRun(Glyphs, narrowFont ?? font, _places);
+            builder.AddPositionedRun(PlainGlyphs, narrowFont ?? font, _plainPlaces);
             return builder.Build();
         }
 
-        var run = builder.AllocatePositionedTextRun(narrowFont ?? font, Glyphs.Length, _characters.Bytes.Length);
-        Glyphs.CopyTo(run.Glyphs);
-        _places.CopyTo(run.Positions);
+        var run = builder.AllocatePositionedTextRun(narrowFont ?? font, PlainGlyphs.Length, _characters.Bytes.Length);
+        PlainGlyphs.CopyTo(run.Glyphs);
+        _plainPlaces.CopyTo(run.Positions);
         _characters.Bytes.CopyTo(run.Text);
         _characters.Starts.CopyTo(run.Clusters);
         return builder.Build();
@@ -190,11 +219,28 @@ internal sealed class GlyphBlock
         return places.DrainToImmutable();
     }
 
+    private static int[] FindIndices(ushort[] glyphs, Predicate<ushort> condition)
+    {
+        return [.. Enumerable.Range(0, glyphs.Length).Where(i => condition(glyphs[i]))];
+    }
+
+    // The same font with narrower letters, or null if they have their usual width.
+    private SKFont? CreateNarrowFont(SKFont font)
+    {
+        if (_widthScale == 1)
+        {
+            return null;
+        }
+
+        var result = Font.CreateSkiaFont(font.Typeface);
+        result.ScaleX = _widthScale;
+        return result;
+    }
+
     // The box around the glyphs. A printed page only contains the text if this box is on it.
     private PaintRect FindExactBounds(PaintRect line)
     {
-        var boxes = new SKRect[Glyphs.Length];
-        Font.SkiaFont.GetGlyphWidths(Glyphs, new float[Glyphs.Length], boxes);
+        var boxes = Font.FindBoxes(Glyphs);
 
         // Spaces do not have a box, but they are a part of the text as well.
         const float LineHeight = 1;

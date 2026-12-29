@@ -12,7 +12,7 @@ namespace Std.Html.Layout.Grids;
 // The value of a property such as "grid-row-start"
 internal readonly struct GridLine
 {
-    public static readonly GridLine Automatic;
+    public static readonly GridLine Automatic = new();
     public static readonly GridLine SingleTrack = new(GridLineKind.Span, 1, null);
 
     public GridLineKind Kind { get; }

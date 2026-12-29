@@ -22,6 +22,9 @@ internal sealed class SkiaPainter : IDisposable
 
     private readonly bool _isScreen;
 
+    // Whether the canvas has the pixels of a screen. Skia can still enlarge everything else.
+    private readonly bool _hasPixels;
+
     // Whether the soft edges of letters need a correction, as on a screen. A PDF file has their outlines instead of their pixels.
     private readonly bool _adjustsText;
 
@@ -29,11 +32,12 @@ internal sealed class SkiaPainter : IDisposable
     private readonly Stack<bool> _isLayer = new();
     private int _openLayerCount;
 
-    private SkiaPainter(SKCanvas canvas, PdfFonts? pdfFonts, bool isScreen)
+    private SkiaPainter(SKCanvas canvas, PdfFonts? pdfFonts, bool isScreen, bool hasPixels)
     {
         _canvas = canvas;
         _pdfFonts = pdfFonts;
         _isScreen = isScreen;
+        _hasPixels = hasPixels;
         _adjustsText = isScreen && TextContrast.IsNecessary;
         _textContrast = new TextContrast(_colorSpace);
     }
@@ -41,14 +45,21 @@ internal sealed class SkiaPainter : IDisposable
     // Draws the visible steps for the screen. After this, the state of the canvas is the same as before.
     public static void Draw(SKCanvas canvas, DisplayList list)
     {
-        using var painter = new SkiaPainter(canvas, null, true);
+        using var painter = new SkiaPainter(canvas, null, true, true);
+        painter.Draw(list);
+    }
+
+    // The same for a part of the screen that Skia first records and then enlarges or repeats
+    public static void DrawForPicture(SKCanvas canvas, DisplayList list)
+    {
+        using var painter = new SkiaPainter(canvas, null, true, false);
         painter.Draw(list);
     }
 
     // The same for paper. The fonts are those of a PDF file, or null if the canvas has the pixels for a printer.
     public static void DrawForPaper(SKCanvas canvas, DisplayList list, PdfFonts? pdfFonts = null)
     {
-        using var painter = new SkiaPainter(canvas, pdfFonts, false);
+        using var painter = new SkiaPainter(canvas, pdfFonts, false, false);
         painter.Draw(list);
     }
 
@@ -289,30 +300,85 @@ internal sealed class SkiaPainter : IDisposable
             }
         }
 
-        if (step is { Fill: SolidFill { Color: var color }, Blur: 0 } && _adjustsText && _textContrast.GetShader(color) is { } shader)
+        _canvas.Save();
+        if (step.Glyphs.Pose is not GlyphPose.Turned)
+        {
+            _canvas.Concat(UprightGlyphs.FindTransform(step.Glyphs.Pose, step.Origin).ToSkia());
+        }
+
+        if (step.Glyphs.ColorGlyphs is { } colorGlyphs)
+        {
+            DrawColorGlyphs(colorGlyphs, step);
+        }
+
+        var blob = _pdfFonts is null
+            ? step.Glyphs.Blob
+            : _pdfFonts.FindBlob(step.Glyphs);
+        if (blob is not null)
+        {
+            DrawBlob(blob, step);
+        }
+
+        _canvas.Restore();
+    }
+
+    private void DrawBlob(SKTextBlob blob, GlyphStep step)
+    {
+        using var shadowFilter = step is { IsShadow: true, Glyphs.Font.Face.HasColors: true }
+            ? CreateShadowFilter()
+            : null;
+        if (shadowFilter is not null)
+        {
+            // The filter already contains the opacity of the shadow.
+            _paint.Color = SKColors.Black;
+            _paint.ColorFilter = shadowFilter;
+        }
+        else if (step is { Fill: SolidFill { Color: var color }, Blur: 0 } && _adjustsText && _textContrast.GetShader(color) is { } shader)
         {
             _paint.Shader = shader;
         }
 
         SetBlur(step.Blur);
-        var blob = _pdfFonts is null
-            ? step.Glyphs.Blob
-            : _pdfFonts.FindBlob(step.Glyphs);
-        if (blob is null)
-        {
-            return;
-        }
-
-        if (step.Glyphs.Pose is GlyphPose.Turned)
-        {
-            _canvas.DrawText(blob, step.Origin.X, step.Origin.Y, _paint);
-            return;
-        }
-
-        _canvas.Save();
-        _canvas.Concat(UprightGlyphs.FindTransform(step.Glyphs.Pose, step.Origin).ToSkia());
         _canvas.DrawText(blob, step.Origin.X, step.Origin.Y, _paint);
-        _canvas.Restore();
+        _paint.ColorFilter = null;
+    }
+
+    // Draws the glyphs whose colors Skia cannot read. The paint has the color of the text.
+    private void DrawColorGlyphs(ColorGlyphRun glyphs, GlyphStep step)
+    {
+        if (!step.IsShadow)
+        {
+            using var transparentLayer = _paint.Color.Alpha < byte.MaxValue
+                ? new SKPaint { Color = SKColors.Black.WithAlpha(_paint.Color.Alpha) }
+                : null;
+            DrawColorGlyphs(glyphs, step, _paint.Color, transparentLayer);
+            return;
+        }
+
+        using var filter = CreateShadowFilter();
+        using var blur = step.Blur > 0
+            ? SKImageFilter.CreateBlur(step.Blur, step.Blur)
+            : null;
+        using var layer = new SKPaint { ColorFilter = filter, ImageFilter = blur };
+        DrawColorGlyphs(glyphs, step, SKColors.Black, layer);
+    }
+
+    private void DrawColorGlyphs(ColorGlyphRun glyphs, GlyphStep step, SKColor textColor, SKPaint? layer)
+    {
+        if (_hasPixels)
+        {
+            glyphs.DrawPixels(_canvas, step.Origin, textColor, layer);
+        }
+        else
+        {
+            glyphs.DrawShapes(_canvas, step.Origin, textColor, layer);
+        }
+    }
+
+    // Colorful glyphs keep their shape, but everything has the current color.
+    private SKColorFilter CreateShadowFilter()
+    {
+        return SKColorFilter.CreateBlendMode(_paint.Color, SKBlendMode.SrcIn);
     }
 
     // Whether the letters are so large on the screen that Skia only draws gray edges

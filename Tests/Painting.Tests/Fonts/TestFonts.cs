@@ -24,6 +24,9 @@ internal static class TestFonts
     // The letter "A" as a picture with the colors of a palette
     public const string Colors = "colors.ttf";
 
+    // Pictures with all kinds of gradients and mixtures, from the tests of Skia. Their characters start at U+F0100.
+    public const string Gradients = "gradients.ttf";
+
     // The sign for information as a simple form
     public const string SimpleEmoji = "simple-emoji.ttf";
 

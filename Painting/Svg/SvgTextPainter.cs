@@ -153,7 +153,7 @@ internal sealed class SvgTextPainter
                     foreach (var block in glyphs)
                     {
                         var place = baseline + UprightGlyphs.FindShadowOffset(block.Pose, shadow.Offset);
-                        _list.Add(new GlyphStep(block, place, new SolidFill(shadow.Color), 1, paints[i].Stroke, shadow.Deviation));
+                        _list.Add(new GlyphStep(block, place, new SolidFill(shadow.Color), 1, paints[i].Stroke, shadow.Deviation, true));
                     }
                 }
             }

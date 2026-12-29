@@ -99,7 +99,7 @@ internal static class SkiaShaders
     {
         var bounds = new SKRect(0, 0, fill.Size.X, fill.Size.Y);
         using var recorder = new SKPictureRecorder();
-        SkiaPainter.Draw(recorder.BeginRecording(bounds), fill.Drawing);
+        SkiaPainter.DrawForPicture(recorder.BeginRecording(bounds), fill.Drawing);
         using var recording = recorder.EndRecording();
         return recording.ToShader(SKShaderTileMode.Repeat, SKShaderTileMode.Repeat, SKFilterMode.Linear, SKMatrix.Identity, bounds);
     }
@@ -182,7 +182,7 @@ internal static class SkiaShaders
 
         canvas.Scale(tile.Width / source.Width, tile.Height / source.Height);
         canvas.Translate(-source.Left, -source.Top);
-        SkiaPainter.Draw(canvas, drawn.GetCurrentDrawing());
+        SkiaPainter.DrawForPicture(canvas, drawn.GetCurrentDrawing());
         using var recording = recorder.EndRecording();
         return recording.ToShader(
             SKShaderTileMode.Repeat,

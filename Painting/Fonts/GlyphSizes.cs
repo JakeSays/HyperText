@@ -18,7 +18,7 @@ internal sealed class GlyphSizes
     private VerticalGlyphSizes? _vertical;
 
     // The sizes for vertical lines. Most documents do not need them.
-    public VerticalGlyphSizes Vertical => _vertical ??= new VerticalGlyphSizes(_face.VerticalData, _font);
+    public VerticalGlyphSizes Vertical => _vertical ??= new VerticalGlyphSizes(_face, _font);
 
     public GlyphSizes(FontFace face, SKFont font)
     {

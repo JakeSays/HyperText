@@ -15,6 +15,7 @@ internal static class FontFile
     private const string PlacementTable = "GPOS";
     private const string MetricsTable = "OS/2";
     private const string ColorBitmapTable = "CBLC";
+    private const string ColorShapeTable = "COLR";
     private const int TagSize = 4;
     private const int RecordSize = 16;
 
@@ -34,7 +35,13 @@ internal static class FontFile
     // Whether the font contains colorful pictures.
     public static bool HasColors(SKTypeface typeface)
     {
-        return HasTable(typeface, ["COLR", "CBDT", "sbix", "SVG "]);
+        return HasTable(typeface, [ColorShapeTable, "CBDT", "sbix", "SVG "]);
+    }
+
+    // Whether the colorful pictures are shapes in the newer version of the format, which can have gradients.
+    public static bool HasGradients(SKTypeface typeface)
+    {
+        return typeface.TryGetTableData(ToTag(ColorShapeTable), out var table) && ReadShort(table, 0) > 0;
     }
 
     // Whether Skia puts the file into a PDF file, and a part of it is enough. Fonts in other formats become drawings there.

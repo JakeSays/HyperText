@@ -163,11 +163,7 @@ internal sealed class TextPainter
     {
         ImmutableArray<GlyphBlock> glyphs = [marks.Glyphs];
         origin.Y += marks.Distance;
-        foreach (var shadow in shadows)
-        {
-            DrawGlyphs(glyphs, origin, shadow.Color, 0, shadow.Deviation, shadow.Offset);
-        }
-
+        DrawShadows(glyphs, origin, shadows);
         var fillColor = _paper.AdjustText(style, PaintColor.Create(style.Resolve(style.Text.TextEmphasisColor)));
         DrawFillAndStroke(glyphs, origin, style, maskColor ?? fillColor, maskColor);
     }
@@ -177,20 +173,20 @@ internal sealed class TextPainter
         var strokeWidth = style.Text.WebkitTextStrokeWidth;
         if (strokeWidth <= 0)
         {
-            DrawGlyphs(glyphs, origin, fillColor, 0, 0);
+            DrawGlyphs(glyphs, origin, fillColor, 0);
             return;
         }
 
         var strokeColor = maskColor ?? _paper.AdjustText(style, PaintColor.Create(style.Resolve(style.Text.WebkitTextStrokeColor)));
         if (SvgPaints.HasStrokeBelowFill(style))
         {
-            DrawGlyphs(glyphs, origin, strokeColor, strokeWidth, 0);
-            DrawGlyphs(glyphs, origin, fillColor, 0, 0);
+            DrawGlyphs(glyphs, origin, strokeColor, strokeWidth);
+            DrawGlyphs(glyphs, origin, fillColor, 0);
             return;
         }
 
-        DrawGlyphs(glyphs, origin, fillColor, 0, 0);
-        DrawGlyphs(glyphs, origin, strokeColor, strokeWidth, 0);
+        DrawGlyphs(glyphs, origin, fillColor, 0);
+        DrawGlyphs(glyphs, origin, strokeColor, strokeWidth);
     }
 
     private void DrawHorizontal(
@@ -210,11 +206,7 @@ internal sealed class TextPainter
         var shadows = maskColor is null
             ? Shadow.Create(style.Text.TextShadow, style)
             : [];
-        foreach (var shadow in shadows)
-        {
-            DrawGlyphs(glyphs, origin, shadow.Color, 0, shadow.Deviation, shadow.Offset);
-        }
-
+        DrawShadows(glyphs, origin, shadows);
         var decorations = style.Text.Decorations;
         var usedBoxes = boxes;
         if (!decorations.IsEmpty && (isVertical || boxes.Length != decorations.Length))
@@ -248,13 +240,25 @@ internal sealed class TextPainter
         return _paper.AdjustText(style, PaintColor.Create(style.Resolve(style.Text.WebkitTextFillColor)));
     }
 
-    private void DrawGlyphs(
-        ImmutableArray<GlyphBlock> glyphs,
-        Vector2 origin,
-        PaintColor color,
-        float strokeWidth,
-        float blur,
-        Vector2 shadowOffset = default)
+    private void DrawShadows(ImmutableArray<GlyphBlock> glyphs, Vector2 origin, ImmutableArray<Shadow> shadows)
+    {
+        foreach (var shadow in shadows)
+        {
+            if (shadow.Color.IsTransparent)
+            {
+                continue;
+            }
+
+            var fill = new SolidFill(shadow.Color);
+            foreach (var block in glyphs)
+            {
+                var place = origin + UprightGlyphs.FindShadowOffset(block.Pose, shadow.Offset);
+                _list.Add(new GlyphStep(block, place, fill, 1, null, shadow.Deviation, true));
+            }
+        }
+    }
+
+    private void DrawGlyphs(ImmutableArray<GlyphBlock> glyphs, Vector2 origin, PaintColor color, float strokeWidth)
     {
         if (color.IsTransparent)
         {
@@ -267,7 +271,7 @@ internal sealed class TextPainter
             : null;
         foreach (var block in glyphs)
         {
-            _list.Add(new GlyphStep(block, origin + UprightGlyphs.FindShadowOffset(block.Pose, shadowOffset), fill, 1, stroke, blur));
+            _list.Add(new GlyphStep(block, origin, fill, 1, stroke));
         }
     }
 

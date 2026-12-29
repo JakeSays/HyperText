@@ -11,7 +11,7 @@ internal readonly struct LayoutUnit : IEquatable<LayoutUnit>, IComparable<Layout
 
     private const int FractionBits = 6;
 
-    public static readonly LayoutUnit Zero;
+    public static readonly LayoutUnit Zero = new();
     public static readonly LayoutUnit Maximum = new(int.MaxValue);
     public static readonly LayoutUnit Minimum = new(int.MinValue);
 

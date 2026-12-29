@@ -154,9 +154,14 @@ internal sealed class SizedFont
     // The middle of the visible area of a glyph
     public Vector2 FindCenter(ushort glyph)
     {
-        var bounds = new SKRect[1];
-        SkiaFont.GetGlyphWidths([glyph], new float[1], bounds);
-        return new Vector2(bounds[0].MidX, bounds[0].MidY);
+        var box = FindBoxes([glyph])[0];
+        return new Vector2(box.MidX, box.MidY);
+    }
+
+    // The boxes around the visible parts of glyphs, relative to their places on the baseline
+    public SKRect[] FindBoxes(ReadOnlySpan<ushort> glyphs)
+    {
+        return Face.FindBoxes(SkiaFont, glyphs);
     }
 
     // Windows displays the small pictures of letters in a font. As in Chrome, these two families are exceptions, because their Latin letters also have
