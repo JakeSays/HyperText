@@ -324,9 +324,42 @@ internal sealed class DocumentPainter
             if (rootRect is { } imageRect && _pageBackground?.RenderingData is ElementStyle { Style: var style })
             {
                 var area = new BackgroundArea(rect, imageRect, border.Borders, border.Padding, BoxSides.All, BackgroundAreaKind.Document);
+                var headerEnd = FindHeaderEnd(page.Content);
+                if (headerEnd == LayoutUnit.Zero)
+                {
+                    _backgrounds.Draw(style, border.Style, area);
+                    return;
+                }
+
+                // Behind the header, the color would shine through at the edges, because they can be between two pixels.
+                var start = border.Borders.Top + border.Padding.Top + headerEnd;
+                var size = new PhysicalSize(border.Size.Width, LayoutUnit.Max(border.Size.Height - start, LayoutUnit.Zero));
+                _list.Save();
+                _list.Clip(PaintRect.FromExactRect(new PhysicalRect(new PhysicalOffset(LayoutUnit.Zero, start), size)));
                 _backgrounds.Draw(style, border.Style, area);
+                _list.Restore();
             }
         }
+    }
+
+    // The height of the header on a page, which the application has put above the document. It is zero for vertical text.
+    private static LayoutUnit FindHeaderEnd(BoxFragment content)
+    {
+        var end = LayoutUnit.Zero;
+        if (content.Node.Tree.Header is not { } header || !content.Style.Direction.IsHorizontal)
+        {
+            return end;
+        }
+
+        foreach (var child in content.Children)
+        {
+            if (child.Fragment.Node.Tree == header)
+            {
+                end = LayoutUnit.Max(end, child.Offset.Top + child.Fragment.Size.Height);
+            }
+        }
+
+        return end;
     }
 
     // Draws the whole document, or the parts of it that are visible on a printed page.

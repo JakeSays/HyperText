@@ -114,6 +114,28 @@ public sealed class PaginationTests
         Assert.Equal("lime | lime red white", Describe(await PaginatedMessage.Create(new PrintableMessage(Reset + Red), options, Token)));
     }
 
+    // The edges of the header are between two pixels in most resolutions, and a trace of the other color would remain there.
+    [Fact]
+    public async Task BackgroundStartsBelowTheHeader()
+    {
+        const double DotsPerInch = 79.3;
+        const int Margin = 10;
+        const int HeaderHeight = 20;
+        const double Scale = DotsPerInch / 96;
+        var options = CreateOptions();
+        options.PrintBackgrounds = true;
+        options.Margins = new Thickness(Margin);
+        options.Header = $"<style>body {{ margin: 0 }}</style><div style='height: {HeaderHeight}px'></div>";
+        const string Markup = "<style>html { background: #00f }</style><p style='height: 30px; background: #f00'></p>";
+        var message = await PaginatedMessage.Create(new PrintableMessage(Reset + Markup), options, Token);
+        var end = (int)((Margin + HeaderHeight) * Scale);
+        Assert.All(Enumerable.Range(0, end), row => Assert.Equal(Colors.White, PagePixels.FindColor(message, 0, new PixelPoint(20, row), DotsPerInch)));
+        Assert.Equal(Colors.Red, PagePixels.FindColor(message, 0, new PixelPoint(20, end + 2), DotsPerInch));
+
+        // The background continues below the content.
+        Assert.Equal(Colors.Blue, PagePixels.FindColor(message, 0, new PixelPoint(20, end + (int)(40 * Scale)), DotsPerInch));
+    }
+
     [Theory]
     [InlineData(true, true)]
     [InlineData(true, false)]
