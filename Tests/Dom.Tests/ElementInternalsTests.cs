@@ -82,7 +82,7 @@ public sealed class ElementInternalsTests
             <fieldset id=s2><my-field id=b form=f2></my-field><form id=f2><input><select></select></form></fieldset>
             <my-field id=c form=f2></my-field>
             """);
-        Assert.Equal("a constructed, a form(f1), b constructed, b form(f2), c constructed, c form(f2)", TakeFormCalls());
+        Assert.Equal("a constructed, a form(f1), b constructed, b form(f2), c constructed, c form(f2)", FlushFormCalls());
         var first = page.FindElement<FormElement>("f1");
         Assert.Equal(3, first.Count);
         Assert.Same(page.FindElement("a"), first[1]);
@@ -95,74 +95,74 @@ public sealed class ElementInternalsTests
         Assert.Equal(3, page.FindElement<FieldSetElement>("s2").Elements.Count);
 
         page.FindElement("a").Remove();
-        Assert.Equal("a form(-)", TakeFormCalls());
+        Assert.Equal("a form(-)", FlushFormCalls());
         page.FindElement("f2").Remove();
-        Assert.Equal("b form(-), c form(-)", TakeFormCalls());
+        Assert.Equal("b form(-), c form(-)", FlushFormCalls());
     }
 
     [Fact]
     public void AFieldLearnsAboutAnotherForm()
     {
         var page = CreatePage("<form id=f1></form><my-field id=x></my-field><form id=f2></form><form id=f3></form>");
-        TakeFormCalls();
+        FlushFormCalls();
         var field = page.FindElement();
         field.SetAttribute("form", "f1");
         field.SetAttribute("form", "invalid");
         field.SetAttribute("form", "f2");
         field.SetAttribute("form", "f3");
-        Assert.Equal("x form(f1), x form(-), x form(f2), x form(f3)", TakeFormCalls());
+        Assert.Equal("x form(f1), x form(-), x form(f2), x form(f3)", FlushFormCalls());
         page.Document.Body!.InnerHtml = "";
-        Assert.Equal("x form(-)", TakeFormCalls());
+        Assert.Equal("x form(-)", FlushFormCalls());
     }
 
     [Fact]
     public void AFieldLearnsAboutTheIdentifierOfAForm()
     {
         var page = CreatePage("<form></form><my-field id=x form=target></my-field><form></form><form></form>");
-        TakeFormCalls();
+        FlushFormCalls();
         var internals = page.FindElement<HtmlElement>().AttachInternals();
         var forms = page.Document.Forms;
         forms[0]!.Id = "target";
         Assert.Same(forms[0], internals.Form);
-        Assert.Equal("x form(target)", TakeFormCalls());
+        Assert.Equal("x form(target)", FlushFormCalls());
         forms[2]!.Id = "target";
-        Assert.Equal("", TakeFormCalls());
+        Assert.Equal("", FlushFormCalls());
         forms[0]!.RemoveAttribute("id");
         Assert.Same(forms[2], internals.Form);
-        Assert.Equal("x form(target)", TakeFormCalls());
+        Assert.Equal("x form(target)", FlushFormCalls());
         forms[1]!.Id = "target";
         Assert.Same(forms[1], internals.Form);
-        Assert.Equal("x form(target)", TakeFormCalls());
+        Assert.Equal("x form(target)", FlushFormCalls());
         forms[2]!.RemoveAttribute("id");
-        Assert.Equal("", TakeFormCalls());
+        Assert.Equal("", FlushFormCalls());
         forms[1]!.RemoveAttribute("id");
         Assert.Null(internals.Form);
-        Assert.Equal("x form(-)", TakeFormCalls());
+        Assert.Equal("x form(-)", FlushFormCalls());
     }
 
     [Fact]
     public void AFieldCanBeDisabled()
     {
         var page = CreatePage("<fieldset id=a><legend><my-field id=l></my-field></legend><fieldset id=b><fieldset><my-field id=x></my-field></fieldset></fieldset></fieldset>");
-        _recorder.TakeCalls();
+        _recorder.FlushCalls();
         var outer = page.FindElement<FieldSetElement>("a");
         var middle = page.FindElement<FieldSetElement>("b");
         var field = page.FindElement<HtmlElement>();
         middle.IsDisabled = true;
-        Assert.Equal("x disabled", _recorder.TakeCalls());
+        Assert.Equal("x disabled", _recorder.FlushCalls());
 
         // The own attribute does not make a difference now.
         field.SetAttribute("disabled", "");
         middle.IsDisabled = false;
-        Assert.Equal("", _recorder.TakeCalls());
+        Assert.Equal("", _recorder.FlushCalls());
         field.RemoveAttribute("disabled");
-        Assert.Equal("x enabled", _recorder.TakeCalls());
+        Assert.Equal("x enabled", _recorder.FlushCalls());
         outer.IsDisabled = true;
-        Assert.Equal("x disabled", _recorder.TakeCalls());
+        Assert.Equal("x disabled", _recorder.FlushCalls());
         field.Remove();
-        Assert.Equal("x disconnected, x enabled", _recorder.TakeCalls());
+        Assert.Equal("x disconnected, x enabled", _recorder.FlushCalls());
         middle.AppendChild(field);
-        Assert.Equal("x disabled, x connected", _recorder.TakeCalls());
+        Assert.Equal("x disabled, x connected", _recorder.FlushCalls());
     }
 
     [Theory]
@@ -173,11 +173,11 @@ public sealed class ElementInternalsTests
         var page = CreatePage("");
         var body = page.Document.Body!;
         body.InnerHtml = markup;
-        Assert.Equal("x constructed, x connected, x disabled", _recorder.TakeCalls());
+        Assert.Equal("x constructed, x connected, x disabled", _recorder.FlushCalls());
         var template = (TemplateElement)page.Document.CreateElement(HtmlTag.Template);
         template.InnerHtml = markup;
         body.AppendChild(template.Contents.Clone(true));
-        Assert.Equal("x constructed, x connected, x disabled", _recorder.TakeCalls());
+        Assert.Equal("x constructed, x connected, x disabled", _recorder.FlushCalls());
     }
 
     [Fact]
@@ -196,21 +196,21 @@ public sealed class ElementInternalsTests
     public void AResetReachesTheFieldsAtTheEnd()
     {
         var page = CreatePage("<form id=f><my-field id=x></my-field><output id=o>default</output><input type=reset id=i><button type=reset id=b></button></form>");
-        _recorder.TakeCalls();
+        _recorder.FlushCalls();
         var output = page.FindElement<OutputElement>("o");
         output.Value = "changed";
         var valueInCall = "";
         _recorder.Reaction = (_, _) => valueInCall = output.Value;
         page.FindElement<FormElement>("f").Reset();
-        Assert.Equal("x reset", _recorder.TakeCalls());
+        Assert.Equal("x reset", _recorder.FlushCalls());
         Assert.Equal("default", valueInCall);
 
         // After a click, the call comes a little later.
         page.FindElement<HtmlElement>("i").Click();
         page.FindElement<HtmlElement>("b").Click();
-        Assert.Equal("", _recorder.TakeCalls());
+        Assert.Equal("", _recorder.FlushCalls());
         page.Document.Microtasks.Run();
-        Assert.Equal("x reset, x reset", _recorder.TakeCalls());
+        Assert.Equal("x reset, x reset", _recorder.FlushCalls());
     }
 
     [Fact]
@@ -257,12 +257,12 @@ public sealed class ElementInternalsTests
         internals.SetFormValue("value", "state");
         var state = field.GetFormState()!;
         Assert.Equal("state", state.Text);
-        _recorder.TakeCalls();
+        _recorder.FlushCalls();
         field.RestoreFormState(state, FormRestoreReason.Restore);
-        Assert.Equal("x restored(Restore)", _recorder.TakeCalls());
+        Assert.Equal("x restored(Restore)", _recorder.FlushCalls());
         Assert.Same(state, ((RecordingElement)field.CustomElement!).RestoredState);
         page.FindElement<HtmlElement>("d").RestoreFormState(state, FormRestoreReason.Autocomplete);
-        Assert.Equal("", _recorder.TakeCalls());
+        Assert.Equal("", _recorder.FlushCalls());
     }
 
     [Fact]
@@ -293,7 +293,7 @@ public sealed class ElementInternalsTests
         Assert.Equal("one\ntwo", internals.ValidationMessage);
         Assert.False(internals.CheckValidity());
         Assert.False(form.CheckValidity());
-        Assert.Equal("invalid x, invalid x", page.TakeEvents());
+        Assert.Equal("invalid x, invalid x", page.FlushEvents());
         Assert.Empty(page.Host.Requests);
         Assert.False(internals.ReportValidity());
         Assert.False(form.ReportValidity());
@@ -349,7 +349,7 @@ public sealed class ElementInternalsTests
         Assert.Null(page.FindElement<LabelElement>("c").Control);
         page.Record("click");
         page.FindElement<HtmlElement>("a").Click();
-        Assert.Equal("click a, click x", page.TakeEvents());
+        Assert.Equal("click a, click x", page.FlushEvents());
     }
 
     [Fact]
@@ -414,9 +414,9 @@ public sealed class ElementInternalsTests
     }
 
     // Only the calls about the creation and the form.
-    private string TakeFormCalls()
+    private string FlushFormCalls()
     {
-        var calls = _recorder.TakeCalls().Split(", ").Where(call => !call.EndsWith("connected", StringComparison.Ordinal));
+        var calls = _recorder.FlushCalls().Split(", ").Where(call => !call.EndsWith("connected", StringComparison.Ordinal));
         return string.Join(", ", calls);
     }
 

@@ -1,7 +1,7 @@
 using System;
 using System.Text;
 using Avalonia;
-using Std.Html.Controls.Messages;
+using Std.Html.Controls.Html;
 using Std.Html.Layout.Pagination;
 using Std.Html.Style.Pagination;
 
@@ -91,7 +91,7 @@ public sealed class PrintOptions
             : text.ToString();
     }
 
-    internal PaperSettings CreatePaper(MessageLimits limits)
+    internal PaperSettings CreatePaper(HtmlLimits limits)
     {
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(Scale);
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(MaximumShrinkFactor);

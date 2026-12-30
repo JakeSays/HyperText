@@ -3,7 +3,7 @@ using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Layout;
 using Std.Html.Controls.Editor;
-using Std.Html.Controls.Messages;
+using Std.Html.Controls.Html;
 
 namespace Std.Html.TestApp;
 
@@ -14,24 +14,25 @@ internal sealed class SearchBar : StackPanel
     private const double SpaceSize = 4;
     private const double BoxWidth = 180;
 
-    private readonly MessageControl _message;
-    private readonly TextBox _box = new() { Width = BoxWidth, PlaceholderText = "Find in message" };
+    private readonly HtmlControl _control;
+    private readonly TextBox _box = new() { Width = BoxWidth };
     private readonly TextBlock _count = new() { VerticalAlignment = VerticalAlignment.Center };
 
-    public SearchBar(MessageControl message)
+    public SearchBar(HtmlControl control, string hint = "Find in message")
     {
-        _message = message;
+        _control = control;
+        _box.PlaceholderText = hint;
         Orientation = Orientation.Horizontal;
         Spacing = SpaceSize;
         var previousButton = new Button { Content = "▲" };
-        previousButton.Click += (_, _) => _message.FindPrevious();
+        previousButton.Click += (_, _) => _control.FindPrevious();
         var nextButton = new Button { Content = "▼" };
-        nextButton.Click += (_, _) => _message.FindNext();
+        nextButton.Click += (_, _) => _control.FindNext();
         Children.AddRange([_box, previousButton, nextButton, _count]);
-        _box.TextChanged += (_, _) => _message.Find(_box.Text ?? "");
+        _box.TextChanged += (_, _) => _control.Find(_box.Text ?? "");
         _box.KeyDown += OnBoxKeyDown;
-        _message.PropertyChanged += OnMessagePropertyChanged;
-        if (message is HtmlEditor editor)
+        _control.PropertyChanged += OnControlPropertyChanged;
+        if (control is HtmlEditor editor)
         {
             AddReplacement(editor);
         }
@@ -40,7 +41,7 @@ internal sealed class SearchBar : StackPanel
     // The search box is ready for typing, with the selected text of the message if there is one.
     public void Open()
     {
-        if (_message.SelectedText is { Length: > 0 } text && !text.Contains('\n'))
+        if (_control.SelectedText is { Length: > 0 } text && !text.Contains('\n'))
         {
             _box.Text = text;
         }
@@ -52,7 +53,7 @@ internal sealed class SearchBar : StackPanel
     // The new message does not have any matches yet.
     public void Repeat()
     {
-        _message.Find(_box.Text ?? "");
+        _control.Find(_box.Text ?? "");
     }
 
     private void AddReplacement(HtmlEditor editor)
@@ -78,14 +79,14 @@ internal sealed class SearchBar : StackPanel
         switch (e.Key)
         {
             case Key.Enter when e.KeyModifiers is KeyModifiers.Shift:
-                _message.FindPrevious();
+                _control.FindPrevious();
                 break;
             case Key.Enter:
-                _message.FindNext();
+                _control.FindNext();
                 break;
             case Key.Escape:
                 _box.Text = "";
-                _message.Focus();
+                _control.Focus();
                 break;
             default:
                 return;
@@ -94,13 +95,13 @@ internal sealed class SearchBar : StackPanel
         e.Handled = true;
     }
 
-    private void OnMessagePropertyChanged(object? sender, AvaloniaPropertyChangedEventArgs e)
+    private void OnControlPropertyChanged(object? sender, AvaloniaPropertyChangedEventArgs e)
     {
-        if (e.Property == MessageControl.MatchCountProperty || e.Property == MessageControl.CurrentMatchProperty)
+        if (e.Property == HtmlControl.MatchCountProperty || e.Property == HtmlControl.CurrentMatchProperty)
         {
             _count.Text = string.IsNullOrEmpty(_box.Text)
                 ? ""
-                : $"{_message.CurrentMatch} of {_message.MatchCount}";
+                : $"{_control.CurrentMatch} of {_control.MatchCount}";
         }
     }
 }

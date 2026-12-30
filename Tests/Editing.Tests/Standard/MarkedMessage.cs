@@ -27,7 +27,7 @@ internal sealed class MarkedMessage : IDisposable
 
     public Element Body { get; }
 
-    public MessageEditor Editor { get; }
+    public DocumentEditor Editor { get; }
 
     // The expected results of some tests do not tell where the selection is.
     public bool HasSelection => _start is not null && _end is not null;
@@ -37,14 +37,14 @@ internal sealed class MarkedMessage : IDisposable
         var document = Parse("");
         Body = document.Body!;
         Body.InnerHtml = markup;
-        _start = TakeAttribute(StartAttribute);
-        _end = TakeAttribute(EndAttribute);
-        TakeMarks();
+        _start = RemoveMarkAttribute(StartAttribute);
+        _end = RemoveMarkAttribute(EndAttribute);
+        RemoveMarks();
         var start = _start ?? new DomPosition(Body, 0);
         var end = _end ?? start;
         document.Selection.SetBaseAndExtent(start.Node, start.Offset, end.Node, end.Offset);
         _styles = new StyleEngine(document, new StyleEnvironment(new MediaEnvironment()));
-        Editor = new MessageEditor(_styles, Body);
+        Editor = new DocumentEditor(_styles, Body);
     }
 
     public void Dispose()
@@ -184,7 +184,7 @@ internal sealed class MarkedMessage : IDisposable
         return texts;
     }
 
-    private DomPosition? TakeAttribute(string name)
+    private DomPosition? RemoveMarkAttribute(string name)
     {
         if (Body.QuerySelector($"[{name}]") is not { } element)
         {
@@ -196,7 +196,7 @@ internal sealed class MarkedMessage : IDisposable
         return new DomPosition(element, index);
     }
 
-    private void TakeMarks()
+    private void RemoveMarks()
     {
         foreach (var text in FindTexts())
         {

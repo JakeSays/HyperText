@@ -12,9 +12,16 @@ internal sealed class EditOptions
 
     private static readonly int DefaultMaximumTreeDepth = new HtmlParserOptions().MaximumTreeDepth;
 
-    public EnterInQuote EnterInQuote { get; set; }
+    // Whether the Enter key splits a quote at once, for a comment. Otherwise, only a second one on the new empty line does.
+    public bool SplitQuotes { get; set; }
 
-    // If this is false, the message only consists of lines of text and of quotes.
+    // Whether new quotes have the mark and the look of those in email. Otherwise, they are plain "blockquote" elements.
+    public bool UseCiteQuotes { get; set; }
+
+    // Whether misspelled words in quotes are marked. In a reply, quotes contain the text of somebody else.
+    public bool CheckQuotes { get; set; } = true;
+
+    // If this is false, the document only consists of lines of text and of quotes.
     public bool AllowFormatting { get; set; } = true;
 
     // What changes on its own while the user types

@@ -144,7 +144,7 @@ internal sealed class Parser
 
         if (Match(TokenKind.Interface))
         {
-            var interfaceName = TakeIdentifier();
+            var interfaceName = ReadIdentifier();
 
             if (interfaceName is null || !Expect(TokenKind.OpenBrace))
             {
@@ -163,7 +163,7 @@ internal sealed class Parser
             { Guards = CurrentGuards() };
         }
 
-        var name = TakeIdentifier();
+        var name = ReadIdentifier();
 
         if (name is null || !Expect(TokenKind.Equals))
         {
@@ -201,7 +201,7 @@ internal sealed class Parser
             return ParseMixinRest(start, attributes, isPartial);
         }
 
-        var name = TakeIdentifier();
+        var name = ReadIdentifier();
 
         if (name is null)
         {
@@ -213,7 +213,7 @@ internal sealed class Parser
 
         if (!isPartial && Match(TokenKind.Colon))
         {
-            inherits = TakeIdentifier();
+            inherits = ReadIdentifier();
 
             if (inherits is null)
             {
@@ -246,7 +246,7 @@ internal sealed class Parser
     private DefinitionSyntax? ParseMixinRest(Token start,
         ImmutableArray<ExtendedAttributeSyntax> attributes, bool isPartial)
     {
-        var name = TakeIdentifier();
+        var name = ReadIdentifier();
 
         if (name is null || !Expect(TokenKind.OpenBrace))
         {
@@ -284,7 +284,7 @@ internal sealed class Parser
     {
         Advance();
 
-        var name = TakeIdentifier();
+        var name = ReadIdentifier();
 
         if (name is null)
         {
@@ -296,7 +296,7 @@ internal sealed class Parser
 
         if (!isPartial && Match(TokenKind.Colon))
         {
-            inherits = TakeIdentifier();
+            inherits = ReadIdentifier();
 
             if (inherits is null)
             {
@@ -326,7 +326,7 @@ internal sealed class Parser
     {
         Advance();
 
-        var name = TakeIdentifier();
+        var name = ReadIdentifier();
 
         if (name is null || !Expect(TokenKind.OpenBrace))
         {
@@ -351,7 +351,7 @@ internal sealed class Parser
     {
         Advance();
 
-        var name = TakeIdentifier();
+        var name = ReadIdentifier();
 
         if (name is null || !Expect(TokenKind.OpenBrace))
         {
@@ -392,7 +392,7 @@ internal sealed class Parser
             return null;
         }
 
-        var name = TakeIdentifier();
+        var name = ReadIdentifier();
 
         if (name is null || !Expect(TokenKind.Semicolon))
         {
@@ -406,14 +406,14 @@ internal sealed class Parser
     private DefinitionSyntax? ParseIncludes(Token start,
         ImmutableArray<ExtendedAttributeSyntax> attributes)
     {
-        var interfaceName = TakeIdentifier();
+        var interfaceName = ReadIdentifier();
 
         if (interfaceName is null || !Expect(TokenKind.Includes))
         {
             return null;
         }
 
-        var mixinName = TakeIdentifier();
+        var mixinName = ReadIdentifier();
 
         if (mixinName is null || !Expect(TokenKind.Semicolon))
         {
@@ -588,7 +588,7 @@ internal sealed class Parser
         }
 
         var typeUse = new TypeUseSyntax(Location(typeStart), type);
-        var name = TakeIdentifier();
+        var name = ReadIdentifier();
 
         if (name is null || !Expect(TokenKind.Equals))
         {
@@ -681,7 +681,7 @@ internal sealed class Parser
             return null;
         }
 
-        var name = TakeAttributeName();
+        var name = ReadAttributeName();
 
         if (name is null || !Expect(TokenKind.Semicolon))
         {
@@ -709,7 +709,7 @@ internal sealed class Parser
 
         if (!Check(TokenKind.OpenParen))
         {
-            name = TakeOperationName();
+            name = ReadOperationName();
 
             if (name is null)
             {
@@ -945,7 +945,7 @@ internal sealed class Parser
             return null;
         }
 
-        var name = TakeIdentifier();
+        var name = ReadIdentifier();
 
         if (name is null)
         {
@@ -1030,7 +1030,7 @@ internal sealed class Parser
 
         // Only the positional form may be variadic.
         var variadic = !optional && Match(TokenKind.Ellipsis);
-        var name = TakeArgumentName();
+        var name = ReadArgumentName();
 
         if (name is null)
         {
@@ -1235,7 +1235,7 @@ internal sealed class Parser
     /// an attribute name or an operation name — positions where they were only ever identifiers.
     ///
     /// A leading underscore has not been stripped yet, so <c>_sequence</c> misses every case below
-    /// and reaches <see cref="TakeName"/>, which is the escape hatch doing its job: it names a user
+    /// and reaches <see cref="ReadName"/>, which is the escape hatch doing its job: it names a user
     /// type called <c>sequence</c>.
     /// </remarks>
     private TypeSyntax? ParseDistinguishableType()
@@ -1292,7 +1292,7 @@ internal sealed class Parser
             return new BufferSyntax(Location(start), buffer, Match(TokenKind.QuestionMark));
         }
 
-        var name = TakeName();
+        var name = ReadName();
 
         return new TypeNameSyntax(Location(start), name, Match(TokenKind.QuestionMark));
     }
@@ -1461,7 +1461,7 @@ internal sealed class Parser
     private ExtendedAttributeSyntax? ParseExtendedAttribute()
     {
         var start = _current;
-        var name = TakeIdentifier();
+        var name = ReadIdentifier();
 
         if (name is null)
         {
@@ -1526,7 +1526,7 @@ internal sealed class Parser
                 }
         }
 
-        var identity = TakeExtendedAttributeValue();
+        var identity = ReadExtendedAttributeValue();
 
         if (identity is null)
         {
@@ -1594,7 +1594,7 @@ internal sealed class Parser
 
         while (true)
         {
-            var identity = TakeExtendedAttributeValue();
+            var identity = ReadExtendedAttributeValue();
 
             if (identity is null)
             {
@@ -1998,7 +1998,7 @@ internal sealed class Parser
             return ParseDefinedCondition(start, line);
         }
 
-        var symbol = TakeSymbolName(line);
+        var symbol = ReadSymbolName(line);
 
         if (symbol is null)
         {
@@ -2015,7 +2015,7 @@ internal sealed class Parser
     private ConditionSyntax? ParseDefinedCondition(Token start, int line)
     {
         var parenthesized = Match(TokenKind.OpenParen);
-        var name = TakeSymbolName(line);
+        var name = ReadSymbolName(line);
 
         if (name is null)
         {
@@ -2030,7 +2030,7 @@ internal sealed class Parser
         return new DefinedConditionSyntax(Location(start), name);
     }
 
-    private Identifier? TakeSymbolName(int line)
+    private Identifier? ReadSymbolName(int line)
     {
         if (!OnLine(line) || !(Check(TokenKind.Identifier) || _current.IsKeyword))
         {
@@ -2038,7 +2038,7 @@ internal sealed class Parser
             return null;
         }
 
-        return TakeName();
+        return ReadName();
     }
 
     private void SkipToNextLine(int line)
@@ -2070,7 +2070,7 @@ internal sealed class Parser
     /// called something that would otherwise read as a keyword, and the name is the token without
     /// it. The location still spans the token as written.
     /// </remarks>
-    private Identifier TakeName()
+    private Identifier ReadName()
     {
         var start = _current;
         var text = Advance().Text.ToString();
@@ -2091,14 +2091,14 @@ internal sealed class Parser
     /// those. <c>[ImplementedAs=_float]</c> names a C++ method, where the underscore is part of the
     /// name and dropping it produces a call to a keyword.
     /// </remarks>
-    private Identifier TakeVerbatimName()
+    private Identifier ReadVerbatimName()
     {
         var start = _current;
 
         return new Identifier(Advance().Text.ToString(), Location(start));
     }
 
-    private Identifier? TakeIdentifier()
+    private Identifier? ReadIdentifier()
     {
         if (!Check(TokenKind.Identifier))
         {
@@ -2106,7 +2106,7 @@ internal sealed class Parser
             return null;
         }
 
-        return TakeName();
+        return ReadName();
     }
 
     /// <summary>
@@ -2115,11 +2115,11 @@ internal sealed class Parser
     /// through <c>Other</c>, which lists <c>ArgumentNameKeyword</c> among its alternatives — so
     /// <c>[Reflect=readonly]</c> is valid, and rejecting it would be stricter than the grammar.
     /// </summary>
-    private Identifier? TakeExtendedAttributeValue()
+    private Identifier? ReadExtendedAttributeValue()
     {
         if (Check(TokenKind.Identifier) || _current.IsKeyword)
         {
-            return TakeVerbatimName();
+            return ReadVerbatimName();
         }
 
         Error($"expected an extended attribute value, found {Describe(_current)}");
@@ -2127,11 +2127,11 @@ internal sealed class Parser
     }
 
     /// <summary><c>AttributeName</c>, which also admits <c>required</c>.</summary>
-    private Identifier? TakeAttributeName()
+    private Identifier? ReadAttributeName()
     {
         if (Check(TokenKind.Identifier) || Check(TokenKind.Required))
         {
-            return TakeName();
+            return ReadName();
         }
 
         Error($"expected an attribute name, found {Describe(_current)}");
@@ -2139,11 +2139,11 @@ internal sealed class Parser
     }
 
     /// <summary><c>OperationName</c>, which also admits <c>includes</c>.</summary>
-    private Identifier? TakeOperationName()
+    private Identifier? ReadOperationName()
     {
         if (Check(TokenKind.Identifier) || Check(TokenKind.Includes))
         {
-            return TakeName();
+            return ReadName();
         }
 
         Error($"expected an operation name, found {Describe(_current)}");
@@ -2152,11 +2152,11 @@ internal sealed class Parser
 
     /// <summary><c>ArgumentName</c>, which admits the 24 <c>ArgumentNameKeyword</c> spellings.
     /// </summary>
-    private Identifier? TakeArgumentName()
+    private Identifier? ReadArgumentName()
     {
         if (Check(TokenKind.Identifier) || ArgumentNameKeywords.Contains(_current.Kind))
         {
-            return TakeName();
+            return ReadName();
         }
 
         Error($"expected an argument name, found {Describe(_current)}");

@@ -22,6 +22,6 @@ public sealed class ImageRequestTests
         using var renderer = new PageRenderer(document, new StyleEnvironment(new MediaEnvironment(), fonts: PageRenderer.CreateMeasurer()));
         var size = new PhysicalSize(LayoutUnit.FromPixels(100), LayoutUnit.FromPixels(100));
         renderer.Render(size, size, TestContext.Current.CancellationToken);
-        Assert.Equal(expected, renderer.Images.TakeRequests().Select(static request => request.Address).SingleOrDefault());
+        Assert.Equal(expected, renderer.Images.DequeueRequests().Select(static request => request.Address).SingleOrDefault());
     }
 }

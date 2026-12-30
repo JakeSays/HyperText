@@ -185,11 +185,11 @@ public sealed class CustomElementRegistryTests
         };
         var element = page.Document.CreateElement("a-b", options);
         Assert.Same(_scoped.Registry, element.CustomElementRegistry);
-        Assert.Equal("constructed", _scoped.TakeCalls());
+        Assert.Equal("constructed", _scoped.FlushCalls());
         element.InnerHtml = "<a-b></a-b>";
-        Assert.Equal("constructed", _scoped.TakeCalls());
+        Assert.Equal("constructed", _scoped.FlushCalls());
         page.Document.Body!.AppendChild(element);
-        Assert.Equal("connected, connected", _scoped.TakeCalls());
+        Assert.Equal("connected, connected", _scoped.FlushCalls());
 
         // A null value is different from the default.
         options.CustomElementRegistry = null;
@@ -197,9 +197,9 @@ public sealed class CustomElementRegistryTests
         Assert.Null(other.CustomElementRegistry);
         page.Document.Body.AppendChild(other);
         Assert.Null(((Element)other.Clone(false)).CustomElementRegistry);
-        Assert.Equal("", _global.TakeCalls());
+        Assert.Equal("", _global.FlushCalls());
         _scoped.Registry.Initialize(other);
-        Assert.Equal("constructed, connected", _scoped.TakeCalls());
+        Assert.Equal("constructed, connected", _scoped.FlushCalls());
     }
 
     [Fact]
@@ -209,7 +209,7 @@ public sealed class CustomElementRegistryTests
         var shadowRoot = page.FindElement("d").AttachShadow(new ShadowRootOptions(ShadowRootMode.Open, _scoped.Registry));
         Assert.Same(_scoped.Registry, shadowRoot.CustomElementRegistry);
         shadowRoot.InnerHtml = "<p><a-b></a-b></p>";
-        Assert.Equal("constructed, connected", _scoped.TakeCalls());
+        Assert.Equal("constructed, connected", _scoped.FlushCalls());
 
         // Elements keep their registry when they come from somewhere else.
         var element = page.Document.CreateElement("a-b");
@@ -221,12 +221,12 @@ public sealed class CustomElementRegistryTests
 
         // A later definition counts for all elements that use the registry, wherever they are.
         inner.InnerHtml = "<c-d id=x></c-d>";
-        _global.TakeCalls();
-        _scoped.TakeCalls();
+        _global.FlushCalls();
+        _scoped.FlushCalls();
         _scoped.Define("c-d");
-        Assert.Equal("x constructed, x connected", _scoped.TakeCalls());
+        Assert.Equal("x constructed, x connected", _scoped.FlushCalls());
         _global.Define("c-d");
-        Assert.Equal("", _global.TakeCalls());
+        Assert.Equal("", _global.FlushCalls());
     }
 
     [Fact]
@@ -247,13 +247,13 @@ public sealed class CustomElementRegistryTests
         page.Document.Body!.AppendChild(candidate);
         Assert.Null(candidate.CustomElementRegistry);
         shadowRoot.AppendChild(candidate);
-        Assert.Equal("", _global.TakeCalls());
+        Assert.Equal("", _global.FlushCalls());
 
         _scoped.Registry.Initialize(shadowRoot);
         Assert.Same(_scoped.Registry, shadowRoot.CustomElementRegistry);
         Assert.Same(_scoped.Registry, element.CustomElementRegistry);
         Assert.Same(_scoped.Registry, candidate.CustomElementRegistry);
-        Assert.Equal("constructed, connected, constructed, connected", _scoped.TakeCalls());
+        Assert.Equal("constructed, connected, constructed, connected", _scoped.FlushCalls());
         Assert.Null(copy.CustomElementRegistry);
     }
 
@@ -278,7 +278,7 @@ public sealed class CustomElementRegistryTests
         var page = CreatePage("<template id=t><a-b><template><a-b></a-b></template></a-b></template><div id=d></div>");
         var contents = page.FindElement<TemplateElement>("t").Contents;
         Assert.Null(contents.FirstElementChild!.CustomElementRegistry);
-        Assert.Equal("", _global.TakeCalls());
+        Assert.Equal("", _global.FlushCalls());
 
         // A copy gets its registry together with its place.
         var copy = (Element)contents.FirstElementChild.Clone(true);
@@ -286,7 +286,7 @@ public sealed class CustomElementRegistryTests
         var shadowRoot = page.FindElement("d").AttachShadow(new ShadowRootOptions(ShadowRootMode.Open, _scoped.Registry));
         shadowRoot.AppendChild(copy);
         Assert.Same(_global.Registry, copy.CustomElementRegistry);
-        Assert.Equal("constructed, connected", _global.TakeCalls());
+        Assert.Equal("constructed, connected", _global.FlushCalls());
 
         var adopted = page.Document.AdoptNode((Element)contents.FirstElementChild.Clone(true));
         Assert.Same(_global.Registry, adopted.CustomElementRegistry);
@@ -297,7 +297,7 @@ public sealed class CustomElementRegistryTests
 
         // The same happens for the originals.
         page.Document.Body!.AppendChild(contents);
-        Assert.Equal("constructed, connected", _global.TakeCalls());
+        Assert.Equal("constructed, connected", _global.FlushCalls());
     }
 
     [Fact]
@@ -310,10 +310,10 @@ public sealed class CustomElementRegistryTests
         Assert.Null(shadowRoot.CustomElementRegistry);
         page.Document.Body!.AppendChild(copy);
         Assert.Same(_global.Registry, shadowRoot.CustomElementRegistry);
-        Assert.Equal("constructed, connected", _global.TakeCalls());
+        Assert.Equal("constructed, connected", _global.FlushCalls());
 
         page.Document.Body.AppendChild(contents);
-        Assert.Equal("constructed, connected", _global.TakeCalls());
+        Assert.Equal("constructed, connected", _global.FlushCalls());
     }
 
     [Fact]
@@ -322,7 +322,7 @@ public sealed class CustomElementRegistryTests
         var page = CreatePage($"{WaitingHost}<template id=t><p><a-b><template><a-b></a-b></template></a-b></p></template>");
         var contents = page.FindElement<TemplateElement>("t").Contents;
         var import = (DocumentFragment)page.Document.ImportNode(contents, true);
-        Assert.Equal("constructed", _global.TakeCalls());
+        Assert.Equal("constructed", _global.FlushCalls());
         Assert.Same(_global.Registry, import.FirstElementChild!.CustomElementRegistry);
 
         var options = new ImportNodeOptions
@@ -330,7 +330,7 @@ public sealed class CustomElementRegistryTests
             CustomElementRegistry = _scoped.Registry,
         };
         var scopedImport = (DocumentFragment)page.Document.ImportNode(contents, options);
-        Assert.Equal("constructed", _scoped.TakeCalls());
+        Assert.Equal("constructed", _scoped.FlushCalls());
         Assert.Same(_scoped.Registry, scopedImport.FirstElementChild!.CustomElementRegistry);
         var inner = (TemplateElement)scopedImport.FirstElementChild.FirstElementChild!.FirstElementChild!;
         Assert.Null(inner.Contents.FirstElementChild!.CustomElementRegistry);
@@ -372,7 +372,7 @@ public sealed class CustomElementRegistryTests
         Assert.Same(third.Registry, import.CustomElementRegistry);
         Assert.Same(_scoped.Registry, import.FirstElementChild!.CustomElementRegistry);
         Assert.Same(third.Registry, import.FirstElementChild.FirstElementChild!.CustomElementRegistry);
-        Assert.Equal("constructed", third.TakeCalls());
+        Assert.Equal("constructed", third.FlushCalls());
     }
 
     [Theory]
@@ -510,13 +510,13 @@ public sealed class CustomElementRegistryTests
         var moved = page.Document.CreateElement("a-b");
         element.AppendChild(moved);
         Assert.Null(moved.CustomElementRegistry);
-        _global.TakeCalls();
+        _global.FlushCalls();
 
         page.Document.Body!.AppendChild(element);
         Assert.Same(_global.Registry, element.CustomElementRegistry);
         Assert.Same(_global.Registry, element.ShadowRoot!.CustomElementRegistry);
         Assert.Same(_global.Registry, moved.CustomElementRegistry);
-        Assert.Equal("constructed, connected, connected", _global.TakeCalls());
+        Assert.Equal("constructed, connected, connected", _global.FlushCalls());
     }
 
     [Fact]
@@ -537,7 +537,7 @@ public sealed class CustomElementRegistryTests
         var page = CreatePage("");
         var element = new Page("<a-b id=x></a-b>").FindElement();
         page.Document.Body!.AppendChild(element);
-        Assert.Equal("x constructed, x connected", _global.TakeCalls());
+        Assert.Equal("x constructed, x connected", _global.FlushCalls());
     }
 
     [Fact]

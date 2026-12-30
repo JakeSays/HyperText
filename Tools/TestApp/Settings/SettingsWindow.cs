@@ -6,7 +6,7 @@ using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Layout;
 using Avalonia.Media;
-using Std.Html.Controls.Messages;
+using Std.Html.Controls.Html;
 
 namespace Std.Html.TestApp.Settings;
 
@@ -18,7 +18,7 @@ internal sealed class SettingsWindow : Window
     private const double WindowHeight = 700;
     private const int MaximumFontSize = 200;
 
-    private readonly MessageControl _control;
+    private readonly HtmlControl _control;
     private readonly ComboBox _fontFamily = new() { HorizontalAlignment = HorizontalAlignment.Stretch };
     private readonly NumericUpDown _fontSize = new() { Minimum = 1, Maximum = MaximumFontSize, FormatString = "0.#" };
     private readonly ScrollViewer _limitArea = new() { VerticalScrollBarVisibility = ScrollBarVisibility.Auto };
@@ -28,7 +28,7 @@ internal sealed class SettingsWindow : Window
     // The control has other limits now, which only affect the next message.
     public event EventHandler? Applied;
 
-    public SettingsWindow(MessageControl control)
+    public SettingsWindow(HtmlControl control)
     {
         _control = control;
         Title = "Settings";
@@ -57,7 +57,7 @@ internal sealed class SettingsWindow : Window
         var applyButton = new Button { Content = "Apply" };
         applyButton.Click += (_, _) => Apply();
         var defaultButton = new Button { Content = "Usual limits" };
-        defaultButton.Click += (_, _) => ShowLimits(MessageLimits.Default);
+        defaultButton.Click += (_, _) => ShowLimits(HtmlLimits.Default);
         var buttons = new StackPanel { Orientation = Orientation.Horizontal, Spacing = SpaceSize, Children = { applyButton, defaultButton } };
         DockPanel.SetDock(fontRow, Dock.Top);
         DockPanel.SetDock(buttons, Dock.Bottom);
@@ -69,7 +69,7 @@ internal sealed class SettingsWindow : Window
         return new TextBlock { Text = text, VerticalAlignment = VerticalAlignment.Center };
     }
 
-    private void ShowLimits(MessageLimits limits)
+    private void ShowLimits(HtmlLimits limits)
     {
         _limits = new LimitForm(limits);
         _limitArea.Content = _limits;

@@ -71,7 +71,7 @@ public sealed partial class HtmlViewer
 
     private async Task ChooseFiles(InputElement field)
     {
-        if (_isChoosingFiles || CurrentMessage is not { } message || TopLevel.GetTopLevel(this)?.StorageProvider is not { } storage)
+        if (_isChoosingFiles || LoadedDocument is not { } loadedDocument || TopLevel.GetTopLevel(this)?.StorageProvider is not { } storage)
         {
             return;
         }
@@ -80,9 +80,9 @@ public sealed partial class HtmlViewer
         try
         {
             var files = field.HasAttribute(HtmlAttribute.Webkitdirectory)
-                ? await FilePicker.ChooseFolder(storage, FieldLabels, message.Lifetime)
+                ? await FilePicker.ChooseFolder(storage, FieldLabels, loadedDocument.Lifetime)
                 : await FilePicker.ChooseFiles(storage, field, FieldLabels);
-            if (CurrentMessage == message && CanUseField(field))
+            if (LoadedDocument == loadedDocument && CanUseField(field))
             {
                 ApplyFiles(field, files);
             }
@@ -127,6 +127,7 @@ public sealed partial class HtmlViewer
             }
         };
         _colorPopup = popup;
+        _popupField = field;
         popup.Open();
     }
 

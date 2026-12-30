@@ -107,8 +107,8 @@ public sealed class FontLoadingTests
     {
         var provider = new FontProvider(hasFont);
         provider.Delivery.SetResult();
-        var message = new PrintableMessage(Markup) { ResourceProvider = provider };
-        var pages = await PaginatedMessage.Create(message, CreateOptions(), TestContext.Current.CancellationToken);
+        var document = new PrintableDocument(Markup) { ResourceProvider = provider };
+        var pages = await PaginatedDocument.Create(document, CreateOptions(), TestContext.Current.CancellationToken);
         Assert.Equal(["Font cid:font"], provider.Requests);
         Assert.Equal(expected, PagePixels.DescribeColumn(pages, 0, 50));
     }
@@ -122,7 +122,7 @@ public sealed class FontLoadingTests
         var options = CreateOptions();
         options.Header = "<style>body { margin: 0 } p { margin: 0; width: max-content; height: 30px; font: 20px web; color: transparent; background: #0f0 }</style><p>AA</p>";
         options.PrintBackgrounds = true;
-        var pages = await PaginatedMessage.Create(new PrintableMessage(Markup) { ResourceProvider = provider }, options, TestContext.Current.CancellationToken);
+        var pages = await PaginatedDocument.Create(new PrintableDocument(Markup) { ResourceProvider = provider }, options, TestContext.Current.CancellationToken);
         Assert.Equal("lime red white", PagePixels.DescribeColumn(pages, 0, 1));
         Assert.Equal("white red white", PagePixels.DescribeColumn(pages, 0, 50));
     }

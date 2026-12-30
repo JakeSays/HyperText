@@ -9,7 +9,7 @@ using Avalonia.Input;
 using Avalonia.Input.Platform;
 using Avalonia.Media.Imaging;
 using Std.Html.Controls.Clipboard;
-using Std.Html.Controls.Messages;
+using Std.Html.Controls.Html;
 using Std.Html.Editing.Cleaning;
 using Xunit;
 
@@ -114,7 +114,7 @@ public sealed class ClipboardTests
     {
         return EditorWindow.Run("<p>a</p>", async window =>
         {
-            window.Editor.Limits = new MessageLimits(maximumPasteSize: maximumSize);
+            window.Editor.Limits = new HtmlLimits(maximumPasteSize: maximumSize);
             window.Press(Key.End);
             await FindClipboard(window).SetDataAsync(TransferData.Create("text", markup));
             await window.Editor.Paste();
@@ -180,7 +180,7 @@ public sealed class ClipboardTests
             try
             {
                 string[] names = [];
-                window.Editor.AttachmentRequested += (_, e) => names = [.. e.Items.Select(static item => item.Name)];
+                window.Editor.FilesReceived += (_, e) => names = [.. e.Items.Select(static item => item.Name)];
                 var data = await TransferData.CreateFiles(window.Editor, folder.FullName, "text", TransferData.Picture, "other");
                 await FindClipboard(window).SetDataAsync(data);
                 await window.Editor.Paste();

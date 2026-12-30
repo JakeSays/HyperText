@@ -11,14 +11,15 @@ using Avalonia.Interactivity;
 using Avalonia.Media;
 using Avalonia.Platform.Storage;
 using MimeKit;
-using Std.Html.Controls.Editor;
-using Std.Html.Controls.Messages;
+using Std.Html.Controls.Email;
+using Std.Html.Controls.Html;
 using Std.Html.Controls.Viewer;
-using Std.Html.Editing.Cleaning;
+using Std.Html.Editing.Email;
 using Std.Html.Editing.Formats;
 using Std.Html.Parsing;
 using Std.Html.TestApp.Messages;
 using Std.Html.TestApp.Printing;
+using Std.Html.TestApp.Source;
 
 namespace Std.Html.TestApp.Editor;
 
@@ -30,7 +31,7 @@ internal sealed class EditorWindow : Window
     private const double WindowHeight = 760;
     private const int SourceTab = 1;
 
-    private readonly HtmlEditor _editor = new()
+    private readonly EmailEditor _editor = new()
     {
         // Common in mail programs
         DefaultTextFormat = new TextFormat("Arial, sans-serif", 11),
@@ -40,7 +41,7 @@ internal sealed class EditorWindow : Window
     private readonly TextBox _to = new() { PlaceholderText = "To" };
     private readonly TextBox _subject = new() { PlaceholderText = "Subject" };
     private readonly TextBlock _status = new() { Margin = new Thickness(SpaceSize, SpaceSize / 2) };
-    private readonly TextBox _source = new() { IsReadOnly = true, AcceptsReturn = true, TextWrapping = TextWrapping.Wrap, FontFamily = FontFamily.Parse("monospace") };
+    private readonly SourceView _source = new();
     private readonly TabControl _tabs = new();
     private readonly SearchBar _search;
 
@@ -68,7 +69,7 @@ internal sealed class EditorWindow : Window
         AddHandler(KeyDownEvent, OnShortcut, RoutingStrategies.Tunnel);
         _editor.StateChanged += (_, _) => DescribeState();
         _editor.LinkActivated += (_, e) => _status.Text = $"Link: {e.Address}";
-        _editor.AttachmentRequested += async (_, e) => await Attach(e.Items);
+        _editor.FilesReceived += async (_, e) => await Attach(e.Items);
         _attachmentButton.Click += (_, _) =>
         {
             _attachments.Clear();
@@ -81,7 +82,7 @@ internal sealed class EditorWindow : Window
     public async Task Start()
     {
         Show();
-        await _editor.StartMessage();
+        await _editor.StartDocument();
         _editor.Focus();
     }
 
@@ -96,7 +97,7 @@ internal sealed class EditorWindow : Window
         {
             case EditorPurpose.Edit:
                 _subject.Text = message.Title;
-                await _editor.LoadDraft(message.Markup, message.Address);
+                await _editor.Load(message.Markup, message.Address);
                 break;
             case EditorPurpose.Reply:
                 _to.Text = message.Mail is null
@@ -152,7 +153,12 @@ internal sealed class EditorWindow : Window
     // Ctrl+F opens the bar, and Escape closes it.
     private void OnShortcut(object? sender, KeyEventArgs e)
     {
-        if (e is { Key: Key.F or Key.H, KeyModifiers: KeyModifiers.Control })
+        if (e is { Key: Key.F, KeyModifiers: KeyModifiers.Control } && _tabs.SelectedIndex == SourceTab)
+        {
+            _source.OpenSearch();
+            e.Handled = true;
+        }
+        else if (e is { Key: Key.F or Key.H, KeyModifiers: KeyModifiers.Control })
         {
             _search.IsVisible = true;
             _search.Open();
@@ -214,7 +220,10 @@ internal sealed class EditorWindow : Window
             var source = _editor.AllowFormatting
                 ? _editor.Document?.DocumentElement?.OuterHtml
                 : _editor.CreateMessage()?.PlainText;
-            _source.Text = source ?? "";
+            var language = _editor.AllowFormatting
+                ? SourceLanguage.Html
+                : SourceLanguage.PlainText;
+            _source.Show(source ?? "", language);
         }
     }
 

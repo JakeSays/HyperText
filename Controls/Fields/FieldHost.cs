@@ -1,5 +1,5 @@
 using System;
-using Std.Html.Controls.Messages;
+using Std.Html.Controls.Html;
 using Std.Html.Controls.Viewer;
 using Std.Html.Dom;
 using Std.Html.Dom.Elements;
@@ -11,13 +11,13 @@ namespace Std.Html.Controls.Fields;
 internal sealed class FieldHost : DocumentHost
 {
     private readonly HtmlViewer _viewer;
-    private readonly MessageLimits _limits;
+    private readonly HtmlLimits _limits;
 
     protected internal override int MaximumPatternDepth => _limits.MaximumPatternDepth;
 
     protected internal override TimeSpan MaximumPatternTime => _limits.MaximumPatternTime;
 
-    public FieldHost(HtmlViewer viewer, MessageLimits limits)
+    public FieldHost(HtmlViewer viewer, HtmlLimits limits)
     {
         _viewer = viewer;
         _limits = limits;

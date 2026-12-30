@@ -27,7 +27,7 @@ public sealed class PrintPreviewTests
             Dispatcher.UIThread.RunJobs();
             Assert.Equal(new Rect(50, 220, 200, 200), preview.FindPageBounds(1));
             Assert.Throws<ArgumentOutOfRangeException>(() => preview.FindPageBounds(3));
-            preview.Message = null;
+            preview.Document = null;
             Dispatcher.UIThread.RunJobs();
             Assert.Equal(0, preview.DesiredSize.Height);
         });
@@ -76,7 +76,7 @@ public sealed class PrintPreviewTests
             var options = new PrintOptions { PaperSize = new PaperSize(100, 100), Margins = default(Thickness) };
             var preview = new PrintPreview
             {
-                Message = await PaginatedMessage.Create(new PrintableMessage(Markup), options, TestContext.Current.CancellationToken),
+                Document = await PaginatedDocument.Create(new PrintableDocument(Markup), options, TestContext.Current.CancellationToken),
                 Spacing = 10,
             };
             var window = new Window { Width = 300, Height = 120, Background = Brushes.Black, Content = new ScrollViewer { Content = preview } };

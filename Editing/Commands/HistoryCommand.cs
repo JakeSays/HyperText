@@ -12,14 +12,14 @@ internal sealed class HistoryCommand : EditCommand
         _isRedo = isRedo;
     }
 
-    internal override bool CanExecute(MessageEditor editor)
+    internal override bool CanExecute(DocumentEditor editor)
     {
         return _isRedo
             ? editor.History.CanRedo
             : editor.History.CanUndo;
     }
 
-    internal override void Execute(MessageEditor editor)
+    internal override void Execute(DocumentEditor editor)
     {
         editor.Session.Pending.Clear();
         if (_isRedo)

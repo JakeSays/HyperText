@@ -297,11 +297,11 @@ public sealed class InputElementTests
         var input = page.FindElement<InputElement>();
         input.Select();
         input.SetSelectionRange(1, 2);
-        Assert.Equal("select x, selectionchange x", page.TakeEvents());
+        Assert.Equal("select x, selectionchange x", page.FlushEvents());
         input.SetSelectionRange(1, 2);
-        Assert.Equal("", page.TakeEvents());
+        Assert.Equal("", page.FlushEvents());
         page.FindElement<TextAreaElement>("y").Value = "x";
-        Assert.Equal("selectionchange y", page.TakeEvents());
+        Assert.Equal("selectionchange y", page.FlushEvents());
     }
 
     [Theory]

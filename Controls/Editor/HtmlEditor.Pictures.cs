@@ -2,7 +2,7 @@ using Avalonia;
 using Avalonia.Input;
 using Avalonia.Media;
 using Avalonia.Media.Immutable;
-using Std.Html.Controls.Messages;
+using Std.Html.Controls.Html;
 using Std.Html.Dom;
 using Std.Html.Dom.Elements;
 using Std.Html.Editing.Commands;
@@ -11,7 +11,7 @@ using Std.Html.Editing.Images;
 namespace Std.Html.Controls.Editor;
 
 // Selecting a picture with the mouse, and changing its size
-public sealed partial class HtmlEditor
+public partial class HtmlEditor
 {
     private static readonly ImmutablePen FramePen = new(new ImmutableSolidColorBrush(Color.FromRgb(0x1E, 0x90, 0xFF)));
 

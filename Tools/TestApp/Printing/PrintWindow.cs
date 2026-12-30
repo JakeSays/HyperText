@@ -8,7 +8,7 @@ using Avalonia.Controls.Primitives;
 using Avalonia.Layout;
 using Avalonia.Media;
 using Avalonia.Platform.Storage;
-using Std.Html.Controls.Messages;
+using Std.Html.Controls.Html;
 using Std.Html.Controls.Printing;
 
 namespace Std.Html.TestApp.Printing;
@@ -36,7 +36,7 @@ internal sealed class PrintWindow : Window
     private static readonly double?[] Margins = [null, 0, 0.5, 1, 1.5, 2, 2.5];
     private static readonly double[] ZoomFactors = [0.25, 0.5, 0.75, 1, 1.5, 2, 4];
 
-    private readonly MessageControl _control;
+    private readonly HtmlControl _control;
     private readonly string? _header;
     private readonly string _title;
     private readonly PrintPreview _preview = new();
@@ -61,7 +61,7 @@ internal sealed class PrintWindow : Window
     private CancellationTokenSource? _preparation;
 
     // The header is null if there is none, for example for a new message.
-    public PrintWindow(MessageControl control, string title, string? header)
+    public PrintWindow(HtmlControl control, string title, string? header)
     {
         _control = control;
         _title = title;
@@ -215,7 +215,7 @@ internal sealed class PrintWindow : Window
         }
 
         var time = TimeProvider.System.GetElapsedTime(start);
-        _preview.Message = message;
+        _preview.Document = message;
         _saveButton.IsEnabled = !message.PageSizes.IsEmpty;
         _status.Text = $"{time.TotalMilliseconds:0} ms, {message.Outcome}";
         ChangeZoom();
@@ -234,14 +234,14 @@ internal sealed class PrintWindow : Window
 
     private void DescribePage()
     {
-        _page.Text = _preview.Message is { PageSizes.IsEmpty: false } message
+        _page.Text = _preview.Document is { PageSizes.IsEmpty: false } message
             ? $"Page {_preview.CurrentPage + 1} of {message.PageSizes.Length}"
             : "";
     }
 
     private async Task Save()
     {
-        if (_preview.Message is not { } message)
+        if (_preview.Document is not { } message)
         {
             return;
         }

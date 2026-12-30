@@ -1,7 +1,7 @@
 using Std.Html.Editing.Carets;
 using Std.Html.Editing.Cleaning;
 using Std.Html.Editing.Commands;
-using Std.Html.Editing.Outgoing;
+using Std.Html.Editing.Output;
 using Std.Html.Editing.Tests.Cleaning;
 using Std.Html.Layout.Geometry;
 using Std.Html.Parsing;

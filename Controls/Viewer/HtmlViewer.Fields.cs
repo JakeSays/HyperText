@@ -36,7 +36,7 @@ public sealed partial class HtmlViewer
     /// <remarks>
     /// The control never sends anything itself. The event <see cref="FormSubmitted" /> reports the data to the host. Forms in messages are a common
     /// way to steal passwords, so a host should tell the user where the data would go. The host can also read the current values of all fields from
-    /// the <see cref="Messages.MessageControl.Document" />.
+    /// the <see cref="Html.HtmlControl.Document" />.
     /// </remarks>
     public bool InputEnabled
     {
@@ -93,6 +93,7 @@ public sealed partial class HtmlViewer
     protected override void OnKeyUp(KeyEventArgs e)
     {
         base.OnKeyUp(e);
+        ShowChanges();
         if (e.Key is not Key.Space || _spaceField is not { } field)
         {
             return;

@@ -16,12 +16,12 @@ internal sealed class ReplaceBeforeCaretCommand : EditCommand
         _text = text;
     }
 
-    internal override bool CanExecute(MessageEditor editor)
+    internal override bool CanExecute(DocumentEditor editor)
     {
         return TypedText.Create(editor.Session)?.Characters.Length >= _length;
     }
 
-    internal override void Execute(MessageEditor editor)
+    internal override void Execute(DocumentEditor editor)
     {
         var text = TypedText.Create(editor.Session)!;
         var end = text.Characters.Length;

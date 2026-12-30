@@ -150,13 +150,13 @@ internal static class AttributeCleaner
     // classes. The result is null if nothing is left.
     private static string? RemoveOwnClasses(string text)
     {
-        if (!text.Contains(MessageParts.QuoteClass, StringComparison.Ordinal) && !text.Contains(MessageParts.SignatureClass, StringComparison.Ordinal))
+        if (!text.Contains(DocumentParts.QuoteClass, StringComparison.Ordinal) && !text.Contains(DocumentParts.SignatureClass, StringComparison.Ordinal))
         {
             return text;
         }
 
         var classes = new List<string>(text.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries));
-        classes.RemoveAll(static name => name is MessageParts.QuoteClass or MessageParts.SignatureClass);
+        classes.RemoveAll(static name => name is DocumentParts.QuoteClass or DocumentParts.SignatureClass);
         return classes.Count == 0
             ? null
             : string.Join(' ', classes);

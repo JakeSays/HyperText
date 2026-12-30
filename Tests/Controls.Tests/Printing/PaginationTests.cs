@@ -9,7 +9,7 @@ using Avalonia;
 using Avalonia.Media;
 using SkiaSharp;
 using Std.Html.Controls.Editor;
-using Std.Html.Controls.Messages;
+using Std.Html.Controls.Html;
 using Std.Html.Controls.Printing;
 using Std.Html.Controls.Resources;
 using Std.Html.Controls.Tests.Viewer;
@@ -51,9 +51,9 @@ public sealed class PaginationTests
     [Fact]
     public async Task OptionsChangeThePaper()
     {
-        var a4 = await PaginatedMessage.Create(new PrintableMessage("x"), new PrintOptions { PaperSize = PaperSize.A4 }, Token);
-        var landscape = await PaginatedMessage.Create(new PrintableMessage("x"), new PrintOptions { PaperSize = PaperSize.Letter, IsLandscape = true }, Token);
-        var css = await PaginatedMessage.Create(new PrintableMessage("<style>@page { size: 200px 100px } body { margin: 0 }</style>x"), new PrintOptions { UseCssPageSize = true }, Token);
+        var a4 = await PaginatedDocument.Create(new PrintableDocument("x"), new PrintOptions { PaperSize = PaperSize.A4 }, Token);
+        var landscape = await PaginatedDocument.Create(new PrintableDocument("x"), new PrintOptions { PaperSize = PaperSize.Letter, IsLandscape = true }, Token);
+        var css = await PaginatedDocument.Create(new PrintableDocument("<style>@page { size: 200px 100px } body { margin: 0 }</style>x"), new PrintOptions { UseCssPageSize = true }, Token);
         Assert.Equal(LoadOutcome.Complete, a4.Outcome);
         var size = Assert.Single(a4.PageSizes);
         Assert.Equal(793.7, size.Width, 0.1);
@@ -73,8 +73,8 @@ public sealed class PaginationTests
         options.Margins = margins is null
             ? null
             : Thickness.Parse(margins);
-        var message = await PaginatedMessage.Create(new PrintableMessage($"{Reset}<style>@page {{ margin: 10px 0 0 }}</style>{Red}{Blue}"), options, Token);
-        Assert.Equal(expected, Describe(message));
+        var document = await PaginatedDocument.Create(new PrintableDocument($"{Reset}<style>@page {{ margin: 10px 0 0 }}</style>{Red}{Blue}"), options, Token);
+        Assert.Equal(expected, Describe(document));
     }
 
     [Fact]
@@ -82,9 +82,9 @@ public sealed class PaginationTests
     {
         const string Markup = "<!DOCTYPE html><style>body { margin: 0 }</style><div style='height: 20px; background: #f00'></div>";
         var options = CreateOptions();
-        Assert.Equal("white", Describe(await PaginatedMessage.Create(new PrintableMessage(Markup), options, Token)));
+        Assert.Equal("white", Describe(await PaginatedDocument.Create(new PrintableDocument(Markup), options, Token)));
         options.PrintBackgrounds = true;
-        Assert.Equal("red white", Describe(await PaginatedMessage.Create(new PrintableMessage(Markup), options, Token)));
+        Assert.Equal("red white", Describe(await PaginatedDocument.Create(new PrintableDocument(Markup), options, Token)));
     }
 
     [Theory]
@@ -107,7 +107,7 @@ public sealed class PaginationTests
         var source = isOld
             ? markup.Replace("<!--quirks-->", "", StringComparison.Ordinal)
             : Reset + markup;
-        Assert.Equal(expected, Describe(await PaginatedMessage.Create(new PrintableMessage(source), options, Token)));
+        Assert.Equal(expected, Describe(await PaginatedDocument.Create(new PrintableDocument(source), options, Token)));
     }
 
     [Fact]
@@ -116,7 +116,7 @@ public sealed class PaginationTests
         var options = CreateOptions();
         options.PrintBackgrounds = true;
         options.Header = "<style>body { margin: 0 }</style><div style='height: 130px; background: #0f0'></div>";
-        Assert.Equal("lime | lime red white", Describe(await PaginatedMessage.Create(new PrintableMessage(Reset + Red), options, Token)));
+        Assert.Equal("lime | lime red white", Describe(await PaginatedDocument.Create(new PrintableDocument(Reset + Red), options, Token)));
     }
 
     // The edges of the header are between two pixels in most resolutions, and a trace of the other color would remain there.
@@ -132,13 +132,13 @@ public sealed class PaginationTests
         options.Margins = new Thickness(Margin);
         options.Header = $"<style>body {{ margin: 0 }}</style><div style='height: {HeaderHeight}px'></div>";
         const string Markup = "<style>html { background: #00f }</style><p style='height: 30px; background: #f00'></p>";
-        var message = await PaginatedMessage.Create(new PrintableMessage(Reset + Markup), options, Token);
+        var document = await PaginatedDocument.Create(new PrintableDocument(Reset + Markup), options, Token);
         var end = (int)((Margin + HeaderHeight) * Scale);
-        Assert.All(Enumerable.Range(0, end), row => Assert.Equal(Colors.White, PagePixels.FindColor(message, 0, new PixelPoint(20, row), DotsPerInch)));
-        Assert.Equal(Colors.Red, PagePixels.FindColor(message, 0, new PixelPoint(20, end + 2), DotsPerInch));
+        Assert.All(Enumerable.Range(0, end), row => Assert.Equal(Colors.White, PagePixels.FindColor(document, 0, new PixelPoint(20, row), DotsPerInch)));
+        Assert.Equal(Colors.Red, PagePixels.FindColor(document, 0, new PixelPoint(20, end + 2), DotsPerInch));
 
         // The background continues below the content.
-        Assert.Equal(Colors.Blue, PagePixels.FindColor(message, 0, new PixelPoint(20, end + (int)(40 * Scale)), DotsPerInch));
+        Assert.Equal(Colors.Blue, PagePixels.FindColor(document, 0, new PixelPoint(20, end + (int)(40 * Scale)), DotsPerInch));
     }
 
     [Theory]
@@ -160,8 +160,8 @@ public sealed class PaginationTests
         var markup = isFromApplication
             ? Reset
             : $"{Reset}<style>{Rule}</style>";
-        var message = new PrintableMessage(markup + "<p style='height: 30px; background: #f00'></p>");
-        Assert.Equal("yellow red white", Describe(await PaginatedMessage.Create(message, options, Token)));
+        var document = new PrintableDocument(markup + "<p style='height: 30px; background: #f00'></p>");
+        Assert.Equal("yellow red white", Describe(await PaginatedDocument.Create(document, options, Token)));
     }
 
     [Fact]
@@ -170,20 +170,20 @@ public sealed class PaginationTests
         var options = CreateOptions();
         options.Margins = new Thickness(20);
         options.ShowPageNumbers = true;
-        var message = await PaginatedMessage.Create(new PrintableMessage("<!DOCTYPE html>"), options, Token);
+        var document = await PaginatedDocument.Create(new PrintableDocument("<!DOCTYPE html>"), options, Token);
         var pixels = Enumerable.Range(30, 40).SelectMany(static x => Enumerable.Range(80, 20).Select(y => new PixelPoint(x, y)));
-        Assert.Contains(pixels, point => PagePixels.FindColor(message, 0, point) != Colors.White);
+        Assert.Contains(pixels, point => PagePixels.FindColor(document, 0, point) != Colors.White);
     }
 
     [Fact]
     public async Task HostDeliversFiles()
     {
         var provider = new PictureProvider();
-        var message = new PrintableMessage($"{Reset}<link rel=stylesheet href='cid:style'><img src='cid:first' style='display: block; width: 100px; height: 20px'><div></div><img src='cid:missing'>")
+        var document = new PrintableDocument($"{Reset}<link rel=stylesheet href='cid:style'><img src='cid:first' style='display: block; width: 100px; height: 20px'><div></div><img src='cid:missing'>")
         {
             ResourceProvider = provider,
         };
-        var pages = await PaginatedMessage.Create(message, CreateOptions(), Token);
+        var pages = await PaginatedDocument.Create(document, CreateOptions(), Token);
         Assert.Equal("blue white", Describe(pages));
         Assert.Equal(["cid:first", "cid:late", "cid:missing", "cid:style"], provider.Requests.Order());
     }
@@ -194,12 +194,12 @@ public sealed class PaginationTests
     [InlineData(false)]
     public async Task PlaceholdersArePrinted(bool hasPlaceholders)
     {
-        var message = new PrintableMessage($"{Reset}<img src='cid:later' width=100 height=60 alt='text' style='vertical-align: top'>{Blue}")
+        var document = new PrintableDocument($"{Reset}<img src='cid:later' width=100 height=60 alt='text' style='vertical-align: top'>{Blue}")
         {
             ResourceProvider = new PictureProvider(),
             ShowImagePlaceholders = hasPlaceholders,
         };
-        var pages = await PaginatedMessage.Create(message, CreateOptions(), Token);
+        var pages = await PaginatedDocument.Create(document, CreateOptions(), Token);
         var textEnd = PagePixels.FindColor(pages, 0, new PixelPoint(50, 40));
         Assert.Equal(!hasPlaceholders, textEnd == Colors.Blue);
         Assert.Equal(Colors.Blue, PagePixels.FindColor(pages, 0, new PixelPoint(50, 70)));
@@ -210,30 +210,30 @@ public sealed class PaginationTests
     public async Task LimitsApply()
     {
         const string LongMessage = "<!DOCTYPE html><p style='height: 1000000px'>x";
-        var limited = new PrintableMessage(LongMessage) { Limits = new MessageLimits(maximumPageCount: 7) };
-        var pages = await PaginatedMessage.Create(limited, CreateOptions(), Token);
+        var limited = new PrintableDocument(LongMessage) { Limits = new HtmlLimits(maximumPageCount: 7) };
+        var pages = await PaginatedDocument.Create(limited, CreateOptions(), Token);
         Assert.Equal(LoadOutcome.Incomplete, pages.Outcome);
         Assert.Equal(7, pages.PageSizes.Length);
 
-        var slow = new PrintableMessage(LongMessage) { Limits = new MessageLimits(maximumLoadTime: TimeSpan.FromMilliseconds(1)) };
-        pages = await PaginatedMessage.Create(slow, CreateOptions(), Token);
+        var slow = new PrintableDocument(LongMessage) { Limits = new HtmlLimits(maximumLoadTime: TimeSpan.FromMilliseconds(1)) };
+        pages = await PaginatedDocument.Create(slow, CreateOptions(), Token);
         Assert.Equal(LoadOutcome.TimedOut, pages.Outcome);
         Assert.Empty(pages.PageSizes);
 
         using var source = new CancellationTokenSource();
         await source.CancelAsync();
-        pages = await PaginatedMessage.Create(new PrintableMessage(LongMessage), CreateOptions(), source.Token);
+        pages = await PaginatedDocument.Create(new PrintableDocument(LongMessage), CreateOptions(), source.Token);
         Assert.Equal(LoadOutcome.Canceled, pages.Outcome);
     }
 
     [Fact]
     public async Task PdfFileHasDetailsAndSelectedPages()
     {
-        var message = await PaginatedMessage.Create(new PrintableMessage(Reset + Red + Blue + Red + Blue), CreateOptions(), Token);
+        var document = await PaginatedDocument.Create(new PrintableDocument(Reset + Red + Blue + Red + Blue), CreateOptions(), Token);
         using var stream = new MemoryStream();
-        message.WritePdf(stream, new PdfDetails { Title = "Offer" }, [2, 0], Token);
+        document.WritePdf(stream, new PdfDetails { Title = "Offer" }, [2, 0], Token);
         var text = Encoding.Latin1.GetString(stream.ToArray());
-        Assert.Equal(3, message.PageSizes.Length);
+        Assert.Equal(3, document.PageSizes.Length);
         Assert.Contains("/Count 2", text);
         Assert.Contains("Offer", text);
     }
@@ -241,11 +241,11 @@ public sealed class PaginationTests
     [Fact]
     public async Task PagesCanBeDrawnInAnyResolution()
     {
-        var message = await PaginatedMessage.Create(new PrintableMessage(Reset + Red + Blue), CreateOptions(), Token);
-        Assert.Equal(Colors.Red, PagePixels.FindColor(message, 0, new PixelPoint(10, 59)));
-        Assert.Equal(Colors.Blue, PagePixels.FindColor(message, 0, new PixelPoint(10, 60)));
-        Assert.Equal(Colors.Red, PagePixels.FindColor(message, 0, new PixelPoint(999, 599), 960));
-        Assert.Equal(Colors.Blue, PagePixels.FindColor(message, 0, new PixelPoint(999, 600), 960));
+        var document = await PaginatedDocument.Create(new PrintableDocument(Reset + Red + Blue), CreateOptions(), Token);
+        Assert.Equal(Colors.Red, PagePixels.FindColor(document, 0, new PixelPoint(10, 59)));
+        Assert.Equal(Colors.Blue, PagePixels.FindColor(document, 0, new PixelPoint(10, 60)));
+        Assert.Equal(Colors.Red, PagePixels.FindColor(document, 0, new PixelPoint(999, 599), 960));
+        Assert.Equal(Colors.Blue, PagePixels.FindColor(document, 0, new PixelPoint(999, 600), 960));
     }
 
     [Fact]
@@ -318,7 +318,7 @@ public sealed class PaginationTests
         return TestApplication.Run(async () =>
         {
             var editor = new HtmlEditor();
-            await editor.LoadDraft(Reset + Red);
+            await editor.Load(Reset + Red);
 
             // The body of a draft keeps its usual margin.
             Assert.Equal("white red white", Describe(await editor.Paginate(CreateOptions(), Token)));
@@ -332,9 +332,9 @@ public sealed class PaginationTests
         return new PrintOptions { PaperSize = new PaperSize(100, 100), Margins = default(Thickness) };
     }
 
-    private static string Describe(PaginatedMessage message)
+    private static string Describe(PaginatedDocument document)
     {
-        return string.Join(" | ", Enumerable.Range(0, message.PageSizes.Length).Select(page => PagePixels.DescribeColumn(message, page, 50)));
+        return string.Join(" | ", Enumerable.Range(0, document.PageSizes.Length).Select(page => PagePixels.DescribeColumn(document, page, 50)));
     }
 
     private static byte[] CreatePicture(SKColor color)

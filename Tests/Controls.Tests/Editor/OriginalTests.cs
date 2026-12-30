@@ -4,10 +4,10 @@ using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 using Avalonia.Input;
-using Std.Html.Controls.Messages;
+using Std.Html.Controls.Html;
 using Std.Html.Controls.Resources;
-using Std.Html.Editing.Cleaning;
 using Std.Html.Editing.Commands;
+using Std.Html.Editing.Email;
 using Std.Html.Parsing;
 using Std.Html.Style.Selectors;
 using Xunit;
@@ -110,9 +110,9 @@ public sealed class OriginalTests
             Assert.Contains($"src=\"cid:{image.ContentId}\"", message.Html, StringComparison.Ordinal);
             Assert.StartsWith("a b", message.PlainText, StringComparison.Ordinal);
 
-            await window.Editor.StartMessage();
+            await window.Editor.StartDocument();
             Assert.DoesNotContain("original", window.Markup, StringComparison.Ordinal);
-            await window.Editor.LoadDraft(message.Html);
+            await window.Editor.Load(message.Html);
             Assert.Equal(markup, window.Markup);
             Assert.Equal(message.PlainText, window.Editor.CreateMessage()!.PlainText);
         });
@@ -143,7 +143,7 @@ public sealed class OriginalTests
         return EditorWindow.Run("", static async window =>
         {
             var first = window.Editor.StartReply("<p>first</p>", "");
-            var second = window.Editor.LoadDraft("<p>second</p>");
+            var second = window.Editor.Load("<p>second</p>");
             Assert.Equal(LoadOutcome.Canceled, await first);
             Assert.Equal(LoadOutcome.Complete, await second);
             Assert.Equal("<p>second</p>", window.Markup);

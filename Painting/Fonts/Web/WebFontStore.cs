@@ -109,7 +109,7 @@ internal sealed class WebFontStore
     }
 
     // Returns the fonts that the host still has to deliver. Each one appears only once until the host reports its result.
-    public List<WebFontRequest> TakeRequests()
+    public List<WebFontRequest> DequeueRequests()
     {
         lock (_lock)
         {

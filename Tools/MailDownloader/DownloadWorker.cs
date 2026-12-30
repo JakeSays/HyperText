@@ -56,7 +56,7 @@ internal sealed class DownloadWorker
 
     private async Task DownloadMessages(ImapConnection connection, CancellationToken stopToken)
     {
-        while (CanContinue(stopToken) && _downloader.TakeNext(out var message))
+        while (CanContinue(stopToken) && _downloader.DequeueMessage(out var message))
         {
             try
             {

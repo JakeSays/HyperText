@@ -9,7 +9,7 @@ using Avalonia.Input.Raw;
 using Avalonia.Media;
 using Avalonia.Platform;
 using Avalonia.Threading;
-using Std.Html.Controls.Editor;
+using Std.Html.Controls.Email;
 using Std.Html.Parsing;
 using Xunit;
 
@@ -23,7 +23,8 @@ internal sealed class EditorWindow
 
     private readonly Window _window;
 
-    public HtmlEditor Editor { get; } = new() { CheckSpelling = false };
+    // It has all functions of the general editor, too.
+    public EmailEditor Editor { get; } = new() { CheckSpelling = false };
 
     public Button Button { get; } = new() { Content = "last" };
 
@@ -45,7 +46,7 @@ internal sealed class EditorWindow
         {
             var window = new EditorWindow();
             window._window.Show();
-            await window.Editor.LoadDraft(markup);
+            await window.Editor.Load(markup);
             window.Editor.Focus();
             Dispatcher.UIThread.RunJobs();
             await test(window);

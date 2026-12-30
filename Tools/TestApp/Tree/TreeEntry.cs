@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Text;
 using Std.Html.Dom;
 using Std.Html.Dom.Elements;
+using Std.Html.Dom.Svg;
 
 namespace Std.Html.TestApp.Tree;
 
@@ -16,8 +17,8 @@ internal sealed class TreeEntry
 
     public string Text { get; }
 
-    // The content of the page starts below these elements.
-    public bool IsInitiallyOpen => Node is Document or HtmlElement { Tag: HtmlTag.Html or HtmlTag.Body };
+    // The content of the page or of the SVG file starts below these elements.
+    public bool IsInitiallyOpen => Node is Document or HtmlElement { Tag: HtmlTag.Html or HtmlTag.Body } or SvgRootElement { Parent: Document };
 
     public List<TreeEntry> Children => _children ??= CreateChildren();
 

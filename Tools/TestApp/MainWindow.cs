@@ -14,14 +14,16 @@ using Avalonia.Layout;
 using Avalonia.Media;
 using Avalonia.Platform.Storage;
 using Avalonia.Threading;
+using Avalonia.VisualTree;
 using Std.Html.Controls.Fields;
-using Std.Html.Controls.Messages;
+using Std.Html.Controls.Html;
 using Std.Html.Controls.Viewer;
-using Std.Html.Editing.Cleaning;
+using Std.Html.Editing.Email;
 using Std.Html.TestApp.Editor;
 using Std.Html.TestApp.Messages;
 using Std.Html.TestApp.Printing;
 using Std.Html.TestApp.Settings;
+using Std.Html.TestApp.Source;
 using Std.Html.TestApp.Tree;
 
 namespace Std.Html.TestApp;
@@ -51,7 +53,7 @@ internal sealed class MainWindow : Window
     private readonly TextBlock _description = new() { Foreground = Brushes.Gray, TextTrimming = TextTrimming.CharacterEllipsis };
     private readonly TextBlock _status = new() { Margin = new Thickness(SpaceSize, SpaceSize / 2) };
     private readonly TextBlock _link = new() { Margin = new Thickness(SpaceSize, SpaceSize / 2), TextTrimming = TextTrimming.CharacterEllipsis };
-    private readonly TextBox _source = new() { IsReadOnly = true, AcceptsReturn = true, FontFamily = FontFamily.Parse("monospace") };
+    private readonly SourceView _source = new();
     private readonly DocumentTree _tree = new();
     private readonly TimePanel _times;
     private readonly Button _remoteButton = new() { Content = "Show remote pictures", IsEnabled = false };
@@ -75,6 +77,7 @@ internal sealed class MainWindow : Window
         Height = WindowHeight;
         Content = CreateContent();
         _viewer.LinkActivated += OnLinkActivated;
+        _source.Viewer.LinkActivated += OnLinkActivated;
         _viewer.FormSubmitted += OnFormSubmitted;
         _viewer.PropertyChanged += OnViewerChanged;
         _viewer.SelectionChanged += (_, _) => DescribeSelection();
@@ -133,9 +136,7 @@ internal sealed class MainWindow : Window
         var widthBox = new ComboBox { ItemsSource = Array.ConvertAll(Widths, DescribeWidth), SelectedIndex = 0 };
         widthBox.SelectionChanged += (_, _) => ChangeWidth(Widths[widthBox.SelectedIndex]);
         var darkBox = new CheckBox { Content = "Dark" };
-        darkBox.IsCheckedChanged += (_, _) => _viewer.ColorScheme = darkBox.IsChecked is true
-            ? ColorScheme.Dark
-            : ColorScheme.Light;
+        darkBox.IsCheckedChanged += (_, _) => ChangeColors(darkBox.IsChecked is true);
         var recolorBox = new CheckBox { Content = "Recolor" };
         ToolTip.SetTip(recolorBox, "Use dark colors for messages that do not have a dark design");
         recolorBox.IsCheckedChanged += (_, _) => _viewer.UnsupportedDarkMode = recolorBox.IsChecked is true
@@ -249,7 +250,7 @@ internal sealed class MainWindow : Window
     {
         var types = new List<FilePickerFileType>
         {
-            new("Messages and pages") { Patterns = ["*.eml", "*.html", "*.htm", "*.xhtml"] },
+            new("Messages, pages and SVG images") { Patterns = ["*.eml", "*.html", "*.htm", "*.xhtml", "*.svg"] },
         };
         var options = new FilePickerOpenOptions { Title = "Open message", AllowMultiple = true, FileTypeFilter = types };
         await OpenItems([.. await StorageProvider.OpenFilePickerAsync(options)]);
@@ -352,9 +353,10 @@ internal sealed class MainWindow : Window
     private async Task Open(MessageEntry entry)
     {
         OpenedMessage message;
+        var limits = _viewer.Limits.SvgFiles;
         try
         {
-            message = await Task.Run(() => OpenedMessage.Read(entry.Path));
+            message = await Task.Run(() => OpenedMessage.Read(entry.Path, limits));
         }
         catch (Exception exception) when (exception is IOException or FormatException or UnauthorizedAccessException)
         {
@@ -367,8 +369,11 @@ internal sealed class MainWindow : Window
         _viewer.ResourceProvider = _resources;
         _title.Text = message.Title;
         _description.Text = message.Description;
-        _source.Text = message.Markup;
-        _times.ChangeMessage(message.Markup);
+        var language = message.Picture is null
+            ? SourceLanguage.Html
+            : SourceLanguage.Xml;
+        _source.Show(message.Source, language);
+        _times.ChangeMessage(message);
         _remoteButton.IsEnabled = true;
         _chromeButton.IsEnabled = true;
         _replyButton.IsEnabled = true;
@@ -383,8 +388,8 @@ internal sealed class MainWindow : Window
         }
 
         var time = TimeProvider.System.GetElapsedTime(start);
-        _tree.Show(_viewer.Document);
-        _status.Text = $"{time.TotalMilliseconds:0} ms, {message.Markup.Length:N0} characters, {outcome}";
+        _tree.Show(message.Picture?.Document ?? _viewer.Document);
+        _status.Text = $"{time.TotalMilliseconds:0} ms, {message.Source.Length:N0} characters, {outcome}";
         _search.Repeat();
     }
 
@@ -392,7 +397,7 @@ internal sealed class MainWindow : Window
     {
         if (e is { Key: Key.F, KeyModifiers: KeyModifiers.Control })
         {
-            _search.Open();
+            OpenSearch();
             e.Handled = true;
         }
         else if (e is { Key: Key.P, KeyModifiers: KeyModifiers.Control })
@@ -400,6 +405,28 @@ internal sealed class MainWindow : Window
             Print();
             e.Handled = true;
         }
+    }
+
+    // The source has a search of its own, which is only visible with it.
+    private void OpenSearch()
+    {
+        if (_source.IsAttachedToVisualTree())
+        {
+            _source.OpenSearch();
+        }
+        else
+        {
+            _search.Open();
+        }
+    }
+
+    private void ChangeColors(bool isDark)
+    {
+        var scheme = isDark
+            ? ColorScheme.Dark
+            : ColorScheme.Light;
+        _viewer.ColorScheme = scheme;
+        _source.Viewer.ColorScheme = scheme;
     }
 
     private void Print()
@@ -477,7 +504,7 @@ internal sealed class MainWindow : Window
 
     private void OnViewerChanged(object? sender, AvaloniaPropertyChangedEventArgs e)
     {
-        if (e.Property == MessageControl.HoveredLinkProperty || e.Property == HtmlViewer.FocusedLinkProperty)
+        if (e.Property == HtmlControl.HoveredLinkProperty || e.Property == HtmlViewer.FocusedLinkProperty)
         {
             _link.Text = _viewer.HoveredLink ?? _viewer.FocusedLink;
         }

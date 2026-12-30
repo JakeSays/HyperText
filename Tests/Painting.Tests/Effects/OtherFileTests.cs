@@ -82,7 +82,7 @@ public sealed class OtherFileTests
         using var page = new DrawnPage($"<div style=\"background: #f00; width: 40px; height: 10px; clip-path: url(&quot;{Data}#clip&quot;)\"></div>");
 
         Assert.Equal("rr--", page.DescribeRow(0, 4));
-        Assert.Empty(page.Images.TakeRequests());
+        Assert.Empty(page.Images.DequeueRequests());
     }
 
     // The host receives one request for a file, which does not contain the name of the element.
@@ -93,11 +93,11 @@ public sealed class OtherFileTests
             <div style='background: #f00; width: 40px; height: 10px; clip-path: url({Address}#clip); mask-image: url({Address}#mask)'></div>
             """);
 
-        var request = Assert.Single(page.Images.TakeRequests());
+        var request = Assert.Single(page.Images.DequeueRequests());
         Assert.Equal(Address, request.Address);
         page.AddFile(Address, File);
         Assert.Equal("-r--", page.DescribeRow(0, 4));
-        Assert.Empty(page.Images.TakeRequests());
+        Assert.Empty(page.Images.DequeueRequests());
     }
 
     // An address with the name of an element can also stand for the whole file, as for any other image.
@@ -133,7 +133,7 @@ public sealed class OtherFileTests
         using var page = new DrawnPage($"<svg width=100 height=20 style='display: block'><use href='https://example.com/{address}' fill=#0f0 /></svg>");
         for (var i = 0; i < MaximumFileCount; i++)
         {
-            foreach (var request in page.Images.TakeRequests())
+            foreach (var request in page.Images.DequeueRequests())
             {
                 var file = request.Address[(request.Address.LastIndexOf('/') + 1)..] switch
                 {
@@ -158,11 +158,11 @@ public sealed class OtherFileTests
         const string Markup = "<svg xmlns='http://www.w3.org/2000/svg'><clipPath id='a'><use href='shapes.svg#copy' /></clipPath></svg>";
         const string OtherAddress = "https://example.com/other.svg";
         using var page = new DrawnPage($"<div style='background: #f00; width: 40px; height: 10px; clip-path: url({OtherAddress}#a)'></div>");
-        page.Images.TakeRequests();
+        page.Images.DequeueRequests();
         page.AddFile(OtherAddress, Markup);
 
         Assert.Equal("----", page.DescribeRow(0, 4));
-        Assert.Empty(page.Images.TakeRequests());
+        Assert.Empty(page.Images.DequeueRequests());
     }
 
     // As in Chrome, a mask that does not exist hides a box, but not a shape.

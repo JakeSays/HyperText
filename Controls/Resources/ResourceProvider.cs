@@ -16,7 +16,7 @@ public abstract class ResourceProvider
     /// <summary>Loads a file. The message is already visible at this time, and changes when the file arrives.</summary>
     /// <param name="request">
     /// The file that the message needs. Each address appears only once for a message, and again after
-    /// <see cref="Messages.MessageControl.ReloadResources" /> if the file was not available.
+    /// <see cref="Html.HtmlControl.ReloadResources" /> if the file was not available.
     /// </param>
     /// <param name="cancellationToken">Cancels the request if the control displays another message.</param>
     /// <returns>

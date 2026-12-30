@@ -181,7 +181,7 @@ public sealed class SelectElementTests
         page.Record("input", "change");
         var select = page.FindElement<SelectElement>();
         select.ChooseByUser(select[1]!, true);
-        Assert.Equal("input x, change x", page.TakeEvents());
+        Assert.Equal("input x, change x", page.FlushEvents());
         Assert.Equal("b", select.Value);
     }
 

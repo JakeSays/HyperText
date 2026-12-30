@@ -49,7 +49,7 @@ internal sealed class WebFontPage : IDisposable
     {
         const string Start = "https://example.com/";
         Render();
-        return string.Join(' ', _renderer.Fonts.TakeRequests().Select(static request => request.Address.Replace(Start, "", StringComparison.Ordinal)));
+        return string.Join(' ', _renderer.Fonts.DequeueRequests().Select(static request => request.Address.Replace(Start, "", StringComparison.Ordinal)));
     }
 
     public void Add(string name, byte[] file)

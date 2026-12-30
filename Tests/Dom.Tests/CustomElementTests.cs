@@ -19,7 +19,7 @@ public sealed class CustomElementTests
         var page = new Page("<a-b id=x></a-b><a-b id=y></a-b>");
         var recorder = Connect(page);
         recorder.Define("a-b", "id");
-        Assert.Equal("x constructed, x id(->x), x connected, y constructed, y id(->y), y connected", recorder.TakeCalls());
+        Assert.Equal("x constructed, x id(->x), x connected, y constructed, y id(->y), y connected", recorder.FlushCalls());
         Assert.IsType<RecordingElement>(page.FindElement().CustomElement);
     }
 
@@ -38,7 +38,7 @@ public sealed class CustomElementTests
             }
         };
         recorder.Define("a-b", "title");
-        Assert.Equal("x constructed, x connected", recorder.TakeCalls());
+        Assert.Equal("x constructed, x connected", recorder.FlushCalls());
     }
 
     [Fact]
@@ -50,7 +50,7 @@ public sealed class CustomElementTests
         recorder.Reaction = (_, _) => page.Document.Body!.AppendChild(element);
         recorder.Define("a-b");
         recorder.Registry.Upgrade(element);
-        Assert.Equal("constructed", recorder.TakeCalls());
+        Assert.Equal("constructed", recorder.FlushCalls());
         Assert.NotNull(element.CustomElement);
     }
 
@@ -70,7 +70,7 @@ public sealed class CustomElementTests
             }
         };
         recorder.Define("a-b", "id", "class", "title");
-        Assert.Equal("x constructed, x id(->x), x connected, y constructed, y id(->y), y class(->foo), y connected", recorder.TakeCalls());
+        Assert.Equal("x constructed, x id(->x), x connected, y constructed, y id(->y), y class(->foo), y connected", recorder.FlushCalls());
     }
 
     [Fact]
@@ -80,7 +80,7 @@ public sealed class CustomElementTests
         var recorder = Connect(page);
         recorder.Reaction = (element, _) => recorder.Registry.Upgrade(element);
         recorder.Define("a-b");
-        Assert.Equal("x constructed, x connected", recorder.TakeCalls());
+        Assert.Equal("x constructed, x connected", recorder.FlushCalls());
     }
 
     [Fact]
@@ -99,7 +99,7 @@ public sealed class CustomElementTests
             }
         };
         recorder.Define("a-b");
-        Assert.Equal("x constructed, y constructed, y connected, x end, x connected", recorder.TakeCalls());
+        Assert.Equal("x constructed, y constructed, y connected, x end, x connected", recorder.FlushCalls());
     }
 
     [Theory]
@@ -120,7 +120,7 @@ public sealed class CustomElementTests
             page.Document.Body!.AppendChild(parent);
         }
 
-        recorder.TakeCalls();
+        recorder.FlushCalls();
         recorder.Reaction = (element, call) =>
         {
             if (element == parent && call == trigger)
@@ -146,7 +146,7 @@ public sealed class CustomElementTests
             parent.Remove();
         }
 
-        Assert.Equal(expectedCalls, recorder.TakeCalls());
+        Assert.Equal(expectedCalls, recorder.FlushCalls());
     }
 
     [Theory]
@@ -162,7 +162,7 @@ public sealed class CustomElementTests
         parent.Id = "p";
         var child = parent.AppendChild(page.Document.CreateElement("c-c"));
         child.Id = "c";
-        recorder.TakeCalls();
+        recorder.FlushCalls();
         recorder.Reaction = (element, call) =>
         {
             if (element == parent && call is "connected")
@@ -172,7 +172,7 @@ public sealed class CustomElementTests
             }
         };
         page.Document.Body!.AppendChild(parent);
-        Assert.Equal(expectedCalls, recorder.TakeCalls());
+        Assert.Equal(expectedCalls, recorder.FlushCalls());
     }
 
     [Fact]
@@ -188,16 +188,16 @@ public sealed class CustomElementTests
         var innerRoot = shadowRoot.FirstElementChild!.AttachShadow(new ShadowRootOptions(ShadowRootMode.Open));
         innerRoot.InnerHtml = "<a-b id=nested></a-b>";
         recorder.Define("a-b");
-        Assert.Equal("", recorder.TakeCalls());
+        Assert.Equal("", recorder.FlushCalls());
 
         recorder.Registry.Upgrade(root);
-        Assert.Equal(GetCallsInTreeOrder("constructed"), recorder.TakeCalls());
+        Assert.Equal(GetCallsInTreeOrder("constructed"), recorder.FlushCalls());
         page.Document.Body!.AppendChild(root);
-        Assert.Equal(GetCallsInTreeOrder("connected"), recorder.TakeCalls());
+        Assert.Equal(GetCallsInTreeOrder("connected"), recorder.FlushCalls());
         root.Remove();
-        Assert.Equal(GetCallsInTreeOrder("disconnected"), recorder.TakeCalls());
+        Assert.Equal(GetCallsInTreeOrder("disconnected"), recorder.FlushCalls());
         page.Document.Implementation.CreateHtmlDocument("other").AdoptNode(root);
-        Assert.Equal(GetCallsInTreeOrder("adopted"), recorder.TakeCalls());
+        Assert.Equal(GetCallsInTreeOrder("adopted"), recorder.FlushCalls());
     }
 
     [Fact]
@@ -215,13 +215,13 @@ public sealed class CustomElementTests
             }
         };
         recorder.Define("a-b");
-        Assert.Equal("x constructed, shadow constructed, shadow connected, y constructed, y connected", recorder.TakeCalls());
+        Assert.Equal("x constructed, shadow constructed, shadow connected, y constructed, y connected", recorder.FlushCalls());
         Assert.Equal("one", Assert.Single(errors).Message);
 
         // A second attempt never happens.
         Assert.Null(page.FindElement().CustomElement);
         recorder.Registry.Upgrade(page.Document);
-        Assert.Equal("", recorder.TakeCalls());
+        Assert.Equal("", recorder.FlushCalls());
     }
 
     [Fact]
@@ -241,12 +241,12 @@ public sealed class CustomElementTests
         var page = new Page("<a-b id=x></a-b>");
         var recorder = Connect(page);
         recorder.Define("a-b", "title");
-        recorder.TakeCalls();
+        recorder.FlushCalls();
         var errors = RecordErrors(page);
         recorder.Reaction = (_, call) => throw new InvalidOperationException(call);
         var parent = page.FindElement().Parent!;
         parent.ReplaceChildren(page.FindElement());
-        Assert.Equal("x disconnected, x connected", recorder.TakeCalls());
+        Assert.Equal("x disconnected, x connected", recorder.FlushCalls());
         Assert.Equal(["disconnected", "connected"], errors.Select(error => error.Message));
     }
 
@@ -256,12 +256,12 @@ public sealed class CustomElementTests
         var page = new Page("<a-b id=x></a-b>");
         var recorder = Connect(page);
         recorder.Define("a-b");
-        recorder.TakeCalls();
+        recorder.FlushCalls();
         var text = page.Document.Body!.AppendChild(page.Document.CreateText(""));
 
         // The items first move to a fragment, so that the custom element leaves the document.
         Assert.Throws<DomException>(() => text.Before(page.FindElement(), page.Document.DocumentElement!));
-        Assert.Equal("x disconnected", recorder.TakeCalls());
+        Assert.Equal("x disconnected", recorder.FlushCalls());
     }
 
     [Fact]
@@ -270,16 +270,16 @@ public sealed class CustomElementTests
         var page = new Page("<div id=d><a-b id=x></a-b></div>");
         var recorder = Connect(page);
         recorder.Define("a-b");
-        recorder.TakeCalls();
+        recorder.FlushCalls();
         var other = page.Document.Implementation.CreateHtmlDocument("other");
         var element = page.FindElement();
         other.Body!.AppendChild(page.FindElement("d"));
-        Assert.Equal("x disconnected, x adopted, x connected", recorder.TakeCalls());
+        Assert.Equal("x disconnected, x adopted, x connected", recorder.FlushCalls());
         Assert.Same(page.Document, Assert.IsType<RecordingElement>(element.CustomElement).PreviousDocument);
 
         // The definition stays, although the other document does not have a registry.
         element.Remove();
-        Assert.Equal("x disconnected", recorder.TakeCalls());
+        Assert.Equal("x disconnected", recorder.FlushCalls());
     }
 
     [Theory]
@@ -291,9 +291,9 @@ public sealed class CustomElementTests
         var recorder = Connect(page);
         recorder.HandlesMoves = handlesMoves;
         recorder.Define("a-b");
-        recorder.TakeCalls();
+        recorder.FlushCalls();
         page.FindElement("p").MoveBefore(page.FindElement("d"), null);
-        Assert.Equal(expectedCalls, recorder.TakeCalls());
+        Assert.Equal(expectedCalls, recorder.FlushCalls());
     }
 
     [Fact]
@@ -303,12 +303,12 @@ public sealed class CustomElementTests
         var recorder = Connect(page);
         recorder.Define("a-b", "title");
         var element = page.Document.CreateElement("A-B");
-        Assert.Equal("constructed", recorder.TakeCalls());
+        Assert.Equal("constructed", recorder.FlushCalls());
         Assert.Same(element, element.CustomElement!.Element);
         element.SetAttribute("title", "one");
         element.SetAttribute("title", "one");
         element.ToggleAttribute("title");
-        Assert.Equal("title(->one), title(one>one), title(one>-)", recorder.TakeCalls());
+        Assert.Equal("title(->one), title(one>one), title(one>-)", recorder.FlushCalls());
     }
 
     [Theory]
@@ -371,16 +371,16 @@ public sealed class CustomElementTests
         var page = new Page("<form id=f><a-b id=x></a-b></form>");
         var recorder = Connect(page);
         recorder.DefineField("a-b");
-        recorder.TakeCalls();
+        recorder.FlushCalls();
         var callsInListener = "";
         page.Document.AddEventListener("reset", _ =>
         {
             page.FindElement().Remove();
-            callsInListener = recorder.TakeCalls();
+            callsInListener = recorder.FlushCalls();
         });
         page.FindElement<FormElement>("f").Reset();
         Assert.Equal("x disconnected, x form(-)", callsInListener);
-        Assert.Equal("", recorder.TakeCalls());
+        Assert.Equal("", recorder.FlushCalls());
     }
 
     [Fact]
@@ -389,15 +389,15 @@ public sealed class CustomElementTests
         var page = new Page("<div id=d><a-b title=one></a-b></div>");
         var recorder = Connect(page);
         recorder.Define("a-b", "title");
-        recorder.TakeCalls();
+        recorder.FlushCalls();
         var copy = (Element)page.FindElement("d").Clone(true);
-        Assert.Equal("constructed, title(->one)", recorder.TakeCalls());
+        Assert.Equal("constructed, title(->one)", recorder.FlushCalls());
         Assert.NotNull(copy.FirstElementChild!.CustomElement);
         var import = (Element)page.Document.ImportNode(page.FindElement("d"), true);
-        Assert.Equal("constructed, title(->one)", recorder.TakeCalls());
+        Assert.Equal("constructed, title(->one)", recorder.FlushCalls());
         Assert.NotNull(import.FirstElementChild!.CustomElement);
         page.FindElement("d").Clone(false);
-        Assert.Equal("", recorder.TakeCalls());
+        Assert.Equal("", recorder.FlushCalls());
     }
 
     [Fact]
@@ -408,18 +408,18 @@ public sealed class CustomElementTests
         recorder.Define("a-b", "id");
         var container = page.FindElement("d");
         container.InnerHtml = "<a-b id=x></a-b>";
-        Assert.Equal("x constructed, x id(->x), x connected", recorder.TakeCalls());
+        Assert.Equal("x constructed, x id(->x), x connected", recorder.FlushCalls());
         container.InsertAdjacentHtml(AdjacentPosition.BeforeEnd, "<a-b id=y></a-b>");
-        Assert.Equal("y constructed, y id(->y), y connected", recorder.TakeCalls());
+        Assert.Equal("y constructed, y id(->y), y connected", recorder.FlushCalls());
         page.FindElement("y").OuterHtml = "<a-b id=z></a-b>";
-        Assert.Equal("z constructed, z id(->z), z connected, y disconnected", recorder.TakeCalls());
+        Assert.Equal("z constructed, z id(->z), z connected, y disconnected", recorder.FlushCalls());
         container.InnerHtml = "";
-        Assert.Equal("x disconnected, z disconnected", recorder.TakeCalls());
+        Assert.Equal("x disconnected, z disconnected", recorder.FlushCalls());
 
         // The markup does not need a place in the document.
         var detached = page.Document.CreateElement("div");
         detached.InnerHtml = "<a-b></a-b>";
-        Assert.Equal("constructed", recorder.TakeCalls());
+        Assert.Equal("constructed", recorder.FlushCalls());
     }
 
     [Fact]
@@ -428,18 +428,18 @@ public sealed class CustomElementTests
         var page = new Page("<table id=t><caption><a-b id=x></a-b></caption></table><p id=p></p>");
         var recorder = Connect(page);
         recorder.Define("a-b");
-        recorder.TakeCalls();
+        recorder.FlushCalls();
         var table = page.FindElement<TableElement>("t");
         var caption = (TableCaptionElement)page.Document.CreateElement(HtmlTag.Caption);
         caption.InnerHtml = "<a-b id=y></a-b>";
-        Assert.Equal("y constructed", recorder.TakeCalls());
+        Assert.Equal("y constructed", recorder.FlushCalls());
         recorder.Reaction = (_, _) => Assert.Same(caption, table.Caption);
         table.Caption = caption;
-        Assert.Equal("x disconnected, y connected", recorder.TakeCalls());
+        Assert.Equal("x disconnected, y connected", recorder.FlushCalls());
 
         recorder.Reaction = null;
         table.TextContent = "text";
-        Assert.Equal("y disconnected", recorder.TakeCalls());
+        Assert.Equal("y disconnected", recorder.FlushCalls());
     }
 
     [Fact]
@@ -448,24 +448,24 @@ public sealed class CustomElementTests
         var page = new Page("<p id=p><a-b id=x></a-b></p>");
         var recorder = Connect(page);
         recorder.Define("a-b");
-        recorder.TakeCalls();
+        recorder.FlushCalls();
         var paragraph = page.FindElement("p");
         var element = page.FindElement();
         var range = page.Document.CreateRange();
         range.SelectNode(element);
         range.CloneContents();
-        Assert.Equal("x constructed", recorder.TakeCalls());
+        Assert.Equal("x constructed", recorder.FlushCalls());
         range.DeleteContents();
-        Assert.Equal("x disconnected", recorder.TakeCalls());
+        Assert.Equal("x disconnected", recorder.FlushCalls());
         range.SelectContents(paragraph);
         range.InsertNode(element);
-        Assert.Equal("x connected", recorder.TakeCalls());
+        Assert.Equal("x connected", recorder.FlushCalls());
         range.SelectNode(element);
         range.ExtractContents();
-        Assert.Equal("x disconnected", recorder.TakeCalls());
+        Assert.Equal("x disconnected", recorder.FlushCalls());
         range.SelectContents(paragraph);
         range.SurroundContents(element);
-        Assert.Equal("x connected", recorder.TakeCalls());
+        Assert.Equal("x connected", recorder.FlushCalls());
     }
 
     [Fact]
@@ -474,7 +474,7 @@ public sealed class CustomElementTests
         var page = new Page("<p is=a-b id=x></p><div is=a-b id=y></div><a-b id=z></a-b>");
         var recorder = Connect(page);
         DefineParagraph(recorder);
-        Assert.Equal("x constructed, x connected", recorder.TakeCalls());
+        Assert.Equal("x constructed, x connected", recorder.FlushCalls());
 
         var options = new ElementCreationOptions
         {
@@ -495,12 +495,12 @@ public sealed class CustomElementTests
         page.FindElement().SetAttribute("is", "a-b");
         page.FindElement("y").SetAttribute("is", "other");
         DefineParagraph(recorder);
-        Assert.Equal("y constructed, y connected", recorder.TakeCalls());
+        Assert.Equal("y constructed, y connected", recorder.FlushCalls());
         Assert.Null(page.FindElement().CustomElement);
 
         // A copy is created with the attributes, but the names of the originals count.
         var copy = (Element)page.Document.Body!.Clone(true);
-        Assert.Equal("y constructed", recorder.TakeCalls());
+        Assert.Equal("y constructed", recorder.FlushCalls());
         Assert.Null(copy.FirstElementChild!.CustomElement);
     }
 
@@ -549,7 +549,7 @@ public sealed class CustomElementTests
         };
         recorder.Define("a-b", options);
         Assert.Equal("a-b", page.Document.Body!.GetAttribute("is"));
-        Assert.Equal("", recorder.TakeCalls());
+        Assert.Equal("", recorder.FlushCalls());
     }
 
     private static ElementRecorder Connect(Page page)

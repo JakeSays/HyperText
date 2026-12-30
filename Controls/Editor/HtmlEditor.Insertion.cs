@@ -1,7 +1,7 @@
 using System;
 using System.Threading;
 using System.Threading.Tasks;
-using Std.Html.Controls.Messages;
+using Std.Html.Controls.Html;
 using Std.Html.Dom;
 using Std.Html.Editing.Cleaning;
 using Std.Html.Editing.Commands;
@@ -11,7 +11,7 @@ using Std.Html.Layout.Boxes;
 namespace Std.Html.Controls.Editor;
 
 // Content from the host
-public sealed partial class HtmlEditor
+public partial class HtmlEditor
 {
     /// <summary>
     /// Replaces the selection by HTML from the host. Scripts, hidden text and the like are left out, as in pasted content. The work happens
@@ -77,38 +77,7 @@ public sealed partial class HtmlEditor
         });
     }
 
-    /// <summary>
-    /// Adds a signature between the text and a quoted original, or exchanges the one that is there, for example because the user has
-    /// chosen another sender. Call this when the message is ready. If the user has not changed the message yet, the signature counts as
-    /// a part of its original state. Otherwise, the user can undo this.
-    /// </summary>
-    /// <param name="markup">
-    /// The HTML text. An empty one removes the signature. The plain text of the message gets the usual line with two hyphens above the
-    /// signature, so the HTML text does not need one.
-    /// </param>
-    /// <param name="keepsChanges">
-    /// Whether the signature stays as it is if the user has changed or deleted it. A signature that came with a draft counts as changed.
-    /// </param>
-    /// <returns>False if nothing has changed, or if the message was exchanged in the meantime.</returns>
-    public async Task<bool> SetSignature(string markup, bool keepsChanges = false)
-    {
-        ArgumentNullException.ThrowIfNull(markup);
-        if (_editor is not { } editor || CurrentMessage is not { } message)
-        {
-            return false;
-        }
-
-        var source = await Clean(markup, message, null);
-        if (_editor != editor)
-        {
-            return false;
-        }
-
-        await Task.Run(() => source.Images.ForEach(image => message.AddImage(image)));
-        return _editor == editor && Run(_ => editor.SetSignature(source.Markup, keepsChanges));
-    }
-
-    // The width of the block with the caret in pixels of the message
+    // The width of the block with the caret in pixels of the document
     private double FindAvailableWidth()
     {
         if (CurrentPage is not { } page)
@@ -131,9 +100,9 @@ public sealed partial class HtmlEditor
 
     // Runs a command that needs some time for its preparation. The user can write in the meantime, so the place moves along with
     // everything that comes before it.
-    private async Task<bool> InsertLater(Func<Message, Task<EditCommand?>> prepare)
+    private async Task<bool> InsertLater(Func<LoadedDocument, Task<EditCommand?>> prepare)
     {
-        if (_editor is not { } editor || CurrentMessage is not { } message)
+        if (_editor is not { } editor || LoadedDocument is not { } loadedDocument)
         {
             return false;
         }
@@ -142,7 +111,7 @@ public sealed partial class HtmlEditor
         var session = editor.Session;
         place.SetEnd(session.End.Node, session.End.Offset);
         place.SetStart(session.Start.Node, session.Start.Offset);
-        var command = await prepare(message);
+        var command = await prepare(loadedDocument);
         if (command is null || _editor != editor)
         {
             return false;
@@ -152,13 +121,13 @@ public sealed partial class HtmlEditor
         return Execute(command);
     }
 
-    private Task<MessageSource> CleanForPaste(string markup, Message target, PasteMode mode)
+    private Task<DocumentSource> CleanForPaste(string markup, LoadedDocument target, PasteMode mode)
     {
         return Clean(markup, target, content => PasteFilter.Apply(content, mode));
     }
 
-    // Prepares content for a message. The result is empty if nothing is left, or if the work lasts too long.
-    private async Task<MessageSource> Clean(string markup, Message target, Action<DocumentFragment>? filter)
+    // Prepares content for the document. The result is empty if nothing is left, or if the work lasts too long.
+    private protected async Task<DocumentSource> Clean(string markup, LoadedDocument target, Action<DocumentFragment>? filter)
     {
         var limits = Limits;
         var isPlainText = !AllowFormatting;
@@ -166,14 +135,14 @@ public sealed partial class HtmlEditor
         using var timeout = new CancellationTokenSource(limits.MaximumLoadTime);
         try
         {
-            var source = await CreateSource(markup, null, QuotedCss.Override, false, filter, target.Images, CleanMarkup.Write, timeout.Token);
+            var source = await CreateSource(markup, null, false, false, filter, target.Images, CleanMarkup.Write, timeout.Token);
             return isPlainText && source.Markup.Length > 0
                 ? await Task.Run(() => ConvertToPlainText(source, null, settings, limits, timeout.Token), timeout.Token)
                 : source;
         }
         catch (OperationCanceledException) when (timeout.IsCancellationRequested)
         {
-            return new MessageSource("");
+            return new DocumentSource("");
         }
     }
 }

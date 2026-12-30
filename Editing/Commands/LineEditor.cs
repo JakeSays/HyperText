@@ -45,7 +45,7 @@ internal sealed class LineEditor
         }
 
         var quotes = new QuoteEditor(_session);
-        if (quotes.FindQuote(paragraph) is not null && (paragraph.IsEmpty || _session.Options.EnterInQuote is EnterInQuote.SplitQuote))
+        if (quotes.FindQuote(paragraph) is not null && (paragraph.IsEmpty || _session.Options.SplitQuotes))
         {
             quotes.Split(paragraph, index);
             return;
@@ -99,7 +99,7 @@ internal sealed class LineEditor
 
         // An element around several blocks is a part of the message, and the new line belongs to the same part.
         return block is DivElement or { Tag: HtmlTag.Address or HtmlTag.Dt or HtmlTag.Dd }
-            && !MessageParts.IsPart(block)
+            && !DocumentParts.IsPart(block)
             && !ContainsBlock(block);
     }
 

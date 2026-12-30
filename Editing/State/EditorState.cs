@@ -26,7 +26,7 @@ public sealed class EditorState
     /// <summary>Whether the message is different from the one that was loaded or saved.</summary>
     public bool IsModified { get; }
 
-    internal EditorState(MessageEditor editor)
+    internal EditorState(DocumentEditor editor)
     {
         Text = new TextState(editor.Session);
         Paragraph = new ParagraphState(editor.Session);

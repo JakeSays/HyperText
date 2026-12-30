@@ -86,7 +86,7 @@ internal sealed class MessageDownloader
         }
     }
 
-    public bool TakeNext([NotNullWhen(true)] out MessageReference? message)
+    public bool DequeueMessage([NotNullWhen(true)] out MessageReference? message)
     {
         return _pending.TryDequeue(out message);
     }

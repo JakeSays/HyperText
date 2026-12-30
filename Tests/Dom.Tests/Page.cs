@@ -46,7 +46,7 @@ internal sealed class Page
     }
 
     // Returns the events since the last call, separated by commas, after everything that waits has happened.
-    public string TakeEvents()
+    public string FlushEvents()
     {
         Document.Microtasks.Run();
         var events = string.Join(", ", Events);

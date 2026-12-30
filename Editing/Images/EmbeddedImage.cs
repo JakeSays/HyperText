@@ -34,6 +34,12 @@ public sealed class EmbeddedImage
         Data = data;
     }
 
+    // An address that contains the whole file
+    internal string CreateDataAddress()
+    {
+        return $"data:{MediaType};base64,{Convert.ToBase64String(Data.Span)}";
+    }
+
     // The number is for the name of a picture that lacks one.
     internal static EmbeddedImage Create(ReadOnlyMemory<byte> file, ImageFileType type, int number, string? fileName = null)
     {

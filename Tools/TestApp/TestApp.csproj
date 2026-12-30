@@ -18,6 +18,7 @@
         <ProjectReference Include="../../Dom/Std.Html.Dom.csproj" />
         <ProjectReference Include="../../Layout/Std.Html.Layout.csproj" />
         <ProjectReference Include="../../Painting/Std.Html.Painting.csproj" />
+        <ProjectReference Include="../../Parsing/Std.Html.Parsing.csproj" />
         <ProjectReference Include="../../Style/Std.Html.Style.csproj" />
     </ItemGroup>
 

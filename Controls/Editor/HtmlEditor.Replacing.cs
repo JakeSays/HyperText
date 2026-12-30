@@ -4,7 +4,7 @@ using Std.Html.Editing.Commands;
 namespace Std.Html.Controls.Editor;
 
 // Exchanging the text that the user has searched
-public sealed partial class HtmlEditor
+public partial class HtmlEditor
 {
     /// <summary>
     /// Exchanges the current match of the last search, and goes on to the next one. The new text looks like the start of the old one.

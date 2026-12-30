@@ -2,7 +2,7 @@ using Avalonia;
 using Avalonia.Input;
 using Avalonia.VisualTree;
 using Std.Html.Controls.Accessibility;
-using Std.Html.Controls.Messages;
+using Std.Html.Controls.Html;
 using Std.Html.Dom;
 using Std.Html.Dom.Elements;
 using Std.Html.Dom.Focus;
@@ -20,15 +20,15 @@ public sealed partial class HtmlViewer
 
     private string? _focusedLink;
 
-    // Where the user clicked. The Tab key goes on to the next element after this place.
-    private DomPosition? _focusStart;
+    // Where the user clicked. The Tab key goes on to the next element after this place, also if the document changes in the meantime.
+    private DomRange? _focusStart;
 
     // The scroll button or mark that had the focus last. A button loses it if it does not have an effect anymore, and the Tab key still continues there.
     private StyleTarget? _lastPart;
 
     /// <summary>
     /// The address of the link that the user has selected with the Tab key, or null. The message displays a ring around this link, and the
-    /// Enter key activates it. An application should display the address in the same place as <see cref="MessageControl.HoveredLink" />.
+    /// Enter key activates it. An application should display the address in the same place as <see cref="HtmlControl.HoveredLink" />.
     /// </summary>
     public string? FocusedLink
     {
@@ -116,7 +116,7 @@ public sealed partial class HtmlViewer
         }
     }
 
-    private protected override void OnMessageChanged()
+    private protected override void OnDocumentChanged()
     {
         _focusStart = null;
         _lastPart = null;
@@ -153,7 +153,11 @@ public sealed partial class HtmlViewer
     private protected override void OnElementPressed(Element? element, DomPosition? position)
     {
         LeaveElement();
-        _focusStart = position;
+        if (position is { } start)
+        {
+            RememberFocusStart(start);
+        }
+
         if (element is not null and not LabelElement)
         {
             ChangeFocus(element, false);
@@ -165,7 +169,14 @@ public sealed partial class HtmlViewer
     private protected override void OnMoved(DomPosition position)
     {
         LeaveElement();
-        _focusStart = position;
+        RememberFocusStart(position);
+    }
+
+    private void RememberFocusStart(DomPosition position)
+    {
+        _focusStart = position.Node.Document.CreateRange();
+        _focusStart.SetStart(position.Node, position.Offset);
+        _focusStart.Collapse(true);
     }
 
     private protected override void FocusPart(StyleTarget part, bool isVisible)
@@ -185,7 +196,7 @@ public sealed partial class HtmlViewer
         {
             // Like after the activation of a link in the message, the Tab key goes on to the content.
             LeaveElement();
-            _focusStart = DomPosition.GetBefore(mark.Element);
+            RememberFocusStart(DomPosition.GetBefore(mark.Element));
         }
         else if (ScrollMarks?.Focus is not { } focus || focus.Part != mark)
         {
@@ -252,7 +263,7 @@ public sealed partial class HtmlViewer
     // The result is false if the message ends in this direction.
     private bool MoveFocus(bool isForward)
     {
-        if (CreateNavigator()?.FindNext(FindCurrentStop(), _focusStart, isForward) is not { } stop)
+        if (CreateNavigator()?.FindNext(FindCurrentStop(), _focusStart?.Start, isForward) is not { } stop)
         {
             LeaveElement();
             return false;
@@ -351,9 +362,7 @@ public sealed partial class HtmlViewer
     {
         if (CurrentElement is not null)
         {
-            FocusedLink = FocusedElement is { } element && FocusStops.IsLink(element)
-                ? GetAddress(element)
-                : null;
+            UpdateFocusedLink();
             UpdatePage();
         }
         else if (ScrollMarks?.Focus is not null)
@@ -362,10 +371,17 @@ public sealed partial class HtmlViewer
         }
     }
 
+    private void UpdateFocusedLink()
+    {
+        FocusedLink = FocusedElement is { } element && FocusStops.IsLink(element)
+            ? GetAddress(element)
+            : null;
+    }
+
     private FocusNavigator? CreateNavigator()
     {
-        return CurrentMessage is { } message && CreatePlaces() is { } places
-            ? new FocusNavigator(message.Styles, places, message.ScrollMarks, Stops)
+        return LoadedDocument is { } loadedDocument && CreatePlaces() is { } places
+            ? new FocusNavigator(loadedDocument.Styles, places, loadedDocument.ScrollMarks, Stops)
             : null;
     }
 

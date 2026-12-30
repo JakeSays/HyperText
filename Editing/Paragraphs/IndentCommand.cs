@@ -102,7 +102,7 @@ internal sealed class IndentCommand : ContentCommand
         {
             if (element is QuoteElement)
             {
-                return MessageParts.IsQuote(element)
+                return DocumentParts.IsQuote(element)
                     ? null
                     : element;
             }

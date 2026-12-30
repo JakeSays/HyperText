@@ -10,7 +10,7 @@ public abstract class EditCommand
     {
     }
 
-    internal abstract bool CanExecute(MessageEditor editor);
+    internal abstract bool CanExecute(DocumentEditor editor);
 
-    internal abstract void Execute(MessageEditor editor);
+    internal abstract void Execute(DocumentEditor editor);
 }

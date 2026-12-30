@@ -131,15 +131,15 @@ public sealed class FormSubmissionTests
         var page = new Page("<form id=x action=/a><input id=i required><button id=b></button><button id=n formnovalidate></button></form>");
         page.Record("invalid", "submit", "formdata");
         page.FindElement<ButtonElement>("b").Click();
-        Assert.Equal("invalid i", page.TakeEvents());
+        Assert.Equal("invalid i", page.FlushEvents());
         Assert.Equal(["invalid i"], page.Host.Requests);
 
         page.FindElement<ButtonElement>("n").Click();
-        Assert.Equal("submit x, formdata x", page.TakeEvents());
+        Assert.Equal("submit x, formdata x", page.FlushEvents());
         page.FindElement<FormElement>().Submit();
-        Assert.Equal("formdata x", page.TakeEvents());
+        Assert.Equal("formdata x", page.FlushEvents());
         page.FindElement<FormElement>().RequestSubmit();
-        Assert.Equal("invalid i", page.TakeEvents());
+        Assert.Equal("invalid i", page.FlushEvents());
         Assert.Equal(4, page.Host.Requests.Count);
     }
 
@@ -203,7 +203,7 @@ public sealed class FormSubmissionTests
         page.FindElement<SelectElement>("c").SelectedIndex = 1;
         page.FindElement<OutputElement>("d").Value = "x";
         page.FindElement<InputElement>("r").Click();
-        Assert.Equal("reset x", page.TakeEvents());
+        Assert.Equal("reset x", page.FlushEvents());
         Assert.Equal("1", page.FindElement<InputElement>("a").Value);
         Assert.Equal("2", page.FindElement<TextAreaElement>("b").Value);
         Assert.Equal("3", page.FindElement<SelectElement>("c").Value);

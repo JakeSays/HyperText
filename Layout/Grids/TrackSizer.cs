@@ -133,7 +133,7 @@ internal sealed class TrackSizer
                 break;
             }
 
-            set.ItemIncrease = TakeShare(set, FindGrowthPotential(set, kind));
+            set.ItemIncrease = SubtractShare(set, FindGrowthPotential(set, kind));
         }
 
         if (setsBeyondLimit is null || space.IsZero)
@@ -157,7 +157,7 @@ internal sealed class TrackSizer
                 break;
             }
 
-            set.ItemIncrease += TakeShare(set, FindPotentialBeyondLimit(set));
+            set.ItemIncrease += SubtractShare(set, FindPotentialBeyondLimit(set));
         }
 
         LayoutUnit FindPotentialBeyondLimit(TrackSet set)
@@ -167,7 +167,7 @@ internal sealed class TrackSizer
                 : LayoutUnit.Indefinite;
         }
 
-        LayoutUnit TakeShare(TrackSet set, LayoutUnit potential)
+        LayoutUnit SubtractShare(TrackSet set, LayoutUnit potential)
         {
             if (potential.IsZero)
             {

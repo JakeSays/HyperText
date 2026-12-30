@@ -1,7 +1,7 @@
 using System;
 using System.IO;
 using SkiaSharp;
-using Std.Html.Controls.Messages;
+using Std.Html.Controls.Html;
 using Std.Html.Controls.Resources;
 using Xunit;
 
@@ -48,8 +48,8 @@ public sealed class ColorFontTests
     public void OtherFilesAreNoColorFonts()
     {
         var file = ReadFile("gradients.ttf");
-        Assert.NotNull(ColorFont.Load(file, new MessageLimits(maximumFontSize: 30_000)));
-        Assert.Null(ColorFont.Load(file, new MessageLimits(maximumFontSize: 10_000)));
+        Assert.NotNull(ColorFont.Load(file, new HtmlLimits(maximumFontSize: 30_000)));
+        Assert.Null(ColorFont.Load(file, new HtmlLimits(maximumFontSize: 10_000)));
         Assert.Null(ColorFont.Load(file.AsMemory(0, file.Length / 2)));
         Assert.Null(ColorFont.Load(ReadFile("mark-a.ttf")));
         Assert.Null(ColorFont.Load(new byte[10]));

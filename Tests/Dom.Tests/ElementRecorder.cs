@@ -49,7 +49,7 @@ internal sealed class ElementRecorder
     }
 
     // Returns the calls since the last time, separated by commas.
-    public string TakeCalls()
+    public string FlushCalls()
     {
         var calls = string.Join(", ", _calls);
         _calls.Clear();

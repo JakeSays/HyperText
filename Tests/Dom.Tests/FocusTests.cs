@@ -42,15 +42,15 @@ public sealed class FocusTests
         var page = new Page("<input id=a><input id=b>");
         page.Record("focus", "focusin", "blur", "focusout");
         page.FindElement("a").Focus();
-        Assert.Equal("focus a, focusin a", page.TakeEvents());
+        Assert.Equal("focus a, focusin a", page.FlushEvents());
         page.FindElement("a").Focus();
-        Assert.Equal("", page.TakeEvents());
+        Assert.Equal("", page.FlushEvents());
         page.FindElement("b").Focus();
-        Assert.Equal("blur a, focusout a, focus b, focusin b", page.TakeEvents());
+        Assert.Equal("blur a, focusout a, focus b, focusin b", page.FlushEvents());
         page.FindElement("a").Blur();
-        Assert.Equal("", page.TakeEvents());
+        Assert.Equal("", page.FlushEvents());
         page.FindElement("b").Blur();
-        Assert.Equal("blur b, focusout b", page.TakeEvents());
+        Assert.Equal("blur b, focusout b", page.FlushEvents());
         Assert.Same(page.Document.Body, page.Document.FocusedElement);
     }
 
@@ -64,7 +64,7 @@ public sealed class FocusTests
         page.Document.HasFocus = false;
         Assert.Same(page.FindElement("a"), page.Document.FocusedElement);
         page.Document.HasFocus = true;
-        Assert.Equal("blur a, focus a", page.TakeEvents());
+        Assert.Equal("blur a, focus a", page.FlushEvents());
     }
 
     [Fact]
@@ -92,7 +92,7 @@ public sealed class FocusTests
         page.Record("blur", "focusout");
         page.FindElement("d").Remove();
         Assert.Same(page.Document.Body, page.Document.FocusedElement);
-        Assert.Equal("", page.TakeEvents());
+        Assert.Equal("", page.FlushEvents());
     }
 
     [Fact]

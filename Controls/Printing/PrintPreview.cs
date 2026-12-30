@@ -15,9 +15,9 @@ public sealed class PrintPreview : Control
     private const double DefaultZoom = 1;
     private const double DefaultSpacing = 16;
 
-    /// <summary>Defines the property <see cref="Message" />.</summary>
-    public static readonly StyledProperty<PaginatedMessage?> MessageProperty =
-        AvaloniaProperty.Register<PrintPreview, PaginatedMessage?>(nameof(Message));
+    /// <summary>Defines the property <see cref="Document" />.</summary>
+    public static readonly StyledProperty<PaginatedDocument?> DocumentProperty =
+        AvaloniaProperty.Register<PrintPreview, PaginatedDocument?>(nameof(Document));
 
     /// <summary>Defines the property <see cref="Zoom" />.</summary>
     public static readonly StyledProperty<double> ZoomProperty =
@@ -41,10 +41,10 @@ public sealed class PrintPreview : Control
     private Rect _viewport;
 
     /// <summary>The pages, or null for an empty preview.</summary>
-    public PaginatedMessage? Message
+    public PaginatedDocument? Document
     {
-        get => GetValue(MessageProperty);
-        set => SetValue(MessageProperty, value);
+        get => GetValue(DocumentProperty);
+        set => SetValue(DocumentProperty, value);
     }
 
     /// <summary>The factor for the size of the pages. The default is 1.</summary>
@@ -77,8 +77,8 @@ public sealed class PrintPreview : Control
 
     static PrintPreview()
     {
-        AffectsMeasure<PrintPreview>(MessageProperty, ZoomProperty, SpacingProperty);
-        AffectsRender<PrintPreview>(MessageProperty, ZoomProperty, SpacingProperty, PaperBorderProperty);
+        AffectsMeasure<PrintPreview>(DocumentProperty, ZoomProperty, SpacingProperty);
+        AffectsRender<PrintPreview>(DocumentProperty, ZoomProperty, SpacingProperty, PaperBorderProperty);
     }
 
     /// <summary>Finds the place of a page in the preview.</summary>
@@ -86,20 +86,20 @@ public sealed class PrintPreview : Control
     /// <returns>The edges of the paper.</returns>
     public Rect FindPageBounds(int page)
     {
-        if (Message is not { } message)
+        if (Document is not { } document)
         {
             throw new InvalidOperationException("The preview does not have any pages.");
         }
 
         ArgumentOutOfRangeException.ThrowIfNegative(page);
-        ArgumentOutOfRangeException.ThrowIfGreaterThanOrEqual(page, message.PageSizes.Length);
+        ArgumentOutOfRangeException.ThrowIfGreaterThanOrEqual(page, document.PageSizes.Length);
         var top = Spacing;
         for (var i = 0; i < page; i++)
         {
-            top += (message.PageSizes[i].Height * Zoom) + Spacing;
+            top += (document.PageSizes[i].Height * Zoom) + Spacing;
         }
 
-        return CreatePageBounds(message.PageSizes[page], top);
+        return CreatePageBounds(document.PageSizes[page], top);
     }
 
     /// <summary>Scrolls to the start of a page.</summary>
@@ -121,13 +121,13 @@ public sealed class PrintPreview : Control
     {
         const double MinimumZoom = 0.05;
         const int SideCount = 2;
-        if (Message is not { PageSizes.IsEmpty: false } message)
+        if (Document is not { PageSizes.IsEmpty: false } document)
         {
             return DefaultZoom;
         }
 
         var zoom = double.PositiveInfinity;
-        foreach (var size in message.PageSizes)
+        foreach (var size in document.PageSizes)
         {
             zoom = Math.Min(zoom, (area.Width - (SideCount * Spacing)) / size.Width);
             if (wholePage)
@@ -143,7 +143,7 @@ public sealed class PrintPreview : Control
     /// <param name="context">The target.</param>
     public override void Render(DrawingContext context)
     {
-        if (Message is not { } message)
+        if (Document is not { } document)
         {
             return;
         }
@@ -152,11 +152,11 @@ public sealed class PrintPreview : Control
             ? new Pen(brush)
             : null;
         var top = Spacing;
-        for (var i = 0; i < message.PageSizes.Length; i++)
+        for (var i = 0; i < document.PageSizes.Length; i++)
         {
-            var bounds = CreatePageBounds(message.PageSizes[i], top);
+            var bounds = CreatePageBounds(document.PageSizes[i], top);
             context.DrawRectangle(Brushes.White, pen, bounds);
-            context.Custom(new PagePreviewOperation(bounds, message.GetDisplayList(i), Zoom));
+            context.Custom(new PagePreviewOperation(bounds, document.GetDisplayList(i), Zoom));
             top = bounds.Bottom + Spacing;
         }
     }
@@ -167,14 +167,14 @@ public sealed class PrintPreview : Control
     protected override Size MeasureOverride(Size availableSize)
     {
         const int SideCount = 2;
-        if (Message is not { PageSizes.IsEmpty: false } message)
+        if (Document is not { PageSizes.IsEmpty: false } document)
         {
             return default;
         }
 
         var width = 0d;
         var height = Spacing;
-        foreach (var size in message.PageSizes)
+        foreach (var size in document.PageSizes)
         {
             width = Math.Max(width, size.Width * Zoom);
             height += (size.Height * Zoom) + Spacing;
@@ -223,7 +223,7 @@ public sealed class PrintPreview : Control
 
     private void UpdateCurrentPage()
     {
-        if (Message is not { PageSizes.IsEmpty: false } message)
+        if (Document is not { PageSizes.IsEmpty: false } document)
         {
             CurrentPage = 0;
             return;
@@ -232,9 +232,9 @@ public sealed class PrintPreview : Control
         var middle = _viewport.Center.Y;
         var top = Spacing;
         var page = 0;
-        while (page < message.PageSizes.Length - 1)
+        while (page < document.PageSizes.Length - 1)
         {
-            top += (message.PageSizes[page].Height * Zoom) + Spacing;
+            top += (document.PageSizes[page].Height * Zoom) + Spacing;
             if (top > middle)
             {
                 break;

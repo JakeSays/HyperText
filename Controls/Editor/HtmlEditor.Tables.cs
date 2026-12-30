@@ -8,7 +8,7 @@ using Std.Html.Layout.Positions;
 namespace Std.Html.Controls.Editor;
 
 // Selecting cells of a table, and changing the widths of its columns with the mouse
-public sealed partial class HtmlEditor
+public partial class HtmlEditor
 {
     // The line after a column that the user drags, the start of the movement, and the distance so far
     private ColumnLine? _columnLine;

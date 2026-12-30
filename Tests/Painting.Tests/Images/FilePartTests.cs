@@ -63,7 +63,7 @@ public sealed class FilePartTests
             Icons);
 
         Assert.Equal("rg-rg", page.DescribeRow(0, 5));
-        Assert.Empty(page.Images.TakeRequests());
+        Assert.Empty(page.Images.DequeueRequests());
     }
 
     [Theory]

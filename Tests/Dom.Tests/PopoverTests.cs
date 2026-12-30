@@ -16,7 +16,7 @@ public sealed class PopoverTests
         var popover = page.FindElement<HtmlElement>();
         popover.ShowPopover();
         Assert.True(popover.IsPopoverOpen);
-        Assert.Equal("beforetoggle x, toggle x", page.TakeEvents());
+        Assert.Equal("beforetoggle x, toggle x", page.FlushEvents());
         Assert.Equal(DomErrorKind.InvalidState, Assert.Throws<DomException>(() => popover.ShowPopover()).Kind);
         popover.HidePopover();
         Assert.False(popover.IsPopoverOpen);

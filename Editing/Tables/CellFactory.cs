@@ -45,6 +45,6 @@ internal sealed class CellFactory
     {
         return _session.Tree.Classify(element) is ContentKind.Inline
             ? element is not AnchorElement
-            : element is DivElement or ParagraphElement or HeadingElement && !MessageParts.IsPart(element);
+            : element is DivElement or ParagraphElement or HeadingElement && !DocumentParts.IsPart(element);
     }
 }

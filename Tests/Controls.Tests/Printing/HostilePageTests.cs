@@ -1,7 +1,7 @@
 using System;
 using System.Linq;
 using System.Threading.Tasks;
-using Std.Html.Controls.Messages;
+using Std.Html.Controls.Html;
 using Std.Html.Controls.Printing;
 using Xunit;
 
@@ -61,10 +61,10 @@ public sealed class HostilePageTests
     private static async Task Check(string name, string markup, int maximumPageCount)
     {
         var options = new PrintOptions { PaperSize = PaperSize.Letter, ShowPageNumbers = true };
-        var limits = new MessageLimits(maximumLoadTime: Limit, maximumPageCount: maximumPageCount);
-        var message = new PrintableMessage("<!DOCTYPE html>" + markup) { Limits = limits };
+        var limits = new HtmlLimits(maximumLoadTime: Limit, maximumPageCount: maximumPageCount);
+        var document = new PrintableDocument("<!DOCTYPE html>" + markup) { Limits = limits };
         var start = TimeProvider.System.GetTimestamp();
-        var pages = await PaginatedMessage.Create(message, options, TestContext.Current.CancellationToken);
+        var pages = await PaginatedDocument.Create(document, options, TestContext.Current.CancellationToken);
         TestContext.Current.SendDiagnosticMessage($"{name}: {pages.PageSizes.Length} pages, {pages.Outcome}, {TimeProvider.System.GetElapsedTime(start).TotalMilliseconds:0} ms");
         Assert.NotEqual(LoadOutcome.TimedOut, pages.Outcome);
     }

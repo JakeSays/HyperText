@@ -39,7 +39,7 @@ internal sealed class WordLists
     {
         var level = FindLevel(paragraph)!.Value;
         var name = FindListName(paragraph);
-        var marker = TakeMarker(paragraph);
+        var marker = RemoveMarker(paragraph);
         if (_lists.Count > 0 && FindPreviousElement(paragraph) != _lists[0].Element)
         {
             // Other content is between.
@@ -127,7 +127,7 @@ internal sealed class WordLists
     }
 
     // Removes the bullet or number from the text of a paragraph. The result is this text.
-    private static string TakeMarker(Element paragraph)
+    private static string RemoveMarker(Element paragraph)
     {
         const string MarkerValue = "Ignore";
         foreach (var node in paragraph.Descendants)

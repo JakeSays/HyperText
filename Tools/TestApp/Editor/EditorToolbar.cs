@@ -7,7 +7,8 @@ using Avalonia.Controls.Primitives;
 using Avalonia.Layout;
 using Avalonia.Media;
 using Std.Html.Controls.Editor;
-using Std.Html.Controls.Messages;
+using Std.Html.Controls.Email;
+using Std.Html.Controls.Html;
 using Std.Html.Editing.Commands;
 using Std.Html.Editing.Formats;
 using Std.Html.Editing.Paragraphs;
@@ -93,7 +94,7 @@ internal sealed class EditorToolbar : WrapPanel
     // Whether the controls only follow the editor at the moment
     private bool _isUpdating;
 
-    public EditorToolbar(HtmlEditor editor)
+    public EditorToolbar(EmailEditor editor)
     {
         _editor = editor;
         Margin = new Thickness(SpaceSize);

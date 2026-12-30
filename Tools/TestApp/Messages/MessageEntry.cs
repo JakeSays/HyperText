@@ -26,7 +26,7 @@ internal sealed class MessageEntry
 
     public static bool IsSupported(string path)
     {
-        return IsMail(path) || IsMarkup(path);
+        return IsMail(path) || IsMarkup(path) || IsPicture(path);
     }
 
     public static bool IsMail(string path)
@@ -37,6 +37,11 @@ internal sealed class MessageEntry
     public static bool IsMarkup(string path)
     {
         return System.IO.Path.GetExtension(path).ToLowerInvariant() is ".html" or ".htm" or ".xhtml";
+    }
+
+    public static bool IsPicture(string path)
+    {
+        return System.IO.Path.GetExtension(path).Equals(".svg", StringComparison.OrdinalIgnoreCase);
     }
 
     // Reads the header. A damaged file still appears with its name.

@@ -12,13 +12,13 @@ internal static class PagePixels
     private const int BytesPerPixel = 4;
 
     // The colors of a column of pixels from the top to the bottom. Each run of the same color counts once.
-    public static string DescribeColumn(PaginatedMessage message, int page, int x)
+    public static string DescribeColumn(PaginatedDocument document, int page, int x)
     {
         var colors = new List<string>();
-        var height = (int)message.PageSizes[page].Height;
+        var height = (int)document.PageSizes[page].Height;
         for (var y = 0; y < height; y++)
         {
-            var name = Describe(FindColor(message, page, new PixelPoint(x, y)));
+            var name = Describe(FindColor(document, page, new PixelPoint(x, y)));
             if (colors.Count == 0 || colors[^1] != name)
             {
                 colors.Add(name);
@@ -28,13 +28,13 @@ internal static class PagePixels
         return string.Join(' ', colors);
     }
 
-    public static Color FindColor(PaginatedMessage message, int page, PixelPoint point, double dotsPerInch = 96)
+    public static Color FindColor(PaginatedDocument document, int page, PixelPoint point, double dotsPerInch = 96)
     {
         var pixel = new byte[BytesPerPixel];
         var handle = GCHandle.Alloc(pixel, GCHandleType.Pinned);
         try
         {
-            message.DrawPage(page, new PixelRect(point, new PixelSize(1, 1)), dotsPerInch, handle.AddrOfPinnedObject(), BytesPerPixel);
+            document.DrawPage(page, new PixelRect(point, new PixelSize(1, 1)), dotsPerInch, handle.AddrOfPinnedObject(), BytesPerPixel);
         }
         finally
         {

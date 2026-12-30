@@ -15,7 +15,7 @@ internal sealed class TimePanel : DockPanel
     private readonly Button _button = new() { Content = "Measure", IsEnabled = false, Margin = new Thickness(SpaceSize) };
     private readonly TextBox _times = new() { IsReadOnly = true, AcceptsReturn = true, FontFamily = FontFamily.Parse("monospace") };
 
-    private string? _markup;
+    private OpenedMessage? _message;
 
     // The times are for the current size of the viewer.
     public TimePanel(Control viewer)
@@ -26,9 +26,9 @@ internal sealed class TimePanel : DockPanel
         _button.Click += async (_, _) => await Measure();
     }
 
-    public void ChangeMessage(string markup)
+    public void ChangeMessage(OpenedMessage message)
     {
-        _markup = markup;
+        _message = message;
         _times.Text = "";
         _button.IsEnabled = true;
     }
@@ -37,7 +37,7 @@ internal sealed class TimePanel : DockPanel
     {
         const int UsualWidth = 800;
         const int Height = 600;
-        if (_markup is not { } markup)
+        if (_message is not { } message)
         {
             return;
         }
@@ -47,11 +47,11 @@ internal sealed class TimePanel : DockPanel
             : UsualWidth;
         _button.IsEnabled = false;
         _times.Text = "Measuring…";
-        var text = await Task.Run(() => new StageTimes(markup, width, Height).Measure(CancellationToken.None));
+        var text = await Task.Run(() => new StageTimes(message, width, Height).Measure(CancellationToken.None));
         _button.IsEnabled = true;
 
         // The user can open another message in the meantime.
-        if (_markup == markup)
+        if (_message == message)
         {
             _times.Text = text;
         }

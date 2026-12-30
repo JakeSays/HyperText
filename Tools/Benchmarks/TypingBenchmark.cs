@@ -27,7 +27,7 @@ internal sealed class TypingBenchmark
         using var renderer = PageBenchmark.CreateRenderer(CreateDraft(message));
         PageBenchmark.Render(renderer);
         var body = renderer.Styles.Document.Body!;
-        using var editor = new MessageEditor(renderer.Styles, body, new EditOptions());
+        using var editor = new DocumentEditor(renderer.Styles, body, new EditOptions());
         var texts = FindTexts(body);
         if (texts.Count == 0)
         {
@@ -46,7 +46,7 @@ internal sealed class TypingBenchmark
     }
 
     // Each step ends with the message as it was before, apart from the typed words.
-    private static void MeasurePlace(MessageEditor editor, PageRenderer renderer, StageClock clock)
+    private static void MeasurePlace(DocumentEditor editor, PageRenderer renderer, StageClock clock)
     {
         for (var i = 0; i < KeyCount; i++)
         {
@@ -72,7 +72,7 @@ internal sealed class TypingBenchmark
     }
 
     // Everything that the control does after a change
-    private static void Finish(MessageEditor editor, PageRenderer renderer)
+    private static void Finish(DocumentEditor editor, PageRenderer renderer)
     {
         _ = new EditorState(editor);
         var page = PageBenchmark.Render(renderer);

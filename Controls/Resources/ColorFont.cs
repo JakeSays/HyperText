@@ -1,6 +1,6 @@
 using System;
 using SkiaSharp;
-using Std.Html.Controls.Messages;
+using Std.Html.Controls.Html;
 using Std.Html.Painting.Fonts;
 using Std.Html.Painting.Fonts.Colors;
 using Std.Html.Painting.Fonts.Web;
@@ -28,9 +28,9 @@ public sealed class ColorFont
     /// </param>
     /// <param name="limits">The limit for the size of the font, or null for the default limits.</param>
     /// <returns>The font, or null if the file is damaged, too large or lacks such colors.</returns>
-    public static ColorFont? Load(ReadOnlyMemory<byte> file, MessageLimits? limits = null)
+    public static ColorFont? Load(ReadOnlyMemory<byte> file, HtmlLimits? limits = null)
     {
-        var usedLimits = limits ?? MessageLimits.Default;
+        var usedLimits = limits ?? HtmlLimits.Default;
         return WebFontFile.Read(file, usedLimits.MaximumFontSize, usedLimits.MaximumFontVariantCount) is { Face.Typeface: var typeface }
             && FontFile.HasGradients(typeface)
             ? new ColorFont(new ColorGlyphs(typeface))

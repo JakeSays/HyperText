@@ -74,7 +74,7 @@ internal sealed class RandomEditor
         var body = Parse(markup, styleSheet);
         var document = body.Document;
         using var styles = new StyleEngine(document, new StyleEnvironment(new MediaEnvironment()));
-        using var editor = new MessageEditor(styles, body);
+        using var editor = new DocumentEditor(styles, body);
         _checksStructure = true;
         foreach (var node in body.Descendants)
         {
@@ -119,7 +119,7 @@ internal sealed class RandomEditor
         return CheckHistory(editor, body, states);
     }
 
-    private string? Run(MessageEditor editor, RandomCommand command)
+    private string? Run(DocumentEditor editor, RandomCommand command)
     {
         var session = editor.Session;
         var before = new CharacterSnapshot(session);
@@ -211,7 +211,7 @@ internal sealed class RandomEditor
         return new HtmlParser(new HtmlParserOptions()).ParseDocument(page, CancellationToken.None).Document.Body!;
     }
 
-    private static string? CheckHistory(MessageEditor editor, Element body, List<string> states)
+    private static string? CheckHistory(DocumentEditor editor, Element body, List<string> states)
     {
         var last = states[^1];
         while (editor.History.CanUndo)

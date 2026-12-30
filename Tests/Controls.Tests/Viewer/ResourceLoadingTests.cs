@@ -58,7 +58,7 @@ public sealed class ResourceLoadingTests
             viewer.ResourceProvider = provider;
             viewer.PropertyChanged += (_, e) =>
             {
-                if (e.Property == Messages.MessageControl.IsLoadingResourcesProperty)
+                if (e.Property == Html.HtmlControl.IsLoadingResourcesProperty)
                 {
                     reports.Add(viewer.IsLoadingResources);
                 }

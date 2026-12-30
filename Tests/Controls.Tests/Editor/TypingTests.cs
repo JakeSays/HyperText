@@ -57,7 +57,7 @@ public sealed class TypingTests
             for (var length = 1; length <= Text.Length; length++)
             {
                 window.Type(Text[..length]);
-                await window.Editor.StartMessage();
+                await window.Editor.StartDocument();
                 window.Update();
                 Assert.True(window.Editor.IsEmpty);
             }

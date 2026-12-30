@@ -27,17 +27,18 @@ internal sealed class EditedMessage : IDisposable
 
     public Element Body { get; }
 
-    public EditOptions Options { get; } = new();
+    // The settings of the editor for email
+    public EditOptions Options { get; } = new() { SplitQuotes = true, UseCiteQuotes = true, CheckQuotes = false };
 
-    public MessageEditor Editor { get; }
+    public DocumentEditor Editor { get; }
 
     public EditedMessage(string markup, string styleSheet = "")
     {
         var page = $"<!DOCTYPE html><style>{styleSheet}</style><body>{markup}";
         Document = new HtmlParser(new HtmlParserOptions()).ParseDocument(page, TestContext.Current.CancellationToken).Document;
         Body = Document.Body!;
-        var start = TakeMark(StartMark);
-        var end = TakeMark(EndMark);
+        var start = RemoveMark(StartMark);
+        var end = RemoveMark(EndMark);
 
         // A text that only consists of marks is not a part of the message.
         if (start.Node is Text { Parent: null })
@@ -47,7 +48,7 @@ internal sealed class EditedMessage : IDisposable
 
         Document.Selection.SetBaseAndExtent(start.Node, start.Offset, end.Node, end.Offset);
         _styles = new StyleEngine(Document, new StyleEnvironment(new MediaEnvironment()));
-        Editor = new MessageEditor(_styles, Body, Options);
+        Editor = new DocumentEditor(_styles, Body, Options);
     }
 
     public void Dispose()
@@ -136,7 +137,7 @@ internal sealed class EditedMessage : IDisposable
         }
     }
 
-    private DomPosition TakeMark(char mark)
+    private DomPosition RemoveMark(char mark)
     {
         foreach (var node in Body.Descendants)
         {

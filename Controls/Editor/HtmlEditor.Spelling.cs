@@ -6,6 +6,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using Avalonia;
 using Avalonia.Threading;
+using Std.Html.Controls.Email;
 using Std.Html.Controls.Menus;
 using Std.Html.Editing.Commands;
 using Std.Html.Editing.Spelling;
@@ -15,7 +16,7 @@ using Std.Html.Painting.Pages;
 namespace Std.Html.Controls.Editor;
 
 // Misspelled words
-public sealed partial class HtmlEditor
+public partial class HtmlEditor
 {
     private const int SuggestionCount = 5;
 
@@ -55,7 +56,8 @@ public sealed partial class HtmlEditor
     private DispatcherTimer? _typingTimer;
 
     /// <summary>
-    /// Whether the control marks misspelled words. This is the default. Quotes, the signature and preformatted text are not checked.
+    /// Whether the control marks misspelled words. This is the default. Preformatted text is not checked, and neither are quotes and the signature
+    /// in an <see cref="EmailEditor" />.
     /// </summary>
     public bool CheckSpelling
     {
@@ -238,7 +240,7 @@ public sealed partial class HtmlEditor
     }
 
     // The new word gets the look of the old one, and the user can reverse this.
-    private void Replace(MessageEditor editor, Misspelling misspelling, string word)
+    private void Replace(DocumentEditor editor, Misspelling misspelling, string word)
     {
         if (_editor != editor || editor.Document.ChangeCount != _misspellingChangeCount)
         {

@@ -1,5 +1,6 @@
 using Std.Html.Dom;
 using Std.Html.Editing.Commands;
+using Std.Html.Editing.Email;
 using Std.Html.Editing.Formats;
 using Std.Html.Editing.State;
 using Xunit;
@@ -77,7 +78,7 @@ public sealed class CompositionTests
     {
         using var message = new EditedMessage("<div>a[]b</div>");
         message.Editor.SetComposition("x");
-        var result = message.Editor.CreateMessage([], []);
+        var result = OutgoingMessage.Create(message.Editor, [], []);
         Assert.Contains("ab", result.Html);
         Assert.DoesNotContain("axb", result.Html);
         Assert.Equal("<div>ax[]b</div>", message.GetMarkup());

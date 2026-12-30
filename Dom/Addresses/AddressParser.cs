@@ -169,7 +169,7 @@ internal sealed class AddressParser
             return StepResult.Continue;
         }
 
-        var scheme = TakeBuffer();
+        var scheme = FlushBuffer();
         if (_onlyState is not null)
         {
             return ChangeScheme(scheme);
@@ -327,7 +327,7 @@ internal sealed class AddressParser
     {
         if (character is '@')
         {
-            var text = TakeBuffer();
+            var text = FlushBuffer();
             if (_hasAt)
             {
                 text = EncodedAt + text;
@@ -387,7 +387,7 @@ internal sealed class AddressParser
 
         if (character is ':' && !_isInsideBrackets)
         {
-            if (_buffer.Length == 0 || _onlyState is AddressParserState.HostName || !SetHost(TakeBuffer()))
+            if (_buffer.Length == 0 || _onlyState is AddressParserState.HostName || !SetHost(FlushBuffer()))
             {
                 return StepResult.Failed;
             }
@@ -403,7 +403,7 @@ internal sealed class AddressParser
                 return StepResult.Failed;
             }
 
-            if (!SetHost(TakeBuffer()))
+            if (!SetHost(FlushBuffer()))
             {
                 return StepResult.Failed;
             }
@@ -449,7 +449,7 @@ internal sealed class AddressParser
 
         if (_buffer.Length > 0)
         {
-            var text = TakeBuffer();
+            var text = FlushBuffer();
             if (!int.TryParse(text, NumberStyles.None, CultureInfo.InvariantCulture, out var port) || port > MaximumPort)
             {
                 // A host in front of the port stays changed.
@@ -605,7 +605,7 @@ internal sealed class AddressParser
             return StepResult.Continue;
         }
 
-        var segment = TakeBuffer();
+        var segment = FlushBuffer();
         if (IsDoubleDot(segment))
         {
             _address.ShortenPath();
@@ -638,13 +638,13 @@ internal sealed class AddressParser
     {
         if (character is EndOfText)
         {
-            _address.OpaquePath += TakeBuffer();
+            _address.OpaquePath += FlushBuffer();
             return StepResult.Continue;
         }
 
         if (character is '?' or '#')
         {
-            _address.OpaquePath += TakeBuffer();
+            _address.OpaquePath += FlushBuffer();
             BeginQueryOrFragment(character);
             return StepResult.Continue;
         }
@@ -681,7 +681,7 @@ internal sealed class AddressParser
         var encoding = _address.IsSpecial && _address.Scheme is not ("ws" or "wss")
             ? _queryEncoding
             : Encoding.UTF8;
-        _address.Query += encoder.Encode(TakeBuffer(), encoding);
+        _address.Query += encoder.Encode(FlushBuffer(), encoding);
         if (isFragment)
         {
             BeginQueryOrFragment(character);
@@ -698,7 +698,7 @@ internal sealed class AddressParser
             return StepResult.Continue;
         }
 
-        _address.Fragment += TakeBuffer();
+        _address.Fragment += FlushBuffer();
         return StepResult.Continue;
     }
 
@@ -761,7 +761,7 @@ internal sealed class AddressParser
         _buffer.Append(new Rune(character).ToString());
     }
 
-    private string TakeBuffer()
+    private string FlushBuffer()
     {
         var text = _buffer.ToString();
         _buffer.Clear();

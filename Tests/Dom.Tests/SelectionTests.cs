@@ -128,16 +128,16 @@ public sealed class SelectionTests
         _page.Record("selectionchange");
         Selection.Collapse(First, 1);
         Selection.Extend(First, 2);
-        Assert.Equal("selectionchange", _page.TakeEvents());
+        Assert.Equal("selectionchange", _page.FlushEvents());
         First.InsertText(0, "x");
-        Assert.Equal("selectionchange", _page.TakeEvents());
+        Assert.Equal("selectionchange", _page.FlushEvents());
         Second.InsertText(0, "x");
-        Assert.Equal("", _page.TakeEvents());
+        Assert.Equal("", _page.FlushEvents());
         Selection.GetRangeAt(0).Collapse(true);
-        Assert.Equal("selectionchange", _page.TakeEvents());
+        Assert.Equal("selectionchange", _page.FlushEvents());
         Selection.Empty();
         Selection.Empty();
-        Assert.Equal("selectionchange", _page.TakeEvents());
+        Assert.Equal("selectionchange", _page.FlushEvents());
     }
 
     [Fact]

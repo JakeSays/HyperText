@@ -1,7 +1,7 @@
 using System;
 using System.IO;
 using SkiaSharp;
-using Std.Html.Controls.Messages;
+using Std.Html.Controls.Html;
 using Std.Html.Controls.Resources;
 using Xunit;
 
@@ -33,8 +33,8 @@ public sealed class ImageConverterTests
         using var bitmap = new SKBitmap(20, 10);
         bitmap.Erase(SKColors.Blue);
         using var data = bitmap.Encode(SKEncodedImageFormat.Webp, 100);
-        Assert.NotNull(ImageConverter.ConvertToPng(data.AsSpan(), new MessageLimits(maximumImagePixelCount: 200)));
-        Assert.Null(ImageConverter.ConvertToPng(data.AsSpan(), new MessageLimits(maximumImagePixelCount: 199)));
+        Assert.NotNull(ImageConverter.ConvertToPng(data.AsSpan(), new HtmlLimits(maximumImagePixelCount: 200)));
+        Assert.Null(ImageConverter.ConvertToPng(data.AsSpan(), new HtmlLimits(maximumImagePixelCount: 199)));
         Assert.Null(ImageConverter.ConvertToPng("no image"u8));
     }
 }

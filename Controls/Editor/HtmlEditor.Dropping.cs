@@ -8,7 +8,7 @@ using Avalonia.Layout;
 using Avalonia.Media.Imaging;
 using Avalonia.Platform.Storage;
 using Std.Html.Controls.Clipboard;
-using Std.Html.Controls.Messages;
+using Std.Html.Controls.Html;
 using Std.Html.Dom;
 using Std.Html.Editing.Carets;
 using Std.Html.Editing.Cleaning;
@@ -19,8 +19,8 @@ using Std.Html.Layout.Positions;
 
 namespace Std.Html.Controls.Editor;
 
-// Dropping content into the message
-public sealed partial class HtmlEditor
+// Dropping content into the document
+public partial class HtmlEditor
 {
     private readonly EdgeScroller _dropScroller = new();
 
@@ -31,10 +31,10 @@ public sealed partial class HtmlEditor
     private bool _isSelectionMoved;
 
     /// <summary>
-    /// The user has dropped or pasted files that are not pictures, or folders. The host usually attaches them to the mail. Pictures with
-    /// more bytes than <see cref="MessageLimits.MaximumPasteSize" /> are attachments, too.
+    /// The user has dropped or pasted files that the control cannot insert: files that are not pictures, folders, and pictures with more bytes
+    /// than <see cref="HtmlLimits.MaximumPasteSize" />. The host decides what to do with them. A mail program usually attaches them.
     /// </summary>
-    public event EventHandler<AttachmentEventArgs>? AttachmentRequested;
+    public event EventHandler<FilesReceivedEventArgs>? FilesReceived;
 
     private protected override DragDropEffects SelectionEffects => DragDropEffects.Copy | DragDropEffects.Move;
 
@@ -169,7 +169,7 @@ public sealed partial class HtmlEditor
     // The selection moves in one step, so that the user can also reverse this at once.
     private async Task MoveSelection(string markup, DomPosition position)
     {
-        if (_editor is not { } editor || CurrentMessage is not { } message)
+        if (_editor is not { } editor || LoadedDocument is not { } loadedDocument)
         {
             return;
         }
@@ -178,10 +178,10 @@ public sealed partial class HtmlEditor
         target.SetStart(position.Node, position.Offset);
         target.Collapse(true);
         var changeCount = editor.Document.ChangeCount;
-        var source = await CleanForPaste(markup, message, PasteMode.KeepFormatting);
+        var source = await CleanForPaste(markup, loadedDocument, PasteMode.KeepFormatting);
         if (source.Markup.Length > 0 && _editor == editor && editor.Document.ChangeCount == changeCount)
         {
-            await Task.Run(() => source.Images.ForEach(image => message.AddImage(image)));
+            await Task.Run(() => source.Images.ForEach(image => loadedDocument.AddImage(image)));
             if (Execute(new MoveSelectionCommand(source.Markup, target.Start)))
             {
                 SelectInserted(editor, target.Start);
@@ -190,7 +190,7 @@ public sealed partial class HtmlEditor
     }
 
     // Selects the content between a place and the caret, as other programs do after dropping something.
-    private void SelectInserted(MessageEditor editor, DomPosition start)
+    private void SelectInserted(DocumentEditor editor, DomPosition start)
     {
         if (_editor == editor && editor.Session is { HasSelection: true } session && start.CompareTo(session.End) < 0)
         {
@@ -255,7 +255,7 @@ public sealed partial class HtmlEditor
 
         if (others.Count > 0)
         {
-            AttachmentRequested?.Invoke(this, new AttachmentEventArgs(others.DrainToImmutable()));
+            FilesReceived?.Invoke(this, new FilesReceivedEventArgs(others.DrainToImmutable()));
         }
     }
 

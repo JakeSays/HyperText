@@ -8,7 +8,7 @@ using Std.Html.Editing.Commands;
 namespace Std.Html.Controls.Editor;
 
 // The context menu
-public sealed partial class HtmlEditor
+public partial class HtmlEditor
 {
     private protected override Point FindMenuPoint()
     {

@@ -1,5 +1,6 @@
 using Std.Html.Dom;
 using Std.Html.Editing.Cleaning;
+using Std.Html.Editing.Email;
 using Std.Html.Painting.Pages;
 using Std.Html.Parsing;
 using Std.Html.Style.Environment;
@@ -68,9 +69,9 @@ public sealed class OriginalCopierTests
     public void DraftsStay()
     {
         var content = CreateCopy("<!DOCTYPE html><style>p { color: red }</style><p>a</p>", false);
-        var message = MessageMarkup.CreateReply(content, "b", false, []);
+        var message = ReplyMarkup.Create(content, "b", false, []);
         Assert.Contains("<head><meta charset=\"utf-8\"><style class=\"htmlcontrol-sheet\">.htmlcontrol-original-1 p { color: red }\n</style></head>", message);
-        var draft = MessageMarkup.CreateDraft(CreateCopy(message, true));
+        var draft = DocumentMarkup.Create(CreateCopy(message, true));
         Assert.Equal(message, draft);
     }
 

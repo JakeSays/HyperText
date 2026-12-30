@@ -99,7 +99,7 @@ internal sealed class LineLayoutContext
     }
 
     // The elements that are still open at the start of the current line, or null if the line before did not end there.
-    public LineBoxStack? TakeBoxes()
+    public LineBoxStack? RemoveBoxes()
     {
         var boxes = Start is not null && _boxesItem == Start.Position.Item
             ? _boxes

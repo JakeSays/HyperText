@@ -20,7 +20,7 @@ public sealed class ActivationTests
         Assert.True(isChecked);
         Assert.True(input.IsChecked);
         Assert.False(input.IsIndeterminate);
-        Assert.Equal("click x, input x, change x", page.TakeEvents());
+        Assert.Equal("click x, input x, change x", page.FlushEvents());
         input.Click();
         Assert.False(input.IsChecked);
     }
@@ -38,7 +38,7 @@ public sealed class ActivationTests
         Assert.True(page.FindElement<InputElement>("c").IsIndeterminate);
         Assert.True(page.FindElement<InputElement>("a").IsChecked);
         Assert.False(page.FindElement<InputElement>("b").IsChecked);
-        Assert.Equal("", page.TakeEvents());
+        Assert.Equal("", page.FlushEvents());
     }
 
     [Fact]
@@ -50,7 +50,7 @@ public sealed class ActivationTests
         page.FindElement<InputElement>("b").Click();
         page.FindElement<InputElement>("b").Click();
         Assert.True(page.FindElement<InputElement>("b").IsChecked);
-        Assert.Equal("change a, change b", page.TakeEvents());
+        Assert.Equal("change a, change b", page.FlushEvents());
     }
 
     [Theory]
@@ -163,7 +163,7 @@ public sealed class ActivationTests
         page.FindElement<ButtonElement>("c").Click();
         Assert.False(page.FindElement<DialogElement>("d").IsOpen);
         Assert.Equal("v", page.FindElement<DialogElement>("d").ReturnValue);
-        Assert.Equal("command d, command d", page.TakeEvents());
+        Assert.Equal("command d, command d", page.FlushEvents());
 
         // The host can have its own commands, and only an event tells it about them.
         var button = page.FindElement<ButtonElement>();
@@ -179,7 +179,7 @@ public sealed class ActivationTests
         button.Command = "unknown";
         Assert.Equal("", button.Command);
         button.Click();
-        Assert.Equal("command d", page.TakeEvents());
+        Assert.Equal("command d", page.FlushEvents());
         button.Command = "Toggle-Popover";
         Assert.Equal("toggle-popover", button.Command);
     }
@@ -191,7 +191,7 @@ public sealed class ActivationTests
         page.Record("click");
         page.FindElement<InputElement>().Click();
         Assert.False(page.FindElement<InputElement>().IsChecked);
-        Assert.Equal("", page.TakeEvents());
+        Assert.Equal("", page.FlushEvents());
     }
 
     [Fact]
@@ -201,7 +201,7 @@ public sealed class ActivationTests
         page.Record("toggle");
         page.FindElement<HtmlElement>("b").Click();
         Assert.True(page.FindElement<DetailsElement>("d").IsOpen);
-        Assert.Equal("toggle d", page.TakeEvents());
+        Assert.Equal("toggle d", page.FlushEvents());
         page.FindElement<HtmlElement>("a").Click();
         page.FindElement<HtmlElement>("y").Click();
         Assert.True(page.FindElement<DetailsElement>("d").IsOpen);

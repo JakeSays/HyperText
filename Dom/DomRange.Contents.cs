@@ -54,7 +54,7 @@ public sealed partial class DomRange
     public DocumentFragment ExtractContents()
     {
         _start.Node.Document.RequireChangeable();
-        return TakeContents(true);
+        return MoveOrCopyContents(true);
     }
 
     /// <summary>Copies the content of the range to a new fragment.</summary>
@@ -62,7 +62,7 @@ public sealed partial class DomRange
     /// <exception cref="DomException">The range contains a doctype.</exception>
     public DocumentFragment CloneContents()
     {
-        return TakeContents(false);
+        return MoveOrCopyContents(false);
     }
 
     /// <summary>Inserts a node at the start of the range. Text is split there if necessary.</summary>
@@ -193,7 +193,7 @@ public sealed partial class DomRange
         return nodes;
     }
 
-    private DocumentFragment TakeContents(bool isMoved)
+    private DocumentFragment MoveOrCopyContents(bool isMoved)
     {
         using var operation = ChangeOperation.Begin();
         var fragment = _start.Node.Document.CreateFragment();
@@ -207,7 +207,7 @@ public sealed partial class DomRange
         var end = _end;
         if (start.Node == end.Node && start.Node is CharacterData single)
         {
-            fragment.InsertAllowed(TakeText(single, start.Offset, end.Offset, isMoved), null);
+            fragment.InsertAllowed(MoveOrCopyText(single, start.Offset, end.Offset, isMoved), null);
             return fragment;
         }
 
@@ -227,13 +227,13 @@ public sealed partial class DomRange
 
         if (firstPart is not null)
         {
-            TakeStart(firstPart, start, fragment, isMoved);
+            MoveOrCopyStart(firstPart, start, fragment, isMoved);
         }
 
-        TakeSiblings(firstInside, firstAfter, fragment, isMoved);
+        MoveOrCopySiblings(firstInside, firstAfter, fragment, isMoved);
         if (lastPart is not null)
         {
-            TakeEnd(lastPart, end, fragment, isMoved);
+            MoveOrCopyEnd(lastPart, end, fragment, isMoved);
         }
 
         if (isMoved)
@@ -256,7 +256,7 @@ public sealed partial class DomRange
     }
 
     // Extracts the part of a node that is after the start of the range.
-    private static void TakeStart(Node top, DomPosition start, ContainerNode target, bool isMoved)
+    private static void MoveOrCopyStart(Node top, DomPosition start, ContainerNode target, bool isMoved)
     {
         var path = GetPath(top, start.Node);
         var copies = new List<ContainerNode>(path.Count);
@@ -264,7 +264,7 @@ public sealed partial class DomRange
         {
             if (node is CharacterData text)
             {
-                target.InsertAllowed(TakeText(text, start.Offset, text.Length, isMoved), null);
+                target.InsertAllowed(MoveOrCopyText(text, start.Offset, text.Length, isMoved), null);
                 break;
             }
 
@@ -280,19 +280,19 @@ public sealed partial class DomRange
             var first = i == path.Count
                 ? node.GetChild(start.Offset)
                 : path[i].NextSibling;
-            TakeSiblings(first, null, copies[i - 1], isMoved);
+            MoveOrCopySiblings(first, null, copies[i - 1], isMoved);
         }
     }
 
     // Extracts the part of a node that is before the end of the range.
-    private static void TakeEnd(Node top, DomPosition end, ContainerNode target, bool isMoved)
+    private static void MoveOrCopyEnd(Node top, DomPosition end, ContainerNode target, bool isMoved)
     {
         var path = GetPath(top, end.Node);
         for (var i = 0; i < path.Count; i++)
         {
             if (path[i] is CharacterData text)
             {
-                target.InsertAllowed(TakeText(text, 0, end.Offset, isMoved), null);
+                target.InsertAllowed(MoveOrCopyText(text, 0, end.Offset, isMoved), null);
                 return;
             }
 
@@ -302,7 +302,7 @@ public sealed partial class DomRange
             var firstAfter = i + 1 == path.Count
                 ? node.GetChild(end.Offset)
                 : path[i + 1];
-            TakeSiblings(node.FirstChild, firstAfter, copy, isMoved);
+            MoveOrCopySiblings(node.FirstChild, firstAfter, copy, isMoved);
             target = copy;
         }
     }
@@ -320,7 +320,7 @@ public sealed partial class DomRange
         return path;
     }
 
-    private static void TakeSiblings(Node? first, Node? end, ContainerNode target, bool isMoved)
+    private static void MoveOrCopySiblings(Node? first, Node? end, ContainerNode target, bool isMoved)
     {
         var node = first;
         while (node is not null && node != end)
@@ -334,7 +334,7 @@ public sealed partial class DomRange
         }
     }
 
-    private static CharacterData TakeText(CharacterData node, int start, int end, bool isMoved)
+    private static CharacterData MoveOrCopyText(CharacterData node, int start, int end, bool isMoved)
     {
         var copy = (CharacterData)node.Clone(false);
         copy.SetDataUnchecked(node.Data[start..end]);

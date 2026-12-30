@@ -208,7 +208,7 @@ internal sealed class LineLayoutAlgorithm
     // Fills the line with content. With balanced lines, it can already exist.
     private LineInfo CreateLine(LineOpportunity opportunity, LeadingFloats leadingFloats, ExclusionSpace exclusionSpace)
     {
-        if (_balancer?.TakeLine(_context.Start) is { } knownLine)
+        if (_balancer?.DequeueLine(_context.Start) is { } knownLine)
         {
             knownLine.Offset = new FlowOffset(opportunity.Left, opportunity.BlockOffset);
             StartBuilder(knownLine, exclusionSpace);
@@ -398,7 +398,7 @@ internal sealed class LineLayoutAlgorithm
     {
         var alignmentOffset = AlignText(line);
         var children = _builder.Children;
-        var boxes = _context.TakeBoxes();
+        var boxes = _context.RemoveBoxes();
         _boxes = boxes ?? new LineBoxStack(_content.Fonts, _block.Style.HasCentralBaseline);
         var content = new LineContentBuilder(_content, _space, _boxes, children);
         if (boxes is null && _context.Start is { } start)

@@ -7,7 +7,7 @@ using Std.Html.Editing.Typing;
 namespace Std.Html.Controls.Editor;
 
 // What happens while the user types: automatic changes, and suggestions by the host.
-public sealed partial class HtmlEditor
+public partial class HtmlEditor
 {
     /// <summary>Defines the property <see cref="AutomaticFormats" />.</summary>
     public static readonly StyledProperty<AutomaticFormats> AutomaticFormatsProperty =
@@ -83,12 +83,14 @@ public sealed partial class HtmlEditor
         return Run(static editor => editor.CompleteLink());
     }
 
-    /// <summary>Converts the current message to plain text, for example to search for words in it.</summary>
-    /// <param name="includesQuotes">Whether the text includes the original of a reply.</param>
-    /// <returns>The text. The rules are those of <see cref="Editing.Outgoing.OutgoingMessage.PlainText" />.</returns>
-    public string GetPlainText(bool includesQuotes = true)
+    /// <summary>Converts the current document to plain text, for example to search for words in it.</summary>
+    /// <returns>
+    /// The text. Quoted lines start with <c>&gt;</c>, and the address of a link is behind its text. Each line ends with a single line feed, and
+    /// long lines are not wrapped.
+    /// </returns>
+    public string GetPlainText()
     {
-        return _editor?.CreatePlainText(includesQuotes) ?? "";
+        return _editor?.CreatePlainText(true) ?? "";
     }
 
     // The caret has its new place after the layout, which comes before the next key.

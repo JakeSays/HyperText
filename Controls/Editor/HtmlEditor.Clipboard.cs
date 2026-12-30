@@ -11,7 +11,7 @@ using Std.Html.Editing.Commands;
 namespace Std.Html.Controls.Editor;
 
 // The clipboard
-public sealed partial class HtmlEditor
+public partial class HtmlEditor
 {
     /// <summary>Defines the property <see cref="PasteMode" />.</summary>
     public static readonly StyledProperty<PasteMode> PasteModeProperty =

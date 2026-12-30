@@ -19,7 +19,7 @@ public sealed class ApplicationFixture : IAsyncLifetime
             GC.KeepAlive(new HtmlViewer());
 
             // The name of the default font is only available while the application runs. The tests for printing need it at other times as well.
-            await PaginatedMessage.Create(new PrintableMessage("<p>text</p>"), new PrintOptions(), TestContext.Current.CancellationToken);
+            await PaginatedDocument.Create(new PrintableDocument("<p>text</p>"), new PrintOptions(), TestContext.Current.CancellationToken);
         });
     }
 

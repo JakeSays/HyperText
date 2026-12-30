@@ -69,13 +69,13 @@ internal sealed class MisspellingFinder
         return misspellings;
     }
 
-    // Whether the user did not write a part of the message, or whether it does not consist of normal words.
-    private static bool IsExcluded(Element element)
+    // Whether the user did not write a part of the document, or whether it does not consist of normal words.
+    private bool IsExcluded(Element element)
     {
         const string Off = "false";
         return element.Tag is HtmlTag.Pre or HtmlTag.Code or HtmlTag.Kbd or HtmlTag.Samp or HtmlTag.Tt
-            || MessageParts.IsPart(element)
-            || MessageParts.IsQuote(element)
+            || DocumentParts.IsPart(element)
+            || (!_session.Options.CheckQuotes && DocumentParts.IsQuote(element))
             || string.Equals(element.GetAttribute(HtmlAttribute.Spellcheck), Off, StringComparison.OrdinalIgnoreCase);
     }
 
@@ -95,7 +95,7 @@ internal sealed class MisspellingFinder
     }
 
     // Whether an element inside of a paragraph does not consist of normal words.
-    private static bool IsExcluded(Node node, Element block)
+    private bool IsExcluded(Node node, Element block)
     {
         for (var current = node.ParentElement; current is not null && current != block; current = current.ParentElement)
         {

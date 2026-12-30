@@ -58,7 +58,7 @@ public sealed class DroppingTests
             try
             {
                 string[] names = [];
-                window.Editor.AttachmentRequested += (_, e) => names = [.. e.Items.Select(static item => item.Name)];
+                window.Editor.FilesReceived += (_, e) => names = [.. e.Items.Select(static item => item.Name)];
                 var data = await TransferData.CreateFiles(window.Editor, folder.FullName, "text", TransferData.Picture);
                 window.DragOver(FindEdge(1), LineMiddle, data);
                 window.Drop(FindEdge(1), LineMiddle, data);

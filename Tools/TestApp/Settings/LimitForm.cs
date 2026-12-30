@@ -1,7 +1,7 @@
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Layout;
-using Std.Html.Controls.Messages;
+using Std.Html.Controls.Html;
 using Std.Html.Css;
 using Std.Html.Parsing;
 using Std.Html.Style;
@@ -48,7 +48,7 @@ internal sealed class LimitForm : Grid
     private readonly LimitField _cachedWordCount;
     private readonly LimitField _loadTime;
 
-    public LimitForm(MessageLimits limits)
+    public LimitForm(HtmlLimits limits)
     {
         ColumnDefinitions = new ColumnDefinitions("*,Auto");
         ColumnSpacing = SpaceSize;
@@ -91,7 +91,7 @@ internal sealed class LimitForm : Grid
         _loadTime = Add("Milliseconds for loading", (long)limits.MaximumLoadTime.TotalMilliseconds);
     }
 
-    public MessageLimits CreateLimits()
+    public HtmlLimits CreateLimits()
     {
         var styles = new StyleOptions(
             _variableLength.Count,
@@ -101,7 +101,7 @@ internal sealed class LimitForm : Grid
             _interpolatedPartCount.Count,
             _importDepth.Count,
             _cachedStyleCount.Count);
-        return new MessageLimits(
+        return new HtmlLimits(
             new HtmlParserOptions(_nodeCount.Count, _openElementCount.Count, _treeDepth.Count),
             new CssParserOptions(_blockDepth.Count, _mathDepth.Count),
             styles,

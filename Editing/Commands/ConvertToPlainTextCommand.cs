@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using Std.Html.Dom;
 using Std.Html.Editing.History;
-using Std.Html.Editing.Outgoing;
+using Std.Html.Editing.Output;
 using Std.Html.Parsing;
 
 namespace Std.Html.Editing.Commands;

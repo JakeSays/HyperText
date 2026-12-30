@@ -135,7 +135,7 @@ public sealed partial class Document
     {
         if (node.Document != this)
         {
-            TakeOver(node, belongsToTemplate);
+            ChangeDocument(node, belongsToTemplate);
         }
         else if (node is ContainerNode container && container.BelongsToTemplate != belongsToTemplate)
         {
@@ -144,7 +144,7 @@ public sealed partial class Document
     }
 
     // Everything that belongs to the node follows, also shadow trees and the contents of templates.
-    private void TakeOver(Node node, bool belongsToTemplate)
+    private void ChangeDocument(Node node, bool belongsToTemplate)
     {
         var oldDocument = node.Document;
         var pending = new Stack<Node>();

@@ -9,7 +9,7 @@ namespace Std.Html.Controls.Editor;
 
 // The keys of the editor. They are the same as in a text box of Avalonia,
 // together with the usual shortcuts of mail programs.
-public sealed partial class HtmlEditor
+public partial class HtmlEditor
 {
     /// <summary>Adds the text that the user types.</summary>
     /// <param name="e">The text.</param>

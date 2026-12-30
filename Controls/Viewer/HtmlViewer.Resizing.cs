@@ -7,7 +7,7 @@ using System.Globalization;
 using System.Numerics;
 using Avalonia;
 using Avalonia.Input;
-using Std.Html.Controls.Messages;
+using Std.Html.Controls.Html;
 using Std.Html.Css;
 using Std.Html.Dom;
 using Std.Html.Dom.Elements;

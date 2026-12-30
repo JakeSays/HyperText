@@ -86,7 +86,7 @@ internal sealed class RubyLinePlacement
             while (openColumns.Count > 0 && (i + 1 == columns.Count || openColumns.Peek().Column.End <= columns[i + 1].Start))
             {
                 var closedColumn = openColumns.Pop();
-                var line = GetLine([.. baseLine.Level, closedColumn.TakeNextLevel()]);
+                var line = GetLine([.. baseLine.Level, closedColumn.AdvanceLevel()]);
                 line.Add(closedColumn.Column);
                 AddColumns(line, closedColumn.Column.Boxes.RubyColumns);
                 if (openColumns.TryPeek(out var parent))
@@ -287,7 +287,7 @@ internal sealed class RubyLinePlacement
             Column = column;
         }
 
-        public int TakeNextLevel()
+        public int AdvanceLevel()
         {
             if (Column.IsBelow)
             {

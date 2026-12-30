@@ -145,7 +145,7 @@ public sealed class ImagePlaceholderTests
     {
         var page = new DrawnPage(markup);
         page.Images.HasPlaceholders = true;
-        page.Images.TakeRequests();
+        page.Images.DequeueRequests();
         page.Images.Postpone(Address);
         page.UpdateFiles();
         return page;

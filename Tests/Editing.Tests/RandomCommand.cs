@@ -1,6 +1,7 @@
 using System.Collections.Immutable;
 using System.Drawing;
 using Std.Html.Editing.Commands;
+using Std.Html.Editing.Email;
 using Std.Html.Editing.Formats;
 using Std.Html.Editing.Paragraphs;
 

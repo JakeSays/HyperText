@@ -391,9 +391,9 @@ internal sealed class FieldEditor
                 return page?.FindLineEdge(Focus, false) ?? default;
             case CaretMovement.LineEnd:
                 return page?.FindLineEdge(Focus, true) ?? end;
-            case CaretMovement.MessageStart:
+            case CaretMovement.DocumentStart:
                 return default;
-            case CaretMovement.MessageEnd:
+            case CaretMovement.DocumentEnd:
                 return end;
             case CaretMovement.LineUp:
             case CaretMovement.LineDown:

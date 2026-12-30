@@ -87,10 +87,10 @@ public sealed partial class HtmlViewer
     {
         CloseList();
         _typeAhead.Reset();
-        if (CurrentMessage is { } message)
+        if (LoadedDocument is { } loadedDocument)
         {
             var current = select.SelectedOptions[0] as OptionElement;
-            ShowList(select, ListChoice.FindAll(select, message.Styles), current, select.IsMultiple, option => ChooseInPopup(select, option));
+            ShowList(select, ListChoice.FindAll(select, loadedDocument.Styles), current, select.IsMultiple, option => ChooseInPopup(select, option));
         }
     }
 
@@ -114,6 +114,7 @@ public sealed partial class HtmlViewer
             Peer?.ScheduleUpdate();
         };
         _listPopup = popup;
+        _popupField = field;
         popup.Open();
         Peer?.ScheduleUpdate();
     }
@@ -128,6 +129,13 @@ public sealed partial class HtmlViewer
     // A list with several choices stays open, so that the user can go on.
     private void ChooseInPopup(SelectElement select, OptionElement option)
     {
+        if (!select.Contains(option))
+        {
+            // The host has removed the option while the list was open.
+            CloseList();
+            return;
+        }
+
         if (select.IsMultiple)
         {
             ChangeOptions(FindSelector(select), selector => selector.Press(option, false, true), true);
@@ -163,7 +171,7 @@ public sealed partial class HtmlViewer
             var markedOption = selector.IsMovingOnly
                 ? selector.Current
                 : null;
-            CurrentMessage?.Styles.ChangeCurrentOption(markedOption);
+            LoadedDocument?.Styles.ChangeCurrentOption(markedOption);
         });
         if (!IsMenu(selector.Select) && selector.Current is { } option && FindStopBounds(new StyleTarget(option)) is { } bounds)
         {

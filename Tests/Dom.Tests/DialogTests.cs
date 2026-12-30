@@ -16,13 +16,13 @@ public sealed class DialogTests
         dialog.Show();
         Assert.True(dialog.IsOpen);
         Assert.False(dialog.IsModal);
-        Assert.Equal("beforetoggle x, toggle x", page.TakeEvents());
+        Assert.Equal("beforetoggle x, toggle x", page.FlushEvents());
         Assert.Throws<DomException>(dialog.ShowModal);
         dialog.Close("a");
         dialog.Close("b");
         Assert.False(dialog.IsOpen);
         Assert.Equal("a", dialog.ReturnValue);
-        Assert.Equal("beforetoggle x, toggle x, close x", page.TakeEvents());
+        Assert.Equal("beforetoggle x, toggle x, close x", page.FlushEvents());
         dialog.Close();
         Assert.Equal("a", dialog.ReturnValue);
     }

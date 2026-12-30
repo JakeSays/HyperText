@@ -54,7 +54,7 @@ public sealed partial class HtmlViewer
     // The current part gets its look from the style sheets.
     private void ShowDatePart()
     {
-        CurrentMessage?.Styles.ChangeFocusedPart(_dateEditor?.Field, _dateEditor?.CurrentName);
+        LoadedDocument?.Styles.ChangeFocusedPart(_dateEditor?.Field, _dateEditor?.CurrentName);
     }
 
     private void PressDate(InputElement field, PageHit hit)
@@ -151,6 +151,7 @@ public sealed partial class HtmlViewer
             }
         };
         _datePopup = popup;
+        _popupField = field;
         popup.Open();
     }
 

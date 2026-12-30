@@ -70,6 +70,18 @@ public sealed class ParagraphFormatTests
         EditedMessage.Check(markup, expected, EditCommands.ToggleQuote);
     }
 
+    // Outside of email, a quote is a plain element. In a plain text, its margins would become empty lines.
+    [Theory]
+    [InlineData(true, "<blockquote>")]
+    [InlineData(false, Quote)]
+    public void QuoteCanBePlain(bool allowsFormatting, string expectedStart)
+    {
+        using var message = new EditedMessage("<div>a[]</div><div>b</div>");
+        message.Options.UseCiteQuotes = false;
+        message.Options.AllowFormatting = allowsFormatting;
+        message.Check(expectedStart + "<div>a[]</div></blockquote><div>b</div>", EditCommands.ToggleQuote);
+    }
+
     [Theory]
     [InlineData("<blockquote>a[]b</blockquote>", "<blockquote>a</blockquote><div>[]<br></div><blockquote>b</blockquote>")]
     [InlineData("<blockquote><div>[]a</div></blockquote>", "<div>[]<br></div><blockquote><div>a</div></blockquote>")]
@@ -86,11 +98,11 @@ public sealed class ParagraphFormatTests
     public void EnterCanStayInQuote()
     {
         using var message = new EditedMessage("<blockquote><div>a[]b</div></blockquote>");
-        message.Options.EnterInQuote = EnterInQuote.StayInQuote;
+        message.Options.SplitQuotes = false;
         message.Check("<blockquote><div>a</div><div>[]b</div></blockquote>", EditCommands.InsertParagraph);
 
         using var otherMessage = new EditedMessage("<blockquote><div>a[]</div><div>b</div></blockquote>");
-        otherMessage.Options.EnterInQuote = EnterInQuote.StayInQuote;
+        otherMessage.Options.SplitQuotes = false;
         otherMessage.Check(
             "<blockquote><div>a</div></blockquote><div>[]<br></div><blockquote><div>b</div></blockquote>",
             EditCommands.InsertParagraph,

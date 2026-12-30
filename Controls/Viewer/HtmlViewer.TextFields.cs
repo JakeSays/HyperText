@@ -9,7 +9,7 @@ using Avalonia.Input.TextInput;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
 using Std.Html.Controls.Fields;
-using Std.Html.Controls.Messages;
+using Std.Html.Controls.Html;
 using Std.Html.Dom.Elements;
 using Std.Html.Dom.Forms;
 using Std.Html.Editing.Carets;
@@ -28,7 +28,7 @@ public sealed partial class HtmlViewer
     private static readonly TimeSpan DragInterval = TimeSpan.FromMilliseconds(30);
 
     private readonly BlinkingCaret _fieldCaret;
-    private readonly MessageInputClient _inputClient;
+    private readonly HtmlInputClient _inputClient;
     private readonly DispatcherTimer _fieldDragTimer = new() { Interval = DragInterval };
 
     // The fields that the user has worked with. Their changes stay reversible after the user has left them.
@@ -63,7 +63,7 @@ public sealed partial class HtmlViewer
     public HtmlViewer()
     {
         _fieldCaret = new BlinkingCaret(UpdateTopList);
-        _inputClient = new MessageInputClient(this);
+        _inputClient = new HtmlInputClient(this);
         _fieldDragTimer.Tick += (_, _) => ContinueTextDragOutside();
         _stepTimer.Tick += (_, _) => RepeatStep();
         _dropScroller.Scrolled += UpdateDropPlace;
@@ -97,6 +97,7 @@ public sealed partial class HtmlViewer
     protected override void OnTextInput(TextInputEventArgs e)
     {
         base.OnTextInput(e);
+        ShowChanges();
         if (e.Handled || RemoveControlCharacters(e.Text) is not { Length: > 0 } text)
         {
             return;
@@ -255,9 +256,7 @@ public sealed partial class HtmlViewer
         _dateEditor = null;
         _draggedEditor = null;
         EndDrop();
-        CloseList();
-        CloseColors();
-        CloseDates();
+        ClosePopups();
         _fieldCaret.Stop();
         EndTextDrag();
     }
@@ -283,9 +282,9 @@ public sealed partial class HtmlViewer
     // The place of the caret depends on the layout, so this happens at once. A click does not scroll the text, because the user already sees the place.
     private void ShowTextChange(bool scrollsToCaret = true)
     {
-        ReportSelection();
         UpdatePage();
         UpdateLayout();
+        ReportSelection();
         UpdateFieldCaret();
         if (scrollsToCaret && _fieldCaret.List is not null)
         {

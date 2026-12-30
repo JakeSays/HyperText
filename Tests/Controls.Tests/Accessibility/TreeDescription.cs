@@ -1,13 +1,13 @@
 using System.Text;
 using Std.Html.Controls.Accessibility;
-using Std.Html.Controls.Messages;
+using Std.Html.Controls.Html;
 
 namespace Std.Html.Controls.Tests.Accessibility;
 
 // Describes the elements for a screen reader as a text, for example "List[ListItem:a ListItem:b]".
 internal static class TreeDescription
 {
-    public static string Create(MessageControl control)
+    public static string Create(HtmlControl control)
     {
         var tree = control.CreateAccessibleTree()!;
         var output = new StringBuilder();

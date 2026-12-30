@@ -104,7 +104,7 @@ public sealed class SpellingTests
                 Assert.Equal(isPermanent, File.Exists(path));
 
                 // The next message only knows the words in the file.
-                await window.Editor.LoadDraft(AddStyle("<p*>wrnog</p><p*>wrgno</p>"));
+                await window.Editor.Load(AddStyle("<p*>wrnog</p><p*>wrgno</p>"));
                 await EditorWindow.WaitFor(() => HasMark(window, 1));
                 Assert.Equal(!isPermanent, HasMark(window, 0));
             }

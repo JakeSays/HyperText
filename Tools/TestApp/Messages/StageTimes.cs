@@ -19,7 +19,7 @@ namespace Std.Html.TestApp.Messages;
 // Measures the stages between a message and its picture. The times do not include pictures, web fonts and linked style sheets.
 internal sealed class StageTimes
 {
-    private readonly string _markup;
+    private readonly OpenedMessage _message;
     private readonly int _width;
     private readonly int _height;
     private readonly SkiaFontProvider _fonts = new();
@@ -28,9 +28,9 @@ internal sealed class StageTimes
     private readonly Dictionary<string, double> _fastestTimes = [];
     private long _start;
 
-    public StageTimes(string markup, int width, int height)
+    public StageTimes(OpenedMessage message, int width, int height)
     {
-        _markup = markup;
+        _message = message;
         _width = width;
         _height = height;
     }
@@ -65,16 +65,24 @@ internal sealed class StageTimes
     private string MeasureRound(CancellationToken cancellationToken)
     {
         _start = Stopwatch.GetTimestamp();
-        var document = new HtmlParser(new HtmlParserOptions()).ParseDocument(_markup, cancellationToken).Document;
+        var document = _message.Picture is null
+            ? new HtmlParser(new HtmlParserOptions()).ParseDocument(_message.Source, cancellationToken).Document
+            : SvgPicture.Parse(_message.Source, new XmlParserOptions(), cancellationToken).Document;
         End("parse");
         var environment = new StyleEnvironment(new MediaEnvironment(_width, _height), fonts: PageRenderer.CreateMeasurer());
         using var renderer = new PageRenderer(document, environment);
         renderer.Images.IsBlocking = true;
         renderer.Styles.Update(cancellationToken);
         End("styles");
-        var tree = new LayoutTree(renderer.Styles, _fonts, renderer.Images, cancellationToken);
+        var window = new PhysicalSize(LayoutUnit.FromPixels(_width), LayoutUnit.FromPixels(_height));
+
+        // An SVG file fills the window here, while it has its own size in the viewer.
+        PhysicalSize? imageSize = _message.Picture is null
+            ? null
+            : window;
+        var tree = new LayoutTree(renderer.Styles, _fonts, renderer.Images, cancellationToken, imageSize) { IsImage = imageSize is not null };
         End("boxes");
-        var root = tree.Layout(new PhysicalSize(LayoutUnit.FromPixels(_width), LayoutUnit.FromPixels(_height)), cancellationToken);
+        var root = tree.Layout(window, cancellationToken);
         End("layout");
         var shapes = SvgScene.Create(tree, root, _fonts, RenderingLimits.Default);
         var list = DocumentPainter.Paint(tree, root, shapes, PageMeasurer.Measure(root));

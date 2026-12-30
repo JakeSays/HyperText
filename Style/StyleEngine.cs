@@ -925,7 +925,7 @@ internal sealed class StyleEngine : IDisposable
 
         try
         {
-            foreach (var root in _invalidator.TakeRoots(_document))
+            foreach (var root in _invalidator.UnmarkRoots(_document))
             {
                 UpdateSubtree(root, false, cancellationToken);
             }

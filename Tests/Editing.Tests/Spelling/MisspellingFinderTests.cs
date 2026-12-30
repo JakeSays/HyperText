@@ -28,6 +28,16 @@ public sealed class MisspellingFinderTests
         Assert.Equal(expected, string.Join('|', Find(message).Select(misspelling => misspelling.Word)));
     }
 
+    // Outside of email, the user has written the quotes.
+    [Fact]
+    public void QuotesCanBeText()
+    {
+        using var message = new EditedMessage("<blockquote>bad <i>worse</i></blockquote><p>good[]</p>");
+        Assert.Empty(Find(message));
+        message.Options.CheckQuotes = true;
+        Assert.Equal(["bad", "worse"], Find(message).Select(misspelling => misspelling.Word));
+    }
+
     [Fact]
     public void PositionsAreExact()
     {

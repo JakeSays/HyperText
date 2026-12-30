@@ -18,14 +18,14 @@ public sealed class ImageStoreTests
     public void PageRequestsEachFileOnce()
     {
         using var page = new DrawnPage("<img src=\"cid:a\" width=30 height=40><img src=\"cid:a\"><img src=\" cid:b#x \"><img src=\"data:image/gif;base64,\"><img src=\"\"><img>");
-        var requests = page.Images.TakeRequests();
+        var requests = page.Images.DequeueRequests();
         Assert.Equal(["cid:a", "cid:b"], requests.Select(static request => request.Address));
         Assert.Equal(["cid:a", "cid:b#x"], requests.Select(static request => request.Text));
         Assert.Equal(30, requests[0].Width);
         Assert.Equal(40, requests[0].Height);
         Assert.Null(requests[1].Width);
 
-        Assert.Empty(page.Images.TakeRequests());
+        Assert.Empty(page.Images.DequeueRequests());
     }
 
     [Fact]
@@ -34,7 +34,7 @@ public sealed class ImageStoreTests
         using var page = new DrawnPage("<img src=\"cid:a\" style=\"display: block\">");
         page.AddFile("cid:a", Drawing);
         Assert.Equal("rr-", page.DescribeRow(0, 3));
-        Assert.Empty(page.Images.TakeRequests());
+        Assert.Empty(page.Images.DequeueRequests());
     }
 
     // The place of an image is empty until its file arrives. If the host cannot deliver it, the description is visible.
@@ -49,9 +49,9 @@ public sealed class ImageStoreTests
         Assert.Same(ReplacedContent.Unavailable, page.Images.FindContent(image));
 
         page.Images.ForgetFailures();
-        page.Images.TakeRequests();
+        page.Images.DequeueRequests();
         Assert.Null(page.Images.FindContent(image));
-        Assert.Equal("cid:a", Assert.Single(page.Images.TakeRequests()).Address);
+        Assert.Equal("cid:a", Assert.Single(page.Images.DequeueRequests()).Address);
     }
 
     // The host already loads the image, so another layout does not request it again.
@@ -59,13 +59,13 @@ public sealed class ImageStoreTests
     public void PageDoesNotRequestPendingFileAgain()
     {
         using var page = new DrawnPage("<img id=a src=\"cid:a\">");
-        Assert.Single(page.Images.TakeRequests());
+        Assert.Single(page.Images.DequeueRequests());
         page.UpdateFiles();
-        Assert.Empty(page.Images.TakeRequests());
+        Assert.Empty(page.Images.DequeueRequests());
 
         page.Images.ForgetFailures();
         page.UpdateFiles();
-        Assert.Empty(page.Images.TakeRequests());
+        Assert.Empty(page.Images.DequeueRequests());
     }
 
     // An image that is not downloaded keeps its placeholder until the host has a result.
@@ -75,14 +75,14 @@ public sealed class ImageStoreTests
         using var page = new DrawnPage("<img id=a src=\"cid:a\">");
         var image = page.GetElement("a");
         page.Images.HasPlaceholders = true;
-        page.Images.TakeRequests();
+        page.Images.DequeueRequests();
         page.Images.Postpone("cid:a");
         Assert.True(page.Images.FindContent(image)!.IsPostponed);
-        Assert.Empty(page.Images.TakeRequests());
+        Assert.Empty(page.Images.DequeueRequests());
 
         page.Images.ForgetFailures();
         Assert.True(page.Images.FindContent(image)!.IsPostponed);
-        Assert.Equal("cid:a", Assert.Single(page.Images.TakeRequests()).Address);
+        Assert.Equal("cid:a", Assert.Single(page.Images.DequeueRequests()).Address);
 
         page.Images.AddFailure("cid:a");
         Assert.Same(ReplacedContent.Unavailable, page.Images.FindContent(image));
@@ -92,7 +92,7 @@ public sealed class ImageStoreTests
     public void PostponedFileIsMissingWithoutPlaceholders()
     {
         using var page = new DrawnPage("<img id=a src=\"cid:a\">");
-        page.Images.TakeRequests();
+        page.Images.DequeueRequests();
         page.Images.Postpone("cid:a");
         Assert.Same(ReplacedContent.Unavailable, page.Images.FindContent(page.GetElement("a")));
         Assert.Same(ReplacedContent.Unavailable, page.Images.FindImage("cid:a"));
@@ -150,6 +150,6 @@ public sealed class ImageStoreTests
         Assert.Equal(2, paper.Images.FindContent(paper.GetElement("a"))!.Width);
         Assert.Equal(20, paper.Images.FindContent(paper.GetElement("b"))!.Width);
         Assert.Null(paper.Images.FindContent(paper.GetElement("c")));
-        Assert.Equal("cid:c", Assert.Single(paper.Images.TakeRequests()).Address);
+        Assert.Equal("cid:c", Assert.Single(paper.Images.DequeueRequests()).Address);
     }
 }

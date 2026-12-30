@@ -286,7 +286,7 @@ internal sealed class ImageStore : ImageProvider
     }
 
     // Returns the images that the host still has to deliver. Each one appears only once until the host reports its result.
-    public List<ImageRequest> TakeRequests()
+    public List<ImageRequest> DequeueRequests()
     {
         lock (_lock)
         {

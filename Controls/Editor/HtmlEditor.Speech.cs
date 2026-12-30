@@ -10,7 +10,7 @@ using Std.Html.Layout.Positions;
 namespace Std.Html.Controls.Editor;
 
 // Tells a screen reader what is at the caret. Avalonia cannot pass on the caret itself. A screen reader repeats typed letters on its own.
-public sealed partial class HtmlEditor
+public partial class HtmlEditor
 {
     internal override bool IsEditable => true;
 
@@ -51,8 +51,8 @@ public sealed partial class HtmlEditor
                 or CaretMovement.PageDown
                 or CaretMovement.PreviousParagraph
                 or CaretMovement.NextParagraph
-                or CaretMovement.MessageStart
-                or CaretMovement.MessageEnd => FindLineText(caret),
+                or CaretMovement.DocumentStart
+                or CaretMovement.DocumentEnd => FindLineText(caret),
             _ => throw new ArgumentOutOfRangeException(nameof(movement), movement, "The movement is not defined."),
         });
     }
@@ -140,7 +140,7 @@ public sealed partial class HtmlEditor
         }
     }
 
-    private void SpeakFormat(MessagePeer peer, string name, FormatState state)
+    private void SpeakFormat(HtmlControlPeer peer, string name, FormatState state)
     {
         var text = state is FormatState.On
             ? SpokenLabels.SwitchedOn
@@ -149,7 +149,7 @@ public sealed partial class HtmlEditor
     }
 
     // If the end of the selection comes closer to its start, the text between the two places is not selected anymore.
-    private void SpeakSelection(MessagePeer peer, DomPosition previousFocus, DomPosition focus)
+    private void SpeakSelection(HtmlControlPeer peer, DomPosition previousFocus, DomPosition focus)
     {
         if (Document?.Selection.Anchor is not { } anchor)
         {

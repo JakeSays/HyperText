@@ -6,13 +6,13 @@ namespace Std.Html.Editing.Commands;
 // A command that changes the content as one step of the history
 internal abstract class ContentCommand : EditCommand
 {
-    internal sealed override bool CanExecute(MessageEditor editor)
+    internal sealed override bool CanExecute(DocumentEditor editor)
     {
         var session = editor.Session;
         return session.HasSelection && HasRoom(session) && CanChange(session);
     }
 
-    internal sealed override void Execute(MessageEditor editor)
+    internal sealed override void Execute(DocumentEditor editor)
     {
         var session = editor.Session;
         editor.History.Run(FindKind(session), () =>

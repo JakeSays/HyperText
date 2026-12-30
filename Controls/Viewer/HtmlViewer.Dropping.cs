@@ -8,7 +8,7 @@ using Avalonia.Layout;
 using Avalonia.Platform.Storage;
 using Avalonia.VisualTree;
 using Std.Html.Controls.Fields;
-using Std.Html.Controls.Messages;
+using Std.Html.Controls.Html;
 using Std.Html.Dom;
 using Std.Html.Dom.Elements;
 using Std.Html.Dom.Forms;
@@ -248,15 +248,15 @@ public sealed partial class HtmlViewer
 
     private async Task ReadFiles(InputElement field, ImmutableArray<IStorageItem> items)
     {
-        if (CurrentMessage is not { } message)
+        if (LoadedDocument is not { } loadedDocument)
         {
             return;
         }
 
         var files = items is [IStorageFolder folder]
-            ? await FilePicker.ReadFolder(folder, message.Lifetime)
+            ? await FilePicker.ReadFolder(folder, loadedDocument.Lifetime)
             : await FilePicker.ReadFiles([.. items.OfType<IStorageFile>()]);
-        if (CurrentMessage == message && CanUseField(field) && !files.IsEmpty)
+        if (LoadedDocument == loadedDocument && CanUseField(field) && !files.IsEmpty)
         {
             ApplyFiles(field, files);
         }
@@ -339,7 +339,7 @@ public sealed partial class HtmlViewer
 
     private async Task DragText(PointerPressedEventArgs press)
     {
-        if (_fieldEditor is not { } editor || CurrentMessage is not { } message)
+        if (_fieldEditor is not { } editor || LoadedDocument is not { } loadedDocument)
         {
             return;
         }
@@ -356,7 +356,7 @@ public sealed partial class HtmlViewer
                 ? DragDropEffects.Copy | DragDropEffects.Move
                 : DragDropEffects.Copy;
             var effect = await DragDrop.DoDragDropAsync(press, data, effects);
-            if (effect is DragDropEffects.Move && CurrentMessage == message && _draggedEditor is not null && editor.SelectedText == text)
+            if (effect is DragDropEffects.Move && LoadedDocument == loadedDocument && _draggedEditor is not null && editor.SelectedText == text)
             {
                 RemoveDraggedText(editor);
             }

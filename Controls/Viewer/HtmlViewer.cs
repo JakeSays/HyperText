@@ -4,7 +4,7 @@ using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Layout;
 using Avalonia.VisualTree;
-using Std.Html.Controls.Messages;
+using Std.Html.Controls.Html;
 using Std.Html.Dom.Elements;
 using Std.Html.Parsing;
 
@@ -14,7 +14,7 @@ namespace Std.Html.Controls.Viewer;
 /// Displays an HTML message. The control uses the width of its container and reports the height that it needs, so it usually is
 /// inside of a <see cref="ScrollViewer" />.
 /// </summary>
-public sealed partial class HtmlViewer : MessageControl
+public sealed partial class HtmlViewer : HtmlControl
 {
     /// <summary>
     /// Displays a message. The work happens in the background, and the previous message stays visible until the new one is ready.
@@ -24,7 +24,7 @@ public sealed partial class HtmlViewer : MessageControl
     /// <returns>Whether the control displays all of the message.</returns>
     public Task<LoadOutcome> Load(string markup, string? address = null)
     {
-        return LoadMessage(_ => Task.FromResult(new MessageSource(markup)), address);
+        return LoadDocument(_ => Task.FromResult(new DocumentSource(markup)), address);
     }
 
     /// <summary>
@@ -38,13 +38,13 @@ public sealed partial class HtmlViewer : MessageControl
     /// <returns>Whether the control displays all of the message.</returns>
     public Task<LoadOutcome> Load(ReadOnlyMemory<byte> content, string? charset, string? address = null)
     {
-        return LoadMessage(_ => Task.Run(() => new MessageSource(HtmlDecoder.Decode(content.Span, charset))), address);
+        return LoadDocument(_ => Task.Run(() => new DocumentSource(HtmlDecoder.Decode(content.Span, charset))), address);
     }
 
     /// <summary>Removes the current message, and stops the preparation of another one.</summary>
     public void Clear()
     {
-        RemoveMessage();
+        RemoveDocument();
     }
 
     private protected override bool ProcessKey(KeyEventArgs e)

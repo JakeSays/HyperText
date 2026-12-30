@@ -7,7 +7,7 @@ public sealed class ResourceContent
 {
     /// <summary>
     /// Stands for an image that the host has not downloaded, for example because the user has not allowed it yet. The image gets a placeholder
-    /// instead of the picture for a broken one. After <see cref="Messages.MessageControl.ReloadResources" />, the control requests it again.
+    /// instead of the picture for a broken one. After <see cref="Html.HtmlControl.ReloadResources" />, the control requests it again.
     /// </summary>
     public static ResourceContent NotDownloaded { get; } = new(default);
 

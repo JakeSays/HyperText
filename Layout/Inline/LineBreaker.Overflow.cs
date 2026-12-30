@@ -175,7 +175,7 @@ internal sealed partial class LineBreaker
 
         if (_hyphenatedPart is not null)
         {
-            TakeHyphenAway();
+            SubtractHyphen();
         }
 
         _line.Parts[index] = savedPart;

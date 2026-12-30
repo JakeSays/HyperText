@@ -91,7 +91,7 @@ internal sealed class StyleInvalidator : DocumentObserver
     }
 
     // The highest marked elements, which are not marked anymore after this.
-    public List<Element> TakeRoots(Document document)
+    public List<Element> UnmarkRoots(Document document)
     {
         ClearRemovedNodes();
         var roots = new List<Element>();

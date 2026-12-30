@@ -1,5 +1,5 @@
 using System;
-using Std.Html.Controls.Messages;
+using Std.Html.Controls.Html;
 using Std.Html.Painting.Images;
 
 namespace Std.Html.Controls.Resources;
@@ -16,9 +16,9 @@ public static class ImageConverter
     /// The PNG file, which contains the first picture of an animation. The result is null if the format is unknown, the file is damaged or the image has
     /// too many pixels. AVIF files also need the native library <c>dav1d</c>.
     /// </returns>
-    public static byte[]? ConvertToPng(ReadOnlySpan<byte> data, MessageLimits? limits = null)
+    public static byte[]? ConvertToPng(ReadOnlySpan<byte> data, HtmlLimits? limits = null)
     {
-        var usedLimits = limits ?? MessageLimits.Default;
+        var usedLimits = limits ?? HtmlLimits.Default;
         return ImageDecoder.Decode(data, usedLimits.MaximumImagePixelCount)?.Encode();
     }
 }

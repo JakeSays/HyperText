@@ -136,9 +136,9 @@ public sealed class ValidationTests
         Assert.Equal(ValidityProblems.CustomError, input.Validity);
         Assert.Equal("a\nb", input.ValidationMessage);
         Assert.False(input.CheckValidity());
-        Assert.Equal("invalid x", page.TakeEvents());
+        Assert.Equal("invalid x", page.FlushEvents());
         Assert.False(page.FindElement<FormElement>("f").ReportValidity());
-        Assert.Equal("invalid x, invalid y", page.TakeEvents());
+        Assert.Equal("invalid x, invalid y", page.FlushEvents());
         Assert.Equal(["invalid x"], page.Host.Requests);
         Assert.False(page.FindElement<FormElement>("f").CheckValidity());
         Assert.Single(page.Host.Requests);

@@ -3,7 +3,8 @@ using System.Threading.Tasks;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
-using Std.Html.Controls.Messages;
+using Std.Html.Controls.Email;
+using Std.Html.Controls.Html;
 using Std.Html.Controls.Viewer;
 using Std.Html.Dom;
 using Std.Html.Dom.Elements;
@@ -11,26 +12,26 @@ using Std.Html.Editing.Cleaning;
 using Std.Html.Editing.Commands;
 using Std.Html.Editing.Formats;
 using Std.Html.Editing.History;
-using Std.Html.Editing.Outgoing;
 using Std.Html.Editing.State;
 
 namespace Std.Html.Controls.Editor;
 
 /// <summary>
-/// Lets the user write a message. The control displays it like <see cref="HtmlViewer" />, so the control usually is inside of a
+/// Lets the user write an HTML document. The control displays it like <see cref="HtmlViewer" />, so the control usually is inside of a
 /// <see cref="ScrollViewer" />, too.
 /// </summary>
 /// <remarks>
-/// The toolbar belongs to the host. It runs commands with <see cref="Execute" />, and displays the <see cref="State" />.
+/// The toolbar belongs to the host. It runs commands with <see cref="Execute" />, and displays the <see cref="State" />. For email messages, use
+/// <see cref="EmailEditor" />.
 /// </remarks>
-public sealed partial class HtmlEditor : MessageControl
+public partial class HtmlEditor : HtmlControl
 {
-    // A message that does not contain anything. The doctype makes all mail programs use the current rules.
-    private const string EmptyMessage = "<!DOCTYPE html><html><head><meta charset=\"utf-8\"></head><body></body></html>";
+    // A document that does not contain anything. The doctype makes all programs use the current rules.
+    private const string EmptyDocument = "<!DOCTYPE html><html><head><meta charset=\"utf-8\"></head><body></body></html>";
 
-    /// <summary>Defines the property <see cref="EnterInQuote" />.</summary>
-    public static readonly StyledProperty<EnterInQuote> EnterInQuoteProperty =
-        AvaloniaProperty.Register<HtmlEditor, EnterInQuote>(nameof(EnterInQuote));
+    /// <summary>Defines the property <see cref="UseCiteQuotes" />.</summary>
+    public static readonly StyledProperty<bool> UseCiteQuotesProperty =
+        AvaloniaProperty.Register<HtmlEditor, bool>(nameof(UseCiteQuotes));
 
     /// <summary>Defines the property <see cref="DefaultTextFormat" />.</summary>
     public static readonly StyledProperty<TextFormat?> DefaultTextFormatProperty =
@@ -41,20 +42,22 @@ public sealed partial class HtmlEditor : MessageControl
         AvaloniaProperty.RegisterDirect<HtmlEditor, EditorState?>(nameof(State), editor => editor.State);
 
     private readonly EditOptions _options = new();
-    private MessageEditor? _editor;
+    private DocumentEditor? _editor;
     private EditorState? _state;
 
     /// <summary>
-    /// What the Enter key does inside of a quoted message. The default is <see cref="Editing.Commands.EnterInQuote.SplitQuote" />.
+    /// Whether <see cref="EditCommands.ToggleQuote" /> creates quotes as in email: <c>blockquote</c> elements with the attribute
+    /// <c>type="cite"</c> and a line on the left. The default is false, which means plain <c>blockquote</c> elements. In an
+    /// <see cref="EmailEditor" />, it is true. Quotes that already exist do not change.
     /// </summary>
-    public EnterInQuote EnterInQuote
+    public bool UseCiteQuotes
     {
-        get => GetValue(EnterInQuoteProperty);
-        set => SetValue(EnterInQuoteProperty, value);
+        get => GetValue(UseCiteQuotesProperty);
+        set => SetValue(UseCiteQuotesProperty, value);
     }
 
     /// <summary>
-    /// The font of new text, or null if the mail program of the reader decides about it. This is the default.
+    /// The font of new text, or null if the program of the reader decides about it. This is the default.
     /// </summary>
     public TextFormat? DefaultTextFormat
     {
@@ -69,11 +72,16 @@ public sealed partial class HtmlEditor : MessageControl
         private set => SetAndRaise(StateProperty, ref _state, value);
     }
 
-    // The user writes a light message, which only looks dark on this screen. A quote in it can have rules for dark colors, but the text
-    // around it does not follow them.
+    // The user writes a light document, which only looks dark on this screen. A quote in it can have rules for dark colors, but the
+    // surrounding text does not follow them.
     private protected override bool SupportsDarkDesigns => false;
 
-    /// <summary>The formats at the caret, the history or the message itself changed. This happens once for each action.</summary>
+    // The object that changes the current document, or null while the control does not have a document
+    private protected DocumentEditor? DocumentEditor => _editor;
+
+    private protected EditOptions Options => _options;
+
+    /// <summary>The formats at the caret, the history or the document itself changed. This happens once for each action.</summary>
     public event EventHandler? StateChanged;
 
     static HtmlEditor()
@@ -82,24 +90,27 @@ public sealed partial class HtmlEditor : MessageControl
         AcceptDrops();
     }
 
-    /// <summary>Starts an empty message.</summary>
+    /// <summary>Starts an empty document.</summary>
     /// <returns>The end of the preparation.</returns>
-    public Task StartMessage()
+    public Task StartDocument()
     {
-        return LoadMessage(static _ => Task.FromResult(new MessageSource(EmptyMessage)), null);
+        return LoadDocument(static _ => Task.FromResult(new DocumentSource(EmptyDocument)), null);
     }
 
     /// <summary>
-    /// Continues a message that was saved before. The work happens in the background, and the previous message stays until the new one
-    /// is ready. A message from somewhere else also works. Its look stays, but not its scripts, and <see cref="QuotedCss" /> decides
-    /// about everything else that the user cannot see.
+    /// Loads a document, so that the user can change it. The work happens in the background, and the previous document stays until the new one
+    /// is ready.
     /// </summary>
+    /// <remarks>
+    /// The control works with a copy that has the same look. A document from this control stays as it is. In any other one, style sheets become
+    /// <c>style</c> attributes, and scripts, hidden elements and the content of the <c>head</c> element are missing.
+    /// </remarks>
     /// <param name="markup">The HTML text.</param>
-    /// <param name="address">The address of the message for relative links, or null.</param>
-    /// <returns>Whether the control displays all of the message.</returns>
-    public Task<LoadOutcome> LoadDraft(string markup, string? address = null)
+    /// <param name="address">The address of the document for relative links, or null.</param>
+    /// <returns>Whether the control displays all of the document.</returns>
+    public Task<LoadOutcome> Load(string markup, string? address = null)
     {
-        return LoadCopy(markup, address, true, MessageMarkup.CreateDraft);
+        return LoadCopy(markup, address, true, DocumentMarkup.Create);
     }
 
     /// <summary>Whether a command can run now.</summary>
@@ -128,17 +139,18 @@ public sealed partial class HtmlEditor : MessageControl
     }
 
     /// <summary>
-    /// Creates the parts of a mail from the current message, for sending or for saving a draft. The message in the control stays as it is.
+    /// Creates the HTML text of the current document, for example to save it. The files of the pictures that the user has added are in the text as
+    /// <c>data:</c> addresses, so the document does not need any other files for them. The document in the control stays as it is.
     /// </summary>
-    /// <returns>The parts, or null while the control does not have a message.</returns>
-    public OutgoingMessage? CreateMessage()
+    /// <returns>The complete document, or an empty text while the control does not have one.</returns>
+    public string GetHtml()
     {
-        return _editor is { } editor && CurrentMessage is { } message
-            ? editor.CreateMessage(message.GetEmbeddedImages(), FindHiddenNodes(message))
-            : null;
+        return _editor is { } editor && LoadedDocument is { } loadedDocument
+            ? editor.CreateHtml(loadedDocument.GetEmbeddedImages())
+            : "";
     }
 
-    /// <summary>Tells the control that the host has saved the message.</summary>
+    /// <summary>Tells the control that the host has saved the document.</summary>
     public void MarkSaved()
     {
         if (_editor is not null)
@@ -157,9 +169,9 @@ public sealed partial class HtmlEditor : MessageControl
         {
             ChangeFormatting();
         }
-        else if (change.Property == EnterInQuoteProperty)
+        else if (change.Property == UseCiteQuotesProperty)
         {
-            _options.EnterInQuote = EnterInQuote;
+            _options.UseCiteQuotes = UseCiteQuotes;
         }
         else if (change.Property == AutomaticFormatsProperty)
         {
@@ -201,16 +213,16 @@ public sealed partial class HtmlEditor : MessageControl
         }
     }
 
-    private protected override void OnMessageChanged()
+    private protected override void OnDocumentChanged()
     {
         _editor?.Dispose();
         _editor = null;
         RememberCaret(null);
-        if (CurrentMessage is { Document: { } document } message && (Node?)document.Body is HtmlElement body)
+        if (LoadedDocument is { Document: { } document } loadedDocument && (Node?)document.Body is HtmlElement body)
         {
             _options.MaximumQuoteLevel = Limits.MaximumQuoteLevel;
             _options.MaximumTreeDepth = Limits.Parser.MaximumTreeDepth;
-            _editor = new MessageEditor(message.Styles, body, _options, new EditHistory(document, Limits.MaximumHistorySize));
+            _editor = new DocumentEditor(loadedDocument.Styles, body, _options, new EditHistory(document, Limits.MaximumHistorySize));
             var session = _editor.Session;
 
             // If the message begins with a table, the caret has to be in a cell. A selection of cells could not start in front of the table.
@@ -241,8 +253,8 @@ public sealed partial class HtmlEditor : MessageControl
         ReportState();
     }
 
-    // Runs something that can change the message. The page follows with the next layout.
-    private bool Run(Func<MessageEditor, bool> action)
+    // Runs something that can change the document. The page follows with the next layout.
+    private protected bool Run(Func<DocumentEditor, bool> action)
     {
         if (_editor is not { Document: { } document } editor)
         {

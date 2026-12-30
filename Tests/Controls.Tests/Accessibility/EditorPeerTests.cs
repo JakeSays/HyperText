@@ -110,7 +110,7 @@ public sealed class EditorPeerTests
     {
         return EditorWindow.Run(markup, window =>
         {
-            var announcer = ((MessagePeer)CreatePeer(window)).Announcer!;
+            var announcer = ((HtmlControlPeer)CreatePeer(window)).Announcer!;
             Assert.Equal(AutomationLiveSetting.Assertive, announcer.GetLiveSetting());
             foreach (var key in keys)
             {

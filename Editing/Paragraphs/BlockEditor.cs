@@ -234,7 +234,7 @@ internal sealed class BlockEditor
     private bool IsAlone(Paragraph paragraph)
     {
         var block = paragraph.Block;
-        if (block == _session.Root || _session.Tree.IsFrame(block) || MessageParts.IsPart(block) || block is QuoteElement)
+        if (block == _session.Root || _session.Tree.IsFrame(block) || DocumentParts.IsPart(block) || block is QuoteElement)
         {
             return false;
         }

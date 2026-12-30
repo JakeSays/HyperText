@@ -425,16 +425,16 @@ internal sealed class Justification
 
         var places = FindPlaces(method, character);
         var before = places.Before > 0
-            ? TakeShare()
+            ? SubtractShare()
             : 0;
         var after = places.After > 0 && _count > 0
-            ? TakeShare()
+            ? SubtractShare()
             : 0;
         return new GlyphSpacing(before, after);
     }
 
     // The last place gets the rest, so that rounding does not lose any space.
-    private int TakeShare()
+    private int SubtractShare()
     {
         _isAfterPlace = true;
         _count--;

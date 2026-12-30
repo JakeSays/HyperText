@@ -115,7 +115,7 @@ internal sealed class LineBalancer
     }
 
     // The line at the given start, if it is known already. The next line follows it in the list then.
-    public LineInfo? TakeLine(LineContinuation? start)
+    public LineInfo? DequeueLine(LineContinuation? start)
     {
         if (_lines.Count == 0)
         {

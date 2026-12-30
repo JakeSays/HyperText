@@ -68,11 +68,11 @@ internal sealed class CaretMover
                 return MoveParagraph(caret, false);
             case CaretMovement.NextParagraph:
                 return MoveParagraph(caret, true);
-            case CaretMovement.MessageStart:
+            case CaretMovement.DocumentStart:
                 return _paragraphs.FindFirst() is { } first
                     ? new CaretPosition(FindEnd(first, true))
                     : caret;
-            case CaretMovement.MessageEnd:
+            case CaretMovement.DocumentEnd:
                 return _paragraphs.FindLast() is { } last
                     ? new CaretPosition(FindEnd(last, false))
                     : caret;
@@ -88,13 +88,21 @@ internal sealed class CaretMover
     // The place of a position in the usual form. Many positions are the same place on the screen.
     public DomPosition Normalize(DomPosition position)
     {
-        if (_paragraphs.FindVisible(position) is not { } paragraph)
+        if (FindParagraph(position) is not { } paragraph)
         {
             return position;
         }
 
         var text = new VisibleText(_tree, paragraph);
         return text.FindPosition(text.FindIndex(position));
+    }
+
+    // If all of the content is hidden, for example, a click leads to a position beside it.
+    private Paragraph? FindParagraph(DomPosition position)
+    {
+        return _tree.Root.Contains(position.Node)
+            ? _paragraphs.FindVisible(position)
+            : null;
     }
 
     private DomPosition FindEnd(Paragraph paragraph, bool isStart)
@@ -108,7 +116,7 @@ internal sealed class CaretMover
 
     private CaretPosition MoveInText(CaretPosition caret, bool isForward, Func<string, int, int> findIndex)
     {
-        if (_paragraphs.FindVisible(caret.Position) is not { } paragraph)
+        if (FindParagraph(caret.Position) is not { } paragraph)
         {
             return caret;
         }
@@ -149,7 +157,7 @@ internal sealed class CaretMover
 
     private CaretPosition MoveParagraph(CaretPosition caret, bool isForward)
     {
-        if (_paragraphs.FindVisible(caret.Position) is not { } paragraph)
+        if (FindParagraph(caret.Position) is not { } paragraph)
         {
             return caret;
         }

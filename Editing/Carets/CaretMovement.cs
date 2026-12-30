@@ -15,6 +15,6 @@ internal enum CaretMovement
     PageDown,
     PreviousParagraph,
     NextParagraph,
-    MessageStart,
-    MessageEnd,
+    DocumentStart,
+    DocumentEnd,
 }

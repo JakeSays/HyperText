@@ -6,7 +6,7 @@ using Std.Html.Editing.Content;
 
 namespace Std.Html.Editing.Paragraphs;
 
-// Splits quoted messages for comments, and moves paragraphs into quotes and out of them.
+// Moves paragraphs into quotes and out of them, and splits quotes for comments. A quote is a "blockquote" element.
 internal sealed class QuoteEditor
 {
     // Mail programs recognize this attribute, and the border shows the quote in all others.
@@ -28,7 +28,7 @@ internal sealed class QuoteEditor
     {
         for (var element = paragraph.Block; element is not null && element != _session.Root; element = element.ParentElement)
         {
-            if (MessageParts.IsQuote(element))
+            if (DocumentParts.IsQuote(element))
             {
                 return element;
             }
@@ -42,7 +42,7 @@ internal sealed class QuoteEditor
         return null;
     }
 
-    public static Element CreateQuote(Document document)
+    public static Element CreateCiteQuote(Document document)
     {
         var quote = document.CreateElement(HtmlTag.Blockquote);
         quote.SetAttribute(HtmlAttribute.Type, QuoteType);
@@ -123,16 +123,25 @@ internal sealed class QuoteEditor
             }
         }
 
-        var quote = CreateQuote(_session.Document);
+        var quote = CreateQuote();
         StructureEditor.Wrap(quote, nodes);
         _blocks.MakeRoom(quote);
+    }
+
+    private Element CreateQuote()
+    {
+        // The margins of a plain element would become empty lines in a plain text.
+        var isCited = _session.Options.UseCiteQuotes || !_session.Options.AllowFormatting;
+        return isCited
+            ? CreateCiteQuote(_session.Document)
+            : _session.Document.CreateElement(HtmlTag.Blockquote);
     }
 
     private Element? FindQuoteAround(Element start)
     {
         for (var element = start; element is not null && element != _session.Root; element = element.ParentElement)
         {
-            if (MessageParts.IsQuote(element))
+            if (DocumentParts.IsQuote(element))
             {
                 return element;
             }

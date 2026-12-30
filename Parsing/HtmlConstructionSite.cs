@@ -279,7 +279,7 @@ internal sealed class HtmlConstructionSite
         }
     }
 
-    public FormElement? TakeForm()
+    public FormElement? ClearFormPointer()
     {
         var form = Form;
         Form = null;

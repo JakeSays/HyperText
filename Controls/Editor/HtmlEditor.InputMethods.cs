@@ -1,5 +1,5 @@
 using Avalonia;
-using Std.Html.Controls.Messages;
+using Std.Html.Controls.Html;
 using Std.Html.Editing.Content;
 using Std.Html.Layout.Positions;
 using Std.Html.Painting.Pages;
@@ -7,17 +7,19 @@ using Std.Html.Painting.Pages;
 namespace Std.Html.Controls.Editor;
 
 // Input methods, for example for Japanese
-public sealed partial class HtmlEditor
+public partial class HtmlEditor
 {
-    private readonly MessageInputClient _inputClient;
+    private readonly HtmlInputClient _inputClient;
 
     internal override Rect LastCaretBounds => FindBounds(_blinkingCaret.PageRect);
 
-    /// <summary>Creates an empty editor. The next call is one of the methods that start a message.</summary>
+    /// <summary>Creates an empty editor. The next call is <see cref="StartDocument" /> or <see cref="Load" />.</summary>
     public HtmlEditor()
     {
+        // The default depends on the class.
+        _options.UseCiteQuotes = UseCiteQuotes;
         _blinkingCaret = new BlinkingCaret(UpdateTopList);
-        _inputClient = new MessageInputClient(this);
+        _inputClient = new HtmlInputClient(this);
         _dropScroller.Scrolled += UpdateDropPlace;
     }
 

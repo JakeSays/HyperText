@@ -123,7 +123,7 @@ internal sealed class OriginalCopier
         var foreignSheets = new List<DocumentSheet>();
         foreach (var sheet in _styles.FindSheets())
         {
-            if (_isDraft && sheet.Owner.ClassList.Contains(MessageParts.SheetClass))
+            if (_isDraft && sheet.Owner.ClassList.Contains(DocumentParts.SheetClass))
             {
                 AddSheet(sheet.Owner, _writer.Write(sheet.Sheet));
             }
@@ -163,7 +163,7 @@ internal sealed class OriginalCopier
         }
 
         var sheet = _document.CreateElement(HtmlTag.Style);
-        sheet.SetAttribute(HtmlAttribute.Class, MessageParts.SheetClass);
+        sheet.SetAttribute(HtmlAttribute.Class, DocumentParts.SheetClass);
         if (owner?.GetAttribute(HtmlAttribute.Media) is { Length: > 0 } media)
         {
             sheet.SetAttribute(HtmlAttribute.Media, media);
@@ -176,7 +176,7 @@ internal sealed class OriginalCopier
     // The original can contain a quote that already has such a class.
     private static string FindFreeClass(Element root)
     {
-        var classes = MessageParts.FindScopeClasses(root);
+        var classes = DocumentParts.FindScopeClasses(root);
         var number = 1;
         while (classes.Contains(CreateClass(number)))
         {
@@ -188,7 +188,7 @@ internal sealed class OriginalCopier
 
     private static string CreateClass(int number)
     {
-        return MessageParts.ScopeClassPrefix + number.ToString(CultureInfo.InvariantCulture);
+        return DocumentParts.ScopeClassPrefix + number.ToString(CultureInfo.InvariantCulture);
     }
 
     // A rule at the start of the style sheets has the effect of the old attributes.

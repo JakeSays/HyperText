@@ -163,7 +163,7 @@ internal sealed partial class LineBreaker
             {
                 // Only the hyphen does not fit.
                 availableWidth -= hyphenSize;
-                TakeHyphenAway();
+                SubtractHyphen();
                 continue;
             }
 
@@ -446,7 +446,7 @@ internal sealed partial class LineBreaker
         return part.Hyphen.InlineSize;
     }
 
-    private LayoutUnit TakeHyphenAway()
+    private LayoutUnit SubtractHyphen()
     {
         var part = _line.Parts[_hyphenatedPart!.Value];
         part.InlineSize -= part.Hyphen!.InlineSize;
@@ -459,7 +459,7 @@ internal sealed partial class LineBreaker
     {
         if (_hyphenatedPart is not null)
         {
-            _position -= TakeHyphenAway();
+            _position -= SubtractHyphen();
         }
     }
 

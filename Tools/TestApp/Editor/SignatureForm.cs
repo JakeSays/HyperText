@@ -1,6 +1,6 @@
 using System.Net;
 using Avalonia.Controls;
-using Std.Html.Controls.Editor;
+using Std.Html.Controls.Email;
 
 namespace Std.Html.TestApp.Editor;
 
@@ -9,10 +9,10 @@ internal sealed class SignatureForm : FlyoutForm
 {
     private const double FieldHeight = 90;
 
-    private readonly HtmlEditor _editor;
+    private readonly EmailEditor _editor;
     private readonly TextBox _text = new() { AcceptsReturn = true, Height = FieldHeight, PlaceholderText = "Signature" };
 
-    public SignatureForm(HtmlEditor editor)
+    public SignatureForm(EmailEditor editor)
     {
         _editor = editor;
         Add(_text);

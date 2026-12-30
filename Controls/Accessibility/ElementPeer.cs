@@ -28,7 +28,7 @@ internal sealed class ElementPeer
     private const double SmallStep = 1;
     private const double LargeStep = 10;
 
-    private readonly MessagePeer _message;
+    private readonly HtmlControlPeer _message;
     private readonly AutomationPeer _parent;
 
     // Null until a program needs the children
@@ -76,7 +76,7 @@ internal sealed class ElementPeer
         && Item.Element is TextFieldElement textField
         && (textField is InputElement { FieldKind: FieldKind.Range } || !textField.HasAttribute(HtmlAttribute.Readonly));
 
-    public ElementPeer(MessagePeer message, AutomationPeer parent, PeerOwner owner, AccessibleElement item)
+    public ElementPeer(HtmlControlPeer message, AutomationPeer parent, PeerOwner owner, AccessibleElement item)
         : base(owner)
     {
         _message = message;

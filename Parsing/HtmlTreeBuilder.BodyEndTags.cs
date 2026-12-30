@@ -202,7 +202,7 @@ internal sealed partial class HtmlTreeBuilder
     {
         if (!_openElements.HasTemplate())
         {
-            var form = _site.TakeForm();
+            var form = _site.ClearFormPointer();
             if (form is null || !_openElements.IsInScope(form))
             {
                 return;

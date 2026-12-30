@@ -390,7 +390,7 @@ internal sealed class ContentInserter
         {
             if (_session.HasVisibleContent(line))
             {
-                var wrapper = model is DivElement or ParagraphElement && !MessageParts.IsPart(model) && !_session.Tree.IsFrame(model)
+                var wrapper = model is DivElement or ParagraphElement && !DocumentParts.IsPart(model) && !_session.Tree.IsFrame(model)
                     ? StructureEditor.CloneEmpty(model)
                     : _session.Document.CreateElement(HtmlTag.Div);
                 StructureEditor.Wrap(wrapper, line);

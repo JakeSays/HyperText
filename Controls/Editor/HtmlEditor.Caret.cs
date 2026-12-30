@@ -1,6 +1,6 @@
 using Avalonia;
 using Avalonia.Input;
-using Std.Html.Controls.Messages;
+using Std.Html.Controls.Html;
 using Std.Html.Dom;
 using Std.Html.Editing.Content;
 using Std.Html.Painting.Display;
@@ -9,7 +9,7 @@ using Std.Html.Painting.Pages;
 namespace Std.Html.Controls.Editor;
 
 // The caret
-public sealed partial class HtmlEditor
+public partial class HtmlEditor
 {
     private readonly BlinkingCaret _blinkingCaret;
 
@@ -84,7 +84,7 @@ public sealed partial class HtmlEditor
         var block = focus is null
             ? null
             : FindContentTree()?.FindBlock(focus);
-        if (CurrentMessage?.ChangeCaretElement(block) is true)
+        if (LoadedDocument?.ChangeCaretElement(block) is true)
         {
             UpdatePage();
         }
