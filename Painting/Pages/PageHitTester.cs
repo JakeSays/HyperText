@@ -6,29 +6,29 @@
 using System;
 using System.Numerics;
 using System.Runtime.CompilerServices;
-using Std.Html.Css;
-using Std.Html.Css.Values;
-using Std.Html.Dom;
-using Std.Html.Dom.Elements;
-using Std.Html.Dom.Svg;
-using Std.Html.Layout.Boxes;
-using Std.Html.Layout.Fragments;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Inline;
-using Std.Html.Layout.Scrolling;
-using Std.Html.Layout.Styles;
-using Std.Html.Painting.Backgrounds;
-using Std.Html.Painting.Boxes;
-using Std.Html.Painting.Effects;
-using Std.Html.Painting.Geometry;
-using Std.Html.Painting.Layers;
-using Std.Html.Painting.Planes;
-using Std.Html.Painting.Scrolling;
-using Std.Html.Painting.Svg;
-using Std.Html.Style;
-using Std.Html.Style.Selectors;
+using HyperText.Css;
+using HyperText.Css.Values;
+using HyperText.Dom;
+using HyperText.Dom.Elements;
+using HyperText.Dom.Svg;
+using HyperText.Layout.Boxes;
+using HyperText.Layout.Fragments;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Inline;
+using HyperText.Layout.Scrolling;
+using HyperText.Layout.Styles;
+using HyperText.Painting.Backgrounds;
+using HyperText.Painting.Boxes;
+using HyperText.Painting.Effects;
+using HyperText.Painting.Geometry;
+using HyperText.Painting.Layers;
+using HyperText.Painting.Planes;
+using HyperText.Painting.Scrolling;
+using HyperText.Painting.Svg;
+using HyperText.Style;
+using HyperText.Style.Selectors;
 
-namespace Std.Html.Painting.Pages;
+namespace HyperText.Painting.Pages;
 
 // Finds what is at a point of a page, for example under the mouse. The search goes through the page in the order of drawing, and
 // what is drawn last is on top.

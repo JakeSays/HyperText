@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
-using Std.Html.Dom;
+using HyperText.Dom;
 
-namespace Std.Html.Style.Images;
+namespace HyperText.Style.Images;
 
 // Reads the attribute "srcset": addresses with a width or a density after them. The rules are those of the HTML standard.
 internal sealed class SourceSetParser

@@ -33,9 +33,9 @@
 using System;
 using System.Collections.Immutable;
 using System.Globalization;
-using Std.Html.Dom;
+using HyperText.Dom;
 
-namespace Std.Html.Parsing;
+namespace HyperText.Parsing;
 
 // Parses the "srcset" attribute of images: URLs with a width such as "480w" or a density such as "2x".
 internal ref struct SourceSetParser

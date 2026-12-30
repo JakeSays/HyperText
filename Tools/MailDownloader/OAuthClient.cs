@@ -2,7 +2,7 @@ using System.Diagnostics.CodeAnalysis;
 using System.IO;
 using System.Text.Json;
 
-namespace Std.Html.MailDownloader;
+namespace HyperText.MailDownloader;
 
 internal sealed class OAuthClient
 {

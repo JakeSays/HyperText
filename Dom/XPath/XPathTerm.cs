@@ -1,4 +1,4 @@
-namespace Std.Html.Dom.XPath;
+namespace HyperText.Dom.XPath;
 
 // A part of an expression. The kind of its value is known before the evaluation, because expressions do not have variables.
 internal abstract class XPathTerm

@@ -1,9 +1,9 @@
 using System.Globalization;
-using Std.Html.Dom;
-using Std.Html.Dom.Elements;
-using Std.Html.Editing.Commands;
+using HyperText.Dom;
+using HyperText.Dom.Elements;
+using HyperText.Editing.Commands;
 
-namespace Std.Html.Editing.Tables;
+namespace HyperText.Editing.Tables;
 
 // Replaces the selection by a table with empty cells. The caret is in the first one at the end.
 internal sealed class InsertTableCommand : ContentCommand

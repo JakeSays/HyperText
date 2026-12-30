@@ -2,7 +2,7 @@ using System;
 using System.Buffers.Binary;
 using System.Collections.Generic;
 
-namespace Std.Html.Painting.Fonts.Files;
+namespace HyperText.Painting.Fonts.Files;
 
 // Checks a font from a stranger before native code reads it. The rules are the most important ones of the "OpenType Sanitizer", which Chrome
 // uses for this purpose. The libraries check the inner structure of the other tables themselves.

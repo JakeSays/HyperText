@@ -1,6 +1,6 @@
 using System;
 
-namespace Std.Html.Layout.Geometry;
+namespace HyperText.Layout.Geometry;
 
 // A position from the start of the lines and from the start of the block.
 internal struct LogicalOffset : IEquatable<LogicalOffset>

@@ -2,9 +2,9 @@
 // Licensed under the MIT License.
 
 using System.Diagnostics.CodeAnalysis;
-using Std.Html.Idl.Text;
+using HyperText.Idl.Text;
 
-namespace Std.Html.Idl.Syntax;
+namespace HyperText.Idl.Syntax;
 
 /// <summary>
 /// <c>record&lt;K, V&gt;</c>. The key admits neither <c>?</c> nor extended attributes.

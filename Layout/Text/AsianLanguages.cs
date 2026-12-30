@@ -6,7 +6,7 @@
 using System;
 using System.Collections.Frozen;
 
-namespace Std.Html.Layout.Text;
+namespace HyperText.Layout.Text;
 
 // Finds the language of a text with ideographs from the value of the attribute "lang".
 internal static class AsianLanguages

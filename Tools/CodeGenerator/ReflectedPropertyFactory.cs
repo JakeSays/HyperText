@@ -1,9 +1,9 @@
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using Std.Html.Idl.Semantics;
+using HyperText.Idl.Semantics;
 
-namespace Std.Html.CodeGenerator;
+namespace HyperText.CodeGenerator;
 
 // Turns the attributes of an interface that "reflect" an attribute of the markup into C# properties. The getters and
 // setters call the methods of Element that contain the rules of the HTML Standard for each type.

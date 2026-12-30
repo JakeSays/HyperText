@@ -1,13 +1,13 @@
-using Std.Html.Editing.Carets;
-using Std.Html.Editing.Cleaning;
-using Std.Html.Editing.Commands;
-using Std.Html.Editing.Output;
-using Std.Html.Editing.Tests.Cleaning;
-using Std.Html.Layout.Geometry;
-using Std.Html.Parsing;
+using HyperText.Editing.Carets;
+using HyperText.Editing.Cleaning;
+using HyperText.Editing.Commands;
+using HyperText.Editing.Output;
+using HyperText.Editing.Tests.Cleaning;
+using HyperText.Layout.Geometry;
+using HyperText.Parsing;
 using Xunit;
 
-namespace Std.Html.Editing.Tests;
+namespace HyperText.Editing.Tests;
 
 // Formulas in copied, pasted and edited messages. The caret can only be beside them.
 public sealed class FormulaTests

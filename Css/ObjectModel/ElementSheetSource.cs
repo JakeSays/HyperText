@@ -1,6 +1,6 @@
-using Std.Html.Dom;
+using HyperText.Dom;
 
-namespace Std.Html.Css.ObjectModel;
+namespace HyperText.Css.ObjectModel;
 
 // The text in a "<style>" element
 internal sealed class ElementSheetSource : SheetSource

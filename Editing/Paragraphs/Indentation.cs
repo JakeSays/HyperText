@@ -1,10 +1,10 @@
 using System;
 using System.Globalization;
-using Std.Html.Dom;
-using Std.Html.Editing.Commands;
-using Std.Html.Editing.Formats;
+using HyperText.Dom;
+using HyperText.Editing.Commands;
+using HyperText.Editing.Formats;
 
-namespace Std.Html.Editing.Paragraphs;
+namespace HyperText.Editing.Paragraphs;
 
 // The distance of a block from the edge where its lines start. This is the right one if the text goes from right to left.
 internal static class Indentation

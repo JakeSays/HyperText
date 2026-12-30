@@ -1,13 +1,13 @@
 using System;
 using System.Net;
 using System.Threading;
-using Std.Html.Dom;
-using Std.Html.Dom.Svg;
-using Std.Html.Painting.Pages;
-using Std.Html.Parsing;
-using Std.Html.Style.Environment;
+using HyperText.Dom;
+using HyperText.Dom.Svg;
+using HyperText.Painting.Pages;
+using HyperText.Parsing;
+using HyperText.Style.Environment;
 
-namespace Std.Html.TestApp.Messages;
+namespace HyperText.TestApp.Messages;
 
 // An SVG file from the disk. The viewer only displays HTML, so the file becomes an image in an empty page.
 internal sealed class SvgPicture

@@ -1,4 +1,4 @@
-namespace Std.Html.Parsing;
+namespace HyperText.Parsing;
 
 // The result of reading a character reference: one or two UTF-16 units.
 internal readonly struct CharacterReference

@@ -1,6 +1,6 @@
 using System;
 
-namespace Std.Html.Painting.Geometry;
+namespace HyperText.Painting.Geometry;
 
 internal static class PathCommands
 {

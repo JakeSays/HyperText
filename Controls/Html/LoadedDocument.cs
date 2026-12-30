@@ -2,21 +2,21 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Threading;
-using Std.Html.Dom;
-using Std.Html.Editing.Images;
-using Std.Html.Layout.Boxes;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Scrolling;
-using Std.Html.Layout.Snapping;
-using Std.Html.Painting.Fonts.Web;
-using Std.Html.Painting.Images;
-using Std.Html.Painting.Pages;
-using Std.Html.Painting.ScrollMarks;
-using Std.Html.Parsing;
-using Std.Html.Style;
-using Std.Html.Style.Environment;
+using HyperText.Dom;
+using HyperText.Editing.Images;
+using HyperText.Layout.Boxes;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Scrolling;
+using HyperText.Layout.Snapping;
+using HyperText.Painting.Fonts.Web;
+using HyperText.Painting.Images;
+using HyperText.Painting.Pages;
+using HyperText.Painting.ScrollMarks;
+using HyperText.Parsing;
+using HyperText.Style;
+using HyperText.Style.Environment;
 
-namespace Std.Html.Controls.Html;
+namespace HyperText.Controls.Html;
 
 // A document with its styles and images, and the rendered page. The control creates a new instance for each document that it loads, and
 // disposes the previous one.

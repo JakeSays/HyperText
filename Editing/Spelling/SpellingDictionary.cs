@@ -4,10 +4,10 @@ using System.IO;
 using System.Text;
 using System.Threading;
 using HarfBuzzSharp;
-using Std.Html.Parsing;
+using HyperText.Parsing;
 using WeCantSpell.Hunspell;
 
-namespace Std.Html.Editing.Spelling;
+namespace HyperText.Editing.Spelling;
 
 // The words of a language, from two files in the format of Hunspell. Several threads can use the same object.
 internal sealed class SpellingDictionary

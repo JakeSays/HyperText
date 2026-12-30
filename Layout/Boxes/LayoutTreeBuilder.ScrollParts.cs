@@ -6,20 +6,20 @@
 using System.Collections.Generic;
 using System.Globalization;
 using System.Runtime.CompilerServices;
-using Std.Html.Css;
-using Std.Html.Css.Selectors;
-using Std.Html.Css.Values;
-using Std.Html.Dom;
-using Std.Html.Layout.Blocks;
-using Std.Html.Layout.Forms;
-using Std.Html.Layout.Lists;
-using Std.Html.Layout.Styles;
-using Std.Html.Style;
-using Std.Html.Style.Anchors;
-using Std.Html.Style.Selectors;
-using Std.Html.Style.Values;
+using HyperText.Css;
+using HyperText.Css.Selectors;
+using HyperText.Css.Values;
+using HyperText.Dom;
+using HyperText.Layout.Blocks;
+using HyperText.Layout.Forms;
+using HyperText.Layout.Lists;
+using HyperText.Layout.Styles;
+using HyperText.Style;
+using HyperText.Style.Anchors;
+using HyperText.Style.Selectors;
+using HyperText.Style.Values;
 
-namespace Std.Html.Layout.Boxes;
+namespace HyperText.Layout.Boxes;
 
 // The scroll buttons, the scroll marks, and the boxes with the marks.
 internal sealed partial class LayoutTreeBuilder

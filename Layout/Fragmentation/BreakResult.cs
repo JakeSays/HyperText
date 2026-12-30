@@ -3,11 +3,11 @@
 // found in the LICENSE file.
 // Modifications Copyright (c) Jake Helfert.
 
-using Std.Html.Css;
-using Std.Html.Layout.Columns;
-using Std.Html.Layout.Geometry;
+using HyperText.Css;
+using HyperText.Layout.Columns;
+using HyperText.Layout.Geometry;
 
-namespace Std.Html.Layout.Fragmentation;
+namespace HyperText.Layout.Fragmentation;
 
 // What the container of a box needs to know to choose the best place for a break. Boxes that cannot break do not have this information.
 internal sealed class BreakResult

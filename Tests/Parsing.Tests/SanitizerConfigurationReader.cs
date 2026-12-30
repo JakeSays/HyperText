@@ -2,9 +2,9 @@ using System;
 using System.Collections.Immutable;
 using System.Linq;
 using System.Text.Json;
-using Std.Html.Dom;
+using HyperText.Dom;
 
-namespace Std.Html.Parsing.Tests;
+namespace HyperText.Parsing.Tests;
 
 // Reads a configuration in the form that JavaScript uses, such as { "elements": ["div", { "name": "a" }] }.
 internal static class SanitizerConfigurationReader

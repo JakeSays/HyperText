@@ -1,4 +1,4 @@
-namespace Std.Html.Painting.Fonts;
+namespace HyperText.Painting.Fonts;
 
 // How letters change before a font displays them.
 internal enum LetterCase : byte

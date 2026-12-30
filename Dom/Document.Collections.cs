@@ -1,6 +1,6 @@
 using System;
 
-namespace Std.Html.Dom;
+namespace HyperText.Dom;
 
 // The collections of a whole document.
 public sealed partial class Document

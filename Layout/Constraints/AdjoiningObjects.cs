@@ -1,6 +1,6 @@
 using System;
 
-namespace Std.Html.Layout.Constraints;
+namespace HyperText.Layout.Constraints;
 
 // Things that precede a box while the position of that box is not known yet, because its margins can still grow. When the
 // position turns out to be another one, these things have to move too.

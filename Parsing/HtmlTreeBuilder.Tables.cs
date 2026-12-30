@@ -27,9 +27,9 @@
 
 using System.Diagnostics;
 using System.Text;
-using Std.Html.Dom;
+using HyperText.Dom;
 
-namespace Std.Html.Parsing;
+namespace HyperText.Parsing;
 
 // The table modes: InTable, InCaption, InColumnGroup, InTableBody, InRow and InCell. They insert missing <tbody> and
 // <tr> elements, and move content that is not in a cell in front of the table.

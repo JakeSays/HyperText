@@ -3,13 +3,13 @@
 // found in the LICENSE file.
 // Modifications Copyright (c) Jake Helfert.
 
-using Std.Html.Css.Properties;
-using Std.Html.Layout.Constraints;
-using Std.Html.Layout.Fragments;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Sizing;
+using HyperText.Css.Properties;
+using HyperText.Layout.Constraints;
+using HyperText.Layout.Fragments;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Sizing;
 
-namespace Std.Html.Layout.Grids;
+namespace HyperText.Layout.Grids;
 
 // The baselines of items in a row or in a column, which line up with each other.
 internal static class ItemBaselines

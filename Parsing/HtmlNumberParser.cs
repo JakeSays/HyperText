@@ -26,9 +26,9 @@
 using System;
 using System.Collections.Immutable;
 using System.Globalization;
-using Std.Html.Dom;
+using HyperText.Dom;
 
-namespace Std.Html.Parsing;
+namespace HyperText.Parsing;
 
 // Parses numbers that can have a fraction and an exponent, such as the value of a meter or the corners of an image map.
 internal static class HtmlNumberParser

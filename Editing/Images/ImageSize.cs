@@ -1,8 +1,8 @@
 using System.Globalization;
-using Std.Html.Dom;
-using Std.Html.Editing.Formats;
+using HyperText.Dom;
+using HyperText.Editing.Formats;
 
-namespace Std.Html.Editing.Images;
+namespace HyperText.Editing.Images;
 
 // The size of a picture in a message
 internal static class ImageSize

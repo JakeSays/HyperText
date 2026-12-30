@@ -1,6 +1,6 @@
-using Std.Html.Dom;
+using HyperText.Dom;
 
-namespace Std.Html.Css.ObjectModel;
+namespace HyperText.Css.ObjectModel;
 
 // Where the text of a style sheet comes from. A change of the style sheet also changes the text there, and the other way around.
 internal abstract class SheetSource

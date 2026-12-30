@@ -1,6 +1,6 @@
-using Std.Html.Layout.Geometry;
+using HyperText.Layout.Geometry;
 
-namespace Std.Html.Layout.Flexbox;
+namespace HyperText.Layout.Flexbox;
 
 // The margins of an item along and across the line of a flexbox.
 internal struct FlexEdges

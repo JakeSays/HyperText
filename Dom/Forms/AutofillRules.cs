@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace Std.Html.Dom.Forms;
+namespace HyperText.Dom.Forms;
 
 // Reads the "autocomplete" attribute of a form field. Its last word is the kind of data, and the words in front of it
 // tell apart several sets of data, such as two addresses.

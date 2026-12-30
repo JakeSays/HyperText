@@ -4,7 +4,7 @@
 
 using System;
 
-namespace Std.Html.Layout.Dictionaries;
+namespace HyperText.Layout.Dictionaries;
 
 // Finds the words in a text that lacks spaces, one after the other. ICU divides the whole text at once, but this class only handles the part that a
 // caller needs.

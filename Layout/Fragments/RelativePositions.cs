@@ -3,14 +3,14 @@
 // found in the LICENSE file.
 // Modifications Copyright (c) Jake Helfert.
 
-using Std.Html.Css.Properties;
-using Std.Html.Layout.Boxes;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Styles;
-using Std.Html.Style;
-using Std.Html.Style.Values;
+using HyperText.Css.Properties;
+using HyperText.Layout.Boxes;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Styles;
+using HyperText.Style;
+using HyperText.Style.Values;
 
-namespace Std.Html.Layout.Fragments;
+namespace HyperText.Layout.Fragments;
 
 // The property "position: relative", which moves a box after its layout.
 internal static class RelativePositions

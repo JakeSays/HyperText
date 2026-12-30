@@ -1,6 +1,6 @@
-using Std.Html.Painting.Geometry;
+using HyperText.Painting.Geometry;
 
-namespace Std.Html.Painting.Display;
+namespace HyperText.Painting.Display;
 
 // A step with a visible result. If its area is outside of the window, the painter leaves it out.
 internal abstract class DrawingStep : PaintStep

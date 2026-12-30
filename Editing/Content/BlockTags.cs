@@ -1,6 +1,6 @@
-using Std.Html.Dom;
+using HyperText.Dom;
 
-namespace Std.Html.Editing.Content;
+namespace HyperText.Editing.Content;
 
 // Tells blocks and parts of a line apart by their names. This is for content that does not have styles yet.
 internal static class BlockTags

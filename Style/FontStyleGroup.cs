@@ -1,7 +1,7 @@
-using Std.Html.Css;
-using Std.Html.Css.Values;
+using HyperText.Css;
+using HyperText.Css.Values;
 
-namespace Std.Html.Style;
+namespace HyperText.Style;
 
 // How the size of the font came about. The size of "monospace" is smaller, so a change of the family can change the size too.
 internal sealed partial class FontStyleGroup

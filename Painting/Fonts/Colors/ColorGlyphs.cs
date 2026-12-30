@@ -5,7 +5,7 @@ using HarfBuzzSharp;
 using SkiaSharp;
 using Buffer = HarfBuzzSharp.Buffer;
 
-namespace Std.Html.Painting.Fonts.Colors;
+namespace HyperText.Painting.Fonts.Colors;
 
 // The colorful glyphs of a font in the format "COLR", version 1. Skia leaves fonts to the system on Windows and macOS, where it cannot draw this format or
 // only in new versions. HarfBuzz reads the glyphs there instead. Chrome uses a library of its own for these fonts as well.

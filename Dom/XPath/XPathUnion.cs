@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Linq;
 
-namespace Std.Html.Dom.XPath;
+namespace HyperText.Dom.XPath;
 
 // Lists of nodes with "|" between them.
 internal sealed class XPathUnion : XPathTerm

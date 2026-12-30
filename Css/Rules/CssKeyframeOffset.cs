@@ -1,8 +1,8 @@
 using System.Globalization;
 using System.Text;
-using Std.Html.Css.Syntax;
+using HyperText.Css.Syntax;
 
-namespace Std.Html.Css.Rules;
+namespace HyperText.Css.Rules;
 
 // The time of a step in an animation, or a place in a part of a timeline, such as "entry 25%".
 internal readonly struct CssKeyframeOffset

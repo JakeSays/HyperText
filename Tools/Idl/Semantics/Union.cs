@@ -5,9 +5,9 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Diagnostics.CodeAnalysis;
-using Std.Html.Idl.Text;
+using HyperText.Idl.Text;
 
-namespace Std.Html.Idl.Semantics;
+namespace HyperText.Idl.Semantics;
 
 /// <summary>
 /// <c>(A or B or C)</c>. At least two members, and they must be pairwise distinguishable — the rule

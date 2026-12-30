@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
-using Std.Html.Idl.Semantics;
+using HyperText.Idl.Semantics;
 
-namespace Std.Html.CodeGenerator;
+namespace HyperText.CodeGenerator;
 
 // Turns the attributes of SVG interfaces into C# properties. In the interfaces, their types are objects such as
 // SVGAnimatedLength, and in C#, they are values. The getters and setters call the methods of SvgElement.

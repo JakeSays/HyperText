@@ -1,11 +1,11 @@
 using System;
 using System.Collections.Immutable;
-using Std.Html.Css;
-using Std.Html.Css.Math;
-using Std.Html.Css.Syntax;
-using Std.Html.Css.Values;
+using HyperText.Css;
+using HyperText.Css.Math;
+using HyperText.Css.Syntax;
+using HyperText.Css.Values;
 
-namespace Std.Html.Style.Values;
+namespace HyperText.Style.Values;
 
 // Turns the stored values back into values of the parser, whose text is that of a computed style in a browser.
 internal static class StyleValueWriter

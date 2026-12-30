@@ -1,11 +1,11 @@
 using System;
 using System.Collections.Generic;
-using Std.Html.Css;
-using Std.Html.Css.Properties;
-using Std.Html.Css.Rules;
-using Std.Html.Dom;
+using HyperText.Css;
+using HyperText.Css.Properties;
+using HyperText.Css.Rules;
+using HyperText.Dom;
 
-namespace Std.Html.Editing.Formats;
+namespace HyperText.Editing.Formats;
 
 // Changes single properties in the "style" attribute of an element. All other properties stay exactly as they are, also those
 // that only other applications understand.

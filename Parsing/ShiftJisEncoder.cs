@@ -2,7 +2,7 @@ using System;
 using System.Buffers;
 using System.Text;
 
-namespace Std.Html.Parsing;
+namespace HyperText.Parsing;
 
 // Japanese, in the variant of Windows.
 internal sealed class ShiftJisEncoder : JapaneseEncoder

@@ -6,9 +6,9 @@
 using System;
 using System.Collections.Immutable;
 using System.Text;
-using Std.Html.Css.Syntax;
+using HyperText.Css.Syntax;
 
-namespace Std.Html.Css.Values;
+namespace HyperText.Css.Values;
 
 // The description of valid values in "@property", "@function" and "attr()", such as "<length> | auto".
 internal sealed class CssSyntax

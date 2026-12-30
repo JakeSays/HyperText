@@ -1,4 +1,4 @@
-namespace Std.Html.Style.Formulas;
+namespace HyperText.Style.Formulas;
 
 // The attributes of formulas that contain a length and are not the same as a property of CSS.
 internal enum FormulaAttribute

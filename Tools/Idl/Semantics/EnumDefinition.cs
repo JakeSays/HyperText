@@ -3,9 +3,9 @@
 
 using System.Collections.Immutable;
 using System.Diagnostics.CodeAnalysis;
-using Std.Html.Idl.Text;
+using HyperText.Idl.Text;
 
-namespace Std.Html.Idl.Semantics;
+namespace HyperText.Idl.Semantics;
 
 /// <summary>
 /// <c>enum Direction { "ltr", "rtl" };</c>. The values are strings and conversion is

@@ -1,12 +1,12 @@
 using System;
 using System.Collections.Generic;
-using Std.Html.Dom;
-using Std.Html.Dom.Elements;
-using Std.Html.Dom.MathMl;
-using Std.Html.Style.Rules;
-using Std.Html.Style.Selectors;
+using HyperText.Dom;
+using HyperText.Dom.Elements;
+using HyperText.Dom.MathMl;
+using HyperText.Style.Rules;
+using HyperText.Style.Selectors;
 
-namespace Std.Html.Style;
+namespace HyperText.Style;
 
 // Remembers which elements a change of the document can affect. Each entry stands for a whole subtree.
 internal sealed class StyleInvalidator : DocumentObserver

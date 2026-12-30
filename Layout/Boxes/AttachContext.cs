@@ -1,6 +1,6 @@
-using Std.Html.Layout.Styles;
+using HyperText.Layout.Styles;
 
-namespace Std.Html.Layout.Boxes;
+namespace HyperText.Layout.Boxes;
 
 // The place where the tree builder currently adds boxes. An element with "display: contents" shares it with its parent.
 internal sealed class AttachContext

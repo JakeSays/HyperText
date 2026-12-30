@@ -3,7 +3,7 @@ using System.Linq;
 using System.Reflection;
 using Xunit;
 
-namespace Std.Html.CodeGenerator.Tests;
+namespace HyperText.CodeGenerator.Tests;
 
 public sealed class GeneratorToolTests
 {

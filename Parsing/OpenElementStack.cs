@@ -27,10 +27,10 @@
 
 using System;
 using System.Diagnostics;
-using Std.Html.Dom;
-using Std.Html.Dom.Elements;
+using HyperText.Dom;
+using HyperText.Dom.Elements;
 
-namespace Std.Html.Parsing;
+namespace HyperText.Parsing;
 
 // The elements whose end tag is still to come, with the root at index 0 and the current element at the end. Blink
 // uses a linked list here.

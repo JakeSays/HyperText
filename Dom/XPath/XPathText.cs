@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace Std.Html.Dom.XPath;
+namespace HyperText.Dom.XPath;
 
 // The functions for text. By the standard, a character is a whole code point and not half of a surrogate pair.
 internal static class XPathText

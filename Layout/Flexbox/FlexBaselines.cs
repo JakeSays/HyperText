@@ -3,11 +3,11 @@
 // found in the LICENSE file.
 // Modifications Copyright (c) Jake Helfert.
 
-using Std.Html.Layout.Fragments;
-using Std.Html.Layout.Geometry;
-using Std.Html.Style;
+using HyperText.Layout.Fragments;
+using HyperText.Layout.Geometry;
+using HyperText.Style;
 
-namespace Std.Html.Layout.Flexbox;
+namespace HyperText.Layout.Flexbox;
 
 // Collects the baselines of a flexbox itself, which a line around it or a table cell needs.
 internal sealed class FlexBaselines

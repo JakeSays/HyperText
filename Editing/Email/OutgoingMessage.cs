@@ -1,13 +1,13 @@
 using System;
 using System.Collections.Generic;
 using System.Collections.Immutable;
-using Std.Html.Dom;
-using Std.Html.Editing.Commands;
-using Std.Html.Editing.Content;
-using Std.Html.Editing.Images;
-using Std.Html.Editing.Output;
+using HyperText.Dom;
+using HyperText.Editing.Commands;
+using HyperText.Editing.Content;
+using HyperText.Editing.Images;
+using HyperText.Editing.Output;
 
-namespace Std.Html.Editing.Email;
+namespace HyperText.Editing.Email;
 
 /// <summary>
 /// A finished message for sending or for saving. It never changes, so the user can go on writing. Building the mail out of its parts is

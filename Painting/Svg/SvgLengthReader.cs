@@ -1,11 +1,11 @@
 using System;
 using System.Collections.Generic;
 using System.Numerics;
-using Std.Html.Dom.Svg;
-using Std.Html.Style;
-using Std.Html.Style.Values;
+using HyperText.Dom.Svg;
+using HyperText.Style;
+using HyperText.Style.Values;
 
-namespace Std.Html.Painting.Svg;
+namespace HyperText.Painting.Svg;
 
 // Turns the lengths of one element into CSS pixels.
 internal readonly struct SvgLengthReader

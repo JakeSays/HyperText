@@ -1,4 +1,4 @@
-namespace Std.Html.Painting.Svg;
+namespace HyperText.Painting.Svg;
 
 // How much more the SVG images of a page can draw. Everything after that is missing, because a small file could otherwise contain billions of copies.
 internal sealed class ShapeBudget

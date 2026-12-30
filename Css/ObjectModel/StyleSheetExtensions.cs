@@ -1,10 +1,10 @@
 using System;
 using System.Runtime.CompilerServices;
-using Std.Html.Dom;
-using Std.Html.Dom.Elements;
-using Std.Html.Dom.Svg;
+using HyperText.Dom;
+using HyperText.Dom.Elements;
+using HyperText.Dom.Svg;
 
-namespace Std.Html.Css.ObjectModel;
+namespace HyperText.Css.ObjectModel;
 
 /// <summary>Adds the CSS in a document to its elements.</summary>
 public static class StyleSheetExtensions

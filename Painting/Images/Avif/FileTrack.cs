@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Collections.Immutable;
 
-namespace Std.Html.Painting.Images.Avif;
+namespace HyperText.Painting.Images.Avif;
 
 // An animation in an AVIF file, or its transparency
 internal sealed class FileTrack

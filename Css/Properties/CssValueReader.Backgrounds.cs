@@ -3,9 +3,9 @@
 // found in the LICENSE file.
 // Modifications Copyright (c) Jake Helfert.
 
-using Std.Html.Css.Values;
+using HyperText.Css.Values;
 
-namespace Std.Html.Css.Properties;
+namespace HyperText.Css.Properties;
 
 // The parts of backgrounds. A background can have several layers with a comma between them.
 internal sealed partial class CssValueReader

@@ -6,15 +6,15 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using Std.Html.Css;
-using Std.Html.Layout.Boxes;
-using Std.Html.Layout.Constraints;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Ruby;
-using Std.Html.Layout.Styles;
-using Std.Html.Layout.Text;
+using HyperText.Css;
+using HyperText.Layout.Boxes;
+using HyperText.Layout.Constraints;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Ruby;
+using HyperText.Layout.Styles;
+using HyperText.Layout.Text;
 
-namespace Std.Html.Layout.Inline;
+namespace HyperText.Layout.Inline;
 
 // Puts the parts of a line beside each other. The annotation of a ruby column is such a line, too.
 internal sealed class LineContentBuilder

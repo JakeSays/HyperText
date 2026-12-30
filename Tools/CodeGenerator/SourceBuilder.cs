@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace Std.Html.CodeGenerator;
+namespace HyperText.CodeGenerator;
 
 // Collects lines of C# and indents them by the depth of the open blocks.
 internal sealed class SourceBuilder

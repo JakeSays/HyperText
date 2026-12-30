@@ -4,7 +4,7 @@ using System.Collections.Immutable;
 using System.Linq;
 using System.Text;
 
-namespace Std.Html.Dom.XPath;
+namespace HyperText.Dom.XPath;
 
 // A function with its arguments. The parser has checked their number and kinds.
 internal sealed class XPathFunctionCall : XPathTerm

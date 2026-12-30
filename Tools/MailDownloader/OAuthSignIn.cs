@@ -10,7 +10,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using MailKit.Security;
 
-namespace Std.Html.MailDownloader;
+namespace HyperText.MailDownloader;
 
 // Signs in through the browser and keeps the tokens in memory only. The tokens are never revoked: Google
 // revokes access for a whole app registration, which would sign out other programs that share it.

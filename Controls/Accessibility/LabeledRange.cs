@@ -1,7 +1,7 @@
 using System;
-using Std.Html.Layout.Positions;
+using HyperText.Layout.Positions;
 
-namespace Std.Html.Controls.Accessibility;
+namespace HyperText.Controls.Accessibility;
 
 // A part of the text whose element has a label. In the names of the elements around it, the label replaces the text.
 internal readonly struct LabeledRange : IComparable<LabeledRange>

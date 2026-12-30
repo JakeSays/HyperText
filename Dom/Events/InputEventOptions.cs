@@ -1,6 +1,6 @@
 using System.Collections.Immutable;
 
-namespace Std.Html.Dom.Events;
+namespace HyperText.Dom.Events;
 
 /// <summary>The properties of a new <see cref="InputEvent" />.</summary>
 public sealed class InputEventOptions : UiEventOptions

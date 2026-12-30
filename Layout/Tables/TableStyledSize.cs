@@ -4,12 +4,12 @@
 // Modifications Copyright (c) Jake Helfert.
 
 using System;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Styles;
-using Std.Html.Style;
-using Std.Html.Style.Values;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Styles;
+using HyperText.Style;
+using HyperText.Style.Values;
 
-namespace Std.Html.Layout.Tables;
+namespace HyperText.Layout.Tables;
 
 // The width that the style of a cell or column defines, with borders and paddings.
 internal readonly struct TableStyledSize

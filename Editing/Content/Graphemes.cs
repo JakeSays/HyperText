@@ -2,9 +2,9 @@ using System;
 using System.Buffers;
 using System.Globalization;
 using System.Text;
-using Std.Html.Layout.Text;
+using HyperText.Layout.Text;
 
-namespace Std.Html.Editing.Content;
+namespace HyperText.Editing.Content;
 
 // Finds the characters as a user counts them. An emoji can consist of many code units.
 internal static class Graphemes

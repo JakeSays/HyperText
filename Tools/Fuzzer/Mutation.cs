@@ -1,4 +1,4 @@
-namespace Std.Html.Fuzzer;
+namespace HyperText.Fuzzer;
 
 // The ways to change the input.
 internal enum Mutation

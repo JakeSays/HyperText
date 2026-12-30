@@ -1,4 +1,4 @@
-namespace Std.Html.Layout.Grids;
+namespace HyperText.Layout.Grids;
 
 // What the sizes of the tracks are for.
 internal enum SizingConstraint : byte

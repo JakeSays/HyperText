@@ -4,12 +4,12 @@
 // Modifications Copyright (c) Jake Helfert.
 
 using System;
-using Std.Html.Css.Properties;
-using Std.Html.Css.Rules;
-using Std.Html.Css.Selectors;
-using Std.Html.Css.Syntax;
+using HyperText.Css.Properties;
+using HyperText.Css.Rules;
+using HyperText.Css.Selectors;
+using HyperText.Css.Syntax;
 
-namespace Std.Html.Css.Conditions;
+namespace HyperText.Css.Conditions;
 
 // Reads the condition of "@supports" and finds out whether it is true. The result is null if there is an error.
 internal sealed class CssSupportsParser

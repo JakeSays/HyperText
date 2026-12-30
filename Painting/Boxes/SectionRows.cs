@@ -4,11 +4,11 @@
 // Modifications Copyright (c) Jake Helfert.
 
 using System.Collections.Generic;
-using Std.Html.Layout.Boxes;
-using Std.Html.Layout.Fragments;
-using Std.Html.Layout.Geometry;
+using HyperText.Layout.Boxes;
+using HyperText.Layout.Fragments;
+using HyperText.Layout.Geometry;
 
-namespace Std.Html.Painting.Boxes;
+namespace HyperText.Painting.Boxes;
 
 // The rows of a table section that are on this page, for the borders between them
 internal sealed class SectionRows

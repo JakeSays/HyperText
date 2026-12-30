@@ -1,6 +1,6 @@
-using Std.Html.Dom;
+using HyperText.Dom;
 
-namespace Std.Html.Layout.Boxes;
+namespace HyperText.Layout.Boxes;
 
 // The part of the last tree that belongs to a text of the document. It stays the same object even if its characters change, because the
 // lines before and after the change still refer to it.

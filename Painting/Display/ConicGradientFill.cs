@@ -1,7 +1,7 @@
 using System.Collections.Immutable;
 using System.Numerics;
 
-namespace Std.Html.Painting.Display;
+namespace HyperText.Painting.Display;
 
 // A gradient around a point.
 internal sealed class ConicGradientFill : GradientFill

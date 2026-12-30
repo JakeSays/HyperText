@@ -1,4 +1,4 @@
-namespace Std.Html.Editing.Carets;
+namespace HyperText.Editing.Carets;
 
 // How far a key moves the caret
 internal enum CaretMovement

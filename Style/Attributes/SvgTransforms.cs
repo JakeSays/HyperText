@@ -1,11 +1,11 @@
 using System;
 using System.Collections.Immutable;
-using Std.Html.Css;
-using Std.Html.Css.Syntax;
-using Std.Html.Css.Values;
-using Std.Html.Dom.Svg;
+using HyperText.Css;
+using HyperText.Css.Syntax;
+using HyperText.Css.Values;
+using HyperText.Dom.Svg;
 
-namespace Std.Html.Style.Attributes;
+namespace HyperText.Style.Attributes;
 
 // Turns the attribute "transform" of SVG into a value of the property with the same name. The attribute has its own grammar.
 internal static class SvgTransforms

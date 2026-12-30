@@ -2,10 +2,10 @@ using System;
 using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Linq;
-using Std.Html.Dom.Events;
+using HyperText.Dom.Events;
 using Xunit;
 
-namespace Std.Html.Dom.Tests;
+namespace HyperText.Dom.Tests;
 
 // Each node has an ID, and the shadow tree of "host" is: #root(p.box(slot.slot) b.inner). The host contains i.child.
 public sealed class ShadowEventTests

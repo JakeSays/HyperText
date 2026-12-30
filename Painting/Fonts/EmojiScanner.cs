@@ -1,7 +1,7 @@
 using System;
-using Std.Html.Layout.Text;
+using HyperText.Layout.Text;
 
-namespace Std.Html.Painting.Fonts;
+namespace HyperText.Painting.Fonts;
 
 // Finds the parts of a text that are colorful pictures. A picture can consist of several characters, and some characters are only
 // pictures together with others. The rules are those of Unicode Technical Standard 51, as Chromium applies them.

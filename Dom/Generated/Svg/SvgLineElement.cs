@@ -1,6 +1,6 @@
 // CodeGenerator produced this file from SVG.idl and ElementClasses.txt. Change them and run the tool again.
 
-namespace Std.Html.Dom.Svg;
+namespace HyperText.Dom.Svg;
 
 /// <summary>A straight line.</summary>
 public sealed partial class SvgLineElement : SvgGeometryElement

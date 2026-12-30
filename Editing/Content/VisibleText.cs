@@ -1,10 +1,10 @@
 using System.Collections.Generic;
 using System.Text;
-using Std.Html.Css;
-using Std.Html.Dom;
-using Text = Std.Html.Dom.Text;
+using HyperText.Css;
+using HyperText.Dom;
+using Text = HyperText.Dom.Text;
 
-namespace Std.Html.Editing.Content;
+namespace HyperText.Editing.Content;
 
 // The characters of a paragraph that the user sees. Spaces that disappear in the layout are left out. In contrast to the editor of
 // spaces, this does not change the document.

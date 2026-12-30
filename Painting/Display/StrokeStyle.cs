@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Immutable;
 
-namespace Std.Html.Painting.Display;
+namespace HyperText.Painting.Display;
 
 // How to draw a line along a path.
 internal sealed class StrokeStyle

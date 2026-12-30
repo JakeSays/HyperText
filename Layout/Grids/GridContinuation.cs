@@ -5,10 +5,10 @@
 
 using System.Collections.Generic;
 using System.Collections.Immutable;
-using Std.Html.Css;
-using Std.Html.Layout.Gaps;
+using HyperText.Css;
+using HyperText.Layout.Gaps;
 
-namespace Std.Html.Layout.Grids;
+namespace HyperText.Layout.Grids;
 
 // What a grid needs for its first page and to continue on the next one
 internal sealed class GridContinuation

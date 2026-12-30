@@ -1,9 +1,9 @@
 using System;
-using Std.Html.Css;
-using Std.Html.Css.Values;
-using Std.Html.Layout.Text;
+using HyperText.Css;
+using HyperText.Css.Values;
+using HyperText.Layout.Text;
 
-namespace Std.Html.Painting.Fonts;
+namespace HyperText.Painting.Fonts;
 
 // The property "font-size-adjust": a certain part of the letters gets the same size in all fonts, for example the height of "x".
 internal sealed class SizeAdjustment

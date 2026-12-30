@@ -5,9 +5,9 @@
 
 using System;
 using System.Collections.Generic;
-using Std.Html.Css.Syntax;
+using HyperText.Css.Syntax;
 
-namespace Std.Html.Css.Math;
+namespace HyperText.Css.Math;
 
 // Creates the parts of a calculation in their simplest form. A result of null means that the types of the operands do not
 // fit together.

@@ -4,13 +4,13 @@
 // Modifications Copyright (c) Jake Helfert.
 
 using System;
-using Std.Html.Css;
-using Std.Html.Css.Colors;
-using Std.Html.Painting.Display;
-using Std.Html.Style;
-using Std.Html.Style.Values;
+using HyperText.Css;
+using HyperText.Css.Colors;
+using HyperText.Painting.Display;
+using HyperText.Style;
+using HyperText.Style.Values;
 
-namespace Std.Html.Painting.Boxes;
+namespace HyperText.Painting.Boxes;
 
 // One side of a border
 internal readonly struct BorderEdge

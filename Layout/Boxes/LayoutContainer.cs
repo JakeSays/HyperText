@@ -1,12 +1,12 @@
 using System;
 using System.Collections.Generic;
-using Std.Html.Css;
-using Std.Html.Css.Selectors;
-using Std.Html.Dom;
-using Std.Html.Style;
-using Std.Html.Style.Values;
+using HyperText.Css;
+using HyperText.Css.Selectors;
+using HyperText.Dom;
+using HyperText.Style;
+using HyperText.Style.Values;
 
-namespace Std.Html.Layout.Boxes;
+namespace HyperText.Layout.Boxes;
 
 // A part of the box tree with content.
 internal abstract class LayoutContainer : LayoutNode

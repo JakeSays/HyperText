@@ -1,11 +1,11 @@
 using System.Drawing;
-using Std.Html.Editing.Commands;
-using Std.Html.Editing.Paragraphs;
-using Std.Html.Editing.State;
-using Std.Html.Editing.Formats;
+using HyperText.Editing.Commands;
+using HyperText.Editing.Formats;
+using HyperText.Editing.Paragraphs;
+using HyperText.Editing.State;
 using Xunit;
 
-namespace Std.Html.Editing.Tests.Tables;
+namespace HyperText.Editing.Tests.Tables;
 
 // The selected cells are a rectangle, as in word processors. The cells between them in the markup do not matter.
 public sealed class CellRangeTests

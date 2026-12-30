@@ -1,16 +1,16 @@
 using System;
 using System.Collections.Generic;
 using System.Text;
-using Std.Html.Css.Values;
-using Std.Html.Dom;
-using Std.Html.Dom.Addresses;
-using Std.Html.Dom.Svg;
-using Std.Html.Layout.Boxes;
-using Std.Html.Painting.Fonts;
-using Std.Html.Painting.Images;
-using Std.Html.Style;
+using HyperText.Css.Values;
+using HyperText.Dom;
+using HyperText.Dom.Addresses;
+using HyperText.Dom.Svg;
+using HyperText.Layout.Boxes;
+using HyperText.Painting.Fonts;
+using HyperText.Painting.Images;
+using HyperText.Style;
 
-namespace Std.Html.Painting.Svg;
+namespace HyperText.Painting.Svg;
 
 // Finds the elements that values such as "url(#gradient)" and "url(shapes.svg#filter)" refer to. All scenes of a page share this object.
 internal sealed class SvgReferenceFinder

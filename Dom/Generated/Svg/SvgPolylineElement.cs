@@ -1,9 +1,9 @@
 // CodeGenerator produced this file from SVG.idl and ElementClasses.txt. Change them and run the tool again.
 
 using System.Collections.Immutable;
-using Std.Html.Dom.Geometry;
+using HyperText.Dom.Geometry;
 
-namespace Std.Html.Dom.Svg;
+namespace HyperText.Dom.Svg;
 
 /// <summary>Several connected lines.</summary>
 public sealed partial class SvgPolylineElement : SvgGeometryElement

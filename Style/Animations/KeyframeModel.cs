@@ -5,15 +5,15 @@
 
 using System.Collections.Generic;
 using System.Linq;
-using Std.Html.Css;
-using Std.Html.Css.Properties;
-using Std.Html.Css.Rules;
-using Std.Html.Css.Values;
-using Std.Html.Dom;
-using Std.Html.Style.Animations.Timelines;
-using Std.Html.Style.Values;
+using HyperText.Css;
+using HyperText.Css.Properties;
+using HyperText.Css.Rules;
+using HyperText.Css.Values;
+using HyperText.Dom;
+using HyperText.Style.Animations.Timelines;
+using HyperText.Style.Values;
 
-namespace Std.Html.Style.Animations;
+namespace HyperText.Style.Animations;
 
 // The steps of an "@keyframes" rule for each property. The rule only contains some of the properties in each step.
 internal sealed class KeyframeModel

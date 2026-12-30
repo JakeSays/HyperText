@@ -2,9 +2,9 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
-using Std.Html.Fuzzer.Styles;
+using HyperText.Fuzzer.Styles;
 
-namespace Std.Html.Fuzzer;
+namespace HyperText.Fuzzer;
 
 // Runs all cases on several threads, and notices a case that never ends.
 internal sealed class FuzzSession

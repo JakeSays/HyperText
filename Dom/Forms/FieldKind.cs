@@ -1,4 +1,4 @@
-namespace Std.Html.Dom.Forms;
+namespace HyperText.Dom.Forms;
 
 // The types of the "input" element.
 internal enum FieldKind

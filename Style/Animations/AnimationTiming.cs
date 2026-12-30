@@ -1,7 +1,7 @@
 using System;
-using Std.Html.Css;
+using HyperText.Css;
 
-namespace Std.Html.Style.Animations;
+namespace HyperText.Style.Animations;
 
 // When an animation starts, how long it lasts, and how often it repeats. The rules are those of Web Animations.
 internal sealed class AnimationTiming : IEquatable<AnimationTiming>

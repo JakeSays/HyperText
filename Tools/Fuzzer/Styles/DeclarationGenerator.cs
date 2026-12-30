@@ -1,10 +1,10 @@
 using System;
 using System.Collections.Generic;
 using System.Text;
-using Std.Html.Css;
-using Std.Html.Css.Rules;
+using HyperText.Css;
+using HyperText.Css.Rules;
 
-namespace Std.Html.Fuzzer.Styles;
+namespace HyperText.Fuzzer.Styles;
 
 // Creates rules with random declarations. Every property occurs, and many of the values are valid.
 internal sealed class DeclarationGenerator

@@ -1,7 +1,7 @@
 using System.Collections.Immutable;
-using Std.Html.Painting.Geometry;
+using HyperText.Painting.Geometry;
 
-namespace Std.Html.Painting.Filters;
+namespace HyperText.Painting.Filters;
 
 // Replaces the value of each channel with the one in a table.
 internal sealed class ColorTableFilter : PaintFilter

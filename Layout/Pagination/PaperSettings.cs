@@ -1,7 +1,7 @@
-using Std.Html.Layout.Geometry;
-using Std.Html.Style.Pagination;
+using HyperText.Layout.Geometry;
+using HyperText.Style.Pagination;
 
-namespace Std.Html.Layout.Pagination;
+namespace HyperText.Layout.Pagination;
 
 // The settings of the host for the pages. All sizes are in CSS pixels, 96 for an inch.
 internal sealed class PaperSettings

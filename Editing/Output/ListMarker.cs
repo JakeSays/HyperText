@@ -1,6 +1,6 @@
-using Std.Html.Dom.Elements;
+using HyperText.Dom.Elements;
 
-namespace Std.Html.Editing.Output;
+namespace HyperText.Editing.Output;
 
 // An item of a list around a paragraph
 internal readonly struct ListMarker

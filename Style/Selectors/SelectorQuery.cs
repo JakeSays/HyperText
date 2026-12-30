@@ -1,8 +1,8 @@
-using Std.Html.Css;
-using Std.Html.Css.Selectors;
-using Std.Html.Dom;
+using HyperText.Css;
+using HyperText.Css.Selectors;
+using HyperText.Dom;
 
-namespace Std.Html.Style.Selectors;
+namespace HyperText.Style.Selectors;
 
 // Selectors that a caller passes as a text. Their result does not depend on the mouse, because only the viewer knows about it.
 internal sealed class SelectorQuery

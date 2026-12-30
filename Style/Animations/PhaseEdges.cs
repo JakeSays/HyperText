@@ -1,6 +1,6 @@
 using System;
 
-namespace Std.Html.Style.Animations;
+namespace HyperText.Style.Animations;
 
 // The ends of an animation that do not belong to it anymore, so that only "animation-fill-mode" decides about them
 [Flags]

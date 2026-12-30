@@ -1,8 +1,8 @@
 using System.Collections.Immutable;
-using Std.Html.Css.Selectors;
-using Std.Html.Css.Syntax;
+using HyperText.Css.Selectors;
+using HyperText.Css.Syntax;
 
-namespace Std.Html.Css.Rules;
+namespace HyperText.Css.Rules;
 
 // Rules for one part of the document: "@scope (.card) to (.content) { … }".
 internal sealed class CssScopeRule : CssGroupRule

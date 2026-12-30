@@ -7,7 +7,7 @@ using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Linq;
 
-namespace Std.Html.Idl.Semantics;
+namespace HyperText.Idl.Semantics;
 
 /// <summary>
 /// The extended attributes written on one declaration, in source order, with the lookups everything

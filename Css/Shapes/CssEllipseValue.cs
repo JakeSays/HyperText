@@ -1,7 +1,7 @@
 using System.Text;
-using Std.Html.Css.Values;
+using HyperText.Css.Values;
 
-namespace Std.Html.Css.Shapes;
+namespace HyperText.Css.Shapes;
 
 // A circle or an ellipse, such as "circle(50px at 10px 20px)".
 internal sealed class CssEllipseValue : CssValue

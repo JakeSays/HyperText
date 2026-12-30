@@ -6,9 +6,9 @@
 using System;
 using System.Collections.Immutable;
 using System.Diagnostics;
-using Std.Html.Layout.Geometry;
+using HyperText.Layout.Geometry;
 
-namespace Std.Html.Layout.Text;
+namespace HyperText.Layout.Text;
 
 // The glyphs of a text in one direction, and the positions of the characters in it.
 internal sealed partial class ShapedText

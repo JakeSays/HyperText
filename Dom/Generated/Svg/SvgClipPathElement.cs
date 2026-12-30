@@ -2,7 +2,7 @@
 
 using System.Collections.Immutable;
 
-namespace Std.Html.Dom.Svg;
+namespace HyperText.Dom.Svg;
 
 /// <summary>A shape that cuts off the parts of other elements outside of it.</summary>
 public sealed partial class SvgClipPathElement : SvgElement

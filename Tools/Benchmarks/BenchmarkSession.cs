@@ -3,7 +3,7 @@ using System.Diagnostics;
 using System.Globalization;
 using System.IO;
 
-namespace Std.Html.Benchmarks;
+namespace HyperText.Benchmarks;
 
 // Repeats each operation and reports the fastest round. The others include the work of the compiler and of other programs.
 internal sealed class BenchmarkSession

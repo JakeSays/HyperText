@@ -1,7 +1,7 @@
 using System;
 using System.IO;
 
-namespace Std.Html.CodeGenerator.Tests;
+namespace HyperText.CodeGenerator.Tests;
 
 // A new empty directory next to the test program. It is deleted with everything in it at the end of a test.
 public sealed class ScratchDirectory : IDisposable

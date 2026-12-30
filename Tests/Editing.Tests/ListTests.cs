@@ -1,9 +1,9 @@
-using Std.Html.Editing.Commands;
-using Std.Html.Editing.Paragraphs;
-using Std.Html.Editing.State;
+using HyperText.Editing.Commands;
+using HyperText.Editing.Paragraphs;
+using HyperText.Editing.State;
 using Xunit;
 
-namespace Std.Html.Editing.Tests;
+namespace HyperText.Editing.Tests;
 
 public sealed class ListTests
 {

@@ -1,7 +1,7 @@
 // Copyright (c) Jake Helfert
 // Licensed under the MIT License.
 
-namespace Std.Html.Idl.Semantics;
+namespace HyperText.Idl.Semantics;
 
 /// <summary><c>boolean</c>. Named <c>Bool</c> to stay clear of <c>System.Boolean</c>.</summary>
 internal sealed class Bool : PrimitiveType

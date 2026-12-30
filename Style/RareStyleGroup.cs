@@ -1,6 +1,6 @@
-using Std.Html.Style.Values;
+using HyperText.Style.Values;
 
-namespace Std.Html.Style;
+namespace HyperText.Style;
 
 internal sealed partial class RareStyleGroup
 {

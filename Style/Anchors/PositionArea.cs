@@ -4,11 +4,11 @@
 // Modifications Copyright (c) Jake Helfert.
 
 using System;
-using Std.Html.Css;
-using Std.Html.Css.Properties;
-using Std.Html.Css.Values;
+using HyperText.Css;
+using HyperText.Css.Properties;
+using HyperText.Css.Values;
 
-namespace Std.Html.Style.Anchors;
+namespace HyperText.Style.Anchors;
 
 // The property "position-area": which of the nine areas in and around an anchor a box can use. The start is the left or the top side here.
 internal readonly struct PositionArea

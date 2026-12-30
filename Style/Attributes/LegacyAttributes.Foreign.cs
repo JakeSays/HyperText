@@ -1,16 +1,16 @@
 using System;
 using System.Collections.Frozen;
 using System.Collections.Generic;
-using Std.Html.Css;
-using Std.Html.Css.Properties;
-using Std.Html.Css.Shapes;
-using Std.Html.Css.Syntax;
-using Std.Html.Css.Values;
-using Std.Html.Dom;
-using Std.Html.Dom.Svg;
-using Std.Html.Style.Formulas;
+using HyperText.Css;
+using HyperText.Css.Properties;
+using HyperText.Css.Shapes;
+using HyperText.Css.Syntax;
+using HyperText.Css.Values;
+using HyperText.Dom;
+using HyperText.Dom.Svg;
+using HyperText.Style.Formulas;
 
-namespace Std.Html.Style.Attributes;
+namespace HyperText.Style.Attributes;
 
 // The attributes of SVG and MathML that are the same as properties of CSS.
 internal static partial class LegacyAttributes

@@ -8,9 +8,9 @@ using System.Buffers;
 using System.Collections.Generic;
 using System.Text;
 using HarfBuzzSharp;
-using Std.Html.Layout.Text;
+using HyperText.Layout.Text;
 
-namespace Std.Html.Painting.Fonts;
+namespace HyperText.Painting.Fonts;
 
 // Divides a text into parts with the same script, one after the other. Punctuation and spaces belong to the text around them, and both brackets of a
 // pair have the same script.

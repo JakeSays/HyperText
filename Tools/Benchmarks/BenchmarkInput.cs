@@ -2,11 +2,11 @@ using System;
 using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Threading;
-using Std.Html.Dom;
-using Std.Html.Fuzzer;
-using Std.Html.Parsing;
+using HyperText.Dom;
+using HyperText.Fuzzer;
+using HyperText.Parsing;
 
-namespace Std.Html.Benchmarks;
+namespace HyperText.Benchmarks;
 
 // The messages with their trees, and the operations to measure. Each operation leaves the trees as they were.
 internal sealed class BenchmarkInput

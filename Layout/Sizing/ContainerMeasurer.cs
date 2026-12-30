@@ -1,13 +1,13 @@
 using System.Collections.Generic;
-using Std.Html.Dom;
-using Std.Html.Layout.Boxes;
-using Std.Html.Layout.Fragments;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Scrolling;
-using Std.Html.Layout.Styles;
-using Std.Html.Style.Containers;
+using HyperText.Dom;
+using HyperText.Layout.Boxes;
+using HyperText.Layout.Fragments;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Scrolling;
+using HyperText.Layout.Styles;
+using HyperText.Style.Containers;
 
-namespace Std.Html.Layout.Sizing;
+namespace HyperText.Layout.Sizing;
 
 // Finds the sizes and the scroll positions of the elements that conditions of "@container" relate to.
 internal sealed class ContainerMeasurer

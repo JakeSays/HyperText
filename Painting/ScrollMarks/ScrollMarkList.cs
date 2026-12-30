@@ -1,8 +1,8 @@
 using System.Collections.Generic;
-using Std.Html.Layout.Boxes;
-using Std.Html.Style;
+using HyperText.Layout.Boxes;
+using HyperText.Style;
 
-namespace Std.Html.Painting.ScrollMarks;
+namespace HyperText.Painting.ScrollMarks;
 
 // All scroll marks of a group, of which one is the current mark. If the box is missing, these are the links in an element with the property "scroll-target-group".
 internal sealed class ScrollMarkList

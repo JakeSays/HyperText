@@ -1,7 +1,7 @@
 using System.Text;
-using Std.Html.Css.Colors;
+using HyperText.Css.Colors;
 
-namespace Std.Html.Css.Values;
+namespace HyperText.Css.Values;
 
 // Black or white, depending on which one is easier to read on another color.
 internal sealed class CssContrastColorValue : CssValue

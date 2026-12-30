@@ -1,6 +1,6 @@
-using Std.Html.Painting.Fonts.Web;
+using HyperText.Painting.Fonts.Web;
 
-namespace Std.Html.Painting.Fonts;
+namespace HyperText.Painting.Fonts;
 
 // One of the fonts that a style lists: an installed font, or one of a style sheet.
 internal sealed class FontCandidate

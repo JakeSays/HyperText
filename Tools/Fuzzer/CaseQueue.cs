@@ -1,6 +1,6 @@
 using System.Threading;
 
-namespace Std.Html.Fuzzer;
+namespace HyperText.Fuzzer;
 
 // Distributes the case numbers to the threads.
 internal sealed class CaseQueue

@@ -1,20 +1,20 @@
 using System.Collections.Generic;
 using System.Numerics;
-using Std.Html.Css;
-using Std.Html.Dom;
-using Std.Html.Dom.Geometry;
-using Std.Html.Dom.Svg;
-using Std.Html.Layout.Boxes;
-using Std.Html.Layout.Fragments;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Pagination;
-using Std.Html.Painting.Fonts;
-using Std.Html.Painting.Geometry;
-using Std.Html.Painting.Layers;
-using Std.Html.Painting.Pages;
-using Std.Html.Style;
+using HyperText.Css;
+using HyperText.Dom;
+using HyperText.Dom.Geometry;
+using HyperText.Dom.Svg;
+using HyperText.Layout.Boxes;
+using HyperText.Layout.Fragments;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Pagination;
+using HyperText.Painting.Fonts;
+using HyperText.Painting.Geometry;
+using HyperText.Painting.Layers;
+using HyperText.Painting.Pages;
+using HyperText.Style;
 
-namespace Std.Html.Painting.Svg;
+namespace HyperText.Painting.Svg;
 
 // The SVG images of a page. They can refer to each other, for example for gradients.
 internal sealed class SvgScene

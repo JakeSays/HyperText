@@ -1,6 +1,6 @@
 using System;
 
-namespace Std.Html.Dom;
+namespace HyperText.Dom;
 
 /// <summary>Where one node is, seen from another one. Several values can be true at once.</summary>
 [Flags]

@@ -1,6 +1,6 @@
 using System.Collections.Immutable;
 
-namespace Std.Html.Fuzzer.Styles;
+namespace HyperText.Fuzzer.Styles;
 
 // Texts that have special rules in the tokenizer or the parsers of CSS. Each character stands for one byte.
 internal static class StylePieces

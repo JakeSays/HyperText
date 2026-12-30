@@ -1,8 +1,8 @@
 using System;
 using System.Numerics;
-using Std.Html.Painting.Geometry;
+using HyperText.Painting.Geometry;
 
-namespace Std.Html.Painting.Display;
+namespace HyperText.Painting.Display;
 
 // An image or a gradient that repeats in both directions.
 internal sealed class PatternFill : PaintFill

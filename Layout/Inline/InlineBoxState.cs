@@ -4,13 +4,13 @@
 // Modifications Copyright (c) Jake Helfert.
 
 using System.Collections.Generic;
-using Std.Html.Css;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Styles;
-using Std.Html.Layout.Text;
-using Std.Html.Style;
+using HyperText.Css;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Styles;
+using HyperText.Layout.Text;
+using HyperText.Style;
 
-namespace Std.Html.Layout.Inline;
+namespace HyperText.Layout.Inline;
 
 // An element that is open at the current place of the line, or the line itself.
 internal sealed class InlineBoxState

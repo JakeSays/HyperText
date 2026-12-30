@@ -1,11 +1,11 @@
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using Std.Html.Idl;
-using Std.Html.Idl.Diagnostics;
-using Std.Html.Idl.Semantics;
+using HyperText.Idl;
+using HyperText.Idl.Diagnostics;
+using HyperText.Idl.Semantics;
 
-namespace Std.Html.CodeGenerator;
+namespace HyperText.CodeGenerator;
 
 // The interfaces from the published IDL files, complete with their partial definitions and mixins.
 internal sealed class InterfaceSet

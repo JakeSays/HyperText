@@ -4,10 +4,10 @@
 // Modifications Copyright (c) Jake Helfert.
 
 using System;
-using Std.Html.Css.Syntax;
-using Std.Html.Css.Values;
+using HyperText.Css.Syntax;
+using HyperText.Css.Values;
 
-namespace Std.Html.Css.Properties;
+namespace HyperText.Css.Properties;
 
 // Reads the values of properties. One object reads all values of a style sheet.
 //

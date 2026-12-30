@@ -1,7 +1,7 @@
 // Copyright (c) Jake Helfert
 // Licensed under the MIT License.
 
-namespace Std.Html.Idl.Semantics;
+namespace HyperText.Idl.Semantics;
 
 /// <summary><c>Uint8ClampedArray</c>: 8-bit unsigned elements, clamped rather than wrapped on
 /// conversion.</summary>

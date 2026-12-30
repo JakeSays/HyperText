@@ -1,12 +1,12 @@
 using System;
 using System.Collections.Generic;
-using Std.Html.Dom;
-using Std.Html.Editing.Commands;
-using Std.Html.Editing.Content;
-using Std.Html.Editing.Formats;
-using Std.Html.Editing.Paragraphs;
+using HyperText.Dom;
+using HyperText.Editing.Commands;
+using HyperText.Editing.Content;
+using HyperText.Editing.Formats;
+using HyperText.Editing.Paragraphs;
 
-namespace Std.Html.Editing.Output;
+namespace HyperText.Editing.Output;
 
 // Creates a copy of a message that only consists of plain lines, and of quotes around lines with signs for them. It contains exactly what
 // the reader of a plain text gets. The signature and the original remain parts of their own.

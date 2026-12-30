@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 
-namespace Std.Html.Layout.Text;
+namespace HyperText.Layout.Text;
 
 // Finds the line breaking class of a character. The table is only read when the first text needs it.
 internal sealed class LineBreakClasses

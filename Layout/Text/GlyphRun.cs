@@ -1,6 +1,6 @@
 using System;
 
-namespace Std.Html.Layout.Text;
+namespace HyperText.Layout.Text;
 
 // Neighboring glyphs of the same font. Their order is from left to right.
 internal sealed class GlyphRun

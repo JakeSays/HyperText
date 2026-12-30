@@ -1,14 +1,14 @@
 using System.Collections.Generic;
-using Std.Html.Css;
-using Std.Html.Dom;
-using Std.Html.Dom.Elements;
-using Std.Html.Dom.MathMl;
-using Std.Html.Dom.Svg;
-using Std.Html.Style;
-using Std.Html.Style.Environment;
-using Std.Html.Style.Rules;
+using HyperText.Css;
+using HyperText.Dom;
+using HyperText.Dom.Elements;
+using HyperText.Dom.MathMl;
+using HyperText.Dom.Svg;
+using HyperText.Style;
+using HyperText.Style.Environment;
+using HyperText.Style.Rules;
 
-namespace Std.Html.Editing.Content;
+namespace HyperText.Editing.Content;
 
 // Finds the meaning of the nodes of a message for editing. This depends on computed styles and not on the kinds of the elements,
 // because a message can use any element for any purpose.

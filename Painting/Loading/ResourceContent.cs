@@ -1,6 +1,6 @@
 using System;
 
-namespace Std.Html.Painting.Loading;
+namespace HyperText.Painting.Loading;
 
 /// <summary>A file that the application has loaded.</summary>
 public sealed class ResourceContent

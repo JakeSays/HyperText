@@ -5,9 +5,9 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Diagnostics.CodeAnalysis;
-using Std.Html.Idl.Text;
+using HyperText.Idl.Text;
 
-namespace Std.Html.Idl.Syntax;
+namespace HyperText.Idl.Syntax;
 
 /// <summary>
 /// One parsed file — the grammar's <c>Definitions</c> start symbol, which the spec calls an IDL

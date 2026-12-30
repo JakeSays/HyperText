@@ -1,8 +1,8 @@
 using System.Text;
-using Std.Html.Css.Colors;
-using Std.Html.Css.Syntax;
+using HyperText.Css.Colors;
+using HyperText.Css.Syntax;
 
-namespace Std.Html.Css.Values;
+namespace HyperText.Css.Values;
 
 // A shadow of a box or of text, such as "red 1px 2px 3px".
 internal sealed class CssShadowValue : CssValue

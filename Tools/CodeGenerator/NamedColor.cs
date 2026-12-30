@@ -1,4 +1,4 @@
-namespace Std.Html.CodeGenerator;
+namespace HyperText.CodeGenerator;
 
 internal sealed class NamedColor
 {

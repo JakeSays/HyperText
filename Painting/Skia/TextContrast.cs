@@ -1,10 +1,10 @@
 using System;
 using System.Collections.Generic;
 using System.Numerics;
+using HyperText.Painting.Display;
 using SkiaSharp;
-using Std.Html.Painting.Display;
 
-namespace Std.Html.Painting.Skia;
+namespace HyperText.Painting.Skia;
 
 // Changes the strength of letters to that in Chrome. Skia makes the soft edges of letters stronger or weaker, depending on the
 // brightness of the text. Chrome on Linux uses settings that nearly leave the edges as they are, and Chrome on Windows twice the

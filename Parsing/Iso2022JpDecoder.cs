@@ -1,7 +1,7 @@
 using System;
 using System.Diagnostics;
 
-namespace Std.Html.Parsing;
+namespace HyperText.Parsing;
 
 // Japanese in bytes below 0x80, a common encoding for mail. Escape sequences select the character set for what follows.
 internal sealed class Iso2022JpDecoder

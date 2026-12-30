@@ -1,6 +1,6 @@
-using Std.Html.Layout.Geometry;
+using HyperText.Layout.Geometry;
 
-namespace Std.Html.Layout.Tables;
+namespace HyperText.Layout.Tables;
 
 // The result of the first layout of a cell, which only serves to find the height of its row.
 internal readonly struct TableCellMeasurement

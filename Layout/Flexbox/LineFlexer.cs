@@ -5,9 +5,9 @@
 
 using System;
 using System.Collections.Generic;
-using Std.Html.Layout.Geometry;
+using HyperText.Layout.Geometry;
 
-namespace Std.Html.Layout.Flexbox;
+namespace HyperText.Layout.Flexbox;
 
 // Distributes the free space of a line to its items, or removes the missing space from them. The size of each item has
 // limits, so this can need several rounds.

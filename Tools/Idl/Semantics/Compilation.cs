@@ -3,7 +3,7 @@
 
 using System.Collections.Immutable;
 
-namespace Std.Html.Idl.Semantics;
+namespace HyperText.Idl.Semantics;
 
 /// <summary>
 /// The result of analysing a set of documents together: every declaration that survived, and the

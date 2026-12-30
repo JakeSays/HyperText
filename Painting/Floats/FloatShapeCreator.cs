@@ -29,25 +29,25 @@
 using System;
 using System.Numerics;
 using System.Runtime.CompilerServices;
+using HyperText.Css;
+using HyperText.Css.Properties;
+using HyperText.Css.Shapes;
+using HyperText.Css.Values;
+using HyperText.Layout.Boxes;
+using HyperText.Layout.Floats;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Styles;
+using HyperText.Painting.Backgrounds;
+using HyperText.Painting.Boxes;
+using HyperText.Painting.Display;
+using HyperText.Painting.Effects;
+using HyperText.Painting.Geometry;
+using HyperText.Painting.Images;
+using HyperText.Painting.Skia;
+using HyperText.Style.Values;
 using SkiaSharp;
-using Std.Html.Css;
-using Std.Html.Css.Properties;
-using Std.Html.Css.Shapes;
-using Std.Html.Css.Values;
-using Std.Html.Layout.Boxes;
-using Std.Html.Layout.Floats;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Styles;
-using Std.Html.Painting.Backgrounds;
-using Std.Html.Painting.Boxes;
-using Std.Html.Painting.Display;
-using Std.Html.Painting.Effects;
-using Std.Html.Painting.Geometry;
-using Std.Html.Painting.Images;
-using Std.Html.Painting.Skia;
-using Std.Html.Style.Values;
 
-namespace Std.Html.Painting.Floats;
+namespace HyperText.Painting.Floats;
 
 // Creates the shapes of floating boxes from the property "shape-outside". Each box keeps its shape, because its lines have several layouts.
 internal sealed class FloatShapeCreator : FloatShapeFactory

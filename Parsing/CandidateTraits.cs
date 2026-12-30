@@ -15,7 +15,7 @@
 
 using System;
 
-namespace Std.Html.Parsing;
+namespace HyperText.Parsing;
 
 // Properties of an encoding that call for special treatment by the detector.
 [Flags]

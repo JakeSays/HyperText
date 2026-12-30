@@ -1,4 +1,4 @@
-namespace Std.Html.Dom.Events;
+namespace HyperText.Dom.Events;
 
 /// <summary>The effect of dropping content.</summary>
 public enum DropEffect

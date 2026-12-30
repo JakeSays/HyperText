@@ -1,6 +1,6 @@
-using Std.Html.Dom.Elements;
+using HyperText.Dom.Elements;
 
-namespace Std.Html.Dom.Forms;
+namespace HyperText.Dom.Forms;
 
 /// <summary>A live list of form fields with the same name, usually a group of radio buttons.</summary>
 public sealed class RadioNodeList : NodeList

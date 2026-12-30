@@ -1,6 +1,6 @@
 using System.Collections.Immutable;
 
-namespace Std.Html.Painting.Display;
+namespace HyperText.Painting.Display;
 
 // Colors that change from one place to another.
 internal abstract class GradientFill : PaintFill

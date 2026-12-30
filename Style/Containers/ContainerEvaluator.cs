@@ -1,12 +1,12 @@
 using System;
-using Std.Html.Css;
-using Std.Html.Css.Conditions;
-using Std.Html.Css.Properties;
-using Std.Html.Css.Values;
-using Std.Html.Style.Anchors;
-using Std.Html.Style.Environment;
+using HyperText.Css;
+using HyperText.Css.Conditions;
+using HyperText.Css.Properties;
+using HyperText.Css.Values;
+using HyperText.Style.Anchors;
+using HyperText.Style.Environment;
 
-namespace Std.Html.Style.Containers;
+namespace HyperText.Style.Containers;
 
 // Tests the size and the state of a container.
 internal sealed class ContainerEvaluator : FeatureEvaluator

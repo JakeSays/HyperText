@@ -1,7 +1,7 @@
 using System.Buffers;
 using System.Text;
 
-namespace Std.Html.Parsing;
+namespace HyperText.Parsing;
 
 // An encoding for bytes that are not text. Each one from 0x80 on has a private character.
 internal sealed class UserDefinedEncoder : CharacterEncoder

@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 
-namespace Std.Html.CodeGenerator;
+namespace HyperText.CodeGenerator;
 
 // Generates the enum of the character encodings, and the class that finds an encoding by its label.
 internal sealed class EncodingLabelGenerator
@@ -23,7 +23,7 @@ internal sealed class EncodingLabelGenerator
     {
         var source = new SourceBuilder();
         AppendOrigin(source);
-        source.AppendLine("namespace Std.Html.Parsing;");
+        source.AppendLine("namespace HyperText.Parsing;");
         source.AppendEmptyLine();
         source.AppendLine("// The character encodings that browsers support.");
         source.AppendLine($"internal enum {EnumType}");
@@ -43,7 +43,7 @@ internal sealed class EncodingLabelGenerator
         AppendOrigin(source);
         source.AppendLine("using System;");
         source.AppendEmptyLine();
-        source.AppendLine("namespace Std.Html.Parsing;");
+        source.AppendLine("namespace HyperText.Parsing;");
         source.AppendEmptyLine();
         source.AppendLine($"internal static class {ClassName}");
         source.OpenBlock();

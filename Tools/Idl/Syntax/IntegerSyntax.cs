@@ -2,9 +2,9 @@
 // Licensed under the MIT License.
 
 using System.Diagnostics.CodeAnalysis;
-using Std.Html.Idl.Text;
+using HyperText.Idl.Text;
 
-namespace Std.Html.Idl.Syntax;
+namespace HyperText.Idl.Syntax;
 
 /// <summary><c>short</c>, <c>long</c> or <c>long long</c>, optionally <c>unsigned</c>.</summary>
 internal sealed class IntegerSyntax : TypeSyntax

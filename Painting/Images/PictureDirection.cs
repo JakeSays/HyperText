@@ -2,7 +2,7 @@ using System;
 using System.Numerics;
 using SkiaSharp;
 
-namespace Std.Html.Painting.Images;
+namespace HyperText.Painting.Images;
 
 // How the pixels in a file have to be turned or mirrored. A camera stores in the file how the user held it.
 internal static class PictureDirection

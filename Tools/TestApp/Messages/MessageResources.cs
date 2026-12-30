@@ -3,10 +3,10 @@ using System.IO;
 using System.Net.Http;
 using System.Threading;
 using System.Threading.Tasks;
+using HyperText.Painting.Loading;
 using MimeKit;
-using Std.Html.Painting.Loading;
 
-namespace Std.Html.TestApp.Messages;
+namespace HyperText.TestApp.Messages;
 
 // Hands out the files that a message contains. Files from the internet need the permission of the user.
 internal sealed class MessageResources : ResourceProvider

@@ -1,4 +1,4 @@
-namespace Std.Html.Dom.Events;
+namespace HyperText.Dom.Events;
 
 /// <summary>One text or file of a <see cref="DataTransfer" />.</summary>
 public sealed class DataTransferItem

@@ -1,4 +1,4 @@
-namespace Std.Html.Parsing;
+namespace HyperText.Parsing;
 
 internal enum HtmlTokenKind
 {

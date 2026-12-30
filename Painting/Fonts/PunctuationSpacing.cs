@@ -6,9 +6,9 @@
 using System;
 using System.Collections.Generic;
 using HarfBuzzSharp;
-using Std.Html.Layout.Text;
+using HyperText.Layout.Text;
 
-namespace Std.Html.Painting.Fonts;
+namespace HyperText.Painting.Fonts;
 
 // Finds the punctuation marks of a text that lose the empty half of their square, because another one is beside them or because they are at the edge
 // of a line. See https://drafts.csswg.org/css-text-4/#text-spacing-trim-property. The feature "chws" of a font does the same, but few fonts have it,

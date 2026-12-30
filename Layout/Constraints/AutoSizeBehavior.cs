@@ -1,4 +1,4 @@
-namespace Std.Html.Layout.Constraints;
+namespace HyperText.Layout.Constraints;
 
 // What the size "auto" means for a box. The container decides on that.
 internal enum AutoSizeBehavior : byte

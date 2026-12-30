@@ -16,7 +16,7 @@
 using System;
 using System.Text;
 
-namespace Std.Html.Parsing;
+namespace HyperText.Parsing;
 
 // Finds out whether a byte is part of a tag, a title or a script. Those often have another encoding than the text.
 internal static class TagTextScanner

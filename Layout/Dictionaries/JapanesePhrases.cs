@@ -7,7 +7,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Text;
 
-namespace Std.Html.Layout.Dictionaries;
+namespace HyperText.Layout.Dictionaries;
 
 // Finds the phrases in a Japanese text, for "word-break: auto-phrase".
 internal sealed class JapanesePhrases : IWordFinder

@@ -1,4 +1,4 @@
-namespace Std.Html.Dom;
+namespace HyperText.Dom;
 
 /// <summary>
 /// Lets foreach go over all nodes below a container in document order and allocates nothing. The loop must not remove

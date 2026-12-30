@@ -1,4 +1,4 @@
-namespace Std.Html.Dom.Events;
+namespace HyperText.Dom.Events;
 
 // What listeners can do with the content of a clipboard or drag event.
 internal enum DataTransferAccess

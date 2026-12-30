@@ -1,13 +1,13 @@
 using System;
 using System.Collections.Frozen;
 using System.Collections.Generic;
-using Std.Html.Css.Rules;
-using Std.Html.Layout.Boxes;
-using Std.Html.Style;
-using Std.Html.Style.Environment;
-using Std.Html.Style.Rules;
+using HyperText.Css.Rules;
+using HyperText.Layout.Boxes;
+using HyperText.Style;
+using HyperText.Style.Environment;
+using HyperText.Style.Rules;
 
-namespace Std.Html.Layout.Lists;
+namespace HyperText.Layout.Lists;
 
 // The counter styles of a document, together with those that every document has.
 internal sealed class CounterStyles

@@ -1,4 +1,4 @@
-namespace Std.Html.Dom;
+namespace HyperText.Dom;
 
 /// <summary>What the <c>hidden</c> attribute of an element says.</summary>
 public enum HiddenState

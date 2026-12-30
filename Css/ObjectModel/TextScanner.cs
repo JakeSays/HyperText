@@ -1,7 +1,7 @@
 using System;
-using Std.Html.Css.Syntax;
+using HyperText.Css.Syntax;
 
-namespace Std.Html.Css.ObjectModel;
+namespace HyperText.Css.ObjectModel;
 
 // Finds places in the text of a style sheet that the parser does not remember.
 internal static class TextScanner

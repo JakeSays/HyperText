@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace Std.Html.CodeGenerator;
+namespace HyperText.CodeGenerator;
 
 // Reads the special properties of SVG. A line looks like "SVGFEConvolveMatrixElement.orderX | order first | 3".
 internal static class SvgMemberReader

@@ -1,7 +1,7 @@
 using System.Text;
-using Std.Html.Css.Values;
+using HyperText.Css.Values;
 
-namespace Std.Html.Css.Shapes;
+namespace HyperText.Css.Shapes;
 
 // What an arc of "shape()" has besides its end.
 internal sealed class CssShapeArc

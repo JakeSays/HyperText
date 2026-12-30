@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using SkiaSharp;
 
-namespace Std.Html.Painting.Fonts;
+namespace HyperText.Painting.Fonts;
 
 // The widths of the glyphs in a font with a certain size, as Skia draws them
 internal sealed class GlyphSizes

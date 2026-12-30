@@ -1,4 +1,4 @@
-namespace Std.Html.Benchmarks;
+namespace HyperText.Benchmarks;
 
 // What to measure
 internal enum BenchmarkKind

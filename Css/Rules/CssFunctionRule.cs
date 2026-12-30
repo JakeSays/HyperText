@@ -1,8 +1,8 @@
 using System.Collections.Immutable;
-using Std.Html.Css.Syntax;
-using Std.Html.Css.Values;
+using HyperText.Css.Syntax;
+using HyperText.Css.Values;
 
-namespace Std.Html.Css.Rules;
+namespace HyperText.Css.Rules;
 
 // A function of the author: "@function --double(--x <length>) returns <length> { result: calc(var(--x) * 2) }".
 internal sealed class CssFunctionRule : CssGroupRule

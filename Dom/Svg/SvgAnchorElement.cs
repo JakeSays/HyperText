@@ -1,6 +1,6 @@
-using Std.Html.Dom.Events;
+using HyperText.Dom.Events;
 
-namespace Std.Html.Dom.Svg;
+namespace HyperText.Dom.Svg;
 
 public sealed partial class SvgAnchorElement
 {

@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Immutable;
 
-namespace Std.Html.Painting.Images.Avif;
+namespace HyperText.Painting.Images.Avif;
 
 // Everything that is necessary to decode the picture or the animation of an AVIF file
 internal sealed class AvifPicture

@@ -5,7 +5,7 @@ using Avalonia.Input;
 using Avalonia.Media;
 using Xunit;
 
-namespace Std.Html.Controls.Tests.Editor;
+namespace HyperText.Controls.Tests.Editor;
 
 // The look of the caret. It is at the start of the only line, which consists of spaces with a width of about 12 pixels.
 public sealed class CaretTests

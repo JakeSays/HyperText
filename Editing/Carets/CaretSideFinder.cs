@@ -5,10 +5,10 @@
 
 using System;
 using System.Collections.Generic;
-using Std.Html.Layout.Fragments;
-using Std.Html.Layout.Inline;
+using HyperText.Layout.Fragments;
+using HyperText.Layout.Inline;
 
-namespace Std.Html.Editing.Carets;
+namespace HyperText.Editing.Carets;
 
 // Finds the place of the caret where texts with different directions meet. The paragraph goes on at the end of a text, even if the text has the
 // other direction. Otherwise, the caret would jump to the other side of the text with every space, which follows the paragraph.

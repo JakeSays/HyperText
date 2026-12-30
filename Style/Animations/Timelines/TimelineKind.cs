@@ -1,4 +1,4 @@
-namespace Std.Html.Style.Animations.Timelines;
+namespace HyperText.Style.Animations.Timelines;
 
 // What moves an animation forward if the scroll position decides about it instead of the time
 internal enum TimelineKind

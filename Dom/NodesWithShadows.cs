@@ -1,4 +1,4 @@
-namespace Std.Html.Dom;
+namespace HyperText.Dom;
 
 // Goes over a node and everything below it, including shadow trees. A shadow tree comes directly after its element, in
 // front of the children. The contents of templates are not a part of this order.

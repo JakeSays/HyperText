@@ -1,6 +1,6 @@
 using System;
 
-namespace Std.Html.Dom;
+namespace HyperText.Dom;
 
 /// <summary>The name of an element. <see cref="Document.GetElementName(MarkupNamespace, ReadOnlySpan{char})" /> creates or finds it.</summary>
 public sealed class ElementName : IEquatable<ElementName>

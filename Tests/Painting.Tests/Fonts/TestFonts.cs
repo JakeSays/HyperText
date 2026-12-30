@@ -1,7 +1,7 @@
 using System;
 using System.IO;
 
-namespace Std.Html.Painting.Tests.Fonts;
+namespace HyperText.Painting.Tests.Fonts;
 
 // Small fonts from the Web Platform Tests. Their letters are as wide as their size or a little wider.
 internal static class TestFonts

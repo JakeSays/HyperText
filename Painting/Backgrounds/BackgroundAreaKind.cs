@@ -1,4 +1,4 @@
-namespace Std.Html.Painting.Backgrounds;
+namespace HyperText.Painting.Backgrounds;
 
 // How the place of a background relates to its images
 internal enum BackgroundAreaKind : byte

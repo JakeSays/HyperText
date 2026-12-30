@@ -1,9 +1,9 @@
 using System;
-using Std.Html.Dom;
-using Std.Html.Dom.Elements;
-using Std.Html.Editing.Commands;
+using HyperText.Dom;
+using HyperText.Dom.Elements;
+using HyperText.Editing.Commands;
 
-namespace Std.Html.Editing.Content;
+namespace HyperText.Editing.Content;
 
 // Counts how many elements are inside of each other. The parser of the reader only allows a certain number, and moves deeper elements to other
 // places. Replies add levels to the original, so long conversations come close to the limit.

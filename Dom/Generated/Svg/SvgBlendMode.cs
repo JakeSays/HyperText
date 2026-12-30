@@ -1,6 +1,6 @@
 // CodeGenerator produced this file from SvgKeywords.txt. Change that file and run the tool again.
 
-namespace Std.Html.Dom.Svg;
+namespace HyperText.Dom.Svg;
 
 /// <summary>The rule for the colors of two images on top of each other.</summary>
 public enum SvgBlendMode

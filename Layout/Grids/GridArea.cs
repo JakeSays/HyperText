@@ -1,6 +1,6 @@
 using System;
 
-namespace Std.Html.Layout.Grids;
+namespace HyperText.Layout.Grids;
 
 // A rectangle in a grid.
 internal readonly struct GridArea : IEquatable<GridArea>

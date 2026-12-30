@@ -2,9 +2,9 @@ using System;
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Linq;
-using Std.Html.Dom.Geometry;
+using HyperText.Dom.Geometry;
 
-namespace Std.Html.Dom.Svg;
+namespace HyperText.Dom.Svg;
 
 // Reads and creates the values of attributes that do not have a type of their own. A single error makes the whole text
 // invalid, and the result is null then.

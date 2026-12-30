@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 
-namespace Std.Html.CodeGenerator;
+namespace HyperText.CodeGenerator;
 
 // Reads the list of element classes. A line looks like "HTMLImageElement | ImageElement | img | | An image."
 internal static class ElementClassReader

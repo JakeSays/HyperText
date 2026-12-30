@@ -8,10 +8,10 @@ using System;
 using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Numerics;
-using Std.Html.Dom.Svg;
-using Std.Html.Painting.Geometry;
+using HyperText.Dom.Svg;
+using HyperText.Painting.Geometry;
 
-namespace Std.Html.Painting.Svg;
+namespace HyperText.Painting.Svg;
 
 // Finds the places and the directions for the symbols at a shape. There is one for each command of the path.
 internal sealed class SvgMarkerFinder

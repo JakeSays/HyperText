@@ -1,6 +1,6 @@
 using System;
 
-namespace Std.Html.Layout.Geometry;
+namespace HyperText.Layout.Geometry;
 
 // A size along the lines ("inline") and across them ("block"). For horizontal text, these are the width and the height.
 internal struct LogicalSize : IEquatable<LogicalSize>

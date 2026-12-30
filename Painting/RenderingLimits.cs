@@ -1,12 +1,12 @@
 using System;
-using Std.Html.Css;
-using Std.Html.Layout.Boxes;
-using Std.Html.Layout.Pagination;
-using Std.Html.Painting.Fonts;
-using Std.Html.Parsing;
-using Std.Html.Style;
+using HyperText.Css;
+using HyperText.Layout.Boxes;
+using HyperText.Layout.Pagination;
+using HyperText.Painting.Fonts;
+using HyperText.Parsing;
+using HyperText.Style;
 
-namespace Std.Html.Painting;
+namespace HyperText.Painting;
 
 /// <summary>
 /// Protects an application from documents that would need too much time or memory. The defaults are far beyond every usual document.

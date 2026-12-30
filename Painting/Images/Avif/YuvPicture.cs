@@ -1,6 +1,6 @@
 using System;
 
-namespace Std.Html.Painting.Images.Avif;
+namespace HyperText.Painting.Images.Avif;
 
 // A decoded picture that consists of brightness and color samples. The brightness is the plane 0, and the colors are the planes 1 and 2.
 internal abstract class YuvPicture : IDisposable

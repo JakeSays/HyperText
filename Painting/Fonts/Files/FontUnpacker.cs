@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.IO.Compression;
 
-namespace Std.Html.Painting.Fonts.Files;
+namespace HyperText.Painting.Fonts.Files;
 
 // Reads the tables of a font file in one of the formats for web pages. The rules for damaged files are those of Chrome.
 internal static class FontUnpacker

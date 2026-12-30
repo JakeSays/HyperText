@@ -1,6 +1,6 @@
 using System.Collections.Immutable;
 
-namespace Std.Html.Layout.Pagination;
+namespace HyperText.Layout.Pagination;
 
 // All pages of a document
 internal sealed class PageSequence

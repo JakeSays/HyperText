@@ -1,4 +1,4 @@
-namespace Std.Html.Controls.Accessibility;
+namespace HyperText.Controls.Accessibility;
 
 // What a screen reader does with an option of a list
 internal enum OptionAction

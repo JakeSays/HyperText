@@ -5,11 +5,11 @@
 // Modifications Copyright (c) Jake Helfert.
 
 using System.Numerics;
-using Std.Html.Css;
-using Std.Html.Painting.Display;
-using Std.Html.Style;
+using HyperText.Css;
+using HyperText.Painting.Display;
+using HyperText.Style;
 
-namespace Std.Html.Painting.Pages;
+namespace HyperText.Painting.Pages;
 
 // Saves ink on paper: usually, backgrounds are missing there, and light text becomes darker.
 internal sealed class PaperColors

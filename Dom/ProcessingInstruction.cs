@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Text;
 
-namespace Std.Html.Dom;
+namespace HyperText.Dom;
 
 /// <summary>A processing instruction, such as <c>&lt;?target data&gt;</c>.</summary>
 public sealed class ProcessingInstruction : CharacterData

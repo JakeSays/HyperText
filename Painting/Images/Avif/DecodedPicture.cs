@@ -1,6 +1,6 @@
 using System;
 
-namespace Std.Html.Painting.Images.Avif;
+namespace HyperText.Painting.Images.Avif;
 
 // A picture in the memory of the native decoder
 internal sealed unsafe class DecodedPicture : YuvPicture

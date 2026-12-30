@@ -3,9 +3,9 @@
 // found in the LICENSE file.
 // Modifications Copyright (c) Jake Helfert.
 
-using Std.Html.Css.Values;
+using HyperText.Css.Values;
 
-namespace Std.Html.Css.Properties;
+namespace HyperText.Css.Properties;
 
 // The alignment of the parts of flexible boxes, grids and blocks.
 internal sealed partial class CssValueReader

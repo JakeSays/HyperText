@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Immutable;
 using System.Linq;
-using Std.Html.Dom;
+using HyperText.Dom;
 
-namespace Std.Html.Style.Selectors;
+namespace HyperText.Style.Selectors;
 
 // What the mouse points at or presses: an element, and the parts of a form field around the place
 internal sealed class PointerTarget : IEquatable<PointerTarget>

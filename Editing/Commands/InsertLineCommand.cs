@@ -1,4 +1,4 @@
-namespace Std.Html.Editing.Commands;
+namespace HyperText.Editing.Commands;
 
 // Starts a new paragraph, or only a new line in the same one.
 internal sealed class InsertLineCommand : ContentCommand

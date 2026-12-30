@@ -8,13 +8,13 @@ using System;
 using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Numerics;
-using Std.Html.Css;
-using Std.Html.Dom.Svg;
-using Std.Html.Painting.Display;
-using Std.Html.Painting.Geometry;
-using Std.Html.Style;
+using HyperText.Css;
+using HyperText.Dom.Svg;
+using HyperText.Painting.Display;
+using HyperText.Painting.Geometry;
+using HyperText.Style;
 
-namespace Std.Html.Painting.Svg;
+namespace HyperText.Painting.Svg;
 
 // Creates the colors of a shape from the elements "linearGradient" and "radialGradient".
 internal static class SvgGradients

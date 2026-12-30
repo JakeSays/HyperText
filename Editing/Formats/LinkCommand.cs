@@ -1,13 +1,13 @@
 using System.Collections.Generic;
 using System.Text;
-using Std.Html.Dom;
-using Std.Html.Dom.Elements;
-using Std.Html.Editing.Commands;
-using Std.Html.Editing.Content;
-using Std.Html.Editing.Paragraphs;
-using Text = Std.Html.Dom.Text;
+using HyperText.Dom;
+using HyperText.Dom.Elements;
+using HyperText.Editing.Commands;
+using HyperText.Editing.Content;
+using HyperText.Editing.Paragraphs;
+using Text = HyperText.Dom.Text;
 
-namespace Std.Html.Editing.Formats;
+namespace HyperText.Editing.Formats;
 
 // Turns the selected text into a link, changes the link with the caret, or removes links.
 internal sealed class LinkCommand : ContentCommand

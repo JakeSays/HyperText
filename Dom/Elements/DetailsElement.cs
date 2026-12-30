@@ -1,7 +1,7 @@
 using System.Collections.Generic;
-using Std.Html.Dom.Popovers;
+using HyperText.Dom.Popovers;
 
-namespace Std.Html.Dom.Elements;
+namespace HyperText.Dom.Elements;
 
 // Details with the same name are a group, and only one of them can be open.
 public sealed partial class DetailsElement

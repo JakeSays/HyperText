@@ -3,7 +3,7 @@
 
 using System.Collections.Immutable;
 
-namespace Std.Html.Idl.Syntax;
+namespace HyperText.Idl.Syntax;
 
 /// <summary>
 /// A member of an interface, mixin or namespace body. As with definitions, the grammar pairs every

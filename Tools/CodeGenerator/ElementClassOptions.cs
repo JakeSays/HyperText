@@ -1,6 +1,6 @@
 using System;
 
-namespace Std.Html.CodeGenerator;
+namespace HyperText.CodeGenerator;
 
 [Flags]
 internal enum ElementClassOptions

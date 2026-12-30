@@ -1,7 +1,7 @@
 // Copyright (c) Jake Helfert
 // Licensed under the MIT License.
 
-namespace Std.Html.Idl.Semantics;
+namespace HyperText.Idl.Semantics;
 
 /// <summary><c>DataView</c>: a reader over a buffer, with no element type of its own.</summary>
 internal sealed class DataView : BufferType

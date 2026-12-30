@@ -1,9 +1,9 @@
 using System;
 using System.Linq;
-using Std.Html.Dom.Svg;
+using HyperText.Dom.Svg;
 using Xunit;
 
-namespace Std.Html.Dom.Tests;
+namespace HyperText.Dom.Tests;
 
 // Paths and distances along them. Many cases come from the Web Platform Tests, svg/path/interfaces.
 public sealed class SvgPathTests

@@ -1,4 +1,4 @@
-namespace Std.Html.Layout.Tables;
+namespace HyperText.Layout.Tables;
 
 // The rows that belong to a section of a table.
 internal readonly struct TableSectionPlan

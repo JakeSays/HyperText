@@ -6,9 +6,9 @@
 using System;
 using System.Collections.Generic;
 using System.Collections.Immutable;
-using Std.Html.Css.Syntax;
+using HyperText.Css.Syntax;
 
-namespace Std.Html.Css.Selectors;
+namespace HyperText.Css.Selectors;
 
 // Compound selectors, and the simple selectors other than pseudo-classes and pseudo-elements.
 internal sealed partial class CssSelectorParser

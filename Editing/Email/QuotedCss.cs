@@ -1,4 +1,4 @@
-namespace Std.Html.Editing.Email;
+namespace HyperText.Editing.Email;
 
 /// <summary>What happens to the CSS of the original in a reply or a forwarded message.</summary>
 public enum QuotedCss

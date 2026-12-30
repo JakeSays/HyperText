@@ -5,7 +5,6 @@
         <File Path="Directory.Build.props" />
         <File Path="Directory.Packages.props" />
         <File Path="global.json" />
-        <File Path="nuget.config" />
         <File Path="THIRD-PARTY-NOTICES.md" />
     </Folder>
     <Folder Name="/Tests/">
@@ -29,12 +28,12 @@
         <Project Path="Tools/MailDownloader/MailDownloader.csproj" />
         <Project Path="Tools/TestApp/TestApp.csproj" />
     </Folder>
-    <Project Path="Controls/Std.Html.Controls.csproj" />
-    <Project Path="Css/Std.Html.Css.csproj" />
-    <Project Path="Dom/Std.Html.Dom.csproj" />
-    <Project Path="Editing/Std.Html.Editing.csproj" />
-    <Project Path="Layout/Std.Html.Layout.csproj" />
-    <Project Path="Painting/Std.Html.Painting.csproj" />
-    <Project Path="Parsing/Std.Html.Parsing.csproj" />
-    <Project Path="Style/Std.Html.Style.csproj" />
+    <Project Path="Controls/HyperText.Controls.csproj" />
+    <Project Path="Css/HyperText.Css.csproj" />
+    <Project Path="Dom/HyperText.Dom.csproj" />
+    <Project Path="Editing/HyperText.Editing.csproj" />
+    <Project Path="Layout/HyperText.Layout.csproj" />
+    <Project Path="Painting/HyperText.Painting.csproj" />
+    <Project Path="Parsing/HyperText.Parsing.csproj" />
+    <Project Path="Style/HyperText.Style.csproj" />
 </Solution>

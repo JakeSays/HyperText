@@ -1,7 +1,7 @@
 // Copyright (c) Jake Helfert
 // Licensed under the MIT License.
 
-namespace Std.Html.Idl.Semantics;
+namespace HyperText.Idl.Semantics;
 
 /// <summary><c>unsigned short</c>, a 16-bit unsigned integer.</summary>
 internal sealed class UnsignedShort : IntegerType

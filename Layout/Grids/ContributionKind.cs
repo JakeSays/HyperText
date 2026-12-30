@@ -1,4 +1,4 @@
-namespace Std.Html.Layout.Grids;
+namespace HyperText.Layout.Grids;
 
 // The steps in which the content makes tracks larger. See https://drafts.csswg.org/css-grid-2/#algo-spanning-items.
 internal enum ContributionKind : byte

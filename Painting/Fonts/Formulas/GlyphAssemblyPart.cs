@@ -1,4 +1,4 @@
-namespace Std.Html.Painting.Fonts.Formulas;
+namespace HyperText.Painting.Fonts.Formulas;
 
 // One of the glyphs that a large operator consists of. All sizes are in pixels, along the direction in which the operator grows.
 internal readonly struct GlyphAssemblyPart

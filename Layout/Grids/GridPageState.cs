@@ -4,10 +4,10 @@
 // Modifications Copyright (c) Jake Helfert.
 
 using System.Collections.Generic;
-using Std.Html.Layout.Boxes;
-using Std.Html.Layout.Geometry;
+using HyperText.Layout.Boxes;
+using HyperText.Layout.Geometry;
 
-namespace Std.Html.Layout.Grids;
+namespace HyperText.Layout.Grids;
 
 // How far the layout of a grid on paper is. Each page changes a copy, because its layout can run several times.
 internal sealed class GridPageState

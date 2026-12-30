@@ -5,7 +5,7 @@
 
 using HarfBuzzSharp;
 
-namespace Std.Html.Painting.Fonts;
+namespace HyperText.Painting.Fonts;
 
 // Many punctuation marks and signs belong to several scripts, but most of their blocks in Unicode belong to a single one. This is a good hint for
 // the choice of a font.

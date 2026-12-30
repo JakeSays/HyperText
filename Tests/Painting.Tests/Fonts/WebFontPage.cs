@@ -1,16 +1,16 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using Std.Html.Layout.Fragments;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Inline;
-using Std.Html.Painting.Display;
-using Std.Html.Painting.Pages;
-using Std.Html.Parsing;
-using Std.Html.Style.Environment;
+using HyperText.Layout.Fragments;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Inline;
+using HyperText.Painting.Display;
+using HyperText.Painting.Pages;
+using HyperText.Parsing;
+using HyperText.Style.Environment;
 using Xunit;
 
-namespace Std.Html.Painting.Tests.Fonts;
+namespace HyperText.Painting.Tests.Fonts;
 
 // A page whose style sheets contain fonts. The test delivers the files.
 internal sealed class WebFontPage : IDisposable

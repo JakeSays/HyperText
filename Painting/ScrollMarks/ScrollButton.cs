@@ -1,13 +1,13 @@
 using System;
-using Std.Html.Css.Properties;
-using Std.Html.Layout.Boxes;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Scrolling;
-using Std.Html.Layout.Snapping;
-using Std.Html.Style;
-using Std.Html.Style.Selectors;
+using HyperText.Css.Properties;
+using HyperText.Layout.Boxes;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Scrolling;
+using HyperText.Layout.Snapping;
+using HyperText.Style;
+using HyperText.Style.Selectors;
 
-namespace Std.Html.Painting.ScrollMarks;
+namespace HyperText.Painting.ScrollMarks;
 
 // A button that scrolls an element by one page in a direction
 internal sealed class ScrollButton

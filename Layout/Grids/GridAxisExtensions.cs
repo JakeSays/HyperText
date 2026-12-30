@@ -1,6 +1,6 @@
-using Std.Html.Layout.Geometry;
+using HyperText.Layout.Geometry;
 
-namespace Std.Html.Layout.Grids;
+namespace HyperText.Layout.Grids;
 
 internal static class GridAxisExtensions
 {

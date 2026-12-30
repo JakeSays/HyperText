@@ -1,9 +1,9 @@
 using System.Collections.Immutable;
 using System.Text;
-using Std.Html.Css.Properties;
-using Std.Html.Css.Syntax;
+using HyperText.Css.Properties;
+using HyperText.Css.Syntax;
 
-namespace Std.Html.Css.Conditions;
+namespace HyperText.Css.Conditions;
 
 // The name of a container, a condition for it, or both.
 internal sealed class CssContainerQuery

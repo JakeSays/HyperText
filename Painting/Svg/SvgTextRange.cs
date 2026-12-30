@@ -1,6 +1,6 @@
-using Std.Html.Dom.Svg;
+using HyperText.Dom.Svg;
 
-namespace Std.Html.Painting.Svg;
+namespace HyperText.Painting.Svg;
 
 // The characters of an element in an SVG text.
 internal sealed class SvgTextRange

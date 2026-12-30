@@ -6,17 +6,17 @@
 using System;
 using System.Collections.Generic;
 using System.Collections.Immutable;
-using Std.Html.Css;
-using Std.Html.Dom;
-using Std.Html.Layout.Absolute;
-using Std.Html.Layout.Boxes;
-using Std.Html.Layout.Fragments;
-using Std.Html.Layout.Geometry;
-using Std.Html.Style;
-using Std.Html.Style.Anchors;
-using Std.Html.Style.Containers;
+using HyperText.Css;
+using HyperText.Dom;
+using HyperText.Layout.Absolute;
+using HyperText.Layout.Boxes;
+using HyperText.Layout.Fragments;
+using HyperText.Layout.Geometry;
+using HyperText.Style;
+using HyperText.Style.Anchors;
+using HyperText.Style.Containers;
 
-namespace Std.Html.Layout.Anchors;
+namespace HyperText.Layout.Anchors;
 
 // Finds the position of an absolute box that depends on anchors. If the box does not fit there, it can have other positions.
 internal sealed class AnchoredLayout

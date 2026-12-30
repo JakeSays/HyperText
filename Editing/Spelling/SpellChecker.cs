@@ -3,9 +3,9 @@ using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Threading;
-using Std.Html.Layout.Positions;
+using HyperText.Layout.Positions;
 
-namespace Std.Html.Editing.Spelling;
+namespace HyperText.Editing.Spelling;
 
 // Decides whether words are correct. If there are several languages, one of them is enough.
 internal sealed class SpellChecker

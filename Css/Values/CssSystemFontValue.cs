@@ -1,6 +1,6 @@
 using System.Text;
 
-namespace Std.Html.Css.Values;
+namespace HyperText.Css.Values;
 
 // A part of a font that the theme of the host defines, for example with "font: menu".
 internal sealed class CssSystemFontValue : CssValue

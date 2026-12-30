@@ -1,10 +1,10 @@
 using System;
 using System.Threading;
-using Std.Html.Dom;
-using Std.Html.Parsing;
+using HyperText.Dom;
+using HyperText.Parsing;
 using Xunit;
 
-namespace Std.Html.Fuzzer.Tests;
+namespace HyperText.Fuzzer.Tests;
 
 public sealed class TreeValidatorTests
 {

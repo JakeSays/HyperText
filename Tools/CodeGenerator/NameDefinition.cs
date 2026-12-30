@@ -1,6 +1,6 @@
 using System.Text;
 
-namespace Std.Html.CodeGenerator;
+namespace HyperText.CodeGenerator;
 
 // One tag or attribute, with the C# identifier for it: "http-equiv" becomes HttpEquiv.
 internal sealed class NameDefinition

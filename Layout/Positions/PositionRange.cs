@@ -1,6 +1,6 @@
-using Std.Html.Dom;
+using HyperText.Dom;
 
-namespace Std.Html.Layout.Positions;
+namespace HyperText.Layout.Positions;
 
 // Two positions in a document, in the order of the document
 internal readonly struct PositionRange

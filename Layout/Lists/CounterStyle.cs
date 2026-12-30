@@ -1,13 +1,13 @@
 using System;
 using System.Collections.Immutable;
 using System.Text;
-using Std.Html.Css;
-using Std.Html.Css.Rules;
-using Std.Html.Css.Values;
-using Std.Html.Layout.Boxes;
-using Std.Html.Layout.Text;
+using HyperText.Css;
+using HyperText.Css.Rules;
+using HyperText.Css.Values;
+using HyperText.Layout.Boxes;
+using HyperText.Layout.Text;
 
-namespace Std.Html.Layout.Lists;
+namespace HyperText.Layout.Lists;
 
 // Turns the number of a list item or of another counter into its text.
 internal sealed class CounterStyle

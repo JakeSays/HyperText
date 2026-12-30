@@ -4,12 +4,12 @@
 // Modifications Copyright (c) Jake Helfert.
 
 using System;
-using Std.Html.Css;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Styles;
-using Std.Html.Style;
+using HyperText.Css;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Styles;
+using HyperText.Style;
 
-namespace Std.Html.Layout.Tables;
+namespace HyperText.Layout.Tables;
 
 // A border between two cells, for "border-collapse: collapse". It comes from one side of a cell, row, column, section or table.
 internal readonly struct TableEdge

@@ -6,9 +6,9 @@
 using System;
 using System.Collections.Generic;
 using System.Collections.Immutable;
-using Std.Html.Css.Syntax;
+using HyperText.Css.Syntax;
 
-namespace Std.Html.Css.Math;
+namespace HyperText.Css.Math;
 
 // The two arguments of "calc-size()" in a form that allows to add two of them. The first one is a word such as "auto" or "any", or it is "100%".
 internal sealed class CssCalculatedSize

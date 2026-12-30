@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Immutable;
 
-namespace Std.Html.Painting.Images.Avif;
+namespace HyperText.Painting.Images.Avif;
 
 // The coded data of a single picture
 internal sealed class PictureSample

@@ -3,9 +3,9 @@ using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.IO;
 using System.Linq;
-using Std.Html.Idl.Semantics;
+using HyperText.Idl.Semantics;
 
-namespace Std.Html.CodeGenerator;
+namespace HyperText.CodeGenerator;
 
 // Generates one file for each element class, and the class that chooses among them. Members that do more than to show
 // an attribute are in the other part of each class.
@@ -41,11 +41,11 @@ internal sealed class ElementClassGenerator
         source.AppendLine($"// CodeGenerator produced this file from {DefinitionFile}. Change that file and run the tool again.");
         source.AppendEmptyLine();
         source.AppendLine("using System;");
-        source.AppendLine("using Std.Html.Dom.Elements;");
-        source.AppendLine("using Std.Html.Dom.MathMl;");
-        source.AppendLine("using Std.Html.Dom.Svg;");
+        source.AppendLine("using HyperText.Dom.Elements;");
+        source.AppendLine("using HyperText.Dom.MathMl;");
+        source.AppendLine("using HyperText.Dom.Svg;");
         source.AppendEmptyLine();
-        source.AppendLine("namespace Std.Html.Dom;");
+        source.AppendLine("namespace HyperText.Dom;");
         source.AppendEmptyLine();
         source.AppendLine("// Chooses the class of an element.");
         source.AppendLine($"internal static class {FactoryClass}");
@@ -165,7 +165,7 @@ internal sealed class ElementClassGenerator
         var hasGeometry = properties.Exists(property => Array.Exists(GeometryTypes, type => property.Type.Contains(type, StringComparison.Ordinal)));
         if (hasGeometry)
         {
-            source.AppendLine("using Std.Html.Dom.Geometry;");
+            source.AppendLine("using HyperText.Dom.Geometry;");
         }
 
         if (hasArrays || hasGeometry)

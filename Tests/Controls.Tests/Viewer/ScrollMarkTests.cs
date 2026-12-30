@@ -6,7 +6,7 @@ using Avalonia.Media;
 using Avalonia.Threading;
 using Xunit;
 
-namespace Std.Html.Controls.Tests.Viewer;
+namespace HyperText.Controls.Tests.Viewer;
 
 // Scroll buttons and scroll marks. The box is 200 pixels wide and 100 high, and contains four areas with this height in different colors. The marks are below it, and the buttons
 // beside it. All of them are 20 pixels wide and high.

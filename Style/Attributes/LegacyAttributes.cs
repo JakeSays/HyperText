@@ -1,12 +1,12 @@
-using Std.Html.Css;
-using Std.Html.Css.Values;
-using Std.Html.Dom;
-using Std.Html.Dom.Elements;
-using Std.Html.Dom.MathMl;
-using Std.Html.Dom.Svg;
-using Std.Html.Style.Cascade;
+using HyperText.Css;
+using HyperText.Css.Values;
+using HyperText.Dom;
+using HyperText.Dom.Elements;
+using HyperText.Dom.MathMl;
+using HyperText.Dom.Svg;
+using HyperText.Style.Cascade;
 
-namespace Std.Html.Style.Attributes;
+namespace HyperText.Style.Attributes;
 
 // Translates old attributes such as "bgcolor" and "cellpadding" into declarations. The rules are in the section "Rendering" of
 // the HTML Standard. Mail uses these attributes very often.

@@ -1,4 +1,4 @@
-namespace Std.Html.Dom.Svg;
+namespace HyperText.Dom.Svg;
 
 /// <summary>The unit of an angle.</summary>
 public enum AngleUnit

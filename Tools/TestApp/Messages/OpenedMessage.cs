@@ -1,10 +1,10 @@
 using System;
 using System.IO;
 using System.Net;
+using HyperText.Parsing;
 using MimeKit;
-using Std.Html.Parsing;
 
-namespace Std.Html.TestApp.Messages;
+namespace HyperText.TestApp.Messages;
 
 // The content of a file that the window displays.
 internal sealed class OpenedMessage

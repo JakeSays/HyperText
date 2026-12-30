@@ -1,13 +1,13 @@
 using System.Collections.Generic;
 using System.Linq;
-using Std.Html.Css;
-using Std.Html.Dom;
-using Std.Html.Dom.Elements;
-using Std.Html.Editing.Commands;
-using Std.Html.Editing.Content;
-using Std.Html.Editing.Formats;
+using HyperText.Css;
+using HyperText.Dom;
+using HyperText.Dom.Elements;
+using HyperText.Editing.Commands;
+using HyperText.Editing.Content;
+using HyperText.Editing.Formats;
 
-namespace Std.Html.Editing.Tables;
+namespace HyperText.Editing.Tables;
 
 // Sets the widths of all columns of a table. They are in percent if the width of the table depends on that of the message, and otherwise in pixels.
 internal sealed class ResizeColumnsCommand : ContentCommand

@@ -1,9 +1,9 @@
-using Std.Html.Css;
-using Std.Html.Style.Animations.Timelines;
-using Std.Html.Style.Values;
+using HyperText.Css;
+using HyperText.Style.Animations.Timelines;
+using HyperText.Style.Values;
 using Xunit;
 
-namespace Std.Html.Style.Tests.Animations.Timelines;
+namespace HyperText.Style.Tests.Animations.Timelines;
 
 // The parts of a timeline, such as "entry"
 public sealed class TimelineStateTests

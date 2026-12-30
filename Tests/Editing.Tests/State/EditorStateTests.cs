@@ -1,12 +1,12 @@
 using System.Collections.Generic;
 using System.Drawing;
-using Std.Html.Editing.Commands;
-using Std.Html.Editing.Formats;
-using Std.Html.Editing.Paragraphs;
-using Std.Html.Editing.State;
+using HyperText.Editing.Commands;
+using HyperText.Editing.Formats;
+using HyperText.Editing.Paragraphs;
+using HyperText.Editing.State;
 using Xunit;
 
-namespace Std.Html.Editing.Tests.State;
+namespace HyperText.Editing.Tests.State;
 
 public sealed class EditorStateTests
 {

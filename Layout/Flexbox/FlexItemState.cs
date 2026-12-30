@@ -1,4 +1,4 @@
-namespace Std.Html.Layout.Flexbox;
+namespace HyperText.Layout.Flexbox;
 
 // What the distribution of the free space did to an item.
 internal enum FlexItemState : byte

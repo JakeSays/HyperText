@@ -1,4 +1,4 @@
-namespace Std.Html.Painting.Images.Avif;
+namespace HyperText.Painting.Images.Avif;
 
 // How brightness and color samples become red, green and blue, with the numbers of the standard ITU-T H.273
 internal enum MatrixCoefficients

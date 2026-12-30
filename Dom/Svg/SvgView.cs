@@ -1,8 +1,8 @@
 using System.Text;
-using Std.Html.Dom.Addresses;
-using Std.Html.Dom.Geometry;
+using HyperText.Dom.Addresses;
+using HyperText.Dom.Geometry;
 
-namespace Std.Html.Dom.Svg;
+namespace HyperText.Dom.Svg;
 
 // The part of an SVG file that an address selects, for example "shapes.svg#part" or "shapes.svg#svgView(viewBox(0 0 10 10))".
 internal sealed class SvgView

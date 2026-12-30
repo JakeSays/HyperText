@@ -26,7 +26,7 @@
 // OF THE POSSIBILITY OF SUCH DAMAGE.
 // Modifications Copyright (c) Jake Helfert.
 
-namespace Std.Html.Painting.Floats;
+namespace HyperText.Painting.Floats;
 
 // The part of a row of pixels that a shape covers. The end is the first pixel after it.
 internal readonly struct PixelInterval

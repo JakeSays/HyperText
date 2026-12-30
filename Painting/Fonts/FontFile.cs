@@ -5,7 +5,7 @@ using System.IO;
 using System.Text;
 using SkiaSharp;
 
-namespace Std.Html.Painting.Fonts;
+namespace HyperText.Painting.Fonts;
 
 // Reads parts of a font file that Skia does not tell about.
 internal static class FontFile

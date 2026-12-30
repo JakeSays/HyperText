@@ -1,4 +1,4 @@
-namespace Std.Html.Style.Selectors;
+namespace HyperText.Style.Selectors;
 
 // The names of parts of form fields that have an older name, too
 internal static class FieldPartNames

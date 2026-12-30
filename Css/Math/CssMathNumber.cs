@@ -1,8 +1,8 @@
 using System.Text;
-using Std.Html.Css.Syntax;
-using Std.Html.Css.Values;
+using HyperText.Css.Syntax;
+using HyperText.Css.Values;
 
-namespace Std.Html.Css.Math;
+namespace HyperText.Css.Math;
 
 // A number in a calculation, which can have a unit. Units with a fixed size are converted to the canonical one.
 internal sealed class CssMathNumber : CssMathNode

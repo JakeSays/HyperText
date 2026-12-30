@@ -1,6 +1,6 @@
 using System.Collections.Immutable;
 
-namespace Std.Html.Dom.Events;
+namespace HyperText.Dom.Events;
 
 /// <summary>The properties of a new <see cref="TouchEvent" />.</summary>
 public sealed class TouchEventOptions : InputDeviceEventOptions

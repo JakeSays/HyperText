@@ -1,8 +1,8 @@
 using System.Linq;
-using Std.Html.Painting.Tests.Boxes;
+using HyperText.Painting.Tests.Boxes;
 using Xunit;
 
-namespace Std.Html.Painting.Tests.Text;
+namespace HyperText.Painting.Tests.Text;
 
 // Lines at texts with the property "text-decoration-inset". A text consists of tabs with a width of 10 pixels, and a thick red line goes through it. The
 // character "|" stands for a tab.

@@ -1,4 +1,4 @@
-namespace Std.Html.Painting.Loading;
+namespace HyperText.Painting.Loading;
 
 /// <summary>Whether a control displays all of a document, or whether its pages for printing contain everything.</summary>
 public enum LoadOutcome

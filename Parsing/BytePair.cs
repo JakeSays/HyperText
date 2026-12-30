@@ -1,4 +1,4 @@
-namespace Std.Html.Parsing;
+namespace HyperText.Parsing;
 
 // Two bytes of a text that say something about its encoding.
 internal readonly struct BytePair

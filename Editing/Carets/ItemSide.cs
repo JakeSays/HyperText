@@ -1,6 +1,6 @@
-using Std.Html.Layout.Inline;
+using HyperText.Layout.Inline;
 
-namespace Std.Html.Editing.Carets;
+namespace HyperText.Editing.Carets;
 
 // The left or the right edge of a text or box in a line.
 internal readonly struct ItemSide

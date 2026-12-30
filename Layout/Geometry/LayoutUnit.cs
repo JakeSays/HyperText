@@ -1,7 +1,7 @@
 using System;
 using System.Globalization;
 
-namespace Std.Html.Layout.Geometry;
+namespace HyperText.Layout.Geometry;
 
 // A length in 1/64 of a pixel. Comparisons are exact, and arithmetic stops at the limits, so absurd sizes in a document cannot
 // cause an overflow. The rounding of each operation is that of Chromium, because the same boxes need the same sizes.

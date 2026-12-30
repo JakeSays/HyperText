@@ -1,4 +1,4 @@
-namespace Std.Html.Layout.Text;
+namespace HyperText.Layout.Text;
 
 // Compares the glyphs of two texts.
 internal sealed partial class ShapedText

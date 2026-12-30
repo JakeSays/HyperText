@@ -1,6 +1,6 @@
 using System.Text;
 
-namespace Std.Html.Css.Selectors;
+namespace HyperText.Css.Selectors;
 
 // A single condition for an element, such as a class.
 internal abstract class CssSimpleSelector

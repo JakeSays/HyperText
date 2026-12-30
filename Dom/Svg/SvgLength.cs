@@ -1,6 +1,6 @@
 using System;
 
-namespace Std.Html.Dom.Svg;
+namespace HyperText.Dom.Svg;
 
 /// <summary>A length in an attribute of SVG, for example <c>50%</c>. The default value is 0.</summary>
 public readonly struct SvgLength : IEquatable<SvgLength>

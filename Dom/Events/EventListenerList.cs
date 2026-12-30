@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Immutable;
 
-namespace Std.Html.Dom.Events;
+namespace HyperText.Dom.Events;
 
 // The listeners of one target in the order in which they were added.
 internal sealed class EventListenerList

@@ -3,15 +3,15 @@
 // found in the LICENSE file.
 // Modifications Copyright (c) Jake Helfert.
 
-using Std.Html.Dom;
-using Std.Html.Layout.Boxes;
-using Std.Html.Layout.Constraints;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Sizing;
-using Std.Html.Layout.Styles;
-using Std.Html.Style;
+using HyperText.Dom;
+using HyperText.Layout.Boxes;
+using HyperText.Layout.Constraints;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Sizing;
+using HyperText.Layout.Styles;
+using HyperText.Style;
 
-namespace Std.Html.Layout.Tables;
+namespace HyperText.Layout.Tables;
 
 // How wide a cell can be.
 internal readonly struct TableCellSize

@@ -1,6 +1,6 @@
 using System.Globalization;
 
-namespace Std.Html.Dom.Forms;
+namespace HyperText.Dom.Forms;
 
 // The values that a field for numbers or dates allows: from a minimum to a maximum in steps of the same size. The class
 // calculates with decimal numbers, because a step such as 0.1 is not exact in binary form.

@@ -6,14 +6,14 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
-using Std.Html.Css;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Inline;
-using Std.Html.Layout.Styles;
-using Std.Html.Layout.Text;
-using Std.Html.Style;
+using HyperText.Css;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Inline;
+using HyperText.Layout.Styles;
+using HyperText.Layout.Text;
+using HyperText.Style;
 
-namespace Std.Html.Layout.Ruby;
+namespace HyperText.Layout.Ruby;
 
 // Finds out how far an annotation can hang over the text beside its column. See https://drafts.csswg.org/css-ruby/#ruby-overhang. As in Chrome, all
 // parts have their logical order here, because the result has an influence on the end of the line.

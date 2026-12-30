@@ -1,6 +1,6 @@
 using System;
 
-namespace Std.Html.Layout.Grids;
+namespace HyperText.Layout.Grids;
 
 // The sets of tracks that an item covers. The end does not belong to them.
 internal readonly struct SetSpan : IEquatable<SetSpan>

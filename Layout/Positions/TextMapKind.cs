@@ -1,4 +1,4 @@
-namespace Std.Html.Layout.Positions;
+namespace HyperText.Layout.Positions;
 
 // How some characters of the document relate to those of the layout.
 internal enum TextMapKind : byte

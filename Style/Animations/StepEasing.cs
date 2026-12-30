@@ -1,7 +1,7 @@
 using System;
-using Std.Html.Css;
+using HyperText.Css;
 
-namespace Std.Html.Style.Animations;
+namespace HyperText.Style.Animations;
 
 // Jumps in equal distances instead of a continuous change: "steps(3, jump-start)".
 internal sealed class StepEasing : EasingFunction

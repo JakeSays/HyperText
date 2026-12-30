@@ -1,8 +1,8 @@
-using Std.Html.Editing.Commands;
-using Std.Html.Editing.State;
+using HyperText.Editing.Commands;
+using HyperText.Editing.State;
 using Xunit;
 
-namespace Std.Html.Editing.Tests.Images;
+namespace HyperText.Editing.Tests.Images;
 
 public sealed class ImageCommandTests
 {

@@ -7,11 +7,11 @@ using System;
 using System.Collections.Generic;
 using System.Collections.Immutable;
 using HarfBuzzSharp;
-using Std.Html.Css;
-using Std.Html.Css.Rules;
-using Std.Html.Css.Values;
+using HyperText.Css;
+using HyperText.Css.Rules;
+using HyperText.Css.Values;
 
-namespace Std.Html.Painting.Fonts.Web;
+namespace HyperText.Painting.Fonts.Web;
 
 // Translates the property "font-variant-alternates" to the features of a font file. The property contains words, and the numbers for them come
 // from the rules "@font-feature-values", because each font has other ones.

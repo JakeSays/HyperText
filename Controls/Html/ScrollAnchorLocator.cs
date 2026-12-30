@@ -1,11 +1,11 @@
 using System.Runtime.CompilerServices;
-using Std.Html.Dom;
-using Std.Html.Layout.Boxes;
-using Std.Html.Layout.Fragments;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Inline;
+using HyperText.Dom;
+using HyperText.Layout.Boxes;
+using HyperText.Layout.Fragments;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Inline;
 
-namespace Std.Html.Controls.Html;
+namespace HyperText.Controls.Html;
 
 // Finds the place of a scroll anchor on another page.
 internal sealed class ScrollAnchorLocator

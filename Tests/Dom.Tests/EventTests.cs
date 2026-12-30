@@ -1,10 +1,10 @@
 using System;
 using System.Collections.Generic;
 using System.Threading;
-using Std.Html.Dom.Events;
+using HyperText.Dom.Events;
 using Xunit;
 
-namespace Std.Html.Dom.Tests;
+namespace HyperText.Dom.Tests;
 
 public sealed class EventTests
 {

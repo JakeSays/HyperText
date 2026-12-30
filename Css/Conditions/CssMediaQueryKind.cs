@@ -1,4 +1,4 @@
-namespace Std.Html.Css.Conditions;
+namespace HyperText.Css.Conditions;
 
 // The word in front of a media type.
 internal enum CssMediaQueryKind : byte

@@ -3,12 +3,12 @@
 // found in the LICENSE file.
 // Modifications Copyright (c) Jake Helfert.
 
-using Std.Html.Css;
-using Std.Html.Css.Syntax;
-using Std.Html.Css.Values;
-using Std.Html.Style.Values;
+using HyperText.Css;
+using HyperText.Css.Syntax;
+using HyperText.Css.Values;
+using HyperText.Style.Values;
 
-namespace Std.Html.Layout.Grids;
+namespace HyperText.Layout.Grids;
 
 // The size of a row or a column in the style: the smallest and the largest one. Each of them is a length or one of the words "auto",
 // "min-content" and "max-content".

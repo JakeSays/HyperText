@@ -1,11 +1,11 @@
 using System;
 using System.Diagnostics;
 using System.Threading;
+using HyperText.Painting.Images;
 using SkiaSharp;
-using Std.Html.Painting.Images;
 using Xunit;
 
-namespace Std.Html.Painting.Tests.Images;
+namespace HyperText.Painting.Tests.Images;
 
 public sealed class ImageAnimationTests
 {

@@ -4,15 +4,15 @@
 // Modifications Copyright (c) Jake Helfert.
 
 using System;
-using Std.Html.Css;
-using Std.Html.Layout.Boxes;
-using Std.Html.Layout.Fragments;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Styles;
-using Std.Html.Style;
-using Std.Html.Style.Values;
+using HyperText.Css;
+using HyperText.Layout.Boxes;
+using HyperText.Layout.Fragments;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Styles;
+using HyperText.Style;
+using HyperText.Style.Values;
 
-namespace Std.Html.Layout.Blocks;
+namespace HyperText.Layout.Blocks;
 
 // Finds the position of the content in a box that is higher than its content.
 internal static class ContentAlignments

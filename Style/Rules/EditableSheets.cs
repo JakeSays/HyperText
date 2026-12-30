@@ -1,11 +1,11 @@
 using System;
 using System.Collections.Generic;
 using System.Collections.Immutable;
-using Std.Html.Css.ObjectModel;
-using Std.Html.Css.Rules;
-using Std.Html.Dom;
+using HyperText.Css.ObjectModel;
+using HyperText.Css.Rules;
+using HyperText.Dom;
 
-namespace Std.Html.Style.Rules;
+namespace HyperText.Style.Rules;
 
 // The style sheets of a document as objects that an application can change
 internal sealed class EditableSheets

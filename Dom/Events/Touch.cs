@@ -1,4 +1,4 @@
-namespace Std.Html.Dom.Events;
+namespace HyperText.Dom.Events;
 
 /// <summary>One finger or pen on the screen, as a part of a <see cref="TouchEvent" />.</summary>
 public sealed class Touch

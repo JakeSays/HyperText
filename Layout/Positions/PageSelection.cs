@@ -1,11 +1,11 @@
 using System;
 using System.Collections.Generic;
-using Std.Html.Dom;
-using Std.Html.Layout.Boxes;
-using Std.Html.Layout.Inline;
-using Std.Html.Layout.Styles;
+using HyperText.Dom;
+using HyperText.Layout.Boxes;
+using HyperText.Layout.Inline;
+using HyperText.Layout.Styles;
 
-namespace Std.Html.Layout.Positions;
+namespace HyperText.Layout.Positions;
 
 // The part of a page between two positions, in terms of the layout
 internal sealed class PageSelection

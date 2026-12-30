@@ -1,9 +1,9 @@
 using System.Threading.Tasks;
 using Avalonia.Input;
-using Std.Html.Editing.Commands;
+using HyperText.Editing.Commands;
 using Xunit;
 
-namespace Std.Html.Controls.Tests.Editor;
+namespace HyperText.Controls.Tests.Editor;
 
 // Text that does not define a font gets the one of the host.
 public sealed class DefaultFontTests

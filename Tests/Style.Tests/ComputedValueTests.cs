@@ -4,7 +4,7 @@ using System.IO;
 using System.Linq;
 using Xunit;
 
-namespace Std.Html.Style.Tests;
+namespace HyperText.Style.Tests;
 
 public sealed class ComputedValueTests
 {

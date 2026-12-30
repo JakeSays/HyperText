@@ -1,10 +1,10 @@
 using System.Collections.Immutable;
 using System.Numerics;
-using Std.Html.Layout.Fragments;
-using Std.Html.Layout.Geometry;
-using Std.Html.Style;
+using HyperText.Layout.Fragments;
+using HyperText.Layout.Geometry;
+using HyperText.Style;
 
-namespace Std.Html.Layout.Pagination;
+namespace HyperText.Layout.Pagination;
 
 // A printed page. The document and the border of the page have a scale of their own, and everything else is in CSS pixels of the paper.
 internal sealed class PageFragment

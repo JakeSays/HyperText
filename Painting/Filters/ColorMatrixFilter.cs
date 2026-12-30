@@ -1,7 +1,7 @@
 using System.Collections.Immutable;
-using Std.Html.Painting.Geometry;
+using HyperText.Painting.Geometry;
 
-namespace Std.Html.Painting.Filters;
+namespace HyperText.Painting.Filters;
 
 // Calculates each channel of a color from all of them.
 internal sealed class ColorMatrixFilter : PaintFilter

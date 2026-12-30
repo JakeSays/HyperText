@@ -3,7 +3,7 @@
 // found in the LICENSE file.
 // Modifications Copyright (c) Jake Helfert.
 
-namespace Std.Html.Style.Animations;
+namespace HyperText.Style.Animations;
 
 // A Bézier curve from (0, 0) to (1, 1) with two other points between them: "cubic-bezier(0.25, 0.1, 0.25, 1)".
 internal sealed class CurveEasing : EasingFunction

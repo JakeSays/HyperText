@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace Std.Html.Css;
+namespace HyperText.Css;
 
 // The namespaces that a style sheet declares with "@namespace". A selector uses them through their prefixes.
 internal sealed class CssNamespaces

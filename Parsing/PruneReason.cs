@@ -1,4 +1,4 @@
-namespace Std.Html.Parsing;
+namespace HyperText.Parsing;
 
 // The point in a search at which the scores are updated and hopeless candidates are removed.
 internal enum PruneReason

@@ -4,21 +4,21 @@
 // Modifications Copyright (c) Jake Helfert.
 
 using System;
-using Std.Html.Css;
-using Std.Html.Css.Properties;
-using Std.Html.Layout.Anchors;
-using Std.Html.Layout.Boxes;
-using Std.Html.Layout.Constraints;
-using Std.Html.Layout.Fragmentation;
-using Std.Html.Layout.Fragments;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Scrolling;
-using Std.Html.Layout.Sizing;
-using Std.Html.Layout.Styles;
-using Std.Html.Style;
-using Std.Html.Style.Values;
+using HyperText.Css;
+using HyperText.Css.Properties;
+using HyperText.Layout.Anchors;
+using HyperText.Layout.Boxes;
+using HyperText.Layout.Constraints;
+using HyperText.Layout.Fragmentation;
+using HyperText.Layout.Fragments;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Scrolling;
+using HyperText.Layout.Sizing;
+using HyperText.Layout.Styles;
+using HyperText.Style;
+using HyperText.Style.Values;
 
-namespace Std.Html.Layout.Absolute;
+namespace HyperText.Layout.Absolute;
 
 // Finds the size and the place of an absolute box, after the size of its container is known.
 internal sealed class AbsoluteBoxLayout

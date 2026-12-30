@@ -4,9 +4,9 @@ using System.IO;
 using System.Linq;
 using System.Text.RegularExpressions;
 using System.Threading;
-using Std.Html.Dom;
+using HyperText.Dom;
 
-namespace Std.Html.Parsing.Tests;
+namespace HyperText.Parsing.Tests;
 
 // One case of the Web Platform Tests for the sanitizer. A case consists of sections that start with a line such as
 // "#data", and an empty line ends it.

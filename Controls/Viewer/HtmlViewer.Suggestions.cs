@@ -1,12 +1,12 @@
 using System;
 using System.Collections.Immutable;
 using Avalonia.Input;
-using Std.Html.Controls.Fields;
-using Std.Html.Dom.Elements;
-using Std.Html.Dom.Forms;
-using InputElement = Std.Html.Dom.Elements.InputElement;
+using HyperText.Controls.Fields;
+using HyperText.Dom.Elements;
+using HyperText.Dom.Forms;
+using InputElement = HyperText.Dom.Elements.InputElement;
 
-namespace Std.Html.Controls.Viewer;
+namespace HyperText.Controls.Viewer;
 
 // The suggestions of the element "datalist" for a text field
 public sealed partial class HtmlViewer

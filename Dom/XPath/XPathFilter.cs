@@ -1,6 +1,6 @@
 using System.Collections.Immutable;
 
-namespace Std.Html.Dom.XPath;
+namespace HyperText.Dom.XPath;
 
 // A list of nodes with conditions after it, such as (//a)[1]. The positions are those of the document order.
 internal sealed class XPathFilter : XPathTerm

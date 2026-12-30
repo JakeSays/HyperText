@@ -1,11 +1,11 @@
 using System;
 using System.Collections.Generic;
 using System.Collections.Immutable;
-using Std.Html.Css;
-using Std.Html.Css.Rules;
-using Std.Html.Css.Values;
+using HyperText.Css;
+using HyperText.Css.Rules;
+using HyperText.Css.Values;
 
-namespace Std.Html.Style.Rules;
+namespace HyperText.Style.Rules;
 
 // The rules of a document that do not apply to elements directly, such as fonts and the types of custom properties.
 internal sealed class StyleDefinitions

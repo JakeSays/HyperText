@@ -1,4 +1,4 @@
-namespace Std.Html.Layout.Geometry;
+namespace HyperText.Layout.Geometry;
 
 // The part of an area in one direction. The end can be before the start if a box is too small for its edges.
 internal readonly struct AxisRange

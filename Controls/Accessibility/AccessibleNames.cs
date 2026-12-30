@@ -31,15 +31,15 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using Std.Html.Css.Selectors;
-using Std.Html.Dom;
-using Std.Html.Dom.Elements;
-using Std.Html.Dom.Forms;
-using Std.Html.Dom.Svg;
-using Std.Html.Layout.Forms;
-using Std.Html.Style;
+using HyperText.Css.Selectors;
+using HyperText.Dom;
+using HyperText.Dom.Elements;
+using HyperText.Dom.Forms;
+using HyperText.Dom.Svg;
+using HyperText.Layout.Forms;
+using HyperText.Style;
 
-namespace Std.Html.Controls.Accessibility;
+namespace HyperText.Controls.Accessibility;
 
 // Finds the names and descriptions of elements, as the standard "Accessible Name and Description Computation" describes it.
 internal static class AccessibleNames

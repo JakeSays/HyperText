@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
-using Std.Html.Dom;
-using Std.Html.Dom.Elements;
+using HyperText.Dom;
+using HyperText.Dom.Elements;
 
-namespace Std.Html.Fuzzer;
+namespace HyperText.Fuzzer;
 
 // Checks that the links between the nodes of a tree are consistent, and that every node occurs once. An instance is for
 // a single tree.

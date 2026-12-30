@@ -3,9 +3,9 @@
 
 using System.Collections.Immutable;
 using System.Diagnostics.CodeAnalysis;
-using Std.Html.Idl.Text;
+using HyperText.Idl.Text;
 
-namespace Std.Html.Idl.Syntax;
+namespace HyperText.Idl.Syntax;
 
 /// <summary>
 /// <c>typedef (Blob or DOMString) BlobPart;</c>. Lowering resolves typedefs through, so nothing

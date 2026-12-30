@@ -1,4 +1,4 @@
-namespace Std.Html.Dom;
+namespace HyperText.Dom;
 
 /// <summary>The language of the markup that a document stands for.</summary>
 public enum DocumentFormat

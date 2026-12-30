@@ -1,4 +1,4 @@
-namespace Std.Html.Dom;
+namespace HyperText.Dom;
 
 /// <summary>A place at the edge of an element.</summary>
 public enum AdjacentPosition

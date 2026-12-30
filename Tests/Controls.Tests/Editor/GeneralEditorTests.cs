@@ -1,15 +1,15 @@
 using System;
 using System.Text;
 using System.Threading.Tasks;
-using Std.Html.Controls.Editor;
-using Std.Html.Controls.Email;
-using Std.Html.Editing.Commands;
-using Std.Html.Editing.Email;
-using Std.Html.Parsing;
-using Std.Html.Style.Selectors;
+using HyperText.Controls.Editor;
+using HyperText.Controls.Email;
+using HyperText.Editing.Commands;
+using HyperText.Editing.Email;
+using HyperText.Parsing;
+using HyperText.Style.Selectors;
 using Xunit;
 
-namespace Std.Html.Controls.Tests.Editor;
+namespace HyperText.Controls.Tests.Editor;
 
 // The differences between the general editor and the one for email
 public sealed class GeneralEditorTests

@@ -1,4 +1,4 @@
-namespace Std.Html.Css.Selectors;
+namespace HyperText.Css.Selectors;
 
 // All pseudo-classes that a page can use in Chromium.
 internal enum CssPseudoClass : byte

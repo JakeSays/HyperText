@@ -1,11 +1,11 @@
-using Std.Html.Css;
-using Std.Html.Css.Selectors;
-using Std.Html.Dom;
-using Std.Html.Dom.Elements;
-using Std.Html.Layout.Boxes;
-using Std.Html.Style;
+using HyperText.Css;
+using HyperText.Css.Selectors;
+using HyperText.Dom;
+using HyperText.Dom.Elements;
+using HyperText.Layout.Boxes;
+using HyperText.Style;
 
-namespace Std.Html.Layout.Styles;
+namespace HyperText.Layout.Styles;
 
 // Finds the style that "::first-line" defines for the first line of a block, and for the elements in this line. See
 // https://drafts.csswg.org/css-pseudo-4/#first-line-pseudo.

@@ -2,7 +2,7 @@ using System;
 using System.Buffers;
 using System.Collections.Generic;
 
-namespace Std.Html.Dom;
+namespace HyperText.Dom;
 
 // The five characters that HTML treats as white space. A no-break space is not one of them.
 internal static class AsciiWhiteSpace

@@ -1,6 +1,6 @@
-using Std.Html.Layout.Geometry;
+using HyperText.Layout.Geometry;
 
-namespace Std.Html.Layout.Floats;
+namespace HyperText.Layout.Floats;
 
 // The free space for one line.
 internal readonly struct LineOpportunity

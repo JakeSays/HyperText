@@ -6,9 +6,9 @@
 using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Threading;
-using Std.Html.Layout.Boxes;
+using HyperText.Layout.Boxes;
 
-namespace Std.Html.Layout.Grids;
+namespace HyperText.Layout.Grids;
 
 // Finds the places of all items in a grid. See https://drafts.csswg.org/css-grid/#auto-placement-algo.
 internal sealed class ItemPlacer

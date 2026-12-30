@@ -1,4 +1,4 @@
-namespace Std.Html.Painting.Display;
+namespace HyperText.Painting.Display;
 
 // What is beyond the first and the last color of a gradient.
 internal enum GradientSpread

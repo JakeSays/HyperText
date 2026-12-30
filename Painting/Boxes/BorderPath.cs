@@ -5,20 +5,20 @@
 
 using System;
 using System.Linq;
-using Std.Html.Css;
-using Std.Html.Css.Properties;
-using Std.Html.Css.Shapes;
-using Std.Html.Css.Values;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Styles;
-using Std.Html.Painting.Display;
-using Std.Html.Painting.Effects;
-using Std.Html.Painting.Geometry;
-using Std.Html.Painting.Skia;
-using Std.Html.Style;
-using Std.Html.Style.Values;
+using HyperText.Css;
+using HyperText.Css.Properties;
+using HyperText.Css.Shapes;
+using HyperText.Css.Values;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Styles;
+using HyperText.Painting.Display;
+using HyperText.Painting.Effects;
+using HyperText.Painting.Geometry;
+using HyperText.Painting.Skia;
+using HyperText.Style;
+using HyperText.Style.Values;
 
-namespace Std.Html.Painting.Boxes;
+namespace HyperText.Painting.Boxes;
 
 // The border of a box with the property "border-shape". It is a line along a single shape, or the area between two of them.
 internal sealed class BorderPath

@@ -1,4 +1,4 @@
-namespace Std.Html.Css.Selectors;
+namespace HyperText.Css.Selectors;
 
 // The comparison of an attribute selector.
 internal enum CssAttributeMatch : byte

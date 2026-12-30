@@ -5,9 +5,9 @@
 
 using System;
 using System.Collections.Immutable;
-using Std.Html.Css.Values;
+using HyperText.Css.Values;
 
-namespace Std.Html.Css.Properties;
+namespace HyperText.Css.Properties;
 
 // The properties of lines and their text.
 internal sealed partial class CssValueReader

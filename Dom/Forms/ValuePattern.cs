@@ -2,7 +2,7 @@ using System;
 using System.Runtime.CompilerServices;
 using System.Text.RegularExpressions;
 
-namespace Std.Html.Dom.Forms;
+namespace HyperText.Dom.Forms;
 
 // The "pattern" attribute of a form field, which is a regular expression of JavaScript.
 internal sealed class ValuePattern

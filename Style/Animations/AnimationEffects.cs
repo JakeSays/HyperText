@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace Std.Html.Style.Animations;
+namespace HyperText.Style.Animations;
 
 // Everything that changes an element or a part of it at the current time. The cascade applies it after all declarations.
 internal sealed class AnimationEffects

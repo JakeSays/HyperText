@@ -1,4 +1,4 @@
-namespace Std.Html.Dom;
+namespace HyperText.Dom;
 
 // The keywords of an attribute that only allows certain ones, and what counts in all other cases. Null means nothing.
 internal sealed class KeywordRules

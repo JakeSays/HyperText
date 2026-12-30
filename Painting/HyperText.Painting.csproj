@@ -12,11 +12,11 @@
     </ItemGroup>
 
     <ItemGroup>
-        <ProjectReference Include="../Css/Std.Html.Css.csproj" />
-        <ProjectReference Include="../Dom/Std.Html.Dom.csproj" />
-        <ProjectReference Include="../Layout/Std.Html.Layout.csproj" />
-        <ProjectReference Include="../Parsing/Std.Html.Parsing.csproj" />
-        <ProjectReference Include="../Style/Std.Html.Style.csproj" />
+        <ProjectReference Include="../Css/HyperText.Css.csproj" />
+        <ProjectReference Include="../Dom/HyperText.Dom.csproj" />
+        <ProjectReference Include="../Layout/HyperText.Layout.csproj" />
+        <ProjectReference Include="../Parsing/HyperText.Parsing.csproj" />
+        <ProjectReference Include="../Style/HyperText.Style.csproj" />
     </ItemGroup>
 
     <ItemGroup>
@@ -24,10 +24,10 @@
     </ItemGroup>
 
     <ItemGroup>
-        <InternalsVisibleTo Include="Std.Html.Controls" />
-        <InternalsVisibleTo Include="Std.Html.Editing" />
-        <InternalsVisibleTo Include="Std.Html.Editing.Tests" />
-        <InternalsVisibleTo Include="Std.Html.Painting.Tests" />
+        <InternalsVisibleTo Include="HyperText.Controls" />
+        <InternalsVisibleTo Include="HyperText.Editing" />
+        <InternalsVisibleTo Include="HyperText.Editing.Tests" />
+        <InternalsVisibleTo Include="HyperText.Painting.Tests" />
         <InternalsVisibleTo Include="html-benchmarks" />
         <InternalsVisibleTo Include="test-app" />
     </ItemGroup>

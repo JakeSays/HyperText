@@ -1,4 +1,4 @@
-namespace Std.Html.Dom.Events;
+namespace HyperText.Dom.Events;
 
 /// <summary>An event that the host defines, together with its data.</summary>
 public class CustomEvent : Event

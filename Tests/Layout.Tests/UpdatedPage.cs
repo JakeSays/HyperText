@@ -1,14 +1,14 @@
 using System;
-using Std.Html.Dom;
-using Std.Html.Layout.Boxes;
-using Std.Html.Layout.Fragments;
-using Std.Html.Layout.Geometry;
-using Std.Html.Parsing;
-using Std.Html.Style;
-using Std.Html.Style.Environment;
+using HyperText.Dom;
+using HyperText.Layout.Boxes;
+using HyperText.Layout.Fragments;
+using HyperText.Layout.Geometry;
+using HyperText.Parsing;
+using HyperText.Style;
+using HyperText.Style.Environment;
 using Xunit;
 
-namespace Std.Html.Layout.Tests;
+namespace HyperText.Layout.Tests;
 
 // A page that keeps its boxes when the document changes, as in an editor. Each letter of the font is a square of 10 pixels.
 internal sealed class UpdatedPage : IDisposable

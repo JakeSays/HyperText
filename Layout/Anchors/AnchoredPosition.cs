@@ -4,14 +4,14 @@
 // Modifications Copyright (c) Jake Helfert.
 
 using System;
-using Std.Html.Css;
-using Std.Html.Css.Properties;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Styles;
-using Std.Html.Style;
-using Std.Html.Style.Anchors;
+using HyperText.Css;
+using HyperText.Css.Properties;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Styles;
+using HyperText.Style;
+using HyperText.Style.Anchors;
 
-namespace Std.Html.Layout.Anchors;
+namespace HyperText.Layout.Anchors;
 
 // What anchors change about the place of an absolute box
 internal sealed class AnchoredPosition

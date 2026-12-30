@@ -1,8 +1,8 @@
 using System.Text;
-using Std.Html.Layout.Boxes;
+using HyperText.Layout.Boxes;
 using Xunit;
 
-namespace Std.Html.Layout.Tests;
+namespace HyperText.Layout.Tests;
 
 public sealed class QuotationMarkTests
 {

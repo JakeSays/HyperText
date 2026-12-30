@@ -4,11 +4,11 @@
 // Modifications Copyright (c) Jake Helfert.
 
 using System;
-using Std.Html.Css.Conditions;
-using Std.Html.Css.Syntax;
-using Std.Html.Css.Values;
+using HyperText.Css.Conditions;
+using HyperText.Css.Syntax;
+using HyperText.Css.Values;
 
-namespace Std.Html.Css.Properties;
+namespace HyperText.Css.Properties;
 
 // Values that stay as text, because they belong to a custom property or contain a function such as "var()". Their real value
 // is different for each element. Only the arguments of these functions have to be valid here.

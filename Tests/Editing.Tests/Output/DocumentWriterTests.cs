@@ -1,7 +1,7 @@
-using Std.Html.Editing.Images;
+using HyperText.Editing.Images;
 using Xunit;
 
-namespace Std.Html.Editing.Tests.Output;
+namespace HyperText.Editing.Tests.Output;
 
 public sealed class DocumentWriterTests
 {

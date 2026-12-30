@@ -2,14 +2,14 @@ using System;
 using System.Globalization;
 using System.Linq;
 using System.Reflection;
-using Std.Html.Dom.Elements;
-using Std.Html.Dom.Events;
-using Std.Html.Dom.Geometry;
-using Std.Html.Dom.MathMl;
-using Std.Html.Dom.Svg;
+using HyperText.Dom.Elements;
+using HyperText.Dom.Events;
+using HyperText.Dom.Geometry;
+using HyperText.Dom.MathMl;
+using HyperText.Dom.Svg;
 using Xunit;
 
-namespace Std.Html.Dom.Tests;
+namespace HyperText.Dom.Tests;
 
 // The classes for the elements of SVG. The initial values come from the Web Platform Tests, svg/types/scripted.
 public sealed class SvgElementTests

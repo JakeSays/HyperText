@@ -1,7 +1,7 @@
-using Std.Html.Layout.Columns;
-using Std.Html.Layout.Geometry;
+using HyperText.Layout.Columns;
+using HyperText.Layout.Geometry;
 
-namespace Std.Html.Layout.Fragmentation;
+namespace HyperText.Layout.Fragmentation;
 
 // What the layout of a box needs besides its space if the page can end in it. The default value is for all other layouts.
 internal readonly struct BreakInput

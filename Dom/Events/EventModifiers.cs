@@ -1,6 +1,6 @@
 using System;
 
-namespace Std.Html.Dom.Events;
+namespace HyperText.Dom.Events;
 
 /// <summary>The modifier keys that were pressed or locked during an event.</summary>
 [Flags]

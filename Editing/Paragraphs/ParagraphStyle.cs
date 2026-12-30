@@ -1,4 +1,4 @@
-namespace Std.Html.Editing.Paragraphs;
+namespace HyperText.Editing.Paragraphs;
 
 /// <summary>The kind of a paragraph.</summary>
 public enum ParagraphStyle

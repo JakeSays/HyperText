@@ -1,6 +1,6 @@
 using System;
 
-namespace Std.Html.Style.Containers;
+namespace HyperText.Style.Containers;
 
 // Sides of the screen
 [Flags]

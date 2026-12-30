@@ -1,4 +1,4 @@
-namespace Std.Html.Painting.Display;
+namespace HyperText.Painting.Display;
 
 // The shape of the corners of a line.
 internal enum LineJoin

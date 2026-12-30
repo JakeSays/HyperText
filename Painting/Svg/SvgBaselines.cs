@@ -4,12 +4,12 @@
 // Modifications Copyright (c) Jake Helfert.
 
 using System;
-using Std.Html.Css;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Styles;
-using Std.Html.Layout.Text;
+using HyperText.Css;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Styles;
+using HyperText.Layout.Text;
 
-namespace Std.Html.Painting.Svg;
+namespace HyperText.Painting.Svg;
 
 // The properties "dominant-baseline", "alignment-baseline" and "baseline-shift", which move the letters up or down.
 internal static class SvgBaselines

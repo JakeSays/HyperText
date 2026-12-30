@@ -1,6 +1,6 @@
 // CodeGenerator produced this file from filter-effects.idl and ElementClasses.txt. Change them and run the tool again.
 
-namespace Std.Html.Dom.Svg;
+namespace HyperText.Dom.Svg;
 
 /// <summary>The base of the steps of a filter.</summary>
 public abstract partial class SvgFilterPrimitiveElement : SvgElement

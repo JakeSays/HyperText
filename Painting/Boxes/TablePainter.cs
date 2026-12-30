@@ -5,19 +5,19 @@
 
 using System;
 using System.Collections.Generic;
-using Std.Html.Css;
-using Std.Html.Layout.Boxes;
-using Std.Html.Layout.Fragments;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Styles;
-using Std.Html.Layout.Tables;
-using Std.Html.Painting.Backgrounds;
-using Std.Html.Painting.Display;
-using Std.Html.Painting.Geometry;
-using Std.Html.Painting.Layers;
-using Std.Html.Style;
+using HyperText.Css;
+using HyperText.Layout.Boxes;
+using HyperText.Layout.Fragments;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Styles;
+using HyperText.Layout.Tables;
+using HyperText.Painting.Backgrounds;
+using HyperText.Painting.Display;
+using HyperText.Painting.Geometry;
+using HyperText.Painting.Layers;
+using HyperText.Style;
 
-namespace Std.Html.Painting.Boxes;
+namespace HyperText.Painting.Boxes;
 
 // Draws the parts of tables. The backgrounds of columns, sections and rows are only visible in their cells.
 internal sealed class TablePainter

@@ -1,8 +1,8 @@
 using System;
-using Std.Html.Dom;
-using Std.Html.Parsing;
+using HyperText.Dom;
+using HyperText.Parsing;
 
-namespace Std.Html.Fuzzer;
+namespace HyperText.Fuzzer;
 
 // Creates cases for the parsers of HTML and XML.
 internal sealed class MessageCaseFactory : CaseFactory

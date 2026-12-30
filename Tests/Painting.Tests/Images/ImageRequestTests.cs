@@ -1,11 +1,11 @@
 using System.Linq;
-using Std.Html.Layout.Geometry;
-using Std.Html.Painting.Pages;
-using Std.Html.Parsing;
-using Std.Html.Style.Environment;
+using HyperText.Layout.Geometry;
+using HyperText.Painting.Pages;
+using HyperText.Parsing;
+using HyperText.Style.Environment;
 using Xunit;
 
-namespace Std.Html.Painting.Tests.Images;
+namespace HyperText.Painting.Tests.Images;
 
 public sealed class ImageRequestTests
 {

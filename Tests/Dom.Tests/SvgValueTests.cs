@@ -1,10 +1,10 @@
 using System;
 using System.Collections.Immutable;
-using Std.Html.Dom.Geometry;
-using Std.Html.Dom.Svg;
+using HyperText.Dom.Geometry;
+using HyperText.Dom.Svg;
 using Xunit;
 
-namespace Std.Html.Dom.Tests;
+namespace HyperText.Dom.Tests;
 
 // The types for the values of SVG attributes.
 public sealed class SvgValueTests

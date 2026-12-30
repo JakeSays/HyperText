@@ -4,10 +4,10 @@ using System.Diagnostics;
 using System.Threading.Tasks;
 using Avalonia.Input;
 using Avalonia.Media;
-using Std.Html.Painting.Tests.Images;
+using HyperText.Painting.Tests.Images;
 using Xunit;
 
-namespace Std.Html.Controls.Tests.Editor;
+namespace HyperText.Controls.Tests.Editor;
 
 public sealed class AnimatedPictureTests
 {

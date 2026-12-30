@@ -1,8 +1,8 @@
-using Std.Html.Dom;
-using Std.Html.Painting.ScrollMarks;
-using Std.Html.Style;
+using HyperText.Dom;
+using HyperText.Painting.ScrollMarks;
+using HyperText.Style;
 
-namespace Std.Html.Controls.Viewer;
+namespace HyperText.Controls.Viewer;
 
 // A place that the Tab key goes to: an element, or one of the scroll buttons and marks that belong to it
 internal sealed class FocusStop

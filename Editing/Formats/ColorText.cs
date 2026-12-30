@@ -1,11 +1,11 @@
 using System;
 using System.Drawing;
 using System.Globalization;
-using Std.Html.Css;
-using Std.Html.Css.Colors;
-using Std.Html.Css.Values;
+using HyperText.Css;
+using HyperText.Css.Colors;
+using HyperText.Css.Values;
 
-namespace Std.Html.Editing.Formats;
+namespace HyperText.Editing.Formats;
 
 // Converts colors between the form of the host and the one in a message.
 internal static class ColorText

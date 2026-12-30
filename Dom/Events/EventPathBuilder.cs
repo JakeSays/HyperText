@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using System.Collections.Immutable;
 
-namespace Std.Html.Dom.Events;
+namespace HyperText.Dom.Events;
 
 // Finds all places that an event visits, before the first listener is called. Later changes of the tree do not affect
 // the path.

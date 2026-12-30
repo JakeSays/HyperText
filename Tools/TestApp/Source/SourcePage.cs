@@ -1,9 +1,9 @@
 using System.Threading;
-using Std.Html.Dom;
-using Std.Html.Parsing;
-using Std.Html.Style.Selectors;
+using HyperText.Dom;
+using HyperText.Parsing;
+using HyperText.Style.Selectors;
 
-namespace Std.Html.TestApp.Source;
+namespace HyperText.TestApp.Source;
 
 // Creates a page that displays a source, with numbered lines and colors.
 internal static class SourcePage

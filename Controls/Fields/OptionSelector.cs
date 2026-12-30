@@ -1,8 +1,8 @@
 using System.Collections.Generic;
 using Avalonia.Input;
-using Std.Html.Dom.Elements;
+using HyperText.Dom.Elements;
 
-namespace Std.Html.Controls.Fields;
+namespace HyperText.Controls.Fields;
 
 // Chooses options in a list, with the mouse and with the keyboard.
 internal sealed class OptionSelector

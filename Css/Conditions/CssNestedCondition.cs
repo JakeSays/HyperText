@@ -1,6 +1,6 @@
 using System.Text;
 
-namespace Std.Html.Css.Conditions;
+namespace HyperText.Css.Conditions;
 
 // A condition in parentheses, or in a function such as "style()".
 internal sealed class CssNestedCondition : CssCondition

@@ -1,8 +1,8 @@
 using System;
-using Std.Html.Dom.CustomElements;
-using Std.Html.Dom.Elements;
+using HyperText.Dom.CustomElements;
+using HyperText.Dom.Elements;
 
-namespace Std.Html.Dom;
+namespace HyperText.Dom;
 
 // How an element becomes a custom one, and which registry it uses.
 public partial class Element

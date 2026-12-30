@@ -5,9 +5,9 @@
 
 using System.Collections.Immutable;
 using System.Numerics;
-using Std.Html.Painting.Geometry;
+using HyperText.Painting.Geometry;
 
-namespace Std.Html.Painting.Boxes;
+namespace HyperText.Painting.Boxes;
 
 // Corners that curve to the inside can touch those on the opposite side of the box. The radii become smaller then.
 internal static class OppositeCorners

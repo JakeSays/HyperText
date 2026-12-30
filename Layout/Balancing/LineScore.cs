@@ -1,4 +1,4 @@
-namespace Std.Html.Layout.Balancing;
+namespace HyperText.Layout.Balancing;
 
 // The best way to divide a paragraph into lines, up to one of the possible line ends.
 internal readonly struct LineScore

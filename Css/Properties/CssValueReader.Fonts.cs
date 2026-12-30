@@ -6,10 +6,10 @@
 using System;
 using System.Collections.Immutable;
 using System.Text;
-using Std.Html.Css.Syntax;
-using Std.Html.Css.Values;
+using HyperText.Css.Syntax;
+using HyperText.Css.Values;
 
-namespace Std.Html.Css.Properties;
+namespace HyperText.Css.Properties;
 
 // The values of the font properties. The rule "@font-face" supports a range for some of them.
 internal sealed partial class CssValueReader

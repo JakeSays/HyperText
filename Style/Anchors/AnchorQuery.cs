@@ -1,7 +1,7 @@
-using Std.Html.Css;
-using Std.Html.Dom;
+using HyperText.Css;
+using HyperText.Dom;
 
-namespace Std.Html.Style.Anchors;
+namespace HyperText.Style.Anchors;
 
 // A function such as "anchor(--menu bottom)" in the value of a property.
 internal readonly struct AnchorQuery

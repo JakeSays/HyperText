@@ -5,11 +5,11 @@
 
 using System;
 using System.Collections.Generic;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Inline;
-using Std.Html.Layout.Text;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Inline;
+using HyperText.Layout.Text;
 
-namespace Std.Html.Layout.Ruby;
+namespace HyperText.Layout.Ruby;
 
 // Puts the annotations of a line above and below it. Annotations of different base texts are at the same height if they are at the same distance from
 // them.

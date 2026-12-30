@@ -1,7 +1,7 @@
 using System;
-using Std.Html.Dom.Addresses;
+using HyperText.Dom.Addresses;
 
-namespace Std.Html.Painting.Loading;
+namespace HyperText.Painting.Loading;
 
 // The address of a document, which an application supplies as text
 internal static class DocumentAddress

@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 
-namespace Std.Html.Benchmarks;
+namespace HyperText.Benchmarks;
 
 // The time and the memory of several stages for a single message. Each stage can happen several times, and starts when the one before it ends.
 internal sealed class StageClock

@@ -1,6 +1,6 @@
-using Std.Html.Css.Values;
+using HyperText.Css.Values;
 
-namespace Std.Html.Css.Rules;
+namespace HyperText.Css.Rules;
 
 // A descriptor with its value, such as "font-display: swap".
 internal readonly struct CssDescriptorValue

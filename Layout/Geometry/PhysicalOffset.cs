@@ -1,6 +1,6 @@
 using System;
 
-namespace Std.Html.Layout.Geometry;
+namespace HyperText.Layout.Geometry;
 
 internal struct PhysicalOffset : IEquatable<PhysicalOffset>
 {

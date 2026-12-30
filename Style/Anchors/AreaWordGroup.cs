@@ -1,8 +1,8 @@
 using System.Collections.Immutable;
-using Std.Html.Css;
-using Std.Html.Css.Properties;
+using HyperText.Css;
+using HyperText.Css.Properties;
 
-namespace Std.Html.Style.Anchors;
+namespace HyperText.Style.Anchors;
 
 // Words of the property "position-area" that only differ in their side
 internal sealed class AreaWordGroup

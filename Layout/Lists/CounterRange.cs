@@ -1,4 +1,4 @@
-namespace Std.Html.Layout.Lists;
+namespace HyperText.Layout.Lists;
 
 // The numbers from the first to the last one, with both of them.
 internal readonly struct CounterRange

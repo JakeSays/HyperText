@@ -1,4 +1,4 @@
-namespace Std.Html.Dom;
+namespace HyperText.Dom;
 
 /// <summary>Creates other documents and doctypes. The new documents use the same <see cref="MicrotaskQueue" />.</summary>
 public sealed class DomImplementation

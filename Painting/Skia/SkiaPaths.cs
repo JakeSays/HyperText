@@ -1,13 +1,13 @@
 using System;
 using System.Collections.Generic;
 using System.Collections.Immutable;
-using System.Runtime.InteropServices;
 using System.Numerics;
+using System.Runtime.InteropServices;
+using HyperText.Painting.Display;
+using HyperText.Painting.Geometry;
 using SkiaSharp;
-using Std.Html.Painting.Display;
-using Std.Html.Painting.Geometry;
 
-namespace Std.Html.Painting.Skia;
+namespace HyperText.Painting.Skia;
 
 // Creates the paths of Skia. The caller disposes them.
 internal static class SkiaPaths

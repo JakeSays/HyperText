@@ -1,4 +1,4 @@
-namespace Std.Html.Editing.Content;
+namespace HyperText.Editing.Content;
 
 // What a node means for editing
 internal enum ContentKind

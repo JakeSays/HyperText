@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Collections.Immutable;
 
-namespace Std.Html.Painting.Images.Avif;
+namespace HyperText.Painting.Images.Avif;
 
 // Reads the description of an animation. The tables in it tell where the pictures are and how long each of them is visible.
 internal ref struct TrackReader

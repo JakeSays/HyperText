@@ -7,11 +7,11 @@ using System;
 using System.Collections.Generic;
 using System.Collections.Immutable;
 using HarfBuzzSharp;
-using Std.Html.Css;
-using Std.Html.Css.Values;
-using Std.Html.Style;
+using HyperText.Css;
+using HyperText.Css.Values;
+using HyperText.Style;
 
-namespace Std.Html.Painting.Fonts;
+namespace HyperText.Painting.Fonts;
 
 // Translates the properties for details of a font, such as "font-variant-ligatures", to the features of font files.
 internal static class FontFeatures

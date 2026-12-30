@@ -6,19 +6,19 @@
 using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Numerics;
-using Std.Html.Css;
-using Std.Html.Css.Values;
-using Std.Html.Dom;
-using Std.Html.Dom.Svg;
-using Std.Html.Layout.Styles;
-using Std.Html.Painting.Backgrounds;
-using Std.Html.Painting.Boxes;
-using Std.Html.Painting.Display;
-using Std.Html.Painting.Filters;
-using Std.Html.Painting.Geometry;
-using Std.Html.Painting.Svg;
+using HyperText.Css;
+using HyperText.Css.Values;
+using HyperText.Dom;
+using HyperText.Dom.Svg;
+using HyperText.Layout.Styles;
+using HyperText.Painting.Backgrounds;
+using HyperText.Painting.Boxes;
+using HyperText.Painting.Display;
+using HyperText.Painting.Filters;
+using HyperText.Painting.Geometry;
+using HyperText.Painting.Svg;
 
-namespace Std.Html.Painting.Effects;
+namespace HyperText.Painting.Effects;
 
 // Changes the look of a finished element: its opacity, the visible part, and the way it mixes with everything behind it.
 internal sealed class EffectPainter

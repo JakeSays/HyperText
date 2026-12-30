@@ -1,4 +1,4 @@
-namespace Std.Html.Painting.Display;
+namespace HyperText.Painting.Display;
 
 // A step of the display list. Steps never change, because another thread draws them.
 internal abstract class PaintStep

@@ -1,6 +1,6 @@
-using Std.Html.Layout.Geometry;
+using HyperText.Layout.Geometry;
 
-namespace Std.Html.Layout.Ruby;
+namespace HyperText.Layout.Ruby;
 
 // The free space beside a text that is narrower than its ruby column
 internal readonly struct RubyInsets

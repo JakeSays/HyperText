@@ -5,9 +5,9 @@
 
 using System;
 using System.Collections.Generic;
-using Std.Html.Layout.Geometry;
+using HyperText.Layout.Geometry;
 
-namespace Std.Html.Layout.Flexbox;
+namespace HyperText.Layout.Flexbox;
 
 // Finds the lines of a flexbox with the smallest sum of the squares of their free space, for "flex-wrap: balance". This is the
 // line breaking of Knuth and Plass.

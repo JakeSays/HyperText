@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Linq;
 
-namespace Std.Html.Dom.XPath;
+namespace HyperText.Dom.XPath;
 
 // The part of a path between two slashes.
 internal sealed class XPathStep

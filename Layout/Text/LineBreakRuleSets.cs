@@ -1,6 +1,6 @@
 using System;
 
-namespace Std.Html.Layout.Text;
+namespace HyperText.Layout.Text;
 
 // The rules for line breaks in all languages. Each file is only loaded if a text needs it. The rules are not thread-safe, so
 // each thread has its own object.

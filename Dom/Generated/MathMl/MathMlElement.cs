@@ -1,6 +1,6 @@
 // CodeGenerator produced this file from mathml-core.idl and ElementClasses.txt. Change them and run the tool again.
 
-namespace Std.Html.Dom.MathMl;
+namespace HyperText.Dom.MathMl;
 
 /// <summary>An element of MathML, the language for formulas.</summary>
 public partial class MathMlElement : Element

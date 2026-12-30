@@ -1,6 +1,6 @@
 using System;
 
-namespace Std.Html.Layout.Grids;
+namespace HyperText.Layout.Grids;
 
 // Tracks next to each other that belong to the same part of the list in the style. No item starts or ends within a range, so all tracks with
 // the same size in the style also get the same size in the grid. They form a set.

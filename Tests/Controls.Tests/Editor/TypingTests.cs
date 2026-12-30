@@ -1,11 +1,11 @@
 using System.Threading.Tasks;
 using Avalonia;
 using Avalonia.Input;
-using Std.Html.Editing.Commands;
-using Std.Html.Editing.Typing;
+using HyperText.Editing.Commands;
+using HyperText.Editing.Typing;
 using Xunit;
 
-namespace Std.Html.Controls.Tests.Editor;
+namespace HyperText.Controls.Tests.Editor;
 
 public sealed class TypingTests
 {

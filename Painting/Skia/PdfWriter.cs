@@ -1,10 +1,10 @@
 using System.Collections.Immutable;
 using System.IO;
 using System.Threading;
+using HyperText.Painting.Pages;
 using SkiaSharp;
-using Std.Html.Painting.Pages;
 
-namespace Std.Html.Painting.Skia;
+namespace HyperText.Painting.Skia;
 
 // Creates PDF files.
 internal static class PdfWriter

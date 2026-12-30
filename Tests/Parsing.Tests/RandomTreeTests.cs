@@ -1,9 +1,9 @@
 using System;
 using System.Threading;
-using Std.Html.Dom;
+using HyperText.Dom;
 using Xunit;
 
-namespace Std.Html.Parsing.Tests;
+namespace HyperText.Parsing.Tests;
 
 public sealed class RandomTreeTests
 {

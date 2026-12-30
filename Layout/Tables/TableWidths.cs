@@ -7,13 +7,13 @@ using System;
 using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Runtime.InteropServices;
-using Std.Html.Layout.Boxes;
-using Std.Html.Layout.Constraints;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Sizing;
-using Std.Html.Layout.Styles;
+using HyperText.Layout.Boxes;
+using HyperText.Layout.Constraints;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Sizing;
+using HyperText.Layout.Styles;
 
-namespace Std.Html.Layout.Tables;
+namespace HyperText.Layout.Tables;
 
 // Finds the width of a table and of its columns.
 internal sealed class TableWidths

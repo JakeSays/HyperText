@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace Std.Html.Dom.Svg;
+namespace HyperText.Dom.Svg;
 
 /// <summary>
 /// The value of a <c>preserveAspectRatio</c> attribute, for example <c>xMinYMin slice</c>. The default value places the whole

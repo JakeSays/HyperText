@@ -2,7 +2,7 @@ using System.Globalization;
 using System.Linq;
 using Xunit;
 
-namespace Std.Html.Parsing.Tests;
+namespace HyperText.Parsing.Tests;
 
 public sealed class HtmlNumberParserTests
 {

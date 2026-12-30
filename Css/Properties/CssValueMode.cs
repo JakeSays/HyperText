@@ -1,4 +1,4 @@
-namespace Std.Html.Css.Properties;
+namespace HyperText.Css.Properties;
 
 // Where a value is. Some places are more tolerant than others.
 internal enum CssValueMode : byte

@@ -2,13 +2,13 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
-using Std.Html.Dom;
-using Std.Html.Dom.Elements;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Positions;
+using HyperText.Dom;
+using HyperText.Dom.Elements;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Positions;
 using Xunit;
 
-namespace Std.Html.Layout.Tests;
+namespace HyperText.Layout.Tests;
 
 // The positions in the document that are closest to a point. Each letter is a square of 10 pixels, and the page starts at 8 pixels. The results are those
 // of Chrome.

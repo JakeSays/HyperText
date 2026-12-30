@@ -1,6 +1,6 @@
 using System.Collections.Immutable;
 
-namespace Std.Html.Dom;
+namespace HyperText.Dom;
 
 /// <summary>All elements of a document. Old scripts use it as <c>document.all</c>.</summary>
 public sealed class AllElementCollection : ElementCollection

@@ -1,9 +1,9 @@
 using System;
-using Std.Html.Dom.Addresses;
-using Std.Html.Dom.Elements;
-using Std.Html.Dom.Forms;
+using HyperText.Dom.Addresses;
+using HyperText.Dom.Elements;
+using HyperText.Dom.Forms;
 
-namespace Std.Html.Dom;
+namespace HyperText.Dom;
 
 /// <summary>
 /// What a document needs from the program that displays it. The document itself never opens or sends anything. If the

@@ -1,9 +1,9 @@
 using System.IO;
 using System.Linq;
-using Std.Html.Dom.Events;
+using HyperText.Dom.Events;
 using Xunit;
 
-namespace Std.Html.Dom.Tests;
+namespace HyperText.Dom.Tests;
 
 public sealed class DataTransferTests
 {

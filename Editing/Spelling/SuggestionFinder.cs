@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Threading;
 
-namespace Std.Html.Editing.Spelling;
+namespace HyperText.Editing.Spelling;
 
 // Finds the words that somebody can have meant with a misspelled one. Hunspell does not know which words are common, so it often puts
 // rare ones first. Here, a common word with a likely mistake wins.

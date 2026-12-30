@@ -4,14 +4,14 @@
 // Modifications Copyright (c) Jake Helfert.
 
 using System.Collections.Generic;
-using Std.Html.Css;
-using Std.Html.Layout.Geometry;
-using Std.Html.Painting.Boxes;
-using Std.Html.Painting.Display;
-using Std.Html.Painting.Geometry;
-using Std.Html.Style;
+using HyperText.Css;
+using HyperText.Layout.Geometry;
+using HyperText.Painting.Boxes;
+using HyperText.Painting.Display;
+using HyperText.Painting.Geometry;
+using HyperText.Style;
 
-namespace Std.Html.Painting.Outlines;
+namespace HyperText.Painting.Outlines;
 
 // Draws the property "outline". It surrounds everything that belongs to an element, for example all lines of a link.
 internal static class OutlinePainter

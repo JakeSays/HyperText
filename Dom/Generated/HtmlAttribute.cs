@@ -1,6 +1,6 @@
 // CodeGenerator produced this file from HtmlAttributes.txt. Change that file and run the tool again.
 
-namespace Std.Html.Dom;
+namespace HyperText.Dom;
 
 /// <summary>The attributes that HTML defines, for code that switches on them.</summary>
 public enum HtmlAttribute

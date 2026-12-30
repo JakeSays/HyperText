@@ -1,7 +1,7 @@
-using Std.Html.Style.Containers;
-using Std.Html.Style.Selectors;
+using HyperText.Style.Containers;
+using HyperText.Style.Selectors;
 
-namespace Std.Html.Style.Rules;
+namespace HyperText.Style.Rules;
 
 // Everything around a rule in a style sheet that decides about its meaning
 internal sealed class RulePlace

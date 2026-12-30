@@ -4,14 +4,14 @@
 // Modifications Copyright (c) Jake Helfert.
 
 using System.Runtime.CompilerServices;
-using Std.Html.Css.Properties;
-using Std.Html.Dom;
-using Std.Html.Dom.Elements;
-using Std.Html.Layout.Boxes;
-using Std.Html.Layout.Fragments;
-using Std.Html.Layout.Geometry;
+using HyperText.Css.Properties;
+using HyperText.Dom;
+using HyperText.Dom.Elements;
+using HyperText.Layout.Boxes;
+using HyperText.Layout.Fragments;
+using HyperText.Layout.Geometry;
 
-namespace Std.Html.Layout.Positions;
+namespace HyperText.Layout.Positions;
 
 // Finds the position in the document that is closest to a point, for example when the user selects text with the mouse.
 internal static class PositionFinder

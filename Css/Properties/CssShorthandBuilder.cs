@@ -6,9 +6,9 @@
 using System;
 using System.Collections.Immutable;
 using System.Linq;
-using Std.Html.Css.Values;
+using HyperText.Css.Values;
 
-namespace Std.Html.Css.Properties;
+namespace HyperText.Css.Properties;
 
 // Combines the values of several properties into the value of their shorthand, such as "margin". The text of the result is valid CSS.
 internal sealed partial class CssShorthandBuilder

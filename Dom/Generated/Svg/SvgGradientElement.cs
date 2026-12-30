@@ -2,7 +2,7 @@
 
 using System.Collections.Immutable;
 
-namespace Std.Html.Dom.Svg;
+namespace HyperText.Dom.Svg;
 
 /// <summary>The base of the gradients of SVG.</summary>
 public abstract partial class SvgGradientElement : SvgElement

@@ -25,7 +25,7 @@
  */
 // Modifications Copyright (c) Jake Helfert.
 
-namespace Std.Html.Parsing;
+namespace HyperText.Parsing;
 
 // The states have the names and the order they have in Blink, so a later change there can be compared.
 internal enum HtmlTokenizerState

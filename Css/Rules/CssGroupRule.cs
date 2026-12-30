@@ -1,7 +1,7 @@
 using System.Collections.Immutable;
-using Std.Html.Css.Syntax;
+using HyperText.Css.Syntax;
 
-namespace Std.Html.Css.Rules;
+namespace HyperText.Css.Rules;
 
 // A rule that contains other rules.
 internal abstract class CssGroupRule : CssRule

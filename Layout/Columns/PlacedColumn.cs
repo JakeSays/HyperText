@@ -1,7 +1,7 @@
-using Std.Html.Layout.Fragments;
-using Std.Html.Layout.Geometry;
+using HyperText.Layout.Fragments;
+using HyperText.Layout.Geometry;
 
-namespace Std.Html.Layout.Columns;
+namespace HyperText.Layout.Columns;
 
 // A column with its place in the element.
 internal readonly struct PlacedColumn

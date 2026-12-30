@@ -5,19 +5,19 @@
 
 using System;
 using System.Numerics;
-using Std.Html.Css;
-using Std.Html.Css.Selectors;
-using Std.Html.Layout.Boxes;
-using Std.Html.Layout.Fragments;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Scrolling;
-using Std.Html.Layout.Styles;
-using Std.Html.Painting.Geometry;
-using Std.Html.Style;
-using Std.Html.Style.Selectors;
-using Std.Html.Style.Values;
+using HyperText.Css;
+using HyperText.Css.Selectors;
+using HyperText.Layout.Boxes;
+using HyperText.Layout.Fragments;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Scrolling;
+using HyperText.Layout.Styles;
+using HyperText.Painting.Geometry;
+using HyperText.Style;
+using HyperText.Style.Selectors;
+using HyperText.Style.Values;
 
-namespace Std.Html.Painting.Scrolling;
+namespace HyperText.Painting.Scrolling;
 
 // One scroll bar of a box with the places of its parts, in whole pixels of the screen
 internal sealed class ScrollbarPlaces

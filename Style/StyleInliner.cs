@@ -1,14 +1,14 @@
 using System;
 using System.Collections.Generic;
 using System.Collections.Immutable;
-using Std.Html.Css;
-using Std.Html.Css.Properties;
-using Std.Html.Css.Selectors;
-using Std.Html.Css.Values;
-using Std.Html.Dom;
-using Std.Html.Style.Values;
+using HyperText.Css;
+using HyperText.Css.Properties;
+using HyperText.Css.Selectors;
+using HyperText.Css.Values;
+using HyperText.Dom;
+using HyperText.Style.Values;
 
-namespace Std.Html.Style;
+namespace HyperText.Style;
 
 // Moves the declarations of style sheets into "style" attributes, so that elements look the same in another document.
 internal sealed class StyleInliner

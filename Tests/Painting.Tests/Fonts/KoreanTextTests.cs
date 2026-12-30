@@ -1,7 +1,7 @@
 using System.Linq;
 using Xunit;
 
-namespace Std.Html.Painting.Tests.Fonts;
+namespace HyperText.Painting.Tests.Fonts;
 
 // Korean text with a font of 20 pixels, whose feature "calt" makes the spaces between Korean words wider.
 public sealed class KoreanTextTests

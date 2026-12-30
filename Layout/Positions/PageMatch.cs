@@ -1,6 +1,6 @@
-using Std.Html.Layout.Boxes;
+using HyperText.Layout.Boxes;
 
-namespace Std.Html.Layout.Positions;
+namespace HyperText.Layout.Positions;
 
 // A place where the searched text occurs
 internal readonly struct PageMatch

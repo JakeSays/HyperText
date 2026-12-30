@@ -1,8 +1,8 @@
 using System.Collections.Immutable;
 using System.Text;
-using Std.Html.Css.Syntax;
+using HyperText.Css.Syntax;
 
-namespace Std.Html.Css.Values;
+namespace HyperText.Css.Values;
 
 // A function whose arguments are simple values, such as "translate(10px, 20px)".
 internal sealed class CssFunctionValue : CssValue

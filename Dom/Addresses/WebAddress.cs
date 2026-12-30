@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Text;
 
-namespace Std.Html.Dom.Addresses;
+namespace HyperText.Dom.Addresses;
 
 /// <summary>An absolute address, read and changed exactly as browsers do it.</summary>
 /// <remarks>

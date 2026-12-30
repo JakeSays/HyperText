@@ -4,9 +4,9 @@
 // Modifications Copyright (c) Jake Helfert.
 
 using System.Text;
-using Std.Html.Css.Syntax;
+using HyperText.Css.Syntax;
 
-namespace Std.Html.Css.Values;
+namespace HyperText.Css.Values;
 
 // The text of a mixture of two values. The percentages are only visible if the two amounts differ.
 internal static class CssMixPercentages

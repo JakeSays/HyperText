@@ -1,9 +1,9 @@
-using Std.Html.Layout.Boxes;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Styles;
-using Std.Html.Style.Values;
+using HyperText.Layout.Boxes;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Styles;
+using HyperText.Style.Values;
 
-namespace Std.Html.Layout.Tables;
+namespace HyperText.Layout.Tables;
 
 // The height of a section while the table finds out about it.
 internal sealed class TableSectionSize

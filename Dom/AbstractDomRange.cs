@@ -1,4 +1,4 @@
-namespace Std.Html.Dom;
+namespace HyperText.Dom;
 
 /// <summary>A part of a document between two positions.</summary>
 public abstract class AbstractDomRange

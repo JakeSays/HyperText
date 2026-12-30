@@ -1,10 +1,10 @@
 using System;
 using System.Collections.Generic;
 using System.Collections.Immutable;
-using Std.Html.Dom.CustomElements;
-using Std.Html.Dom.Elements;
+using HyperText.Dom.CustomElements;
+using HyperText.Dom.Elements;
 
-namespace Std.Html.Dom.Tests;
+namespace HyperText.Dom.Tests;
 
 // Defines custom elements that remember every call, such as "x connected" for the element with the ID "x".
 internal sealed class ElementRecorder

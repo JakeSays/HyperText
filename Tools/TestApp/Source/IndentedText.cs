@@ -1,7 +1,7 @@
 using System;
 using System.Text;
 
-namespace Std.Html.TestApp.Source;
+namespace HyperText.TestApp.Source;
 
 // Collects a text whose lines are indented according to their depth.
 internal sealed class IndentedText

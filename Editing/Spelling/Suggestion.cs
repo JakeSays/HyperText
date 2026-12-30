@@ -1,4 +1,4 @@
-namespace Std.Html.Editing.Spelling;
+namespace HyperText.Editing.Spelling;
 
 // A word that the user can have meant
 internal readonly struct Suggestion

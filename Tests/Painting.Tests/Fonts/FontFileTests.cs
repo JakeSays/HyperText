@@ -1,9 +1,9 @@
 using System;
 using System.Buffers.Binary;
-using Std.Html.Painting.Fonts.Files;
+using HyperText.Painting.Fonts.Files;
 using Xunit;
 
-namespace Std.Html.Painting.Tests.Fonts;
+namespace HyperText.Painting.Tests.Fonts;
 
 public sealed class FontFileTests
 {

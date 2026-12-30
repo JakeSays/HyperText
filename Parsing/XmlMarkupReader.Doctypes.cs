@@ -3,7 +3,7 @@ using System.Buffers;
 using System.Collections.Generic;
 using System.Text;
 
-namespace Std.Html.Parsing;
+namespace HyperText.Parsing;
 
 // The doctype with its declarations. Entities and default values of attributes change the tree. Everything else is only
 // checked.

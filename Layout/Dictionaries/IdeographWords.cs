@@ -6,7 +6,7 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace Std.Html.Layout.Dictionaries;
+namespace HyperText.Layout.Dictionaries;
 
 // Finds the words in Chinese and Japanese text. Of all ways to divide a text into words of the dictionary, the one with the lowest cost wins.
 internal sealed class IdeographWords : IWordFinder

@@ -1,7 +1,7 @@
 using System;
 using System.IO;
 
-namespace Std.Html.Dom;
+namespace HyperText.Dom;
 
 /// <summary>A file that the user chose, dropped or pasted. The host provides the content.</summary>
 public sealed class HostFile

@@ -1,12 +1,12 @@
 using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Runtime.CompilerServices;
-using Std.Html.Layout.Boxes;
-using Std.Html.Layout.Fragments;
-using Std.Html.Layout.Pagination;
-using Std.Html.Painting.Layers;
+using HyperText.Layout.Boxes;
+using HyperText.Layout.Fragments;
+using HyperText.Layout.Pagination;
+using HyperText.Painting.Layers;
 
-namespace Std.Html.Painting.Pages;
+namespace HyperText.Painting.Pages;
 
 // Finds the pages that belong together because of their layers. An absolute box can be on another page than the element that defines its
 // layer, for example one with "opacity". The box then needs the page of that element as well.

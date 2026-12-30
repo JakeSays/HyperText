@@ -1,8 +1,8 @@
 using System.Linq;
-using Std.Html.Layout.Inline;
+using HyperText.Layout.Inline;
 using Xunit;
 
-namespace Std.Html.Layout.Tests;
+namespace HyperText.Layout.Tests;
 
 // The property "text-wrap" with the values "balance" and "pretty"
 public sealed class BalancedLineTests

@@ -3,19 +3,19 @@ using System.Threading.Tasks;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
-using Std.Html.Controls.Email;
-using Std.Html.Controls.Html;
-using Std.Html.Controls.Viewer;
-using Std.Html.Dom;
-using Std.Html.Dom.Elements;
-using Std.Html.Editing.Cleaning;
-using Std.Html.Editing.Commands;
-using Std.Html.Editing.Formats;
-using Std.Html.Editing.History;
-using Std.Html.Editing.State;
-using Std.Html.Painting.Loading;
+using HyperText.Controls.Email;
+using HyperText.Controls.Html;
+using HyperText.Controls.Viewer;
+using HyperText.Dom;
+using HyperText.Dom.Elements;
+using HyperText.Editing.Cleaning;
+using HyperText.Editing.Commands;
+using HyperText.Editing.Formats;
+using HyperText.Editing.History;
+using HyperText.Editing.State;
+using HyperText.Painting.Loading;
 
-namespace Std.Html.Controls.Editor;
+namespace HyperText.Controls.Editor;
 
 /// <summary>
 /// Lets the user write an HTML document. The control displays it like <see cref="HtmlViewer" />, so the control usually is inside of a

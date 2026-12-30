@@ -1,14 +1,14 @@
 using System;
-using Std.Html.Css;
-using Std.Html.Css.Selectors;
-using Std.Html.Css.Values;
-using Std.Html.Dom;
-using Std.Html.Dom.Elements;
-using Std.Html.Dom.Forms;
-using Std.Html.Style.Selectors;
-using Std.Html.Style.Values;
+using HyperText.Css;
+using HyperText.Css.Selectors;
+using HyperText.Css.Values;
+using HyperText.Dom;
+using HyperText.Dom.Elements;
+using HyperText.Dom.Forms;
+using HyperText.Style.Selectors;
+using HyperText.Style.Values;
 
-namespace Std.Html.Style;
+namespace HyperText.Style;
 
 // Decides whether the theme draws a control, or only the style sheets do.
 internal static class ControlTheme

@@ -1,9 +1,9 @@
-using Std.Html.Css;
-using Std.Html.Css.Math;
-using Std.Html.Layout.Geometry;
-using Std.Html.Style.Values;
+using HyperText.Css;
+using HyperText.Css.Math;
+using HyperText.Layout.Geometry;
+using HyperText.Style.Values;
 
-namespace Std.Html.Layout.Styles;
+namespace HyperText.Layout.Styles;
 
 // What the layout needs to know about a size in a style. A size with "calc-size()" behaves like the word that it starts with.
 internal static class LengthExtensions

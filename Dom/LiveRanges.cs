@@ -1,4 +1,4 @@
-namespace Std.Html.Dom;
+namespace HyperText.Dom;
 
 // Moves the ends of all live ranges of a document when its nodes change, as the DOM Standard defines. While there are no
 // ranges, this costs nothing.

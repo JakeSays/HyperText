@@ -2,7 +2,7 @@
 
 using System.Collections.Immutable;
 
-namespace Std.Html.Dom;
+namespace HyperText.Dom;
 
 internal static class SupportedTokens
 {

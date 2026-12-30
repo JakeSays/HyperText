@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Runtime.CompilerServices;
 
-namespace Std.Html.Dom;
+namespace HyperText.Dom;
 
 // Compares a set with attributes that are not in a set yet, so a repeated set is found before one is created. The names and
 // the values of a document are shared objects, so their text does not matter. That is faster, above all for long values.

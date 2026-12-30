@@ -6,10 +6,10 @@
 using System;
 using System.Collections.Generic;
 using System.Collections.Immutable;
-using Std.Html.Css.Syntax;
-using Std.Html.Css.Values;
+using HyperText.Css.Syntax;
+using HyperText.Css.Values;
 
-namespace Std.Html.Css.Properties;
+namespace HyperText.Css.Properties;
 
 // Reads a value that stands for several properties, and creates a declaration for each of them. Text can be left over after
 // the value, and then the caller treats the whole declaration as an error.

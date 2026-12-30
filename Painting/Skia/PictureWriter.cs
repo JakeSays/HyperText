@@ -2,7 +2,7 @@ using System;
 using System.Drawing;
 using SkiaSharp;
 
-namespace Std.Html.Painting.Skia;
+namespace HyperText.Painting.Skia;
 
 // Creates pictures of a page in memory. The caller draws into a canvas whose origin is the corner of the page.
 internal static class PictureWriter

@@ -1,9 +1,9 @@
 using System;
 using System.Buffers.Binary;
 using System.Collections.Immutable;
-using Std.Html.Painting.Fonts.Files;
+using HyperText.Painting.Fonts.Files;
 
-namespace Std.Html.Painting.Fonts.Web;
+namespace HyperText.Painting.Fonts.Web;
 
 // The lists of colors in a colorful font. Its pictures refer to the colors by their index, so all lists have the same length.
 internal sealed class FontPalettes

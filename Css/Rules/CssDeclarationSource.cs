@@ -1,10 +1,10 @@
 using System.Collections.Immutable;
 using System.Linq;
-using Std.Html.Css.Properties;
-using Std.Html.Css.Syntax;
-using Std.Html.Css.Values;
+using HyperText.Css.Properties;
+using HyperText.Css.Syntax;
+using HyperText.Css.Values;
 
-namespace Std.Html.Css.Rules;
+namespace HyperText.Css.Rules;
 
 // A valid declaration together with its place in the text. Only applications that change rules need the places.
 internal sealed class CssDeclarationSource

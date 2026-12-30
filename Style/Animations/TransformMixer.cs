@@ -1,12 +1,12 @@
 using System;
 using System.Collections.Immutable;
 using System.Numerics;
-using Std.Html.Css;
-using Std.Html.Css.Syntax;
-using Std.Html.Css.Values;
-using Std.Html.Style.Values;
+using HyperText.Css;
+using HyperText.Css.Syntax;
+using HyperText.Css.Values;
+using HyperText.Style.Values;
 
-namespace Std.Html.Style.Animations;
+namespace HyperText.Style.Animations;
 
 // Mixes transformations. Functions of the same kind are mixed one after the other, and everything after them as matrices.
 internal static class TransformMixer

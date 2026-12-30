@@ -1,7 +1,7 @@
 using System.Text;
-using Std.Html.Css.Values;
+using HyperText.Css.Values;
 
-namespace Std.Html.Css.Shapes;
+namespace HyperText.Css.Shapes;
 
 // A rectangle with a place and a size, such as "xywh(10px 20px 50% 50%)".
 internal sealed class CssSizedRectValue : CssValue

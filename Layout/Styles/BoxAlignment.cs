@@ -1,8 +1,8 @@
 using System;
-using Std.Html.Css;
-using Std.Html.Css.Values;
+using HyperText.Css;
+using HyperText.Css.Values;
 
-namespace Std.Html.Layout.Styles;
+namespace HyperText.Layout.Styles;
 
 // The value of a property such as "align-self" or "justify-content": a position, and a rule for boxes that are too large.
 internal readonly struct BoxAlignment : IEquatable<BoxAlignment>

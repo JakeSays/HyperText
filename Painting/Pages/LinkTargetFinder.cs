@@ -3,13 +3,13 @@ using System.Collections.Immutable;
 using System.Linq;
 using System.Numerics;
 using System.Runtime.CompilerServices;
-using Std.Html.Dom;
-using Std.Html.Layout.Fragments;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Pagination;
-using Std.Html.Painting.Display;
+using HyperText.Dom;
+using HyperText.Layout.Fragments;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Pagination;
+using HyperText.Painting.Display;
 
-namespace Std.Html.Painting.Pages;
+namespace HyperText.Painting.Pages;
 
 // Finds the places on printed pages that links in the same document lead to.
 internal sealed class LinkTargetFinder

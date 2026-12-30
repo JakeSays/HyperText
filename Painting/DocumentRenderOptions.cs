@@ -1,10 +1,10 @@
 using System.Drawing;
 using System.Globalization;
-using Std.Html.Layout.Forms;
-using Std.Html.Layout.Scrolling;
-using Std.Html.Style;
+using HyperText.Layout.Forms;
+using HyperText.Layout.Scrolling;
+using HyperText.Style;
 
-namespace Std.Html.Painting;
+namespace HyperText.Painting;
 
 /// <summary>The window and the settings of the user that the look of a document depends on.</summary>
 public sealed class DocumentRenderOptions : DocumentStyleOptions

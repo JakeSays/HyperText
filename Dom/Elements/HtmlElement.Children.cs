@@ -1,6 +1,6 @@
 using System;
 
-namespace Std.Html.Dom.Elements;
+namespace HyperText.Dom.Elements;
 
 // What several classes need to manage their children.
 public partial class HtmlElement

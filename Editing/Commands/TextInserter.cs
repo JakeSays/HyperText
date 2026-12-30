@@ -1,9 +1,9 @@
 using System.Collections.Generic;
-using Std.Html.Dom;
-using Std.Html.Editing.Content;
-using Std.Html.Editing.Formats;
+using HyperText.Dom;
+using HyperText.Editing.Content;
+using HyperText.Editing.Formats;
 
-namespace Std.Html.Editing.Commands;
+namespace HyperText.Editing.Commands;
 
 // Adds text and symbols at the caret.
 internal sealed class TextInserter

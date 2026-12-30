@@ -3,7 +3,7 @@
 
 using System;
 
-namespace Std.Html.Idl.Text;
+namespace HyperText.Idl.Text;
 
 /// <summary>
 /// One source file: where it came from and what is in it. Tokens hold a reference to the document

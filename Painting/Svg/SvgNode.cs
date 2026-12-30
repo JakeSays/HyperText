@@ -1,14 +1,14 @@
 using System;
 using System.Numerics;
-using Std.Html.Css;
-using Std.Html.Dom.Svg;
-using Std.Html.Layout.Styles;
-using Std.Html.Painting.Geometry;
-using Std.Html.Painting.Layers;
-using Std.Html.Style;
-using Std.Html.Style.Values;
+using HyperText.Css;
+using HyperText.Dom.Svg;
+using HyperText.Layout.Styles;
+using HyperText.Painting.Geometry;
+using HyperText.Painting.Layers;
+using HyperText.Style;
+using HyperText.Style.Values;
 
-namespace Std.Html.Painting.Svg;
+namespace HyperText.Painting.Svg;
 
 // A visible element of an SVG image. The same element can have several nodes, because "use" displays copies. All coordinates
 // are in CSS pixels, while the lengths of the style contain the zoom.

@@ -2,19 +2,19 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
-using Std.Html.Dom.Elements;
-using Std.Html.Layout.Boxes;
-using Std.Html.Layout.Fragments;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Inline;
-using Std.Html.Layout.Pagination;
-using Std.Html.Parsing;
-using Std.Html.Style;
-using Std.Html.Style.Environment;
-using Std.Html.Style.Pagination;
+using HyperText.Dom.Elements;
+using HyperText.Layout.Boxes;
+using HyperText.Layout.Fragments;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Inline;
+using HyperText.Layout.Pagination;
+using HyperText.Parsing;
+using HyperText.Style;
+using HyperText.Style.Environment;
+using HyperText.Style.Pagination;
 using Xunit;
 
-namespace Std.Html.Layout.Tests.Pagination;
+namespace HyperText.Layout.Tests.Pagination;
 
 // Prints a document whose letters are all squares of 20 pixels. A page has room for ten lines of twenty letters unless a test needs another size.
 internal static class PrintedPages

@@ -1,8 +1,8 @@
-using Std.Html.Dom.Elements;
-using Std.Html.Dom.Events;
+using HyperText.Dom.Elements;
+using HyperText.Dom.Events;
 using Xunit;
 
-namespace Std.Html.Dom.Tests;
+namespace HyperText.Dom.Tests;
 
 // What a click does.
 public sealed class ActivationTests

@@ -3,13 +3,13 @@
 // found in the LICENSE file.
 // Modifications Copyright (c) Jake Helfert.
 
-using Std.Html.Css;
-using Std.Html.Css.Properties;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Styles;
-using Std.Html.Style;
+using HyperText.Css;
+using HyperText.Css.Properties;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Styles;
+using HyperText.Style;
 
-namespace Std.Html.Layout.Fragments;
+namespace HyperText.Layout.Fragments;
 
 // The baselines of the items of a flexbox or a grid, which line up with each other.
 internal static class Baselines

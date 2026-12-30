@@ -5,7 +5,7 @@
 
 using System;
 
-namespace Std.Html.Style.Formulas;
+namespace HyperText.Style.Formulas;
 
 // How much smaller the font of an index or exponent is than that of the formula. Fonts for formulas tell this for the first two levels.
 internal readonly struct ScriptScale

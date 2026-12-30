@@ -2,7 +2,7 @@ using System;
 using System.Globalization;
 using System.Text;
 
-namespace Std.Html.Dom;
+namespace HyperText.Dom;
 
 // How HTML reads and writes the numbers in attributes. White space in front of a number and any text behind it do not
 // matter.

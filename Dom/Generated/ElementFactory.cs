@@ -1,11 +1,11 @@
 // CodeGenerator produced this file from ElementClasses.txt. Change that file and run the tool again.
 
 using System;
-using Std.Html.Dom.Elements;
-using Std.Html.Dom.MathMl;
-using Std.Html.Dom.Svg;
+using HyperText.Dom.Elements;
+using HyperText.Dom.MathMl;
+using HyperText.Dom.Svg;
 
-namespace Std.Html.Dom;
+namespace HyperText.Dom;
 
 // Chooses the class of an element.
 internal static class ElementFactory

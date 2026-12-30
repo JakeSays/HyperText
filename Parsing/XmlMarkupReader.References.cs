@@ -2,9 +2,9 @@ using System;
 using System.Buffers;
 using System.Collections.Generic;
 using System.Text;
-using Std.Html.Dom;
+using HyperText.Dom;
 
-namespace Std.Html.Parsing;
+namespace HyperText.Parsing;
 
 // Character references, entities and the values that can contain them.
 internal sealed partial class XmlMarkupReader

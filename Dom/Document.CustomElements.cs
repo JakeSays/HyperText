@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
-using Std.Html.Dom.CustomElements;
-using Std.Html.Dom.Elements;
+using HyperText.Dom.CustomElements;
+using HyperText.Dom.Elements;
 
-namespace Std.Html.Dom;
+namespace HyperText.Dom;
 
 // The custom elements of a document. While it does not use a registry, none of this costs any time.
 public sealed partial class Document

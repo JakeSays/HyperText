@@ -1,7 +1,7 @@
 using System;
-using Std.Html.Editing.Commands;
+using HyperText.Editing.Commands;
 
-namespace Std.Html.Editing.Tables;
+namespace HyperText.Editing.Tables;
 
 // Changes the table with the caret or with the selected cells.
 internal sealed class TableCommand : ContentCommand

@@ -4,11 +4,11 @@
 // Modifications Copyright (c) Jake Helfert.
 
 using System;
-using Std.Html.Layout.Balancing;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Text;
+using HyperText.Layout.Balancing;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Text;
 
-namespace Std.Html.Layout.Inline;
+namespace HyperText.Layout.Inline;
 
 // Finds all places where the lines of a paragraph can end, for "text-wrap: balance" and "text-wrap: pretty", and ends a line at such a place.
 internal sealed partial class LineBreaker

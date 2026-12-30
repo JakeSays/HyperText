@@ -24,9 +24,9 @@
 // Modifications Copyright (c) Jake Helfert.
 
 using System;
-using Std.Html.Dom;
+using HyperText.Dom;
 
-namespace Std.Html.Parsing;
+namespace HyperText.Parsing;
 
 // Parses the whole numbers of attributes such as start, border and colspan. Text after the number is ignored.
 internal static class HtmlIntegerParser

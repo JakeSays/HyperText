@@ -1,12 +1,12 @@
-using Std.Html.Dom;
-using Std.Html.Dom.Elements;
-using Std.Html.Editing.Commands;
-using Std.Html.Editing.Content;
-using Std.Html.Editing.Images;
-using Std.Html.Style;
-using Std.Html.Style.Values;
+using HyperText.Dom;
+using HyperText.Dom.Elements;
+using HyperText.Editing.Commands;
+using HyperText.Editing.Content;
+using HyperText.Editing.Images;
+using HyperText.Style;
+using HyperText.Style.Values;
 
-namespace Std.Html.Editing.State;
+namespace HyperText.Editing.State;
 
 /// <summary>The selected picture.</summary>
 public sealed class ImageState

@@ -2,10 +2,10 @@ using System;
 using System.Collections.Frozen;
 using System.Collections.Generic;
 using Avalonia.Automation.Peers;
-using Std.Html.Dom;
-using Std.Html.Dom.Elements;
+using HyperText.Dom;
+using HyperText.Dom.Elements;
 
-namespace Std.Html.Controls.Accessibility;
+namespace HyperText.Controls.Accessibility;
 
 // The meaning of the attribute "role".
 internal static class AriaRoles

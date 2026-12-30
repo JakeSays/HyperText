@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
-using Std.Html.Editing.Commands;
-using Std.Html.Parsing;
+using HyperText.Editing.Commands;
+using HyperText.Parsing;
 
-namespace Std.Html.Editing.Email;
+namespace HyperText.Editing.Email;
 
 // Adds, exchanges and removes the signature of a message.
 internal sealed class SignatureEditor

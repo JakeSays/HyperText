@@ -3,7 +3,7 @@ using System.Buffers.Binary;
 using System.Collections.Immutable;
 using SkiaSharp;
 
-namespace Std.Html.Painting.Images;
+namespace HyperText.Painting.Images;
 
 // Reads the frames of an animated PNG file. Skia only supports PNG files with a single picture, so each frame becomes a small file of its
 // own, and this class combines the results.

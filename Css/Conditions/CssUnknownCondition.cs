@@ -1,6 +1,6 @@
 using System.Text;
 
-namespace Std.Html.Css.Conditions;
+namespace HyperText.Css.Conditions;
 
 // Something in parentheses that a later version of CSS can define. Until then it is neither true nor false.
 internal sealed class CssUnknownCondition : CssCondition

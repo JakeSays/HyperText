@@ -1,14 +1,14 @@
 using System;
 using System.Drawing;
-using Std.Html.Editing.Commands;
-using Std.Html.Editing.Formats;
-using Std.Html.Editing.History;
-using Std.Html.Editing.Output;
-using Std.Html.Editing.Paragraphs;
-using Std.Html.Parsing;
+using HyperText.Editing.Commands;
+using HyperText.Editing.Formats;
+using HyperText.Editing.History;
+using HyperText.Editing.Output;
+using HyperText.Editing.Paragraphs;
+using HyperText.Parsing;
 using Xunit;
 
-namespace Std.Html.Editing.Tests.Output;
+namespace HyperText.Editing.Tests.Output;
 
 public sealed class PlainTextModeTests
 {

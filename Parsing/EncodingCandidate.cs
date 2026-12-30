@@ -13,7 +13,7 @@
 // limitations under the License.
 // Modifications Copyright (c) Jake Helfert.
 
-namespace Std.Html.Parsing;
+namespace HyperText.Parsing;
 
 // The encodings that the detector compares, from the most to the least frequent. The order is that of the files in
 // EncodingStatistics, and decides between two encodings with the same score. The encodings that also exist in

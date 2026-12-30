@@ -5,11 +5,11 @@
 
 using System;
 using System.Globalization;
-using Std.Html.Css;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Hyphenation;
+using HyperText.Css;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Hyphenation;
 
-namespace Std.Html.Layout.Text;
+namespace HyperText.Layout.Text;
 
 // Cuts a shaped text at the end of a line. The letters beside the cut can look different from those in the whole text, so they
 // are shaped again.

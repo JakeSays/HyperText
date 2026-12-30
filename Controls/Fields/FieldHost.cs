@@ -1,11 +1,11 @@
 using System;
-using Std.Html.Controls.Html;
-using Std.Html.Controls.Viewer;
-using Std.Html.Dom;
-using Std.Html.Dom.Elements;
-using Std.Html.Dom.Forms;
+using HyperText.Controls.Html;
+using HyperText.Controls.Viewer;
+using HyperText.Dom;
+using HyperText.Dom.Elements;
+using HyperText.Dom.Forms;
 
-namespace Std.Html.Controls.Fields;
+namespace HyperText.Controls.Fields;
 
 // Connects the forms of a document with the viewer that displays it.
 internal sealed class FieldHost : DocumentHost

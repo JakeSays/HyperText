@@ -1,8 +1,8 @@
 using System.Collections.Immutable;
-using Std.Html.Css;
-using Std.Html.Style.Values;
+using HyperText.Css;
+using HyperText.Style.Values;
 
-namespace Std.Html.Style;
+namespace HyperText.Style;
 
 internal sealed partial class TextStyleGroup
 {

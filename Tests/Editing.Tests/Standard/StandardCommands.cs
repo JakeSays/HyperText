@@ -1,10 +1,10 @@
 using System;
 using System.Drawing;
 using System.Globalization;
-using Std.Html.Editing.Commands;
-using Std.Html.Editing.Paragraphs;
+using HyperText.Editing.Commands;
+using HyperText.Editing.Paragraphs;
 
-namespace Std.Html.Editing.Tests.Standard;
+namespace HyperText.Editing.Tests.Standard;
 
 // Finds our commands for the standard ones. See https://w3c.github.io/editing/docs/execCommand/.
 internal static class StandardCommands

@@ -1,10 +1,10 @@
-using Std.Html.Editing.Commands;
-using Std.Html.Editing.Email;
-using Std.Html.Editing.Formats;
-using Std.Html.Editing.Output;
+using HyperText.Editing.Commands;
+using HyperText.Editing.Email;
+using HyperText.Editing.Formats;
+using HyperText.Editing.Output;
 using Xunit;
 
-namespace Std.Html.Editing.Tests.Email;
+namespace HyperText.Editing.Tests.Email;
 
 public sealed class SignatureTests
 {

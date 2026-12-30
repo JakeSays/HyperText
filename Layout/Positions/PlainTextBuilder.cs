@@ -31,18 +31,18 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Std.Html.Css;
-using Std.Html.Dom;
-using Std.Html.Dom.Elements;
-using Std.Html.Dom.MathMl;
-using Std.Html.Dom.Svg;
-using Std.Html.Layout.Boxes;
-using Std.Html.Layout.Formulas;
-using Std.Html.Layout.Inline;
-using Std.Html.Layout.Styles;
-using Std.Html.Style;
+using HyperText.Css;
+using HyperText.Dom;
+using HyperText.Dom.Elements;
+using HyperText.Dom.MathMl;
+using HyperText.Dom.Svg;
+using HyperText.Layout.Boxes;
+using HyperText.Layout.Formulas;
+using HyperText.Layout.Inline;
+using HyperText.Layout.Styles;
+using HyperText.Style;
 
-namespace Std.Html.Layout.Positions;
+namespace HyperText.Layout.Positions;
 
 // Turns the selected part of a page into plain text, with line breaks between blocks and tabs between cells.
 internal sealed class PlainTextBuilder

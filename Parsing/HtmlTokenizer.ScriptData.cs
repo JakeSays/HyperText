@@ -30,7 +30,7 @@ using System;
 using System.Buffers;
 using System.Text;
 
-namespace Std.Html.Parsing;
+namespace HyperText.Parsing;
 
 // The states for scripts. A script never runs, but its end has to be found where Blink finds it. A script inside
 // "<!--" is escaped, and a script element inside of that is double escaped: its end tag does not end the outer one.

@@ -1,9 +1,9 @@
 using System.Numerics;
-using Std.Html.Dom;
-using Std.Html.Dom.Svg;
-using Std.Html.Painting.Geometry;
+using HyperText.Dom;
+using HyperText.Dom.Svg;
+using HyperText.Painting.Geometry;
 
-namespace Std.Html.Painting.Svg;
+namespace HyperText.Painting.Svg;
 
 // Finds the position in the texts of an SVG image that is closest to a point, for example when the user selects text with the mouse.
 internal static class SvgPositionFinder

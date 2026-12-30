@@ -1,9 +1,9 @@
 using System.Collections.Immutable;
-using Std.Html.Dom;
-using Std.Html.Dom.Elements;
-using Std.Html.Style;
+using HyperText.Dom;
+using HyperText.Dom.Elements;
+using HyperText.Style;
 
-namespace Std.Html.Controls.Fields;
+namespace HyperText.Controls.Fields;
 
 // A line in the popup of a list
 internal sealed class ListChoice

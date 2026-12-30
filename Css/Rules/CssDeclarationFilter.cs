@@ -7,9 +7,9 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Collections.Immutable;
-using Std.Html.Css.Properties;
+using HyperText.Css.Properties;
 
-namespace Std.Html.Css.Rules;
+namespace HyperText.Css.Rules;
 
 // Removes the declarations of a block that do not have an effect, because another one of the same property follows.
 internal static class CssDeclarationFilter

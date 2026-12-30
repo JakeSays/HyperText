@@ -4,10 +4,10 @@
 using System;
 using System.Collections.Frozen;
 using System.Collections.Generic;
-using Std.Html.Idl.Diagnostics;
-using Std.Html.Idl.Text;
+using HyperText.Idl.Diagnostics;
+using HyperText.Idl.Text;
 
-namespace Std.Html.Idl.Parsing;
+namespace HyperText.Idl.Parsing;
 
 /// <summary>
 /// Hands out tokens one at a time, on demand from the parser. Whitespace and comments are dropped,

@@ -1,6 +1,6 @@
-using Std.Html.Layout.Geometry;
+using HyperText.Layout.Geometry;
 
-namespace Std.Html.Layout.Blocks;
+namespace HyperText.Layout.Blocks;
 
 // What a block knows about a child before the layout of the child.
 internal struct InflowChildData

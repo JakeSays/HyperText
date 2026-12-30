@@ -1,16 +1,16 @@
 using System;
 using System.Collections.Generic;
-using Std.Html.Dom;
-using Std.Html.Dom.Elements;
-using Std.Html.Dom.Svg;
-using Std.Html.Layout.Fragments;
-using Std.Html.Layout.Geometry;
-using Std.Html.Painting.Display;
-using Std.Html.Painting.Geometry;
-using Std.Html.Painting.Outlines;
-using Std.Html.Painting.Svg;
+using HyperText.Dom;
+using HyperText.Dom.Elements;
+using HyperText.Dom.Svg;
+using HyperText.Layout.Fragments;
+using HyperText.Layout.Geometry;
+using HyperText.Painting.Display;
+using HyperText.Painting.Geometry;
+using HyperText.Painting.Outlines;
+using HyperText.Painting.Svg;
 
-namespace Std.Html.Painting.Pages;
+namespace HyperText.Painting.Pages;
 
 // Adds the areas of links to a printed page, so that they work in a PDF file.
 internal static class PageLinks

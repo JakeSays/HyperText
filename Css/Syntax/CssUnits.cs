@@ -1,7 +1,7 @@
 using System;
-using Std.Html.Css.Math;
+using HyperText.Css.Math;
 
-namespace Std.Html.Css.Syntax;
+namespace HyperText.Css.Syntax;
 
 // Finds a unit by its name, and converts between units of the same kind.
 internal static class CssUnits

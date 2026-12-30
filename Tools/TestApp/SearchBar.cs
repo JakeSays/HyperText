@@ -2,10 +2,10 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Layout;
-using Std.Html.Controls.Editor;
-using Std.Html.Controls.Html;
+using HyperText.Controls.Editor;
+using HyperText.Controls.Html;
 
-namespace Std.Html.TestApp;
+namespace HyperText.TestApp;
 
 // Searches in the current message. Enter goes to the next match, Shift+Enter to the previous one, and Escape ends the search. In an
 // editor, the bar can also exchange the matches.

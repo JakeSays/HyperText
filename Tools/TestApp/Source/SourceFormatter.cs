@@ -1,10 +1,10 @@
 using System;
 using System.Collections.Frozen;
 using System.Collections.Generic;
-using Std.Html.Dom;
-using Std.Html.Parsing;
+using HyperText.Dom;
+using HyperText.Parsing;
 
-namespace Std.Html.TestApp.Source;
+namespace HyperText.TestApp.Source;
 
 // Puts each block of a source on a line of its own, with an indentation for its depth. Only white space changes, so mistakes in the markup
 // stay visible.

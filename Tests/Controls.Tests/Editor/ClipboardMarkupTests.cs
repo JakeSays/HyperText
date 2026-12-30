@@ -2,10 +2,10 @@ using System;
 using System.Globalization;
 using System.Linq;
 using System.Text;
-using Std.Html.Controls.Clipboard;
+using HyperText.Controls.Clipboard;
 using Xunit;
 
-namespace Std.Html.Controls.Tests.Editor;
+namespace HyperText.Controls.Tests.Editor;
 
 // The forms of HTML on the clipboard
 public sealed class ClipboardMarkupTests

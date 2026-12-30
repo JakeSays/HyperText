@@ -1,6 +1,6 @@
 using System;
 
-namespace Std.Html.Layout.Styles;
+namespace HyperText.Layout.Styles;
 
 // In which ways the content of an element is independent of everything around it
 [Flags]

@@ -1,7 +1,7 @@
 using System.Linq;
 using Xunit;
 
-namespace Std.Html.Painting.Tests.Fonts;
+namespace HyperText.Painting.Tests.Fonts;
 
 // The property "font-variant-caps" with a font of 20 pixels that lacks the glyphs for it. Letters of 14 pixels then replace them.
 public sealed class SmallCapitalTests

@@ -1,14 +1,14 @@
 using System;
 using System.Threading;
 using System.Threading.Tasks;
-using Std.Html.Controls.Html;
-using Std.Html.Dom;
-using Std.Html.Editing.Cleaning;
-using Std.Html.Editing.Commands;
-using Std.Html.Editing.Images;
-using Std.Html.Layout.Boxes;
+using HyperText.Controls.Html;
+using HyperText.Dom;
+using HyperText.Editing.Cleaning;
+using HyperText.Editing.Commands;
+using HyperText.Editing.Images;
+using HyperText.Layout.Boxes;
 
-namespace Std.Html.Controls.Editor;
+namespace HyperText.Controls.Editor;
 
 // Content from the host
 public partial class HtmlEditor

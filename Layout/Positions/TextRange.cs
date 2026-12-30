@@ -1,4 +1,4 @@
-namespace Std.Html.Layout.Positions;
+namespace HyperText.Layout.Positions;
 
 // Some characters in the text of a block
 internal readonly struct TextRange

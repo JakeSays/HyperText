@@ -1,7 +1,7 @@
 // Copyright (c) Jake Helfert
 // Licensed under the MIT License.
 
-namespace Std.Html.Idl.Semantics;
+namespace HyperText.Idl.Semantics;
 
 /// <summary>
 /// Anything usable as a type. Declarations double as types — an interface is one, and an

@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace Std.Html.Layout.Grids;
+namespace HyperText.Layout.Grids;
 
 // All lines of a grid that have the same name.
 internal sealed class LineSet

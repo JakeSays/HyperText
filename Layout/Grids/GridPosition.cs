@@ -1,6 +1,6 @@
 using System;
 
-namespace Std.Html.Layout.Grids;
+namespace HyperText.Layout.Grids;
 
 // A place during the search for a free cell. The major line is that of a row, unless the grid fills its columns first.
 internal readonly struct GridPosition : IComparable<GridPosition>

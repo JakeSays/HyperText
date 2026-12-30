@@ -1,14 +1,14 @@
 using System.Numerics;
-using Std.Html.Css;
-using Std.Html.Css.Values;
-using Std.Html.Layout.Geometry;
-using Std.Html.Painting.Backgrounds;
-using Std.Html.Painting.Boxes;
-using Std.Html.Painting.Geometry;
-using Std.Html.Painting.Pages;
-using Std.Html.Painting.Svg;
+using HyperText.Css;
+using HyperText.Css.Values;
+using HyperText.Layout.Geometry;
+using HyperText.Painting.Backgrounds;
+using HyperText.Painting.Boxes;
+using HyperText.Painting.Geometry;
+using HyperText.Painting.Pages;
+using HyperText.Painting.Svg;
 
-namespace Std.Html.Painting.Effects;
+namespace HyperText.Painting.Effects;
 
 // A shape or a group of an SVG image
 internal sealed class SvgEffectTarget : EffectTarget

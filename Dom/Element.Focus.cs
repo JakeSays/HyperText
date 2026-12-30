@@ -1,6 +1,6 @@
-using Std.Html.Dom.Focus;
+using HyperText.Dom.Focus;
 
-namespace Std.Html.Dom;
+namespace HyperText.Dom;
 
 // What the elements of HTML, SVG and MathML have in common.
 public partial class Element

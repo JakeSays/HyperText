@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace Std.Html.Painting.Images.Avif;
+namespace HyperText.Painting.Images.Avif;
 
 // A picture in an AVIF file, or something that consists of several pictures. The file can also contain items for other purposes.
 internal sealed class FileItem

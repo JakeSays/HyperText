@@ -1,9 +1,9 @@
 using System.Collections.Immutable;
-using Std.Html.Css.Selectors;
-using Std.Html.Dom;
-using Std.Html.Style.Values;
+using HyperText.Css.Selectors;
+using HyperText.Dom;
+using HyperText.Style.Values;
 
-namespace Std.Html.Style;
+namespace HyperText.Style;
 
 // What the style engine keeps on an element.
 internal sealed class ElementStyle : NodeRenderingData

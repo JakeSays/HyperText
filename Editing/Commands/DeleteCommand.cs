@@ -1,7 +1,7 @@
-using Std.Html.Editing.History;
-using Std.Html.Layout.Positions;
+using HyperText.Editing.History;
+using HyperText.Layout.Positions;
 
-namespace Std.Html.Editing.Commands;
+namespace HyperText.Editing.Commands;
 
 // Deletes the selection, or else what is before or after the caret.
 internal sealed class DeleteCommand : ContentCommand

@@ -1,6 +1,6 @@
-using Std.Html.Painting.Display;
+using HyperText.Painting.Display;
 
-namespace Std.Html.Painting.Svg;
+namespace HyperText.Painting.Svg;
 
 // The colors of a shape or of its line
 internal sealed class SvgFill

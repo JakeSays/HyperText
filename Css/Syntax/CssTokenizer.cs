@@ -9,7 +9,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Text;
 
-namespace Std.Html.Css.Syntax;
+namespace HyperText.Css.Syntax;
 
 // The tokenizer of CSS Syntax. The standard first replaces NUL and lone surrogates in the whole text. Here that happens where
 // such a character is found, so that a token can be a part of the original text.

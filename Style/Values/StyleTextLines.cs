@@ -1,6 +1,6 @@
 using System;
 
-namespace Std.Html.Style.Values;
+namespace HyperText.Style.Values;
 
 // The lines of the property "text-decoration-line".
 [Flags]

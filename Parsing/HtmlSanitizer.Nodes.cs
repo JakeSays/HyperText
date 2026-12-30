@@ -6,9 +6,9 @@
 using System;
 using System.Collections.Generic;
 using System.Runtime.InteropServices;
-using Std.Html.Dom;
+using HyperText.Dom;
 
-namespace Std.Html.Parsing;
+namespace HyperText.Parsing;
 
 // The part of the sanitizer that the parser calls for each node.
 public sealed partial class HtmlSanitizer

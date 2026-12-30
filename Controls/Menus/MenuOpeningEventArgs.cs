@@ -1,8 +1,8 @@
 using System.ComponentModel;
 using Avalonia.Controls;
-using Std.Html.Dom;
+using HyperText.Dom;
 
-namespace Std.Html.Controls.Menus;
+namespace HyperText.Controls.Menus;
 
 /// <summary>
 /// Describes a context menu before the user sees it. The host can add, change and remove entries, or cancel the event and display

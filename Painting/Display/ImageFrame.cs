@@ -1,7 +1,7 @@
 using System.Threading;
 using SkiaSharp;
 
-namespace Std.Html.Painting.Display;
+namespace HyperText.Painting.Display;
 
 // The pixels that an image shows at the moment. They stay valid until the caller disposes this object, even if another thread already
 // continues with the next frame.

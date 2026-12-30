@@ -8,10 +8,10 @@ using System.Collections.Immutable;
 using System.Globalization;
 using System.Linq;
 using System.Text;
-using Std.Html.Dom.Elements;
-using Std.Html.Dom.Forms;
+using HyperText.Dom.Elements;
+using HyperText.Dom.Forms;
 
-namespace Std.Html.Layout.Forms;
+namespace HyperText.Layout.Forms;
 
 // Divides the text of a field for a date or a time into its parts, in the order that is usual in the language of the user. An
 // empty part displays a hint such as "mm".

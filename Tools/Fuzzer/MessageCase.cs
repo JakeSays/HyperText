@@ -1,10 +1,10 @@
 using System;
 using System.Text;
 using System.Threading;
-using Std.Html.Dom;
-using Std.Html.Parsing;
+using HyperText.Dom;
+using HyperText.Parsing;
 
-namespace Std.Html.Fuzzer;
+namespace HyperText.Fuzzer;
 
 // Decodes and parses a message, as a document and as a fragment, in HTML and in XML, and checks the results.
 internal sealed class MessageCase : FuzzCase

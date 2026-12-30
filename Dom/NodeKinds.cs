@@ -1,6 +1,6 @@
 using System;
 
-namespace Std.Html.Dom;
+namespace HyperText.Dom;
 
 /// <summary>A set of node kinds, for a <see cref="NodeIterator" /> or a <see cref="TreeWalker" />.</summary>
 [Flags]

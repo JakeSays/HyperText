@@ -3,10 +3,10 @@
 // found in the LICENSE file.
 // Modifications Copyright (c) Jake Helfert.
 
-using Std.Html.Layout.Boxes;
-using Std.Html.Layout.Geometry;
+using HyperText.Layout.Boxes;
+using HyperText.Layout.Geometry;
 
-namespace Std.Html.Layout.Grids;
+namespace HyperText.Layout.Grids;
 
 // The areas for absolute boxes that relate to a grid. Such a box can also have lines in its style, but it cannot create new tracks.
 internal sealed class AbsoluteAreas

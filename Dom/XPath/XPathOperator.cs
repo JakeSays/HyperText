@@ -1,4 +1,4 @@
-namespace Std.Html.Dom.XPath;
+namespace HyperText.Dom.XPath;
 
 // The operators between two operands, except for the one that joins lists of nodes.
 internal enum XPathOperator

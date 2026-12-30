@@ -1,11 +1,11 @@
 using System;
 using System.Collections.Generic;
 using System.Text;
-using Std.Html.Dom;
-using Std.Html.Dom.CustomElements;
-using Std.Html.Dom.Elements;
+using HyperText.Dom;
+using HyperText.Dom.CustomElements;
+using HyperText.Dom.Elements;
 
-namespace Std.Html.Parsing;
+namespace HyperText.Parsing;
 
 // Creates the nodes of an XML document or fragment, and replaces prefixes by namespaces. The reader has checked everything
 // else already.

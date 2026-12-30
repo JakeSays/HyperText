@@ -6,7 +6,7 @@
 
 using System.Numerics;
 
-namespace Std.Html.Css.Colors;
+namespace HyperText.Css.Colors;
 
 // A matrix with three rows and columns that converts between color spaces.
 internal readonly struct CssColorMatrix

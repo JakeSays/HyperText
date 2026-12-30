@@ -1,10 +1,10 @@
 using System;
-using Std.Html.Css;
-using Std.Html.Css.Values;
-using Std.Html.Style;
-using Std.Html.Style.Values;
+using HyperText.Css;
+using HyperText.Css.Values;
+using HyperText.Style;
+using HyperText.Style.Values;
 
-namespace Std.Html.Layout.Styles;
+namespace HyperText.Layout.Styles;
 
 // The property "initial-letter" of the first letter of a block. See https://drafts.csswg.org/css-inline-3/#sizing-drop-initials.
 internal readonly struct InitialLetter

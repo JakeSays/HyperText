@@ -1,12 +1,12 @@
 using Avalonia;
 using Avalonia.Input;
-using Std.Html.Controls.Html;
-using Std.Html.Dom;
-using Std.Html.Editing.Content;
-using Std.Html.Painting.Display;
-using Std.Html.Painting.Pages;
+using HyperText.Controls.Html;
+using HyperText.Dom;
+using HyperText.Editing.Content;
+using HyperText.Painting.Display;
+using HyperText.Painting.Pages;
 
-namespace Std.Html.Controls.Editor;
+namespace HyperText.Controls.Editor;
 
 // The caret
 public partial class HtmlEditor

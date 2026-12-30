@@ -4,11 +4,11 @@ using System.Collections.Immutable;
 using System.IO;
 using System.Text;
 using System.Threading;
-using Std.Html.Dom;
-using Std.Html.Dom.Elements;
-using Std.Html.Parsing;
+using HyperText.Dom;
+using HyperText.Dom.Elements;
+using HyperText.Parsing;
 
-namespace Std.Html.Fuzzer.Styles;
+namespace HyperText.Fuzzer.Styles;
 
 // Loads style sheets from files, or from the elements and attributes of messages.
 internal sealed class StyleSeedSource

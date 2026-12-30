@@ -7,17 +7,17 @@ using System.Runtime.InteropServices;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
+using HyperText.Dom;
+using HyperText.Dom.Elements;
+using HyperText.Painting.Loading;
+using HyperText.Painting.Printing;
+using HyperText.Painting.Tests.Printing;
+using HyperText.Parsing;
+using HyperText.Style;
 using SkiaSharp;
-using Std.Html.Dom;
-using Std.Html.Dom.Elements;
-using Std.Html.Painting.Loading;
-using Std.Html.Painting.Printing;
-using Std.Html.Painting.Tests.Printing;
-using Std.Html.Parsing;
-using Std.Html.Style;
 using Xunit;
 
-namespace Std.Html.Painting.Tests;
+namespace HyperText.Painting.Tests;
 
 // Layout and drawing for applications that do not display the document
 public sealed class DocumentRendererTests

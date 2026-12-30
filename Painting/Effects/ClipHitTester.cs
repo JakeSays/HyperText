@@ -5,14 +5,14 @@
 
 using System.Numerics;
 using System.Runtime.CompilerServices;
-using Std.Html.Css;
-using Std.Html.Css.Values;
-using Std.Html.Dom;
-using Std.Html.Dom.Svg;
-using Std.Html.Painting.Skia;
-using Std.Html.Painting.Svg;
+using HyperText.Css;
+using HyperText.Css.Values;
+using HyperText.Dom;
+using HyperText.Dom.Svg;
+using HyperText.Painting.Skia;
+using HyperText.Painting.Svg;
 
-namespace Std.Html.Painting.Effects;
+namespace HyperText.Painting.Effects;
 
 // Tells whether the property "clip-path" hides a point, so that the mouse does not hit anything there.
 internal sealed class ClipHitTester

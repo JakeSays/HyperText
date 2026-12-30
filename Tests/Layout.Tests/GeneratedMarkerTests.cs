@@ -1,9 +1,9 @@
 using System.Text;
-using Std.Html.Layout.Boxes;
-using Std.Html.Layout.Lists;
+using HyperText.Layout.Boxes;
+using HyperText.Layout.Lists;
 using Xunit;
 
-namespace Std.Html.Layout.Tests;
+namespace HyperText.Layout.Tests;
 
 // List items that are generated content of an element
 public sealed class GeneratedMarkerTests

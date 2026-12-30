@@ -1,11 +1,11 @@
 using System;
 using System.Collections.Generic;
-using Std.Html.Dom;
-using Std.Html.Editing.Commands;
-using Std.Html.Editing.Content;
-using Std.Html.Editing.Formats;
+using HyperText.Dom;
+using HyperText.Editing.Commands;
+using HyperText.Editing.Content;
+using HyperText.Editing.Formats;
 
-namespace Std.Html.Editing.Paragraphs;
+namespace HyperText.Editing.Paragraphs;
 
 // Changes the side where the lines of the selected paragraphs start. An indented paragraph is indented on the other side after this.
 internal sealed class DirectionCommand : ContentCommand

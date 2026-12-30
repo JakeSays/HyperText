@@ -1,9 +1,9 @@
 // Copyright (c) Jake Helfert
 // Licensed under the MIT License.
 
-using Std.Html.Idl.Text;
+using HyperText.Idl.Text;
 
-namespace Std.Html.Idl.Diagnostics;
+namespace HyperText.Idl.Diagnostics;
 
 /// <summary>
 /// Something the compiler wants to say about a span of source. Every stage reports through these

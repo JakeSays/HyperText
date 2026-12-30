@@ -1,8 +1,8 @@
-using Std.Html.Dom.Events;
-using Std.Html.Dom.Forms;
-using Std.Html.Dom.Popovers;
+using HyperText.Dom.Events;
+using HyperText.Dom.Forms;
+using HyperText.Dom.Popovers;
 
-namespace Std.Html.Dom.Elements;
+namespace HyperText.Dom.Elements;
 
 // What a click does.
 public sealed partial class InputElement

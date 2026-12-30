@@ -3,12 +3,12 @@
 // found in the LICENSE file.
 // Modifications Copyright (c) Jake Helfert.
 
-using Std.Html.Layout.Boxes;
-using Std.Html.Layout.Constraints;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Styles;
+using HyperText.Layout.Boxes;
+using HyperText.Layout.Constraints;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Styles;
 
-namespace Std.Html.Layout.Sizing;
+namespace HyperText.Layout.Sizing;
 
 // Computes the size of an image, a drawing or another box whose content has a size of its own.
 internal static class ReplacedSizes

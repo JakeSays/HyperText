@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Immutable;
 
-namespace Std.Html.Dom.XPath;
+namespace HyperText.Dom.XPath;
 
 /// <summary>An expression of XPath 1.0, such as <c>//table[@class='data']/tbody/tr[1]</c>.</summary>
 /// <remarks>

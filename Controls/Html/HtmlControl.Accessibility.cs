@@ -2,14 +2,14 @@ using System.Linq;
 using Avalonia;
 using Avalonia.Automation.Peers;
 using Avalonia.VisualTree;
-using Std.Html.Controls.Accessibility;
-using Std.Html.Dom;
-using Std.Html.Dom.Elements;
-using Std.Html.Layout.Boxes;
-using Std.Html.Painting.Geometry;
-using Std.Html.Style;
+using HyperText.Controls.Accessibility;
+using HyperText.Dom;
+using HyperText.Dom.Elements;
+using HyperText.Layout.Boxes;
+using HyperText.Painting.Geometry;
+using HyperText.Style;
 
-namespace Std.Html.Controls.Html;
+namespace HyperText.Controls.Html;
 
 // Screen readers and similar programs
 public abstract partial class HtmlControl

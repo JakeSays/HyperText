@@ -1,8 +1,8 @@
 using System.Collections.Generic;
 using System.Numerics;
-using Std.Html.Layout.Boxes;
+using HyperText.Layout.Boxes;
 
-namespace Std.Html.Painting.Pages;
+namespace HyperText.Painting.Pages;
 
 // What a person can see on a page
 internal sealed class VisibleContent

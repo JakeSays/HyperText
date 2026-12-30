@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 
-namespace Std.Html.Editing.Spelling;
+namespace HyperText.Editing.Spelling;
 
 // How common the words of a language are. The unit is the logarithm of the occurrences in a billion words, so the most common words have
 // a value of about 8.

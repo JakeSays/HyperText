@@ -1,9 +1,9 @@
-using Std.Html.Dom;
-using Std.Html.Editing.Content;
-using Std.Html.Editing.Paragraphs;
+using HyperText.Dom;
+using HyperText.Editing.Content;
+using HyperText.Editing.Paragraphs;
 using Xunit;
 
-namespace Std.Html.Editing.Tests;
+namespace HyperText.Editing.Tests;
 
 // The selection after commands that move content to other elements
 public sealed class SelectionKeeperTests

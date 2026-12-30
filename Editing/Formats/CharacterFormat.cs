@@ -1,7 +1,7 @@
-using Std.Html.Dom;
-using Std.Html.Editing.Content;
+using HyperText.Dom;
+using HyperText.Editing.Content;
 
-namespace Std.Html.Editing.Formats;
+namespace HyperText.Editing.Formats;
 
 // A look of characters that a command can change, such as bold. A value is a text, and null means that the format is off.
 internal abstract class CharacterFormat

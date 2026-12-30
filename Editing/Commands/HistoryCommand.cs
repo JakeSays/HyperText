@@ -1,4 +1,4 @@
-namespace Std.Html.Editing.Commands;
+namespace HyperText.Editing.Commands;
 
 // Reverses the last step, or repeats the last one that was reversed.
 internal sealed class HistoryCommand : EditCommand

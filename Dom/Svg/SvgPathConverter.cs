@@ -1,7 +1,7 @@
 using System.Collections.Immutable;
-using Std.Html.Dom.Geometry;
+using HyperText.Dom.Geometry;
 
-namespace Std.Html.Dom.Svg;
+namespace HyperText.Dom.Svg;
 
 internal static class SvgPathConverter
 {

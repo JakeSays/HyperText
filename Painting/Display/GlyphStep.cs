@@ -1,6 +1,6 @@
 using System.Numerics;
 
-namespace Std.Html.Painting.Display;
+namespace HyperText.Painting.Display;
 
 // Draws glyphs of one font.
 internal sealed class GlyphStep : DrawingStep

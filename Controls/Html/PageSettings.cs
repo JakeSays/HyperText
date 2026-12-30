@@ -1,12 +1,12 @@
 using System;
-using Std.Html.Layout.Forms;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Scrolling;
-using Std.Html.Painting.Fonts;
-using Std.Html.Painting.Recoloring;
-using Std.Html.Style.Environment;
+using HyperText.Layout.Forms;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Scrolling;
+using HyperText.Painting.Fonts;
+using HyperText.Painting.Recoloring;
+using HyperText.Style.Environment;
 
-namespace Std.Html.Controls.Html;
+namespace HyperText.Controls.Html;
 
 // Everything outside of the message that its appearance depends on.
 internal sealed class PageSettings : IEquatable<PageSettings>

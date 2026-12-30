@@ -1,7 +1,7 @@
-using Std.Html.Dom.CustomElements;
-using Std.Html.Dom.Elements;
+using HyperText.Dom.CustomElements;
+using HyperText.Dom.Elements;
 
-namespace Std.Html.Dom.Tests;
+namespace HyperText.Dom.Tests;
 
 // The behavior of the elements of an ElementRecorder.
 internal sealed class RecordingElement : CustomElement

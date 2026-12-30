@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace Std.Html.CodeGenerator;
+namespace HyperText.CodeGenerator;
 
 // The keywords that an attribute allows, and what counts in all other cases. Null means nothing.
 internal sealed class KeywordSet

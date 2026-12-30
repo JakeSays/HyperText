@@ -4,11 +4,11 @@
 // Modifications Copyright (c) Jake Helfert.
 
 using System.Linq;
-using Std.Html.Css.Selectors;
-using Std.Html.Css.Syntax;
+using HyperText.Css.Selectors;
+using HyperText.Css.Syntax;
 using Xunit;
 
-namespace Std.Html.Css.Tests;
+namespace HyperText.Css.Tests;
 
 public sealed class CssSelectorParserTests
 {

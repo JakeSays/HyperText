@@ -2,9 +2,9 @@ using System;
 using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Linq;
-using Std.Html.Dom.Forms;
+using HyperText.Dom.Forms;
 
-namespace Std.Html.Dom.Elements;
+namespace HyperText.Dom.Elements;
 
 // Values that stand for a number or a date.
 public sealed partial class InputElement

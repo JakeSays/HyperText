@@ -4,9 +4,9 @@
 // Modifications Copyright (c) Jake Helfert.
 
 using System.Numerics;
-using Std.Html.Layout.Geometry;
+using HyperText.Layout.Geometry;
 
-namespace Std.Html.Layout.Snapping;
+namespace HyperText.Layout.Snapping;
 
 // Chooses the best place to stop after a kind of scrolling. Some kinds have a direction, for example a key, and others just end somewhere.
 internal abstract class SnapStrategy

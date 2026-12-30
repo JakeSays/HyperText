@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace Std.Html.CodeGenerator;
+namespace HyperText.CodeGenerator;
 
 // Reads the keywords of SVG. A line looks like "SvgEdgeMode | SVGFEGaussianBlurElement.edgeMode=none | … | duplicate wrap none".
 internal static class SvgKeywordReader

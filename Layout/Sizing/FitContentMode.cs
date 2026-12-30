@@ -1,4 +1,4 @@
-namespace Std.Html.Layout.Sizing;
+namespace HyperText.Layout.Sizing;
 
 // What "fit-content" means if the available space is not known.
 internal enum FitContentMode

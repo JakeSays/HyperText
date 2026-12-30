@@ -1,4 +1,4 @@
-namespace Std.Html.Css.Conditions;
+namespace HyperText.Css.Conditions;
 
 // The type of the value that a feature has.
 internal enum CssMediaFeatureKind : byte

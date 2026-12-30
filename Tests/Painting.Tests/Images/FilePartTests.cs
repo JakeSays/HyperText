@@ -1,7 +1,7 @@
-using Std.Html.Painting.Tests.Boxes;
+using HyperText.Painting.Tests.Boxes;
 using Xunit;
 
-namespace Std.Html.Painting.Tests.Images;
+namespace HyperText.Painting.Tests.Images;
 
 // Addresses that select a part of an SVG file
 public sealed class FilePartTests

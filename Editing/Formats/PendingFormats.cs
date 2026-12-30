@@ -1,7 +1,7 @@
 using System.Collections.Generic;
-using Std.Html.Dom;
+using HyperText.Dom;
 
-namespace Std.Html.Editing.Formats;
+namespace HyperText.Editing.Formats;
 
 // The formats that the next typed text gets. They are only valid at one place, so moving the caret removes them.
 internal sealed class PendingFormats

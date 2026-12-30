@@ -3,14 +3,14 @@
 // found in the LICENSE file.
 // Modifications Copyright (c) Jake Helfert.
 
-using Std.Html.Css;
-using Std.Html.Css.Values;
-using Std.Html.Layout.Boxes;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Styles;
-using Std.Html.Style;
+using HyperText.Css;
+using HyperText.Css.Values;
+using HyperText.Layout.Boxes;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Styles;
+using HyperText.Style;
 
-namespace Std.Html.Layout.Grids;
+namespace HyperText.Layout.Grids;
 
 // A child of a grid during the layout. The items of a subgrid can also belong to the layout of the grid around it.
 internal sealed class GridItem

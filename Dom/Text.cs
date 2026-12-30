@@ -1,6 +1,6 @@
 using System.Text;
 
-namespace Std.Html.Dom;
+namespace HyperText.Dom;
 
 /// <summary>Text between tags.</summary>
 public class Text : CharacterData

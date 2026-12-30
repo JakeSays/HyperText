@@ -5,15 +5,15 @@
 
 using System;
 using System.Collections.Immutable;
-using Std.Html.Css;
-using Std.Html.Layout.Boxes;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Styles;
-using Std.Html.Layout.Text;
-using Std.Html.Style;
-using Std.Html.Style.Values;
+using HyperText.Css;
+using HyperText.Layout.Boxes;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Styles;
+using HyperText.Layout.Text;
+using HyperText.Style;
+using HyperText.Style.Values;
 
-namespace Std.Html.Layout.Forms;
+namespace HyperText.Layout.Forms;
 
 // The size of a list that only displays the selected option. It is as wide as the longest one.
 internal sealed class MenuListTraits : FieldTraits

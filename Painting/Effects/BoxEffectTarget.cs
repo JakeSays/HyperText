@@ -2,19 +2,19 @@ using System;
 using System.Collections.Immutable;
 using System.Linq;
 using System.Numerics;
-using Std.Html.Css;
-using Std.Html.Css.Values;
-using Std.Html.Dom;
-using Std.Html.Layout.Fragments;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Styles;
-using Std.Html.Painting.Backgrounds;
-using Std.Html.Painting.Boxes;
-using Std.Html.Painting.Geometry;
-using Std.Html.Painting.Pages;
-using Std.Html.Style;
+using HyperText.Css;
+using HyperText.Css.Values;
+using HyperText.Dom;
+using HyperText.Layout.Fragments;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Styles;
+using HyperText.Painting.Backgrounds;
+using HyperText.Painting.Boxes;
+using HyperText.Painting.Geometry;
+using HyperText.Painting.Pages;
+using HyperText.Style;
 
-namespace Std.Html.Painting.Effects;
+namespace HyperText.Painting.Effects;
 
 // The box of an HTML element, or an inline element. Its lines have different areas, and the first one decides about most effects, as in Chrome.
 internal sealed class BoxEffectTarget : EffectTarget

@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Text;
 
-namespace Std.Html.Parsing;
+namespace HyperText.Parsing;
 
 // Finds the character for a sequence of four bytes in GB 18030. Neighboring positions mostly have neighboring
 // characters, so the table only has the start of each range.

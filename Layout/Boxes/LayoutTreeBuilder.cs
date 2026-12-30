@@ -1,20 +1,20 @@
 using System;
 using System.Runtime.CompilerServices;
-using Std.Html.Css;
-using Std.Html.Css.Properties;
-using Std.Html.Css.Selectors;
-using Std.Html.Dom;
-using Std.Html.Dom.Elements;
-using Std.Html.Dom.Forms;
-using Std.Html.Dom.Svg;
-using Std.Html.Layout.Forms;
-using Std.Html.Layout.Lists;
-using Std.Html.Layout.Pagination;
-using Std.Html.Layout.Styles;
-using Std.Html.Style;
-using Std.Html.Style.Values;
+using HyperText.Css;
+using HyperText.Css.Properties;
+using HyperText.Css.Selectors;
+using HyperText.Dom;
+using HyperText.Dom.Elements;
+using HyperText.Dom.Forms;
+using HyperText.Dom.Svg;
+using HyperText.Layout.Forms;
+using HyperText.Layout.Lists;
+using HyperText.Layout.Pagination;
+using HyperText.Layout.Styles;
+using HyperText.Style;
+using HyperText.Style.Values;
 
-namespace Std.Html.Layout.Boxes;
+namespace HyperText.Layout.Boxes;
 
 // Creates the boxes for the elements and texts of a document.
 internal sealed partial class LayoutTreeBuilder

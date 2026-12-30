@@ -1,10 +1,10 @@
 using System.IO;
 using Avalonia.Media.Imaging;
-using Std.Html.Dom;
-using Std.Html.Dom.Elements;
-using Std.Html.Painting.Images;
+using HyperText.Dom;
+using HyperText.Dom.Elements;
+using HyperText.Painting.Images;
 
-namespace Std.Html.Controls.Clipboard;
+namespace HyperText.Controls.Clipboard;
 
 // Pictures as pixels on the clipboard, in addition to the HTML
 internal static class ImageClipboard

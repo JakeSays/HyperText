@@ -6,20 +6,20 @@
 using System;
 using System.Collections.Generic;
 using System.Text;
-using Std.Html.Css;
-using Std.Html.Dom;
-using Std.Html.Dom.MathMl;
-using Std.Html.Layout.Blocks;
-using Std.Html.Layout.Constraints;
-using Std.Html.Layout.Formulas;
-using Std.Html.Layout.Fragmentation;
-using Std.Html.Layout.Fragments;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Sizing;
-using Std.Html.Style;
-using Std.Html.Style.Values;
+using HyperText.Css;
+using HyperText.Dom;
+using HyperText.Dom.MathMl;
+using HyperText.Layout.Blocks;
+using HyperText.Layout.Constraints;
+using HyperText.Layout.Formulas;
+using HyperText.Layout.Fragmentation;
+using HyperText.Layout.Fragments;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Sizing;
+using HyperText.Style;
+using HyperText.Style.Values;
 
-namespace Std.Html.Layout.Boxes;
+namespace HyperText.Layout.Boxes;
 
 // A part of a formula: a text, an operator, or an arrangement of other parts.
 internal sealed class LayoutFormula : LayoutBlock

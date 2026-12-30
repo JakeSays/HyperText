@@ -1,6 +1,6 @@
-using Std.Html.Css.Syntax;
+using HyperText.Css.Syntax;
 
-namespace Std.Html.Css.Conditions;
+namespace HyperText.Css.Conditions;
 
 // Reads conditions such as "(width > 100px) and (hover)".
 internal sealed class CssMediaConditionParser : CssConditionParser

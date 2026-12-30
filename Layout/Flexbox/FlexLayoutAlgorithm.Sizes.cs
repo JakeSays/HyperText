@@ -3,10 +3,10 @@
 // found in the LICENSE file.
 // Modifications Copyright (c) Jake Helfert.
 
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Sizing;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Sizing;
 
-namespace Std.Html.Layout.Flexbox;
+namespace HyperText.Layout.Flexbox;
 
 // Finds the smallest and the largest width of a flexbox.
 internal sealed partial class FlexLayoutAlgorithm

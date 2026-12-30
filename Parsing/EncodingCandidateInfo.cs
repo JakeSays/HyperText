@@ -15,7 +15,7 @@
 
 using System;
 
-namespace Std.Html.Parsing;
+namespace HyperText.Parsing;
 
 // What the detector knows about an encoding, and how it relates to others.
 internal sealed class EncodingCandidateInfo

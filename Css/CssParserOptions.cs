@@ -1,6 +1,6 @@
 using System;
 
-namespace Std.Html.Css;
+namespace HyperText.Css;
 
 /// <summary>The limits of the CSS parser.</summary>
 public sealed class CssParserOptions

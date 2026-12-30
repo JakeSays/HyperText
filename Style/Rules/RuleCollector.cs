@@ -1,17 +1,17 @@
 using System.Collections.Generic;
 using System.Collections.Immutable;
-using Std.Html.Css;
-using Std.Html.Css.Conditions;
-using Std.Html.Css.Properties;
-using Std.Html.Css.Rules;
-using Std.Html.Css.Selectors;
-using Std.Html.Dom;
-using Std.Html.Style.Cascade;
-using Std.Html.Style.Containers;
-using Std.Html.Style.Environment;
-using Std.Html.Style.Selectors;
+using HyperText.Css;
+using HyperText.Css.Conditions;
+using HyperText.Css.Properties;
+using HyperText.Css.Rules;
+using HyperText.Css.Selectors;
+using HyperText.Dom;
+using HyperText.Style.Cascade;
+using HyperText.Style.Containers;
+using HyperText.Style.Environment;
+using HyperText.Style.Selectors;
 
-namespace Std.Html.Style.Rules;
+namespace HyperText.Style.Rules;
 
 // Collects the rules of all style sheets of a tree that apply on the current device. Groups such as "@media" disappear here.
 internal sealed class RuleCollector

@@ -1,14 +1,14 @@
 using System.Numerics;
-using Std.Html.Layout.Boxes;
-using Std.Html.Layout.Fragments;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Positions;
-using Std.Html.Painting.Display;
-using Std.Html.Painting.Recoloring;
-using Std.Html.Painting.Scrolling;
-using Std.Html.Painting.Svg;
+using HyperText.Layout.Boxes;
+using HyperText.Layout.Fragments;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Positions;
+using HyperText.Painting.Display;
+using HyperText.Painting.Recoloring;
+using HyperText.Painting.Scrolling;
+using HyperText.Painting.Svg;
 
-namespace Std.Html.Painting.Pages;
+namespace HyperText.Painting.Pages;
 
 // The result of the layout for a certain width. Another thread can draw the display list, because that never changes. All other
 // parts belong to the thread of the document.

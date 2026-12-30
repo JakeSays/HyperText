@@ -1,10 +1,10 @@
 using System;
-using Std.Html.Dom;
-using Std.Html.Editing.History;
-using Std.Html.Parsing;
+using HyperText.Dom;
+using HyperText.Editing.History;
+using HyperText.Parsing;
 using Xunit;
 
-namespace Std.Html.Editing.Tests.History;
+namespace HyperText.Editing.Tests.History;
 
 public sealed class EditHistoryTests
 {

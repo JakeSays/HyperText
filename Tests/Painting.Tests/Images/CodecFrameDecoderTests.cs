@@ -1,10 +1,10 @@
 using System.IO;
 using System.Linq;
+using HyperText.Painting.Images;
 using SkiaSharp;
-using Std.Html.Painting.Images;
 using Xunit;
 
-namespace Std.Html.Painting.Tests.Images;
+namespace HyperText.Painting.Tests.Images;
 
 public sealed class CodecFrameDecoderTests
 {

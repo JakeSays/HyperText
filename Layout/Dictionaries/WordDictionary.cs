@@ -6,7 +6,7 @@ using System;
 using System.Buffers.Binary;
 using System.IO;
 
-namespace Std.Html.Layout.Dictionaries;
+namespace HyperText.Layout.Dictionaries;
 
 // The words of a language, as a tree of bytes that ICU created. Each byte stands for a character.
 internal sealed class WordDictionary

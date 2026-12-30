@@ -1,7 +1,7 @@
 using System.Collections.Immutable;
 using System.Text;
 
-namespace Std.Html.Css.Conditions;
+namespace HyperText.Css.Conditions;
 
 // Several conditions with "and" or "or" between them. A mix of both needs parentheses.
 internal sealed class CssCombinedCondition : CssCondition

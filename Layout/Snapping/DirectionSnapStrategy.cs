@@ -5,9 +5,9 @@
 
 using System;
 using System.Numerics;
-using Std.Html.Layout.Geometry;
+using HyperText.Layout.Geometry;
 
-namespace Std.Html.Layout.Snapping;
+namespace HyperText.Layout.Snapping;
 
 // Finds the next place in a direction, for example after the arrow keys, the wheel, or the keys for a page
 internal sealed class DirectionSnapStrategy : SnapStrategy

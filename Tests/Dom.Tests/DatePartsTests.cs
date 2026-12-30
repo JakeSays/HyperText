@@ -1,8 +1,8 @@
-using Std.Html.Dom.Elements;
-using Std.Html.Dom.Forms;
+using HyperText.Dom.Elements;
+using HyperText.Dom.Forms;
 using Xunit;
 
-namespace Std.Html.Dom.Tests;
+namespace HyperText.Dom.Tests;
 
 // Dates that the user fills out part by part
 public sealed class DatePartsTests

@@ -1,9 +1,9 @@
 using System.Collections.Generic;
 using System.Linq;
-using Std.Html.Layout.Text;
+using HyperText.Layout.Text;
 using Xunit;
 
-namespace Std.Html.Layout.Tests;
+namespace HyperText.Layout.Tests;
 
 // Cuts texts into pieces, as the lines do.
 public sealed class ShapedTextSliceTests

@@ -4,10 +4,10 @@
 // Modifications Copyright (c) Jake Helfert.
 
 using System.Collections.Generic;
-using Std.Html.Layout.Boxes;
-using Std.Html.Style.Values;
+using HyperText.Layout.Boxes;
+using HyperText.Style.Values;
 
-namespace Std.Html.Layout.Inline;
+namespace HyperText.Layout.Inline;
 
 // Fits several characters into the place of a single one, for the property "text-combine-upright".
 internal static class CombinedText

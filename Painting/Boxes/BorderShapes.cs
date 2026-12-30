@@ -4,14 +4,14 @@
 // Modifications Copyright (c) Jake Helfert.
 
 using System.Numerics;
-using Std.Html.Css.Values;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Styles;
-using Std.Html.Painting.Geometry;
-using Std.Html.Style;
-using Std.Html.Style.Values;
+using HyperText.Css.Values;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Styles;
+using HyperText.Painting.Geometry;
+using HyperText.Style;
+using HyperText.Style.Values;
 
-namespace Std.Html.Painting.Boxes;
+namespace HyperText.Painting.Boxes;
 
 // Finds the shapes of boxes with round corners. Nearly all edges are on whole pixels.
 internal static class BorderShapes

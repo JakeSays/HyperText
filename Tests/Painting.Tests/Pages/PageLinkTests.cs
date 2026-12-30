@@ -3,18 +3,18 @@ using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Text;
-using Std.Html.Layout.Pagination;
-using Std.Html.Painting.Display;
-using Std.Html.Painting.Fonts;
-using Std.Html.Painting.Pages;
-using Std.Html.Painting.Skia;
-using Std.Html.Parsing;
-using Std.Html.Style;
-using Std.Html.Style.Environment;
-using Std.Html.Style.Pagination;
+using HyperText.Layout.Pagination;
+using HyperText.Painting.Display;
+using HyperText.Painting.Fonts;
+using HyperText.Painting.Pages;
+using HyperText.Painting.Skia;
+using HyperText.Parsing;
+using HyperText.Style;
+using HyperText.Style.Environment;
+using HyperText.Style.Pagination;
 using Xunit;
 
-namespace Std.Html.Painting.Tests.Pages;
+namespace HyperText.Painting.Tests.Pages;
 
 // Links and text in PDF files
 public sealed class PageLinkTests

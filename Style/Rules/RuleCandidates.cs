@@ -1,6 +1,6 @@
 using System.Collections.Immutable;
 
-namespace Std.Html.Style.Rules;
+namespace HyperText.Style.Rules;
 
 // The rules whose last compound can match an element with a certain name and certain attributes.
 internal sealed class RuleCandidates

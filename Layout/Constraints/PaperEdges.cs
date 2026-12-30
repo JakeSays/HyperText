@@ -1,6 +1,6 @@
-using Std.Html.Layout.Geometry;
+using HyperText.Layout.Geometry;
 
-namespace Std.Html.Layout.Constraints;
+namespace HyperText.Layout.Constraints;
 
 // Which sides of a box are at the edge of the paper. Only a page and the boxes in its margins have this information.
 internal sealed class PaperEdges

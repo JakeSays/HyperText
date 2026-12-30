@@ -1,11 +1,11 @@
-using Std.Html.Css;
-using Std.Html.Css.Selectors;
-using Std.Html.Style.Environment;
-using Std.Html.Style.Selectors;
-using Std.Html.Style.Values;
+using HyperText.Css;
+using HyperText.Css.Selectors;
+using HyperText.Style.Environment;
+using HyperText.Style.Selectors;
+using HyperText.Style.Values;
 using Xunit;
 
-namespace Std.Html.Style.Tests.Animations;
+namespace HyperText.Style.Tests.Animations;
 
 // Animations of "@keyframes" rules
 public sealed class AnimationTests

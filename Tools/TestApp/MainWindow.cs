@@ -15,20 +15,20 @@ using Avalonia.Media;
 using Avalonia.Platform.Storage;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
-using Std.Html.Controls.Fields;
-using Std.Html.Controls.Html;
-using Std.Html.Controls.Viewer;
-using Std.Html.Editing.Email;
-using Std.Html.Painting;
-using Std.Html.Painting.Loading;
-using Std.Html.TestApp.Editor;
-using Std.Html.TestApp.Messages;
-using Std.Html.TestApp.Printing;
-using Std.Html.TestApp.Settings;
-using Std.Html.TestApp.Source;
-using Std.Html.TestApp.Tree;
+using HyperText.Controls.Fields;
+using HyperText.Controls.Html;
+using HyperText.Controls.Viewer;
+using HyperText.Editing.Email;
+using HyperText.Painting;
+using HyperText.Painting.Loading;
+using HyperText.TestApp.Editor;
+using HyperText.TestApp.Messages;
+using HyperText.TestApp.Printing;
+using HyperText.TestApp.Settings;
+using HyperText.TestApp.Source;
+using HyperText.TestApp.Tree;
 
-namespace Std.Html.TestApp;
+namespace HyperText.TestApp;
 
 // The window with the list of messages, the current message, its source and its tree
 internal sealed class MainWindow : Window
@@ -74,7 +74,7 @@ internal sealed class MainWindow : Window
     {
         _search = new SearchBar(_viewer);
         _times = new TimePanel(_viewer);
-        Title = "Std.Html TestApp";
+        Title = "HyperText TestApp";
         Width = WindowWidth;
         Height = WindowHeight;
         Content = CreateContent();

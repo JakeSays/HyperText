@@ -2,7 +2,7 @@
 
 using System;
 
-namespace Std.Html.Css.Properties;
+namespace HyperText.Css.Properties;
 
 internal sealed partial class CssShorthandReader
 {

@@ -1,8 +1,8 @@
 using Avalonia.Controls;
-using Std.Html.Controls.Editor;
-using Std.Html.Editing.Commands;
+using HyperText.Controls.Editor;
+using HyperText.Editing.Commands;
 
-namespace Std.Html.TestApp.Editor;
+namespace HyperText.TestApp.Editor;
 
 // Has fields for the address and the text of a link.
 internal sealed class LinkForm : FlyoutForm

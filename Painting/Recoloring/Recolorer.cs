@@ -1,10 +1,10 @@
 using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Numerics;
-using Std.Html.Painting.Display;
-using Std.Html.Painting.Geometry;
+using HyperText.Painting.Display;
+using HyperText.Painting.Geometry;
 
-namespace Std.Html.Painting.Recoloring;
+namespace HyperText.Painting.Recoloring;
 
 // Turns the finished display list of a light page into a dark one. Light backgrounds become dark, and text and lines follow the color behind
 // them. Images stay the same, together with the text in front of them.

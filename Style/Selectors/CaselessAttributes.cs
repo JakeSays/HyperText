@@ -1,8 +1,8 @@
 using System.Collections.Frozen;
 using System.Collections.Generic;
-using Std.Html.Dom;
+using HyperText.Dom;
 
-namespace Std.Html.Style.Selectors;
+namespace HyperText.Style.Selectors;
 
 // The attributes of HTML for which selectors ignore the case of the value. The list is from the HTML Standard.
 internal static class CaselessAttributes

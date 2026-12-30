@@ -1,6 +1,6 @@
 using System.IO;
 
-namespace Std.Html.Fuzzer;
+namespace HyperText.Fuzzer;
 
 // Saves the input of failed cases, so that a test can be made from it.
 internal sealed class FailureStore

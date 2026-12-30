@@ -13,7 +13,7 @@
 // limitations under the License.
 // Modifications Copyright (c) Jake Helfert.
 
-namespace Std.Html.Parsing;
+namespace HyperText.Parsing;
 
 // Scores HZ-GB-2312, which puts Chinese text between "~{" and "~}".
 internal sealed class HzSequenceCheck

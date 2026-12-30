@@ -6,10 +6,10 @@
 using System;
 using System.Collections.Generic;
 using System.Collections.Immutable;
-using Std.Html.Css.Properties;
-using Std.Html.Css.Syntax;
+using HyperText.Css.Properties;
+using HyperText.Css.Syntax;
 
-namespace Std.Html.Css.Rules;
+namespace HyperText.Css.Rules;
 
 // Reads style sheets. An error only affects the rule or the declaration that contains it, and the parser continues after that.
 //

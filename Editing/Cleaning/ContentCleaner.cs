@@ -1,20 +1,20 @@
 using System.Collections.Generic;
 using System.Numerics;
 using System.Threading;
-using Std.Html.Css;
-using Std.Html.Css.Properties;
-using Std.Html.Css.Selectors;
-using Std.Html.Dom;
-using Std.Html.Dom.Elements;
-using Std.Html.Editing.Formats;
-using Std.Html.Editing.Paragraphs;
-using Std.Html.Layout.Boxes;
-using Std.Html.Layout.Positions;
-using Std.Html.Painting.Pages;
-using Std.Html.Style;
-using Std.Html.Style.Images;
+using HyperText.Css;
+using HyperText.Css.Properties;
+using HyperText.Css.Selectors;
+using HyperText.Dom;
+using HyperText.Dom.Elements;
+using HyperText.Editing.Formats;
+using HyperText.Editing.Paragraphs;
+using HyperText.Layout.Boxes;
+using HyperText.Layout.Positions;
+using HyperText.Painting.Pages;
+using HyperText.Style;
+using HyperText.Style.Images;
 
-namespace Std.Html.Editing.Cleaning;
+namespace HyperText.Editing.Cleaning;
 
 // Copies the content of a message for another one. The copy looks the same, but does not need the style sheets, and only contains what the
 // user can see. Otherwise, people would pass on hidden text and tracking images that they do not know about.

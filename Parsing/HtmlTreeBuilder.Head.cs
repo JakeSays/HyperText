@@ -26,9 +26,9 @@
 // Modifications Copyright (c) Jake Helfert.
 
 using System.Diagnostics;
-using Std.Html.Dom;
+using HyperText.Dom;
 
-namespace Std.Html.Parsing;
+namespace HyperText.Parsing;
 
 // The modes before the body: Initial, BeforeHtml, BeforeHead, InHead, InHeadNoscript and AfterHead. The markup of a
 // message often starts with its content, and then these modes insert the missing <html>, <head> and <body>.

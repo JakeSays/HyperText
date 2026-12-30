@@ -1,7 +1,7 @@
-using Std.Html.Css.Selectors;
-using Std.Html.Dom;
+using HyperText.Css.Selectors;
+using HyperText.Dom;
 
-namespace Std.Html.Style.Selectors;
+namespace HyperText.Style.Selectors;
 
 // What a selector relates to besides the element: the tree of its style sheet, the rule around it and the scope.
 internal sealed class SelectorContext

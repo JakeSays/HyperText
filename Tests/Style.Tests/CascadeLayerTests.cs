@@ -1,6 +1,6 @@
 using Xunit;
 
-namespace Std.Html.Style.Tests;
+namespace HyperText.Style.Tests;
 
 // Layers, nested rules, and style sheets that are a part of their address
 public sealed class CascadeLayerTests

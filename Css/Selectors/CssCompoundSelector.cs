@@ -1,7 +1,7 @@
 using System.Collections.Immutable;
 using System.Text;
 
-namespace Std.Html.Css.Selectors;
+namespace HyperText.Css.Selectors;
 
 // All conditions for one element, such as "a.button:hover".
 internal sealed class CssCompoundSelector

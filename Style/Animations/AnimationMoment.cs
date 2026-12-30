@@ -1,4 +1,4 @@
-namespace Std.Html.Style.Animations;
+namespace HyperText.Style.Animations;
 
 // The state of an animation at a certain time
 internal readonly struct AnimationMoment

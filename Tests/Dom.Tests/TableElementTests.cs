@@ -1,8 +1,8 @@
 using System.Linq;
-using Std.Html.Dom.Elements;
+using HyperText.Dom.Elements;
 using Xunit;
 
-namespace Std.Html.Dom.Tests;
+namespace HyperText.Dom.Tests;
 
 public sealed class TableElementTests
 {

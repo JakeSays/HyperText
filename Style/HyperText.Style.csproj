@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <ItemGroup>
+        <ProjectReference Include="../Css/HyperText.Css.csproj" />
+        <ProjectReference Include="../Dom/HyperText.Dom.csproj" />
+        <ProjectReference Include="../Parsing/HyperText.Parsing.csproj" />
+    </ItemGroup>
+
+    <!-- The default style sheets. A resource works with Native AOT, and needs no file beside the application. -->
+    <ItemGroup>
+        <EmbeddedResource Include="Resources/*.css" LogicalName="%(Filename)%(Extension)" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <InternalsVisibleTo Include="HyperText.Style.Tests" />
+        <InternalsVisibleTo Include="HyperText.Layout" />
+        <InternalsVisibleTo Include="HyperText.Layout.Tests" />
+        <InternalsVisibleTo Include="HyperText.Painting" />
+        <InternalsVisibleTo Include="HyperText.Painting.Tests" />
+        <InternalsVisibleTo Include="HyperText.Controls" />
+        <InternalsVisibleTo Include="HyperText.Editing" />
+        <InternalsVisibleTo Include="HyperText.Editing.Tests" />
+        <InternalsVisibleTo Include="html-benchmarks" />
+        <InternalsVisibleTo Include="test-app" />
+    </ItemGroup>
+</Project>

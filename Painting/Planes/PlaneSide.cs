@@ -1,4 +1,4 @@
-namespace Std.Html.Painting.Planes;
+namespace HyperText.Painting.Planes;
 
 // Where a polygon is, seen from another plane
 internal enum PlaneSide : byte

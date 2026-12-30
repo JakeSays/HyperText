@@ -4,9 +4,9 @@
 // Modifications Copyright (c) Jake Helfert.
 
 using System.Collections.Immutable;
-using Std.Html.Css.Values;
+using HyperText.Css.Values;
 
-namespace Std.Html.Css.Properties;
+namespace HyperText.Css.Properties;
 
 // The images and corners of borders, columns, containers, page breaks and paths
 internal sealed partial class CssShorthandBuilder

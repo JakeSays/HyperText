@@ -1,11 +1,11 @@
 using System;
 using System.Collections.Immutable;
 using System.Globalization;
-using Std.Html.Css.Properties;
-using Std.Html.Css.Selectors;
-using Std.Html.Dom;
+using HyperText.Css.Properties;
+using HyperText.Css.Selectors;
+using HyperText.Dom;
 
-namespace Std.Html.Style.Selectors;
+namespace HyperText.Style.Selectors;
 
 // A button of "::scroll-button()", a mark of "::scroll-marker", or the group of the marks, as selectors see it
 internal sealed class ScrollControl

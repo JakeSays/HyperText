@@ -4,10 +4,10 @@
 // Modifications Copyright (c) Jake Helfert.
 
 using System.Text;
-using Std.Html.Css.Syntax;
-using Std.Html.Css.Values;
+using HyperText.Css.Syntax;
+using HyperText.Css.Values;
 
-namespace Std.Html.Css.Math;
+namespace HyperText.Css.Math;
 
 // A part of a calculation. A node never changes, so several calculations can share it.
 internal abstract class CssMathNode

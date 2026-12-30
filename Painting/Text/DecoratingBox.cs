@@ -1,12 +1,12 @@
-using Std.Html.Css;
-using Std.Html.Css.Values;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Styles;
-using Std.Html.Layout.Text;
-using Std.Html.Painting.Fonts;
-using Std.Html.Style;
+using HyperText.Css;
+using HyperText.Css.Values;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Styles;
+using HyperText.Layout.Text;
+using HyperText.Painting.Fonts;
+using HyperText.Style;
 
-namespace Std.Html.Painting.Text;
+namespace HyperText.Painting.Text;
 
 // An element that draws a line at its text and at that of its descendants. The line has the same height everywhere, so its
 // place depends on this element instead of the text.

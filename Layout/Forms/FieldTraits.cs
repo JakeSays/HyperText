@@ -1,8 +1,8 @@
-using Std.Html.Layout.Blocks;
-using Std.Html.Layout.Boxes;
-using Std.Html.Layout.Geometry;
+using HyperText.Layout.Blocks;
+using HyperText.Layout.Boxes;
+using HyperText.Layout.Geometry;
 
-namespace Std.Html.Layout.Forms;
+namespace HyperText.Layout.Forms;
 
 // What a block does differently because it is a form field or a part of one. The derived classes know the size of a field
 // that does not depend on its content.

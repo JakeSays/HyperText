@@ -1,4 +1,4 @@
-namespace Std.Html.Painting.Images.Avif;
+namespace HyperText.Painting.Images.Avif;
 
 // Which red, green and blue the picture uses, with the numbers of the standard ITU-T H.273
 internal enum ColorPrimaries

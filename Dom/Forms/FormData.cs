@@ -2,9 +2,9 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Collections.Immutable;
-using Std.Html.Dom.Elements;
+using HyperText.Dom.Elements;
 
-namespace Std.Html.Dom.Forms;
+namespace HyperText.Dom.Forms;
 
 /// <summary>The names and values that a form submits. A name can occur several times.</summary>
 public sealed class FormData : IEnumerable<FormDataEntry>

@@ -1,9 +1,9 @@
 using System.Collections.Generic;
 using System.Collections.Immutable;
-using Std.Html.Layout.Boxes;
-using Std.Html.Layout.Geometry;
+using HyperText.Layout.Boxes;
+using HyperText.Layout.Geometry;
 
-namespace Std.Html.Layout.Tables;
+namespace HyperText.Layout.Tables;
 
 // What the painter needs to know about a table beyond its boxes.
 internal sealed class TableParts

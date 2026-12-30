@@ -1,6 +1,6 @@
 using System.Numerics;
 
-namespace Std.Html.Painting.Svg;
+namespace HyperText.Painting.Svg;
 
 // What the drawing of a shape depends on besides the shape itself.
 internal sealed class SvgPaintContext

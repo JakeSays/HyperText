@@ -1,6 +1,6 @@
 using System;
 
-namespace Std.Html.Dom.Events;
+namespace HyperText.Dom.Events;
 
 /// <summary>What the source of a drag allows.</summary>
 [Flags]

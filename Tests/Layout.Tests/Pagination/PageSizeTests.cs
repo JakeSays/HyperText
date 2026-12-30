@@ -1,11 +1,11 @@
 using System.Globalization;
 using System.Linq;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Pagination;
-using Std.Html.Style.Pagination;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Pagination;
+using HyperText.Style.Pagination;
 using Xunit;
 
-namespace Std.Html.Layout.Tests.Pagination;
+namespace HyperText.Layout.Tests.Pagination;
 
 public sealed class PageSizeTests
 {

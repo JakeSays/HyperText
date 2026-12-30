@@ -6,9 +6,9 @@
 using System;
 using System.Runtime.InteropServices;
 using HarfBuzzSharp;
-using Std.Html.Layout.Formulas;
+using HyperText.Layout.Formulas;
 
-namespace Std.Html.Painting.Fonts.Formulas;
+namespace HyperText.Painting.Fonts.Formulas;
 
 // The table "MATH" of a font at a certain size. It contains the distances in a formula and the larger forms of operators. The package "HarfBuzzSharp"
 // contains the functions for it, but only in its native library.

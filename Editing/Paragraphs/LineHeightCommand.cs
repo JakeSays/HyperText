@@ -1,12 +1,12 @@
 using System;
 using System.Globalization;
-using Std.Html.Dom;
-using Std.Html.Editing.Commands;
-using Std.Html.Editing.Content;
-using Std.Html.Editing.Formats;
-using Std.Html.Style.Values;
+using HyperText.Dom;
+using HyperText.Editing.Commands;
+using HyperText.Editing.Content;
+using HyperText.Editing.Formats;
+using HyperText.Style.Values;
 
-namespace Std.Html.Editing.Paragraphs;
+namespace HyperText.Editing.Paragraphs;
 
 // Changes the distance of the lines in the selected paragraphs.
 internal sealed class LineHeightCommand : ContentCommand

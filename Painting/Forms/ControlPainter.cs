@@ -5,20 +5,20 @@
 
 using System;
 using System.Numerics;
-using Std.Html.Dom.Elements;
-using Std.Html.Layout.Forms;
-using Std.Html.Layout.Fragments;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Styles;
-using Std.Html.Painting.Backgrounds;
-using Std.Html.Painting.Boxes;
-using Std.Html.Painting.Display;
-using Std.Html.Painting.Geometry;
-using Std.Html.Painting.Scrolling;
-using Std.Html.Style;
-using Std.Html.Style.Values;
+using HyperText.Dom.Elements;
+using HyperText.Layout.Forms;
+using HyperText.Layout.Fragments;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Styles;
+using HyperText.Painting.Backgrounds;
+using HyperText.Painting.Boxes;
+using HyperText.Painting.Display;
+using HyperText.Painting.Geometry;
+using HyperText.Painting.Scrolling;
+using HyperText.Style;
+using HyperText.Style.Values;
 
-namespace Std.Html.Painting.Forms;
+namespace HyperText.Painting.Forms;
 
 // Draws form fields as the theme of Chromium for Linux and Windows does, unless the document defines their look.
 internal sealed class ControlPainter

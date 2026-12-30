@@ -1,8 +1,8 @@
 using System.Linq;
-using Std.Html.Painting.Tests.Boxes;
+using HyperText.Painting.Tests.Boxes;
 using Xunit;
 
-namespace Std.Html.Painting.Tests.Floats;
+namespace HyperText.Painting.Tests.Floats;
 
 // Lines beside floating boxes with the property "shape-outside". Each line has a height of 10 pixels and consists of a blue square.
 public sealed class FloatShapeTests

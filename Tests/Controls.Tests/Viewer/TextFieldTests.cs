@@ -6,11 +6,11 @@ using Avalonia.Input;
 using Avalonia.Input.Platform;
 using Avalonia.Media;
 using Avalonia.Threading;
-using Std.Html.Dom.Elements;
+using HyperText.Dom.Elements;
 using Xunit;
-using InputElement = Std.Html.Dom.Elements.InputElement;
+using InputElement = HyperText.Dom.Elements.InputElement;
 
-namespace Std.Html.Controls.Tests.Viewer;
+namespace HyperText.Controls.Tests.Viewer;
 
 // Typing into text fields. Each letter is about 12 pixels wide, and the text starts at the edge of the control.
 public sealed class TextFieldTests

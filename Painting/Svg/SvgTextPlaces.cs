@@ -1,8 +1,8 @@
 using System.Collections.Generic;
 using System.Collections.Immutable;
-using Std.Html.Dom.Svg;
+using HyperText.Dom.Svg;
 
-namespace Std.Html.Painting.Svg;
+namespace HyperText.Painting.Svg;
 
 // The lists of places in the attributes of a "text" or "tspan" element. Each character uses up one number of each list.
 internal sealed class SvgTextPlaces

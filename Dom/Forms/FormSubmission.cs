@@ -1,8 +1,8 @@
 using System;
-using Std.Html.Dom.Addresses;
-using Std.Html.Dom.Elements;
+using HyperText.Dom.Addresses;
+using HyperText.Dom.Elements;
 
-namespace Std.Html.Dom.Forms;
+namespace HyperText.Dom.Forms;
 
 /// <summary>The data and the address of a submitted form. Only the host can send it.</summary>
 public sealed class FormSubmission

@@ -7,13 +7,13 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Text;
-using Std.Html.Css;
-using Std.Html.Css.Values;
-using Std.Html.Layout.Styles;
-using Std.Html.Layout.Text;
-using Std.Html.Style;
+using HyperText.Css;
+using HyperText.Css.Values;
+using HyperText.Layout.Styles;
+using HyperText.Layout.Text;
+using HyperText.Style;
 
-namespace Std.Html.Layout.Hyphenation;
+namespace HyperText.Layout.Hyphenation;
 
 // Finds the places where a word can break with a hyphen, for "hyphens: auto". A word can have punctuation marks around it.
 internal sealed class Hyphenator

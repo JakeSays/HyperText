@@ -1,4 +1,4 @@
-namespace Std.Html.Layout.Boxes;
+namespace HyperText.Layout.Boxes;
 
 internal enum LayoutTextKind : byte
 {

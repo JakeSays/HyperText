@@ -1,6 +1,6 @@
-using Std.Html.Layout.Boxes;
+using HyperText.Layout.Boxes;
 
-namespace Std.Html.Painting.ScrollMarks;
+namespace HyperText.Painting.ScrollMarks;
 
 // Something in the content of a box that can be the visible part: the destination of a mark, or another box that scrolls to such destinations
 internal sealed class ScrollMarkCandidate

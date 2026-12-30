@@ -1,7 +1,7 @@
 using System.Runtime.InteropServices;
 using Microsoft.Win32.SafeHandles;
 
-namespace Std.Html.Painting.Images.Avif;
+namespace HyperText.Painting.Images.Avif;
 
 // The memory of a picture from the native decoder
 internal sealed unsafe class PictureHandle : SafeHandleZeroOrMinusOneIsInvalid

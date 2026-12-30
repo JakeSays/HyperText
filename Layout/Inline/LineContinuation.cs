@@ -1,8 +1,8 @@
-using Std.Html.Layout.Fragmentation;
-using Std.Html.Layout.Ruby;
-using Std.Html.Style;
+using HyperText.Layout.Fragmentation;
+using HyperText.Layout.Ruby;
+using HyperText.Style;
 
-namespace Std.Html.Layout.Inline;
+namespace HyperText.Layout.Inline;
 
 // Where the next line starts, and what it needs to know about the lines before. The next line can also be on another page.
 internal sealed class LineContinuation : BreakToken

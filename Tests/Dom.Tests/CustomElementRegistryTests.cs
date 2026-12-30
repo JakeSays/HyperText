@@ -1,12 +1,12 @@
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
-using Std.Html.Dom.CustomElements;
-using Std.Html.Dom.Elements;
-using Std.Html.Parsing;
+using HyperText.Dom.CustomElements;
+using HyperText.Dom.Elements;
+using HyperText.Parsing;
 using Xunit;
 
-namespace Std.Html.Dom.Tests;
+namespace HyperText.Dom.Tests;
 
 // The definitions themselves, and which registry an element uses. Most cases come from the Web Platform Tests.
 public sealed class CustomElementRegistryTests

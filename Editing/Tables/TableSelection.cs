@@ -1,10 +1,10 @@
 using System.Collections.Generic;
-using Std.Html.Dom.Elements;
-using Std.Html.Editing.Commands;
-using Std.Html.Editing.Content;
-using Std.Html.Editing.Paragraphs;
+using HyperText.Dom.Elements;
+using HyperText.Editing.Commands;
+using HyperText.Editing.Content;
+using HyperText.Editing.Paragraphs;
 
-namespace Std.Html.Editing.Tables;
+namespace HyperText.Editing.Tables;
 
 // The table that the user works in, and the selected cells of it
 internal sealed class TableSelection

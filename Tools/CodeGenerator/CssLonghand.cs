@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace Std.Html.CodeGenerator;
+namespace HyperText.CodeGenerator;
 
 // A CSS property with a value of its own.
 internal sealed class CssLonghand

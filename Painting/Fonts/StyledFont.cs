@@ -2,13 +2,13 @@ using System;
 using System.Collections.Generic;
 using System.Collections.Immutable;
 using HarfBuzzSharp;
-using Std.Html.Css;
-using Std.Html.Css.Values;
-using Std.Html.Layout.Text;
-using Std.Html.Painting.Fonts.Web;
-using Std.Html.Style;
+using HyperText.Css;
+using HyperText.Css.Values;
+using HyperText.Layout.Text;
+using HyperText.Painting.Fonts.Web;
+using HyperText.Style;
 
-namespace Std.Html.Painting.Fonts;
+namespace HyperText.Painting.Fonts;
 
 // All fonts for a style: those of the property "font-family", and others of the system for characters that these lack.
 internal sealed class StyledFont

@@ -1,9 +1,9 @@
 using System.Collections.Generic;
-using Std.Html.Css;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Grids;
+using HyperText.Css;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Grids;
 
-namespace Std.Html.Layout.Gaps;
+namespace HyperText.Layout.Gaps;
 
 // The gaps in a grid, in a flexbox or between columns of text, for the rules of the properties "column-rule" and "row-rule". The gaps between
 // columns belong to the axis of the columns. See https://drafts.csswg.org/css-gaps-1/.

@@ -1,9 +1,9 @@
 using System;
-using Std.Html.Css;
-using Std.Html.Css.Values;
-using Std.Html.Style.Values;
+using HyperText.Css;
+using HyperText.Css.Values;
+using HyperText.Style.Values;
 
-namespace Std.Html.Style.Animations.Timelines;
+namespace HyperText.Style.Animations.Timelines;
 
 // A place such as "entry 25%", at which an animation starts or ends
 internal readonly struct TimelineBoundary : IEquatable<TimelineBoundary>

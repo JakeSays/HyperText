@@ -1,6 +1,6 @@
-using Std.Html.Layout.Geometry;
+using HyperText.Layout.Geometry;
 
-namespace Std.Html.Layout.Fragmentation;
+namespace HyperText.Layout.Fragmentation;
 
 // Which part of a box a fragment is. Boxes that cannot break are always complete and do not have this information.
 internal sealed class FragmentPart

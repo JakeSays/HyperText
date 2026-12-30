@@ -7,7 +7,7 @@ using System;
 using System.Globalization;
 using System.Text;
 
-namespace Std.Html.Css.Syntax;
+namespace HyperText.Css.Syntax;
 
 // The smallest unit of CSS, such as a word, a number or a bracket.
 internal readonly struct CssToken : IEquatable<CssToken>

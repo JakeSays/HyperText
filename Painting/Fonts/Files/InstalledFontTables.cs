@@ -1,6 +1,6 @@
 using SkiaSharp;
 
-namespace Std.Html.Painting.Fonts.Files;
+namespace HyperText.Painting.Fonts.Files;
 
 // Reads the tables of an installed font through Skia.
 internal static class InstalledFontTables

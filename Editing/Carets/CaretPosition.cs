@@ -1,7 +1,7 @@
 using System;
-using Std.Html.Dom;
+using HyperText.Dom;
 
-namespace Std.Html.Editing.Carets;
+namespace HyperText.Editing.Carets;
 
 // A place for the caret. Where a line wraps, the end of one line and the start of the next one are the same position in the document.
 internal readonly struct CaretPosition : IEquatable<CaretPosition>

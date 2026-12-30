@@ -1,11 +1,11 @@
 using System;
 using System.Threading;
-using Std.Html.Dom;
-using Std.Html.Dom.Addresses;
-using Std.Html.Dom.Elements;
-using Std.Html.Parsing;
+using HyperText.Dom;
+using HyperText.Dom.Addresses;
+using HyperText.Dom.Elements;
+using HyperText.Parsing;
 
-namespace Std.Html.Editing.Cleaning;
+namespace HyperText.Editing.Cleaning;
 
 // The text of content on its way from the clipboard into a message
 internal static class CleanMarkup

@@ -1,7 +1,7 @@
 using System.Diagnostics;
 using Xunit;
 
-namespace Std.Html.Style.Tests;
+namespace HyperText.Style.Tests;
 
 // Functions of "@function" rules
 public sealed class FunctionTests

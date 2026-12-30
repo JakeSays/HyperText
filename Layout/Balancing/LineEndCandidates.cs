@@ -5,10 +5,10 @@
 
 using System;
 using System.Collections.Generic;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Inline;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Inline;
 
-namespace Std.Html.Layout.Balancing;
+namespace HyperText.Layout.Balancing;
 
 // Collects all possible ends of lines in a paragraph. Its lines were already created once, each one as full as possible.
 internal sealed class LineEndCandidates

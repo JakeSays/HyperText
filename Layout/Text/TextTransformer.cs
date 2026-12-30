@@ -1,11 +1,11 @@
 using System;
 using System.Text;
-using Std.Html.Css;
-using Std.Html.Layout.Boxes;
-using Std.Html.Layout.Styles;
-using Std.Html.Style;
+using HyperText.Css;
+using HyperText.Layout.Boxes;
+using HyperText.Layout.Styles;
+using HyperText.Style;
 
-namespace Std.Html.Layout.Text;
+namespace HyperText.Layout.Text;
 
 // Changes a text of the document before the layout, for "text-transform" and "-webkit-text-security".
 internal static class TextTransformer

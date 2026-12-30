@@ -2,7 +2,7 @@
 
 using System.Collections.Immutable;
 
-namespace Std.Html.Dom.Svg;
+namespace HyperText.Dom.Svg;
 
 /// <summary>A step of a filter that calculates new colors with a matrix.</summary>
 public sealed partial class SvgFilterColorMatrixElement : SvgFilterPrimitiveElement

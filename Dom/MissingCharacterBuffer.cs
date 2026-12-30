@@ -1,6 +1,6 @@
 using System.Text;
 
-namespace Std.Html.Dom;
+namespace HyperText.Dom;
 
 // The part of a MissingCharacterFallback that .NET calls. The replacement is always empty.
 internal sealed class MissingCharacterBuffer : EncoderFallbackBuffer

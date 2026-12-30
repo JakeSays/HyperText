@@ -1,6 +1,6 @@
-using Std.Html.Css;
+using HyperText.Css;
 
-namespace Std.Html.Painting.Text;
+namespace HyperText.Painting.Text;
 
 // How a line at a text looks, apart from its place and its color.
 internal readonly struct DecorationLine

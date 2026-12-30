@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace Std.Html.CodeGenerator;
+namespace HyperText.CodeGenerator;
 
 // Generates the class with the keywords of all attributes that only allow certain ones.
 internal static class KeywordSetGenerator
@@ -12,7 +12,7 @@ internal static class KeywordSetGenerator
         var source = new SourceBuilder();
         source.AppendLine($"// CodeGenerator produced this file from {definitionFile}. Change that file and run the tool again.");
         source.AppendEmptyLine();
-        source.AppendLine("namespace Std.Html.Dom;");
+        source.AppendLine("namespace HyperText.Dom;");
         source.AppendEmptyLine();
         source.AppendLine("internal static class AttributeKeywords");
         source.OpenBlock();

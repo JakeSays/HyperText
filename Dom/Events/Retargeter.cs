@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace Std.Html.Dom.Events;
+namespace HyperText.Dom.Events;
 
 // Finds what the listeners in each tree see in place of a node that can be in a shadow tree: the node itself if their
 // tree is inside of that tree, and otherwise a host around it. The caller reports each tree that the path of an event

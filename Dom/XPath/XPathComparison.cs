@@ -4,7 +4,7 @@ using System.Collections.Immutable;
 using System.Diagnostics;
 using System.Linq;
 
-namespace Std.Html.Dom.XPath;
+namespace HyperText.Dom.XPath;
 
 // Values with "=" and "!=" between them, or with the operators for less and greater. A comparison with a list of nodes is true
 // if it is true for any of the nodes.

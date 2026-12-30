@@ -1,7 +1,7 @@
 using System;
 using System.Buffers.Binary;
 
-namespace Std.Html.Parsing;
+namespace HyperText.Parsing;
 
 internal static class Utf16Decoder
 {

@@ -1,4 +1,4 @@
-namespace Std.Html.Parsing;
+namespace HyperText.Parsing;
 
 // An attribute of a start tag, before its prefix is replaced by a namespace.
 internal readonly struct XmlAttribute

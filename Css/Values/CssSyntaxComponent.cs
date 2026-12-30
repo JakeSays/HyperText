@@ -1,8 +1,8 @@
 using System;
 using System.Text;
-using Std.Html.Css.Syntax;
+using HyperText.Css.Syntax;
 
-namespace Std.Html.Css.Values;
+namespace HyperText.Css.Values;
 
 // One of the alternatives of a syntax, such as "<length>+".
 internal readonly struct CssSyntaxComponent

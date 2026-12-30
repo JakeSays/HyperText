@@ -1,9 +1,9 @@
 using System;
-using Std.Html.Editing.Commands;
-using Std.Html.Editing.Formats;
+using HyperText.Editing.Commands;
+using HyperText.Editing.Formats;
 using Xunit;
 
-namespace Std.Html.Editing.Tests.Formats;
+namespace HyperText.Editing.Tests.Formats;
 
 public sealed class LinkCommandTests
 {

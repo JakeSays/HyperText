@@ -1,10 +1,10 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
-using Std.Html.Parsing;
+using HyperText.Parsing;
 using Xunit;
 
-namespace Std.Html.Editing.Tests.Standard;
+namespace HyperText.Editing.Tests.Standard;
 
 // The standard tests for editing, as far as our editor intentionally has the same results. The names of the commands are those of
 // "document.execCommand".

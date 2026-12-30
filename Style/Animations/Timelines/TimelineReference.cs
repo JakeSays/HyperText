@@ -1,9 +1,9 @@
 using System;
-using Std.Html.Css;
-using Std.Html.Css.Values;
-using Std.Html.Style.Values;
+using HyperText.Css;
+using HyperText.Css.Values;
+using HyperText.Style.Values;
 
-namespace Std.Html.Style.Animations.Timelines;
+namespace HyperText.Style.Animations.Timelines;
 
 // An item of the property "animation-timeline" or "timeline-trigger-source": a name, or one of the functions "scroll()" and "view()"
 internal sealed class TimelineReference : IEquatable<TimelineReference>

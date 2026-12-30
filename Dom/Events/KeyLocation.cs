@@ -1,4 +1,4 @@
-namespace Std.Html.Dom.Events;
+namespace HyperText.Dom.Events;
 
 /// <summary>Which one of several keys with the same meaning was pressed.</summary>
 public enum KeyLocation

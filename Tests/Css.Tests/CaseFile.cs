@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 
-namespace Std.Html.Css.Tests;
+namespace HyperText.Css.Tests;
 
 // Reads files with one test case in each line. Tabs separate the fields, and "#" starts a comment at the top of the file.
 internal static class CaseFile

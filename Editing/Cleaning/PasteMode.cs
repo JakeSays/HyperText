@@ -1,4 +1,4 @@
-namespace Std.Html.Editing.Cleaning;
+namespace HyperText.Editing.Cleaning;
 
 /// <summary>What pasted content keeps of its look.</summary>
 public enum PasteMode

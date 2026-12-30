@@ -1,13 +1,13 @@
 using System;
 using System.Linq;
 using System.Threading;
-using Std.Html.Css;
-using Std.Html.Css.Rules;
-using Std.Html.Dom;
-using Std.Html.Style.Values;
+using HyperText.Css;
+using HyperText.Css.Rules;
+using HyperText.Dom;
+using HyperText.Style.Values;
 using Xunit;
 
-namespace Std.Html.Style.Tests;
+namespace HyperText.Style.Tests;
 
 public sealed class StyleEngineTests
 {

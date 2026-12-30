@@ -2,7 +2,7 @@ using System;
 using System.IO;
 using System.Threading;
 
-namespace Std.Html.Fuzzer;
+namespace HyperText.Fuzzer;
 
 // Collects the results of all threads.
 internal sealed class FuzzReport

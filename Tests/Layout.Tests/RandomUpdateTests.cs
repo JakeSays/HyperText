@@ -1,12 +1,12 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using Std.Html.Dom;
-using Std.Html.Parsing;
+using HyperText.Dom;
+using HyperText.Parsing;
 using Xunit;
 using Xunit.Sdk;
 
-namespace Std.Html.Layout.Tests;
+namespace HyperText.Layout.Tests;
 
 // Changes random pages step by step. After each step, the updated layout has to be equal to a completely new one.
 public sealed class RandomUpdateTests

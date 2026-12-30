@@ -1,12 +1,12 @@
 using System.Collections.Generic;
 using System.Globalization;
-using Std.Html.Dom;
-using Std.Html.Dom.Elements;
-using Std.Html.Editing.Commands;
-using Std.Html.Editing.Content;
-using Std.Html.Editing.Formats;
+using HyperText.Dom;
+using HyperText.Dom.Elements;
+using HyperText.Editing.Commands;
+using HyperText.Editing.Content;
+using HyperText.Editing.Formats;
 
-namespace Std.Html.Editing.Paragraphs;
+namespace HyperText.Editing.Paragraphs;
 
 // Turns paragraphs into items of lists and back, and changes their level.
 internal sealed class ListEditor

@@ -1,7 +1,7 @@
-using Std.Html.Painting.Display;
-using Std.Html.Painting.Geometry;
+using HyperText.Painting.Display;
+using HyperText.Painting.Geometry;
 
-namespace Std.Html.Painting.Filters;
+namespace HyperText.Painting.Filters;
 
 // Adds a drawing, which does not depend on the layer.
 internal sealed class DrawingFilter : PaintFilter

@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Immutable;
-using Std.Html.Css;
-using Std.Html.Css.Values;
+using HyperText.Css;
+using HyperText.Css.Values;
 
-namespace Std.Html.Style.Animations;
+namespace HyperText.Style.Animations;
 
 // The speed of a change: which part of it is finished after a part of the time. Both are numbers from 0 to 1, but the result can go beyond.
 internal abstract class EasingFunction

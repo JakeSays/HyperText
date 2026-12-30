@@ -6,11 +6,11 @@
 using System;
 using System.Collections.Immutable;
 using System.Text;
-using Std.Html.Css.Colors;
-using Std.Html.Css.Math;
-using Std.Html.Css.Syntax;
+using HyperText.Css.Colors;
+using HyperText.Css.Math;
+using HyperText.Css.Syntax;
 
-namespace Std.Html.Css.Values;
+namespace HyperText.Css.Values;
 
 // A color with calculations that depend on the element, such as "rgb(calc(1em / 1px) 0 0)", or with the channels of another
 // color, such as "rgb(from red g r b)".

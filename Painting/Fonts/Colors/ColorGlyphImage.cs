@@ -1,7 +1,7 @@
 using System;
 using SkiaSharp;
 
-namespace Std.Html.Painting.Fonts.Colors;
+namespace HyperText.Painting.Fonts.Colors;
 
 // The pixels of a colorful glyph in a certain size
 internal sealed class ColorGlyphImage : IDisposable

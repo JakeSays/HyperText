@@ -1,4 +1,4 @@
-namespace Std.Html.Css.Properties;
+namespace HyperText.Css.Properties;
 
 // The sides, directions and corners of a box. The first ones are always at the same place. For all others, the place depends
 // on the direction of the text.

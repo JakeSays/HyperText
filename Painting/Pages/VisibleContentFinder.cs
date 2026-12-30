@@ -3,23 +3,23 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
 using System.Runtime.CompilerServices;
-using Std.Html.Css;
-using Std.Html.Css.Colors;
-using Std.Html.Css.Values;
-using Std.Html.Dom;
-using Std.Html.Layout.Boxes;
-using Std.Html.Layout.Fragments;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Inline;
-using Std.Html.Painting.Backgrounds;
-using Std.Html.Painting.Effects;
-using Std.Html.Painting.Geometry;
-using Std.Html.Painting.Layers;
-using Std.Html.Painting.Planes;
-using Std.Html.Style;
-using Std.Html.Style.Values;
+using HyperText.Css;
+using HyperText.Css.Colors;
+using HyperText.Css.Values;
+using HyperText.Dom;
+using HyperText.Layout.Boxes;
+using HyperText.Layout.Fragments;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Inline;
+using HyperText.Painting.Backgrounds;
+using HyperText.Painting.Effects;
+using HyperText.Painting.Geometry;
+using HyperText.Painting.Layers;
+using HyperText.Painting.Planes;
+using HyperText.Style;
+using HyperText.Style.Values;
 
-namespace Std.Html.Painting.Pages;
+namespace HyperText.Painting.Pages;
 
 // Finds the boxes and texts of a page that a person can see. Many messages contain more than that, for example a preview text that is
 // transparent, cut off, or in the color of its background. In case of doubt, the content counts as visible.

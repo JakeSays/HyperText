@@ -1,13 +1,13 @@
 using System;
-using Std.Html.Css.Selectors;
-using Std.Html.Dom.Elements;
-using Std.Html.Parsing;
-using Std.Html.Style.Environment;
-using Std.Html.Style.Selectors;
-using Std.Html.Style.Values;
+using HyperText.Css.Selectors;
+using HyperText.Dom.Elements;
+using HyperText.Parsing;
+using HyperText.Style.Environment;
+using HyperText.Style.Selectors;
+using HyperText.Style.Values;
 using Xunit;
 
-namespace Std.Html.Style.Tests;
+namespace HyperText.Style.Tests;
 
 public sealed class StyleUpdateTests
 {

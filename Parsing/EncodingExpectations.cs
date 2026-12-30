@@ -15,7 +15,7 @@
 
 using System;
 
-namespace Std.Html.Parsing;
+namespace HyperText.Parsing;
 
 // What is likely before the detector looks at the text. The scores start with that.
 internal sealed class EncodingExpectations

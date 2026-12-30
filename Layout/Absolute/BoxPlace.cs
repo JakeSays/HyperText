@@ -1,7 +1,7 @@
-using Std.Html.Layout.Fragments;
-using Std.Html.Layout.Geometry;
+using HyperText.Layout.Fragments;
+using HyperText.Layout.Geometry;
 
-namespace Std.Html.Layout.Absolute;
+namespace HyperText.Layout.Absolute;
 
 // A fragment, and its place in the content of a page or column
 internal readonly struct BoxPlace

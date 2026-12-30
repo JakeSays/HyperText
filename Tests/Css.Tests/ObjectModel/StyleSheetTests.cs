@@ -1,9 +1,9 @@
 using System;
 using System.Linq;
-using Std.Html.Css.ObjectModel;
+using HyperText.Css.ObjectModel;
 using Xunit;
 
-namespace Std.Html.Css.Tests.ObjectModel;
+namespace HyperText.Css.Tests.ObjectModel;
 
 // Style sheets that an application reads and changes
 public sealed class StyleSheetTests

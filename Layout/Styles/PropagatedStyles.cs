@@ -3,11 +3,11 @@
 // found in the LICENSE file.
 // Modifications Copyright (c) Jake Helfert.
 
-using Std.Html.Dom;
-using Std.Html.Dom.Elements;
-using Std.Html.Style;
+using HyperText.Dom;
+using HyperText.Dom.Elements;
+using HyperText.Style;
 
-namespace Std.Html.Layout.Styles;
+namespace HyperText.Layout.Styles;
 
 // Some styles of the body stand for the whole page: its direction, its overflow and its background.
 internal static class PropagatedStyles

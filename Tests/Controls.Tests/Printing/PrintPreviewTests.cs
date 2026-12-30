@@ -5,11 +5,11 @@ using Avalonia.Controls;
 using Avalonia.Headless;
 using Avalonia.Media;
 using Avalonia.Threading;
-using Std.Html.Controls.Printing;
-using Std.Html.Painting.Printing;
+using HyperText.Controls.Printing;
+using HyperText.Painting.Printing;
 using Xunit;
 
-namespace Std.Html.Controls.Tests.Printing;
+namespace HyperText.Controls.Tests.Printing;
 
 public sealed class PrintPreviewTests
 {

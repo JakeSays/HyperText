@@ -6,9 +6,9 @@
 using System;
 using System.Collections.Generic;
 using System.Text;
-using Std.Html.Css.Values;
+using HyperText.Css.Values;
 
-namespace Std.Html.Css.Properties;
+namespace HyperText.Css.Properties;
 
 // The size of fonts, and the variants of their letters and numbers.
 internal sealed partial class CssValueReader

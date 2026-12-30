@@ -6,12 +6,12 @@ using Avalonia.Automation;
 using Avalonia.Automation.Peers;
 using Avalonia.Automation.Provider;
 using Avalonia.Threading;
-using Std.Html.Controls.Fields;
-using Std.Html.Controls.Tests.Viewer;
-using Std.Html.Dom.Elements;
+using HyperText.Controls.Fields;
+using HyperText.Controls.Tests.Viewer;
+using HyperText.Dom.Elements;
 using Xunit;
 
-namespace Std.Html.Controls.Tests.Accessibility;
+namespace HyperText.Controls.Tests.Accessibility;
 
 // Filling out forms with a screen reader
 public sealed class PeerFieldTests

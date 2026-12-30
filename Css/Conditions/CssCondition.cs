@@ -1,6 +1,6 @@
 using System.Text;
 
-namespace Std.Html.Css.Conditions;
+namespace HyperText.Css.Conditions;
 
 // A part of the condition of "@media", "@container" or "if()". The style engine finds out whether it is true.
 internal abstract class CssCondition

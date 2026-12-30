@@ -6,10 +6,10 @@
 using System;
 using System.Collections.Immutable;
 using System.Linq;
-using Std.Html.Css.Syntax;
-using Std.Html.Css.Values;
+using HyperText.Css.Syntax;
+using HyperText.Css.Values;
 
-namespace Std.Html.Css.Properties;
+namespace HyperText.Css.Properties;
 
 // Animations, transitions and timelines. Each of these shorthands is a list, and each property gets a list with the same number of
 // items.

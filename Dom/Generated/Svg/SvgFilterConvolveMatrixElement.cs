@@ -2,7 +2,7 @@
 
 using System.Collections.Immutable;
 
-namespace Std.Html.Dom.Svg;
+namespace HyperText.Dom.Svg;
 
 /// <summary>A step of a filter that combines each pixel with its neighbors.</summary>
 public sealed partial class SvgFilterConvolveMatrixElement : SvgFilterPrimitiveElement

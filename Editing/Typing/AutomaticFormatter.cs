@@ -1,10 +1,10 @@
 using System;
-using Std.Html.Dom;
-using Std.Html.Editing.Commands;
-using Std.Html.Editing.Formats;
-using Std.Html.Editing.Paragraphs;
+using HyperText.Dom;
+using HyperText.Editing.Commands;
+using HyperText.Editing.Formats;
+using HyperText.Editing.Paragraphs;
 
-namespace Std.Html.Editing.Typing;
+namespace HyperText.Editing.Typing;
 
 // Finds out what the editor should change after the user has typed something.
 internal sealed class AutomaticFormatter

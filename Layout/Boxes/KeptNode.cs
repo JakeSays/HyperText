@@ -1,6 +1,6 @@
-using Std.Html.Style;
+using HyperText.Style;
 
-namespace Std.Html.Layout.Boxes;
+namespace HyperText.Layout.Boxes;
 
 // The part of the last tree that belongs to an element. If nothing in the element has changed, it moves to the next tree together with
 // its content and all cached results. The other properties are everything outside of the element that the content depends on.

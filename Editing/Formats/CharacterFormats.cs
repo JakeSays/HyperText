@@ -1,6 +1,6 @@
 using System.Collections.Immutable;
 
-namespace Std.Html.Editing.Formats;
+namespace HyperText.Editing.Formats;
 
 // All formats that belong to the look of a text. A link is not one of them, because it is a part of the content.
 internal static class CharacterFormats

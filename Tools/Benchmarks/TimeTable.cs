@@ -4,7 +4,7 @@ using System.Globalization;
 using System.IO;
 using System.Linq;
 
-namespace Std.Html.Benchmarks;
+namespace HyperText.Benchmarks;
 
 // The times of the same stages for many messages. A few messages are much slower than all others, so the average alone would not tell much.
 internal sealed class TimeTable

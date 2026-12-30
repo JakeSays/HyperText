@@ -1,7 +1,7 @@
 using System;
-using Std.Html.Css.Syntax;
+using HyperText.Css.Syntax;
 
-namespace Std.Html.Css.ObjectModel;
+namespace HyperText.Css.ObjectModel;
 
 // Finds the places in the text for adding and removing rules of a container. A new rule gets the space that the other ones have.
 internal sealed class RuleEditor

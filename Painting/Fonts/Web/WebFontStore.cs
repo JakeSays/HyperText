@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
 using System.Threading;
-using Std.Html.Dom.Addresses;
+using HyperText.Dom.Addresses;
 
-namespace Std.Html.Painting.Fonts.Web;
+namespace HyperText.Painting.Fonts.Web;
 
 // The font files of a document. The store never loads anything: it lists the addresses that are missing, and the host adds them.
 internal sealed class WebFontStore

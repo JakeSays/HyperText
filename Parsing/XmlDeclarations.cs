@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace Std.Html.Parsing;
+namespace HyperText.Parsing;
 
 // Everything that a doctype declares. For each name, only the first declaration counts.
 internal sealed class XmlDeclarations

@@ -1,8 +1,8 @@
 using System.Collections.Generic;
 using System.Linq;
-using Std.Html.Dom;
+using HyperText.Dom;
 
-namespace Std.Html.Editing.Tables;
+namespace HyperText.Editing.Tables;
 
 // The widths of columns in percent. Their sum has to stay the same if the number of columns changes. All other widths can stay as
 // they are, because browsers and mail programs adjust them to the width of the table.

@@ -1,7 +1,7 @@
 using System.Text;
-using Std.Html.Css.Colors;
+using HyperText.Css.Colors;
 
-namespace Std.Html.Css.Values;
+namespace HyperText.Css.Values;
 
 // Another color with a different transparency: "alpha(from red / 50%)".
 internal sealed class CssAlphaColorValue : CssValue

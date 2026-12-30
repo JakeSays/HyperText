@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Immutable;
 using System.Linq;
-using Std.Html.Css.Rules;
+using HyperText.Css.Rules;
 
-namespace Std.Html.Css.ObjectModel;
+namespace HyperText.Css.ObjectModel;
 
 /// <summary>Something that contains rules: a style sheet, or a rule such as <c>@media</c>.</summary>
 /// <remarks>

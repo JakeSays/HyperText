@@ -1,6 +1,6 @@
-using Std.Html.Dom.Elements;
+using HyperText.Dom.Elements;
 
-namespace Std.Html.Controls.Fields;
+namespace HyperText.Controls.Fields;
 
 // A value that the user has to correct before the form can be submitted
 internal sealed class FieldProblem

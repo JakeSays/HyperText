@@ -1,8 +1,8 @@
-using Std.Html.Layout.Scrolling;
-using Std.Html.Painting.Tests.Boxes;
+using HyperText.Layout.Scrolling;
+using HyperText.Painting.Tests.Boxes;
 using Xunit;
 
-namespace Std.Html.Painting.Tests.Layers;
+namespace HyperText.Painting.Tests.Layers;
 
 // The order in which boxes cover each other
 public sealed class StackingOrderTests

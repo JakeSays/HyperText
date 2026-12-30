@@ -6,22 +6,22 @@
 using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
-using Std.Html.Css;
-using Std.Html.Dom.Svg;
-using Std.Html.Layout.Boxes;
-using Std.Html.Layout.Fragments;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Inline;
-using Std.Html.Layout.Positions;
-using Std.Html.Layout.Styles;
-using Std.Html.Painting.Display;
-using Std.Html.Painting.Geometry;
-using Std.Html.Painting.Layers;
-using Std.Html.Painting.Planes;
-using Std.Html.Painting.Svg;
-using Std.Html.Style;
+using HyperText.Css;
+using HyperText.Dom.Svg;
+using HyperText.Layout.Boxes;
+using HyperText.Layout.Fragments;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Inline;
+using HyperText.Layout.Positions;
+using HyperText.Layout.Styles;
+using HyperText.Painting.Display;
+using HyperText.Painting.Geometry;
+using HyperText.Painting.Layers;
+using HyperText.Painting.Planes;
+using HyperText.Painting.Svg;
+using HyperText.Style;
 
-namespace Std.Html.Painting.Pages;
+namespace HyperText.Painting.Pages;
 
 // Draws the marked parts of a page, such as the selection. The result belongs on top of the page, so that a new selection does
 // not change the display list of the page itself.

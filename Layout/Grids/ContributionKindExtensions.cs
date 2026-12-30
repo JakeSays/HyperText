@@ -1,6 +1,6 @@
 using System;
 
-namespace Std.Html.Layout.Grids;
+namespace HyperText.Layout.Grids;
 
 internal static class ContributionKindExtensions
 {

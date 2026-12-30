@@ -1,4 +1,4 @@
-namespace Std.Html.Layout.Balancing;
+namespace HyperText.Layout.Balancing;
 
 // A possible end of a line in a paragraph. All positions are distances from the start of the paragraph, as if it were a single line.
 internal readonly struct LineEndCandidate

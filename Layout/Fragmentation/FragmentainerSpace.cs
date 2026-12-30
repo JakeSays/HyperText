@@ -4,10 +4,10 @@
 // Modifications Copyright (c) Jake Helfert.
 
 using System;
-using Std.Html.Layout.Boxes;
-using Std.Html.Layout.Geometry;
+using HyperText.Layout.Boxes;
+using HyperText.Layout.Geometry;
 
-namespace Std.Html.Layout.Fragmentation;
+namespace HyperText.Layout.Fragmentation;
 
 // The page or column that a box is on, as far as the layout of the box depends on it. A box that cannot break does not have one.
 internal sealed class FragmentainerSpace : IEquatable<FragmentainerSpace>

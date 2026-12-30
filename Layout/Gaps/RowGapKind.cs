@@ -1,4 +1,4 @@
-namespace Std.Html.Layout.Gaps;
+namespace HyperText.Layout.Gaps;
 
 // What ends the columns at a gap between two rows of them.
 internal enum RowGapKind : byte

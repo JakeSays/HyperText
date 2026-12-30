@@ -1,6 +1,6 @@
-using Std.Html.Css.Syntax;
+using HyperText.Css.Syntax;
 
-namespace Std.Html.Css.ObjectModel;
+namespace HyperText.Css.ObjectModel;
 
 // The place for a new rule, with the space that the format needs around it
 internal readonly struct RuleInsertion

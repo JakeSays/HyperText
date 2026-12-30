@@ -1,6 +1,6 @@
 // CodeGenerator produced this file from html.idl and ElementClasses.txt. Change them and run the tool again.
 
-namespace Std.Html.Dom.Elements;
+namespace HyperText.Dom.Elements;
 
 /// <summary>The outermost element of an HTML document.</summary>
 public sealed partial class RootElement : HtmlElement

@@ -1,6 +1,6 @@
 using System.Collections.Immutable;
 
-namespace Std.Html.CodeGenerator;
+namespace HyperText.CodeGenerator;
 
 // A character encoding with its enum value, its name and all labels that messages use for it.
 internal sealed class EncodingDefinition

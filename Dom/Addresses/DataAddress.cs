@@ -4,7 +4,7 @@ using System.Buffers.Text;
 using System.Globalization;
 using System.Text;
 
-namespace Std.Html.Dom.Addresses;
+namespace HyperText.Dom.Addresses;
 
 // An address that contains a file, such as "data:image/png;base64,iVBOR…". The rules are those of the Fetch standard.
 internal static class DataAddress

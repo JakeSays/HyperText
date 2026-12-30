@@ -2,11 +2,11 @@ using System;
 using System.Collections.Immutable;
 using System.Linq;
 using System.Threading;
-using Std.Html.Dom;
-using Std.Html.Dom.Elements;
+using HyperText.Dom;
+using HyperText.Dom.Elements;
 using Xunit;
 
-namespace Std.Html.Parsing.Tests;
+namespace HyperText.Parsing.Tests;
 
 // Most of the rows come from the Web Platform Tests for sanitizer configurations.
 public sealed class HtmlSanitizerTests

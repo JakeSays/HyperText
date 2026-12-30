@@ -1,4 +1,4 @@
-namespace Std.Html.Layout.Tables;
+namespace HyperText.Layout.Tables;
 
 // A cell over several columns.
 internal readonly struct TableSpanningCell

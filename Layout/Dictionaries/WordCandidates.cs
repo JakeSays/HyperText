@@ -4,7 +4,7 @@
 
 using System;
 
-namespace Std.Html.Layout.Dictionaries;
+namespace HyperText.Layout.Dictionaries;
 
 // The words of a dictionary that start at the same place in a text
 internal sealed class WordCandidates

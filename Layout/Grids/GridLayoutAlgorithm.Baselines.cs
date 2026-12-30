@@ -3,9 +3,9 @@
 // found in the LICENSE file.
 // Modifications Copyright (c) Jake Helfert.
 
-using Std.Html.Layout.Sizing;
+using HyperText.Layout.Sizing;
 
-namespace Std.Html.Layout.Grids;
+namespace HyperText.Layout.Grids;
 
 // Collects the baselines of the items in a grid and in all of its subgrids.
 internal sealed partial class GridLayoutAlgorithm

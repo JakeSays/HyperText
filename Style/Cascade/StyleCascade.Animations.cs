@@ -1,13 +1,13 @@
 using System.Collections.Generic;
-using Std.Html.Css;
-using Std.Html.Css.Properties;
-using Std.Html.Css.Values;
-using Std.Html.Dom;
-using Std.Html.Style.Animations;
-using Std.Html.Style.CustomProperties;
-using Std.Html.Style.Values;
+using HyperText.Css;
+using HyperText.Css.Properties;
+using HyperText.Css.Values;
+using HyperText.Dom;
+using HyperText.Style.Animations;
+using HyperText.Style.CustomProperties;
+using HyperText.Style.Values;
 
-namespace Std.Html.Style.Cascade;
+namespace HyperText.Style.Cascade;
 
 // The effects of animations and transitions. They come after all declarations, but important ones win over animations.
 internal sealed partial class StyleCascade

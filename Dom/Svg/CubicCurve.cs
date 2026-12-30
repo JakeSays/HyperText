@@ -1,7 +1,7 @@
 using System;
-using Std.Html.Dom.Geometry;
+using HyperText.Dom.Geometry;
 
-namespace Std.Html.Dom.Svg;
+namespace HyperText.Dom.Svg;
 
 // A cubic Bézier curve. A line is one too, with the control points at its ends.
 internal readonly struct CubicCurve

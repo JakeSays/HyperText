@@ -5,14 +5,14 @@
 
 using System;
 using System.Collections.Generic;
-using Std.Html.Css;
-using Std.Html.Layout.Floats;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Inline;
-using Std.Html.Layout.Styles;
-using Std.Html.Layout.Text;
+using HyperText.Css;
+using HyperText.Layout.Floats;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Inline;
+using HyperText.Layout.Styles;
+using HyperText.Layout.Text;
 
-namespace Std.Html.Layout.Balancing;
+namespace HyperText.Layout.Balancing;
 
 // The available width of each line in a paragraph. This is only possible to know in advance if all lines have the same height, and if nothing but
 // floating boxes at the start reduces the width.

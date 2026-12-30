@@ -2,9 +2,9 @@
 // Licensed under the MIT License.
 
 using System.Collections.Immutable;
-using Std.Html.Idl.Semantics;
+using HyperText.Idl.Semantics;
 
-namespace Std.Html.Idl;
+namespace HyperText.Idl;
 
 /// <summary>
 /// A walk over the semantic model that does nothing. Override the handful of methods you care

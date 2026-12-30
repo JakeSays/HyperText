@@ -1,10 +1,10 @@
 using System.Drawing;
-using Std.Html.Editing.Commands;
-using Std.Html.Editing.Formats;
-using Std.Html.Editing.State;
+using HyperText.Editing.Commands;
+using HyperText.Editing.Formats;
+using HyperText.Editing.State;
 using Xunit;
 
-namespace Std.Html.Editing.Tests.Tables;
+namespace HyperText.Editing.Tests.Tables;
 
 public sealed class TableCommandTests
 {

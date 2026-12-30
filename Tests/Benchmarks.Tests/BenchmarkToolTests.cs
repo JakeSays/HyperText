@@ -2,10 +2,10 @@ using System;
 using System.Collections.Immutable;
 using System.IO;
 using System.Text;
-using Std.Html.Fuzzer;
+using HyperText.Fuzzer;
 using Xunit;
 
-namespace Std.Html.Benchmarks.Tests;
+namespace HyperText.Benchmarks.Tests;
 
 public sealed class BenchmarkToolTests : IDisposable
 {

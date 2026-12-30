@@ -1,10 +1,10 @@
 using System;
 using System.Collections.Generic;
 using System.Collections.Immutable;
-using Std.Html.Css.Rules;
-using Std.Html.Style;
+using HyperText.Css.Rules;
+using HyperText.Style;
 
-namespace Std.Html.Painting.Fonts.Web;
+namespace HyperText.Painting.Fonts.Web;
 
 // All fonts of the style sheets of a document
 internal sealed class WebFontCollection

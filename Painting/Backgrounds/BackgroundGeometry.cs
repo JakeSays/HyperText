@@ -5,14 +5,14 @@
 
 using System;
 using System.Numerics;
-using Std.Html.Css;
-using Std.Html.Layout.Boxes;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Styles;
-using Std.Html.Painting.Boxes;
-using Std.Html.Painting.Geometry;
+using HyperText.Css;
+using HyperText.Layout.Boxes;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Styles;
+using HyperText.Painting.Boxes;
+using HyperText.Painting.Geometry;
 
-namespace Std.Html.Painting.Backgrounds;
+namespace HyperText.Painting.Backgrounds;
 
 // Finds the size, the place and the repetition of a background image. Most sizes exist in two forms: the exact one of the
 // layout, and one on whole pixels. The second one lets the images meet the borders exactly.

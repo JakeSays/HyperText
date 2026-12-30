@@ -1,4 +1,4 @@
-namespace Std.Html.Painting.Scrolling;
+namespace HyperText.Painting.Scrolling;
 
 // Where something should be in the visible part of a box in one direction
 internal enum ScrollPlacement

@@ -2,15 +2,15 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace Std.Html.CodeGenerator;
+namespace HyperText.CodeGenerator;
 
 // Generates the enums and tables of the CSS keywords and properties, and the methods that choose how a value is read.
 internal sealed class CssPropertyGenerator
 {
     private const string OutputDirectory = "Css/Generated";
-    private const string RootNamespace = "Std.Html.Css";
-    private const string PropertyNamespace = "Std.Html.Css.Properties";
-    private const string ValueNamespace = "Std.Html.Css.Values";
+    private const string RootNamespace = "HyperText.Css";
+    private const string PropertyNamespace = "HyperText.Css.Properties";
+    private const string ValueNamespace = "HyperText.Css.Values";
     private const string ParsedValueType = "CssValue?";
     private const string PropertyType = "CssPropertyId";
     private const string KeywordType = "CssValueKeyword";

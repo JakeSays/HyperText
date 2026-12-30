@@ -3,9 +3,9 @@
 
 using System.Collections.Generic;
 using System.Collections.Immutable;
-using Std.Html.Idl.Syntax;
+using HyperText.Idl.Syntax;
 
-namespace Std.Html.Idl.SemanticAnalysis;
+namespace HyperText.Idl.SemanticAnalysis;
 
 /// <summary>
 /// Decides whether a definition or member survives the conditional directives it sits under.

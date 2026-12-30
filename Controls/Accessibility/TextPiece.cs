@@ -1,7 +1,7 @@
-using Std.Html.Layout.Boxes;
-using Std.Html.Layout.Positions;
+using HyperText.Layout.Boxes;
+using HyperText.Layout.Positions;
 
-namespace Std.Html.Controls.Accessibility;
+namespace HyperText.Controls.Accessibility;
 
 // A part of a text on the page. Together, the pieces of an element show where the element is.
 internal readonly struct TextPiece

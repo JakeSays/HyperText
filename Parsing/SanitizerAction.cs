@@ -1,4 +1,4 @@
-namespace Std.Html.Parsing;
+namespace HyperText.Parsing;
 
 // The effect of a sanitizer on a node.
 internal enum SanitizerAction

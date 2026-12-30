@@ -1,8 +1,8 @@
-using Std.Html.Dom;
-using Std.Html.Dom.Elements;
-using Std.Html.Editing.Content;
+using HyperText.Dom;
+using HyperText.Dom.Elements;
+using HyperText.Editing.Content;
 
-namespace Std.Html.Editing.Tables;
+namespace HyperText.Editing.Tables;
 
 // Changes the "col" elements of a table together with its columns. Most tables in messages do not have any.
 internal static class ColumnElements

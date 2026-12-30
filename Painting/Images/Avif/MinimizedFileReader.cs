@@ -1,7 +1,7 @@
 using System;
 using SkiaSharp;
 
-namespace Std.Html.Painting.Images.Avif;
+namespace HyperText.Painting.Images.Avif;
 
 // Reads the variant of the format for small pictures. A short header replaces the long list of boxes.
 internal ref struct MinimizedFileReader

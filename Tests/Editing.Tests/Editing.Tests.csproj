@@ -18,7 +18,7 @@
     </ItemGroup>
 
     <ItemGroup>
-        <ProjectReference Include="../../Editing/Std.Html.Editing.csproj" />
-        <ProjectReference Include="../../Painting/Std.Html.Painting.csproj" />
+        <ProjectReference Include="../../Editing/HyperText.Editing.csproj" />
+        <ProjectReference Include="../../Painting/HyperText.Painting.csproj" />
     </ItemGroup>
 </Project>

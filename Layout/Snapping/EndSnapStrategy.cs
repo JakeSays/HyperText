@@ -3,9 +3,9 @@
 // found in the LICENSE file.
 // Modifications Copyright (c) Jake Helfert.
 
-using Std.Html.Layout.Geometry;
+using HyperText.Layout.Geometry;
 
-namespace Std.Html.Layout.Snapping;
+namespace HyperText.Layout.Snapping;
 
 // Finds the closest place after the content has moved to any position, for example with the thumb of a scroll bar, with a link, or with the End key.
 internal sealed class EndSnapStrategy : SnapStrategy

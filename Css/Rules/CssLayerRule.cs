@@ -1,7 +1,7 @@
 using System.Collections.Immutable;
-using Std.Html.Css.Syntax;
+using HyperText.Css.Syntax;
 
-namespace Std.Html.Css.Rules;
+namespace HyperText.Css.Rules;
 
 // Rules in a layer of the cascade: "@layer base { … }".
 internal sealed class CssLayerRule : CssGroupRule

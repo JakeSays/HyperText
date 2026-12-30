@@ -5,9 +5,9 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Diagnostics.CodeAnalysis;
-using Std.Html.Idl.Text;
+using HyperText.Idl.Text;
 
-namespace Std.Html.Idl.Semantics;
+namespace HyperText.Idl.Semantics;
 
 /// <summary><c>[Exposed=(Window,Worker)]</c> — a parenthesized list of identifiers.</summary>
 internal sealed class ExtendedAttributeIdentList : ExtendedAttribute, IEnumerable<Identifier>

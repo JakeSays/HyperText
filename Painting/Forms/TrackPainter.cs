@@ -5,17 +5,17 @@
 
 using System;
 using System.Numerics;
-using Std.Html.Css;
-using Std.Html.Dom.Elements;
-using Std.Html.Layout.Boxes;
-using Std.Html.Layout.Forms;
-using Std.Html.Layout.Fragments;
-using Std.Html.Layout.Geometry;
-using Std.Html.Painting.Display;
-using Std.Html.Painting.Geometry;
-using Std.Html.Style;
+using HyperText.Css;
+using HyperText.Dom.Elements;
+using HyperText.Layout.Boxes;
+using HyperText.Layout.Forms;
+using HyperText.Layout.Fragments;
+using HyperText.Layout.Geometry;
+using HyperText.Painting.Display;
+using HyperText.Painting.Geometry;
+using HyperText.Style;
 
-namespace Std.Html.Painting.Forms;
+namespace HyperText.Painting.Forms;
 
 // Draws sliders and progress bars as the theme of Chromium does.
 internal sealed class TrackPainter

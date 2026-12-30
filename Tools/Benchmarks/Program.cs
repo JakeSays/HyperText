@@ -1,6 +1,6 @@
 using System;
 
-namespace Std.Html.Benchmarks;
+namespace HyperText.Benchmarks;
 
 internal static class Program
 {

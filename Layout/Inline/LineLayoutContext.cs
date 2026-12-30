@@ -1,11 +1,11 @@
 using System.Collections.Generic;
 using System.Collections.Immutable;
-using Std.Html.Layout.Balancing;
-using Std.Html.Layout.Columns;
-using Std.Html.Layout.Fragmentation;
-using Std.Html.Layout.Fragments;
+using HyperText.Layout.Balancing;
+using HyperText.Layout.Columns;
+using HyperText.Layout.Fragmentation;
+using HyperText.Layout.Fragments;
 
-namespace Std.Html.Layout.Inline;
+namespace HyperText.Layout.Inline;
 
 // What the lines of a block share while the block is laid out.
 internal sealed class LineLayoutContext

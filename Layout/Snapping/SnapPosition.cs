@@ -1,6 +1,6 @@
-using Std.Html.Layout.Geometry;
+using HyperText.Layout.Geometry;
 
-namespace Std.Html.Layout.Snapping;
+namespace HyperText.Layout.Snapping;
 
 // The result of a search for a place to stop
 internal sealed class SnapPosition

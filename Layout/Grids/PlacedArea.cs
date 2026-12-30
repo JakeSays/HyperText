@@ -1,4 +1,4 @@
-namespace Std.Html.Layout.Grids;
+namespace HyperText.Layout.Grids;
 
 // The area of an item that already has its place, while the grid looks for the places of the others
 internal sealed class PlacedArea

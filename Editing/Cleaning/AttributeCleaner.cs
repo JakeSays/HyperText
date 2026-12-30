@@ -1,12 +1,12 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
-using Std.Html.Dom;
-using Std.Html.Dom.Elements;
-using Std.Html.Editing.Content;
-using Std.Html.Style.Images;
+using HyperText.Dom;
+using HyperText.Dom.Elements;
+using HyperText.Editing.Content;
+using HyperText.Style.Images;
 
-namespace Std.Html.Editing.Cleaning;
+namespace HyperText.Editing.Cleaning;
 
 // Copies the attributes that have a meaning in another message, and leaves out everything that could run a script. The attribute "style"
 // is not among them, because the copy gets a new one.

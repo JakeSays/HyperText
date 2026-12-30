@@ -28,7 +28,7 @@
 
 using System.Buffers;
 
-namespace Std.Html.Parsing;
+namespace HyperText.Parsing;
 
 // The states for tags and their attributes.
 internal sealed partial class HtmlTokenizer

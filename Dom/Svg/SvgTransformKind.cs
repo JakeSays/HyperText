@@ -1,4 +1,4 @@
-namespace Std.Html.Dom.Svg;
+namespace HyperText.Dom.Svg;
 
 /// <summary>What an <see cref="SvgTransform" /> does.</summary>
 public enum SvgTransformKind

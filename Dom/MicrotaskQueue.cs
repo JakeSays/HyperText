@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
 using System.Runtime.ExceptionServices;
-using Std.Html.Dom.Elements;
+using HyperText.Dom.Elements;
 
-namespace Std.Html.Dom;
+namespace HyperText.Dom;
 
 /// <summary>
 /// Work that waits until the current operation is complete, such as the reports of mutation observers. The control runs

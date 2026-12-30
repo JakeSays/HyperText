@@ -6,14 +6,14 @@
 using System;
 using System.Collections.Generic;
 using System.Text;
-using Std.Html.Css;
-using Std.Html.Layout.Boxes;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Ruby;
-using Std.Html.Layout.Styles;
-using Std.Html.Layout.Text;
+using HyperText.Css;
+using HyperText.Layout.Boxes;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Ruby;
+using HyperText.Layout.Styles;
+using HyperText.Layout.Text;
 
-namespace Std.Html.Layout.Inline;
+namespace HyperText.Layout.Inline;
 
 // Distributes the free space of a line between its words, for "text-align: justify".
 internal sealed class Justification

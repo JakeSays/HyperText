@@ -4,17 +4,17 @@
 // Modifications Copyright (c) Jake Helfert.
 
 using System;
-using Std.Html.Layout.Boxes;
-using Std.Html.Layout.Fragments;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Styles;
-using Std.Html.Painting.Backgrounds;
-using Std.Html.Painting.Display;
-using Std.Html.Painting.Forms;
-using Std.Html.Painting.Geometry;
-using Std.Html.Style;
+using HyperText.Layout.Boxes;
+using HyperText.Layout.Fragments;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Styles;
+using HyperText.Painting.Backgrounds;
+using HyperText.Painting.Display;
+using HyperText.Painting.Forms;
+using HyperText.Painting.Geometry;
+using HyperText.Style;
 
-namespace Std.Html.Painting.Boxes;
+namespace HyperText.Painting.Boxes;
 
 // Draws everything that belongs to a box itself: its shadows, its background and its border.
 internal sealed class BoxPainter

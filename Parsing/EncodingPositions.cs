@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace Std.Html.Parsing;
+namespace HyperText.Parsing;
 
 // The opposite direction of an EncodingIndex: from a character to its position. A character can have several positions,
 // and usually the first one counts.

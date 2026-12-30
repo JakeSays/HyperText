@@ -3,7 +3,7 @@ using System.Buffers;
 using System.Globalization;
 using System.Text;
 
-namespace Std.Html.Dom.Addresses;
+namespace HyperText.Dom.Addresses;
 
 // Replaces characters that cannot stay as they are in a part of an address. Each part has its own set of characters.
 internal sealed class PercentEncoder

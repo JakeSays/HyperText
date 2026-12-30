@@ -1,7 +1,7 @@
 using System.Globalization;
 using System.Text;
 
-namespace Std.Html.Css.Values;
+namespace HyperText.Css.Values;
 
 // An image as the mouse pointer, such as "url(hand.png) 2 4".
 internal sealed class CssCursorImageValue : CssValue

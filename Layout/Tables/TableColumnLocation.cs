@@ -1,7 +1,7 @@
 using System;
-using Std.Html.Layout.Geometry;
+using HyperText.Layout.Geometry;
 
-namespace Std.Html.Layout.Tables;
+namespace HyperText.Layout.Tables;
 
 // Where a column of a table is, and how wide.
 internal readonly struct TableColumnLocation : IEquatable<TableColumnLocation>

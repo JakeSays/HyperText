@@ -5,10 +5,10 @@
 
 using System.Collections.Generic;
 using System.Collections.Immutable;
-using Std.Html.Layout.Boxes;
-using Std.Html.Layout.Geometry;
+using HyperText.Layout.Boxes;
+using HyperText.Layout.Geometry;
 
-namespace Std.Html.Layout.Grids;
+namespace HyperText.Layout.Grids;
 
 // A grid or a subgrid while the outermost grid looks for the sizes of all tracks.
 internal sealed class GridSizingNode

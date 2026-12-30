@@ -1,4 +1,4 @@
-namespace Std.Html.CodeGenerator;
+namespace HyperText.CodeGenerator;
 
 // One character reference: the characters after the ampersand, and the text that replaces them.
 internal sealed class ReferenceDefinition

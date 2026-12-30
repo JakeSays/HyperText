@@ -3,7 +3,7 @@
 // found in the LICENSE file.
 // Modifications Copyright (c) Jake Helfert.
 
-namespace Std.Html.Css.Syntax;
+namespace HyperText.Css.Syntax;
 
 // The content of a block that possibly has another meaning than the caller expects. Unless "Complete" was successful, the
 // stream goes back to the start of the block when the scope ends.

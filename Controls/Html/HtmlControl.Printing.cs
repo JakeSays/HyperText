@@ -1,10 +1,10 @@
 using System.Threading;
 using System.Threading.Tasks;
-using Std.Html.Painting.Loading;
-using Std.Html.Painting.Printing;
-using Std.Html.Parsing;
+using HyperText.Painting.Loading;
+using HyperText.Painting.Printing;
+using HyperText.Parsing;
 
-namespace Std.Html.Controls.Html;
+namespace HyperText.Controls.Html;
 
 // Printing
 public abstract partial class HtmlControl

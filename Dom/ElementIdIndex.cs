@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace Std.Html.Dom;
+namespace HyperText.Dom;
 
 // Finds elements by their id faster than a search through the tree. The first search in a document or a shadow tree creates
 // the index, and every later change updates it.

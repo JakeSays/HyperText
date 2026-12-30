@@ -1,10 +1,10 @@
 using System.Collections.Generic;
-using Std.Html.Dom;
-using Std.Html.Dom.Elements;
-using Std.Html.Editing.Content;
-using Std.Html.Editing.Paragraphs;
+using HyperText.Dom;
+using HyperText.Dom.Elements;
+using HyperText.Editing.Content;
+using HyperText.Editing.Paragraphs;
 
-namespace Std.Html.Editing.Commands;
+namespace HyperText.Editing.Commands;
 
 // Starts new lines.
 internal sealed class LineEditor

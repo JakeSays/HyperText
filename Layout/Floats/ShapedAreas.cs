@@ -4,9 +4,9 @@
 // Modifications Copyright (c) Jake Helfert.
 
 using System.Collections.Generic;
-using Std.Html.Layout.Geometry;
+using HyperText.Layout.Geometry;
 
-namespace Std.Html.Layout.Floats;
+namespace HyperText.Layout.Floats;
 
 // The floating boxes on both sides of a free area, if at least one of them has a shape. Each line then has another width.
 internal sealed class ShapedAreas

@@ -1,4 +1,4 @@
-namespace Std.Html.Dom.Events;
+namespace HyperText.Dom.Events;
 
 /// <summary>An event that comes from the user interface.</summary>
 public class UiEvent : Event

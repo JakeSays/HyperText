@@ -2,13 +2,13 @@ using System.Collections.Immutable;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
-using Std.Html.Dom;
-using Std.Html.Layout.Boxes;
-using Std.Html.Layout.Forms;
-using Std.Html.Painting.Pages;
-using Std.Html.Style.Selectors;
+using HyperText.Dom;
+using HyperText.Layout.Boxes;
+using HyperText.Layout.Forms;
+using HyperText.Painting.Pages;
+using HyperText.Style.Selectors;
 
-namespace Std.Html.Controls.Html;
+namespace HyperText.Controls.Html;
 
 // What the mouse points at: the address of a link, the shape of the pointer, and the states ":hover" and ":active" of style sheets
 public abstract partial class HtmlControl

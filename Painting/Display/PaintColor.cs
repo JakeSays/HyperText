@@ -5,9 +5,9 @@
 
 using System;
 using System.Numerics;
-using Std.Html.Css.Colors;
+using HyperText.Css.Colors;
 
-namespace Std.Html.Painting.Display;
+namespace HyperText.Painting.Display;
 
 // A color for the screen. The channels are usually from 0 to 1. Other numbers stand for colors that only some screens can show.
 internal readonly struct PaintColor : IEquatable<PaintColor>

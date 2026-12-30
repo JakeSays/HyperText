@@ -1,9 +1,9 @@
 using System;
 using System.Text;
-using Std.Html.Layout.Pagination;
-using Std.Html.Style.Pagination;
+using HyperText.Layout.Pagination;
+using HyperText.Style.Pagination;
 
-namespace Std.Html.Painting.Printing;
+namespace HyperText.Painting.Printing;
 
 /// <summary>
 /// How a document appears on paper. The defaults for margins, scale and backgrounds are the same as in Chrome. All lengths are in units of

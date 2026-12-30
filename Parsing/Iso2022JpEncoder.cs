@@ -2,7 +2,7 @@ using System;
 using System.Buffers;
 using System.Text;
 
-namespace Std.Html.Parsing;
+namespace HyperText.Parsing;
 
 // Japanese in bytes below 0x80. Escape sequences select the character set for what follows.
 internal sealed class Iso2022JpEncoder : JapaneseEncoder

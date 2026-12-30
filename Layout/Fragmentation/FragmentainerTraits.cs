@@ -1,6 +1,6 @@
 using System;
 
-namespace Std.Html.Layout.Fragmentation;
+namespace HyperText.Layout.Fragmentation;
 
 // What is special about a page or a column for the box that is in it.
 [Flags]

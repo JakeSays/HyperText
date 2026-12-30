@@ -1,8 +1,8 @@
 using System.Collections.Generic;
-using Std.Html.Dom;
-using Std.Html.Dom.Elements;
+using HyperText.Dom;
+using HyperText.Dom.Elements;
 
-namespace Std.Html.Editing.Tables;
+namespace HyperText.Editing.Tables;
 
 // The places of all cells of a table according to the HTML Standard. A cell can cover several rows and columns.
 internal sealed class TableGrid

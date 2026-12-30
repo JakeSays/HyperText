@@ -3,12 +3,12 @@ using System.Numerics;
 using System.Threading.Tasks;
 using Avalonia;
 using Avalonia.Input;
-using Std.Html.Controls.Clipboard;
-using Std.Html.Layout.Positions;
-using Std.Html.Painting.Pages;
+using HyperText.Controls.Clipboard;
+using HyperText.Layout.Positions;
+using HyperText.Painting.Pages;
 using DataTransfer = Avalonia.Input.DataTransfer;
 
-namespace Std.Html.Controls.Html;
+namespace HyperText.Controls.Html;
 
 // Dragging the selected part of the message to another place or program
 public abstract partial class HtmlControl

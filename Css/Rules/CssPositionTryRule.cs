@@ -1,8 +1,8 @@
 using System.Collections.Immutable;
-using Std.Html.Css.Properties;
-using Std.Html.Css.Syntax;
+using HyperText.Css.Properties;
+using HyperText.Css.Syntax;
 
-namespace Std.Html.Css.Rules;
+namespace HyperText.Css.Rules;
 
 // Another position for an element that does not fit next to its anchor: "@position-try --below { top: anchor(bottom) }".
 internal sealed class CssPositionTryRule : CssRule

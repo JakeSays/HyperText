@@ -1,7 +1,7 @@
-using Std.Html.Css.ObjectModel;
-using Std.Html.Dom;
+using HyperText.Css.ObjectModel;
+using HyperText.Dom;
 
-namespace Std.Html.Style.Rules;
+namespace HyperText.Style.Rules;
 
 // The text of a file that the application added for a "<link>" element or for "@import". A change stays in memory, because only the application can save the file.
 internal sealed class ExternalSheetSource : SheetSource

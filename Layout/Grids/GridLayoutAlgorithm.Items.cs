@@ -5,16 +5,16 @@
 
 using System;
 using System.Collections.Generic;
-using Std.Html.Css;
-using Std.Html.Layout.Absolute;
-using Std.Html.Layout.Boxes;
-using Std.Html.Layout.Constraints;
-using Std.Html.Layout.Fragmentation;
-using Std.Html.Layout.Fragments;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Sizing;
+using HyperText.Css;
+using HyperText.Layout.Absolute;
+using HyperText.Layout.Boxes;
+using HyperText.Layout.Constraints;
+using HyperText.Layout.Fragmentation;
+using HyperText.Layout.Fragments;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Sizing;
 
-namespace Std.Html.Layout.Grids;
+namespace HyperText.Layout.Grids;
 
 // Lays out the items in their areas.
 internal sealed partial class GridLayoutAlgorithm

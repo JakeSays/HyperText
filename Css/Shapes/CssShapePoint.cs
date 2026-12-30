@@ -1,7 +1,7 @@
 using System.Text;
-using Std.Html.Css.Values;
+using HyperText.Css.Values;
 
-namespace Std.Html.Css.Shapes;
+namespace HyperText.Css.Shapes;
 
 // A point of "shape()" that bends a curve.
 internal sealed class CssShapePoint

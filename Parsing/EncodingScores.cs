@@ -15,7 +15,7 @@
 
 using System;
 
-namespace Std.Html.Parsing;
+namespace HyperText.Parsing;
 
 // The scores of all candidates during one search. A score is the logarithm of a probability, so evidence is added or
 // subtracted. Candidates that fall too far behind leave the competition.

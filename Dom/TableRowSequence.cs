@@ -1,6 +1,6 @@
-using Std.Html.Dom.Elements;
+using HyperText.Dom.Elements;
 
-namespace Std.Html.Dom;
+namespace HyperText.Dom;
 
 // The rows of a table in the order of the HTML Standard: those of the heads come first and those of the feet last, no
 // matter where these are in the tree. Rows directly inside of the table are between them.

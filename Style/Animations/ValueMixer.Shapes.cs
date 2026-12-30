@@ -1,10 +1,10 @@
 using System.Collections.Immutable;
-using Std.Html.Css.Shapes;
-using Std.Html.Css.Syntax;
-using Std.Html.Css.Values;
-using Std.Html.Dom.Svg;
+using HyperText.Css.Shapes;
+using HyperText.Css.Syntax;
+using HyperText.Css.Values;
+using HyperText.Dom.Svg;
 
-namespace Std.Html.Style.Animations;
+namespace HyperText.Style.Animations;
 
 // The shapes of properties such as "clip-path". Both have to consist of the same parts.
 internal sealed partial class ValueMixer

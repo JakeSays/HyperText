@@ -1,4 +1,4 @@
-namespace Std.Html.Dom.XPath;
+namespace HyperText.Dom.XPath;
 
 // What an expression is evaluated for: a node, and its place in the list that a predicate filters.
 internal readonly struct XPathContext

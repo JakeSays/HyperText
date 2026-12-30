@@ -5,9 +5,9 @@
 
 using System.Collections.Immutable;
 using System.Text;
-using Std.Html.Css.Colors;
+using HyperText.Css.Colors;
 
-namespace Std.Html.Css.Values;
+namespace HyperText.Css.Values;
 
 // A gradient around a point, such as "conic-gradient(from 45deg, red, blue)".
 internal sealed class CssConicGradientValue : CssGradientValue

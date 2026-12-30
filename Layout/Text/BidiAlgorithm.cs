@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace Std.Html.Layout.Text;
+namespace HyperText.Layout.Text;
 
 // Finds the direction of each character in a text with several directions, after the Unicode Standard Annex #9. The result is a
 // level for each character: even levels are from left to right, and odd ones from right to left.

@@ -1,6 +1,6 @@
 using System;
 
-namespace Std.Html.Layout.Text;
+namespace HyperText.Layout.Text;
 
 // Which edges of a text are at an edge of its line, and what this means for punctuation marks
 [Flags]

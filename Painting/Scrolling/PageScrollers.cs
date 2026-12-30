@@ -1,12 +1,12 @@
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
-using Std.Html.Layout.Boxes;
-using Std.Html.Layout.Fragments;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Scrolling;
-using Std.Html.Layout.Timelines;
+using HyperText.Layout.Boxes;
+using HyperText.Layout.Fragments;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Scrolling;
+using HyperText.Layout.Timelines;
 
-namespace Std.Html.Painting.Scrolling;
+namespace HyperText.Painting.Scrolling;
 
 // All boxes of a page that can scroll
 internal sealed class PageScrollers

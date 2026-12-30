@@ -1,6 +1,6 @@
 using System;
 
-namespace Std.Html.Painting.Images;
+namespace HyperText.Painting.Images;
 
 // Plays an image that moves. The thread of the user interface decides what the image looks like, and the one that draws the page uses it.
 internal abstract class ImageAnimation

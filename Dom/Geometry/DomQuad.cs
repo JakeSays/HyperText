@@ -1,6 +1,6 @@
 using System;
 
-namespace Std.Html.Dom.Geometry;
+namespace HyperText.Dom.Geometry;
 
 /// <summary>A shape with four corners, for example a rectangle after a rotation.</summary>
 public readonly struct DomQuad : IEquatable<DomQuad>

@@ -1,9 +1,9 @@
 using System.Numerics;
-using Std.Html.Dom;
-using Std.Html.Painting.Pages;
+using HyperText.Dom;
+using HyperText.Painting.Pages;
 using Xunit;
 
-namespace Std.Html.Painting.Tests.Boxes;
+namespace HyperText.Painting.Tests.Boxes;
 
 public sealed class AnchoredBoxTests
 {

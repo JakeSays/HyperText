@@ -1,7 +1,7 @@
 using System.Collections.Immutable;
 using SkiaSharp;
 
-namespace Std.Html.Painting.Images.Avif;
+namespace HyperText.Painting.Images.Avif;
 
 // Where the colors or the transparency of a picture come from: a single coded picture, or several ones
 internal sealed class PictureSource

@@ -1,4 +1,4 @@
-namespace Std.Html.Dom;
+namespace HyperText.Dom;
 
 /// <summary>What the filter of a <see cref="NodeIterator" /> or a <see cref="TreeWalker" /> decides about a node.</summary>
 public enum NodeFilterResult

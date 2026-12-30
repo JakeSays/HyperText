@@ -1,10 +1,10 @@
 using System.Collections.Generic;
-using Std.Html.Dom;
-using Std.Html.Dom.Elements;
-using Std.Html.Editing.Commands;
-using Std.Html.Editing.Content;
+using HyperText.Dom;
+using HyperText.Dom.Elements;
+using HyperText.Editing.Commands;
+using HyperText.Editing.Content;
 
-namespace Std.Html.Editing.Paragraphs;
+namespace HyperText.Editing.Paragraphs;
 
 // Moves paragraphs into quotes and out of them, and splits quotes for comments. A quote is a "blockquote" element.
 internal sealed class QuoteEditor

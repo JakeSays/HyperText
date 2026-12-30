@@ -3,14 +3,14 @@
 // found in the LICENSE file.
 // Modifications Copyright (c) Jake Helfert.
 
-using Std.Html.Layout.Floats;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Ruby;
-using Std.Html.Layout.Styles;
-using Std.Html.Layout.Text;
-using Std.Html.Style;
+using HyperText.Layout.Floats;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Ruby;
+using HyperText.Layout.Styles;
+using HyperText.Layout.Text;
+using HyperText.Style;
 
-namespace Std.Html.Layout.Inline;
+namespace HyperText.Layout.Inline;
 
 // What happens when a line became too wide.
 internal sealed partial class LineBreaker

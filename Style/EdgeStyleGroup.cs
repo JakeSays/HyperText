@@ -1,4 +1,4 @@
-namespace Std.Html.Style;
+namespace HyperText.Style;
 
 internal sealed partial class EdgeStyleGroup
 {

@@ -2,11 +2,11 @@ using System;
 using System.Diagnostics;
 using System.Linq;
 using System.Text;
-using Std.Html.Painting.Images;
-using Std.Html.Painting.Tests.Boxes;
+using HyperText.Painting.Images;
+using HyperText.Painting.Tests.Boxes;
 using Xunit;
 
-namespace Std.Html.Painting.Tests.Images;
+namespace HyperText.Painting.Tests.Images;
 
 // SVG files that move because of their style sheets, or because of the images in them
 public sealed class SvgAnimationTests

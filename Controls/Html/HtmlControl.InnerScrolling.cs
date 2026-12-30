@@ -6,14 +6,14 @@ using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Input.GestureRecognizers;
 using Avalonia.Threading;
-using Std.Html.Layout.Boxes;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Scrolling;
-using Std.Html.Painting.Scrolling;
-using Std.Html.Style.Selectors;
+using HyperText.Layout.Boxes;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Scrolling;
+using HyperText.Painting.Scrolling;
+using HyperText.Style.Selectors;
 using Vector = Avalonia.Vector;
 
-namespace Std.Html.Controls.Html;
+namespace HyperText.Controls.Html;
 
 // Boxes in the message with scroll bars of their own
 public abstract partial class HtmlControl

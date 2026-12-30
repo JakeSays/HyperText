@@ -1,8 +1,8 @@
 using System.Collections.Generic;
 using System.Linq;
-using Std.Html.Editing.Commands;
+using HyperText.Editing.Commands;
 
-namespace Std.Html.Editing.Tables;
+namespace HyperText.Editing.Tables;
 
 // Makes one cell of the selected ones. It has the look of the first cell and the content of all of them.
 internal sealed class MergeCellsCommand : ContentCommand

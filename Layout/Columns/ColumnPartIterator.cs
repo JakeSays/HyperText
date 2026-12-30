@@ -4,10 +4,10 @@
 // Modifications Copyright (c) Jake Helfert.
 
 using System.Collections.Immutable;
-using Std.Html.Layout.Boxes;
-using Std.Html.Layout.Fragmentation;
+using HyperText.Layout.Boxes;
+using HyperText.Layout.Fragmentation;
 
-namespace Std.Html.Layout.Columns;
+namespace HyperText.Layout.Columns;
 
 // Goes over the parts of an element with columns: content in columns, and the elements with "column-span: all" between them.
 internal sealed class ColumnPartIterator

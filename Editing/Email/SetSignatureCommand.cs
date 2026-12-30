@@ -1,10 +1,10 @@
-using Std.Html.Dom;
-using Std.Html.Editing.Commands;
-using Std.Html.Editing.Content;
-using Std.Html.Editing.History;
-using Std.Html.Parsing;
+using HyperText.Dom;
+using HyperText.Editing.Commands;
+using HyperText.Editing.Content;
+using HyperText.Editing.History;
+using HyperText.Parsing;
 
-namespace Std.Html.Editing.Email;
+namespace HyperText.Editing.Email;
 
 // Adds the signature between the text and the quoted original, or exchanges it, or removes it.
 internal sealed class SetSignatureCommand : ContentCommand

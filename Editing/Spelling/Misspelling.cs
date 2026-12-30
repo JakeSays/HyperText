@@ -1,6 +1,6 @@
-using Std.Html.Dom;
+using HyperText.Dom;
 
-namespace Std.Html.Editing.Spelling;
+namespace HyperText.Editing.Spelling;
 
 // A misspelled word in a message. The positions are only valid until the next change.
 internal sealed class Misspelling

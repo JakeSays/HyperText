@@ -5,9 +5,9 @@
 
 using System;
 using System.Numerics;
-using Std.Html.Painting.Skia;
+using HyperText.Painting.Skia;
 
-namespace Std.Html.Painting.Geometry;
+namespace HyperText.Painting.Geometry;
 
 // An area with round corners. If all radii are zero, it is a usual rectangle. The corners can also have another curvature, or the area can have any
 // other form.

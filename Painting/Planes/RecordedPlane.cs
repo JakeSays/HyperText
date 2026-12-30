@@ -1,7 +1,7 @@
 using System.Numerics;
-using Std.Html.Painting.Display;
+using HyperText.Painting.Display;
 
-namespace Std.Html.Painting.Planes;
+namespace HyperText.Painting.Planes;
 
 // A part of the drawing that is on one plane in space
 internal sealed class RecordedPlane

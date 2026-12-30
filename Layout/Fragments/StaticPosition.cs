@@ -1,7 +1,7 @@
-using Std.Html.Css.Properties;
-using Std.Html.Layout.Geometry;
+using HyperText.Css.Properties;
+using HyperText.Layout.Geometry;
 
-namespace Std.Html.Layout.Fragments;
+namespace HyperText.Layout.Fragments;
 
 // The place where an absolute box would be if it was not absolute. It counts if the style does not define a place.
 internal readonly struct StaticPosition

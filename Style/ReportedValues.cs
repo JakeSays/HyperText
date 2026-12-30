@@ -1,11 +1,11 @@
 using System.Collections.Immutable;
-using Std.Html.Css;
-using Std.Html.Css.Properties;
-using Std.Html.Css.Syntax;
-using Std.Html.Css.Values;
-using Std.Html.Style.Animations;
+using HyperText.Css;
+using HyperText.Css.Properties;
+using HyperText.Css.Syntax;
+using HyperText.Css.Values;
+using HyperText.Style.Animations;
 
-namespace Std.Html.Style;
+namespace HyperText.Style;
 
 // The values that browsers report to scripts for an element that is not displayed. For a few properties, they differ from the computed ones
 // because old pages depend on them.

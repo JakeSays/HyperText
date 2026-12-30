@@ -1,7 +1,7 @@
 using System;
 using System.Globalization;
 
-namespace Std.Html.Dom.Svg;
+namespace HyperText.Dom.Svg;
 
 // Reads the parts of an attribute value of SVG. If a method finds something else, the position stays the same.
 internal ref struct SvgReader

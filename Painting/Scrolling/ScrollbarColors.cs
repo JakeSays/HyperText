@@ -4,14 +4,14 @@
 // Modifications Copyright (c) Jake Helfert.
 
 using System.Numerics;
-using Std.Html.Css.Colors;
-using Std.Html.Css.Values;
-using Std.Html.Painting.Display;
-using Std.Html.Painting.Recoloring;
-using Std.Html.Style;
-using Std.Html.Style.Values;
+using HyperText.Css.Colors;
+using HyperText.Css.Values;
+using HyperText.Painting.Display;
+using HyperText.Painting.Recoloring;
+using HyperText.Style;
+using HyperText.Style.Values;
 
-namespace Std.Html.Painting.Scrolling;
+namespace HyperText.Painting.Scrolling;
 
 // The colors of a scroll bar of the theme. A page can choose some of them with the property "scrollbar-color".
 internal sealed class ScrollbarColors

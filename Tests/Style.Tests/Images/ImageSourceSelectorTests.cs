@@ -1,15 +1,15 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
-using Std.Html.Css;
-using Std.Html.Dom;
-using Std.Html.Parsing;
-using Std.Html.Style.Environment;
-using Std.Html.Style.Images;
-using Std.Html.Style.Selectors;
+using HyperText.Css;
+using HyperText.Dom;
+using HyperText.Parsing;
+using HyperText.Style.Environment;
+using HyperText.Style.Images;
+using HyperText.Style.Selectors;
 using Xunit;
 
-namespace Std.Html.Style.Tests.Images;
+namespace HyperText.Style.Tests.Images;
 
 public sealed class ImageSourceSelectorTests
 {

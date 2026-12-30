@@ -1,6 +1,6 @@
 using System.Threading;
 
-namespace Std.Html.Layout.Text;
+namespace HyperText.Layout.Text;
 
 // Finds out whether a line can end between two characters, as far as the other characters do not matter. For western letters
 // and signs, browsers follow their own tradition instead of the Unicode standard.

@@ -1,12 +1,12 @@
 using System.Globalization;
-using Std.Html.Controls.Accessibility;
-using Std.Html.Dom;
-using Std.Html.Dom.Elements;
-using Std.Html.Dom.Forms;
-using Std.Html.Editing.Fields;
-using InputElement = Std.Html.Dom.Elements.InputElement;
+using HyperText.Controls.Accessibility;
+using HyperText.Dom;
+using HyperText.Dom.Elements;
+using HyperText.Dom.Forms;
+using HyperText.Editing.Fields;
+using InputElement = HyperText.Dom.Elements.InputElement;
 
-namespace Std.Html.Controls.Viewer;
+namespace HyperText.Controls.Viewer;
 
 // Working with form fields through a screen reader. The keyboard focus stays where it is.
 public sealed partial class HtmlViewer

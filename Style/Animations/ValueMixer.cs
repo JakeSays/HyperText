@@ -4,14 +4,14 @@
 // Modifications Copyright (c) Jake Helfert.
 
 using System.Collections.Immutable;
-using Std.Html.Css;
-using Std.Html.Css.Colors;
-using Std.Html.Css.Math;
-using Std.Html.Css.Syntax;
-using Std.Html.Css.Values;
-using Std.Html.Style.Values;
+using HyperText.Css;
+using HyperText.Css.Colors;
+using HyperText.Css.Math;
+using HyperText.Css.Syntax;
+using HyperText.Css.Values;
+using HyperText.Style.Values;
 
-namespace Std.Html.Style.Animations;
+namespace HyperText.Style.Animations;
 
 // Adds two computed values with a weight for each of them. For a value between two others, the sum of both weights is 1. The results are null if
 // the values do not have the same structure. The other file contains shapes.

@@ -2,18 +2,18 @@ using System;
 using System.Collections.Immutable;
 using System.Threading;
 using System.Threading.Tasks;
-using Std.Html.Dom;
-using Std.Html.Layout.Pagination;
-using Std.Html.Painting.Fonts;
-using Std.Html.Painting.Fonts.Web;
-using Std.Html.Painting.Images;
-using Std.Html.Painting.Loading;
-using Std.Html.Painting.Pages;
-using Std.Html.Parsing;
-using Std.Html.Style.Environment;
-using Std.Html.Style.Rules;
+using HyperText.Dom;
+using HyperText.Layout.Pagination;
+using HyperText.Painting.Fonts;
+using HyperText.Painting.Fonts.Web;
+using HyperText.Painting.Images;
+using HyperText.Painting.Loading;
+using HyperText.Painting.Pages;
+using HyperText.Parsing;
+using HyperText.Style.Environment;
+using HyperText.Style.Rules;
 
-namespace Std.Html.Painting.Printing;
+namespace HyperText.Painting.Printing;
 
 // Lays out a document in pages. The document must not be in use anywhere else.
 internal sealed class DocumentPrinter : IDisposable

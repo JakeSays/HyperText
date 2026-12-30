@@ -1,8 +1,8 @@
 using System.Text;
-using Std.Html.Css.Syntax;
-using Std.Html.Css.Values;
+using HyperText.Css.Syntax;
+using HyperText.Css.Values;
 
-namespace Std.Html.Css.Math;
+namespace HyperText.Css.Math;
 
 // A side of another element, or its size: "anchor(--menu bottom, 10px)" or "anchor-size(width)".
 internal sealed class CssMathAnchor : CssMathNode

@@ -1,6 +1,6 @@
-using Std.Html.Style.Selectors;
+using HyperText.Style.Selectors;
 
-namespace Std.Html.Layout.Forms;
+namespace HyperText.Layout.Forms;
 
 // The names of the parts of form fields in style sheets. A document can use them after "::".
 internal static class PartNames

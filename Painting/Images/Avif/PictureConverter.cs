@@ -3,7 +3,7 @@ using System.Numerics;
 using System.Runtime.InteropServices;
 using SkiaSharp;
 
-namespace Std.Html.Painting.Images.Avif;
+namespace HyperText.Painting.Images.Avif;
 
 // Turns a decoded picture and its transparency into a bitmap.
 internal static class PictureConverter

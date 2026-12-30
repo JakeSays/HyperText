@@ -1,4 +1,4 @@
-namespace Std.Html.Dom;
+namespace HyperText.Dom;
 
 /// <summary>Whether the page around a shadow tree is meant to have access to it.</summary>
 /// <remarks>

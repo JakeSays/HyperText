@@ -6,9 +6,9 @@
 using System;
 using System.Collections.Immutable;
 using System.Text;
-using Std.Html.Css.Syntax;
+using HyperText.Css.Syntax;
 
-namespace Std.Html.Style.CustomProperties;
+namespace HyperText.Style.CustomProperties;
 
 // Collects the parts of a value while functions such as "var()" are replaced. Two parts never become one token together: a
 // comment separates them if necessary.

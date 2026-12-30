@@ -1,8 +1,8 @@
 using System.Text;
-using Std.Html.Dom;
-using Std.Html.Dom.Elements;
+using HyperText.Dom;
+using HyperText.Dom.Elements;
 
-namespace Std.Html.Parsing;
+namespace HyperText.Parsing;
 
 /// <summary>Turns a tree into XML, by the rules of the DOM Parsing and Serialization standard.</summary>
 /// <remarks>

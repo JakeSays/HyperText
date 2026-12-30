@@ -1,12 +1,12 @@
 using System;
 using System.Collections.Generic;
-using Std.Html.Dom;
-using Std.Html.Editing.Commands;
-using Std.Html.Layout.Positions;
-using Std.Html.Parsing;
+using HyperText.Dom;
+using HyperText.Editing.Commands;
+using HyperText.Layout.Positions;
+using HyperText.Parsing;
 using Xunit;
 
-namespace Std.Html.Editing.Tests.Commands;
+namespace HyperText.Editing.Tests.Commands;
 
 public sealed class ReplaceCommandTests
 {

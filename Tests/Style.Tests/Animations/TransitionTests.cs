@@ -1,7 +1,7 @@
-using Std.Html.Css.Selectors;
+using HyperText.Css.Selectors;
 using Xunit;
 
-namespace Std.Html.Style.Tests.Animations;
+namespace HyperText.Style.Tests.Animations;
 
 // Transitions between two styles of an element
 public sealed class TransitionTests

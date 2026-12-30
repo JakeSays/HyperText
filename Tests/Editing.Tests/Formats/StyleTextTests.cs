@@ -1,9 +1,9 @@
-using Std.Html.Dom;
-using Std.Html.Editing.Formats;
-using Std.Html.Parsing;
+using HyperText.Dom;
+using HyperText.Editing.Formats;
+using HyperText.Parsing;
 using Xunit;
 
-namespace Std.Html.Editing.Tests.Formats;
+namespace HyperText.Editing.Tests.Formats;
 
 public sealed class StyleTextTests
 {

@@ -1,6 +1,6 @@
 using System.Collections.Immutable;
 
-namespace Std.Html.Fuzzer;
+namespace HyperText.Fuzzer;
 
 // Markup that has special rules in the decoder, the tokenizer or the tree builder. Each character stands for one byte.
 internal static class MarkupPieces

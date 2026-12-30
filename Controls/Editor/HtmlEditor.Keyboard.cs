@@ -1,11 +1,11 @@
 using Avalonia.Input;
 using Avalonia.Input.Platform;
 using Avalonia.VisualTree;
-using Std.Html.Editing.Carets;
-using Std.Html.Editing.Commands;
-using Std.Html.Editing.Paragraphs;
+using HyperText.Editing.Carets;
+using HyperText.Editing.Commands;
+using HyperText.Editing.Paragraphs;
 
-namespace Std.Html.Controls.Editor;
+namespace HyperText.Controls.Editor;
 
 // The keys of the editor. They are the same as in a text box of Avalonia,
 // together with the usual shortcuts of mail programs.

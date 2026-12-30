@@ -4,11 +4,11 @@ using System.Threading;
 using System.Threading.Tasks;
 using Avalonia.Media;
 using Avalonia.Threading;
+using HyperText.Painting.Loading;
 using SkiaSharp;
-using Std.Html.Painting.Loading;
 using Xunit;
 
-namespace Std.Html.Controls.Tests.Viewer;
+namespace HyperText.Controls.Tests.Viewer;
 
 public sealed class ResourceLoadingTests
 {

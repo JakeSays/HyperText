@@ -1,8 +1,8 @@
 using System.IO;
 using System.Text;
-using Std.Html.Dom.Addresses;
+using HyperText.Dom.Addresses;
 
-namespace Std.Html.Layout.Text;
+namespace HyperText.Layout.Text;
 
 // Finds the bidirectional class of a character.
 internal static class BidiClasses

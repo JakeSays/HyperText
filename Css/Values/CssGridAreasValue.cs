@@ -1,7 +1,7 @@
 using System.Collections.Immutable;
 using System.Text;
 
-namespace Std.Html.Css.Values;
+namespace HyperText.Css.Values;
 
 // The areas of a grid, such as "'head head' 'menu main'". Each string is a row.
 internal sealed class CssGridAreasValue : CssValue

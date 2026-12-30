@@ -1,6 +1,6 @@
 using System.IO;
 
-namespace Std.Html.Painting.Tests.Images;
+namespace HyperText.Painting.Tests.Images;
 
 // Creates GIF files whose frames are rectangles with a single color. The colors have the numbers 0 for black, 1 for red, 2 for green and
 // 3 for blue.

@@ -1,8 +1,8 @@
 using System.Collections.Immutable;
-using Std.Html.Dom.Svg;
-using Std.Html.Painting.Geometry;
+using HyperText.Dom.Svg;
+using HyperText.Painting.Geometry;
 
-namespace Std.Html.Painting.Filters;
+namespace HyperText.Painting.Filters;
 
 // Mixes each pixel with its neighbors.
 internal sealed class ConvolutionFilter : PaintFilter

@@ -1,7 +1,7 @@
 using System.Collections.Generic;
-using Std.Html.Css.Selectors;
+using HyperText.Css.Selectors;
 
-namespace Std.Html.Style.Cascade;
+namespace HyperText.Style.Cascade;
 
 // The blocks that apply to a part of an element, such as "::before".
 internal sealed class PartBlocks

@@ -1,12 +1,12 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using Std.Html.Dom.CustomElements;
-using Std.Html.Dom.Elements;
-using Std.Html.Parsing;
+using HyperText.Dom.CustomElements;
+using HyperText.Dom.Elements;
+using HyperText.Parsing;
 using Xunit;
 
-namespace Std.Html.Dom.Tests;
+namespace HyperText.Dom.Tests;
 
 // When custom elements get their behavior, and when they learn about changes. Most cases come from the Web Platform Tests.
 public sealed class CustomElementTests

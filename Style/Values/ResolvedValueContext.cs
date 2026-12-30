@@ -1,11 +1,11 @@
 using System;
-using Std.Html.Css;
-using Std.Html.Css.Colors;
-using Std.Html.Css.Math;
-using Std.Html.Css.Syntax;
-using Std.Html.Css.Values;
+using HyperText.Css;
+using HyperText.Css.Colors;
+using HyperText.Css.Math;
+using HyperText.Css.Syntax;
+using HyperText.Css.Values;
 
-namespace Std.Html.Style.Values;
+namespace HyperText.Style.Values;
 
 // Removes the factor of "zoom" from computed values, and optionally replaces "currentcolor" by the color of the text. The
 // values are computed already, so they do not depend on anything else.

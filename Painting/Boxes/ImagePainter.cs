@@ -5,21 +5,21 @@
 
 using System;
 using System.Numerics;
-using Std.Html.Css;
-using Std.Html.Css.Values;
-using Std.Html.Layout.Boxes;
-using Std.Html.Layout.Fragments;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Sizing;
-using Std.Html.Layout.Styles;
-using Std.Html.Painting.Display;
-using Std.Html.Painting.Geometry;
-using Std.Html.Painting.Images;
-using Std.Html.Painting.Layers;
-using Std.Html.Style;
-using Std.Html.Style.Values;
+using HyperText.Css;
+using HyperText.Css.Values;
+using HyperText.Layout.Boxes;
+using HyperText.Layout.Fragments;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Sizing;
+using HyperText.Layout.Styles;
+using HyperText.Painting.Display;
+using HyperText.Painting.Geometry;
+using HyperText.Painting.Images;
+using HyperText.Painting.Layers;
+using HyperText.Style;
+using HyperText.Style.Values;
 
-namespace Std.Html.Painting.Boxes;
+namespace HyperText.Painting.Boxes;
 
 // Draws the image of an element such as "img" into its box.
 internal static class ImagePainter

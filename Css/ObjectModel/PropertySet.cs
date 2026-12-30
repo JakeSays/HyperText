@@ -1,11 +1,11 @@
 using System;
 using System.Collections.Immutable;
 using System.Linq;
-using Std.Html.Css.Properties;
-using Std.Html.Css.Rules;
-using Std.Html.Css.Values;
+using HyperText.Css.Properties;
+using HyperText.Css.Rules;
+using HyperText.Css.Values;
 
-namespace Std.Html.Css.ObjectModel;
+namespace HyperText.Css.ObjectModel;
 
 // Everything that a name in a declaration stands for: one property, all parts of a shorthand, a variable or a descriptor
 internal sealed class PropertySet

@@ -1,4 +1,4 @@
-namespace Std.Html.Painting.Geometry;
+namespace HyperText.Painting.Geometry;
 
 // What a path does next. The comments tell how many points belong to it.
 internal enum PathCommand : byte

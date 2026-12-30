@@ -1,6 +1,6 @@
 using System;
 
-namespace Std.Html.Layout.Scrolling;
+namespace HyperText.Layout.Scrolling;
 
 // The scroll bars of a box
 [Flags]

@@ -1,4 +1,4 @@
-namespace Std.Html.Dom.XPath;
+namespace HyperText.Dom.XPath;
 
 // The kinds of nodes that a step of a path can search.
 internal enum XPathNodeTestKind

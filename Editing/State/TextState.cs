@@ -1,9 +1,9 @@
 using System.Drawing;
 using System.Globalization;
-using Std.Html.Editing.Commands;
-using Std.Html.Editing.Formats;
+using HyperText.Editing.Commands;
+using HyperText.Editing.Formats;
 
-namespace Std.Html.Editing.State;
+namespace HyperText.Editing.State;
 
 /// <summary>
 /// The look of the selected text. If nothing is selected, this is the look of what the user types next.

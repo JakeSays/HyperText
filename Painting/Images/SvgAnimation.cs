@@ -1,7 +1,7 @@
 using System;
 using System.Diagnostics;
 
-namespace Std.Html.Painting.Images;
+namespace HyperText.Painting.Images;
 
 // Plays everything that moves in an SVG file: the animations of its style sheets, and the animated images in it. The file has a time of its own, which
 // only passes while the user sees the image.

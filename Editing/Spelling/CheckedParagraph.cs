@@ -1,8 +1,8 @@
 using System.Collections.Generic;
-using Std.Html.Dom;
-using Std.Html.Editing.Content;
+using HyperText.Dom;
+using HyperText.Editing.Content;
 
-namespace Std.Html.Editing.Spelling;
+namespace HyperText.Editing.Spelling;
 
 // The result for a paragraph, which stays valid until its text changes
 internal sealed class CheckedParagraph

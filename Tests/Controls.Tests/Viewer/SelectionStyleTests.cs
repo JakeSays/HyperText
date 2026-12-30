@@ -3,7 +3,7 @@ using System.Threading.Tasks;
 using Avalonia.Media;
 using Xunit;
 
-namespace Std.Html.Controls.Tests.Viewer;
+namespace HyperText.Controls.Tests.Viewer;
 
 // The look of the selection, and content that the user can only select as a whole
 public sealed class SelectionStyleTests

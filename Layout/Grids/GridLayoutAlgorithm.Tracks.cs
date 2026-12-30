@@ -6,12 +6,12 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using Std.Html.Layout.Boxes;
-using Std.Html.Layout.Constraints;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Sizing;
+using HyperText.Layout.Boxes;
+using HyperText.Layout.Constraints;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Sizing;
 
-namespace Std.Html.Layout.Grids;
+namespace HyperText.Layout.Grids;
 
 // Finds the sizes of the tracks in a grid and in all of its subgrids.
 internal sealed partial class GridLayoutAlgorithm

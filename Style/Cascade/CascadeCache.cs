@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
-using Std.Html.Css.Selectors;
-using Std.Html.Dom;
+using HyperText.Css.Selectors;
+using HyperText.Dom;
 
-namespace Std.Html.Style.Cascade;
+namespace HyperText.Style.Cascade;
 
 // Remembers the results of the cascade. Elements with the same declarations and the same parent style have the same style,
 // which covers the many equal cells and paragraphs of a newsletter.

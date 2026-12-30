@@ -1,9 +1,9 @@
 using System.Collections.Generic;
-using Std.Html.Dom;
-using Std.Html.Editing.Content;
-using Std.Html.Layout.Positions;
+using HyperText.Dom;
+using HyperText.Editing.Content;
+using HyperText.Layout.Positions;
 
-namespace Std.Html.Editing.Commands;
+namespace HyperText.Editing.Commands;
 
 // Exchanges the texts at some places in one step. Each new text looks like the first character of the old one.
 internal sealed class ReplaceCommand : ContentCommand

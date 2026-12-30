@@ -1,12 +1,12 @@
 using System;
 using System.Collections.Immutable;
 using System.Numerics;
-using Std.Html.Css.Math;
-using Std.Html.Css.Properties;
-using Std.Html.Css.Syntax;
-using Std.Html.Css.Values;
+using HyperText.Css.Math;
+using HyperText.Css.Properties;
+using HyperText.Css.Syntax;
+using HyperText.Css.Values;
 
-namespace Std.Html.Css.Colors;
+namespace HyperText.Css.Colors;
 
 // Computes color functions for an element. Most colors are known then. The others contain the word "currentcolor", and depend
 // on the color of the text.

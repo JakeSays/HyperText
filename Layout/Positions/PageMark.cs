@@ -1,4 +1,4 @@
-namespace Std.Html.Layout.Positions;
+namespace HyperText.Layout.Positions;
 
 // A marked text in a block
 internal readonly struct PageMark

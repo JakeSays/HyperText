@@ -1,7 +1,7 @@
 using System.Collections.Generic;
-using Std.Html.Painting.Display;
+using HyperText.Painting.Display;
 
-namespace Std.Html.Painting.Recoloring;
+namespace HyperText.Painting.Recoloring;
 
 // The color or the image behind some content. The new color of this content depends on it.
 internal sealed class Backdrop

@@ -1,9 +1,9 @@
 using System.Text;
 using System.Threading;
-using Std.Html.Css;
-using Std.Html.Css.Rules;
+using HyperText.Css;
+using HyperText.Css.Rules;
 
-namespace Std.Html.Fuzzer.Styles;
+namespace HyperText.Fuzzer.Styles;
 
 // Parses the input as a style sheet and as an attribute "style", changes its rules, and checks the results.
 internal sealed class StyleCase : FuzzCase

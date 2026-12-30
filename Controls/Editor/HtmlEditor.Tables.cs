@@ -1,11 +1,11 @@
 using Avalonia;
 using Avalonia.Media;
-using Std.Html.Dom;
-using Std.Html.Editing.Tables;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Positions;
+using HyperText.Dom;
+using HyperText.Editing.Tables;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Positions;
 
-namespace Std.Html.Controls.Editor;
+namespace HyperText.Controls.Editor;
 
 // Selecting cells of a table, and changing the widths of its columns with the mouse
 public partial class HtmlEditor

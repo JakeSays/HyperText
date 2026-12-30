@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
-using Std.Html.Layout.Dictionaries;
+using HyperText.Layout.Dictionaries;
 
-namespace Std.Html.Layout.Text;
+namespace HyperText.Layout.Text;
 
 // Finds the places where the lines of a text can end.
 internal sealed class LineBreakFinder

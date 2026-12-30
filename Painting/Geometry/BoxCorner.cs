@@ -7,7 +7,7 @@ using System;
 using System.Collections.Immutable;
 using System.Numerics;
 
-namespace Std.Html.Painting.Geometry;
+namespace HyperText.Painting.Geometry;
 
 // The area of one corner of a box. Its points go clockwise around the box, so all four corners need only one calculation.
 internal readonly struct BoxCorner

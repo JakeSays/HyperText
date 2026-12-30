@@ -1,4 +1,4 @@
-namespace Std.Html.Dom.CustomElements;
+namespace HyperText.Dom.CustomElements;
 
 /// <summary>Why a form field gets a former state.</summary>
 public enum FormRestoreReason

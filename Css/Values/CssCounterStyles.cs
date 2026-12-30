@@ -1,8 +1,8 @@
 using System;
 using System.Collections.Frozen;
-using Std.Html.Css.Syntax;
+using HyperText.Css.Syntax;
 
-namespace Std.Html.Css.Values;
+namespace HyperText.Css.Values;
 
 // The names of the counter styles that every browser has, such as "upper-roman".
 internal static class CssCounterStyles

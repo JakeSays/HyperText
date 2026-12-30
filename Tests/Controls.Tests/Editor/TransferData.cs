@@ -4,10 +4,10 @@ using System.Threading.Tasks;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Platform.Storage;
-using Std.Html.Controls.Clipboard;
+using HyperText.Controls.Clipboard;
 using Xunit;
 
-namespace Std.Html.Controls.Tests.Editor;
+namespace HyperText.Controls.Tests.Editor;
 
 // Content for the clipboard, and for dragging
 internal static class TransferData

@@ -5,11 +5,11 @@
 
 using System.Collections.Generic;
 using System.Threading;
-using Std.Html.Layout.Constraints;
-using Std.Html.Layout.Floats;
-using Std.Html.Layout.Geometry;
+using HyperText.Layout.Constraints;
+using HyperText.Layout.Floats;
+using HyperText.Layout.Geometry;
 
-namespace Std.Html.Layout.Inline;
+namespace HyperText.Layout.Inline;
 
 // Searches a place for a line beside or below floating boxes. Beside a shape, the width depends on the height of the line, which is only known after
 // the line has been filled.

@@ -2,7 +2,7 @@ using System;
 using System.Buffers.Binary;
 using System.Collections.Generic;
 
-namespace Std.Html.Painting.Fonts.Files;
+namespace HyperText.Painting.Fonts.Files;
 
 // The tables of a font, independent of the format of the file that contained them
 internal sealed class FontTables

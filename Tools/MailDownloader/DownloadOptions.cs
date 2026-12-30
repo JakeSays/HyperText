@@ -4,7 +4,7 @@ using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 using System.IO;
 
-namespace Std.Html.MailDownloader;
+namespace HyperText.MailDownloader;
 
 internal sealed class DownloadOptions
 {

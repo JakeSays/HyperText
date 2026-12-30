@@ -1,9 +1,9 @@
 using System.Collections.Immutable;
-using Std.Html.Dom.Elements;
-using Std.Html.Dom.Events;
-using Std.Html.Dom.Forms;
+using HyperText.Dom.Elements;
+using HyperText.Dom.Events;
+using HyperText.Dom.Forms;
 
-namespace Std.Html.Dom.Selection;
+namespace HyperText.Dom.Selection;
 
 /// <summary>
 /// The part of a document that the user has selected. The event <c>selectionchange</c> of the document reports each change.

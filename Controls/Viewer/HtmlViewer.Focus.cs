@@ -1,15 +1,15 @@
 using Avalonia;
 using Avalonia.Input;
 using Avalonia.VisualTree;
-using Std.Html.Controls.Accessibility;
-using Std.Html.Controls.Html;
-using Std.Html.Dom;
-using Std.Html.Dom.Elements;
-using Std.Html.Dom.Focus;
-using Std.Html.Layout.Boxes;
-using Std.Html.Style;
+using HyperText.Controls.Accessibility;
+using HyperText.Controls.Html;
+using HyperText.Dom;
+using HyperText.Dom.Elements;
+using HyperText.Dom.Focus;
+using HyperText.Layout.Boxes;
+using HyperText.Style;
 
-namespace Std.Html.Controls.Viewer;
+namespace HyperText.Controls.Viewer;
 
 // Going through the links, scroll buttons and similar elements with the Tab key
 public sealed partial class HtmlViewer

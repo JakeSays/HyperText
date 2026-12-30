@@ -1,11 +1,11 @@
 using System.Collections.Immutable;
-using Std.Html.Css.Properties;
-using Std.Html.Layout.Anchors;
-using Std.Html.Layout.Boxes;
-using Std.Html.Layout.Geometry;
-using Std.Html.Style;
+using HyperText.Css.Properties;
+using HyperText.Layout.Anchors;
+using HyperText.Layout.Boxes;
+using HyperText.Layout.Geometry;
+using HyperText.Style;
 
-namespace Std.Html.Layout.Fragments;
+namespace HyperText.Layout.Fragments;
 
 // The result of a layout: a box or a line with its size, and with the positions of its content. A fragment does not know its own position, so the cache can use it
 // again at another place. After the layout, only scrolling changes it.

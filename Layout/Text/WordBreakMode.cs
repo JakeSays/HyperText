@@ -1,4 +1,4 @@
-namespace Std.Html.Layout.Text;
+namespace HyperText.Layout.Text;
 
 // Where a line can end within a text. This results from the properties "word-break", "line-break" and "overflow-wrap".
 internal enum WordBreakMode : byte

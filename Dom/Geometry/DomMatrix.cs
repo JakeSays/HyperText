@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Linq;
 
-namespace Std.Html.Dom.Geometry;
+namespace HyperText.Dom.Geometry;
 
 /// <summary>A transformation in a plane or in space, as a matrix with four rows and columns.</summary>
 /// <remarks>

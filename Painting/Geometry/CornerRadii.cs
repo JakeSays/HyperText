@@ -6,7 +6,7 @@
 using System;
 using System.Numerics;
 
-namespace Std.Html.Painting.Geometry;
+namespace HyperText.Painting.Geometry;
 
 // The width and the height of the four round corners of a box
 internal readonly struct CornerRadii : IEquatable<CornerRadii>

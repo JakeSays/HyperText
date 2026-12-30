@@ -1,6 +1,6 @@
 using System;
 
-namespace Std.Html.Parsing;
+namespace HyperText.Parsing;
 
 /// <summary>What is wrong with an XML document, and where.</summary>
 public sealed class XmlParseError

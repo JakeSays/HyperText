@@ -1,18 +1,18 @@
 using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Linq;
-using Std.Html.Dom;
-using Std.Html.Dom.Elements;
-using Std.Html.Editing.Carets;
-using Std.Html.Editing.Commands;
-using Std.Html.Editing.Content;
-using Std.Html.Layout.Boxes;
-using Std.Html.Layout.Fragments;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Positions;
-using Std.Html.Layout.Tables;
+using HyperText.Dom;
+using HyperText.Dom.Elements;
+using HyperText.Editing.Carets;
+using HyperText.Editing.Commands;
+using HyperText.Editing.Content;
+using HyperText.Layout.Boxes;
+using HyperText.Layout.Fragments;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Positions;
+using HyperText.Layout.Tables;
 
-namespace Std.Html.Editing.Tables;
+namespace HyperText.Editing.Tables;
 
 // The line after a column of a table. The user can move it with the mouse to change the widths of the columns on both sides, or the width of the
 // table if this is the last column.

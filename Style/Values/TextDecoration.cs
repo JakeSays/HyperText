@@ -1,9 +1,9 @@
-using Std.Html.Css;
-using Std.Html.Css.Colors;
-using Std.Html.Css.Syntax;
-using Std.Html.Css.Values;
+using HyperText.Css;
+using HyperText.Css.Colors;
+using HyperText.Css.Syntax;
+using HyperText.Css.Values;
 
-namespace Std.Html.Style.Values;
+namespace HyperText.Style.Values;
 
 // The lines that an element draws at its text. Descendants show them too, with the color and the style of this element.
 internal sealed class TextDecoration

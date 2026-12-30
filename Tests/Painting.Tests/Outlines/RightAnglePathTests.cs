@@ -1,11 +1,11 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
-using Std.Html.Painting.Geometry;
-using Std.Html.Painting.Outlines;
+using HyperText.Painting.Geometry;
+using HyperText.Painting.Outlines;
 using Xunit;
 
-namespace Std.Html.Painting.Tests.Outlines;
+namespace HyperText.Painting.Tests.Outlines;
 
 public sealed class RightAnglePathTests
 {

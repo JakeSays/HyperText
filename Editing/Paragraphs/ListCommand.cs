@@ -1,8 +1,8 @@
-using Std.Html.Dom;
-using Std.Html.Editing.Commands;
-using Std.Html.Editing.Content;
+using HyperText.Dom;
+using HyperText.Editing.Commands;
+using HyperText.Editing.Content;
 
-namespace Std.Html.Editing.Paragraphs;
+namespace HyperText.Editing.Paragraphs;
 
 // Turns the selected paragraphs into a list, or a list into normal paragraphs.
 internal sealed class ListCommand : ContentCommand

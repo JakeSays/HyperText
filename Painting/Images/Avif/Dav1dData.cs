@@ -1,6 +1,6 @@
 using System.Runtime.InteropServices;
 
-namespace Std.Html.Painting.Images.Avif;
+namespace HyperText.Painting.Images.Avif;
 
 // Coded data for the native decoder, with the memory layout of the structure "Dav1dData" in the versions 7.x of its interface
 [StructLayout(LayoutKind.Sequential)]

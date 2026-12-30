@@ -1,4 +1,4 @@
-namespace Std.Html.Layout.Lists;
+namespace HyperText.Layout.Lists;
 
 internal enum ListMarkerKind
 {

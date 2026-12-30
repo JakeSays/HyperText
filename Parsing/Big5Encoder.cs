@@ -2,7 +2,7 @@ using System;
 using System.Buffers;
 using System.Text;
 
-namespace Std.Html.Parsing;
+namespace HyperText.Parsing;
 
 // Traditional Chinese. The additions for Hong Kong can be read, but the standard never produces them.
 internal sealed class Big5Encoder : CharacterEncoder

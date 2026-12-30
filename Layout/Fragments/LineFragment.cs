@@ -1,13 +1,13 @@
 using System.Collections.Generic;
 using System.Collections.Immutable;
-using Std.Html.Css.Properties;
-using Std.Html.Layout.Constraints;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Inline;
-using Std.Html.Layout.Ruby;
-using Std.Html.Layout.Text;
+using HyperText.Css.Properties;
+using HyperText.Layout.Constraints;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Inline;
+using HyperText.Layout.Ruby;
+using HyperText.Layout.Text;
 
-namespace Std.Html.Layout.Fragments;
+namespace HyperText.Layout.Fragments;
 
 // A line of a block. When the block is finished, the lines hand over their content to its list.
 internal sealed class LineFragment : Fragment

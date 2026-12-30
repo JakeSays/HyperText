@@ -1,6 +1,6 @@
 using System;
 
-namespace Std.Html.Layout.Geometry;
+namespace HyperText.Layout.Geometry;
 
 // A position in a formatting context, which is the area where floating boxes affect the lines around them. The position in the
 // line starts at the left side of the lines, whatever the direction of the text.

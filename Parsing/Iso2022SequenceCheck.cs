@@ -15,7 +15,7 @@
 
 using System;
 
-namespace Std.Html.Parsing;
+namespace HyperText.Parsing;
 
 // Scores ISO-2022-JP, ISO-2022-KR and ISO-2022-CN by their escape sequences.
 internal sealed class Iso2022SequenceCheck

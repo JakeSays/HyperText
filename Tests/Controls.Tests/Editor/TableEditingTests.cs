@@ -1,10 +1,10 @@
 using System;
 using System.Threading.Tasks;
 using Avalonia.Input;
-using Std.Html.Editing.Commands;
+using HyperText.Editing.Commands;
 using Xunit;
 
-namespace Std.Html.Controls.Tests.Editor;
+namespace HyperText.Controls.Tests.Editor;
 
 // Changing the widths of columns and selecting cells with the mouse. In most tests, each cell is 100 px wide and 40 px high.
 public sealed class TableEditingTests

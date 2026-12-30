@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 
-namespace Std.Html.CodeGenerator;
+namespace HyperText.CodeGenerator;
 
 // One line of a definition file. Empty lines and comment lines, which start with #, are left out.
 internal sealed class DefinitionLine

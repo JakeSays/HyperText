@@ -1,4 +1,4 @@
-namespace Std.Html.Editing.Email;
+namespace HyperText.Editing.Email;
 
 /// <summary>What the Enter key does inside of a quoted message.</summary>
 public enum EnterInQuote

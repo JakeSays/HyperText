@@ -1,6 +1,6 @@
-using Std.Html.Css.Properties;
+using HyperText.Css.Properties;
 
-namespace Std.Html.Css;
+namespace HyperText.Css;
 
 // What the parser has to know about the document that the CSS is for.
 internal sealed class CssParserContext

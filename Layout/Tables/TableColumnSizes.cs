@@ -5,9 +5,9 @@
 
 using System;
 using System.Collections.Generic;
-using Std.Html.Layout.Geometry;
+using HyperText.Layout.Geometry;
 
-namespace Std.Html.Layout.Tables;
+namespace HyperText.Layout.Tables;
 
 // Distributes the width of a table to its columns.
 internal static class TableColumnSizes

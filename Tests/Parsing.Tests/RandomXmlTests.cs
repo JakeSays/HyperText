@@ -2,10 +2,10 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 using System.Threading;
-using Std.Html.Fuzzer;
+using HyperText.Fuzzer;
 using Xunit;
 
-namespace Std.Html.Parsing.Tests;
+namespace HyperText.Parsing.Tests;
 
 public sealed class RandomXmlTests
 {

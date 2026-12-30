@@ -1,6 +1,6 @@
 using System;
 
-namespace Std.Html.Controls.Editor;
+namespace HyperText.Controls.Editor;
 
 /// <summary>Information about the text that the user has typed.</summary>
 public sealed class TextTypedEventArgs : EventArgs

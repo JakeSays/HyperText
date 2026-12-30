@@ -1,8 +1,8 @@
-using Std.Html.Css.Values;
-using Std.Html.Dom;
-using Std.Html.Style;
+using HyperText.Css.Values;
+using HyperText.Dom;
+using HyperText.Style;
 
-namespace Std.Html.Layout.Boxes;
+namespace HyperText.Layout.Boxes;
 
 // Hands out images that the host has loaded. The layout itself never loads anything.
 internal class ImageProvider

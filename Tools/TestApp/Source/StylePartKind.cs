@@ -1,4 +1,4 @@
-namespace Std.Html.TestApp.Source;
+namespace HyperText.TestApp.Source;
 
 // The kinds of text in a style sheet that have a color or a place of their own
 internal enum StylePartKind

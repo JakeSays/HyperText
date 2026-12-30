@@ -1,6 +1,6 @@
 // CodeGenerator produced this file from html.idl and ElementClasses.txt. Change them and run the tool again.
 
-namespace Std.Html.Dom.Elements;
+namespace HyperText.Dom.Elements;
 
 /// <summary>The base of the elements <c>a</c> and <c>area</c>, which are links if they have an address.</summary>
 public abstract partial class HyperlinkElement : HtmlElement

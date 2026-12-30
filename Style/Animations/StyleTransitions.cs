@@ -3,9 +3,9 @@
 // found in the LICENSE file.
 // Modifications Copyright (c) Jake Helfert.
 
-using Std.Html.Css;
+using HyperText.Css;
 
-namespace Std.Html.Style.Animations;
+namespace HyperText.Style.Animations;
 
 // Compares two styles of an element, and starts or stops its transitions. Neither style contains the effects of transitions.
 internal sealed class StyleTransitions

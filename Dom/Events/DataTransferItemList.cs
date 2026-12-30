@@ -1,7 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 
-namespace Std.Html.Dom.Events;
+namespace HyperText.Dom.Events;
 
 /// <summary>The texts and files of a <see cref="DataTransfer" />.</summary>
 public sealed class DataTransferItemList : IEnumerable<DataTransferItem>

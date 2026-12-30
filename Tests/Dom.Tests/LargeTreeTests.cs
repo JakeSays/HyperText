@@ -1,7 +1,7 @@
 using System;
 using Xunit;
 
-namespace Std.Html.Dom.Tests;
+namespace HyperText.Dom.Tests;
 
 // Every operation on a subtree has to be a loop, and its time has to grow with the number of nodes only. A recursive
 // operation would end the whole process here, and a slow one would last for hours.

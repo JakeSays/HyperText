@@ -1,9 +1,9 @@
 using System;
 using System.Linq;
-using Std.Html.Dom.Geometry;
+using HyperText.Dom.Geometry;
 using Xunit;
 
-namespace Std.Html.Dom.Tests;
+namespace HyperText.Dom.Tests;
 
 // Points, rectangles and matrices. Many of the values come from the Web Platform Tests, css/geometry.
 public sealed class GeometryTests

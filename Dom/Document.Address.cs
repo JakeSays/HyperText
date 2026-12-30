@@ -1,9 +1,9 @@
 using System;
 using System.Text;
-using Std.Html.Dom.Addresses;
-using Std.Html.Dom.Elements;
+using HyperText.Dom.Addresses;
+using HyperText.Dom.Elements;
 
-namespace Std.Html.Dom;
+namespace HyperText.Dom;
 
 // Where the document comes from, which decides the meaning of its relative addresses.
 public sealed partial class Document

@@ -1,6 +1,6 @@
-using Std.Html.Dom.Svg;
+using HyperText.Dom.Svg;
 
-namespace Std.Html.Painting.Svg;
+namespace HyperText.Painting.Svg;
 
 // An element that something else refers to, such as a gradient or a filter
 internal readonly struct SvgReference<TElement>

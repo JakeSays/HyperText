@@ -1,10 +1,10 @@
 using System.Collections.Immutable;
-using Std.Html.Css;
-using Std.Html.Layout.Boxes;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Inline;
+using HyperText.Css;
+using HyperText.Layout.Boxes;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Inline;
 
-namespace Std.Html.Layout.Fragments;
+namespace HyperText.Layout.Fragments;
 
 // Lines from an earlier layout that are still right. They only move together.
 internal sealed class LineGroupFragment : Fragment

@@ -8,7 +8,7 @@ using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Diagnostics;
 
-namespace Std.Html.Css.Syntax;
+namespace HyperText.Css.Syntax;
 
 // The input of all CSS parsers. They are recursive, and one token of lookahead is enough for most of the grammar.
 //

@@ -1,10 +1,10 @@
 using System.Collections.Generic;
-using Std.Html.Dom.Svg;
-using Std.Html.Layout.Boxes;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Timelines;
+using HyperText.Dom.Svg;
+using HyperText.Layout.Boxes;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Timelines;
 
-namespace Std.Html.Painting.Svg;
+namespace HyperText.Painting.Svg;
 
 // The places of the elements in one SVG image
 internal sealed class SvgShapeMeasurer : ShapeMeasurer

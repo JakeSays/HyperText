@@ -1,13 +1,13 @@
 using System;
-using Std.Html.Controls.Accessibility;
-using Std.Html.Dom;
-using Std.Html.Editing.Carets;
-using Std.Html.Editing.Commands;
-using Std.Html.Editing.Formats;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Positions;
+using HyperText.Controls.Accessibility;
+using HyperText.Dom;
+using HyperText.Editing.Carets;
+using HyperText.Editing.Commands;
+using HyperText.Editing.Formats;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Positions;
 
-namespace Std.Html.Controls.Editor;
+namespace HyperText.Controls.Editor;
 
 // Tells a screen reader what is at the caret. Avalonia cannot pass on the caret itself. A screen reader repeats typed letters on its own.
 public partial class HtmlEditor

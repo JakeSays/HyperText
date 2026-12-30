@@ -6,23 +6,23 @@
 using System;
 using System.Collections.Immutable;
 using System.Numerics;
-using Std.Html.Css;
-using Std.Html.Css.Properties;
-using Std.Html.Layout.Boxes;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Inline;
-using Std.Html.Layout.Lists;
-using Std.Html.Layout.Styles;
-using Std.Html.Layout.Text;
-using Std.Html.Painting.Boxes;
-using Std.Html.Painting.Display;
-using Std.Html.Painting.Fonts;
-using Std.Html.Painting.Geometry;
-using Std.Html.Painting.Pages;
-using Std.Html.Painting.Svg;
-using Std.Html.Style;
+using HyperText.Css;
+using HyperText.Css.Properties;
+using HyperText.Layout.Boxes;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Inline;
+using HyperText.Layout.Lists;
+using HyperText.Layout.Styles;
+using HyperText.Layout.Text;
+using HyperText.Painting.Boxes;
+using HyperText.Painting.Display;
+using HyperText.Painting.Fonts;
+using HyperText.Painting.Geometry;
+using HyperText.Painting.Pages;
+using HyperText.Painting.Svg;
+using HyperText.Style;
 
-namespace Std.Html.Painting.Text;
+namespace HyperText.Painting.Text;
 
 // Draws a text with its shadows and lines, or the bullet of a list item.
 internal sealed class TextPainter

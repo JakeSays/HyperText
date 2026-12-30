@@ -1,7 +1,7 @@
 using System;
 using System.Runtime.InteropServices;
 
-namespace Std.Html.Painting.Fonts;
+namespace HyperText.Painting.Fonts;
 
 // The functions of the library "fontconfig", which knows the fonts on Linux. Skia needs it too, so it is always there.
 internal static partial class NativeFontConfig

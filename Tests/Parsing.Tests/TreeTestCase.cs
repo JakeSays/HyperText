@@ -1,7 +1,7 @@
 using System.Threading;
-using Std.Html.Dom;
+using HyperText.Dom;
 
-namespace Std.Html.Parsing.Tests;
+namespace HyperText.Parsing.Tests;
 
 // One case of the html5lib tree construction tests.
 internal sealed class TreeTestCase

@@ -5,7 +5,7 @@
 
 using System;
 
-namespace Std.Html.Css.Math;
+namespace HyperText.Css.Math;
 
 // Computes the operators and functions. All of them have a defined result for infinite numbers and for zero with a sign.
 internal static class CssMathFunctions

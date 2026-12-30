@@ -1,4 +1,4 @@
-namespace Std.Html.Layout.Grids;
+namespace HyperText.Layout.Grids;
 
 // Lines at equal distances, for example those of "repeat(1000, [a] 10px 20px)". The style of a small page can define millions of lines, so
 // a list of their numbers would need too much memory.

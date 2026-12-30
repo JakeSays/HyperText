@@ -1,8 +1,8 @@
 using System;
 using System.Collections.Generic;
-using Std.Html.Dom;
+using HyperText.Dom;
 
-namespace Std.Html.Editing.Content;
+namespace HyperText.Editing.Content;
 
 // Splits, joins and removes elements. The content that the user sees stays the same.
 internal sealed class StructureEditor

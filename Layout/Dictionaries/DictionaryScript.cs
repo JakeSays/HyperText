@@ -4,9 +4,9 @@
 
 using System;
 using System.Globalization;
-using Std.Html.Layout.Text;
+using HyperText.Layout.Text;
 
-namespace Std.Html.Layout.Dictionaries;
+namespace HyperText.Layout.Dictionaries;
 
 // A script that lacks spaces between the words, and the properties of its words. All characters are pairs of the first and the last one of a range.
 internal sealed class DictionaryScript

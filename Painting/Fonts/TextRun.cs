@@ -1,6 +1,6 @@
 using HarfBuzzSharp;
 
-namespace Std.Html.Painting.Fonts;
+namespace HyperText.Painting.Fonts;
 
 // A part of a text with the same writing system. Each one needs its own rules for shaping.
 internal readonly struct TextRun

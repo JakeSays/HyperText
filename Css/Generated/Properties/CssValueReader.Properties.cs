@@ -1,9 +1,9 @@
 // CodeGenerator produced this file from CssLonghands.txt. Change that file and run the tool again.
 
 using System;
-using Std.Html.Css.Values;
+using HyperText.Css.Values;
 
-namespace Std.Html.Css.Properties;
+namespace HyperText.Css.Properties;
 
 internal sealed partial class CssValueReader
 {

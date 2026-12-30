@@ -1,7 +1,7 @@
-using Std.Html.Dom.Focus;
+using HyperText.Dom.Focus;
 using Xunit;
 
-namespace Std.Html.Dom.Tests;
+namespace HyperText.Dom.Tests;
 
 public sealed class FocusTests
 {

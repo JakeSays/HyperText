@@ -4,10 +4,10 @@
 // Modifications Copyright (c) Jake Helfert.
 
 using System.Collections.Immutable;
-using Std.Html.Layout.Boxes;
-using Std.Html.Layout.Geometry;
+using HyperText.Layout.Boxes;
+using HyperText.Layout.Geometry;
 
-namespace Std.Html.Layout.Fragmentation;
+namespace HyperText.Layout.Fragmentation;
 
 // Where a box continues on the next page, or that it only starts there
 internal sealed class BlockBreakToken : BreakToken

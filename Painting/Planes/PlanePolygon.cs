@@ -6,9 +6,9 @@
 using System;
 using System.Collections.Immutable;
 using System.Numerics;
-using Std.Html.Painting.Geometry;
+using HyperText.Painting.Geometry;
 
-namespace Std.Html.Painting.Planes;
+namespace HyperText.Painting.Planes;
 
 // The visible area of a plane as the user sees it, or a part of it. The points still have their depth.
 internal sealed class PlanePolygon

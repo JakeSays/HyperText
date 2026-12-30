@@ -3,9 +3,9 @@
 // found in the LICENSE file.
 // Modifications Copyright (c) Jake Helfert.
 
-using Std.Html.Layout.Geometry;
+using HyperText.Layout.Geometry;
 
-namespace Std.Html.Layout.Scrolling;
+namespace HyperText.Layout.Scrolling;
 
 // Where a sticky box is in one direction. All places are those on the page after the user has scrolled, so the boxes around this one already have their own distances.
 internal sealed class StickyAxis

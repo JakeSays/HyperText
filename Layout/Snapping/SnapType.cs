@@ -1,9 +1,9 @@
 using System;
-using Std.Html.Css;
-using Std.Html.Css.Values;
-using Std.Html.Style;
+using HyperText.Css;
+using HyperText.Css.Values;
+using HyperText.Style;
 
-namespace Std.Html.Layout.Snapping;
+namespace HyperText.Layout.Snapping;
 
 // The meaning of the property "scroll-snap-type"
 internal readonly struct SnapType : IEquatable<SnapType>

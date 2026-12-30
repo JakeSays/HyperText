@@ -3,7 +3,7 @@
 
 using System.Diagnostics.CodeAnalysis;
 
-namespace Std.Html.Idl.Semantics;
+namespace HyperText.Idl.Semantics;
 
 /// <summary><c>FrozenArray&lt;T&gt;</c>: an immutable list, passed by reference.</summary>
 internal sealed class FrozenArray : IdlType

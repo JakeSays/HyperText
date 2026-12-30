@@ -1,4 +1,4 @@
-namespace Std.Html.Css.Math;
+namespace HyperText.Css.Math;
 
 // The operators and functions of a calculation.
 internal enum CssMathOperator : byte

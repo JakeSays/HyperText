@@ -1,6 +1,6 @@
-using Std.Html.Dom;
+using HyperText.Dom;
 
-namespace Std.Html.Style.Animations;
+namespace HyperText.Style.Animations;
 
 // The two steps of an "@keyframes" rule around the current time
 internal sealed class KeyframeEffect : PropertyEffect

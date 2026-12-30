@@ -1,4 +1,4 @@
-namespace Std.Html.Dom;
+namespace HyperText.Dom;
 
 // Why a node cannot be inserted at some place.
 internal enum InsertionError

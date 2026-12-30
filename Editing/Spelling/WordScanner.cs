@@ -1,10 +1,10 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
-using Std.Html.Editing.Content;
-using Std.Html.Layout.Positions;
+using HyperText.Editing.Content;
+using HyperText.Layout.Positions;
 
-namespace Std.Html.Editing.Spelling;
+namespace HyperText.Editing.Spelling;
 
 // Finds the words in a text that a dictionary should know. Addresses, the paths of files, abbreviations and words with
 // digits are left out.

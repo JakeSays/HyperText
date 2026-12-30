@@ -1,9 +1,9 @@
 using System.Linq;
-using Std.Html.Css.Values;
-using Std.Html.Painting.Fonts;
+using HyperText.Css.Values;
+using HyperText.Painting.Fonts;
 using Xunit;
 
-namespace Std.Html.Painting.Tests.Fonts;
+namespace HyperText.Painting.Tests.Fonts;
 
 public sealed class CharacterSetTests
 {

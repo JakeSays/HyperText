@@ -1,21 +1,21 @@
 using System;
 using System.Diagnostics.CodeAnalysis;
 using System.Text;
+using HyperText.Dom;
+using HyperText.Layout.Boxes;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Positions;
+using HyperText.Layout.Scrolling;
+using HyperText.Painting.Images;
+using HyperText.Painting.Pages;
+using HyperText.Painting.Skia;
+using HyperText.Parsing;
+using HyperText.Style.Environment;
+using HyperText.Style.Selectors;
 using SkiaSharp;
-using Std.Html.Dom;
-using Std.Html.Layout.Boxes;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Positions;
-using Std.Html.Layout.Scrolling;
-using Std.Html.Painting.Images;
-using Std.Html.Painting.Pages;
-using Std.Html.Painting.Skia;
-using Std.Html.Parsing;
-using Std.Html.Style.Environment;
-using Std.Html.Style.Selectors;
 using Xunit;
 
-namespace Std.Html.Painting.Tests.Boxes;
+namespace HyperText.Painting.Tests.Boxes;
 
 // A picture of a small document. Its body starts in the corner of the picture.
 internal sealed class DrawnPage : IDisposable

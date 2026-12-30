@@ -1,7 +1,7 @@
-using Std.Html.Dom;
-using Std.Html.Editing.Content;
+using HyperText.Dom;
+using HyperText.Editing.Content;
 
-namespace Std.Html.Editing.Formats;
+namespace HyperText.Editing.Formats;
 
 // A color behind the text. It belongs to the element that sets it, and the text of inner elements is on top of it.
 internal sealed class HighlightFormat : CharacterFormat

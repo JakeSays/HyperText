@@ -3,7 +3,7 @@
 // found in the LICENSE file.
 // Modifications Copyright (c) Jake Helfert.
 
-namespace Std.Html.Css.Selectors;
+namespace HyperText.Css.Selectors;
 
 // Finds pseudo-classes by their names, and knows after which pseudo-elements they are valid.
 internal static class CssPseudoClasses

@@ -6,12 +6,12 @@
 using System;
 using System.Collections.Generic;
 using System.Text;
-using Std.Html.Css;
-using Std.Html.Layout.Boxes;
-using Std.Html.Layout.Styles;
-using Std.Html.Layout.Text;
+using HyperText.Css;
+using HyperText.Layout.Boxes;
+using HyperText.Layout.Styles;
+using HyperText.Layout.Text;
 
-namespace Std.Html.Layout.Inline;
+namespace HyperText.Layout.Inline;
 
 // Adds a small space between ideographs and other letters, as the property "text-autospace" demands. See https://unicode.org/reports/tr59/.
 internal sealed class AutomaticSpacing

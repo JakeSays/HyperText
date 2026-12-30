@@ -3,10 +3,10 @@ using System.Threading.Tasks;
 using Avalonia.Input;
 using Avalonia.Media;
 using Avalonia.Threading;
-using Std.Html.Style.Selectors;
+using HyperText.Style.Selectors;
 using Xunit;
 
-namespace Std.Html.Controls.Tests.Viewer;
+namespace HyperText.Controls.Tests.Viewer;
 
 // Boxes whose content stops at certain areas. The box is 200 pixels wide and 100 high, and contains four areas with this height in different colors.
 public sealed class SnappingTests

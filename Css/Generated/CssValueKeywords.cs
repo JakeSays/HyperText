@@ -3,7 +3,7 @@
 using System;
 using System.Collections.Immutable;
 
-namespace Std.Html.Css;
+namespace HyperText.Css;
 
 internal static class CssValueKeywords
 {

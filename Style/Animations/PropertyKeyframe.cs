@@ -1,7 +1,7 @@
-using Std.Html.Css;
-using Std.Html.Css.Properties;
+using HyperText.Css;
+using HyperText.Css.Properties;
 
-namespace Std.Html.Style.Animations;
+namespace HyperText.Style.Animations;
 
 // The value of one property at a certain step of an animation
 internal sealed class PropertyKeyframe

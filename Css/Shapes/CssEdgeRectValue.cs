@@ -1,8 +1,8 @@
 using System.Text;
-using Std.Html.Css.Syntax;
-using Std.Html.Css.Values;
+using HyperText.Css.Syntax;
+using HyperText.Css.Values;
 
-namespace Std.Html.Css.Shapes;
+namespace HyperText.Css.Shapes;
 
 // A rectangle with the places of its edges, such as "rect(10px 50px 60px auto)". All of them relate to the corner at the top
 // left.

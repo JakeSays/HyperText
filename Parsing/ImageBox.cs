@@ -1,6 +1,6 @@
 using System;
 
-namespace Std.Html.Parsing;
+namespace HyperText.Parsing;
 
 // The space for an image on the page in CSS pixels, which comes from its "sizes" attribute or the layout.
 internal readonly struct ImageBox

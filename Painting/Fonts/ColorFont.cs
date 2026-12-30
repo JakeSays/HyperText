@@ -1,9 +1,9 @@
 using System;
+using HyperText.Painting.Fonts.Colors;
+using HyperText.Painting.Fonts.Web;
 using SkiaSharp;
-using Std.Html.Painting.Fonts.Colors;
-using Std.Html.Painting.Fonts.Web;
 
-namespace Std.Html.Painting.Fonts;
+namespace HyperText.Painting.Fonts;
 
 /// <summary>
 /// Draws the glyphs of a color font as pictures, for example for a list of emoji. Many systems cannot draw such fonts themselves, or have different emoji.

@@ -1,8 +1,8 @@
 using System;
 using System.Diagnostics;
-using Std.Html.Dom;
+using HyperText.Dom;
 
-namespace Std.Html.Parsing;
+namespace HyperText.Parsing;
 
 // Maps every tag to what an insertion mode does with it. A tag that is not added has the first action of the enum,
 // which always stands for any other tag.

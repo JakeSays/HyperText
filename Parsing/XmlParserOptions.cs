@@ -1,6 +1,6 @@
 using System;
 
-namespace Std.Html.Parsing;
+namespace HyperText.Parsing;
 
 /// <summary>The limits and rules of an <see cref="XmlParser" />.</summary>
 public sealed class XmlParserOptions

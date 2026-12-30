@@ -1,7 +1,7 @@
 using System;
 using System.Threading;
 
-namespace Std.Html.Dom.Events;
+namespace HyperText.Dom.Events;
 
 // A listener together with its options.
 internal sealed class RegisteredListener

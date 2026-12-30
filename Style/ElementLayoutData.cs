@@ -1,4 +1,4 @@
-namespace Std.Html.Style;
+namespace HyperText.Style;
 
 // The layout derives from this class to keep its results on an element. The style engine only tells it about changes.
 internal abstract class ElementLayoutData

@@ -1,7 +1,7 @@
-using Std.Html.Dom.Elements;
-using Std.Html.Editing.Fields;
+using HyperText.Dom.Elements;
+using HyperText.Editing.Fields;
 
-namespace Std.Html.Controls.Viewer;
+namespace HyperText.Controls.Viewer;
 
 // What the viewer remembers about form fields and links, after the host has changed the document
 public sealed partial class HtmlViewer

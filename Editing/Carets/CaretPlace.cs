@@ -1,9 +1,9 @@
-using Std.Html.Layout.Fragments;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Inline;
-using Std.Html.Style;
+using HyperText.Layout.Fragments;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Inline;
+using HyperText.Style;
 
-namespace Std.Html.Editing.Carets;
+namespace HyperText.Editing.Carets;
 
 // Where the caret is on the page
 internal sealed class CaretPlace

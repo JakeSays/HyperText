@@ -1,9 +1,9 @@
 using System.Threading.Tasks;
 using Avalonia.Input;
-using Std.Html.Dom.Elements;
+using HyperText.Dom.Elements;
 using Xunit;
 
-namespace Std.Html.Controls.Tests.Viewer;
+namespace HyperText.Controls.Tests.Viewer;
 
 // Changing the size of a box with its corner. The corner is 15 pixels wide and high.
 public sealed class ResizerFieldTests

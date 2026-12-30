@@ -10,13 +10,13 @@
     <ItemGroup>
         <!-- The fuzzer already reads the HTML of messages. -->
         <ProjectReference Include="../Fuzzer/Fuzzer.csproj" />
-        <ProjectReference Include="../../Editing/Std.Html.Editing.csproj" />
-        <ProjectReference Include="../../Layout/Std.Html.Layout.csproj" />
-        <ProjectReference Include="../../Painting/Std.Html.Painting.csproj" />
-        <ProjectReference Include="../../Style/Std.Html.Style.csproj" />
+        <ProjectReference Include="../../Editing/HyperText.Editing.csproj" />
+        <ProjectReference Include="../../Layout/HyperText.Layout.csproj" />
+        <ProjectReference Include="../../Painting/HyperText.Painting.csproj" />
+        <ProjectReference Include="../../Style/HyperText.Style.csproj" />
     </ItemGroup>
 
     <ItemGroup>
-        <InternalsVisibleTo Include="Std.Html.Benchmarks.Tests" />
+        <InternalsVisibleTo Include="HyperText.Benchmarks.Tests" />
     </ItemGroup>
 </Project>

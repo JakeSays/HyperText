@@ -1,8 +1,8 @@
-using Std.Html.Css;
-using Std.Html.Layout.Geometry;
-using Std.Html.Painting.Display;
+using HyperText.Css;
+using HyperText.Layout.Geometry;
+using HyperText.Painting.Display;
 
-namespace Std.Html.Painting.Boxes;
+namespace HyperText.Painting.Boxes;
 
 // A line in a gap between two columns or rows
 internal readonly struct GapRule

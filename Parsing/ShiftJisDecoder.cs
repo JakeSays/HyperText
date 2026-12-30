@@ -1,6 +1,6 @@
 using System;
 
-namespace Std.Html.Parsing;
+namespace HyperText.Parsing;
 
 // Japanese, in the variant of Windows.
 internal sealed class ShiftJisDecoder : MultiByteDecoder

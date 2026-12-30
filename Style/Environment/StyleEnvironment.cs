@@ -1,6 +1,6 @@
 using System;
 
-namespace Std.Html.Style.Environment;
+namespace HyperText.Style.Environment;
 
 // Everything outside of the document that its style depends on. The defaults are the same as in Chromium.
 internal sealed class StyleEnvironment

@@ -1,7 +1,7 @@
 using System.Collections.Immutable;
-using Std.Html.Css.Syntax;
+using HyperText.Css.Syntax;
 
-namespace Std.Html.Css.Rules;
+namespace HyperText.Css.Rules;
 
 // The steps of an animation: "@keyframes fade { … }".
 internal sealed class CssKeyframesRule : CssRule

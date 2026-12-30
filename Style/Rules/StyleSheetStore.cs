@@ -1,10 +1,10 @@
 using System;
 using System.Collections.Generic;
-using Std.Html.Css;
-using Std.Html.Css.Rules;
-using Std.Html.Dom.Addresses;
+using HyperText.Css;
+using HyperText.Css.Rules;
+using HyperText.Dom.Addresses;
 
-namespace Std.Html.Style.Rules;
+namespace HyperText.Style.Rules;
 
 // The style sheets that a document refers to by their address. The style engine does not load anything itself: the host adds
 // the texts, and the engine reports the addresses that are missing. Only an address that contains the text does not need the host.

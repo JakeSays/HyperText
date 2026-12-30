@@ -1,10 +1,10 @@
 using System.Text;
-using Std.Html.Css;
-using Std.Html.Css.Values;
-using Std.Html.Dom;
-using Std.Html.Style;
+using HyperText.Css;
+using HyperText.Css.Values;
+using HyperText.Dom;
+using HyperText.Style;
 
-namespace Std.Html.TestApp.Tree;
+namespace HyperText.TestApp.Tree;
 
 // The computed values of all properties of an element and of its parts, as text
 internal static class StyleDescription

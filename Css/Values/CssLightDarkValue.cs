@@ -1,6 +1,6 @@
 using System.Text;
 
-namespace Std.Html.Css.Values;
+namespace HyperText.Css.Values;
 
 // Two colors or images. The color scheme of the element tells which one applies.
 internal sealed class CssLightDarkValue : CssValue

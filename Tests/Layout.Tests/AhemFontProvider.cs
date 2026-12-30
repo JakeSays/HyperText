@@ -1,12 +1,12 @@
 using System;
 using System.Collections.Generic;
 using System.Collections.Immutable;
-using Std.Html.Layout.Formulas;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Text;
-using Std.Html.Style;
+using HyperText.Layout.Formulas;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Text;
+using HyperText.Style;
 
-namespace Std.Html.Layout.Tests;
+namespace HyperText.Layout.Tests;
 
 // The sizes of the font Ahem, which the tests of browsers use: each character is a square with the height of the font. The
 // results are the same as those of Chrome with this font.

@@ -1,7 +1,7 @@
 using System;
 using System.Globalization;
 
-namespace Std.Html.Dom.XPath;
+namespace HyperText.Dom.XPath;
 
 // Converts numbers by the rules of XPath, which never uses an exponent.
 internal static class XPathNumbers

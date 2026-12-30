@@ -1,6 +1,6 @@
 using System.Collections.Immutable;
 
-namespace Std.Html.Painting.Images.Avif;
+namespace HyperText.Painting.Images.Avif;
 
 // A coded picture, which can be a part of a larger one. For an animation, it consists of several pictures.
 internal sealed class PictureTile

@@ -3,7 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Text;
 
-namespace Std.Html.Dom;
+namespace HyperText.Dom;
 
 /// <summary>
 /// A live view of all attributes whose name starts with <c>data-</c>. The name <c>data-item-count</c> is

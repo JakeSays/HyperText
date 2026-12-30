@@ -4,10 +4,10 @@
 // Modifications Copyright (c) Jake Helfert.
 
 using System.Collections.Generic;
-using Std.Html.Dom;
-using Std.Html.Layout.Boxes;
+using HyperText.Dom;
+using HyperText.Layout.Boxes;
 
-namespace Std.Html.Layout.Positions;
+namespace HyperText.Layout.Positions;
 
 // Remembers where the characters of a block come from, while the block collects them.
 internal sealed class TextMapBuilder

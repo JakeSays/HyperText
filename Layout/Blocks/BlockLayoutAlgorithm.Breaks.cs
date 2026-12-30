@@ -4,13 +4,13 @@
 // Modifications Copyright (c) Jake Helfert.
 
 using System;
-using Std.Html.Layout.Boxes;
-using Std.Html.Layout.Columns;
-using Std.Html.Layout.Fragmentation;
-using Std.Html.Layout.Fragments;
-using Std.Html.Layout.Geometry;
+using HyperText.Layout.Boxes;
+using HyperText.Layout.Columns;
+using HyperText.Layout.Fragmentation;
+using HyperText.Layout.Fragments;
+using HyperText.Layout.Geometry;
 
-namespace Std.Html.Layout.Blocks;
+namespace HyperText.Layout.Blocks;
 
 // Ends the layout at the end of a page.
 internal sealed partial class BlockLayoutAlgorithm

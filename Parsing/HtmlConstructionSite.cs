@@ -28,11 +28,11 @@
 using System;
 using System.Collections.Generic;
 using System.Text;
-using Std.Html.Dom;
-using Std.Html.Dom.CustomElements;
-using Std.Html.Dom.Elements;
+using HyperText.Dom;
+using HyperText.Dom.CustomElements;
+using HyperText.Dom.Elements;
 
-namespace Std.Html.Parsing;
+namespace HyperText.Parsing;
 
 // Creates the nodes for the tree builder and puts them into the tree: usually into the current element, but in front of
 // the table for content that cannot be inside of one.

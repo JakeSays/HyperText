@@ -1,8 +1,8 @@
 using System;
-using Std.Html.Css.Properties;
-using Std.Html.Style.Anchors;
+using HyperText.Css.Properties;
+using HyperText.Style.Anchors;
 
-namespace Std.Html.Style.Containers;
+namespace HyperText.Style.Containers;
 
 // What the last layout found out about a container
 internal readonly struct ContainerSize : IEquatable<ContainerSize>

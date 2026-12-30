@@ -1,7 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 
-namespace Std.Html.Dom;
+namespace HyperText.Dom;
 
 /// <summary>A live list of the attributes of an element in the form of nodes.</summary>
 public sealed class AttributeMap : IEnumerable<AttributeNode>

@@ -3,11 +3,11 @@
 // found in the LICENSE file.
 // Modifications Copyright (c) Jake Helfert.
 
-using Std.Html.Css;
-using Std.Html.Css.Values;
-using Std.Html.Style;
+using HyperText.Css;
+using HyperText.Css.Values;
+using HyperText.Style;
 
-namespace Std.Html.Layout.Styles;
+namespace HyperText.Layout.Styles;
 
 // The meaning of the properties "contain", "container-type" and "content-visibility"
 internal static class ContainmentRules

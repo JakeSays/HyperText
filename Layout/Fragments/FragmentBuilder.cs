@@ -6,20 +6,20 @@
 using System;
 using System.Collections.Generic;
 using System.Collections.Immutable;
-using Std.Html.Css.Properties;
-using Std.Html.Layout.Anchors;
-using Std.Html.Layout.Blocks;
-using Std.Html.Layout.Boxes;
-using Std.Html.Layout.Constraints;
-using Std.Html.Layout.Floats;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Inline;
-using Std.Html.Layout.Ruby;
-using Std.Html.Layout.Fragmentation;
-using Std.Html.Layout.Styles;
-using Std.Html.Style;
+using HyperText.Css.Properties;
+using HyperText.Layout.Anchors;
+using HyperText.Layout.Blocks;
+using HyperText.Layout.Boxes;
+using HyperText.Layout.Constraints;
+using HyperText.Layout.Floats;
+using HyperText.Layout.Fragmentation;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Inline;
+using HyperText.Layout.Ruby;
+using HyperText.Layout.Styles;
+using HyperText.Style;
 
-namespace Std.Html.Layout.Fragments;
+namespace HyperText.Layout.Fragments;
 
 // Collects the result of a layout while it is running. A line uses the same object again if it has to start over.
 internal abstract class FragmentBuilder

@@ -7,11 +7,11 @@ using System;
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Linq;
-using Std.Html.Dom.Elements;
-using Std.Html.Dom.Forms;
-using Std.Html.Layout.Forms;
+using HyperText.Dom.Elements;
+using HyperText.Dom.Forms;
+using HyperText.Layout.Forms;
 
-namespace Std.Html.Editing.Fields;
+namespace HyperText.Editing.Fields;
 
 // Changes the parts of a date or a time with the keyboard. One of the parts is the current one.
 internal sealed class DateEditor

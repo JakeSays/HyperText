@@ -3,7 +3,7 @@
 // found in the LICENSE file.
 // Modifications Copyright (c) Jake Helfert.
 
-namespace Std.Html.Css.Syntax;
+namespace HyperText.Css.Syntax;
 
 // The sign in front of a number. ":nth-child(2n+1)" needs it, but ":nth-child(2n 1)" is an error.
 internal enum CssSign : byte

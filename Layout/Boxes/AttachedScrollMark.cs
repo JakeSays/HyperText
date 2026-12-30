@@ -1,4 +1,4 @@
-namespace Std.Html.Layout.Boxes;
+namespace HyperText.Layout.Boxes;
 
 // A scroll mark in the group of an element that scrolls
 internal sealed class AttachedScrollMark

@@ -1,8 +1,8 @@
 using System.Numerics;
-using Std.Html.Layout.Boxes;
-using Std.Html.Painting.Display;
+using HyperText.Layout.Boxes;
+using HyperText.Painting.Display;
 
-namespace Std.Html.Painting.Images;
+namespace HyperText.Painting.Images;
 
 // A file with an image, which can appear in several places and sizes.
 internal abstract class ImageFile

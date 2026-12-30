@@ -4,17 +4,17 @@ using System.Globalization;
 using System.Linq;
 using System.Text;
 using System.Threading;
-using Std.Html.Dom;
-using Std.Html.Dom.Elements;
-using Std.Html.Dom.Selection;
-using Std.Html.Editing.Commands;
-using Std.Html.Editing.Formats;
-using Std.Html.Editing.Paragraphs;
-using Std.Html.Parsing;
-using Std.Html.Style;
-using Std.Html.Style.Environment;
+using HyperText.Dom;
+using HyperText.Dom.Elements;
+using HyperText.Dom.Selection;
+using HyperText.Editing.Commands;
+using HyperText.Editing.Formats;
+using HyperText.Editing.Paragraphs;
+using HyperText.Parsing;
+using HyperText.Style;
+using HyperText.Style.Environment;
 
-namespace Std.Html.Editing.Tests;
+namespace HyperText.Editing.Tests;
 
 // Runs random commands on a random message, and checks what has to be true after each of them.
 internal sealed class RandomEditor

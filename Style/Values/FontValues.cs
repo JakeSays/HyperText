@@ -1,10 +1,10 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using Std.Html.Css;
-using Std.Html.Css.Values;
+using HyperText.Css;
+using HyperText.Css.Values;
 
-namespace Std.Html.Style.Values;
+namespace HyperText.Style.Values;
 
 // Brings the parts of font properties into their usual order, so that equal fonts have equal values.
 internal static class FontValues

@@ -1,10 +1,10 @@
 using System.Collections.Immutable;
-using Std.Html.Css.Selectors;
-using Std.Html.Dom;
-using Std.Html.Layout.Inline;
-using Std.Html.Style;
+using HyperText.Css.Selectors;
+using HyperText.Dom;
+using HyperText.Layout.Inline;
+using HyperText.Style;
 
-namespace Std.Html.Layout.Boxes;
+namespace HyperText.Layout.Boxes;
 
 internal sealed class LayoutText : LayoutNode
 {

@@ -1,8 +1,8 @@
 using System;
 using System.Globalization;
-using Std.Html.Dom.Elements;
+using HyperText.Dom.Elements;
 
-namespace Std.Html.Dom.Forms;
+namespace HyperText.Dom.Forms;
 
 // Tells the user what is wrong with a value. The host can replace the texts.
 internal static class ValidationMessages

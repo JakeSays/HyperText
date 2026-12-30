@@ -1,7 +1,7 @@
 using System;
 using System.Buffers;
 
-namespace Std.Html.Dom;
+namespace HyperText.Dom;
 
 // What the DOM Standard allows in a name. Most rules only exclude what the HTML parser could not read back.
 internal static class NameRules

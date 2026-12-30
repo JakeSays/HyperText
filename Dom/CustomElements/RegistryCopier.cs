@@ -1,4 +1,4 @@
-namespace Std.Html.Dom.CustomElements;
+namespace HyperText.Dom.CustomElements;
 
 // Chooses the registries for the copies of one tree. The contents of a template and a shadow tree are trees of their own.
 internal readonly struct RegistryCopier

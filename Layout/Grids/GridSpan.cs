@@ -5,7 +5,7 @@
 
 using System;
 
-namespace Std.Html.Layout.Grids;
+namespace HyperText.Layout.Grids;
 
 // The rows or the columns that something in a grid covers. The numbers are those of lines and start at zero, in contrast to the numbers
 // in a style sheet.

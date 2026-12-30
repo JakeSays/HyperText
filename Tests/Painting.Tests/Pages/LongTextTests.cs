@@ -1,10 +1,10 @@
 using System;
 using System.Diagnostics;
 using System.Linq;
-using Std.Html.Painting.Tests.Boxes;
+using HyperText.Painting.Tests.Boxes;
 using Xunit;
 
-namespace Std.Html.Painting.Tests.Pages;
+namespace HyperText.Painting.Tests.Pages;
 
 // Texts with tens of thousands of lines. The time must not grow with the square of their number.
 public sealed class LongTextTests

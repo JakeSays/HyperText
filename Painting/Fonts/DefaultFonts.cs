@@ -2,9 +2,9 @@ using System;
 using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.IO;
-using Std.Html.Css;
+using HyperText.Css;
 
-namespace Std.Html.Painting.Fonts;
+namespace HyperText.Painting.Fonts;
 
 // The fonts of Chrome for "serif" and the other general families of CSS on the current system.
 internal static class DefaultFonts

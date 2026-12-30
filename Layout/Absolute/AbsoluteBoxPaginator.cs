@@ -8,15 +8,15 @@ using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using Std.Html.Css.Properties;
-using Std.Html.Layout.Anchors;
-using Std.Html.Layout.Boxes;
-using Std.Html.Layout.Columns;
-using Std.Html.Layout.Fragmentation;
-using Std.Html.Layout.Fragments;
-using Std.Html.Layout.Geometry;
+using HyperText.Css.Properties;
+using HyperText.Layout.Anchors;
+using HyperText.Layout.Boxes;
+using HyperText.Layout.Columns;
+using HyperText.Layout.Fragmentation;
+using HyperText.Layout.Fragments;
+using HyperText.Layout.Geometry;
 
-namespace Std.Html.Layout.Absolute;
+namespace HyperText.Layout.Absolute;
 
 // Lays out the absolute boxes on several pages or columns after everything else. The size of their containers is only known then, and a box can
 // even start on an earlier page than its place in the document. Each fragment of a box becomes a child of its container on the same page. If the

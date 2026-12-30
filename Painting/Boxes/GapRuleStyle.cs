@@ -4,19 +4,19 @@
 // Modifications Copyright (c) Jake Helfert.
 
 using System;
-using Std.Html.Css;
-using Std.Html.Css.Values;
-using Std.Html.Layout.Boxes;
-using Std.Html.Layout.Fragments;
-using Std.Html.Layout.Gaps;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Grids;
-using Std.Html.Layout.Styles;
-using Std.Html.Painting.Display;
-using Std.Html.Style;
-using Std.Html.Style.Values;
+using HyperText.Css;
+using HyperText.Css.Values;
+using HyperText.Layout.Boxes;
+using HyperText.Layout.Fragments;
+using HyperText.Layout.Gaps;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Grids;
+using HyperText.Layout.Styles;
+using HyperText.Painting.Display;
+using HyperText.Style;
+using HyperText.Style.Values;
 
-namespace Std.Html.Painting.Boxes;
+namespace HyperText.Painting.Boxes;
 
 // The properties of the rules between columns or between rows
 internal sealed class GapRuleStyle

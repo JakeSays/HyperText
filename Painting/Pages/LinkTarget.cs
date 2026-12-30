@@ -1,6 +1,6 @@
 using System.Numerics;
 
-namespace Std.Html.Painting.Pages;
+namespace HyperText.Painting.Pages;
 
 // A place on a printed page that links in the same document lead to.
 internal sealed class LinkTarget

@@ -1,6 +1,6 @@
 using System;
 
-namespace Std.Html.Dom;
+namespace HyperText.Dom;
 
 /// <summary>The caller broke a rule of the DOM.</summary>
 public sealed class DomException : Exception

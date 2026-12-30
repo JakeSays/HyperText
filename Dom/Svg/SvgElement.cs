@@ -1,7 +1,7 @@
 using System.Text;
-using Std.Html.Dom.Addresses;
+using HyperText.Dom.Addresses;
 
-namespace Std.Html.Dom.Svg;
+namespace HyperText.Dom.Svg;
 
 /// <remarks>
 /// A property always shows the current text of its attribute. If this is not valid, the attribute stays in the tree, and the

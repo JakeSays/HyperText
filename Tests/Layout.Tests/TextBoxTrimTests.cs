@@ -1,7 +1,7 @@
-using Std.Html.Layout.Geometry;
+using HyperText.Layout.Geometry;
 using Xunit;
 
-namespace Std.Html.Layout.Tests;
+namespace HyperText.Layout.Tests;
 
 public sealed class TextBoxTrimTests
 {

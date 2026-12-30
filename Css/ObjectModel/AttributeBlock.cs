@@ -1,9 +1,9 @@
 using System.Collections.Generic;
-using Std.Html.Css.Rules;
-using Std.Html.Css.Syntax;
-using Std.Html.Dom;
+using HyperText.Css.Rules;
+using HyperText.Css.Syntax;
+using HyperText.Dom;
 
-namespace Std.Html.Css.ObjectModel;
+namespace HyperText.Css.ObjectModel;
 
 // The declarations of a "style" attribute. The attribute always contains the current text, so there is nothing to update.
 internal sealed class AttributeBlock : BlockPlace

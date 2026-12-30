@@ -1,7 +1,7 @@
 using System;
-using Std.Html.Dom.Addresses;
+using HyperText.Dom.Addresses;
 
-namespace Std.Html.Editing.Formats;
+namespace HyperText.Editing.Formats;
 
 // The addresses that a user types for a link
 internal static class LinkAddress

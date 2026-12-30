@@ -1,14 +1,14 @@
 using System;
 using System.Collections.Immutable;
+using HyperText.Dom;
+using HyperText.Painting.Fonts;
+using HyperText.Painting.Fonts.Files;
+using HyperText.Painting.Fonts.Web;
+using HyperText.Style.Environment;
 using SkiaSharp;
-using Std.Html.Dom;
-using Std.Html.Painting.Fonts;
-using Std.Html.Painting.Fonts.Files;
-using Std.Html.Painting.Fonts.Web;
-using Std.Html.Style.Environment;
 using Xunit;
 
-namespace Std.Html.Painting.Tests.Fonts;
+namespace HyperText.Painting.Tests.Fonts;
 
 // The properties "font-variation-settings" and "font-palette" for installed fonts. The computers that run the tests have different fonts, so files
 // from the test data stand for them.

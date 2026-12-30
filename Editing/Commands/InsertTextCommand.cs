@@ -1,6 +1,6 @@
-using Std.Html.Editing.History;
+using HyperText.Editing.History;
 
-namespace Std.Html.Editing.Commands;
+namespace HyperText.Editing.Commands;
 
 // Replaces the selection by a text. Each line break in it starts a new paragraph.
 internal sealed class InsertTextCommand : ContentCommand

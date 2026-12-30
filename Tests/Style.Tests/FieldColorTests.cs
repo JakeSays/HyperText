@@ -1,9 +1,9 @@
 using System.Numerics;
-using Std.Html.Dom.Elements;
-using Std.Html.Style.Values;
+using HyperText.Dom.Elements;
+using HyperText.Style.Values;
 using Xunit;
 
-namespace Std.Html.Style.Tests;
+namespace HyperText.Style.Tests;
 
 // The values of the fields for colors. Most cases are from the published tests, which allow small differences.
 public sealed class FieldColorTests

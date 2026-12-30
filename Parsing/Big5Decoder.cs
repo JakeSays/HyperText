@@ -1,6 +1,6 @@
 using System;
 
-namespace Std.Html.Parsing;
+namespace HyperText.Parsing;
 
 // Traditional Chinese, with the characters for Hong Kong.
 internal sealed class Big5Decoder : MultiByteDecoder

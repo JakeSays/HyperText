@@ -1,4 +1,4 @@
-namespace Std.Html.Layout.Flexbox;
+namespace HyperText.Layout.Flexbox;
 
 // What the layout of a flexbox is for.
 internal enum FlexPhase

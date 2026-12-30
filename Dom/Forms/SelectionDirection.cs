@@ -1,4 +1,4 @@
-namespace Std.Html.Dom.Forms;
+namespace HyperText.Dom.Forms;
 
 /// <summary>Which end of a selection moves when the user extends it.</summary>
 public enum SelectionDirection

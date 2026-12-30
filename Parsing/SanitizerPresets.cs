@@ -6,9 +6,9 @@
 using System;
 using System.Collections.Immutable;
 using System.Linq;
-using Std.Html.Dom;
+using HyperText.Dom;
 
-namespace Std.Html.Parsing;
+namespace HyperText.Parsing;
 
 // The lists that the HTML Standard defines for sanitizers.
 internal static class SanitizerPresets

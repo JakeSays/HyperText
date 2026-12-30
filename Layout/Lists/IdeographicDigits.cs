@@ -1,4 +1,4 @@
-namespace Std.Html.Layout.Lists;
+namespace HyperText.Layout.Lists;
 
 // The characters for one of the Chinese or Korean ways to write numbers.
 internal sealed class IdeographicDigits

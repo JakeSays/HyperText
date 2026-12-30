@@ -1,4 +1,4 @@
-namespace Std.Html.Dom.Events;
+namespace HyperText.Dom.Events;
 
 /// <summary>New text arrived. This is the old event <c>textInput</c>, which <see cref="InputEvent" /> has replaced.</summary>
 public class TextEvent : UiEvent

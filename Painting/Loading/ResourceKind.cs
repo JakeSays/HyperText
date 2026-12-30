@@ -1,4 +1,4 @@
-namespace Std.Html.Painting.Loading;
+namespace HyperText.Painting.Loading;
 
 /// <summary>The kinds of files that a document can refer to.</summary>
 public enum ResourceKind

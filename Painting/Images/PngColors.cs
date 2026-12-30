@@ -7,7 +7,7 @@ using System;
 using System.Buffers.Binary;
 using SkiaSharp;
 
-namespace Std.Html.Painting.Images;
+namespace HyperText.Painting.Images;
 
 // Decides whether the pixels of a PNG file need a conversion to the colors of the screen.
 internal static class PngColors

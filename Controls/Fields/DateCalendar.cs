@@ -6,11 +6,11 @@ using Avalonia.Controls.Primitives;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.VisualTree;
-using Std.Html.Dom.Forms;
+using HyperText.Dom.Forms;
 using Calendar = Avalonia.Controls.Calendar;
-using InputElement = Std.Html.Dom.Elements.InputElement;
+using InputElement = HyperText.Dom.Elements.InputElement;
 
-namespace Std.Html.Controls.Fields;
+namespace HyperText.Controls.Fields;
 
 // The calendar for a date field. The user cannot choose the days, weeks and months that the attributes of the field exclude.
 internal sealed class DateCalendar

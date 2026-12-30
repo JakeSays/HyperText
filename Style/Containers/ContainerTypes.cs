@@ -1,6 +1,6 @@
 using System;
 
-namespace Std.Html.Style.Containers;
+namespace HyperText.Style.Containers;
 
 // The value of the property "container-type": what an element allows others to test
 [Flags]

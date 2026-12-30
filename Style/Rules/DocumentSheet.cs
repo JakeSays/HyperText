@@ -1,7 +1,7 @@
-using Std.Html.Css.Rules;
-using Std.Html.Dom;
+using HyperText.Css.Rules;
+using HyperText.Dom;
 
-namespace Std.Html.Style.Rules;
+namespace HyperText.Style.Rules;
 
 // A style sheet of a document, together with the element that contains it or refers to it
 internal sealed class DocumentSheet

@@ -1,13 +1,13 @@
-using Std.Html.Css;
-using Std.Html.Css.Colors;
-using Std.Html.Css.Syntax;
-using Std.Html.Css.Values;
-using Std.Html.Dom;
-using Std.Html.Dom.Elements;
-using Std.Html.Dom.Forms;
-using Std.Html.Parsing;
+using HyperText.Css;
+using HyperText.Css.Colors;
+using HyperText.Css.Syntax;
+using HyperText.Css.Values;
+using HyperText.Dom;
+using HyperText.Dom.Elements;
+using HyperText.Dom.Forms;
+using HyperText.Parsing;
 
-namespace Std.Html.Style.Attributes;
+namespace HyperText.Style.Attributes;
 
 // The attributes that only certain elements have.
 internal static partial class LegacyAttributes

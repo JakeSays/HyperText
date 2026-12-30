@@ -1,10 +1,10 @@
-using Std.Html.Editing.Carets;
-using Std.Html.Layout.Fragments;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Positions;
+using HyperText.Editing.Carets;
+using HyperText.Layout.Fragments;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Positions;
 using Xunit;
 
-namespace Std.Html.Editing.Tests;
+namespace HyperText.Editing.Tests;
 
 // Every letter is a square with 10 pixels, and so is the height of the lines.
 public sealed class CaretTests

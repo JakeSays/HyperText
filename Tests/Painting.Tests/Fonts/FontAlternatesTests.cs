@@ -1,9 +1,9 @@
 using System.Linq;
-using Std.Html.Painting.Fonts.Web;
-using Std.Html.Style.Selectors;
+using HyperText.Painting.Fonts.Web;
+using HyperText.Style.Selectors;
 using Xunit;
 
-namespace Std.Html.Painting.Tests.Fonts;
+namespace HyperText.Painting.Tests.Fonts;
 
 public sealed class FontAlternatesTests
 {

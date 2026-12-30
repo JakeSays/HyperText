@@ -7,9 +7,9 @@ using System;
 using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Runtime.InteropServices;
-using Std.Html.Layout.Geometry;
+using HyperText.Layout.Geometry;
 
-namespace Std.Html.Layout.Grids;
+namespace HyperText.Layout.Grids;
 
 // The places of all rows or of all columns. In a subgrid, they are a part of the tracks of the grid around it.
 internal class GridTracks : IEquatable<GridTracks>

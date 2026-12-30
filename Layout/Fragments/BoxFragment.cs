@@ -1,17 +1,17 @@
 using System.Collections.Immutable;
-using Std.Html.Layout.Anchors;
-using Std.Html.Layout.Boxes;
-using Std.Html.Layout.Formulas;
-using Std.Html.Layout.Fragmentation;
-using Std.Html.Layout.Gaps;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Grids;
-using Std.Html.Layout.Inline;
-using Std.Html.Layout.Scrolling;
-using Std.Html.Layout.Styles;
-using Std.Html.Layout.Tables;
+using HyperText.Layout.Anchors;
+using HyperText.Layout.Boxes;
+using HyperText.Layout.Formulas;
+using HyperText.Layout.Fragmentation;
+using HyperText.Layout.Gaps;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Grids;
+using HyperText.Layout.Inline;
+using HyperText.Layout.Scrolling;
+using HyperText.Layout.Styles;
+using HyperText.Layout.Tables;
 
-namespace Std.Html.Layout.Fragments;
+namespace HyperText.Layout.Fragments;
 
 // A box with its content. Lines are in a list of their own.
 internal sealed class BoxFragment : Fragment

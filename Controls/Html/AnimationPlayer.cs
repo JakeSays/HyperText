@@ -1,9 +1,9 @@
 using System;
 using System.Diagnostics;
 using Avalonia.Threading;
-using Std.Html.Painting.Images;
+using HyperText.Painting.Images;
 
-namespace Std.Html.Controls.Html;
+namespace HyperText.Controls.Html;
 
 // Moves the animated images of a message at the right time, also SVG files. The timer only runs while such an image is visible.
 internal sealed class AnimationPlayer

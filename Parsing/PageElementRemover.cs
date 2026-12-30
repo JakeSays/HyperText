@@ -1,7 +1,7 @@
 using System.Collections.Generic;
-using Std.Html.Dom;
+using HyperText.Dom;
 
-namespace Std.Html.Parsing;
+namespace HyperText.Parsing;
 
 // The HTML parser ignores the tags of html, head and body inside of a page. The XML parser creates elements for them, so a
 // range has to remove these, but keeps what is in them.

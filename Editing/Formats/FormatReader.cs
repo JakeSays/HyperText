@@ -1,10 +1,10 @@
 using System;
 using System.Collections.Generic;
-using Std.Html.Dom;
-using Std.Html.Editing.Commands;
-using Std.Html.Editing.Content;
+using HyperText.Dom;
+using HyperText.Editing.Commands;
+using HyperText.Editing.Content;
 
-namespace Std.Html.Editing.Formats;
+namespace HyperText.Editing.Formats;
 
 // Finds the formats at the caret or of the selected text.
 internal sealed class FormatReader

@@ -1,9 +1,9 @@
 using System;
 using System.Globalization;
 using System.Numerics;
-using Std.Html.Layout.Geometry;
+using HyperText.Layout.Geometry;
 
-namespace Std.Html.Painting.Geometry;
+namespace HyperText.Painting.Geometry;
 
 // An area in device pixels. The edges can be between two pixels.
 internal readonly struct PaintRect : IEquatable<PaintRect>

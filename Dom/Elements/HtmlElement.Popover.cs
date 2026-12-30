@@ -1,6 +1,6 @@
-using Std.Html.Dom.Popovers;
+using HyperText.Dom.Popovers;
 
-namespace Std.Html.Dom.Elements;
+namespace HyperText.Dom.Elements;
 
 // Elements that are displayed in front of the others while they are open.
 public partial class HtmlElement

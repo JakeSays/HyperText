@@ -1,6 +1,6 @@
 using System;
 
-namespace Std.Html.Editing.Fields;
+namespace HyperText.Editing.Fields;
 
 // A place between two characters of a text field
 internal readonly struct FieldPosition : IEquatable<FieldPosition>

@@ -1,7 +1,7 @@
-using Std.Html.Layout.Fragments;
-using Std.Html.Layout.Geometry;
+using HyperText.Layout.Fragments;
+using HyperText.Layout.Geometry;
 
-namespace Std.Html.Layout.Inline;
+namespace HyperText.Layout.Inline;
 
 // A line of text from an earlier attempt to find the height of the columns.
 internal sealed class KnownLine

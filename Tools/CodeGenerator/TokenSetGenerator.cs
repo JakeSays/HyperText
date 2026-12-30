@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace Std.Html.CodeGenerator;
+namespace HyperText.CodeGenerator;
 
 // Generates the class with the known words of all attributes that contain a list of words.
 internal static class TokenSetGenerator
@@ -14,7 +14,7 @@ internal static class TokenSetGenerator
         source.AppendEmptyLine();
         source.AppendLine("using System.Collections.Immutable;");
         source.AppendEmptyLine();
-        source.AppendLine("namespace Std.Html.Dom;");
+        source.AppendLine("namespace HyperText.Dom;");
         source.AppendEmptyLine();
         source.AppendLine("internal static class SupportedTokens");
         source.OpenBlock();

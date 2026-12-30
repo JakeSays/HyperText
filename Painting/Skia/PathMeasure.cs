@@ -1,9 +1,9 @@
 using System;
 using System.Numerics;
+using HyperText.Painting.Geometry;
 using SkiaSharp;
-using Std.Html.Painting.Geometry;
 
-namespace Std.Html.Painting.Skia;
+namespace HyperText.Painting.Skia;
 
 // Finds places on a path from their distance to its start.
 internal sealed class PathMeasure : IDisposable

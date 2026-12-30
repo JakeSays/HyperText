@@ -1,7 +1,7 @@
 using System;
-using Std.Html.Dom.CustomElements;
+using HyperText.Dom.CustomElements;
 
-namespace Std.Html.Dom;
+namespace HyperText.Dom;
 
 /// <summary>
 /// The root of a shadow tree: nodes that are displayed in place of an element's children, but are not among them.

@@ -1,7 +1,7 @@
 using System.Collections.Immutable;
-using Std.Html.Painting.Geometry;
+using HyperText.Painting.Geometry;
 
-namespace Std.Html.Painting.Filters;
+namespace HyperText.Painting.Filters;
 
 // Draws all inputs on top of each other. The last one is the highest.
 internal sealed class MergeFilter : PaintFilter

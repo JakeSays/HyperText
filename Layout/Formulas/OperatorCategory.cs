@@ -1,4 +1,4 @@
-namespace Std.Html.Layout.Formulas;
+namespace HyperText.Layout.Formulas;
 
 // Operators with the same properties. The letters are those of the standard "MathML Core".
 internal enum OperatorCategory

@@ -1,4 +1,4 @@
-namespace Std.Html.Painting.Images.Avif;
+namespace HyperText.Painting.Images.Avif;
 
 // How the numbers of a picture relate to the light, with the numbers of the standard ITU-T H.273
 internal enum TransferCharacteristics

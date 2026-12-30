@@ -1,9 +1,9 @@
 using System;
+using HyperText.Painting.Fonts;
 using SkiaSharp;
-using Std.Html.Painting.Fonts;
 using Xunit;
 
-namespace Std.Html.Painting.Tests.Fonts;
+namespace HyperText.Painting.Tests.Fonts;
 
 public sealed class WebFontTests
 {

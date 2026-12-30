@@ -1,7 +1,7 @@
 using System.Collections.Immutable;
-using Std.Html.Style.Values;
+using HyperText.Style.Values;
 
-namespace Std.Html.Painting.Text;
+namespace HyperText.Painting.Text;
 
 // An item of a line, for the search for texts with the same line below, above or through them
 internal readonly struct DecoratedText

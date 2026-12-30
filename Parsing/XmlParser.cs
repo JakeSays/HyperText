@@ -1,10 +1,10 @@
 using System.Text;
 using System.Threading;
-using Std.Html.Dom;
-using Std.Html.Dom.CustomElements;
-using Std.Html.Dom.Elements;
+using HyperText.Dom;
+using HyperText.Dom.CustomElements;
+using HyperText.Dom.Elements;
 
-namespace Std.Html.Parsing;
+namespace HyperText.Parsing;
 
 /// <summary>Turns XML, for example XHTML or an SVG image, into a tree.</summary>
 /// <remarks>

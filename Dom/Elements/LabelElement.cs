@@ -1,6 +1,6 @@
-using Std.Html.Dom.Events;
+using HyperText.Dom.Events;
 
-namespace Std.Html.Dom.Elements;
+namespace HyperText.Dom.Elements;
 
 public sealed partial class LabelElement
 {

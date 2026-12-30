@@ -15,7 +15,7 @@
 
 using System;
 
-namespace Std.Html.Parsing;
+namespace HyperText.Parsing;
 
 // Scores UTF-8 by its valid and invalid sequences of bytes.
 internal sealed class Utf8SequenceCheck

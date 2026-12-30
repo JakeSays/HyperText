@@ -1,8 +1,8 @@
 using System;
-using Std.Html.Css;
-using Std.Html.Css.Values;
+using HyperText.Css;
+using HyperText.Css.Values;
 
-namespace Std.Html.Style.Animations.Timelines;
+namespace HyperText.Style.Animations.Timelines;
 
 // An item of the property "animation-trigger": the name of a trigger, and what it does with the animation
 internal sealed class TriggerReference : IEquatable<TriggerReference>

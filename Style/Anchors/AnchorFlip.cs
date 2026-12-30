@@ -4,11 +4,11 @@
 // Modifications Copyright (c) Jake Helfert.
 
 using System;
-using Std.Html.Css;
-using Std.Html.Css.Properties;
-using Std.Html.Css.Values;
+using HyperText.Css;
+using HyperText.Css.Properties;
+using HyperText.Css.Values;
 
-namespace Std.Html.Style.Anchors;
+namespace HyperText.Style.Anchors;
 
 // Changes the value of a property for another version of the position. If "left" becomes "right", for example, the same happens to the side of the anchor.
 internal readonly struct AnchorFlip

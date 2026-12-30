@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace Std.Html.CodeGenerator;
+namespace HyperText.CodeGenerator;
 
 // Reads the attributes with a list of known words. A line looks like "Blocking | *.blocking | render".
 internal static class TokenSetReader

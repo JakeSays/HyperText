@@ -1,7 +1,7 @@
 using System;
-using Std.Html.Dom;
+using HyperText.Dom;
 
-namespace Std.Html.Controls.Html;
+namespace HyperText.Controls.Html;
 
 // Reports every change of a document together with the node where it happened, or null if the focus has moved.
 internal sealed class ChangeWatcher : DocumentObserver

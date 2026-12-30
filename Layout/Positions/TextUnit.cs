@@ -1,4 +1,4 @@
-namespace Std.Html.Layout.Positions;
+namespace HyperText.Layout.Positions;
 
 // How much of a text a single step of the selection contains.
 internal enum TextUnit : byte

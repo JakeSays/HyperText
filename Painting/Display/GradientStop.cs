@@ -1,4 +1,4 @@
-namespace Std.Html.Painting.Display;
+namespace HyperText.Painting.Display;
 
 // A color of a gradient, with its position between 0 and 1.
 internal readonly struct GradientStop

@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Text;
 
-namespace Std.Html.Dom.Forms;
+namespace HyperText.Dom.Forms;
 
 // A set of Unicode characters as sorted ranges. .NET's regular expressions see a character such as an emoji as two, so the
 // text form of a set lists both halves.

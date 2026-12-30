@@ -1,7 +1,7 @@
 using System.Collections.Immutable;
 using System.Text;
 
-namespace Std.Html.Css.Values;
+namespace HyperText.Css.Values;
 
 // Four values for the top, the right, the bottom and the left side.
 internal sealed class CssSidesValue : CssValue

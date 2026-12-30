@@ -1,12 +1,12 @@
 using System;
 using System.Globalization;
-using Std.Html.Css;
-using Std.Html.Css.Selectors;
-using Std.Html.Dom.Elements;
-using Std.Html.Layout.Styles;
-using Std.Html.Layout.Text;
+using HyperText.Css;
+using HyperText.Css.Selectors;
+using HyperText.Dom.Elements;
+using HyperText.Layout.Styles;
+using HyperText.Layout.Text;
 
-namespace Std.Html.Layout.Boxes;
+namespace HyperText.Layout.Boxes;
 
 // Finds the text with the first letter of a block, for "::first-letter". See https://drafts.csswg.org/css-pseudo-4/#first-letter-pseudo.
 internal struct FirstLetterFinder

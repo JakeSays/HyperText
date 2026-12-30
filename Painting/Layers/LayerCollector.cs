@@ -6,14 +6,14 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using Std.Html.Css;
-using Std.Html.Layout.Boxes;
-using Std.Html.Layout.Fragments;
-using Std.Html.Layout.Geometry;
-using Std.Html.Painting.Geometry;
-using Std.Html.Painting.Scrolling;
+using HyperText.Css;
+using HyperText.Layout.Boxes;
+using HyperText.Layout.Fragments;
+using HyperText.Layout.Geometry;
+using HyperText.Painting.Geometry;
+using HyperText.Painting.Scrolling;
 
-namespace Std.Html.Painting.Layers;
+namespace HyperText.Painting.Layers;
 
 // Finds the boxes that are drawn separately from the usual order. The search for the box under the mouse needs the same order. An object is
 // for one drawing or one search, which start at the outermost layer.

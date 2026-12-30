@@ -3,7 +3,7 @@ using System.Linq;
 using System.Numerics;
 using SkiaSharp;
 
-namespace Std.Html.Painting.Images.Avif;
+namespace HyperText.Painting.Images.Avif;
 
 // Turns an HDR picture into the variant that its author intends for a usual screen. The calculation is that of Skia.
 internal sealed class GainMapColors : LightConverter

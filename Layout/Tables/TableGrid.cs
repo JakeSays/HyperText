@@ -5,10 +5,10 @@
 
 using System;
 using System.Collections.Generic;
-using Std.Html.Css;
-using Std.Html.Layout.Boxes;
+using HyperText.Css;
+using HyperText.Layout.Boxes;
 
-namespace Std.Html.Layout.Tables;
+namespace HyperText.Layout.Tables;
 
 // The children of a table in the order of the layout: the first header is at the top, and the first footer at the bottom.
 internal sealed class TableGrid

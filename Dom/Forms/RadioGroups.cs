@@ -1,8 +1,8 @@
 using System;
 using System.Collections.Generic;
-using Std.Html.Dom.Elements;
+using HyperText.Dom.Elements;
 
-namespace Std.Html.Dom.Forms;
+namespace HyperText.Dom.Forms;
 
 // Radio buttons that share a name, a form and a tree are a group, and only one of them can be on.
 internal static class RadioGroups

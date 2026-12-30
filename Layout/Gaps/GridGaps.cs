@@ -4,11 +4,11 @@
 // Modifications Copyright (c) Jake Helfert.
 
 using System.Collections.Generic;
-using Std.Html.Css;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Grids;
+using HyperText.Css;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Grids;
 
-namespace Std.Html.Layout.Gaps;
+namespace HyperText.Layout.Gaps;
 
 // The gaps between the tracks of a grid. Their places are only calculated when something needs them, because a grid can have millions of
 // tracks.

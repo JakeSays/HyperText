@@ -1,7 +1,7 @@
 // Copyright (c) Jake Helfert
 // Licensed under the MIT License.
 
-namespace Std.Html.Idl.Semantics;
+namespace HyperText.Idl.Semantics;
 
 /// <summary><c>undefined</c>. What a spec means by an operation that returns nothing, and the type
 /// that replaced the old <c>void</c>.</summary>

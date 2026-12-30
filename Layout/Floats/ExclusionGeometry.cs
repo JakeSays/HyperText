@@ -4,9 +4,9 @@
 // Modifications Copyright (c) Jake Helfert.
 
 using System.Collections.Generic;
-using Std.Html.Layout.Geometry;
+using HyperText.Layout.Geometry;
 
-namespace Std.Html.Layout.Floats;
+namespace HyperText.Layout.Floats;
 
 // The free areas beside floating boxes. A shelf is an area that is open at the bottom, so further boxes can still limit it.
 // Below the last box, a shelf with the full width remains. A box that extends into a shelf closes the part above it.

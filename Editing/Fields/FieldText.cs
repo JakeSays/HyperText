@@ -1,19 +1,19 @@
 using System;
 using System.Collections.Generic;
-using Std.Html.Css.Properties;
-using Std.Html.Dom;
-using Std.Html.Dom.Elements;
-using Std.Html.Dom.Forms;
-using Std.Html.Editing.Carets;
-using Std.Html.Layout.Boxes;
-using Std.Html.Layout.Forms;
-using Std.Html.Layout.Fragments;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Inline;
-using Std.Html.Layout.Positions;
-using Std.Html.Layout.Text;
+using HyperText.Css.Properties;
+using HyperText.Dom;
+using HyperText.Dom.Elements;
+using HyperText.Dom.Forms;
+using HyperText.Editing.Carets;
+using HyperText.Layout.Boxes;
+using HyperText.Layout.Forms;
+using HyperText.Layout.Fragments;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Inline;
+using HyperText.Layout.Positions;
+using HyperText.Layout.Text;
 
-namespace Std.Html.Editing.Fields;
+namespace HyperText.Editing.Fields;
 
 // The text of a text field on a finished page. The text is not in the document, so its positions are the numbers of characters before them.
 internal sealed class FieldText

@@ -1,10 +1,10 @@
-using Std.Html.Css.Selectors;
-using Std.Html.Dom;
-using Std.Html.Dom.Elements;
-using Std.Html.Layout.Boxes;
-using Std.Html.Painting.Pages;
+using HyperText.Css.Selectors;
+using HyperText.Dom;
+using HyperText.Dom.Elements;
+using HyperText.Layout.Boxes;
+using HyperText.Painting.Pages;
 
-namespace Std.Html.Controls.Viewer;
+namespace HyperText.Controls.Viewer;
 
 // Opening and closing the elements "details"
 public sealed partial class HtmlViewer

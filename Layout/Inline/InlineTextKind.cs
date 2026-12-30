@@ -1,4 +1,4 @@
-namespace Std.Html.Layout.Inline;
+namespace HyperText.Layout.Inline;
 
 internal enum InlineTextKind : byte
 {

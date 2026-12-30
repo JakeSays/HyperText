@@ -1,8 +1,8 @@
-using Std.Html.Editing.Commands;
-using Std.Html.Editing.Content;
-using Std.Html.Layout.Positions;
+using HyperText.Editing.Commands;
+using HyperText.Editing.Content;
+using HyperText.Layout.Positions;
 
-namespace Std.Html.Editing.Typing;
+namespace HyperText.Editing.Typing;
 
 // The characters between the start of the paragraph and the caret, as the user sees them
 internal sealed class TypedText

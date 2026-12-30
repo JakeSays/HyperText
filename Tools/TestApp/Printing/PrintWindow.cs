@@ -8,11 +8,11 @@ using Avalonia.Controls.Primitives;
 using Avalonia.Layout;
 using Avalonia.Media;
 using Avalonia.Platform.Storage;
-using Std.Html.Controls.Html;
-using Std.Html.Controls.Printing;
-using Std.Html.Painting.Printing;
+using HyperText.Controls.Html;
+using HyperText.Controls.Printing;
+using HyperText.Painting.Printing;
 
-namespace Std.Html.TestApp.Printing;
+namespace HyperText.TestApp.Printing;
 
 // Displays the pages of a message with all options for printing, and saves them as a PDF file.
 internal sealed class PrintWindow : Window

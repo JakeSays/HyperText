@@ -1,10 +1,10 @@
 using System.Linq;
-using Std.Html.Css.Selectors;
-using Std.Html.Style.Cascade;
-using Std.Html.Style.Containers;
-using Std.Html.Style.Selectors;
+using HyperText.Css.Selectors;
+using HyperText.Style.Cascade;
+using HyperText.Style.Containers;
+using HyperText.Style.Selectors;
 
-namespace Std.Html.Style.Rules;
+namespace HyperText.Style.Rules;
 
 // One selector with its declarations. A rule with several selectors becomes several of these.
 internal sealed class StyleRule

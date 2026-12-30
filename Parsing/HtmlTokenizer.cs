@@ -30,9 +30,9 @@ using System;
 using System.Buffers;
 using System.Diagnostics;
 using System.Text;
-using Std.Html.Dom;
+using HyperText.Dom;
 
-namespace Std.Html.Parsing;
+namespace HyperText.Parsing;
 
 // Splits markup into tokens. This file holds the input, the transitions between states and the dispatch. The other
 // parts of the class hold the states, one method for each.

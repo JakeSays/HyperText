@@ -8,10 +8,10 @@ using Avalonia.Headless;
 using Avalonia.Input;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
-using Std.Html.Controls.Viewer;
+using HyperText.Controls.Viewer;
 using Xunit;
 
-namespace Std.Html.Controls.Tests.Viewer;
+namespace HyperText.Controls.Tests.Viewer;
 
 // Several messages in one long list. The list only moves up and down, and each message has a container that only moves to the side.
 public sealed class NestedScrollerTests

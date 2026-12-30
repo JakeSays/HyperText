@@ -1,12 +1,12 @@
 using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
-using Std.Html.Dom;
-using Std.Html.Layout.Boxes;
-using Std.Html.Layout.Fragments;
-using Std.Html.Layout.Inline;
+using HyperText.Dom;
+using HyperText.Layout.Boxes;
+using HyperText.Layout.Fragments;
+using HyperText.Layout.Inline;
 
-namespace Std.Html.Painting.ScrollMarks;
+namespace HyperText.Painting.ScrollMarks;
 
 // If scroll marks work like tabs, only the content of the current one is there for the keyboard and for screen readers.
 internal sealed class InactiveTabs

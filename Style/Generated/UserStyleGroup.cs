@@ -1,10 +1,10 @@
 // CodeGenerator produced this file from CssLonghands.txt. Change that file and run the tool again.
 
-using Std.Html.Css;
-using Std.Html.Css.Values;
-using Std.Html.Style.Values;
+using HyperText.Css;
+using HyperText.Css.Values;
+using HyperText.Style.Values;
 
-namespace Std.Html.Style;
+namespace HyperText.Style;
 
 internal sealed partial class UserStyleGroup
 {

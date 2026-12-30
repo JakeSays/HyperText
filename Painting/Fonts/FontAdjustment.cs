@@ -1,7 +1,7 @@
 using System.Collections.Immutable;
 using HarfBuzzSharp;
 
-namespace Std.Html.Painting.Fonts;
+namespace HyperText.Painting.Fonts;
 
 // How the text of a style differs from the font file
 internal sealed class FontAdjustment

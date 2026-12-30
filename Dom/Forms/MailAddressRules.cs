@@ -1,8 +1,8 @@
 using System;
 using System.Buffers;
-using Std.Html.Dom.Addresses;
+using HyperText.Dom.Addresses;
 
-namespace Std.Html.Dom.Forms;
+namespace HyperText.Dom.Forms;
 
 // What counts as a mail address in a form field. The HTML Standard has a simpler definition than the mail standards, which
 // also allow comments and quotation marks.

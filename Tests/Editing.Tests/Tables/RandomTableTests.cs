@@ -2,12 +2,12 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
-using Std.Html.Dom.Elements;
-using Std.Html.Editing.Commands;
-using Std.Html.Editing.Tables;
+using HyperText.Dom.Elements;
+using HyperText.Editing.Commands;
+using HyperText.Editing.Tables;
 using Xunit;
 
-namespace Std.Html.Editing.Tests.Tables;
+namespace HyperText.Editing.Tests.Tables;
 
 // Changes tables with random cells across several rows and columns, and compares the places of all cells before and after.
 public sealed class RandomTableTests

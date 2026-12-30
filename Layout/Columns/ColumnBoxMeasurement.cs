@@ -1,10 +1,10 @@
-using Std.Html.Layout.Absolute;
-using Std.Html.Layout.Boxes;
-using Std.Html.Layout.Fragmentation;
-using Std.Html.Layout.Fragments;
-using Std.Html.Layout.Geometry;
+using HyperText.Layout.Absolute;
+using HyperText.Layout.Boxes;
+using HyperText.Layout.Fragmentation;
+using HyperText.Layout.Fragments;
+using HyperText.Layout.Geometry;
 
-namespace Std.Html.Layout.Columns;
+namespace HyperText.Layout.Columns;
 
 // Finds out whether balanced columns are high enough for their absolute boxes. The boxes do not become a part of the columns.
 internal sealed class ColumnBoxMeasurement : AbsoluteBoxPaginator

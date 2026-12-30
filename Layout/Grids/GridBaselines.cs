@@ -3,12 +3,12 @@
 // found in the LICENSE file.
 // Modifications Copyright (c) Jake Helfert.
 
-using Std.Html.Css.Properties;
-using Std.Html.Layout.Fragments;
-using Std.Html.Layout.Geometry;
-using Std.Html.Style;
+using HyperText.Css.Properties;
+using HyperText.Layout.Fragments;
+using HyperText.Layout.Geometry;
+using HyperText.Style;
 
-namespace Std.Html.Layout.Grids;
+namespace HyperText.Layout.Grids;
 
 // Finds the baselines of a grid itself, which a line around it needs. The items that line up in the first row come first, and after them the
 // first item in the order of the grid.

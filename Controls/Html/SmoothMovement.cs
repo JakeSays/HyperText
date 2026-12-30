@@ -1,8 +1,8 @@
 using System;
 using System.Diagnostics;
-using Std.Html.Layout.Geometry;
+using HyperText.Layout.Geometry;
 
-namespace Std.Html.Controls.Html;
+namespace HyperText.Controls.Html;
 
 // Moves the content of a box to another scroll position within a short time.
 internal sealed class SmoothMovement

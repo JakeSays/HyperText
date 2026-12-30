@@ -1,15 +1,15 @@
 using System;
 using System.Collections.Generic;
 using System.Text;
-using Std.Html.Dom;
-using Std.Html.Dom.Elements;
-using Std.Html.Editing.Commands;
-using Std.Html.Editing.Content;
-using Std.Html.Editing.Paragraphs;
-using Std.Html.Style;
-using Std.Html.Style.Values;
+using HyperText.Dom;
+using HyperText.Dom.Elements;
+using HyperText.Editing.Commands;
+using HyperText.Editing.Content;
+using HyperText.Editing.Paragraphs;
+using HyperText.Style;
+using HyperText.Style.Values;
 
-namespace Std.Html.Editing.Output;
+namespace HyperText.Editing.Output;
 
 // Turns a message into plain text, in the way that people write such mails: with signs before quoted lines, numbers before the items of
 // lists, and addresses behind links.

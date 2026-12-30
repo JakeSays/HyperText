@@ -1,8 +1,8 @@
 using System.Linq;
-using Std.Html.Editing.Spelling;
+using HyperText.Editing.Spelling;
 using Xunit;
 
-namespace Std.Html.Editing.Tests.Spelling;
+namespace HyperText.Editing.Tests.Spelling;
 
 public sealed class WordScannerTests
 {

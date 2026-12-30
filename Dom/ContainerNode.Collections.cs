@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Immutable;
 
-namespace Std.Html.Dom;
+namespace HyperText.Dom;
 
 // The live collections and the searches of the DOM Standard.
 public abstract partial class ContainerNode

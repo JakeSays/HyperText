@@ -1,6 +1,6 @@
 using System.Numerics;
 
-namespace Std.Html.Painting.Geometry;
+namespace HyperText.Painting.Geometry;
 
 // Calculations with straight lines, each of which is defined by two points
 internal static class Lines

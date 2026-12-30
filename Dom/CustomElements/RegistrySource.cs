@@ -1,4 +1,4 @@
-namespace Std.Html.Dom.CustomElements;
+namespace HyperText.Dom.CustomElements;
 
 // Where the registry of an element comes from.
 internal enum RegistrySource

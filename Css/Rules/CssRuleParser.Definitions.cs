@@ -4,12 +4,12 @@
 // Modifications Copyright (c) Jake Helfert.
 
 using System.Collections.Immutable;
-using Std.Html.Css.Conditions;
-using Std.Html.Css.Properties;
-using Std.Html.Css.Syntax;
-using Std.Html.Css.Values;
+using HyperText.Css.Conditions;
+using HyperText.Css.Properties;
+using HyperText.Css.Syntax;
+using HyperText.Css.Values;
 
-namespace Std.Html.Css.Rules;
+namespace HyperText.Css.Rules;
 
 // Rules that do not contain other rules, and the few with a content of their own.
 internal sealed partial class CssRuleParser

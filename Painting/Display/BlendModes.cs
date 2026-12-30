@@ -1,7 +1,7 @@
 using System;
-using Std.Html.Css;
+using HyperText.Css;
 
-namespace Std.Html.Painting.Display;
+namespace HyperText.Painting.Display;
 
 internal static class BlendModes
 {

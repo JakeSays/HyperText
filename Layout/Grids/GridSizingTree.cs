@@ -1,7 +1,7 @@
 using System.Collections.Generic;
-using Std.Html.Layout.Boxes;
+using HyperText.Layout.Boxes;
 
-namespace Std.Html.Layout.Grids;
+namespace HyperText.Layout.Grids;
 
 // A grid with all of its subgrids, while it looks for the sizes of the tracks. Only the outermost grid can do this, because the items of a
 // subgrid also change the sizes of the tracks around it.

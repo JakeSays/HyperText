@@ -3,7 +3,7 @@ using System.Linq;
 using System.Text;
 using Xunit;
 
-namespace Std.Html.Parsing.Tests;
+namespace HyperText.Parsing.Tests;
 
 // The cases with hexadecimal bytes are from the Web Platform Tests, except where a comment says otherwise.
 public sealed class CharacterEncodingDecoderTests

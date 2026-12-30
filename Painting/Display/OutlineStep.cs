@@ -1,6 +1,6 @@
-using Std.Html.Painting.Geometry;
+using HyperText.Painting.Geometry;
 
-namespace Std.Html.Painting.Display;
+namespace HyperText.Painting.Display;
 
 // Draws a line along the edge of a shape. The edge is the middle of the line.
 internal sealed class OutlineStep : DrawingStep

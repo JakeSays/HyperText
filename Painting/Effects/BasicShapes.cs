@@ -30,15 +30,15 @@
 using System;
 using System.Collections.Immutable;
 using System.Numerics;
-using Std.Html.Css;
-using Std.Html.Css.Shapes;
-using Std.Html.Css.Values;
-using Std.Html.Dom.Svg;
-using Std.Html.Layout.Styles;
-using Std.Html.Painting.Geometry;
-using Std.Html.Style.Values;
+using HyperText.Css;
+using HyperText.Css.Shapes;
+using HyperText.Css.Values;
+using HyperText.Dom.Svg;
+using HyperText.Layout.Styles;
+using HyperText.Painting.Geometry;
+using HyperText.Style.Values;
 
-namespace Std.Html.Painting.Effects;
+namespace HyperText.Painting.Effects;
 
 // Creates the outlines of functions such as "circle()" in a box.
 internal static class BasicShapes

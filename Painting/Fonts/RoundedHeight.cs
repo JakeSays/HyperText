@@ -5,7 +5,7 @@
 
 using System;
 
-namespace Std.Html.Painting.Fonts;
+namespace HyperText.Painting.Fonts;
 
 // The height of a font above and below the baseline, in whole pixels
 internal readonly struct RoundedHeight

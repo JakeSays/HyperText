@@ -1,4 +1,4 @@
-namespace Std.Html.Fuzzer;
+namespace HyperText.Fuzzer;
 
 // The language of the input.
 internal enum InputKind

@@ -2,7 +2,7 @@ using System;
 using System.Globalization;
 using System.Text;
 
-namespace Std.Html.Css.Syntax;
+namespace HyperText.Css.Syntax;
 
 // Turns text into identifiers and strings of CSS, as the CSS Object Model defines it.
 internal static class CssTextFormat

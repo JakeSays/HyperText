@@ -1,8 +1,8 @@
-using Std.Html.Layout.Formulas;
-using Std.Html.Layout.Geometry;
-using Std.Html.Style;
+using HyperText.Layout.Formulas;
+using HyperText.Layout.Geometry;
+using HyperText.Style;
 
-namespace Std.Html.Layout.Text;
+namespace HyperText.Layout.Text;
 
 // Provides the fonts for the layout. The part that draws text derives from this class, and so do tests with simple sizes.
 internal abstract class FontProvider

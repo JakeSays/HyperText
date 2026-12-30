@@ -1,4 +1,4 @@
-namespace Std.Html.Layout.Grids;
+namespace HyperText.Layout.Grids;
 
 // In which directions the search for a free place can move.
 internal enum CursorLimit : byte

@@ -1,4 +1,4 @@
-namespace Std.Html.Css.Colors;
+namespace HyperText.Css.Colors;
 
 // The meaning of the numbers in a color.
 internal enum CssColorSpace : byte

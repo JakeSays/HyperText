@@ -1,14 +1,14 @@
 using System;
 using Avalonia.Threading;
-using Std.Html.Dom.Elements;
-using Std.Html.Editing.Carets;
-using Std.Html.Layout.Boxes;
-using Std.Html.Layout.Forms;
-using Std.Html.Layout.Geometry;
-using Std.Html.Painting.Pages;
-using InputElement = Std.Html.Dom.Elements.InputElement;
+using HyperText.Dom.Elements;
+using HyperText.Editing.Carets;
+using HyperText.Layout.Boxes;
+using HyperText.Layout.Forms;
+using HyperText.Layout.Geometry;
+using HyperText.Painting.Pages;
+using InputElement = HyperText.Dom.Elements.InputElement;
 
-namespace Std.Html.Controls.Viewer;
+namespace HyperText.Controls.Viewer;
 
 // The small buttons in text fields: the arrows beside a number, the cross that clears a search field, and the triangle that opens suggestions
 public sealed partial class HtmlViewer

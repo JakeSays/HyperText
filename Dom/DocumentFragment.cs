@@ -1,4 +1,4 @@
-namespace Std.Html.Dom;
+namespace HyperText.Dom;
 
 /// <summary>A list of nodes outside of the document's tree, such as the contents of a template.</summary>
 public class DocumentFragment : ContainerNode

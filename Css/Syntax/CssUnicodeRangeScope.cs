@@ -3,7 +3,7 @@
 // found in the LICENSE file.
 // Modifications Copyright (c) Jake Helfert.
 
-namespace Std.Html.Css.Syntax;
+namespace HyperText.Css.Syntax;
 
 // While this exists, text such as "U+26" is a single token.
 internal readonly ref struct CssUnicodeRangeScope

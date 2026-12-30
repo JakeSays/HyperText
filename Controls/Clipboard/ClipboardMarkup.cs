@@ -3,7 +3,7 @@ using System.Globalization;
 using System.Text;
 using Avalonia.Input;
 
-namespace Std.Html.Controls.Clipboard;
+namespace HyperText.Controls.Clipboard;
 
 // HTML on the clipboard. Avalonia does not have a format for it, and each platform has its own.
 internal static class ClipboardMarkup

@@ -1,7 +1,7 @@
-using Std.Html.Dom;
-using Std.Html.Dom.Selection;
+using HyperText.Dom;
+using HyperText.Dom.Selection;
 
-namespace Std.Html.Editing.History;
+namespace HyperText.Editing.History;
 
 // What was selected at some time. The positions are only valid while the document is in the same state.
 internal readonly struct SelectionState

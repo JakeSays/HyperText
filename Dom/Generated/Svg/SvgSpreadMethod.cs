@@ -1,6 +1,6 @@
 // CodeGenerator produced this file from SvgKeywords.txt. Change that file and run the tool again.
 
-namespace Std.Html.Dom.Svg;
+namespace HyperText.Dom.Svg;
 
 /// <summary>What a gradient displays outside of its ends.</summary>
 public enum SvgSpreadMethod

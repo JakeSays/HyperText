@@ -2,7 +2,7 @@ using System.Threading.Tasks;
 using Avalonia.Media;
 using Xunit;
 
-namespace Std.Html.Controls.Tests.Viewer;
+namespace HyperText.Controls.Tests.Viewer;
 
 // The state ":target" of the element that the last link in the message has led to
 public sealed class LinkTargetTests

@@ -1,6 +1,6 @@
 using System;
 
-namespace Std.Html.Dom.Events;
+namespace HyperText.Dom.Events;
 
 /// <summary>The buttons of a pointer that were pressed during an event.</summary>
 [Flags]

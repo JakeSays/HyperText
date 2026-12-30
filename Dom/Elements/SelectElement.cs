@@ -1,8 +1,8 @@
 using System;
-using Std.Html.Dom.CustomElements;
-using Std.Html.Dom.Forms;
+using HyperText.Dom.CustomElements;
+using HyperText.Dom.Forms;
 
-namespace Std.Html.Dom.Elements;
+namespace HyperText.Dom.Elements;
 
 // The options and the choice of the user.
 //

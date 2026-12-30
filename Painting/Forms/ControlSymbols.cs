@@ -5,10 +5,10 @@
 
 using System;
 using System.Numerics;
-using Std.Html.Painting.Display;
-using Std.Html.Painting.Geometry;
+using HyperText.Painting.Display;
+using HyperText.Painting.Geometry;
 
-namespace Std.Html.Painting.Forms;
+namespace HyperText.Painting.Forms;
 
 // The symbols beside dates and times
 internal static class ControlSymbols

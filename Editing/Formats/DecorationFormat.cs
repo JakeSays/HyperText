@@ -1,12 +1,12 @@
 using System;
 using System.Collections.Generic;
 using System.Collections.Immutable;
-using Std.Html.Dom;
-using Std.Html.Dom.Elements;
-using Std.Html.Editing.Content;
-using Std.Html.Style.Values;
+using HyperText.Dom;
+using HyperText.Dom.Elements;
+using HyperText.Editing.Content;
+using HyperText.Style.Values;
 
-namespace Std.Html.Editing.Formats;
+namespace HyperText.Editing.Formats;
 
 // Lines below or through the text. The line of an outer element always stays visible, so an inner one cannot switch it off.
 internal sealed class DecorationFormat : CharacterFormat

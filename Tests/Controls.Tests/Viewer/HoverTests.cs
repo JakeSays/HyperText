@@ -3,7 +3,7 @@ using Avalonia;
 using Avalonia.Media;
 using Xunit;
 
-namespace Std.Html.Controls.Tests.Viewer;
+namespace HyperText.Controls.Tests.Viewer;
 
 // The states ":hover" and ":active" of style sheets
 public sealed class HoverTests

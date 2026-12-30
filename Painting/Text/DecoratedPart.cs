@@ -1,4 +1,4 @@
-namespace Std.Html.Painting.Text;
+namespace HyperText.Painting.Text;
 
 // The place of a text in a series of texts that have the same line below, above or through them. The series can go on in the next lines.
 internal readonly struct DecoratedPart

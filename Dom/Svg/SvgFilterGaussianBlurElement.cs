@@ -1,4 +1,4 @@
-namespace Std.Html.Dom.Svg;
+namespace HyperText.Dom.Svg;
 
 public sealed partial class SvgFilterGaussianBlurElement
 {

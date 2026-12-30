@@ -3,7 +3,7 @@
 // found in the LICENSE file.
 // Modifications Copyright (c) Jake Helfert.
 
-namespace Std.Html.Style.Animations;
+namespace HyperText.Style.Animations;
 
 // Plays, pauses and reverses an animation. The rules are those of Web Animations. All times are in seconds.
 internal sealed class AnimationPlayer

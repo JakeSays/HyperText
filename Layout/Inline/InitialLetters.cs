@@ -4,16 +4,16 @@
 // Modifications Copyright (c) Jake Helfert.
 
 using System.Collections.Generic;
-using Std.Html.Css;
-using Std.Html.Layout.Constraints;
-using Std.Html.Layout.Floats;
-using Std.Html.Layout.Fragments;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Styles;
-using Std.Html.Layout.Text;
-using Std.Html.Style;
+using HyperText.Css;
+using HyperText.Layout.Constraints;
+using HyperText.Layout.Floats;
+using HyperText.Layout.Fragments;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Styles;
+using HyperText.Layout.Text;
+using HyperText.Style;
 
-namespace Std.Html.Layout.Inline;
+namespace HyperText.Layout.Inline;
 
 // The box of a letter with the property "initial-letter". The box is as large as the visible part of the letter, and the lines of the paragraph
 // go around it.

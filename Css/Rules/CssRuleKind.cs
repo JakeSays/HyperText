@@ -1,4 +1,4 @@
-namespace Std.Html.Css.Rules;
+namespace HyperText.Css.Rules;
 
 // The kinds of rules, and of the smaller parts that look like rules.
 internal enum CssRuleKind : byte

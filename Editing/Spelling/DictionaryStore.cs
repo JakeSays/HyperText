@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Threading;
 
-namespace Std.Html.Editing.Spelling;
+namespace HyperText.Editing.Spelling;
 
 // Shares dictionaries between all editors of an application, because each of them needs several megabytes.
 internal static class DictionaryStore

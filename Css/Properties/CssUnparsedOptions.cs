@@ -1,6 +1,6 @@
 using System;
 
-namespace Std.Html.Css.Properties;
+namespace HyperText.Css.Properties;
 
 // How a value has to look that is only kept as text.
 [Flags]

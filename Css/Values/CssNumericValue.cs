@@ -1,8 +1,8 @@
 using System.Globalization;
 using System.Text;
-using Std.Html.Css.Syntax;
+using HyperText.Css.Syntax;
 
-namespace Std.Html.Css.Values;
+namespace HyperText.Css.Values;
 
 // A number, a percentage or a dimension, such as "12px".
 internal sealed class CssNumericValue : CssValue

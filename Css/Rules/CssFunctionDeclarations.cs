@@ -1,7 +1,7 @@
 using System.Collections.Immutable;
-using Std.Html.Css.Syntax;
+using HyperText.Css.Syntax;
 
-namespace Std.Html.Css.Rules;
+namespace HyperText.Css.Rules;
 
 // The local variables and the result of an "@function". A condition can separate them into several parts.
 internal sealed class CssFunctionDeclarations : CssRule

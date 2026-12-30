@@ -1,13 +1,13 @@
 using System;
 using System.Collections.Generic;
 using System.Numerics;
+using HyperText.Layout.Text;
+using HyperText.Painting.Display;
+using HyperText.Painting.Fonts;
+using HyperText.Painting.Geometry;
 using SkiaSharp;
-using Std.Html.Layout.Text;
-using Std.Html.Painting.Display;
-using Std.Html.Painting.Fonts;
-using Std.Html.Painting.Geometry;
 
-namespace Std.Html.Painting.Skia;
+namespace HyperText.Painting.Skia;
 
 // Draws a display list with Skia. The canvas already has the transformation to device pixels.
 internal sealed class SkiaPainter : IDisposable

@@ -7,11 +7,11 @@ using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Media;
-using Std.Html.Controls.Menus;
-using Std.Html.Editing.Commands;
+using HyperText.Controls.Menus;
+using HyperText.Editing.Commands;
 using Xunit;
 
-namespace Std.Html.Controls.Tests.Editor;
+namespace HyperText.Controls.Tests.Editor;
 
 // Marks for misspelled words, and their menu. Each line is 40 pixels high, and each letter has a width of 12 pixels.
 public sealed class SpellingTests

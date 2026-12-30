@@ -1,7 +1,7 @@
 using System;
 using SkiaSharp;
 
-namespace Std.Html.Painting.Fonts;
+namespace HyperText.Painting.Fonts;
 
 // How letters appear on the screen. The defaults are those of Chrome on each platform.
 internal sealed class FontRendering : IEquatable<FontRendering>

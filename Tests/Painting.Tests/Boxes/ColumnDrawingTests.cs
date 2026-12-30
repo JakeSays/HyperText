@@ -1,6 +1,6 @@
 using Xunit;
 
-namespace Std.Html.Painting.Tests.Boxes;
+namespace HyperText.Painting.Tests.Boxes;
 
 // Elements with parts in several columns. The columns are 50 pixels wide and 50 pixels high, and directly beside each other.
 public sealed class ColumnDrawingTests

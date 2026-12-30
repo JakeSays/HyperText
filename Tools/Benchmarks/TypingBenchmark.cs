@@ -1,15 +1,15 @@
 using System.Collections.Generic;
 using System.Threading;
-using Std.Html.Dom;
-using Std.Html.Editing.Carets;
-using Std.Html.Editing.Cleaning;
-using Std.Html.Editing.Commands;
-using Std.Html.Editing.State;
-using Std.Html.Fuzzer;
-using Std.Html.Painting.Pages;
-using Std.Html.Parsing;
+using HyperText.Dom;
+using HyperText.Editing.Carets;
+using HyperText.Editing.Cleaning;
+using HyperText.Editing.Commands;
+using HyperText.Editing.State;
+using HyperText.Fuzzer;
+using HyperText.Painting.Pages;
+using HyperText.Parsing;
 
-namespace Std.Html.Benchmarks;
+namespace HyperText.Benchmarks;
 
 // Measures the time between an input of the user and the next picture, in a draft with the content of a message.
 internal sealed class TypingBenchmark

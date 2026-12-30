@@ -1,4 +1,4 @@
-namespace Std.Html.Css.Math;
+namespace HyperText.Css.Math;
 
 // The numbers that a computed calculation can still depend on.
 internal readonly struct CssMathInputs

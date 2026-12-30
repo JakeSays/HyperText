@@ -5,7 +5,7 @@ using System.Runtime.InteropServices;
 using HarfBuzzSharp;
 using SkiaSharp;
 
-namespace Std.Html.Painting.Fonts.Colors;
+namespace HyperText.Painting.Fonts.Colors;
 
 // Turns the shapes and colors that HarfBuzz reports for a glyph into a picture of Skia. The coordinates are those of the font, whose vertical axis points
 // upward.

@@ -2,16 +2,16 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
-using Std.Html.Dom;
-using Std.Html.Layout.Geometry;
-using Std.Html.Painting.Display;
-using Std.Html.Painting.Pages;
-using Std.Html.Parsing;
-using Std.Html.Style.Environment;
-using Std.Html.Style.Selectors;
+using HyperText.Dom;
+using HyperText.Layout.Geometry;
+using HyperText.Painting.Display;
+using HyperText.Painting.Pages;
+using HyperText.Parsing;
+using HyperText.Style.Environment;
+using HyperText.Style.Selectors;
 using Xunit;
 
-namespace Std.Html.Painting.Tests.Boxes;
+namespace HyperText.Painting.Tests.Boxes;
 
 // The lines between the columns and rows of grids and flexboxes. Chrome draws them at the same places.
 public sealed class GapRuleTests

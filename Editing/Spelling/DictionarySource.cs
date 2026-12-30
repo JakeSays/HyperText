@@ -4,7 +4,7 @@ using System.Collections.Immutable;
 using System.IO;
 using System.Text;
 
-namespace Std.Html.Editing.Spelling;
+namespace HyperText.Editing.Spelling;
 
 // The place of a dictionary
 internal sealed class DictionarySource

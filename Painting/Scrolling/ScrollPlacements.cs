@@ -1,10 +1,10 @@
 using System;
-using Std.Html.Css;
-using Std.Html.Css.Values;
-using Std.Html.Layout.Geometry;
-using Std.Html.Style;
+using HyperText.Css;
+using HyperText.Css.Values;
+using HyperText.Layout.Geometry;
+using HyperText.Style;
 
-namespace Std.Html.Painting.Scrolling;
+namespace HyperText.Painting.Scrolling;
 
 // Where an element should be after a movement that makes it visible
 internal static class ScrollPlacements

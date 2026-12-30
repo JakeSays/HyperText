@@ -6,12 +6,12 @@
 using System;
 using System.Collections.Immutable;
 using System.Globalization;
-using Std.Html.Css.Colors;
-using Std.Html.Css.Math;
-using Std.Html.Css.Syntax;
-using Std.Html.Css.Values;
+using HyperText.Css.Colors;
+using HyperText.Css.Math;
+using HyperText.Css.Syntax;
+using HyperText.Css.Values;
 
-namespace Std.Html.Css.Properties;
+namespace HyperText.Css.Properties;
 
 // Colors. A color with known numbers becomes one value here. All others stay as they are, because they depend on the element.
 internal sealed partial class CssValueReader

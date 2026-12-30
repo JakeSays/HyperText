@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
-using Std.Html.Css.Selectors;
-using Std.Html.Style.Animations.Timelines;
+using HyperText.Css.Selectors;
+using HyperText.Style.Animations.Timelines;
 
-namespace Std.Html.Style.Tests.Animations.Timelines;
+namespace HyperText.Style.Tests.Animations.Timelines;
 
 // A document whose timelines have the positions of the test instead of those of a layout
 internal sealed class ScrolledDocument : IDisposable

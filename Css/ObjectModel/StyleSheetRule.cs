@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Immutable;
-using Std.Html.Css.Rules;
-using Std.Html.Css.Syntax;
+using HyperText.Css.Rules;
+using HyperText.Css.Syntax;
 
-namespace Std.Html.Css.ObjectModel;
+namespace HyperText.Css.ObjectModel;
 
 /// <summary>A rule of a style sheet, for example <c>p { color: red }</c> or <c>@media print { … }</c>.</summary>
 /// <remarks>

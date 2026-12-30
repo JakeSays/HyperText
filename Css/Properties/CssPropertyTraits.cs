@@ -1,6 +1,6 @@
 using System;
 
-namespace Std.Html.Css.Properties;
+namespace HyperText.Css.Properties;
 
 // What the style engine and the rule parser have to know about a property.
 [Flags]

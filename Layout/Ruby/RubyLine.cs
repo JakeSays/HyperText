@@ -5,10 +5,10 @@
 
 using System;
 using System.Collections.Generic;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Text;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Text;
 
-namespace Std.Html.Layout.Ruby;
+namespace HyperText.Layout.Ruby;
 
 // All annotations at the same height above or below a line. The base text itself is such a line, too.
 internal sealed class RubyLine

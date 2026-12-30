@@ -1,12 +1,12 @@
 using System.Drawing;
-using Std.Html.Css;
-using Std.Html.Css.Colors;
-using Std.Html.Editing.Commands;
-using Std.Html.Editing.Formats;
-using Std.Html.Editing.Tables;
-using Std.Html.Style;
+using HyperText.Css;
+using HyperText.Css.Colors;
+using HyperText.Editing.Commands;
+using HyperText.Editing.Formats;
+using HyperText.Editing.Tables;
+using HyperText.Style;
 
-namespace Std.Html.Editing.State;
+namespace HyperText.Editing.State;
 
 /// <summary>The look of the selected cells, or of the one with the caret.</summary>
 public sealed class TableState

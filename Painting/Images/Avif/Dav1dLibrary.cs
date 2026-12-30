@@ -1,7 +1,7 @@
 using System;
 using System.Runtime.InteropServices;
 
-namespace Std.Html.Painting.Images.Avif;
+namespace HyperText.Painting.Images.Avif;
 
 // The native library "dav1d", which decodes the pictures in AVIF files. It is not a part of any package that we use. An application can
 // deliver it, and many Linux systems contain it. Only this format needs it.

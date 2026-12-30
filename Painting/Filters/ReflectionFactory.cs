@@ -4,19 +4,19 @@
 // Modifications Copyright (c) Jake Helfert.
 
 using System.Numerics;
-using Std.Html.Css;
-using Std.Html.Css.Values;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Styles;
-using Std.Html.Painting.Backgrounds;
-using Std.Html.Painting.Boxes;
-using Std.Html.Painting.Display;
-using Std.Html.Painting.Geometry;
-using Std.Html.Painting.Svg;
-using Std.Html.Style;
-using Std.Html.Style.Values;
+using HyperText.Css;
+using HyperText.Css.Values;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Styles;
+using HyperText.Painting.Backgrounds;
+using HyperText.Painting.Boxes;
+using HyperText.Painting.Display;
+using HyperText.Painting.Geometry;
+using HyperText.Painting.Svg;
+using HyperText.Style;
+using HyperText.Style.Values;
 
-namespace Std.Html.Painting.Filters;
+namespace HyperText.Painting.Filters;
 
 // Creates the calculation for the property "-webkit-box-reflect". It shows the finished box a second time beside it, as in a mirror.
 internal static class ReflectionFactory

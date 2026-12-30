@@ -1,10 +1,10 @@
 using System;
 using Avalonia;
 using Avalonia.Threading;
-using Std.Html.Editing.Commands;
-using Std.Html.Editing.Typing;
+using HyperText.Editing.Commands;
+using HyperText.Editing.Typing;
 
-namespace Std.Html.Controls.Editor;
+namespace HyperText.Controls.Editor;
 
 // What happens while the user types: automatic changes, and suggestions by the host.
 public partial class HtmlEditor

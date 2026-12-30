@@ -1,13 +1,13 @@
 using System;
 using System.Numerics;
-using Std.Html.Css;
-using Std.Html.Css.Colors;
-using Std.Html.Css.Properties;
-using Std.Html.Css.Syntax;
-using Std.Html.Dom.Elements;
-using Std.Html.Style.Environment;
+using HyperText.Css;
+using HyperText.Css.Colors;
+using HyperText.Css.Properties;
+using HyperText.Css.Syntax;
+using HyperText.Dom.Elements;
+using HyperText.Style.Environment;
 
-namespace Std.Html.Style.Values;
+namespace HyperText.Style.Values;
 
 // The colors in form fields. Every color of CSS is possible there, and the attributes "alpha" and "colorspace" decide about the
 // form of the value.

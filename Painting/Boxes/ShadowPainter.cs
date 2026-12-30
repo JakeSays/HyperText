@@ -6,12 +6,12 @@
 using System;
 using System.Collections.Immutable;
 using System.Linq;
-using Std.Html.Layout.Geometry;
-using Std.Html.Painting.Display;
-using Std.Html.Painting.Geometry;
-using Std.Html.Style;
+using HyperText.Layout.Geometry;
+using HyperText.Painting.Display;
+using HyperText.Painting.Geometry;
+using HyperText.Style;
 
-namespace Std.Html.Painting.Boxes;
+namespace HyperText.Painting.Boxes;
 
 // Draws the shadows of boxes.
 internal static class ShadowPainter

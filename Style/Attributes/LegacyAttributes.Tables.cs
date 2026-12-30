@@ -1,11 +1,11 @@
-using Std.Html.Css;
-using Std.Html.Css.Syntax;
-using Std.Html.Css.Values;
-using Std.Html.Dom;
-using Std.Html.Dom.Elements;
-using Std.Html.Style.Cascade;
+using HyperText.Css;
+using HyperText.Css.Syntax;
+using HyperText.Css.Values;
+using HyperText.Dom;
+using HyperText.Dom.Elements;
+using HyperText.Style.Cascade;
 
-namespace Std.Html.Style.Attributes;
+namespace HyperText.Style.Attributes;
 
 // The attributes of tables. Some of them have an effect on all cells.
 internal static partial class LegacyAttributes

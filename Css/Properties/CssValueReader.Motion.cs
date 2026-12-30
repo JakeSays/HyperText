@@ -5,12 +5,12 @@
 
 using System;
 using System.Collections.Immutable;
-using Std.Html.Css.Math;
-using Std.Html.Css.Shapes;
-using Std.Html.Css.Syntax;
-using Std.Html.Css.Values;
+using HyperText.Css.Math;
+using HyperText.Css.Shapes;
+using HyperText.Css.Syntax;
+using HyperText.Css.Values;
 
-namespace Std.Html.Css.Properties;
+namespace HyperText.Css.Properties;
 
 // The movement of an element along a path, and the properties for a single transform.
 internal sealed partial class CssValueReader

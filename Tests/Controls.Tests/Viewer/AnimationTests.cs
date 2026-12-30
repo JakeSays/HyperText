@@ -6,10 +6,10 @@ using System.Threading.Tasks;
 using Avalonia;
 using Avalonia.Input;
 using Avalonia.Media;
-using Std.Html.Painting.Tests.Images;
+using HyperText.Painting.Tests.Images;
 using Xunit;
 
-namespace Std.Html.Controls.Tests.Viewer;
+namespace HyperText.Controls.Tests.Viewer;
 
 public sealed class AnimationTests
 {

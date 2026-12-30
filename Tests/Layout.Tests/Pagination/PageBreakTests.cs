@@ -1,6 +1,6 @@
 using Xunit;
 
-namespace Std.Html.Layout.Tests.Pagination;
+namespace HyperText.Layout.Tests.Pagination;
 
 public sealed class PageBreakTests
 {

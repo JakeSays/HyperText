@@ -21,15 +21,19 @@
         <!-- Tests always run on the normal runtime, and some of them use reflection. -->
         <IsAotCompatible Condition="!$(MSBuildProjectName.EndsWith('.Tests'))">true</IsAotCompatible>
         <!-- Only the project files of the libraries contain the base namespace, so all others get it here. -->
-        <RootNamespace>Std.Html.$(MSBuildProjectName.Replace('Std.Html.', ''))</RootNamespace>
+        <RootNamespace>HyperText.$(MSBuildProjectName.Replace('HyperText.', ''))</RootNamespace>
         <AssemblyName>$(RootNamespace)</AssemblyName>
         <LangVersion>preview</LangVersion>
         <Nullable>enable</Nullable>
         <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+        <!-- The package sources come from the configuration of each machine, which may have several of them (NU1507).
+             The SDK sets its defaults 1701 and 1702 only when this property is empty. -->
+        <NoWarn>1701;1702;NU1507</NoWarn>
         <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
         <!-- The compiler reports an unnecessary using directive only when it generates documentation. -->
         <GenerateDocumentationFile>true</GenerateDocumentationFile>
 
+        <!-- this is for Suchiman -->
         <Features Condition="'$(TargetFramework)' == 'net11.0'">$(Features);runtime-async=on</Features>
     </PropertyGroup>
 </Project>

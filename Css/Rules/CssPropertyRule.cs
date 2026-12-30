@@ -1,7 +1,7 @@
-using Std.Html.Css.Syntax;
-using Std.Html.Css.Values;
+using HyperText.Css.Syntax;
+using HyperText.Css.Values;
 
-namespace Std.Html.Css.Rules;
+namespace HyperText.Css.Rules;
 
 // Defines the type of a custom property: "@property --size { syntax: '<length>'; inherits: false; initial-value: 0px }".
 internal sealed class CssPropertyRule : CssRule

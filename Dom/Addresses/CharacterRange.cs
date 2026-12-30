@@ -1,4 +1,4 @@
-namespace Std.Html.Dom.Addresses;
+namespace HyperText.Dom.Addresses;
 
 // Some neighboring characters that have the same value in a table of DomainCharacters.
 internal readonly struct CharacterRange

@@ -6,14 +6,14 @@
 using System;
 using System.Collections.Generic;
 using System.Numerics;
-using Std.Html.Css;
-using Std.Html.Layout.Geometry;
-using Std.Html.Painting.Display;
-using Std.Html.Painting.Geometry;
-using Std.Html.Painting.Skia;
-using Std.Html.Style;
+using HyperText.Css;
+using HyperText.Layout.Geometry;
+using HyperText.Painting.Display;
+using HyperText.Painting.Geometry;
+using HyperText.Painting.Skia;
+using HyperText.Style;
 
-namespace Std.Html.Painting.Boxes;
+namespace HyperText.Painting.Boxes;
 
 // Draws the border of a box, or its outline. Most borders only need one step. All others consist of their four sides, and the
 // corners between sides with different colors or styles are cut diagonally.

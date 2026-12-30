@@ -12,17 +12,17 @@ using System;
 using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Numerics;
-using Std.Html.Css;
-using Std.Html.Dom.Svg;
-using Std.Html.Painting.Display;
-using Std.Html.Painting.Effects;
-using Std.Html.Painting.Geometry;
-using Std.Html.Painting.Images;
-using Std.Html.Painting.Svg;
-using Std.Html.Style;
-using Std.Html.Style.Values;
+using HyperText.Css;
+using HyperText.Dom.Svg;
+using HyperText.Painting.Display;
+using HyperText.Painting.Effects;
+using HyperText.Painting.Geometry;
+using HyperText.Painting.Images;
+using HyperText.Painting.Svg;
+using HyperText.Style;
+using HyperText.Style.Values;
 
-namespace Std.Html.Painting.Filters;
+namespace HyperText.Painting.Filters;
 
 // Turns the content of the element "filter" into calculations.
 internal sealed class SvgFilterBuilder

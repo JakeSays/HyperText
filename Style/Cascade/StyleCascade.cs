@@ -1,19 +1,19 @@
 using System;
 using System.Collections.Generic;
 using System.Collections.Immutable;
-using Std.Html.Css;
-using Std.Html.Css.Properties;
-using Std.Html.Css.Selectors;
-using Std.Html.Css.Values;
-using Std.Html.Dom;
-using Std.Html.Dom.Elements;
-using Std.Html.Style.Anchors;
-using Std.Html.Style.Animations;
-using Std.Html.Style.Containers;
-using Std.Html.Style.Environment;
-using Std.Html.Style.Rules;
+using HyperText.Css;
+using HyperText.Css.Properties;
+using HyperText.Css.Selectors;
+using HyperText.Css.Values;
+using HyperText.Dom;
+using HyperText.Dom.Elements;
+using HyperText.Style.Anchors;
+using HyperText.Style.Animations;
+using HyperText.Style.Containers;
+using HyperText.Style.Environment;
+using HyperText.Style.Rules;
 
-namespace Std.Html.Style.Cascade;
+namespace HyperText.Style.Cascade;
 
 // Finds the declaration that wins for each property of an element, and creates the style from them. One object serves many
 // elements, one after the other.

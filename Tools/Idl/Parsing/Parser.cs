@@ -7,11 +7,11 @@ using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Linq;
-using Std.Html.Idl.Diagnostics;
-using Std.Html.Idl.Syntax;
-using Std.Html.Idl.Text;
+using HyperText.Idl.Diagnostics;
+using HyperText.Idl.Syntax;
+using HyperText.Idl.Text;
 
-namespace Std.Html.Idl.Parsing;
+namespace HyperText.Idl.Parsing;
 
 /// <summary>
 /// Recursive descent over the WebIDL grammar, which the spec states is LL(1). One token of

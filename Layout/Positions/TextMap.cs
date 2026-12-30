@@ -4,9 +4,9 @@
 // Modifications Copyright (c) Jake Helfert.
 
 using System.Collections.Immutable;
-using Std.Html.Dom;
+using HyperText.Dom;
 
-namespace Std.Html.Layout.Positions;
+namespace HyperText.Layout.Positions;
 
 // Connects the characters of a block in the layout with their origin in the document.
 internal sealed class TextMap

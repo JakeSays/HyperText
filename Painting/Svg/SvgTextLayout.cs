@@ -6,14 +6,14 @@
 using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Linq;
-using Std.Html.Dom;
-using Std.Html.Layout.Boxes;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Inline;
-using Std.Html.Layout.Text;
-using Std.Html.Style.Values;
+using HyperText.Dom;
+using HyperText.Layout.Boxes;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Inline;
+using HyperText.Layout.Text;
+using HyperText.Style.Values;
 
-namespace Std.Html.Painting.Svg;
+namespace HyperText.Painting.Svg;
 
 // Splits an SVG text into fragments. The usual layout of HTML finds the glyphs, and a line never breaks.
 internal sealed class SvgTextLayout

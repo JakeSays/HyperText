@@ -1,11 +1,11 @@
 using System;
 using System.Collections.Generic;
 using HarfBuzzSharp;
-using Std.Html.Css;
-using Std.Html.Css.Values;
-using Std.Html.Painting.Fonts.Files;
+using HyperText.Css;
+using HyperText.Css.Values;
+using HyperText.Painting.Fonts.Files;
 
-namespace Std.Html.Painting.Fonts.Web;
+namespace HyperText.Painting.Fonts.Web;
 
 // Chooses the values for the axes of a variable font.
 internal sealed class AxisSelector

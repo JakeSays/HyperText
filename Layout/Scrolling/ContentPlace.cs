@@ -1,10 +1,10 @@
 using System.Numerics;
-using Std.Html.Layout.Anchors;
-using Std.Html.Layout.Boxes;
-using Std.Html.Layout.Fragments;
-using Std.Html.Layout.Geometry;
+using HyperText.Layout.Anchors;
+using HyperText.Layout.Boxes;
+using HyperText.Layout.Fragments;
+using HyperText.Layout.Geometry;
 
-namespace Std.Html.Layout.Scrolling;
+namespace HyperText.Layout.Scrolling;
 
 // The place of a box inside of a container, including the transforms between the two. The coordinates of the box start at the offset, and the matrix changes them into
 // those of the container afterward.

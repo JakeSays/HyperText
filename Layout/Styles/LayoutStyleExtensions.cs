@@ -1,16 +1,16 @@
 using System;
 using System.Linq;
-using Std.Html.Css;
-using Std.Html.Css.Properties;
-using Std.Html.Css.Values;
-using Std.Html.Layout.Constraints;
-using Std.Html.Layout.Floats;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Text;
-using Std.Html.Style;
-using Std.Html.Style.Values;
+using HyperText.Css;
+using HyperText.Css.Properties;
+using HyperText.Css.Values;
+using HyperText.Layout.Constraints;
+using HyperText.Layout.Floats;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Text;
+using HyperText.Style;
+using HyperText.Style.Values;
 
-namespace Std.Html.Layout.Styles;
+namespace HyperText.Layout.Styles;
 
 // The questions of the layout to a style, in terms of lines and blocks instead of width and height.
 internal static class LayoutStyleExtensions

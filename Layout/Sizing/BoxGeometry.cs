@@ -1,6 +1,6 @@
-using Std.Html.Layout.Geometry;
+using HyperText.Layout.Geometry;
 
-namespace Std.Html.Layout.Sizing;
+namespace HyperText.Layout.Sizing;
 
 // The size of a box as far as it is known before the layout of its content.
 internal readonly struct BoxGeometry

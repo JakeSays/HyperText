@@ -1,13 +1,13 @@
 using System;
-using Std.Html.Dom;
-using Std.Html.Editing.History;
-using Std.Html.Editing.Images;
-using Std.Html.Editing.Output;
-using Std.Html.Editing.Paragraphs;
-using Std.Html.Editing.Typing;
-using Std.Html.Style;
+using HyperText.Dom;
+using HyperText.Editing.History;
+using HyperText.Editing.Images;
+using HyperText.Editing.Output;
+using HyperText.Editing.Paragraphs;
+using HyperText.Editing.Typing;
+using HyperText.Style;
 
-namespace Std.Html.Editing.Commands;
+namespace HyperText.Editing.Commands;
 
 // Changes a document with commands that can be reversed.
 internal sealed class DocumentEditor : IDisposable

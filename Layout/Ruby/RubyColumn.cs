@@ -3,10 +3,10 @@
 // found in the LICENSE file.
 // Modifications Copyright (c) Jake Helfert.
 
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Inline;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Inline;
 
-namespace Std.Html.Layout.Ruby;
+namespace HyperText.Layout.Ruby;
 
 // A piece of base text together with its annotation, as a part of a line. Both of them are lines of their own, and the wider one decides about
 // the width. See https://drafts.csswg.org/css-ruby/#ruby-layout.

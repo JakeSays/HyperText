@@ -3,11 +3,11 @@
 // found in the LICENSE file.
 // Modifications Copyright (c) Jake Helfert.
 
-using Std.Html.Layout.Fragments;
-using Std.Html.Layout.Styles;
-using Std.Html.Style;
+using HyperText.Layout.Fragments;
+using HyperText.Layout.Styles;
+using HyperText.Style;
 
-namespace Std.Html.Layout.Blocks;
+namespace HyperText.Layout.Blocks;
 
 // Counts the lines of a block with "-webkit-line-clamp" and of the blocks inside. The last line within the limit ends with an ellipsis, and
 // everything after this line does not count for the height of the block.

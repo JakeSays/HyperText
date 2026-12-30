@@ -5,10 +5,10 @@
 
 using System;
 using System.Numerics;
-using Std.Html.Painting.Display;
-using Std.Html.Painting.Geometry;
+using HyperText.Painting.Display;
+using HyperText.Painting.Geometry;
 
-namespace Std.Html.Painting.Scrolling;
+namespace HyperText.Painting.Scrolling;
 
 // Draws the two short lines in the corner of a box that the user can make larger, for example of a text area.
 internal static class ResizerPainter

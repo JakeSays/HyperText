@@ -1,4 +1,4 @@
-namespace Std.Html.Dom.Svg;
+namespace HyperText.Dom.Svg;
 
 /// <summary>How large an image is if its proportions are different from those of the available area.</summary>
 public enum SvgScaling

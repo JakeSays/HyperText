@@ -1,4 +1,4 @@
-namespace Std.Html.Controls.Menus;
+namespace HyperText.Controls.Menus;
 
 /// <summary>The words in the context menus. They are in English unless the host changes them.</summary>
 public sealed class MenuLabels

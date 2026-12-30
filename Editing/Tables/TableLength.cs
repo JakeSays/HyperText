@@ -1,9 +1,9 @@
 using System;
 using System.Globalization;
-using Std.Html.Dom;
-using Std.Html.Editing.Formats;
+using HyperText.Dom;
+using HyperText.Editing.Formats;
 
-namespace Std.Html.Editing.Tables;
+namespace HyperText.Editing.Tables;
 
 // The width of a table, a column or a cell, such as "50%" or "100px". Other values such as "auto" do not have a number.
 internal readonly struct TableLength

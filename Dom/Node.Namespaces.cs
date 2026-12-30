@@ -1,4 +1,4 @@
-namespace Std.Html.Dom;
+namespace HyperText.Dom;
 
 // Namespace declarations, such as xmlns:svg="…", only have a meaning in XML. The HTML parser ignores them.
 public abstract partial class Node

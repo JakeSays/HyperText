@@ -1,11 +1,11 @@
 using System.Drawing;
-using Std.Html.Editing.Commands;
-using Std.Html.Editing.Formats;
-using Std.Html.Editing.Paragraphs;
-using Std.Html.Editing.State;
+using HyperText.Editing.Commands;
+using HyperText.Editing.Formats;
+using HyperText.Editing.Paragraphs;
+using HyperText.Editing.State;
 using Xunit;
 
-namespace Std.Html.Editing.Tests.Formats;
+namespace HyperText.Editing.Tests.Formats;
 
 // A quote with its original CSS has style sheets, and their rules can work against a command.
 public sealed class StyleSheetTests

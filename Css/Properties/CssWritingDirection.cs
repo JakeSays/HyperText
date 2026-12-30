@@ -1,6 +1,6 @@
 using System;
 
-namespace Std.Html.Css.Properties;
+namespace HyperText.Css.Properties;
 
 // How the lines of a block follow each other, and how the text runs in them.
 internal readonly struct CssWritingDirection : IEquatable<CssWritingDirection>

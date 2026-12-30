@@ -5,12 +5,12 @@ using System;
 using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Linq;
-using Std.Html.Idl.Diagnostics;
-using Std.Html.Idl.Semantics;
-using Std.Html.Idl.Syntax;
-using Std.Html.Idl.Text;
+using HyperText.Idl.Diagnostics;
+using HyperText.Idl.Semantics;
+using HyperText.Idl.Syntax;
+using HyperText.Idl.Text;
 
-namespace Std.Html.Idl.SemanticAnalysis;
+namespace HyperText.Idl.SemanticAnalysis;
 
 /// <summary>
 /// Turns a set of parsed documents into one <see cref="Compilation"/>: names bound, conditionals

@@ -1,12 +1,12 @@
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
-using Std.Html.Layout.Boxes;
-using Std.Html.Layout.Fragments;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Scrolling;
-using Std.Html.Layout.Styles;
+using HyperText.Layout.Boxes;
+using HyperText.Layout.Fragments;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Scrolling;
+using HyperText.Layout.Styles;
 
-namespace Std.Html.Painting.ScrollMarks;
+namespace HyperText.Painting.ScrollMarks;
 
 // Finds the current places of certain nodes in a box that scrolls. The coordinates are those of the page.
 internal sealed class ContentAreaFinder

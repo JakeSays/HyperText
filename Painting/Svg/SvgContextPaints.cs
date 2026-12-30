@@ -1,8 +1,8 @@
 using System.Numerics;
-using Std.Html.Css;
-using Std.Html.Css.Values;
+using HyperText.Css;
+using HyperText.Css.Values;
 
-namespace Std.Html.Painting.Svg;
+namespace HyperText.Painting.Svg;
 
 // What the words "context-fill" and "context-stroke" stand for in a symbol or a copy: the colors of the element that displays it.
 internal sealed class SvgContextPaints

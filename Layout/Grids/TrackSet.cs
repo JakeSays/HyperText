@@ -3,10 +3,10 @@
 // found in the LICENSE file.
 // Modifications Copyright (c) Jake Helfert.
 
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Styles;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Styles;
 
-namespace Std.Html.Layout.Grids;
+namespace HyperText.Layout.Grids;
 
 // Tracks that always get the same size, while the grid looks for it. All sizes are those of the whole set.
 internal sealed class TrackSet

@@ -1,4 +1,4 @@
-namespace Std.Html.Dom.Svg;
+namespace HyperText.Dom.Svg;
 
 /// <summary>The direction of a marker.</summary>
 public enum SvgMarkerOrientation

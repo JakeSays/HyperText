@@ -1,7 +1,7 @@
-using Std.Html.Editing.Content;
-using Std.Html.Editing.History;
+using HyperText.Editing.Content;
+using HyperText.Editing.History;
 
-namespace Std.Html.Editing.Commands;
+namespace HyperText.Editing.Commands;
 
 // A command that changes the content as one step of the history
 internal abstract class ContentCommand : EditCommand

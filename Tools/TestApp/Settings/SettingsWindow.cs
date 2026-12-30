@@ -6,9 +6,9 @@ using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Layout;
 using Avalonia.Media;
-using Std.Html.Controls.Html;
+using HyperText.Controls.Html;
 
-namespace Std.Html.TestApp.Settings;
+namespace HyperText.TestApp.Settings;
 
 // The font for text that does not have one, and the limits
 internal sealed class SettingsWindow : Window

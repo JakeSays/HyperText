@@ -1,9 +1,9 @@
 using System.Text;
-using Std.Html.Dom.Addresses;
-using Std.Html.Dom.Elements;
-using Std.Html.Dom.Forms;
+using HyperText.Dom.Addresses;
+using HyperText.Dom.Elements;
+using HyperText.Dom.Forms;
 
-namespace Std.Html.Dom;
+namespace HyperText.Dom;
 
 // Finds the direction of a text from the "dir" attributes and, where they say "auto", from the text itself.
 internal static class DirectionRules

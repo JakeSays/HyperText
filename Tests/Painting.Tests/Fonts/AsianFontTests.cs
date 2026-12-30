@@ -1,10 +1,10 @@
 using System.Linq;
 using System.Text;
-using Std.Html.Layout.Text;
-using Std.Html.Painting.Text;
+using HyperText.Layout.Text;
+using HyperText.Painting.Text;
 using Xunit;
 
-namespace Std.Html.Painting.Tests.Fonts;
+namespace HyperText.Painting.Tests.Fonts;
 
 // Japanese text with a font of 20 pixels, in which each ideograph is a square
 public sealed class AsianFontTests

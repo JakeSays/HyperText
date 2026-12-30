@@ -1,9 +1,9 @@
 using System;
 using System.Globalization;
 using System.Text;
-using Std.Html.Dom.Elements;
+using HyperText.Dom.Elements;
 
-namespace Std.Html.Dom.Forms;
+namespace HyperText.Dom.Forms;
 
 // Collects what the fields of a form contain at the moment.
 internal sealed class FormDataCollector

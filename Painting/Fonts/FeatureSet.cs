@@ -1,9 +1,9 @@
 using System.Collections.Generic;
 using System.Collections.Immutable;
 using HarfBuzzSharp;
-using Std.Html.Css;
+using HyperText.Css;
 
-namespace Std.Html.Painting.Fonts;
+namespace HyperText.Painting.Fonts;
 
 // The features of a font for horizontal and for vertical lines. Some of them have two names in font files.
 internal sealed class FeatureSet

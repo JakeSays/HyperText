@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 
-namespace Std.Html.CodeGenerator;
+namespace HyperText.CodeGenerator;
 
 // Generates the method that finds the entry for a name from its characters. The method is a state machine: a switch
 // on the length, then switches on single characters until one candidate is left, then a comparison of the remaining

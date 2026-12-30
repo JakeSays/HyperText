@@ -1,4 +1,4 @@
-namespace Std.Html.Painting.Display;
+namespace HyperText.Painting.Display;
 
 // A place in a display list that is not complete yet
 internal readonly struct DisplayListMark

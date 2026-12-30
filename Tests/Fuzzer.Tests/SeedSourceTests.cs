@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using Xunit;
 
-namespace Std.Html.Fuzzer.Tests;
+namespace HyperText.Fuzzer.Tests;
 
 public sealed class SeedSourceTests : IDisposable
 {

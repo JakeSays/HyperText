@@ -1,8 +1,8 @@
 using System.Collections.Generic;
-using Std.Html.Css.Conditions;
-using Std.Html.Dom;
+using HyperText.Css.Conditions;
+using HyperText.Dom;
 
-namespace Std.Html.Style.Containers;
+namespace HyperText.Style.Containers;
 
 // An element that the styles of others depend on
 internal sealed class ContainerState

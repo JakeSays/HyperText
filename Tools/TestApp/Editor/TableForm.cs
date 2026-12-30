@@ -1,10 +1,10 @@
 using System.Collections.Generic;
 using Avalonia.Controls;
-using Std.Html.Controls.Editor;
-using Std.Html.Editing.Commands;
+using HyperText.Controls.Editor;
+using HyperText.Editing.Commands;
 using Color = System.Drawing.Color;
 
-namespace Std.Html.TestApp.Editor;
+namespace HyperText.TestApp.Editor;
 
 // Inserts a table, or changes the one with the caret.
 internal sealed class TableForm : FlyoutForm

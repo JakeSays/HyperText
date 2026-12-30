@@ -4,12 +4,12 @@
 // Modifications Copyright (c) Jake Helfert.
 
 using System;
-using Std.Html.Layout.Constraints;
-using Std.Html.Layout.Floats;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Inline;
+using HyperText.Layout.Constraints;
+using HyperText.Layout.Floats;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Inline;
 
-namespace Std.Html.Layout.Balancing;
+namespace HyperText.Layout.Balancing;
 
 // Finds the smallest width with which a paragraph still has the same number of lines. The lines then have about the same length. This is the way for
 // content that the other algorithm does not support, such as a line that is too long for the available width.

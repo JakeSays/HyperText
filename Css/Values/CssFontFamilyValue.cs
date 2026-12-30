@@ -1,9 +1,9 @@
 using System;
 using System.Text;
-using Std.Html.Css.Properties;
-using Std.Html.Css.Syntax;
+using HyperText.Css.Properties;
+using HyperText.Css.Syntax;
 
-namespace Std.Html.Css.Values;
+namespace HyperText.Css.Values;
 
 // The name of a font, such as "Times New Roman". The names of generic fonts are keywords instead.
 internal sealed class CssFontFamilyValue : CssValue

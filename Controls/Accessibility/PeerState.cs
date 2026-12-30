@@ -1,7 +1,7 @@
 using Avalonia.Automation;
 using Avalonia.Automation.Provider;
 
-namespace Std.Html.Controls.Accessibility;
+namespace HyperText.Controls.Accessibility;
 
 // The state of an element at the time of the last update, which programs know about. The document only contains the current state.
 internal sealed class PeerState

@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace Std.Html.Dom.XPath;
+namespace HyperText.Dom.XPath;
 
 // Sorts nodes of the same tree.
 internal static class XPathNodeOrder

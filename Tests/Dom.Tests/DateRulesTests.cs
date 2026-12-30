@@ -1,9 +1,9 @@
 using System;
 using System.Globalization;
-using Std.Html.Dom.Forms;
+using HyperText.Dom.Forms;
 using Xunit;
 
-namespace Std.Html.Dom.Tests;
+namespace HyperText.Dom.Tests;
 
 public sealed class DateRulesTests
 {

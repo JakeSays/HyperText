@@ -1,6 +1,6 @@
 using System;
 
-namespace Std.Html.Dom;
+namespace HyperText.Dom;
 
 /// <summary>A node whose content is a string: text, a comment or a processing instruction.</summary>
 public abstract class CharacterData : Node

@@ -1,8 +1,8 @@
-using Std.Html.Dom.Svg;
-using Std.Html.Layout.Styles;
-using Std.Html.Style;
+using HyperText.Dom.Svg;
+using HyperText.Layout.Styles;
+using HyperText.Style;
 
-namespace Std.Html.Layout.Boxes;
+namespace HyperText.Layout.Boxes;
 
 // Finds the natural size of an SVG image. The rest of the layout happens in the coordinates of the image.
 internal static class SvgContent

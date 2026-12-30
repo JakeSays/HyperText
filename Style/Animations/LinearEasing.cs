@@ -1,4 +1,4 @@
-namespace Std.Html.Style.Animations;
+namespace HyperText.Style.Animations;
 
 // The same speed all the time
 internal sealed class LinearEasing : EasingFunction

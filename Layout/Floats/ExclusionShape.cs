@@ -1,7 +1,7 @@
 using System;
-using Std.Html.Layout.Geometry;
+using HyperText.Layout.Geometry;
 
-namespace Std.Html.Layout.Floats;
+namespace HyperText.Layout.Floats;
 
 // The shape of a floating box and its place inside of the area with the margins
 internal sealed class ExclusionShape : IEquatable<ExclusionShape>

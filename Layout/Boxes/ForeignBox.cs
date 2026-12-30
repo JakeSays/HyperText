@@ -1,8 +1,8 @@
 using System.Numerics;
-using Std.Html.Layout.Fragments;
-using Std.Html.Layout.Geometry;
+using HyperText.Layout.Fragments;
+using HyperText.Layout.Geometry;
 
-namespace Std.Html.Layout.Boxes;
+namespace HyperText.Layout.Boxes;
 
 // The place of the HTML in an SVG image, which is the content of the element "foreignObject".
 internal readonly struct ForeignBox

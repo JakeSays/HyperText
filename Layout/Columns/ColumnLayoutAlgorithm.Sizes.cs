@@ -3,13 +3,13 @@
 // found in the LICENSE file.
 // Modifications Copyright (c) Jake Helfert.
 
-using Std.Html.Css;
-using Std.Html.Layout.Fragmentation;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Sizing;
-using Std.Html.Layout.Styles;
+using HyperText.Css;
+using HyperText.Layout.Fragmentation;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Sizing;
+using HyperText.Layout.Styles;
 
-namespace Std.Html.Layout.Columns;
+namespace HyperText.Layout.Columns;
 
 // Finds the height of the columns and of the rows.
 internal sealed partial class ColumnLayoutAlgorithm

@@ -4,13 +4,13 @@
 // Modifications Copyright (c) Jake Helfert.
 
 using System;
-using Std.Html.Css;
-using Std.Html.Css.Properties;
-using Std.Html.Layout.Fragments;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Styles;
+using HyperText.Css;
+using HyperText.Css.Properties;
+using HyperText.Layout.Fragments;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Styles;
 
-namespace Std.Html.Layout.Absolute;
+namespace HyperText.Layout.Absolute;
 
 // Finds the position of an absolute box in one of the two directions. The coordinates are those of the box itself.
 internal struct OutOfFlowAxis

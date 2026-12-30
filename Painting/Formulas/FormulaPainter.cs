@@ -4,12 +4,12 @@
 // Modifications Copyright (c) Jake Helfert.
 
 using System.Numerics;
-using Std.Html.Layout.Formulas;
-using Std.Html.Layout.Geometry;
-using Std.Html.Painting.Display;
-using Std.Html.Painting.Geometry;
+using HyperText.Layout.Formulas;
+using HyperText.Layout.Geometry;
+using HyperText.Painting.Display;
+using HyperText.Painting.Geometry;
 
-namespace Std.Html.Painting.Formulas;
+namespace HyperText.Painting.Formulas;
 
 // Draws the lines of fractions and roots, and the large operators.
 internal static class FormulaPainter

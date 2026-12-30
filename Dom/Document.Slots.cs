@@ -1,7 +1,7 @@
 using System;
-using Std.Html.Dom.Elements;
+using HyperText.Dom.Elements;
 
-namespace Std.Html.Dom;
+namespace HyperText.Dom;
 
 // Tells the slots of shadow trees about changes. A document that lacks shadow roots skips all of this.
 public sealed partial class Document

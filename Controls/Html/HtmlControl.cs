@@ -3,16 +3,16 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Layout;
 using Avalonia.Media;
-using Std.Html.Controls.Editor;
-using Std.Html.Controls.Fields;
-using Std.Html.Controls.Viewer;
-using Std.Html.Dom;
-using Std.Html.Layout.Scrolling;
-using Std.Html.Painting.Display;
-using Std.Html.Painting.Pages;
-using ResourceProvider = Std.Html.Painting.Loading.ResourceProvider;
+using HyperText.Controls.Editor;
+using HyperText.Controls.Fields;
+using HyperText.Controls.Viewer;
+using HyperText.Dom;
+using HyperText.Layout.Scrolling;
+using HyperText.Painting.Display;
+using HyperText.Painting.Pages;
+using ResourceProvider = HyperText.Painting.Loading.ResourceProvider;
 
-namespace Std.Html.Controls.Html;
+namespace HyperText.Controls.Html;
 
 /// <summary>
 /// The common base of <see cref="HtmlViewer" /> and <see cref="HtmlEditor" />. It displays an HTML document, for example an

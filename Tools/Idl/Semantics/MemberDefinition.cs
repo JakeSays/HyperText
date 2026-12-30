@@ -1,9 +1,9 @@
 // Copyright (c) Jake Helfert
 // Licensed under the MIT License.
 
-using Std.Html.Idl.Text;
+using HyperText.Idl.Text;
 
-namespace Std.Html.Idl.Semantics;
+namespace HyperText.Idl.Semantics;
 
 /// <summary>
 /// A member of an interface, mixin, namespace or callback interface.

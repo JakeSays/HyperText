@@ -26,9 +26,9 @@
 // Modifications Copyright (c) Jake Helfert.
 
 using System.Diagnostics;
-using Std.Html.Dom;
+using HyperText.Dom;
 
-namespace Std.Html.Parsing;
+namespace HyperText.Parsing;
 
 // The end tags of the mode InBody. Captions, table cells and misplaced table content follow these rules too.
 internal sealed partial class HtmlTreeBuilder

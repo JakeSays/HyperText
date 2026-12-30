@@ -2,11 +2,11 @@ using System.Collections.Generic;
 using System.Globalization;
 using Avalonia;
 using Avalonia.Media;
-using Std.Html.Dom;
-using Std.Html.Layout.Positions;
-using Std.Html.Painting.Pages;
+using HyperText.Dom;
+using HyperText.Layout.Positions;
+using HyperText.Painting.Pages;
 
-namespace Std.Html.Controls.Html;
+namespace HyperText.Controls.Html;
 
 // Searching text in the message
 public abstract partial class HtmlControl

@@ -1,7 +1,7 @@
 using System.Collections.Generic;
-using Std.Html.Dom.Elements;
+using HyperText.Dom.Elements;
 
-namespace Std.Html.Editing.Tables;
+namespace HyperText.Editing.Tables;
 
 // A "col" element, or a "colgroup" element that does not contain any of them
 internal sealed class GridColumn

@@ -7,7 +7,7 @@ using MailKit;
 using MailKit.Net.Imap;
 using MailKit.Security;
 
-namespace Std.Html.MailDownloader;
+namespace HyperText.MailDownloader;
 
 internal static class FailureReason
 {

@@ -1,8 +1,8 @@
 using System.Numerics;
-using Std.Html.Css.Colors;
+using HyperText.Css.Colors;
 using Xunit;
 
-namespace Std.Html.Css.Tests;
+namespace HyperText.Css.Tests;
 
 public sealed class CssColorTests
 {

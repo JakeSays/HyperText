@@ -1,6 +1,6 @@
 using System.Text;
 
-namespace Std.Html.Layout.Lists;
+namespace HyperText.Layout.Lists;
 
 // Writes numbers in scripts with rules of their own, as the standard "CSS Counter Styles" describes them.
 internal static class ScriptNumbers

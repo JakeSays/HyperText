@@ -1,9 +1,9 @@
 using System;
 using System.Numerics;
-using Std.Html.Layout.Positions;
-using Std.Html.Painting.Display;
+using HyperText.Layout.Positions;
+using HyperText.Painting.Display;
 
-namespace Std.Html.Painting.Pages;
+namespace HyperText.Painting.Pages;
 
 // The colors of marked texts. They are drawn on top of the page, so they have to be partly transparent.
 internal sealed class MarkColors

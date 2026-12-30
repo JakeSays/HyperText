@@ -7,21 +7,21 @@ using Avalonia.Interactivity;
 using Avalonia.Layout;
 using Avalonia.Platform.Storage;
 using Avalonia.VisualTree;
-using Std.Html.Controls.Fields;
-using Std.Html.Controls.Html;
-using Std.Html.Dom;
-using Std.Html.Dom.Elements;
-using Std.Html.Dom.Forms;
-using Std.Html.Editing.Carets;
-using Std.Html.Editing.Fields;
-using Std.Html.Layout.Forms;
-using Std.Html.Layout.Positions;
-using Std.Html.Painting.Display;
-using Std.Html.Style.Selectors;
+using HyperText.Controls.Fields;
+using HyperText.Controls.Html;
+using HyperText.Dom;
+using HyperText.Dom.Elements;
+using HyperText.Dom.Forms;
+using HyperText.Editing.Carets;
+using HyperText.Editing.Fields;
+using HyperText.Layout.Forms;
+using HyperText.Layout.Positions;
+using HyperText.Painting.Display;
+using HyperText.Style.Selectors;
 using DataTransfer = Avalonia.Input.DataTransfer;
-using InputElement = Std.Html.Dom.Elements.InputElement;
+using InputElement = HyperText.Dom.Elements.InputElement;
 
-namespace Std.Html.Controls.Viewer;
+namespace HyperText.Controls.Viewer;
 
 // Dropping files and text on form fields, and dragging the selected text of a field to another place
 public sealed partial class HtmlViewer

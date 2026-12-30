@@ -1,9 +1,9 @@
-using Std.Html.Dom.Elements;
-using Std.Html.Dom.Forms;
-using Std.Html.Dom.MathMl;
-using Std.Html.Dom.Svg;
+using HyperText.Dom.Elements;
+using HyperText.Dom.Forms;
+using HyperText.Dom.MathMl;
+using HyperText.Dom.Svg;
 
-namespace Std.Html.Dom.Focus;
+namespace HyperText.Dom.Focus;
 
 // Which elements can have the focus. Whether a style sheet hides an element does not count here.
 internal static class FocusRules

@@ -3,17 +3,17 @@
 // found in the LICENSE file.
 // Modifications Copyright (c) Jake Helfert.
 
-using Std.Html.Css;
-using Std.Html.Css.Colors;
-using Std.Html.Css.Values;
-using Std.Html.Dom;
-using Std.Html.Dom.Elements;
-using Std.Html.Layout.Boxes;
-using Std.Html.Layout.Fragments;
-using Std.Html.Painting.Display;
-using Std.Html.Style.Selectors;
+using HyperText.Css;
+using HyperText.Css.Colors;
+using HyperText.Css.Values;
+using HyperText.Dom;
+using HyperText.Dom.Elements;
+using HyperText.Layout.Boxes;
+using HyperText.Layout.Fragments;
+using HyperText.Painting.Display;
+using HyperText.Style.Selectors;
 
-namespace Std.Html.Painting.Forms;
+namespace HyperText.Painting.Forms;
 
 // Finds the colors of a form field or of a part of it, which depend on its state and on the accent color of the document.
 internal static class ControlColorFinder

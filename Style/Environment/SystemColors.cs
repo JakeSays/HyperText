@@ -1,8 +1,8 @@
 using System;
-using Std.Html.Css;
-using Std.Html.Css.Colors;
+using HyperText.Css;
+using HyperText.Css.Colors;
 
-namespace Std.Html.Style.Environment;
+namespace HyperText.Style.Environment;
 
 // The colors of the host for words such as "canvas". The defaults are those of Chromium, for a light and a dark page.
 internal sealed class SystemColors

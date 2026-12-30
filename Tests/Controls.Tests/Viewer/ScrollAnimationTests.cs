@@ -6,7 +6,7 @@ using Avalonia.Media;
 using Avalonia.Threading;
 using Xunit;
 
-namespace Std.Html.Controls.Tests.Viewer;
+namespace HyperText.Controls.Tests.Viewer;
 
 // Animations that follow the scroll position of the container around the viewer
 public sealed class ScrollAnimationTests

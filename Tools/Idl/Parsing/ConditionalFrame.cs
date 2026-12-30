@@ -2,9 +2,9 @@
 // Licensed under the MIT License.
 
 using System.Collections.Generic;
-using Std.Html.Idl.Syntax;
+using HyperText.Idl.Syntax;
 
-namespace Std.Html.Idl.Parsing;
+namespace HyperText.Idl.Parsing;
 
 /// <summary>
 /// One open <c>#if</c> chain while parsing. Entering a later branch rewinds the guard list to

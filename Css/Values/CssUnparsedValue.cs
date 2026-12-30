@@ -1,6 +1,6 @@
 using System.Text;
 
-namespace Std.Html.Css.Values;
+namespace HyperText.Css.Values;
 
 // The original text of a value. Custom properties always have one. Other properties have one if the value contains a function
 // that needs an element, such as "var()".

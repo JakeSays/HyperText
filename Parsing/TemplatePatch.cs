@@ -4,10 +4,10 @@
 // Modifications Copyright (c) Jake Helfert.
 
 using System.Collections.Generic;
-using Std.Html.Dom;
-using Std.Html.Dom.Elements;
+using HyperText.Dom;
+using HyperText.Dom.Elements;
 
-namespace Std.Html.Parsing;
+namespace HyperText.Parsing;
 
 // The effect of a template with a "for" attribute. Its content does not stay in the template. It goes to the marker
 // that has the same name, such as <?marker name="a">, or replaces everything between <?start name="a"> and <?end>.

@@ -1,6 +1,6 @@
 // CodeGenerator produced this file from html.idl and ElementClasses.txt. Change them and run the tool again.
 
-namespace Std.Html.Dom.Elements;
+namespace HyperText.Dom.Elements;
 
 /// <summary>A list of options to choose from.</summary>
 public sealed partial class SelectElement : FormFieldElement

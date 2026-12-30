@@ -1,6 +1,6 @@
 using System.Collections.Immutable;
 
-namespace Std.Html.Painting.Images.Avif;
+namespace HyperText.Painting.Images.Avif;
 
 // Tells how to turn a picture into the one for another kind of screen. A second picture contains the numbers for the pixels. The format is
 // that of the standard ISO 21496-1.

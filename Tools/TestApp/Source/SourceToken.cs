@@ -1,6 +1,6 @@
-using Std.Html.Parsing;
+using HyperText.Parsing;
 
-namespace Std.Html.TestApp.Source;
+namespace HyperText.TestApp.Source;
 
 // A piece of markup exactly as it is in the source
 internal sealed class SourceToken

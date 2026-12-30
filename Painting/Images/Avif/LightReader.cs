@@ -2,7 +2,7 @@ using System;
 using System.Numerics;
 using SkiaSharp;
 
-namespace Std.Html.Painting.Images.Avif;
+namespace HyperText.Painting.Images.Avif;
 
 // Turns the numbers of a picture into the light that they stand for. The results are red, green and blue of the standard ITU-R BT.2020, and
 // 1 is white.

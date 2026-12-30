@@ -2,13 +2,13 @@ using System;
 using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Numerics;
-using Std.Html.Layout.Geometry;
-using Std.Html.Painting.Display;
-using Std.Html.Painting.Fonts;
-using Std.Html.Painting.Text;
-using Std.Html.Style.Values;
+using HyperText.Layout.Geometry;
+using HyperText.Painting.Display;
+using HyperText.Painting.Fonts;
+using HyperText.Painting.Text;
+using HyperText.Style.Values;
 
-namespace Std.Html.Painting.Svg;
+namespace HyperText.Painting.Svg;
 
 // Draws the lines below, above and through the letters of an SVG text. They can have gradients and outlines like the letters.
 internal sealed class SvgDecorationPainter

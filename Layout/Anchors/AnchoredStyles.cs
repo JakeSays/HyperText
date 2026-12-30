@@ -1,7 +1,7 @@
-using Std.Html.Dom;
-using Std.Html.Layout.Boxes;
+using HyperText.Dom;
+using HyperText.Layout.Boxes;
 
-namespace Std.Html.Layout.Anchors;
+namespace HyperText.Layout.Anchors;
 
 // Tells the style engine about the places beside anchors, because children can inherit them.
 internal static class AnchoredStyles

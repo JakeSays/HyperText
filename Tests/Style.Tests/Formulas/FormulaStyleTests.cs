@@ -1,6 +1,6 @@
 using Xunit;
 
-namespace Std.Html.Style.Tests.Formulas;
+namespace HyperText.Style.Tests.Formulas;
 
 public sealed class FormulaStyleTests
 {

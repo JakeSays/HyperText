@@ -1,6 +1,6 @@
 using System.Text.Json;
 
-namespace Std.Html.MailDownloader;
+namespace HyperText.MailDownloader;
 
 internal static class JsonElementExtensions
 {

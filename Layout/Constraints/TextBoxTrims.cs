@@ -1,6 +1,6 @@
 using System;
 
-namespace Std.Html.Layout.Constraints;
+namespace HyperText.Layout.Constraints;
 
 // Which lines lose the space above or below their letters because of the property "text-box-trim".
 [Flags]

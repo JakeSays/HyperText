@@ -1,13 +1,13 @@
 using System;
 using System.Collections.Generic;
 using System.Numerics;
-using Std.Html.Dom;
-using Std.Html.Dom.Elements;
-using Std.Html.Layout.Geometry;
-using Std.Html.Painting.Geometry;
-using Std.Html.Painting.Skia;
+using HyperText.Dom;
+using HyperText.Dom.Elements;
+using HyperText.Layout.Geometry;
+using HyperText.Painting.Geometry;
+using HyperText.Painting.Skia;
 
-namespace Std.Html.Painting.Pages;
+namespace HyperText.Painting.Pages;
 
 // Finds the link at a point of an image with the attribute "usemap", as the HTML standard describes it.
 internal static class ImageMaps

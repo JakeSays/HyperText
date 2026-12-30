@@ -1,8 +1,8 @@
 using System;
 using System.Threading;
-using Std.Html.Painting.Display;
+using HyperText.Painting.Display;
 
-namespace Std.Html.Painting.Images;
+namespace HyperText.Painting.Images;
 
 // The drawing of an SVG file for one size. The thread of the user interface replaces the steps while the file moves, and the one that draws the page
 // uses them.

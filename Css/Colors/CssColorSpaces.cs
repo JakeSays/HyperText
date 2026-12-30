@@ -6,7 +6,7 @@
 using System;
 using System.Collections.Immutable;
 
-namespace Std.Html.Css.Colors;
+namespace HyperText.Css.Colors;
 
 // The properties of the color spaces.
 internal static class CssColorSpaces

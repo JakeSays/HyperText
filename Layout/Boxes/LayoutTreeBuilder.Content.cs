@@ -1,20 +1,20 @@
 using System;
 using System.Numerics;
 using System.Text;
-using Std.Html.Css;
-using Std.Html.Css.Selectors;
-using Std.Html.Css.Values;
-using Std.Html.Dom;
-using Std.Html.Dom.Elements;
-using Std.Html.Layout.Blocks;
-using Std.Html.Layout.Forms;
-using Std.Html.Layout.Lists;
-using Std.Html.Layout.Pagination;
-using Std.Html.Style;
-using Std.Html.Style.Anchors;
-using Std.Html.Style.Values;
+using HyperText.Css;
+using HyperText.Css.Selectors;
+using HyperText.Css.Values;
+using HyperText.Dom;
+using HyperText.Dom.Elements;
+using HyperText.Layout.Blocks;
+using HyperText.Layout.Forms;
+using HyperText.Layout.Lists;
+using HyperText.Layout.Pagination;
+using HyperText.Style;
+using HyperText.Style.Anchors;
+using HyperText.Style.Values;
 
-namespace Std.Html.Layout.Boxes;
+namespace HyperText.Layout.Boxes;
 
 // The content that comes from style sheets: "::before", "::after", and the markers of list items.
 internal sealed partial class LayoutTreeBuilder

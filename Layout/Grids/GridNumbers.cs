@@ -1,7 +1,7 @@
 using System;
-using Std.Html.Css.Values;
+using HyperText.Css.Values;
 
-namespace Std.Html.Layout.Grids;
+namespace HyperText.Layout.Grids;
 
 // The whole numbers in the properties of a grid
 internal static class GridNumbers

@@ -6,13 +6,13 @@
 using System;
 using System.Linq;
 using System.Numerics;
-using Std.Html.Css;
-using Std.Html.Css.Colors;
-using Std.Html.Css.Values;
-using Std.Html.Dom.Svg;
-using Std.Html.Painting.Display;
+using HyperText.Css;
+using HyperText.Css.Colors;
+using HyperText.Css.Values;
+using HyperText.Dom.Svg;
+using HyperText.Painting.Display;
 
-namespace Std.Html.Painting.Svg;
+namespace HyperText.Painting.Svg;
 
 // Finds the colors for the properties "fill" and "stroke".
 internal sealed class SvgFillFactory

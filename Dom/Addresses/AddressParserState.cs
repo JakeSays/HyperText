@@ -1,4 +1,4 @@
-namespace Std.Html.Dom.Addresses;
+namespace HyperText.Dom.Addresses;
 
 // The states of the parser in the URL Standard, with the same meaning.
 internal enum AddressParserState

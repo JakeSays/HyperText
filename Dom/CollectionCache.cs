@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 
-namespace Std.Html.Dom;
+namespace HyperText.Dom;
 
 // Returns the same live collection for each request, so that its last position is still known in a loop such as
 // "for (…) { element.ChildNodes[i] }". A collection lives as long as its node.

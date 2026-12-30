@@ -1,13 +1,13 @@
 using System.Collections.Immutable;
 using System.Numerics;
-using Std.Html.Css.Colors;
-using Std.Html.Css.Values;
-using Std.Html.Layout.Styles;
-using Std.Html.Painting.Display;
-using Std.Html.Style;
-using Std.Html.Style.Values;
+using HyperText.Css.Colors;
+using HyperText.Css.Values;
+using HyperText.Layout.Styles;
+using HyperText.Painting.Display;
+using HyperText.Style;
+using HyperText.Style.Values;
 
-namespace Std.Html.Painting.Boxes;
+namespace HyperText.Painting.Boxes;
 
 // A shadow of a box or of text
 internal readonly struct Shadow

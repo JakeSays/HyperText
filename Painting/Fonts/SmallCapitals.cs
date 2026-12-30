@@ -5,9 +5,9 @@
 
 using System;
 using HarfBuzzSharp;
-using Std.Html.Css;
+using HyperText.Css;
 
-namespace Std.Html.Painting.Fonts;
+namespace HyperText.Painting.Fonts;
 
 // How a font displays the property "font-variant-caps" for a script. Many fonts lack the glyphs for it. The features for a similar value then replace
 // them, or else usual capital letters in a smaller size.

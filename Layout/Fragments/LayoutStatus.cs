@@ -1,4 +1,4 @@
-namespace Std.Html.Layout.Fragments;
+namespace HyperText.Layout.Fragments;
 
 internal enum LayoutStatus : byte
 {

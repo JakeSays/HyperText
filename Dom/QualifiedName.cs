@@ -1,4 +1,4 @@
-namespace Std.Html.Dom;
+namespace HyperText.Dom;
 
 // A name such as "svg:circle", split at the colon and checked against its namespace.
 internal readonly struct QualifiedName

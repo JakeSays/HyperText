@@ -6,7 +6,7 @@
 using System;
 using System.Text;
 
-namespace Std.Html.Layout.Formulas;
+namespace HyperText.Layout.Formulas;
 
 // Finds the category of an operator in the dictionary of the standard "MathML Core".
 internal static class OperatorDictionary

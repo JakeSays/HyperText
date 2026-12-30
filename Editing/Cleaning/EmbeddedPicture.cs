@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
-using Std.Html.Dom;
-using Std.Html.Dom.Elements;
+using HyperText.Dom;
+using HyperText.Dom.Elements;
 
-namespace Std.Html.Editing.Cleaning;
+namespace HyperText.Editing.Cleaning;
 
 // A picture in an "object" or "embed" becomes a usual image in the copy, because most mail programs do not display these elements.
 internal static class EmbeddedPicture

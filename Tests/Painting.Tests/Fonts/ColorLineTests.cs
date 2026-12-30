@@ -1,8 +1,8 @@
+using HyperText.Painting.Fonts.Colors;
 using SkiaSharp;
-using Std.Html.Painting.Fonts.Colors;
 using Xunit;
 
-namespace Std.Html.Painting.Tests.Fonts;
+namespace HyperText.Painting.Tests.Fonts;
 
 // Gradients whose numbers are unusual. A font from a message can contain anything.
 public sealed class ColorLineTests

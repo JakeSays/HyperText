@@ -1,8 +1,8 @@
 using System;
-using Std.Html.Layout.Dictionaries;
-using Std.Html.Layout.Positions;
+using HyperText.Layout.Dictionaries;
+using HyperText.Layout.Positions;
 
-namespace Std.Html.Layout.Text;
+namespace HyperText.Layout.Text;
 
 // Finds words in a text, with the rules of the Unicode standard.
 internal static class WordRules

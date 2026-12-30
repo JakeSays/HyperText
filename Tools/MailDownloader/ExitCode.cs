@@ -1,4 +1,4 @@
-namespace Std.Html.MailDownloader;
+namespace HyperText.MailDownloader;
 
 internal enum ExitCode
 {

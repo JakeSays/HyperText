@@ -1,14 +1,14 @@
 using System;
 using System.Linq;
 using System.Threading;
-using Std.Html.Layout.Boxes;
-using Std.Html.Layout.Geometry;
-using Std.Html.Parsing;
-using Std.Html.Style;
-using Std.Html.Style.Environment;
+using HyperText.Layout.Boxes;
+using HyperText.Layout.Geometry;
+using HyperText.Parsing;
+using HyperText.Style;
+using HyperText.Style.Environment;
 using Xunit;
 
-namespace Std.Html.Layout.Tests;
+namespace HyperText.Layout.Tests;
 
 // The host can stop the work on a long message at any time.
 public sealed class CancellationTests

@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Threading;
 using SkiaSharp;
 
-namespace Std.Html.Painting.Fonts;
+namespace HyperText.Painting.Fonts;
 
 // The fonts of the system. The search for a font is slow, so all documents share one library.
 internal sealed class FontLibrary

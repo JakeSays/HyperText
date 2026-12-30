@@ -1,7 +1,7 @@
 using System.Text;
-using Std.Html.Css.Values;
+using HyperText.Css.Values;
 
-namespace Std.Html.Css.Conditions;
+namespace HyperText.Css.Conditions;
 
 // Compares two or three values in the style of a container, such as "10px < --size < 20px".
 internal sealed class CssStyleRangeTest : CssCondition

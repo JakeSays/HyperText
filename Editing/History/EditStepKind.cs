@@ -1,4 +1,4 @@
-namespace Std.Html.Editing.History;
+namespace HyperText.Editing.History;
 
 // Which steps can join the one before them, so that the user reverses all of them at once.
 internal enum EditStepKind

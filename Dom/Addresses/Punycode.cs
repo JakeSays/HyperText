@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace Std.Html.Dom.Addresses;
+namespace HyperText.Dom.Addresses;
 
 // Represents the letters of any language with ASCII characters, as RFC 3492 defines it.
 internal static class Punycode

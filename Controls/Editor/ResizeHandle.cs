@@ -2,7 +2,7 @@ using System.Collections.Immutable;
 using Avalonia;
 using Avalonia.Input;
 
-namespace Std.Html.Controls.Editor;
+namespace HyperText.Controls.Editor;
 
 // One of the small squares at the edges of a selected picture
 internal sealed class ResizeHandle

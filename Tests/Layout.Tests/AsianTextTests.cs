@@ -1,9 +1,9 @@
 using System.Text;
-using Std.Html.Layout.Styles;
-using Std.Html.Layout.Text;
+using HyperText.Layout.Styles;
+using HyperText.Layout.Text;
 using Xunit;
 
-namespace Std.Html.Layout.Tests;
+namespace HyperText.Layout.Tests;
 
 // The classes of languages and characters for Chinese, Japanese and Korean text
 public sealed class AsianTextTests

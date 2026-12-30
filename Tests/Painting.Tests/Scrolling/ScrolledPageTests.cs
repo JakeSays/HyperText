@@ -1,13 +1,13 @@
-using Std.Html.Layout.Boxes;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Scrolling;
-using Std.Html.Layout.Tests;
-using Std.Html.Painting.Pages;
-using Std.Html.Painting.Planes;
-using Std.Html.Painting.Tests.Boxes;
+using HyperText.Layout.Boxes;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Scrolling;
+using HyperText.Layout.Tests;
+using HyperText.Painting.Pages;
+using HyperText.Painting.Planes;
+using HyperText.Painting.Tests.Boxes;
 using Xunit;
 
-namespace Std.Html.Painting.Tests.Scrolling;
+namespace HyperText.Painting.Tests.Scrolling;
 
 // The places of everything after the user has scrolled a box or the window. The rows in these tests are 10 pixels high.
 public sealed class ScrolledPageTests

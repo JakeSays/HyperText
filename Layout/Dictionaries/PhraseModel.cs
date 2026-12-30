@@ -8,7 +8,7 @@ using System.Globalization;
 using System.IO;
 using System.Text;
 
-namespace Std.Html.Layout.Dictionaries;
+namespace HyperText.Layout.Dictionaries;
 
 // Estimates whether a Japanese phrase ends between two characters. Each of the characters around the place has a weight, and so do pairs and groups
 // of three. The weights result from machine learning: https://github.com/google/budoux

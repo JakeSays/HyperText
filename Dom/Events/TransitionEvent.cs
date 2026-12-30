@@ -1,4 +1,4 @@
-namespace Std.Html.Dom.Events;
+namespace HyperText.Dom.Events;
 
 /// <summary>The gradual change of a style property started or ended.</summary>
 public class TransitionEvent : Event

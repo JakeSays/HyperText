@@ -1,10 +1,10 @@
 using System;
 using System.Numerics;
-using Std.Html.Dom.Geometry;
-using Std.Html.Dom.Svg;
-using Std.Html.Painting.Geometry;
+using HyperText.Dom.Geometry;
+using HyperText.Dom.Svg;
+using HyperText.Painting.Geometry;
 
-namespace Std.Html.Painting.Svg;
+namespace HyperText.Painting.Svg;
 
 // Fits the coordinates of an image into its area.
 internal static class SvgViewBoxes

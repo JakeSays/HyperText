@@ -1,9 +1,9 @@
 using System;
-using Std.Html.Css;
-using Std.Html.Css.Syntax;
-using Std.Html.Css.Values;
+using HyperText.Css;
+using HyperText.Css.Syntax;
+using HyperText.Css.Values;
 
-namespace Std.Html.Style.Animations;
+namespace HyperText.Style.Animations;
 
 // Reads the lists of properties such as "animation-duration". Shorter lists start again for the other animations.
 internal static class MotionValues

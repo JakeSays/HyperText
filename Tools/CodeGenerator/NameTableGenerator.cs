@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace Std.Html.CodeGenerator;
+namespace HyperText.CodeGenerator;
 
 // Generates the C# files for one table: the enum, if the table has one, and the class with the name objects.
 internal sealed class NameTableGenerator
@@ -20,7 +20,7 @@ internal sealed class NameTableGenerator
     {
         var source = new SourceBuilder();
         AppendOrigin(source);
-        source.AppendLine("namespace Std.Html.Dom;");
+        source.AppendLine("namespace HyperText.Dom;");
         source.AppendEmptyLine();
         source.AppendLine($"/// <summary>The {_table.EnumParameter}s that HTML defines, for code that switches on them.</summary>");
         source.AppendLine($"public enum {enumType}");
@@ -44,7 +44,7 @@ internal sealed class NameTableGenerator
         AppendOrigin(source);
         source.AppendLine("using System;");
         source.AppendEmptyLine();
-        source.AppendLine("namespace Std.Html.Dom;");
+        source.AppendLine("namespace HyperText.Dom;");
         source.AppendEmptyLine();
         source.AppendLine($"internal static class {_table.ClassName}");
         source.OpenBlock();

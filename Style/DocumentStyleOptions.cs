@@ -1,7 +1,7 @@
 using System;
-using Std.Html.Style.Environment;
+using HyperText.Style.Environment;
 
-namespace Std.Html.Style;
+namespace HyperText.Style;
 
 /// <summary>The window and the settings of the user that the styles of a document depend on.</summary>
 public class DocumentStyleOptions

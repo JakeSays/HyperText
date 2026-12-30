@@ -1,4 +1,4 @@
-namespace Std.Html.Layout.Text;
+namespace HyperText.Layout.Text;
 
 // The part of a text that belongs to a line.
 internal readonly struct TextBreakResult

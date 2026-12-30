@@ -1,9 +1,9 @@
-using Std.Html.Editing.Commands;
-using Std.Html.Editing.Content;
-using Std.Html.Editing.Formats;
-using Std.Html.Layout.Positions;
+using HyperText.Editing.Commands;
+using HyperText.Editing.Content;
+using HyperText.Editing.Formats;
+using HyperText.Layout.Positions;
 
-namespace Std.Html.Editing.Typing;
+namespace HyperText.Editing.Typing;
 
 // Changes the look of a text before the caret. The caret stays where it is.
 internal sealed class FormatPlaceCommand : ContentCommand

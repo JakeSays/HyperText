@@ -1,6 +1,6 @@
 // CodeGenerator produced this file from css-masking.idl and ElementClasses.txt. Change them and run the tool again.
 
-namespace Std.Html.Dom.Svg;
+namespace HyperText.Dom.Svg;
 
 /// <summary>An image that decides how transparent another element is.</summary>
 public sealed partial class SvgMaskElement : SvgElement

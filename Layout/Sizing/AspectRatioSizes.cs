@@ -3,9 +3,9 @@
 // found in the LICENSE file.
 // Modifications Copyright (c) Jake Helfert.
 
-using Std.Html.Layout.Geometry;
+using HyperText.Layout.Geometry;
 
-namespace Std.Html.Layout.Sizing;
+namespace HyperText.Layout.Sizing;
 
 // Finds one size of a box from the other one and the aspect ratio. All sizes include borders and paddings, but the ratio only
 // does with "box-sizing: border-box".

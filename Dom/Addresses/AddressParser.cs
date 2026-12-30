@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Text;
 
-namespace Std.Html.Dom.Addresses;
+namespace HyperText.Dom.Addresses;
 
 // The parser of the URL Standard. It is a state machine over the characters of the text, and the text can contain everything
 // that browsers allow, such as backslashes and missing slashes.

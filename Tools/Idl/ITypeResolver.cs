@@ -1,9 +1,9 @@
 // Copyright (c) Jake Helfert
 // Licensed under the MIT License.
 
-using Std.Html.Idl.Semantics;
+using HyperText.Idl.Semantics;
 
-namespace Std.Html.Idl;
+namespace HyperText.Idl;
 
 /// <summary>
 /// Supplies types for names an IDL set never declares, so a consumer whose dialect has words WebIDL

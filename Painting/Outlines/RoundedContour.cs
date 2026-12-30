@@ -5,9 +5,9 @@
 
 using System;
 using System.Numerics;
-using Std.Html.Painting.Geometry;
+using HyperText.Painting.Geometry;
 
-namespace Std.Html.Painting.Outlines;
+namespace HyperText.Painting.Outlines;
 
 // A line with right angles after its corners became quarters of ellipses.
 internal sealed class RoundedContour

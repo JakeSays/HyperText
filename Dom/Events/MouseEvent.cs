@@ -1,4 +1,4 @@
-namespace Std.Html.Dom.Events;
+namespace HyperText.Dom.Events;
 
 /// <summary>An event of the mouse or another pointer.</summary>
 public class MouseEvent : InputDeviceEvent

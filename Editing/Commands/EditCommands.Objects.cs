@@ -1,12 +1,12 @@
 using System;
 using System.Drawing;
 using System.Globalization;
-using Std.Html.Dom;
-using Std.Html.Editing.Formats;
-using Std.Html.Editing.Images;
-using Std.Html.Editing.Tables;
+using HyperText.Dom;
+using HyperText.Editing.Formats;
+using HyperText.Editing.Images;
+using HyperText.Editing.Tables;
 
-namespace Std.Html.Editing.Commands;
+namespace HyperText.Editing.Commands;
 
 // Pictures and tables
 public static partial class EditCommands

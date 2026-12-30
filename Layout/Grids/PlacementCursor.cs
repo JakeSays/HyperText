@@ -5,7 +5,7 @@
 
 using System.Collections.Generic;
 
-namespace Std.Html.Layout.Grids;
+namespace HyperText.Layout.Grids;
 
 // Moves through a grid until a free place is large enough for an item. The areas in the way are in the order of their start, so the
 // cursor passes each of them only once.

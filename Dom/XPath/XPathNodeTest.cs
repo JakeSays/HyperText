@@ -1,6 +1,6 @@
 using System;
 
-namespace Std.Html.Dom.XPath;
+namespace HyperText.Dom.XPath;
 
 // What a step of a path searches: nodes of a kind, or elements and attributes with a name.
 internal sealed class XPathNodeTest

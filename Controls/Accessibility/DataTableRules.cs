@@ -29,16 +29,16 @@
  */
 
 using System.Collections.Generic;
-using Std.Html.Css;
-using Std.Html.Css.Colors;
-using Std.Html.Dom;
-using Std.Html.Dom.Elements;
-using Std.Html.Layout.Boxes;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Positions;
-using Std.Html.Style;
+using HyperText.Css;
+using HyperText.Css.Colors;
+using HyperText.Dom;
+using HyperText.Dom.Elements;
+using HyperText.Layout.Boxes;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Positions;
+using HyperText.Style;
 
-namespace Std.Html.Controls.Accessibility;
+namespace HyperText.Controls.Accessibility;
 
 // Decides whether a table contains data. Many messages use tables only to place their content, and a listener should not hear about them.
 internal sealed class DataTableRules

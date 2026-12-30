@@ -1,9 +1,9 @@
 using System;
-using Std.Html.Css.Selectors;
-using Std.Html.Dom;
-using Std.Html.Style;
+using HyperText.Css.Selectors;
+using HyperText.Dom;
+using HyperText.Style;
 
-namespace Std.Html.Layout.Lists;
+namespace HyperText.Layout.Lists;
 
 // The element, or the generated part of an element such as "::before", that changes a counter.
 internal readonly struct CounterOrigin : IEquatable<CounterOrigin>

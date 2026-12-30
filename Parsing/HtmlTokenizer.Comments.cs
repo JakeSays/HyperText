@@ -30,7 +30,7 @@ using System;
 using System.Buffers;
 using System.Text;
 
-namespace Std.Html.Parsing;
+namespace HyperText.Parsing;
 
 // The states for comments, processing instructions, and the markup that turns into comments because it is broken.
 internal sealed partial class HtmlTokenizer

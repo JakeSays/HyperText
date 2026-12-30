@@ -1,7 +1,7 @@
 using System.Collections.Immutable;
 using System.Numerics;
 
-namespace Std.Html.Painting.Display;
+namespace HyperText.Painting.Display;
 
 // A gradient between two circles. With different scales for the width and the height, they become ellipses.
 internal sealed class RadialGradientFill : GradientFill

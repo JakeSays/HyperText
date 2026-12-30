@@ -1,7 +1,7 @@
 using System.Collections.Immutable;
-using Std.Html.Css.Syntax;
+using HyperText.Css.Syntax;
 
-namespace Std.Html.Css.Rules;
+namespace HyperText.Css.Rules;
 
 // Only defines the order of layers: "@layer reset, base;".
 internal sealed class CssLayerOrderRule : CssRule

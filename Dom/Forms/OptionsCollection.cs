@@ -1,7 +1,7 @@
 using System;
-using Std.Html.Dom.Elements;
+using HyperText.Dom.Elements;
 
-namespace Std.Html.Dom.Forms;
+namespace HyperText.Dom.Forms;
 
 /// <summary>A live collection of the options in a list, which can also change them.</summary>
 public sealed class OptionsCollection : ElementCollection

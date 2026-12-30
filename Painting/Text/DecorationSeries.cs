@@ -6,13 +6,13 @@
 using System;
 using System.Collections.Generic;
 using System.Collections.Immutable;
-using Std.Html.Layout.Boxes;
-using Std.Html.Layout.Fragments;
-using Std.Html.Layout.Inline;
-using Std.Html.Painting.Svg;
-using Std.Html.Style.Values;
+using HyperText.Layout.Boxes;
+using HyperText.Layout.Fragments;
+using HyperText.Layout.Inline;
+using HyperText.Painting.Svg;
+using HyperText.Style.Values;
 
-namespace Std.Html.Painting.Text;
+namespace HyperText.Painting.Text;
 
 // Finds which texts of a block have the same line below, above or through them. The property "text-decoration-inset" moves the ends of such a line, and
 // they can be in different texts.

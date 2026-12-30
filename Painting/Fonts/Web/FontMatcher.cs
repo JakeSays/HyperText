@@ -27,7 +27,7 @@
 
 using System;
 
-namespace Std.Html.Painting.Fonts.Web;
+namespace HyperText.Painting.Fonts.Web;
 
 // Compares the fonts of a family with the wishes of a style. The width is most important, then the slant, and then the weight.
 internal sealed class FontMatcher

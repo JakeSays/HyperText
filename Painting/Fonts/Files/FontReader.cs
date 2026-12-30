@@ -1,7 +1,7 @@
 using System;
 using System.Buffers.Binary;
 
-namespace Std.Html.Painting.Fonts.Files;
+namespace HyperText.Painting.Fonts.Files;
 
 // Reads the numbers of a font file. After the end of the data, all numbers are 0, and the reader remembers that something was missing.
 internal ref struct FontReader

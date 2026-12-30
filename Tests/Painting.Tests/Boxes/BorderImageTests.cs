@@ -1,14 +1,14 @@
 using System.Collections.Generic;
 using System.Globalization;
-using Std.Html.Layout.Geometry;
-using Std.Html.Painting.Display;
-using Std.Html.Painting.Geometry;
-using Std.Html.Painting.Pages;
-using Std.Html.Parsing;
-using Std.Html.Style.Environment;
+using HyperText.Layout.Geometry;
+using HyperText.Painting.Display;
+using HyperText.Painting.Geometry;
+using HyperText.Painting.Pages;
+using HyperText.Parsing;
+using HyperText.Style.Environment;
 using Xunit;
 
-namespace Std.Html.Painting.Tests.Boxes;
+namespace HyperText.Painting.Tests.Boxes;
 
 // Images in the place of a border. Most sizes come from Chromium's tests.
 public sealed class BorderImageTests

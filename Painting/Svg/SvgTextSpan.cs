@@ -1,13 +1,13 @@
 using System.Collections.Generic;
 using System.Numerics;
-using Std.Html.Css;
-using Std.Html.Dom.Svg;
-using Std.Html.Layout.Text;
-using Std.Html.Painting.Geometry;
-using Std.Html.Style;
-using Std.Html.Style.Values;
+using HyperText.Css;
+using HyperText.Dom.Svg;
+using HyperText.Layout.Text;
+using HyperText.Painting.Geometry;
+using HyperText.Style;
+using HyperText.Style.Values;
 
-namespace Std.Html.Painting.Svg;
+namespace HyperText.Painting.Svg;
 
 // The element "text", or one inside of it such as "tspan". Gradients and the like always relate to the whole text.
 internal sealed class SvgTextSpan : SvgNode

@@ -1,6 +1,6 @@
 using System.Collections.Immutable;
 
-namespace Std.Html.Dom;
+namespace HyperText.Dom;
 
 /// <summary>One change that a <see cref="MutationObserver" /> learns about.</summary>
 public sealed class MutationRecord

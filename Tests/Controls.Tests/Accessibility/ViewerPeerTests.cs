@@ -9,10 +9,10 @@ using Avalonia.Automation.Provider;
 using Avalonia.Input;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
-using Std.Html.Controls.Tests.Viewer;
+using HyperText.Controls.Tests.Viewer;
 using Xunit;
 
-namespace Std.Html.Controls.Tests.Accessibility;
+namespace HyperText.Controls.Tests.Accessibility;
 
 public sealed class ViewerPeerTests
 {

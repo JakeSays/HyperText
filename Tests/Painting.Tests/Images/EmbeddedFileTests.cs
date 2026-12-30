@@ -1,9 +1,9 @@
-using Std.Html.Dom;
-using Std.Html.Layout.Boxes;
-using Std.Html.Painting.Tests.Boxes;
+using HyperText.Dom;
+using HyperText.Layout.Boxes;
+using HyperText.Painting.Tests.Boxes;
 using Xunit;
 
-namespace Std.Html.Painting.Tests.Images;
+namespace HyperText.Painting.Tests.Images;
 
 // Pictures in the elements "object" and "embed", and the poster of a video
 public sealed class EmbeddedFileTests

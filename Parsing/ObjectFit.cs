@@ -1,4 +1,4 @@
-namespace Std.Html.Parsing;
+namespace HyperText.Parsing;
 
 // How an image fills a box whose shape is different.
 internal enum ObjectFit

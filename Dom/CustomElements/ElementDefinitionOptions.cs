@@ -1,7 +1,7 @@
 using System.Collections.Immutable;
-using Std.Html.Dom.Elements;
+using HyperText.Dom.Elements;
 
-namespace Std.Html.Dom.CustomElements;
+namespace HyperText.Dom.CustomElements;
 
 /// <summary>The properties of a custom element that a <see cref="CustomElementRegistry" /> has to know.</summary>
 public sealed class ElementDefinitionOptions

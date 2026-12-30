@@ -1,7 +1,7 @@
 // Copyright (c) Jake Helfert
 // Licensed under the MIT License.
 
-namespace Std.Html.Idl.Semantics;
+namespace HyperText.Idl.Semantics;
 
 /// <summary><c>Float16Array</c>. No IDL scalar corresponds to it — there is no 16-bit float
 /// type.</summary>

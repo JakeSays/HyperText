@@ -3,7 +3,7 @@ using System.Buffers.Binary;
 using System.Collections.Generic;
 using SkiaSharp;
 
-namespace Std.Html.Painting.Images;
+namespace HyperText.Painting.Images;
 
 // Finds the frames in an animated PNG file. A mistake in the file ends the animation there, and the frames before it still play, as in
 // Chrome.

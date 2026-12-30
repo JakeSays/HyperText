@@ -28,9 +28,9 @@
 
 using System;
 using System.Text;
-using Std.Html.Dom;
+using HyperText.Dom;
 
-namespace Std.Html.Parsing;
+namespace HyperText.Parsing;
 
 // Finds the traits of an element. Blink tests the names each time instead.
 internal static class ElementTraitTable

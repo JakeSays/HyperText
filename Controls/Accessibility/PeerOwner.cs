@@ -2,7 +2,7 @@ using Avalonia;
 using Avalonia.Automation.Peers;
 using Avalonia.Controls;
 
-namespace Std.Html.Controls.Accessibility;
+namespace HyperText.Controls.Accessibility;
 
 // An invisible control inside of the message. Avalonia only finds the place on the screen for elements of a control, and only a control can
 // have the focus.

@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using SkiaSharp;
 
-namespace Std.Html.Painting.Fonts;
+namespace HyperText.Painting.Fonts;
 
 // Leaves the search to Skia, which uses Core Text on macOS and DirectWrite on Windows.
 internal sealed class SkiaSystemFonts : SystemFonts

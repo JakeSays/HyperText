@@ -3,16 +3,16 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
 using System.Text;
-using Std.Html.Css.Colors;
-using Std.Html.Layout.Geometry;
-using Std.Html.Painting.Display;
-using Std.Html.Painting.Pages;
-using Std.Html.Painting.Recoloring;
-using Std.Html.Parsing;
-using Std.Html.Style.Environment;
+using HyperText.Css.Colors;
+using HyperText.Layout.Geometry;
+using HyperText.Painting.Display;
+using HyperText.Painting.Pages;
+using HyperText.Painting.Recoloring;
+using HyperText.Parsing;
+using HyperText.Style.Environment;
 using Xunit;
 
-namespace Std.Html.Painting.Tests.Recoloring;
+namespace HyperText.Painting.Tests.Recoloring;
 
 public sealed class RecolorerTests
 {

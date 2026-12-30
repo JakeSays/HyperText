@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Immutable;
 
-namespace Std.Html.Dom.Events;
+namespace HyperText.Dom.Events;
 
 /// <summary>The content of the clipboard or of a drag, in one or more formats.</summary>
 public sealed class DataTransfer

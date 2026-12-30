@@ -1,10 +1,10 @@
 using System.Collections.Generic;
-using Std.Html.Editing.Email;
-using Std.Html.Editing.Formats;
-using Std.Html.Editing.Tests.Cleaning;
+using HyperText.Editing.Email;
+using HyperText.Editing.Formats;
+using HyperText.Editing.Tests.Cleaning;
 using Xunit;
 
-namespace Std.Html.Editing.Tests.Email;
+namespace HyperText.Editing.Tests.Email;
 
 public sealed class ReplyMarkupTests
 {

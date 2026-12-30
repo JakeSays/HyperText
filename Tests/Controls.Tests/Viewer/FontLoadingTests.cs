@@ -5,12 +5,12 @@ using System.Threading;
 using System.Threading.Tasks;
 using Avalonia.Media;
 using Avalonia.Threading;
-using Std.Html.Painting.Loading;
-using Std.Html.Painting.Printing;
-using Std.Html.Painting.Tests.Printing;
+using HyperText.Painting.Loading;
+using HyperText.Painting.Printing;
+using HyperText.Painting.Tests.Printing;
 using Xunit;
 
-namespace Std.Html.Controls.Tests.Viewer;
+namespace HyperText.Controls.Tests.Viewer;
 
 // The letters of the font are twice as wide as usual ones, so the red area only covers the middle of the page with it.
 public sealed class FontLoadingTests

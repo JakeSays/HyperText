@@ -1,6 +1,6 @@
 using System.Runtime.InteropServices;
 
-namespace Std.Html.Painting.Images.Avif;
+namespace HyperText.Painting.Images.Avif;
 
 // The options of the native decoder, with the memory layout of the structure "Dav1dSettings" in the versions 7.x of its interface
 [StructLayout(LayoutKind.Sequential)]

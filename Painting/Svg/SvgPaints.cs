@@ -1,9 +1,9 @@
 using System.Collections.Immutable;
-using Std.Html.Css;
-using Std.Html.Css.Values;
-using Std.Html.Style;
+using HyperText.Css;
+using HyperText.Css.Values;
+using HyperText.Style;
 
-namespace Std.Html.Painting.Svg;
+namespace HyperText.Painting.Svg;
 
 // Questions about the properties "fill" and "stroke".
 internal static class SvgPaints

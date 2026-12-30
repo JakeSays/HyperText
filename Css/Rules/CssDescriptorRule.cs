@@ -1,8 +1,8 @@
 using System.Collections.Immutable;
-using Std.Html.Css.Syntax;
-using Std.Html.Css.Values;
+using HyperText.Css.Syntax;
+using HyperText.Css.Values;
 
-namespace Std.Html.Css.Rules;
+namespace HyperText.Css.Rules;
 
 // A rule that describes something other than elements: "@font-face", "@font-palette-values", "@counter-style" or
 // "@view-transition".

@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace Std.Html.CodeGenerator.Tests;
+namespace HyperText.CodeGenerator.Tests;
 
 // The list of intended differences between the published interfaces and the classes of this repository. A line with "="
 // means that another member of a class does the same.

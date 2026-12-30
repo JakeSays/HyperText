@@ -1,7 +1,7 @@
 using System.Globalization;
 using System.Text;
 
-namespace Std.Html.Css.Values;
+namespace HyperText.Css.Values;
 
 // The characters that a font is for, such as "U+0-7F".
 internal sealed class CssUnicodeRangeValue : CssValue

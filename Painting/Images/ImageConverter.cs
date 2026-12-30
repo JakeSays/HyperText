@@ -1,6 +1,6 @@
 using System;
 
-namespace Std.Html.Painting.Images;
+namespace HyperText.Painting.Images;
 
 /// <summary>
 /// Converts images for other programs. Many mail programs cannot display AVIF or WebP files, for example.

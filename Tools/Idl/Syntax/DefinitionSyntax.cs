@@ -3,7 +3,7 @@
 
 using System.Collections.Immutable;
 
-namespace Std.Html.Idl.Syntax;
+namespace HyperText.Idl.Syntax;
 
 /// <summary>
 /// A top-level IDL definition. The grammar pairs every one with an extended attribute list, which

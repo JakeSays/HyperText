@@ -1,18 +1,18 @@
 using Avalonia.Input;
 using Avalonia.Layout;
-using Std.Html.Css;
-using Std.Html.Layout.Boxes;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Scrolling;
-using Std.Html.Layout.Snapping;
-using Std.Html.Painting.Pages;
-using Std.Html.Painting.ScrollMarks;
-using Std.Html.Painting.Scrolling;
-using Std.Html.Style;
-using Std.Html.Style.Selectors;
+using HyperText.Css;
+using HyperText.Layout.Boxes;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Scrolling;
+using HyperText.Layout.Snapping;
+using HyperText.Painting.Pages;
+using HyperText.Painting.Scrolling;
+using HyperText.Painting.ScrollMarks;
+using HyperText.Style;
+using HyperText.Style.Selectors;
 using Vector = Avalonia.Vector;
 
-namespace Std.Html.Controls.Html;
+namespace HyperText.Controls.Html;
 
 // The scroll buttons and scroll marks that a style sheet defines for boxes in the message, or for the message itself
 public abstract partial class HtmlControl

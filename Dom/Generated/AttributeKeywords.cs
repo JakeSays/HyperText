@@ -1,6 +1,6 @@
 // CodeGenerator produced this file from AttributeKeywords.txt. Change that file and run the tool again.
 
-namespace Std.Html.Dom;
+namespace HyperText.Dom;
 
 internal static class AttributeKeywords
 {

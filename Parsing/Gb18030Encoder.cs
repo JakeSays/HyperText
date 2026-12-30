@@ -2,7 +2,7 @@ using System;
 using System.Buffers;
 using System.Text;
 
-namespace Std.Html.Parsing;
+namespace HyperText.Parsing;
 
 // Simplified Chinese. GBK is the older part, which only has sequences of one or two bytes.
 internal sealed class Gb18030Encoder : CharacterEncoder

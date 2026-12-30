@@ -1,4 +1,4 @@
-namespace Std.Html.Css.Syntax;
+namespace HyperText.Css.Syntax;
 
 // A place in the text of a style sheet. The end is the position after the last character.
 internal readonly struct CssSourceRange

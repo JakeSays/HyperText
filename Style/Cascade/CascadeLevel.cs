@@ -1,7 +1,7 @@
 using System;
-using Std.Html.Css;
+using HyperText.Css;
 
-namespace Std.Html.Style.Cascade;
+namespace HyperText.Style.Cascade;
 
 // The declarations of a block that have the same importance.
 internal readonly struct CascadeLevel

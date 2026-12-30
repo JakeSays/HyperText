@@ -1,6 +1,6 @@
 using System;
 
-namespace Std.Html.Parsing;
+namespace HyperText.Parsing;
 
 // Finds the encoding in an XML declaration, such as <?xml version="1.0" encoding="utf-8"?>. The HTML Standard allows
 // one at the start of a page that is not XML, because some programs write it there.

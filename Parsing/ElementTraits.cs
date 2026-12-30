@@ -1,6 +1,6 @@
 using System;
 
-namespace Std.Html.Parsing;
+namespace HyperText.Parsing;
 
 // What the parsing rules need to know about an open element. The rules search the open elements for almost every
 // tag, so each of these questions has to be a single bit test.

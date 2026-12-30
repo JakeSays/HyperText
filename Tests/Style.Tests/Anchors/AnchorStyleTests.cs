@@ -1,8 +1,8 @@
-using Std.Html.Css;
-using Std.Html.Style.Anchors;
+using HyperText.Css;
+using HyperText.Style.Anchors;
 using Xunit;
 
-namespace Std.Html.Style.Tests.Anchors;
+namespace HyperText.Style.Tests.Anchors;
 
 public sealed class AnchorStyleTests
 {

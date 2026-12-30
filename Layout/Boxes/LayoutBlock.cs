@@ -1,24 +1,24 @@
 using System.Collections.Generic;
-using Std.Html.Css;
-using Std.Html.Css.Selectors;
-using Std.Html.Dom;
-using Std.Html.Dom.Elements;
-using Std.Html.Dom.Svg;
-using Std.Html.Layout.Blocks;
-using Std.Html.Layout.Columns;
-using Std.Html.Layout.Constraints;
-using Std.Html.Layout.Flexbox;
-using Std.Html.Layout.Forms;
-using Std.Html.Layout.Fragmentation;
-using Std.Html.Layout.Fragments;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Grids;
-using Std.Html.Layout.Inline;
-using Std.Html.Layout.Sizing;
-using Std.Html.Layout.Styles;
-using Std.Html.Style;
+using HyperText.Css;
+using HyperText.Css.Selectors;
+using HyperText.Dom;
+using HyperText.Dom.Elements;
+using HyperText.Dom.Svg;
+using HyperText.Layout.Blocks;
+using HyperText.Layout.Columns;
+using HyperText.Layout.Constraints;
+using HyperText.Layout.Flexbox;
+using HyperText.Layout.Forms;
+using HyperText.Layout.Fragmentation;
+using HyperText.Layout.Fragments;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Grids;
+using HyperText.Layout.Inline;
+using HyperText.Layout.Sizing;
+using HyperText.Layout.Styles;
+using HyperText.Style;
 
-namespace Std.Html.Layout.Boxes;
+namespace HyperText.Layout.Boxes;
 
 // A box that contains either blocks or lines, never both. It creates anonymous blocks where the document mixes them.
 internal class LayoutBlock : LayoutBox

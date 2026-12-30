@@ -1,9 +1,9 @@
 using System.Linq;
 using System.Text;
-using Std.Html.Css.Rules;
-using Std.Html.Css.Syntax;
+using HyperText.Css.Rules;
+using HyperText.Css.Syntax;
 
-namespace Std.Html.Css.ObjectModel;
+namespace HyperText.Css.ObjectModel;
 
 // The text between the name of a rule and its block, in the usual form
 internal static class PreludeText

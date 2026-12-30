@@ -4,10 +4,10 @@ using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Layout;
-using Std.Html.Dom.Forms;
-using InputElement = Std.Html.Dom.Elements.InputElement;
+using HyperText.Dom.Forms;
+using InputElement = HyperText.Dom.Elements.InputElement;
 
-namespace Std.Html.Controls.Fields;
+namespace HyperText.Controls.Fields;
 
 // Lets the user choose a date from a calendar, or a time from lists.
 internal sealed class DatePopup

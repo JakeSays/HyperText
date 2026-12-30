@@ -1,7 +1,7 @@
-using Std.Html.Dom.Addresses;
+using HyperText.Dom.Addresses;
 using Xunit;
 
-namespace Std.Html.Dom.Tests;
+namespace HyperText.Dom.Tests;
 
 public sealed class FileTypesTests
 {

@@ -6,9 +6,9 @@
 using System;
 using System.Collections.Generic;
 using System.Runtime.InteropServices;
-using Std.Html.Layout.Geometry;
+using HyperText.Layout.Geometry;
 
-namespace Std.Html.Layout.Tables;
+namespace HyperText.Layout.Tables;
 
 // Distributes the height of a table to its sections and rows.
 internal static class TableRowSizes

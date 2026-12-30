@@ -4,13 +4,13 @@
 // Modifications Copyright (c) Jake Helfert.
 
 using System.Numerics;
-using Std.Html.Layout.Boxes;
-using Std.Html.Painting.Backgrounds;
-using Std.Html.Painting.Display;
-using Std.Html.Painting.Geometry;
-using Std.Html.Style;
+using HyperText.Layout.Boxes;
+using HyperText.Painting.Backgrounds;
+using HyperText.Painting.Display;
+using HyperText.Painting.Geometry;
+using HyperText.Style;
 
-namespace Std.Html.Painting.Images;
+namespace HyperText.Painting.Images;
 
 // Two images on top of each other, both partly transparent. The amount is that of the second one, from 0 to 1.
 internal sealed class MixedImageFile : ImageFile

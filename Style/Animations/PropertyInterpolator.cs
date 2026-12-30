@@ -1,14 +1,14 @@
 using System;
 using System.Collections.Immutable;
-using Std.Html.Css;
-using Std.Html.Css.Colors;
-using Std.Html.Css.Math;
-using Std.Html.Css.Shapes;
-using Std.Html.Css.Syntax;
-using Std.Html.Css.Values;
-using Std.Html.Style.Values;
+using HyperText.Css;
+using HyperText.Css.Colors;
+using HyperText.Css.Math;
+using HyperText.Css.Shapes;
+using HyperText.Css.Syntax;
+using HyperText.Css.Values;
+using HyperText.Style.Values;
 
-namespace Std.Html.Style.Animations;
+namespace HyperText.Style.Animations;
 
 // Finds the computed values of a property between two others, and combines values of several animations. Many properties have rules of their own for this.
 // Those for lists are in the other file.

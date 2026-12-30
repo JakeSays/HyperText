@@ -1,11 +1,11 @@
 using System;
 using System.Collections.Generic;
 using System.Collections.Immutable;
-using Std.Html.Css.Rules;
-using Std.Html.Css.Selectors;
-using Std.Html.Style.Cascade;
+using HyperText.Css.Rules;
+using HyperText.Css.Selectors;
+using HyperText.Style.Cascade;
 
-namespace Std.Html.Style.Rules;
+namespace HyperText.Style.Rules;
 
 // An "@page" rule with its weight in the cascade
 internal sealed class PageRule

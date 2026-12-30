@@ -1,6 +1,6 @@
-using Std.Html.Dom.CustomElements;
+using HyperText.Dom.CustomElements;
 
-namespace Std.Html.Dom;
+namespace HyperText.Dom;
 
 /// <summary>The properties of a <see cref="ShadowRoot" /> that are decided when it is created.</summary>
 public sealed class ShadowRootOptions

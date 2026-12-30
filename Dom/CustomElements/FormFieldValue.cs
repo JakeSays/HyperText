@@ -1,6 +1,6 @@
-using Std.Html.Dom.Forms;
+using HyperText.Dom.Forms;
 
-namespace Std.Html.Dom.CustomElements;
+namespace HyperText.Dom.CustomElements;
 
 /// <summary>What a custom form field submits: a text, a file or several complete entries.</summary>
 public sealed class FormFieldValue

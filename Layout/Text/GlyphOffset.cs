@@ -1,4 +1,4 @@
-namespace Std.Html.Layout.Text;
+namespace HyperText.Layout.Text;
 
 // How far a glyph is away from its usual place, in pixels.
 internal readonly struct GlyphOffset

@@ -1,10 +1,10 @@
 using System.Linq;
-using Std.Html.Dom;
-using Std.Html.Editing.Images;
-using Std.Html.Parsing;
+using HyperText.Dom;
+using HyperText.Editing.Images;
+using HyperText.Parsing;
 using Xunit;
 
-namespace Std.Html.Editing.Tests.Images;
+namespace HyperText.Editing.Tests.Images;
 
 public sealed class ImageAddressesTests
 {

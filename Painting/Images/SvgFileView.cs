@@ -1,9 +1,9 @@
 using System.Numerics;
-using Std.Html.Dom.Svg;
-using Std.Html.Layout.Boxes;
-using Std.Html.Painting.Display;
+using HyperText.Dom.Svg;
+using HyperText.Layout.Boxes;
+using HyperText.Painting.Display;
 
-namespace Std.Html.Painting.Images;
+namespace HyperText.Painting.Images;
 
 // An SVG file as an element of the page displays it. The address of the element can select a part of the file.
 internal sealed class SvgFileView : ImageFile

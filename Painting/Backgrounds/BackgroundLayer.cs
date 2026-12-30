@@ -1,11 +1,11 @@
 using System.Collections.Generic;
-using Std.Html.Css;
-using Std.Html.Css.Values;
-using Std.Html.Painting.Display;
-using Std.Html.Style;
-using Std.Html.Style.Values;
+using HyperText.Css;
+using HyperText.Css.Values;
+using HyperText.Painting.Display;
+using HyperText.Style;
+using HyperText.Style.Values;
 
-namespace Std.Html.Painting.Backgrounds;
+namespace HyperText.Painting.Backgrounds;
 
 // One of the images of a background or of a mask, with its place and size.
 internal sealed class BackgroundLayer

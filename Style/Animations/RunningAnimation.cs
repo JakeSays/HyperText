@@ -5,14 +5,14 @@
 
 using System;
 using System.Collections.Generic;
-using Std.Html.Css;
-using Std.Html.Css.Properties;
-using Std.Html.Css.Rules;
-using Std.Html.Css.Values;
-using Std.Html.Dom;
-using Std.Html.Style.Animations.Timelines;
+using HyperText.Css;
+using HyperText.Css.Properties;
+using HyperText.Css.Rules;
+using HyperText.Css.Values;
+using HyperText.Dom;
+using HyperText.Style.Animations.Timelines;
 
-namespace Std.Html.Style.Animations;
+namespace HyperText.Style.Animations;
 
 // An animation of an "@keyframes" rule on an element or a part of it. The clock moves it forward, or the scroll position.
 internal sealed class RunningAnimation

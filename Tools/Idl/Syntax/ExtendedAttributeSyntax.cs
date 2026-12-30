@@ -1,9 +1,9 @@
 // Copyright (c) Jake Helfert
 // Licensed under the MIT License.
 
-using Std.Html.Idl.Text;
+using HyperText.Idl.Text;
 
-namespace Std.Html.Idl.Syntax;
+namespace HyperText.Idl.Syntax;
 
 /// <summary>
 /// One entry of an extended attribute list, such as <c>[Exposed=(Window,Worker)]</c>. The spec

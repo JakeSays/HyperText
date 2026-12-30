@@ -1,8 +1,8 @@
-using Std.Html.Dom;
-using Std.Html.Layout.Boxes;
-using Std.Html.Layout.Inline;
+using HyperText.Dom;
+using HyperText.Layout.Boxes;
+using HyperText.Layout.Inline;
 
-namespace Std.Html.Layout.Positions;
+namespace HyperText.Layout.Positions;
 
 // A text node on the page, or an element that counts as a single character, such as an image.
 internal readonly struct PageTextPart

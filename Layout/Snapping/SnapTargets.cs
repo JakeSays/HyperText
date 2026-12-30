@@ -1,7 +1,7 @@
 using System;
-using Std.Html.Layout.Scrolling;
+using HyperText.Layout.Scrolling;
 
-namespace Std.Html.Layout.Snapping;
+namespace HyperText.Layout.Snapping;
 
 // The areas at which the content of a box has stopped, which can be a different one in each direction. Null stands for none.
 internal readonly struct SnapTargets : IEquatable<SnapTargets>

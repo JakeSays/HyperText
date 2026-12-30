@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 
-namespace Std.Html.Dom.Forms;
+namespace HyperText.Dom.Forms;
 
 // The properties that a pattern can use, such as "\p{Lu}". .NET only has the general categories of the characters, so the
 // result is null for the others, such as the script.

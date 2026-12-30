@@ -5,11 +5,11 @@
 
 using System;
 using System.Collections.Generic;
-using Std.Html.Css.Values;
-using Std.Html.Layout.Text;
-using Std.Html.Style;
+using HyperText.Css.Values;
+using HyperText.Layout.Text;
+using HyperText.Style;
 
-namespace Std.Html.Layout.Forms;
+namespace HyperText.Layout.Forms;
 
 // Measures the characters of a font, because the width of a text field is a number of them.
 internal static class CharacterWidths

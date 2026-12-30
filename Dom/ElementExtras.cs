@@ -1,10 +1,10 @@
 using System.Collections.Generic;
-using Std.Html.Dom.CustomElements;
-using Std.Html.Dom.Elements;
-using Std.Html.Dom.Events;
-using Std.Html.Dom.Popovers;
+using HyperText.Dom.CustomElements;
+using HyperText.Dom.Elements;
+using HyperText.Dom.Events;
+using HyperText.Dom.Popovers;
 
-namespace Std.Html.Dom;
+namespace HyperText.Dom;
 
 // What only a few elements have. Most elements lack this object, so they stay small.
 internal sealed class ElementExtras

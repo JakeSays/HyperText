@@ -1,7 +1,7 @@
 using System;
 using System.Buffers;
 
-namespace Std.Html.Editing.Typing;
+namespace HyperText.Editing.Typing;
 
 // Finds the address in the last word of a text, for example "www.a.example" in "see (www.a.example)". A word can have any length, so this
 // only goes through it a fixed number of times.

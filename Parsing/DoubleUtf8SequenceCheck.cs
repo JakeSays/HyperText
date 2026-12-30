@@ -15,7 +15,7 @@
 
 using System;
 
-namespace Std.Html.Parsing;
+namespace HyperText.Parsing;
 
 // Scores text that was converted from windows-1252 to UTF-8 twice. The first conversion turns a letter into two or three
 // bytes, and the second one into characters that start with a few typical bytes: C2, C3, C5, C6, CB and E2.

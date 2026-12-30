@@ -1,4 +1,4 @@
-namespace Std.Html.Painting.Fonts.Files;
+namespace HyperText.Painting.Fonts.Files;
 
 // The tables of a font file. Each number consists of the four letters of the usual name.
 internal enum FontTableKind : uint

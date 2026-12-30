@@ -1,10 +1,10 @@
 using System;
 using System.Collections.Generic;
 using System.Numerics;
-using Std.Html.Css.Colors;
-using Std.Html.Painting.Display;
+using HyperText.Css.Colors;
+using HyperText.Painting.Display;
 
-namespace Std.Html.Painting.Recoloring;
+namespace HyperText.Painting.Recoloring;
 
 // Calculates the dark version of colors. Only the lightness changes, so a red warning stays red. The calculations use the color space Oklab,
 // in which the same distance between two colors looks the same everywhere.

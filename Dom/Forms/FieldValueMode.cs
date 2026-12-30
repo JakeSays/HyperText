@@ -1,4 +1,4 @@
-namespace Std.Html.Dom.Forms;
+namespace HyperText.Dom.Forms;
 
 // What the property "Value" of an input field means. The HTML Standard has the same modes.
 internal enum FieldValueMode

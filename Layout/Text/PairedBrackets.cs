@@ -1,7 +1,7 @@
 using System;
 using System.Buffers;
 
-namespace Std.Html.Layout.Text;
+namespace HyperText.Layout.Text;
 
 // The brackets of all scripts, and which of them belong together.
 internal static class PairedBrackets

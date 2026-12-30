@@ -1,8 +1,8 @@
 using System;
 using System.Collections.Generic;
-using Std.Html.Dom;
+using HyperText.Dom;
 
-namespace Std.Html.Editing.Content;
+namespace HyperText.Editing.Content;
 
 // Recognizes the parts of a message, which commands never split by accident.
 internal static class DocumentParts

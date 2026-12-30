@@ -1,9 +1,9 @@
 using System.Linq;
-using Std.Html.Painting.Display;
-using Std.Html.Painting.Tests.Boxes;
+using HyperText.Painting.Display;
+using HyperText.Painting.Tests.Boxes;
 using Xunit;
 
-namespace Std.Html.Painting.Tests.Effects;
+namespace HyperText.Painting.Tests.Effects;
 
 // Boxes that change what is behind them, boxes with a reflection, and the order in which the parts of letters are drawn
 public sealed class BackdropTests

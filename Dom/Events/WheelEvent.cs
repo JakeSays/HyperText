@@ -1,4 +1,4 @@
-namespace Std.Html.Dom.Events;
+namespace HyperText.Dom.Events;
 
 /// <summary>The user turned the wheel of a mouse, or scrolled on a touchpad.</summary>
 public class WheelEvent : MouseEvent

@@ -1,4 +1,4 @@
-namespace Std.Html.Painting.Fonts.Files;
+namespace HyperText.Painting.Fonts.Files;
 
 // The outlines of all glyphs from a file in the format "WOFF2"
 internal sealed class PackedOutlines

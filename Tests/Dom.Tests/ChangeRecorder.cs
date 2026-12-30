@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace Std.Html.Dom.Tests;
+namespace HyperText.Dom.Tests;
 
 // Keeps a way back for every notice, as the undo list of an editor does.
 internal sealed class ChangeRecorder : DocumentObserver

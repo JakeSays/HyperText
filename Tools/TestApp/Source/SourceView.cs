@@ -4,10 +4,10 @@ using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Layout;
 using Avalonia.VisualTree;
-using Std.Html.Controls.Viewer;
-using Std.Html.Painting.Loading;
+using HyperText.Controls.Viewer;
+using HyperText.Painting.Loading;
 
-namespace Std.Html.TestApp.Source;
+namespace HyperText.TestApp.Source;
 
 // Displays the source of a document with colors and an optional formatting, as a page in a viewer of its own.
 internal sealed class SourceView : DockPanel

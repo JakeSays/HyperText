@@ -8,7 +8,7 @@ using MailKit;
 using MailKit.Net.Imap;
 using MailKit.Search;
 
-namespace Std.Html.MailDownloader;
+namespace HyperText.MailDownloader;
 
 // Lists the messages in the mailbox, except spam and trash.
 internal sealed class MailboxReader

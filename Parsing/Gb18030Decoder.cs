@@ -1,6 +1,6 @@
 using System;
 
-namespace Std.Html.Parsing;
+namespace HyperText.Parsing;
 
 // Simplified Chinese. The standard uses this decoder for GBK too.
 internal sealed class Gb18030Decoder : MultiByteDecoder

@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Diagnostics;
 
-namespace Std.Html.Dom.Events;
+namespace HyperText.Dom.Events;
 
 // One place that an event visits, and what the listeners there see.
 internal readonly struct EventPathItem

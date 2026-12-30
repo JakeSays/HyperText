@@ -1,6 +1,6 @@
-using Std.Html.Dom.Forms;
+using HyperText.Dom.Forms;
 
-namespace Std.Html.Dom.Events;
+namespace HyperText.Dom.Events;
 
 /// <summary>The entries of a form were collected. A listener can change them before the form is submitted.</summary>
 public class FormDataEvent : Event

@@ -5,28 +5,28 @@
 
 using System;
 using System.Runtime.CompilerServices;
-using Std.Html.Css;
-using Std.Html.Css.Properties;
-using Std.Html.Css.Selectors;
-using Std.Html.Css.Values;
-using Std.Html.Dom;
-using Std.Html.Dom.Elements;
-using Std.Html.Dom.Svg;
-using Std.Html.Layout.Anchors;
-using Std.Html.Layout.Columns;
-using Std.Html.Layout.Constraints;
-using Std.Html.Layout.Forms;
-using Std.Html.Layout.Fragmentation;
-using Std.Html.Layout.Fragments;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Scrolling;
-using Std.Html.Layout.Sizing;
-using Std.Html.Layout.Styles;
-using Std.Html.Style;
-using Std.Html.Style.Anchors;
-using Std.Html.Style.Values;
+using HyperText.Css;
+using HyperText.Css.Properties;
+using HyperText.Css.Selectors;
+using HyperText.Css.Values;
+using HyperText.Dom;
+using HyperText.Dom.Elements;
+using HyperText.Dom.Svg;
+using HyperText.Layout.Anchors;
+using HyperText.Layout.Columns;
+using HyperText.Layout.Constraints;
+using HyperText.Layout.Forms;
+using HyperText.Layout.Fragmentation;
+using HyperText.Layout.Fragments;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Scrolling;
+using HyperText.Layout.Sizing;
+using HyperText.Layout.Styles;
+using HyperText.Style;
+using HyperText.Style.Anchors;
+using HyperText.Style.Values;
 
-namespace Std.Html.Layout.Boxes;
+namespace HyperText.Layout.Boxes;
 
 // A box with a layout of its own.
 internal abstract class LayoutBox : LayoutContainer

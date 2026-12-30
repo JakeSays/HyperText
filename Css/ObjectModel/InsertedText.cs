@@ -1,9 +1,9 @@
 using System;
 using System.Text;
-using Std.Html.Css.Rules;
-using Std.Html.Css.Syntax;
+using HyperText.Css.Rules;
+using HyperText.Css.Syntax;
 
-namespace Std.Html.Css.ObjectModel;
+namespace HyperText.Css.ObjectModel;
 
 // The text that an application adds to a style sheet. It must not have an influence on anything around it.
 internal static class InsertedText

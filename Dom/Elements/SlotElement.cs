@@ -2,9 +2,9 @@ using System;
 using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Runtime.CompilerServices;
-using Std.Html.Dom.Events;
+using HyperText.Dom.Events;
 
-namespace Std.Html.Dom.Elements;
+namespace HyperText.Dom.Elements;
 
 public sealed partial class SlotElement
 {

@@ -1,9 +1,9 @@
 using System;
 using System.Text;
-using Std.Html.Css;
-using Std.Html.Css.Values;
+using HyperText.Css;
+using HyperText.Css.Values;
 
-namespace Std.Html.Style.Anchors;
+namespace HyperText.Style.Anchors;
 
 // Stands for the value of another property in the first position of a box. The cascade replaces it.
 internal sealed class FlippedValue : CssValue

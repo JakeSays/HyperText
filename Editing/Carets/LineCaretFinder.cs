@@ -1,12 +1,12 @@
 using System;
-using Std.Html.Css;
-using Std.Html.Layout.Boxes;
-using Std.Html.Layout.Fragments;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Inline;
-using Std.Html.Layout.Positions;
+using HyperText.Css;
+using HyperText.Layout.Boxes;
+using HyperText.Layout.Fragments;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Inline;
+using HyperText.Layout.Positions;
 
-namespace Std.Html.Editing.Carets;
+namespace HyperText.Editing.Carets;
 
 // Finds the place of the caret in the lines of a block.
 internal sealed class LineCaretFinder

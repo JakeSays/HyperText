@@ -1,9 +1,9 @@
 using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Linq;
-using Std.Html.Dom;
+using HyperText.Dom;
 
-namespace Std.Html.Parsing;
+namespace HyperText.Parsing;
 
 /// <summary>The rules of an <see cref="HtmlSanitizer" />, as in the HTML Standard's <c>SanitizerConfig</c>.</summary>
 /// <remarks>

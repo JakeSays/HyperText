@@ -4,7 +4,7 @@ using Avalonia.Media;
 using Avalonia.Threading;
 using Xunit;
 
-namespace Std.Html.Controls.Tests.Viewer;
+namespace HyperText.Controls.Tests.Viewer;
 
 // Boxes that stay at their place in the window while the container around the viewer scrolls the message
 public sealed class WindowScrollingTests

@@ -1,4 +1,4 @@
-namespace Std.Html.Editing.History;
+namespace HyperText.Editing.History;
 
 // One change of a document, which can be reversed and repeated.
 internal abstract class EditChange

@@ -6,10 +6,10 @@ using Avalonia.Automation;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Layout;
-using Std.Html.Dom.Forms;
-using InputElement = Std.Html.Dom.Elements.InputElement;
+using HyperText.Dom.Forms;
+using InputElement = HyperText.Dom.Elements.InputElement;
 
-namespace Std.Html.Controls.Fields;
+namespace HyperText.Controls.Fields;
 
 // Lets the user choose a time from lists with the hours, the minutes, and perhaps the seconds.
 internal sealed class TimeLists

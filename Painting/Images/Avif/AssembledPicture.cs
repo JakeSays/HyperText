@@ -1,6 +1,6 @@
 using System;
 
-namespace Std.Html.Painting.Images.Avif;
+namespace HyperText.Painting.Images.Avif;
 
 // A picture that consists of several decoded ones
 internal sealed class AssembledPicture : YuvPicture

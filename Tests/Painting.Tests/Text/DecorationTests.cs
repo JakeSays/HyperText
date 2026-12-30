@@ -1,7 +1,7 @@
-using Std.Html.Painting.Tests.Boxes;
+using HyperText.Painting.Tests.Boxes;
 using Xunit;
 
-namespace Std.Html.Painting.Tests.Text;
+namespace HyperText.Painting.Tests.Text;
 
 // Lines at texts. A text consists of tabs with a width of 10 pixels, and a thick line goes through it. The character "|" stands for a tab.
 public sealed class DecorationTests

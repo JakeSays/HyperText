@@ -1,9 +1,9 @@
 using System.Collections.Immutable;
-using Std.Html.Css;
-using Std.Html.Css.Properties;
-using Std.Html.Style.Cascade;
+using HyperText.Css;
+using HyperText.Css.Properties;
+using HyperText.Style.Cascade;
 
-namespace Std.Html.Style.Animations;
+namespace HyperText.Style.Animations;
 
 // What animations have to know about each property.
 internal static class AnimationProperties

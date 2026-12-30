@@ -1,13 +1,13 @@
 using System;
 using System.Linq;
 using System.Threading;
-using Std.Html.Dom;
-using Std.Html.Dom.Elements;
-using Std.Html.Parsing;
-using Std.Html.Style.Selectors;
+using HyperText.Dom;
+using HyperText.Dom.Elements;
+using HyperText.Parsing;
+using HyperText.Style.Selectors;
 using Xunit;
 
-namespace Std.Html.Style.Tests;
+namespace HyperText.Style.Tests;
 
 // The styles of a document for applications that only use the libraries
 public sealed class DocumentStylesTests

@@ -3,10 +3,10 @@ using System.Buffers;
 using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Linq;
-using Std.Html.Dom;
-using Std.Html.Parsing;
+using HyperText.Dom;
+using HyperText.Parsing;
 
-namespace Std.Html.Fuzzer;
+namespace HyperText.Fuzzer;
 
 // Checks that a tree only contains what the rules of a sanitizer keep. This class uses the published rules, not the code
 // of the sanitizer itself.

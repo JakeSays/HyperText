@@ -8,7 +8,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Text;
 
-namespace Std.Html.Layout.Text;
+namespace HyperText.Layout.Text;
 
 // Finds the class of a character for the property "text-autospace".
 internal static class SpacingKinds

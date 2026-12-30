@@ -1,7 +1,7 @@
 using System.Collections.Immutable;
-using Std.Html.Dom.Events;
+using HyperText.Dom.Events;
 
-namespace Std.Html.Dom.Elements;
+namespace HyperText.Dom.Elements;
 
 // What the user does in the dialog box of a file field
 public sealed partial class InputElement

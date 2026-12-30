@@ -1,7 +1,7 @@
 using System;
 using System.Text;
 
-namespace Std.Html.Css.Colors;
+namespace HyperText.Css.Colors;
 
 // How the colors between two others are calculated, such as "in hsl longer hue".
 internal readonly struct CssColorInterpolation : IEquatable<CssColorInterpolation>

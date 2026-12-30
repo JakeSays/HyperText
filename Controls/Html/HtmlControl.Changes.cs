@@ -1,8 +1,8 @@
 using Avalonia.Threading;
-using Std.Html.Dom;
-using Std.Html.Painting.Pages;
+using HyperText.Dom;
+using HyperText.Painting.Pages;
 
-namespace Std.Html.Controls.Html;
+namespace HyperText.Controls.Html;
 
 // Changes that the host makes in the displayed document. The page follows with the next layout, or earlier if something needs it.
 public abstract partial class HtmlControl

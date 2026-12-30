@@ -1,8 +1,8 @@
 using System;
 using System.Collections.Immutable;
-using Std.Html.Css.Values;
+using HyperText.Css.Values;
 
-namespace Std.Html.Layout.Grids;
+namespace HyperText.Layout.Grids;
 
 // The property "grid-template-areas". Each area also defines the lines around it, for example "menu-start" and "menu-end".
 internal sealed class GridTemplateAreas

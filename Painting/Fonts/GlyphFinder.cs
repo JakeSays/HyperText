@@ -7,7 +7,7 @@ using System;
 using System.Text;
 using HarfBuzzSharp;
 
-namespace Std.Html.Painting.Fonts;
+namespace HyperText.Painting.Fonts;
 
 // Finds the glyphs of characters for HarfBuzz. Some characters count as missing although the font has a glyph, so that the next font of the
 // text displays them: those outside of the range in the style sheet, and emoji that the font only has in the wrong form. Invisible selectors in

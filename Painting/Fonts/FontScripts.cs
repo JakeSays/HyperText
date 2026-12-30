@@ -6,9 +6,9 @@
 using System;
 using System.Collections.Frozen;
 using System.Collections.Generic;
-using Std.Html.Layout.Text;
+using HyperText.Layout.Text;
 
-namespace Std.Html.Painting.Fonts;
+namespace HyperText.Painting.Fonts;
 
 // Finds the script for a language, as far as it matters for the default fonts.
 internal static class FontScripts

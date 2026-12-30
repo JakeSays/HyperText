@@ -1,7 +1,7 @@
-using Std.Html.Editing.Fields;
-using Std.Html.Layout.Positions;
+using HyperText.Editing.Fields;
+using HyperText.Layout.Positions;
 
-namespace Std.Html.Controls.Fields;
+namespace HyperText.Controls.Fields;
 
 // A selection that the user makes with the mouse in a text field. After a double click, it grows by whole words.
 internal sealed class FieldDrag

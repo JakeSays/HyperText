@@ -7,26 +7,26 @@
 using System;
 using System.Numerics;
 using System.Text;
-using Std.Html.Css;
-using Std.Html.Css.Shapes;
-using Std.Html.Css.Syntax;
-using Std.Html.Css.Values;
-using Std.Html.Dom;
-using Std.Html.Dom.Addresses;
-using Std.Html.Dom.Svg;
-using Std.Html.Layout.Boxes;
-using Std.Html.Layout.Fragments;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Styles;
-using Std.Html.Painting.Boxes;
-using Std.Html.Painting.Effects;
-using Std.Html.Painting.Geometry;
-using Std.Html.Painting.Skia;
-using Std.Html.Painting.Svg;
-using Std.Html.Style;
-using Std.Html.Style.Values;
+using HyperText.Css;
+using HyperText.Css.Shapes;
+using HyperText.Css.Syntax;
+using HyperText.Css.Values;
+using HyperText.Dom;
+using HyperText.Dom.Addresses;
+using HyperText.Dom.Svg;
+using HyperText.Layout.Boxes;
+using HyperText.Layout.Fragments;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Styles;
+using HyperText.Painting.Boxes;
+using HyperText.Painting.Effects;
+using HyperText.Painting.Geometry;
+using HyperText.Painting.Skia;
+using HyperText.Painting.Svg;
+using HyperText.Style;
+using HyperText.Style.Values;
 
-namespace Std.Html.Painting.Layers;
+namespace HyperText.Painting.Layers;
 
 // The path of the property "offset-path", and the place of an element on it
 internal sealed class MotionPath

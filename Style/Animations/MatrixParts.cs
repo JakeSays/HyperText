@@ -6,7 +6,7 @@
 using System;
 using System.Numerics;
 
-namespace Std.Html.Style.Animations;
+namespace HyperText.Style.Animations;
 
 // The movement, the size, the rotation and so on that a matrix consists of. The values between two matrices look natural only if each of these parts
 // changes by itself.

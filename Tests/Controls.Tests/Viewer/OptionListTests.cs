@@ -2,10 +2,10 @@ using System;
 using System.Linq;
 using System.Threading.Tasks;
 using Avalonia.Input;
-using Std.Html.Dom.Elements;
+using HyperText.Dom.Elements;
 using Xunit;
 
-namespace Std.Html.Controls.Tests.Viewer;
+namespace HyperText.Controls.Tests.Viewer;
 
 // Choosing options in lists. Each visible option is 20 pixels high, and the first one is at the top of the control.
 public sealed class OptionListTests

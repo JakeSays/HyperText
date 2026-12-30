@@ -6,7 +6,7 @@
 using System;
 using System.Collections.Frozen;
 
-namespace Std.Html.Css.Selectors;
+namespace HyperText.Css.Selectors;
 
 // Finds pseudo-elements by their names, and knows which of them can follow each other.
 internal static class CssPseudoElements

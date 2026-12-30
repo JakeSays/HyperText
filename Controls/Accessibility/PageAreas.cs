@@ -1,16 +1,16 @@
 using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
-using Std.Html.Layout.Boxes;
-using Std.Html.Layout.Fragments;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Inline;
-using Std.Html.Layout.Positions;
-using Std.Html.Painting.Geometry;
-using Std.Html.Painting.Pages;
-using Std.Html.Painting.Planes;
+using HyperText.Layout.Boxes;
+using HyperText.Layout.Fragments;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Inline;
+using HyperText.Layout.Positions;
+using HyperText.Painting.Geometry;
+using HyperText.Painting.Pages;
+using HyperText.Painting.Planes;
 
-namespace Std.Html.Controls.Accessibility;
+namespace HyperText.Controls.Accessibility;
 
 // The places of all boxes and texts on a page, in pixels of the screen.
 internal sealed class PageAreas

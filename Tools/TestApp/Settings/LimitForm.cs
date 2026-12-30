@@ -1,12 +1,12 @@
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Layout;
-using Std.Html.Controls.Html;
-using Std.Html.Css;
-using Std.Html.Parsing;
-using Std.Html.Style;
+using HyperText.Controls.Html;
+using HyperText.Css;
+using HyperText.Parsing;
+using HyperText.Style;
 
-namespace Std.Html.TestApp.Settings;
+namespace HyperText.TestApp.Settings;
 
 // A field for each limit of the control
 internal sealed class LimitForm : Grid

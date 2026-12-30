@@ -6,12 +6,12 @@ using System.Linq;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
+using HyperText.Painting.Loading;
+using HyperText.Painting.Printing;
 using SkiaSharp;
-using Std.Html.Painting.Loading;
-using Std.Html.Painting.Printing;
 using Xunit;
 
-namespace Std.Html.Painting.Tests.Printing;
+namespace HyperText.Painting.Tests.Printing;
 
 public sealed class PaginationTests
 {

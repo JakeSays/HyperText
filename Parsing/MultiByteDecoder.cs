@@ -1,6 +1,6 @@
 using System;
 
-namespace Std.Html.Parsing;
+namespace HyperText.Parsing;
 
 // The base of the decoders for encodings in which ASCII bytes stand for themselves and other characters have several
 // bytes. The decoders follow the Encoding Standard. Those of .NET differ for thousands of byte sequences.

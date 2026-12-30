@@ -1,6 +1,6 @@
 using System.Collections.Immutable;
 
-namespace Std.Html.Style.Animations;
+namespace HyperText.Style.Animations;
 
 // Straight lines between points: "linear(0, 0.5 20%, 1)".
 internal sealed class PointEasing : EasingFunction

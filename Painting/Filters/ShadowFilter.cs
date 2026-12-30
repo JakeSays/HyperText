@@ -1,8 +1,8 @@
 using System.Numerics;
-using Std.Html.Painting.Display;
-using Std.Html.Painting.Geometry;
+using HyperText.Painting.Display;
+using HyperText.Painting.Geometry;
 
-namespace Std.Html.Painting.Filters;
+namespace HyperText.Painting.Filters;
 
 // Adds a shadow behind the input.
 internal sealed class ShadowFilter : PaintFilter

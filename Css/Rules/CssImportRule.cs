@@ -1,8 +1,8 @@
-using Std.Html.Css.Conditions;
-using Std.Html.Css.Syntax;
-using Std.Html.Css.Values;
+using HyperText.Css.Conditions;
+using HyperText.Css.Syntax;
+using HyperText.Css.Values;
 
-namespace Std.Html.Css.Rules;
+namespace HyperText.Css.Rules;
 
 // Refers to another style sheet: "@import url(print.css) layer(print) print;". The parser does not load it.
 internal sealed class CssImportRule : CssRule

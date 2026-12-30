@@ -1,6 +1,6 @@
 using System;
 
-namespace Std.Html.Style.Rules;
+namespace HyperText.Style.Rules;
 
 // What the selectors of a document depend on besides the element and its ancestors. This decides how much has to be styled
 // again after a change.

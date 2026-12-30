@@ -1,9 +1,9 @@
-using Std.Html.Css.Selectors;
-using Std.Html.Dom;
-using Std.Html.Layout.Lists;
-using Std.Html.Style;
+using HyperText.Css.Selectors;
+using HyperText.Dom;
+using HyperText.Layout.Lists;
+using HyperText.Style;
 
-namespace Std.Html.Layout.Boxes;
+namespace HyperText.Layout.Boxes;
 
 // The number or bullet beside a list item. It does not belong to the layout of the content, and the first line of the item
 // defines its height.

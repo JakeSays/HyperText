@@ -5,10 +5,10 @@
 
 using System;
 using System.Globalization;
-using Std.Html.Dom;
-using Std.Html.Dom.Elements;
+using HyperText.Dom;
+using HyperText.Dom.Elements;
 
-namespace Std.Html.Layout.Forms;
+namespace HyperText.Layout.Forms;
 
 // Finds how many characters a field for numbers needs, if the document defines the smallest and the largest number.
 internal static class NumberFieldSize

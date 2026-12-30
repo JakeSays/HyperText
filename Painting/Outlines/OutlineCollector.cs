@@ -6,18 +6,18 @@
 using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
-using Std.Html.Css;
-using Std.Html.Dom.Elements;
-using Std.Html.Layout.Boxes;
-using Std.Html.Layout.Fragments;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Inline;
-using Std.Html.Layout.Styles;
-using Std.Html.Painting.Geometry;
-using Std.Html.Painting.Layers;
-using Std.Html.Painting.Planes;
+using HyperText.Css;
+using HyperText.Dom.Elements;
+using HyperText.Layout.Boxes;
+using HyperText.Layout.Fragments;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Inline;
+using HyperText.Layout.Styles;
+using HyperText.Painting.Geometry;
+using HyperText.Painting.Layers;
+using HyperText.Painting.Planes;
 
-namespace Std.Html.Painting.Outlines;
+namespace HyperText.Painting.Outlines;
 
 // Finds the rectangles that the outline of an element surrounds. The ring around the element with the focus also includes everything
 // that is inside of the element, even if this is larger.

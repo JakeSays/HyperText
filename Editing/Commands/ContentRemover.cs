@@ -1,13 +1,13 @@
 using System.Collections.Generic;
-using Std.Html.Dom;
-using Std.Html.Dom.Elements;
-using Std.Html.Editing.Content;
-using Std.Html.Editing.Formats;
-using Std.Html.Editing.Paragraphs;
-using Std.Html.Editing.Tables;
-using Std.Html.Layout.Positions;
+using HyperText.Dom;
+using HyperText.Dom.Elements;
+using HyperText.Editing.Content;
+using HyperText.Editing.Formats;
+using HyperText.Editing.Paragraphs;
+using HyperText.Editing.Tables;
+using HyperText.Layout.Positions;
 
-namespace Std.Html.Editing.Commands;
+namespace HyperText.Editing.Commands;
 
 // Deletes parts of a message, and joins what remains.
 internal sealed class ContentRemover

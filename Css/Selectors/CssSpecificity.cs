@@ -1,6 +1,6 @@
 using System;
 
-namespace Std.Html.Css.Selectors;
+namespace HyperText.Css.Selectors;
 
 // The weight of a selector: the number of IDs, then of classes and similar parts, then of types. A larger weight wins.
 internal readonly struct CssSpecificity : IComparable<CssSpecificity>, IEquatable<CssSpecificity>

@@ -1,10 +1,10 @@
 using System.Globalization;
 using System.Numerics;
 using System.Text;
-using Std.Html.Css.Values;
-using Std.Html.Style.Animations;
+using HyperText.Css.Values;
+using HyperText.Style.Animations;
 
-namespace Std.Html.Style.Values;
+namespace HyperText.Style.Values;
 
 // The state of an animation between two lists of transformations that do not consist of the same functions. If they contain percentages, the
 // matrices are only known after the layout.

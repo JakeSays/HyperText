@@ -1,7 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 
-namespace Std.Html.Dom;
+namespace HyperText.Dom;
 
 /// <summary>A live list of nodes: it always shows the current state of the tree.</summary>
 /// <remarks>

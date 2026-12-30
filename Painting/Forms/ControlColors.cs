@@ -5,10 +5,10 @@
 
 using System;
 using System.Collections.Immutable;
-using Std.Html.Css.Colors;
-using Std.Html.Painting.Display;
+using HyperText.Css.Colors;
+using HyperText.Painting.Display;
 
-namespace Std.Html.Painting.Forms;
+namespace HyperText.Painting.Forms;
 
 // The colors of the theme for form fields, for a light and for a dark design and for each state
 internal sealed class ControlColors

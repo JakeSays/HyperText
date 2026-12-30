@@ -1,4 +1,4 @@
-namespace Std.Html.Dom.CustomElements;
+namespace HyperText.Dom.CustomElements;
 
 // How far the creation of a custom element is.
 internal enum CustomElementState

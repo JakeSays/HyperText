@@ -1,15 +1,15 @@
 using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Text;
-using Std.Html.Css;
-using Std.Html.Css.Properties;
-using Std.Html.Css.Rules;
-using Std.Html.Css.Selectors;
-using Std.Html.Css.Syntax;
-using Std.Html.Dom;
-using Std.Html.Style.Attributes;
+using HyperText.Css;
+using HyperText.Css.Properties;
+using HyperText.Css.Rules;
+using HyperText.Css.Selectors;
+using HyperText.Css.Syntax;
+using HyperText.Dom;
+using HyperText.Style.Attributes;
 
-namespace Std.Html.Style.Scoping;
+namespace HyperText.Style.Scoping;
 
 // Writes the style sheets of a document for another one, in which they only apply inside of a certain element. The output contains
 // nothing but valid rules, because a text that only another program understands could affect the rest of the other document.

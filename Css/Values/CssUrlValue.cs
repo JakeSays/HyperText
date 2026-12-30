@@ -1,7 +1,7 @@
 using System.Text;
-using Std.Html.Css.Syntax;
+using HyperText.Css.Syntax;
 
-namespace Std.Html.Css.Values;
+namespace HyperText.Css.Values;
 
 // An address such as "url(image.png)", with the options for its request. The parser does not resolve or load it.
 internal sealed class CssUrlValue : CssValue

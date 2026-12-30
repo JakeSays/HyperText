@@ -1,8 +1,8 @@
 using System.Collections.Generic;
-using Std.Html.Dom;
-using Std.Html.Dom.Elements;
+using HyperText.Dom;
+using HyperText.Dom.Elements;
 
-namespace Std.Html.Style.Selectors;
+namespace HyperText.Style.Selectors;
 
 // Which element the mouse points at, and which one it presses. The viewer changes this.
 internal sealed class ElementStates

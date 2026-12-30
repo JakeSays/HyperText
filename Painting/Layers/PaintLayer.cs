@@ -1,10 +1,10 @@
 using System.Collections.Generic;
-using Std.Html.Layout.Boxes;
-using Std.Html.Layout.Fragments;
-using Std.Html.Layout.Geometry;
-using Std.Html.Painting.Geometry;
+using HyperText.Layout.Boxes;
+using HyperText.Layout.Fragments;
+using HyperText.Layout.Geometry;
+using HyperText.Painting.Geometry;
 
-namespace Std.Html.Painting.Layers;
+namespace HyperText.Painting.Layers;
 
 // A box or an inline element that is drawn separately from the usual order.
 internal sealed class PaintLayer

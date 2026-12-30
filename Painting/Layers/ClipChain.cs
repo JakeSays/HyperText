@@ -1,7 +1,7 @@
-using Std.Html.Painting.Display;
-using Std.Html.Painting.Geometry;
+using HyperText.Painting.Display;
+using HyperText.Painting.Geometry;
 
-namespace Std.Html.Painting.Layers;
+namespace HyperText.Painting.Layers;
 
 // The areas that boxes around a layer cut off. A layer is drawn separately, so these boxes have to be known then.
 internal sealed class ClipChain

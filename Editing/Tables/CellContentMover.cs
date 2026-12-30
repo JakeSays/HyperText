@@ -1,11 +1,11 @@
 using System.Collections.Generic;
-using Std.Html.Dom;
-using Std.Html.Editing.Commands;
-using Std.Html.Editing.Content;
-using Std.Html.Editing.Formats;
-using Std.Html.Editing.Paragraphs;
+using HyperText.Dom;
+using HyperText.Editing.Commands;
+using HyperText.Editing.Content;
+using HyperText.Editing.Formats;
+using HyperText.Editing.Paragraphs;
 
-namespace Std.Html.Editing.Tables;
+namespace HyperText.Editing.Tables;
 
 // Moves the content of several cells into one. The content of each cell starts on a new line and keeps its look.
 internal sealed class CellContentMover

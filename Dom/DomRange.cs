@@ -1,8 +1,8 @@
 using System;
 using System.Text;
-using Std.Html.Dom.Selection;
+using HyperText.Dom.Selection;
 
-namespace Std.Html.Dom;
+namespace HyperText.Dom;
 
 /// <summary>A live range: when the tree changes, its ends move along with the content.</summary>
 /// <remarks>

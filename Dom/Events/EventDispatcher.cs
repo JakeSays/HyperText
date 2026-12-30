@@ -1,7 +1,7 @@
 using System.Collections.Immutable;
-using Std.Html.Dom.CustomElements;
+using HyperText.Dom.CustomElements;
 
-namespace Std.Html.Dom.Events;
+namespace HyperText.Dom.Events;
 
 // Sends an event along its path: down to the target, and back up if it bubbles.
 internal static class EventDispatcher

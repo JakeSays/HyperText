@@ -1,19 +1,19 @@
 using System;
 using System.Collections.Generic;
-using Std.Html.Dom;
-using Std.Html.Editing.Carets;
-using Std.Html.Editing.Commands;
-using Std.Html.Layout.Boxes;
-using Std.Html.Layout.Fragments;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Positions;
-using Std.Html.Layout.Tests;
-using Std.Html.Parsing;
-using Std.Html.Style;
-using Std.Html.Style.Environment;
+using HyperText.Dom;
+using HyperText.Editing.Carets;
+using HyperText.Editing.Commands;
+using HyperText.Layout.Boxes;
+using HyperText.Layout.Fragments;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Positions;
+using HyperText.Layout.Tests;
+using HyperText.Parsing;
+using HyperText.Style;
+using HyperText.Style.Environment;
 using Xunit;
 
-namespace Std.Html.Editing.Tests;
+namespace HyperText.Editing.Tests;
 
 // A message for a test. In its markup, "[" and "]" are the ends of the selection.
 internal sealed class EditedMessage : IDisposable

@@ -1,4 +1,4 @@
-namespace Std.Html.Style.Images;
+namespace HyperText.Style.Images;
 
 // One of the images that an element can display. The attribute "srcset" lists the same picture in several sizes.
 internal sealed class ImageCandidate

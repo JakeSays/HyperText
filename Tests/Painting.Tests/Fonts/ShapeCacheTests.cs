@@ -1,12 +1,12 @@
 using System.Collections.Generic;
 using System.Linq;
-using Std.Html.Layout.Text;
-using Std.Html.Painting.Display;
-using Std.Html.Painting.Fonts;
-using Std.Html.Style;
+using HyperText.Layout.Text;
+using HyperText.Painting.Display;
+using HyperText.Painting.Fonts;
+using HyperText.Style;
 using Xunit;
 
-namespace Std.Html.Painting.Tests.Fonts;
+namespace HyperText.Painting.Tests.Fonts;
 
 public sealed class ShapeCacheTests
 {

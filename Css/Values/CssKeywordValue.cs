@@ -1,7 +1,7 @@
 using System.Text;
-using Std.Html.Css.Colors;
+using HyperText.Css.Colors;
 
-namespace Std.Html.Css.Values;
+namespace HyperText.Css.Values;
 
 // A keyword such as "auto". There is only one object for each keyword.
 internal sealed class CssKeywordValue : CssValue

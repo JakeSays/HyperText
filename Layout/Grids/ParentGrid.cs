@@ -1,4 +1,4 @@
-namespace Std.Html.Layout.Grids;
+namespace HyperText.Layout.Grids;
 
 // The place of a subgrid in the grid around it
 internal sealed class ParentGrid

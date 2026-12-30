@@ -1,7 +1,7 @@
 using System.Text;
-using Std.Html.Css.Syntax;
+using HyperText.Css.Syntax;
 
-namespace Std.Html.Css.Selectors;
+namespace HyperText.Css.Selectors;
 
 // The prefixes of type and attribute selectors.
 internal static class CssNamespacePrefix

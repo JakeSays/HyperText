@@ -1,13 +1,13 @@
 using System;
-using Std.Html.Css;
-using Std.Html.Css.Colors;
-using Std.Html.Css.Properties;
-using Std.Html.Css.Selectors;
-using Std.Html.Css.Values;
-using Std.Html.Dom;
-using Std.Html.Style.Environment;
+using HyperText.Css;
+using HyperText.Css.Colors;
+using HyperText.Css.Properties;
+using HyperText.Css.Selectors;
+using HyperText.Css.Values;
+using HyperText.Dom;
+using HyperText.Style.Environment;
 
-namespace Std.Html.Style;
+namespace HyperText.Style;
 
 // Returns the values of styles as text for an application. The caller brings the styles up to date before.
 internal sealed class StyleReader

@@ -1,8 +1,8 @@
 using System.Globalization;
-using Std.Html.Layout.Forms;
-using Std.Html.Painting.Loading;
+using HyperText.Layout.Forms;
+using HyperText.Painting.Loading;
 
-namespace Std.Html.Painting.Printing;
+namespace HyperText.Painting.Printing;
 
 /// <summary>
 /// A document for <see cref="PaginatedDocument.Create" />, which prints directly from the HTML text. The settings are the same as those of a

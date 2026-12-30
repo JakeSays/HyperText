@@ -1,7 +1,7 @@
-using Std.Html.Layout.Boxes;
-using Std.Html.Layout.Geometry;
+using HyperText.Layout.Boxes;
+using HyperText.Layout.Geometry;
 
-namespace Std.Html.Layout.Tables;
+namespace HyperText.Layout.Tables;
 
 // The place of an element for columns, whose background is behind the cells.
 internal readonly struct TableColumnBox

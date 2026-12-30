@@ -1,8 +1,8 @@
 using System.Collections.Immutable;
-using Std.Html.Css.Properties;
-using Std.Html.Css.Syntax;
+using HyperText.Css.Properties;
+using HyperText.Css.Syntax;
 
-namespace Std.Html.Css.Rules;
+namespace HyperText.Css.Rules;
 
 // The content of a part of the edge of a page: "@top-left { content: 'Title' }".
 internal sealed class CssPageMarginRule : CssRule

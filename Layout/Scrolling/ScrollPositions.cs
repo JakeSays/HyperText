@@ -1,11 +1,11 @@
 using System.Collections.Generic;
 using System.Numerics;
-using Std.Html.Layout.Boxes;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Snapping;
-using Std.Html.Style.Containers;
+using HyperText.Layout.Boxes;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Snapping;
+using HyperText.Style.Containers;
 
-namespace Std.Html.Layout.Scrolling;
+namespace HyperText.Layout.Scrolling;
 
 // Remembers how far the user has scrolled each box, also if all boxes are created again. The numbers are CSS pixels, so another zoom does not matter.
 internal sealed class ScrollPositions

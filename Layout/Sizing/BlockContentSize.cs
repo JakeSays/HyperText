@@ -1,7 +1,7 @@
 using System;
-using Std.Html.Layout.Geometry;
+using HyperText.Layout.Geometry;
 
-namespace Std.Html.Layout.Sizing;
+namespace HyperText.Layout.Sizing;
 
 // The height that the content of a box needs. It is usually known already. Otherwise, a function computes it on demand, which can be expensive.
 internal readonly struct BlockContentSize

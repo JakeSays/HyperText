@@ -6,11 +6,11 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Scrolling;
-using Std.Html.Painting.Scrolling;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Scrolling;
+using HyperText.Painting.Scrolling;
 
-namespace Std.Html.Painting.ScrollMarks;
+namespace HyperText.Painting.ScrollMarks;
 
 // Finds the candidates in a box that the user currently sees, in one direction. The standard describes this at https://drafts.csswg.org/css-overflow-5/#example-d2ca6884.
 internal sealed class ScrollMarkChooser

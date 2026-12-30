@@ -7,10 +7,10 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
-using Std.Html.Css;
-using Std.Html.Painting.Geometry;
+using HyperText.Css;
+using HyperText.Painting.Geometry;
 
-namespace Std.Html.Painting.Svg;
+namespace HyperText.Painting.Svg;
 
 // Finds the place of each letter of an SVG text. The steps are those of the text layout algorithm in the standard "SVG 2", with
 // the changes that Chromium made to match other browsers. All numbers are in the size of the font on the screen.

@@ -1,7 +1,7 @@
 using System;
-using Std.Html.Css;
+using HyperText.Css;
 
-namespace Std.Html.Style.Values;
+namespace HyperText.Style.Values;
 
 // The sizes for words such as "small" and "x-large". They depend on the size that the user chose for "medium".
 internal static class FontSizes

@@ -1,9 +1,9 @@
 using System.Collections.Generic;
-using Std.Html.Dom;
-using Std.Html.Editing.Commands;
-using Std.Html.Editing.Content;
+using HyperText.Dom;
+using HyperText.Editing.Commands;
+using HyperText.Editing.Content;
 
-namespace Std.Html.Editing.Paragraphs;
+namespace HyperText.Editing.Paragraphs;
 
 // Chooses the bullets or numbers of the whole lists that contain the selected paragraphs. Paragraphs outside of lists become a new one.
 internal sealed class ListMarkerCommand : ContentCommand

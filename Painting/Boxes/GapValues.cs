@@ -6,10 +6,10 @@
 using System;
 using System.Collections.Generic;
 using System.Collections.Immutable;
-using Std.Html.Css.Values;
-using Std.Html.Layout.Grids;
+using HyperText.Css.Values;
+using HyperText.Layout.Grids;
 
-namespace Std.Html.Painting.Boxes;
+namespace HyperText.Painting.Boxes;
 
 // Distributes the values of a property such as "column-rule-color" to the gaps. The list starts again after its end, except if it contains
 // "repeat(auto, …)", which fills all gaps between the values before and after it.

@@ -1,7 +1,7 @@
 using System;
-using Std.Html.Layout.Geometry;
+using HyperText.Layout.Geometry;
 
-namespace Std.Html.Layout.Snapping;
+namespace HyperText.Layout.Snapping;
 
 // A part of one direction. Both ends belong to the range, so an empty one still contains its place.
 internal readonly struct SnapRange

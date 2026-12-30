@@ -4,10 +4,10 @@
 // Modifications Copyright (c) Jake Helfert.
 
 using System.Linq;
-using Std.Html.Css.Selectors;
+using HyperText.Css.Selectors;
 using Xunit;
 
-namespace Std.Html.Css.Tests;
+namespace HyperText.Css.Tests;
 
 public sealed class CssSpecificityTests
 {

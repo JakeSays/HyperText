@@ -1,12 +1,12 @@
 using System;
 using System.Collections.Immutable;
 using System.Numerics;
-using Std.Html.Css;
-using Std.Html.Css.Math;
-using Std.Html.Css.Syntax;
-using Std.Html.Css.Values;
+using HyperText.Css;
+using HyperText.Css.Math;
+using HyperText.Css.Syntax;
+using HyperText.Css.Values;
 
-namespace Std.Html.Style.Values;
+namespace HyperText.Style.Values;
 
 // Creates matrices from the computed values of "transform" and similar properties. Percentages relate to a size, which is that of the box.
 internal static class TransformFunctions

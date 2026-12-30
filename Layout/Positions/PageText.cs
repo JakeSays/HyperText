@@ -1,15 +1,15 @@
 using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
-using Std.Html.Dom;
-using Std.Html.Dom.Svg;
-using Std.Html.Layout.Boxes;
-using Std.Html.Layout.Fragments;
-using Std.Html.Layout.Inline;
-using Std.Html.Layout.Styles;
-using Std.Html.Layout.Text;
+using HyperText.Dom;
+using HyperText.Dom.Svg;
+using HyperText.Layout.Boxes;
+using HyperText.Layout.Fragments;
+using HyperText.Layout.Inline;
+using HyperText.Layout.Styles;
+using HyperText.Layout.Text;
 
-namespace Std.Html.Layout.Positions;
+namespace HyperText.Layout.Positions;
 
 // All texts and images of a page in the order of the document. The order on the screen can be a different one, for example for
 // floating boxes. The selection, copying and searching use this.

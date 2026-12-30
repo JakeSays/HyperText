@@ -2,10 +2,10 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
-using Std.Html.Fuzzer.Styles;
+using HyperText.Fuzzer.Styles;
 using Xunit;
 
-namespace Std.Html.Fuzzer.Tests;
+namespace HyperText.Fuzzer.Tests;
 
 public sealed class InputMutatorTests
 {

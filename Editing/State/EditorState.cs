@@ -1,6 +1,6 @@
-using Std.Html.Editing.Commands;
+using HyperText.Editing.Commands;
 
-namespace Std.Html.Editing.State;
+namespace HyperText.Editing.State;
 
 /// <summary>Everything that a toolbar displays. The object never changes, and each action of the user creates a new one.</summary>
 public sealed class EditorState

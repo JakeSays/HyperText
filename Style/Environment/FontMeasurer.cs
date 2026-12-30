@@ -1,7 +1,7 @@
-using Std.Html.Css.Syntax;
-using Std.Html.Style.Formulas;
+using HyperText.Css.Syntax;
+using HyperText.Style.Formulas;
 
-namespace Std.Html.Style.Environment;
+namespace HyperText.Style.Environment;
 
 // Tells the sizes of characters, for units such as "ex" and "ch". The part that draws text derives from this class. This one
 // has the values that CSS defines for the case that a font does not tell its sizes.

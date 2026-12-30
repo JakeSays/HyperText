@@ -1,9 +1,9 @@
 using System;
 using System.Linq;
 using Avalonia.Media;
-using Std.Html.Painting.Fonts;
+using HyperText.Painting.Fonts;
 
-namespace Std.Html.Controls.Html;
+namespace HyperText.Controls.Html;
 
 // The font of the application, which the word "system-ui" stands for
 internal static class ApplicationFont

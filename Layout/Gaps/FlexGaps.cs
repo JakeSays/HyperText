@@ -5,12 +5,12 @@
 
 using System.Collections.Generic;
 using System.Collections.Immutable;
-using Std.Html.Css;
-using Std.Html.Layout.Flexbox;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Grids;
+using HyperText.Css;
+using HyperText.Layout.Flexbox;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Grids;
 
-namespace Std.Html.Layout.Gaps;
+namespace HyperText.Layout.Gaps;
 
 // The gaps between the lines of a flexbox, and those between the items of each line. The latter do not line up.
 internal sealed class FlexGaps : GapGeometry

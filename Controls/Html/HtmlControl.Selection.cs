@@ -7,21 +7,21 @@ using Avalonia.Input;
 using Avalonia.Layout;
 using Avalonia.Media;
 using Avalonia.Threading;
-using Std.Html.Controls.Clipboard;
-using Std.Html.Dom;
-using Std.Html.Editing.Carets;
-using Std.Html.Editing.Images;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Positions;
-using Std.Html.Layout.Styles;
-using Std.Html.Painting.Display;
-using Std.Html.Painting.Pages;
-using Std.Html.Parsing;
+using HyperText.Controls.Clipboard;
+using HyperText.Dom;
+using HyperText.Editing.Carets;
+using HyperText.Editing.Images;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Positions;
+using HyperText.Layout.Styles;
+using HyperText.Painting.Display;
+using HyperText.Painting.Pages;
+using HyperText.Parsing;
 using DataTransfer = Avalonia.Input.DataTransfer;
 using DataTransferItem = Avalonia.Input.DataTransferItem;
 using Vector = Avalonia.Vector;
 
-namespace Std.Html.Controls.Html;
+namespace HyperText.Controls.Html;
 
 // Selecting text with the mouse, and copying it
 public abstract partial class HtmlControl

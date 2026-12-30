@@ -1,7 +1,7 @@
 using System;
 using Xunit;
 
-namespace Std.Html.Painting.Tests.Boxes;
+namespace HyperText.Painting.Tests.Boxes;
 
 public sealed class FirstLineDrawingTests
 {

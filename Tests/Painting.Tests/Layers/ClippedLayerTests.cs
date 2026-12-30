@@ -1,9 +1,9 @@
 using System.Numerics;
-using Std.Html.Painting.Pages;
-using Std.Html.Painting.Tests.Boxes;
+using HyperText.Painting.Pages;
+using HyperText.Painting.Tests.Boxes;
 using Xunit;
 
-namespace Std.Html.Painting.Tests.Layers;
+namespace HyperText.Painting.Tests.Layers;
 
 // Boxes whose container is outside of the clips around the element that they belong to
 public sealed class ClippedLayerTests

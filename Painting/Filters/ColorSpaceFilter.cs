@@ -1,4 +1,4 @@
-namespace Std.Html.Painting.Filters;
+namespace HyperText.Painting.Filters;
 
 // Converts colors between sRGB and values that are proportional to the light.
 internal sealed class ColorSpaceFilter : PaintFilter

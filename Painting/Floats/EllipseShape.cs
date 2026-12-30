@@ -28,10 +28,10 @@
 
 using System;
 using System.Numerics;
-using Std.Html.Layout.Floats;
-using Std.Html.Layout.Geometry;
+using HyperText.Layout.Floats;
+using HyperText.Layout.Geometry;
 
-namespace Std.Html.Painting.Floats;
+namespace HyperText.Painting.Floats;
 
 // The shape of "circle()" and "ellipse()"
 internal sealed class EllipseShape : FloatShape

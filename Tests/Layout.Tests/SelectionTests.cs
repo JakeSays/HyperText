@@ -4,11 +4,11 @@ using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Text.Json;
-using Std.Html.Layout.Positions;
-using Std.Html.Parsing;
+using HyperText.Layout.Positions;
+using HyperText.Parsing;
 using Xunit;
 
-namespace Std.Html.Layout.Tests;
+namespace HyperText.Layout.Tests;
 
 // Selecting, copying and searching the text of a page
 public sealed class SelectionTests

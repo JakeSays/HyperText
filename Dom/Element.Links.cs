@@ -1,7 +1,7 @@
 using System;
-using Std.Html.Dom.Addresses;
+using HyperText.Dom.Addresses;
 
-namespace Std.Html.Dom;
+namespace HyperText.Dom;
 
 // What the links of HTML, SVG and MathML have in common.
 public partial class Element

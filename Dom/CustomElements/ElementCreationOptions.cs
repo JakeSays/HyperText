@@ -1,4 +1,4 @@
-namespace Std.Html.Dom.CustomElements;
+namespace HyperText.Dom.CustomElements;
 
 /// <summary>The properties of a new element that decide about its custom definition.</summary>
 public sealed class ElementCreationOptions

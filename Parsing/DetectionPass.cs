@@ -1,4 +1,4 @@
-namespace Std.Html.Parsing;
+namespace HyperText.Parsing;
 
 // The reason why the detector looks at a text.
 internal enum DetectionPass

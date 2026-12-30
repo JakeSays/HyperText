@@ -1,10 +1,10 @@
 using System;
 using System.Linq;
 using System.Text;
-using Std.Html.Dom;
-using Std.Html.Dom.Elements;
+using HyperText.Dom;
+using HyperText.Dom.Elements;
 
-namespace Std.Html.Parsing.Tests;
+namespace HyperText.Parsing.Tests;
 
 // Describes a tree in the format of the html5lib tests, with one line for each node and attribute.
 internal sealed class TreeLog

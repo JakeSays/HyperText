@@ -1,4 +1,4 @@
-namespace Std.Html.Style.CustomProperties;
+namespace HyperText.Style.CustomProperties;
 
 // The text of a custom property after all functions such as "var()" were replaced.
 internal sealed class SubstitutedText

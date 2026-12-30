@@ -4,13 +4,13 @@
 // Modifications Copyright (c) Jake Helfert.
 
 using System;
-using Std.Html.Css;
-using Std.Html.Layout.Boxes;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Ruby;
-using Std.Html.Layout.Styles;
+using HyperText.Css;
+using HyperText.Layout.Boxes;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Ruby;
+using HyperText.Layout.Styles;
 
-namespace Std.Html.Layout.Inline;
+namespace HyperText.Layout.Inline;
 
 // Text with annotations. The base text and the annotation of each column are lines of their own, and only one break is possible for both of them.
 internal sealed partial class LineBreaker

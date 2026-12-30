@@ -1,7 +1,7 @@
 using System;
 using Avalonia;
 
-namespace Std.Html.TestApp;
+namespace HyperText.TestApp;
 
 // Starts the application. The arguments are files or folders to open.
 internal static class Program

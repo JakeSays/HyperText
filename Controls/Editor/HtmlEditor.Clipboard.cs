@@ -4,11 +4,11 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input.Platform;
 using Avalonia.Media.Imaging;
-using Std.Html.Controls.Clipboard;
-using Std.Html.Editing.Cleaning;
-using Std.Html.Editing.Commands;
+using HyperText.Controls.Clipboard;
+using HyperText.Editing.Cleaning;
+using HyperText.Editing.Commands;
 
-namespace Std.Html.Controls.Editor;
+namespace HyperText.Controls.Editor;
 
 // The clipboard
 public partial class HtmlEditor

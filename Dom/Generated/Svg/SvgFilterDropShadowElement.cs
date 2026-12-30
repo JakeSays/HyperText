@@ -1,6 +1,6 @@
 // CodeGenerator produced this file from filter-effects.idl and ElementClasses.txt. Change them and run the tool again.
 
-namespace Std.Html.Dom.Svg;
+namespace HyperText.Dom.Svg;
 
 /// <summary>A step of a filter that adds a shadow.</summary>
 public sealed partial class SvgFilterDropShadowElement : SvgFilterPrimitiveElement

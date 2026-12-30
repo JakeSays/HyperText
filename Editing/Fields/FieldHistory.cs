@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace Std.Html.Editing.Fields;
+namespace HyperText.Editing.Fields;
 
 // The states of a text field that the user can return to
 internal sealed class FieldHistory

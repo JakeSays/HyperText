@@ -1,7 +1,7 @@
-using Std.Html.Painting.Tests.Boxes;
+using HyperText.Painting.Tests.Boxes;
 using Xunit;
 
-namespace Std.Html.Painting.Tests.Effects;
+namespace HyperText.Painting.Tests.Effects;
 
 // Styles that refer to elements of another SVG file
 public sealed class OtherFileTests

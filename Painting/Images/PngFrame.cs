@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using SkiaSharp;
 
-namespace Std.Html.Painting.Images;
+namespace HyperText.Painting.Images;
 
 // One frame of an animated PNG file
 internal sealed class PngFrame

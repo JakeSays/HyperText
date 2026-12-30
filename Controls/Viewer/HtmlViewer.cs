@@ -4,12 +4,12 @@ using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Layout;
 using Avalonia.VisualTree;
-using Std.Html.Controls.Html;
-using Std.Html.Dom.Elements;
-using Std.Html.Painting.Loading;
-using Std.Html.Parsing;
+using HyperText.Controls.Html;
+using HyperText.Dom.Elements;
+using HyperText.Painting.Loading;
+using HyperText.Parsing;
 
-namespace Std.Html.Controls.Viewer;
+namespace HyperText.Controls.Viewer;
 
 /// <summary>
 /// Displays an HTML message. The control uses the width of its container and reports the height that it needs, so it usually is

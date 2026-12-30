@@ -1,4 +1,4 @@
-namespace Std.Html.Layout.Blocks;
+namespace HyperText.Layout.Blocks;
 
 // Where the content of a block or table cell is, if the box is higher than its content.
 internal enum ContentAlignment

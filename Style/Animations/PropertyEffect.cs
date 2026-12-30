@@ -1,4 +1,4 @@
-namespace Std.Html.Style.Animations;
+namespace HyperText.Style.Animations;
 
 // What an animation or a transition does to a single property at the current time.
 internal abstract class PropertyEffect

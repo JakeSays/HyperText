@@ -4,14 +4,14 @@ using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 using Avalonia.Input;
-using Std.Html.Editing.Commands;
-using Std.Html.Editing.Email;
-using Std.Html.Painting.Loading;
-using Std.Html.Parsing;
-using Std.Html.Style.Selectors;
+using HyperText.Editing.Commands;
+using HyperText.Editing.Email;
+using HyperText.Painting.Loading;
+using HyperText.Parsing;
+using HyperText.Style.Selectors;
 using Xunit;
 
-namespace Std.Html.Controls.Tests.Editor;
+namespace HyperText.Controls.Tests.Editor;
 
 // Replies, forwarded messages and drafts
 public sealed class OriginalTests

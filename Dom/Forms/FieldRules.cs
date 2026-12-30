@@ -1,6 +1,6 @@
 using System;
 
-namespace Std.Html.Dom.Forms;
+namespace HyperText.Dom.Forms;
 
 // What the HTML Standard says about each type of the "input" element.
 internal static class FieldRules

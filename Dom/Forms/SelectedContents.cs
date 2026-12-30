@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
-using Std.Html.Dom.CustomElements;
-using Std.Html.Dom.Elements;
+using HyperText.Dom.CustomElements;
+using HyperText.Dom.Elements;
 
-namespace Std.Html.Dom.Forms;
+namespace HyperText.Dom.Forms;
 
 // The "selectedcontent" elements of a list. They contain a copy of the option that is chosen, for a button that stands
 // for the closed list.

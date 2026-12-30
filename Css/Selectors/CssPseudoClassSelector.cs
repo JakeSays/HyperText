@@ -1,8 +1,8 @@
 using System.Collections.Immutable;
 using System.Text;
-using Std.Html.Css.Syntax;
+using HyperText.Css.Syntax;
 
-namespace Std.Html.Css.Selectors;
+namespace HyperText.Css.Selectors;
 
 // A selector for a state or the place of an element, such as ":hover", ":nth-child(2n)" or ":not(.a)".
 internal sealed class CssPseudoClassSelector : CssSimpleSelector

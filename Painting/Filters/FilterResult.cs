@@ -1,6 +1,6 @@
-using Std.Html.Painting.Geometry;
+using HyperText.Painting.Geometry;
 
-namespace Std.Html.Painting.Filters;
+namespace HyperText.Painting.Filters;
 
 // The result of an element such as "feBlur", which the next elements can use as their input
 internal sealed class FilterResult

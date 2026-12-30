@@ -1,13 +1,13 @@
 using System.Runtime.CompilerServices;
-using Std.Html.Css;
-using Std.Html.Dom;
-using Std.Html.Layout.Boxes;
-using Std.Html.Layout.Fragments;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Inline;
-using Std.Html.Layout.Styles;
+using HyperText.Css;
+using HyperText.Dom;
+using HyperText.Layout.Boxes;
+using HyperText.Layout.Fragments;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Inline;
+using HyperText.Layout.Styles;
 
-namespace Std.Html.Controls.Html;
+namespace HyperText.Controls.Html;
 
 // Finds the content that the user looks at. This is the first text that starts in the visible part of the page. If the user only sees
 // images, it is the first one of them, and otherwise the box at the upper edge.

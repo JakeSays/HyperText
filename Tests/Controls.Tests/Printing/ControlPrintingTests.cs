@@ -2,15 +2,15 @@ using System.Collections.Concurrent;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
+using HyperText.Controls.Editor;
+using HyperText.Controls.Tests.Viewer;
+using HyperText.Painting.Loading;
+using HyperText.Painting.Printing;
+using HyperText.Painting.Tests.Printing;
 using SkiaSharp;
-using Std.Html.Controls.Editor;
-using Std.Html.Controls.Tests.Viewer;
-using Std.Html.Painting.Loading;
-using Std.Html.Painting.Printing;
-using Std.Html.Painting.Tests.Printing;
 using Xunit;
 
-namespace Std.Html.Controls.Tests.Printing;
+namespace HyperText.Controls.Tests.Printing;
 
 // Printing what a control displays
 public sealed class ControlPrintingTests

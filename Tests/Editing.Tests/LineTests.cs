@@ -1,7 +1,7 @@
-using Std.Html.Editing.Commands;
+using HyperText.Editing.Commands;
 using Xunit;
 
-namespace Std.Html.Editing.Tests;
+namespace HyperText.Editing.Tests;
 
 public sealed class LineTests
 {

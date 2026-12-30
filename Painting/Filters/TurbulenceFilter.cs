@@ -1,7 +1,7 @@
 using System.Numerics;
-using Std.Html.Painting.Geometry;
+using HyperText.Painting.Geometry;
 
-namespace Std.Html.Painting.Filters;
+namespace HyperText.Painting.Filters;
 
 // Fills the area with random patterns, which look like clouds or marble.
 internal sealed class TurbulenceFilter : PaintFilter

@@ -1,9 +1,9 @@
 using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Numerics;
-using Std.Html.Painting.Geometry;
+using HyperText.Painting.Geometry;
 
-namespace Std.Html.Painting.Display;
+namespace HyperText.Painting.Display;
 
 // Leaves out everything that is completely outside of an area. A clip alone would only hide it: in a PDF file, somebody could still find and
 // copy the text of another page.

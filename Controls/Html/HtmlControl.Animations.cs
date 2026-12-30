@@ -2,11 +2,11 @@ using System;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Threading;
-using Std.Html.Layout.Boxes;
-using Std.Html.Painting.Images;
-using Std.Html.Painting.Pages;
+using HyperText.Layout.Boxes;
+using HyperText.Painting.Images;
+using HyperText.Painting.Pages;
 
-namespace Std.Html.Controls.Html;
+namespace HyperText.Controls.Html;
 
 // Animated images, and the animations of style sheets
 public abstract partial class HtmlControl

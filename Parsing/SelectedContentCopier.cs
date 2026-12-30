@@ -1,9 +1,9 @@
 using System.Collections.Generic;
 using System.Diagnostics;
-using Std.Html.Dom;
-using Std.Html.Dom.Elements;
+using HyperText.Dom;
+using HyperText.Dom.Elements;
 
-namespace Std.Html.Parsing;
+namespace HyperText.Parsing;
 
 // Copies the selected option of a <select> into its <selectedcontent> element, which stands for the closed state of
 // the control. The HTML Standard makes this a part of parsing.

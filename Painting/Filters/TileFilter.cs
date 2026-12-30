@@ -1,6 +1,6 @@
-using Std.Html.Painting.Geometry;
+using HyperText.Painting.Geometry;
 
-namespace Std.Html.Painting.Filters;
+namespace HyperText.Painting.Filters;
 
 // Repeats a part of the input in both directions.
 internal sealed class TileFilter : PaintFilter

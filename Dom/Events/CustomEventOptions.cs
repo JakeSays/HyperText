@@ -1,4 +1,4 @@
-namespace Std.Html.Dom.Events;
+namespace HyperText.Dom.Events;
 
 /// <summary>The properties of a new <see cref="CustomEvent" />.</summary>
 public sealed class CustomEventOptions : EventOptions

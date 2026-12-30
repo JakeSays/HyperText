@@ -1,4 +1,4 @@
-namespace Std.Html.TestApp.Source;
+namespace HyperText.TestApp.Source;
 
 internal enum SourceLanguage
 {

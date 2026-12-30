@@ -4,11 +4,11 @@
 // Modifications Copyright (c) Jake Helfert.
 
 using System.Collections.Generic;
-using Std.Html.Css.Properties;
-using Std.Html.Css.Syntax;
-using Std.Html.Css.Values;
+using HyperText.Css.Properties;
+using HyperText.Css.Syntax;
+using HyperText.Css.Values;
 
-namespace Std.Html.Css.Math;
+namespace HyperText.Css.Math;
 
 // Reads the mathematical functions, such as "calc()". A result of null means that the calculation is not valid. The stream
 // can be anywhere then, so the caller goes back to the start.

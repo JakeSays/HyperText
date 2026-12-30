@@ -5,10 +5,10 @@
 
 using System.Collections.Generic;
 using System.Collections.Immutable;
-using Std.Html.Css.Syntax;
-using Std.Html.Css.Values;
+using HyperText.Css.Syntax;
+using HyperText.Css.Values;
 
-namespace Std.Html.Css.Properties;
+namespace HyperText.Css.Properties;
 
 // The speed of an animation between its start and its end.
 internal sealed partial class CssValueReader

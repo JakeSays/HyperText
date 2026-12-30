@@ -1,6 +1,6 @@
 using System.Collections.Immutable;
 
-namespace Std.Html.Dom.Events;
+namespace HyperText.Dom.Events;
 
 /// <summary>
 /// The user changes a form field or an editable text. The event <c>beforeinput</c> comes before the change and can prevent

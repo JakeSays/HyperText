@@ -1,6 +1,6 @@
 using System;
 
-namespace Std.Html.Layout.Text;
+namespace HyperText.Layout.Text;
 
 // Some of the glyphs of a run. Lines share the runs of the whole text this way.
 internal readonly struct GlyphPart

@@ -2,7 +2,7 @@ using System.Buffers;
 using System.Globalization;
 using System.Text;
 
-namespace Std.Html.Dom.Forms;
+namespace HyperText.Dom.Forms;
 
 // Converts text into an old encoding. A character that the encoding lacks becomes a reference such as "&#8364;".
 internal static class CharacterReferenceEncoder

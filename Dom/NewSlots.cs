@@ -1,6 +1,6 @@
-using Std.Html.Dom.Elements;
+using HyperText.Dom.Elements;
 
-namespace Std.Html.Dom;
+namespace HyperText.Dom;
 
 // The creation of copies and parsed markup is not reported, because nobody can observe them yet. But a slot also reports the
 // nodes that it had from the start, in the order in which a browser inserts the nodes one after another.

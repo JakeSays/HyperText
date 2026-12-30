@@ -2,9 +2,9 @@
 // Licensed under the MIT License.
 
 using System;
-using Std.Html.Idl.Text;
+using HyperText.Idl.Text;
 
-namespace Std.Html.Idl.Parsing;
+namespace HyperText.Idl.Parsing;
 
 /// <summary>
 ///     One terminal from the lexer. Whitespace and comments never reach here — the spec allows them

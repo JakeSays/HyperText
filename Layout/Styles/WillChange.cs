@@ -4,12 +4,12 @@
 // Modifications Copyright (c) Jake Helfert.
 
 using System;
-using Std.Html.Css;
-using Std.Html.Css.Properties;
-using Std.Html.Css.Values;
-using Std.Html.Style;
+using HyperText.Css;
+using HyperText.Css.Properties;
+using HyperText.Css.Values;
+using HyperText.Style;
 
-namespace Std.Html.Layout.Styles;
+namespace HyperText.Layout.Styles;
 
 // The property "will-change". An element already has the side effects of the properties in its list, even before they get another value.
 internal static class WillChange

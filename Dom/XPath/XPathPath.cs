@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using System.Collections.Immutable;
 
-namespace Std.Html.Dom.XPath;
+namespace HyperText.Dom.XPath;
 
 // Steps that start at the context node, at the root of the tree or at the nodes of another term.
 internal sealed class XPathPath : XPathTerm

@@ -1,6 +1,6 @@
-using Std.Html.Layout.Text;
+using HyperText.Layout.Text;
 
-namespace Std.Html.Editing.Content;
+namespace HyperText.Editing.Content;
 
 // Finds the words before and after a place in a text. Spaces beside the place belong to the word.
 internal static class TextWords

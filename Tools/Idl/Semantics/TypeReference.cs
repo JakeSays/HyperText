@@ -3,10 +3,10 @@
 
 using System.Collections.Immutable;
 using System.Diagnostics.CodeAnalysis;
-using Std.Html.Idl.Diagnostics;
-using Std.Html.Idl.Text;
+using HyperText.Idl.Diagnostics;
+using HyperText.Idl.Text;
 
-namespace Std.Html.Idl.Semantics;
+namespace HyperText.Idl.Semantics;
 
 /// <summary>
 /// One use of a type: what is referred to, whether this use is nullable, and the extended

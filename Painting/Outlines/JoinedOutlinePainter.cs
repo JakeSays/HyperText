@@ -6,15 +6,15 @@
 using System;
 using System.Collections.Generic;
 using System.Numerics;
-using Std.Html.Css;
-using Std.Html.Layout.Geometry;
-using Std.Html.Painting.Boxes;
-using Std.Html.Painting.Display;
-using Std.Html.Painting.Geometry;
-using Std.Html.Painting.Skia;
-using Std.Html.Style;
+using HyperText.Css;
+using HyperText.Layout.Geometry;
+using HyperText.Painting.Boxes;
+using HyperText.Painting.Display;
+using HyperText.Painting.Geometry;
+using HyperText.Painting.Skia;
+using HyperText.Style;
 
-namespace Std.Html.Painting.Outlines;
+namespace HyperText.Painting.Outlines;
 
 // Draws a single outline around several rectangles, for example around a link that continues in the next line.
 internal sealed class JoinedOutlinePainter

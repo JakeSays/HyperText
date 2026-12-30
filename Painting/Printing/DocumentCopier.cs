@@ -1,7 +1,7 @@
 using System.Collections.Generic;
-using Std.Html.Dom;
+using HyperText.Dom;
 
-namespace Std.Html.Painting.Printing;
+namespace HyperText.Painting.Printing;
 
 // Copies a document that is in use, so that printing can change its styles in the background.
 internal static class DocumentCopier

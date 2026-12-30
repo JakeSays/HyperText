@@ -5,7 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 using MailKit.Security;
 
-namespace Std.Html.MailDownloader;
+namespace HyperText.MailDownloader;
 
 // The provider sends the browser back to a port on this computer when the sign-in is finished.
 internal sealed class AuthorizationCodeReceiver : IDisposable

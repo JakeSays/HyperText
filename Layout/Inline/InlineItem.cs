@@ -4,14 +4,14 @@
 // Modifications Copyright (c) Jake Helfert.
 
 using System;
-using Std.Html.Css.Properties;
-using Std.Html.Layout.Boxes;
-using Std.Html.Layout.Sizing;
-using Std.Html.Layout.Styles;
-using Std.Html.Layout.Text;
-using Std.Html.Style;
+using HyperText.Css.Properties;
+using HyperText.Layout.Boxes;
+using HyperText.Layout.Sizing;
+using HyperText.Layout.Styles;
+using HyperText.Layout.Text;
+using HyperText.Style;
 
-namespace Std.Html.Layout.Inline;
+namespace HyperText.Layout.Inline;
 
 // A part of the inline content of a block: a piece of text with the same style, a box, or the start or end of an element.
 internal sealed class InlineItem

@@ -1,7 +1,7 @@
-using Std.Html.Layout.Geometry;
+using HyperText.Layout.Geometry;
 using Xunit;
 
-namespace Std.Html.Layout.Tests.Formulas;
+namespace HyperText.Layout.Tests.Formulas;
 
 // Formulas in a document that changes. Each letter is a square of 10 pixels.
 public sealed class FormulaUpdateTests

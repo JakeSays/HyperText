@@ -1,9 +1,9 @@
 using System;
-using Std.Html.Css;
-using Std.Html.Css.Rules;
-using Std.Html.Css.Values;
+using HyperText.Css;
+using HyperText.Css.Rules;
+using HyperText.Css.Values;
 
-namespace Std.Html.Painting.Fonts.Web;
+namespace HyperText.Painting.Fonts.Web;
 
 // The styles that a font of a style sheet is for
 internal readonly struct FontCapabilities : IEquatable<FontCapabilities>

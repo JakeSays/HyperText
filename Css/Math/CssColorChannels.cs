@@ -1,7 +1,7 @@
 using System.Collections.Immutable;
-using Std.Html.Css.Syntax;
+using HyperText.Css.Syntax;
 
-namespace Std.Html.Css.Math;
+namespace HyperText.Css.Math;
 
 // The names that a relative color can use for the channels of the original color, such as "r" in "rgb(from red r 0 0)".
 internal sealed class CssColorChannels

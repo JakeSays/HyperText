@@ -1,4 +1,4 @@
-namespace Std.Html.Painting.Text;
+namespace HyperText.Painting.Text;
 
 // What an item of a line means for the lines below, above and through the texts beside it
 internal enum DecoratedTextKind

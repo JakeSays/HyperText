@@ -1,14 +1,14 @@
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
-using Std.Html.Css.Selectors;
-using Std.Html.Dom;
-using Std.Html.Layout.Boxes;
-using Std.Html.Layout.Fragments;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Inline;
-using Std.Html.Style;
+using HyperText.Css.Selectors;
+using HyperText.Dom;
+using HyperText.Layout.Boxes;
+using HyperText.Layout.Fragments;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Inline;
+using HyperText.Style;
 
-namespace Std.Html.Layout.Timelines;
+namespace HyperText.Layout.Timelines;
 
 // The places of all boxes and inline elements on a page. Transforms do not count, apart from those of SVG images around HTML. The coordinates start at the
 // corner of the page.

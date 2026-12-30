@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Text;
 
-namespace Std.Html.Fuzzer;
+namespace HyperText.Fuzzer;
 
 // Loads seeds from files, one at a time, because a mail directory can be larger than the memory.
 internal sealed class SeedSource

@@ -1,10 +1,10 @@
 using System;
 using System.Threading;
 using System.Threading.Tasks;
+using HyperText.Painting.Display;
 using SkiaSharp;
-using Std.Html.Painting.Display;
 
-namespace Std.Html.Painting.Images;
+namespace HyperText.Painting.Images;
 
 // Plays an image whose file contains several frames.
 internal sealed class FrameAnimation : ImageAnimation

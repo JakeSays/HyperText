@@ -1,6 +1,6 @@
 using System;
 
-namespace Std.Html.Painting.Images.Avif;
+namespace HyperText.Painting.Images.Avif;
 
 // Reads the color samples of a picture. If there are fewer of them than pixels, the results are mixtures of the closest ones.
 internal sealed class ColorRows

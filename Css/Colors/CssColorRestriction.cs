@@ -1,4 +1,4 @@
-namespace Std.Html.Css.Colors;
+namespace HyperText.Css.Colors;
 
 // Which colors a place supports.
 internal enum CssColorRestriction : byte

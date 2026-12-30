@@ -1,8 +1,8 @@
 using System;
-using Std.Html.Dom.Elements;
-using Std.Html.Editing.Commands;
+using HyperText.Dom.Elements;
+using HyperText.Editing.Commands;
 
-namespace Std.Html.Editing.Images;
+namespace HyperText.Editing.Images;
 
 // Changes the selected picture.
 internal sealed class ImageCommand : ContentCommand

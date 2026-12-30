@@ -1,4 +1,4 @@
-namespace Std.Html.Painting.Display;
+namespace HyperText.Painting.Display;
 
 // An image that is ready for the screen
 internal abstract class PaintImage

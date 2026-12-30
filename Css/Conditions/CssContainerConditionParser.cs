@@ -3,9 +3,9 @@
 // found in the LICENSE file.
 // Modifications Copyright (c) Jake Helfert.
 
-using Std.Html.Css.Syntax;
+using HyperText.Css.Syntax;
 
-namespace Std.Html.Css.Conditions;
+namespace HyperText.Css.Conditions;
 
 // Reads the conditions of "@container", such as "(width > 100px) and style(--theme: dark)".
 internal sealed class CssContainerConditionParser : CssConditionParser

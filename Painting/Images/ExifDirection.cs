@@ -2,7 +2,7 @@ using System;
 using System.Buffers.Binary;
 using SkiaSharp;
 
-namespace Std.Html.Painting.Images;
+namespace HyperText.Painting.Images;
 
 // Finds the direction of a picture in the data that a camera stores. Skia only does this for some formats, and PNG is not one of them.
 internal static class ExifDirection

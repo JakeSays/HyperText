@@ -1,13 +1,13 @@
 using System.Collections.Immutable;
 using System.Numerics;
-using Std.Html.Css;
-using Std.Html.Css.Values;
-using Std.Html.Dom;
-using Std.Html.Painting.Backgrounds;
-using Std.Html.Painting.Geometry;
-using Std.Html.Style;
+using HyperText.Css;
+using HyperText.Css.Values;
+using HyperText.Dom;
+using HyperText.Painting.Backgrounds;
+using HyperText.Painting.Geometry;
+using HyperText.Style;
 
-namespace Std.Html.Painting.Effects;
+namespace HyperText.Painting.Effects;
 
 // The place of an element whose look the properties "clip-path", "mask" and "filter" change. Boxes of HTML and shapes of SVG
 // have different rules for that.

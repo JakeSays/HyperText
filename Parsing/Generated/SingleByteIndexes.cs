@@ -2,7 +2,7 @@
 
 using System;
 
-namespace Std.Html.Parsing;
+namespace HyperText.Parsing;
 
 internal static class SingleByteIndexes
 {

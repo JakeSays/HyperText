@@ -23,7 +23,7 @@
  */
 // Modifications Copyright (c) Jake Helfert.
 
-namespace Std.Html.Parsing;
+namespace HyperText.Parsing;
 
 // The start of a document for plain text.
 internal sealed partial class HtmlTreeBuilder

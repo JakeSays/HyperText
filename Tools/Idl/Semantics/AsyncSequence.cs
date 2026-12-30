@@ -3,7 +3,7 @@
 
 using System.Diagnostics.CodeAnalysis;
 
-namespace Std.Html.Idl.Semantics;
+namespace HyperText.Idl.Semantics;
 
 /// <summary><c>async_sequence&lt;T&gt;</c>.</summary>
 internal sealed class AsyncSequence : IdlType

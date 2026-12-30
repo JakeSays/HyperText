@@ -1,9 +1,9 @@
 using System.Collections.Generic;
-using Std.Html.Dom.Addresses;
-using Std.Html.Dom.Elements;
-using Std.Html.Dom.Forms;
+using HyperText.Dom.Addresses;
+using HyperText.Dom.Elements;
+using HyperText.Dom.Forms;
 
-namespace Std.Html.Dom.Tests;
+namespace HyperText.Dom.Tests;
 
 // Remembers what the document wanted from its host.
 internal sealed class RecordingHost : DocumentHost

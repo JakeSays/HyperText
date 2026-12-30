@@ -2,11 +2,11 @@ using Avalonia;
 using Avalonia.Media;
 using Avalonia.Rendering.SceneGraph;
 using Avalonia.Skia;
+using HyperText.Painting.Display;
+using HyperText.Painting.Skia;
 using SkiaSharp;
-using Std.Html.Painting.Display;
-using Std.Html.Painting.Skia;
 
-namespace Std.Html.Controls.Printing;
+namespace HyperText.Controls.Printing;
 
 // Draws the content of a printed page with Skia. Avalonia does this on a thread of its own.
 internal sealed class PagePreviewOperation : ICustomDrawOperation

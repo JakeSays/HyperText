@@ -1,8 +1,8 @@
 using System;
-using Std.Html.Dom.Elements;
-using Std.Html.Dom.Events;
+using HyperText.Dom.Elements;
+using HyperText.Dom.Events;
 
-namespace Std.Html.Dom;
+namespace HyperText.Dom;
 
 /// <summary>An element of HTML, SVG, MathML or XML.</summary>
 public partial class Element : ContainerNode

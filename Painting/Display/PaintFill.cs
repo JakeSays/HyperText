@@ -1,4 +1,4 @@
-namespace Std.Html.Painting.Display;
+namespace HyperText.Painting.Display;
 
 // What an area is filled with: a color, a gradient, or a repeated image.
 internal abstract class PaintFill

@@ -1,10 +1,10 @@
 using System.Collections.Generic;
 using System.Linq;
-using Std.Html.Css.Properties;
-using Std.Html.Css.Rules;
-using Std.Html.Css.Values;
+using HyperText.Css.Properties;
+using HyperText.Css.Rules;
+using HyperText.Css.Values;
 
-namespace Std.Html.Css.ObjectModel;
+namespace HyperText.Css.ObjectModel;
 
 // The values of the declarations in a block. If there are several for a property, the one with the most weight counts.
 internal sealed class DeclaredValues : CssShorthandSource

@@ -1,8 +1,8 @@
 using System.Collections.Generic;
-using Std.Html.Css.Rules;
-using Std.Html.Css.Syntax;
+using HyperText.Css.Rules;
+using HyperText.Css.Syntax;
 
-namespace Std.Html.Css.ObjectModel;
+namespace HyperText.Css.ObjectModel;
 
 // The declarations in the block of a rule
 internal sealed class RuleBlock : BlockPlace

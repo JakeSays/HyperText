@@ -1,13 +1,13 @@
 using System;
 using System.Collections.Immutable;
-using Std.Html.Css;
-using Std.Html.Css.Values;
-using Std.Html.Dom.Svg;
-using Std.Html.Painting.Display;
-using Std.Html.Painting.Skia;
-using Std.Html.Style.Values;
+using HyperText.Css;
+using HyperText.Css.Values;
+using HyperText.Dom.Svg;
+using HyperText.Painting.Display;
+using HyperText.Painting.Skia;
+using HyperText.Style.Values;
 
-namespace Std.Html.Painting.Svg;
+namespace HyperText.Painting.Svg;
 
 // Finds the line along a shape or around letters, in CSS pixels.
 internal static class SvgStrokes

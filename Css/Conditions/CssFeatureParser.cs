@@ -4,11 +4,11 @@
 // Modifications Copyright (c) Jake Helfert.
 
 using System;
-using Std.Html.Css.Properties;
-using Std.Html.Css.Syntax;
-using Std.Html.Css.Values;
+using HyperText.Css.Properties;
+using HyperText.Css.Syntax;
+using HyperText.Css.Values;
 
-namespace Std.Html.Css.Conditions;
+namespace HyperText.Css.Conditions;
 
 // Reads the test of a single feature. The name can be at the start, at the end or between two values, so this tries one form
 // after the other. If the result is null, the stream can be anywhere.

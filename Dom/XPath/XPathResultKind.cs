@@ -1,4 +1,4 @@
-namespace Std.Html.Dom.XPath;
+namespace HyperText.Dom.XPath;
 
 /// <summary>What an <see cref="XPathExpression" /> stands for. This only depends on the expression, and not on the tree.</summary>
 public enum XPathResultKind

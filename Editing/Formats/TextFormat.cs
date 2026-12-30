@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Drawing;
 using System.Globalization;
 
-namespace Std.Html.Editing.Formats;
+namespace HyperText.Editing.Formats;
 
 /// <summary>The font of new text.</summary>
 public sealed class TextFormat

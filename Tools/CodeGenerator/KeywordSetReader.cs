@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace Std.Html.CodeGenerator;
+namespace HyperText.CodeGenerator;
 
 // Reads the attributes with keywords. A line looks like "Loading | *.loading | eager | eager | eager | lazy eager".
 internal static class KeywordSetReader

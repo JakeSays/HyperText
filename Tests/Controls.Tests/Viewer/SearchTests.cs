@@ -2,7 +2,7 @@ using System.Threading.Tasks;
 using Avalonia.Media;
 using Xunit;
 
-namespace Std.Html.Controls.Tests.Viewer;
+namespace HyperText.Controls.Tests.Viewer;
 
 // Finding text in a message
 public sealed class SearchTests

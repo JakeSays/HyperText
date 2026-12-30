@@ -1,14 +1,14 @@
 using System;
 using System.Text;
-using Std.Html.Dom;
-using Std.Html.Editing.Images;
-using Std.Html.Painting.Images;
-using Std.Html.Painting.Pages;
-using Std.Html.Parsing;
-using Std.Html.Style.Environment;
+using HyperText.Dom;
+using HyperText.Editing.Images;
+using HyperText.Painting.Images;
+using HyperText.Painting.Pages;
+using HyperText.Parsing;
+using HyperText.Style.Environment;
 using Xunit;
 
-namespace Std.Html.Editing.Tests.Images;
+namespace HyperText.Editing.Tests.Images;
 
 public sealed class ImageEmbedderTests
 {

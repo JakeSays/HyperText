@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
 using System.Collections.Immutable;
-using Std.Html.Dom.Elements;
+using HyperText.Dom.Elements;
 
-namespace Std.Html.Dom;
+namespace HyperText.Dom;
 
 // Decides which children of an element are displayed in which slots of its shadow tree, and reports each slot whose
 // nodes change. It exists from the first use on, and learns about every change after that.

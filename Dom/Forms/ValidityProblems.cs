@@ -1,6 +1,6 @@
 using System;
 
-namespace Std.Html.Dom.Forms;
+namespace HyperText.Dom.Forms;
 
 /// <summary>What is wrong with the value of a form field. Browsers call this object "ValidityState".</summary>
 [Flags]

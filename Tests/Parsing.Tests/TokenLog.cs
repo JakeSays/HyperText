@@ -2,9 +2,9 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Text;
-using Std.Html.Dom;
+using HyperText.Dom;
 
-namespace Std.Html.Parsing.Tests;
+namespace HyperText.Parsing.Tests;
 
 // Describes tokens as text, one line for each, so that expected and actual tokens can be compared and read.
 internal sealed class TokenLog

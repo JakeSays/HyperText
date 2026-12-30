@@ -1,7 +1,7 @@
 using System.Collections.Generic;
-using Std.Html.Layout.Floats;
+using HyperText.Layout.Floats;
 
-namespace Std.Html.Layout.Inline;
+namespace HyperText.Layout.Inline;
 
 // The floating boxes at the start of a line, before any text. They get their place before the line does.
 internal sealed class LeadingFloats

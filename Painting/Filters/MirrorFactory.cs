@@ -1,8 +1,8 @@
 using System.Collections.Immutable;
 using System.Numerics;
-using Std.Html.Painting.Geometry;
+using HyperText.Painting.Geometry;
 
-namespace Std.Html.Painting.Filters;
+namespace HyperText.Painting.Filters;
 
 // Creates a calculation that replaces everything outside of an area by the mirrored inside. SkiaSharp does not have the function of Skia for this.
 internal static class MirrorFactory

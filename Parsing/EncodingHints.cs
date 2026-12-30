@@ -1,4 +1,4 @@
-namespace Std.Html.Parsing;
+namespace HyperText.Parsing;
 
 /// <summary>What a host knows about the origin of a message whose encoding is not declared.</summary>
 /// <remarks>

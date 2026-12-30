@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Text;
 
-namespace Std.Html.Dom.Addresses;
+namespace HyperText.Dom.Addresses;
 
 // Reads the host of an address: a name, an IPv4 address in any of its old forms, or an IPv6 address.
 internal static class HostParser

@@ -1,7 +1,7 @@
 // Copyright (c) Jake Helfert
 // Licensed under the MIT License.
 
-namespace Std.Html.Idl;
+namespace HyperText.Idl;
 
 /// <summary>
 /// How an integer literal was written. The grammar's <c>integer</c> terminal admits three

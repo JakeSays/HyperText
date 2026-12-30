@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 
-namespace Std.Html.CodeGenerator;
+namespace HyperText.CodeGenerator;
 
 // Generates the classes that store the computed style of an element. Each of them contains a group of related properties.
 internal sealed class StyleGenerator
@@ -12,9 +12,9 @@ internal sealed class StyleGenerator
     private const string PropertyType = "CssPropertyId";
     private const string PropertyParameter = "property";
     private const string ChangeType = "StyleChange";
-    private const string CssNamespace = "Std.Html.Css";
-    private const string CssValueNamespace = "Std.Html.Css.Values";
-    private const string StyleValueNamespace = "Std.Html.Style.Values";
+    private const string CssNamespace = "HyperText.Css";
+    private const string CssValueNamespace = "HyperText.Css.Values";
+    private const string StyleValueNamespace = "HyperText.Style.Values";
     private const string KeywordType = "CssValueKeyword";
     private const string ParsedValueType = "CssValue";
 
@@ -343,7 +343,7 @@ internal sealed class StyleGenerator
             source.AppendEmptyLine();
         }
 
-        source.AppendLine("namespace Std.Html.Style;");
+        source.AppendLine("namespace HyperText.Style;");
         source.AppendEmptyLine();
         return source;
     }

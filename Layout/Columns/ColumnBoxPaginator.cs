@@ -1,11 +1,11 @@
 using System.Collections.Generic;
-using Std.Html.Layout.Absolute;
-using Std.Html.Layout.Boxes;
-using Std.Html.Layout.Fragmentation;
-using Std.Html.Layout.Fragments;
-using Std.Html.Layout.Geometry;
+using HyperText.Layout.Absolute;
+using HyperText.Layout.Boxes;
+using HyperText.Layout.Fragmentation;
+using HyperText.Layout.Fragments;
+using HyperText.Layout.Geometry;
 
-namespace Std.Html.Layout.Columns;
+namespace HyperText.Layout.Columns;
 
 // Lays out the absolute boxes in columns that are neither on a page nor in other columns.
 internal sealed class ColumnBoxPaginator : AbsoluteBoxPaginator

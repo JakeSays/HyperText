@@ -1,10 +1,10 @@
 using System;
 using System.Collections.Immutable;
 using System.Text;
-using Std.Html.Css.Syntax;
-using Std.Html.Css.Values;
+using HyperText.Css.Syntax;
+using HyperText.Css.Values;
 
-namespace Std.Html.Css.Shapes;
+namespace HyperText.Css.Shapes;
 
 // A part of "shape()", such as "line to 10px 20px".
 internal sealed class CssShapeCommand

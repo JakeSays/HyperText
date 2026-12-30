@@ -1,6 +1,6 @@
 using System;
 
-namespace Std.Html.Dom;
+namespace HyperText.Dom;
 
 /// <summary>A place in a tree: between two characters of a text, or between two children of another node.</summary>
 public readonly struct DomPosition : IEquatable<DomPosition>, IComparable<DomPosition>

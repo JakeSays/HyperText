@@ -8,12 +8,12 @@ using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Input.Platform;
 using Avalonia.Media.Imaging;
-using Std.Html.Controls.Clipboard;
-using Std.Html.Controls.Html;
-using Std.Html.Editing.Cleaning;
+using HyperText.Controls.Clipboard;
+using HyperText.Controls.Html;
+using HyperText.Editing.Cleaning;
 using Xunit;
 
-namespace Std.Html.Controls.Tests.Editor;
+namespace HyperText.Controls.Tests.Editor;
 
 // Cutting, copying and pasting
 public sealed class ClipboardTests

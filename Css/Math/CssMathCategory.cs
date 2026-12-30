@@ -1,4 +1,4 @@
-namespace Std.Html.Css.Math;
+namespace HyperText.Css.Math;
 
 // The type of the result of a calculation.
 internal enum CssMathCategory : byte

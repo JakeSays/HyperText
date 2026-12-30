@@ -1,7 +1,7 @@
 using System.Collections.Immutable;
-using Std.Html.Dom.Elements;
+using HyperText.Dom.Elements;
 
-namespace Std.Html.Dom;
+namespace HyperText.Dom;
 
 /// <summary>Goes over the nodes that are displayed inside of a node, for use with foreach.</summary>
 public struct ComposedChildEnumerator

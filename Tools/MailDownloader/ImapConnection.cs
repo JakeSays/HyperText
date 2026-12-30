@@ -5,7 +5,7 @@ using MailKit;
 using MailKit.Net.Imap;
 using MailKit.Security;
 
-namespace Std.Html.MailDownloader;
+namespace HyperText.MailDownloader;
 
 // One signed-in connection. It opens folders read-only, so nothing on the server changes.
 internal sealed class ImapConnection : IDisposable

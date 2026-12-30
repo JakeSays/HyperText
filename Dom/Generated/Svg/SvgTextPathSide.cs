@@ -1,6 +1,6 @@
 // CodeGenerator produced this file from SvgKeywords.txt. Change that file and run the tool again.
 
-namespace Std.Html.Dom.Svg;
+namespace HyperText.Dom.Svg;
 
 /// <summary>The side of a path that displays the text.</summary>
 public enum SvgTextPathSide

@@ -2,7 +2,7 @@
 
 using System;
 
-namespace Std.Html.Dom;
+namespace HyperText.Dom;
 
 internal static class HtmlAttributeNames
 {

@@ -1,7 +1,7 @@
-using Std.Html.Editing.Commands;
-using Std.Html.Editing.Content;
+using HyperText.Editing.Commands;
+using HyperText.Editing.Content;
 
-namespace Std.Html.Editing.Paragraphs;
+namespace HyperText.Editing.Paragraphs;
 
 // Puts the selected paragraphs into a quote, or moves them out of one.
 internal sealed class QuoteCommand : ContentCommand

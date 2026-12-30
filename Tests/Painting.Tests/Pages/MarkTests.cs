@@ -1,14 +1,14 @@
 using System.Linq;
 using System.Numerics;
-using Std.Html.Layout.Boxes;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Positions;
-using Std.Html.Painting.Display;
-using Std.Html.Painting.Pages;
-using Std.Html.Painting.Tests.Boxes;
+using HyperText.Layout.Boxes;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Positions;
+using HyperText.Painting.Display;
+using HyperText.Painting.Pages;
+using HyperText.Painting.Tests.Boxes;
 using Xunit;
 
-namespace Std.Html.Painting.Tests.Pages;
+namespace HyperText.Painting.Tests.Pages;
 
 // The marks on top of a page. Each letter has a width of 12 pixels, and each line a height of 30 pixels.
 public sealed class MarkTests

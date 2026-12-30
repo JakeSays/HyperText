@@ -4,7 +4,7 @@ using Avalonia.Controls;
 using Avalonia.Threading;
 using Vector = Avalonia.Vector;
 
-namespace Std.Html.Controls.Html;
+namespace HyperText.Controls.Html;
 
 // Scrolls while the user drags something near the edge of the visible part.
 internal sealed class EdgeScroller

@@ -2,10 +2,10 @@ using System.Collections.Generic;
 using System.Drawing;
 using System.Linq;
 using System.Runtime.InteropServices;
+using HyperText.Painting.Printing;
 using SkiaSharp;
-using Std.Html.Painting.Printing;
 
-namespace Std.Html.Painting.Tests.Printing;
+namespace HyperText.Painting.Tests.Printing;
 
 // Reads the colors of a drawn page.
 internal static class PagePixels

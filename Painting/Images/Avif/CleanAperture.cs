@@ -1,6 +1,6 @@
 using SkiaSharp;
 
-namespace Std.Html.Painting.Images.Avif;
+namespace HyperText.Painting.Images.Avif;
 
 // The visible part of a picture, with fractions as in the file
 internal readonly struct CleanAperture

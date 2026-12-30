@@ -1,7 +1,7 @@
 using System;
-using Std.Html.Editing.Commands;
+using HyperText.Editing.Commands;
 
-namespace Std.Html.Controls.Editor;
+namespace HyperText.Controls.Editor;
 
 // Exchanging the text that the user has searched
 public partial class HtmlEditor

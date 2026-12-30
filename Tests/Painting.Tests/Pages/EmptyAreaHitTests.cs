@@ -1,9 +1,9 @@
 using System.Numerics;
-using Std.Html.Painting.Pages;
-using Std.Html.Painting.Tests.Boxes;
+using HyperText.Painting.Pages;
+using HyperText.Painting.Tests.Boxes;
 using Xunit;
 
-namespace Std.Html.Painting.Tests.Pages;
+namespace HyperText.Painting.Tests.Pages;
 
 // Points beside the text of a block. The expected elements are those of "elementFromPoint" in Chrome.
 public sealed class EmptyAreaHitTests

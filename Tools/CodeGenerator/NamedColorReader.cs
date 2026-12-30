@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 
-namespace Std.Html.CodeGenerator;
+namespace HyperText.CodeGenerator;
 
 // Reads the definition file of the color keywords. A line looks like "aliceblue F0F8FF".
 internal static class NamedColorReader

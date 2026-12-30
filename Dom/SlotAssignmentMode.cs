@@ -1,4 +1,4 @@
-namespace Std.Html.Dom;
+namespace HyperText.Dom;
 
 /// <summary>How the children of an element find their slots in its shadow tree.</summary>
 public enum SlotAssignmentMode

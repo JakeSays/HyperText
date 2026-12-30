@@ -1,4 +1,4 @@
-namespace Std.Html.Parsing;
+namespace HyperText.Parsing;
 
 // An opaque color. Old attributes cannot express transparency.
 internal readonly struct RgbColor

@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Immutable;
 using System.Linq;
-using Std.Html.Css.Rules;
+using HyperText.Css.Rules;
 
-namespace Std.Html.Css.ObjectModel;
+namespace HyperText.Css.ObjectModel;
 
 // A rule together with the text that its places refer to
 internal readonly struct ParsedRule

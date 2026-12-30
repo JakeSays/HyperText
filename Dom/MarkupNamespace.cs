@@ -1,4 +1,4 @@
-namespace Std.Html.Dom;
+namespace HyperText.Dom;
 
 /// <summary>
 /// The namespaces of HTML documents. Each stands for the address in <see cref="NamespaceAddresses" />.

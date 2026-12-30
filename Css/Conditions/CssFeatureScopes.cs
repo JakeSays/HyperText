@@ -1,6 +1,6 @@
 using System;
 
-namespace Std.Html.Css.Conditions;
+namespace HyperText.Css.Conditions;
 
 // Where a feature is possible.
 [Flags]

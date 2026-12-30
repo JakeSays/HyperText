@@ -1,4 +1,4 @@
-namespace Std.Html.Layout.Sizing;
+namespace HyperText.Layout.Sizing;
 
 // How to measure the content of a box.
 internal enum ContentSizeKind

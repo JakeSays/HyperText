@@ -1,13 +1,13 @@
 using System;
 using System.Collections.Generic;
-using Std.Html.Dom;
-using Std.Html.Dom.Elements;
-using Std.Html.Editing.Content;
-using Std.Html.Editing.Formats;
-using Std.Html.Editing.Paragraphs;
-using Text = Std.Html.Dom.Text;
+using HyperText.Dom;
+using HyperText.Dom.Elements;
+using HyperText.Editing.Content;
+using HyperText.Editing.Formats;
+using HyperText.Editing.Paragraphs;
+using Text = HyperText.Dom.Text;
 
-namespace Std.Html.Editing.Commands;
+namespace HyperText.Editing.Commands;
 
 // Adds formatted content at the caret, for example from the clipboard. The first and the last paragraph become parts of the line with the
 // caret, and all others go between them. The caret is after the new content at the end.

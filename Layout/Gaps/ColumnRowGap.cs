@@ -1,6 +1,6 @@
-using Std.Html.Layout.Geometry;
+using HyperText.Layout.Geometry;
 
-namespace Std.Html.Layout.Gaps;
+namespace HyperText.Layout.Gaps;
 
 // A gap between two rows of columns, or an edge of an element with "column-span: all" between them.
 internal readonly struct ColumnRowGap

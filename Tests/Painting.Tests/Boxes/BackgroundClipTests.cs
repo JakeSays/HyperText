@@ -1,6 +1,6 @@
 using Xunit;
 
-namespace Std.Html.Painting.Tests.Boxes;
+namespace HyperText.Painting.Tests.Boxes;
 
 // Backgrounds that are only visible in the place of the border, or in the text
 public sealed class BackgroundClipTests

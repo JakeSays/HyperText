@@ -8,16 +8,16 @@ using System.Collections.Immutable;
 using System.Linq;
 using System.Numerics;
 using System.Threading;
-using Std.Html.Layout.Boxes;
-using Std.Html.Layout.Fragmentation;
-using Std.Html.Layout.Fragments;
-using Std.Html.Layout.Geometry;
-using Std.Html.Style;
-using Std.Html.Style.Environment;
-using Std.Html.Style.Pagination;
-using Std.Html.Style.Values;
+using HyperText.Layout.Boxes;
+using HyperText.Layout.Fragmentation;
+using HyperText.Layout.Fragments;
+using HyperText.Layout.Geometry;
+using HyperText.Style;
+using HyperText.Style.Environment;
+using HyperText.Style.Pagination;
+using HyperText.Style.Values;
 
-namespace Std.Html.Layout.Pagination;
+namespace HyperText.Layout.Pagination;
 
 // Lays out a document in pages. The style engine needs an environment for paper, and the tree must not be in use for a window.
 internal sealed class DocumentPaginator

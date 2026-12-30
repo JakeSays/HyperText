@@ -1,6 +1,6 @@
 using System.Numerics;
 
-namespace Std.Html.Painting.Display;
+namespace HyperText.Painting.Display;
 
 // A gradient or a pattern in a coordinate system of its own.
 internal sealed class TransformedFill : PaintFill

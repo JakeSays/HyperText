@@ -1,14 +1,14 @@
 using System;
 using System.Collections.Generic;
 using System.Text;
-using Std.Html.Dom;
-using Std.Html.Editing.Cleaning;
-using Std.Html.Editing.Commands;
-using Std.Html.Editing.Content;
-using Std.Html.Editing.Images;
-using Std.Html.Parsing;
+using HyperText.Dom;
+using HyperText.Editing.Cleaning;
+using HyperText.Editing.Commands;
+using HyperText.Editing.Content;
+using HyperText.Editing.Images;
+using HyperText.Parsing;
 
-namespace Std.Html.Editing.Output;
+namespace HyperText.Editing.Output;
 
 // Creates the HTML text of a finished document.
 internal static class DocumentWriter

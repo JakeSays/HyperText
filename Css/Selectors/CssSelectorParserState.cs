@@ -3,7 +3,7 @@
 // found in the LICENSE file.
 // Modifications Copyright (c) Jake Helfert.
 
-namespace Std.Html.Css.Selectors;
+namespace HyperText.Css.Selectors;
 
 // What the selector parser has to know about the selectors around the current one. The parser makes a copy before the argument
 // of a pseudo-class, and puts it back at the end.

@@ -1,7 +1,7 @@
 using System.Collections.Immutable;
 using System.Text;
 
-namespace Std.Html.Css.Values;
+namespace HyperText.Css.Values;
 
 // The value of a property, or a part of it. Values never change after the parser created them.
 internal abstract class CssValue

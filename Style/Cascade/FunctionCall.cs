@@ -1,10 +1,10 @@
 using System;
 using System.Collections.Generic;
-using Std.Html.Css.Values;
-using Std.Html.Style.CustomProperties;
-using Std.Html.Style.Rules;
+using HyperText.Css.Values;
+using HyperText.Style.CustomProperties;
+using HyperText.Style.Rules;
 
-namespace Std.Html.Style.Cascade;
+namespace HyperText.Style.Cascade;
 
 // The variables of a function from an "@function" rule while a value uses it. A value is null if it is not valid, and then hides a variable with
 // the same name outside of the function.

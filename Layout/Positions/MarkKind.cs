@@ -1,4 +1,4 @@
-namespace Std.Html.Layout.Positions;
+namespace HyperText.Layout.Positions;
 
 // Why a part of a page is marked. A later kind is drawn on top of an earlier one.
 internal enum MarkKind : byte

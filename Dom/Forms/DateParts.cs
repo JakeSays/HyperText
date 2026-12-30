@@ -2,7 +2,7 @@ using System;
 using System.Collections.Immutable;
 using System.Globalization;
 
-namespace Std.Html.Dom.Forms;
+namespace HyperText.Dom.Forms;
 
 // The numbers in a field for a date or a time. Some of them can be missing while the user fills out the field.
 internal sealed class DateParts

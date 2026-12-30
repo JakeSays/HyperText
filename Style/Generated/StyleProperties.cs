@@ -1,8 +1,8 @@
 // CodeGenerator produced this file from CssLonghands.txt. Change that file and run the tool again.
 
-using Std.Html.Css;
+using HyperText.Css;
 
-namespace Std.Html.Style;
+namespace HyperText.Style;
 
 internal static class StyleProperties
 {

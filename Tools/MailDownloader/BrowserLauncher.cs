@@ -2,7 +2,7 @@ using System;
 using System.ComponentModel;
 using System.Diagnostics;
 
-namespace Std.Html.MailDownloader;
+namespace HyperText.MailDownloader;
 
 internal static class BrowserLauncher
 {

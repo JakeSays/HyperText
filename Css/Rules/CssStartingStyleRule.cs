@@ -1,7 +1,7 @@
 using System.Collections.Immutable;
-using Std.Html.Css.Syntax;
+using HyperText.Css.Syntax;
 
-namespace Std.Html.Css.Rules;
+namespace HyperText.Css.Rules;
 
 // The style from which a new element starts its transitions: "@starting-style { … }".
 internal sealed class CssStartingStyleRule : CssGroupRule

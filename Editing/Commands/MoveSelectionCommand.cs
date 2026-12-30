@@ -1,7 +1,7 @@
-using Std.Html.Dom;
-using Std.Html.Editing.Content;
+using HyperText.Dom;
+using HyperText.Editing.Content;
 
-namespace Std.Html.Editing.Commands;
+namespace HyperText.Editing.Commands;
 
 // Moves the selected content to another place in one step. The caret is after the content at the end.
 internal sealed class MoveSelectionCommand : ContentCommand

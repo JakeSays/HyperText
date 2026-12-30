@@ -3,16 +3,16 @@ using Avalonia;
 using Avalonia.Input;
 using Avalonia.Input.Platform;
 using Avalonia.Layout;
-using Std.Html.Dom;
-using Std.Html.Dom.Elements;
-using Std.Html.Editing.Carets;
-using Std.Html.Editing.Content;
-using Std.Html.Layout.Boxes;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Positions;
-using Std.Html.Painting.Scrolling;
+using HyperText.Dom;
+using HyperText.Dom.Elements;
+using HyperText.Editing.Carets;
+using HyperText.Editing.Content;
+using HyperText.Layout.Boxes;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Positions;
+using HyperText.Painting.Scrolling;
 
-namespace Std.Html.Controls.Html;
+namespace HyperText.Controls.Html;
 
 // The end of the selection that the keyboard moves. The editor also displays a caret there.
 public abstract partial class HtmlControl

@@ -1,4 +1,4 @@
-namespace Std.Html.Editing.Fields;
+namespace HyperText.Editing.Fields;
 
 // The text of a field and the selection in it at one time
 internal sealed class FieldState

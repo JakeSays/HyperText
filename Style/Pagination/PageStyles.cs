@@ -1,15 +1,15 @@
 using System.Collections.Generic;
 using System.Collections.Immutable;
-using Std.Html.Css;
-using Std.Html.Css.Properties;
-using Std.Html.Css.Selectors;
-using Std.Html.Css.Syntax;
-using Std.Html.Css.Values;
-using Std.Html.Dom;
-using Std.Html.Style.Cascade;
-using Std.Html.Style.Rules;
+using HyperText.Css;
+using HyperText.Css.Properties;
+using HyperText.Css.Selectors;
+using HyperText.Css.Syntax;
+using HyperText.Css.Values;
+using HyperText.Dom;
+using HyperText.Style.Cascade;
+using HyperText.Style.Rules;
 
-namespace Std.Html.Style.Pagination;
+namespace HyperText.Style.Pagination;
 
 // Computes the styles of printed pages, and of the boxes in their margins. A page inherits from the root element of the document.
 internal sealed class PageStyles

@@ -1,7 +1,7 @@
 using System.Collections.Immutable;
-using Std.Html.Dom;
+using HyperText.Dom;
 
-namespace Std.Html.Parsing;
+namespace HyperText.Parsing;
 
 /// <summary>What the markup of a tree contains besides the ordinary nodes.</summary>
 public sealed class HtmlSerializerOptions

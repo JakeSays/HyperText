@@ -1,6 +1,6 @@
 using System;
 
-namespace Std.Html.Layout.Geometry;
+namespace HyperText.Layout.Geometry;
 
 // The width of something on the four sides of a box, such as its margins, borders or paddings.
 internal struct PhysicalStrut : IEquatable<PhysicalStrut>

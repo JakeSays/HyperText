@@ -1,8 +1,8 @@
-using Std.Html.Css.Selectors;
-using Std.Html.Style.Selectors;
+using HyperText.Css.Selectors;
+using HyperText.Style.Selectors;
 using Xunit;
 
-namespace Std.Html.Style.Tests;
+namespace HyperText.Style.Tests;
 
 // The styles of scroll buttons, scroll marks and their groups
 public sealed class ScrollControlTests

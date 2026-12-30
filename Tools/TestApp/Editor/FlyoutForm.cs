@@ -3,7 +3,7 @@ using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Layout;
 
-namespace Std.Html.TestApp.Editor;
+namespace HyperText.TestApp.Editor;
 
 // A small window below a button of the toolbar, with some fields and buttons
 internal abstract class FlyoutForm : Flyout

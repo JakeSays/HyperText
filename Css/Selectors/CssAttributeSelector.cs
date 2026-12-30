@@ -1,8 +1,8 @@
 using System;
 using System.Text;
-using Std.Html.Css.Syntax;
+using HyperText.Css.Syntax;
 
-namespace Std.Html.Css.Selectors;
+namespace HyperText.Css.Selectors;
 
 // A selector for an attribute, such as "[href^='https:']".
 internal sealed class CssAttributeSelector : CssSimpleSelector

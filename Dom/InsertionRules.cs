@@ -1,7 +1,7 @@
 using System;
-using Std.Html.Dom.Elements;
+using HyperText.Dom.Elements;
 
-namespace Std.Html.Dom;
+namespace HyperText.Dom;
 
 // The rules of the DOM Standard for which node may be at which place.
 internal static class InsertionRules

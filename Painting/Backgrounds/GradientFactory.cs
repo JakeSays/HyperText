@@ -6,15 +6,15 @@
 
 using System;
 using System.Numerics;
-using Std.Html.Css;
-using Std.Html.Css.Syntax;
-using Std.Html.Css.Values;
-using Std.Html.Layout.Styles;
-using Std.Html.Painting.Display;
-using Std.Html.Style;
-using Std.Html.Style.Values;
+using HyperText.Css;
+using HyperText.Css.Syntax;
+using HyperText.Css.Values;
+using HyperText.Layout.Styles;
+using HyperText.Painting.Display;
+using HyperText.Style;
+using HyperText.Style.Values;
 
-namespace Std.Html.Painting.Backgrounds;
+namespace HyperText.Painting.Backgrounds;
 
 // Creates the gradient for an area of a certain size.
 internal static class GradientFactory

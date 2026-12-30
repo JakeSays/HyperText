@@ -5,11 +5,11 @@ using Avalonia.Automation;
 using Avalonia.Automation.Peers;
 using Avalonia.Automation.Provider;
 using Avalonia.Input;
-using Std.Html.Controls.Accessibility;
-using Std.Html.Controls.Tests.Editor;
+using HyperText.Controls.Accessibility;
+using HyperText.Controls.Tests.Editor;
 using Xunit;
 
-namespace Std.Html.Controls.Tests.Accessibility;
+namespace HyperText.Controls.Tests.Accessibility;
 
 public sealed class EditorPeerTests
 {

@@ -1,11 +1,11 @@
 using System.Linq;
-using Std.Html.Css.ObjectModel;
-using Std.Html.Dom;
-using Std.Html.Parsing;
-using Std.Html.Style.Selectors;
+using HyperText.Css.ObjectModel;
+using HyperText.Dom;
+using HyperText.Parsing;
+using HyperText.Style.Selectors;
 using Xunit;
 
-namespace Std.Html.Style.Tests;
+namespace HyperText.Style.Tests;
 
 // The style sheets and "style" attributes of a document as objects that an application changes
 public sealed class DocumentSheetTests

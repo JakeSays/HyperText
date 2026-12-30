@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Immutable;
 
-namespace Std.Html.Dom.Events;
+namespace HyperText.Dom.Events;
 
 /// <summary>Fingers touched the screen, moved, or left it.</summary>
 public class TouchEvent : InputDeviceEvent

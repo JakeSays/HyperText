@@ -5,10 +5,10 @@
 
 using System;
 using System.Collections.Immutable;
-using Std.Html.Css.Syntax;
-using Std.Html.Css.Values;
+using HyperText.Css.Syntax;
+using HyperText.Css.Values;
 
-namespace Std.Html.Css.Selectors;
+namespace HyperText.Css.Selectors;
 
 // Pseudo-classes and pseudo-elements with their arguments.
 internal sealed partial class CssSelectorParser

@@ -1,4 +1,4 @@
-namespace Std.Html.Dom.Events;
+namespace HyperText.Dom.Events;
 
 /// <summary>An animation of a style sheet started, ended or repeated.</summary>
 public class AnimationEvent : Event

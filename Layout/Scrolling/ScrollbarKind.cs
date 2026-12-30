@@ -1,4 +1,4 @@
-namespace Std.Html.Layout.Scrolling;
+namespace HyperText.Layout.Scrolling;
 
 /// <summary>How the scroll bars of boxes in a document look, for example with <c>overflow: auto</c>.</summary>
 public enum ScrollbarKind : byte

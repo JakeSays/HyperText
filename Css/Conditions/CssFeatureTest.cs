@@ -1,8 +1,8 @@
 using System;
 using System.Text;
-using Std.Html.Css.Values;
+using HyperText.Css.Values;
 
-namespace Std.Html.Css.Conditions;
+namespace HyperText.Css.Conditions;
 
 // Compares a feature with up to two values: "width", "min-width: 100px" or "100px < width <= 500px".
 internal sealed class CssFeatureTest : CssCondition

@@ -2,12 +2,12 @@ using System;
 using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Runtime.InteropServices;
+using HyperText.Painting.Display;
+using HyperText.Painting.Fonts;
+using HyperText.Painting.Pages;
 using SkiaSharp;
-using Std.Html.Painting.Display;
-using Std.Html.Painting.Fonts;
-using Std.Html.Painting.Pages;
 
-namespace Std.Html.Painting.Skia;
+namespace HyperText.Painting.Skia;
 
 // The fonts of a PDF file, with nothing but the glyphs of its text. SkiaSharp would put complete fonts into the file, and a font with
 // Chinese characters has many megabytes.

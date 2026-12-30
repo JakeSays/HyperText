@@ -1,4 +1,4 @@
-namespace Std.Html.Painting.Images.Avif;
+namespace HyperText.Painting.Images.Avif;
 
 // How many color samples there are for the samples of the brightness. The numbers are those of the decoder.
 internal enum PixelLayout

@@ -1,16 +1,16 @@
 using System;
 using System.Runtime.CompilerServices;
-using Std.Html.Css;
-using Std.Html.Css.Colors;
-using Std.Html.Css.Math;
-using Std.Html.Css.Syntax;
-using Std.Html.Css.Values;
-using Std.Html.Dom;
-using Std.Html.Style.Anchors;
-using Std.Html.Style.Containers;
-using Std.Html.Style.Environment;
+using HyperText.Css;
+using HyperText.Css.Colors;
+using HyperText.Css.Math;
+using HyperText.Css.Syntax;
+using HyperText.Css.Values;
+using HyperText.Dom;
+using HyperText.Style.Anchors;
+using HyperText.Style.Containers;
+using HyperText.Style.Environment;
 
-namespace Std.Html.Style.Values;
+namespace HyperText.Style.Values;
 
 // What the values of one element depend on. The font and the line height change while the style is created: the size of the
 // font relates to the parent, and all other properties relate to the element itself.

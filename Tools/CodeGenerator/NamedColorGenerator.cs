@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 
-namespace Std.Html.CodeGenerator;
+namespace HyperText.CodeGenerator;
 
 // Generates the class that finds a color by its name.
 internal sealed class NamedColorGenerator
@@ -25,7 +25,7 @@ internal sealed class NamedColorGenerator
         source.AppendEmptyLine();
         source.AppendLine("using System;");
         source.AppendEmptyLine();
-        source.AppendLine("namespace Std.Html.Parsing;");
+        source.AppendLine("namespace HyperText.Parsing;");
         source.AppendEmptyLine();
         source.AppendLine($"internal static class {ClassName}");
         source.OpenBlock();

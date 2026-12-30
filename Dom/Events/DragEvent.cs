@@ -1,4 +1,4 @@
-namespace Std.Html.Dom.Events;
+namespace HyperText.Dom.Events;
 
 /// <summary>The user drags content or drops it.</summary>
 public class DragEvent : MouseEvent

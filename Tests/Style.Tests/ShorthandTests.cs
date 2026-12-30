@@ -2,12 +2,12 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using Std.Html.Css;
-using Std.Html.Dom;
-using Std.Html.Parsing;
+using HyperText.Css;
+using HyperText.Dom;
+using HyperText.Parsing;
 using Xunit;
 
-namespace Std.Html.Style.Tests;
+namespace HyperText.Style.Tests;
 
 // The values of properties such as "margin", which consist of several others
 public sealed class ShorthandTests

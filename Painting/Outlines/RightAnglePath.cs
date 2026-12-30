@@ -8,10 +8,10 @@ using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Linq;
 using System.Numerics;
-using Std.Html.Painting.Geometry;
-using Std.Html.Painting.Skia;
+using HyperText.Painting.Geometry;
+using HyperText.Painting.Skia;
 
-namespace Std.Html.Painting.Outlines;
+namespace HyperText.Painting.Outlines;
 
 // The line around an area that consists of several rectangles, for example of a link that continues in the next line
 internal sealed class RightAnglePath

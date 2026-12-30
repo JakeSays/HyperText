@@ -1,9 +1,9 @@
 using System;
 using System.Linq;
-using Std.Html.Dom;
-using Std.Html.Parsing;
+using HyperText.Dom;
+using HyperText.Parsing;
 
-namespace Std.Html.Fuzzer;
+namespace HyperText.Fuzzer;
 
 // Creates sanitizers with random rules.
 internal static class SanitizerFactory

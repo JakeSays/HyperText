@@ -1,8 +1,8 @@
 using System;
 using System.Text;
-using Std.Html.Css.Syntax;
+using HyperText.Css.Syntax;
 
-namespace Std.Html.Css.Math;
+namespace HyperText.Css.Math;
 
 // A keyword in a calculation. Its value is not known before the layout, or before the other color is known.
 internal sealed class CssMathKeyword : CssMathNode

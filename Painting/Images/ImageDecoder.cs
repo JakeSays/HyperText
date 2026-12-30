@@ -1,9 +1,9 @@
 using System;
+using HyperText.Painting.Images.Avif;
+using HyperText.Style.Images;
 using SkiaSharp;
-using Std.Html.Painting.Images.Avif;
-using Std.Html.Style.Images;
 
-namespace Std.Html.Painting.Images;
+namespace HyperText.Painting.Images;
 
 // Turns the bytes of a file into an image.
 internal static class ImageDecoder

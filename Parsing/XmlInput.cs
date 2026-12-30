@@ -1,7 +1,7 @@
 using System;
-using Std.Html.Dom;
+using HyperText.Dom;
 
-namespace Std.Html.Parsing;
+namespace HyperText.Parsing;
 
 // The text that the XML parser is in: the markup itself, or an entity inside of it.
 internal sealed class XmlInput

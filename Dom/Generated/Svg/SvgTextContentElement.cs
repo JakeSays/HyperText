@@ -1,6 +1,6 @@
 // CodeGenerator produced this file from SVG.idl and ElementClasses.txt. Change them and run the tool again.
 
-namespace Std.Html.Dom.Svg;
+namespace HyperText.Dom.Svg;
 
 /// <summary>The base of the elements of SVG that contain text.</summary>
 public abstract partial class SvgTextContentElement : SvgGraphicsElement

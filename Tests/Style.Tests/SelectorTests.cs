@@ -1,7 +1,7 @@
-using Std.Html.Dom;
+using HyperText.Dom;
 using Xunit;
 
-namespace Std.Html.Style.Tests;
+namespace HyperText.Style.Tests;
 
 // Selectors that depend on more than the element and its ancestors
 public sealed class SelectorTests
@@ -92,7 +92,7 @@ public sealed class SelectorTests
             : NoMatch;
 
         Assert.Equal(value, document.GetValue("h", "height"));
-        Assert.Equal(value, document.Engine.GetStyle(paragraph).Style.GetResolvedValue(Std.Html.Css.CssPropertyId.Width).ToString());
+        Assert.Equal(value, document.Engine.GetStyle(paragraph).Style.GetResolvedValue(HyperText.Css.CssPropertyId.Width).ToString());
     }
 
     [Fact]

@@ -6,9 +6,9 @@
 using System;
 using System.Globalization;
 using System.Text;
-using Std.Html.Css.Syntax;
+using HyperText.Css.Syntax;
 
-namespace Std.Html.Css.Selectors;
+namespace HyperText.Css.Selectors;
 
 // The argument of ":nth-child()" and similar pseudo-classes, for example "2n+1", "odd" or "3".
 internal readonly struct CssPositionFormula

@@ -1,8 +1,8 @@
 using System.Text;
-using Std.Html.Css.Syntax;
-using Std.Html.Css.Values;
+using HyperText.Css.Syntax;
+using HyperText.Css.Values;
 
-namespace Std.Html.Css.Properties;
+namespace HyperText.Css.Properties;
 
 // One property with its value. A shorthand results in a declaration for each of its properties.
 internal sealed class CssDeclaration

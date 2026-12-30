@@ -1,4 +1,4 @@
-namespace Std.Html.Layout.Text;
+namespace HyperText.Layout.Text;
 
 internal readonly struct ShapedGlyph
 {

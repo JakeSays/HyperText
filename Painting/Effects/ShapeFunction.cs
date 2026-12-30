@@ -6,13 +6,13 @@
 using System;
 using System.Collections.Immutable;
 using System.Numerics;
-using Std.Html.Css;
-using Std.Html.Css.Shapes;
-using Std.Html.Css.Values;
-using Std.Html.Dom.Svg;
-using Std.Html.Painting.Geometry;
+using HyperText.Css;
+using HyperText.Css.Shapes;
+using HyperText.Css.Values;
+using HyperText.Dom.Svg;
+using HyperText.Painting.Geometry;
 
-namespace Std.Html.Painting.Effects;
+namespace HyperText.Painting.Effects;
 
 // Turns the function "shape()" into a path. Its commands are those of an SVG path, but the coordinates can be percentages.
 internal sealed class ShapeFunction

@@ -3,7 +3,7 @@ using System.Linq;
 using System.Threading;
 using Xunit;
 
-namespace Std.Html.Layout.Tests;
+namespace HyperText.Layout.Tests;
 
 // Elements can be nested so deeply that the stack of the thread is too small. The innermost boxes are empty then. Which box this is depends on the size
 // of the stack, so each test tries out many sizes.

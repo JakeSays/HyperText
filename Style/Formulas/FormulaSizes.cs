@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Immutable;
-using Std.Html.Css.Values;
-using Std.Html.Style.Values;
+using HyperText.Css.Values;
+using HyperText.Style.Values;
 
-namespace Std.Html.Style.Formulas;
+namespace HyperText.Style.Formulas;
 
 // The computed lengths from the attributes of one element in a formula.
 internal sealed class FormulaSizes : IEquatable<FormulaSizes>

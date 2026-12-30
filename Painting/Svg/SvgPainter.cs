@@ -6,18 +6,18 @@
 using System;
 using System.Numerics;
 using System.Runtime.CompilerServices;
-using Std.Html.Css;
-using Std.Html.Css.Values;
-using Std.Html.Dom.Svg;
-using Std.Html.Painting.Display;
-using Std.Html.Painting.Effects;
-using Std.Html.Painting.Geometry;
-using Std.Html.Painting.Layers;
-using Std.Html.Painting.Outlines;
-using Std.Html.Painting.Pages;
-using Std.Html.Style;
+using HyperText.Css;
+using HyperText.Css.Values;
+using HyperText.Dom.Svg;
+using HyperText.Painting.Display;
+using HyperText.Painting.Effects;
+using HyperText.Painting.Geometry;
+using HyperText.Painting.Layers;
+using HyperText.Painting.Outlines;
+using HyperText.Painting.Pages;
+using HyperText.Style;
 
-namespace Std.Html.Painting.Svg;
+namespace HyperText.Painting.Svg;
 
 // Draws the shapes of SVG images.
 internal sealed class SvgPainter

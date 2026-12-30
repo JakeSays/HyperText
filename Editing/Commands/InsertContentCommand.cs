@@ -1,11 +1,11 @@
 using System;
 using System.Text;
-using Std.Html.Dom;
-using Std.Html.Dom.Elements;
-using Std.Html.Editing.Content;
-using Std.Html.Parsing;
+using HyperText.Dom;
+using HyperText.Dom.Elements;
+using HyperText.Editing.Content;
+using HyperText.Parsing;
 
-namespace Std.Html.Editing.Commands;
+namespace HyperText.Editing.Commands;
 
 // Replaces the selection by formatted content.
 internal sealed class InsertContentCommand : ContentCommand

@@ -1,11 +1,11 @@
 using System;
 using System.Collections.Generic;
 using System.Collections.Immutable;
-using Std.Html.Css.Selectors;
-using Std.Html.Dom;
-using Std.Html.Style.Selectors;
+using HyperText.Css.Selectors;
+using HyperText.Dom;
+using HyperText.Style.Selectors;
 
-namespace Std.Html.Style.Rules;
+namespace HyperText.Style.Rules;
 
 // All style rules of a tree, sorted by the most selective part of their last compound. Most rules are never looked at for an
 // element then.

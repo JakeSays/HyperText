@@ -1,8 +1,8 @@
 using System;
 using System.Collections.Immutable;
-using Std.Html.Css;
+using HyperText.Css;
 
-namespace Std.Html.Painting.Fonts;
+namespace HyperText.Painting.Fonts;
 
 // The fonts that the host chose for the general names of CSS, such as "serif". The defaults are those of Chrome.
 internal sealed class FontSettings : IEquatable<FontSettings>

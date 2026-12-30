@@ -1,8 +1,8 @@
 using System.Globalization;
-using Std.Html.Style.Values;
+using HyperText.Style.Values;
 using Xunit;
 
-namespace Std.Html.Style.Tests;
+namespace HyperText.Style.Tests;
 
 public sealed class ControlThemeTests
 {

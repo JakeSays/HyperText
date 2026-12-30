@@ -3,11 +3,11 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 using System.Linq;
-using Std.Html.Layout.Scrolling;
-using Std.Html.Painting.Tests.Boxes;
+using HyperText.Layout.Scrolling;
+using HyperText.Painting.Tests.Boxes;
 using Xunit;
 
-namespace Std.Html.Painting.Tests.Pages;
+namespace HyperText.Painting.Tests.Pages;
 
 // Small documents whose colors are those in Chrome. Each line contains a document, the colors for the letters, and the letters of 20 x 10 points, which are
 // 10 pixels apart. "-" stands for white, and "." for a point at a soft edge.

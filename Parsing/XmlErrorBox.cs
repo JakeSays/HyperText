@@ -27,9 +27,9 @@
  */
 // Modifications Copyright (c) Jake Helfert.
 
-using Std.Html.Dom;
+using HyperText.Dom;
 
-namespace Std.Html.Parsing;
+namespace HyperText.Parsing;
 
 // Describes an error at the start of the document, as Chromium does.
 internal static class XmlErrorBox

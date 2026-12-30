@@ -1,11 +1,11 @@
 using System.Collections.Generic;
-using Std.Html.Css;
-using Std.Html.Css.Colors;
-using Std.Html.Css.Values;
-using Std.Html.Style.Cascade;
-using Std.Html.Style.Values;
+using HyperText.Css;
+using HyperText.Css.Colors;
+using HyperText.Css.Values;
+using HyperText.Style.Cascade;
+using HyperText.Style.Values;
 
-namespace Std.Html.Style;
+namespace HyperText.Style;
 
 // The look of selected text that a document defines with "::selection". A descendant of an element has the same look if the document does not define
 // another one for it.

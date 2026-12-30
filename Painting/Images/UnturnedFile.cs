@@ -1,10 +1,10 @@
 using System.Numerics;
+using HyperText.Layout.Boxes;
+using HyperText.Painting.Display;
+using HyperText.Painting.Geometry;
 using SkiaSharp;
-using Std.Html.Layout.Boxes;
-using Std.Html.Painting.Display;
-using Std.Html.Painting.Geometry;
 
-namespace Std.Html.Painting.Images;
+namespace HyperText.Painting.Images;
 
 // The pixels of an image as they are in the file, for the property "image-orientation". Otherwise a picture always is upright.
 internal sealed class UnturnedFile : ImageFile

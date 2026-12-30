@@ -4,12 +4,12 @@
 // Modifications Copyright (c) Jake Helfert.
 
 using System;
-using Std.Html.Css;
-using Std.Html.Layout.Boxes;
-using Std.Html.Layout.Geometry;
-using Std.Html.Style;
+using HyperText.Css;
+using HyperText.Layout.Boxes;
+using HyperText.Layout.Geometry;
+using HyperText.Style;
 
-namespace Std.Html.Layout.Pagination;
+namespace HyperText.Layout.Pagination;
 
 // Where a page is on the paper. A page that is larger than the paper shrinks, and one that is smaller is in the middle.
 internal sealed class PagePlacement

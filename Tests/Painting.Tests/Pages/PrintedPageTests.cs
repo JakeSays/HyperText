@@ -1,17 +1,17 @@
 using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Linq;
+using HyperText.Layout.Pagination;
+using HyperText.Painting.Display;
+using HyperText.Painting.Pages;
+using HyperText.Painting.Skia;
+using HyperText.Parsing;
+using HyperText.Style.Environment;
+using HyperText.Style.Pagination;
 using SkiaSharp;
-using Std.Html.Layout.Pagination;
-using Std.Html.Painting.Display;
-using Std.Html.Painting.Pages;
-using Std.Html.Painting.Skia;
-using Std.Html.Parsing;
-using Std.Html.Style.Environment;
-using Std.Html.Style.Pagination;
 using Xunit;
 
-namespace Std.Html.Painting.Tests.Pages;
+namespace HyperText.Painting.Tests.Pages;
 
 // Chrome draws the same pages.
 public sealed class PrintedPageTests

@@ -1,7 +1,7 @@
 using System.Collections.Immutable;
-using Std.Html.Dom;
+using HyperText.Dom;
 
-namespace Std.Html.Editing.History;
+namespace HyperText.Editing.History;
 
 // New or removed children of a node. The change keeps the nodes themselves, so later changes of them stay possible.
 internal sealed class ChildrenChange : EditChange

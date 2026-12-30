@@ -7,7 +7,7 @@
 using System.Collections.Immutable;
 using System.Text;
 
-namespace Std.Html.Css.Values;
+namespace HyperText.Css.Values;
 
 // The oldest form of a gradient: "-webkit-gradient(linear, 0% 0%, 0% 100%, from(red), to(blue))". It is between two points or
 // between two circles. All numbers are pixels or percentages.

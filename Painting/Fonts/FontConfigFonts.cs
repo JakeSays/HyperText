@@ -8,7 +8,7 @@ using System.Collections.Generic;
 using System.IO;
 using SkiaSharp;
 
-namespace Std.Html.Painting.Fonts;
+namespace HyperText.Painting.Fonts;
 
 // Finds fonts on Linux with the rules of Chromium. The interface of Skia allows more substitutes, so the results would
 // differ.

@@ -1,4 +1,4 @@
-namespace Std.Html.Painting.Layers;
+namespace HyperText.Painting.Layers;
 
 // What a layer consists of
 internal enum PaintLayerKind

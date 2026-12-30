@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Text;
 using System.Text.RegularExpressions;
 
-namespace Std.Html.Dom.Forms;
+namespace HyperText.Dom.Forms;
 
 // What the square brackets of a JavaScript pattern contain: characters and, in a few cases, whole words.
 internal sealed class PatternSet

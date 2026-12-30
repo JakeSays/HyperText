@@ -5,7 +5,7 @@ using System.IO;
 using System.Linq;
 using MimeKit;
 
-namespace Std.Html.Fuzzer;
+namespace HyperText.Fuzzer;
 
 // The HTML of a message before it is changed.
 internal sealed class Seed

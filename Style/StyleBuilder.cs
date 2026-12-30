@@ -1,20 +1,20 @@
 using System;
 using System.Collections.Immutable;
-using Std.Html.Css;
-using Std.Html.Css.Colors;
-using Std.Html.Css.Math;
-using Std.Html.Css.Properties;
-using Std.Html.Css.Syntax;
-using Std.Html.Css.Values;
-using Std.Html.Dom;
-using Std.Html.Style.Anchors;
-using Std.Html.Style.CustomProperties;
-using Std.Html.Style.Environment;
-using Std.Html.Style.Formulas;
-using Std.Html.Style.Rules;
-using Std.Html.Style.Values;
+using HyperText.Css;
+using HyperText.Css.Colors;
+using HyperText.Css.Math;
+using HyperText.Css.Properties;
+using HyperText.Css.Syntax;
+using HyperText.Css.Values;
+using HyperText.Dom;
+using HyperText.Style.Anchors;
+using HyperText.Style.CustomProperties;
+using HyperText.Style.Environment;
+using HyperText.Style.Formulas;
+using HyperText.Style.Rules;
+using HyperText.Style.Values;
 
-namespace Std.Html.Style;
+namespace HyperText.Style;
 
 // Creates the style of one element. The caller sets the properties in a certain order: first those that others depend on,
 // such as the font, and then all others.

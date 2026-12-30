@@ -2,7 +2,7 @@ using System;
 using System.Diagnostics;
 using System.Threading;
 
-namespace Std.Html.Fuzzer;
+namespace HyperText.Fuzzer;
 
 // A thread that runs one case after another.
 internal sealed class FuzzWorker

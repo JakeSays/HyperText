@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace Std.Html.Dom.XPath;
+namespace HyperText.Dom.XPath;
 
 // A condition in square brackets. A number stands for the node at this position.
 internal sealed class XPathPredicate

@@ -1,7 +1,7 @@
 using System;
 using System.Text;
 
-namespace Std.Html.Dom;
+namespace HyperText.Dom;
 
 // The three ways to end a line: LF, CR and CR LF. In contrast to string.ReplaceLineEndings, no other characters count.
 internal static class LineBreaks

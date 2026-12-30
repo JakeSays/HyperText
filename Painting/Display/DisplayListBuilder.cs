@@ -1,11 +1,11 @@
 using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Numerics;
-using Std.Html.Painting.Filters;
-using Std.Html.Painting.Geometry;
-using Std.Html.Painting.Skia;
+using HyperText.Painting.Filters;
+using HyperText.Painting.Geometry;
+using HyperText.Painting.Skia;
 
-namespace Std.Html.Painting.Display;
+namespace HyperText.Painting.Display;
 
 // Collects the steps of a display list. Steps that do not have a visible result are left out.
 internal sealed class DisplayListBuilder

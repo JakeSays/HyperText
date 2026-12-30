@@ -5,9 +5,9 @@
 
 using System;
 using System.Collections.Immutable;
-using Std.Html.Layout.Geometry;
+using HyperText.Layout.Geometry;
 
-namespace Std.Html.Layout.Snapping;
+namespace HyperText.Layout.Snapping;
 
 // A box with the property "scroll-snap-type", together with all areas at which its content can stop. All coordinates start at the corner of the box.
 internal sealed class SnapContainer

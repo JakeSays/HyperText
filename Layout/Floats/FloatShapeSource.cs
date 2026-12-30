@@ -1,13 +1,13 @@
 using System;
-using Std.Html.Css;
-using Std.Html.Css.Properties;
-using Std.Html.Css.Shapes;
-using Std.Html.Css.Values;
-using Std.Html.Layout.Boxes;
-using Std.Html.Layout.Geometry;
-using Std.Html.Style;
+using HyperText.Css;
+using HyperText.Css.Properties;
+using HyperText.Css.Shapes;
+using HyperText.Css.Values;
+using HyperText.Layout.Boxes;
+using HyperText.Layout.Geometry;
+using HyperText.Style;
 
-namespace Std.Html.Layout.Floats;
+namespace HyperText.Layout.Floats;
 
 // Everything that the shape of a floating box depends on
 internal sealed class FloatShapeSource : IEquatable<FloatShapeSource>

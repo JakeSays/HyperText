@@ -3,7 +3,7 @@
 
 using System;
 
-namespace Std.Html.Idl.Text;
+namespace HyperText.Idl.Text;
 
 /// <summary>
 /// A name and where it was written.

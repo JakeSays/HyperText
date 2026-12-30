@@ -1,8 +1,8 @@
 using System;
-using Std.Html.Dom.Events;
-using Std.Html.Dom.Forms;
+using HyperText.Dom.Events;
+using HyperText.Dom.Forms;
 
-namespace Std.Html.Dom.Elements;
+namespace HyperText.Dom.Elements;
 
 /// <summary>The base of the elements that a user can type text into.</summary>
 /// <remarks>

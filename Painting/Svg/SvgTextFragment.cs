@@ -5,14 +5,14 @@
 
 using System;
 using System.Numerics;
-using Std.Html.Css;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Positions;
-using Std.Html.Layout.Text;
-using Std.Html.Painting.Geometry;
-using Std.Html.Painting.Text;
+using HyperText.Css;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Positions;
+using HyperText.Layout.Text;
+using HyperText.Painting.Geometry;
+using HyperText.Painting.Text;
 
-namespace Std.Html.Painting.Svg;
+namespace HyperText.Painting.Svg;
 
 // Some letters of an SVG text that stay together. All sizes are those of the font on the screen.
 internal sealed class SvgTextFragment

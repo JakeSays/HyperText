@@ -1,4 +1,4 @@
-namespace Std.Html.Painting.Svg;
+namespace HyperText.Painting.Svg;
 
 // What the attributes of an SVG text define for one character. A missing value is null.
 internal struct SvgTextCharacter

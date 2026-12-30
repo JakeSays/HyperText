@@ -31,9 +31,9 @@
 
 using System;
 using System.Globalization;
-using Std.Html.Dom;
+using HyperText.Dom;
 
-namespace Std.Html.Parsing;
+namespace HyperText.Parsing;
 
 // Parses the lengths of old attributes such as width: a number that a percent sign can follow. Any other text after the
 // number is ignored, so "200px" and "200in" are both 200 pixels.

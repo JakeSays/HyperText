@@ -1,8 +1,8 @@
 using System.Collections.Immutable;
 using System.Text;
-using Std.Html.Css.Values;
+using HyperText.Css.Values;
 
-namespace Std.Html.Css.Shapes;
+namespace HyperText.Css.Shapes;
 
 // A shape of straight lines, such as "polygon(0 0, 100% 0, 50% 100%)".
 internal sealed class CssPolygonValue : CssValue

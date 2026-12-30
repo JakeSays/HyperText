@@ -1,6 +1,6 @@
-using Std.Html.Dom;
+using HyperText.Dom;
 
-namespace Std.Html.Editing.History;
+namespace HyperText.Editing.History;
 
 // Another text in a part of a node
 internal sealed class TextChange : EditChange

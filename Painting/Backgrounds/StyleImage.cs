@@ -1,15 +1,15 @@
 using System.Numerics;
-using Std.Html.Css.Colors;
-using Std.Html.Css.Syntax;
-using Std.Html.Css.Values;
-using Std.Html.Layout.Boxes;
-using Std.Html.Layout.Styles;
-using Std.Html.Painting.Display;
-using Std.Html.Painting.Geometry;
-using Std.Html.Painting.Images;
-using Std.Html.Style;
+using HyperText.Css.Colors;
+using HyperText.Css.Syntax;
+using HyperText.Css.Values;
+using HyperText.Layout.Boxes;
+using HyperText.Layout.Styles;
+using HyperText.Painting.Display;
+using HyperText.Painting.Geometry;
+using HyperText.Painting.Images;
+using HyperText.Style;
 
-namespace Std.Html.Painting.Backgrounds;
+namespace HyperText.Painting.Backgrounds;
 
 // An image from a style: a loaded file, a gradient, a single color, or a mixture of two others.
 internal sealed class StyleImage

@@ -1,4 +1,4 @@
-namespace Std.Html.Editing.Paragraphs;
+namespace HyperText.Editing.Paragraphs;
 
 /// <summary>How the lines of a paragraph are placed between its edges.</summary>
 public enum ParagraphAlignment

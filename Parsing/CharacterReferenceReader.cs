@@ -29,7 +29,7 @@
 using System;
 using System.Text;
 
-namespace Std.Html.Parsing;
+namespace HyperText.Parsing;
 
 // Reads the character reference after an ampersand, such as "amp;", "#233;" or "#xE9;".
 internal static class CharacterReferenceReader

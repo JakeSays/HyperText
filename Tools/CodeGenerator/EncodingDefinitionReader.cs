@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Linq;
 
-namespace Std.Html.CodeGenerator;
+namespace HyperText.CodeGenerator;
 
 // Reads the definition file of the encodings. A line looks like "Gbk GBK chinese gb2312 gbk".
 internal static class EncodingDefinitionReader

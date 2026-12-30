@@ -1,8 +1,8 @@
 using System;
 using System.Text;
-using Std.Html.Dom;
+using HyperText.Dom;
 
-namespace Std.Html.Parsing;
+namespace HyperText.Parsing;
 
 /// <summary>The text that <see cref="HtmlDecoder" /> or <see cref="XmlDecoder" /> produced.</summary>
 public sealed class HtmlDecodeResult

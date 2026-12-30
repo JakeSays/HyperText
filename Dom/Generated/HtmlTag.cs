@@ -1,6 +1,6 @@
 // CodeGenerator produced this file from HtmlElements.txt. Change that file and run the tool again.
 
-namespace Std.Html.Dom;
+namespace HyperText.Dom;
 
 /// <summary>The tags that HTML defines, for code that switches on them.</summary>
 public enum HtmlTag

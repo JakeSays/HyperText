@@ -1,11 +1,11 @@
 using System.Collections.Immutable;
-using Std.Html.Layout.Absolute;
-using Std.Html.Layout.Anchors;
-using Std.Html.Layout.Fragmentation;
-using Std.Html.Layout.Fragments;
-using Std.Html.Layout.Geometry;
+using HyperText.Layout.Absolute;
+using HyperText.Layout.Anchors;
+using HyperText.Layout.Fragmentation;
+using HyperText.Layout.Fragments;
+using HyperText.Layout.Geometry;
 
-namespace Std.Html.Layout.Columns;
+namespace HyperText.Layout.Columns;
 
 // Lays out the absolute boxes in columns that are on a page or in other columns. The columns can be on several of those.
 internal sealed class NestedColumnPaginator : AbsoluteBoxPaginator

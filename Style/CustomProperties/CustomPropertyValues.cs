@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Immutable;
 
-namespace Std.Html.Style.CustomProperties;
+namespace HyperText.Style.CustomProperties;
 
 // The custom properties of an element, such as "--accent: red". They are inherited, so most elements share the object of
 // their parent.

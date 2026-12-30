@@ -1,8 +1,8 @@
 using System.Numerics;
-using Std.Html.Painting.Pages;
+using HyperText.Painting.Pages;
 using Xunit;
 
-namespace Std.Html.Painting.Tests.Boxes;
+namespace HyperText.Painting.Tests.Boxes;
 
 // Boxes whose corners are not simply round, or whose border has a form of its own
 public sealed class CornerShapeTests

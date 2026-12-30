@@ -3,9 +3,9 @@ using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Linq;
 using Avalonia.Platform.Storage;
-using Std.Html.Dom.Addresses;
+using HyperText.Dom.Addresses;
 
-namespace Std.Html.Controls.Fields;
+namespace HyperText.Controls.Fields;
 
 // Which files the dialog box displays, from the attribute "accept". The user can always switch to all files, as in Chrome.
 internal static class FileFilter

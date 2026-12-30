@@ -1,10 +1,10 @@
 using System;
 using System.Collections.Generic;
-using Std.Html.Dom;
-using Std.Html.Layout.Positions;
-using Std.Html.Style;
+using HyperText.Dom;
+using HyperText.Layout.Positions;
+using HyperText.Style;
 
-namespace Std.Html.Layout.Tests;
+namespace HyperText.Layout.Tests;
 
 // A page whose markup contains "[" and "]" around the selection. Both are in texts, and are not a part of the page.
 internal sealed class SelectedPage : IDisposable

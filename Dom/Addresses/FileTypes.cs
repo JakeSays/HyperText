@@ -8,7 +8,7 @@ using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.IO;
 
-namespace Std.Html.Dom.Addresses;
+namespace HyperText.Dom.Addresses;
 
 // The media types of files, and the usual ends of their names. The system is not involved, so the results are the same everywhere.
 internal static class FileTypes

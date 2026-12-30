@@ -1,7 +1,7 @@
 // Copyright (c) Jake Helfert
 // Licensed under the MIT License.
 
-namespace Std.Html.Idl.Parsing;
+namespace HyperText.Idl.Parsing;
 
 /// <summary>
 /// What a token is. The five lexical terminals the spec defines, the end-of-input marker, 17

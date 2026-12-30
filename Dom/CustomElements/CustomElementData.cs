@@ -1,8 +1,8 @@
 using System;
 using System.Collections.Generic;
-using Std.Html.Dom.Elements;
+using HyperText.Dom.Elements;
 
-namespace Std.Html.Dom.CustomElements;
+namespace HyperText.Dom.CustomElements;
 
 // What an element has after it was found to be a custom one.
 internal sealed class CustomElementData

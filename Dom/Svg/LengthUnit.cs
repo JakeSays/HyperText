@@ -1,4 +1,4 @@
-namespace Std.Html.Dom.Svg;
+namespace HyperText.Dom.Svg;
 
 /// <summary>The unit of a length, as in style sheets.</summary>
 public enum LengthUnit

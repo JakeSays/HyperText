@@ -1,4 +1,4 @@
-namespace Std.Html.Painting.Fonts;
+namespace HyperText.Painting.Fonts;
 
 // The scripts with fonts of their own for "serif" and the other general families of CSS. The language of the text selects one of them.
 internal enum FontScript : byte

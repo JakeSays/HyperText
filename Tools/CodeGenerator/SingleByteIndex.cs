@@ -1,4 +1,4 @@
-namespace Std.Html.CodeGenerator;
+namespace HyperText.CodeGenerator;
 
 // The characters of one encoding for the bytes from 0x80 to 0xFF.
 internal sealed class SingleByteIndex

@@ -6,9 +6,9 @@
 using System;
 using System.Collections.Generic;
 using System.Collections.Immutable;
-using Std.Html.Layout.Geometry;
+using HyperText.Layout.Geometry;
 
-namespace Std.Html.Layout.Text;
+namespace HyperText.Layout.Text;
 
 // The automatic space between ideographs and other letters. In contrast to the property "letter-spacing", it disappears at the end of a line.
 internal sealed partial class ShapedText

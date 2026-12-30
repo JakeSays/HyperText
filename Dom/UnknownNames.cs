@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace Std.Html.Dom;
+namespace HyperText.Dom;
 
 // Keeps one object for each unknown tag and attribute of a document, such as "o:p".
 internal sealed class UnknownNames

@@ -1,4 +1,4 @@
-namespace Std.Html.Dom;
+namespace HyperText.Dom;
 
 // The live collections that a node can have. Those with an argument, such as a tag name, exist once per argument.
 internal enum CollectionKind

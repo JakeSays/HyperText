@@ -2,7 +2,7 @@
 
 using System.Collections.Immutable;
 
-namespace Std.Html.Dom.Svg;
+namespace HyperText.Dom.Svg;
 
 /// <summary>The base of the elements that change a color component of a filtered image.</summary>
 public abstract partial class SvgTransferFunctionElement : SvgElement

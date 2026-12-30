@@ -5,17 +5,17 @@
 
 using System;
 using System.Collections.Immutable;
-using Std.Html.Css;
-using Std.Html.Css.Properties;
-using Std.Html.Css.Values;
-using Std.Html.Dom;
-using Std.Html.Layout.Boxes;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Styles;
-using Std.Html.Style;
-using Std.Html.Style.Anchors;
+using HyperText.Css;
+using HyperText.Css.Properties;
+using HyperText.Css.Values;
+using HyperText.Dom;
+using HyperText.Layout.Boxes;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Styles;
+using HyperText.Style;
+using HyperText.Style.Anchors;
 
-namespace Std.Html.Layout.Anchors;
+namespace HyperText.Layout.Anchors;
 
 // Finds the anchors of a box, and the lengths that depend on them. All places relate to the container of the box with its border.
 internal sealed class AnchorResolver : AnchorSource

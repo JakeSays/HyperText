@@ -1,7 +1,7 @@
 using System.Collections.Immutable;
 using SkiaSharp;
 
-namespace Std.Html.Painting.Images.Avif;
+namespace HyperText.Painting.Images.Avif;
 
 // Cuts, turns and mirrors a picture as its file demands.
 internal static class PictureTransformer

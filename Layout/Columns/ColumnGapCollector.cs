@@ -4,11 +4,11 @@
 // Modifications Copyright (c) Jake Helfert.
 
 using System.Collections.Generic;
-using Std.Html.Layout.Fragments;
-using Std.Html.Layout.Gaps;
-using Std.Html.Layout.Geometry;
+using HyperText.Layout.Fragments;
+using HyperText.Layout.Gaps;
+using HyperText.Layout.Geometry;
 
-namespace Std.Html.Layout.Columns;
+namespace HyperText.Layout.Columns;
 
 // Collects the gaps between columns and between their rows, if the style contains rules for them.
 internal sealed class ColumnGapCollector

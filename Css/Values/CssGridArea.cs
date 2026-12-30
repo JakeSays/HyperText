@@ -1,4 +1,4 @@
-namespace Std.Html.Css.Values;
+namespace HyperText.Css.Values;
 
 // A rectangle in a grid that has a name. All numbers count from zero, and the ends are the numbers of the next row and column.
 internal sealed class CssGridArea

@@ -1,8 +1,8 @@
-using Std.Html.Dom;
-using Std.Html.Style.Environment;
+using HyperText.Dom;
+using HyperText.Style.Environment;
 using Xunit;
 
-namespace Std.Html.Style.Tests;
+namespace HyperText.Style.Tests;
 
 public sealed class ColorSchemeTests
 {

@@ -1,9 +1,9 @@
 using System;
 using System.Numerics;
+using HyperText.Painting.Fonts.Colors;
 using SkiaSharp;
-using Std.Html.Painting.Fonts.Colors;
 
-namespace Std.Html.Painting.Display;
+namespace HyperText.Painting.Display;
 
 // The colorful glyphs of a text that Skia cannot draw itself, with their places
 internal sealed class ColorGlyphRun

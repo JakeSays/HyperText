@@ -1,6 +1,6 @@
 using System;
 
-namespace Std.Html.Layout.Geometry;
+namespace HyperText.Layout.Geometry;
 
 // An area in a formatting context. An end at the maximum means that the area does not end.
 internal struct FlowRect : IEquatable<FlowRect>

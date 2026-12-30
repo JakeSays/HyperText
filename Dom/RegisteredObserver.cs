@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 
-namespace Std.Html.Dom;
+namespace HyperText.Dom;
 
 // The connection of a mutation observer with one node. A removed node keeps the observers of its former ancestors until
 // the next report, so that changes to it in between are not lost. Such a connection is transient.

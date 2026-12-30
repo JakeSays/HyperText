@@ -1,6 +1,6 @@
 using System;
 
-namespace Std.Html.Layout.Gaps;
+namespace HyperText.Layout.Gaps;
 
 // What is on both sides of a gap, between two places where other gaps cross it.
 [Flags]

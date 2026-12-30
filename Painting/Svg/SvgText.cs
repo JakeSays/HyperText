@@ -1,12 +1,12 @@
 using System;
 using System.Collections.Generic;
 using System.Numerics;
-using Std.Html.Dom.Svg;
-using Std.Html.Layout.Boxes;
-using Std.Html.Painting.Geometry;
-using Std.Html.Style;
+using HyperText.Dom.Svg;
+using HyperText.Layout.Boxes;
+using HyperText.Painting.Geometry;
+using HyperText.Style;
 
-namespace Std.Html.Painting.Svg;
+namespace HyperText.Painting.Svg;
 
 // The element "text" with everything in it
 internal sealed class SvgText : SvgNode

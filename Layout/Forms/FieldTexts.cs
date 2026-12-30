@@ -1,7 +1,7 @@
 using System;
 using System.Globalization;
 
-namespace Std.Html.Layout.Forms;
+namespace HyperText.Layout.Forms;
 
 /// <summary>
 /// The words that form fields contain in addition to the content of the document. They are in English unless an application changes them.

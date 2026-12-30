@@ -1,6 +1,6 @@
-using Std.Html.Dom;
+using HyperText.Dom;
 
-namespace Std.Html.Editing.Commands;
+namespace HyperText.Editing.Commands;
 
 // Replaces the selection by a horizontal line. The caret is in the line of text below it at the end.
 internal sealed class InsertHorizontalLineCommand : ContentCommand

@@ -1,7 +1,7 @@
 using System;
-using Std.Html.Dom.Events;
+using HyperText.Dom.Events;
 
-namespace Std.Html.Dom.Elements;
+namespace HyperText.Dom.Elements;
 
 // Properties whose value depends on more than one attribute. Several of them are inherited from the ancestors.
 public partial class HtmlElement

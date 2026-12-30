@@ -1,7 +1,7 @@
-using Std.Html.Dom.Addresses;
-using Std.Html.Dom.Forms;
+using HyperText.Dom.Addresses;
+using HyperText.Dom.Forms;
 
-namespace Std.Html.Dom.Elements;
+namespace HyperText.Dom.Elements;
 
 // What can be wrong with the value.
 public sealed partial class InputElement

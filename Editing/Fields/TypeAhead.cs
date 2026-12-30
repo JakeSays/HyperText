@@ -7,7 +7,7 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 
-namespace Std.Html.Editing.Fields;
+namespace HyperText.Editing.Fields;
 
 // Finds an option by its first letters while the user types them.
 internal sealed class TypeAhead

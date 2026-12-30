@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
 using System.Text;
-using Std.Html.Layout.Text;
+using HyperText.Layout.Text;
 
-namespace Std.Html.Painting.Display;
+namespace HyperText.Painting.Display;
 
 // The characters of neighboring glyphs, as a PDF file needs them. A reader of the file can then copy the text and search in it, even if a
 // glyph stands for several letters.

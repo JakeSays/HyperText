@@ -1,6 +1,6 @@
 using System;
 
-namespace Std.Html.Painting.Images.Avif;
+namespace HyperText.Painting.Images.Avif;
 
 // A part of an AVIF file with a name. Everything in the file is in such boxes, which can also contain each other.
 internal readonly struct FileBox

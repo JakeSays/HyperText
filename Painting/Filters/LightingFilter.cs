@@ -1,7 +1,7 @@
-using Std.Html.Painting.Display;
-using Std.Html.Painting.Geometry;
+using HyperText.Painting.Display;
+using HyperText.Painting.Geometry;
 
-namespace Std.Html.Painting.Filters;
+namespace HyperText.Painting.Filters;
 
 // Lights a surface whose height is the opacity of the input.
 internal sealed class LightingFilter : PaintFilter

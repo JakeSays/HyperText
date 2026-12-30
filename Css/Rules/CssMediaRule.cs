@@ -1,8 +1,8 @@
 using System.Collections.Immutable;
-using Std.Html.Css.Conditions;
-using Std.Html.Css.Syntax;
+using HyperText.Css.Conditions;
+using HyperText.Css.Syntax;
 
-namespace Std.Html.Css.Rules;
+namespace HyperText.Css.Rules;
 
 // Rules that only apply to certain screens or to paper: "@media (width < 600px) { … }".
 internal sealed class CssMediaRule : CssGroupRule

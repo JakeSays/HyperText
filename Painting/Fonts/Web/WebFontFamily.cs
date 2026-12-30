@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace Std.Html.Painting.Fonts.Web;
+namespace HyperText.Painting.Fonts.Web;
 
 // The fonts of a style sheet with the same name
 internal sealed class WebFontFamily

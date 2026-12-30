@@ -3,13 +3,13 @@
 // found in the LICENSE file.
 // Modifications Copyright (c) Jake Helfert.
 
-using Std.Html.Css;
-using Std.Html.Layout.Boxes;
-using Std.Html.Layout.Forms;
-using Std.Html.Layout.Fragments;
-using Std.Html.Layout.Geometry;
+using HyperText.Css;
+using HyperText.Layout.Boxes;
+using HyperText.Layout.Forms;
+using HyperText.Layout.Fragments;
+using HyperText.Layout.Geometry;
 
-namespace Std.Html.Layout.Blocks;
+namespace HyperText.Layout.Blocks;
 
 // Places the hint of a text field over its empty text.
 internal sealed partial class BlockLayoutAlgorithm

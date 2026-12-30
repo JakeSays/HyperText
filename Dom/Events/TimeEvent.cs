@@ -1,4 +1,4 @@
-namespace Std.Html.Dom.Events;
+namespace HyperText.Dom.Events;
 
 /// <summary>An animation of SVG started, ended or began again.</summary>
 public class TimeEvent : Event

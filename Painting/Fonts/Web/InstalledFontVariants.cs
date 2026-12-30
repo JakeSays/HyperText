@@ -1,10 +1,10 @@
 using System.Collections.Generic;
 using System.Threading;
-using Std.Html.Css;
-using Std.Html.Css.Values;
-using Std.Html.Style;
+using HyperText.Css;
+using HyperText.Css.Values;
+using HyperText.Style;
 
-namespace Std.Html.Painting.Fonts.Web;
+namespace HyperText.Painting.Fonts.Web;
 
 // Applies the properties "font-variation-settings" and "font-palette" to installed fonts. Chrome only does this on macOS, and only for the first
 // property. Texts that lack these properties therefore look the same as in Chrome everywhere.

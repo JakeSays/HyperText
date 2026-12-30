@@ -1,4 +1,4 @@
-namespace Std.Html.Painting.Images;
+namespace HyperText.Painting.Images;
 
 // An image that a document needs, and that the host has not delivered yet.
 internal sealed class ImageRequest

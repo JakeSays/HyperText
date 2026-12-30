@@ -1,4 +1,4 @@
-namespace Std.Html.Layout.Text;
+namespace HyperText.Layout.Text;
 
 // The small mark above or below each character of a text, for the property "text-emphasis".
 internal sealed class EmphasisMark

@@ -6,7 +6,7 @@
 using System;
 using System.Runtime.CompilerServices;
 
-namespace Std.Html.Css.Math;
+namespace HyperText.Css.Math;
 
 // The type of a calculation as CSS Values and Units defines it: each base type has a power, so that "1px * 1px / 1px" is a
 // length again. The default value is the type of a number.

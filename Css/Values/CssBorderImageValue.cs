@@ -1,6 +1,6 @@
 using System.Text;
 
-namespace Std.Html.Css.Values;
+namespace HyperText.Css.Values;
 
 // An image in the place of a border with all its parts, such as "url(a.png) 30 / 10px round". A part is null if the source does
 // not mention it.

@@ -1,4 +1,4 @@
-namespace Std.Html.Fuzzer;
+namespace HyperText.Fuzzer;
 
 // Creates cases from their numbers. The same number produces the same case, as long as the seeds do not change. Several threads use
 // a factory at the same time.

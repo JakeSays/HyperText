@@ -1,7 +1,7 @@
-using Std.Html.Dom;
-using Std.Html.Parsing;
+using HyperText.Dom;
+using HyperText.Parsing;
 
-namespace Std.Html.Style.Attributes;
+namespace HyperText.Style.Attributes;
 
 // The width and the height of an image in its markup, which is usually also the size of the file.
 internal static class SizeAttributes

@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 
-namespace Std.Html.CodeGenerator;
+namespace HyperText.CodeGenerator;
 
 // Generates the packed trie of the character references. Every unit of the table is a char, and a node consists of:
 //
@@ -37,7 +37,7 @@ internal sealed class ReferenceTrieGenerator
         source.AppendEmptyLine();
         source.AppendLine("using System;");
         source.AppendEmptyLine();
-        source.AppendLine("namespace Std.Html.Parsing;");
+        source.AppendLine("namespace HyperText.Parsing;");
         source.AppendEmptyLine();
         source.AppendLine("internal static class CharacterReferenceTrie");
         source.OpenBlock();

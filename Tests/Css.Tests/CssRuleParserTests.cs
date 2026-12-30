@@ -1,10 +1,10 @@
 using System.Collections.Generic;
 using System.Linq;
-using Std.Html.Css.Rules;
-using Std.Html.Css.Values;
+using HyperText.Css.Rules;
+using HyperText.Css.Values;
 using Xunit;
 
-namespace Std.Html.Css.Tests;
+namespace HyperText.Css.Tests;
 
 public sealed class CssRuleParserTests
 {

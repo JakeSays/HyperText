@@ -1,6 +1,6 @@
 using System.Collections.Immutable;
 
-namespace Std.Html.Layout.Grids;
+namespace HyperText.Layout.Grids;
 
 // A part of a list of tracks: a single track, or everything in "repeat()".
 internal sealed class TrackRepeater

@@ -1,6 +1,6 @@
 using System;
 
-namespace Std.Html.Dom.Tests;
+namespace HyperText.Dom.Tests;
 
 // A host with its own limits for the patterns of form fields.
 internal sealed class PatternHost : DocumentHost

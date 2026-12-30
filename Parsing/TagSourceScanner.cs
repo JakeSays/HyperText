@@ -1,7 +1,7 @@
 using System;
-using Std.Html.Dom;
+using HyperText.Dom;
 
-namespace Std.Html.Parsing;
+namespace HyperText.Parsing;
 
 // Finds the places of the attributes in the source of a complete tag. The tokenizer does not record them, because only
 // the source view needs them. The rules are those of the tokenizer states for tags.

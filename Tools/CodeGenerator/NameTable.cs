@@ -1,4 +1,4 @@
-namespace Std.Html.CodeGenerator;
+namespace HyperText.CodeGenerator;
 
 // Describes the class that holds the name objects of one definition file.
 internal sealed class NameTable

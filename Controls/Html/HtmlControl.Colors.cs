@@ -1,11 +1,11 @@
 using System.Numerics;
 using Avalonia;
 using Avalonia.Media;
-using Std.Html.Painting;
-using Std.Html.Painting.Display;
-using Std.Html.Painting.Recoloring;
+using HyperText.Painting;
+using HyperText.Painting.Display;
+using HyperText.Painting.Recoloring;
 
-namespace Std.Html.Controls.Html;
+namespace HyperText.Controls.Html;
 
 // The colors for dark applications
 public abstract partial class HtmlControl

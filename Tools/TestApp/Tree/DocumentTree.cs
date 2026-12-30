@@ -2,9 +2,9 @@ using System.Collections.Generic;
 using Avalonia.Controls;
 using Avalonia.Controls.Templates;
 using Avalonia.Media;
-using Std.Html.Dom;
+using HyperText.Dom;
 
-namespace Std.Html.TestApp.Tree;
+namespace HyperText.TestApp.Tree;
 
 // The tree of a message, and the computed styles of the selected element
 internal sealed class DocumentTree : Grid

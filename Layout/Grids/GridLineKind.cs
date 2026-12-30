@@ -1,4 +1,4 @@
-namespace Std.Html.Layout.Grids;
+namespace HyperText.Layout.Grids;
 
 // How a property such as "grid-row-start" describes the edge of an item.
 internal enum GridLineKind : byte

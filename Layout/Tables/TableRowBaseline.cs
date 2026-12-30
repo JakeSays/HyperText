@@ -3,12 +3,12 @@
 // found in the LICENSE file.
 // Modifications Copyright (c) Jake Helfert.
 
-using Std.Html.Css.Properties;
-using Std.Html.Layout.Blocks;
-using Std.Html.Layout.Fragments;
-using Std.Html.Layout.Geometry;
+using HyperText.Css.Properties;
+using HyperText.Layout.Blocks;
+using HyperText.Layout.Fragments;
+using HyperText.Layout.Geometry;
 
-namespace Std.Html.Layout.Tables;
+namespace HyperText.Layout.Tables;
 
 // Finds the common baseline of the cells in a row.
 internal struct TableRowBaseline

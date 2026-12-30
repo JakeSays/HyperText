@@ -1,6 +1,6 @@
-using Std.Html.Dom.Events;
+using HyperText.Dom.Events;
 
-namespace Std.Html.Dom;
+namespace HyperText.Dom;
 
 // The old way to create events.
 public sealed partial class Document

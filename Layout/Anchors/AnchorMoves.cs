@@ -1,10 +1,10 @@
 using System.Collections.Generic;
-using Std.Html.Layout.Boxes;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Scrolling;
-using Std.Html.Layout.Styles;
+using HyperText.Layout.Boxes;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Scrolling;
+using HyperText.Layout.Styles;
 
-namespace Std.Html.Layout.Anchors;
+namespace HyperText.Layout.Anchors;
 
 // How far scrolling moves the anchors on a page. The place of a box beside an anchor depends on this, but the distances are only known after a layout. So the layout uses
 // those of the last one, and it is repeated if they were wrong.

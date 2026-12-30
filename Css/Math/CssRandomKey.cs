@@ -1,8 +1,8 @@
 using System.Text;
-using Std.Html.Css.Syntax;
-using Std.Html.Css.Values;
+using HyperText.Css.Syntax;
+using HyperText.Css.Values;
 
-namespace Std.Html.Css.Math;
+namespace HyperText.Css.Math;
 
 // Which uses of "random()" have the same result: those with the same name, and possibly only within one element.
 internal sealed class CssRandomKey

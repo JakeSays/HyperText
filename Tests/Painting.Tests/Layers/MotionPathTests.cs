@@ -1,8 +1,8 @@
 using System.Linq;
-using Std.Html.Painting.Tests.Boxes;
+using HyperText.Painting.Tests.Boxes;
 using Xunit;
 
-namespace Std.Html.Painting.Tests.Layers;
+namespace HyperText.Painting.Tests.Layers;
 
 // Boxes on a path with the property "offset-path". The box is a blue square of 10 pixels, whose center is on the path.
 public sealed class MotionPathTests

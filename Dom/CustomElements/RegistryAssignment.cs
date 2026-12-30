@@ -1,6 +1,6 @@
 using System;
 
-namespace Std.Html.Dom.CustomElements;
+namespace HyperText.Dom.CustomElements;
 
 // The registry of an element or a shadow root. The default value means the one of the document.
 internal readonly struct RegistryAssignment

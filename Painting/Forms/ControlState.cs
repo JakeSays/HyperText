@@ -1,4 +1,4 @@
-namespace Std.Html.Painting.Forms;
+namespace HyperText.Painting.Forms;
 
 // What the user does with a form field, which decides about its colors
 internal enum ControlState

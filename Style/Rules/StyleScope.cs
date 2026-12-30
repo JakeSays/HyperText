@@ -1,8 +1,8 @@
-using Std.Html.Css.Selectors;
-using Std.Html.Dom;
-using Std.Html.Style.Selectors;
+using HyperText.Css.Selectors;
+using HyperText.Dom;
+using HyperText.Style.Selectors;
 
-namespace Std.Html.Style.Rules;
+namespace HyperText.Style.Rules;
 
 // The part of a document that the rules of an "@scope" apply to.
 internal sealed class StyleScope

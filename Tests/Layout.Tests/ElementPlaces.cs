@@ -3,21 +3,21 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 using System.Linq;
-using Std.Html.Dom;
-using Std.Html.Layout.Anchors;
-using Std.Html.Layout.Boxes;
-using Std.Html.Layout.Fragments;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Inline;
-using Std.Html.Layout.Scrolling;
-using Std.Html.Layout.Sizing;
-using Std.Html.Layout.Snapping;
-using Std.Html.Parsing;
-using Std.Html.Style;
-using Std.Html.Style.Environment;
+using HyperText.Dom;
+using HyperText.Layout.Anchors;
+using HyperText.Layout.Boxes;
+using HyperText.Layout.Fragments;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Inline;
+using HyperText.Layout.Scrolling;
+using HyperText.Layout.Sizing;
+using HyperText.Layout.Snapping;
+using HyperText.Parsing;
+using HyperText.Style;
+using HyperText.Style.Environment;
 using Xunit;
 
-namespace Std.Html.Layout.Tests;
+namespace HyperText.Layout.Tests;
 
 // The places of all elements in the body of a document, in a window of 800 x 600 pixels. The test data contains such texts, with the results
 // of "getBoundingClientRect()" in Chrome.

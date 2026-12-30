@@ -1,10 +1,10 @@
 using System;
 using System.Threading.Tasks;
 using Avalonia.Media;
-using Std.Html.Controls.Tests.Editor;
+using HyperText.Controls.Tests.Editor;
 using Xunit;
 
-namespace Std.Html.Controls.Tests.Viewer;
+namespace HyperText.Controls.Tests.Viewer;
 
 public sealed class UserStyleSheetTests
 {

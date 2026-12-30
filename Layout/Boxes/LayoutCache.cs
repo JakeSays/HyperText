@@ -6,14 +6,14 @@
 using System;
 using System.Collections.Generic;
 using System.Runtime.InteropServices;
-using Std.Html.Css.Properties;
-using Std.Html.Layout.Constraints;
-using Std.Html.Layout.Fragmentation;
-using Std.Html.Layout.Fragments;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Sizing;
+using HyperText.Css.Properties;
+using HyperText.Layout.Constraints;
+using HyperText.Layout.Fragmentation;
+using HyperText.Layout.Fragments;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Sizing;
 
-namespace Std.Html.Layout.Boxes;
+namespace HyperText.Layout.Boxes;
 
 // Keeps the results of a box. Otherwise, nested tables and flexboxes would need a time that grows exponentially, because
 // each of them lays out its content more than once.

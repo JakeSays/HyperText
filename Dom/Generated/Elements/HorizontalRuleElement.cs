@@ -1,6 +1,6 @@
 // CodeGenerator produced this file from html.idl and ElementClasses.txt. Change them and run the tool again.
 
-namespace Std.Html.Dom.Elements;
+namespace HyperText.Dom.Elements;
 
 /// <summary>A change of topic between paragraphs, usually displayed as a line.</summary>
 public sealed partial class HorizontalRuleElement : HtmlElement

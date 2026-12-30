@@ -1,8 +1,8 @@
-using Std.Html.Css;
-using Std.Html.Css.Values;
-using Std.Html.Style.Values;
+using HyperText.Css;
+using HyperText.Css.Values;
+using HyperText.Style.Values;
 
-namespace Std.Html.Style.Animations;
+namespace HyperText.Style.Animations;
 
 // A computed value together with the zoom that its lengths contain. The zoom of an element can change while a transition is running.
 internal sealed class AnimatedValue

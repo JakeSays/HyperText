@@ -1,11 +1,11 @@
 using System.Numerics;
-using Std.Html.Dom.Svg;
-using Std.Html.Layout.Fragments;
-using Std.Html.Layout.Geometry;
-using Std.Html.Painting.Geometry;
-using Std.Html.Style;
+using HyperText.Dom.Svg;
+using HyperText.Layout.Fragments;
+using HyperText.Layout.Geometry;
+using HyperText.Painting.Geometry;
+using HyperText.Style;
 
-namespace Std.Html.Painting.Svg;
+namespace HyperText.Painting.Svg;
 
 // The element "foreignObject", which contains HTML. Its boxes have the pixels of the screen as their coordinates, like those of
 // the page.

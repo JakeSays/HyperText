@@ -1,7 +1,7 @@
 using System;
 using System.Numerics;
 
-namespace Std.Html.Painting.Images.Avif;
+namespace HyperText.Painting.Images.Avif;
 
 // Reads the rows of a decoded picture as red, green and blue. They have to be in their order from top to bottom.
 internal sealed class PictureRows

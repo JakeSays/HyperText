@@ -1,6 +1,6 @@
 using System;
 
-namespace Std.Html.Parsing;
+namespace HyperText.Parsing;
 
 // The first interesting pairs of a text. That many are enough for a decision.
 internal sealed class BytePairList

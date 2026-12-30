@@ -8,7 +8,7 @@ using System.IO;
 using System.Runtime.InteropServices;
 using System.Text;
 
-namespace Std.Html.Layout.Text;
+namespace HyperText.Layout.Text;
 
 // Finds the places in a text where a line or word can end. The rules are state machines that ICU compiled from the Unicode
 // standard, so the results are the same as in browsers.

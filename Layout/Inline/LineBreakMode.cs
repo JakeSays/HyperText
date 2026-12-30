@@ -1,4 +1,4 @@
-namespace Std.Html.Layout.Inline;
+namespace HyperText.Layout.Inline;
 
 // The purpose of breaking a text into lines.
 internal enum LineBreakMode : byte

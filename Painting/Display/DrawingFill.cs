@@ -1,6 +1,6 @@
 using System.Numerics;
 
-namespace Std.Html.Painting.Display;
+namespace HyperText.Painting.Display;
 
 // A drawing that repeats in both directions. The first repetition starts at the origin.
 internal sealed class DrawingFill : PaintFill

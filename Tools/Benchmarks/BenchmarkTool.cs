@@ -3,9 +3,9 @@ using System.Collections.Immutable;
 using System.Globalization;
 using System.IO;
 using System.Linq;
-using Std.Html.Fuzzer;
+using HyperText.Fuzzer;
 
-namespace Std.Html.Benchmarks;
+namespace HyperText.Benchmarks;
 
 internal sealed class BenchmarkTool
 {

@@ -3,7 +3,7 @@ using System.Collections.Immutable;
 using System.Threading;
 using SkiaSharp;
 
-namespace Std.Html.Painting.Images;
+namespace HyperText.Painting.Images;
 
 // Reads the frames of an animated image. Most of them only contain the difference to an earlier frame, so reading them in their order is
 // much faster than any other one.

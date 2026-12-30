@@ -1,12 +1,12 @@
 using System;
 using System.Collections.Generic;
-using Std.Html.Css;
-using Std.Html.Css.Properties;
-using Std.Html.Css.Syntax;
-using Std.Html.Css.Values;
-using Std.Html.Dom;
+using HyperText.Css;
+using HyperText.Css.Properties;
+using HyperText.Css.Syntax;
+using HyperText.Css.Values;
+using HyperText.Dom;
 
-namespace Std.Html.Style.Rules;
+namespace HyperText.Style.Rules;
 
 // Finds out whether a document announces a dark design with the element "meta". Many messages do so, because some mail programs only support
 // this and not the property "color-scheme".

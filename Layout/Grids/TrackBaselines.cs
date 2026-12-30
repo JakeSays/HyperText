@@ -1,7 +1,7 @@
 using System;
-using Std.Html.Layout.Geometry;
+using HyperText.Layout.Geometry;
 
-namespace Std.Html.Layout.Grids;
+namespace HyperText.Layout.Grids;
 
 // The baselines that the items in each set of tracks share. Items of the major group count from the start of their first track, and those
 // of the minor group from the end of their last one. A set that lacks such items has the smallest number.

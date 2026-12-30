@@ -29,11 +29,11 @@
 using System;
 using System.Collections.Generic;
 using System.Numerics;
-using Std.Html.Layout.Floats;
-using Std.Html.Layout.Geometry;
-using Std.Html.Painting.Geometry;
+using HyperText.Layout.Floats;
+using HyperText.Layout.Geometry;
+using HyperText.Painting.Geometry;
 
-namespace Std.Html.Painting.Floats;
+namespace HyperText.Painting.Floats;
 
 // The shape of "polygon()" with sharp corners
 internal sealed class PolygonShape : FloatShape

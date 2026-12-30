@@ -6,7 +6,7 @@
 using System;
 using System.Numerics;
 
-namespace Std.Html.Css.Colors;
+namespace HyperText.Css.Colors;
 
 // Converts the channels of colors. Most conversions go through the space XYZ with the white "D50". The precision and the order
 // of the operations are those of Chromium, so that the rounded results are the same.

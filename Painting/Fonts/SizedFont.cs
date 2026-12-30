@@ -7,12 +7,12 @@ using System;
 using System.Collections.Generic;
 using System.Numerics;
 using HarfBuzzSharp;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Text;
 using SkiaSharp;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Text;
 using Buffer = HarfBuzzSharp.Buffer;
 
-namespace Std.Html.Painting.Fonts;
+namespace HyperText.Painting.Fonts;
 
 // A font at a certain size, with all sizes that the layout needs. The rounding is the same as in Chromium, because the
 // positions of all lines depend on it.

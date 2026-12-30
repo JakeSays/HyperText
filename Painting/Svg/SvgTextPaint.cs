@@ -1,6 +1,6 @@
-using Std.Html.Painting.Display;
+using HyperText.Painting.Display;
 
-namespace Std.Html.Painting.Svg;
+namespace HyperText.Painting.Svg;
 
 // The colors of letters or of the lines around them
 internal sealed class SvgTextPaint

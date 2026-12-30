@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Immutable;
 
-namespace Std.Html.Fuzzer;
+namespace HyperText.Fuzzer;
 
 // What the mutator has to know about a language to create interesting errors.
 internal sealed class InputFormat

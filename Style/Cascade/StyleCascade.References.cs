@@ -7,17 +7,17 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Std.Html.Css;
-using Std.Html.Css.Conditions;
-using Std.Html.Css.Properties;
-using Std.Html.Css.Syntax;
-using Std.Html.Css.Values;
-using Std.Html.Dom;
-using Std.Html.Style.Containers;
-using Std.Html.Style.CustomProperties;
-using Std.Html.Style.Environment;
+using HyperText.Css;
+using HyperText.Css.Conditions;
+using HyperText.Css.Properties;
+using HyperText.Css.Syntax;
+using HyperText.Css.Values;
+using HyperText.Dom;
+using HyperText.Style.Containers;
+using HyperText.Style.CustomProperties;
+using HyperText.Style.Environment;
 
-namespace Std.Html.Style.Cascade;
+namespace HyperText.Style.Cascade;
 
 // Replaces functions such as "var()" by their values, and then reads the resulting text as the value of the property.
 internal sealed partial class StyleCascade

@@ -1,4 +1,4 @@
-namespace Std.Html.Style.Pagination;
+namespace HyperText.Style.Pagination;
 
 // The paper and the margins that the host chose for printed pages, in CSS pixels.
 internal sealed class PageDefaults

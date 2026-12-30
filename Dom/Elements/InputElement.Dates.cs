@@ -4,9 +4,9 @@
 // Modifications Copyright (c) Jake Helfert.
 
 using System;
-using Std.Html.Dom.Forms;
+using HyperText.Dom.Forms;
 
-namespace Std.Html.Dom.Elements;
+namespace HyperText.Dom.Elements;
 
 // Dates and times that the user fills out part by part
 public sealed partial class InputElement

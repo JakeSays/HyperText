@@ -3,7 +3,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using MailKit.Security;
 
-namespace Std.Html.MailDownloader;
+namespace HyperText.MailDownloader;
 
 internal static class Program
 {

@@ -1,8 +1,8 @@
 using System.Collections.Generic;
-using Std.Html.Dom.Svg;
-using Std.Html.Painting.Svg;
+using HyperText.Dom.Svg;
+using HyperText.Painting.Svg;
 
-namespace Std.Html.Painting.Effects;
+namespace HyperText.Painting.Effects;
 
 // The effects of an element between the start and the end of its drawing. The parts at the end depend on this.
 internal sealed class EffectScope

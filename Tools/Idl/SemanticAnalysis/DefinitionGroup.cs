@@ -5,10 +5,10 @@ using System;
 using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Linq;
-using Std.Html.Idl.Syntax;
-using Std.Html.Idl.Text;
+using HyperText.Idl.Syntax;
+using HyperText.Idl.Text;
 
-namespace Std.Html.Idl.SemanticAnalysis;
+namespace HyperText.Idl.SemanticAnalysis;
 
 /// <summary>
 /// Everything written under one name: the primary definition and every <c>partial</c> extending it,

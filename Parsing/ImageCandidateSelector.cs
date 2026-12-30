@@ -33,9 +33,9 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using Std.Html.Dom;
+using HyperText.Dom;
 
-namespace Std.Html.Parsing;
+namespace HyperText.Parsing;
 
 // Picks the image that fits the screen best from the "srcset" and "src" attributes of an element.
 internal sealed class ImageCandidateSelector

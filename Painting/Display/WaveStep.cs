@@ -1,6 +1,6 @@
-using Std.Html.Painting.Geometry;
+using HyperText.Painting.Geometry;
 
-namespace Std.Html.Painting.Display;
+namespace HyperText.Painting.Display;
 
 // Draws a wavy line.
 internal sealed class WaveStep : DrawingStep

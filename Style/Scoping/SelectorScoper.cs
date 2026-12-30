@@ -1,11 +1,11 @@
 using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Text;
-using Std.Html.Css.Selectors;
-using Std.Html.Dom;
-using Std.Html.Style.Selectors;
+using HyperText.Css.Selectors;
+using HyperText.Dom;
+using HyperText.Style.Selectors;
 
-namespace Std.Html.Style.Scoping;
+namespace HyperText.Style.Scoping;
 
 // Changes selectors for a document that contains another one: a "<div>" with a class stands for "<html>", and its only child for "<body>".
 // Each selector gets the weight of one more class, so the order among the rules stays the same.

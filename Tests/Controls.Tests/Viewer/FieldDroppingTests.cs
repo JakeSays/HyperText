@@ -8,9 +8,9 @@ using Avalonia.Platform.Storage;
 using Avalonia.Threading;
 using Xunit;
 using DataTransfer = Avalonia.Input.DataTransfer;
-using InputElement = Std.Html.Dom.Elements.InputElement;
+using InputElement = HyperText.Dom.Elements.InputElement;
 
-namespace Std.Html.Controls.Tests.Viewer;
+namespace HyperText.Controls.Tests.Viewer;
 
 // Dropping text and files on form fields. Each letter is about 12 pixels wide, and the text starts at the edge of the control.
 public sealed class FieldDroppingTests

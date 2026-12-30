@@ -5,10 +5,10 @@
 
 using System.Collections.Generic;
 using System.Linq;
-using Std.Html.Css.Values;
-using Std.Html.Dom;
+using HyperText.Css.Values;
+using HyperText.Dom;
 
-namespace Std.Html.Style.Animations.Timelines;
+namespace HyperText.Style.Animations.Timelines;
 
 // The triggers that animations of the page refer to. An element defines them with "timeline-trigger-name".
 internal sealed class TriggerStore

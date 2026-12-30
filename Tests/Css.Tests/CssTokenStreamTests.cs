@@ -6,10 +6,10 @@
 using System;
 using System.Collections.Immutable;
 using System.Text;
-using Std.Html.Css.Syntax;
+using HyperText.Css.Syntax;
 using Xunit;
 
-namespace Std.Html.Css.Tests;
+namespace HyperText.Css.Tests;
 
 public sealed class CssTokenStreamTests
 {

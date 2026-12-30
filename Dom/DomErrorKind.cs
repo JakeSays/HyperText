@@ -1,4 +1,4 @@
-namespace Std.Html.Dom;
+namespace HyperText.Dom;
 
 /// <summary>The kinds of errors that the DOM Standard defines. Browsers call the first one "HierarchyRequestError".</summary>
 public enum DomErrorKind

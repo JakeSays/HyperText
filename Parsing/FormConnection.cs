@@ -1,7 +1,7 @@
-using Std.Html.Dom;
-using Std.Html.Dom.Elements;
+using HyperText.Dom;
+using HyperText.Dom.Elements;
 
-namespace Std.Html.Parsing;
+namespace HyperText.Parsing;
 
 // A form field and the form that was open when the parser created it.
 internal readonly struct FormConnection

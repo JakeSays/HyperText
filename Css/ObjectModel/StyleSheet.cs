@@ -2,11 +2,11 @@ using System;
 using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Linq;
-using Std.Html.Css.Rules;
-using Std.Html.Css.Syntax;
-using Std.Html.Dom;
+using HyperText.Css.Rules;
+using HyperText.Css.Syntax;
+using HyperText.Dom;
 
-namespace Std.Html.Css.ObjectModel;
+namespace HyperText.Css.ObjectModel;
 
 /// <summary>A style sheet whose rules an application can read and change.</summary>
 /// <remarks>

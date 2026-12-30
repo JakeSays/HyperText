@@ -1,7 +1,7 @@
 // Copyright (c) Jake Helfert
 // Licensed under the MIT License.
 
-namespace Std.Html.Idl.Text;
+namespace HyperText.Idl.Text;
 
 /// <summary>
 /// A point in a source document. <see cref="Offset"/> is what the code works with;

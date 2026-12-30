@@ -1,11 +1,11 @@
 using System.Collections.Generic;
-using Std.Html.Css;
-using Std.Html.Dom;
-using Std.Html.Dom.Elements;
-using Std.Html.Style.Attributes;
-using Std.Html.Style.Cascade;
+using HyperText.Css;
+using HyperText.Dom;
+using HyperText.Dom.Elements;
+using HyperText.Style.Attributes;
+using HyperText.Style.Cascade;
 
-namespace Std.Html.Style.Images;
+namespace HyperText.Style.Images;
 
 // The sizes of images that come from the "source" elements beside them. The first one that applies replaces both attributes of the image.
 internal sealed class PictureSizes

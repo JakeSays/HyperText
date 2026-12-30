@@ -5,11 +5,11 @@
 
 using System.Collections.Generic;
 using System.Linq;
-using Std.Html.Layout.Boxes;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Styles;
+using HyperText.Layout.Boxes;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Styles;
 
-namespace Std.Html.Layout.Grids;
+namespace HyperText.Layout.Grids;
 
 // Finds the places of the items in a grid and in all of its subgrids.
 internal sealed partial class GridLayoutAlgorithm

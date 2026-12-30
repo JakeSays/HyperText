@@ -1,4 +1,4 @@
-namespace Std.Html.Editing.Tests.Standard;
+namespace HyperText.Editing.Tests.Standard;
 
 // What is different first between two messages, in the order of importance
 internal enum MessageDifference

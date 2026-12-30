@@ -1,7 +1,7 @@
 using System.Text;
-using Std.Html.Css.Syntax;
+using HyperText.Css.Syntax;
 
-namespace Std.Html.Css.Values;
+namespace HyperText.Css.Values;
 
 // A feature or an axis of a font, such as "'smcp' 1" or "'wght' 650".
 internal sealed class CssFontSettingValue : CssValue

@@ -16,7 +16,7 @@
 using System;
 using System.Buffers;
 
-namespace Std.Html.Parsing;
+namespace HyperText.Parsing;
 
 // Scores UTF-7, which has Base64 text after every plus sign.
 internal sealed class Utf7SequenceCheck

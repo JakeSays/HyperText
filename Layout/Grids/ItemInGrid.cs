@@ -1,7 +1,7 @@
-using Std.Html.Css.Properties;
-using Std.Html.Layout.Geometry;
+using HyperText.Css.Properties;
+using HyperText.Layout.Geometry;
 
-namespace Std.Html.Layout.Grids;
+namespace HyperText.Layout.Grids;
 
 // An item together with the tracks of the grid that contains it. A subgrid and the grid around it can have lines in different directions.
 internal readonly struct ItemInGrid

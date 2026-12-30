@@ -4,13 +4,13 @@
 // Modifications Copyright (c) Jake Helfert.
 
 using System.Numerics;
-using Std.Html.Layout.Boxes;
-using Std.Html.Layout.Fragments;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Styles;
-using Std.Html.Painting.Layers;
+using HyperText.Layout.Boxes;
+using HyperText.Layout.Fragments;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Styles;
+using HyperText.Painting.Layers;
 
-namespace Std.Html.Painting.Planes;
+namespace HyperText.Painting.Planes;
 
 // The way from the plane of a box to that of a container. Usually, a transformed box is a flat picture in the plane of its parent. With the properties
 // "perspective" and "transform-style" of the parent, the box can also be anywhere else in space. Only the direct children of the parent do this.

@@ -4,10 +4,10 @@
 // Modifications Copyright (c) Jake Helfert.
 
 using System.Collections.Generic;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Grids;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Grids;
 
-namespace Std.Html.Layout.Gaps;
+namespace HyperText.Layout.Gaps;
 
 // The gaps between the rows of a grid, or between its columns
 internal sealed class GridGapLines

@@ -5,7 +5,7 @@ using System.IO;
 using System.Text.Json;
 using System.Text.RegularExpressions;
 
-namespace Std.Html.Parsing.Tests;
+namespace HyperText.Parsing.Tests;
 
 // Reads the test format of html5lib. Its description is in the README of the html5lib tests.
 internal static partial class TokenizerTestFile

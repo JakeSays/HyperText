@@ -1,8 +1,8 @@
 using System.Collections.Immutable;
 using System.Text;
-using Std.Html.Css.Values;
+using HyperText.Css.Values;
 
-namespace Std.Html.Css.Shapes;
+namespace HyperText.Css.Shapes;
 
 // The round corners of a rectangle in a function such as "inset()".
 internal sealed class CssShapeCorners

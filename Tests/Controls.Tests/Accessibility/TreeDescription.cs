@@ -1,8 +1,8 @@
 using System.Text;
-using Std.Html.Controls.Accessibility;
-using Std.Html.Controls.Html;
+using HyperText.Controls.Accessibility;
+using HyperText.Controls.Html;
 
-namespace Std.Html.Controls.Tests.Accessibility;
+namespace HyperText.Controls.Tests.Accessibility;
 
 // Describes the elements for a screen reader as a text, for example "List[ListItem:a ListItem:b]".
 internal static class TreeDescription

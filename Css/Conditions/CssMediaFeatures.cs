@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Immutable;
 
-namespace Std.Html.Css.Conditions;
+namespace HyperText.Css.Conditions;
 
 // The features that Chromium 159 supports. An unknown feature makes a condition neither true nor false.
 internal static class CssMediaFeatures

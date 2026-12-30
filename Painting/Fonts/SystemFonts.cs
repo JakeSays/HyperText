@@ -1,8 +1,8 @@
 using System;
+using HyperText.Painting.Fonts.Windows;
 using SkiaSharp;
-using Std.Html.Painting.Fonts.Windows;
 
-namespace Std.Html.Painting.Fonts;
+namespace HyperText.Painting.Fonts;
 
 // The fonts that are installed. Each system has its own way to find a substitute for a missing one.
 internal abstract class SystemFonts

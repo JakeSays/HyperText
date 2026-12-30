@@ -5,11 +5,11 @@
 
 using System;
 using HarfBuzzSharp;
+using HyperText.Layout.Text;
 using SkiaSharp;
-using Std.Html.Layout.Text;
 using Buffer = HarfBuzzSharp.Buffer;
 
-namespace Std.Html.Painting.Fonts;
+namespace HyperText.Painting.Fonts;
 
 // Where a font has the visible parts of punctuation marks. In Japanese for example, a comma is in a corner of its square, and in Taiwan in the middle.
 internal sealed class PunctuationSizes

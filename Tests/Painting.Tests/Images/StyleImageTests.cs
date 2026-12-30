@@ -1,11 +1,11 @@
 using System;
 using System.IO;
+using HyperText.Painting.Images;
+using HyperText.Painting.Tests.Boxes;
 using SkiaSharp;
-using Std.Html.Painting.Images;
-using Std.Html.Painting.Tests.Boxes;
 using Xunit;
 
-namespace Std.Html.Painting.Tests.Images;
+namespace HyperText.Painting.Tests.Images;
 
 // Images from style sheets, and the properties that choose a part or the direction of an image. A square of the page has 10 pixels.
 public sealed class StyleImageTests

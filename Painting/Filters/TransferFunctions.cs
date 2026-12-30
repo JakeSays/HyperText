@@ -8,9 +8,9 @@
 
 using System;
 using System.Collections.Immutable;
-using Std.Html.Dom.Svg;
+using HyperText.Dom.Svg;
 
-namespace Std.Html.Painting.Filters;
+namespace HyperText.Painting.Filters;
 
 // Creates the tables for the element "feComponentTransfer".
 internal static class TransferFunctions

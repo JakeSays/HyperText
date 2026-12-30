@@ -1,4 +1,4 @@
-namespace Std.Html.Layout.Forms;
+namespace HyperText.Layout.Forms;
 
 // The sizes that the theme defines, in pixels of the document.
 internal static class ThemeSizes

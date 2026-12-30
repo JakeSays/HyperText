@@ -5,7 +5,7 @@
 
 using SkiaSharp;
 
-namespace Std.Html.Painting.Fonts;
+namespace HyperText.Painting.Fonts;
 
 // The sizes of glyphs in a vertical line, for a font with a certain size. If the font file lacks them, a character is as high as a line, and its
 // baseline is at the usual place for the letters of a horizontal line.

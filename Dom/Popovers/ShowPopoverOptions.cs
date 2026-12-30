@@ -1,6 +1,6 @@
-using Std.Html.Dom.Elements;
+using HyperText.Dom.Elements;
 
-namespace Std.Html.Dom.Popovers;
+namespace HyperText.Dom.Popovers;
 
 /// <summary>How to open a popover.</summary>
 public class ShowPopoverOptions

@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using Xunit;
 
-namespace Std.Html.Dom.Tests;
+namespace HyperText.Dom.Tests;
 
 // Runs long random sequences of changes. After each step the links and the live ranges must be valid. At the end, the
 // notices must lead back to the first tree. The order and the content of the results are compared with Chrome elsewhere.

@@ -1,6 +1,6 @@
 using System;
 
-namespace Std.Html.Dom;
+namespace HyperText.Dom;
 
 // Some of the elements below a node, in document order.
 internal sealed class DescendantSequence : LiveSequence

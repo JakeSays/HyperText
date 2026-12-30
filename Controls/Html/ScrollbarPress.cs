@@ -1,10 +1,10 @@
 using System.Numerics;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Scrolling;
-using Std.Html.Painting.Scrolling;
-using Std.Html.Style.Selectors;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Scrolling;
+using HyperText.Painting.Scrolling;
+using HyperText.Style.Selectors;
 
-namespace Std.Html.Controls.Html;
+namespace HyperText.Controls.Html;
 
 // A scroll bar in the message that the user holds with the mouse
 internal sealed class ScrollbarPress

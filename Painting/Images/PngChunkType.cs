@@ -1,4 +1,4 @@
-namespace Std.Html.Painting.Images;
+namespace HyperText.Painting.Images;
 
 // The blocks of a PNG file for animations and colors. Each number consists of the four letters that identify the block in the file.
 internal enum PngChunkType : uint

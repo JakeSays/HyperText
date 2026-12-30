@@ -28,9 +28,9 @@
 using System;
 using System.Buffers;
 using System.Diagnostics;
-using Std.Html.Dom;
+using HyperText.Dom;
 
-namespace Std.Html.Parsing;
+namespace HyperText.Parsing;
 
 // Text in all modes. A mode returns the part of the text that belongs to the next mode.
 internal sealed partial class HtmlTreeBuilder

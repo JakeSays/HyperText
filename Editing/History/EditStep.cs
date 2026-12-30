@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace Std.Html.Editing.History;
+namespace HyperText.Editing.History;
 
 // Everything that a single "undo" reverses
 internal sealed class EditStep

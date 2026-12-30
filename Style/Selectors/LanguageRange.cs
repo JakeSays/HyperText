@@ -1,6 +1,6 @@
 using System;
 
-namespace Std.Html.Style.Selectors;
+namespace HyperText.Style.Selectors;
 
 // Compares languages as RFC 4647 defines it for extended filtering: "de-DE" also matches "de-Latn-DE".
 internal static class LanguageRange

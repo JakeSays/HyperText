@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
-using Std.Html.Dom;
-using Std.Html.Dom.Elements;
+using HyperText.Dom;
+using HyperText.Dom.Elements;
 
-namespace Std.Html.Controls.Accessibility;
+namespace HyperText.Controls.Accessibility;
 
 // Finds the headers for the cells of a table, while the builder of the tree goes through its rows.
 internal sealed class DataTable

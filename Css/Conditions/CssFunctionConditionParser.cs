@@ -1,6 +1,6 @@
-using Std.Html.Css.Syntax;
+using HyperText.Css.Syntax;
 
-namespace Std.Html.Css.Conditions;
+namespace HyperText.Css.Conditions;
 
 // Reads the content of the functions that test a container, such as "style((--a: 1) or (--b))".
 internal sealed class CssFunctionConditionParser : CssConditionParser

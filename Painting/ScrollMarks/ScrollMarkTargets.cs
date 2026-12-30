@@ -4,15 +4,15 @@
 // Modifications Copyright (c) Jake Helfert.
 
 using System.Collections.Generic;
-using Std.Html.Css.Selectors;
-using Std.Html.Dom;
-using Std.Html.Layout.Boxes;
-using Std.Html.Layout.Geometry;
-using Std.Html.Painting.Pages;
-using Std.Html.Style;
-using Std.Html.Style.Selectors;
+using HyperText.Css.Selectors;
+using HyperText.Dom;
+using HyperText.Layout.Boxes;
+using HyperText.Layout.Geometry;
+using HyperText.Painting.Pages;
+using HyperText.Style;
+using HyperText.Style.Selectors;
 
-namespace Std.Html.Painting.ScrollMarks;
+namespace HyperText.Painting.ScrollMarks;
 
 // Connects scroll marks with places on a page.
 internal static class ScrollMarkTargets

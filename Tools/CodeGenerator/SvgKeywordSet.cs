@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace Std.Html.CodeGenerator;
+namespace HyperText.CodeGenerator;
 
 // The keywords of attributes of SVG, which become an enum in C#.
 internal sealed class SvgKeywordSet

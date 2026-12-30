@@ -5,23 +5,23 @@
 
 using System.Collections.Generic;
 using System.Collections.Immutable;
-using Std.Html.Layout.Boxes;
-using Std.Html.Layout.Columns;
-using Std.Html.Layout.Constraints;
-using Std.Html.Layout.Forms;
-using Std.Html.Layout.Formulas;
-using Std.Html.Layout.Fragmentation;
-using Std.Html.Layout.Gaps;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Grids;
-using Std.Html.Layout.Inline;
-using Std.Html.Layout.Sizing;
-using Std.Html.Layout.Styles;
-using Std.Html.Layout.Tables;
-using Std.Html.Style;
-using Std.Html.Style.Values;
+using HyperText.Layout.Boxes;
+using HyperText.Layout.Columns;
+using HyperText.Layout.Constraints;
+using HyperText.Layout.Forms;
+using HyperText.Layout.Formulas;
+using HyperText.Layout.Fragmentation;
+using HyperText.Layout.Gaps;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Grids;
+using HyperText.Layout.Inline;
+using HyperText.Layout.Sizing;
+using HyperText.Layout.Styles;
+using HyperText.Layout.Tables;
+using HyperText.Style;
+using HyperText.Style.Values;
 
-namespace Std.Html.Layout.Fragments;
+namespace HyperText.Layout.Fragments;
 
 // Collects the content of a box during its layout.
 internal sealed class BoxFragmentBuilder : FragmentBuilder

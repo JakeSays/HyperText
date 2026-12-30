@@ -1,7 +1,7 @@
 using System;
 using System.Text;
 
-namespace Std.Html.Parsing;
+namespace HyperText.Parsing;
 
 // The places outside of the actual markup that tell its encoding. They are the same for HTML and XML.
 internal static class EncodingEvidence

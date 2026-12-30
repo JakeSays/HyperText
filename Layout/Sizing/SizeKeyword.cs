@@ -1,4 +1,4 @@
-namespace Std.Html.Layout.Sizing;
+namespace HyperText.Layout.Sizing;
 
 // A size that is not a length.
 internal enum SizeKeyword

@@ -1,8 +1,8 @@
 using System;
-using Std.Html.Painting.Images;
-using Std.Html.Painting.Images.Avif;
+using HyperText.Painting.Images;
+using HyperText.Painting.Images.Avif;
 
-namespace Std.Html.Editing.Images;
+namespace HyperText.Editing.Images;
 
 // The formats of pictures in mail. Only the content of a file matters, because its name and its header are often wrong.
 internal sealed class ImageFileType

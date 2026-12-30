@@ -1,7 +1,7 @@
 using System;
-using Std.Html.Style.Selectors;
+using HyperText.Style.Selectors;
 
-namespace Std.Html.Layout.Scrolling;
+namespace HyperText.Layout.Scrolling;
 
 // The scroll bar under the mouse with the parts that the mouse points at and presses
 internal sealed class ScrollbarPointer : IEquatable<ScrollbarPointer>

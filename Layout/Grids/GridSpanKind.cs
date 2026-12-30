@@ -1,4 +1,4 @@
-namespace Std.Html.Layout.Grids;
+namespace HyperText.Layout.Grids;
 
 // What the numbers of a span stand for.
 internal enum GridSpanKind : byte

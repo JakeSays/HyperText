@@ -1,9 +1,9 @@
 using System;
-using Std.Html.Painting.Tests.Boxes;
-using Std.Html.Painting.Tests.Fonts;
+using HyperText.Painting.Tests.Boxes;
+using HyperText.Painting.Tests.Fonts;
 using Xunit;
 
-namespace Std.Html.Painting.Tests.Formulas;
+namespace HyperText.Painting.Tests.Formulas;
 
 // The fonts of these tests have the table with sizes and large operators for formulas. Their glyphs are rectangles.
 public sealed class FormulaPaintingTests

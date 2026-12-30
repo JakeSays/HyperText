@@ -3,10 +3,10 @@
 
 using System.Collections.Immutable;
 using System.Diagnostics.CodeAnalysis;
-using Std.Html.Idl.Syntax;
-using Std.Html.Idl.Text;
+using HyperText.Idl.Syntax;
+using HyperText.Idl.Text;
 
-namespace Std.Html.Idl.Semantics;
+namespace HyperText.Idl.Semantics;
 
 /// <summary>
 /// An operation, and the special forms prefixed with <c>getter</c>, <c>setter</c> or

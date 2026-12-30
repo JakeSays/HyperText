@@ -1,10 +1,10 @@
-using Std.Html.Dom;
-using Std.Html.Layout.Formulas;
-using Std.Html.Parsing;
-using Std.Html.Style.Selectors;
+using HyperText.Dom;
+using HyperText.Layout.Formulas;
+using HyperText.Parsing;
+using HyperText.Style.Selectors;
 using Xunit;
 
-namespace Std.Html.Layout.Tests.Formulas;
+namespace HyperText.Layout.Tests.Formulas;
 
 public sealed class FormulaTextTests
 {

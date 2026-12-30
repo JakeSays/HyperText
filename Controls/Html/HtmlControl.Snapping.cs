@@ -6,18 +6,18 @@ using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Layout;
 using Avalonia.Threading;
-using Std.Html.Css;
-using Std.Html.Dom;
-using Std.Html.Layout.Boxes;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Scrolling;
-using Std.Html.Layout.Snapping;
-using Std.Html.Layout.Styles;
-using Std.Html.Painting.Scrolling;
-using Std.Html.Style.Values;
+using HyperText.Css;
+using HyperText.Dom;
+using HyperText.Layout.Boxes;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Scrolling;
+using HyperText.Layout.Snapping;
+using HyperText.Layout.Styles;
+using HyperText.Painting.Scrolling;
+using HyperText.Style.Values;
 using Vector = Avalonia.Vector;
 
-namespace Std.Html.Controls.Html;
+namespace HyperText.Controls.Html;
 
 // Boxes in the message whose content stops at certain areas, and the smooth movement to a place in a box or in the whole message
 public abstract partial class HtmlControl

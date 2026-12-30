@@ -1,6 +1,6 @@
 using System;
 
-namespace Std.Html.Dom;
+namespace HyperText.Dom;
 
 /// <summary>Moves through a subtree in all directions, as if the nodes that its filter leaves out did not exist.</summary>
 /// <remarks>Each method returns null if there is nothing in its direction. The current node stays the same then.</remarks>

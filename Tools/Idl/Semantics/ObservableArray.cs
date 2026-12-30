@@ -3,7 +3,7 @@
 
 using System.Diagnostics.CodeAnalysis;
 
-namespace Std.Html.Idl.Semantics;
+namespace HyperText.Idl.Semantics;
 
 /// <summary><c>ObservableArray&lt;T&gt;</c>: a mutable list whose changes the implementation
 /// observes.</summary>

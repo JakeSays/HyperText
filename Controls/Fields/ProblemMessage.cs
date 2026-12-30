@@ -5,7 +5,7 @@ using Avalonia.Controls;
 using Avalonia.Media;
 using Avalonia.Threading;
 
-namespace Std.Html.Controls.Fields;
+namespace HyperText.Controls.Fields;
 
 // Tells the user beside a field what is wrong with its value. The message disappears after some time.
 internal sealed class ProblemMessage

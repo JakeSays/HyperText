@@ -1,7 +1,7 @@
 using System.Collections.Immutable;
 using System.Text;
 
-namespace Std.Html.Css.Values;
+namespace HyperText.Css.Values;
 
 // The same image for several screens: "image-set(url(small.png) 1x, url(large.png) 2x)".
 internal sealed class CssImageSetValue : CssValue

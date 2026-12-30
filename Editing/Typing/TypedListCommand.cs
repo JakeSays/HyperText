@@ -1,8 +1,8 @@
-using Std.Html.Dom;
-using Std.Html.Editing.Commands;
-using Std.Html.Editing.Paragraphs;
+using HyperText.Dom;
+using HyperText.Editing.Commands;
+using HyperText.Editing.Paragraphs;
 
-namespace Std.Html.Editing.Typing;
+namespace HyperText.Editing.Typing;
 
 // Turns the paragraph with the caret into a list. The characters that the user has typed for it disappear.
 internal sealed class TypedListCommand : ContentCommand

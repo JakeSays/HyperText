@@ -5,11 +5,11 @@
 
 using System;
 using System.Collections.Generic;
-using Std.Html.Dom.Elements;
-using Std.Html.Layout.Styles;
-using Std.Html.Style;
+using HyperText.Dom.Elements;
+using HyperText.Layout.Styles;
+using HyperText.Style;
 
-namespace Std.Html.Layout.Lists;
+namespace HyperText.Layout.Lists;
 
 // The numbers of all counters at the current place, while the tree builder goes through the document.
 internal sealed class CounterScopes

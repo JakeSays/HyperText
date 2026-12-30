@@ -1,6 +1,6 @@
 using System;
 
-namespace Std.Html.Style;
+namespace HyperText.Style;
 
 /// <summary>The limits of the style engine.</summary>
 public sealed class StyleOptions

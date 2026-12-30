@@ -1,15 +1,15 @@
 using System;
 using System.Collections.Immutable;
-using Std.Html.Css;
-using Std.Html.Css.Selectors;
-using Std.Html.Dom;
-using Std.Html.Parsing;
-using Std.Html.Style.Environment;
-using Std.Html.Style.Selectors;
-using Std.Html.Style.Values;
+using HyperText.Css;
+using HyperText.Css.Selectors;
+using HyperText.Dom;
+using HyperText.Parsing;
+using HyperText.Style.Environment;
+using HyperText.Style.Selectors;
+using HyperText.Style.Values;
 using Xunit;
 
-namespace Std.Html.Style.Tests;
+namespace HyperText.Style.Tests;
 
 // A document with its style engine.
 internal sealed class StyledDocument : IDisposable

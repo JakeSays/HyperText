@@ -1,9 +1,9 @@
 using System;
-using Std.Html.Dom.Events;
-using Std.Html.Dom.Focus;
-using Std.Html.Dom.Popovers;
+using HyperText.Dom.Events;
+using HyperText.Dom.Focus;
+using HyperText.Dom.Popovers;
 
-namespace Std.Html.Dom.Elements;
+namespace HyperText.Dom.Elements;
 
 public sealed partial class DialogElement
 {

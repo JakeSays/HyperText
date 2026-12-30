@@ -1,7 +1,7 @@
 using System;
-using Std.Html.Dom.Elements;
+using HyperText.Dom.Elements;
 
-namespace Std.Html.Dom.Forms;
+namespace HyperText.Dom.Forms;
 
 // The options that belong to a "select" element. They can be inside of groups and of elements for the layout, but not
 // inside of another control.

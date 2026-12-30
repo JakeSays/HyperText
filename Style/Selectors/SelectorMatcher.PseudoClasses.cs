@@ -1,12 +1,12 @@
 using System.Collections.Immutable;
-using Std.Html.Css.Selectors;
-using Std.Html.Dom;
-using Std.Html.Dom.Elements;
-using Std.Html.Dom.Forms;
-using Std.Html.Dom.Svg;
-using Std.Html.Style.Rules;
+using HyperText.Css.Selectors;
+using HyperText.Dom;
+using HyperText.Dom.Elements;
+using HyperText.Dom.Forms;
+using HyperText.Dom.Svg;
+using HyperText.Style.Rules;
 
-namespace Std.Html.Style.Selectors;
+namespace HyperText.Style.Selectors;
 
 // The states and positions of elements.
 internal sealed partial class SelectorMatcher

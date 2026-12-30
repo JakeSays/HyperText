@@ -1,6 +1,6 @@
 using System;
 
-namespace Std.Html.Dom;
+namespace HyperText.Dom;
 
 // The rules of the HTML and DOM Standards for the names of custom elements, such as "my-button".
 internal static class CustomElementName

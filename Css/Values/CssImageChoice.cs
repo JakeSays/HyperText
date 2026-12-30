@@ -1,7 +1,7 @@
 using System.Text;
-using Std.Html.Css.Syntax;
+using HyperText.Css.Syntax;
 
-namespace Std.Html.Css.Values;
+namespace HyperText.Css.Values;
 
 // One of the images in "image-set()", such as "url(large.png) 2x".
 internal sealed class CssImageChoice

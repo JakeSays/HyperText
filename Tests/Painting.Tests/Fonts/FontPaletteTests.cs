@@ -1,11 +1,11 @@
 using System;
 using System.Collections.Immutable;
+using HyperText.Painting.Fonts.Web;
+using HyperText.Painting.Skia;
 using SkiaSharp;
-using Std.Html.Painting.Fonts.Web;
-using Std.Html.Painting.Skia;
 using Xunit;
 
-namespace Std.Html.Painting.Tests.Fonts;
+namespace HyperText.Painting.Tests.Fonts;
 
 public sealed class FontPaletteTests
 {

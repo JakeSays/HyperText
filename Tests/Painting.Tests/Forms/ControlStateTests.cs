@@ -1,10 +1,10 @@
 using System.Collections.Immutable;
 using System.Linq;
-using Std.Html.Painting.Tests.Boxes;
-using Std.Html.Style.Selectors;
+using HyperText.Painting.Tests.Boxes;
+using HyperText.Style.Selectors;
 using Xunit;
 
-namespace Std.Html.Painting.Tests.Forms;
+namespace HyperText.Painting.Tests.Forms;
 
 // The colors of form fields while the mouse points at them or presses them, and the marks of sliders
 public sealed class ControlStateTests

@@ -5,7 +5,7 @@ using System.IO;
 using System.Linq;
 using System.Text;
 
-namespace Std.Html.Dom.Addresses;
+namespace HyperText.Dom.Addresses;
 
 // What the Unicode standard says about the characters of a domain. The data is only read when the first address with such a
 // domain appears.

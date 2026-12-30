@@ -9,11 +9,11 @@ using Avalonia.Input.Raw;
 using Avalonia.Media;
 using Avalonia.Platform;
 using Avalonia.Threading;
-using Std.Html.Controls.Email;
-using Std.Html.Parsing;
+using HyperText.Controls.Email;
+using HyperText.Parsing;
 using Xunit;
 
-namespace Std.Html.Controls.Tests.Editor;
+namespace HyperText.Controls.Tests.Editor;
 
 // A window with an editor and a button below it
 internal sealed class EditorWindow

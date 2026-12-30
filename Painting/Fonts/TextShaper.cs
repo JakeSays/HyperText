@@ -8,11 +8,11 @@ using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Text;
 using HarfBuzzSharp;
-using Std.Html.Css;
-using Std.Html.Layout.Text;
+using HyperText.Css;
+using HyperText.Layout.Text;
 using Buffer = HarfBuzzSharp.Buffer;
 
-namespace Std.Html.Painting.Fonts;
+namespace HyperText.Painting.Fonts;
 
 // Turns text into glyphs with HarfBuzz. Where a font lacks a character, the next font of the list is used for it.
 internal sealed class TextShaper

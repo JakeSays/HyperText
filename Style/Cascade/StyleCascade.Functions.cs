@@ -6,16 +6,16 @@
 using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Linq;
-using Std.Html.Css;
-using Std.Html.Css.Properties;
-using Std.Html.Css.Rules;
-using Std.Html.Css.Syntax;
-using Std.Html.Css.Values;
-using Std.Html.Style.Containers;
-using Std.Html.Style.CustomProperties;
-using Std.Html.Style.Rules;
+using HyperText.Css;
+using HyperText.Css.Properties;
+using HyperText.Css.Rules;
+using HyperText.Css.Syntax;
+using HyperText.Css.Values;
+using HyperText.Style.Containers;
+using HyperText.Style.CustomProperties;
+using HyperText.Style.Rules;
 
-namespace Std.Html.Style.Cascade;
+namespace HyperText.Style.Cascade;
 
 // The functions of "@function" rules, such as "--double(10px)"
 internal sealed partial class StyleCascade

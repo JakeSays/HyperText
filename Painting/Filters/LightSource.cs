@@ -1,7 +1,7 @@
 using System;
 using System.Numerics;
 
-namespace Std.Html.Painting.Filters;
+namespace HyperText.Painting.Filters;
 
 // Where the light of a lighting effect comes from
 internal sealed class LightSource

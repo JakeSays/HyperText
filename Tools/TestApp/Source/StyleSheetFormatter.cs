@@ -1,6 +1,6 @@
 using System;
 
-namespace Std.Html.TestApp.Source;
+namespace HyperText.TestApp.Source;
 
 // Puts each rule and each declaration of a style sheet on a line of its own.
 internal static class StyleSheetFormatter

@@ -1,6 +1,6 @@
 using System.IO;
 
-namespace Std.Html.Fuzzer;
+namespace HyperText.Fuzzer;
 
 internal sealed class FuzzerTool
 {

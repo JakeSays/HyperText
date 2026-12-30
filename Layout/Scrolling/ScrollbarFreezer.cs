@@ -3,9 +3,9 @@
 // found in the LICENSE file.
 // Modifications Copyright (c) Jake Helfert.
 
-using Std.Html.Layout.Boxes;
+using HyperText.Layout.Boxes;
 
-namespace Std.Html.Layout.Scrolling;
+namespace HyperText.Layout.Scrolling;
 
 // Prevents that scroll bars appear and disappear forever. After a new scroll bar has changed the room for the content of a box, the scroll bars of all boxes in it
 // stay the same during the next layout.

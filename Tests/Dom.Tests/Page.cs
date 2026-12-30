@@ -1,10 +1,10 @@
 using System.Collections.Generic;
 using System.Threading;
-using Std.Html.Dom.Events;
-using Std.Html.Parsing;
+using HyperText.Dom.Events;
+using HyperText.Parsing;
 using Xunit;
 
-namespace Std.Html.Dom.Tests;
+namespace HyperText.Dom.Tests;
 
 // A document from markup, with short ways to work with its elements.
 internal sealed class Page

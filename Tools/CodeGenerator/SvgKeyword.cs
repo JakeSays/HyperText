@@ -1,4 +1,4 @@
-namespace Std.Html.CodeGenerator;
+namespace HyperText.CodeGenerator;
 
 // One keyword of an attribute, such as "color-dodge", with the C# identifier for it.
 internal sealed class SvgKeyword

@@ -1,8 +1,8 @@
 using System.Globalization;
-using Std.Html.Dom.Forms;
-using Std.Html.Layout.Forms;
+using HyperText.Dom.Forms;
+using HyperText.Layout.Forms;
 
-namespace Std.Html.Controls.Fields;
+namespace HyperText.Controls.Fields;
 
 /// <summary>
 /// The words that form fields contain in addition to the content of the document, and those that the user sees while filling out a form. They are in

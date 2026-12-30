@@ -1,8 +1,8 @@
 using System;
 using System.Collections.Generic;
-using Std.Html.Dom;
+using HyperText.Dom;
 
-namespace Std.Html.Editing.History;
+namespace HyperText.Editing.History;
 
 // Runs changes of a document, and can reverse and repeat them. The steps keep the nodes themselves, so a document has only one
 // history.

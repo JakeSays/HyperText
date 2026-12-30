@@ -1,10 +1,10 @@
 using System.Diagnostics;
 using System.Threading;
-using Std.Html.Dom;
-using Std.Html.Dom.CustomElements;
-using Std.Html.Dom.Elements;
+using HyperText.Dom;
+using HyperText.Dom.CustomElements;
+using HyperText.Dom.Elements;
 
-namespace Std.Html.Parsing;
+namespace HyperText.Parsing;
 
 /// <summary>Reads and changes parts of a tree in the form of markup.</summary>
 /// <remarks>

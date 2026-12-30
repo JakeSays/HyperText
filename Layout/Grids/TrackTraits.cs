@@ -1,6 +1,6 @@
 using System;
 
-namespace Std.Html.Layout.Grids;
+namespace HyperText.Layout.Grids;
 
 // What is special about some tracks, or about the tracks that an item covers.
 [Flags]

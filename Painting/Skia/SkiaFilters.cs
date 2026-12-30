@@ -1,13 +1,13 @@
 using System;
 using System.Collections.Generic;
 using System.Numerics;
+using HyperText.Dom.Svg;
+using HyperText.Painting.Display;
+using HyperText.Painting.Filters;
+using HyperText.Painting.Geometry;
 using SkiaSharp;
-using Std.Html.Dom.Svg;
-using Std.Html.Painting.Display;
-using Std.Html.Painting.Filters;
-using Std.Html.Painting.Geometry;
 
-namespace Std.Html.Painting.Skia;
+namespace HyperText.Painting.Skia;
 
 // Creates the filters of Skia. Filters that others share are only created once, so that Skia calculates them once.
 internal sealed class SkiaFilters : IDisposable

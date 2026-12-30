@@ -1,9 +1,9 @@
 using System;
-using Std.Html.Css;
-using Std.Html.Layout.Styles;
-using Std.Html.Style.Values;
+using HyperText.Css;
+using HyperText.Layout.Styles;
+using HyperText.Style.Values;
 
-namespace Std.Html.Layout.Sizing;
+namespace HyperText.Layout.Sizing;
 
 internal static class SizeKeywords
 {

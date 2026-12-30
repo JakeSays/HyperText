@@ -1,4 +1,4 @@
-namespace Std.Html.Layout.Boxes;
+namespace HyperText.Layout.Boxes;
 
 // How far the search for the first letter of a block is. Punctuation marks before the letter belong to it, and can be in other elements.
 internal enum LeadingPunctuation

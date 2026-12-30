@@ -2,7 +2,7 @@ using System;
 using System.Globalization;
 using System.Text;
 
-namespace Std.Html.Parsing;
+namespace HyperText.Parsing;
 
 // Parses the colors of old attributes such as bgcolor. Nearly every text is a color by these rules of the HTML Standard,
 // even "chucknorris". The details that the standard leaves out follow Chromium.

@@ -1,4 +1,4 @@
-namespace Std.Html.Style.Anchors;
+namespace HyperText.Style.Anchors;
 
 // How the words of a group tell the direction that they belong to.
 internal enum AreaWordKind : byte

@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Immutable;
-using Std.Html.Css.Rules;
-using Std.Html.Css.Syntax;
+using HyperText.Css.Rules;
+using HyperText.Css.Syntax;
 
-namespace Std.Html.Fuzzer.Styles;
+namespace HyperText.Fuzzer.Styles;
 
 // Checks the places and the nesting of rules. An instance is for a single style sheet.
 internal sealed class RuleValidator

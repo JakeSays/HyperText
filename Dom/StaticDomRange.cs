@@ -1,4 +1,4 @@
-namespace Std.Html.Dom;
+namespace HyperText.Dom;
 
 /// <summary>A range whose ends stay the same when the tree changes. The ends can become invalid that way.</summary>
 public sealed class StaticDomRange : AbstractDomRange

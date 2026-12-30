@@ -1,6 +1,6 @@
 using System;
 
-namespace Std.Html.Dom;
+namespace HyperText.Dom;
 
 /// <summary>
 /// Learns about every change of the nodes of a document, also about those outside of its tree. Each notice contains

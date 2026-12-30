@@ -1,7 +1,7 @@
 using System.Collections.Generic;
-using Std.Html.Layout.Geometry;
+using HyperText.Layout.Geometry;
 
-namespace Std.Html.Layout.Gaps;
+namespace HyperText.Layout.Gaps;
 
 // The gaps between the items in a line of a flexbox
 internal sealed class FlexGapLine

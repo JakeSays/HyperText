@@ -1,10 +1,10 @@
 using System.Collections.Immutable;
-using Std.Html.Css;
-using Std.Html.Css.Colors;
-using Std.Html.Css.Values;
-using Std.Html.Style.Values;
+using HyperText.Css;
+using HyperText.Css.Colors;
+using HyperText.Css.Values;
+using HyperText.Style.Values;
 
-namespace Std.Html.Style.Animations;
+namespace HyperText.Style.Animations;
 
 // Properties whose value is a list
 internal sealed partial class PropertyInterpolator

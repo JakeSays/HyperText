@@ -1,4 +1,4 @@
-namespace Std.Html.Dom.Events;
+namespace HyperText.Dom.Events;
 
 /// <summary>The unit of the distances of a <see cref="WheelEvent" />.</summary>
 public enum WheelDeltaMode

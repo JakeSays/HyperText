@@ -1,14 +1,14 @@
 using System.Collections.Generic;
 using System.Linq;
-using Std.Html.Layout.Boxes;
-using Std.Html.Layout.Fragments;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Scrolling;
-using Std.Html.Layout.Snapping;
-using Std.Html.Painting.Scrolling;
-using Std.Html.Style.Selectors;
+using HyperText.Layout.Boxes;
+using HyperText.Layout.Fragments;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Scrolling;
+using HyperText.Layout.Snapping;
+using HyperText.Painting.Scrolling;
+using HyperText.Style.Selectors;
 
-namespace Std.Html.Painting.ScrollMarks;
+namespace HyperText.Painting.ScrollMarks;
 
 // Finds out after a layout which scroll marks are the current ones, and which scroll buttons still have an effect.
 internal sealed class ScrollMarkUpdater

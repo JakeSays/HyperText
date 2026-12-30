@@ -1,8 +1,8 @@
 using System.Collections.Immutable;
-using Std.Html.Css.Properties;
-using Std.Html.Style.Formulas;
+using HyperText.Css.Properties;
+using HyperText.Style.Formulas;
 
-namespace Std.Html.Style.Cascade;
+namespace HyperText.Style.Cascade;
 
 // The declarations of one rule, of one "style" attribute or of the old attributes of an element. Everything with the same
 // declarations shares one object, so that the cascade can compare references.

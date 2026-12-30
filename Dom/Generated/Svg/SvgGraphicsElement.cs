@@ -2,7 +2,7 @@
 
 using System.Collections.Immutable;
 
-namespace Std.Html.Dom.Svg;
+namespace HyperText.Dom.Svg;
 
 /// <summary>The base of the elements of SVG that can be visible or contain visible ones.</summary>
 public abstract partial class SvgGraphicsElement : SvgElement

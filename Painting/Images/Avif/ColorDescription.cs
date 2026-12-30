@@ -1,4 +1,4 @@
-namespace Std.Html.Painting.Images.Avif;
+namespace HyperText.Painting.Images.Avif;
 
 // What the samples of a picture mean. Both the AVIF file and the coded picture in it can contain this information.
 internal sealed class ColorDescription

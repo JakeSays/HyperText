@@ -3,10 +3,10 @@
 // found in the LICENSE file.
 // Modifications Copyright (c) Jake Helfert.
 
-using Std.Html.Css.Selectors;
-using Std.Html.Dom;
+using HyperText.Css.Selectors;
+using HyperText.Dom;
 
-namespace Std.Html.Style.Selectors;
+namespace HyperText.Style.Selectors;
 
 // The host of a shadow tree, as the style sheets inside of the tree see it. Its name, its attributes and its place are hidden, and only selectors such as
 // ":host" match it.

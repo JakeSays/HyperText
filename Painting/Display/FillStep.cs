@@ -1,7 +1,7 @@
 using System.Numerics;
-using Std.Html.Painting.Geometry;
+using HyperText.Painting.Geometry;
 
-namespace Std.Html.Painting.Display;
+namespace HyperText.Painting.Display;
 
 // Fills an area.
 internal sealed class FillStep : DrawingStep

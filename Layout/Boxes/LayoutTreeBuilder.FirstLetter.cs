@@ -1,9 +1,9 @@
-using Std.Html.Css.Selectors;
-using Std.Html.Dom;
-using Std.Html.Layout.Styles;
-using Std.Html.Style;
+using HyperText.Css.Selectors;
+using HyperText.Dom;
+using HyperText.Layout.Styles;
+using HyperText.Style;
 
-namespace Std.Html.Layout.Boxes;
+namespace HyperText.Layout.Boxes;
 
 // The pseudo-element "::first-letter"
 internal sealed partial class LayoutTreeBuilder

@@ -3,12 +3,12 @@ using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Linq;
 using System.Numerics;
+using HyperText.Layout.Text;
+using HyperText.Painting.Fonts;
+using HyperText.Painting.Geometry;
 using SkiaSharp;
-using Std.Html.Layout.Text;
-using Std.Html.Painting.Fonts;
-using Std.Html.Painting.Geometry;
 
-namespace Std.Html.Painting.Display;
+namespace HyperText.Painting.Display;
 
 // The glyphs of a text in one font, with their places. The painter uses it several times if the text has shadows.
 internal sealed class GlyphBlock

@@ -1,6 +1,6 @@
 using System;
 
-namespace Std.Html.Layout.Geometry;
+namespace HyperText.Layout.Geometry;
 
 // Two limits for a size. For the content of a box, these are the width of the longest word and the width of the longest line.
 internal struct MinMaxSizes : IEquatable<MinMaxSizes>

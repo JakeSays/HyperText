@@ -1,8 +1,8 @@
 using System.Numerics;
-using Std.Html.Painting.Pages;
-using Std.Html.Style.Selectors;
+using HyperText.Painting.Pages;
+using HyperText.Style.Selectors;
 
-namespace Std.Html.Painting.Scrolling;
+namespace HyperText.Painting.Scrolling;
 
 // A scroll bar at the place of the mouse
 internal sealed class ScrollbarHit

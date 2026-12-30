@@ -1,6 +1,6 @@
-using Std.Html.Css.Properties;
+using HyperText.Css.Properties;
 
-namespace Std.Html.Style.Anchors;
+namespace HyperText.Style.Anchors;
 
 // Finds the places of anchors for the style of a box. Only the layout knows them, so it provides this object while it looks for the place of the box.
 internal abstract class AnchorSource

@@ -1,10 +1,10 @@
 using System.Linq;
 using HarfBuzzSharp;
-using Std.Html.Css;
-using Std.Html.Painting.Fonts;
+using HyperText.Css;
+using HyperText.Painting.Fonts;
 using Xunit;
 
-namespace Std.Html.Painting.Tests.Fonts;
+namespace HyperText.Painting.Tests.Fonts;
 
 // The scripts of languages and characters
 public sealed class FontScriptTests

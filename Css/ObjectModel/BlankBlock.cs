@@ -1,6 +1,6 @@
-using Std.Html.Css.Syntax;
+using HyperText.Css.Syntax;
 
-namespace Std.Html.Css.ObjectModel;
+namespace HyperText.Css.ObjectModel;
 
 // A block with nothing but white space in it. The first content gets the usual format.
 internal static class BlankBlock

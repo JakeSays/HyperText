@@ -33,7 +33,7 @@ using System;
 using System.Collections.Immutable;
 using System.Globalization;
 
-namespace Std.Html.Parsing;
+namespace HyperText.Parsing;
 
 // Parses the sizes of all rows or columns of a <frameset>, such as "100,25%,*,2*".
 internal static class HtmlDimensionListParser

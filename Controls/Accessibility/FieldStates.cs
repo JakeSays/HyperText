@@ -3,11 +3,11 @@ using System.Globalization;
 using System.Linq;
 using Avalonia.Automation;
 using Avalonia.Automation.Provider;
-using Std.Html.Dom;
-using Std.Html.Dom.Elements;
-using Std.Html.Dom.Forms;
+using HyperText.Dom;
+using HyperText.Dom.Elements;
+using HyperText.Dom.Forms;
 
-namespace Std.Html.Controls.Accessibility;
+namespace HyperText.Controls.Accessibility;
 
 // The state of form fields and of elements that look like them.
 internal static class FieldStates

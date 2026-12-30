@@ -1,8 +1,8 @@
 using System;
-using Std.Html.Css.Selectors;
-using Std.Html.Dom;
+using HyperText.Css.Selectors;
+using HyperText.Dom;
 
-namespace Std.Html.Style.Cascade;
+namespace HyperText.Style.Cascade;
 
 // Declarations that apply to an element, together with everything that decides which of them wins.
 internal readonly struct MatchedBlock : IEquatable<MatchedBlock>

@@ -3,9 +3,9 @@
 
 using System.Collections;
 using System.Collections.Generic;
-using Std.Html.Idl.Text;
+using HyperText.Idl.Text;
 
-namespace Std.Html.Idl.Diagnostics;
+namespace HyperText.Idl.Diagnostics;
 
 /// <summary>
 /// Where every stage puts what it found. One bag is shared across a whole compilation, so a stage

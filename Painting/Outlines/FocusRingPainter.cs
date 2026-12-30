@@ -6,16 +6,16 @@
 using System;
 using System.Collections.Generic;
 using System.Numerics;
-using Std.Html.Css.Colors;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Styles;
-using Std.Html.Painting.Boxes;
-using Std.Html.Painting.Display;
-using Std.Html.Painting.Geometry;
-using Std.Html.Style;
-using Std.Html.Style.Values;
+using HyperText.Css.Colors;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Styles;
+using HyperText.Painting.Boxes;
+using HyperText.Painting.Display;
+using HyperText.Painting.Geometry;
+using HyperText.Style;
+using HyperText.Style.Values;
 
-namespace Std.Html.Painting.Outlines;
+namespace HyperText.Painting.Outlines;
 
 // Draws the outline "auto", which shows the element with the focus. It consists of two lines, so that it is visible on every background.
 internal static class FocusRingPainter

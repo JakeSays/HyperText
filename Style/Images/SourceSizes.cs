@@ -4,14 +4,14 @@
 // Modifications Copyright (c) Jake Helfert.
 
 using System;
-using Std.Html.Css;
-using Std.Html.Css.Conditions;
-using Std.Html.Css.Properties;
-using Std.Html.Css.Syntax;
-using Std.Html.Css.Values;
-using Std.Html.Style.Environment;
+using HyperText.Css;
+using HyperText.Css.Conditions;
+using HyperText.Css.Properties;
+using HyperText.Css.Syntax;
+using HyperText.Css.Values;
+using HyperText.Style.Environment;
 
-namespace Std.Html.Style.Images;
+namespace HyperText.Style.Images;
 
 // Reads the attribute "sizes", which tells the width of an image before the layout knows it.
 internal static class SourceSizes

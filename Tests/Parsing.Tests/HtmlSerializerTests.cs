@@ -1,9 +1,9 @@
 using System.Text;
 using System.Threading;
-using Std.Html.Dom;
+using HyperText.Dom;
 using Xunit;
 
-namespace Std.Html.Parsing.Tests;
+namespace HyperText.Parsing.Tests;
 
 // Most cases come from the Web Platform Tests for "serializing HTML fragments".
 public sealed class HtmlSerializerTests

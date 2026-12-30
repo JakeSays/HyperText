@@ -1,6 +1,6 @@
-using Std.Html.Dom;
+using HyperText.Dom;
 
-namespace Std.Html.Parsing;
+namespace HyperText.Parsing;
 
 // A start tag as the tree builder needs it, with name objects instead of text. The tree builder also creates start
 // tags itself, where the markup lacks a required one.

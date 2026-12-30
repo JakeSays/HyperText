@@ -1,4 +1,4 @@
-namespace Std.Html.Css.Selectors;
+namespace HyperText.Css.Selectors;
 
 // How the element of a compound selector relates to the one of the compound on its left.
 internal enum CssCombinator : byte

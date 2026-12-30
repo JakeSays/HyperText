@@ -1,6 +1,6 @@
 using System;
 
-namespace Std.Html.Layout.Inline;
+namespace HyperText.Layout.Inline;
 
 // A place in the content of a block. The number of the item is necessary because several items can be at the same character.
 internal readonly struct InlinePosition : IEquatable<InlinePosition>

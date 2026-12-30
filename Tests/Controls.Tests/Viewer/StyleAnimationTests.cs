@@ -5,7 +5,7 @@ using System.Threading.Tasks;
 using Avalonia.Media;
 using Xunit;
 
-namespace Std.Html.Controls.Tests.Viewer;
+namespace HyperText.Controls.Tests.Viewer;
 
 // Animations and transitions of style sheets
 public sealed class StyleAnimationTests

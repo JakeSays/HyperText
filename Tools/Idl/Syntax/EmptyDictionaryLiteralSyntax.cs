@@ -2,9 +2,9 @@
 // Licensed under the MIT License.
 
 using System.Diagnostics.CodeAnalysis;
-using Std.Html.Idl.Text;
+using HyperText.Idl.Text;
 
-namespace Std.Html.Idl.Syntax;
+namespace HyperText.Idl.Syntax;
 
 /// <summary><c>{}</c>. The grammar admits no other dictionary literal.</summary>
 internal sealed class EmptyDictionaryLiteralSyntax : LiteralSyntax

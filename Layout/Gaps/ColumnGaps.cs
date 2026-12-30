@@ -5,11 +5,11 @@
 
 using System.Collections.Generic;
 using System.Collections.Immutable;
-using Std.Html.Css;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Grids;
+using HyperText.Css;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Grids;
 
-namespace Std.Html.Layout.Gaps;
+namespace HyperText.Layout.Gaps;
 
 // The gaps of an element with columns. Every gap between two columns goes through all rows, and the elements with "column-span: all" interrupt it.
 internal sealed class ColumnGaps : GapGeometry

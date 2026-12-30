@@ -1,10 +1,10 @@
 using System.Linq;
-using Std.Html.Css;
-using Std.Html.Painting.Tests.Boxes;
-using Std.Html.Style;
+using HyperText.Css;
+using HyperText.Painting.Tests.Boxes;
+using HyperText.Style;
 using Xunit;
 
-namespace Std.Html.Painting.Tests.Scrolling;
+namespace HyperText.Painting.Tests.Scrolling;
 
 // Conditions such as "@container scroll-state(stuck: top)". Most pages are those of the Web Platform Tests.
 public sealed class ScrollStateTests

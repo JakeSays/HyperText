@@ -1,4 +1,4 @@
-namespace Std.Html.Painting.Fonts;
+namespace HyperText.Painting.Fonts;
 
 // How the characters stand in their line.
 internal enum TextOrientation : byte

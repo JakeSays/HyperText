@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Immutable;
 
-namespace Std.Html.Layout.Grids;
+namespace HyperText.Layout.Grids;
 
 // The places of all items in a grid
 internal sealed class GridPlacement : IEquatable<GridPlacement>

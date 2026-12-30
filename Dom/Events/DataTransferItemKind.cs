@@ -1,4 +1,4 @@
-namespace Std.Html.Dom.Events;
+namespace HyperText.Dom.Events;
 
 /// <summary>The kind of a <see cref="DataTransferItem" />.</summary>
 public enum DataTransferItemKind

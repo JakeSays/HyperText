@@ -1,4 +1,4 @@
-namespace Std.Html.Layout.Text;
+namespace HyperText.Layout.Text;
 
 // How the glyphs of a vertical line stand in it. The painter creates such a line like a horizontal one, and then turns it.
 internal enum GlyphPose : byte

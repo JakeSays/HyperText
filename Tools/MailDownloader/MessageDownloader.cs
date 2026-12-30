@@ -6,7 +6,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using MailKit.Security;
 
-namespace Std.Html.MailDownloader;
+namespace HyperText.MailDownloader;
 
 // Finds the messages that are not saved yet and shares them out to several connections.
 internal sealed class MessageDownloader

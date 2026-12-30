@@ -9,12 +9,12 @@ using Avalonia.Interactivity;
 using Avalonia.Media;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
-using Std.Html.Controls.Fields;
+using HyperText.Controls.Fields;
 using Xunit;
 using Calendar = Avalonia.Controls.Calendar;
-using InputElement = Std.Html.Dom.Elements.InputElement;
+using InputElement = HyperText.Dom.Elements.InputElement;
 
-namespace Std.Html.Controls.Tests.Viewer;
+namespace HyperText.Controls.Tests.Viewer;
 
 // Filling out dates and times. The first part of an American date is the month.
 public sealed class DateFieldTests

@@ -1,8 +1,8 @@
-using Std.Html.Dom.Forms;
-using Std.Html.Dom.Selection;
+using HyperText.Dom.Forms;
+using HyperText.Dom.Selection;
 using Xunit;
 
-namespace Std.Html.Dom.Tests;
+namespace HyperText.Dom.Tests;
 
 public sealed class SelectionTests
 {

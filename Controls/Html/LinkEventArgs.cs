@@ -1,7 +1,7 @@
 using System;
-using Std.Html.Dom;
+using HyperText.Dom;
 
-namespace Std.Html.Controls.Html;
+namespace HyperText.Controls.Html;
 
 /// <summary>Describes a link that the user activated. The control itself never opens an address.</summary>
 public sealed class LinkEventArgs : EventArgs

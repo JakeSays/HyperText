@@ -1,7 +1,7 @@
 using System.Collections.Immutable;
 using System.Diagnostics;
 
-namespace Std.Html.Dom.XPath;
+namespace HyperText.Dom.XPath;
 
 // Numbers with "+" and "-" between them, or with "*", "div" and "mod".
 internal sealed class XPathCalculation : XPathOperation

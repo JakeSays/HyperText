@@ -1,6 +1,6 @@
 using System;
 
-namespace Std.Html.Style.Animations.Timelines;
+namespace HyperText.Style.Animations.Timelines;
 
 // The part of a timeline that an animation belongs to
 internal readonly struct AnimationRange : IEquatable<AnimationRange>

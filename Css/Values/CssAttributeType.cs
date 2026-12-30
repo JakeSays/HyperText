@@ -4,9 +4,9 @@
 // Modifications Copyright (c) Jake Helfert.
 
 using System;
-using Std.Html.Css.Syntax;
+using HyperText.Css.Syntax;
 
-namespace Std.Html.Css.Values;
+namespace HyperText.Css.Values;
 
 // How the function "attr()" reads the text of an attribute.
 internal sealed class CssAttributeType

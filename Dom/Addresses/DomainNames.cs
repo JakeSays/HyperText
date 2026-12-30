@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace Std.Html.Dom.Addresses;
+namespace HyperText.Dom.Addresses;
 
 // Converts a domain with letters of any language into the form that the network uses, as Unicode Technical Standard 46
 // defines it. The options are those of the URL Standard. .NET's IdnMapping has other rules.

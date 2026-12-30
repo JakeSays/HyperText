@@ -1,12 +1,12 @@
-using Std.Html.Dom;
-using Std.Html.Editing.Cleaning;
-using Std.Html.Layout.Geometry;
-using Std.Html.Painting.Pages;
-using Std.Html.Parsing;
-using Std.Html.Style.Environment;
+using HyperText.Dom;
+using HyperText.Editing.Cleaning;
+using HyperText.Layout.Geometry;
+using HyperText.Painting.Pages;
+using HyperText.Parsing;
+using HyperText.Style.Environment;
 using Xunit;
 
-namespace Std.Html.Editing.Tests.Cleaning;
+namespace HyperText.Editing.Tests.Cleaning;
 
 // Lays out a message and runs the content cleaner.
 internal static class CleanedMessage

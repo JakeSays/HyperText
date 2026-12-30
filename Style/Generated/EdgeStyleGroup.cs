@@ -1,8 +1,8 @@
 // CodeGenerator produced this file from CssLonghands.txt. Change that file and run the tool again.
 
-using Std.Html.Style.Values;
+using HyperText.Style.Values;
 
-namespace Std.Html.Style;
+namespace HyperText.Style;
 
 internal sealed partial class EdgeStyleGroup
 {

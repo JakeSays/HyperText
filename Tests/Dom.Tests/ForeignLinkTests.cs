@@ -1,9 +1,9 @@
-using Std.Html.Dom.Events;
-using Std.Html.Dom.MathMl;
-using Std.Html.Dom.Svg;
+using HyperText.Dom.Events;
+using HyperText.Dom.MathMl;
+using HyperText.Dom.Svg;
 using Xunit;
 
-namespace Std.Html.Dom.Tests;
+namespace HyperText.Dom.Tests;
 
 // Links in SVG images and in formulas.
 public sealed class ForeignLinkTests

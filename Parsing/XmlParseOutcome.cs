@@ -1,4 +1,4 @@
-namespace Std.Html.Parsing;
+namespace HyperText.Parsing;
 
 /// <summary>Whether the parser has processed all of the markup. The tree can be used in every case.</summary>
 public enum XmlParseOutcome

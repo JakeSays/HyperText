@@ -1,15 +1,15 @@
 using System.Numerics;
-using Std.Html.Dom;
-using Std.Html.Dom.Svg;
-using Std.Html.Layout.Boxes;
-using Std.Html.Layout.Fragments;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Positions;
-using Std.Html.Painting.Scrolling;
-using Std.Html.Painting.Svg;
-using Std.Html.Style;
+using HyperText.Dom;
+using HyperText.Dom.Svg;
+using HyperText.Layout.Boxes;
+using HyperText.Layout.Fragments;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Positions;
+using HyperText.Painting.Scrolling;
+using HyperText.Painting.Svg;
+using HyperText.Style;
 
-namespace Std.Html.Painting.Pages;
+namespace HyperText.Painting.Pages;
 
 // What is at a point of a page
 internal readonly struct PageHit

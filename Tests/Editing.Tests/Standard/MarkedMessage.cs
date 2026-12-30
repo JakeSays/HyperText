@@ -3,16 +3,16 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Text;
 using System.Threading;
-using Std.Html.Dom;
-using Std.Html.Dom.Elements;
-using Std.Html.Editing.Commands;
-using Std.Html.Parsing;
-using Std.Html.Style;
-using Std.Html.Style.Environment;
-using Std.Html.Style.Selectors;
-using Text = Std.Html.Dom.Text;
+using HyperText.Dom;
+using HyperText.Dom.Elements;
+using HyperText.Editing.Commands;
+using HyperText.Parsing;
+using HyperText.Style;
+using HyperText.Style.Environment;
+using HyperText.Style.Selectors;
+using Text = HyperText.Dom.Text;
 
-namespace Std.Html.Editing.Tests.Standard;
+namespace HyperText.Editing.Tests.Standard;
 
 // A message of the standard tests. The marks "[" and "]" are the ends of the selection in a text, "{" and "}" those beside a text, and the attributes
 // "data-start" and "data-end" contain the index of a child.

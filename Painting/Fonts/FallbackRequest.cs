@@ -1,6 +1,6 @@
 using System;
 
-namespace Std.Html.Painting.Fonts;
+namespace HyperText.Painting.Fonts;
 
 // A character that the fonts of a style lack, and what matters for the choice of another font
 internal readonly struct FallbackRequest : IEquatable<FallbackRequest>

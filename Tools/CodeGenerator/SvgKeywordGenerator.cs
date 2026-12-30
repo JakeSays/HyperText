@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace Std.Html.CodeGenerator;
+namespace HyperText.CodeGenerator;
 
 // Generates one enum for each set of keywords, and the class with the texts of all of them.
 internal static class SvgKeywordGenerator
@@ -66,7 +66,7 @@ internal static class SvgKeywordGenerator
         var source = new SourceBuilder();
         source.AppendLine($"// CodeGenerator produced this file from {definitionFile}. Change that file and run the tool again.");
         source.AppendEmptyLine();
-        source.AppendLine("namespace Std.Html.Dom.Svg;");
+        source.AppendLine("namespace HyperText.Dom.Svg;");
         source.AppendEmptyLine();
         return source;
     }

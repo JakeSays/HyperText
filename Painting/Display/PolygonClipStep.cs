@@ -1,6 +1,6 @@
 using System.Numerics;
 
-namespace Std.Html.Painting.Display;
+namespace HyperText.Painting.Display;
 
 // Limits the next steps to the area between several points.
 internal sealed class PolygonClipStep : PaintStep

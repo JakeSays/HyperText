@@ -1,11 +1,11 @@
 using System.Collections.Immutable;
 using System.Drawing;
-using Std.Html.Editing.Commands;
-using Std.Html.Editing.Email;
-using Std.Html.Editing.Formats;
-using Std.Html.Editing.Paragraphs;
+using HyperText.Editing.Commands;
+using HyperText.Editing.Email;
+using HyperText.Editing.Formats;
+using HyperText.Editing.Paragraphs;
 
-namespace Std.Html.Editing.Tests;
+namespace HyperText.Editing.Tests;
 
 // A command for random editing, and what it is allowed to change.
 internal sealed class RandomCommand

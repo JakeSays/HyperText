@@ -12,16 +12,16 @@
     </ItemGroup>
 
     <ItemGroup>
-        <ProjectReference Include="../../Css/Std.Html.Css.csproj" />
-        <ProjectReference Include="../../Parsing/Std.Html.Parsing.csproj" />
+        <ProjectReference Include="../../Css/HyperText.Css.csproj" />
+        <ProjectReference Include="../../Parsing/HyperText.Parsing.csproj" />
     </ItemGroup>
 
     <ItemGroup>
-        <InternalsVisibleTo Include="Std.Html.Fuzzer.Tests" />
+        <InternalsVisibleTo Include="HyperText.Fuzzer.Tests" />
         <!-- The parser tests check their trees with the same validator. -->
-        <InternalsVisibleTo Include="Std.Html.Parsing.Tests" />
+        <InternalsVisibleTo Include="HyperText.Parsing.Tests" />
         <!-- The benchmarks read messages with the same class. -->
         <InternalsVisibleTo Include="html-benchmarks" />
-        <InternalsVisibleTo Include="Std.Html.Benchmarks.Tests" />
+        <InternalsVisibleTo Include="HyperText.Benchmarks.Tests" />
     </ItemGroup>
 </Project>

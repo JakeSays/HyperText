@@ -1,9 +1,9 @@
 using System.Collections.Generic;
 using System.Text;
-using Std.Html.Editing.Images;
-using Std.Html.Parsing;
+using HyperText.Editing.Images;
+using HyperText.Parsing;
 
-namespace Std.Html.Controls.Html;
+namespace HyperText.Controls.Html;
 
 // The text of a document that a control displays next, or of content that becomes a part of it
 internal sealed class DocumentSource

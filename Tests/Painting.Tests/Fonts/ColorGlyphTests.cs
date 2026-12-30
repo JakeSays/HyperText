@@ -4,15 +4,15 @@ using System.IO;
 using System.Numerics;
 using System.Runtime.CompilerServices;
 using System.Text;
+using HyperText.Layout.Text;
+using HyperText.Painting.Display;
+using HyperText.Painting.Fonts;
+using HyperText.Painting.Fonts.Colors;
+using HyperText.Painting.Skia;
 using SkiaSharp;
-using Std.Html.Layout.Text;
-using Std.Html.Painting.Display;
-using Std.Html.Painting.Fonts;
-using Std.Html.Painting.Fonts.Colors;
-using Std.Html.Painting.Skia;
 using Xunit;
 
-namespace Std.Html.Painting.Tests.Fonts;
+namespace HyperText.Painting.Tests.Fonts;
 
 public sealed class ColorGlyphTests
 {

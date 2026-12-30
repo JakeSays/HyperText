@@ -3,10 +3,10 @@ using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Linq;
 using System.Text;
-using Std.Html.Css;
-using Std.Html.Css.ObjectModel;
+using HyperText.Css;
+using HyperText.Css.ObjectModel;
 
-namespace Std.Html.Fuzzer.Styles;
+namespace HyperText.Fuzzer.Styles;
 
 // Changes the rules of a style sheet like an application, and checks that each change only affects what it should.
 internal sealed class SheetChangeValidator

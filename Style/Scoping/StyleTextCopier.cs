@@ -2,11 +2,11 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Text;
-using Std.Html.Css.Syntax;
-using Std.Html.Css.Values;
-using Std.Html.Dom;
+using HyperText.Css.Syntax;
+using HyperText.Css.Values;
+using HyperText.Dom;
 
-namespace Std.Html.Style.Scoping;
+namespace HyperText.Style.Scoping;
 
 // Copies parts of a style sheet as text for another document. Declarations for other programs stay as they are, although the parser does
 // not understand them. Comments are left out, addresses become absolute, and every bracket gets its counterpart.

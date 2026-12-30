@@ -1,9 +1,9 @@
 using System;
-using Std.Html.Css;
-using Std.Html.Dom;
-using Std.Html.Editing.Content;
+using HyperText.Css;
+using HyperText.Dom;
+using HyperText.Editing.Content;
 
-namespace Std.Html.Editing.Formats;
+namespace HyperText.Editing.Formats;
 
 // Small characters above or below the line, such as an exponent
 internal sealed class ScriptFormat : CharacterFormat

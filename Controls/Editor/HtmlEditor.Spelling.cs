@@ -6,14 +6,14 @@ using System.Threading;
 using System.Threading.Tasks;
 using Avalonia;
 using Avalonia.Threading;
-using Std.Html.Controls.Email;
-using Std.Html.Controls.Menus;
-using Std.Html.Editing.Commands;
-using Std.Html.Editing.Spelling;
-using Std.Html.Layout.Positions;
-using Std.Html.Painting.Pages;
+using HyperText.Controls.Email;
+using HyperText.Controls.Menus;
+using HyperText.Editing.Commands;
+using HyperText.Editing.Spelling;
+using HyperText.Layout.Positions;
+using HyperText.Painting.Pages;
 
-namespace Std.Html.Controls.Editor;
+namespace HyperText.Controls.Editor;
 
 // Misspelled words
 public partial class HtmlEditor
@@ -111,7 +111,7 @@ public partial class HtmlEditor
 
     private static string FindPersonalPath()
     {
-        const string FolderName = "Std.Html";
+        const string FolderName = "HyperText";
         const string FileName = "PersonalDictionary.txt";
         return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), FolderName, FileName);
     }

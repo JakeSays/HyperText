@@ -7,7 +7,7 @@
 using System;
 using SkiaSharp;
 
-namespace Std.Html.Painting.Fonts.Windows;
+namespace HyperText.Painting.Fonts.Windows;
 
 // Splits "Segoe UI Light" or "Arial Narrow". For old programs these are families, but DirectWrite has a single family with several weights and
 // widths. The list lacks some words on purpose, as in Chrome.

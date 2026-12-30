@@ -1,4 +1,4 @@
-namespace Std.Html.Style.Animations;
+namespace HyperText.Style.Animations;
 
 // How the values between two others are found
 internal enum InterpolationKind : byte

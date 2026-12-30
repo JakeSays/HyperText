@@ -1,7 +1,7 @@
 using System;
 using System.Text;
 
-namespace Std.Html.Parsing;
+namespace HyperText.Parsing;
 
 // One of the old encodings of the web, for code that needs .NET's class. The encodings of .NET have other tables.
 internal sealed class WebEncoding : Encoding

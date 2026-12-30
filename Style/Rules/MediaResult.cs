@@ -1,6 +1,6 @@
-using Std.Html.Css.Conditions;
+using HyperText.Css.Conditions;
 
-namespace Std.Html.Style.Rules;
+namespace HyperText.Style.Rules;
 
 // A media query with its result for the current device.
 internal sealed class MediaResult

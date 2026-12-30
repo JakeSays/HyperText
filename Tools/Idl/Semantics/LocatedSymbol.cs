@@ -1,9 +1,9 @@
 // Copyright (c) Jake Helfert
 // Licensed under the MIT License.
 
-using Std.Html.Idl.Text;
+using HyperText.Idl.Text;
 
-namespace Std.Html.Idl.Semantics;
+namespace HyperText.Idl.Semantics;
 
 /// <summary>
 /// A symbol that was written somewhere. Most of the tree is: a member, a parameter, a constant, an

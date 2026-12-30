@@ -5,10 +5,10 @@
 
 using System;
 using System.Collections.Immutable;
-using Std.Html.Css;
-using Std.Html.Css.Properties;
+using HyperText.Css;
+using HyperText.Css.Properties;
 
-namespace Std.Html.Style.Anchors;
+namespace HyperText.Style.Anchors;
 
 // Another version of a position: mirrored across the lines, along them, or with both directions exchanged. Every series of these changes has the same effect as
 // some of them in this order.

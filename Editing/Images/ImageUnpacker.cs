@@ -1,8 +1,8 @@
 using System;
-using Std.Html.Dom;
-using Std.Html.Painting.Images;
+using HyperText.Dom;
+using HyperText.Painting.Images;
 
-namespace Std.Html.Editing.Images;
+namespace HyperText.Editing.Images;
 
 // Puts the files of a message into a copy of its content. Outside of the message, their addresses do not lead anywhere.
 internal sealed class ImageUnpacker

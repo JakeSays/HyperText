@@ -4,9 +4,9 @@
 // Modifications Copyright (c) Jake Helfert.
 
 using System;
-using Std.Html.Dom;
+using HyperText.Dom;
 
-namespace Std.Html.Layout.Formulas;
+namespace HyperText.Layout.Formulas;
 
 // The properties of an operator: how much space is around it, and whether it grows with the parts beside it. They come from its attributes and from
 // the dictionary.

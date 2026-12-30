@@ -1,6 +1,6 @@
 using System;
 
-namespace Std.Html.Dom;
+namespace HyperText.Dom;
 
 /// <summary>One attribute of an element.</summary>
 public readonly struct ElementAttribute : IEquatable<ElementAttribute>

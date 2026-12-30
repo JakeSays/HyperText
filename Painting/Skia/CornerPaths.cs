@@ -5,9 +5,9 @@
 
 using System.Collections.Generic;
 using System.Numerics;
-using Std.Html.Painting.Geometry;
+using HyperText.Painting.Geometry;
 
-namespace Std.Html.Painting.Skia;
+namespace HyperText.Painting.Skia;
 
 // Creates the outline of a box whose corners are not simply round.
 internal static class CornerPaths

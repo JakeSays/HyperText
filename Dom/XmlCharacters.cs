@@ -2,7 +2,7 @@ using System;
 using System.Buffers;
 using System.Text;
 
-namespace Std.Html.Dom;
+namespace HyperText.Dom;
 
 // The character classes of XML 1.0, in its fifth edition. In a name, that one allows many more characters than the first four.
 internal static class XmlCharacters

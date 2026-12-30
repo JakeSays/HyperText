@@ -15,7 +15,7 @@
 
 using System;
 
-namespace Std.Html.Parsing;
+namespace HyperText.Parsing;
 
 // Scores byte order marks, ASCII characters in UTF-16 or UTF-32, and the signatures of binary formats.
 internal static class FirstBytesCheck

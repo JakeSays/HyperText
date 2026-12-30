@@ -1,4 +1,4 @@
-namespace Std.Html.Style.Values;
+namespace HyperText.Style.Values;
 
 // How the theme draws a control such as a button.
 internal enum ControlAppearance : byte

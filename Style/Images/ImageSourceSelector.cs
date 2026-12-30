@@ -1,15 +1,15 @@
 using System;
 using System.Collections.Generic;
-using Std.Html.Css;
-using Std.Html.Css.Conditions;
-using Std.Html.Dom;
-using Std.Html.Dom.Addresses;
-using Std.Html.Dom.Elements;
-using Std.Html.Dom.Forms;
-using Std.Html.Dom.Svg;
-using Std.Html.Style.Environment;
+using HyperText.Css;
+using HyperText.Css.Conditions;
+using HyperText.Dom;
+using HyperText.Dom.Addresses;
+using HyperText.Dom.Elements;
+using HyperText.Dom.Forms;
+using HyperText.Dom.Svg;
+using HyperText.Style.Environment;
 
-namespace Std.Html.Style.Images;
+namespace HyperText.Style.Images;
 
 // Chooses the address of an image from the attributes "src", "srcset" and "sizes", and from the "source" elements of a
 // "picture". The choice is that of Chromium: the smallest image that has enough pixels for the screen.

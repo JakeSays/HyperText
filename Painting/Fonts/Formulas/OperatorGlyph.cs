@@ -1,6 +1,6 @@
 using SkiaSharp;
 
-namespace Std.Html.Painting.Fonts.Formulas;
+namespace HyperText.Painting.Fonts.Formulas;
 
 // A single glyph for an operator, with its size in pixels.
 internal readonly struct OperatorGlyph

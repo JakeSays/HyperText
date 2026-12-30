@@ -1,7 +1,7 @@
-using Std.Html.Dom;
-using Std.Html.Dom.MathMl;
+using HyperText.Dom;
+using HyperText.Dom.MathMl;
 
-namespace Std.Html.Layout.Formulas;
+namespace HyperText.Layout.Formulas;
 
 // Finds out what an element in a formula displays.
 internal static class FormulaKinds

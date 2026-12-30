@@ -1,13 +1,13 @@
 using System;
 using System.Collections.Immutable;
 using System.Linq;
-using Std.Html.Css;
-using Std.Html.Css.Properties;
-using Std.Html.Css.Syntax;
-using Std.Html.Css.Values;
-using Std.Html.Style.CustomProperties;
+using HyperText.Css;
+using HyperText.Css.Properties;
+using HyperText.Css.Syntax;
+using HyperText.Css.Values;
+using HyperText.Style.CustomProperties;
 
-namespace Std.Html.Style.Animations;
+namespace HyperText.Style.Animations;
 
 // Finds the values between two texts of a custom property. The type of the property comes from its "@property" rule.
 internal sealed class CustomPropertyInterpolator

@@ -12,6 +12,6 @@
     </ItemGroup>
 
     <ItemGroup>
-        <InternalsVisibleTo Include="Std.Html.CodeGenerator.Tests" />
+        <InternalsVisibleTo Include="HyperText.CodeGenerator.Tests" />
     </ItemGroup>
 </Project>

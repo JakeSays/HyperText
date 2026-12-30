@@ -1,4 +1,4 @@
-namespace Std.Html.Dom.Events;
+namespace HyperText.Dom.Events;
 
 /// <summary>A popover, a dialog or the details of an element opened or closed.</summary>
 public class ToggleEvent : Event

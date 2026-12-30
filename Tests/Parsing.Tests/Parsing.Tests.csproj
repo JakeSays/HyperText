@@ -9,7 +9,7 @@
     </ItemGroup>
 
     <ItemGroup>
-        <ProjectReference Include="../../Parsing/Std.Html.Parsing.csproj" />
+        <ProjectReference Include="../../Parsing/HyperText.Parsing.csproj" />
         <ProjectReference Include="../../Tools/Fuzzer/Fuzzer.csproj" />
     </ItemGroup>
 

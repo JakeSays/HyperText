@@ -1,11 +1,11 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
-using Std.Html.Editing.Commands;
-using Std.Html.Editing.Spelling;
+using HyperText.Editing.Commands;
+using HyperText.Editing.Spelling;
 using Xunit;
 
-namespace Std.Html.Editing.Tests.Spelling;
+namespace HyperText.Editing.Tests.Spelling;
 
 public sealed class MisspellingFinderTests
 {

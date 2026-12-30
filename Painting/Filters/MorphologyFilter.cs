@@ -1,7 +1,7 @@
 using System.Numerics;
-using Std.Html.Painting.Geometry;
+using HyperText.Painting.Geometry;
 
-namespace Std.Html.Painting.Filters;
+namespace HyperText.Painting.Filters;
 
 // Makes shapes thinner or thicker.
 internal sealed class MorphologyFilter : PaintFilter

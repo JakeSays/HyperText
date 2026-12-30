@@ -3,7 +3,7 @@
 // found in the LICENSE file.
 // Modifications Copyright (c) Jake Helfert.
 
-namespace Std.Html.Css.Syntax;
+namespace HyperText.Css.Syntax;
 
 // Whether a token starts or ends a block. A bracket that does not have a counterpart is an ordinary token.
 internal enum CssBlockKind : byte

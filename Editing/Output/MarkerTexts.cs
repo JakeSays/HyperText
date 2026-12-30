@@ -1,11 +1,11 @@
 using System.Collections.Generic;
 using System.Text;
-using Std.Html.Css.Values;
-using Std.Html.Dom.Elements;
-using Std.Html.Editing.Content;
-using Std.Html.Layout.Lists;
+using HyperText.Css.Values;
+using HyperText.Dom.Elements;
+using HyperText.Editing.Content;
+using HyperText.Layout.Lists;
 
-namespace Std.Html.Editing.Output;
+namespace HyperText.Editing.Output;
 
 // Creates the bullets and numbers of lists in a plain text.
 internal sealed class MarkerTexts

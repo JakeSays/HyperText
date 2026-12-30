@@ -1,7 +1,7 @@
 using System.Text;
-using Std.Html.Css.Colors;
+using HyperText.Css.Colors;
 
-namespace Std.Html.Css.Values;
+namespace HyperText.Css.Values;
 
 // An image that consists of a single color: "image(red)".
 internal sealed class CssColorImageValue : CssValue

@@ -1,6 +1,6 @@
 using System.Collections.Immutable;
 
-namespace Std.Html.Dom.XPath;
+namespace HyperText.Dom.XPath;
 
 /// <summary>The result of <see cref="XPathExpression.Evaluate" />.</summary>
 public sealed class XPathResult

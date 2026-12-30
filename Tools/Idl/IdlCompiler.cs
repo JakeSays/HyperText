@@ -5,14 +5,14 @@ using System;
 using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.IO;
-using Std.Html.Idl.Diagnostics;
-using Std.Html.Idl.Parsing;
-using Std.Html.Idl.SemanticAnalysis;
-using Std.Html.Idl.Semantics;
-using Std.Html.Idl.Syntax;
-using Std.Html.Idl.Text;
+using HyperText.Idl.Diagnostics;
+using HyperText.Idl.Parsing;
+using HyperText.Idl.SemanticAnalysis;
+using HyperText.Idl.Semantics;
+using HyperText.Idl.Syntax;
+using HyperText.Idl.Text;
 
-namespace Std.Html.Idl;
+namespace HyperText.Idl;
 
 /// <summary>
 /// The whole compiler behind one call: parse a set of IDL files, bind them together and check them.

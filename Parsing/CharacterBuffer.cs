@@ -1,7 +1,7 @@
 using System;
 using System.Text;
 
-namespace Std.Html.Parsing;
+namespace HyperText.Parsing;
 
 // Collects characters. Clearing the buffer keeps its memory for the next token.
 internal sealed class CharacterBuffer

@@ -1,4 +1,4 @@
-namespace Std.Html.Dom.Elements;
+namespace HyperText.Dom.Elements;
 
 public sealed partial class ProgressElement
 {

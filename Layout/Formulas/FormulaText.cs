@@ -2,10 +2,10 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using System.Text;
-using Std.Html.Dom;
-using Std.Html.Dom.MathMl;
+using HyperText.Dom;
+using HyperText.Dom.MathMl;
 
-namespace Std.Html.Layout.Formulas;
+namespace HyperText.Layout.Formulas;
 
 // Writes a formula in a single line, for example "(a+b)/2" or "x^2", for plain text and for screen readers. The characters alone would be wrong,
 // because one half would become "12".

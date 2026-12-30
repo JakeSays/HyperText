@@ -1,14 +1,14 @@
 using System;
 using System.Collections.Generic;
-using Std.Html.Dom;
-using Std.Html.Dom.Elements;
-using Std.Html.Dom.MathMl;
-using Std.Html.Dom.Svg;
-using Std.Html.Editing.Content;
-using Std.Html.Editing.Formats;
-using Std.Html.Editing.Paragraphs;
+using HyperText.Dom;
+using HyperText.Dom.Elements;
+using HyperText.Dom.MathMl;
+using HyperText.Dom.Svg;
+using HyperText.Editing.Content;
+using HyperText.Editing.Formats;
+using HyperText.Editing.Paragraphs;
 
-namespace Std.Html.Editing.Cleaning;
+namespace HyperText.Editing.Cleaning;
 
 // Reduces clean content from the clipboard to what belongs into a message: text with its formats, lists, tables, images and formulas. The layout
 // of a web page does not work in the middle of a text, and form fields do not have any purpose there.

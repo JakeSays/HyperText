@@ -4,7 +4,7 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Media;
 
-namespace Std.Html.TestApp.Messages;
+namespace HyperText.TestApp.Messages;
 
 // Shows the time of each stage for the current message.
 internal sealed class TimePanel : DockPanel

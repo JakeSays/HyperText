@@ -1,8 +1,8 @@
-using Std.Html.Layout.Geometry;
-using Std.Html.Painting.Boxes;
-using Std.Html.Painting.Geometry;
+using HyperText.Layout.Geometry;
+using HyperText.Painting.Boxes;
+using HyperText.Painting.Geometry;
 
-namespace Std.Html.Painting.Backgrounds;
+namespace HyperText.Painting.Backgrounds;
 
 // The place of a background. The images can relate to another box than the one that is filled: the background of a table row is
 // drawn in its cells, and an inline element in several lines has a single background for all of them.

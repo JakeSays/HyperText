@@ -31,7 +31,7 @@
 
 using System;
 
-namespace Std.Html.Css.Syntax;
+namespace HyperText.Css.Syntax;
 
 // The character classes of CSS Syntax. The standard replaces "\r" and "\f" with "\n" first. Here they stay in the text, so
 // these methods include them.

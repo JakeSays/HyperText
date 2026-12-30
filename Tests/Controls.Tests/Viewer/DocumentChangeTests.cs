@@ -5,15 +5,15 @@ using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Media;
 using Avalonia.Threading;
-using Std.Html.Controls.Viewer;
-using Std.Html.Dom;
-using Std.Html.Parsing;
-using Std.Html.Style;
-using Std.Html.Style.Selectors;
+using HyperText.Controls.Viewer;
+using HyperText.Dom;
+using HyperText.Parsing;
+using HyperText.Style;
+using HyperText.Style.Selectors;
 using Xunit;
-using InputElement = Std.Html.Dom.Elements.InputElement;
+using InputElement = HyperText.Dom.Elements.InputElement;
 
-namespace Std.Html.Controls.Tests.Viewer;
+namespace HyperText.Controls.Tests.Viewer;
 
 // The host changes the displayed document. Each line is 20 pixels high.
 public sealed class DocumentChangeTests

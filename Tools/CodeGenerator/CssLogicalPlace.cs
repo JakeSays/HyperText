@@ -1,4 +1,4 @@
-namespace Std.Html.CodeGenerator;
+namespace HyperText.CodeGenerator;
 
 // The place of a property within a group whose sides depend on the direction of the text. In "margin/block-start", the group
 // is "margin" and the side is "block-start".

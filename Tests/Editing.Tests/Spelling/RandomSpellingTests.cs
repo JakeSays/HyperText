@@ -2,10 +2,10 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
-using Std.Html.Editing.Spelling;
+using HyperText.Editing.Spelling;
 using Xunit;
 
-namespace Std.Html.Editing.Tests.Spelling;
+namespace HyperText.Editing.Tests.Spelling;
 
 // Compares the results that stay between commands with those of a new check.
 public sealed class RandomSpellingTests

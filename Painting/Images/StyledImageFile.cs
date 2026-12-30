@@ -1,11 +1,11 @@
 using System.Numerics;
-using Std.Html.Layout.Boxes;
-using Std.Html.Painting.Backgrounds;
-using Std.Html.Painting.Display;
-using Std.Html.Painting.Geometry;
-using Std.Html.Style;
+using HyperText.Layout.Boxes;
+using HyperText.Painting.Backgrounds;
+using HyperText.Painting.Display;
+using HyperText.Painting.Geometry;
+using HyperText.Style;
 
-namespace Std.Html.Painting.Images;
+namespace HyperText.Painting.Images;
 
 // An image that a style describes completely, such as a gradient. It fills every size.
 internal sealed class StyledImageFile : ImageFile

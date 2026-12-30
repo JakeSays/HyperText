@@ -1,6 +1,6 @@
 using System;
 
-namespace Std.Html.Dom.Svg;
+namespace HyperText.Dom.Svg;
 
 /// <summary>An angle in an attribute of SVG, for example <c>45deg</c>. The default value is 0.</summary>
 public readonly struct SvgAngle : IEquatable<SvgAngle>

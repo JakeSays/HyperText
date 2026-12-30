@@ -1,12 +1,12 @@
 using System;
 using System.Collections.Generic;
 using System.Text;
-using Std.Html.Dom;
-using Std.Html.Layout.Forms;
-using Std.Html.Layout.Positions;
-using Std.Html.Painting.Geometry;
+using HyperText.Dom;
+using HyperText.Layout.Forms;
+using HyperText.Layout.Positions;
+using HyperText.Painting.Geometry;
 
-namespace Std.Html.Controls.Accessibility;
+namespace HyperText.Controls.Accessibility;
 
 // Everything that a screen reader can find on a page.
 internal sealed class AccessibleTree

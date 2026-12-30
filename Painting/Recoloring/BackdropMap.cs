@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
 using System.Numerics;
-using Std.Html.Painting.Geometry;
+using HyperText.Painting.Geometry;
 
-namespace Std.Html.Painting.Recoloring;
+namespace HyperText.Painting.Recoloring;
 
 // Remembers the areas that a page has filled, and finds what is behind a point. The page is divided into horizontal bands, so that a search
 // only sees the areas close to the point.

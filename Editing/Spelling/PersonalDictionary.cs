@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Threading;
 
-namespace Std.Html.Editing.Spelling;
+namespace HyperText.Editing.Spelling;
 
 // The words that the user has added. They are in a text file with one word in each line, and all editors with the same file share them.
 internal sealed class PersonalDictionary

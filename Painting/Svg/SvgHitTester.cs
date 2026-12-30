@@ -7,16 +7,16 @@
 using System;
 using System.Numerics;
 using System.Runtime.CompilerServices;
-using Std.Html.Css;
-using Std.Html.Css.Values;
-using Std.Html.Dom;
-using Std.Html.Dom.Svg;
-using Std.Html.Painting.Effects;
-using Std.Html.Painting.Geometry;
-using Std.Html.Painting.Pages;
-using Std.Html.Painting.Skia;
+using HyperText.Css;
+using HyperText.Css.Values;
+using HyperText.Dom;
+using HyperText.Dom.Svg;
+using HyperText.Painting.Effects;
+using HyperText.Painting.Geometry;
+using HyperText.Painting.Pages;
+using HyperText.Painting.Skia;
 
-namespace Std.Html.Painting.Svg;
+namespace HyperText.Painting.Svg;
 
 // Finds the shape at a point of an SVG image. What is drawn last is on top.
 internal sealed class SvgHitTester

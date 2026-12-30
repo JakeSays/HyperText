@@ -1,6 +1,6 @@
 using System;
 
-namespace Std.Html.Layout.Floats;
+namespace HyperText.Layout.Floats;
 
 // Which floating boxes a box has to stay below.
 [Flags]

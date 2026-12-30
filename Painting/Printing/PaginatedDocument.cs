@@ -5,14 +5,14 @@ using System.IO;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
+using HyperText.Painting.Display;
+using HyperText.Painting.Loading;
+using HyperText.Painting.Pages;
+using HyperText.Painting.Skia;
+using HyperText.Parsing;
 using SkiaSharp;
-using Std.Html.Painting.Display;
-using Std.Html.Painting.Loading;
-using Std.Html.Painting.Pages;
-using Std.Html.Painting.Skia;
-using Std.Html.Parsing;
 
-namespace Std.Html.Painting.Printing;
+namespace HyperText.Painting.Printing;
 
 /// <summary>
 /// The pages of a document for printing. An application can write them to a PDF file, draw them, or show them in the control <c>PrintPreview</c>.

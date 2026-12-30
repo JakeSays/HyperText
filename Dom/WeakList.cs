@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace Std.Html.Dom;
+namespace HyperText.Dom;
 
 // Objects that a document has to update, but that live only as long as other code uses them.
 internal sealed class WeakList<TItem>

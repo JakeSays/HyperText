@@ -1,6 +1,6 @@
 using System.Numerics;
 
-namespace Std.Html.Painting.Svg;
+namespace HyperText.Painting.Svg;
 
 // A corner of a shape where a symbol can be.
 internal readonly struct SvgMarkerPosition

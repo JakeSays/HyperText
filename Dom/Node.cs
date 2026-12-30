@@ -1,7 +1,7 @@
 using System.Runtime.CompilerServices;
-using Std.Html.Dom.Events;
+using HyperText.Dom.Events;
 
-namespace Std.Html.Dom;
+namespace HyperText.Dom;
 
 /// <summary>A node of a document tree.</summary>
 public abstract partial class Node : EventTarget

@@ -1,4 +1,4 @@
-namespace Std.Html.Parsing;
+namespace HyperText.Parsing;
 
 // The position in a text that switches between characters of one byte and characters of two bytes.
 internal enum ShiftState

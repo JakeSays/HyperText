@@ -4,11 +4,11 @@ using System.Threading;
 using System.Threading.Tasks;
 using Avalonia;
 using Avalonia.Threading;
-using Std.Html.Painting.Loading;
-using Std.Html.Parsing;
-using Std.Html.Style.Rules;
+using HyperText.Painting.Loading;
+using HyperText.Parsing;
+using HyperText.Style.Rules;
 
-namespace Std.Html.Controls.Html;
+namespace HyperText.Controls.Html;
 
 // Loading messages, and the files that they refer to
 public abstract partial class HtmlControl

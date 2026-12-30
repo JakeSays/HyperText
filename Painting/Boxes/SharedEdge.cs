@@ -3,11 +3,11 @@
 // found in the LICENSE file.
 // Modifications Copyright (c) Jake Helfert.
 
-using Std.Html.Css;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Tables;
+using HyperText.Css;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Tables;
 
-namespace Std.Html.Painting.Boxes;
+namespace HyperText.Painting.Boxes;
 
 // A shared border of a table, with access to the borders that it meets at its ends.
 internal readonly struct SharedEdge

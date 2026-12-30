@@ -1,6 +1,6 @@
 using System.Collections.Immutable;
 
-namespace Std.Html.Css.Conditions;
+namespace HyperText.Css.Conditions;
 
 // What the parser has to know about a feature.
 internal sealed class CssMediaFeatureDefinition

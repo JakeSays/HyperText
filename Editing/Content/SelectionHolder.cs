@@ -1,7 +1,7 @@
-using Std.Html.Dom;
-using Std.Html.Editing.Commands;
+using HyperText.Dom;
+using HyperText.Editing.Commands;
 
-namespace Std.Html.Editing.Content;
+namespace HyperText.Editing.Content;
 
 // Remembers the selection of the user while a command selects and changes other parts of the message. If the selected content disappears,
 // the selection is at its place.

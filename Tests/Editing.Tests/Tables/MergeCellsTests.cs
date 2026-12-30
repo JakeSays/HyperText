@@ -1,7 +1,7 @@
-using Std.Html.Editing.Commands;
+using HyperText.Editing.Commands;
 using Xunit;
 
-namespace Std.Html.Editing.Tests.Tables;
+namespace HyperText.Editing.Tests.Tables;
 
 public sealed class MergeCellsTests
 {

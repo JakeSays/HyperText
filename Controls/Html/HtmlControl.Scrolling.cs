@@ -4,10 +4,10 @@ using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Layout;
 using Avalonia.VisualTree;
-using Std.Html.Layout.Geometry;
+using HyperText.Layout.Geometry;
 using Vector = Avalonia.Vector;
 
-namespace Std.Html.Controls.Html;
+namespace HyperText.Controls.Html;
 
 // The containers that move the message. An application can use one for both directions, or put each message of a long list into a container
 // that only moves to the side.

@@ -1,10 +1,10 @@
 using System;
 using System.Numerics;
+using HyperText.Painting.Display;
+using HyperText.Painting.Geometry;
 using SkiaSharp;
-using Std.Html.Painting.Display;
-using Std.Html.Painting.Geometry;
 
-namespace Std.Html.Painting.Skia;
+namespace HyperText.Painting.Skia;
 
 // Translates the types of the display list to those of Skia.
 internal static class SkiaConversions

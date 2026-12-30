@@ -1,6 +1,6 @@
 using System;
 
-namespace Std.Html.Fuzzer;
+namespace HyperText.Fuzzer;
 
 internal static class Program
 {

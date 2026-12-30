@@ -1,7 +1,7 @@
-using Std.Html.Dom.Svg;
-using Std.Html.Painting.Geometry;
+using HyperText.Dom.Svg;
+using HyperText.Painting.Geometry;
 
-namespace Std.Html.Painting.Filters;
+namespace HyperText.Painting.Filters;
 
 // Moves the pixels of the first input. The colors of the second one tell how far.
 internal sealed class DisplacementFilter : PaintFilter

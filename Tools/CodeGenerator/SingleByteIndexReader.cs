@@ -4,7 +4,7 @@ using System.Globalization;
 using System.IO;
 using System.Text;
 
-namespace Std.Html.CodeGenerator;
+namespace HyperText.CodeGenerator;
 
 // Reads the tables of the encodings that have one byte per character. Each table consists of eight lines such as
 // "Koi8R 80 2500 2502 ...", with the enum value, the first byte and 16 characters.

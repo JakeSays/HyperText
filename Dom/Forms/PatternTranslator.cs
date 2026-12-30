@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Text;
 
-namespace Std.Html.Dom.Forms;
+namespace HyperText.Dom.Forms;
 
 // Translates a regular expression of JavaScript, with the flag "v" that HTML uses, into one of .NET. The two languages look
 // alike, but many details differ. Each method returns false if the pattern is not valid.

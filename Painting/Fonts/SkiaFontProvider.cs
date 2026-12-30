@@ -1,16 +1,16 @@
 using System;
 using System.Collections.Generic;
-using Std.Html.Css;
-using Std.Html.Layout.Formulas;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Styles;
-using Std.Html.Layout.Text;
-using Std.Html.Painting.Fonts.Formulas;
-using Std.Html.Painting.Fonts.Web;
-using Std.Html.Painting.Text;
-using Std.Html.Style;
+using HyperText.Css;
+using HyperText.Layout.Formulas;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Styles;
+using HyperText.Layout.Text;
+using HyperText.Painting.Fonts.Formulas;
+using HyperText.Painting.Fonts.Web;
+using HyperText.Painting.Text;
+using HyperText.Style;
 
-namespace Std.Html.Painting.Fonts;
+namespace HyperText.Painting.Fonts;
 
 // Provides the fonts of the system and of the message for the layout. Each document has its own provider, and all of them share the library.
 internal sealed class SkiaFontProvider : FontProvider

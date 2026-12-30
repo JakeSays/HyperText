@@ -1,4 +1,4 @@
-namespace Std.Html.Dom.Svg;
+namespace HyperText.Dom.Svg;
 
 /// <summary>Where an image is placed if its proportions are different from those of the available area.</summary>
 public enum SvgAlignment

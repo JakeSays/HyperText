@@ -1,8 +1,8 @@
 using System.Text;
-using Std.Html.Layout.Hyphenation;
+using HyperText.Layout.Hyphenation;
 using Xunit;
 
-namespace Std.Html.Layout.Tests;
+namespace HyperText.Layout.Tests;
 
 public sealed class HyphenationTests
 {

@@ -1,6 +1,6 @@
-using Std.Html.Dom;
+using HyperText.Dom;
 
-namespace Std.Html.Editing.Output;
+namespace HyperText.Editing.Output;
 
 // The plain text of a part of a message. Each line ends with a line break.
 internal sealed class PlainTextPart

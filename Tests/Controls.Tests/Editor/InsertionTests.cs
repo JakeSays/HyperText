@@ -1,10 +1,10 @@
 using System;
 using System.Text;
 using System.Threading.Tasks;
-using Std.Html.Editing.Cleaning;
+using HyperText.Editing.Cleaning;
 using Xunit;
 
-namespace Std.Html.Controls.Tests.Editor;
+namespace HyperText.Controls.Tests.Editor;
 
 public sealed class InsertionTests
 {

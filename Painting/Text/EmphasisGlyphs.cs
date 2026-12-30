@@ -7,11 +7,11 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Text;
-using Std.Html.Layout.Text;
-using Std.Html.Painting.Display;
-using Std.Html.Painting.Fonts;
+using HyperText.Layout.Text;
+using HyperText.Painting.Display;
+using HyperText.Painting.Fonts;
 
-namespace Std.Html.Painting.Text;
+namespace HyperText.Painting.Text;
 
 // Puts a mark for the property "text-emphasis" above or below each character of a text.
 internal static class EmphasisGlyphs

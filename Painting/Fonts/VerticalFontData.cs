@@ -6,10 +6,10 @@
 using System;
 using System.Buffers.Binary;
 using System.Collections.Generic;
+using HyperText.Painting.Fonts.Files;
 using SkiaSharp;
-using Std.Html.Painting.Fonts.Files;
 
-namespace Std.Html.Painting.Fonts;
+namespace HyperText.Painting.Fonts;
 
 // The numbers of a font file for characters that follow each other from the top to the bottom. All of them have the unit of the file. Most fonts
 // only have the widths.

@@ -1,6 +1,6 @@
-using Std.Html.Layout.Geometry;
+using HyperText.Layout.Geometry;
 
-namespace Std.Html.Layout.Grids;
+namespace HyperText.Layout.Grids;
 
 // The place and the size of an item of a grid as if pages did not exist. The layout of the pages needs them.
 internal readonly struct GridPartItem

@@ -2,11 +2,11 @@ using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
 using HarfBuzzSharp;
+using HyperText.Painting.Fonts.Colors;
+using HyperText.Painting.Fonts.Formulas;
 using SkiaSharp;
-using Std.Html.Painting.Fonts.Colors;
-using Std.Html.Painting.Fonts.Formulas;
 
-namespace Std.Html.Painting.Fonts;
+namespace HyperText.Painting.Fonts;
 
 // A font file in one weight and style. It draws with Skia and shapes text with HarfBuzz.
 internal sealed class FontFace

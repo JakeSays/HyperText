@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using System.IO;
 
-namespace Std.Html.CodeGenerator;
+namespace HyperText.CodeGenerator;
 
 // Lists every table and creates all generated files from the definitions of a repository.
 internal static class GeneratedFileSet

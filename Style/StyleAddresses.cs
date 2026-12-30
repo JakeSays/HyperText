@@ -1,8 +1,8 @@
-using Std.Html.Css.Values;
-using Std.Html.Dom;
-using Std.Html.Dom.Addresses;
+using HyperText.Css.Values;
+using HyperText.Dom;
+using HyperText.Dom.Addresses;
 
-namespace Std.Html.Style;
+namespace HyperText.Style;
 
 // The meaning of relative addresses in style sheets.
 internal static class StyleAddresses

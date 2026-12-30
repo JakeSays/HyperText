@@ -4,10 +4,10 @@
 // Modifications Copyright (c) Jake Helfert.
 
 using System.Numerics;
-using Std.Html.Css;
-using Std.Html.Painting.Geometry;
+using HyperText.Css;
+using HyperText.Painting.Geometry;
 
-namespace Std.Html.Painting.Boxes;
+namespace HyperText.Painting.Boxes;
 
 // One of the nine parts of an image that replaces a border, and its place
 internal sealed class BorderImagePiece

@@ -1,4 +1,4 @@
-namespace Std.Html.Dom.Forms;
+namespace HyperText.Dom.Forms;
 
 /// <summary>What is selected after a part of the text in a form field was replaced.</summary>
 public enum ReplacementSelection

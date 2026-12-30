@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace Std.Html.CodeGenerator;
+namespace HyperText.CodeGenerator;
 
 // The C# class for one interface of an element, or for a mixin that several interfaces have in common.
 internal sealed class ElementClass
@@ -11,7 +11,7 @@ internal sealed class ElementClass
     public const string MathMlPrefix = "math:";
 
     private const string OutputDirectory = "Dom/Generated";
-    private const string RootNamespace = "Std.Html.Dom";
+    private const string RootNamespace = "HyperText.Dom";
 
     // The classes of these languages start with the same letters as their directories.
     private static readonly string[] LanguageDirectories = ["Svg", "MathMl"];

@@ -6,10 +6,10 @@
 using System;
 using System.Collections.Generic;
 using System.Collections.Immutable;
-using Std.Html.Layout.Boxes;
-using Std.Html.Layout.Fragmentation;
+using HyperText.Layout.Boxes;
+using HyperText.Layout.Fragmentation;
 
-namespace Std.Html.Layout.Flexbox;
+namespace HyperText.Layout.Flexbox;
 
 // Goes over the items of a flexbox on a page. Those that continue come first, and then those that did not start yet.
 internal sealed class FlexItemIterator

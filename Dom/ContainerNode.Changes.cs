@@ -1,7 +1,7 @@
 using System;
-using Std.Html.Dom.CustomElements;
+using HyperText.Dom.CustomElements;
 
-namespace Std.Html.Dom;
+namespace HyperText.Dom;
 
 // The operations that change the children, with all rules and effects of the DOM Standard.
 public abstract partial class ContainerNode

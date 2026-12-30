@@ -1,10 +1,10 @@
 using System.Collections.Generic;
 using System.Numerics;
-using Std.Html.Dom;
-using Std.Html.Painting.Display;
-using Std.Html.Style;
+using HyperText.Dom;
+using HyperText.Painting.Display;
+using HyperText.Style;
 
-namespace Std.Html.Painting.Pages;
+namespace HyperText.Painting.Pages;
 
 // The styles of selected content that a document defines with "::selection"
 internal sealed class SelectionStyles

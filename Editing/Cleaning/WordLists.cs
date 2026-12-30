@@ -1,12 +1,12 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
-using Std.Html.Dom;
-using Std.Html.Dom.Elements;
-using Std.Html.Editing.Formats;
-using Std.Html.Editing.Paragraphs;
+using HyperText.Dom;
+using HyperText.Dom.Elements;
+using HyperText.Editing.Formats;
+using HyperText.Editing.Paragraphs;
 
-namespace Std.Html.Editing.Cleaning;
+namespace HyperText.Editing.Cleaning;
 
 // Creates lists from the paragraphs of Word and Outlook. These programs only move such paragraphs to the right, put the bullet into the
 // text, and store the list in a property of their own, for example "mso-list: l0 level2 lfo1".

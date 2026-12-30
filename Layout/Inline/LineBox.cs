@@ -4,10 +4,10 @@
 // Modifications Copyright (c) Jake Helfert.
 
 using System.Collections.Generic;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Ruby;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Ruby;
 
-namespace Std.Html.Layout.Inline;
+namespace HyperText.Layout.Inline;
 
 // An element that needs a box in the line, because it has a border, for example. Only text from right to left can split the box
 // into several ones.

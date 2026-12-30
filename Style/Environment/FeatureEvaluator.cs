@@ -1,9 +1,9 @@
 using System;
-using Std.Html.Css.Conditions;
-using Std.Html.Css.Math;
-using Std.Html.Css.Values;
+using HyperText.Css.Conditions;
+using HyperText.Css.Math;
+using HyperText.Css.Values;
 
-namespace Std.Html.Style.Environment;
+namespace HyperText.Style.Environment;
 
 // Compares a feature such as "width" with the values of a condition. The result is null if the feature is unknown.
 internal abstract class FeatureEvaluator

@@ -1,6 +1,6 @@
 using Xunit;
 
-namespace Std.Html.Editing.Tests;
+namespace HyperText.Editing.Tests;
 
 public sealed class RandomEditingTests
 {

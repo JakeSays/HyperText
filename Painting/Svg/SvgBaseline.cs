@@ -1,4 +1,4 @@
-namespace Std.Html.Painting.Svg;
+namespace HyperText.Painting.Svg;
 
 // The line of a font that the coordinates of an SVG text relate to.
 internal enum SvgBaseline

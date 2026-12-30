@@ -7,12 +7,12 @@ using Avalonia.Input;
 using Avalonia.Media;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
-using Std.Html.Controls.Fields;
-using Std.Html.Dom;
+using HyperText.Controls.Fields;
+using HyperText.Dom;
 using Xunit;
-using InputElement = Std.Html.Dom.Elements.InputElement;
+using InputElement = HyperText.Dom.Elements.InputElement;
 
-namespace Std.Html.Controls.Tests.Viewer;
+namespace HyperText.Controls.Tests.Viewer;
 
 // Choosing files and colors. The dialog box for files belongs to the system, so the tests start with its result.
 public sealed class PickerTests

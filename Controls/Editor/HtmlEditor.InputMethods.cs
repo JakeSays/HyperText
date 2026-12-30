@@ -1,10 +1,10 @@
 using Avalonia;
-using Std.Html.Controls.Html;
-using Std.Html.Editing.Content;
-using Std.Html.Layout.Positions;
-using Std.Html.Painting.Pages;
+using HyperText.Controls.Html;
+using HyperText.Editing.Content;
+using HyperText.Layout.Positions;
+using HyperText.Painting.Pages;
 
-namespace Std.Html.Controls.Editor;
+namespace HyperText.Controls.Editor;
 
 // Input methods, for example for Japanese
 public partial class HtmlEditor

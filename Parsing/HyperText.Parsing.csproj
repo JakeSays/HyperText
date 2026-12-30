@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
     <ItemGroup>
-        <ProjectReference Include="../Dom/Std.Html.Dom.csproj" />
+        <ProjectReference Include="../Dom/HyperText.Dom.csproj" />
     </ItemGroup>
 
     <ItemGroup>
@@ -8,9 +8,9 @@
     </ItemGroup>
 
     <ItemGroup>
-        <InternalsVisibleTo Include="Std.Html.Parsing.Tests" />
+        <InternalsVisibleTo Include="HyperText.Parsing.Tests" />
         <!-- The style engine reads the old attributes for colors and sizes. -->
-        <InternalsVisibleTo Include="Std.Html.Style" />
+        <InternalsVisibleTo Include="HyperText.Style" />
         <!-- The test application formats the source of messages. -->
         <InternalsVisibleTo Include="test-app" />
     </ItemGroup>

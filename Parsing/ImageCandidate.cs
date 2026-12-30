@@ -1,4 +1,4 @@
-namespace Std.Html.Parsing;
+namespace HyperText.Parsing;
 
 // One of the images that a "srcset" attribute offers for the same place.
 internal sealed class ImageCandidate

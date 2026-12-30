@@ -2,7 +2,7 @@ using System;
 using System.Collections.Immutable;
 using System.Diagnostics;
 
-namespace Std.Html.Dom.Events;
+namespace HyperText.Dom.Events;
 
 /// <summary>Something that happened, and that the listeners of an <see cref="EventTarget" /> learn about.</summary>
 public class Event

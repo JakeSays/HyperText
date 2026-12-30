@@ -4,7 +4,7 @@ using System.Threading.Tasks;
 using MailKit;
 using MailKit.Security;
 
-namespace Std.Html.MailDownloader;
+namespace HyperText.MailDownloader;
 
 // Downloads messages over one connection, and connects again when the connection is lost.
 internal sealed class DownloadWorker

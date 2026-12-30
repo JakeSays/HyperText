@@ -8,7 +8,7 @@ using System;
 using System.Globalization;
 using SkiaSharp;
 
-namespace Std.Html.Painting.Fonts.Windows;
+namespace HyperText.Painting.Fonts.Windows;
 
 // The fonts of Windows. Skia finds them with DirectWrite, and the rules around this search are those of Chrome.
 internal sealed class WindowsFonts : SystemFonts

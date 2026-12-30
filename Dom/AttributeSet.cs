@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Immutable;
 
-namespace Std.Html.Dom;
+namespace HyperText.Dom;
 
 /// <summary>The attributes of an element. Elements with equal attributes share one object.</summary>
 public sealed class AttributeSet

@@ -8,7 +8,7 @@ using System.Collections.Concurrent;
 using System.Collections.Frozen;
 using System.Collections.Generic;
 
-namespace Std.Html.Layout.Hyphenation;
+namespace HyperText.Layout.Hyphenation;
 
 // Finds the hyphenation patterns for the language of a text. Each file is only read when the first text needs it.
 internal static class HyphenationLanguages

@@ -1,7 +1,7 @@
 using System;
 using Xunit;
 
-namespace Std.Html.Benchmarks.Tests;
+namespace HyperText.Benchmarks.Tests;
 
 public sealed class BenchmarkOptionsTests
 {

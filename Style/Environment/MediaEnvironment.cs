@@ -1,4 +1,4 @@
-namespace Std.Html.Style.Environment;
+namespace HyperText.Style.Environment;
 
 // The device that shows the document, for media queries and units such as "vw". All sizes are in CSS pixels.
 internal sealed class MediaEnvironment

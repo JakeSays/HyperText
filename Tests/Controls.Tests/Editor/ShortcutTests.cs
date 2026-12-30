@@ -1,10 +1,10 @@
 using System.Threading.Tasks;
 using Avalonia.Input;
 using Avalonia.Interactivity;
-using Std.Html.Editing.Commands;
+using HyperText.Editing.Commands;
 using Xunit;
 
-namespace Std.Html.Controls.Tests.Editor;
+namespace HyperText.Controls.Tests.Editor;
 
 // The keys for commands on Windows and Linux
 public sealed class ShortcutTests

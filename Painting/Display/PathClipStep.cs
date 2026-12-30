@@ -1,7 +1,7 @@
 using System.Collections.Immutable;
-using Std.Html.Painting.Geometry;
+using HyperText.Painting.Geometry;
 
-namespace Std.Html.Painting.Display;
+namespace HyperText.Painting.Display;
 
 // Limits the next steps to the area inside of any of the paths.
 internal sealed class PathClipStep : PaintStep

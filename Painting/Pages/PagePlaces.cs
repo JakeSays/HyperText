@@ -7,19 +7,19 @@ using System;
 using System.Collections.Generic;
 using System.Numerics;
 using System.Runtime.CompilerServices;
-using Std.Html.Dom;
-using Std.Html.Dom.Svg;
-using Std.Html.Layout.Boxes;
-using Std.Html.Layout.Fragments;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Inline;
-using Std.Html.Layout.Positions;
-using Std.Html.Layout.Tables;
-using Std.Html.Painting.Geometry;
-using Std.Html.Painting.Planes;
-using Std.Html.Painting.Svg;
+using HyperText.Dom;
+using HyperText.Dom.Svg;
+using HyperText.Layout.Boxes;
+using HyperText.Layout.Fragments;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Inline;
+using HyperText.Layout.Positions;
+using HyperText.Layout.Tables;
+using HyperText.Painting.Geometry;
+using HyperText.Painting.Planes;
+using HyperText.Painting.Svg;
 
-namespace Std.Html.Painting.Pages;
+namespace HyperText.Painting.Pages;
 
 // The places of all elements and texts on a finished page, like those of "getClientRects" in browsers. Transformations count, in contrast to the places in
 // the layout. All of them are in pixels of the screen.

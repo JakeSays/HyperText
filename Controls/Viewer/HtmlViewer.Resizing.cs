@@ -7,22 +7,22 @@ using System.Globalization;
 using System.Numerics;
 using Avalonia;
 using Avalonia.Input;
-using Std.Html.Controls.Html;
-using Std.Html.Css;
-using Std.Html.Dom;
-using Std.Html.Dom.Elements;
-using Std.Html.Editing.Carets;
-using Std.Html.Editing.Formats;
-using Std.Html.Layout.Boxes;
-using Std.Html.Layout.Fragments;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Scrolling;
-using Std.Html.Layout.Styles;
-using Std.Html.Painting.Pages;
-using Std.Html.Painting.Scrolling;
-using Std.Html.Style;
+using HyperText.Controls.Html;
+using HyperText.Css;
+using HyperText.Dom;
+using HyperText.Dom.Elements;
+using HyperText.Editing.Carets;
+using HyperText.Editing.Formats;
+using HyperText.Layout.Boxes;
+using HyperText.Layout.Fragments;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Scrolling;
+using HyperText.Layout.Styles;
+using HyperText.Painting.Pages;
+using HyperText.Painting.Scrolling;
+using HyperText.Style;
 
-namespace Std.Html.Controls.Viewer;
+namespace HyperText.Controls.Viewer;
 
 // Changing the size of a box with the mouse, usually that of a text area. As in browsers, the new size becomes a part of the attribute "style".
 public sealed partial class HtmlViewer

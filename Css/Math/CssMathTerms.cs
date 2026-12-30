@@ -4,9 +4,9 @@
 // Modifications Copyright (c) Jake Helfert.
 
 using System.Collections.Generic;
-using Std.Html.Css.Syntax;
+using HyperText.Css.Syntax;
 
-namespace Std.Html.Css.Math;
+namespace HyperText.Css.Math;
 
 // Treats nested sums, or nested products, as one list of terms.
 internal static class CssMathTerms

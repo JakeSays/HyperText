@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace Std.Html.Dom.CustomElements;
+namespace HyperText.Dom.CustomElements;
 
 // The calls to custom elements that wait for the end of the current operation. The HTML Standard has one stack of queues for
 // all documents that belong together. Here, all documents of a thread share this object.

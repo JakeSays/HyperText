@@ -7,7 +7,7 @@ using System;
 using System.Collections.Immutable;
 using System.Numerics;
 
-namespace Std.Html.Painting.Geometry;
+namespace HyperText.Painting.Geometry;
 
 // Finds the smallest rectangle around a path. The points that only bend a curve do not count.
 internal sealed class PathBounds

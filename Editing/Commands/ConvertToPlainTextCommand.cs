@@ -1,10 +1,10 @@
 using System.Collections.Generic;
-using Std.Html.Dom;
-using Std.Html.Editing.History;
-using Std.Html.Editing.Output;
-using Std.Html.Parsing;
+using HyperText.Dom;
+using HyperText.Editing.History;
+using HyperText.Editing.Output;
+using HyperText.Parsing;
 
-namespace Std.Html.Editing.Commands;
+namespace HyperText.Editing.Commands;
 
 // Removes all formatting from the message. The caret stays in its line.
 internal sealed class ConvertToPlainTextCommand : ContentCommand

@@ -6,10 +6,10 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using Std.Html.Css;
-using Std.Html.Layout.Geometry;
+using HyperText.Css;
+using HyperText.Layout.Geometry;
 
-namespace Std.Html.Layout.Grids;
+namespace HyperText.Layout.Grids;
 
 // Finds the sizes of the rows or of the columns. See https://drafts.csswg.org/css-grid-2/#algo-track-sizing.
 internal sealed class TrackSizer

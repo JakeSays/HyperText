@@ -1,6 +1,6 @@
 using System;
 
-namespace Std.Html.Parsing;
+namespace HyperText.Parsing;
 
 // Guesses the encoding of a text by statistics, with the same result as the detector of Chromium.
 internal static class EncodingDetector

@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace Std.Html.Style.Animations.Timelines;
+namespace HyperText.Style.Animations.Timelines;
 
 // The states of all timelines after a layout. Several animations can follow the same one.
 internal sealed class TimelineReader

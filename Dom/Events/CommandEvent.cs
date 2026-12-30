@@ -1,4 +1,4 @@
-namespace Std.Html.Dom.Events;
+namespace HyperText.Dom.Events;
 
 /// <summary>The user pressed a button that has a command for another element.</summary>
 public class CommandEvent : Event

@@ -1,4 +1,4 @@
-namespace Std.Html.Dom.XPath;
+namespace HyperText.Dom.XPath;
 
 // The functions of XPath 1.0. The DOM Standard does not add any.
 internal enum XPathFunction

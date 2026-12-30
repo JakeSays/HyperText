@@ -2,9 +2,9 @@
 // Licensed under the MIT License.
 
 using System.Diagnostics.CodeAnalysis;
-using Std.Html.Idl.Text;
+using HyperText.Idl.Text;
 
-namespace Std.Html.Idl.Syntax;
+namespace HyperText.Idl.Syntax;
 
 /// <summary><c>ByteString</c>, <c>DOMString</c> or <c>USVString</c>.</summary>
 internal sealed class StringSyntax : TypeSyntax

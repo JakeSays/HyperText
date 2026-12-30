@@ -1,4 +1,4 @@
-namespace Std.Html.Painting.Boxes;
+namespace HyperText.Painting.Boxes;
 
 // The sides of a box in clockwise order
 internal enum BoxSide : byte

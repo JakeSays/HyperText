@@ -2,14 +2,14 @@ using System;
 using System.Collections.Generic;
 using System.Numerics;
 using System.Runtime.CompilerServices;
-using Std.Html.Dom;
-using Std.Html.Dom.Geometry;
-using Std.Html.Dom.Svg;
-using Std.Html.Layout.Geometry;
-using Std.Html.Painting.Geometry;
-using Std.Html.Style;
+using HyperText.Dom;
+using HyperText.Dom.Geometry;
+using HyperText.Dom.Svg;
+using HyperText.Layout.Geometry;
+using HyperText.Painting.Geometry;
+using HyperText.Style;
 
-namespace Std.Html.Painting.Svg;
+namespace HyperText.Painting.Svg;
 
 // Creates the nodes for the visible elements of an image.
 internal sealed class SvgTreeBuilder

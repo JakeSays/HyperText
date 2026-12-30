@@ -1,4 +1,4 @@
-namespace Std.Html.Dom.XPath;
+namespace HyperText.Dom.XPath;
 
 // Where a step of a path searches, seen from the context node.
 internal enum XPathAxis

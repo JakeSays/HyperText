@@ -6,7 +6,7 @@ using Avalonia.Media;
 using Avalonia.Threading;
 using Xunit;
 
-namespace Std.Html.Controls.Tests.Viewer;
+namespace HyperText.Controls.Tests.Viewer;
 
 // Boxes in the message with scroll bars of their own. The box is 200 pixels wide and 100 high, and contains three areas with this height. Its scroll bar is 15 pixels wide.
 // The two buttons have a length of 18 pixels. The thumb between them is 21 pixels long and can move by 43.

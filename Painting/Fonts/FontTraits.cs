@@ -1,10 +1,10 @@
 using System;
+using HyperText.Css;
+using HyperText.Css.Values;
+using HyperText.Style;
 using SkiaSharp;
-using Std.Html.Css;
-using Std.Html.Css.Values;
-using Std.Html.Style;
 
-namespace Std.Html.Painting.Fonts;
+namespace HyperText.Painting.Fonts;
 
 // The weight, the width and the slant that a style demands. Together with a family, they select a font.
 internal readonly struct FontTraits : IEquatable<FontTraits>

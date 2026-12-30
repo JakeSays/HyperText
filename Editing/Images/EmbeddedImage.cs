@@ -1,7 +1,7 @@
 using System;
 using System.Globalization;
 
-namespace Std.Html.Editing.Images;
+namespace HyperText.Editing.Images;
 
 /// <summary>
 /// A picture that is a part of a message. The HTML refers to it with the address <c>cid:</c> and the content ID, so the host has to send

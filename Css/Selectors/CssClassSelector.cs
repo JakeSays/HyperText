@@ -1,7 +1,7 @@
 using System.Text;
-using Std.Html.Css.Syntax;
+using HyperText.Css.Syntax;
 
-namespace Std.Html.Css.Selectors;
+namespace HyperText.Css.Selectors;
 
 // A selector such as ".button". In quirks mode, the comparison ignores the case.
 internal sealed class CssClassSelector : CssSimpleSelector

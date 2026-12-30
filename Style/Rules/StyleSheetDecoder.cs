@@ -1,8 +1,8 @@
 using System;
 using System.Text;
-using Std.Html.Parsing;
+using HyperText.Parsing;
 
-namespace Std.Html.Style.Rules;
+namespace HyperText.Style.Rules;
 
 // Finds the encoding of a style sheet, as the standard "CSS Syntax" describes it.
 internal static class StyleSheetDecoder

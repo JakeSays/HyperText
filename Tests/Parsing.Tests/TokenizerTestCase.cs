@@ -1,4 +1,4 @@
-namespace Std.Html.Parsing.Tests;
+namespace HyperText.Parsing.Tests;
 
 // One case of the html5lib tokenizer tests in one of its initial states.
 internal sealed class TokenizerTestCase

@@ -1,4 +1,4 @@
-namespace Std.Html.Editing.Commands;
+namespace HyperText.Editing.Commands;
 
 /// <summary>Something that a user can do with a message. The class <see cref="EditCommands"/> creates all commands.</summary>
 public abstract class EditCommand

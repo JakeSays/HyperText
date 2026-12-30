@@ -1,14 +1,14 @@
 using System.Collections.Generic;
 using System.Linq;
-using Std.Html.Css;
-using Std.Html.Layout.Fragments;
-using Std.Html.Layout.Inline;
-using Std.Html.Parsing;
-using Std.Html.Style;
-using Std.Html.Style.Environment;
+using HyperText.Css;
+using HyperText.Layout.Fragments;
+using HyperText.Layout.Inline;
+using HyperText.Parsing;
+using HyperText.Style;
+using HyperText.Style.Environment;
 using Xunit;
 
-namespace Std.Html.Layout.Tests;
+namespace HyperText.Layout.Tests;
 
 // Hebrew text in the order of the screen, as in very old messages. The first letter is on the left then.
 public sealed class VisualOrderTests

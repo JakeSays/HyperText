@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace Std.Html.Fuzzer;
+namespace HyperText.Fuzzer;
 
 // Changes the bytes of the input at random. All decisions come from the random number generator, so a generator with the
 // same start value produces the same input.

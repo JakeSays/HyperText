@@ -1,4 +1,4 @@
-namespace Std.Html.Layout.Geometry;
+namespace HyperText.Layout.Geometry;
 
 // An area in the coordinates of lines and blocks.
 internal struct LogicalRect

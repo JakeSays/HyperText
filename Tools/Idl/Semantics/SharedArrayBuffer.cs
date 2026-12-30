@@ -1,7 +1,7 @@
 // Copyright (c) Jake Helfert
 // Licensed under the MIT License.
 
-namespace Std.Html.Idl.Semantics;
+namespace HyperText.Idl.Semantics;
 
 /// <summary><c>SharedArrayBuffer</c>: raw bytes shareable between agents.</summary>
 internal sealed class SharedArrayBuffer : BufferType

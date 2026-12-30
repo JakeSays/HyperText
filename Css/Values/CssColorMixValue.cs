@@ -4,9 +4,9 @@
 // Modifications Copyright (c) Jake Helfert.
 
 using System.Text;
-using Std.Html.Css.Colors;
+using HyperText.Css.Colors;
 
-namespace Std.Html.Css.Values;
+namespace HyperText.Css.Values;
 
 // A mixture of two colors, such as "color-mix(in srgb, red 20%, blue)".
 internal sealed class CssColorMixValue : CssValue

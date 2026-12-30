@@ -1,4 +1,4 @@
-namespace Std.Html.Css.Math;
+namespace HyperText.Css.Math;
 
 // Where a calculation contains a keyword.
 internal enum CssMathKeywordKind : byte

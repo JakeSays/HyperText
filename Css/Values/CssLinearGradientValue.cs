@@ -6,10 +6,10 @@
 
 using System.Collections.Immutable;
 using System.Text;
-using Std.Html.Css.Colors;
-using Std.Html.Css.Syntax;
+using HyperText.Css.Colors;
+using HyperText.Css.Syntax;
 
-namespace Std.Html.Css.Values;
+namespace HyperText.Css.Values;
 
 // A gradient along a line, such as "linear-gradient(to right, red, blue)".
 internal sealed class CssLinearGradientValue : CssGradientValue

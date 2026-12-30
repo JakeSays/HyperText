@@ -1,7 +1,7 @@
 using System;
 using System.Numerics;
 
-namespace Std.Html.Painting.Images.Avif;
+namespace HyperText.Painting.Images.Avif;
 
 // Reads the rows of a picture in the size of another one. The results are mixtures of the closest pixels.
 internal sealed class ScaledRows

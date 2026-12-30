@@ -1,9 +1,9 @@
 using System.Numerics;
-using Std.Html.Painting.Pages;
-using Std.Html.Painting.Tests.Boxes;
+using HyperText.Painting.Pages;
+using HyperText.Painting.Tests.Boxes;
 using Xunit;
 
-namespace Std.Html.Painting.Tests.Planes;
+namespace HyperText.Painting.Tests.Planes;
 
 // What is under the mouse if boxes are in front of the page or behind it
 public sealed class PlaneHitTests

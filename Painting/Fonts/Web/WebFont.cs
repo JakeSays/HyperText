@@ -1,14 +1,14 @@
 using System;
 using System.Collections.Immutable;
 using HarfBuzzSharp;
-using Std.Html.Css;
-using Std.Html.Css.Rules;
-using Std.Html.Css.Values;
-using Std.Html.Dom;
-using Std.Html.Dom.Addresses;
-using Std.Html.Style;
+using HyperText.Css;
+using HyperText.Css.Rules;
+using HyperText.Css.Values;
+using HyperText.Dom;
+using HyperText.Dom.Addresses;
+using HyperText.Style;
 
-namespace Std.Html.Painting.Fonts.Web;
+namespace HyperText.Painting.Fonts.Web;
 
 // A rule "@font-face": the files of a font, and what it is for
 internal sealed class WebFont

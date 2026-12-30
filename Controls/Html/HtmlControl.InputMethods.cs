@@ -1,7 +1,7 @@
 using System.Text;
 using Avalonia;
 
-namespace Std.Html.Controls.Html;
+namespace HyperText.Controls.Html;
 
 // Input methods, for example for Japanese. They replace the text at the caret until the user confirms it. The editor uses this for the message, and the viewer for text fields.
 public abstract partial class HtmlControl

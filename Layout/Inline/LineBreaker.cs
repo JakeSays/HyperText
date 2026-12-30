@@ -6,19 +6,19 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
-using Std.Html.Css;
-using Std.Html.Layout.Columns;
-using Std.Html.Layout.Constraints;
-using Std.Html.Layout.Floats;
-using Std.Html.Layout.Fragmentation;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Hyphenation;
-using Std.Html.Layout.Ruby;
-using Std.Html.Layout.Styles;
-using Std.Html.Layout.Text;
-using Std.Html.Style;
+using HyperText.Css;
+using HyperText.Layout.Columns;
+using HyperText.Layout.Constraints;
+using HyperText.Layout.Floats;
+using HyperText.Layout.Fragmentation;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Hyphenation;
+using HyperText.Layout.Ruby;
+using HyperText.Layout.Styles;
+using HyperText.Layout.Text;
+using HyperText.Style;
 
-namespace Std.Html.Layout.Inline;
+namespace HyperText.Layout.Inline;
 
 // Fills lines with the content of a block, one after the other.
 internal sealed partial class LineBreaker

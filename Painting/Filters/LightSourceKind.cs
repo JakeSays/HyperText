@@ -1,4 +1,4 @@
-namespace Std.Html.Painting.Filters;
+namespace HyperText.Painting.Filters;
 
 internal enum LightSourceKind
 {

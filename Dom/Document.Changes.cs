@@ -1,11 +1,11 @@
 using System;
 using System.Collections.Generic;
 using System.Collections.Immutable;
-using Std.Html.Dom.CustomElements;
-using Std.Html.Dom.Elements;
-using Std.Html.Dom.Selection;
+using HyperText.Dom.CustomElements;
+using HyperText.Dom.Elements;
+using HyperText.Dom.Selection;
 
-namespace Std.Html.Dom;
+namespace HyperText.Dom;
 
 // What a document does when any of its nodes changes: it updates ranges, tells its observers and creates the records of
 // mutation observers.

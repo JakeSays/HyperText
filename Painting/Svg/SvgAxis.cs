@@ -1,4 +1,4 @@
-namespace Std.Html.Painting.Svg;
+namespace HyperText.Painting.Svg;
 
 // What a percentage in SVG relates to.
 internal enum SvgAxis

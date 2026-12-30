@@ -1,6 +1,6 @@
 using System;
 
-namespace Std.Html.Dom.Geometry;
+namespace HyperText.Dom.Geometry;
 
 /// <summary>A place in a plane or in space.</summary>
 public readonly struct DomPoint : IEquatable<DomPoint>

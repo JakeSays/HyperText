@@ -1,6 +1,6 @@
 using Xunit;
 
-namespace Std.Html.Layout.Tests;
+namespace HyperText.Layout.Tests;
 
 // Single rules for special elements and values that random documents hardly ever contain
 public sealed class BoxRuleTests

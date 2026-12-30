@@ -2,7 +2,7 @@ using System;
 using System.IO;
 using System.Threading.Tasks;
 
-namespace Std.Html.MailDownloader;
+namespace HyperText.MailDownloader;
 
 internal sealed class MessageStore
 {

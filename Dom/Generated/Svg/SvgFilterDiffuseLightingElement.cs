@@ -1,6 +1,6 @@
 // CodeGenerator produced this file from filter-effects.idl and ElementClasses.txt. Change them and run the tool again.
 
-namespace Std.Html.Dom.Svg;
+namespace HyperText.Dom.Svg;
 
 /// <summary>A step of a filter that illuminates an image like a dull surface.</summary>
 public sealed partial class SvgFilterDiffuseLightingElement : SvgFilterPrimitiveElement

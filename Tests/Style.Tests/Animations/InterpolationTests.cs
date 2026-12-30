@@ -1,6 +1,6 @@
 using Xunit;
 
-namespace Std.Html.Style.Tests.Animations;
+namespace HyperText.Style.Tests.Animations;
 
 // Values between two others. The expected ones are those of Chromium.
 public sealed class InterpolationTests

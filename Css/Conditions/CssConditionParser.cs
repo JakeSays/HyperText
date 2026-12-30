@@ -5,9 +5,9 @@
 
 using System;
 using System.Collections.Immutable;
-using Std.Html.Css.Syntax;
+using HyperText.Css.Syntax;
 
-namespace Std.Html.Css.Conditions;
+namespace HyperText.Css.Conditions;
 
 // Reads the words "not", "and" and "or" with their parentheses. The derived classes read what is inside. A result of null
 // means that there is an error, and then the stream can be anywhere in the condition.

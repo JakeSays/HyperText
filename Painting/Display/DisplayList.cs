@@ -1,6 +1,6 @@
 using System.Collections.Immutable;
 
-namespace Std.Html.Painting.Display;
+namespace HyperText.Painting.Display;
 
 // Everything that is visible of a document, in the order of drawing. Building it once keeps the order in one place.
 internal sealed class DisplayList

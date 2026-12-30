@@ -18,7 +18,7 @@ using System.Buffers;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace Std.Html.Parsing;
+namespace HyperText.Parsing;
 
 // One search through a text. It looks for pairs of bytes that say something about the encoding, and stops as soon as
 // there is a clear winner.

@@ -1,12 +1,12 @@
 using System;
 using System.Collections.Generic;
-using Std.Html.Dom;
-using Std.Html.Editing.Cleaning;
-using Std.Html.Editing.Content;
-using Std.Html.Editing.Formats;
-using Std.Html.Editing.Paragraphs;
+using HyperText.Dom;
+using HyperText.Editing.Cleaning;
+using HyperText.Editing.Content;
+using HyperText.Editing.Formats;
+using HyperText.Editing.Paragraphs;
 
-namespace Std.Html.Editing.Email;
+namespace HyperText.Editing.Email;
 
 // Creates the text of a reply or of a forwarded message from the clean copy of the original.
 internal static class ReplyMarkup

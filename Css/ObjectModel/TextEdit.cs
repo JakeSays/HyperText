@@ -1,6 +1,6 @@
-using Std.Html.Css.Syntax;
+using HyperText.Css.Syntax;
 
-namespace Std.Html.Css.ObjectModel;
+namespace HyperText.Css.ObjectModel;
 
 // Replaces a part of a text. An empty range inserts something.
 internal readonly struct TextEdit

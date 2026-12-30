@@ -5,9 +5,9 @@
 
 using System;
 using System.Collections.Generic;
-using Std.Html.Layout.Geometry;
+using HyperText.Layout.Geometry;
 
-namespace Std.Html.Layout.Flexbox;
+namespace HyperText.Layout.Flexbox;
 
 // Divides the items of a flexbox into lines.
 internal static class FlexLineBreaker

@@ -1,4 +1,4 @@
-namespace Std.Html.Controls.Html;
+namespace HyperText.Controls.Html;
 
 /// <summary>The colors that the user prefers. Messages can have a design for each of them.</summary>
 public enum ColorScheme

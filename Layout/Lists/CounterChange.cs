@@ -1,8 +1,8 @@
 using System.Collections.Generic;
-using Std.Html.Css.Values;
-using Std.Html.Style;
+using HyperText.Css.Values;
+using HyperText.Style;
 
-namespace Std.Html.Layout.Lists;
+namespace HyperText.Layout.Lists;
 
 // Everything that an element does to one counter: the properties "counter-reset", "counter-increment" and "counter-set".
 internal sealed class CounterChange

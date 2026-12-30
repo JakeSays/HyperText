@@ -1,10 +1,10 @@
 using System.Collections.Generic;
 using System.Text;
-using Std.Html.Dom;
-using Std.Html.Editing.Content;
-using Std.Html.Parsing;
+using HyperText.Dom;
+using HyperText.Editing.Content;
+using HyperText.Parsing;
 
-namespace Std.Html.Editing.Cleaning;
+namespace HyperText.Editing.Cleaning;
 
 // Creates the text of a document for the editor.
 internal static class DocumentMarkup

@@ -4,11 +4,11 @@
 // Modifications Copyright (c) Jake Helfert.
 
 using System;
-using Std.Html.Css.Properties;
-using Std.Html.Css.Values;
-using Std.Html.Layout.Geometry;
+using HyperText.Css.Properties;
+using HyperText.Css.Values;
+using HyperText.Layout.Geometry;
 
-namespace Std.Html.Layout.Styles;
+namespace HyperText.Layout.Styles;
 
 // The ratio between the width and the height of a box, as two sizes. A ratio with a zero does not count.
 internal static class AspectRatio

@@ -4,7 +4,7 @@ using System.Collections.Immutable;
 using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 
-namespace Std.Html.Fuzzer;
+namespace HyperText.Fuzzer;
 
 internal sealed class FuzzerOptions
 {

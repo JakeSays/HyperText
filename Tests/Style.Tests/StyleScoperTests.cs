@@ -1,12 +1,12 @@
 using System.Linq;
-using Std.Html.Dom;
-using Std.Html.Parsing;
-using Std.Html.Style.Environment;
-using Std.Html.Style.Scoping;
-using Std.Html.Style.Selectors;
+using HyperText.Dom;
+using HyperText.Parsing;
+using HyperText.Style.Environment;
+using HyperText.Style.Scoping;
+using HyperText.Style.Selectors;
 using Xunit;
 
-namespace Std.Html.Style.Tests;
+namespace HyperText.Style.Tests;
 
 public sealed class StyleScoperTests
 {

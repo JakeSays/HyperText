@@ -1,6 +1,6 @@
 using System.Threading;
 
-namespace Std.Html.Fuzzer;
+namespace HyperText.Fuzzer;
 
 // The input of one run of a parser, together with the checks for the result.
 internal abstract class FuzzCase

@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Text;
 
-namespace Std.Html.Parsing.Tests;
+namespace HyperText.Parsing.Tests;
 
 // Reads the tree construction format of html5lib: sections that start with a line such as "#data", and an empty line
 // between two cases.

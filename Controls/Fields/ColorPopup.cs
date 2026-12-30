@@ -8,11 +8,11 @@ using Avalonia.Controls.Primitives;
 using Avalonia.Input;
 using Avalonia.Layout;
 using Avalonia.Media;
-using Std.Html.Controls.Html;
-using Std.Html.Painting.Display;
-using Std.Html.Style.Values;
+using HyperText.Controls.Html;
+using HyperText.Painting.Display;
+using HyperText.Style.Values;
 
-namespace Std.Html.Controls.Fields;
+namespace HyperText.Controls.Fields;
 
 // Lets the user choose a color: from a palette, with sliders, or as a hexadecimal number.
 internal sealed class ColorPopup

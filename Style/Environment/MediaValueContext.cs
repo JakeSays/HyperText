@@ -1,10 +1,10 @@
-using Std.Html.Css;
-using Std.Html.Css.Colors;
-using Std.Html.Css.Math;
-using Std.Html.Css.Syntax;
-using Std.Html.Css.Values;
+using HyperText.Css;
+using HyperText.Css.Colors;
+using HyperText.Css.Math;
+using HyperText.Css.Syntax;
+using HyperText.Css.Values;
 
-namespace Std.Html.Style.Environment;
+namespace HyperText.Style.Environment;
 
 // The values in media queries. They do not belong to an element, so units such as "em" relate to the settings of the user.
 internal sealed class MediaValueContext : CssValueContext

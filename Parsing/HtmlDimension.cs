@@ -1,4 +1,4 @@
-namespace Std.Html.Parsing;
+namespace HyperText.Parsing;
 
 // The value of an old attribute such as width.
 internal readonly struct HtmlDimension

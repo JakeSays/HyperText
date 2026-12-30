@@ -1,8 +1,8 @@
 using System.Collections.Immutable;
-using Std.Html.Css.Properties;
-using Std.Html.Layout.Geometry;
+using HyperText.Css.Properties;
+using HyperText.Layout.Geometry;
 
-namespace Std.Html.Layout.Inline;
+namespace HyperText.Layout.Inline;
 
 // Neighboring lines from an earlier layout that a block uses again as a whole.
 internal sealed class LineGroup

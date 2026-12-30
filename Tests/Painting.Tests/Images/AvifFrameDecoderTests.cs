@@ -4,12 +4,12 @@ using System.IO;
 using System.IO.Compression;
 using System.Linq;
 using System.Text;
+using HyperText.Painting.Images;
+using HyperText.Painting.Images.Avif;
 using SkiaSharp;
-using Std.Html.Painting.Images;
-using Std.Html.Painting.Images.Avif;
 using Xunit;
 
-namespace Std.Html.Painting.Tests.Images;
+namespace HyperText.Painting.Tests.Images;
 
 // The sample "quarters" has 32 pixels on each side: red and green above blue and white. All others have 16 pixels on each side.
 public sealed class AvifFrameDecoderTests

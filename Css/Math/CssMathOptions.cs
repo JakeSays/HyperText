@@ -1,6 +1,6 @@
 using System;
 
-namespace Std.Html.Css.Math;
+namespace HyperText.Css.Math;
 
 // What a calculation can contain in addition to numbers and lengths. That depends on the property.
 [Flags]

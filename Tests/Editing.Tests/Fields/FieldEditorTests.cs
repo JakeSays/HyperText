@@ -1,10 +1,10 @@
-using Std.Html.Dom.Elements;
-using Std.Html.Editing.Carets;
-using Std.Html.Editing.Fields;
-using Std.Html.Parsing;
+using HyperText.Dom.Elements;
+using HyperText.Editing.Carets;
+using HyperText.Editing.Fields;
+using HyperText.Parsing;
 using Xunit;
 
-namespace Std.Html.Editing.Tests.Fields;
+namespace HyperText.Editing.Tests.Fields;
 
 // Typing into a text field that is not on the screen
 public sealed class FieldEditorTests

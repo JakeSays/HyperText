@@ -1,8 +1,8 @@
 using System.Collections.Immutable;
-using Std.Html.Css.Properties;
-using Std.Html.Css.Syntax;
+using HyperText.Css.Properties;
+using HyperText.Css.Syntax;
 
-namespace Std.Html.Css.Rules;
+namespace HyperText.Css.Rules;
 
 // Declarations inside of another rule that do not have selectors of their own. They apply to the elements of the rule around
 // them, or to the root of the scope.

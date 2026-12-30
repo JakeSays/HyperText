@@ -1,12 +1,12 @@
 using System;
 using System.Collections.Immutable;
 using System.Linq;
-using Std.Html.Css;
-using Std.Html.Css.Properties;
-using Std.Html.Css.Values;
-using Std.Html.Dom;
+using HyperText.Css;
+using HyperText.Css.Properties;
+using HyperText.Css.Values;
+using HyperText.Dom;
 
-namespace Std.Html.Style.Anchors;
+namespace HyperText.Style.Anchors;
 
 // Another position for a box that does not fit into its container at the first one
 internal sealed class PositionFallback : IEquatable<PositionFallback>

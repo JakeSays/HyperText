@@ -26,10 +26,10 @@
 // OF THE POSSIBILITY OF SUCH DAMAGE.
 // Modifications Copyright (c) Jake Helfert.
 
-using Std.Html.Layout.Floats;
-using Std.Html.Layout.Geometry;
+using HyperText.Layout.Floats;
+using HyperText.Layout.Geometry;
 
-namespace Std.Html.Painting.Floats;
+namespace HyperText.Painting.Floats;
 
 // The shape of a picture, or of a path that is too complex for a calculation
 internal sealed class PixelShape : FloatShape

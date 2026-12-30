@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Threading;
 
-namespace Std.Html.Dom;
+namespace HyperText.Dom;
 
 /// <summary>
 /// Collects changes below chosen nodes, and reports them together from the <see cref="MicrotaskQueue" /> of the document.

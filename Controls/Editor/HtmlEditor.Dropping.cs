@@ -7,17 +7,17 @@ using Avalonia.Input;
 using Avalonia.Layout;
 using Avalonia.Media.Imaging;
 using Avalonia.Platform.Storage;
-using Std.Html.Controls.Clipboard;
-using Std.Html.Controls.Html;
-using Std.Html.Dom;
-using Std.Html.Editing.Carets;
-using Std.Html.Editing.Cleaning;
-using Std.Html.Editing.Commands;
-using Std.Html.Editing.Images;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Positions;
+using HyperText.Controls.Clipboard;
+using HyperText.Controls.Html;
+using HyperText.Dom;
+using HyperText.Editing.Carets;
+using HyperText.Editing.Cleaning;
+using HyperText.Editing.Commands;
+using HyperText.Editing.Images;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Positions;
 
-namespace Std.Html.Controls.Editor;
+namespace HyperText.Controls.Editor;
 
 // Dropping content into the document
 public partial class HtmlEditor

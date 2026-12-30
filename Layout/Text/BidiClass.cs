@@ -1,4 +1,4 @@
-namespace Std.Html.Layout.Text;
+namespace HyperText.Layout.Text;
 
 // The bidirectional classes of Unicode.
 internal enum BidiClass : byte

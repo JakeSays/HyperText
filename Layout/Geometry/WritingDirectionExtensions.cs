@@ -1,7 +1,7 @@
-using Std.Html.Css;
-using Std.Html.Css.Properties;
+using HyperText.Css;
+using HyperText.Css.Properties;
 
-namespace Std.Html.Layout.Geometry;
+namespace HyperText.Layout.Geometry;
 
 // Translates between the coordinates of lines and blocks and those of the screen.
 internal static class WritingDirectionExtensions

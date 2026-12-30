@@ -1,4 +1,4 @@
-namespace Std.Html.Dom.CustomElements;
+namespace HyperText.Dom.CustomElements;
 
 /// <summary>How <see cref="Document.ImportNode(Node, ImportNodeOptions)" /> copies a node.</summary>
 public sealed class ImportNodeOptions

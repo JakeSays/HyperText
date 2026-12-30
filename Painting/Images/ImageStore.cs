@@ -2,17 +2,17 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Threading;
-using Std.Html.Css;
-using Std.Html.Css.Values;
-using Std.Html.Dom;
-using Std.Html.Dom.Addresses;
-using Std.Html.Dom.Elements;
-using Std.Html.Layout.Boxes;
-using Std.Html.Painting.Backgrounds;
-using Std.Html.Style;
-using Std.Html.Style.Images;
+using HyperText.Css;
+using HyperText.Css.Values;
+using HyperText.Dom;
+using HyperText.Dom.Addresses;
+using HyperText.Dom.Elements;
+using HyperText.Layout.Boxes;
+using HyperText.Painting.Backgrounds;
+using HyperText.Style;
+using HyperText.Style.Images;
 
-namespace Std.Html.Painting.Images;
+namespace HyperText.Painting.Images;
 
 // The images of a document. The store never loads anything: it lists the addresses that are missing, and the host adds them.
 internal sealed class ImageStore : ImageProvider

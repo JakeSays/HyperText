@@ -1,6 +1,6 @@
 using System.Numerics;
 
-namespace Std.Html.Painting.Display;
+namespace HyperText.Painting.Display;
 
 // Moves, scales or rotates the next steps.
 internal sealed class TransformStep : PaintStep

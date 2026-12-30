@@ -1,12 +1,12 @@
 using System;
 using System.Collections.Generic;
 using System.Text;
-using Std.Html.Css.Syntax;
-using Std.Html.Dom;
-using Std.Html.Dom.Elements;
-using Std.Html.Dom.Svg;
+using HyperText.Css.Syntax;
+using HyperText.Dom;
+using HyperText.Dom.Elements;
+using HyperText.Dom.Svg;
 
-namespace Std.Html.Editing.Images;
+namespace HyperText.Editing.Images;
 
 // Finds the addresses of all pictures in the content of a message: in elements, in old attributes, and in styles.
 internal static class ImageAddresses

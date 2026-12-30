@@ -1,8 +1,8 @@
 using System;
 using System.Globalization;
-using Std.Html.Dom;
+using HyperText.Dom;
 
-namespace Std.Html.Parsing;
+namespace HyperText.Parsing;
 
 // Parses the size attribute of <font> by the rules of the HTML Standard. The result is a step from 1 to 7.
 internal static class LegacyFontSizeParser

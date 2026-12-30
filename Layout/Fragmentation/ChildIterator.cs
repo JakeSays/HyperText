@@ -5,9 +5,9 @@
 
 using System.Collections.Generic;
 using System.Collections.Immutable;
-using Std.Html.Layout.Boxes;
+using HyperText.Layout.Boxes;
 
-namespace Std.Html.Layout.Fragmentation;
+namespace HyperText.Layout.Fragmentation;
 
 // Goes over the children of a block. After a break, those that continue come first, and then those that did not start yet.
 internal struct ChildIterator

@@ -1,6 +1,6 @@
 using System;
 
-namespace Std.Html.Style.Containers;
+namespace HyperText.Style.Containers;
 
 // What the function "scroll-state()" can test about a container
 internal readonly struct ContainerScrolling : IEquatable<ContainerScrolling>

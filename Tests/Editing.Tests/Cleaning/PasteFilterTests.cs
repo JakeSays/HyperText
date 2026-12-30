@@ -1,8 +1,8 @@
-using Std.Html.Editing.Cleaning;
-using Std.Html.Parsing;
+using HyperText.Editing.Cleaning;
+using HyperText.Parsing;
 using Xunit;
 
-namespace Std.Html.Editing.Tests.Cleaning;
+namespace HyperText.Editing.Tests.Cleaning;
 
 public sealed class PasteFilterTests
 {

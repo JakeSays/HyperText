@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 
-namespace Std.Html.CodeGenerator;
+namespace HyperText.CodeGenerator;
 
 // Generates the class with the tables of the encodings that have one byte per character.
 internal sealed class SingleByteIndexGenerator
@@ -25,7 +25,7 @@ internal sealed class SingleByteIndexGenerator
         source.AppendEmptyLine();
         source.AppendLine("using System;");
         source.AppendEmptyLine();
-        source.AppendLine("namespace Std.Html.Parsing;");
+        source.AppendLine("namespace HyperText.Parsing;");
         source.AppendEmptyLine();
         source.AppendLine("internal static class SingleByteIndexes");
         source.OpenBlock();

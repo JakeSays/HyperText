@@ -1,9 +1,9 @@
 using System.Numerics;
-using Std.Html.Painting.Pages;
-using Std.Html.Painting.Tests.Boxes;
+using HyperText.Painting.Pages;
+using HyperText.Painting.Tests.Boxes;
 using Xunit;
 
-namespace Std.Html.Painting.Tests.Effects;
+namespace HyperText.Painting.Tests.Effects;
 
 // Masks and lines of the shapes in SVG images
 public sealed class ShapeEffectTests

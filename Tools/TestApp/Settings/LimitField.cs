@@ -1,7 +1,7 @@
 using System;
 using Avalonia.Controls;
 
-namespace Std.Html.TestApp.Settings;
+namespace HyperText.TestApp.Settings;
 
 // The field for one of the limits. If it is empty, the limit has its earlier value.
 internal sealed class LimitField

@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace Std.Html.Dom;
+namespace HyperText.Dom;
 
 // Keeps one object for each different set of attributes in a document.
 internal sealed class SharedAttributeSets

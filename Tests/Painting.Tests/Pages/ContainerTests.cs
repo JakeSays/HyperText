@@ -1,13 +1,13 @@
 using System;
-using Std.Html.Dom;
-using Std.Html.Layout.Geometry;
-using Std.Html.Painting.Pages;
-using Std.Html.Parsing;
-using Std.Html.Style;
-using Std.Html.Style.Environment;
+using HyperText.Dom;
+using HyperText.Layout.Geometry;
+using HyperText.Painting.Pages;
+using HyperText.Parsing;
+using HyperText.Style;
+using HyperText.Style.Environment;
 using Xunit;
 
-namespace Std.Html.Painting.Tests.Pages;
+namespace HyperText.Painting.Tests.Pages;
 
 // Styles that depend on the size of an element around them
 public sealed class ContainerTests

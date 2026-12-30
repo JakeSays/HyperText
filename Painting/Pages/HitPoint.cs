@@ -7,11 +7,11 @@ using System;
 using System.Collections.Immutable;
 using System.Linq;
 using System.Numerics;
-using Std.Html.Painting.Geometry;
-using Std.Html.Painting.Planes;
-using Std.Html.Painting.Skia;
+using HyperText.Painting.Geometry;
+using HyperText.Painting.Planes;
+using HyperText.Painting.Skia;
 
-namespace Std.Html.Painting.Pages;
+namespace HyperText.Painting.Pages;
 
 // The place of the mouse. It covers a whole pixel of the screen, which can have any size inside of a transformed box.
 internal sealed class HitPoint

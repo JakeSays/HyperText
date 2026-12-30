@@ -4,10 +4,10 @@ using System.Collections.Immutable;
 using System.Globalization;
 using System.Text;
 using System.Threading;
+using HyperText.Painting.Fonts.Files;
 using SkiaSharp;
-using Std.Html.Painting.Fonts.Files;
 
-namespace Std.Html.Painting.Fonts.Web;
+namespace HyperText.Painting.Fonts.Web;
 
 // A font for a style sheet, which the host has delivered or which is installed. A variable font creates another font for each combination of
 // its axes, because Skia cannot change them.

@@ -1,4 +1,4 @@
-namespace Std.Html.Dom.Forms;
+namespace HyperText.Dom.Forms;
 
 // The messages about wrong values in form fields. An application in another language replaces them.
 internal sealed class ValidationTexts

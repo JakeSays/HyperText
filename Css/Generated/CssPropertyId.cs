@@ -1,6 +1,6 @@
 // CodeGenerator produced this file from CssLonghands.txt. Change that file and run the tool again.
 
-namespace Std.Html.Css;
+namespace HyperText.Css;
 
 // The properties with a value of their own come first. The shorthands follow.
 internal enum CssPropertyId : ushort

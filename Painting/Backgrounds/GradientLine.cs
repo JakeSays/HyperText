@@ -1,6 +1,6 @@
 using System.Numerics;
 
-namespace Std.Html.Painting.Backgrounds;
+namespace HyperText.Painting.Backgrounds;
 
 // The line of a linear gradient. The first color is at its start, and the last one at its end.
 internal readonly struct GradientLine

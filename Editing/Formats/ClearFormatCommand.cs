@@ -1,6 +1,6 @@
-using Std.Html.Editing.Commands;
+using HyperText.Editing.Commands;
 
-namespace Std.Html.Editing.Formats;
+namespace HyperText.Editing.Formats;
 
 // Removes all formats from the selected text.
 internal sealed class ClearFormatCommand : ContentCommand

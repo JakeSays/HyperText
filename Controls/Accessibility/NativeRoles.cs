@@ -1,14 +1,14 @@
 using System;
 using System.Globalization;
 using Avalonia.Automation.Peers;
-using Std.Html.Dom;
-using Std.Html.Dom.Elements;
-using Std.Html.Dom.Forms;
-using Std.Html.Dom.MathMl;
-using Std.Html.Dom.Svg;
-using Std.Html.Layout.Boxes;
+using HyperText.Dom;
+using HyperText.Dom.Elements;
+using HyperText.Dom.Forms;
+using HyperText.Dom.MathMl;
+using HyperText.Dom.Svg;
+using HyperText.Layout.Boxes;
 
-namespace Std.Html.Controls.Accessibility;
+namespace HyperText.Controls.Accessibility;
 
 // The meaning that elements have because of their tag. The standard "HTML Accessibility API Mappings" describes it.
 internal static class NativeRoles

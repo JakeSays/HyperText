@@ -5,7 +5,7 @@
 
 using System.Text;
 
-namespace Std.Html.Layout.Text;
+namespace HyperText.Layout.Text;
 
 // The italic letters that Unicode has for formulas. A variable such as "x" uses them instead of an italic font.
 internal static class ItalicLetters

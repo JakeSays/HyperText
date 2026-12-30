@@ -1,4 +1,4 @@
-namespace Std.Html.Painting.Fonts;
+namespace HyperText.Painting.Fonts;
 
 // Which fonts a character can use that is both a simple sign and a colorful picture. An invisible selector after it can choose one of them, and
 // the style is for all others.

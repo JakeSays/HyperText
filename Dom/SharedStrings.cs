@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace Std.Html.Dom;
+namespace HyperText.Dom;
 
 // Keeps one string for each different text in a document. Attribute values and white space repeat a lot in email.
 internal sealed class SharedStrings

@@ -1,8 +1,8 @@
 using System.Collections.Immutable;
 using System.Text;
-using Std.Html.Css.Syntax;
+using HyperText.Css.Syntax;
 
-namespace Std.Html.Css.Values;
+namespace HyperText.Css.Values;
 
 // Where the data of a font is: "url(font.woff2) format('woff2')" or "local('Arial')".
 internal sealed class CssFontSourceValue : CssValue

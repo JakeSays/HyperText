@@ -1,7 +1,7 @@
-using Std.Html.Css.Selectors;
+using HyperText.Css.Selectors;
 using Xunit;
 
-namespace Std.Html.Style.Tests;
+namespace HyperText.Style.Tests;
 
 public sealed class PseudoElementTests
 {

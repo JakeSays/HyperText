@@ -1,8 +1,8 @@
-using Std.Html.Dom;
-using Std.Html.Fuzzer;
+using HyperText.Dom;
+using HyperText.Fuzzer;
 using Xunit;
 
-namespace Std.Html.Parsing.Tests;
+namespace HyperText.Parsing.Tests;
 
 internal static class TreeCheck
 {

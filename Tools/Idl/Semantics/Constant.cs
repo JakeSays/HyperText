@@ -1,14 +1,14 @@
 // Copyright (c) Jake Helfert
 // Licensed under the MIT License.
 
-using Std.Html.Idl.Text;
+using HyperText.Idl.Text;
 
-namespace Std.Html.Idl.Semantics;
+namespace HyperText.Idl.Semantics;
 
 /// <summary>
 /// A compile-time value: what a <c>const</c> member is set to, and what a dictionary member or
 /// optional argument defaults to. The semantic counterpart of <c>LiteralSyntax</c>, so that nothing
-/// outside a <c>Location</c> hands a caller anything from <c>Std.Html.Idl.Syntax</c>.
+/// outside a <c>Location</c> hands a caller anything from <c>HyperText.Idl.Syntax</c>.
 /// </summary>
 /// <remarks>
 /// Wider than the grammar's <c>ConstValue</c>, which admits only booleans, floats and integers. The

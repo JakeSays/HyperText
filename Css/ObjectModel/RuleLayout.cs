@@ -1,7 +1,7 @@
-using Std.Html.Css.Rules;
-using Std.Html.Css.Syntax;
+using HyperText.Css.Rules;
+using HyperText.Css.Syntax;
 
-namespace Std.Html.Css.ObjectModel;
+namespace HyperText.Css.ObjectModel;
 
 // The places of the parts of a rule in the text: "@name prelude { block }".
 internal readonly struct RuleLayout

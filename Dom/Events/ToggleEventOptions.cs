@@ -1,4 +1,4 @@
-namespace Std.Html.Dom.Events;
+namespace HyperText.Dom.Events;
 
 /// <summary>The properties of a new <see cref="ToggleEvent" />.</summary>
 public sealed class ToggleEventOptions : EventOptions

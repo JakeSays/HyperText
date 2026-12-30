@@ -2,7 +2,7 @@ using System;
 using System.Buffers;
 using System.Text;
 
-namespace Std.Html.Parsing;
+namespace HyperText.Parsing;
 
 // Encodes a text that arrives in several parts, for .NET's class Encoder.
 internal sealed class WebEncoder : Encoder

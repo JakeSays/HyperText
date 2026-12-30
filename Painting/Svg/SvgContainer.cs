@@ -1,11 +1,11 @@
 using System.Collections.Generic;
 using System.Numerics;
-using Std.Html.Css;
-using Std.Html.Dom.Svg;
-using Std.Html.Painting.Geometry;
-using Std.Html.Style;
+using HyperText.Css;
+using HyperText.Dom.Svg;
+using HyperText.Painting.Geometry;
+using HyperText.Style;
 
-namespace Std.Html.Painting.Svg;
+namespace HyperText.Painting.Svg;
 
 // An element with other shapes in it: a group, a link, a copy with "use", or an image with coordinates of its own.
 internal class SvgContainer : SvgNode

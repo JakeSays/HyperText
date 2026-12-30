@@ -1,6 +1,6 @@
 using MailKit;
 
-namespace Std.Html.MailDownloader;
+namespace HyperText.MailDownloader;
 
 internal sealed class MessageReference
 {

@@ -1,21 +1,21 @@
 using System;
 using System.Collections.Generic;
 using System.Collections.Immutable;
-using Std.Html.Css;
-using Std.Html.Css.Properties;
-using Std.Html.Css.Rules;
-using Std.Html.Css.Selectors;
-using Std.Html.Css.Syntax;
-using Std.Html.Css.Values;
-using Std.Html.Dom;
-using Std.Html.Dom.Elements;
-using Std.Html.Style.Attributes;
-using Std.Html.Style.Containers;
-using Std.Html.Style.Images;
-using Std.Html.Style.Rules;
-using Std.Html.Style.Selectors;
+using HyperText.Css;
+using HyperText.Css.Properties;
+using HyperText.Css.Rules;
+using HyperText.Css.Selectors;
+using HyperText.Css.Syntax;
+using HyperText.Css.Values;
+using HyperText.Dom;
+using HyperText.Dom.Elements;
+using HyperText.Style.Attributes;
+using HyperText.Style.Containers;
+using HyperText.Style.Images;
+using HyperText.Style.Rules;
+using HyperText.Style.Selectors;
 
-namespace Std.Html.Style.Cascade;
+namespace HyperText.Style.Cascade;
 
 // Finds all declarations that apply to an element: those of matching rules, of its old attributes and of its "style"
 // attribute. The blocks are in the order of the cascade.

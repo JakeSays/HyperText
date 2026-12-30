@@ -5,10 +5,10 @@
 
 using System;
 using System.Collections.Generic;
-using Std.Html.Layout.Boxes;
-using Std.Html.Layout.Geometry;
+using HyperText.Layout.Boxes;
+using HyperText.Layout.Geometry;
 
-namespace Std.Html.Layout.Tables;
+namespace HyperText.Layout.Tables;
 
 // Finds the columns of a table and how wide each of them can be.
 internal sealed class TableColumnFinder

@@ -3,27 +3,27 @@ using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.Numerics;
 using System.Threading;
-using Std.Html.Css;
-using Std.Html.Dom;
-using Std.Html.Dom.Svg;
-using Std.Html.Layout.Anchors;
-using Std.Html.Layout.Constraints;
-using Std.Html.Layout.Floats;
-using Std.Html.Layout.Forms;
-using Std.Html.Layout.Fragmentation;
-using Std.Html.Layout.Fragments;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Lists;
-using Std.Html.Layout.Scrolling;
-using Std.Html.Layout.Styles;
-using Std.Html.Layout.Timelines;
-using Std.Html.Layout.Text;
-using Std.Html.Style;
-using Std.Html.Style.Environment;
-using Std.Html.Style.Rules;
-using Std.Html.Style.Values;
+using HyperText.Css;
+using HyperText.Dom;
+using HyperText.Dom.Svg;
+using HyperText.Layout.Anchors;
+using HyperText.Layout.Constraints;
+using HyperText.Layout.Floats;
+using HyperText.Layout.Forms;
+using HyperText.Layout.Fragmentation;
+using HyperText.Layout.Fragments;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Lists;
+using HyperText.Layout.Scrolling;
+using HyperText.Layout.Styles;
+using HyperText.Layout.Text;
+using HyperText.Layout.Timelines;
+using HyperText.Style;
+using HyperText.Style.Environment;
+using HyperText.Style.Rules;
+using HyperText.Style.Values;
 
-namespace Std.Html.Layout.Boxes;
+namespace HyperText.Layout.Boxes;
 
 // All boxes of a document, and what their layout depends on.
 internal sealed class LayoutTree

@@ -1,7 +1,7 @@
 using System;
 using System.Text;
 
-namespace Std.Html.Editing.Tests;
+namespace HyperText.Editing.Tests;
 
 // Creates small messages with everything that commands have to handle.
 internal sealed class RandomMarkup

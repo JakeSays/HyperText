@@ -1,4 +1,4 @@
-namespace Std.Html.Dom.Events;
+namespace HyperText.Dom.Events;
 
 /// <summary>Where an event is on its way through the tree.</summary>
 public enum EventPhase

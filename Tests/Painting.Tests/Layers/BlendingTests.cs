@@ -1,7 +1,7 @@
-using Std.Html.Painting.Tests.Boxes;
+using HyperText.Painting.Tests.Boxes;
 using Xunit;
 
-namespace Std.Html.Painting.Tests.Layers;
+namespace HyperText.Painting.Tests.Layers;
 
 // Which colors "mix-blend-mode" mixes. An element only sees what is behind it in the same stacking context.
 public sealed class BlendingTests

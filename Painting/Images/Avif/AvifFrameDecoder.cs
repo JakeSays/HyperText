@@ -2,7 +2,7 @@ using System;
 using System.Collections.Immutable;
 using SkiaSharp;
 
-namespace Std.Html.Painting.Images.Avif;
+namespace HyperText.Painting.Images.Avif;
 
 // Decodes the picture or the animation of an AVIF file. Skia does not support this format.
 internal sealed class AvifFrameDecoder : FrameDecoder

@@ -1,8 +1,8 @@
 using System.Collections.Generic;
-using Std.Html.Dom;
-using Std.Html.Dom.Elements;
+using HyperText.Dom;
+using HyperText.Dom.Elements;
 
-namespace Std.Html.Editing.Tables;
+namespace HyperText.Editing.Tables;
 
 // The selected cells if the two ends of the selection are in different cells of a table. As in word processors, this is the rectangle between the two
 // cells, and each cell in it is selected completely.

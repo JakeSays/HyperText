@@ -1,6 +1,6 @@
 using Xunit;
 
-namespace Std.Html.Parsing.Tests;
+namespace HyperText.Parsing.Tests;
 
 public sealed class HtmlDimensionParserTests
 {

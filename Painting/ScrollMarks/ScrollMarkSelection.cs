@@ -1,6 +1,6 @@
-using Std.Html.Style;
+using HyperText.Style;
 
-namespace Std.Html.Painting.ScrollMarks;
+namespace HyperText.Painting.ScrollMarks;
 
 // The current mark of a group, which stays the same if all boxes are created again
 internal sealed class ScrollMarkSelection

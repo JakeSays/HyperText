@@ -4,11 +4,11 @@ using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading;
-using Std.Html.Dom;
-using Std.Html.Dom.XPath;
+using HyperText.Dom;
+using HyperText.Dom.XPath;
 using Xunit;
 
-namespace Std.Html.Parsing.Tests;
+namespace HyperText.Parsing.Tests;
 
 // Many cases are from the Web Platform Tests, in the directory domxpath.
 public sealed class XPathTests

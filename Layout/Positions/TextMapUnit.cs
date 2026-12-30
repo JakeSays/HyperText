@@ -4,9 +4,9 @@
 // Modifications Copyright (c) Jake Helfert.
 
 using System;
-using Std.Html.Dom;
+using HyperText.Dom;
 
-namespace Std.Html.Layout.Positions;
+namespace HyperText.Layout.Positions;
 
 // Some characters of a node, and the characters of the layout that they result in.
 internal struct TextMapUnit

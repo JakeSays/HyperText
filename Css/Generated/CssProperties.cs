@@ -2,9 +2,9 @@
 
 using System;
 using System.Collections.Immutable;
-using Std.Html.Css.Properties;
+using HyperText.Css.Properties;
 
-namespace Std.Html.Css;
+namespace HyperText.Css;
 
 internal static class CssProperties
 {

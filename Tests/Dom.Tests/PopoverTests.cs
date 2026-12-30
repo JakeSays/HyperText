@@ -1,10 +1,10 @@
 using System.Linq;
-using Std.Html.Dom.Elements;
-using Std.Html.Dom.Events;
-using Std.Html.Dom.Popovers;
+using HyperText.Dom.Elements;
+using HyperText.Dom.Events;
+using HyperText.Dom.Popovers;
 using Xunit;
 
-namespace Std.Html.Dom.Tests;
+namespace HyperText.Dom.Tests;
 
 public sealed class PopoverTests
 {

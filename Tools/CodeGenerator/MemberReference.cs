@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace Std.Html.CodeGenerator;
+namespace HyperText.CodeGenerator;
 
 // A member of one or of all interfaces in a definition file, such as "HTMLFormElement.encoding=enctype" or "*.loading".
 internal sealed class MemberReference

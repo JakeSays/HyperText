@@ -1,4 +1,4 @@
-namespace Std.Html.Css.ObjectModel;
+namespace HyperText.Css.ObjectModel;
 
 /// <summary>A property with its value, for example <c>color: red</c>. The object does not follow later changes of the rule.</summary>
 public sealed class Declaration

@@ -5,7 +5,7 @@
 
 using System;
 
-namespace Std.Html.Painting.Display;
+namespace HyperText.Painting.Display;
 
 // The dashes or dots of a line. The gaps get a size that lets the line start and end with a whole dash.
 internal readonly struct DashPattern

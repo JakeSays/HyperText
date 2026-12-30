@@ -1,8 +1,8 @@
 using System.Collections.Immutable;
 using System.Text;
-using Std.Html.Css.Values;
+using HyperText.Css.Values;
 
-namespace Std.Html.Css.Shapes;
+namespace HyperText.Css.Shapes;
 
 // A shape of lines and curves whose coordinates can be percentages, such as "shape(from 0 0, line to 100% 50%, close)".
 internal sealed class CssShapeValue : CssValue

@@ -1,8 +1,8 @@
 using System;
 using System.Collections.Immutable;
-using Std.Html.Layout.Geometry;
+using HyperText.Layout.Geometry;
 
-namespace Std.Html.Layout.Grids;
+namespace HyperText.Layout.Grids;
 
 // The finished sizes of a grid and of all subgrids in it. A subgrid gets its part together with the space for it, because only the outermost
 // grid can find the sizes.

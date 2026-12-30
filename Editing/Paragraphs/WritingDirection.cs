@@ -1,4 +1,4 @@
-namespace Std.Html.Editing.Paragraphs;
+namespace HyperText.Editing.Paragraphs;
 
 /// <summary>The side where the lines of a paragraph start.</summary>
 public enum WritingDirection

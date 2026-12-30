@@ -1,7 +1,7 @@
 using System;
 using System.Numerics;
 
-namespace Std.Html.Painting.Images.Avif;
+namespace HyperText.Painting.Images.Avif;
 
 // Adapts a picture with light brighter than white to a usual screen.
 internal abstract class LightConverter

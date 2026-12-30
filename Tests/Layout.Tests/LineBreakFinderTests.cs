@@ -1,8 +1,8 @@
 using System.Collections.Generic;
-using Std.Html.Layout.Text;
+using HyperText.Layout.Text;
 using Xunit;
 
-namespace Std.Html.Layout.Tests;
+namespace HyperText.Layout.Tests;
 
 // The places where a line can end. All results are those of Chrome.
 public sealed class LineBreakFinderTests

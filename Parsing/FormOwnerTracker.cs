@@ -1,8 +1,8 @@
 using System.Collections.Generic;
-using Std.Html.Dom;
-using Std.Html.Dom.Elements;
+using HyperText.Dom;
+using HyperText.Dom.Elements;
 
-namespace Std.Html.Parsing;
+namespace HyperText.Parsing;
 
 // Connects form fields with the form that is open when they are created. In broken markup, that form is often not an
 // ancestor of the field, for example with <table><form><tr><td><input>.

@@ -1,8 +1,8 @@
 using System.Net;
 using System.Text;
-using Std.Html.TestApp.Messages;
+using HyperText.TestApp.Messages;
 
-namespace Std.Html.TestApp.Printing;
+namespace HyperText.TestApp.Printing;
 
 // The text above a printed message, as in most mail programs
 internal static class PrintHeader

@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Immutable;
-using Std.Html.Dom.Events;
-using Std.Html.Dom.Focus;
+using HyperText.Dom.Events;
+using HyperText.Dom.Focus;
 
-namespace Std.Html.Dom;
+namespace HyperText.Dom;
 
 // Which element gets the keys that the user presses.
 public sealed partial class Document

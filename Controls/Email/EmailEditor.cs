@@ -2,12 +2,12 @@ using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using Avalonia;
-using Std.Html.Controls.Editor;
-using Std.Html.Editing.Email;
-using Std.Html.Editing.Formats;
-using Std.Html.Painting.Loading;
+using HyperText.Controls.Editor;
+using HyperText.Editing.Email;
+using HyperText.Editing.Formats;
+using HyperText.Painting.Loading;
 
-namespace Std.Html.Controls.Email;
+namespace HyperText.Controls.Email;
 
 /// <summary>
 /// Lets the user write an email message: a new one, a reply, or one that forwards another message. In addition to <see cref="HtmlEditor" />, the

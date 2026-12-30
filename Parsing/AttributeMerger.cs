@@ -1,8 +1,8 @@
 using System.Collections.Generic;
 using System.Runtime.InteropServices;
-using Std.Html.Dom;
+using HyperText.Dom;
 
-namespace Std.Html.Parsing;
+namespace HyperText.Parsing;
 
 // Collects the attributes that repeated <html> or <body> tags add to an element. The first value of each attribute
 // stays. The element changes only once, at the end, because hostile markup can repeat the tag thousands of times.

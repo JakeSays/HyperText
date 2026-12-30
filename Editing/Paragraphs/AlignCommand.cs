@@ -1,11 +1,11 @@
 using System;
-using Std.Html.Css;
-using Std.Html.Dom;
-using Std.Html.Editing.Commands;
-using Std.Html.Editing.Content;
-using Std.Html.Editing.Formats;
+using HyperText.Css;
+using HyperText.Dom;
+using HyperText.Editing.Commands;
+using HyperText.Editing.Content;
+using HyperText.Editing.Formats;
 
-namespace Std.Html.Editing.Paragraphs;
+namespace HyperText.Editing.Paragraphs;
 
 // Changes the place of the lines in the selected paragraphs.
 internal sealed class AlignCommand : ContentCommand

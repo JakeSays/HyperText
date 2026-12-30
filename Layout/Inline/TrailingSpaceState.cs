@@ -1,4 +1,4 @@
-namespace Std.Html.Layout.Inline;
+namespace HyperText.Layout.Inline;
 
 // What is known about spaces at the end of a line while the line grows.
 internal enum TrailingSpaceState : byte

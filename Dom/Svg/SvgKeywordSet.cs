@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Immutable;
 
-namespace Std.Html.Dom.Svg;
+namespace HyperText.Dom.Svg;
 
 // The texts for the values of an enum, in the same order. Uppercase and lowercase letters are different in SVG.
 internal sealed class SvgKeywordSet<TValue>

@@ -5,7 +5,7 @@ using System.Globalization;
 using System.IO;
 using HarfBuzzSharp;
 
-namespace Std.Html.Painting.Fonts;
+namespace HyperText.Painting.Fonts;
 
 // The characters that belong to several scripts, such as the punctuation marks of Chinese and Japanese.
 internal sealed class ScriptExtensions

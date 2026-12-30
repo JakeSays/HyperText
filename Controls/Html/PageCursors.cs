@@ -1,12 +1,12 @@
 using System;
 using System.Collections.Generic;
 using Avalonia.Input;
-using Std.Html.Css;
-using Std.Html.Css.Values;
-using Std.Html.Layout.Styles;
-using Std.Html.Painting.Pages;
+using HyperText.Css;
+using HyperText.Css.Values;
+using HyperText.Layout.Styles;
+using HyperText.Painting.Pages;
 
-namespace Std.Html.Controls.Html;
+namespace HyperText.Controls.Html;
 
 // Chooses the shape of the mouse pointer, with the property "cursor" of the message or from what is under the mouse. All of this
 // happens on the thread of the user interface.

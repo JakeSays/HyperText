@@ -1,8 +1,8 @@
 using System;
-using Std.Html.Dom.Elements;
+using HyperText.Dom.Elements;
 using Xunit;
 
-namespace Std.Html.Dom.Tests;
+namespace HyperText.Dom.Tests;
 
 // The properties of elements whose value depends on several attributes.
 public sealed class HtmlElementTests

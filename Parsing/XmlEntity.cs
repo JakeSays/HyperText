@@ -1,4 +1,4 @@
-namespace Std.Html.Parsing;
+namespace HyperText.Parsing;
 
 // Text that a doctype declares under a name.
 internal sealed class XmlEntity

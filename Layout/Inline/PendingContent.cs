@@ -1,7 +1,7 @@
-using Std.Html.Css;
-using Std.Html.Layout.Text;
+using HyperText.Css;
+using HyperText.Layout.Text;
 
-namespace Std.Html.Layout.Inline;
+namespace HyperText.Layout.Inline;
 
 // Content with "vertical-align: top", "bottom", "text-top" or "text-bottom". It gets its place at the end of the element
 // around it.

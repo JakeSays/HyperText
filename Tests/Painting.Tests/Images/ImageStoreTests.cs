@@ -1,12 +1,12 @@
 using System;
 using System.Linq;
 using System.Text;
-using Std.Html.Layout.Boxes;
-using Std.Html.Painting.Images;
-using Std.Html.Painting.Tests.Boxes;
+using HyperText.Layout.Boxes;
+using HyperText.Painting.Images;
+using HyperText.Painting.Tests.Boxes;
 using Xunit;
 
-namespace Std.Html.Painting.Tests.Images;
+namespace HyperText.Painting.Tests.Images;
 
 // The files of images: which ones the page requests, and what the store does with them
 public sealed class ImageStoreTests

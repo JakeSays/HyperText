@@ -1,8 +1,8 @@
 using System.Numerics;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Styles;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Styles;
 
-namespace Std.Html.Layout.Boxes;
+namespace HyperText.Layout.Boxes;
 
 // The natural size of an image. A drawing can lack one or both sizes, and still have a ratio.
 internal sealed class ReplacedContent

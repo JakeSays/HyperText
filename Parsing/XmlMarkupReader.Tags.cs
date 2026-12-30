@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace Std.Html.Parsing;
+namespace HyperText.Parsing;
 
 // Start tags, end tags and the declaration at the start of the document.
 internal sealed partial class XmlMarkupReader

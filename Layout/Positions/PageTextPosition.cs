@@ -1,6 +1,6 @@
 using System;
 
-namespace Std.Html.Layout.Positions;
+namespace HyperText.Layout.Positions;
 
 // A place in the text of a page. It is quick to compare, unlike a position in the document.
 internal readonly struct PageTextPosition : IComparable<PageTextPosition>

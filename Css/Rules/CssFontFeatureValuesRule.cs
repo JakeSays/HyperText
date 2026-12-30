@@ -1,7 +1,7 @@
 using System.Collections.Immutable;
-using Std.Html.Css.Syntax;
+using HyperText.Css.Syntax;
 
-namespace Std.Html.Css.Rules;
+namespace HyperText.Css.Rules;
 
 // Defines words for the numbers of font features: "@font-feature-values Gabriola { @swash { flowing: 1 } }".
 internal sealed class CssFontFeatureValuesRule : CssRule

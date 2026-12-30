@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace Std.Html.Layout.Boxes;
+namespace HyperText.Layout.Boxes;
 
 // The scroll buttons, scroll marks and the group of marks that an element creates. All of them are beside its box or somewhere else in the tree, so the
 // node of the element remembers them for an update that keeps this node.

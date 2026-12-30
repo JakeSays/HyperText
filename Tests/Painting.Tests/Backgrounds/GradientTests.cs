@@ -1,8 +1,8 @@
 using System;
-using Std.Html.Painting.Tests.Boxes;
+using HyperText.Painting.Tests.Boxes;
 using Xunit;
 
-namespace Std.Html.Painting.Tests.Backgrounds;
+namespace HyperText.Painting.Tests.Backgrounds;
 
 // The colors of gradients that need more than two usual stops
 public sealed class GradientTests

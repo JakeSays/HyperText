@@ -4,9 +4,9 @@ using System.Threading.Tasks;
 using Avalonia.Input;
 using Avalonia.Media;
 using Xunit;
-using InputElement = Std.Html.Dom.Elements.InputElement;
+using InputElement = HyperText.Dom.Elements.InputElement;
 
-namespace Std.Html.Controls.Tests.Viewer;
+namespace HyperText.Controls.Tests.Viewer;
 
 // The parts of fields that react to the mouse: the button of a slider, the small buttons in text fields, and suggestions
 public sealed class FieldPartTests

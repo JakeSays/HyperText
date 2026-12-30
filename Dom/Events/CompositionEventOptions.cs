@@ -1,4 +1,4 @@
-namespace Std.Html.Dom.Events;
+namespace HyperText.Dom.Events;
 
 /// <summary>The properties of a new <see cref="CompositionEvent" />.</summary>
 public sealed class CompositionEventOptions : UiEventOptions

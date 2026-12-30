@@ -1,6 +1,6 @@
 using System.Text;
 
-namespace Std.Html.Css.Conditions;
+namespace HyperText.Css.Conditions;
 
 internal sealed class CssNotCondition : CssCondition
 {

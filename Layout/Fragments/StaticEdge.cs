@@ -1,4 +1,4 @@
-namespace Std.Html.Layout.Fragments;
+namespace HyperText.Layout.Fragments;
 
 // Which part of an absolute box is at its static position.
 internal enum StaticEdge : byte

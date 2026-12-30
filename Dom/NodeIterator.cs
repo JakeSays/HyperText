@@ -1,6 +1,6 @@
 using System;
 
-namespace Std.Html.Dom;
+namespace HyperText.Dom;
 
 /// <summary>
 /// Goes through a subtree in document order, forward and backward. If its current node is removed from the tree, it

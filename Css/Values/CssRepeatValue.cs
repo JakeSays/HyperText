@@ -1,6 +1,6 @@
 using System.Text;
 
-namespace Std.Html.Css.Values;
+namespace HyperText.Css.Values;
 
 // How an image repeats in both directions.
 internal sealed class CssRepeatValue : CssValue

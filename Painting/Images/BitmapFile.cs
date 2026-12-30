@@ -1,9 +1,9 @@
 using System.Numerics;
+using HyperText.Layout.Boxes;
+using HyperText.Painting.Display;
 using SkiaSharp;
-using Std.Html.Layout.Boxes;
-using Std.Html.Painting.Display;
 
-namespace Std.Html.Painting.Images;
+namespace HyperText.Painting.Images;
 
 // An image file that contains pixels. They are the same for every size.
 internal sealed class BitmapFile : ImageFile

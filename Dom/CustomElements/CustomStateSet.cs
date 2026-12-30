@@ -1,8 +1,8 @@
 using System.Collections;
 using System.Collections.Generic;
-using Std.Html.Dom.Elements;
+using HyperText.Dom.Elements;
 
-namespace Std.Html.Dom.CustomElements;
+namespace HyperText.Dom.CustomElements;
 
 /// <summary>
 /// The states of a custom element, such as <c>checked</c>. A style sheet can use them with <c>:state(checked)</c>.

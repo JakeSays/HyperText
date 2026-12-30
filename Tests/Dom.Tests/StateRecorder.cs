@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace Std.Html.Dom.Tests;
+namespace HyperText.Dom.Tests;
 
 // Collects the IDs of the elements whose state changed.
 internal sealed class StateRecorder : DocumentObserver

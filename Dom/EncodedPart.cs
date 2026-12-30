@@ -3,7 +3,7 @@ using System.Buffers;
 using System.Collections.Generic;
 using System.Text;
 
-namespace Std.Html.Dom;
+namespace HyperText.Dom;
 
 // A part of a text in an old encoding, or a character that the encoding lacks.
 internal sealed class EncodedPart

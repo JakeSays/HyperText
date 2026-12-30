@@ -5,9 +5,9 @@
 
 using System;
 using System.Collections.Generic;
-using Std.Html.Style;
+using HyperText.Style;
 
-namespace Std.Html.Layout.Grids;
+namespace HyperText.Layout.Grids;
 
 // Finds the lines that the style of an item refers to. A subgrid also knows the names of the lines in the grid around it.
 internal sealed class GridLineResolver

@@ -1,9 +1,9 @@
 using System.Text;
 using System.Threading;
-using Std.Html.Dom;
+using HyperText.Dom;
 using Xunit;
 
-namespace Std.Html.Parsing.Tests;
+namespace HyperText.Parsing.Tests;
 
 // The declarations inside of a doctype: entities, default values of attributes, and those that do not change the tree.
 public sealed class XmlDoctypeTests

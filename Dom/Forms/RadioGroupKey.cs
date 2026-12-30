@@ -1,7 +1,7 @@
 using System;
-using Std.Html.Dom.Elements;
+using HyperText.Dom.Elements;
 
-namespace Std.Html.Dom.Forms;
+namespace HyperText.Dom.Forms;
 
 // What the buttons of a radio group have in common.
 internal readonly struct RadioGroupKey : IEquatable<RadioGroupKey>

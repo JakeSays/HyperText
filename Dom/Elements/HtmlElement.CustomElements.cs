@@ -1,6 +1,6 @@
-using Std.Html.Dom.CustomElements;
+using HyperText.Dom.CustomElements;
 
-namespace Std.Html.Dom.Elements;
+namespace HyperText.Dom.Elements;
 
 // The members for custom elements that are form fields.
 public partial class HtmlElement

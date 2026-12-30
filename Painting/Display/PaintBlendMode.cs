@@ -1,4 +1,4 @@
-namespace Std.Html.Painting.Display;
+namespace HyperText.Painting.Display;
 
 // How a layer changes what is behind it.
 internal enum PaintBlendMode : byte

@@ -1,4 +1,4 @@
-namespace Std.Html.Style.Values;
+namespace HyperText.Style.Values;
 
 internal enum StyleLengthKind : byte
 {

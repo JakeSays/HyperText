@@ -1,14 +1,14 @@
 using System.Globalization;
-using Std.Html.Dom;
-using Std.Html.Layout.Constraints;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Sizing;
-using Std.Html.Layout.Styles;
-using Std.Html.Style;
-using Std.Html.Style.Attributes;
-using Std.Html.Style.Values;
+using HyperText.Dom;
+using HyperText.Layout.Constraints;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Sizing;
+using HyperText.Layout.Styles;
+using HyperText.Style;
+using HyperText.Style.Attributes;
+using HyperText.Style.Values;
 
-namespace Std.Html.Layout.Boxes;
+namespace HyperText.Layout.Boxes;
 
 // Stands for an image that the host has not downloaded: a frame with a small picture and the alternative text. If the message defines the size of the
 // image, the frame has the same size, so nothing moves when the image arrives.

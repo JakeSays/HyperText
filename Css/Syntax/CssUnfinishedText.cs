@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace Std.Html.Css.Syntax;
+namespace HyperText.Css.Syntax;
 
 // The end of the input also ends all blocks, strings, addresses and comments that are still open. If the original text of a value is used
 // somewhere else, it needs these ends, or everything after it would become a part of the value.

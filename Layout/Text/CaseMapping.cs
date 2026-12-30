@@ -4,7 +4,7 @@ using System.Globalization;
 using System.IO;
 using System.Text;
 
-namespace Std.Html.Layout.Text;
+namespace HyperText.Layout.Text;
 
 // Changes the case of a text, with the rules of the Unicode standard for single languages and for characters whose upper case
 // has several letters. The methods of the framework only replace each character by one other.

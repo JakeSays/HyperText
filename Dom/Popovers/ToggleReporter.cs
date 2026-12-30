@@ -1,7 +1,7 @@
-using Std.Html.Dom.Elements;
-using Std.Html.Dom.Events;
+using HyperText.Dom.Elements;
+using HyperText.Dom.Events;
 
-namespace Std.Html.Dom.Popovers;
+namespace HyperText.Dom.Popovers;
 
 // Sends the event "toggle" after an element opened or closed. Several changes in a row cause one event.
 internal sealed class ToggleReporter

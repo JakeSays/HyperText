@@ -1,11 +1,11 @@
 using System;
 using System.Collections.Immutable;
 using System.Numerics;
+using HyperText.Painting.Display;
+using HyperText.Painting.Geometry;
 using SkiaSharp;
-using Std.Html.Painting.Display;
-using Std.Html.Painting.Geometry;
 
-namespace Std.Html.Painting.Skia;
+namespace HyperText.Painting.Skia;
 
 // Draws the steps that Skia cannot draw with perspective, such as blurred shadows and filters. As in Chrome, the steps first become a picture of their
 // plane as seen from the front, and only the finished picture is tilted.

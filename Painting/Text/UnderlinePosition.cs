@@ -1,4 +1,4 @@
-namespace Std.Html.Painting.Text;
+namespace HyperText.Painting.Text;
 
 // Where a line below the text is.
 internal enum UnderlinePosition

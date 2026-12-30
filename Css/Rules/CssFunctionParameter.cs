@@ -1,6 +1,6 @@
-using Std.Html.Css.Values;
+using HyperText.Css.Values;
 
-namespace Std.Html.Css.Rules;
+namespace HyperText.Css.Rules;
 
 // A parameter of an "@function".
 internal sealed class CssFunctionParameter

@@ -1,6 +1,6 @@
 using System;
 
-namespace Std.Html.Dom.Events;
+namespace HyperText.Dom.Events;
 
 // The direction of a pen in the two forms that the Pointer Events standard defines. If only one form is known, the other
 // one is computed with the formulas of the standard.

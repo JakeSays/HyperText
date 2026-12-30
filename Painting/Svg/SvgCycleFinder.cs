@@ -1,9 +1,9 @@
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
-using Std.Html.Css.Values;
-using Std.Html.Dom.Svg;
+using HyperText.Css.Values;
+using HyperText.Dom.Svg;
 
-namespace Std.Html.Painting.Svg;
+namespace HyperText.Painting.Svg;
 
 // Finds elements that would have to draw themselves again and again, such as a pattern whose shapes are filled with it. Nothing
 // can use them.

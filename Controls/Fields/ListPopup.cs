@@ -9,10 +9,10 @@ using Avalonia.Input;
 using Avalonia.Layout;
 using Avalonia.Media;
 using Avalonia.VisualTree;
-using Std.Html.Dom.Elements;
-using Std.Html.Editing.Fields;
+using HyperText.Dom.Elements;
+using HyperText.Editing.Fields;
 
-namespace Std.Html.Controls.Fields;
+namespace HyperText.Controls.Fields;
 
 // The options of a list or the suggestions for a text field. The field keeps the focus, so the control passes the keys on to this popup.
 internal sealed class ListPopup

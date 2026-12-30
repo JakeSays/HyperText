@@ -1,7 +1,7 @@
 using System;
 using System.Text;
 
-namespace Std.Html.Parsing;
+namespace HyperText.Parsing;
 
 // Turns bytes into text by the rules of the Encoding Standard. Invalid bytes become U+FFFD, and nothing fails.
 internal static class CharacterEncodingDecoder

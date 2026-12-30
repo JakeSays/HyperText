@@ -2,7 +2,7 @@ using System;
 using System.Buffers.Binary;
 using System.IO;
 
-namespace Std.Html.Painting.Images;
+namespace HyperText.Painting.Images;
 
 // Builds a PNG file from its blocks.
 internal sealed class PngFileBuilder

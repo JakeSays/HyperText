@@ -1,4 +1,4 @@
-namespace Std.Html.Dom;
+namespace HyperText.Dom;
 
 /// <summary>What a <see cref="MutationRecord" /> is about.</summary>
 public enum MutationKind

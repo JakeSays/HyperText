@@ -1,6 +1,6 @@
 using System.Threading;
 
-namespace Std.Html.Dom.Events;
+namespace HyperText.Dom.Events;
 
 /// <summary>When a listener is called.</summary>
 public sealed class EventListenerOptions

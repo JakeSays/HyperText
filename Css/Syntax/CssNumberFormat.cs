@@ -2,7 +2,7 @@ using System;
 using System.Globalization;
 using System.Text;
 
-namespace Std.Html.Css.Syntax;
+namespace HyperText.Css.Syntax;
 
 // Turns numbers into text. JavaScript has the same format, for example "1e+30" and "0.00001".
 internal static class CssNumberFormat

@@ -1,12 +1,12 @@
 using System;
 using System.Collections.Generic;
-using Std.Html.Css;
-using Std.Html.Dom;
-using Std.Html.Dom.Elements;
-using Std.Html.Editing.Content;
-using Std.Html.Layout.Styles;
+using HyperText.Css;
+using HyperText.Dom;
+using HyperText.Dom.Elements;
+using HyperText.Editing.Content;
+using HyperText.Layout.Styles;
 
-namespace Std.Html.Editing.Tables;
+namespace HyperText.Editing.Tables;
 
 // The widths of single cells. In CSS, a width does not include the padding and the border, and these exist once for each cell.
 internal static class CellWidths

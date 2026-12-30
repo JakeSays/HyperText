@@ -1,10 +1,10 @@
 using System;
 using System.Collections.Generic;
-using Std.Html.Dom;
-using Std.Html.Dom.Addresses;
-using Std.Html.Painting.Images;
+using HyperText.Dom;
+using HyperText.Dom.Addresses;
+using HyperText.Painting.Images;
 
-namespace Std.Html.Editing.Images;
+namespace HyperText.Editing.Images;
 
 // Moves the pictures out of the markup of a message. Many mail programs do not display an address that contains the whole file, and such
 // a long text would slow down the editor.

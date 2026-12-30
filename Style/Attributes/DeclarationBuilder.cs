@@ -1,16 +1,16 @@
 using System.Collections.Generic;
 using System.Collections.Immutable;
-using Std.Html.Css;
-using Std.Html.Css.Colors;
-using Std.Html.Css.Properties;
-using Std.Html.Css.Syntax;
-using Std.Html.Css.Values;
-using Std.Html.Dom;
-using Std.Html.Parsing;
-using Std.Html.Style.Cascade;
-using Std.Html.Style.Formulas;
+using HyperText.Css;
+using HyperText.Css.Colors;
+using HyperText.Css.Properties;
+using HyperText.Css.Syntax;
+using HyperText.Css.Values;
+using HyperText.Dom;
+using HyperText.Parsing;
+using HyperText.Style.Cascade;
+using HyperText.Style.Formulas;
 
-namespace Std.Html.Style.Attributes;
+namespace HyperText.Style.Attributes;
 
 // Collects the declarations that old attributes stand for.
 internal sealed class DeclarationBuilder

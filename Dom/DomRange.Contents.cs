@@ -1,7 +1,7 @@
 using System.Collections.Generic;
-using Std.Html.Dom.CustomElements;
+using HyperText.Dom.CustomElements;
 
-namespace Std.Html.Dom;
+namespace HyperText.Dom;
 
 // The methods that change or copy the content of a range. The standard defines extracting and copying recursively. Here
 // they follow the path from the common ancestor to each end, because the recursion depth would follow the tree.

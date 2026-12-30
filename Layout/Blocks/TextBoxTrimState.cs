@@ -3,15 +3,15 @@
 // found in the LICENSE file.
 // Modifications Copyright (c) Jake Helfert.
 
-using Std.Html.Css;
-using Std.Html.Layout.Boxes;
-using Std.Html.Layout.Constraints;
-using Std.Html.Layout.Fragmentation;
-using Std.Html.Layout.Fragments;
-using Std.Html.Layout.Inline;
-using Std.Html.Layout.Styles;
+using HyperText.Css;
+using HyperText.Layout.Boxes;
+using HyperText.Layout.Constraints;
+using HyperText.Layout.Fragmentation;
+using HyperText.Layout.Fragments;
+using HyperText.Layout.Inline;
+using HyperText.Layout.Styles;
 
-namespace Std.Html.Layout.Blocks;
+namespace HyperText.Layout.Blocks;
 
 // Decides which lines of a block, or of the blocks inside, lose the space above or below their letters. The last line with content is only known
 // at the end. If the end of the wrong line, or of none, was cut off, the layout of the block runs again with the right one.

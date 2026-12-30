@@ -2,9 +2,9 @@
 // Licensed under the MIT License.
 
 using System.Diagnostics.CodeAnalysis;
-using Std.Html.Idl.Text;
+using HyperText.Idl.Text;
 
-namespace Std.Html.Idl.Syntax;
+namespace HyperText.Idl.Syntax;
 
 /// <summary>A written <c>!</c>, as in <c>#if !defined(X)</c>.</summary>
 internal sealed class NotConditionSyntax : ConditionSyntax

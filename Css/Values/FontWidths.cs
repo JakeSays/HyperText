@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Immutable;
 
-namespace Std.Html.Css.Values;
+namespace HyperText.Css.Values;
 
 // The keywords for the width of letters, such as "condensed", and their factors
 internal static class FontWidths

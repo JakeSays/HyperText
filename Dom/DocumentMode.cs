@@ -1,4 +1,4 @@
-namespace Std.Html.Dom;
+namespace HyperText.Dom;
 
 /// <summary>How closely a document is displayed the way browsers did before the web standards.</summary>
 public enum DocumentMode

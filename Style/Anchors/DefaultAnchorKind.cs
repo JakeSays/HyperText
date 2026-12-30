@@ -1,4 +1,4 @@
-namespace Std.Html.Style.Anchors;
+namespace HyperText.Style.Anchors;
 
 // Which anchor a box uses if a function or an area does not contain a name.
 internal enum DefaultAnchorKind : byte

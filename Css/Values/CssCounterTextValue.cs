@@ -1,7 +1,7 @@
 using System.Text;
-using Std.Html.Css.Syntax;
+using HyperText.Css.Syntax;
 
-namespace Std.Html.Css.Values;
+namespace HyperText.Css.Values;
 
 // The text of a counter: "counter(chapter, upper-roman)", or "counters(item, '.')" for those of all levels.
 internal sealed class CssCounterTextValue : CssValue

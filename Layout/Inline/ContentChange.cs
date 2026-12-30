@@ -1,7 +1,7 @@
 using System;
-using Std.Html.Layout.Text;
+using HyperText.Layout.Text;
 
-namespace Std.Html.Layout.Inline;
+namespace HyperText.Layout.Inline;
 
 // The part of a text that differs from the text of an earlier layout. Everything before and after it has the same glyphs, elements and
 // boxes.

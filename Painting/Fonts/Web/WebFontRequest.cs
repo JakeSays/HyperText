@@ -1,4 +1,4 @@
-namespace Std.Html.Painting.Fonts.Web;
+namespace HyperText.Painting.Fonts.Web;
 
 // A font that a document needs, and that the host has not delivered yet.
 internal sealed class WebFontRequest

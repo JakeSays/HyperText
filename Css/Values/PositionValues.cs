@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Immutable;
-using Std.Html.Css.Math;
-using Std.Html.Css.Syntax;
+using HyperText.Css.Math;
+using HyperText.Css.Syntax;
 
-namespace Std.Html.Css.Values;
+namespace HyperText.Css.Values;
 
 // Turns words such as "right" into percentages. Afterward a position consists only of lengths and percentages.
 internal static class PositionValues

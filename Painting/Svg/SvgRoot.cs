@@ -1,8 +1,8 @@
 using System.Numerics;
-using Std.Html.Dom.Svg;
-using Std.Html.Style;
+using HyperText.Dom.Svg;
+using HyperText.Style;
 
-namespace Std.Html.Painting.Svg;
+namespace HyperText.Painting.Svg;
 
 // The outermost element of an image. The property "transform" applies to its box, like that of an HTML element.
 internal sealed class SvgRoot : SvgContainer

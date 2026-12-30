@@ -4,11 +4,11 @@ using System.IO;
 using System.Threading;
 using System.Threading.Tasks;
 using Avalonia.Platform.Storage;
-using Std.Html.Dom;
-using Std.Html.Dom.Addresses;
-using Std.Html.Dom.Elements;
+using HyperText.Dom;
+using HyperText.Dom.Addresses;
+using HyperText.Dom.Elements;
 
-namespace Std.Html.Controls.Fields;
+namespace HyperText.Controls.Fields;
 
 // Lets the user choose the files for a form in a dialog box of the system. Nobody reads their content before the host sends the form.
 internal static class FilePicker

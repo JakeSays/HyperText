@@ -1,10 +1,10 @@
 using System;
 using System.IO;
-using Std.Html.Css;
-using Std.Html.Css.Properties;
-using Std.Html.Css.Rules;
+using HyperText.Css;
+using HyperText.Css.Properties;
+using HyperText.Css.Rules;
 
-namespace Std.Html.Style;
+namespace HyperText.Style;
 
 // The style sheets that every document has. They are parsed once for the whole process.
 internal static class DefaultStyleSheets

@@ -1,6 +1,6 @@
 using System;
 
-namespace Std.Html.Layout.Geometry;
+namespace HyperText.Layout.Geometry;
 
 // A selection of the four sides of a box, relative to the direction of the text.
 [Flags]

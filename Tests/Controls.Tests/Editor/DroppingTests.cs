@@ -4,10 +4,10 @@ using System.Linq;
 using System.Threading.Tasks;
 using Avalonia.Input;
 using Avalonia.Media;
-using Std.Html.Editing.Commands;
+using HyperText.Editing.Commands;
 using Xunit;
 
-namespace Std.Html.Controls.Tests.Editor;
+namespace HyperText.Controls.Tests.Editor;
 
 // Dragging content into the message, and the selection to another place. The text starts at 8 pixels, each letter is 12 pixels wide, and each line is 20
 // pixels high.

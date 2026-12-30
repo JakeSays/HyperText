@@ -3,15 +3,15 @@
 // found in the LICENSE file.
 // Modifications Copyright (c) Jake Helfert.
 
-using Std.Html.Css.Properties;
-using Std.Html.Layout.Floats;
-using Std.Html.Layout.Fragmentation;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Grids;
-using Std.Html.Layout.Tables;
-using Std.Html.Layout.Text;
+using HyperText.Css.Properties;
+using HyperText.Layout.Floats;
+using HyperText.Layout.Fragmentation;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Grids;
+using HyperText.Layout.Tables;
+using HyperText.Layout.Text;
 
-namespace Std.Html.Layout.Constraints;
+namespace HyperText.Layout.Constraints;
 
 // Everything outside of a box that its layout depends on: the space for it, the meaning of percentages, and the floating boxes
 // around it. The builder sets the properties. After that, the object never changes, because it is also the key of the cache.

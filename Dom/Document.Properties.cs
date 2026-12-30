@@ -1,7 +1,7 @@
-using Std.Html.Dom.Elements;
-using Std.Html.Dom.Svg;
+using HyperText.Dom.Elements;
+using HyperText.Dom.Svg;
 
-namespace Std.Html.Dom;
+namespace HyperText.Dom;
 
 // Properties of the document that show the content or an attribute of one of its elements.
 public sealed partial class Document

@@ -5,7 +5,7 @@ using Avalonia.Headless;
 using Avalonia.Themes.Fluent;
 using Xunit;
 
-namespace Std.Html.Controls.Tests;
+namespace HyperText.Controls.Tests;
 
 // An application that does not need a screen. All tests share its thread for windows.
 internal sealed class TestApplication : Application

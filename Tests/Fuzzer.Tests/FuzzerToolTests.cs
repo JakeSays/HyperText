@@ -1,9 +1,9 @@
 using System;
 using System.IO;
-using Std.Html.Fuzzer.Styles;
+using HyperText.Fuzzer.Styles;
 using Xunit;
 
-namespace Std.Html.Fuzzer.Tests;
+namespace HyperText.Fuzzer.Tests;
 
 public sealed class FuzzerToolTests : IDisposable
 {

@@ -1,16 +1,16 @@
 using System;
 using System.Runtime.CompilerServices;
-using Std.Html.Css;
-using Std.Html.Css.Colors;
-using Std.Html.Css.Properties;
-using Std.Html.Css.Syntax;
-using Std.Html.Css.Values;
-using Std.Html.Layout.Text;
-using Std.Html.Style;
-using Std.Html.Style.Environment;
-using Std.Html.Style.Values;
+using HyperText.Css;
+using HyperText.Css.Colors;
+using HyperText.Css.Properties;
+using HyperText.Css.Syntax;
+using HyperText.Css.Values;
+using HyperText.Layout.Text;
+using HyperText.Style;
+using HyperText.Style.Environment;
+using HyperText.Style.Values;
 
-namespace Std.Html.Layout.Styles;
+namespace HyperText.Layout.Styles;
 
 // Creates the styles of boxes that are outside of every style sheet.
 internal sealed partial class GeneratedStyles

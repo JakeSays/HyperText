@@ -1,7 +1,7 @@
-using Std.Html.Editing.Typing;
+using HyperText.Editing.Typing;
 using Xunit;
 
-namespace Std.Html.Editing.Tests.Typing;
+namespace HyperText.Editing.Tests.Typing;
 
 public sealed class AutomaticFormatTests
 {

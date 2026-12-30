@@ -13,7 +13,7 @@
 // limitations under the License.
 // Modifications Copyright (c) Jake Helfert.
 
-namespace Std.Html.Parsing;
+namespace HyperText.Parsing;
 
 // How likely every pair of bytes is in one encoding. A full table would have 65,536 entries. Instead, the score is a sum
 // of three small tables, and of a fourth one for pairs that need more precision.

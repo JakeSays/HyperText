@@ -4,11 +4,11 @@ using System.Collections.Immutable;
 using System.Globalization;
 using System.Linq;
 using System.Text;
-using Std.Html.Css.Properties;
-using Std.Html.Css.Rules;
-using Std.Html.Css.Values;
+using HyperText.Css.Properties;
+using HyperText.Css.Rules;
+using HyperText.Css.Values;
 
-namespace Std.Html.Css.Tests;
+namespace HyperText.Css.Tests;
 
 // Turns a style sheet into a compact text. A script can create the same text from the CSS Object Model of a browser.
 internal sealed class StyleSheetText

@@ -1,7 +1,7 @@
 using System;
-using Std.Html.Css.Syntax;
+using HyperText.Css.Syntax;
 
-namespace Std.Html.Css.Rules;
+namespace HyperText.Css.Rules;
 
 // Finds the kind of a rule by the name after "@".
 internal static class CssRuleKinds

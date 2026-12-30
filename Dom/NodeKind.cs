@@ -1,6 +1,6 @@
-using Std.Html.Dom.Elements;
+using HyperText.Dom.Elements;
 
-namespace Std.Html.Dom;
+namespace HyperText.Dom;
 
 /// <summary>The kinds of nodes. Each value stands for the class with the same name.</summary>
 public enum NodeKind

@@ -15,7 +15,7 @@
 
 using System;
 
-namespace Std.Html.Parsing;
+namespace HyperText.Parsing;
 
 // Collects the interesting pairs of a text and turns them into scores.
 internal sealed class PairScorer

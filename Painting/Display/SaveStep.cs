@@ -1,4 +1,4 @@
-namespace Std.Html.Painting.Display;
+namespace HyperText.Painting.Display;
 
 // Remembers the clipping and the transformation until the restore step that belongs to it.
 internal sealed class SaveStep : PaintStep

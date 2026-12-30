@@ -1,8 +1,8 @@
 using System.Numerics;
-using Std.Html.Dom.Svg;
-using Std.Html.Style;
+using HyperText.Dom.Svg;
+using HyperText.Style;
 
-namespace Std.Html.Painting.Svg;
+namespace HyperText.Painting.Svg;
 
 // The content of an element that others refer to, such as a pattern. The property "transform" has another meaning there, so it
 // does not change the content itself.

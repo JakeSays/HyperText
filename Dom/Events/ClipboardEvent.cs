@@ -1,4 +1,4 @@
-namespace Std.Html.Dom.Events;
+namespace HyperText.Dom.Events;
 
 /// <summary>The user copies, cuts or pastes.</summary>
 public class ClipboardEvent : Event

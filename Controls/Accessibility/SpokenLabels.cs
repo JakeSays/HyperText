@@ -1,8 +1,8 @@
 using System;
 using System.Globalization;
-using Std.Html.Css.Properties;
+using HyperText.Css.Properties;
 
-namespace Std.Html.Controls.Accessibility;
+namespace HyperText.Controls.Accessibility;
 
 /// <summary>
 /// The words that a screen reader speaks in addition to the content of the message. They are in English unless the host changes them.

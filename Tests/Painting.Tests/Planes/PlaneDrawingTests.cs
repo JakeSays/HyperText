@@ -1,9 +1,9 @@
-using Std.Html.Layout.Geometry;
-using Std.Html.Painting.Pages;
-using Std.Html.Painting.Tests.Boxes;
+using HyperText.Layout.Geometry;
+using HyperText.Painting.Pages;
+using HyperText.Painting.Tests.Boxes;
 using Xunit;
 
-namespace Std.Html.Painting.Tests.Planes;
+namespace HyperText.Painting.Tests.Planes;
 
 // Boxes that are in front of the page or behind it
 public sealed class PlaneDrawingTests

@@ -28,7 +28,7 @@
 
 using System.Buffers;
 
-namespace Std.Html.Parsing;
+namespace HyperText.Parsing;
 
 // The states for doctypes. Almost every mistake in a doctype forces quirks mode.
 //

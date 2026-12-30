@@ -1,8 +1,8 @@
-using Std.Html.Css.Colors;
-using Std.Html.Css.Math;
-using Std.Html.Css.Syntax;
+using HyperText.Css.Colors;
+using HyperText.Css.Math;
+using HyperText.Css.Syntax;
 
-namespace Std.Html.Css.Values;
+namespace HyperText.Css.Values;
 
 // Everything that a value can depend on: the fonts, the window, the colors of the host and the place of the element. The style
 // engine provides this for each element.

@@ -9,7 +9,7 @@ using System.Collections.Generic;
 using System.Linq;
 using SkiaSharp;
 
-namespace Std.Html.Painting.Fonts.Colors;
+namespace HyperText.Painting.Fonts.Colors;
 
 // The colors of a gradient in a color font. The offsets of the font can start and end anywhere, but Skia needs them between zero and one. The ends of the
 // gradient move accordingly.

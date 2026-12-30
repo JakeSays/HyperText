@@ -3,10 +3,10 @@
 // found in the LICENSE file.
 // Modifications Copyright (c) Jake Helfert.
 
-using Std.Html.Layout.Scrolling;
-using Std.Html.Style.Animations.Timelines;
+using HyperText.Layout.Scrolling;
+using HyperText.Style.Animations.Timelines;
 
-namespace Std.Html.Layout.Timelines;
+namespace HyperText.Layout.Timelines;
 
 // Makes a "view()" timeline longer for an element in a sticky box: the element does not move while the box stays at an edge.
 internal static class StickyTimeline

@@ -3,7 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Collections.Immutable;
 
-namespace Std.Html.Dom;
+namespace HyperText.Dom;
 
 /// <summary>A live view of an attribute that contains words, such as <c>class</c>. Each word occurs once.</summary>
 public sealed class TokenList : IEnumerable<string>

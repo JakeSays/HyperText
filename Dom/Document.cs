@@ -1,8 +1,8 @@
 using System;
 using System.Diagnostics.CodeAnalysis;
-using Std.Html.Dom.Elements;
+using HyperText.Dom.Elements;
 
-namespace Std.Html.Dom;
+namespace HyperText.Dom;
 
 /// <summary>The root of a tree. Every node of the tree is created by its document.</summary>
 public sealed partial class Document : ContainerNode

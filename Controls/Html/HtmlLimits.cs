@@ -1,14 +1,14 @@
 using System;
-using Std.Html.Css;
-using Std.Html.Dom;
-using Std.Html.Editing.Commands;
-using Std.Html.Editing.History;
-using Std.Html.Editing.Spelling;
-using Std.Html.Painting;
-using Std.Html.Parsing;
-using Std.Html.Style;
+using HyperText.Css;
+using HyperText.Dom;
+using HyperText.Editing.Commands;
+using HyperText.Editing.History;
+using HyperText.Editing.Spelling;
+using HyperText.Painting;
+using HyperText.Parsing;
+using HyperText.Style;
 
-namespace Std.Html.Controls.Html;
+namespace HyperText.Controls.Html;
 
 /// <summary>
 /// The limits of a control, which also has some for the editor and for form fields. The largest depth of the tree in <see cref="RenderingLimits.Parser" />

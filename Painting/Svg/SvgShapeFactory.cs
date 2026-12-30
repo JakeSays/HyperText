@@ -7,13 +7,13 @@
 
 using System.Linq;
 using System.Numerics;
-using Std.Html.Css.Shapes;
-using Std.Html.Dom.Geometry;
-using Std.Html.Dom.Svg;
-using Std.Html.Painting.Geometry;
-using Std.Html.Style;
+using HyperText.Css.Shapes;
+using HyperText.Dom.Geometry;
+using HyperText.Dom.Svg;
+using HyperText.Painting.Geometry;
+using HyperText.Style;
 
-namespace Std.Html.Painting.Svg;
+namespace HyperText.Painting.Svg;
 
 // Creates the shapes of elements such as "circle".
 internal static class SvgShapeFactory

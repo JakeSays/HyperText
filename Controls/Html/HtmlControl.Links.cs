@@ -1,12 +1,12 @@
 using Avalonia.Input;
-using Std.Html.Dom;
-using Std.Html.Dom.Elements;
-using Std.Html.Dom.Svg;
-using Std.Html.Layout.Boxes;
-using Std.Html.Layout.Scrolling;
-using Std.Html.Painting.Pages;
+using HyperText.Dom;
+using HyperText.Dom.Elements;
+using HyperText.Dom.Svg;
+using HyperText.Layout.Boxes;
+using HyperText.Layout.Scrolling;
+using HyperText.Painting.Pages;
 
-namespace Std.Html.Controls.Html;
+namespace HyperText.Controls.Html;
 
 // The mouse, and the links and other elements that react to a click
 public abstract partial class HtmlControl

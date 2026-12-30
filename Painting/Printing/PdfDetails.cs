@@ -1,4 +1,4 @@
-namespace Std.Html.Painting.Printing;
+namespace HyperText.Painting.Printing;
 
 /// <summary>Information about a PDF file that programs display, for example in the title of their window.</summary>
 public sealed class PdfDetails

@@ -1,4 +1,4 @@
-namespace Std.Html.Style.Values;
+namespace HyperText.Style.Values;
 
 // What the difference between two styles makes necessary. The order is that of the effort.
 internal enum StyleChange : byte

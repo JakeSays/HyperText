@@ -1,7 +1,7 @@
-using Std.Html.Layout.Boxes;
-using Std.Html.Layout.Geometry;
+using HyperText.Layout.Boxes;
+using HyperText.Layout.Geometry;
 
-namespace Std.Html.Layout.Anchors;
+namespace HyperText.Layout.Anchors;
 
 // An element that other boxes can relate to, and its place in one of the boxes around it
 internal sealed class AnchorPlace

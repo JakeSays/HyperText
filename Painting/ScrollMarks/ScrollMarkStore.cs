@@ -1,12 +1,12 @@
 using System.Collections.Generic;
-using Std.Html.Layout.Boxes;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Scrolling;
-using Std.Html.Painting.Scrolling;
-using Std.Html.Style;
-using Std.Html.Style.Selectors;
+using HyperText.Layout.Boxes;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Scrolling;
+using HyperText.Painting.Scrolling;
+using HyperText.Style;
+using HyperText.Style.Selectors;
 
-namespace Std.Html.Painting.ScrollMarks;
+namespace HyperText.Painting.ScrollMarks;
 
 // Remembers which scroll marks are the current ones, and which scroll button or mark has the focus.
 internal sealed class ScrollMarkStore

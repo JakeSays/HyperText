@@ -5,23 +5,23 @@ using System.Drawing;
 using System.Numerics;
 using System.Threading;
 using System.Threading.Tasks;
+using HyperText.Css.ObjectModel;
+using HyperText.Dom;
+using HyperText.Layout.Geometry;
+using HyperText.Painting.Display;
+using HyperText.Painting.Fonts;
+using HyperText.Painting.Geometry;
+using HyperText.Painting.Loading;
+using HyperText.Painting.Pages;
+using HyperText.Painting.Printing;
+using HyperText.Painting.Recoloring;
+using HyperText.Painting.Skia;
+using HyperText.Style;
+using HyperText.Style.Environment;
+using HyperText.Style.Rules;
 using SkiaSharp;
-using Std.Html.Css.ObjectModel;
-using Std.Html.Dom;
-using Std.Html.Layout.Geometry;
-using Std.Html.Painting.Display;
-using Std.Html.Painting.Fonts;
-using Std.Html.Painting.Geometry;
-using Std.Html.Painting.Loading;
-using Std.Html.Painting.Pages;
-using Std.Html.Painting.Printing;
-using Std.Html.Painting.Recoloring;
-using Std.Html.Painting.Skia;
-using Std.Html.Style;
-using Std.Html.Style.Environment;
-using Std.Html.Style.Rules;
 
-namespace Std.Html.Painting;
+namespace HyperText.Painting;
 
 /// <summary>
 /// Lays out and draws a document that no control displays, for example on a server. The class finds the places of elements and texts, and creates

@@ -1,4 +1,4 @@
-namespace Std.Html.Painting.Printing;
+namespace HyperText.Painting.Printing;
 
 /// <summary>The margins of a printed page in units of 1/96 inch.</summary>
 public sealed class PageMargins

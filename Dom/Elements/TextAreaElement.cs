@@ -1,6 +1,6 @@
-using Std.Html.Dom.Forms;
+using HyperText.Dom.Forms;
 
-namespace Std.Html.Dom.Elements;
+namespace HyperText.Dom.Elements;
 
 public sealed partial class TextAreaElement
 {

@@ -5,11 +5,11 @@
 
 using System;
 using System.Numerics;
-using Std.Html.Css;
-using Std.Html.Painting.Display;
-using Std.Html.Painting.Geometry;
+using HyperText.Css;
+using HyperText.Painting.Display;
+using HyperText.Painting.Geometry;
 
-namespace Std.Html.Painting.Boxes;
+namespace HyperText.Painting.Boxes;
 
 // Draws the straight sides of a border. Where two sides meet, the end of a side can be slanted.
 internal static class BorderLines

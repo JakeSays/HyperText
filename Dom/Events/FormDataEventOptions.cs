@@ -1,6 +1,6 @@
-using Std.Html.Dom.Forms;
+using HyperText.Dom.Forms;
 
-namespace Std.Html.Dom.Events;
+namespace HyperText.Dom.Events;
 
 /// <summary>The properties of a new <see cref="FormDataEvent" />.</summary>
 public sealed class FormDataEventOptions : EventOptions

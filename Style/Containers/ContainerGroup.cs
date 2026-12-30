@@ -1,8 +1,8 @@
 using System.Collections.Immutable;
-using Std.Html.Css.Conditions;
-using Std.Html.Dom;
+using HyperText.Css.Conditions;
+using HyperText.Dom;
 
-namespace Std.Html.Style.Containers;
+namespace HyperText.Style.Containers;
 
 // The conditions around the rules in "@container". Such rules can be inside of each other, and then all of them have to apply.
 internal sealed class ContainerGroup

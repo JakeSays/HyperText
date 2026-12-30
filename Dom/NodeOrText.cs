@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace Std.Html.Dom;
+namespace HyperText.Dom;
 
 /// <summary>A node, or a string that becomes a text node. Both convert to this type on their own.</summary>
 public readonly struct NodeOrText

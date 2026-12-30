@@ -1,6 +1,6 @@
 // CodeGenerator produced this file from CssKeywords.txt. Change that file and run the tool again.
 
-namespace Std.Html.Css;
+namespace HyperText.Css;
 
 internal enum CssValueKeyword : ushort
 {

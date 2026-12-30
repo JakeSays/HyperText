@@ -1,7 +1,7 @@
-using Std.Html.Dom;
-using Std.Html.Editing.Images;
+using HyperText.Dom;
+using HyperText.Editing.Images;
 
-namespace Std.Html.Editing.Commands;
+namespace HyperText.Editing.Commands;
 
 // Replaces the selection by a picture. It becomes smaller if there is not enough room for it.
 internal sealed class InsertImageCommand : ContentCommand

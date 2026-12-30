@@ -1,12 +1,12 @@
 using System;
 using System.Linq;
 using System.Text;
-using Std.Html.Dom.Elements;
-using Std.Html.Dom.Events;
-using Std.Html.Dom.Forms;
+using HyperText.Dom.Elements;
+using HyperText.Dom.Events;
+using HyperText.Dom.Forms;
 using Xunit;
 
-namespace Std.Html.Dom.Tests;
+namespace HyperText.Dom.Tests;
 
 public sealed class FormSubmissionTests
 {

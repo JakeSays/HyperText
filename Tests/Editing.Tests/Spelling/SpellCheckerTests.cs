@@ -2,10 +2,10 @@ using System;
 using System.IO;
 using System.Linq;
 using System.Text;
-using Std.Html.Editing.Spelling;
+using HyperText.Editing.Spelling;
 using Xunit;
 
-namespace Std.Html.Editing.Tests.Spelling;
+namespace HyperText.Editing.Tests.Spelling;
 
 public sealed class SpellCheckerTests : IDisposable
 {

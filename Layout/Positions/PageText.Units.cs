@@ -1,8 +1,8 @@
 using System;
-using Std.Html.Dom;
-using Std.Html.Layout.Text;
+using HyperText.Dom;
+using HyperText.Layout.Text;
 
-namespace Std.Html.Layout.Positions;
+namespace HyperText.Layout.Positions;
 
 // Words and paragraphs
 internal sealed partial class PageText

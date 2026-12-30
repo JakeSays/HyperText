@@ -1,8 +1,8 @@
-using Std.Html.Dom;
-using Std.Html.Editing.Commands;
-using Std.Html.Editing.Formats;
+using HyperText.Dom;
+using HyperText.Editing.Commands;
+using HyperText.Editing.Formats;
 
-namespace Std.Html.Editing.Content;
+namespace HyperText.Editing.Content;
 
 // Selects the same content again after a command has moved it to other elements.
 internal sealed class SelectionKeeper

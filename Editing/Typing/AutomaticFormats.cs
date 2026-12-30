@@ -1,6 +1,6 @@
 using System;
 
-namespace Std.Html.Editing.Typing;
+namespace HyperText.Editing.Typing;
 
 /// <summary>
 /// What the editor changes on its own while the user types. Each of these changes is a step of its own in the history, so undoing it

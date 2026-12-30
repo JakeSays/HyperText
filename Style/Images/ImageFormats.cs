@@ -1,6 +1,6 @@
 using System;
 
-namespace Std.Html.Style.Images;
+namespace HyperText.Style.Images;
 
 // The formats that the painter can display. Authors list several files with their formats, and the first suitable one counts.
 internal sealed class ImageFormats

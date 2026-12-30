@@ -4,9 +4,9 @@
 // Modifications Copyright (c) Jake Helfert.
 
 using System;
-using Std.Html.Css.Selectors;
+using HyperText.Css.Selectors;
 
-namespace Std.Html.Style.Selectors;
+namespace HyperText.Style.Selectors;
 
 // A scroll bar as the selectors after "::-webkit-scrollbar" see it
 internal sealed class ScrollbarState

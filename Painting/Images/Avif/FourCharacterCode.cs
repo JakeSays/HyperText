@@ -1,4 +1,4 @@
-namespace Std.Html.Painting.Images.Avif;
+namespace HyperText.Painting.Images.Avif;
 
 // The names in an AVIF file. Each of them consists of four letters, which are also a number. A file can contain many other names, which do
 // not matter for the picture.

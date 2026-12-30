@@ -1,8 +1,8 @@
 using System;
-using Std.Html.Css.Selectors;
+using HyperText.Css.Selectors;
 using Xunit;
 
-namespace Std.Html.Style.Tests;
+namespace HyperText.Style.Tests;
 
 // The styles of elements in a form that does not need the style sheets of the document
 public sealed class StyleInlinerTests

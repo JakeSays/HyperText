@@ -1,4 +1,4 @@
-namespace Std.Html.Dom.Events;
+namespace HyperText.Dom.Events;
 
 /// <summary>A form is about to be submitted.</summary>
 public class SubmitEvent : Event

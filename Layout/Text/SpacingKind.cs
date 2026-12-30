@@ -1,4 +1,4 @@
-namespace Std.Html.Layout.Text;
+namespace HyperText.Layout.Text;
 
 // The classes of characters for the property "text-autospace". See https://unicode.org/reports/tr59/.
 internal enum SpacingKind : byte

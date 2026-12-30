@@ -3,14 +3,14 @@
 // found in the LICENSE file.
 // Modifications Copyright (c) Jake Helfert.
 
-using Std.Html.Dom;
-using Std.Html.Dom.Elements;
-using Std.Html.Layout.Forms;
-using Std.Html.Layout.Styles;
-using Std.Html.Style;
-using Std.Html.Style.Values;
+using HyperText.Dom;
+using HyperText.Dom.Elements;
+using HyperText.Layout.Forms;
+using HyperText.Layout.Styles;
+using HyperText.Style;
+using HyperText.Style.Values;
 
-namespace Std.Html.Layout.Boxes;
+namespace HyperText.Layout.Boxes;
 
 // Creates the boxes for an image that the host does not deliver: an icon and the alternative text.
 internal static class MissingImage

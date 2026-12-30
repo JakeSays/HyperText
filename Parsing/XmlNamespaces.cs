@@ -1,8 +1,8 @@
 using System;
 using System.Collections.Generic;
-using Std.Html.Dom;
+using HyperText.Dom;
 
-namespace Std.Html.Parsing;
+namespace HyperText.Parsing;
 
 // The prefixes that are declared at one place of an XML document. The empty prefix stands for the default namespace.
 internal sealed class XmlNamespaces

@@ -1,6 +1,6 @@
 using System;
 
-namespace Std.Html.Style.Selectors;
+namespace HyperText.Style.Selectors;
 
 // What a pseudo-class can test about a scroll button, a scroll mark or the group of the marks
 [Flags]

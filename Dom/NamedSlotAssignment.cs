@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
 using System.Collections.Immutable;
-using Std.Html.Dom.Elements;
+using HyperText.Dom.Elements;
 
-namespace Std.Html.Dom;
+namespace HyperText.Dom;
 
 // The usual kind of assignment: each child of the host goes to the first slot with the name in its slot attribute.
 internal sealed class NamedSlotAssignment : SlotAssignment

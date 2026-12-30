@@ -1,12 +1,12 @@
-using Std.Html.Dom;
-using Std.Html.Editing.Cleaning;
-using Std.Html.Editing.Email;
-using Std.Html.Painting.Pages;
-using Std.Html.Parsing;
-using Std.Html.Style.Environment;
+using HyperText.Dom;
+using HyperText.Editing.Cleaning;
+using HyperText.Editing.Email;
+using HyperText.Painting.Pages;
+using HyperText.Parsing;
+using HyperText.Style.Environment;
 using Xunit;
 
-namespace Std.Html.Editing.Tests.Cleaning;
+namespace HyperText.Editing.Tests.Cleaning;
 
 public sealed class OriginalCopierTests
 {

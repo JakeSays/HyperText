@@ -1,8 +1,8 @@
 using System;
-using Std.Html.Style.Environment;
+using HyperText.Style.Environment;
 using Xunit;
 
-namespace Std.Html.Style.Tests;
+namespace HyperText.Style.Tests;
 
 // The fonts of the system, such as "font: menu"
 public sealed class SystemFontTests

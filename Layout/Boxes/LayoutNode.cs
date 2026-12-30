@@ -1,13 +1,13 @@
 using System.Collections.Generic;
 using System.Linq;
-using Std.Html.Css;
-using Std.Html.Css.Selectors;
-using Std.Html.Dom;
-using Std.Html.Layout.Anchors;
-using Std.Html.Style;
-using Std.Html.Style.Anchors;
+using HyperText.Css;
+using HyperText.Css.Selectors;
+using HyperText.Dom;
+using HyperText.Layout.Anchors;
+using HyperText.Style;
+using HyperText.Style.Anchors;
 
-namespace Std.Html.Layout.Boxes;
+namespace HyperText.Layout.Boxes;
 
 // A part of the box tree: a box, an inline element, or text. The tree differs from the document, because hidden elements do not
 // have boxes, and because some boxes do not have an element.

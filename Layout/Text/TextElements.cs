@@ -3,7 +3,7 @@ using System.Buffers;
 using System.Globalization;
 using System.Text;
 
-namespace Std.Html.Layout.Text;
+namespace HyperText.Layout.Text;
 
 // Finds the characters as a user counts them. .NET lacks the rule GB9c of https://unicode.org/reports/tr29/, which keeps the consonants of an
 // Indic script together if a sign connects them.

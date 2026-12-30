@@ -4,7 +4,7 @@ using Avalonia.Input;
 using Avalonia.Input.Platform;
 using Avalonia.VisualTree;
 
-namespace Std.Html.Controls.Html;
+namespace HyperText.Controls.Html;
 
 // The shortcuts for the selection
 public abstract partial class HtmlControl

@@ -1,4 +1,4 @@
-namespace Std.Html.Layout.Formulas;
+namespace HyperText.Layout.Formulas;
 
 // What a box in a formula displays.
 internal enum FormulaKind

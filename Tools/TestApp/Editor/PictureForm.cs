@@ -2,10 +2,10 @@ using System.IO;
 using System.Threading.Tasks;
 using Avalonia.Controls;
 using Avalonia.Platform.Storage;
-using Std.Html.Controls.Editor;
-using Std.Html.Editing.Commands;
+using HyperText.Controls.Editor;
+using HyperText.Editing.Commands;
 
-namespace Std.Html.TestApp.Editor;
+namespace HyperText.TestApp.Editor;
 
 // Inserts a picture from a file, or changes the selected one.
 internal sealed class PictureForm : FlyoutForm

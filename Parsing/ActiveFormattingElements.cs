@@ -27,9 +27,9 @@
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Runtime.InteropServices;
-using Std.Html.Dom;
+using HyperText.Dom;
 
-namespace Std.Html.Parsing;
+namespace HyperText.Parsing;
 
 // The formatting elements, such as <b> and <font>, that lack an end tag so far. They are created again where a
 // block ends inside of them.

@@ -2,12 +2,12 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Text;
-using Std.Html.Layout.Boxes;
-using Std.Html.Layout.Inline;
-using Std.Html.Layout.Styles;
-using Std.Html.Layout.Text;
+using HyperText.Layout.Boxes;
+using HyperText.Layout.Inline;
+using HyperText.Layout.Styles;
+using HyperText.Layout.Text;
 
-namespace Std.Html.Layout.Positions;
+namespace HyperText.Layout.Positions;
 
 // Searches the visible text of a page. A match can go through several elements, but never from one block to the next.
 internal static class PageSearch

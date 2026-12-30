@@ -1,6 +1,6 @@
 // CodeGenerator produced this file from svg-animations.idl and ElementClasses.txt. Change them and run the tool again.
 
-namespace Std.Html.Dom.Svg;
+namespace HyperText.Dom.Svg;
 
 /// <summary>The path for the movement of an element.</summary>
 public sealed partial class SvgMotionPathElement : SvgElement

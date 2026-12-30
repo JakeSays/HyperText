@@ -1,6 +1,6 @@
-using Std.Html.Dom.Events;
+using HyperText.Dom.Events;
 
-namespace Std.Html.Dom.MathMl;
+namespace HyperText.Dom.MathMl;
 
 public sealed partial class MathMlAnchorElement
 {

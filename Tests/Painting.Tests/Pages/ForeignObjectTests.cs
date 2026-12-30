@@ -1,7 +1,7 @@
-using Std.Html.Painting.Tests.Boxes;
+using HyperText.Painting.Tests.Boxes;
 using Xunit;
 
-namespace Std.Html.Painting.Tests.Pages;
+namespace HyperText.Painting.Tests.Pages;
 
 // HTML in SVG images. It gets its layout after that of the page.
 public sealed class ForeignObjectTests
@@ -107,7 +107,7 @@ public sealed class ForeignObjectTests
         Assert.Equal("-r", page.DescribeRow(1, 2));
         Assert.Equal("b", page.DescribeRow(6, 1));
 
-        page.GetElement("first").SetAttribute(Std.Html.Dom.HtmlAttribute.Style, "height: 20px");
+        page.GetElement("first").SetAttribute(HyperText.Dom.HtmlAttribute.Style, "height: 20px");
         page.Draw();
         Assert.Equal("-r", page.DescribeRow(2, 2));
         Assert.Equal("b", page.DescribeRow(7, 1));

@@ -4,12 +4,12 @@
 // Modifications Copyright (c) Jake Helfert.
 
 using System.Collections.Generic;
-using Std.Html.Css;
-using Std.Html.Layout.Columns;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Inline;
+using HyperText.Css;
+using HyperText.Layout.Columns;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Inline;
 
-namespace Std.Html.Layout.Fragmentation;
+namespace HyperText.Layout.Fragmentation;
 
 // Collects what the layout of a box finds out about breaks. The layout for the screen does not create this object.
 internal sealed class BreakBuilder

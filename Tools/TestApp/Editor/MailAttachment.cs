@@ -2,7 +2,7 @@ using System.IO;
 using System.Threading.Tasks;
 using Avalonia.Platform.Storage;
 
-namespace Std.Html.TestApp.Editor;
+namespace HyperText.TestApp.Editor;
 
 // A file that belongs to the mail, but not to its text
 internal sealed class MailAttachment

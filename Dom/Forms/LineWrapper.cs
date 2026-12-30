@@ -1,7 +1,7 @@
 using System;
 using System.Text;
 
-namespace Std.Html.Dom.Forms;
+namespace HyperText.Dom.Forms;
 
 // Breaks a text into lines of a limited length, at spaces where possible.
 internal static class LineWrapper

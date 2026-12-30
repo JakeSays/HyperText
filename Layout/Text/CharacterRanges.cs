@@ -4,7 +4,7 @@ using System.Globalization;
 using System.IO;
 using System.Reflection;
 
-namespace Std.Html.Layout.Text;
+namespace HyperText.Layout.Text;
 
 // A set of characters from a resource. Each line of the resource is the first and the last character of a range.
 internal sealed class CharacterRanges

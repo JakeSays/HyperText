@@ -1,7 +1,7 @@
 using System;
 using System.Threading;
 
-namespace Std.Html.Fuzzer;
+namespace HyperText.Fuzzer;
 
 // Checks one case after the other, each with the same time limit.
 internal sealed class CaseRunner

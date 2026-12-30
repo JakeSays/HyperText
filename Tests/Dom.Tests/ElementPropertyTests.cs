@@ -1,9 +1,9 @@
 using System;
 using System.Text;
-using Std.Html.Dom.Elements;
+using HyperText.Dom.Elements;
 using Xunit;
 
-namespace Std.Html.Dom.Tests;
+namespace HyperText.Dom.Tests;
 
 // The properties that show an attribute. The generator creates them, so one example for each kind is enough.
 public sealed class ElementPropertyTests

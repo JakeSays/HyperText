@@ -1,7 +1,7 @@
 using System;
-using Std.Html.Layout.Geometry;
+using HyperText.Layout.Geometry;
 
-namespace Std.Html.Layout.Floats;
+namespace HyperText.Layout.Floats;
 
 // The place of a floating box, including its margins. Lines cannot use it.
 internal sealed class ExclusionArea : IEquatable<ExclusionArea>

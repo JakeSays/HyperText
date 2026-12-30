@@ -2,9 +2,9 @@ using System;
 using System.Collections.Immutable;
 using System.Linq;
 using System.Numerics;
-using Std.Html.Dom.Svg;
+using HyperText.Dom.Svg;
 
-namespace Std.Html.Painting.Geometry;
+namespace HyperText.Painting.Geometry;
 
 // A shape of lines and curves.
 internal sealed class PaintPath

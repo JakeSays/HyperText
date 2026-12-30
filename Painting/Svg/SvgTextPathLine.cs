@@ -7,12 +7,12 @@
 using System;
 using System.Collections.Immutable;
 using System.Numerics;
-using Std.Html.Css.Shapes;
-using Std.Html.Dom.Svg;
-using Std.Html.Painting.Geometry;
-using Std.Html.Painting.Skia;
+using HyperText.Css.Shapes;
+using HyperText.Dom.Svg;
+using HyperText.Painting.Geometry;
+using HyperText.Painting.Skia;
 
-namespace Std.Html.Painting.Svg;
+namespace HyperText.Painting.Svg;
 
 // The path that the text of a "textPath" element follows
 internal sealed class SvgTextPathLine : IDisposable

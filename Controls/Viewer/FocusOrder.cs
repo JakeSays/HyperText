@@ -6,16 +6,16 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
-using Std.Html.Controls.Fields;
-using Std.Html.Controls.Html;
-using Std.Html.Css;
-using Std.Html.Dom;
-using Std.Html.Dom.Elements;
-using Std.Html.Layout.Boxes;
-using Std.Html.Painting.ScrollMarks;
-using Std.Html.Style;
+using HyperText.Controls.Fields;
+using HyperText.Controls.Html;
+using HyperText.Css;
+using HyperText.Dom;
+using HyperText.Dom.Elements;
+using HyperText.Layout.Boxes;
+using HyperText.Painting.ScrollMarks;
+using HyperText.Style;
 
-namespace Std.Html.Controls.Viewer;
+namespace HyperText.Controls.Viewer;
 
 // Finds all links and similar elements of a document in the order of the Tab key. This is the order of the document, except for elements with a number, for the items of boxes
 // with the property "reading-flow", and for scroll buttons and marks, which are before the element that scrolls: https://drafts.csswg.org/css-overflow-5/#focus-order

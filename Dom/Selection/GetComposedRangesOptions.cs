@@ -1,6 +1,6 @@
 using System.Collections.Immutable;
 
-namespace Std.Html.Dom.Selection;
+namespace HyperText.Dom.Selection;
 
 /// <summary>Which shadow trees the caller of <see cref="DomSelection.GetComposedRanges" /> knows.</summary>
 public sealed class GetComposedRangesOptions

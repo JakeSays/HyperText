@@ -9,7 +9,7 @@ using System.Buffers;
 using System.Buffers.Binary;
 using System.Collections.Generic;
 
-namespace Std.Html.Painting.Fonts.Files;
+namespace HyperText.Painting.Fonts.Files;
 
 // Creates the usual tables for the outlines of glyphs from those in a file in the format "WOFF2". There, the numbers for all glyphs are sorted
 // by their meaning, because this is easier to compress.

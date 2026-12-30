@@ -1,6 +1,6 @@
 using System.Collections.Immutable;
 
-namespace Std.Html.Painting.Fonts.Files;
+namespace HyperText.Painting.Fonts.Files;
 
 // A property of a variable font with any value in a range, such as its weight
 internal sealed class FontAxis

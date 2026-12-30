@@ -1,8 +1,8 @@
 using System.Globalization;
-using Std.Html.Dom.Addresses;
-using Std.Html.Dom.Events;
+using HyperText.Dom.Addresses;
+using HyperText.Dom.Events;
 
-namespace Std.Html.Dom.Elements;
+namespace HyperText.Dom.Elements;
 
 /// <remarks>
 /// The properties for the parts of the address are empty if the address is missing or not valid. Setting them does nothing

@@ -26,9 +26,9 @@
 
 using System.Collections.Generic;
 using System.Runtime.InteropServices;
-using Std.Html.Dom;
+using HyperText.Dom;
 
-namespace Std.Html.Parsing;
+namespace HyperText.Parsing;
 
 // Turns the text of a start tag into name objects and a shared set of attributes.
 internal sealed class HtmlTagTokenFactory

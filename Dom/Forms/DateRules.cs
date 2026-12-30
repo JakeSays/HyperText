@@ -1,7 +1,7 @@
 using System;
 using System.Globalization;
 
-namespace Std.Html.Dom.Forms;
+namespace HyperText.Dom.Forms;
 
 // Dates and times in the forms that HTML uses. The year can have more than four digits, which .NET's date types do not
 // support, so this class counts the days itself. All dates follow the Gregorian calendar.

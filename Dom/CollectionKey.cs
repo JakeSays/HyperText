@@ -1,6 +1,6 @@
 using System;
 
-namespace Std.Html.Dom;
+namespace HyperText.Dom;
 
 // What tells the live collections of a node apart.
 internal readonly struct CollectionKey : IEquatable<CollectionKey>

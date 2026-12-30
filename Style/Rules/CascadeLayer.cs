@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace Std.Html.Style.Rules;
+namespace HyperText.Style.Rules;
 
 // A layer of the cascade: "@layer base { … }". Layers can contain others. The order is known after all rules were collected.
 internal sealed class CascadeLayer

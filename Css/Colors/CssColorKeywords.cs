@@ -1,4 +1,4 @@
-namespace Std.Html.Css.Colors;
+namespace HyperText.Css.Colors;
 
 // The keywords that stand for a color.
 internal static class CssColorKeywords

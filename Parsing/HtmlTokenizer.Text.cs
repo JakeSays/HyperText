@@ -30,7 +30,7 @@ using System;
 using System.Buffers;
 using System.Text;
 
-namespace Std.Html.Parsing;
+namespace HyperText.Parsing;
 
 // The states for text, for the end tags that finish it, and for CDATA sections.
 internal sealed partial class HtmlTokenizer

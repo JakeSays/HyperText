@@ -1,9 +1,9 @@
-using Std.Html.Layout.Formulas;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Text;
-using Std.Html.Style;
+using HyperText.Layout.Formulas;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Text;
+using HyperText.Style;
 
-namespace Std.Html.Layout.Tests;
+namespace HyperText.Layout.Tests;
 
 // The font Ahem as a font for formulas. It lacks a table with sizes for them, and each operator has only one form.
 internal sealed class AhemFormulaFont : FormulaFont

@@ -1,8 +1,8 @@
 // CodeGenerator produced this file from SVG.idl and ElementClasses.txt. Change them and run the tool again.
 
-using Std.Html.Dom.Geometry;
+using HyperText.Dom.Geometry;
 
-namespace Std.Html.Dom.Svg;
+namespace HyperText.Dom.Svg;
 
 /// <summary>An SVG image, or a part of one with its own coordinates.</summary>
 public sealed partial class SvgRootElement : SvgGraphicsElement

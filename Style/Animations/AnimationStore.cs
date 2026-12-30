@@ -6,12 +6,12 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using Std.Html.Css;
-using Std.Html.Css.Values;
-using Std.Html.Style.Animations.Timelines;
-using Std.Html.Style.Rules;
+using HyperText.Css;
+using HyperText.Css.Values;
+using HyperText.Style.Animations.Timelines;
+using HyperText.Style.Rules;
 
-namespace Std.Html.Style.Animations;
+namespace HyperText.Style.Animations;
 
 // All animations and transitions of a document. The style engine calls this class for each new style, and applies the effects that it returns.
 internal sealed class AnimationStore

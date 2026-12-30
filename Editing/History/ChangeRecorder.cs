@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
 using System.Collections.Immutable;
-using Std.Html.Dom;
+using HyperText.Dom;
 
-namespace Std.Html.Editing.History;
+namespace HyperText.Editing.History;
 
 // Collects all changes of a document while a command runs.
 internal sealed class ChangeRecorder : DocumentObserver

@@ -1,7 +1,7 @@
 using System.Collections.Immutable;
-using Std.Html.Layout.Fragments;
+using HyperText.Layout.Fragments;
 
-namespace Std.Html.Layout.Inline;
+namespace HyperText.Layout.Inline;
 
 // The lines from the last layout of a block. After a change of the text, most of them are still right.
 internal sealed class FinishedLines

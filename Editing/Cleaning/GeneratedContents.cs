@@ -1,10 +1,10 @@
 using System;
 using System.Collections.Generic;
-using Std.Html.Css.Selectors;
-using Std.Html.Dom;
-using Std.Html.Layout.Boxes;
+using HyperText.Css.Selectors;
+using HyperText.Dom;
+using HyperText.Layout.Boxes;
 
-namespace Std.Html.Editing.Cleaning;
+namespace HyperText.Editing.Cleaning;
 
 // The texts and images of "::before" and "::after" on a page. The boxes already contain the numbers of counters and the right quotation
 // marks, which depend on everything before them.

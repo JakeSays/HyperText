@@ -2,7 +2,7 @@ using System;
 using System.Buffers;
 using System.Text;
 
-namespace Std.Html.Layout.Text;
+namespace HyperText.Layout.Text;
 
 // Differences between Japanese syllables that the comparison of texts treats like accents, although they make other words.
 internal static class KanaSounds

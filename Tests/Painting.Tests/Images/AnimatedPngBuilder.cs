@@ -1,10 +1,10 @@
 using System.Buffers.Binary;
 using System.IO;
 using System.IO.Compression;
+using HyperText.Painting.Images;
 using SkiaSharp;
-using Std.Html.Painting.Images;
 
-namespace Std.Html.Painting.Tests.Images;
+namespace HyperText.Painting.Tests.Images;
 
 // Creates animated PNG files whose frames are rectangles with a single color.
 internal sealed class AnimatedPngBuilder

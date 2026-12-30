@@ -1,12 +1,12 @@
 using System;
 using System.Threading.Tasks;
-using Std.Html.Controls.Tests;
-using Std.Html.Controls.Viewer;
+using HyperText.Controls.Tests;
+using HyperText.Controls.Viewer;
 using Xunit;
 
 [assembly: AssemblyFixture(typeof(ApplicationFixture))]
 
-namespace Std.Html.Controls.Tests;
+namespace HyperText.Controls.Tests;
 
 // Creates the first control before all tests. Avalonia registers its properties then, which must not happen on two threads at the same time.
 public sealed class ApplicationFixture : IAsyncLifetime

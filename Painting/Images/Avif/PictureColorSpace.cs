@@ -2,7 +2,7 @@ using System;
 using System.Numerics;
 using SkiaSharp;
 
-namespace Std.Html.Painting.Images.Avif;
+namespace HyperText.Painting.Images.Avif;
 
 // Finds what red, green and blue of a picture look like.
 internal static class PictureColorSpace

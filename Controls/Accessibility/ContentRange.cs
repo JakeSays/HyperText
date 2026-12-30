@@ -1,6 +1,6 @@
-using Std.Html.Layout.Positions;
+using HyperText.Layout.Positions;
 
-namespace Std.Html.Controls.Accessibility;
+namespace HyperText.Controls.Accessibility;
 
 // The content of an element, as a part of the text of the whole page
 internal readonly struct ContentRange

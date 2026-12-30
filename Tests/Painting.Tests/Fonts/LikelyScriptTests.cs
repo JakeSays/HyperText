@@ -1,10 +1,10 @@
 using System.Linq;
+using HyperText.Painting.Fonts;
+using HyperText.Style;
 using SkiaSharp;
-using Std.Html.Painting.Fonts;
-using Std.Html.Style;
 using Xunit;
 
-namespace Std.Html.Painting.Tests.Fonts;
+namespace HyperText.Painting.Tests.Fonts;
 
 // The scripts of characters, which decide about the font for characters that the fonts of a style lack
 public sealed class LikelyScriptTests

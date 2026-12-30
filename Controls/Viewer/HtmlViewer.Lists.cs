@@ -2,14 +2,14 @@ using System;
 using System.Collections.Immutable;
 using Avalonia.Input;
 using Avalonia.VisualTree;
-using Std.Html.Controls.Fields;
-using Std.Html.Dom;
-using Std.Html.Dom.Elements;
-using Std.Html.Editing.Fields;
-using Std.Html.Painting.Pages;
-using Std.Html.Style;
+using HyperText.Controls.Fields;
+using HyperText.Dom;
+using HyperText.Dom.Elements;
+using HyperText.Editing.Fields;
+using HyperText.Painting.Pages;
+using HyperText.Style;
 
-namespace Std.Html.Controls.Viewer;
+namespace HyperText.Controls.Viewer;
 
 // Choosing options in lists. A list with a single visible option opens a popup, and all others display their options in the message.
 public sealed partial class HtmlViewer

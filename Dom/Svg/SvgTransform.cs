@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Immutable;
 using System.Linq;
-using Std.Html.Dom.Geometry;
+using HyperText.Dom.Geometry;
 
-namespace Std.Html.Dom.Svg;
+namespace HyperText.Dom.Svg;
 
 /// <summary>One transformation of a <c>transform</c> attribute, for example <c>rotate(45)</c>. An instance never changes.</summary>
 public sealed class SvgTransform

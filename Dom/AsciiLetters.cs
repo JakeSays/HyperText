@@ -1,6 +1,6 @@
 using System;
 
-namespace Std.Html.Dom;
+namespace HyperText.Dom;
 
 // HTML only ignores the case of the letters from A to Z. .NET's invariant methods would also change letters such as "É".
 internal static class AsciiLetters

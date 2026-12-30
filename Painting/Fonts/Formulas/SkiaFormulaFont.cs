@@ -1,12 +1,12 @@
 using System.Collections.Generic;
 using HarfBuzzSharp;
+using HyperText.Layout.Formulas;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Text;
+using HyperText.Painting.Text;
 using SkiaSharp;
-using Std.Html.Layout.Formulas;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Text;
-using Std.Html.Painting.Text;
 
-namespace Std.Html.Painting.Fonts.Formulas;
+namespace HyperText.Painting.Fonts.Formulas;
 
 // The first font of a style for the layout of formulas.
 internal sealed class SkiaFormulaFont : FormulaFont

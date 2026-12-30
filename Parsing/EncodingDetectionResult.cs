@@ -1,4 +1,4 @@
-namespace Std.Html.Parsing;
+namespace HyperText.Parsing;
 
 // The most likely encoding of a text, or null if even the best one is unknown.
 internal sealed class EncodingDetectionResult

@@ -1,8 +1,8 @@
 // CodeGenerator produced this file from SVG.idl and ElementClasses.txt. Change them and run the tool again.
 
-using Std.Html.Dom.Geometry;
+using HyperText.Dom.Geometry;
 
-namespace Std.Html.Dom.Svg;
+namespace HyperText.Dom.Svg;
 
 /// <summary>A symbol for the ends and corners of lines, such as an arrowhead.</summary>
 public sealed partial class SvgMarkerElement : SvgElement

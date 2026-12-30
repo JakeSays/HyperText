@@ -1,9 +1,9 @@
 using System;
-using Std.Html.Css;
-using Std.Html.Css.Math;
-using Std.Html.Css.Values;
+using HyperText.Css;
+using HyperText.Css.Math;
+using HyperText.Css.Values;
 
-namespace Std.Html.Style.Values;
+namespace HyperText.Style.Values;
 
 // A computed size. A percentage stays as it is, because only the layout knows what it relates to.
 internal readonly struct StyleLength : IEquatable<StyleLength>

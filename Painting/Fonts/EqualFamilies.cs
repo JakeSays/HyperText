@@ -5,7 +5,7 @@
 
 using System;
 
-namespace Std.Html.Painting.Fonts;
+namespace HyperText.Painting.Fonts;
 
 // Families whose letters have the same sizes. If one of them replaces another, the layout stays the same. The
 // list is that of Chromium, so that the same fonts are used on Linux.

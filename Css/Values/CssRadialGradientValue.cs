@@ -6,9 +6,9 @@
 
 using System.Collections.Immutable;
 using System.Text;
-using Std.Html.Css.Colors;
+using HyperText.Css.Colors;
 
-namespace Std.Html.Css.Values;
+namespace HyperText.Css.Values;
 
 // A gradient from a point in all directions, such as "radial-gradient(circle at left, red, blue)".
 internal sealed class CssRadialGradientValue : CssGradientValue

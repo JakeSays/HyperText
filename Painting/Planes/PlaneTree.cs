@@ -6,7 +6,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace Std.Html.Painting.Planes;
+namespace HyperText.Painting.Planes;
 
 // Sorts the planes in space by their depth. Planes that cross each other are cut into parts. Each node of the tree has the planes in front of its own
 // one on one side, and those behind it on the other.

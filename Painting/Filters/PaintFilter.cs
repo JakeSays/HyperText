@@ -1,8 +1,8 @@
 using System.Collections.Immutable;
 using System.Numerics;
-using Std.Html.Painting.Geometry;
+using HyperText.Painting.Geometry;
 
-namespace Std.Html.Painting.Filters;
+namespace HyperText.Painting.Filters;
 
 // A calculation with the pixels of a layer. The inputs are the results of other filters. All lengths are in the coordinates in
 // which the layer starts.

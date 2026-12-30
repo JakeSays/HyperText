@@ -6,9 +6,9 @@
 using System;
 using System.Collections.Immutable;
 using System.Text;
-using Std.Html.Css.Syntax;
+using HyperText.Css.Syntax;
 
-namespace Std.Html.Css.Conditions;
+namespace HyperText.Css.Conditions;
 
 // Media queries with commas between them. One of them has to be true, and an empty list is always true.
 internal sealed class CssMediaQueryList

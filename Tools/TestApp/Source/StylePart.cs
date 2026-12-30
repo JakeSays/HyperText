@@ -1,4 +1,4 @@
-namespace Std.Html.TestApp.Source;
+namespace HyperText.TestApp.Source;
 
 // A piece of a style sheet exactly as it is in the source
 internal sealed class StylePart

@@ -1,10 +1,10 @@
-using Std.Html.Css;
-using Std.Html.Css.Selectors;
-using Std.Html.Css.Values;
-using Std.Html.Dom;
-using Std.Html.Style.Selectors;
+using HyperText.Css;
+using HyperText.Css.Selectors;
+using HyperText.Css.Values;
+using HyperText.Dom;
+using HyperText.Style.Selectors;
 
-namespace Std.Html.Style.Anchors;
+namespace HyperText.Style.Anchors;
 
 // Reads the properties that connect boxes with their anchors.
 internal static class AnchorNames

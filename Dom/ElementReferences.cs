@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Collections.Immutable;
 
-namespace Std.Html.Dom;
+namespace HyperText.Dom;
 
 // Attributes such as "aria-labelledby" contain IDs of other elements. Code can also connect the elements directly, which
 // does not need IDs and works across the borders of shadow trees. This class keeps the direct connections of one element.

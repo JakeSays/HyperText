@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
 using System.Threading;
-using Std.Html.Dom;
+using HyperText.Dom;
 
-namespace Std.Html.Parsing;
+namespace HyperText.Parsing;
 
 // Reads XML by the rules of XML 1.0 (Fifth Edition). The methods that return a bool return false after an error or at a limit,
 // and nothing more is read then.

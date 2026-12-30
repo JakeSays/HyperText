@@ -3,7 +3,7 @@
 // found in the LICENSE file.
 // Modifications Copyright (c) Jake Helfert.
 
-namespace Std.Html.Layout.Flexbox;
+namespace HyperText.Layout.Flexbox;
 
 // Whether the page ends before a whole line of a flexbox. The gap between two lines can be higher than a page, so there can be several of
 // these breaks before the same line.

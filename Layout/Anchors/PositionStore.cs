@@ -1,9 +1,9 @@
 using System.Collections.Generic;
 using System.Linq;
-using Std.Html.Css.Selectors;
-using Std.Html.Dom;
+using HyperText.Css.Selectors;
+using HyperText.Dom;
 
-namespace Std.Html.Layout.Anchors;
+namespace HyperText.Layout.Anchors;
 
 // The memories of all boxes with several positions. Boxes are often created again, so the memories belong to the elements.
 internal sealed class PositionStore

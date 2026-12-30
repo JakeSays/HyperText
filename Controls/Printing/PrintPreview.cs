@@ -4,12 +4,12 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Layout;
 using Avalonia.Media;
-using Std.Html.Painting.Printing;
+using HyperText.Painting.Printing;
 using Brushes = Avalonia.Media.Brushes;
 using Pen = Avalonia.Media.Pen;
 using Size = Avalonia.Size;
 
-namespace Std.Html.Controls.Printing;
+namespace HyperText.Controls.Printing;
 
 /// <summary>
 /// Displays the pages of a message as sheets of paper, one below the other. It reports the size that all pages need, so it is usually inside a

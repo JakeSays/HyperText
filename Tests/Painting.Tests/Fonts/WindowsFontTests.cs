@@ -1,11 +1,11 @@
 using System;
 using System.Linq;
+using HyperText.Painting.Fonts;
+using HyperText.Painting.Fonts.Windows;
 using SkiaSharp;
-using Std.Html.Painting.Fonts;
-using Std.Html.Painting.Fonts.Windows;
 using Xunit;
 
-namespace Std.Html.Painting.Tests.Fonts;
+namespace HyperText.Painting.Tests.Fonts;
 
 // The rules for fonts on Windows. They only need the names of the fonts, so these tests run on all systems.
 public sealed class WindowsFontTests

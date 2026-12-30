@@ -1,6 +1,6 @@
 using System;
 
-namespace Std.Html.Dom;
+namespace HyperText.Dom;
 
 // Some or all of the children of a node.
 internal sealed class ChildSequence : LiveSequence

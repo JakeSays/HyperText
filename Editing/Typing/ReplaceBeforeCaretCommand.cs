@@ -1,6 +1,6 @@
-using Std.Html.Editing.Commands;
+using HyperText.Editing.Commands;
 
-namespace Std.Html.Editing.Typing;
+namespace HyperText.Editing.Typing;
 
 // Exchanges the last characters before the caret. The new text looks like the first of them.
 internal sealed class ReplaceBeforeCaretCommand : EditCommand

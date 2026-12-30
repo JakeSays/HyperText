@@ -1,7 +1,7 @@
 using System.Collections.Immutable;
-using Std.Html.Css;
+using HyperText.Css;
 
-namespace Std.Html.Layout.Inline;
+namespace HyperText.Layout.Inline;
 
 // Finds the lines of the last layout that a change of the text has not affected. In a long text, this saves nearly the whole layout.
 internal sealed class UnchangedLines

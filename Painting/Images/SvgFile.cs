@@ -10,17 +10,17 @@ using System.Collections.Generic;
 using System.Numerics;
 using System.Runtime.CompilerServices;
 using System.Threading;
-using Std.Html.Dom.Addresses;
-using Std.Html.Dom.Svg;
-using Std.Html.Layout.Boxes;
-using Std.Html.Layout.Geometry;
-using Std.Html.Painting.Display;
-using Std.Html.Painting.Pages;
-using Std.Html.Parsing;
-using Std.Html.Style.Environment;
-using DrawingKey = (Std.Html.Painting.Images.SvgFileView View, System.Numerics.Vector2 Size, System.Numerics.Vector2 Scale, bool IsDark);
+using HyperText.Dom.Addresses;
+using HyperText.Dom.Svg;
+using HyperText.Layout.Boxes;
+using HyperText.Layout.Geometry;
+using HyperText.Painting.Display;
+using HyperText.Painting.Pages;
+using HyperText.Parsing;
+using HyperText.Style.Environment;
+using DrawingKey = (HyperText.Painting.Images.SvgFileView View, System.Numerics.Vector2 Size, System.Numerics.Vector2 Scale, bool IsDark);
 
-namespace Std.Html.Painting.Images;
+namespace HyperText.Painting.Images;
 
 // An SVG file that a page displays as an image. It is a document of its own, and its layout depends on the size of the image.
 internal sealed class SvgFile : ImageFile

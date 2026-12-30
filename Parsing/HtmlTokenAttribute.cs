@@ -1,4 +1,4 @@
-namespace Std.Html.Parsing;
+namespace HyperText.Parsing;
 
 // The places of an attribute's name and value in the token's attribute text.
 internal struct HtmlTokenAttribute

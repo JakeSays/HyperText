@@ -1,6 +1,6 @@
-using Std.Html.Css.Values;
+using HyperText.Css.Values;
 
-namespace Std.Html.Style.Formulas;
+namespace HyperText.Style.Formulas;
 
 // A length in an attribute of a formula. Units such as "em" depend on the element, so this is not a number of pixels yet.
 internal readonly struct FormulaLength

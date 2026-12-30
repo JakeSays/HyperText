@@ -1,9 +1,9 @@
 // CodeGenerator produced this file from CssLonghands.txt. Change that file and run the tool again.
 
 using System;
-using Std.Html.Css.Properties;
+using HyperText.Css.Properties;
 
-namespace Std.Html.Css;
+namespace HyperText.Css;
 
 // Groups of properties for the sides of a box, such as "margin-left" and "margin-inline-start".
 internal static class CssLogicalProperties

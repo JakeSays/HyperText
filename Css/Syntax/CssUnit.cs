@@ -1,4 +1,4 @@
-namespace Std.Html.Css.Syntax;
+namespace HyperText.Css.Syntax;
 
 // The units of CSS Values and Units, together with the units for sizes of containers and for flexible grid tracks.
 internal enum CssUnit : byte

@@ -6,7 +6,7 @@
 using System;
 using System.Globalization;
 
-namespace Std.Html.Layout.Text;
+namespace HyperText.Layout.Text;
 
 // Finds the punctuation marks of Chinese and Japanese. Most of them are only visible in one half of a square, and two of them in a row or one at
 // the edge of a line do not need the other half.

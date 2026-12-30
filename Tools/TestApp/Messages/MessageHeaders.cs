@@ -2,7 +2,7 @@ using System;
 using System.Linq;
 using MimeKit;
 
-namespace Std.Html.TestApp.Messages;
+namespace HyperText.TestApp.Messages;
 
 // The headers and the introduction for a message that refers to another one
 internal static class MessageHeaders

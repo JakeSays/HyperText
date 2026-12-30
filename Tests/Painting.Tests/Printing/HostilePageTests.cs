@@ -1,11 +1,11 @@
 using System;
 using System.Linq;
 using System.Threading.Tasks;
-using Std.Html.Painting.Loading;
-using Std.Html.Painting.Printing;
+using HyperText.Painting.Loading;
+using HyperText.Painting.Printing;
 using Xunit;
 
-namespace Std.Html.Painting.Tests.Printing;
+namespace HyperText.Painting.Tests.Printing;
 
 // Messages that could keep the application busy. All of them have to end soon, even if a part of the message is missing.
 public sealed class HostilePageTests

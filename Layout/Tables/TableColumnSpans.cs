@@ -6,9 +6,9 @@
 using System;
 using System.Collections.Generic;
 using System.Runtime.InteropServices;
-using Std.Html.Layout.Geometry;
+using HyperText.Layout.Geometry;
 
-namespace Std.Html.Layout.Tables;
+namespace HyperText.Layout.Tables;
 
 // Distributes the width of a cell over several columns to these columns.
 internal static class TableColumnSpans

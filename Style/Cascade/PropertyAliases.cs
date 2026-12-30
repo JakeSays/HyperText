@@ -1,9 +1,9 @@
 using System.Collections.Immutable;
-using Std.Html.Css;
-using Std.Html.Css.Syntax;
-using Std.Html.Css.Values;
+using HyperText.Css;
+using HyperText.Css.Syntax;
+using HyperText.Css.Values;
 
-namespace Std.Html.Style.Cascade;
+namespace HyperText.Style.Cascade;
 
 // Old properties that have the same effect as another one, but sometimes other words.
 internal static class PropertyAliases

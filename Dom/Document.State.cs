@@ -1,11 +1,11 @@
 using System;
 using System.Collections.Generic;
 using System.Text;
-using Std.Html.Dom.Elements;
-using Std.Html.Dom.Forms;
-using Std.Html.Dom.Popovers;
+using HyperText.Dom.Elements;
+using HyperText.Dom.Forms;
+using HyperText.Dom.Popovers;
 
-namespace Std.Html.Dom;
+namespace HyperText.Dom;
 
 // The state of form fields and other elements that the markup only describes at the beginning.
 public sealed partial class Document

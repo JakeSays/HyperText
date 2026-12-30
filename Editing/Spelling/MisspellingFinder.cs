@@ -1,10 +1,10 @@
 using System;
 using System.Collections.Generic;
-using Std.Html.Dom;
-using Std.Html.Editing.Commands;
-using Std.Html.Editing.Content;
+using HyperText.Dom;
+using HyperText.Editing.Commands;
+using HyperText.Editing.Content;
 
-namespace Std.Html.Editing.Spelling;
+namespace HyperText.Editing.Spelling;
 
 // Finds the misspelled words in the part of a message that the user has written. The object remembers the results of all paragraphs, so
 // a key press only leads to work for a single one of them.

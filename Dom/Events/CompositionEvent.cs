@@ -1,4 +1,4 @@
-namespace Std.Html.Dom.Events;
+namespace HyperText.Dom.Events;
 
 /// <summary>An input method composes a text, for example for Chinese or for accents.</summary>
 public class CompositionEvent : UiEvent

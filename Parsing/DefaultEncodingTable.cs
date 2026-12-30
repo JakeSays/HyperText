@@ -1,4 +1,4 @@
-namespace Std.Html.Parsing;
+namespace HyperText.Parsing;
 
 // Finds the encoding that a text most likely has because of its origin alone, for bytes that the detector does not
 // recognize.

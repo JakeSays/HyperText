@@ -1,7 +1,7 @@
 using System;
 using Avalonia.Automation.Peers;
 
-namespace Std.Html.Controls.Accessibility;
+namespace HyperText.Controls.Accessibility;
 
 // The types of Avalonia for the roles. Avalonia turns them into the types of each operating system, and some of the results are only
 // useful on one of them. For example, "Document" becomes a simple text on macOS, and "Header" the head of a table on Windows.

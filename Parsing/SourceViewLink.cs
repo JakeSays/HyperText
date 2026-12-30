@@ -1,4 +1,4 @@
-namespace Std.Html.Parsing;
+namespace HyperText.Parsing;
 
 // The address in an attribute, which becomes a link in the source view.
 internal sealed class SourceViewLink

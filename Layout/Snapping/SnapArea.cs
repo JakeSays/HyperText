@@ -1,8 +1,8 @@
 using System;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Scrolling;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Scrolling;
 
-namespace Std.Html.Layout.Snapping;
+namespace HyperText.Layout.Snapping;
 
 // An element with the property "scroll-snap-align", at which the content of a box can stop.
 internal sealed class SnapArea : IEquatable<SnapArea>

@@ -1,7 +1,7 @@
-using Std.Html.Dom.Events;
-using Std.Html.Dom.Forms;
+using HyperText.Dom.Events;
+using HyperText.Dom.Forms;
 
-namespace Std.Html.Dom.Elements;
+namespace HyperText.Dom.Elements;
 
 // What form fields have in common with other elements, such as options and progress bars.
 public partial class HtmlElement

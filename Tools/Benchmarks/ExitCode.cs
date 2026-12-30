@@ -1,4 +1,4 @@
-namespace Std.Html.Benchmarks;
+namespace HyperText.Benchmarks;
 
 internal enum ExitCode
 {

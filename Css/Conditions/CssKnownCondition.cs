@@ -1,6 +1,6 @@
 using System.Text;
 
-namespace Std.Html.Css.Conditions;
+namespace HyperText.Css.Conditions;
 
 // A condition whose result the parser already knows: "supports()" and "else" in the function "if()".
 internal sealed class CssKnownCondition : CssCondition

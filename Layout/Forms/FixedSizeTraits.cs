@@ -1,8 +1,8 @@
-using Std.Html.Css;
-using Std.Html.Layout.Boxes;
-using Std.Html.Layout.Geometry;
+using HyperText.Css;
+using HyperText.Layout.Boxes;
+using HyperText.Layout.Geometry;
 
-namespace Std.Html.Layout.Forms;
+namespace HyperText.Layout.Forms;
 
 // The size of a field that always is the same, for example of a check box. An indefinite size depends on the content.
 internal sealed class FixedSizeTraits : FieldTraits

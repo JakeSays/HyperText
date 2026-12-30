@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace Std.Html.CodeGenerator;
+namespace HyperText.CodeGenerator;
 
 // The words that have a meaning in an attribute with a list of words.
 internal sealed class TokenSet

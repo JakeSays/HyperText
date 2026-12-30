@@ -2,7 +2,7 @@ using System;
 using System.Buffers;
 using System.Text;
 
-namespace Std.Html.Dom;
+namespace HyperText.Dom;
 
 // Replaces the characters that have a meaning in markup.
 internal static class MarkupEscaper

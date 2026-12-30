@@ -2,7 +2,7 @@ using System;
 using System.Collections.Immutable;
 using Avalonia.Platform.Storage;
 
-namespace Std.Html.Controls.Clipboard;
+namespace HyperText.Controls.Clipboard;
 
 /// <summary>Files that the user has dropped or pasted into a document, but that cannot be a part of its text.</summary>
 public sealed class FilesReceivedEventArgs : EventArgs

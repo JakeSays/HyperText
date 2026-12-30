@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 
-namespace Std.Html.CodeGenerator;
+namespace HyperText.CodeGenerator;
 
 // Reads the definitions of the CSS keywords and properties, and checks that they fit together.
 internal sealed class CssPropertyTable

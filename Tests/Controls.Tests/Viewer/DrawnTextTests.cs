@@ -3,10 +3,10 @@ using System.Threading.Tasks;
 using Avalonia.Controls;
 using Avalonia.Input.Platform;
 using Avalonia.Media;
-using Std.Html.Controls.Clipboard;
+using HyperText.Controls.Clipboard;
 using Xunit;
 
-namespace Std.Html.Controls.Tests.Viewer;
+namespace HyperText.Controls.Tests.Viewer;
 
 // Selecting and finding the text of SVG images
 public sealed class DrawnTextTests

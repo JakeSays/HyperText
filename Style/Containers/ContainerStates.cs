@@ -6,11 +6,11 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using Std.Html.Css.Conditions;
-using Std.Html.Dom;
-using Std.Html.Style.Cascade;
+using HyperText.Css.Conditions;
+using HyperText.Dom;
+using HyperText.Style.Cascade;
 
-namespace Std.Html.Style.Containers;
+namespace HyperText.Style.Containers;
 
 // The elements that conditions of "@container" and units such as "cqw" relate to. Their sizes come from the last layout. If one of them has another size
 // after the next layout, the styles that depend on it are computed again. The size of a container never depends on its content, so this always ends.

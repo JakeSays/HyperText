@@ -1,10 +1,10 @@
 using System.Collections.Generic;
 using System.Linq;
-using Std.Html.Editing.Commands;
-using Std.Html.Editing.Content;
+using HyperText.Editing.Commands;
+using HyperText.Editing.Content;
 using Xunit;
 
-namespace Std.Html.Editing.Tests.Commands;
+namespace HyperText.Editing.Tests.Commands;
 
 // The parser moves elements that are too deep, so commands must not create such ones. The selected place in each message has the level 5: the
 // root element, the body, the quotes, and the line.

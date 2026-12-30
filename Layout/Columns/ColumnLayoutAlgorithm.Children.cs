@@ -3,17 +3,17 @@
 // found in the LICENSE file.
 // Modifications Copyright (c) Jake Helfert.
 
-using Std.Html.Layout.Blocks;
-using Std.Html.Layout.Boxes;
-using Std.Html.Layout.Constraints;
-using Std.Html.Layout.Fragmentation;
-using Std.Html.Layout.Fragments;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Lists;
-using Std.Html.Layout.Sizing;
-using Std.Html.Layout.Styles;
+using HyperText.Layout.Blocks;
+using HyperText.Layout.Boxes;
+using HyperText.Layout.Constraints;
+using HyperText.Layout.Fragmentation;
+using HyperText.Layout.Fragments;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Lists;
+using HyperText.Layout.Sizing;
+using HyperText.Layout.Styles;
 
-namespace Std.Html.Layout.Columns;
+namespace HyperText.Layout.Columns;
 
 // Puts columns and elements with "column-span: all" below each other.
 internal sealed partial class ColumnLayoutAlgorithm

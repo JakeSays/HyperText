@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using HarfBuzzSharp;
 
-namespace Std.Html.Painting.Fonts;
+namespace HyperText.Painting.Fonts;
 
 // Splits a text where the writing system changes, and around emoji.
 internal static class TextRunFinder

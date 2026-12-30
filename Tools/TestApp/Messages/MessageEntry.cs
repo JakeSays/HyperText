@@ -3,7 +3,7 @@ using System.IO;
 using MimeKit;
 using MimeKit.Utils;
 
-namespace Std.Html.TestApp.Messages;
+namespace HyperText.TestApp.Messages;
 
 // A line in the list of messages. Only the header of the file has been read.
 internal sealed class MessageEntry

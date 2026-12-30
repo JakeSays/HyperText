@@ -1,8 +1,8 @@
 using System.Collections.Generic;
-using Std.Html.Css;
-using Std.Html.Dom;
+using HyperText.Css;
+using HyperText.Dom;
 
-namespace Std.Html.Editing.Content;
+namespace HyperText.Editing.Content;
 
 // Keeps the spaces of a paragraph visible. HTML removes spaces at the ends of a line and beside each other, which would confuse
 // every command that counts characters.

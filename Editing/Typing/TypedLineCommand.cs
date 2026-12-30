@@ -1,6 +1,6 @@
-using Std.Html.Editing.Commands;
+using HyperText.Editing.Commands;
 
-namespace Std.Html.Editing.Typing;
+namespace HyperText.Editing.Typing;
 
 // Replaces the paragraph with the caret by a horizontal line. The caret is in the line of text below it at the end.
 internal sealed class TypedLineCommand : ContentCommand

@@ -1,4 +1,4 @@
-namespace Std.Html.Dom;
+namespace HyperText.Dom;
 
 /// <summary>Lets foreach go over children and allocates nothing. The loop must not remove the current child.</summary>
 public struct ChildEnumerator

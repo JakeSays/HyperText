@@ -1,4 +1,4 @@
-namespace Std.Html.Dom.Popovers;
+namespace HyperText.Dom.Popovers;
 
 /// <summary>How to open or close a popover.</summary>
 public sealed class TogglePopoverOptions : ShowPopoverOptions

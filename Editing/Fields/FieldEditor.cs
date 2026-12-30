@@ -1,14 +1,14 @@
 using System;
 using System.Linq;
-using Std.Html.Dom.Elements;
-using Std.Html.Dom.Forms;
-using Std.Html.Editing.Carets;
-using Std.Html.Editing.Content;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Positions;
-using Std.Html.Layout.Text;
+using HyperText.Dom.Elements;
+using HyperText.Dom.Forms;
+using HyperText.Editing.Carets;
+using HyperText.Editing.Content;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Positions;
+using HyperText.Layout.Text;
 
-namespace Std.Html.Editing.Fields;
+namespace HyperText.Editing.Fields;
 
 // Edits the text of a text field: typing, deleting, selecting and undoing.
 internal sealed class FieldEditor

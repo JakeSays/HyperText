@@ -1,8 +1,8 @@
-using Std.Html.Css.Selectors;
-using Std.Html.Style.Animations.Timelines;
+using HyperText.Css.Selectors;
+using HyperText.Style.Animations.Timelines;
 using Xunit;
 
-namespace Std.Html.Style.Tests.Animations.Timelines;
+namespace HyperText.Style.Tests.Animations.Timelines;
 
 // Animations that depend on the scroll position
 public sealed class TimelineTests

@@ -1,7 +1,7 @@
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Text;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Text;
 
-namespace Std.Html.Layout.Formulas;
+namespace HyperText.Layout.Formulas;
 
 // What the layout of formulas needs to know about the first font of a style. The part that draws text derives from this class, and so do tests with
 // simple sizes.

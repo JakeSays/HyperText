@@ -1,7 +1,7 @@
 using System;
-using Std.Html.Dom.Forms;
+using HyperText.Dom.Forms;
 
-namespace Std.Html.Controls.Fields;
+namespace HyperText.Controls.Fields;
 
 /// <summary>The user has submitted a form of the message.</summary>
 public sealed class FormSubmittedEventArgs : EventArgs

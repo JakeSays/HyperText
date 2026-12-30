@@ -1,8 +1,8 @@
 using System;
 using System.Collections.Immutable;
-using Std.Html.Css.Rules;
+using HyperText.Css.Rules;
 
-namespace Std.Html.Css.ObjectModel;
+namespace HyperText.Css.ObjectModel;
 
 // The kinds of rules, and the rules inside of others
 internal static class RuleStructure

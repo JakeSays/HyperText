@@ -1,6 +1,6 @@
 using System.Collections.Immutable;
 
-namespace Std.Html.Css.Rules;
+namespace HyperText.Css.Rules;
 
 // The rules of a "<style>" element or of a file.
 internal sealed class CssStyleSheet

@@ -5,11 +5,11 @@
 
 using System;
 using System.Collections.Immutable;
-using Std.Html.Css.Math;
-using Std.Html.Css.Syntax;
-using Std.Html.Css.Values;
+using HyperText.Css.Math;
+using HyperText.Css.Syntax;
+using HyperText.Css.Values;
 
-namespace Std.Html.Css.Properties;
+namespace HyperText.Css.Properties;
 
 // The size of boxes, the space around them and their borders. In quirks mode, the unit is optional for the old properties of
 // the four sides, but not for those of the start and the end of a line or a block.

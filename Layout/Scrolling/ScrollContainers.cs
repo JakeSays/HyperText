@@ -1,7 +1,7 @@
-using Std.Html.Layout.Boxes;
-using Std.Html.Layout.Styles;
+using HyperText.Layout.Boxes;
+using HyperText.Layout.Styles;
 
-namespace Std.Html.Layout.Scrolling;
+namespace HyperText.Layout.Scrolling;
 
 // Which boxes move together when the user scrolls
 internal static class ScrollContainers

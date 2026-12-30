@@ -1,8 +1,8 @@
 using System;
 using System.Collections.Immutable;
-using Std.Html.Dom.Elements;
+using HyperText.Dom.Elements;
 
-namespace Std.Html.Dom.CustomElements;
+namespace HyperText.Dom.CustomElements;
 
 // An entry of a registry. For a name such as "my-button", both names are equal. For an extension of a tag, the local name
 // is the tag.

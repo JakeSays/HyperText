@@ -1,4 +1,4 @@
-namespace Std.Html.Css.ObjectModel;
+namespace HyperText.Css.ObjectModel;
 
 /// <summary>The kinds of rules in a style sheet.</summary>
 public enum StyleSheetRuleKind

@@ -3,7 +3,7 @@
 
 using System.Diagnostics.CodeAnalysis;
 
-namespace Std.Html.Idl.Semantics;
+namespace HyperText.Idl.Semantics;
 
 /// <summary><c>sequence&lt;T&gt;</c>: a passed-by-value list.</summary>
 internal sealed class Sequence : IdlType

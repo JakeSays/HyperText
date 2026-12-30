@@ -1,7 +1,7 @@
 // Copyright (c) Jake Helfert
 // Licensed under the MIT License.
 
-namespace Std.Html.Idl.Semantics;
+namespace HyperText.Idl.Semantics;
 
 /// <summary><c>unsigned long</c>, a 32-bit unsigned integer.</summary>
 internal sealed class UnsignedLong : IntegerType

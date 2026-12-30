@@ -18,7 +18,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
 
-namespace Std.Html.Parsing;
+namespace HyperText.Parsing;
 
 // The statistics of the detector, which come from millions of pages. They are a text resource that is loaded when the
 // first message needs them.

@@ -1,6 +1,6 @@
 // CodeGenerator produced this file from filter-effects.idl and ElementClasses.txt. Change them and run the tool again.
 
-namespace Std.Html.Dom.Svg;
+namespace HyperText.Dom.Svg;
 
 /// <summary>A light that shines in one direction.</summary>
 public sealed partial class SvgFilterSpotLightElement : SvgElement

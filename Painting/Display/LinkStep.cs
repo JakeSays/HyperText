@@ -1,6 +1,6 @@
-using Std.Html.Painting.Geometry;
+using HyperText.Painting.Geometry;
 
-namespace Std.Html.Painting.Display;
+namespace HyperText.Painting.Display;
 
 // The area of a link. It is not visible, and only a PDF file has a use for it.
 internal sealed class LinkStep : PaintStep

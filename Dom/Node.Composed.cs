@@ -1,6 +1,6 @@
-using Std.Html.Dom.Elements;
+using HyperText.Dom.Elements;
 
-namespace Std.Html.Dom;
+namespace HyperText.Dom;
 
 // The composed tree contains everything that is displayed: a shadow tree in place of the children of its host, and the
 // assigned nodes in place of the content of a slot.

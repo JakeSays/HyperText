@@ -5,9 +5,9 @@
 
 using System;
 using System.Numerics;
-using Std.Html.Layout.Geometry;
+using HyperText.Layout.Geometry;
 
-namespace Std.Html.Layout.Snapping;
+namespace HyperText.Layout.Snapping;
 
 // Finds the best place to stop for the content of a box: https://drafts.csswg.org/css-scroll-snap-1/#choosing
 internal sealed class SnapSearch

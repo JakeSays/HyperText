@@ -1,6 +1,6 @@
 using System.Collections.Immutable;
 
-namespace Std.Html.Css.Rules;
+namespace HyperText.Css.Rules;
 
 // A name for one or more numbers of a font feature.
 internal sealed class CssFontFeatureName

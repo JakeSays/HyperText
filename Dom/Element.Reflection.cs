@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Immutable;
 
-namespace Std.Html.Dom;
+namespace HyperText.Dom;
 
 // The rules of the HTML Standard for properties that show an attribute. The generated classes call these methods.
 public partial class Element

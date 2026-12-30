@@ -1,11 +1,11 @@
 using System.Numerics;
-using Std.Html.Layout.Anchors;
-using Std.Html.Layout.Fragments;
-using Std.Html.Layout.Geometry;
-using Std.Html.Painting.Layers;
-using Std.Html.Style;
+using HyperText.Layout.Anchors;
+using HyperText.Layout.Fragments;
+using HyperText.Layout.Geometry;
+using HyperText.Painting.Layers;
+using HyperText.Style;
 
-namespace Std.Html.Painting.Planes;
+namespace HyperText.Painting.Planes;
 
 // Tells the layout where transformed anchors are.
 internal sealed class BoxTransforms : TransformSource

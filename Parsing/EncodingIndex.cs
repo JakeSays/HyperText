@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Text;
 
-namespace Std.Html.Parsing;
+namespace HyperText.Parsing;
 
 // One of the large tables of the Encoding Standard, for encodings with several bytes per character. The tables are
 // text resources that contain the characters themselves. Each one is loaded when the first message needs it.

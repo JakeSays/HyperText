@@ -3,12 +3,12 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Reflection;
-using Std.Html.Dom;
-using Std.Html.Idl.Semantics;
-using Std.Html.Parsing;
+using HyperText.Dom;
+using HyperText.Idl.Semantics;
+using HyperText.Parsing;
 using Xunit;
 
-namespace Std.Html.CodeGenerator.Tests;
+namespace HyperText.CodeGenerator.Tests;
 
 // Compares the public classes with the interfaces that the standards publish. Every member has to be there, unless the
 // file Differences.txt contains a reason.

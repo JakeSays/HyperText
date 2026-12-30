@@ -1,6 +1,6 @@
-using Std.Html.Layout.Geometry;
+using HyperText.Layout.Geometry;
 
-namespace Std.Html.Layout.Anchors;
+namespace HyperText.Layout.Anchors;
 
 // The areas of a container for an absolute box. If the container can scroll, a box with an anchor can use all of its content.
 internal readonly struct ContainerAreas

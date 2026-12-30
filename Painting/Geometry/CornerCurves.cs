@@ -5,7 +5,7 @@
 
 using System;
 
-namespace Std.Html.Painting.Geometry;
+namespace HyperText.Painting.Geometry;
 
 // How much the corners of a box are curved. Each number is the exponent of a superellipse, as the standard "CSS Borders and Box Decorations" describes
 // it: 2 is a usual round corner, 1 is a straight line, and smaller numbers curve to the inside.

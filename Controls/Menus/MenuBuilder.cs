@@ -4,7 +4,7 @@ using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Media;
 
-namespace Std.Html.Controls.Menus;
+namespace HyperText.Controls.Menus;
 
 // Fills a context menu.
 internal sealed class MenuBuilder

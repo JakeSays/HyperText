@@ -1,7 +1,7 @@
 using System.Text;
-using Std.Html.Css.Colors;
+using HyperText.Css.Colors;
 
-namespace Std.Html.Css.Values;
+namespace HyperText.Css.Values;
 
 // A color whose numbers are all known. Keywords such as "red" stay keywords.
 internal sealed class CssColorValue : CssValue

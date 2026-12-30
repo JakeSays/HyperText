@@ -1,6 +1,6 @@
 using System;
 
-namespace Std.Html.Dom.Geometry;
+namespace HyperText.Dom.Geometry;
 
 // Angles in degrees. A quarter of a turn has exact results, which the functions for radians only approximate.
 internal static class Angles

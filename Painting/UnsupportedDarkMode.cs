@@ -1,4 +1,4 @@
-namespace Std.Html.Painting;
+namespace HyperText.Painting;
 
 /// <summary>What a dark application does with documents that do not have a design for dark colors.</summary>
 public enum UnsupportedDarkMode

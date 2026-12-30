@@ -5,9 +5,9 @@
 
 using System;
 using System.Collections.Immutable;
-using Std.Html.Css.Values;
+using HyperText.Css.Values;
 
-namespace Std.Html.Css.Properties;
+namespace HyperText.Css.Properties;
 
 // The lines between the columns and rows of a box. Each property has a list for one gap after the other.
 internal sealed partial class CssValueReader

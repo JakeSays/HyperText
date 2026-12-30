@@ -1,6 +1,6 @@
 using System;
 
-namespace Std.Html.Layout.Dictionaries;
+namespace HyperText.Layout.Dictionaries;
 
 // Finds the places between words or phrases in a part of a text that lacks spaces, one after the other.
 internal interface IWordFinder

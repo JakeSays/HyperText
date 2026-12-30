@@ -1,6 +1,6 @@
 using System;
 
-namespace Std.Html.Painting.Images.Avif;
+namespace HyperText.Painting.Images.Avif;
 
 // Reads the numbers and boxes in a part of an AVIF file. If the part is too short or contains something invalid, all further results are 0.
 // Callers therefore only have to check once at the end whether the part is damaged.

@@ -5,10 +5,10 @@
 
 using System;
 using System.Collections.Generic;
-using Std.Html.Layout.Lists;
-using Std.Html.Style;
+using HyperText.Layout.Lists;
+using HyperText.Style;
 
-namespace Std.Html.Layout.Pagination;
+namespace HyperText.Layout.Pagination;
 
 // The counters in the margins of pages, such as the number of the page. They start with those of the root element, because every page
 // inherits from it. The other elements of the document do not have an effect.

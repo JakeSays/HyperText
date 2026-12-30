@@ -1,6 +1,6 @@
 using System.Text;
 
-namespace Std.Html.Dom;
+namespace HyperText.Dom;
 
 // Tells its owner about a character that an encoding lacks, and does not replace it.
 internal sealed class MissingCharacterFallback : EncoderFallback

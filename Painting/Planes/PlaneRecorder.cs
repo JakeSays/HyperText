@@ -1,8 +1,8 @@
 using System.Collections.Generic;
 using System.Numerics;
-using Std.Html.Painting.Display;
+using HyperText.Painting.Display;
 
-namespace Std.Html.Painting.Planes;
+namespace HyperText.Painting.Planes;
 
 // Collects what a painter draws on several planes in the same space. At the end, the planes that are closer to the user cover the others.
 internal sealed class PlaneRecorder

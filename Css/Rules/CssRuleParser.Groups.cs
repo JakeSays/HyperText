@@ -5,11 +5,11 @@
 
 using System.Collections.Immutable;
 using System.Text;
-using Std.Html.Css.Conditions;
-using Std.Html.Css.Selectors;
-using Std.Html.Css.Syntax;
+using HyperText.Css.Conditions;
+using HyperText.Css.Selectors;
+using HyperText.Css.Syntax;
 
-namespace Std.Html.Css.Rules;
+namespace HyperText.Css.Rules;
 
 // Rules that contain other rules.
 internal sealed partial class CssRuleParser

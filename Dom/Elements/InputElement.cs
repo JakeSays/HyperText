@@ -1,8 +1,8 @@
 using System;
 using System.Collections.Immutable;
-using Std.Html.Dom.Forms;
+using HyperText.Dom.Forms;
 
-namespace Std.Html.Dom.Elements;
+namespace HyperText.Dom.Elements;
 
 // The value and the state. The attributes only describe the initial state: after the user or code changed something, the
 // element keeps its own.
@@ -34,7 +34,7 @@ public sealed partial class InputElement
     /// <para>
     /// A field for colors converts every color of CSS, such as <c>red</c>, to the form that its <c>alpha</c> and
     /// <c>colorspace</c> attributes select. This needs a document that a control displays, or one with an object of the class
-    /// <c>DocumentStyles</c> from the library <c>Std.Html.Style</c>. In all others, only colors such as <c>#ff0000</c> are
+    /// <c>DocumentStyles</c> from the library <c>HyperText.Style</c>. In all others, only colors such as <c>#ff0000</c> are
     /// valid.
     /// </para>
     /// </remarks>

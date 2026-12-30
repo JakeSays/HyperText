@@ -1,4 +1,4 @@
-namespace Std.Html.Dom.Elements;
+namespace HyperText.Dom.Elements;
 
 // Each value stays in the range that the others leave to it, even if the attribute contains another number.
 public sealed partial class MeterElement

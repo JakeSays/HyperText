@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
-using Std.Html.Css;
-using Std.Html.Dom;
+using HyperText.Css;
+using HyperText.Dom;
 
-namespace Std.Html.Editing.Content;
+namespace HyperText.Editing.Content;
 
 // Finds the paragraphs of a message.
 internal sealed class ParagraphFinder

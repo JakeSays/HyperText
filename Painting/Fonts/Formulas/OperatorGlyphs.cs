@@ -4,13 +4,13 @@
 // Modifications Copyright (c) Jake Helfert.
 
 using System;
+using HyperText.Layout.Formulas;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Text;
+using HyperText.Painting.Text;
 using SkiaSharp;
-using Std.Html.Layout.Formulas;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Text;
-using Std.Html.Painting.Text;
 
-namespace Std.Html.Painting.Fonts.Formulas;
+namespace HyperText.Painting.Fonts.Formulas;
 
 // Everything that a font has for an operator: glyphs with different sizes, and the parts for an operator of any size.
 internal sealed class OperatorGlyphs

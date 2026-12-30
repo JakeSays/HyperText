@@ -2,7 +2,7 @@ using System;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace Std.Html.Painting.Loading;
+namespace HyperText.Painting.Loading;
 
 /// <summary>
 /// Supplies the files that a document refers to. This library never loads anything itself, so the application can block files, find

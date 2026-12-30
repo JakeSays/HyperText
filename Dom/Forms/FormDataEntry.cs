@@ -1,4 +1,4 @@
-namespace Std.Html.Dom.Forms;
+namespace HyperText.Dom.Forms;
 
 /// <summary>A name with a value or a file, which a form submits.</summary>
 public sealed class FormDataEntry

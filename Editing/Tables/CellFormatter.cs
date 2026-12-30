@@ -1,10 +1,10 @@
 using System.Collections.Generic;
-using Std.Html.Css;
-using Std.Html.Dom;
-using Std.Html.Editing.Commands;
-using Std.Html.Editing.Formats;
+using HyperText.Css;
+using HyperText.Dom;
+using HyperText.Editing.Commands;
+using HyperText.Editing.Formats;
 
-namespace Std.Html.Editing.Tables;
+namespace HyperText.Editing.Tables;
 
 // Changes the look of the selected cells.
 internal sealed class CellFormatter

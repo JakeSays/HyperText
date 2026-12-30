@@ -2,7 +2,7 @@
 
 using System.Collections.Immutable;
 
-namespace Std.Html.Dom.Svg;
+namespace HyperText.Dom.Svg;
 
 /// <summary>The base of the elements of SVG that choose a place for each letter.</summary>
 public abstract partial class SvgTextPositioningElement : SvgTextContentElement

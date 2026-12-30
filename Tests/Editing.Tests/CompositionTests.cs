@@ -1,11 +1,11 @@
-using Std.Html.Dom;
-using Std.Html.Editing.Commands;
-using Std.Html.Editing.Email;
-using Std.Html.Editing.Formats;
-using Std.Html.Editing.State;
+using HyperText.Dom;
+using HyperText.Editing.Commands;
+using HyperText.Editing.Email;
+using HyperText.Editing.Formats;
+using HyperText.Editing.State;
 using Xunit;
 
-namespace Std.Html.Editing.Tests;
+namespace HyperText.Editing.Tests;
 
 // Text from an input method that the user has not confirmed yet, for example while writing Japanese
 public sealed class CompositionTests

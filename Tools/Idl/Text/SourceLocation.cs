@@ -1,7 +1,7 @@
 // Copyright (c) Jake Helfert
 // Licensed under the MIT License.
 
-namespace Std.Html.Idl.Text;
+namespace HyperText.Idl.Text;
 
 /// <summary>
 /// Where something came from: a span in a document. Shared by both trees — a syntax node's

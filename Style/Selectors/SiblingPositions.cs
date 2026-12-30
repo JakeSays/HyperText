@@ -1,7 +1,7 @@
 using System.Collections.Generic;
-using Std.Html.Dom;
+using HyperText.Dom;
 
-namespace Std.Html.Style.Selectors;
+namespace HyperText.Style.Selectors;
 
 // The positions of all elements with the same parent, for ":nth-child()" and its relatives. Counting them again for each
 // element would be very slow for a parent with many children.

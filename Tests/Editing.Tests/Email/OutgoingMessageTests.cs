@@ -1,13 +1,13 @@
 using System;
 using System.Collections.Generic;
-using Std.Html.Dom;
-using Std.Html.Dom.Elements;
-using Std.Html.Editing.Email;
-using Std.Html.Editing.Images;
-using Std.Html.Parsing;
+using HyperText.Dom;
+using HyperText.Dom.Elements;
+using HyperText.Editing.Email;
+using HyperText.Editing.Images;
+using HyperText.Parsing;
 using Xunit;
 
-namespace Std.Html.Editing.Tests.Email;
+namespace HyperText.Editing.Tests.Email;
 
 public sealed class OutgoingMessageTests
 {

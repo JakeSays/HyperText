@@ -3,7 +3,7 @@
 // found in the LICENSE file.
 // Modifications Copyright (c) Jake Helfert.
 
-namespace Std.Html.Layout.Text;
+namespace HyperText.Layout.Text;
 
 // The classes of characters for the space beside punctuation marks. See https://drafts.csswg.org/css-text-4/#text-spacing-classes.
 internal enum PunctuationKind : byte

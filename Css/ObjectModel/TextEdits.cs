@@ -1,8 +1,8 @@
 using System.Collections.Generic;
 using System.Text;
-using Std.Html.Css.Syntax;
+using HyperText.Css.Syntax;
 
-namespace Std.Html.Css.ObjectModel;
+namespace HyperText.Css.ObjectModel;
 
 // Several changes of a text at the same time. All places are those in the text before the changes.
 internal sealed class TextEdits

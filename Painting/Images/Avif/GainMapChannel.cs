@@ -1,6 +1,6 @@
 using System;
 
-namespace Std.Html.Painting.Images.Avif;
+namespace HyperText.Painting.Images.Avif;
 
 // How the numbers in one of the three colors of a gain map change the light of the main picture
 internal sealed class GainMapChannel

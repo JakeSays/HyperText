@@ -3,10 +3,10 @@ using System.Collections.Generic;
 using System.IO;
 using System.Text;
 using System.Text.Json;
-using Std.Html.Dom.Addresses;
+using HyperText.Dom.Addresses;
 using Xunit;
 
-namespace Std.Html.Dom.Tests;
+namespace HyperText.Dom.Tests;
 
 // The cases come from the Web Platform Tests.
 public sealed class WebAddressTests

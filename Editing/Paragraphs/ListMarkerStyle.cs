@@ -1,4 +1,4 @@
-namespace Std.Html.Editing.Paragraphs;
+namespace HyperText.Editing.Paragraphs;
 
 /// <summary>What is beside the items of a list.</summary>
 public enum ListMarkerStyle

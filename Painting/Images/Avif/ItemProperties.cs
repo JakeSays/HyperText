@@ -2,7 +2,7 @@ using System;
 using System.Collections.Immutable;
 using SkiaSharp;
 
-namespace Std.Html.Painting.Images.Avif;
+namespace HyperText.Painting.Images.Avif;
 
 // What an AVIF file tells about an item or a track. If a file contains a property twice, the first one counts.
 internal sealed class ItemProperties

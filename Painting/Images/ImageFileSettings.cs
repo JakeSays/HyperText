@@ -1,7 +1,7 @@
-using Std.Html.Painting.Fonts;
-using Std.Html.Style.Environment;
+using HyperText.Painting.Fonts;
+using HyperText.Style.Environment;
 
-namespace Std.Html.Painting.Images;
+namespace HyperText.Painting.Images;
 
 // What the look of an SVG file depends on, besides its size. The page that contains the file has the same settings.
 internal sealed class ImageFileSettings

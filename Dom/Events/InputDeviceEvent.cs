@@ -1,4 +1,4 @@
-namespace Std.Html.Dom.Events;
+namespace HyperText.Dom.Events;
 
 /// <summary>An event of the keyboard, the mouse or a touch screen, together with the state of the modifier keys.</summary>
 public abstract class InputDeviceEvent : UiEvent

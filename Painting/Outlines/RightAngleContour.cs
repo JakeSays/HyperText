@@ -6,9 +6,9 @@
 using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Numerics;
-using Std.Html.Painting.Geometry;
+using HyperText.Painting.Geometry;
 
-namespace Std.Html.Painting.Outlines;
+namespace HyperText.Painting.Outlines;
 
 // A closed line that only consists of horizontal and vertical parts. It goes clockwise around an area, and in the other direction
 // around a hole. Each part has the index of the corner where it starts.

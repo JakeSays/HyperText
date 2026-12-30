@@ -1,6 +1,6 @@
 using System;
 
-namespace Std.Html.Dom;
+namespace HyperText.Dom;
 
 // Some of the elements in the whole tree that contains a certain element, such as all fields that belong to a form. When
 // the element moves to another tree, the collection follows it.

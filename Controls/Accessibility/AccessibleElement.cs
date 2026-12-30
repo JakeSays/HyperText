@@ -1,13 +1,13 @@
 using System.Collections.Generic;
 using System.Collections.Immutable;
 using Avalonia.Automation.Peers;
-using Std.Html.Dom;
-using Std.Html.Layout.Boxes;
-using Std.Html.Layout.Positions;
-using Std.Html.Style;
-using Std.Html.Style.Selectors;
+using HyperText.Dom;
+using HyperText.Layout.Boxes;
+using HyperText.Layout.Positions;
+using HyperText.Style;
+using HyperText.Style.Selectors;
 
-namespace Std.Html.Controls.Accessibility;
+namespace HyperText.Controls.Accessibility;
 
 // A part of the message that a screen reader announces as a whole.
 internal sealed class AccessibleElement

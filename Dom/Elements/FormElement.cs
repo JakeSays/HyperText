@@ -2,14 +2,14 @@ using System;
 using System.Collections.Generic;
 using System.Security.Cryptography;
 using System.Text;
-using Std.Html.Dom.Addresses;
-using Std.Html.Dom.CustomElements;
-using Std.Html.Dom.Events;
-using Std.Html.Dom.Forms;
+using HyperText.Dom.Addresses;
+using HyperText.Dom.CustomElements;
+using HyperText.Dom.Events;
+using HyperText.Dom.Forms;
 // The form itself has a property with the name "Encoding".
 using TextEncoding = System.Text.Encoding;
 
-namespace Std.Html.Dom.Elements;
+namespace HyperText.Dom.Elements;
 
 public sealed partial class FormElement
 {

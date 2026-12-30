@@ -1,4 +1,4 @@
-namespace Std.Html.CodeGenerator;
+namespace HyperText.CodeGenerator;
 
 // Which part of an attribute a property shows.
 internal enum SvgMemberPart

@@ -1,9 +1,9 @@
 using System;
 using System.Globalization;
-using Std.Html.Css.Selectors;
-using Std.Html.Dom;
+using HyperText.Css.Selectors;
+using HyperText.Dom;
 
-namespace Std.Html.Style;
+namespace HyperText.Style;
 
 // An element with a style, or a part of it such as "::before"
 internal readonly struct StyleTarget : IEquatable<StyleTarget>

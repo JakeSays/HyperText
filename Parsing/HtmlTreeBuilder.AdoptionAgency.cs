@@ -26,9 +26,9 @@
 // Modifications Copyright (c) Jake Helfert.
 
 using System.Diagnostics;
-using Std.Html.Dom;
+using HyperText.Dom;
 
-namespace Std.Html.Parsing;
+namespace HyperText.Parsing;
 
 // The repair of misnested formatting. For "<b>one<p>two</b>three</p>", the result is a <b> around "one" and another
 // one around "two" inside of the paragraph. The HTML Standard calls this the adoption agency algorithm.

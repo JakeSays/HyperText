@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Text;
 
-namespace Std.Html.CodeGenerator;
+namespace HyperText.CodeGenerator;
 
 // Reads the definition file of the character references. A line looks like "nvlt; U+003C U+20D2".
 internal static class ReferenceDefinitionReader

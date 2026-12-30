@@ -1,6 +1,6 @@
 using System.Text;
 
-namespace Std.Html.Css.Values;
+namespace HyperText.Css.Values;
 
 // The relation between a width and a height, such as "16 / 9".
 internal sealed class CssRatioValue : CssValue

@@ -3,7 +3,7 @@
 // found in the LICENSE file.
 // Modifications Copyright (c) Jake Helfert.
 
-namespace Std.Html.Layout.Fragmentation;
+namespace HyperText.Layout.Fragmentation;
 
 // How good a place for a break is, from the worst to the best. The best one wins, and among equal ones the last.
 internal enum BreakAppeal : byte

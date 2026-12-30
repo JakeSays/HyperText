@@ -1,7 +1,7 @@
 using System;
-using Std.Html.Dom;
+using HyperText.Dom;
 
-namespace Std.Html.Style.Rules;
+namespace HyperText.Style.Rules;
 
 // The language that a document announces with the element "meta". Many messages do this, and do not have any attribute "lang".
 internal static class DocumentLanguage

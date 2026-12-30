@@ -1,7 +1,7 @@
 using System;
 using System.Text;
 
-namespace Std.Html.Parsing;
+namespace HyperText.Parsing;
 
 /// <summary>Turns the bytes of an XML document into text.</summary>
 /// <remarks>

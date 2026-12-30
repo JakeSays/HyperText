@@ -1,6 +1,6 @@
-using Std.Html.Layout.Text;
+using HyperText.Layout.Text;
 
-namespace Std.Html.Layout.Formulas;
+namespace HyperText.Layout.Formulas;
 
 // A larger form of an operator, such as a parenthesis around a fraction. It is either a single glyph or consists of several ones.
 internal sealed class StretchedSymbol

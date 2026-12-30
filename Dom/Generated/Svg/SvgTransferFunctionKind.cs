@@ -1,6 +1,6 @@
 // CodeGenerator produced this file from SvgKeywords.txt. Change that file and run the tool again.
 
-namespace Std.Html.Dom.Svg;
+namespace HyperText.Dom.Svg;
 
 /// <summary>The formula for the new value of a color component.</summary>
 public enum SvgTransferFunctionKind

@@ -1,4 +1,4 @@
-namespace Std.Html.Style.Cascade;
+namespace HyperText.Style.Cascade;
 
 // Where a style comes from. A later one wins, but the order is the opposite one for declarations with "!important".
 internal enum StyleOrigin : byte

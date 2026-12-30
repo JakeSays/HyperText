@@ -1,4 +1,4 @@
-namespace Std.Html.CodeGenerator;
+namespace HyperText.CodeGenerator;
 
 // A text that a generated method recognizes, with the C# expression that the method returns for it.
 internal sealed class RecognizerEntry

@@ -1,11 +1,11 @@
 using System;
 using Avalonia;
 using Avalonia.Layout;
-using Std.Html.Layout.Geometry;
-using Std.Html.Painting.Pages;
+using HyperText.Layout.Geometry;
+using HyperText.Painting.Pages;
 using Vector = Avalonia.Vector;
 
-namespace Std.Html.Controls.Html;
+namespace HyperText.Controls.Html;
 
 // Keeps the text in its place while the message changes above it, for example because an image arrives, or because the zoom changes. The
 // container then scrolls by the same distance.

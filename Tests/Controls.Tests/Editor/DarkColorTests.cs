@@ -1,11 +1,11 @@
 using System.Threading.Tasks;
 using Avalonia.Media;
-using Std.Html.Controls.Html;
-using Std.Html.Painting;
+using HyperText.Controls.Html;
+using HyperText.Painting;
 using Xunit;
 using DrawingColor = System.Drawing.Color;
 
-namespace Std.Html.Controls.Tests.Editor;
+namespace HyperText.Controls.Tests.Editor;
 
 public sealed class DarkColorTests
 {

@@ -1,8 +1,8 @@
 using System.Threading;
-using Std.Html.Dom;
+using HyperText.Dom;
 using Xunit;
 
-namespace Std.Html.Parsing.Tests;
+namespace HyperText.Parsing.Tests;
 
 // The expected trees follow the browser tests for templates with a "for" attribute.
 public sealed class TemplatePatchTests

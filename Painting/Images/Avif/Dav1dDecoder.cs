@@ -2,7 +2,7 @@ using System;
 using System.Collections.Immutable;
 using Microsoft.Win32.SafeHandles;
 
-namespace Std.Html.Painting.Images.Avif;
+namespace HyperText.Painting.Images.Avif;
 
 // Decodes the pictures of a tile one after the other.
 internal sealed unsafe class Dav1dDecoder : SafeHandleZeroOrMinusOneIsInvalid

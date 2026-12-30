@@ -1,7 +1,7 @@
-using Std.Html.Dom;
-using Std.Html.Layout.Positions;
+using HyperText.Dom;
+using HyperText.Layout.Positions;
 
-namespace Std.Html.Controls.Html;
+namespace HyperText.Controls.Html;
 
 // A selection that the user makes with the mouse. After a double click, it grows by whole words.
 internal sealed class SelectionDrag

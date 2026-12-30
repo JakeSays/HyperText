@@ -1,4 +1,4 @@
-namespace Std.Html.Dom;
+namespace HyperText.Dom;
 
 /// <summary>Text of an XML document that was marked with <c>&lt;![CDATA[</c>.</summary>
 public sealed class CDataSection : Text

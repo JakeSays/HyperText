@@ -27,9 +27,9 @@
 
 using System;
 using System.Text;
-using Std.Html.Dom;
+using HyperText.Dom;
 
-namespace Std.Html.Parsing;
+namespace HyperText.Parsing;
 
 // Selects the document mode from the identifiers of a doctype.
 internal static class DoctypeModeTable

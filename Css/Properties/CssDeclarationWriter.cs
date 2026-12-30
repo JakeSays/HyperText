@@ -4,9 +4,9 @@ using System.Collections.Immutable;
 using System.Globalization;
 using System.Numerics;
 using System.Text;
-using Std.Html.Css.Values;
+using HyperText.Css.Values;
 
-namespace Std.Html.Css.Properties;
+namespace HyperText.Css.Properties;
 
 // Writes declarations as the text of a "style" attribute. It uses shorthands such as "margin" and "border", because the result
 // is shorter, and because some mail programs do not know the properties for single parts.

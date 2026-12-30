@@ -1,6 +1,6 @@
-using Std.Html.Css.Values;
+using HyperText.Css.Values;
 
-namespace Std.Html.Painting.Svg;
+namespace HyperText.Painting.Svg;
 
 // A value of the property "fill" or "stroke", with the element that it relates to
 internal sealed class SvgContextPaint

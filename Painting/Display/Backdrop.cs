@@ -1,7 +1,7 @@
-using Std.Html.Painting.Filters;
-using Std.Html.Painting.Geometry;
+using HyperText.Painting.Filters;
+using HyperText.Painting.Geometry;
 
-namespace Std.Html.Painting.Display;
+namespace HyperText.Painting.Display;
 
 // A layer that starts with a copy of everything below it. The copy has gone through a filter, and only a part of it is visible.
 internal sealed class Backdrop

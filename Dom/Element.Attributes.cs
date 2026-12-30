@@ -1,7 +1,7 @@
 using System.Collections.Generic;
-using Std.Html.Dom.CustomElements;
+using HyperText.Dom.CustomElements;
 
-namespace Std.Html.Dom;
+namespace HyperText.Dom;
 
 // Reading and changing attributes. A name in the form of a string means the name in the markup, and HTML ignores its
 // case. A name object and a value of HtmlAttribute mean exactly one attribute.

@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Immutable;
 using System.Text;
-using Std.Html.Css.Syntax;
+using HyperText.Css.Syntax;
 
-namespace Std.Html.Css.Selectors;
+namespace HyperText.Css.Selectors;
 
 // A complete selector, such as "table > tbody tr.odd".
 internal sealed class CssSelector

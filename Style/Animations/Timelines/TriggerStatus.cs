@@ -1,4 +1,4 @@
-namespace Std.Html.Style.Animations.Timelines;
+namespace HyperText.Style.Animations.Timelines;
 
 // Whether the scroll position is in the range of a trigger
 internal enum TriggerStatus

@@ -5,7 +5,7 @@
 
 using System;
 
-namespace Std.Html.Layout.Geometry;
+namespace HyperText.Layout.Geometry;
 
 // Margins that touch each other and therefore become one: the largest positive one plus the smallest negative one.
 internal struct MarginStrut : IEquatable<MarginStrut>

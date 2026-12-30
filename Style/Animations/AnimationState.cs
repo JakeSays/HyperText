@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace Std.Html.Style.Animations;
+namespace HyperText.Style.Animations;
 
 // The animations and transitions of an element or of a part of it
 internal sealed class AnimationState

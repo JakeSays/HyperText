@@ -1,10 +1,10 @@
-using Std.Html.Css.Selectors;
-using Std.Html.Layout.Boxes;
-using Std.Html.Layout.Geometry;
-using Std.Html.Style;
-using Std.Html.Style.Values;
+using HyperText.Css.Selectors;
+using HyperText.Layout.Boxes;
+using HyperText.Layout.Geometry;
+using HyperText.Style;
+using HyperText.Style.Values;
 
-namespace Std.Html.Layout.Text;
+namespace HyperText.Layout.Text;
 
 // The places that a tab moves the text to: the multiples of a width.
 internal readonly struct TabStops

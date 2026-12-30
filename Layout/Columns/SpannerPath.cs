@@ -3,9 +3,9 @@
 // found in the LICENSE file.
 // Modifications Copyright (c) Jake Helfert.
 
-using Std.Html.Layout.Boxes;
+using HyperText.Layout.Boxes;
 
-namespace Std.Html.Layout.Columns;
+namespace HyperText.Layout.Columns;
 
 // The way from the content of the columns to an element with "column-span: all", one box after the other. The first layout of the columns
 // finds it. The next ones have to know which boxes contain the element, because nothing after it can be beside it.

@@ -1,8 +1,8 @@
 using System.Collections.Generic;
-using Std.Html.Layout.Boxes;
+using HyperText.Layout.Boxes;
 using Xunit;
 
-namespace Std.Html.Layout.Tests;
+namespace HyperText.Layout.Tests;
 
 // The numbers of the functions "counter()" and "counters()"
 public sealed class CounterTests

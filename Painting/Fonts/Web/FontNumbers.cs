@@ -1,7 +1,7 @@
-using Std.Html.Css.Syntax;
-using Std.Html.Css.Values;
+using HyperText.Css.Syntax;
+using HyperText.Css.Values;
 
-namespace Std.Html.Painting.Fonts.Web;
+namespace HyperText.Painting.Fonts.Web;
 
 // Finds the numbers in the values of a font rule. They can be calculations, but do not depend on any element.
 internal static class FontNumbers

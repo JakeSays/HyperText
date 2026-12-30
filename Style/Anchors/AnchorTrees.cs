@@ -1,8 +1,8 @@
 using System;
-using Std.Html.Css;
-using Std.Html.Dom;
+using HyperText.Css;
+using HyperText.Dom;
 
-namespace Std.Html.Style.Anchors;
+namespace HyperText.Style.Anchors;
 
 // The shadow roots with the style sheets that contain the names in the properties for anchors. A name from the document does not have one.
 internal sealed class AnchorTrees

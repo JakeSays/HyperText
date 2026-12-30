@@ -5,7 +5,7 @@ using System.IO;
 using System.Linq;
 using System.Text;
 
-namespace Std.Html.Painting.Tests.Images;
+namespace HyperText.Painting.Tests.Images;
 
 // Creates AVIF files with still pictures. The coded pictures come from the folder "TestData/Avif".
 internal sealed class AvifBuilder

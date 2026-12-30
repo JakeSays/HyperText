@@ -1,6 +1,6 @@
-using Std.Html.Css.Selectors;
+using HyperText.Css.Selectors;
 
-namespace Std.Html.Style.Rules;
+namespace HyperText.Style.Rules;
 
 // Finds out what a selector depends on besides the element and its ancestors.
 internal static class SelectorFeatureFinder

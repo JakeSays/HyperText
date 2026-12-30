@@ -1,6 +1,6 @@
 using System;
 
-namespace Std.Html.Dom.Geometry;
+namespace HyperText.Dom.Geometry;
 
 /// <summary>A rectangle. The width and the height can be negative, and then the origin is not the corner at the top left.</summary>
 public readonly struct DomRectangle : IEquatable<DomRectangle>

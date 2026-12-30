@@ -1,4 +1,4 @@
-namespace Std.Html.Layout.Inline;
+namespace HyperText.Layout.Inline;
 
 // How the end of an item behaves if spaces follow.
 internal enum SpaceCollapse : byte

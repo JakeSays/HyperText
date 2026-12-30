@@ -1,4 +1,4 @@
-namespace Std.Html.Painting.Images.Avif;
+namespace HyperText.Painting.Images.Avif;
 
 // The second picture of an HDR file, whose numbers turn the main picture into the one for a usual screen
 internal sealed class GainMapPicture

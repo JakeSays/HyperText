@@ -4,12 +4,12 @@ using System.Diagnostics;
 using System.IO;
 using System.Text;
 
-namespace Std.Html.TestApp.Messages;
+namespace HyperText.TestApp.Messages;
 
 // Opens a message in Chrome, to compare it with the control.
 internal static class ChromeLauncher
 {
-    private const string FolderName = "Std.Html.TestApp";
+    private const string FolderName = "HyperText.TestApp";
     private const string FileName = "message.html";
 
     // Returns false if Chrome is not installed.

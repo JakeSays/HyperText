@@ -2,7 +2,7 @@ using Avalonia;
 using Avalonia.Automation.Peers;
 using Avalonia.Controls;
 
-namespace Std.Html.Controls.Accessibility;
+namespace HyperText.Controls.Accessibility;
 
 // The container for the invisible controls inside of the message. It only exists while a screen reader or a similar program is active.
 internal sealed class PeerLayer : Control

@@ -1,4 +1,4 @@
-namespace Std.Html.Css.Values;
+namespace HyperText.Css.Values;
 
 // What a registered custom property or the function "attr()" can contain.
 internal enum CssSyntaxType : byte

@@ -1,7 +1,7 @@
 // Copyright (c) Jake Helfert
 // Licensed under the MIT License.
 
-namespace Std.Html.Idl.Syntax;
+namespace HyperText.Idl.Syntax;
 
 /// <summary>
 /// The test written on a <c>#if</c>, <c>#ifdef</c>, <c>#ifndef</c> or <c>#elif</c> line. Not part

@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
-using Std.Html.Css.Syntax;
+using HyperText.Css.Syntax;
 
-namespace Std.Html.Css.Tests;
+namespace HyperText.Css.Tests;
 
 // Describes tokens as text, for example "ident(margin) : integer(0)px", so that a test can compare a whole list at once.
 internal static class TokenLog

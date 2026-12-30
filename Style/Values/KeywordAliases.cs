@@ -1,6 +1,6 @@
-using Std.Html.Css;
+using HyperText.Css;
 
-namespace Std.Html.Style.Values;
+namespace HyperText.Style.Values;
 
 // Old words that mean the same as a word of today's standards. Computed values only contain the new ones.
 internal static class KeywordAliases

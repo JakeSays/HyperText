@@ -1,12 +1,12 @@
 using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Linq;
-using Std.Html.Dom;
-using Std.Html.Layout.Inline;
-using Std.Html.Parsing;
+using HyperText.Dom;
+using HyperText.Layout.Inline;
+using HyperText.Parsing;
 using Xunit;
 
-namespace Std.Html.Layout.Tests;
+namespace HyperText.Layout.Tests;
 
 // A change in a long text only affects the lines around it. All other lines stay, and those below only move.
 public sealed class LineUpdateTests

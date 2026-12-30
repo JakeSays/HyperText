@@ -1,4 +1,4 @@
-namespace Std.Html.Parsing;
+namespace HyperText.Parsing;
 
 // What happens to a token after an insertion mode has processed it.
 internal enum TokenDisposition

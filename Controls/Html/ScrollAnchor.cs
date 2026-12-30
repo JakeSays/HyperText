@@ -1,6 +1,6 @@
-using Std.Html.Dom;
+using HyperText.Dom;
 
-namespace Std.Html.Controls.Html;
+namespace HyperText.Controls.Html;
 
 // The content that stays at its place on the screen when the rest of the message changes, for example when an image arrives above it.
 internal sealed class ScrollAnchor

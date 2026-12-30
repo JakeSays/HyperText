@@ -1,6 +1,6 @@
-using Std.Html.Layout.Inline;
+using HyperText.Layout.Inline;
 
-namespace Std.Html.Layout.Ruby;
+namespace HyperText.Layout.Ruby;
 
 // Where the rest of a ruby column starts if a line ends within the column. The base text continues at the start of the next line.
 internal sealed class RubyContinuation

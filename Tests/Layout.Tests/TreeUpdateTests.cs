@@ -1,8 +1,8 @@
-using Std.Html.Layout.Boxes;
-using Std.Html.Parsing;
+using HyperText.Layout.Boxes;
+using HyperText.Parsing;
 using Xunit;
 
-namespace Std.Html.Layout.Tests;
+namespace HyperText.Layout.Tests;
 
 // Elements in which nothing has changed keep their boxes. Everything outside that has an influence on them has to end this.
 public sealed class TreeUpdateTests

@@ -1,18 +1,18 @@
 using System.Collections.Generic;
 using System.Threading;
-using Std.Html.Dom;
-using Std.Html.Dom.Focus;
-using Std.Html.Layout.Geometry;
-using Std.Html.Painting.Display;
-using Std.Html.Painting.Geometry;
-using Std.Html.Painting.Pages;
-using Std.Html.Parsing;
-using Std.Html.Style;
-using Std.Html.Style.Environment;
-using Std.Html.Style.Selectors;
+using HyperText.Dom;
+using HyperText.Dom.Focus;
+using HyperText.Layout.Geometry;
+using HyperText.Painting.Display;
+using HyperText.Painting.Geometry;
+using HyperText.Painting.Pages;
+using HyperText.Parsing;
+using HyperText.Style;
+using HyperText.Style.Environment;
+using HyperText.Style.Selectors;
 using Xunit;
 
-namespace Std.Html.Painting.Tests.Outlines;
+namespace HyperText.Painting.Tests.Outlines;
 
 // The boxes have fixed sizes, so that the fonts of the computer do not matter.
 public sealed class OutlineTests

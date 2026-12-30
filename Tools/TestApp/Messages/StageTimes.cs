@@ -4,18 +4,18 @@ using System.Diagnostics;
 using System.Globalization;
 using System.Text;
 using System.Threading;
-using Std.Html.Dom;
-using Std.Html.Layout.Boxes;
-using Std.Html.Layout.Geometry;
-using Std.Html.Painting;
-using Std.Html.Painting.Fonts;
-using Std.Html.Painting.Layers;
-using Std.Html.Painting.Pages;
-using Std.Html.Painting.Svg;
-using Std.Html.Parsing;
-using Std.Html.Style.Environment;
+using HyperText.Dom;
+using HyperText.Layout.Boxes;
+using HyperText.Layout.Geometry;
+using HyperText.Painting;
+using HyperText.Painting.Fonts;
+using HyperText.Painting.Layers;
+using HyperText.Painting.Pages;
+using HyperText.Painting.Svg;
+using HyperText.Parsing;
+using HyperText.Style.Environment;
 
-namespace Std.Html.TestApp.Messages;
+namespace HyperText.TestApp.Messages;
 
 // Measures the stages between a message and its picture. The times do not include pictures, web fonts and linked style sheets.
 internal sealed class StageTimes

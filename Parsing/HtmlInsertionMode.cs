@@ -1,4 +1,4 @@
-namespace Std.Html.Parsing;
+namespace HyperText.Parsing;
 
 // The state of the tree builder. The HTML Standard describes each mode under "tree construction".
 internal enum HtmlInsertionMode

@@ -4,11 +4,11 @@
 // Modifications Copyright (c) Jake Helfert.
 
 using System.Collections.Generic;
-using Std.Html.Css;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Inline;
+using HyperText.Css;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Inline;
 
-namespace Std.Html.Layout.Balancing;
+namespace HyperText.Layout.Balancing;
 
 // Finds the best ends for the lines of a paragraph, similar to the algorithm of Donald Knuth for TeX. Every possible way to divide the text has a score,
 // which depends on the free space in the lines, on hyphens, and on whether a single word is in the last line.

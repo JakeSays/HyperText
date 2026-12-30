@@ -1,6 +1,6 @@
-using Std.Html.Editing.Commands;
+using HyperText.Editing.Commands;
 
-namespace Std.Html.Editing.Formats;
+namespace HyperText.Editing.Formats;
 
 // Sets a format for the selected text, or for the text that the user types next.
 internal sealed class FormatCommand : ContentCommand

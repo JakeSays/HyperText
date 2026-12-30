@@ -1,9 +1,9 @@
-using Std.Html.Css;
-using Std.Html.Style.Environment;
-using Std.Html.Style.Pagination;
+using HyperText.Css;
+using HyperText.Style.Environment;
+using HyperText.Style.Pagination;
 using Xunit;
 
-namespace Std.Html.Style.Tests.Pagination;
+namespace HyperText.Style.Tests.Pagination;
 
 public sealed class PageStyleTests
 {

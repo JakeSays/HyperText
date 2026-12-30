@@ -4,15 +4,15 @@
 // Modifications Copyright (c) Jake Helfert.
 
 using System.Collections.Generic;
-using Std.Html.Css;
-using Std.Html.Css.Colors;
-using Std.Html.Css.Properties;
-using Std.Html.Css.Values;
-using Std.Html.Dom;
-using Std.Html.Style.Animations;
-using Std.Html.Style.CustomProperties;
+using HyperText.Css;
+using HyperText.Css.Colors;
+using HyperText.Css.Properties;
+using HyperText.Css.Values;
+using HyperText.Dom;
+using HyperText.Style.Animations;
+using HyperText.Style.CustomProperties;
 
-namespace Std.Html.Style.Cascade;
+namespace HyperText.Style.Cascade;
 
 // Custom properties. Each is computed when another value refers to it for the first time, and all others at the end.
 internal sealed partial class StyleCascade

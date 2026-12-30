@@ -2,7 +2,7 @@
 
 using System;
 
-namespace Std.Html.Parsing;
+namespace HyperText.Parsing;
 
 // Restores the case of a name, because the tokenizer reports every name in lower case.
 internal static class SvgElementCase

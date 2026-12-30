@@ -10,7 +10,7 @@ using System.Collections.Immutable;
 using System.IO.Compression;
 using System.Linq;
 
-namespace Std.Html.Painting.Fonts.Files;
+namespace HyperText.Painting.Fonts.Files;
 
 // Reads the format "WOFF2". All tables are compressed together, and those with the outlines have a different structure there.
 internal static class PackedFontReader

@@ -1,4 +1,4 @@
-namespace Std.Html.Layout.Lists;
+namespace HyperText.Layout.Lists;
 
 // The ways to turn a number into the text of a counter.
 internal enum CounterAlgorithm : byte

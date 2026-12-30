@@ -1,6 +1,6 @@
 using Xunit;
 
-namespace Std.Html.Style.Tests.Animations.Timelines;
+namespace HyperText.Style.Tests.Animations.Timelines;
 
 // Animations that start and stop at certain scroll positions, with the property "animation-trigger"
 public sealed class TriggerTests

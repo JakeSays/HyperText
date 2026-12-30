@@ -1,4 +1,4 @@
-namespace Std.Html.Dom.Focus;
+namespace HyperText.Dom.Focus;
 
 /// <summary>How an element gets the focus.</summary>
 public sealed class FocusOptions

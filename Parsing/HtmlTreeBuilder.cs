@@ -27,11 +27,11 @@
 
 using System.Collections.Generic;
 using System.Diagnostics;
-using Std.Html.Dom;
-using Std.Html.Dom.CustomElements;
-using Std.Html.Dom.Elements;
+using HyperText.Dom;
+using HyperText.Dom.CustomElements;
+using HyperText.Dom.Elements;
 
-namespace Std.Html.Parsing;
+namespace HyperText.Parsing;
 
 // Builds the tree from the tokens. This file holds the state, the dispatch by insertion mode, and all tokens other
 // than tags and text. The other parts of the class hold the modes.

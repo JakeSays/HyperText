@@ -3,7 +3,7 @@
 // found in the LICENSE file.
 // Modifications Copyright (c) Jake Helfert.
 
-namespace Std.Html.Layout.Fragmentation;
+namespace HyperText.Layout.Fragmentation;
 
 // Where the layout of a box or of its lines continues after a break. CSS and Chromium use the same word.
 internal abstract class BreakToken

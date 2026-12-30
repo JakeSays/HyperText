@@ -1,7 +1,7 @@
+using HyperText.Painting.Images;
 using SkiaSharp;
-using Std.Html.Painting.Images;
 
-namespace Std.Html.Painting.Display;
+namespace HyperText.Painting.Display;
 
 // An image that consists of pixels
 internal sealed class BitmapImage : PaintImage

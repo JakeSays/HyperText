@@ -8,9 +8,9 @@ using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.IO;
 using HarfBuzzSharp;
-using Std.Html.Layout.Text;
+using HyperText.Layout.Text;
 
-namespace Std.Html.Painting.Fonts.Windows;
+namespace HyperText.Painting.Fonts.Windows;
 
 // Chooses the families for characters that the fonts of a style lack. DirectWrite only decides if none of them has the character.
 internal sealed class WindowsFallbackFonts

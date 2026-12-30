@@ -4,14 +4,14 @@
 // Modifications Copyright (c) Jake Helfert.
 
 using System.Collections.Generic;
-using Std.Html.Css;
-using Std.Html.Layout.Constraints;
-using Std.Html.Layout.Floats;
-using Std.Html.Layout.Fragments;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Inline;
+using HyperText.Css;
+using HyperText.Layout.Constraints;
+using HyperText.Layout.Floats;
+using HyperText.Layout.Fragments;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Inline;
 
-namespace Std.Html.Layout.Balancing;
+namespace HyperText.Layout.Balancing;
 
 // Decides about the ends of the lines in a block with "text-wrap: balance" or "text-wrap: pretty". The former is for headings: all lines have about the
 // same length. The latter only avoids a single word in the last line, and looks at the last lines of each paragraph.

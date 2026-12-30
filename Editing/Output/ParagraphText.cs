@@ -1,13 +1,13 @@
 using System;
 using System.Text;
-using Std.Html.Dom;
-using Std.Html.Dom.Elements;
-using Std.Html.Dom.MathMl;
-using Std.Html.Editing.Content;
-using Std.Html.Layout.Formulas;
-using Text = Std.Html.Dom.Text;
+using HyperText.Dom;
+using HyperText.Dom.Elements;
+using HyperText.Dom.MathMl;
+using HyperText.Editing.Content;
+using HyperText.Layout.Formulas;
+using Text = HyperText.Dom.Text;
 
-namespace Std.Html.Editing.Output;
+namespace HyperText.Editing.Output;
 
 // The characters of a paragraph for a plain text. Each link has its address behind it, each picture is represented by its
 // description, and each formula is in one line.

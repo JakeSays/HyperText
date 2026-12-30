@@ -1,6 +1,6 @@
 using System;
 
-namespace Std.Html.Style.Containers;
+namespace HyperText.Style.Containers;
 
 // What the conditions of an "@container" rule depend on. This decides which elements can be the container.
 [Flags]

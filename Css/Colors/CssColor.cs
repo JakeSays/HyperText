@@ -8,10 +8,10 @@ using System;
 using System.Globalization;
 using System.Numerics;
 using System.Text;
-using Std.Html.Css.Syntax;
-using Std.Html.Css.Values;
+using HyperText.Css.Syntax;
+using HyperText.Css.Values;
 
-namespace Std.Html.Css.Colors;
+namespace HyperText.Css.Colors;
 
 // A color in any color space. Missing parts have the number zero.
 internal readonly struct CssColor : IEquatable<CssColor>

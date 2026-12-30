@@ -1,7 +1,7 @@
 using System;
 using System.IO;
 
-namespace Std.Html.MailDownloader;
+namespace HyperText.MailDownloader;
 
 internal sealed class ServerClosedException : IOException
 {

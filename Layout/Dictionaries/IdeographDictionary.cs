@@ -6,7 +6,7 @@ using System;
 using System.IO;
 using System.Runtime.InteropServices;
 
-namespace Std.Html.Layout.Dictionaries;
+namespace HyperText.Layout.Dictionaries;
 
 // The words of Chinese and Japanese, as a tree of 16-bit units that ICU created. Each word has a cost, which is low for frequent words.
 internal sealed class IdeographDictionary

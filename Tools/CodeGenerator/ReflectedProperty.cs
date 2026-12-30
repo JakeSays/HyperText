@@ -1,4 +1,4 @@
-namespace Std.Html.CodeGenerator;
+namespace HyperText.CodeGenerator;
 
 // The parts of a C# property that shows the value of an attribute.
 internal sealed class ReflectedProperty

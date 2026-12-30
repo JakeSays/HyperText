@@ -3,7 +3,7 @@
 
 using System.Diagnostics.CodeAnalysis;
 
-namespace Std.Html.Idl.Semantics;
+namespace HyperText.Idl.Semantics;
 
 /// <summary>
 /// <c>Promise&lt;T&gt;</c>. Never nullable — the grammar gives it no <c>?</c>, and a promise that

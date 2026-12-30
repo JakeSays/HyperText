@@ -1,9 +1,9 @@
 using System.Threading.Tasks;
 using Avalonia.Input;
-using Std.Html.Editing.Commands;
+using HyperText.Editing.Commands;
 using Xunit;
 
-namespace Std.Html.Controls.Tests.Editor;
+namespace HyperText.Controls.Tests.Editor;
 
 // Finding and exchanging text
 public sealed class SearchTests

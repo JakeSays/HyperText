@@ -1,9 +1,9 @@
 using System;
 using System.Diagnostics;
 using System.Text;
-using Std.Html.Dom.CustomElements;
+using HyperText.Dom.CustomElements;
 
-namespace Std.Html.Dom;
+namespace HyperText.Dom;
 
 /// <summary>A node that can have children.</summary>
 public abstract partial class ContainerNode : Node

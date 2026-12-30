@@ -4,25 +4,25 @@ using System.Collections.Immutable;
 using System.Runtime.CompilerServices;
 using System.Text;
 using Avalonia.Automation.Peers;
-using Std.Html.Css;
-using Std.Html.Css.Selectors;
-using Std.Html.Css.Values;
-using Std.Html.Dom;
-using Std.Html.Dom.Elements;
-using Std.Html.Dom.Forms;
-using Std.Html.Dom.MathMl;
-using Std.Html.Dom.Svg;
-using Std.Html.Layout.Boxes;
-using Std.Html.Layout.Formulas;
-using Std.Html.Layout.Inline;
-using Std.Html.Layout.Lists;
-using Std.Html.Layout.Positions;
-using Std.Html.Layout.Styles;
-using Std.Html.Painting.Pages;
-using Std.Html.Painting.ScrollMarks;
-using Std.Html.Style;
+using HyperText.Css;
+using HyperText.Css.Selectors;
+using HyperText.Css.Values;
+using HyperText.Dom;
+using HyperText.Dom.Elements;
+using HyperText.Dom.Forms;
+using HyperText.Dom.MathMl;
+using HyperText.Dom.Svg;
+using HyperText.Layout.Boxes;
+using HyperText.Layout.Formulas;
+using HyperText.Layout.Inline;
+using HyperText.Layout.Lists;
+using HyperText.Layout.Positions;
+using HyperText.Layout.Styles;
+using HyperText.Painting.Pages;
+using HyperText.Painting.ScrollMarks;
+using HyperText.Style;
 
-namespace Std.Html.Controls.Accessibility;
+namespace HyperText.Controls.Accessibility;
 
 // Creates the tree for screen readers. It only contains elements that matter to a listener, so most boxes are missing in it.
 internal sealed class AccessibleTreeBuilder

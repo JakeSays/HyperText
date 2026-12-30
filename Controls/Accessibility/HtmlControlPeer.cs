@@ -5,15 +5,15 @@ using Avalonia.Automation;
 using Avalonia.Automation.Peers;
 using Avalonia.Automation.Provider;
 using Avalonia.Threading;
-using Std.Html.Controls.Html;
-using Std.Html.Dom;
-using Std.Html.Dom.Elements;
-using Std.Html.Layout.Boxes;
-using Std.Html.Layout.Scrolling;
-using Std.Html.Style;
-using Std.Html.Style.Selectors;
+using HyperText.Controls.Html;
+using HyperText.Dom;
+using HyperText.Dom.Elements;
+using HyperText.Layout.Boxes;
+using HyperText.Layout.Scrolling;
+using HyperText.Style;
+using HyperText.Style.Selectors;
 
-namespace Std.Html.Controls.Accessibility;
+namespace HyperText.Controls.Accessibility;
 
 // Supplies the document to a screen reader. Avalonia creates this object as soon as such a program requires the content of the window.
 internal sealed class HtmlControlPeer : ControlAutomationPeer, IValueProvider

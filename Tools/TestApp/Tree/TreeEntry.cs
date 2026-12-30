@@ -1,10 +1,10 @@
 using System.Collections.Generic;
 using System.Text;
-using Std.Html.Dom;
-using Std.Html.Dom.Elements;
-using Std.Html.Dom.Svg;
+using HyperText.Dom;
+using HyperText.Dom.Elements;
+using HyperText.Dom.Svg;
 
-namespace Std.Html.TestApp.Tree;
+namespace HyperText.TestApp.Tree;
 
 // A line in the tree of a document. The entries below it are only created when the user opens it.
 internal sealed class TreeEntry

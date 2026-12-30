@@ -4,7 +4,7 @@ using System.Threading;
 using HarfBuzzSharp;
 using SkiaSharp;
 
-namespace Std.Html.Painting.Fonts;
+namespace HyperText.Painting.Fonts;
 
 // The tables of a font file for HarfBuzz, which only reads those that it needs. A table has to stay at the same place as long as the face
 // exists: some functions of the library still read it after they have returned it.

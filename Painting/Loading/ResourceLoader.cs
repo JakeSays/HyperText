@@ -3,12 +3,12 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
-using Std.Html.Painting.Fonts.Web;
-using Std.Html.Painting.Images;
-using Std.Html.Painting.Pages;
-using Std.Html.Style.Rules;
+using HyperText.Painting.Fonts.Web;
+using HyperText.Painting.Images;
+using HyperText.Painting.Pages;
+using HyperText.Style.Rules;
 
-namespace Std.Html.Painting.Loading;
+namespace HyperText.Painting.Loading;
 
 // Requests the files of a page from the application, and adds them to the page. The controls do this step by step instead, because they display the page
 // at the same time.

@@ -6,9 +6,9 @@
 
 using System.Collections.Immutable;
 using System.Text;
-using Std.Html.Css.Colors;
+using HyperText.Css.Colors;
 
-namespace Std.Html.Css.Values;
+namespace HyperText.Css.Values;
 
 // An image that changes from one color to the next.
 internal abstract class CssGradientValue : CssValue

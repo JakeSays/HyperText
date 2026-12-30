@@ -1,7 +1,7 @@
-using Std.Html.Editing.Commands;
+using HyperText.Editing.Commands;
 using Xunit;
 
-namespace Std.Html.Editing.Tests;
+namespace HyperText.Editing.Tests;
 
 // Elements that messages use for something else than their usual purpose
 public sealed class UnusualBlockTests

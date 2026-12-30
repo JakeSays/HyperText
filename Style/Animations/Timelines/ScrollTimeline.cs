@@ -1,8 +1,8 @@
 using System;
-using Std.Html.Css;
-using Std.Html.Style.Values;
+using HyperText.Css;
+using HyperText.Style.Values;
 
-namespace Std.Html.Style.Animations.Timelines;
+namespace HyperText.Style.Animations.Timelines;
 
 // A scroll container, or an element on its way through one. The layout finds out about the current position.
 internal readonly struct ScrollTimeline : IEquatable<ScrollTimeline>

@@ -1,9 +1,9 @@
 using System.Globalization;
 using System.Linq;
-using Std.Html.Painting.Fonts.Web;
+using HyperText.Painting.Fonts.Web;
 using Xunit;
 
-namespace Std.Html.Painting.Tests.Fonts;
+namespace HyperText.Painting.Tests.Fonts;
 
 public sealed class FontMatcherTests
 {

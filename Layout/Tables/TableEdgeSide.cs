@@ -1,4 +1,4 @@
-namespace Std.Html.Layout.Tables;
+namespace HyperText.Layout.Tables;
 
 // The side of a box that defines an edge between cells.
 internal enum TableEdgeSide : byte

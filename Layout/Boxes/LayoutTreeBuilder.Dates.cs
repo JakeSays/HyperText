@@ -1,12 +1,12 @@
 using System;
 using System.Collections.Immutable;
-using Std.Html.Css.Selectors;
-using Std.Html.Dom.Elements;
-using Std.Html.Layout.Blocks;
-using Std.Html.Layout.Forms;
-using Std.Html.Style;
+using HyperText.Css.Selectors;
+using HyperText.Dom.Elements;
+using HyperText.Layout.Blocks;
+using HyperText.Layout.Forms;
+using HyperText.Style;
 
-namespace Std.Html.Layout.Boxes;
+namespace HyperText.Layout.Boxes;
 
 // Creates the content of fields for dates and times.
 internal sealed partial class LayoutTreeBuilder

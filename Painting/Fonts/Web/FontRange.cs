@@ -1,6 +1,6 @@
 using System;
 
-namespace Std.Html.Painting.Fonts.Web;
+namespace HyperText.Painting.Fonts.Web;
 
 // The weights, widths or slants that a font supports. Most fonts only have a single one.
 internal readonly struct FontRange : IEquatable<FontRange>

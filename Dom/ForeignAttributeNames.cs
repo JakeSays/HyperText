@@ -1,6 +1,6 @@
 using System;
 
-namespace Std.Html.Dom;
+namespace HyperText.Dom;
 
 // The attributes that the HTML Standard puts into a namespace when they occur in SVG or MathML.
 internal static class ForeignAttributeNames

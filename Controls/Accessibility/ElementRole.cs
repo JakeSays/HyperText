@@ -1,4 +1,4 @@
-namespace Std.Html.Controls.Accessibility;
+namespace HyperText.Controls.Accessibility;
 
 // The kinds of elements that a screen reader distinguishes.
 internal enum ElementRole

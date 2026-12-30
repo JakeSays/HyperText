@@ -2,7 +2,7 @@ using System.IO;
 using System.Linq;
 using Xunit;
 
-namespace Std.Html.CodeGenerator.Tests;
+namespace HyperText.CodeGenerator.Tests;
 
 public sealed class NamedColorTests
 {

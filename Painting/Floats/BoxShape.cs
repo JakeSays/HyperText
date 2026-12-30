@@ -28,12 +28,12 @@
 
 using System;
 using System.Numerics;
-using Std.Html.Css;
-using Std.Html.Layout.Floats;
-using Std.Html.Layout.Geometry;
-using Std.Html.Painting.Geometry;
+using HyperText.Css;
+using HyperText.Layout.Floats;
+using HyperText.Layout.Geometry;
+using HyperText.Painting.Geometry;
 
-namespace Std.Html.Painting.Floats;
+namespace HyperText.Painting.Floats;
 
 // The shape of "inset()" and of the box itself, perhaps with round corners
 internal sealed class BoxShape : FloatShape

@@ -13,16 +13,16 @@
     </ItemGroup>
 
     <ItemGroup>
-        <ProjectReference Include="../../Controls/Std.Html.Controls.csproj" />
-        <ProjectReference Include="../../Css/Std.Html.Css.csproj" />
-        <ProjectReference Include="../../Dom/Std.Html.Dom.csproj" />
-        <ProjectReference Include="../../Layout/Std.Html.Layout.csproj" />
-        <ProjectReference Include="../../Painting/Std.Html.Painting.csproj" />
-        <ProjectReference Include="../../Parsing/Std.Html.Parsing.csproj" />
-        <ProjectReference Include="../../Style/Std.Html.Style.csproj" />
+        <ProjectReference Include="../../Controls/HyperText.Controls.csproj" />
+        <ProjectReference Include="../../Css/HyperText.Css.csproj" />
+        <ProjectReference Include="../../Dom/HyperText.Dom.csproj" />
+        <ProjectReference Include="../../Layout/HyperText.Layout.csproj" />
+        <ProjectReference Include="../../Painting/HyperText.Painting.csproj" />
+        <ProjectReference Include="../../Parsing/HyperText.Parsing.csproj" />
+        <ProjectReference Include="../../Style/HyperText.Style.csproj" />
     </ItemGroup>
 
     <ItemGroup>
-        <InternalsVisibleTo Include="Std.Html.TestApp.Tests" />
+        <InternalsVisibleTo Include="HyperText.TestApp.Tests" />
     </ItemGroup>
 </Project>

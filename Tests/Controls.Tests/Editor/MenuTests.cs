@@ -6,10 +6,10 @@ using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Input.Platform;
 using Avalonia.Interactivity;
-using Std.Html.Controls.Menus;
+using HyperText.Controls.Menus;
 using Xunit;
 
-namespace Std.Html.Controls.Tests.Editor;
+namespace HyperText.Controls.Tests.Editor;
 
 // The context menu of the editor. Each line is 20 pixels high, and the text starts at 8 pixels.
 public sealed class MenuTests

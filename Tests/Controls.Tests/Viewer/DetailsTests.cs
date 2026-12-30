@@ -6,11 +6,11 @@ using Avalonia.Automation.Peers;
 using Avalonia.Automation.Provider;
 using Avalonia.Input;
 using Avalonia.Threading;
-using Std.Html.Dom.Elements;
-using Std.Html.Style.Selectors;
+using HyperText.Dom.Elements;
+using HyperText.Style.Selectors;
 using Xunit;
 
-namespace Std.Html.Controls.Tests.Viewer;
+namespace HyperText.Controls.Tests.Viewer;
 
 // Opening and closing the elements "details". The title is in the first line, which is 20 pixels high.
 public sealed class DetailsTests

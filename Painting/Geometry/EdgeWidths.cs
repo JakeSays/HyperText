@@ -1,6 +1,6 @@
-using Std.Html.Painting.Boxes;
+using HyperText.Painting.Boxes;
 
-namespace Std.Html.Painting.Geometry;
+namespace HyperText.Painting.Geometry;
 
 // A distance for each side of a rectangle, in device pixels.
 internal readonly struct EdgeWidths

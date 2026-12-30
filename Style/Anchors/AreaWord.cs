@@ -1,10 +1,10 @@
 using System;
 using System.Collections.Frozen;
 using System.Collections.Generic;
-using Std.Html.Css;
-using Std.Html.Css.Properties;
+using HyperText.Css;
+using HyperText.Css.Properties;
 
-namespace Std.Html.Style.Anchors;
+namespace HyperText.Style.Anchors;
 
 // A word of the property "position-area" that stands for one side of an anchor. The words "center" and "span-all" are not among them.
 internal readonly struct AreaWord

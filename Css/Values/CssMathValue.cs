@@ -5,10 +5,10 @@
 
 using System;
 using System.Text;
-using Std.Html.Css.Math;
-using Std.Html.Css.Syntax;
+using HyperText.Css.Math;
+using HyperText.Css.Syntax;
 
-namespace Std.Html.Css.Values;
+namespace HyperText.Css.Values;
 
 // A calculation as a value, such as "calc(100% - 10px)".
 internal sealed class CssMathValue : CssValue

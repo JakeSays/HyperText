@@ -2,7 +2,7 @@ using System;
 using System.Buffers;
 using System.Text;
 
-namespace Std.Html.Parsing;
+namespace HyperText.Parsing;
 
 // Turns text into the bytes of an old encoding, for the addresses and forms of old pages. The rules are those of the
 // Encoding Standard, which are not always the opposite of decoding.

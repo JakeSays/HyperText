@@ -1,9 +1,9 @@
 using System;
 using System.Threading;
-using Std.Html.Dom;
-using Std.Html.Parsing;
+using HyperText.Dom;
+using HyperText.Parsing;
 
-namespace Std.Html.Fuzzer;
+namespace HyperText.Fuzzer;
 
 // Parses XML as a document and as a fragment, and checks the trees. Most input is not valid, but always has a result.
 internal sealed class XmlValidator

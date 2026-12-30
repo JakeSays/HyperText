@@ -3,12 +3,12 @@ using System.Collections.Frozen;
 using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.IO;
-using Std.Html.Css;
-using Std.Html.Css.Values;
-using Std.Html.Layout.Styles;
-using Std.Html.Style;
+using HyperText.Css;
+using HyperText.Css.Values;
+using HyperText.Layout.Styles;
+using HyperText.Style;
 
-namespace Std.Html.Layout.Lists;
+namespace HyperText.Layout.Lists;
 
 // The marks around quotes, for "open-quote" and "close-quote". Each language has its own.
 internal static class QuotationMarks

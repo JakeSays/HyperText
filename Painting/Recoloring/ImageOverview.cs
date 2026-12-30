@@ -1,10 +1,10 @@
 using System.Runtime.CompilerServices;
+using HyperText.Css.Colors;
+using HyperText.Painting.Display;
+using HyperText.Painting.Skia;
 using SkiaSharp;
-using Std.Html.Css.Colors;
-using Std.Html.Painting.Display;
-using Std.Html.Painting.Skia;
 
-namespace Std.Html.Painting.Recoloring;
+namespace HyperText.Painting.Recoloring;
 
 // Which parts of an image are transparent, and which are dark. A small copy of the image is enough to find this out.
 internal sealed class ImageOverview

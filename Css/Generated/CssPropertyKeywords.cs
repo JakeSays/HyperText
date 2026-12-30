@@ -2,7 +2,7 @@
 
 using System;
 
-namespace Std.Html.Css;
+namespace HyperText.Css;
 
 // The properties whose value is a single keyword.
 internal static class CssPropertyKeywords

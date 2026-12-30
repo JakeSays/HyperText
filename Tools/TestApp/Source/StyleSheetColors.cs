@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
 using System.Collections.Immutable;
-using Std.Html.Dom;
+using HyperText.Dom;
 
-namespace Std.Html.TestApp.Source;
+namespace HyperText.TestApp.Source;
 
 // Colors the style sheets in the view of a source, because the parser only marks the kinds of HTML there.
 internal static class StyleSheetColors

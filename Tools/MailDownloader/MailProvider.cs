@@ -1,7 +1,7 @@
 using System.Collections.Immutable;
 using MailKit.Security;
 
-namespace Std.Html.MailDownloader;
+namespace HyperText.MailDownloader;
 
 internal sealed class MailProvider
 {

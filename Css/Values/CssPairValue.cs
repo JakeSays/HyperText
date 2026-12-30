@@ -1,6 +1,6 @@
 using System.Text;
 
-namespace Std.Html.Css.Values;
+namespace HyperText.Css.Values;
 
 // Two values that belong together, such as a horizontal and a vertical one.
 internal sealed class CssPairValue : CssValue

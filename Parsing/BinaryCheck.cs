@@ -15,7 +15,7 @@
 
 using System.Numerics;
 
-namespace Std.Html.Parsing;
+namespace HyperText.Parsing;
 
 // Scores data that is not text by how many different kinds of pairs it contains, and by how dense they are. The density
 // also matters for UTF-16 and UTF-32.

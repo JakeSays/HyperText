@@ -1,9 +1,9 @@
 using System.Collections.Generic;
-using Std.Html.Layout.Boxes;
-using Std.Html.Layout.Fragments;
-using Std.Html.Layout.Geometry;
+using HyperText.Layout.Boxes;
+using HyperText.Layout.Fragments;
+using HyperText.Layout.Geometry;
 
-namespace Std.Html.Painting.Backgrounds;
+namespace HyperText.Painting.Backgrounds;
 
 // The background of an element in several lines is a single strip, as if there was only one long line. Each part of the element shows the piece after
 // that of the line before. An instance contains these places for all parts in a block, because an element can have thousands of them.

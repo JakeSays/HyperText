@@ -1,17 +1,17 @@
 using System.Collections.Generic;
-using Std.Html.Controls.Html;
-using Std.Html.Css;
-using Std.Html.Dom;
-using Std.Html.Dom.Elements;
-using Std.Html.Dom.Svg;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Styles;
-using Std.Html.Painting.Pages;
-using Std.Html.Painting.ScrollMarks;
-using Std.Html.Style;
-using Std.Html.Style.Selectors;
+using HyperText.Controls.Html;
+using HyperText.Css;
+using HyperText.Dom;
+using HyperText.Dom.Elements;
+using HyperText.Dom.Svg;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Styles;
+using HyperText.Painting.Pages;
+using HyperText.Painting.ScrollMarks;
+using HyperText.Style;
+using HyperText.Style.Selectors;
 
-namespace Std.Html.Controls.Viewer;
+namespace HyperText.Controls.Viewer;
 
 // Goes through the visible links and similar elements of a page in the order of the Tab key.
 internal sealed class FocusNavigator

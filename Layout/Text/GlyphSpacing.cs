@@ -1,4 +1,4 @@
-namespace Std.Html.Layout.Text;
+namespace HyperText.Layout.Text;
 
 // Additional distances before and after a character, in 65,536ths of a pixel.
 internal readonly struct GlyphSpacing

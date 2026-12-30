@@ -5,11 +5,11 @@
 
 using System;
 using System.Collections.Generic;
-using Std.Html.Css.Rules;
-using Std.Html.Css.Syntax;
-using Std.Html.Css.Values;
+using HyperText.Css.Rules;
+using HyperText.Css.Syntax;
+using HyperText.Css.Values;
 
-namespace Std.Html.Css.Properties;
+namespace HyperText.Css.Properties;
 
 // Reads declarations of properties. The descriptors of rules such as "@font-face" have a parser of their own.
 internal sealed class CssDeclarationParser

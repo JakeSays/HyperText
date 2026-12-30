@@ -5,9 +5,9 @@
 
 using System;
 using System.Collections.Generic;
-using Std.Html.Css.Syntax;
+using HyperText.Css.Syntax;
 
-namespace Std.Html.Css.Values;
+namespace HyperText.Css.Values;
 
 // Collects the areas of a grid row by row. Each area has to be a complete rectangle.
 internal sealed class CssGridAreaBuilder

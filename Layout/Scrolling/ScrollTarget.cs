@@ -1,9 +1,9 @@
 using System;
-using Std.Html.Css.Selectors;
-using Std.Html.Dom;
-using Std.Html.Layout.Boxes;
+using HyperText.Css.Selectors;
+using HyperText.Dom;
+using HyperText.Layout.Boxes;
 
-namespace Std.Html.Layout.Scrolling;
+namespace HyperText.Layout.Scrolling;
 
 // The part of the document that a scroll position belongs to. The boxes can be new ones in the next frame.
 internal readonly struct ScrollTarget : IEquatable<ScrollTarget>

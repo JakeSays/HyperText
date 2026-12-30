@@ -1,7 +1,7 @@
 using System;
 using System.Text;
 
-namespace Std.Html.Editing.Spelling;
+namespace HyperText.Editing.Spelling;
 
 // Measures how unlikely it is that somebody types one word in place of another one. This is the smallest total cost of all mistakes that
 // lead from one to the other.

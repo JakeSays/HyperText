@@ -1,7 +1,7 @@
 using System;
 using System.Runtime.CompilerServices;
 
-namespace Std.Html.Dom.Events;
+namespace HyperText.Dom.Events;
 
 /// <summary>Something that events happen to, and that has listeners for them. Every node is one.</summary>
 public class EventTarget

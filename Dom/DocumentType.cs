@@ -1,4 +1,4 @@
-namespace Std.Html.Dom;
+namespace HyperText.Dom;
 
 /// <summary>The doctype at the start of a document, which decides the <see cref="DocumentMode" />.</summary>
 public sealed class DocumentType : Node

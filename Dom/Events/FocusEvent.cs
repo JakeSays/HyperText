@@ -1,4 +1,4 @@
-namespace Std.Html.Dom.Events;
+namespace HyperText.Dom.Events;
 
 /// <summary>Something got or lost the focus: <c>focus</c>, <c>blur</c>, <c>focusin</c> and <c>focusout</c>.</summary>
 public class FocusEvent : UiEvent

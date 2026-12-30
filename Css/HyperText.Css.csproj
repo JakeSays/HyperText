@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <ItemGroup>
+        <ProjectReference Include="../Dom/HyperText.Dom.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <InternalsVisibleTo Include="HyperText.Css.Tests" />
+        <InternalsVisibleTo Include="HyperText.Style" />
+        <InternalsVisibleTo Include="HyperText.Style.Tests" />
+        <InternalsVisibleTo Include="HyperText.Layout" />
+        <InternalsVisibleTo Include="HyperText.Layout.Tests" />
+        <InternalsVisibleTo Include="HyperText.Painting" />
+        <InternalsVisibleTo Include="HyperText.Painting.Tests" />
+        <InternalsVisibleTo Include="HyperText.Controls" />
+        <InternalsVisibleTo Include="HyperText.Editing" />
+        <InternalsVisibleTo Include="HyperText.Editing.Tests" />
+        <InternalsVisibleTo Include="html-fuzzer" />
+        <InternalsVisibleTo Include="test-app" />
+        <InternalsVisibleTo Include="HyperText.Fuzzer.Tests" />
+    </ItemGroup>
+</Project>

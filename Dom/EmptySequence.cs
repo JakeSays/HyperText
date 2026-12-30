@@ -1,4 +1,4 @@
-namespace Std.Html.Dom;
+namespace HyperText.Dom;
 
 // For the children of a node that cannot have any.
 internal sealed class EmptySequence : LiveSequence

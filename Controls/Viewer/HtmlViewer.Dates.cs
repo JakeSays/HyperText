@@ -1,14 +1,14 @@
 using System;
 using Avalonia.Input;
-using Std.Html.Controls.Fields;
-using Std.Html.Dom.Forms;
-using Std.Html.Editing.Fields;
-using Std.Html.Layout.Forms;
-using Std.Html.Painting.Pages;
-using Std.Html.Style;
-using InputElement = Std.Html.Dom.Elements.InputElement;
+using HyperText.Controls.Fields;
+using HyperText.Dom.Forms;
+using HyperText.Editing.Fields;
+using HyperText.Layout.Forms;
+using HyperText.Painting.Pages;
+using HyperText.Style;
+using InputElement = HyperText.Dom.Elements.InputElement;
 
-namespace Std.Html.Controls.Viewer;
+namespace HyperText.Controls.Viewer;
 
 // Changing dates and times. One part of them, such as the month, is the current one, and the arrow keys and the Tab key go to the others.
 public sealed partial class HtmlViewer

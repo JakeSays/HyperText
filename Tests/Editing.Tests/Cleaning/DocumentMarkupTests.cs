@@ -1,7 +1,7 @@
-using Std.Html.Editing.Cleaning;
+using HyperText.Editing.Cleaning;
 using Xunit;
 
-namespace Std.Html.Editing.Tests.Cleaning;
+namespace HyperText.Editing.Tests.Cleaning;
 
 public sealed class DocumentMarkupTests
 {

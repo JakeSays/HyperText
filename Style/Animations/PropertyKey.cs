@@ -1,7 +1,7 @@
 using System;
-using Std.Html.Css;
+using HyperText.Css;
 
-namespace Std.Html.Style.Animations;
+namespace HyperText.Style.Animations;
 
 // A property that an animation can change, which can also be a custom one
 internal readonly struct PropertyKey : IEquatable<PropertyKey>

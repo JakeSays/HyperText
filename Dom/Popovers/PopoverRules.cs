@@ -1,9 +1,9 @@
 using System.Collections.Generic;
-using Std.Html.Dom.Elements;
-using Std.Html.Dom.Events;
-using Std.Html.Dom.Focus;
+using HyperText.Dom.Elements;
+using HyperText.Dom.Events;
+using HyperText.Dom.Focus;
 
-namespace Std.Html.Dom.Popovers;
+namespace HyperText.Dom.Popovers;
 
 // Opens and closes popovers, as the HTML Standard defines it. A popover with the mode "auto" closes the others, except for
 // those that it belongs to.

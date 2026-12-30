@@ -1,8 +1,8 @@
 using System.Collections.Immutable;
-using Std.Html.Dom;
-using Std.Html.Editing.Content;
+using HyperText.Dom;
+using HyperText.Editing.Content;
 
-namespace Std.Html.Editing.Formats;
+namespace HyperText.Editing.Formats;
 
 // The elements for source code and the like, which have a font of their own. There is only a command to remove them. The value is the name of the element.
 internal sealed class SourceCodeFormat : CharacterFormat

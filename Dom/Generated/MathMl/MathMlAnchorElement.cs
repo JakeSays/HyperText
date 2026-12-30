@@ -1,6 +1,6 @@
 // CodeGenerator produced this file from mathml-core.idl and ElementClasses.txt. Change them and run the tool again.
 
-namespace Std.Html.Dom.MathMl;
+namespace HyperText.Dom.MathMl;
 
 /// <summary>A link in a formula.</summary>
 public sealed partial class MathMlAnchorElement : MathMlElement

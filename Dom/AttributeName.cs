@@ -1,6 +1,6 @@
 using System;
 
-namespace Std.Html.Dom;
+namespace HyperText.Dom;
 
 /// <summary>The name of an attribute. <see cref="Document.GetAttributeName(ReadOnlySpan{char})" /> creates or finds it.</summary>
 public sealed class AttributeName : IEquatable<AttributeName>

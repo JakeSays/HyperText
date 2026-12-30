@@ -4,7 +4,7 @@ using Avalonia.Input;
 using Avalonia.Media;
 using Xunit;
 
-namespace Std.Html.Controls.Tests.Editor;
+namespace HyperText.Controls.Tests.Editor;
 
 // Images in a quote that the user has not downloaded
 public sealed class ImagePlaceholderTests

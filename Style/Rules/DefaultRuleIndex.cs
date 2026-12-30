@@ -1,8 +1,8 @@
 using System.Collections.Generic;
 using System.Collections.Immutable;
-using Std.Html.Style.Environment;
+using HyperText.Style.Environment;
 
-namespace Std.Html.Style.Rules;
+namespace HyperText.Style.Rules;
 
 // The sorted rules of the default style sheets. They are equal for all documents of the same kind, so the whole process shares them.
 internal sealed class DefaultRuleIndex

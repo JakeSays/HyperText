@@ -1,4 +1,4 @@
-namespace Std.Html.Layout.Grids;
+namespace HyperText.Layout.Grids;
 
 // When the grid collects the baselines of its items.
 internal enum BaselinePhase : byte

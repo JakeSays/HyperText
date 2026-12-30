@@ -1,4 +1,4 @@
-namespace Std.Html.Layout.Grids;
+namespace HyperText.Layout.Grids;
 
 // How often the tracks in a part of a list repeat.
 internal enum TrackRepeatKind : byte

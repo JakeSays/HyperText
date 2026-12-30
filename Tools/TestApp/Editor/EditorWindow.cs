@@ -10,18 +10,18 @@ using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Media;
 using Avalonia.Platform.Storage;
+using HyperText.Controls.Email;
+using HyperText.Controls.Viewer;
+using HyperText.Editing.Email;
+using HyperText.Editing.Formats;
+using HyperText.Painting;
+using HyperText.Parsing;
+using HyperText.TestApp.Messages;
+using HyperText.TestApp.Printing;
+using HyperText.TestApp.Source;
 using MimeKit;
-using Std.Html.Controls.Email;
-using Std.Html.Controls.Viewer;
-using Std.Html.Editing.Email;
-using Std.Html.Editing.Formats;
-using Std.Html.Painting;
-using Std.Html.Parsing;
-using Std.Html.TestApp.Messages;
-using Std.Html.TestApp.Printing;
-using Std.Html.TestApp.Source;
 
-namespace Std.Html.TestApp.Editor;
+namespace HyperText.TestApp.Editor;
 
 // A window for writing a message
 internal sealed class EditorWindow : Window

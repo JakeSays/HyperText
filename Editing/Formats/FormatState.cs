@@ -1,4 +1,4 @@
-namespace Std.Html.Editing.Formats;
+namespace HyperText.Editing.Formats;
 
 /// <summary>Whether the selected content has a format.</summary>
 public enum FormatState

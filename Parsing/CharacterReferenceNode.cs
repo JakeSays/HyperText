@@ -1,6 +1,6 @@
 using System;
 
-namespace Std.Html.Parsing;
+namespace HyperText.Parsing;
 
 // A position in the packed trie. ReferenceTrieGenerator describes the layout of a node.
 internal readonly struct CharacterReferenceNode

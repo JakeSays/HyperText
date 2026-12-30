@@ -1,8 +1,8 @@
 using System.Collections.Immutable;
-using Std.Html.Layout.Geometry;
-using Std.Html.Painting.Display;
+using HyperText.Layout.Geometry;
+using HyperText.Painting.Display;
 
-namespace Std.Html.Painting.Pages;
+namespace HyperText.Painting.Pages;
 
 // A finished page. Every thread can draw it, because it never changes.
 internal sealed class PrintedPage

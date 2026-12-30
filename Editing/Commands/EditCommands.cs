@@ -1,14 +1,14 @@
 using System;
 using System.Drawing;
 using System.Globalization;
-using Std.Html.Dom;
-using Std.Html.Editing.Formats;
-using Std.Html.Editing.History;
-using Std.Html.Editing.Paragraphs;
-using Std.Html.Editing.Typing;
-using Std.Html.Layout.Positions;
+using HyperText.Dom;
+using HyperText.Editing.Formats;
+using HyperText.Editing.History;
+using HyperText.Editing.Paragraphs;
+using HyperText.Editing.Typing;
+using HyperText.Layout.Positions;
 
-namespace Std.Html.Editing.Commands;
+namespace HyperText.Editing.Commands;
 
 /// <summary>
 /// Creates the commands for messages. If nothing is selected, a command for the look of characters applies to the text that the user

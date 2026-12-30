@@ -1,10 +1,10 @@
 using System.Collections.Immutable;
 using System.Text;
-using Std.Html.Css.Syntax;
-using Std.Html.Css.Values;
-using Std.Html.Dom.Svg;
+using HyperText.Css.Syntax;
+using HyperText.Css.Values;
+using HyperText.Dom.Svg;
 
-namespace Std.Html.Css.Shapes;
+namespace HyperText.Css.Shapes;
 
 // A shape of lines and curves in the form of SVG, such as "path("M 0 0 L 10 10")".
 internal sealed class CssPathValue : CssValue

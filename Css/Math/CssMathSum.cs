@@ -1,6 +1,6 @@
-using Std.Html.Css.Syntax;
+using HyperText.Css.Syntax;
 
-namespace Std.Html.Css.Math;
+namespace HyperText.Css.Math;
 
 // The result of a calculation that only adds and scales lengths and percentages. Most calculations in style sheets do that.
 internal readonly struct CssMathSum

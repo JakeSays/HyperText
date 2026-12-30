@@ -1,16 +1,16 @@
 using System;
 using System.Collections.Immutable;
-using Std.Html.Css.Selectors;
-using Std.Html.Dom;
-using Std.Html.Dom.Elements;
-using Std.Html.Dom.Forms;
-using Std.Html.Layout.Blocks;
-using Std.Html.Layout.Forms;
-using Std.Html.Layout.Geometry;
-using Std.Html.Style;
-using Std.Html.Style.Values;
+using HyperText.Css.Selectors;
+using HyperText.Dom;
+using HyperText.Dom.Elements;
+using HyperText.Dom.Forms;
+using HyperText.Layout.Blocks;
+using HyperText.Layout.Forms;
+using HyperText.Layout.Geometry;
+using HyperText.Style;
+using HyperText.Style.Values;
 
-namespace Std.Html.Layout.Boxes;
+namespace HyperText.Layout.Boxes;
 
 // Creates the content of form fields. Browsers use hidden elements for this, and style sheets can change some of them.
 internal sealed partial class LayoutTreeBuilder

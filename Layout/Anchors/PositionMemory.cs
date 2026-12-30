@@ -1,8 +1,8 @@
 using System.Collections.Generic;
-using Std.Html.Css.Values;
-using Std.Html.Layout.Geometry;
+using HyperText.Css.Values;
+using HyperText.Layout.Geometry;
 
-namespace Std.Html.Layout.Anchors;
+namespace HyperText.Layout.Anchors;
 
 // Remembers which position of a box did fit in the last frame. A box that changes its size or scrolls would jump back and forth between two positions otherwise.
 internal sealed class PositionMemory

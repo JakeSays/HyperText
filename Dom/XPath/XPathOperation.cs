@@ -1,7 +1,7 @@
 using System.Collections.Immutable;
 using System.Linq;
 
-namespace Std.Html.Dom.XPath;
+namespace HyperText.Dom.XPath;
 
 // Operands with operators of the same precedence between them. They are in a single list and not inside of each other, so
 // that a long expression does not need a deep recursion.

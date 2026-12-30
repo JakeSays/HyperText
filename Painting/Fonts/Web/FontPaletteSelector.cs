@@ -1,12 +1,12 @@
 using System;
 using System.Collections.Immutable;
 using System.Numerics;
-using Std.Html.Css;
-using Std.Html.Css.Colors;
-using Std.Html.Css.Rules;
-using Std.Html.Css.Values;
+using HyperText.Css;
+using HyperText.Css.Colors;
+using HyperText.Css.Rules;
+using HyperText.Css.Values;
 
-namespace Std.Html.Painting.Fonts.Web;
+namespace HyperText.Painting.Fonts.Web;
 
 // Finds the colors for the property "font-palette". The style sheet can define palettes of its own.
 internal sealed class FontPaletteSelector

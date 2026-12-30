@@ -1,6 +1,6 @@
 using Xunit;
 
-namespace Std.Html.Layout.Tests;
+namespace HyperText.Layout.Tests;
 
 // Texts for the numbers of lists with the rule "@counter-style"
 public sealed class CounterStyleTests

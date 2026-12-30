@@ -3,19 +3,19 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 using System.Linq;
-using Std.Html.Css;
-using Std.Html.Css.Selectors;
-using Std.Html.Dom;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Pagination;
-using Std.Html.Painting.Pages;
-using Std.Html.Parsing;
-using Std.Html.Style;
-using Std.Html.Style.Environment;
-using Std.Html.Style.Pagination;
+using HyperText.Css;
+using HyperText.Css.Selectors;
+using HyperText.Dom;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Pagination;
+using HyperText.Painting.Pages;
+using HyperText.Parsing;
+using HyperText.Style;
+using HyperText.Style.Environment;
+using HyperText.Style.Pagination;
 using Xunit;
 
-namespace Std.Html.Painting.Tests.Pages;
+namespace HyperText.Painting.Tests.Pages;
 
 // Animations that depend on the scroll position and on the places of elements
 public sealed class TimelineTests

@@ -1,7 +1,7 @@
-using Std.Html.Css;
-using Std.Html.Css.Values;
+using HyperText.Css;
+using HyperText.Css.Values;
 
-namespace Std.Html.Style;
+namespace HyperText.Style;
 
 // The meaning of the property "scroll-marker-group"
 internal static class ScrollMarkGroup

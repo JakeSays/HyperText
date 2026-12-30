@@ -1,6 +1,6 @@
-using Std.Html.Dom.Elements;
+using HyperText.Dom.Elements;
 
-namespace Std.Html.Dom.Forms;
+namespace HyperText.Dom.Forms;
 
 /// <summary>A live collection of the fields that belong to a form, wherever they are in the document.</summary>
 public sealed class FormControlsCollection : ElementCollection

@@ -1,7 +1,7 @@
 using System.Text;
-using Std.Html.Css.Syntax;
+using HyperText.Css.Syntax;
 
-namespace Std.Html.Css.Values;
+namespace HyperText.Css.Values;
 
 // A mixture of two images: "-webkit-cross-fade(url(a.png), url(b.png), 0.5)". Either of them can be the word "none". The form that lacks the prefix is
 // the value of an animation between two images.

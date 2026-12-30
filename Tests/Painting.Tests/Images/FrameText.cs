@@ -1,9 +1,9 @@
 using System;
 using System.Linq;
+using HyperText.Painting.Images;
 using SkiaSharp;
-using Std.Html.Painting.Images;
 
-namespace Std.Html.Painting.Tests.Images;
+namespace HyperText.Painting.Tests.Images;
 
 // Describes the frames of small images as text. The letters are the colors, a point is transparent, and a space is the end of a line.
 internal static class FrameText

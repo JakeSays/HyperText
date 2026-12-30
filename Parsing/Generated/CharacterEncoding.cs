@@ -1,6 +1,6 @@
 // CodeGenerator produced this file from EncodingLabels.txt. Change that file and run the tool again.
 
-namespace Std.Html.Parsing;
+namespace HyperText.Parsing;
 
 // The character encodings that browsers support.
 internal enum CharacterEncoding

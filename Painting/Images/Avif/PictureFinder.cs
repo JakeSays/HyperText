@@ -4,7 +4,7 @@ using System.Collections.Immutable;
 using System.Linq;
 using SkiaSharp;
 
-namespace Std.Html.Painting.Images.Avif;
+namespace HyperText.Painting.Images.Avif;
 
 // Chooses the picture or animation to display in an AVIF file, and finds everything that belongs to it.
 internal sealed class PictureFinder

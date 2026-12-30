@@ -1,4 +1,4 @@
-namespace Std.Html.Dom.XPath;
+namespace HyperText.Dom.XPath;
 
 // A number, or text in quotation marks.
 internal sealed class XPathConstant : XPathTerm

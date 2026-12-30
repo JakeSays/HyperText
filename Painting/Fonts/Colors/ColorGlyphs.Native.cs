@@ -1,6 +1,6 @@
 using System.Runtime.InteropServices;
 
-namespace Std.Html.Painting.Fonts.Colors;
+namespace HyperText.Painting.Fonts.Colors;
 
 // The functions of HarfBuzz that tell whether a glyph has colors
 internal sealed partial class ColorGlyphs

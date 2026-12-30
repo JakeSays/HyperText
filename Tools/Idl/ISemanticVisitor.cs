@@ -1,9 +1,9 @@
 // Copyright (c) Jake Helfert
 // Licensed under the MIT License.
 
-using Std.Html.Idl.Semantics;
+using HyperText.Idl.Semantics;
 
-namespace Std.Html.Idl;
+namespace HyperText.Idl;
 
 /// <summary>
 /// One method per concrete node in the semantic model. Implement this to be told about everything;

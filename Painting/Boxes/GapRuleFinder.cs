@@ -5,15 +5,15 @@
 
 using System;
 using System.Collections.Generic;
-using Std.Html.Css;
-using Std.Html.Layout.Fragments;
-using Std.Html.Layout.Gaps;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Grids;
-using Std.Html.Layout.Styles;
-using Std.Html.Style.Values;
+using HyperText.Css;
+using HyperText.Layout.Fragments;
+using HyperText.Layout.Gaps;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Grids;
+using HyperText.Layout.Styles;
+using HyperText.Style.Values;
 
-namespace Std.Html.Painting.Boxes;
+namespace HyperText.Painting.Boxes;
 
 // Finds the places of the rules between the columns or the rows of a box. A rule goes from one crossing to another one. See
 // https://drafts.csswg.org/css-gaps-1/#determine-pairs-of-gap-decoration-endpoints.

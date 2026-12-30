@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using Avalonia.Automation;
 using Avalonia.Automation.Peers;
 
-namespace Std.Html.Controls.Accessibility;
+namespace HyperText.Controls.Accessibility;
 
 // An invisible element. Its name is a text that a screen reader speaks at once.
 internal sealed class AnnouncementPeer : ControlAutomationPeer

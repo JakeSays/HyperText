@@ -1,9 +1,9 @@
 using System.Collections.Generic;
-using Std.Html.Editing.Formats;
-using Std.Html.Editing.Typing;
-using Std.Html.Parsing;
+using HyperText.Editing.Formats;
+using HyperText.Editing.Typing;
+using HyperText.Parsing;
 
-namespace Std.Html.Editing.Commands;
+namespace HyperText.Editing.Commands;
 
 // The settings of the host that commands depend on
 internal sealed class EditOptions

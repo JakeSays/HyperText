@@ -2,7 +2,7 @@ using System;
 using HarfBuzzSharp;
 using Buffer = HarfBuzzSharp.Buffer;
 
-namespace Std.Html.Painting.Fonts;
+namespace HyperText.Painting.Fonts;
 
 // Owns a font of HarfBuzz, which calls our code for the widths of glyphs. The library keeps the font and the object with these functions until
 // somebody disposes the font, so that object must not refer to this one: the garbage collector could never find it then.

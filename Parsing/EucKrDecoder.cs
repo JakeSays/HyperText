@@ -1,6 +1,6 @@
 using System;
 
-namespace Std.Html.Parsing;
+namespace HyperText.Parsing;
 
 // Korean.
 internal sealed class EucKrDecoder : MultiByteDecoder

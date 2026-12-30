@@ -26,9 +26,9 @@
 // Modifications Copyright (c) Jake Helfert.
 
 using System.Diagnostics;
-using Std.Html.Dom;
+using HyperText.Dom;
 
-namespace Std.Html.Parsing;
+namespace HyperText.Parsing;
 
 // The modes after the body, and those of the <frameset> that old documents can have instead: AfterBody,
 // AfterAfterBody, InFrameset, AfterFrameset and AfterAfterFrameset.

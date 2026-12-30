@@ -1,8 +1,8 @@
-using Std.Html.Css;
-using Std.Html.Css.Values;
-using Std.Html.Style;
+using HyperText.Css;
+using HyperText.Css.Values;
+using HyperText.Style;
 
-namespace Std.Html.Painting.Fonts.Web;
+namespace HyperText.Painting.Fonts.Web;
 
 // The weight, the width and the slant in a style. In contrast to installed fonts, all numbers are possible.
 internal readonly struct FontRequest

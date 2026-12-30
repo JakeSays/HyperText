@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 
-namespace Std.Html.Dom.Events;
+namespace HyperText.Dom.Events;
 
 // Finds what a listener may see of an element that some events refer to in addition to their target.
 internal static class EventRetargeting

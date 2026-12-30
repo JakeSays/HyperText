@@ -1,11 +1,11 @@
 using System.Threading.Tasks;
 using Avalonia;
 using Avalonia.VisualTree;
-using Std.Html.Controls.Menus;
-using Std.Html.Dom;
-using Std.Html.Editing.Fields;
+using HyperText.Controls.Menus;
+using HyperText.Dom;
+using HyperText.Editing.Fields;
 
-namespace Std.Html.Controls.Viewer;
+namespace HyperText.Controls.Viewer;
 
 // The context menu
 public sealed partial class HtmlViewer

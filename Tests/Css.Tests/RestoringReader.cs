@@ -4,9 +4,9 @@
 // Modifications Copyright (c) Jake Helfert.
 
 using System.Collections.Generic;
-using Std.Html.Css.Syntax;
+using HyperText.Css.Syntax;
 
-namespace Std.Html.Css.Tests;
+namespace HyperText.Css.Tests;
 
 // Reads all tokens of a stream. At one place, the reader goes back to an earlier one, but only the first time.
 internal sealed class RestoringReader

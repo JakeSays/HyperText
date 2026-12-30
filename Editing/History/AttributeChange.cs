@@ -1,6 +1,6 @@
-using Std.Html.Dom;
+using HyperText.Dom;
 
-namespace Std.Html.Editing.History;
+namespace HyperText.Editing.History;
 
 // Another value of an attribute
 internal sealed class AttributeChange : EditChange

@@ -1,8 +1,8 @@
 using System.Collections.Immutable;
 using System.Text;
-using Std.Html.Css.Syntax;
+using HyperText.Css.Syntax;
 
-namespace Std.Html.Css.Selectors;
+namespace HyperText.Css.Selectors;
 
 // A selector for something that is not an element of the document, such as "::before" or "::part(button)".
 internal sealed class CssPseudoElementSelector : CssSimpleSelector

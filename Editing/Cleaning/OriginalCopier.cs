@@ -1,19 +1,19 @@
 using System.Collections.Generic;
 using System.Globalization;
 using System.Threading;
-using Std.Html.Css;
-using Std.Html.Css.Properties;
-using Std.Html.Dom;
-using Std.Html.Dom.Elements;
-using Std.Html.Editing.Content;
-using Std.Html.Editing.Formats;
-using Std.Html.Editing.Paragraphs;
-using Std.Html.Style;
-using Std.Html.Style.Images;
-using Std.Html.Style.Rules;
-using Std.Html.Style.Scoping;
+using HyperText.Css;
+using HyperText.Css.Properties;
+using HyperText.Dom;
+using HyperText.Dom.Elements;
+using HyperText.Editing.Content;
+using HyperText.Editing.Formats;
+using HyperText.Editing.Paragraphs;
+using HyperText.Style;
+using HyperText.Style.Images;
+using HyperText.Style.Rules;
+using HyperText.Style.Scoping;
 
-namespace Std.Html.Editing.Cleaning;
+namespace HyperText.Editing.Cleaning;
 
 // Copies a message for a quote with its original CSS, which includes the media queries and the hidden elements. The "style" elements are at
 // the start of the copy, and their rules only apply inside of it.

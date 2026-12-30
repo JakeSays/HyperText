@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Immutable;
 
-namespace Std.Html.Dom.Svg;
+namespace HyperText.Dom.Svg;
 
 /// <summary>One command of a path, for example <c>L 10 20</c>. An instance never changes.</summary>
 public sealed class SvgPathSegment : IEquatable<SvgPathSegment>

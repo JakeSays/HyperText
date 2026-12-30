@@ -4,12 +4,12 @@ using System.Linq;
 using System.Threading.Tasks;
 using Avalonia.Input;
 using Avalonia.Media;
-using Std.Html.Dom.Forms;
-using Std.Html.Style.Selectors;
+using HyperText.Dom.Forms;
+using HyperText.Style.Selectors;
 using Xunit;
-using InputElement = Std.Html.Dom.Elements.InputElement;
+using InputElement = HyperText.Dom.Elements.InputElement;
 
-namespace Std.Html.Controls.Tests.Viewer;
+namespace HyperText.Controls.Tests.Viewer;
 
 // Fields that react to a click, and submitting forms
 public sealed class FieldTests

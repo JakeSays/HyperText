@@ -1,9 +1,9 @@
 using System.Collections.Immutable;
-using Std.Html.Css.Properties;
-using Std.Html.Css.Selectors;
-using Std.Html.Css.Syntax;
+using HyperText.Css.Properties;
+using HyperText.Css.Selectors;
+using HyperText.Css.Syntax;
 
-namespace Std.Html.Css.Rules;
+namespace HyperText.Css.Rules;
 
 // Declarations for the elements that match a selector: "p > a { color: red }".
 internal sealed class CssStyleRule : CssGroupRule

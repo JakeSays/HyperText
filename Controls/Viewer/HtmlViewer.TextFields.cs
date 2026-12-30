@@ -8,19 +8,19 @@ using Avalonia.Input.Platform;
 using Avalonia.Input.TextInput;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
-using Std.Html.Controls.Fields;
-using Std.Html.Controls.Html;
-using Std.Html.Dom.Elements;
-using Std.Html.Dom.Forms;
-using Std.Html.Editing.Carets;
-using Std.Html.Editing.Fields;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Positions;
-using Std.Html.Painting.Pages;
-using Std.Html.Style;
-using InputElement = Std.Html.Dom.Elements.InputElement;
+using HyperText.Controls.Fields;
+using HyperText.Controls.Html;
+using HyperText.Dom.Elements;
+using HyperText.Dom.Forms;
+using HyperText.Editing.Carets;
+using HyperText.Editing.Fields;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Positions;
+using HyperText.Painting.Pages;
+using HyperText.Style;
+using InputElement = HyperText.Dom.Elements.InputElement;
 
-namespace Std.Html.Controls.Viewer;
+namespace HyperText.Controls.Viewer;
 
 // Typing into text fields
 public sealed partial class HtmlViewer

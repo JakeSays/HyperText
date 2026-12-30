@@ -1,8 +1,8 @@
 using System.Net;
 using Avalonia.Controls;
-using Std.Html.Controls.Email;
+using HyperText.Controls.Email;
 
-namespace Std.Html.TestApp.Editor;
+namespace HyperText.TestApp.Editor;
 
 // Has a field for the signature. A real mail program has a signature for each sender, and adds it to every new message.
 internal sealed class SignatureForm : FlyoutForm

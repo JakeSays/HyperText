@@ -10,10 +10,10 @@ using Avalonia.Interactivity;
 using Avalonia.Media;
 using Avalonia.Platform;
 using Avalonia.Threading;
-using Std.Html.Controls.Viewer;
+using HyperText.Controls.Viewer;
 using Xunit;
 
-namespace Std.Html.Controls.Tests.Viewer;
+namespace HyperText.Controls.Tests.Viewer;
 
 // A window with a viewer between two buttons
 internal sealed class ViewerWindow

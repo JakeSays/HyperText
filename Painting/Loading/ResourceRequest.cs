@@ -1,4 +1,4 @@
-namespace Std.Html.Painting.Loading;
+namespace HyperText.Painting.Loading;
 
 /// <summary>A file that a document refers to. The application decides whether to load it.</summary>
 public sealed class ResourceRequest

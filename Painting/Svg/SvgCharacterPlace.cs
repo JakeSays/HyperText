@@ -1,4 +1,4 @@
-namespace Std.Html.Painting.Svg;
+namespace HyperText.Painting.Svg;
 
 // The place of a character during the layout of an SVG text. The names follow the standard "SVG 2".
 internal sealed class SvgCharacterPlace

@@ -5,7 +5,7 @@
 
 using System;
 
-namespace Std.Html.Layout.Snapping;
+namespace HyperText.Layout.Snapping;
 
 // Collects the candidates for one direction, and remembers the best of them.
 internal sealed class SnapSelection

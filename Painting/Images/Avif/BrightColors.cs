@@ -3,7 +3,7 @@ using System.Collections.Immutable;
 using System.Numerics;
 using SkiaSharp;
 
-namespace Std.Html.Painting.Images.Avif;
+namespace HyperText.Painting.Images.Avif;
 
 // Adapts pictures that contain light brighter than white to a usual screen, with the method of Skia. Everything becomes darker, and the
 // brightest parts even more, so that their details stay visible.

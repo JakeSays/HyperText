@@ -1,6 +1,6 @@
-using Std.Html.Painting.Images;
+using HyperText.Painting.Images;
 
-namespace Std.Html.Painting.Display;
+namespace HyperText.Painting.Display;
 
 // An image that consists of drawing steps, such as an SVG file
 internal sealed class DrawnImage : PaintImage

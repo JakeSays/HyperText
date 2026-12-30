@@ -1,7 +1,7 @@
 using System.Collections.Immutable;
-using Std.Html.Dom;
+using HyperText.Dom;
 
-namespace Std.Html.Parsing;
+namespace HyperText.Parsing;
 
 /// <summary>An element that a sanitizer keeps, with rules for the attributes of this element only.</summary>
 public sealed class SanitizerElement

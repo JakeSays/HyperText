@@ -6,7 +6,7 @@
 using System;
 using System.Collections.Immutable;
 
-namespace Std.Html.Painting.Filters;
+namespace HyperText.Painting.Filters;
 
 // The matrices of the functions that change colors. The numbers are those of the standard "Filter Effects".
 internal static class FilterMatrices

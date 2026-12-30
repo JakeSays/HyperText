@@ -1,7 +1,7 @@
 // Copyright (c) Jake Helfert
 // Licensed under the MIT License.
 
-namespace Std.Html.Idl.Semantics;
+namespace HyperText.Idl.Semantics;
 
 /// <summary><c>unrestricted float</c>: single precision including the infinities and NaN.</summary>
 internal sealed class UnrestrictedFloat32 : FloatType

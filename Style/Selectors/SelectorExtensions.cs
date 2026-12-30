@@ -1,8 +1,8 @@
 using System.Collections.Generic;
 using System.Collections.Immutable;
-using Std.Html.Dom;
+using HyperText.Dom;
 
-namespace Std.Html.Style.Selectors;
+namespace HyperText.Style.Selectors;
 
 /// <summary>Finds elements with the selectors of CSS, such as <c>table > tr:first-child</c>.</summary>
 public static class SelectorExtensions

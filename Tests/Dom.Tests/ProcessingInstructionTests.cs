@@ -1,7 +1,7 @@
 using System.Linq;
 using Xunit;
 
-namespace Std.Html.Dom.Tests;
+namespace HyperText.Dom.Tests;
 
 public sealed class ProcessingInstructionTests
 {

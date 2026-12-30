@@ -1,7 +1,7 @@
 using System;
-using Std.Html.Layout.Geometry;
+using HyperText.Layout.Geometry;
 
-namespace Std.Html.Layout.Inline;
+namespace HyperText.Layout.Inline;
 
 // The widths that the lines of a block depend on. With other ones, the text breaks at other places.
 internal readonly struct LineWidths : IEquatable<LineWidths>

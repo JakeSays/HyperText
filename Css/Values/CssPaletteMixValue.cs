@@ -4,9 +4,9 @@
 // Modifications Copyright (c) Jake Helfert.
 
 using System.Text;
-using Std.Html.Css.Colors;
+using HyperText.Css.Colors;
 
-namespace Std.Html.Css.Values;
+namespace HyperText.Css.Values;
 
 // A mixture of two palettes of a color font, such as "palette-mix(in oklab, light 30%, --mine)".
 internal sealed class CssPaletteMixValue : CssValue

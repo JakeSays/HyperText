@@ -1,8 +1,8 @@
 using System.Threading;
-using Std.Html.Dom;
+using HyperText.Dom;
 using Xunit;
 
-namespace Std.Html.Parsing.Tests;
+namespace HyperText.Parsing.Tests;
 
 // Most cases are from the Web Platform Tests, domparsing/XMLSerializer-serializeToString.html and
 // domparsing/xml-serialization.xhtml.

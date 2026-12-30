@@ -1,6 +1,6 @@
 using System.Runtime.InteropServices;
 
-namespace Std.Html.Painting.Fonts.Colors;
+namespace HyperText.Painting.Fonts.Colors;
 
 // The functions of HarfBuzz for colorful glyphs. The package "HarfBuzzSharp" contains them, but only in its native library.
 internal sealed unsafe partial class ColorGlyphRecorder

@@ -1,7 +1,7 @@
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Snapping;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Snapping;
 
-namespace Std.Html.Layout.Scrolling;
+namespace HyperText.Layout.Scrolling;
 
 // Where the user is in the content of a box that can scroll. All coordinates start at the corner of the box.
 internal sealed class ScrollState

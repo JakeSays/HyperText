@@ -1,8 +1,8 @@
-using Std.Html.Css.Selectors;
-using Std.Html.Layout.Boxes;
-using Std.Html.Style;
+using HyperText.Css.Selectors;
+using HyperText.Layout.Boxes;
+using HyperText.Style;
 
-namespace Std.Html.Painting.ScrollMarks;
+namespace HyperText.Painting.ScrollMarks;
 
 // A scroll mark, or a link in an element with the property "scroll-target-group"
 internal sealed class ScrollMark

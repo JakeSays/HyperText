@@ -5,11 +5,11 @@ using System;
 using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Linq;
-using Std.Html.Idl.Diagnostics;
-using Std.Html.Idl.Semantics;
-using Std.Html.Idl.Text;
+using HyperText.Idl.Diagnostics;
+using HyperText.Idl.Semantics;
+using HyperText.Idl.Text;
 
-namespace Std.Html.Idl.SemanticAnalysis;
+namespace HyperText.Idl.SemanticAnalysis;
 
 /// <summary>
 /// Checks the rules the spec states in prose rather than in the grammar, over a compilation the

@@ -1,8 +1,8 @@
-using Std.Html.Css;
-using Std.Html.Dom;
-using Std.Html.Style;
+using HyperText.Css;
+using HyperText.Dom;
+using HyperText.Style;
 
-namespace Std.Html.Layout.Positions;
+namespace HyperText.Layout.Positions;
 
 // Content with "user-select: all". The user can select all of it or nothing, but not a part.
 internal static class UndividedContent

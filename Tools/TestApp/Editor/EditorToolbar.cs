@@ -6,18 +6,18 @@ using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Layout;
 using Avalonia.Media;
-using Std.Html.Controls.Editor;
-using Std.Html.Controls.Email;
-using Std.Html.Controls.Html;
-using Std.Html.Editing.Commands;
-using Std.Html.Editing.Formats;
-using Std.Html.Editing.Paragraphs;
-using Std.Html.Editing.State;
-using Std.Html.Editing.Typing;
+using HyperText.Controls.Editor;
+using HyperText.Controls.Email;
+using HyperText.Controls.Html;
+using HyperText.Editing.Commands;
+using HyperText.Editing.Formats;
+using HyperText.Editing.Paragraphs;
+using HyperText.Editing.State;
+using HyperText.Editing.Typing;
 using Color = System.Drawing.Color;
 using MediaColor = Avalonia.Media.Color;
 
-namespace Std.Html.TestApp.Editor;
+namespace HyperText.TestApp.Editor;
 
 // The buttons for the formats. They run the commands of the editor, and display its state.
 internal sealed class EditorToolbar : WrapPanel

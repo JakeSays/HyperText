@@ -1,10 +1,10 @@
-using Std.Html.Css;
-using Std.Html.Css.Colors;
-using Std.Html.Css.Math;
-using Std.Html.Css.Syntax;
-using Std.Html.Css.Values;
+using HyperText.Css;
+using HyperText.Css.Colors;
+using HyperText.Css.Math;
+using HyperText.Css.Syntax;
+using HyperText.Css.Values;
 
-namespace Std.Html.Style.Values;
+namespace HyperText.Style.Values;
 
 // Computes a value and remembers whether the result depends on the document around the element: on the root element, on the size of the
 // window, on the colors of the reader, or on the siblings. In another document, the same value would have another meaning.

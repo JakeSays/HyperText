@@ -1,14 +1,14 @@
 using System;
-using Std.Html.Css.Syntax;
-using Std.Html.Layout.Formulas;
-using Std.Html.Layout.Text;
-using Std.Html.Painting.Fonts.Formulas;
-using Std.Html.Painting.Fonts.Web;
-using Std.Html.Style;
-using Std.Html.Style.Environment;
-using Std.Html.Style.Formulas;
+using HyperText.Css.Syntax;
+using HyperText.Layout.Formulas;
+using HyperText.Layout.Text;
+using HyperText.Painting.Fonts.Formulas;
+using HyperText.Painting.Fonts.Web;
+using HyperText.Style;
+using HyperText.Style.Environment;
+using HyperText.Style.Formulas;
 
-namespace Std.Html.Painting.Fonts;
+namespace HyperText.Painting.Fonts;
 
 // Tells the style engine the sizes of characters, for units such as "ex" and "ch". It has to know them before the layout.
 internal sealed class SkiaFontMeasurer : FontMeasurer

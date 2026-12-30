@@ -1,13 +1,13 @@
 using System;
 using System.Collections.Immutable;
 using System.Threading;
-using Std.Html.Css;
-using Std.Html.Css.ObjectModel;
-using Std.Html.Dom;
-using Std.Html.Style.Environment;
-using Std.Html.Style.Rules;
+using HyperText.Css;
+using HyperText.Css.ObjectModel;
+using HyperText.Dom;
+using HyperText.Style.Environment;
+using HyperText.Style.Rules;
 
-namespace Std.Html.Style;
+namespace HyperText.Style;
 
 /// <summary>
 /// The styles of a document, for example to find the color of an element after parsing.

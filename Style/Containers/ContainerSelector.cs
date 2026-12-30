@@ -4,14 +4,14 @@
 // Modifications Copyright (c) Jake Helfert.
 
 using System;
-using Std.Html.Css;
-using Std.Html.Css.Conditions;
-using Std.Html.Css.Values;
-using Std.Html.Dom;
-using Std.Html.Dom.Svg;
-using Std.Html.Style.Environment;
+using HyperText.Css;
+using HyperText.Css.Conditions;
+using HyperText.Css.Values;
+using HyperText.Dom;
+using HyperText.Dom.Svg;
+using HyperText.Style.Environment;
 
-namespace Std.Html.Style.Containers;
+namespace HyperText.Style.Containers;
 
 // Selects the element that a condition of "@container" relates to: the closest one with the right name and the right type
 internal sealed class ContainerSelector

@@ -1,7 +1,7 @@
 using System;
-using Std.Html.Css.Conditions;
+using HyperText.Css.Conditions;
 
-namespace Std.Html.Style.Environment;
+namespace HyperText.Style.Environment;
 
 // Combines the results of several tests with "and", "or" and "not". The result is null if it depends on something unknown.
 internal static class ConditionEvaluator

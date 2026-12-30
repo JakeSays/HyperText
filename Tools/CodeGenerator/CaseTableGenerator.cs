@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 
-namespace Std.Html.CodeGenerator;
+namespace HyperText.CodeGenerator;
 
 // Generates the class for one case table. The table only has entries with capital letters, such as "viewBox".
 internal sealed class CaseTableGenerator
@@ -27,7 +27,7 @@ internal sealed class CaseTableGenerator
         source.AppendEmptyLine();
         source.AppendLine("using System;");
         source.AppendEmptyLine();
-        source.AppendLine("namespace Std.Html.Parsing;");
+        source.AppendLine("namespace HyperText.Parsing;");
         source.AppendEmptyLine();
         source.AppendLine("// Restores the case of a name, because the tokenizer reports every name in lower case.");
         source.AppendLine($"internal static class {_table.ClassName}");

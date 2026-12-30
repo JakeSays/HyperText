@@ -1,8 +1,8 @@
-using Std.Html.Dom;
-using Std.Html.Dom.Elements;
-using Std.Html.Editing.Content;
+using HyperText.Dom;
+using HyperText.Dom.Elements;
+using HyperText.Editing.Content;
 
-namespace Std.Html.Editing.Formats;
+namespace HyperText.Editing.Formats;
 
 // A link, whose value is its address. A link cannot be inside of another one.
 internal sealed class LinkFormat : CharacterFormat

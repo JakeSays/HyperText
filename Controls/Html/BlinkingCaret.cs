@@ -1,19 +1,19 @@
 using System;
 using Avalonia.Media;
 using Avalonia.Threading;
-using Std.Html.Css;
-using Std.Html.Css.Colors;
-using Std.Html.Css.Values;
-using Std.Html.Editing.Carets;
-using Std.Html.Layout.Boxes;
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Positions;
-using Std.Html.Painting.Display;
-using Std.Html.Painting.Geometry;
-using Std.Html.Painting.Pages;
-using Std.Html.Style;
+using HyperText.Css;
+using HyperText.Css.Colors;
+using HyperText.Css.Values;
+using HyperText.Editing.Carets;
+using HyperText.Layout.Boxes;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Positions;
+using HyperText.Painting.Display;
+using HyperText.Painting.Geometry;
+using HyperText.Painting.Pages;
+using HyperText.Style;
 
-namespace Std.Html.Controls.Html;
+namespace HyperText.Controls.Html;
 
 // The caret of the editor or of a text field. It appears and disappears again and again.
 internal sealed class BlinkingCaret

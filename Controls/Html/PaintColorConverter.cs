@@ -1,8 +1,8 @@
 using System;
 using Avalonia.Media;
-using Std.Html.Painting.Display;
+using HyperText.Painting.Display;
 
-namespace Std.Html.Controls.Html;
+namespace HyperText.Controls.Html;
 
 // Converts the colors of the page for the controls of the application.
 internal static class PaintColorConverter

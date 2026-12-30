@@ -1,7 +1,7 @@
 using System.Collections.Immutable;
 using System.Text;
 
-namespace Std.Html.Css.Selectors;
+namespace HyperText.Css.Selectors;
 
 // Selectors that are separated by commas. The list can be empty in ":is()", which does not match anything then.
 internal sealed class CssSelectorList

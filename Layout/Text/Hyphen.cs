@@ -1,6 +1,6 @@
-using Std.Html.Layout.Geometry;
+using HyperText.Layout.Geometry;
 
-namespace Std.Html.Layout.Text;
+namespace HyperText.Layout.Text;
 
 // The hyphen at the end of a line that ends within a word. The text of the document does not contain it.
 internal sealed class Hyphen

@@ -1,6 +1,6 @@
 using Xunit;
 
-namespace Std.Html.Layout.Tests;
+namespace HyperText.Layout.Tests;
 
 // Small text above or beside other text, and emphasis marks
 public sealed class RubyTests

@@ -1,4 +1,4 @@
-namespace Std.Html.Layout.Text;
+namespace HyperText.Layout.Text;
 
 // The line breaking classes of Unicode that matter for the properties "word-break" and "hyphens".
 internal enum LineBreakClass : byte

@@ -1,6 +1,6 @@
 using System;
 
-namespace Std.Html.Dom;
+namespace HyperText.Dom;
 
 /// <summary>The addresses that the standards assign to the namespaces of <see cref="MarkupNamespace" />.</summary>
 public static class NamespaceAddresses

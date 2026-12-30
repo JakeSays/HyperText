@@ -1,10 +1,10 @@
+using HyperText.Layout.Text;
+using HyperText.Painting.Display;
+using HyperText.Painting.Fonts;
+using HyperText.Painting.Geometry;
 using SkiaSharp;
-using Std.Html.Layout.Text;
-using Std.Html.Painting.Display;
-using Std.Html.Painting.Fonts;
-using Std.Html.Painting.Geometry;
 
-namespace Std.Html.Painting.Text;
+namespace HyperText.Painting.Text;
 
 // Measures the visible parts of letters, which can be smaller or larger than their place in the line.
 internal static class GlyphInk

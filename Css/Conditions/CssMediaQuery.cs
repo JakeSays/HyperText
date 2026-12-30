@@ -1,8 +1,8 @@
 using System;
 using System.Text;
-using Std.Html.Css.Syntax;
+using HyperText.Css.Syntax;
 
-namespace Std.Html.Css.Conditions;
+namespace HyperText.Css.Conditions;
 
 // A media type with a condition, such as "only screen and (max-width: 600px)".
 internal sealed class CssMediaQuery

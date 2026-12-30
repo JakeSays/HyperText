@@ -5,9 +5,9 @@
 
 using System;
 using System.Collections.Generic;
-using Std.Html.Layout.Text;
+using HyperText.Layout.Text;
 
-namespace Std.Html.Painting.Fonts;
+namespace HyperText.Painting.Fonts;
 
 // Finds the characters that stay upright in vertical lines while the others are turned. See https://www.unicode.org/reports/tr50/.
 internal static class UprightCharacters

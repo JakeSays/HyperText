@@ -1,4 +1,4 @@
-namespace Std.Html.Layout.Floats;
+namespace HyperText.Layout.Floats;
 
 // Creates the shapes of floating boxes. The drawing code has the paths and pictures for this, so it replaces this class.
 internal class FloatShapeFactory

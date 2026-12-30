@@ -1,6 +1,6 @@
-using Std.Html.Painting.Filters;
+using HyperText.Painting.Filters;
 
-namespace Std.Html.Painting.Display;
+namespace HyperText.Painting.Display;
 
 // Draws the next steps to a layer of their own, which then appears as a whole.
 internal sealed class LayerStep : PaintStep

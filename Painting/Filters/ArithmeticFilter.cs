@@ -1,7 +1,7 @@
 using System.Numerics;
-using Std.Html.Painting.Geometry;
+using HyperText.Painting.Geometry;
 
-namespace Std.Html.Painting.Filters;
+namespace HyperText.Painting.Filters;
 
 // Calculates a sum of both inputs, of their product, and of a constant.
 internal sealed class ArithmeticFilter : PaintFilter

@@ -1,11 +1,11 @@
 using System.Linq;
-using Std.Html.Dom.Elements;
-using Std.Html.Layout.Fragments;
-using Std.Html.Layout.Inline;
-using Std.Html.Style;
+using HyperText.Dom.Elements;
+using HyperText.Layout.Fragments;
+using HyperText.Layout.Inline;
+using HyperText.Style;
 using Xunit;
 
-namespace Std.Html.Layout.Tests;
+namespace HyperText.Layout.Tests;
 
 // The ellipsis at the end of lines that are too long
 public sealed class LineTruncatorTests

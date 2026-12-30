@@ -3,10 +3,10 @@ using System.Threading.Tasks;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
-using Std.Html.Controls.Menus;
+using HyperText.Controls.Menus;
 using Xunit;
 
-namespace Std.Html.Controls.Tests.Viewer;
+namespace HyperText.Controls.Tests.Viewer;
 
 // The context menu of the viewer, which the menu key opens
 public sealed class MenuTests

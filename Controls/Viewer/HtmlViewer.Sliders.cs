@@ -1,9 +1,9 @@
 using Avalonia.Input;
-using Std.Html.Layout.Forms;
-using Std.Html.Layout.Geometry;
-using InputElement = Std.Html.Dom.Elements.InputElement;
+using HyperText.Layout.Forms;
+using HyperText.Layout.Geometry;
+using InputElement = HyperText.Dom.Elements.InputElement;
 
-namespace Std.Html.Controls.Viewer;
+namespace HyperText.Controls.Viewer;
 
 // Moving the button of a slider
 public sealed partial class HtmlViewer

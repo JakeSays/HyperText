@@ -1,7 +1,7 @@
-using Std.Html.Dom.Svg;
-using Std.Html.Layout.Geometry;
+using HyperText.Dom.Svg;
+using HyperText.Layout.Geometry;
 
-namespace Std.Html.Layout.Timelines;
+namespace HyperText.Layout.Timelines;
 
 // Finds the places of the elements in an SVG image. The layout only has a box for the whole image, so the painting code replaces this class.
 internal class ShapeMeasurer

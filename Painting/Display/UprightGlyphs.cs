@@ -5,11 +5,11 @@
 
 using System;
 using System.Numerics;
+using HyperText.Layout.Text;
+using HyperText.Painting.Geometry;
 using SkiaSharp;
-using Std.Html.Layout.Text;
-using Std.Html.Painting.Geometry;
 
-namespace Std.Html.Painting.Display;
+namespace HyperText.Painting.Display;
 
 // Computes the places of upright glyphs in a vertical line. The line is drawn like a horizontal one and then turned to the right, so such glyphs
 // are turned back.

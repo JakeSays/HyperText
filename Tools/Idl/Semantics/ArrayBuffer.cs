@@ -1,7 +1,7 @@
 // Copyright (c) Jake Helfert
 // Licensed under the MIT License.
 
-namespace Std.Html.Idl.Semantics;
+namespace HyperText.Idl.Semantics;
 
 /// <summary><c>ArrayBuffer</c>: raw bytes with no element type.</summary>
 internal sealed class ArrayBuffer : BufferType

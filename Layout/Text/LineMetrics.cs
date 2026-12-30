@@ -4,9 +4,9 @@
 // Modifications Copyright (c) Jake Helfert.
 
 using System;
-using Std.Html.Layout.Geometry;
+using HyperText.Layout.Geometry;
 
-namespace Std.Html.Layout.Text;
+namespace HyperText.Layout.Text;
 
 // The height of something above and below a baseline
 internal struct LineMetrics : IEquatable<LineMetrics>

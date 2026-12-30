@@ -1,7 +1,7 @@
 using System;
-using Std.Html.Layout.Geometry;
+using HyperText.Layout.Geometry;
 
-namespace Std.Html.Layout.Tables;
+namespace HyperText.Layout.Tables;
 
 // The place of a cell in its table, after the table distributed its height.
 internal readonly struct TableCellPlan : IEquatable<TableCellPlan>

@@ -1,4 +1,4 @@
-namespace Std.Html.Dom.Selection;
+namespace HyperText.Dom.Selection;
 
 /// <summary>What is selected in a document.</summary>
 public enum SelectionKind

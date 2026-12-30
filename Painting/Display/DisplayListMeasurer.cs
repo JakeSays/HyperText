@@ -1,9 +1,9 @@
 using System.Collections.Generic;
 using System.Numerics;
-using Std.Html.Painting.Filters;
-using Std.Html.Painting.Geometry;
+using HyperText.Painting.Filters;
+using HyperText.Painting.Geometry;
 
-namespace Std.Html.Painting.Display;
+namespace HyperText.Painting.Display;
 
 // Finds the area where a display list draws something. The actual area can be smaller, but never larger.
 internal sealed class DisplayListMeasurer

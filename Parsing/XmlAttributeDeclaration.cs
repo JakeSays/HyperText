@@ -1,4 +1,4 @@
-namespace Std.Html.Parsing;
+namespace HyperText.Parsing;
 
 // What a doctype says about one attribute of an element.
 internal sealed class XmlAttributeDeclaration

@@ -1,15 +1,15 @@
-using Std.Html.Css;
-using Std.Html.Css.Colors;
-using Std.Html.Css.Properties;
-using Std.Html.Css.Syntax;
-using Std.Html.Css.Values;
-using Std.Html.Dom;
-using Std.Html.Style.Anchors;
-using Std.Html.Style.CustomProperties;
-using Std.Html.Style.Formulas;
-using Std.Html.Style.Values;
+using HyperText.Css;
+using HyperText.Css.Colors;
+using HyperText.Css.Properties;
+using HyperText.Css.Syntax;
+using HyperText.Css.Values;
+using HyperText.Dom;
+using HyperText.Style.Anchors;
+using HyperText.Style.CustomProperties;
+using HyperText.Style.Formulas;
+using HyperText.Style.Values;
 
-namespace Std.Html.Style;
+namespace HyperText.Style;
 
 // The value of every property for an element. Elements with equal styles share one object, and related styles share groups.
 // A style never changes after the builder created it.

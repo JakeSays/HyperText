@@ -1,7 +1,7 @@
 using System.Text;
-using Std.Html.Css.Syntax;
+using HyperText.Css.Syntax;
 
-namespace Std.Html.Css.Selectors;
+namespace HyperText.Css.Selectors;
 
 // A selector for the name of an element, such as "div", "svg|a" or "*".
 internal sealed class CssTypeSelector : CssSimpleSelector

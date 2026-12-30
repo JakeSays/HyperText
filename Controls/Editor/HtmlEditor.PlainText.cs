@@ -1,17 +1,17 @@
 using System.Collections.Generic;
 using System.Threading;
 using Avalonia;
-using Std.Html.Controls.Html;
-using Std.Html.Dom;
-using Std.Html.Dom.Elements;
-using Std.Html.Editing.Cleaning;
-using Std.Html.Editing.Commands;
-using Std.Html.Editing.Formats;
-using Std.Html.Editing.History;
-using Std.Html.Editing.Output;
-using Std.Html.Parsing;
+using HyperText.Controls.Html;
+using HyperText.Dom;
+using HyperText.Dom.Elements;
+using HyperText.Editing.Cleaning;
+using HyperText.Editing.Commands;
+using HyperText.Editing.Formats;
+using HyperText.Editing.History;
+using HyperText.Editing.Output;
+using HyperText.Parsing;
 
-namespace Std.Html.Controls.Editor;
+namespace HyperText.Controls.Editor;
 
 // Documents that only consist of plain text
 public partial class HtmlEditor

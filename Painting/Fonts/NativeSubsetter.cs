@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using System.Runtime.InteropServices;
 using HarfBuzzSharp;
 
-namespace Std.Html.Painting.Fonts;
+namespace HyperText.Painting.Fonts;
 
 // The functions of HarfBuzz that create a font from another one. The package "HarfBuzzSharp" contains them, but only in its native library.
 internal static partial class NativeSubsetter

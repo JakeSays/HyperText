@@ -1,4 +1,4 @@
-namespace Std.Html.Dom.XPath;
+namespace HyperText.Dom.XPath;
 
 // One or more minus signs in front of a value, which becomes a number.
 internal sealed class XPathNegation : XPathTerm

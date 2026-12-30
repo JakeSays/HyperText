@@ -27,9 +27,9 @@
 
 using System.Collections.Generic;
 using System.Runtime.InteropServices;
-using Std.Html.Dom;
+using HyperText.Dom;
 
-namespace Std.Html.Parsing;
+namespace HyperText.Parsing;
 
 // Content of <svg> and <math>. The insertion modes do not apply there, except in a few elements that can contain
 // HTML, such as the <foreignObject> of SVG.

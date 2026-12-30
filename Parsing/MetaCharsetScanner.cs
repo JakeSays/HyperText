@@ -24,9 +24,9 @@
  */
 // Modifications Copyright (c) Jake Helfert.
 
-using Std.Html.Dom;
+using HyperText.Dom;
 
-namespace Std.Html.Parsing;
+namespace HyperText.Parsing;
 
 // Searches the start of a message for a <meta> tag that declares the encoding.
 internal static class MetaCharsetScanner

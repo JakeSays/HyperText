@@ -6,11 +6,11 @@
 
 using System.Collections.Generic;
 using System.Numerics;
-using Std.Html.Dom.Svg;
-using Std.Html.Painting.Display;
-using Std.Html.Painting.Geometry;
+using HyperText.Dom.Svg;
+using HyperText.Painting.Display;
+using HyperText.Painting.Geometry;
 
-namespace Std.Html.Painting.Svg;
+namespace HyperText.Painting.Svg;
 
 // Creates the drawings of the element "pattern". Each one is only created once, because a pattern can contain other patterns.
 internal sealed class SvgPatterns

@@ -1,6 +1,6 @@
-using Std.Html.Style;
+using HyperText.Style;
 
-namespace Std.Html.Layout.Inline;
+namespace HyperText.Layout.Inline;
 
 // Where a line of a finished block starts, and whether a later layout can use the line again.
 internal readonly struct LineStart

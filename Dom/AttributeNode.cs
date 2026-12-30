@@ -1,4 +1,4 @@
-namespace Std.Html.Dom;
+namespace HyperText.Dom;
 
 /// <summary>An attribute in the form of a node, for code that works with nodes only.</summary>
 /// <remarks>

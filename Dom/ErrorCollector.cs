@@ -1,7 +1,7 @@
 using System;
 using System.Runtime.ExceptionServices;
 
-namespace Std.Html.Dom;
+namespace HyperText.Dom;
 
 // Runs code of the host, so that an exception in one part does not stop the other parts.
 internal struct ErrorCollector

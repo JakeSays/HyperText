@@ -1,8 +1,8 @@
 using System;
 using System.Collections.Generic;
-using Std.Html.Css.Syntax;
+using HyperText.Css.Syntax;
 
-namespace Std.Html.TestApp.Source;
+namespace HyperText.TestApp.Source;
 
 // Divides a style sheet into its parts, with the tokenizer of the CSS parser.
 internal sealed class StyleSheetReader

@@ -4,9 +4,9 @@
 // Modifications Copyright (c) Jake Helfert.
 
 using System;
-using Std.Html.Css;
+using HyperText.Css;
 
-namespace Std.Html.Style.Animations.Timelines;
+namespace HyperText.Style.Animations.Timelines;
 
 // What the last layout found out about a timeline. All positions are distances from the start of the content, in pixels of the screen.
 internal readonly struct TimelineState : IEquatable<TimelineState>

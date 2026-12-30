@@ -1,8 +1,8 @@
 using System.Collections.Generic;
 using System.Text;
-using Std.Html.Dom;
+using HyperText.Dom;
 
-namespace Std.Html.Editing.Content;
+namespace HyperText.Editing.Content;
 
 // A line as the user sees it before it wraps: everything between two line breaks or the edges of blocks. It describes the
 // document at one time, so a change makes it invalid.

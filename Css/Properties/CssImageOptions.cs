@@ -1,6 +1,6 @@
 using System;
 
-namespace Std.Html.Css.Properties;
+namespace HyperText.Css.Properties;
 
 // Which kinds of images a place supports in addition to addresses.
 [Flags]

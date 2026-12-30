@@ -6,7 +6,7 @@
 using System.Collections.Generic;
 using System.Collections.Immutable;
 
-namespace Std.Html.Layout.Grids;
+namespace HyperText.Layout.Grids;
 
 // Divides the tracks of a grid at the edges of all items and of all parts of the list in the style.
 internal sealed class TrackRangeBuilder

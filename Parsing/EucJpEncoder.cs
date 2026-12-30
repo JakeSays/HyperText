@@ -1,7 +1,7 @@
 using System.Buffers;
 using System.Text;
 
-namespace Std.Html.Parsing;
+namespace HyperText.Parsing;
 
 // Japanese, in the variant of Unix. The second table can be read, but the standard never produces it.
 internal sealed class EucJpEncoder : JapaneseEncoder

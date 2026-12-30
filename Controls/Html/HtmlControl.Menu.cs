@@ -6,10 +6,10 @@ using Avalonia.Controls.Primitives.PopupPositioning;
 using Avalonia.Input;
 using Avalonia.Input.Platform;
 using Avalonia.VisualTree;
-using Std.Html.Controls.Menus;
-using Std.Html.Dom;
+using HyperText.Controls.Menus;
+using HyperText.Dom;
 
-namespace Std.Html.Controls.Html;
+namespace HyperText.Controls.Html;
 
 // The context menu
 public abstract partial class HtmlControl

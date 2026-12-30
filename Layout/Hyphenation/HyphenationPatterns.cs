@@ -5,7 +5,7 @@
 using System;
 using System.Runtime.InteropServices;
 
-namespace Std.Html.Layout.Hyphenation;
+namespace HyperText.Layout.Hyphenation;
 
 // The hyphenation patterns of a language, for Liang's algorithm. Each pattern is a part of a word with numbers between its letters. The largest number
 // for a place in a word counts, and an odd one allows a break there. The files have the format of Android.

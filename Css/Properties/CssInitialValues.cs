@@ -1,8 +1,8 @@
 using System;
-using Std.Html.Css.Syntax;
-using Std.Html.Css.Values;
+using HyperText.Css.Syntax;
+using HyperText.Css.Values;
 
-namespace Std.Html.Css.Properties;
+namespace HyperText.Css.Properties;
 
 // The values that properties have if a document does not set them. The parser creates each of them at its first use.
 internal static class CssInitialValues

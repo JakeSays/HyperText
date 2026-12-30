@@ -1,6 +1,6 @@
-using Std.Html.Layout.Inline;
+using HyperText.Layout.Inline;
 
-namespace Std.Html.Layout.Balancing;
+namespace HyperText.Layout.Balancing;
 
 // A place where a line can end, or where it has to end.
 internal readonly struct LineEnd

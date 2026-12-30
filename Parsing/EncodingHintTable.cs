@@ -20,7 +20,7 @@ using System.IO;
 using System.Linq;
 using System.Text;
 
-namespace Std.Html.Parsing;
+namespace HyperText.Parsing;
 
 // How frequent each encoding is for a top-level domain or a language. The result of a search is one score per candidate,
 // or null if nothing is known.

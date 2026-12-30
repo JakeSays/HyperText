@@ -29,7 +29,7 @@
 using System;
 using System.Threading;
 
-namespace Std.Html.Painting.Floats;
+namespace HyperText.Painting.Floats;
 
 // The rows of pixels of a shape. The first row can have a negative number, because the shape can extend into the margin.
 internal sealed class PixelRows

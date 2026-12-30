@@ -1,7 +1,7 @@
 using System.Collections.Immutable;
-using Std.Html.Dom.Forms;
+using HyperText.Dom.Forms;
 
-namespace Std.Html.Layout.Forms;
+namespace HyperText.Layout.Forms;
 
 // A part of the text in a field for a date, such as the month or the sign after it.
 internal sealed class DateFieldPart

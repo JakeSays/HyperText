@@ -1,4 +1,4 @@
-namespace Std.Html.Dom.Events;
+namespace HyperText.Dom.Events;
 
 /// <summary>The user pressed or released a key.</summary>
 public class KeyboardEvent : InputDeviceEvent

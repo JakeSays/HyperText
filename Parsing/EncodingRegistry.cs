@@ -1,6 +1,6 @@
 using System;
 
-namespace Std.Html.Parsing;
+namespace HyperText.Parsing;
 
 // Finds encodings by the labels that messages use for them.
 internal static class EncodingRegistry

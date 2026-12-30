@@ -1,7 +1,7 @@
 using System;
 using SkiaSharp;
 
-namespace Std.Html.Painting.Images;
+namespace HyperText.Painting.Images;
 
 // Reads the frames of files whose animations Skia supports, which are GIF and WebP.
 internal sealed class CodecFrameDecoder : FrameDecoder

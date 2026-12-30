@@ -2,7 +2,7 @@ using System;
 using System.Text;
 using System.Text.Unicode;
 
-namespace Std.Html.Parsing;
+namespace HyperText.Parsing;
 
 /// <summary>Turns the bytes of an HTML message into text.</summary>
 /// <remarks>

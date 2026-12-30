@@ -5,11 +5,11 @@
 
 using System.Collections.Generic;
 using System.Collections.Immutable;
-using Std.Html.Css;
-using Std.Html.Layout.Boxes;
-using Std.Html.Layout.Geometry;
+using HyperText.Css;
+using HyperText.Layout.Boxes;
+using HyperText.Layout.Geometry;
 
-namespace Std.Html.Layout.Flexbox;
+namespace HyperText.Layout.Flexbox;
 
 // What a flexbox needs for its first page and to continue on the next one. The items keep the sizes from a layout that ignores pages.
 internal sealed class FlexContinuation

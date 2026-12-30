@@ -1,6 +1,6 @@
 using System.Collections.Immutable;
 
-namespace Std.Html.Dom.Events;
+namespace HyperText.Dom.Events;
 
 /// <summary>An event of a mouse, a pen or a finger.</summary>
 public class PointerEvent : MouseEvent

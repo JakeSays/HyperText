@@ -1,4 +1,4 @@
-namespace Std.Html.Dom.Elements;
+namespace HyperText.Dom.Elements;
 
 // Content that is only visible on demand: that of closed details, and elements with the attribute "hidden=until-found"
 internal static class HiddenContent

@@ -1,6 +1,6 @@
 using System.Text;
 
-namespace Std.Html.Css.Values;
+namespace HyperText.Css.Values;
 
 // Where to cut an image so that its parts can become the sides and corners of a border.
 internal sealed class CssImageSliceValue : CssValue

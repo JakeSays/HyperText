@@ -1,7 +1,7 @@
 using System;
 using System.Globalization;
 
-namespace Std.Html.Fuzzer.Styles;
+namespace HyperText.Fuzzer.Styles;
 
 // Compares the text of a style sheet with the text of the style sheet that the parser creates from it. Both have to be equal, with a few
 // exceptions that browsers have as well.

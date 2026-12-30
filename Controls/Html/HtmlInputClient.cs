@@ -1,7 +1,7 @@
 using Avalonia;
 using Avalonia.Input.TextInput;
 
-namespace Std.Html.Controls.Html;
+namespace HyperText.Controls.Html;
 
 // Connects the control with the input method of the platform.
 internal sealed class HtmlInputClient : TextInputMethodClient

@@ -1,10 +1,10 @@
-using Std.Html.Css;
-using Std.Html.Css.Values;
-using Std.Html.Layout.Styles;
-using Std.Html.Style;
-using Std.Html.Style.Values;
+using HyperText.Css;
+using HyperText.Css.Values;
+using HyperText.Layout.Styles;
+using HyperText.Style;
+using HyperText.Style.Values;
 
-namespace Std.Html.Layout.Grids;
+namespace HyperText.Layout.Grids;
 
 // The properties of a grid container in a form that the layout can use.
 internal sealed class GridStyle

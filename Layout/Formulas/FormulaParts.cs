@@ -1,7 +1,7 @@
-using Std.Html.Layout.Geometry;
-using Std.Html.Layout.Text;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Text;
 
-namespace Std.Html.Layout.Formulas;
+namespace HyperText.Layout.Formulas;
 
 // What the painter draws for a part of a formula in addition to the boxes in it.
 internal sealed class FormulaParts

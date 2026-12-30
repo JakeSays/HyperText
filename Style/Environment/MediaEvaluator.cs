@@ -1,10 +1,10 @@
 using System;
-using Std.Html.Css;
-using Std.Html.Css.Conditions;
-using Std.Html.Css.Syntax;
-using Std.Html.Css.Values;
+using HyperText.Css;
+using HyperText.Css.Conditions;
+using HyperText.Css.Syntax;
+using HyperText.Css.Values;
 
-namespace Std.Html.Style.Environment;
+namespace HyperText.Style.Environment;
 
 // Decides whether media queries apply. A condition with something unknown is neither true nor false, so its opposite does not
 // apply either.

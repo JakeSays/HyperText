@@ -4,9 +4,9 @@
 // Modifications Copyright (c) Jake Helfert.
 
 using System.Collections.Generic;
-using Std.Html.Layout.Geometry;
+using HyperText.Layout.Geometry;
 
-namespace Std.Html.Layout.Floats;
+namespace HyperText.Layout.Floats;
 
 // The floating boxes of a formatting context up to some point of the layout. A space never changes: adding a box creates
 // another one. The spaces share their list as long as the boxes are equal.

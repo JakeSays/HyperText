@@ -2,7 +2,7 @@ using System;
 using System.Text;
 using MailKit;
 
-namespace Std.Html.MailDownloader;
+namespace HyperText.MailDownloader;
 
 // A server that ends the connection says why in a BYE line, and MailKit does not pass that text on. Only
 // that line is kept, so neither the access token nor any mail is recorded.

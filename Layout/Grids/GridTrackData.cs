@@ -1,6 +1,6 @@
 using System;
 
-namespace Std.Html.Layout.Grids;
+namespace HyperText.Layout.Grids;
 
 // The columns and rows of a grid, together with the baselines of the items in them.
 internal sealed class GridTrackData : IEquatable<GridTrackData>

@@ -5,10 +5,10 @@
 
 using System;
 using System.Collections.Immutable;
-using Std.Html.Css.Properties;
-using Std.Html.Layout.Geometry;
+using HyperText.Css.Properties;
+using HyperText.Layout.Geometry;
 
-namespace Std.Html.Layout.Tables;
+namespace HyperText.Layout.Tables;
 
 // The plan of a table for its sections, rows and cells. The table measures all cells first, and then lays them out with it.
 internal sealed class TableConstraints

@@ -1,6 +1,6 @@
-using Std.Html.Layout.Geometry;
+using HyperText.Layout.Geometry;
 
-namespace Std.Html.Layout.Absolute;
+namespace HyperText.Layout.Absolute;
 
 // The place of an absolute box in one of the two directions: its margins, and the distances of its borders from both sides of the area that it relates to
 internal readonly struct AxisPlace

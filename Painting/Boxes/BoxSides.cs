@@ -1,6 +1,6 @@
 using System;
 
-namespace Std.Html.Painting.Boxes;
+namespace HyperText.Painting.Boxes;
 
 // The sides that belong to a part of a box. An inline element in several lines only has its left side in one of them.
 [Flags]

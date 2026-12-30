@@ -1,6 +1,6 @@
 using System;
 
-namespace Std.Html.Editing.Tests.History;
+namespace HyperText.Editing.Tests.History;
 
 // A clock that only moves with "Advance".
 internal sealed class ManualClock : TimeProvider

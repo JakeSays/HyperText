@@ -1,7 +1,7 @@
 using System;
 using System.Text;
 
-namespace Std.Html.Parsing;
+namespace HyperText.Parsing;
 
 // What the three Japanese encodings have in common.
 internal abstract class JapaneseEncoder : CharacterEncoder

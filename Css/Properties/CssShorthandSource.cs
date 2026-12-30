@@ -1,6 +1,6 @@
-using Std.Html.Css.Values;
+using HyperText.Css.Values;
 
-namespace Std.Html.Css.Properties;
+namespace HyperText.Css.Properties;
 
 // The values of the properties in a shorthand. They come from the style of an element or from the declarations of a rule.
 internal abstract class CssShorthandSource
