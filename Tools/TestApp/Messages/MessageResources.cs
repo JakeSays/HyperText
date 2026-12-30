@@ -4,7 +4,7 @@ using System.Net.Http;
 using System.Threading;
 using System.Threading.Tasks;
 using MimeKit;
-using Std.Html.Controls.Resources;
+using Std.Html.Painting.Loading;
 
 namespace Std.Html.TestApp.Messages;
 

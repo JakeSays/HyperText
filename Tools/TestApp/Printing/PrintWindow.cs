@@ -10,6 +10,7 @@ using Avalonia.Media;
 using Avalonia.Platform.Storage;
 using Std.Html.Controls.Html;
 using Std.Html.Controls.Printing;
+using Std.Html.Painting.Printing;
 
 namespace Std.Html.TestApp.Printing;
 
@@ -181,7 +182,7 @@ internal sealed class PrintWindow : Window
             IsLandscape = _landscapeBox.IsChecked is true,
             UseCssPageSize = _cssSizeBox.IsChecked is true,
             Margins = Margins[_marginBox.SelectedIndex] is { } margin
-                ? new Thickness(margin * UnitsPerCentimeter)
+                ? new PageMargins(margin * UnitsPerCentimeter)
                 : null,
             UnprintableMargin = (double)(_unprintableBox.Value ?? 0) * UnitsPerCentimeter,
             Scale = (double)((_scaleBox.Value ?? PercentPerUnit) / PercentPerUnit),

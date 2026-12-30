@@ -4,6 +4,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using Avalonia.Controls;
 using Avalonia.Input;
+using Avalonia.Media;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
 using Std.Html.Controls.Fields;
@@ -91,9 +92,99 @@ public sealed class PickerTests
     }
 
     [Fact]
+    public Task TransparentColorHasFourthSlider()
+    {
+        return Run("<input id=a type=color alpha value='#10203040' style='margin: 0'>", static window =>
+        {
+            var field = FindField(window);
+            window.Click(10, 10);
+            var slider = Assert.IsType<Slider>(FindFocusedControl(window));
+            var panel = slider.GetVisualAncestors().OfType<StackPanel>().Last();
+            var sliders = panel.GetVisualDescendants().OfType<Slider>().ToList();
+            Assert.Equal([0x10, 0x20, 0x30, 0x40], sliders.Select(static item => (int)item.Value));
+            sliders[3].Value = 0x33;
+            Assert.Equal("color(srgb 0.0627451 0.12549 0.188235 / 0.2)", field.Value);
+            var code = panel.GetVisualDescendants().OfType<TextBox>().Single();
+            Assert.Equal("#10203033", code.Text);
+
+            // The user can also type the number, and leave out the digits for the opacity.
+            ChangeText(code, "#00ff0066");
+            Assert.Equal("color(srgb 0 1 0 / 0.4)", field.Value);
+            Assert.Equal(0x66, sliders[3].Value);
+            ChangeText(code, "0000ff");
+            Assert.Equal("color(srgb 0 0 1)", field.Value);
+            Assert.Equal(byte.MaxValue, sliders[3].Value);
+            PressInPopup(slider, Key.Escape);
+            Assert.Equal("color(srgb 0.0627451 0.12549 0.188235 / 0.25098)", field.Value);
+        });
+    }
+
+    [Fact]
+    public Task OpaqueFieldHasThreeSliders()
+    {
+        return Run("<input id=a type=color value='rgb(16 32 48 / 0.5)' style='margin: 0'>", static window =>
+        {
+            window.Click(10, 10);
+            var panel = FindFocusedControl(window).GetVisualAncestors().OfType<StackPanel>().Last();
+            Assert.Equal(3, panel.GetVisualDescendants().OfType<Slider>().Count());
+            var code = panel.GetVisualDescendants().OfType<TextBox>().Single();
+            Assert.Equal("#102030", code.Text);
+            ChangeText(code, "#ff000080");
+            Assert.Equal("#102030", FindField(window).Value);
+            ChangeText(code, "#ff0000");
+            Assert.Equal("#ff0000", FindField(window).Value);
+        });
+    }
+
+    // A usual screen cannot display this color, but only the user can replace it.
+    [Fact]
+    public Task OpenPopupKeepsPreciseColor()
+    {
+        const string Value = "color(display-p3 0 1.2 0.123456)";
+        return Run($"<input id=a type=color colorspace=display-p3 value='{Value}' style='margin: 0'>", static window =>
+        {
+            var events = new List<string>();
+            var field = FindField(window);
+            field.AddEventListener("input", _ => events.Add("input"));
+            field.AddEventListener("change", _ => events.Add("change"));
+            window.Click(10, 10);
+            var slider = FindFocusedControl(window);
+            Dispatcher.UIThread.RunJobs();
+            Assert.Equal(Value, field.Value);
+            PressInPopup(slider, Key.Enter);
+            Assert.Equal(Value, field.Value);
+            Assert.Empty(events);
+        });
+    }
+
+    // The attributes and the value can change while the field is visible.
+    [Fact]
+    public Task FieldShowsItsColor()
+    {
+        return Run("<input id=a type=color value=lime style='margin: 0'>", static window =>
+        {
+            const double X = 25;
+            const double Y = 13;
+            var field = FindField(window);
+            Assert.Equal(Color.FromRgb(0, 0xFF, 0), window.FindPixel(X, Y));
+            field.SetAttribute("value", "rgb(0 0 255 / 0)");
+            ViewerWindow.DrawFrame();
+            Assert.Equal(Color.FromRgb(0, 0, 0xFF), window.FindPixel(X, Y));
+            field.AllowsTransparency = true;
+            ViewerWindow.DrawFrame();
+            Assert.Equal(window.FindPixel(X, 3), window.FindPixel(X, Y));
+            field.AllowsTransparency = false;
+            field.ColorSpace = "display-p3";
+            field.Value = "color(display-p3 1 1 1)";
+            ViewerWindow.DrawFrame();
+            Assert.Equal(Color.FromRgb(0xFF, 0xFF, 0xFF), window.FindPixel(X, Y));
+        });
+    }
+
+    [Fact]
     public Task SuggestedColorsReplacePalette()
     {
-        const string Markup = "<input id=a type=color list=l style='margin: 0'><datalist id=l><option>#ff0000<option>red<option>#00FF00</datalist>";
+        const string Markup = "<input id=a type=color list=l style='margin: 0'><datalist id=l><option>#ff0000<option>other<option>LIME</datalist>";
         return Run(Markup, static window =>
         {
             window.Click(10, 10);
@@ -123,6 +214,13 @@ public sealed class PickerTests
     private static Control FindFocusedControl(ViewerWindow window)
     {
         return (Control)TopLevel.GetTopLevel(window.Viewer)!.FocusManager!.GetFocusedElement()!;
+    }
+
+    // The box reports a new text a little later.
+    private static void ChangeText(TextBox box, string text)
+    {
+        box.Text = text;
+        Dispatcher.UIThread.RunJobs();
     }
 
     // The popup can be a window of its own, so the key goes directly to the control.

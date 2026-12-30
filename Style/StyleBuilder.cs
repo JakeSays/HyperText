@@ -623,19 +623,7 @@ internal sealed partial class StyleBuilder
         return value.Compute(_context) switch
         {
             CssNumericValue percentage => RoundFontNumber((float)percentage.Number) / FullPercentage,
-            CssKeywordValue { Keyword: var keyword } => keyword switch
-            {
-                CssValueKeyword.UltraCondensed => 0.5f,
-                CssValueKeyword.ExtraCondensed => 0.625f,
-                CssValueKeyword.Condensed => 0.75f,
-                CssValueKeyword.SemiCondensed => 0.875f,
-                CssValueKeyword.Normal => 1,
-                CssValueKeyword.SemiExpanded => 1.125f,
-                CssValueKeyword.Expanded => 1.25f,
-                CssValueKeyword.ExtraExpanded => 1.5f,
-                CssValueKeyword.UltraExpanded => 2,
-                _ => throw new InvalidOperationException($"The value '{value}' is not a width."),
-            },
+            CssKeywordValue { Keyword: var keyword } => FontWidths.GetWidth(keyword),
             _ => throw new InvalidOperationException($"The value '{value}' is not a width."),
         };
     }

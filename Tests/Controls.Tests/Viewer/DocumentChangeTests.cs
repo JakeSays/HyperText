@@ -8,6 +8,7 @@ using Avalonia.Threading;
 using Std.Html.Controls.Viewer;
 using Std.Html.Dom;
 using Std.Html.Parsing;
+using Std.Html.Style;
 using Std.Html.Style.Selectors;
 using Xunit;
 using InputElement = Std.Html.Dom.Elements.InputElement;
@@ -35,6 +36,17 @@ public sealed class DocumentChangeTests
             Assert.Equal(6 * LineHeight, window.Viewer.DesiredSize.Height);
             Find(window, "a").Remove();
             Assert.NotEqual(Colors.Red, window.FindPixel(300, 10));
+        });
+    }
+
+    // The control keeps its results on the nodes, and another engine would replace them.
+    [Fact]
+    public Task DisplayedDocumentAllowsNoOtherStyles()
+    {
+        return ViewerWindow.Run(Lines, static window =>
+        {
+            Assert.Throws<InvalidOperationException>(() => new DocumentStyles(window.Viewer.Document!));
+            Assert.Equal(3 * LineHeight, window.Viewer.DesiredSize.Height);
         });
     }
 

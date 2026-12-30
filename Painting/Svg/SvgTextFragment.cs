@@ -117,12 +117,13 @@ internal sealed class SvgTextFragment
         return rotation * transform;
     }
 
-    // The area of some characters in the coordinates of such a line, or null if the fragment does not contain any of them. The text is that of the block.
-    public PaintRect? FindArea(TextRange range, string text)
+    // The area of some characters in the coordinates of such a line, or null if the fragment does not contain any of them. The text is that of the block. On request,
+    // a range that only touches the fragment has an empty area.
+    public PaintRect? FindArea(TextRange range, string text, bool allowsEmptyArea = false)
     {
         var start = Math.Max(range.Start, Shape.Start);
         var end = Math.Min(range.End, Shape.End);
-        if (start >= end || IsHidden)
+        if (start > end || (start == end && !allowsEmptyArea) || IsHidden)
         {
             return null;
         }

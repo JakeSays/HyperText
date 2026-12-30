@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
 using Std.Html.Controls.Html;
-using Std.Html.Controls.Resources;
 using Std.Html.Dom;
 using Std.Html.Dom.Elements;
 using Std.Html.Dom.Svg;
@@ -12,6 +11,7 @@ using Std.Html.Editing.Content;
 using Std.Html.Editing.Formats;
 using Std.Html.Editing.Images;
 using Std.Html.Painting.Images;
+using Std.Html.Painting.Loading;
 using Std.Html.Painting.Pages;
 using Std.Html.Parsing;
 using Std.Html.Style.Rules;
@@ -64,7 +64,7 @@ public partial class HtmlEditor
     private protected Task<LoadOutcome> LoadCopy(string original, string? address, bool isDraft, Func<DocumentFragment, string> createMarkup)
     {
         ArgumentNullException.ThrowIfNull(original);
-        var baseAddress = NormalizeAddress(address);
+        var baseAddress = DocumentAddress.Normalize(address);
 
         // A plain text does not have any CSS.
         var isPlainText = !AllowFormatting;
@@ -168,7 +168,7 @@ public partial class HtmlEditor
             }
 
             var requests = addresses.ConvertAll(address => new ResourceRequest(ResourceKind.StyleSheet, address, address, null, null));
-            var contents = await Task.WhenAll(requests.ConvertAll(request => LoadFile(provider, request, cancellationToken)));
+            var contents = await Task.WhenAll(requests.ConvertAll(request => provider.LoadSafely(request, cancellationToken)));
             cancellationToken.ThrowIfCancellationRequested();
             for (var i = 0; i < addresses.Count; i++)
             {

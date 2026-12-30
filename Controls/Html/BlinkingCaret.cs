@@ -55,20 +55,12 @@ internal sealed class BlinkingCaret
     // The usual color of the caret is that of the text around it, as it is on the screen.
     public static Color FindColor(RenderedPage page, CaretPlace place)
     {
-        const float Maximum = 255;
         var style = place.Style;
         var center = PaintRect.FromExactRect(place.PageRect).Center;
         var ownColor = HasOwnColor(style)
             ? CssColorComputer.FindColor(style.User.CaretColor, style.TextColor)
             : null;
-        var color = page.FindTextColor(PaintColor.Create(ownColor ?? style.TextColor), center);
-        var channels = color.Channels;
-        return Color.FromArgb(ToByte(color.Alpha), ToByte(channels.X), ToByte(channels.Y), ToByte(channels.Z));
-
-        static byte ToByte(float value)
-        {
-            return (byte)MathF.Round(Math.Clamp(value, 0, 1) * Maximum);
-        }
+        return PaintColorConverter.Convert(page.FindTextColor(PaintColor.Create(ownColor ?? style.TextColor), center));
     }
 
     // Draws the caret at another place, or removes it if the place is null.

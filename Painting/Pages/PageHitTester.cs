@@ -41,6 +41,9 @@ internal sealed class PageHitTester
     private PlaneTransform _plane = PlaneTransform.Container;
     private HitPoint? _spacePoint;
 
+    // The box of the current layer if other layers are between its text and its background, or null
+    private BoxFragment? _coveredBlock;
+
     private PageHitTester(SvgScene shapes)
     {
         _shapes = shapes;
@@ -222,6 +225,9 @@ internal sealed class PageHitTester
         }
 
         var isOutside = isHidden || layer.Kind is PaintLayerKind.EmptyElement || !IsInside(layer.ContentClips, point);
+        _coveredBlock = children.Count > 0 && children[0].Index < 0
+            ? layer.Box
+            : null;
         if (!isOutside && FindInOwnContent(layer, point) is { } contentHit)
         {
             return contentHit;
@@ -270,8 +276,7 @@ internal sealed class PageHitTester
             ?? FindInContent(box, offset, point, PaintPhase.BlockBackgrounds);
     }
 
-    // Only the box itself, and not its content. The mouse goes through boxes that do not belong to an element, and through the rows of
-    // a table.
+    // Only the box itself, and not its content. The mouse goes through the rows of a table. An anonymous box belongs to the element around it.
     private PageHit? FindBox(BoxFragment box, PhysicalOffset offset, HitPoint point)
     {
         if (!ScrollbarPainter.AreOnTop(box) && FindScrollbar(box, offset, point) is { } scrollbarHit)
@@ -279,7 +284,7 @@ internal sealed class PageHitTester
             return scrollbarHit;
         }
 
-        if (box.Node is LayoutTableSection or LayoutTableRow || box.Node is { IsAnonymous: true } and not LayoutBlock { IsBlockInInline: true })
+        if (box.Node is LayoutTableSection or LayoutTableRow)
         {
             return null;
         }
@@ -432,7 +437,11 @@ internal sealed class PageHitTester
             var item = block.Lines[i];
             if (phase is PaintPhase.Foreground && item.Kind is not (LineItemKind.Line or LineItemKind.Annotation))
             {
-                result = FindElementWithoutBox(block, offset, container, previousNode, i, end, point) ?? result;
+                if (!IsBlockInInline(item))
+                {
+                    result = FindElementWithoutBox(block, offset, container, previousNode, i, end, point) ?? result;
+                }
+
                 previousNode = item.Node;
             }
 
@@ -453,6 +462,10 @@ internal sealed class PageHitTester
         switch (item.Kind)
         {
             case LineItemKind.Line:
+                var contentHit = FindInItems(block, offset, block.Node, index + 1, index + 1 + item.DescendantCount, point, phase);
+                return contentHit is null && phase is PaintPhase.Foreground
+                    ? FindLine(block, offset, index, point)
+                    : contentHit;
             case LineItemKind.Annotation:
                 return FindInItems(block, offset, block.Node, index + 1, index + 1 + item.DescendantCount, point, phase);
             case LineItemKind.Text:
@@ -472,6 +485,21 @@ internal sealed class PageHitTester
             default:
                 throw new InvalidOperationException($"The kind {item.Kind} is not defined.");
         }
+    }
+
+    // The empty part of a line belongs to its block, even if the line is outside of it. Boxes behind the block win if there are any.
+    private PageHit? FindLine(BoxFragment block, PhysicalOffset offset, int index, HitPoint point)
+    {
+        var item = block.Lines[index];
+        var rect = item.Rect.Move(offset);
+        return !item.IsBlockInInline
+            && block != _coveredBlock
+            && AcceptsMouse(block.Style)
+            && point.Touches(PaintRect.FromExactRect(rect))
+            && IsInsideBorder(block.Style, rect, point)
+            && FindInItems(block, offset, block.Node, index + 1, index + 1 + item.DescendantCount, point, PaintPhase.Floats) is null
+            ? CreateHit(block.Node, block, offset, point)
+            : null;
     }
 
     // An inline element that lacks a box covers the exact area of its texts, which can be a fraction of a pixel larger. This finds the
@@ -507,7 +535,7 @@ internal sealed class PageHitTester
         while (i < end && IsInside(block.Lines[i].Node, inline))
         {
             var item = block.Lines[i];
-            if (!item.IsHidden && point.Touches(PaintRect.FromExactRect(item.Rect.Move(offset))))
+            if (!item.IsHidden && !IsBlockInInline(item) && point.Touches(PaintRect.FromExactRect(item.Rect.Move(offset))))
             {
                 return true;
             }
@@ -516,6 +544,12 @@ internal sealed class PageHitTester
         }
 
         return false;
+    }
+
+    // Whether a block interrupts an inline element here. Its background is behind all texts, so it does not belong to the area of the element.
+    private static bool IsBlockInInline(LineItem item)
+    {
+        return item.Node is LayoutBlock { IsBlockInInline: true } || item.Box is { HasOnlyBlock: true };
     }
 
     private static bool IsInside(LayoutNode node, LayoutInline inline)

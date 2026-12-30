@@ -43,6 +43,12 @@ internal sealed class StyleSheetStore
         }
     }
 
+    // The text of a style sheet that is there already, or null
+    public string? FindText(string address)
+    {
+        return _sheets.GetValueOrDefault(address)?.Text;
+    }
+
     // The result is null if the content is missing. The address is absolute.
     public CssStyleSheet? Find(string address)
     {

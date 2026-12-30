@@ -4,8 +4,8 @@ using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Layout;
 using Avalonia.VisualTree;
-using Std.Html.Controls.Html;
 using Std.Html.Controls.Viewer;
+using Std.Html.Painting.Loading;
 
 namespace Std.Html.TestApp.Source;
 

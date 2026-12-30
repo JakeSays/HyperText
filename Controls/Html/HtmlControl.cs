@@ -10,7 +10,7 @@ using Std.Html.Dom;
 using Std.Html.Layout.Scrolling;
 using Std.Html.Painting.Display;
 using Std.Html.Painting.Pages;
-using ResourceProvider = Std.Html.Controls.Resources.ResourceProvider;
+using ResourceProvider = Std.Html.Painting.Loading.ResourceProvider;
 
 namespace Std.Html.Controls.Html;
 
@@ -403,7 +403,7 @@ public abstract partial class HtmlControl : Control
             AnimationLoopCount,
             scrollbarKind,
             FieldsEnabled,
-            FieldLabels.Texts,
+            FieldLabels,
             ShowImagePlaceholders);
     }
 }

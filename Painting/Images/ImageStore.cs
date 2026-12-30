@@ -9,7 +9,6 @@ using Std.Html.Dom.Addresses;
 using Std.Html.Dom.Elements;
 using Std.Html.Layout.Boxes;
 using Std.Html.Painting.Backgrounds;
-using Std.Html.Painting.Pages;
 using Std.Html.Style;
 using Std.Html.Style.Images;
 
@@ -258,7 +257,7 @@ internal sealed class ImageStore : ImageProvider
             return SvgFile.Create(file, this);
         }
 
-        var image = ImageDecoder.Decode(file, FileSettings.Limits.MaximumPixelCount);
+        var image = ImageDecoder.Decode(file, FileSettings.Limits.MaximumImagePixelCount);
         if (HasStillImages)
         {
             return image?.WithoutAnimation();

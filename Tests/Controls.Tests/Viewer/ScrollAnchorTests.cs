@@ -7,7 +7,7 @@ using Avalonia;
 using Avalonia.Media;
 using Avalonia.Threading;
 using SkiaSharp;
-using Std.Html.Controls.Resources;
+using Std.Html.Painting.Loading;
 using Xunit;
 
 namespace Std.Html.Controls.Tests.Viewer;

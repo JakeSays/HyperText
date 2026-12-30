@@ -44,7 +44,6 @@ using Std.Html.Painting.Display;
 using Std.Html.Painting.Effects;
 using Std.Html.Painting.Geometry;
 using Std.Html.Painting.Images;
-using Std.Html.Painting.Pages;
 using Std.Html.Painting.Skia;
 using Std.Html.Style.Values;
 
@@ -270,7 +269,7 @@ internal sealed class FloatShapeCreator : FloatShapeFactory
     private PixelShape CreatePixelShape(FloatShapeSource source, PaintRect marginRect, PaintRect area, byte threshold, float margin, Action<SKCanvas> draw)
     {
         var rows = new PixelRows((int)marginRect.Top, (int)marginRect.Height);
-        if (area.IsEmpty || (double)area.Width * area.Height > _limits.MaximumPixelCount)
+        if (area.IsEmpty || (double)area.Width * area.Height > _limits.MaximumImagePixelCount)
         {
             return new PixelShape(rows);
         }

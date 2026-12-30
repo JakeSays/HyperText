@@ -138,12 +138,19 @@ internal sealed partial class CssRuleParser
     private bool ReadDeclaration(CssRuleKind kind, BlockContent content)
     {
         var start = _stream.Position;
+        var textStart = _stream.NextStart;
+        var count = content.Declarations.Count;
         bool isRead;
         using (_stream.AddBoundary(CssTokenKind.Semicolon))
         {
-            isRead = HasDescriptors(kind)
+            isRead = CssRuleKinds.HasDescriptors(kind)
                 ? _descriptors.Read(kind, content.Descriptors)
                 : _declarations.Read(kind, content.Declarations);
+        }
+
+        if (isRead)
+        {
+            AddSource(kind, content, count, GetRange(textStart));
         }
 
         if (_stream.Peek().Kind is CssTokenKind.Semicolon)
@@ -161,15 +168,24 @@ internal sealed partial class CssRuleParser
         return isRead;
     }
 
-    private static bool HasDescriptors(CssRuleKind kind)
+    // The declarations from this index on are the result of a single one in the text.
+    private void AddSource(CssRuleKind kind, BlockContent content, int start, CssSourceRange range)
     {
-        return kind is
-            CssRuleKind.FontFace or
-            CssRuleKind.FontPaletteValues or
-            CssRuleKind.CounterStyle or
-            CssRuleKind.Property or
-            CssRuleKind.ViewTransition or
-            CssRuleKind.Function;
+        if (_sources is null)
+        {
+            return;
+        }
+
+        if (CssRuleKinds.HasDescriptors(kind))
+        {
+            var descriptor = content.Descriptors[^1];
+            var name = descriptor.CustomName ?? CssCharacters.ToLowercase(new CssTokenizer(_text, range.Start).ReadToken().Text.ToString());
+            _sources.Add(new CssDeclarationSource(range, name, descriptor.Value));
+        }
+        else if (content.Declarations.Count > start)
+        {
+            _sources.Add(new CssDeclarationSource(range, [.. content.Declarations[start..]]));
+        }
     }
 
     private void SkipDeclaration()
@@ -209,7 +225,7 @@ internal sealed partial class CssRuleParser
 
     private static int GetDeclarationCount(CssRuleKind kind, BlockContent content)
     {
-        return HasDescriptors(kind)
+        return CssRuleKinds.HasDescriptors(kind)
             ? content.Descriptors.Count
             : content.Declarations.Count;
     }
@@ -223,7 +239,7 @@ internal sealed partial class CssRuleParser
             return;
         }
 
-        if (HasDescriptors(kind))
+        if (CssRuleKinds.HasDescriptors(kind))
         {
             content.Rules.Add(new CssFunctionDeclarations(range, [.. content.Descriptors[start..]]));
             content.Descriptors.RemoveRange(start, count - start);

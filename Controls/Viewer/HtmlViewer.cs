@@ -6,6 +6,7 @@ using Avalonia.Layout;
 using Avalonia.VisualTree;
 using Std.Html.Controls.Html;
 using Std.Html.Dom.Elements;
+using Std.Html.Painting.Loading;
 using Std.Html.Parsing;
 
 namespace Std.Html.Controls.Viewer;

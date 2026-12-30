@@ -5,111 +5,11 @@ using Std.Html.Layout.Forms;
 namespace Std.Html.Controls.Fields;
 
 /// <summary>
-/// The words that form fields contain in addition to the content of the message, and those that the user sees while filling out a form. They are in
-/// English unless the host changes them. A change counts for messages that the control loads afterward.
+/// The words that form fields contain in addition to the content of the document, and those that the user sees while filling out a form. They are in
+/// English unless the host changes them. A change counts for documents that the control loads afterward.
 /// </summary>
-public sealed class FieldLabels
+public sealed class FieldLabels : FieldTexts
 {
-    /// <summary>The culture for the order of the parts of a date, and for the names of the months. The default is that of the current thread.</summary>
-    public CultureInfo Culture
-    {
-        get => Texts.Culture;
-        set => Texts.Culture = value;
-    }
-
-    /// <summary>What a date field displays while the day is missing.</summary>
-    public string DayHint
-    {
-        get => Texts.DayHint;
-        set => Texts.DayHint = value;
-    }
-
-    /// <summary>What a date field displays while the month is missing.</summary>
-    public string MonthHint
-    {
-        get => Texts.MonthHint;
-        set => Texts.MonthHint = value;
-    }
-
-    /// <summary>What a date field displays while the year is missing.</summary>
-    public string YearHint
-    {
-        get => Texts.YearHint;
-        set => Texts.YearHint = value;
-    }
-
-    /// <summary>
-    /// The content of a field for a week. The letters <c>w</c> and <c>y</c> stand for the week and the year, and other text is in quotation marks.
-    /// </summary>
-    public string WeekPattern
-    {
-        get => Texts.WeekPattern;
-        set => Texts.WeekPattern = value;
-    }
-
-    /// <summary>The text between a date and a time in a field with both.</summary>
-    public string DateTimeSeparator
-    {
-        get => Texts.DateTimeSeparator;
-        set => Texts.DateTimeSeparator = value;
-    }
-
-    /// <summary>The button that submits a form.</summary>
-    public string Submit
-    {
-        get => Texts.Submit;
-        set => Texts.Submit = value;
-    }
-
-    /// <summary>The button that resets a form.</summary>
-    public string Reset
-    {
-        get => Texts.Reset;
-        set => Texts.Reset = value;
-    }
-
-    /// <summary>The button of a field for one file, and the title of the dialog box.</summary>
-    public string ChooseFile
-    {
-        get => Texts.ChooseFile;
-        set => Texts.ChooseFile = value;
-    }
-
-    /// <summary>The button of a field for several files, and the title of the dialog box.</summary>
-    public string ChooseFiles
-    {
-        get => Texts.ChooseFiles;
-        set => Texts.ChooseFiles = value;
-    }
-
-    /// <summary>What a field displays while the user has not chosen a file.</summary>
-    public string NoFile
-    {
-        get => Texts.NoFile;
-        set => Texts.NoFile = value;
-    }
-
-    /// <summary>What a field with several files displays. The place for their number is <c>{0}</c>.</summary>
-    public string SeveralFiles
-    {
-        get => Texts.SeveralFiles;
-        set => Texts.SeveralFiles = value;
-    }
-
-    /// <summary>What a small list with several choices displays. The place for the number of selected options is <c>{0}</c>.</summary>
-    public string SeveralOptions
-    {
-        get => Texts.SeveralOptions;
-        set => Texts.SeveralOptions = value;
-    }
-
-    /// <summary>The title of an element <c>details</c> whose summary is missing.</summary>
-    public string Details
-    {
-        get => Texts.Details;
-        set => Texts.Details = value;
-    }
-
     /// <summary>The title of the dialog box for a directory.</summary>
     public string ChooseFolder { get; set; } = "Choose Folder";
 
@@ -136,6 +36,9 @@ public sealed class FieldLabels
 
     /// <summary>The part of blue in a color.</summary>
     public string Blue { get; set; } = "Blue";
+
+    /// <summary>How opaque a color is. This only appears if a field allows transparent colors.</summary>
+    public string Opacity { get; set; } = "Opacity";
 
     /// <summary>The hexadecimal number of a color.</summary>
     public string ColorCode { get; set; } = "Code";
@@ -269,7 +172,11 @@ public sealed class FieldLabels
         set => Problems.WrongValue = value;
     }
 
-    internal FieldTexts Texts { get; } = new() { Culture = CultureInfo.CurrentCulture };
-
     internal ValidationTexts Problems { get; } = new();
+
+    /// <summary>Creates English labels. The culture is that of the current thread.</summary>
+    public FieldLabels()
+    {
+        Culture = CultureInfo.CurrentCulture;
+    }
 }

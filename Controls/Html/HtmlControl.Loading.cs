@@ -4,8 +4,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using Avalonia;
 using Avalonia.Threading;
-using Std.Html.Controls.Resources;
-using Std.Html.Dom.Addresses;
+using Std.Html.Painting.Loading;
 using Std.Html.Parsing;
 using Std.Html.Style.Rules;
 
@@ -89,19 +88,11 @@ public abstract partial class HtmlControl
         Show(null);
     }
 
-    // An absolute address in its usual form
-    internal static string? NormalizeAddress(string? address)
-    {
-        return address is null
-            ? null
-            : WebAddress.Parse(address)?.Href ?? throw new ArgumentException($"'{address}' is not an absolute address.", nameof(address));
-    }
-
     // Displays a message. The caller supplies its text, and everything else happens in the background.
     private protected async Task<LoadOutcome> LoadDocument(Func<CancellationToken, Task<DocumentSource>> createSource, string? address)
     {
         // The setting has to be valid before anything starts.
-        var baseAddress = NormalizeAddress(address);
+        var baseAddress = DocumentAddress.Normalize(address);
         var limits = Limits;
         var settings = _settings ?? CreateSettings(Bounds.Width);
         var isBlocking = ResourceProvider is null;
@@ -263,7 +254,7 @@ public abstract partial class HtmlControl
     private async Task AddImage(LoadedDocument loadedDocument, ResourceProvider provider, ResourceRequest request)
     {
         var lifetime = loadedDocument.Lifetime;
-        var content = await LoadFile(provider, request, lifetime);
+        var content = await provider.LoadSafely(request, lifetime);
         if (lifetime.IsCancellationRequested)
         {
             return;
@@ -293,7 +284,7 @@ public abstract partial class HtmlControl
     private async Task AddStyleSheet(LoadedDocument loadedDocument, ResourceProvider provider, ResourceRequest request)
     {
         var lifetime = loadedDocument.Lifetime;
-        var content = await LoadFile(provider, request, lifetime);
+        var content = await provider.LoadSafely(request, lifetime);
         if (!lifetime.IsCancellationRequested)
         {
             var text = content is null
@@ -308,7 +299,7 @@ public abstract partial class HtmlControl
     private async Task AddFont(LoadedDocument loadedDocument, ResourceProvider provider, ResourceRequest request)
     {
         var lifetime = loadedDocument.Lifetime;
-        var content = await LoadFile(provider, request, lifetime);
+        var content = await provider.LoadSafely(request, lifetime);
         if (lifetime.IsCancellationRequested)
         {
             return;
@@ -328,23 +319,6 @@ public abstract partial class HtmlControl
         {
             loadedDocument.Invalidate();
             ScheduleUpdate();
-        }
-    }
-
-    // The code of the host can fail for many reasons, for example if the network is missing. The message then lacks the file. Only images have a
-    // placeholder, so all other files are either there or missing.
-    internal static async Task<ResourceContent?> LoadFile(ResourceProvider provider, ResourceRequest request, CancellationToken cancellationToken)
-    {
-        try
-        {
-            var content = await provider.Load(request, cancellationToken);
-            return content == ResourceContent.NotDownloaded && request.Kind is not ResourceKind.Image
-                ? null
-                : content;
-        }
-        catch (Exception exception) when (exception is not OutOfMemoryException)
-        {
-            return null;
         }
     }
 

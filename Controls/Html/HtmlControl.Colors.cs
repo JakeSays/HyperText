@@ -1,6 +1,7 @@
 using System.Numerics;
 using Avalonia;
 using Avalonia.Media;
+using Std.Html.Painting;
 using Std.Html.Painting.Display;
 using Std.Html.Painting.Recoloring;
 

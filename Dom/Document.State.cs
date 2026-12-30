@@ -28,6 +28,10 @@ public sealed partial class Document
     // Finds an encoding by its label in the markup. All encodings of the web are in the project of the parser.
     internal Func<string, Encoding?> EncodingFinder { get; set; } = _ => null;
 
+    // Turns a text into a valid value for a field with the type "color". The style engine supplies this function, because the
+    // parser for CSS is in another project. Until then, only colors such as "#ff0000" are valid.
+    internal Func<InputElement, string, string>? ColorFormatter { get; set; }
+
     // A node that moves inside of its tree keeps the focus, and a popover or a dialog box stays open.
     internal void BeginMove()
     {

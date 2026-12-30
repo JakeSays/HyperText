@@ -1,0 +1,875 @@
+# Shorthands, and what "getComputedStyle" of Chrome 159 returns for them. The fields are separated by tabs:
+# shorthand, style of the element, value
+-webkit-column-break-after	-webkit-column-break-after: avoid	avoid
+-webkit-column-break-after	writing-mode: vertical-rl	auto
+-webkit-column-break-before		auto
+-webkit-column-break-before	break-before: avoid-column	avoid
+-webkit-column-break-before	break-before: page	
+-webkit-column-break-inside	-webkit-column-break-inside: avoid; break-inside: avoid-column	avoid
+-webkit-column-break-inside		auto
+-webkit-mask-box-image	-webkit-mask-box-image: round	none
+-webkit-mask-box-image	-webkit-mask-box-image: linear-gradient(red, blue) 1	linear-gradient(rgb(255, 0, 0), rgb(0, 0, 255)) 1 fill / auto / 0 stretch
+-webkit-text-stroke	-webkit-text-stroke: red; -webkit-text-stroke-color: oklch(50% .1 30); direction: rtl	0px oklch(0.5 0.1 30)
+-webkit-text-stroke	-webkit-text-stroke: red; -webkit-text-stroke-color: lemonchiffon	0px rgb(255, 250, 205)
+-webkit-text-stroke		0px rgb(0, 0, 0)
+-webkit-text-stroke	-webkit-text-stroke-width: MEDIUM; direction: rtl	1px rgb(0, 0, 0)
+-webkit-text-stroke	-webkit-text-stroke: red; -webkit-text-stroke-width: MEDIUM; -webkit-text-stroke-color: lemonchiffon	1px rgb(255, 250, 205)
+-webkit-text-stroke	-webkit-text-stroke: red	0px rgb(255, 0, 0)
+-webkit-text-stroke	-webkit-text-stroke: red; -webkit-text-stroke-width: MEDIUM	1px rgb(255, 0, 0)
+-webkit-text-stroke	-webkit-text-stroke-width: MEDIUM; -webkit-text-stroke-color: oklch(50% .1 30)	1px oklch(0.5 0.1 30)
+animation	animation: calc(1s + 200ms) a; animation-play-state: paused	1.2s paused a
+animation	animation-timing-function: steps(3)	steps(3)
+animation	animation: forestgreen	forestgreen
+animation	animation-duration: auto	none
+animation	animation-fill-mode: both, none; animation-duration: 1s; animation-play-state: paused; animation-range-end: 0	
+animation	animation: paused	paused
+animation	animation: a 1s !important; animation-direction: alternate-reverse	1s a
+animation	animation-iteration-count: 1; animation-timeline: auto; animation-fill-mode: both, none; animation-delay: 1S; animation-name: 'none'	0s 1s both "none"
+animation	animation: a 1s ease infinite alternate-reverse forwards	1s infinite alternate-reverse forwards a
+animation	animation: linear(0, 1) 1s a; animation-play-state: paused	1s linear(0 0%, 1 100%) paused a
+animation-range	writing-mode: vertical-rl	normal
+animation-range	animation-range-end: cover	normal cover
+animation-range	animation-range-start: exit-crossing 20px	exit-crossing 20px normal
+animation-range	animation-range: entry 10% exit 20%	entry 10% exit 20%
+animation-range	animation-range: normal cover; animation-range-end: 0; writing-mode: vertical-rl	normal 0px
+animation-range	animation-range: cover 10%; animation-range-start: 10%; animation-range-end: 100%	10%
+animation-range	animation-range: cover, entry 5% 10px; writing-mode: vertical-rl	cover, entry 5% 10px
+animation-range	animation-range: cover	cover
+animation-range	animation-range: 10px	10px
+animation-range	animation-range: cover 10%; animation-range-start: 0	0px cover
+background	background-size: 10px	rgba(0, 0, 0, 0) none repeat scroll 0% 0% / 10px auto padding-box border-box
+background	background-position-x: 10px	rgba(0, 0, 0, 0) none repeat scroll 10px 0% / auto padding-box border-box
+background	background: 0 0	rgba(0, 0, 0, 0) none repeat scroll 0px 0px / auto padding-box border-box
+background		rgba(0, 0, 0, 0) none repeat scroll 0% 0% / auto padding-box border-box
+background	background: 0 0; background-position-y: center	rgba(0, 0, 0, 0) none repeat scroll 0px 50% / auto padding-box border-box
+background	background: center, red; background-attachment: fixed, local; direction: rtl	none repeat fixed 50% 50% / auto padding-box border-box, rgb(255, 0, 0) none repeat local 0% 0% / auto padding-box border-box
+background	background: text	rgba(0, 0, 0, 0) none repeat scroll 0% 0% / auto padding-box text
+background	background-size: 0 0	rgba(0, 0, 0, 0) none repeat scroll 0% 0% / 0px 0px padding-box border-box
+background	background: red	rgb(255, 0, 0) none repeat scroll 0% 0% / auto padding-box border-box
+background	background: red; background-position-y: center	rgb(255, 0, 0) none repeat scroll 0% 50% / auto padding-box border-box
+background-position	background-position: center center; background-position-y: center	50% 50%
+background-position	background-position: right 10px bottom 5px	calc(100% - 10px) calc(100% - 5px)
+background-position		0% 0%
+background-position	background-position-y: center	0% 50%
+background-position	background-position: bottom 10px right 20px; writing-mode: vertical-rl	calc(100% - 20px) calc(100% - 10px)
+background-position	background-position: center top 10px	50% 10px
+background-position	background-position: right 10px top	calc(100% - 10px) 0%
+background-position	background-position: left 10px; background-position-x: right 10px	calc(100% - 10px) 10px
+background-position	background-position: left 10px; background-position-x: 0	0px 10px
+background-position	background-position: 10px 20%; background-position-y: center; background-position-x: 10px	10px 50%
+border	border-bottom-style: outset; border-bottom-color: darkgreen	
+border	border: medium none currentcolor	0px none rgb(0, 0, 0)
+border	border: inset #abc 1px; direction: rtl	1px inset rgb(170, 187, 204)
+border	border: solid	3px solid rgb(0, 0, 0)
+border	border: 1px solid red	1px solid rgb(255, 0, 0)
+border	border: hidden; border-left-width: medium	0px hidden rgb(0, 0, 0)
+border	border: red	0px none rgb(255, 0, 0)
+border-block	border-block: hidden; direction: rtl	0px hidden rgb(0, 0, 0)
+border-block	border-block: solid; border-block-start-style: none; border-block-end-style: outset	
+border-block		0px none rgb(0, 0, 0)
+border-block	border-block: solid	3px solid rgb(0, 0, 0)
+border-block	border-block: inset #abc 1px	1px inset rgb(170, 187, 204)
+border-block-color	border-block-end-color: rgb(none 1 2); border-block-start-color: rgb(1, 2, 3, 40%)	rgba(1, 2, 3, 0.4) color(srgb none 0.00392157 0.00784314)
+border-block-color	border-block-end-color: rebeccapurple	rgb(0, 0, 0) rgb(102, 51, 153)
+border-block-color	border-block-start-color: lightslategrey	rgb(119, 136, 153) rgb(0, 0, 0)
+border-block-color	border-block-end-color: rgb(none 1 2); border-block-start-color: lightslategrey	rgb(119, 136, 153) color(srgb none 0.00392157 0.00784314)
+border-block-color		rgb(0, 0, 0)
+border-block-color	border-block-start-color: rgb(1, 2, 3, 40%); border-block-end-color: rebeccapurple	rgba(1, 2, 3, 0.4) rgb(102, 51, 153)
+border-block-color	border-block-end-color: rgb(none 1 2)	rgb(0, 0, 0) color(srgb none 0.00392157 0.00784314)
+border-block-color	border-block-end-color: red	rgb(0, 0, 0) rgb(255, 0, 0)
+border-block-color	border-block-end-color: red; border-block-start-color: lightslategrey; direction: rtl	rgb(119, 136, 153) rgb(255, 0, 0)
+border-block-color	border-block-start-color: rgb(1, 2, 3, 40%)	rgba(1, 2, 3, 0.4) rgb(0, 0, 0)
+border-block-end	border-block-end: lightskyblue	0px none rgb(135, 206, 250)
+border-block-end	border-block-end: paleturquoise; border-block-end-width: thick	0px none rgb(175, 238, 238)
+border-block-end	border-block-end-color: red; direction: rtl	0px none rgb(255, 0, 0)
+border-block-end	border-block-end: lightskyblue; border-block-end-style: outset; direction: rtl	3px outset rgb(135, 206, 250)
+border-block-end	border-block-end: paleturquoise; border-block-end-color: rebeccapurple; border-block-end-width: thin; border-block-end-style: solid	1px solid rgb(102, 51, 153)
+border-block-end	border-block-end: darkcyan	0px none rgb(0, 139, 139)
+border-block-end	border-block-end: paleturquoise; border-block-end-width: env(safe-area-inset-top); border-block-end-color: rebeccapurple	0px none rgb(102, 51, 153)
+border-block-end	border-block-end: env(safe-area-inset-top)	0px none rgb(0, 0, 0)
+border-block-end	border-block-end: env(safe-area-inset-top); border-block-end-style: outset	0px outset rgb(0, 0, 0)
+border-block-end	border-block-end: darkcyan; border-block-end-color: rgb(none 1 2); border-block-end-width: env(safe-area-inset-top)	0px none color(srgb none 0.00392157 0.00784314)
+border-block-start	border-block-start: inactivecaptiontext; border-block-start-style: solid; border-block-start-width: thin	1px solid rgb(128, 128, 128)
+border-block-start	border-block-start: thin	0px none rgb(0, 0, 0)
+border-block-start	border-block-start: inset #abc 1px	1px inset rgb(170, 187, 204)
+border-block-start	border-block-start-width: thin; border-block-start-style: dotted	1px dotted rgb(0, 0, 0)
+border-block-start	border-block-start: inactivecaptiontext; border-block-start-color: rgb(1, 2, 3, 40%); border-block-start-style: none	0px none rgba(1, 2, 3, 0.4)
+border-block-start	border-block-start: inset #abc 1px; border-block-start-color: lightslategrey	1px inset rgb(119, 136, 153)
+border-block-start	border-block-start: thin; border-block-start-color: lightslategrey	0px none rgb(119, 136, 153)
+border-block-start	border-block-start: inactivecaptiontext; border-block-start-style: dotted	3px dotted rgb(128, 128, 128)
+border-block-start	border-block-start: inset #abc 1px; border-block-start-style: dotted; border-block-start-width: thin; border-block-start-color: lightslategrey	1px dotted rgb(119, 136, 153)
+border-block-start	border-block-start-width: medium; border-block-start-color: lightslategrey; border-block-start-style: dotted	3px dotted rgb(119, 136, 153)
+border-block-style	border-block-style: dashed; border-block-start-style: dotted	dotted dashed
+border-block-style	border-block-style: dashed; border-block-start-style: none; border-block-end-style: outset	none outset
+border-block-style		none
+border-block-style	border-block-style: dashed; border-block-start-style: solid	solid dashed
+border-block-style	border-block-style: dashed	dashed
+border-block-style	border-block-style: dashed; border-block-end-style: solid	dashed solid
+border-block-style	border-block-style: dashed; border-block-start-style: dotted; border-block-end-style: solid; direction: rtl	dotted solid
+border-block-style	border-block-start-style: solid	solid none
+border-block-style	border-block-end-style: solid	none solid
+border-block-style	border-block-style: dashed; border-block-start-style: none	none dashed
+border-block-width		0px
+border-bottom	border-bottom-style: hidden; border-bottom-width: thin; border-bottom-color: floralwhite	0px hidden rgb(255, 250, 240)
+border-bottom	border-bottom: inset #abc 1px; border-bottom-width: thin	1px inset rgb(170, 187, 204)
+border-bottom		0px none rgb(0, 0, 0)
+border-bottom	border-bottom: hidden	0px hidden rgb(0, 0, 0)
+border-bottom	border-bottom-width: thin; border-bottom-style: outset; border-bottom-color: darkgreen	1px outset rgb(0, 100, 0)
+border-bottom	border-bottom: inset #abc 1px; border-bottom-color: floralwhite; border-bottom-style: outset; writing-mode: vertical-rl	1px outset rgb(255, 250, 240)
+border-bottom	border-bottom: hidden; border-bottom-width: thin; border-bottom-style: hidden; border-bottom-color: darkgreen	0px hidden rgb(0, 100, 0)
+border-bottom	border-bottom-color: floralwhite	0px none rgb(255, 250, 240)
+border-bottom	border-bottom-style: outset; border-bottom-width: thin	1px outset rgb(0, 0, 0)
+border-bottom	border-bottom: inset #abc 1px; border-bottom-style: outset; border-bottom-width: thin; writing-mode: vertical-rl	1px outset rgb(170, 187, 204)
+border-color	border-top-color: wheat	rgb(245, 222, 179) rgb(0, 0, 0) rgb(0, 0, 0)
+border-color	direction: rtl	rgb(0, 0, 0)
+border-color	border-bottom-color: darkgreen	rgb(0, 0, 0) rgb(0, 0, 0) rgb(0, 100, 0)
+border-color	border-bottom-color: floralwhite; border-right-color: rgb(none 1 2)	rgb(0, 0, 0) color(srgb none 0.00392157 0.00784314) rgb(255, 250, 240) rgb(0, 0, 0)
+border-color	border-right-color: rgb(none 1 2)	rgb(0, 0, 0) color(srgb none 0.00392157 0.00784314) rgb(0, 0, 0) rgb(0, 0, 0)
+border-color	border-top-color: wheat; border-bottom-color: floralwhite	rgb(245, 222, 179) rgb(0, 0, 0) rgb(255, 250, 240)
+border-color	border-top-color: wheat; border-bottom-color: floralwhite; border-right-color: rgb(none 1 2)	rgb(245, 222, 179) color(srgb none 0.00392157 0.00784314) rgb(255, 250, 240) rgb(0, 0, 0)
+border-color	border-top-color: wheat; border-right-color: rgb(none 1 2)	rgb(245, 222, 179) color(srgb none 0.00392157 0.00784314) rgb(0, 0, 0) rgb(0, 0, 0)
+border-color	border-bottom-color: darkgreen; border-right-color: rgb(none 1 2); direction: rtl	rgb(0, 0, 0) color(srgb none 0.00392157 0.00784314) rgb(0, 100, 0) rgb(0, 0, 0)
+border-color	border-bottom-color: floralwhite; direction: rtl	rgb(0, 0, 0) rgb(0, 0, 0) rgb(255, 250, 240)
+border-image	border-image-outset: 1px; border-image-slice: fill 1	none
+border-image	border-image: linear-gradient(red, blue) 1; writing-mode: vertical-rl	linear-gradient(rgb(255, 0, 0), rgb(0, 0, 255)) 1 / 1 / 0 stretch
+border-image	border-image: linear-gradient(red, blue) 1; border-image-outset: 1px	linear-gradient(rgb(255, 0, 0), rgb(0, 0, 255)) 1 / 1 / 1px stretch
+border-inline	border-inline: thin; border-inline-start-style: groove	
+border-inline	border-inline: 1px solid red	1px solid rgb(255, 0, 0)
+border-inline	border-inline-end-width: calc(1px * progress(1px, 0px, 4px))	0px none rgb(0, 0, 0)
+border-inline-color	border-inline-end-color: light-dark(red, blue); border-inline-start-color: selecteditem	rgb(25, 103, 210) rgb(255, 0, 0)
+border-inline-color	border-inline-color: threedhighlight; border-inline-end-color: background	rgb(0, 0, 0) rgb(255, 255, 255)
+border-inline-color	border-inline-color: lightgoldenrodyellow; border-inline-start-color: seashell; border-inline-end-color: background	rgb(255, 245, 238) rgb(255, 255, 255)
+border-inline-color	border-inline-end-color: ghostwhite; writing-mode: vertical-rl	rgb(0, 0, 0) rgb(248, 248, 255)
+border-inline-color	border-inline-color: lightgoldenrodyellow; border-inline-start-color: selecteditem	rgb(25, 103, 210) rgb(250, 250, 210)
+border-inline-color	border-inline-color: threedhighlight; border-inline-end-color: ghostwhite; border-inline-start-color: seashell	rgb(255, 245, 238) rgb(248, 248, 255)
+border-inline-color	border-inline-color: lightgoldenrodyellow	rgb(250, 250, 210)
+border-inline-color	border-inline-color: threedhighlight	rgb(0, 0, 0)
+border-inline-color	border-inline-color: lightgoldenrodyellow; border-inline-start-color: activecaption; direction: rtl	rgb(255, 255, 255) rgb(250, 250, 210)
+border-inline-color	border-inline-color: lightgoldenrodyellow; border-inline-end-color: ghostwhite; direction: rtl	rgb(250, 250, 210) rgb(248, 248, 255)
+border-inline-end	border-inline-end: dotted; border-inline-end-width: thin	1px dotted rgb(0, 0, 0)
+border-inline-end	border-inline-end: coral	0px none rgb(255, 127, 80)
+border-inline-end	border-inline-end: 1px; border-inline-end-color: ghostwhite; border-inline-end-width: calc(1px * progress(1px, 0px, 4px))	0px none rgb(248, 248, 255)
+border-inline-end	border-inline-end: dotted 1em rgb(1 2 3); border-inline-end-width: medium; border-inline-end-color: light-dark(red, blue)	3px dotted rgb(255, 0, 0)
+border-inline-end	border-inline-end: dotted 1em rgb(1 2 3)	16px dotted rgb(1, 2, 3)
+border-inline-end	border-inline-end: red solid thick; border-inline-end-width: calc(1px * progress(1px, 0px, 4px))	1px solid rgb(255, 0, 0)
+border-inline-end	border-inline-end: coral; border-inline-end-color: ghostwhite; border-inline-end-width: calc(1px * progress(1px, 0px, 4px)); border-inline-end-style: outset	1px outset rgb(248, 248, 255)
+border-inline-end	writing-mode: vertical-rl	0px none rgb(0, 0, 0)
+border-inline-end	border-inline-end: dotted; border-inline-end-width: thick; border-inline-end-style: groove; border-inline-end-color: light-dark(red, blue)	5px groove rgb(255, 0, 0)
+border-inline-end	border-inline-end: red solid thick; border-inline-end-color: light-dark(red, blue); direction: rtl	5px solid rgb(255, 0, 0)
+border-inline-start	border-inline-start: rgb(10% 20% 30%)	0px none rgb(26, 51, 77)
+border-inline-start	border-inline-start: thistle	0px none rgb(216, 191, 216)
+border-inline-start	border-inline-start-width: calc(-1px)	0px none rgb(0, 0, 0)
+border-inline-start	border-inline-start-color: seashell	0px none rgb(255, 245, 238)
+border-inline-start	border-inline-start: thistle; border-inline-start-width: thin; border-inline-start-color: selecteditem; border-inline-start-style: outset	1px outset rgb(25, 103, 210)
+border-inline-start	border-inline-start: rgb(10% 20% 30%); border-inline-start-width: .5px; border-inline-start-color: selecteditem; border-inline-start-style: dashed	1px dashed rgb(25, 103, 210)
+border-inline-start	border-inline-start: peru	0px none rgb(205, 133, 63)
+border-inline-start	border-inline-start-color: activecaption; border-inline-start-style: groove	3px groove rgb(255, 255, 255)
+border-inline-start	border-inline-start: rgb(10% 20% 30%); border-inline-start-width: 1rem; border-inline-start-color: activecaption; border-inline-start-style: dashed; direction: rtl	16px dashed rgb(255, 255, 255)
+border-inline-start	border-inline-start: rgb(10% 20% 30%); border-inline-start-style: outset	3px outset rgb(26, 51, 77)
+border-inline-style	border-inline-end-style: groove; border-inline-start-style: outset	outset groove
+border-inline-style	border-inline-style: double	double
+border-inline-style	border-inline-style: hidden	hidden
+border-inline-style	border-inline-style: double; border-inline-start-style: groove	groove double
+border-inline-style	border-inline-style: hidden; border-inline-start-style: dashed; direction: rtl	dashed hidden
+border-inline-style	border-inline-style: hidden; border-inline-start-style: groove	groove hidden
+border-inline-style		none
+border-inline-style	border-inline-style: hidden; border-inline-start-style: groove; border-inline-end-style: groove	groove
+border-inline-style	border-inline-start-style: groove; writing-mode: vertical-rl	groove none
+border-inline-style	border-inline-start-style: outset	outset none
+border-inline-width	border-inline-width: 1px 2px	0px
+border-left	border-left: 0; border-left-style: none; writing-mode: vertical-rl	0px none rgb(0, 0, 0)
+border-left	border-left: dotted 1em rgb(1 2 3)	16px dotted rgb(1, 2, 3)
+border-left	border-left: inset #abc 1px; border-left-width: thin; border-left-style: none; writing-mode: vertical-rl	0px none rgb(170, 187, 204)
+border-left	border-left: dotted 1em rgb(1 2 3); border-left-style: none	0px none rgb(1, 2, 3)
+border-radius	border-top-left-radius: 1px 2px	1px 0px 0px / 2px 0px 0px
+border-radius	border-top-right-radius: calc(-1px)	0px
+border-radius	border-bottom-left-radius: 1in; writing-mode: vertical-rl	0px 0px 0px 96px
+border-radius	border-radius: 1px 2px 3px 4px	1px 2px 3px 4px
+border-radius	border-radius: 1px 2px / 3px; border-top-left-radius: 0	0px 2px 1px / 0px 3px 3px
+border-radius	border-radius: 1px / 1px 2px 3px 4px; border-bottom-right-radius: calc(1px * progress(1px, 0px, 4px)); border-bottom-left-radius: 1in	1px 1px 0.25px 96px / 1px 2px 0.25px 96px
+border-radius	border-radius: 1px 2px; border-bottom-left-radius: 1in	1px 2px 1px 96px
+border-radius	border-radius: 1px 2px 3px	1px 2px 3px
+border-radius	border-radius: 0; border-top-left-radius: 10% 20%	10% 0px 0px / 20% 0px 0px
+border-radius	border-top-right-radius: 5vw; border-top-left-radius: 1px 1px	1px 40px 0px 0px
+border-right	border-right: 0	0px none rgb(0, 0, 0)
+border-right	border-right: solid	3px solid rgb(0, 0, 0)
+border-right	border-right: inset #abc 1px; border-right-width: thin; border-right-style: solid; border-right-color: rgb(none 1 2)	1px solid color(srgb none 0.00392157 0.00784314)
+border-right	border-right: solid; border-right-width: thin; writing-mode: vertical-rl	1px solid rgb(0, 0, 0)
+border-right	border-right: inset #abc 1px; border-right-color: rgb(none 1 2); border-right-style: groove; border-right-width: thick; writing-mode: vertical-rl	5px groove color(srgb none 0.00392157 0.00784314)
+border-right	border-right: 0; border-right-style: solid	0px solid rgb(0, 0, 0)
+border-right	border-right-width: thick; border-right-color: rgb(none 1 2)	0px none color(srgb none 0.00392157 0.00784314)
+border-right	border-right: inset #abc 1px; border-right-color: rgb(none 1 2)	1px inset color(srgb none 0.00392157 0.00784314)
+border-right	border-right: solid; border-right-style: groove	3px groove rgb(0, 0, 0)
+border-right	border-right: inset #abc 1px; border-right-style: groove	1px groove rgb(170, 187, 204)
+border-spacing	border-spacing: 1px 2px	1px 2px
+border-spacing	border-spacing: 0	0px
+border-spacing	border-spacing: 1px	1px
+border-spacing	border-spacing: 0; -webkit-border-vertical-spacing: calc(2 * 3px); writing-mode: vertical-rl	0px 6px
+border-spacing	border-spacing: 1px 2px; -webkit-border-vertical-spacing: calc(1em + 1px)	1px 17px
+border-spacing	-webkit-border-vertical-spacing: calc(1em + 1px)	0px 17px
+border-style		none
+border-style	border-bottom-style: outset	none none outset
+border-style	border-bottom-style: outset; border-left-style: none; border-top-style: double	double none outset
+border-style	border-top-style: double; border-right-style: groove	double groove none none
+border-style	border-top-style: double; border-left-style: none; border-right-style: solid; border-bottom-style: outset	double solid outset none
+border-style	border-right-style: groove; border-bottom-style: hidden; border-left-style: none; border-top-style: double	double groove hidden none
+border-style	border-top-style: double; direction: rtl	double none none
+border-style	border-right-style: solid	none solid none none
+border-style	border-right-style: solid; border-top-style: double	double solid none none
+border-top	border-top: solid 2px; border-top-style: double; writing-mode: vertical-rl	2px double rgb(0, 0, 0)
+border-top	border-top: solid 2px	2px solid rgb(0, 0, 0)
+border-top	border-top-color: wheat	0px none rgb(245, 222, 179)
+border-top	border-top: solid 2px; border-top-width: calc(+4q*0.5/((-1) - (-1)) + calc(33.3333q) - ((1000000in) / -1) / (-infinity + 3*0.5/10))	3.35544e+07px solid rgb(0, 0, 0)
+border-top	border-top: red; border-top-style: double; border-top-color: wheat	3px double rgb(245, 222, 179)
+border-top	border-top-width: calc(1e3 * ((+4ch) * 2) - 12345.6789em * 12345.6789)	0px none rgb(0, 0, 0)
+border-top	border-top: red; border-top-width: 1px	0px none rgb(255, 0, 0)
+border-top	border-top: dotted 1em rgb(1 2 3); border-top-color: wheat; border-top-style: double; border-top-width: thick	5px double rgb(245, 222, 179)
+border-top	border-top-style: double	3px double rgb(0, 0, 0)
+border-top	border-top: dotted 1em rgb(1 2 3); border-top-width: calc(calc(12345.6789in) / calc(100) + -0px + calc(7em) * round(up, 1e3, 2)); border-top-style: double	123851px double rgb(1, 2, 3)
+border-width	border-width: 1px 2px 3px 4px; border-top-width: round(nearest, 0.5in*33.3333/10, 1.25 * max(-2.5cm, +4ch, 100ex))	0px
+column-rule	column-rule: repeat(2, 1px solid red); column-rule-width: 1px, 2px	
+column-rule	column-rule: thick double rgb(1 2 3) !important	5px double rgb(1, 2, 3)
+column-rule	column-rule: repeat(2, 1px solid red,)	repeat(2, 1px solid rgb(255, 0, 0))
+column-rule	column-rule: lightpink; column-rule-color: plum; column-rule-style: hidden,	3px hidden rgb(221, 160, 221)
+column-rule	column-rule: orchid; column-rule-color: red	3px rgb(255, 0, 0)
+column-rule	column-rule-color: SLATEGREY	3px rgb(112, 128, 144)
+column-rule	column-rule: lightpink	3px rgb(255, 182, 193)
+column-rule	column-rule-color: red; column-rule-width: thin; writing-mode: vertical-rl	1px rgb(255, 0, 0)
+column-rule	writing-mode: vertical-rl	3px rgb(0, 0, 0)
+column-rule	column-rule: 1px, 2px solid	1px rgb(0, 0, 0), 2px solid rgb(0, 0, 0)
+column-rule-inset	column-rule-inset: 0; column-rule-inset-cap-start: overlap-join	overlap-join 0px / 0px 0px
+column-rule-inset	column-rule-inset-junction-end: -1px	0px 0px / 0px -1px
+column-rule-inset	column-rule-inset: overlap-join 1px / 2px overlap-join	overlap-join 1px / 2px overlap-join
+column-rule-inset	column-rule-inset-cap-start: 0	0px
+column-rule-inset	column-rule-inset-cap-start: overlap-join; column-rule-inset-junction-end: -1px; column-rule-inset-junction-start: 1rem	overlap-join 0px / 16px -1px
+column-rule-inset	column-rule-inset: 1px / 2px; column-rule-inset-cap-end: OVERLAP-JOIN	1px overlap-join / 2px 2px
+column-rule-inset	column-rule-inset: -1px	-1px
+column-rule-inset	column-rule-inset: 1px / 2px; column-rule-inset-junction-end: overlap-join	1px 1px / 2px overlap-join
+column-rule-inset	column-rule-inset-junction-start: overlap-join	0px 0px / overlap-join 0px
+column-rule-inset	column-rule-inset: 1px !important	1px
+column-rule-inset-cap	column-rule-inset-cap: overlap-join 1%; column-rule-inset-cap-start: 0	0px 1%
+column-rule-inset-cap	column-rule-inset-cap-end: abs(-1px); writing-mode: vertical-rl	0px 1px
+column-rule-inset-cap	column-rule-inset-cap: overlap-join 1%; writing-mode: vertical-rl	overlap-join 1%
+column-rule-inset-cap	column-rule-inset-cap: -5%	-5%
+column-rule-inset-cap	column-rule-inset-cap: 1px 2px; column-rule-inset-cap-end: OVERLAP-JOIN	1px overlap-join
+column-rule-inset-cap	column-rule-inset-cap: -5%; column-rule-inset-cap-end: abs(-1px)	-5% 1px
+column-rule-inset-cap	column-rule-inset-cap: 0	0px
+column-rule-inset-cap	column-rule-inset-cap: 1px 2px; column-rule-inset-cap-start: 0	0px 2px
+column-rule-inset-cap	column-rule-inset-cap-end: OVERLAP-JOIN	0px overlap-join
+column-rule-inset-cap	column-rule-inset-cap: overlap-join 1%; column-rule-inset-cap-end: abs(-1px)	overlap-join 1px
+column-rule-inset-end	direction: rtl	0px
+column-rule-inset-end	column-rule-inset-end: overlap-join	overlap-join
+column-rule-inset-end	column-rule-inset-end: overlap-join; column-rule-inset-junction-end: -1px	
+column-rule-inset-junction	column-rule-inset-junction: overlap-join; writing-mode: vertical-rl	overlap-join
+column-rule-inset-junction	column-rule-inset-junction: overlap-join; column-rule-inset-junction-end: -1px	overlap-join -1px
+column-rule-inset-junction	column-rule-inset-junction-start: overlap-join	overlap-join 0px
+column-rule-inset-junction	column-rule-inset-junction: 2cqw; column-rule-inset-junction-start: overlap-join; writing-mode: vertical-rl	overlap-join 16px
+column-rule-inset-junction	column-rule-inset-junction: 2cqw	16px
+column-rule-inset-junction	column-rule-inset-junction: 2cqw; column-rule-inset-junction-end: overlap-join; writing-mode: vertical-rl	16px overlap-join
+column-rule-inset-junction		0px
+column-rule-inset-junction	column-rule-inset-junction: 2cqw; column-rule-inset-junction-end: -1px	16px -1px
+column-rule-inset-junction	column-rule-inset-junction-end: overlap-join	0px overlap-join
+column-rule-inset-start	column-rule-inset-start: 1px; column-rule-inset-cap-start: 0	
+column-rule-inset-start	column-rule-inset-start: 1px	1px
+column-rule-inset-start	column-rule-inset-start: overlap-join; column-rule-inset-junction-start: OVERLAP-JOIN	overlap-join
+column-rule-inset-start		0px
+columns	columns: 3 / 1em; column-wrap: auto	3 / 16px
+columns	column-width: auto	auto
+columns	column-height: 10px	auto / 10px
+columns	columns: 100px auto; column-count: AUTO	100px
+columns	columns: 2 / 10px	2 / 10px
+columns	columns: 2 100px; column-height: 10px; column-count: auto; column-wrap: auto	100px / 10px
+columns	columns: 100px 2	100px 2
+columns	column-width: 10px; column-count: AUTO	10px
+columns	columns: calc(1px + 1em) calc(2)	17px 2
+columns	columns: auto 2; direction: rtl	2
+contain-intrinsic-size	contain-intrinsic-size: none 1px	none 1px
+contain-intrinsic-size	contain-intrinsic-height: none	none
+contain-intrinsic-size	contain-intrinsic-height: none; contain-intrinsic-width: 0	0px none
+contain-intrinsic-size	contain-intrinsic-height: none; contain-intrinsic-width: 10px	10px none
+contain-intrinsic-size	contain-intrinsic-size: none 1px; contain-intrinsic-width: auto none	auto none 1px
+contain-intrinsic-size	contain-intrinsic-size: auto 1px; contain-intrinsic-width: 10px; direction: rtl	10px auto 1px
+contain-intrinsic-size	contain-intrinsic-size: auto 1px; contain-intrinsic-height: none	auto 1px none
+contain-intrinsic-size	contain-intrinsic-size: auto 1px; contain-intrinsic-width: none	none auto 1px
+contain-intrinsic-size	contain-intrinsic-size: auto none 1px; contain-intrinsic-height: none	auto none none
+contain-intrinsic-size	contain-intrinsic-size: none 1px; contain-intrinsic-width: 10px	10px 1px
+container	container: a; container-type: scroll-state inline-size; container-name: light only	light only / inline-size scroll-state
+container	container: a b / inline-size; direction: rtl	a b / inline-size
+container	container: a; container-type: anchored; container-name: normal	normal / anchored
+container	container: none / size	none / size
+container	writing-mode: vertical-rl	none
+container	container: a / size; container-type: scroll-state inline-size; container-name: only light	only light / inline-size scroll-state
+container	container-name: auto	auto
+container	container: a / normal; container-type: scroll-state inline-size	a / inline-size scroll-state
+container	container: a / anchored inline-size scroll-state; container-name: light light	light light / inline-size scroll-state anchored
+container	container-type: anchored	none / anchored
+corner-block-end-shape	corner-block-end-shape: superellipse(calc(1 + 1)) round; corner-end-start-shape: bevel	superellipse(0) superellipse(1)
+corner-block-end-shape	corner-block-end-shape: superellipse(calc(infinity)); corner-end-end-shape: square; corner-end-start-shape: bevel	superellipse(0) superellipse(infinity)
+corner-block-end-shape	corner-block-end-shape: superellipse(calc(infinity))	superellipse(infinity)
+corner-block-end-shape	corner-block-end-shape: superellipse(-1.5)	superellipse(-1.5)
+corner-block-end-shape	corner-end-end-shape: square	superellipse(1) superellipse(infinity)
+corner-block-end-shape	corner-block-end-shape: superellipse(calc(1 + 1)) round	superellipse(2) superellipse(1)
+corner-block-end-shape	corner-block-end-shape: superellipse(-1.5); corner-end-end-shape: square	superellipse(-1.5) superellipse(infinity)
+corner-block-end-shape	corner-block-end-shape: superellipse(calc(1 + 1)) round; corner-end-end-shape: square; direction: rtl	superellipse(2) superellipse(infinity)
+corner-block-end-shape	corner-block-end-shape: superellipse(2)	superellipse(2)
+corner-block-end-shape		superellipse(1)
+corner-block-start-shape		superellipse(1)
+corner-block-start-shape	corner-start-end-shape: superellipse(-infinity)	superellipse(1) superellipse(-infinity)
+corner-block-start-shape	corner-block-start-shape: scoop	superellipse(-1)
+corner-block-start-shape	corner-block-start-shape: scoop; corner-start-end-shape: superellipse(0.5)	superellipse(-1) superellipse(0.5)
+corner-block-start-shape	corner-block-start-shape: scoop; corner-start-end-shape: superellipse(1	superellipse(-1) superellipse(1)
+corner-block-start-shape	corner-block-start-shape: scoop; corner-start-end-shape: superellipse(-infinity)	superellipse(-1) superellipse(-infinity)
+corner-block-start-shape	corner-start-end-shape: superellipse(0.5)	superellipse(1) superellipse(0.5)
+corner-bottom-shape	corner-bottom-shape: squircle; corner-bottom-left-shape: notch	superellipse(-infinity) superellipse(2)
+corner-bottom-shape	corner-bottom-shape: squircle; corner-bottom-right-shape: round	superellipse(2) superellipse(1)
+corner-bottom-shape	corner-bottom-shape: squircle	superellipse(2)
+corner-bottom-shape	corner-bottom-shape: squircle; corner-bottom-right-shape: round; corner-bottom-left-shape: notch	superellipse(-infinity) superellipse(1)
+corner-bottom-shape	direction: rtl	superellipse(1)
+corner-inline-end-shape	corner-inline-end-shape: bevel; corner-start-end-shape: superellipse(-infinity); corner-end-end-shape: square	superellipse(-infinity) superellipse(infinity)
+corner-inline-end-shape	corner-inline-end-shape: bevel	superellipse(0)
+corner-inline-end-shape	corner-inline-end-shape: bevel; corner-end-end-shape: square; corner-start-end-shape: superellipse(0.5)	superellipse(0.5) superellipse(infinity)
+corner-inline-end-shape	corner-inline-end-shape: bevel; corner-end-end-shape: square	superellipse(0) superellipse(infinity)
+corner-inline-end-shape	corner-inline-end-shape: bevel; corner-start-end-shape: superellipse(0.5)	superellipse(0.5) superellipse(0)
+corner-inline-end-shape	corner-start-end-shape: superellipse(0.5)	superellipse(0.5) superellipse(1)
+corner-inline-end-shape		superellipse(1)
+corner-inline-end-shape	corner-end-end-shape: square	superellipse(1) superellipse(infinity)
+corner-inline-end-shape	corner-inline-end-shape: bevel; corner-start-end-shape: superellipse(1	superellipse(1) superellipse(0)
+corner-inline-end-shape	corner-inline-end-shape: bevel; corner-start-end-shape: superellipse(-infinity)	superellipse(-infinity) superellipse(0)
+corner-inline-start-shape	corner-inline-start-shape: SCOOP; corner-end-start-shape: bevel	superellipse(-1) superellipse(0)
+corner-inline-start-shape	corner-inline-start-shape: squircle; corner-end-start-shape: bevel	superellipse(2) superellipse(0)
+corner-inline-start-shape	corner-inline-start-shape: SCOOP	superellipse(-1)
+corner-inline-start-shape	corner-inline-start-shape: squircle; writing-mode: vertical-rl	superellipse(2)
+corner-inline-start-shape		superellipse(1)
+corner-inline-start-shape	corner-end-start-shape: bevel	superellipse(1) superellipse(0)
+corner-left-shape	corner-left-shape: bevel	superellipse(0)
+corner-left-shape	corner-top-left-shape: superellipse(0.5); corner-bottom-left-shape: notch	superellipse(0.5) superellipse(-infinity)
+corner-left-shape	corner-top-left-shape: square; corner-bottom-left-shape: notch	superellipse(infinity) superellipse(-infinity)
+corner-left-shape	corner-bottom-left-shape: notch; corner-top-left-shape: superellipse(1	superellipse(1) superellipse(-infinity)
+corner-left-shape	corner-left-shape: bevel; corner-top-left-shape: superellipse(1	superellipse(1) superellipse(0)
+corner-left-shape	corner-left-shape: bevel; corner-bottom-left-shape: notch	superellipse(0) superellipse(-infinity)
+corner-left-shape	corner-left-shape: bevel; corner-top-left-shape: square	superellipse(infinity) superellipse(0)
+corner-left-shape		superellipse(1)
+corner-left-shape	corner-left-shape: bevel; corner-top-left-shape: superellipse(-infinity)	superellipse(-infinity) superellipse(0)
+corner-left-shape	corner-left-shape: bevel; corner-top-left-shape: superellipse(-infinity); corner-bottom-left-shape: notch; direction: rtl	superellipse(-infinity)
+corner-right-shape		superellipse(1)
+corner-shape	corner-bottom-left-shape: notch; corner-top-right-shape: env(safe-area-inset-top); corner-bottom-right-shape: round	superellipse(1) superellipse(1) superellipse(1) superellipse(-infinity)
+corner-shape		superellipse(1)
+corner-shape	corner-shape: round bevel; corner-top-right-shape: env(safe-area-inset-top)	superellipse(1) superellipse(1) superellipse(1) superellipse(0)
+corner-shape	corner-shape: notch scoop squircle square; corner-top-right-shape: env(safe-area-inset-top)	superellipse(-infinity) superellipse(1) superellipse(2) superellipse(infinity)
+corner-shape	corner-shape: superellipse(-1.5)	superellipse(-1.5)
+corner-shape	corner-shape: round round; corner-top-left-shape: square	superellipse(infinity) superellipse(1) superellipse(1)
+corner-shape	corner-shape: superellipse(-infinity); corner-top-left-shape: round	superellipse(1) superellipse(-infinity) superellipse(-infinity)
+corner-shape	corner-shape: superellipse(calc(infinity)); corner-top-right-shape: env(safe-area-inset-top)	superellipse(infinity) superellipse(1) superellipse(infinity) superellipse(infinity)
+corner-shape	corner-shape: superellipse(calc(1 + 1)) round; direction: rtl	superellipse(2) superellipse(1)
+corner-shape	corner-shape: superellipse(-infinity)	superellipse(-infinity)
+corner-top-shape	corner-top-right-shape: env(safe-area-inset-top)	superellipse(1)
+corner-top-shape	corner-top-shape: superellipse(calc(1 + 1)) round	superellipse(2) superellipse(1)
+corner-top-shape	corner-top-shape: round; corner-top-right-shape: env(safe-area-inset-top); corner-top-left-shape: square	superellipse(infinity) superellipse(1)
+corner-top-shape	corner-top-shape: superellipse(-1.5); corner-top-right-shape: env(safe-area-inset-top); writing-mode: vertical-rl	superellipse(-1.5) superellipse(1)
+corner-top-shape	corner-top-shape: superellipse(-1.5)	superellipse(-1.5)
+corner-top-shape	corner-top-shape: superellipse(calc(1 + 1)) round; corner-top-left-shape: superellipse(-infinity)	superellipse(-infinity) superellipse(1)
+corner-top-shape	corner-top-shape: superellipse(infinity); corner-top-right-shape: env(safe-area-inset-top); corner-top-left-shape: superellipse(0.5); writing-mode: vertical-rl	superellipse(0.5) superellipse(1)
+corner-top-shape	corner-top-shape: superellipse(infinity); corner-top-left-shape: superellipse(1; corner-top-right-shape: env(safe-area-inset-top); writing-mode: vertical-rl	superellipse(1) superellipse(infinity)
+flex	flex: 1 1 0; flex-shrink: 1	1 1 0px
+flex	flex: 1 1 calc(1px)	1 1 1px
+flex	flex: content	1 1 content
+flex		0 1 auto
+flex	flex: 1 1 calc(1px); flex-shrink: +3; flex-basis: stretch; flex-grow: calc((1.25 * (e) - 1e3 - -infinity))	3.40282e+38 3 stretch
+flex	flex: 0 0 auto	0 0 auto
+flex	flex: 1 1 0; flex-basis: auto; flex-shrink: +3	1 3 auto
+flex	flex-basis: 10%; flex-shrink: +3	0 3 10%
+flex	flex: 1 0%; flex-grow: mod(pi, 1 * max(0.5, +4) + 1); writing-mode: vertical-rl	3.14159 1 0%
+flex	flex: 2 min-content; flex-basis: calc(100pc * (2 - calc(1)*1/2 - (33.3333) / 1e3) - 7% * 33.3333); flex-shrink: 1	2 1 calc(-233.333% + 2346.67px)
+flex-flow	flex-direction: column; writing-mode: vertical-rl	column nowrap
+flex-flow	flex-flow: row; flex-direction: row	row nowrap
+flex-flow	flex-flow: wrap-reverse row-reverse; flex-direction: inherit	row wrap-reverse
+flex-flow	flex-flow: wrap-reverse row-reverse	row-reverse wrap-reverse
+flex-flow	flex-flow: wrap	row wrap
+flex-flow	flex-flow: balance; flex-wrap: wrap balance; flex-direction: column	column balance
+flex-flow	flex-flow: balance	row balance
+flex-flow	flex-flow: column wrap; flex-direction: column	column wrap
+font	font-variant-ligatures: normal; font-family: math; font-feature-settings: 'liga' off, 'kern' on	
+font	font: 12px /1.2 a; font-weight: hypot(((33.3333) * 7) - 1.25 * 1 + progress(-0em, 1.25cqi, -1pc) * ((1e3) * 1 - 3)); font-language-override: normal	615.5 12px / 14.4px a
+font	font: icon	16px Arial
+font	font: 50% serif, a, 'b'; font-style: oblique 14deg	oblique 14deg 8px serif, a, b
+font		16px "Times New Roman"
+font	font: 12px/normal 'a b'; font-family: 'a', b; font-stretch: ultra-condensed; font-language-override: normal; direction: rtl	ultra-condensed 12px a, b
+font	font: larger monospace; line-height: tan(e - -2.5 * 0.001 + (calc(-1)))	15.6px / 0px monospace
+font	font: -webkit-control	13.3333px Arial
+font	font: 12px/12px a; font-style: italic; writing-mode: vertical-rl	italic 12px / 12px a
+font-synthesis	font-synthesis: small-caps style; font-synthesis-small-caps: none; font-synthesis-weight: auto; writing-mode: vertical-rl	weight style
+font-synthesis	font-synthesis: weight style small-caps	weight style small-caps
+font-synthesis	font-synthesis: small-caps style; font-synthesis-weight: auto; font-synthesis-small-caps: none; font-synthesis-style: none; direction: rtl	weight
+font-synthesis	font-synthesis: none; font-synthesis-style: none	none
+font-synthesis	font-synthesis: small-caps style; font-synthesis-style: none	small-caps
+font-synthesis	font-synthesis: small-caps style	style small-caps
+font-synthesis	font-synthesis: weight style small-caps; font-synthesis-style: none	weight small-caps
+font-variant		normal
+font-variant	font-variant: sub; font-variant-alternates: historical-forms	historical-forms sub
+font-variant	font-variant: normal; font-variant-ligatures: contextual no-common-ligatures; font-variant-emoji: unicode	no-common-ligatures contextual unicode
+font-variant	font-variant: historical-forms historical-forms; font-variant-alternates: historical-forms historical-forms	historical-forms
+font-variant	font-variant-numeric: ordinal; writing-mode: vertical-rl	ordinal
+font-variant	font-variant: ruby full-width simplified	simplified full-width ruby
+font-variant	font-variant: sub	sub
+font-variant	font-variant: historical-forms; font-variant-east-asian: ruby jis78; font-variant-alternates: stylistic(a); direction: rtl	stylistic(a) jis78 ruby
+font-variant	font-variant: ordinal slashed-zero lining-nums; font-variant-position: sub	lining-nums ordinal slashed-zero sub
+font-variant	font-variant: character-variant(a, b, c) small-caps	small-caps character-variant(a, b, c)
+gap	gap: 1px	1px
+gap	column-gap: normal	normal
+gap	gap: 0 0; row-gap: normal; column-gap: env(safe-area-inset-top)	normal 0px
+gap	gap: 1px 2px; row-gap: normal	normal 2px
+gap	gap: 10%	10%
+gap	gap: 10%; column-gap: normal	10% normal
+gap	gap: 1px; column-gap: normal; direction: rtl	1px normal
+gap	gap: 0 0; direction: rtl	0px
+gap	gap: 0 0; column-gap: normal	0px normal
+grid-area	grid-area: 1	1
+grid-area	grid-area: a / 1 / b; grid-column-end: a 2	a / 1 / b / 2 a
+grid-area	grid-row-end: a span	auto / auto / span a
+grid-area	grid-row-start: auto	auto
+grid-area	grid-area: a / 1 / b	a / 1 / b
+grid-area	grid-area: a / 2 b	a / 2 b
+grid-area	grid-area: a; grid-row-end: a span; grid-column-start: darksalmon; grid-row-start: -1	-1 / darksalmon / span a / a
+grid-area	grid-area: span 2 / 3; grid-row-start: auto; grid-column-start: darksalmon	auto / darksalmon / auto / auto
+grid-area	grid-area: a / 2 b; grid-column-end: calc(1 + 1); grid-row-end: a span; grid-column-start: darksalmon	a / darksalmon / span a / 2
+grid-area	grid-area: a / auto; grid-row-start: calc(1.5)	2 / auto / a
+grid-column	grid-column: 1; writing-mode: vertical-rl	1
+grid-column	grid-column: 1; grid-column-end: a 2	1 / 2 a
+grid-column	grid-column: 1; grid-column-start: arg; grid-column-end: span a 2	arg / span 2 a
+grid-column	grid-column: 1; grid-column-end: calc(1 + 1)	1 / 2
+grid-column	grid-column-start: arg	arg / auto
+grid-column		auto
+grid-column	grid-column: 1; grid-column-start: darksalmon	darksalmon / auto
+grid-column	grid-column-end: span a 2; grid-column-start: darksalmon	darksalmon / span 2 a
+grid-column	grid-column-end: a 2	auto / 2 a
+grid-column	grid-column: 1; grid-column-end: span a 2	1 / span 2 a
+grid-row	grid-row: a / auto	a / auto
+grid-row	grid-row: a / auto; grid-row-start: 2 a	2 a
+grid-row	grid-row: a / auto; grid-row-end: a span	a / span a
+grid-row	grid-row: a / auto; grid-row-start: a span; grid-row-end: a span; writing-mode: vertical-rl	span a / span a
+grid-row		auto
+grid-row	grid-row: a / auto; grid-row-start: span 1	span 1
+grid-row	grid-row: a / auto; grid-row-start: span 2 a	span 2 a
+grid-row	grid-row-end: a span; direction: rtl	auto / span a
+grid-row	grid-row: a / auto; grid-row-start: -1; grid-row-end: a span; writing-mode: vertical-rl	-1 / span a
+grid-row	grid-row-start: span 2	span 2
+grid-template		none
+grid-template	grid-template: 10px 1fr / repeat(3, 1fr); grid-template-columns: minmax(auto, 10%)	10px 1fr / minmax(auto, 10%)
+grid-template	grid-template-columns: fit-content(20px)	none / fit-content(20px)
+grid-template	grid-template: 'a' 'a' / 1fr; grid-template-columns: subgrid; grid-template-areas: '1 2'	
+grid-template	grid-template: [x] 'a' 10px [y] [z] 'b' [w]	[x] "a" 10px [y z] "b" [w]
+grid-template	grid-template: 10px / 20px; grid-template-columns: subgrid repeat(2, [a] [b])	10px / subgrid repeat(2, [a] [b])
+grid-template	grid-template-columns: 0fr	none / 0fr
+grid-template	grid-template-columns: 10px []	none / 10px
+grid-template	grid-template: 10px 1fr / repeat(3, 1fr); grid-template-rows: auto minmax(10px, 1fr) max-content	auto minmax(10px, 1fr) max-content / repeat(3, 1fr)
+grid-template	grid-template: 'a' 10px [x] [y] 'b' / 1fr !important; grid-template-rows: auto minmax(10px, 1fr) max-content; grid-template-columns: [] 10px; grid-template-areas: '\31 a'	"a" 10px [x y] "b" / 1fr
+inset	inset: auto auto 1px; left: calc(+4q / 2 - (7 * 10q + 1e3pt - 7ex))	auto auto 1px -1341.59px
+inset		auto
+inset	inset: 1px 2px 3px 4px	1px 2px 3px 4px
+inset	inset: 1px 2px 3px 4px; top: auto	auto 2px 3px 4px
+inset	inset: auto auto 1px	auto auto 1px
+inset	inset: 1px 2px 3px 4px; top: auto; right: auto; direction: rtl	auto auto 3px 4px
+inset	inset: 1px 2px 3px 4px; right: auto	1px auto 3px 4px
+inset	left: calc((-0cqi*0.5/calc(33.3333))); right: auto; bottom: auto	auto auto auto 0px
+inset	bottom: auto; top: auto; left: calc(1000000 * -0% - calc(33.3333%)*calc(+4 / 7)/-2.5 + 100in / 33.3333); writing-mode: vertical-rl	auto auto auto calc(7.61904% + 288px)
+inset	left: calc(100lh - 100rem + 1000000mm * max(10, -0))	auto auto auto 3.35544e+07px
+inset-block		auto
+inset-block	inset-block: 1px 2px	1px 2px
+inset-block	inset-block: auto auto; inset-block-start: -10%	-10% auto
+inset-block	inset-block: 1px 2px; inset-block-start: -10%	-10% 2px
+inset-block	inset-block: 1px 2px; inset-block-end: auto	1px auto
+inset-block	inset-block-end: 50%	auto 50%
+inset-block	inset-block: auto auto; inset-block-start: 50%; writing-mode: vertical-rl	50% auto
+inset-block	inset-block-end: 50%; inset-block-start: 50%; direction: rtl	50%
+inset-block	inset-block: 1px 2px; inset-block-end: 50%	1px 50%
+inset-inline	inset-inline: auto	auto
+inset-inline	inset-inline: auto; inset-inline-end: 5vw	auto 40px
+interest-delay	interest-delay: 1s 1s	1s
+interest-delay	interest-delay: normal 100ms	normal 0.1s
+interest-delay		normal
+interest-delay	interest-delay: 1s; interest-delay-end: normal	1s normal
+interest-delay	interest-delay: 1s 2s	1s 2s
+list-style	list-style: symbols(cyclic 'a' 'b')	outside none symbols(cyclic "a" "b")
+list-style	list-style: foo; list-style-type: disc	outside none disc
+list-style	list-style: none none	outside none none
+list-style	list-style: linear-gradient(red, blue) inside; list-style-type: disc; list-style-image: none	inside none disc
+list-style	list-style: Foo; list-style-position: outside; direction: rtl	outside none Foo
+list-style	list-style: Foo; list-style-type: symbols(numeric 'a' 'b')	outside none symbols(numeric "a" "b")
+list-style	list-style-type: Lower-Alpha; list-style-image: none	outside none lower-alpha
+list-style	list-style: foo; list-style-position: outside	outside none foo
+list-style	list-style: foo; list-style-image: none; list-style-position: outside; list-style-type: 'x'	outside none "x"
+list-style	list-style: inside outside; writing-mode: vertical-rl	inside none outside
+margin	margin: 1px 2px 3px	1px 2px 3px
+margin	margin: 0	0px
+margin	margin: 1px; direction: rtl	1px
+margin	margin-top: auto; margin-left: calc(1.25lh * (0*0.5/1.25))	auto 0px 0px
+margin	margin: 1px; margin-right: abs(-1px); margin-bottom: auto; margin-left: calc(0.5rem + (-1ch*calc(-1)/1000000))	1px 1px auto 8.00001px
+margin	margin: 0; margin-right: abs(-1px); margin-top: anchor-size(width, 1px); margin-left: calc(2pc / infinity - 1.25cqi + 33.3333em * 0.001); margin-bottom: auto	1px 1px auto -9.46667px
+margin	margin: 1px; margin-top: auto	auto 1px 1px
+margin	margin-left: calc(((2%) + +4%) * calc(0.001) - min(0.001%, 100%))	0px 0px 0px 0.005%
+margin	margin: 1px; margin-right: abs(-1px); margin-top: auto; margin-left: calc(((1%)*(pi)/sibling-index() + calc(2%)) + 2em - 33.3333 * 1e3%)	auto 1px 1px calc(-33328.2% + 32px)
+margin	margin: 1px 2px 3px; margin-left: calc(12345.6789ch + 3pc - 1cm * -1)	1px 2px 3px 98851.2px
+margin-block		0px
+margin-block	margin-block-end: auto	0px auto
+margin-block	margin-block: AUTO; margin-block-end: 1px; writing-mode: vertical-rl	auto 1px
+margin-block	margin-block: auto; margin-block-start: auto; margin-block-end: AUTO	auto
+margin-block	margin-block: auto; margin-block-end: clamp(1px, 2px, 3px)	auto 2px
+margin-block	margin-block-start: auto	auto 0px
+margin-block	margin-block-start: 50%	50% 0px
+margin-block	margin-block: AUTO; margin-block-start: 50%; direction: rtl	50% auto
+margin-block	margin-block: auto; margin-block-start: 1px; margin-block-end: auto	1px auto
+margin-block	margin-block-start: 50%; margin-block-end: 1px	50% 1px
+margin-inline	margin-inline: 1px; margin-inline-end: 0; direction: rtl	1px 0px
+margin-inline	margin-inline: 1px 2px	1px 2px
+margin-inline	margin-inline: 1px; margin-inline-start: auto	auto 1px
+margin-inline	margin-inline-start: 50%	50% 0px
+margin-inline	margin-inline-start: auto	auto 0px
+margin-inline		0px
+margin-inline	margin-inline: 1px	1px
+margin-inline	margin-inline: 10%	10%
+margin-inline	margin-inline: 1px; margin-inline-start: 50%	50% 1px
+margin-inline	margin-inline-end: auto	0px auto
+marker	marker-end: none; writing-mode: vertical-rl	none
+mask		none
+mask	-webkit-mask-position-y: center	0% 50%
+mask	mask-size: 10% auto	0% 0% / 10% auto
+mask	mask-origin: padding-box, content-box; -webkit-mask-position-y: center	0% 50% padding-box border-box
+mask	mask: exclude; -webkit-mask-position-y: center; mask-image: none	0% 50% exclude
+mask	-webkit-mask-position-x: center; mask-size: 10% auto	50% 0% / 10% auto
+mask	mask: none; mask-size: cover	0% 0% / cover
+mask	mask: linear-gradient(red, blue) alpha	linear-gradient(rgb(255, 0, 0), rgb(0, 0, 255)) alpha
+mask	mask: 10px 20px; mask-repeat: repeat-x	10px 20px repeat-x
+mask-position		0% 0%
+mask-position	mask-position: right 10px bottom 5px; -webkit-mask-position-x: left; -webkit-mask-position-y: center	0% 50%
+mask-position	-webkit-mask-position-x: center; -webkit-mask-position-y: center	50% 50%
+mask-position	mask-position: right 10px bottom 5px; -webkit-mask-position-y: center	calc(100% - 10px) 50%
+mask-position	mask-position: 0 0; -webkit-mask-position-x: center	50% 0px
+mask-position	mask-position: 0 0	0px 0px
+mask-position	mask-position: right 10px bottom 5px; -webkit-mask-position-x: left	0% calc(100% - 5px)
+mask-position	-webkit-mask-position-x: center	50% 0%
+mask-position	mask-position: right 10px bottom 5px; writing-mode: vertical-rl	calc(100% - 10px) calc(100% - 5px)
+mask-position	mask-position: 0 0; -webkit-mask-position-x: left	0% 0px
+offset	offset: circle() 10% 45deg / left top; offset-anchor: 10px 20px; offset-position: right 10px top 5px; offset-distance: 10px	calc(100% - 10px) 5px circle() 10px 45deg / 10px 20px
+offset	offset: auto; offset-rotate: reverse -45deg; writing-mode: vertical-rl	auto none 0px auto 135deg
+offset	offset: path('M 0 0 L 1 1') 10px; offset-path: path('M 0 0 L 10 10')	path("M 0 0 L 10 10") 10px auto 0deg
+offset	offset: 10px 20px; offset-rotate: auto 10deg; offset-distance: 10px; offset-position: 10px; offset-anchor: auto	10px 50% none 10px auto 10deg
+offset		none 0px auto 0deg
+offset	offset: none; offset-position: auto; direction: rtl	auto none 0px auto 0deg
+offset	offset-anchor: 10px 20px; offset-position: 10px; offset-distance: 10px; offset-path: none	10px 50% none 10px auto 0deg / 10px 20px
+offset	offset: ray(45deg) 10px; offset-anchor: left	ray(45deg) 10px auto 0deg / 0% 50%
+offset	offset-rotate: 10deg auto; offset-position: 10px; offset-distance: -10px	10px 50% none -10px auto 10deg
+offset	offset: path('M 0 0 L 1 1'); offset-position: 10px 20px	10px 20px path("M 0 0 L 1 1") 0px auto 0deg
+outline	direction: rtl	3px none rgb(0, 0, 0)
+outline	outline: inset #abc 1px; outline-width: thick	5px inset rgb(170, 187, 204)
+outline	outline: red	3px none rgb(255, 0, 0)
+outline	outline: solid	3px solid rgb(0, 0, 0)
+outline	outline-width: thin	1px none rgb(0, 0, 0)
+outline	outline: solid; outline-width: thin; outline-color: red	1px solid rgb(255, 0, 0)
+outline	outline-width: thick	5px none rgb(0, 0, 0)
+outline	outline-width: thick; outline-color: red	5px none rgb(255, 0, 0)
+outline	outline: inset #abc 1px; outline-width: thick; outline-color: -webkit-focus-ring-color	5px inset rgb(16, 16, 16)
+outline	outline: inset #abc 1px; outline-color: -webkit-focus-ring-color	1px inset rgb(16, 16, 16)
+overflow	overflow-y: clip	visible clip
+overflow	overflow-x: overlay	auto
+overflow		visible
+overflow	overflow-x: overlay; overflow-y: clip	auto clip
+overscroll-behavior	overscroll-behavior: auto auto	auto
+overscroll-behavior	overscroll-behavior-x: none; writing-mode: vertical-rl	none auto
+overscroll-behavior	overscroll-behavior-y: none	auto none
+overscroll-behavior	overscroll-behavior: auto auto; overscroll-behavior-y: none; overscroll-behavior-x: none	none
+padding	padding: 0; padding-top: calc(1em * sibling-index())	16px 0px 0px
+padding	padding-bottom: 1rem; writing-mode: vertical-rl	0px 0px 16px
+padding	padding: 0	0px
+padding	padding: 1px 2px 3px 4px; padding-bottom: 1rem; padding-top: calc(1em * sibling-index()); writing-mode: vertical-rl	16px 2px 16px 4px
+padding	padding: 1px 2px 3px 4px	1px 2px 3px 4px
+padding	padding: 0; padding-top: calc(1em * sibling-index()); padding-bottom: 1rem	16px 0px
+padding	padding: 1px 2px 3px 4px; padding-bottom: 1rem	1px 2px 16px 4px
+padding	padding: 1px 2px 3px 4px; padding-top: calc(1em * sibling-index())	16px 2px 3px 4px
+padding-block	padding-block-end: -0	0px
+padding-block	padding-block: 1px; padding-block-end: -0	1px 0px
+padding-block	padding-block: 1px; direction: rtl	1px
+padding-block	padding-block: 1px; padding-block-start: 0	0px 1px
+padding-inline	padding-inline: 1e10px; padding-inline-start: 3pt; padding-inline-end: 2.5em	4px 40px
+padding-inline	padding-inline: 1e10px; direction: rtl	3.35544e+07px
+padding-inline		0px
+padding-inline	padding-inline: +4px; padding-inline-end: 50%; padding-inline-start: 3pt	4px 50%
+padding-inline	padding-inline: +4px; padding-inline-start: calc(1px - (2px + 3em)); padding-inline-end: 50%	0px 50%
+padding-inline	padding-inline: +4px	4px
+padding-inline	padding-inline-end: 2.5em	0px 40px
+padding-inline	padding-inline: 1e10px; padding-inline-start: 3pt	4px 3.35544e+07px
+page-break-after	break-after: avoid	avoid
+page-break-after	page-break-after: auto	auto
+page-break-after	page-break-after: left	left
+page-break-after	page-break-after: always	always
+page-break-after	page-break-after: right	right
+page-break-before	page-break-before: avoid	avoid
+page-break-before		auto
+page-break-before	page-break-before: right; break-before: avoid-column	
+page-break-before	break-before: page	always
+page-break-before	page-break-before: right	right
+page-break-inside		auto
+page-break-inside	break-inside: avoid	avoid
+page-break-inside	break-inside: avoid-column	
+place-content		normal
+place-content	place-content: center; justify-content: normal; align-content: unsafe end	unsafe end normal
+place-content	place-content: space-between stretch	space-between stretch
+place-content	place-content: first center; justify-content: center	center
+place-content	place-content: first center; align-content: space-between	space-between start
+place-content	justify-content: normal; align-content: first center	center normal
+place-content	align-content: stretch	stretch normal
+place-content	justify-content: center; align-content: stretch	stretch center
+place-content	place-content: first baseline; justify-content: normal; align-content: space-between	space-between normal
+place-content	align-content: flow-end; justify-content: center	flow-end center
+place-items	place-items: start left; justify-items: stretch	start stretch
+place-items	place-items: safe center; justify-items: flow-start; align-items: last baseline	last baseline flow-start
+place-items	place-items: baseline; justify-items: flow-start	baseline flow-start
+place-items	justify-items: flow-start; direction: rtl	normal flow-start
+place-items	justify-items: left; writing-mode: vertical-rl	normal left
+place-items	place-items: start left; justify-items: safe center; direction: rtl	start safe center
+place-items	place-items: start left; align-items: unsafe self-end	unsafe self-end left
+place-items	place-items: center legacy left	center legacy left
+place-items	place-items: start left	start left
+place-items		normal
+place-self		auto
+place-self	place-self: last baseline	last baseline
+place-self	place-self: auto auto; justify-self: stretch; direction: rtl	auto stretch
+place-self	place-self: last baseline; align-self: flow-start	flow-start last baseline
+place-self	place-self: last baseline; justify-self: baseline	last baseline baseline
+place-self	place-self: last baseline; align-self: anchor-center	anchor-center last baseline
+place-self	justify-self: flow-start	auto flow-start
+place-self	place-self: center; align-self: flow-end; direction: rtl	flow-end center
+place-self	align-self: anchor-center; writing-mode: vertical-rl	anchor-center auto
+place-self	align-self: anchor-center; justify-self: baseline	anchor-center baseline
+position-try	position-try: most-width flip-block	most-width flip-block
+position-try	position-try-fallbacks: --a flip-start; position-try-order: most-block-size; writing-mode: vertical-rl	most-block-size --a flip-start
+position-try	position-try: normal none; position-try-order: most-block-size; position-try-fallbacks: span-all	most-block-size span-all
+position-try	position-try: most-inline-size top, --b; position-try-order: most-block-size	most-block-size top, --b
+position-try	position-try: --a; position-try-fallbacks: flip-inline flip-block flip-start --a; direction: rtl	--a flip-inline flip-block flip-start
+position-try	position-try: --a; position-try-fallbacks: flip-inline flip-block flip-start --a; position-try-order: most-block-size; writing-mode: vertical-rl	most-block-size --a flip-inline flip-block flip-start
+position-try	position-try: most-width flip-block; position-try-order: most-block-size; position-try-fallbacks: --a, --b	most-block-size --a, --b
+position-try	position-try: normal --a	--a
+position-try	position-try-fallbacks: flip-x --a; position-try-order: most-block-size	most-block-size --a flip-x
+position-try	position-try: normal none	none
+row-rule	row-rule: 1px solid red, repeat(auto, blue); row-rule-width: 1px, 2px	
+row-rule	row-rule: solid; row-rule-style: none	3px rgb(0, 0, 0)
+row-rule	row-rule: 1px solid red, repeat(auto, blue)	1px solid rgb(255, 0, 0), repeat(auto, 3px rgb(0, 0, 255))
+row-rule	row-rule: 1px solid red,; direction: rtl	1px solid rgb(255, 0, 0)
+row-rule	row-rule: solid	3px solid rgb(0, 0, 0)
+row-rule	row-rule: solid; row-rule-style: hidden,	3px hidden rgb(0, 0, 0)
+row-rule	row-rule: 1px solid red; row-rule-style: hidden,	1px hidden rgb(255, 0, 0)
+row-rule-inset	row-rule-inset: 1px !important; row-rule-inset-junction-end: overlap-join	1px
+row-rule-inset	row-rule-inset-cap-end: overlap-join	0px overlap-join / 0px 0px
+row-rule-inset	row-rule-inset-cap-start: overlap-join	overlap-join 0px / 0px 0px
+row-rule-inset		0px
+row-rule-inset	row-rule-inset-junction-start: overlap-join; row-rule-inset-cap-start: 2.5em; row-rule-inset-junction-end: overlap-join	40px 0px / overlap-join overlap-join
+row-rule-inset	row-rule-inset-junction-start: overlap-join; row-rule-inset-cap-end: overlap-join	0px overlap-join / overlap-join 0px
+row-rule-inset	row-rule-inset-cap-start: overlap-join; row-rule-inset-junction-start: overlap-join; row-rule-inset-junction-end: overlap-join; row-rule-inset-cap-end: overlap-join; writing-mode: vertical-rl	overlap-join
+row-rule-inset	row-rule-inset-cap-end: overlap-join; row-rule-inset-cap-start: 2.5em	40px overlap-join / 0px 0px
+row-rule-inset	row-rule-inset-junction-end: overlap-join	0px 0px / 0px overlap-join
+row-rule-inset-cap	row-rule-inset-cap-start: 2.5em; row-rule-inset-cap-end: overlap-join	40px overlap-join
+row-rule-inset-cap	row-rule-inset-cap: overlap-join; row-rule-inset-cap-end: overlap-join; row-rule-inset-cap-start: overlap-join	overlap-join
+row-rule-inset-cap		0px
+row-rule-inset-cap	row-rule-inset-cap-end: overlap-join; direction: rtl	0px overlap-join
+row-rule-inset-end	row-rule-inset-end: overlap-join; writing-mode: vertical-rl	overlap-join
+row-rule-inset-end	row-rule-inset-end: calc(1px + 2%)	calc(2% + 1px)
+row-rule-inset-end		0px
+row-rule-inset-end	row-rule-inset-end: calc(1px + 2%); row-rule-inset-junction-end: -5%; direction: rtl	
+row-rule-inset-junction	row-rule-inset-junction: 1px 2px; row-rule-inset-junction-start: overlap-join; row-rule-inset-junction-end: -5%; writing-mode: vertical-rl	overlap-join -5%
+row-rule-inset-junction	row-rule-inset-junction: -5%	-5%
+row-rule-inset-junction	row-rule-inset-junction: 1px	1px
+row-rule-inset-junction		0px
+row-rule-inset-junction	row-rule-inset-junction: overlap-join	overlap-join
+row-rule-inset-junction	row-rule-inset-junction: 1px 2px; row-rule-inset-junction-end: overlap-join	1px overlap-join
+row-rule-inset-junction	row-rule-inset-junction-start: overlap-join	overlap-join 0px
+row-rule-inset-junction	row-rule-inset-junction-end: overlap-join	0px overlap-join
+row-rule-inset-junction	row-rule-inset-junction-end: -5%	0px -5%
+row-rule-inset-junction	row-rule-inset-junction: 1px 2px; row-rule-inset-junction-start: overlap-join	overlap-join 2px
+row-rule-inset-start	row-rule-inset-start: overlap-join	overlap-join
+row-rule-inset-start	row-rule-inset-start: overlap-join; row-rule-inset-cap-start: 2.5em; writing-mode: vertical-rl	
+row-rule-inset-start		0px
+rule	rule: 0; row-rule-width: 1px, 2px	
+rule	writing-mode: vertical-rl	3px rgb(0, 0, 0)
+rule	rule: 1px solid red	1px solid rgb(255, 0, 0)
+rule	rule: 0	0px rgb(0, 0, 0)
+rule-break	rule-break: intersection	intersection
+rule-break	rule-break: none; direction: rtl	none
+rule-break	rule-break: intersection; row-rule-break: none	
+rule-break	rule-break: normal; writing-mode: vertical-rl	normal
+rule-color	rule-color: red,	rgb(255, 0, 0)
+rule-color	rule-color: red,; row-rule-color: red, blue	
+rule-color		rgb(0, 0, 0)
+rule-color	rule-color: red,; row-rule-color: red, blue; column-rule-color: red, blue	rgb(255, 0, 0), rgb(0, 0, 255)
+rule-color	rule-color: repeat(auto, red), blue; column-rule-color: repeat(auto, red), blue	repeat(auto, rgb(255, 0, 0)), rgb(0, 0, 255)
+rule-color	rule-color: light-dark(red, blue), repeat(1, red); column-rule-color: light-dark(red, blue), repeat(1, red)	rgb(255, 0, 0), repeat(1, rgb(255, 0, 0))
+rule-inset	rule-inset: 1px 2%; row-rule-inset-cap-end: overlap-join	
+rule-inset	rule-inset: 1px 2%	1px 2% / 1px 2%
+rule-inset	rule-inset: overlap-join 1px / 2px overlap-join	overlap-join 1px / 2px overlap-join
+rule-inset	column-rule-inset-cap-start: 0	0px
+rule-inset-cap	rule-inset-cap: 1px	1px
+rule-inset-cap	rule-inset-cap: -5%; row-rule-inset-cap-start: overlap-join; column-rule-inset-cap-end: abs(-1px); row-rule-inset-cap-end: overlap-join; column-rule-inset-cap-start: overlap-join	
+rule-inset-cap	column-rule-inset-cap-end: OVERLAP-JOIN; row-rule-inset-cap-end: overlap-join	0px overlap-join
+rule-inset-cap	rule-inset-cap: -5%	-5%
+rule-inset-cap		0px
+rule-inset-cap	rule-inset-cap: overlap-join 1%; row-rule-inset-cap-start: overlap-join	overlap-join 1%
+rule-inset-end	rule-inset-end: -5%; column-rule-inset-cap-end: OVERLAP-JOIN; row-rule-inset-junction-end: overlap-join; column-rule-inset-junction-end: -1px; row-rule-inset-cap-end: overlap-join	
+rule-inset-end	rule-inset-end: -5%	-5%
+rule-inset-end	rule-inset-end: overlap-join	overlap-join
+rule-inset-end		0px
+rule-inset-junction	rule-inset-junction: 1px	1px
+rule-inset-junction	rule-inset-junction: -5%; row-rule-inset-junction-start: overlap-join	
+rule-inset-junction	rule-inset-junction: overlap-join 1%; direction: rtl	overlap-join 1%
+rule-inset-junction		0px
+rule-inset-junction	rule-inset-junction: -5%	-5%
+rule-inset-junction	rule-inset-junction: overlap-join 1%; column-rule-inset-junction-end: overlap-join; row-rule-inset-junction-start: overlap-join; row-rule-inset-junction-end: overlap-join	overlap-join
+rule-inset-start	rule-inset-start: overlap-join; row-rule-inset-junction-start: overlap-join; column-rule-inset-cap-start: 0; column-rule-inset-junction-start: OVERLAP-JOIN	
+rule-inset-start	rule-inset-start: overlap-join	overlap-join
+rule-inset-start		0px
+rule-style	column-rule-style: repeat(auto, solid, double); row-rule-style: hidden,	
+rule-style		none
+rule-style	rule-style: dotted, solid	dotted, solid
+rule-style	rule-style: repeat(auto, solid, double); direction: rtl	repeat(auto, solid, double)
+rule-style	rule-style: dotted, solid; column-rule-style: hidden,; row-rule-style: hidden,	hidden
+rule-visibility-items		normal
+rule-visibility-items	rule-visibility-items: all	all
+rule-visibility-items	rule-visibility-items: all; column-rule-visibility-items: around	
+rule-visibility-items	rule-visibility-items: around	around
+rule-width		3px
+rule-width	rule-width: repeat(3, 1px)	repeat(3, 1px)
+rule-width	rule-width: repeat(3, 1px); row-rule-width: 1px, 2px	
+rule-width	row-rule-width: 1px, 2px; column-rule-width: 1px, 2px	1px, 2px
+scroll-margin	writing-mode: vertical-rl	0px
+scroll-margin	scroll-margin: 1px 2px 3px 4px; scroll-margin-bottom: 0px	1px 2px 0px 4px
+scroll-margin	scroll-margin: 1px 2px 3px 4px	1px 2px 3px 4px
+scroll-margin	scroll-margin: 1px 2px 3px 4px; scroll-margin-top: mod(5px, 3px); scroll-margin-bottom: 0px	2px 2px 0px 4px
+scroll-margin	scroll-margin-top: mod(5px, 3px)	2px 0px 0px
+scroll-margin	scroll-margin: 1px 2px 3px 4px; scroll-margin-top: mod(5px, 3px)	2px 2px 3px 4px
+scroll-margin-block		0px
+scroll-margin-block	scroll-margin-block-start: 1px	1px 0px
+scroll-margin-inline	scroll-margin-inline: calc(1px - (2px + 3em)); direction: rtl	-49px
+scroll-margin-inline		0px
+scroll-margin-inline	scroll-margin-inline: 1rem	16px
+scroll-padding	scroll-padding: auto auto 1px; scroll-padding-left: auto	auto auto 1px
+scroll-padding	scroll-padding: auto auto 1px; scroll-padding-left: calc(infinity * 1px)	auto auto 1px 3.35544e+07px
+scroll-padding	scroll-padding-right: auto	auto
+scroll-padding	scroll-padding-bottom: auto; scroll-padding-right: 1e10px	auto 3.35544e+07px auto auto
+scroll-padding	scroll-padding: auto auto 1px; scroll-padding-top: auto; scroll-padding-right: 1e10px	auto 3.35544e+07px 1px auto
+scroll-padding	scroll-padding-left: calc(infinity * 1px); scroll-padding-top: auto	auto auto auto 3.35544e+07px
+scroll-padding	scroll-padding-top: min(1px, 2em); scroll-padding-bottom: auto; scroll-padding-left: auto	1px auto auto
+scroll-padding	scroll-padding: auto auto 1px; scroll-padding-right: 1e10px; scroll-padding-bottom: auto; scroll-padding-top: min(1px, 2em)	1px 3.35544e+07px auto auto
+scroll-padding-block	scroll-padding-block: clamp(1px, 2px, 3px); scroll-padding-block-end: auto; scroll-padding-block-start: auto	auto
+scroll-padding-block	scroll-padding-block: 0; scroll-padding-block-end: calc(1px + 2%); scroll-padding-block-start: auto	auto calc(2% + 1px)
+scroll-padding-block	scroll-padding-block: 0	0px
+scroll-padding-block	scroll-padding-block: clamp(1px, 2px, 3px)	2px
+scroll-padding-block	scroll-padding-block: clamp(1px, 2px, 3px); scroll-padding-block-end: calc(1px + 2%); writing-mode: vertical-rl	2px calc(2% + 1px)
+scroll-padding-block	scroll-padding-block: clamp(1px, 2px, 3px); scroll-padding-block-start: auto	auto 2px
+scroll-padding-block	scroll-padding-block: clamp(1px, 2px, 3px); scroll-padding-block-end: auto	2px auto
+scroll-padding-block	scroll-padding-block: 0; scroll-padding-block-end: calc(1px + 2%)	0px calc(2% + 1px)
+scroll-padding-inline	scroll-padding-inline: auto	auto
+scroll-padding-inline	scroll-padding-inline: 1e10px; scroll-padding-inline-start: round(3.7px, 1px); writing-mode: vertical-rl	4px 3.35544e+07px
+scroll-padding-inline	scroll-padding-inline: 1e10px	3.35544e+07px
+scroll-padding-inline	scroll-padding-inline: auto; scroll-padding-inline-start: round(3.7px, 1px)	4px auto
+scroll-padding-inline	scroll-padding-inline: auto; scroll-padding-inline-end: auto; scroll-padding-inline-start: min(1px, 2em)	1px auto
+scroll-padding-inline	scroll-padding-inline: 1e10px; scroll-padding-inline-start: min(1px, 2em)	1px 3.35544e+07px
+scroll-padding-inline	scroll-padding-inline: 1e10px; scroll-padding-inline-start: auto	auto 3.35544e+07px
+scroll-padding-inline	scroll-padding-inline: 1e10px; scroll-padding-inline-end: auto	3.35544e+07px auto
+scroll-timeline	scroll-timeline: none; scroll-timeline-axis: inline	none inline
+scroll-timeline	scroll-timeline: --a block; scroll-timeline-axis: inline	--a inline
+scroll-timeline	scroll-timeline: none	none
+scroll-timeline	scroll-timeline: --a block; direction: rtl	--a
+scroll-timeline	scroll-timeline: none x	none x
+scroll-timeline	scroll-timeline: --a x, --b	--a x, --b
+scroll-timeline	scroll-timeline: --a x, --b; scroll-timeline-axis: block; writing-mode: vertical-rl	--a, --b
+scroll-timeline	scroll-timeline: none x; scroll-timeline-axis: x, y	
+text-box	text-box: text text	text
+text-box		normal
+text-box	text-box-trim: trim-start	trim-start
+text-box	text-box: text alphabetic trim-both	text alphabetic
+text-box	text-box: cap alphabetic	cap alphabetic
+text-box	text-box: auto; text-box-trim: trim-both	trim-both
+text-box	text-box-trim: trim-both; text-box-edge: ex text	ex text
+text-box	text-box: none; text-box-trim: trim-end	trim-end
+text-box	text-box-edge: text text; direction: rtl	none text
+text-box	text-box-edge: cap alphabetic	none cap alphabetic
+text-decoration	text-decoration: red; text-decoration-style: dotted; text-decoration-line: none; text-decoration-thickness: auto	dotted rgb(255, 0, 0)
+text-decoration	text-decoration: line-through from-font dotted blue	line-through from-font dotted rgb(0, 0, 255)
+text-decoration	text-decoration-line: overline underline	underline overline
+text-decoration	text-decoration: underline red; text-decoration-color: sienna; text-decoration-thickness: auto; text-decoration-line: grammar-error	grammar-error rgb(160, 82, 45)
+text-decoration	text-decoration: underline red; text-decoration-style: double	underline double rgb(255, 0, 0)
+text-decoration	text-decoration: red	rgb(255, 0, 0)
+text-decoration	text-decoration: spelling-error; text-decoration-thickness: auto; text-decoration-line: none; text-decoration-style: double; text-decoration-color: sienna	double rgb(160, 82, 45)
+text-decoration		none
+text-decoration	text-decoration-line: none; text-decoration-thickness: from-font; text-decoration-color: floralwhite	from-font rgb(255, 250, 240)
+text-decoration	text-decoration: solid; text-decoration-color: sienna	rgb(160, 82, 45)
+text-emphasis	text-emphasis-style: open circle; text-emphasis-color: oklab(.5 .1 .1)	open circle oklab(0.5 0.1 0.1)
+text-emphasis	text-emphasis: dot red; text-emphasis-color: violet	dot rgb(238, 130, 238)
+text-emphasis	text-emphasis-color: color-mix(in srgb, red, blue)	none color(srgb 0.5 0 0.5)
+text-emphasis	text-emphasis: red filled circle; text-emphasis-style: none	none rgb(255, 0, 0)
+text-emphasis	text-emphasis: mediumaquamarine	none rgb(102, 205, 170)
+text-emphasis	text-emphasis-color: darkred	none rgb(139, 0, 0)
+text-emphasis	text-emphasis: dot; text-emphasis-style: sesame filled	sesame rgb(0, 0, 0)
+text-emphasis	text-emphasis-color: color-mix(in srgb, red, blue); text-emphasis-style: dot; direction: rtl	dot color(srgb 0.5 0 0.5)
+text-emphasis	text-emphasis: red; text-emphasis-style: open	open dot rgb(255, 0, 0)
+text-emphasis	text-emphasis-style: none	none rgb(0, 0, 0)
+text-wrap	text-wrap: balance	balance
+text-wrap	text-wrap: nowrap; direction: rtl	nowrap
+text-wrap		wrap
+text-wrap	text-wrap: balance; text-wrap-style: pretty	pretty
+text-wrap	text-wrap: pretty nowrap	nowrap pretty
+text-wrap	text-wrap: stable wrap; text-wrap-mode: nowrap	nowrap stable
+timeline-trigger	timeline-trigger: --a	--a
+timeline-trigger	timeline-trigger: --a / auto normal; timeline-trigger-active-range-start: contain calc(0%)	--a / contain normal
+timeline-trigger		none
+timeline-trigger	timeline-trigger: --a cover / contain 5% 10%	--a cover / contain 5% 10%
+timeline-trigger	timeline-trigger: --a, --b view(); timeline-trigger-source: scroll(nearest block)	--a scroll(), --b scroll()
+timeline-trigger	timeline-trigger: --a --b	--a --b
+timeline-trigger	timeline-trigger: --a none; writing-mode: vertical-rl	--a none
+timeline-trigger	timeline-trigger: --a / auto normal; writing-mode: vertical-rl	--a / auto normal
+timeline-trigger	timeline-trigger: --a, --b view()	--a, --b view()
+timeline-trigger-activation-range	timeline-trigger-activation-range: cover, entry 5% 10px; timeline-trigger-activation-range-end: contain calc(0%)	
+timeline-trigger-activation-range	direction: rtl	normal
+timeline-trigger-activation-range	timeline-trigger-activation-range: cover, entry 5% 10px	cover, entry 5% 10px
+timeline-trigger-activation-range	timeline-trigger-activation-range: cover, entry 5% 10px; timeline-trigger-activation-range-end: contain calc(0%); timeline-trigger-activation-range-start: entry	entry contain 0%
+timeline-trigger-activation-range	timeline-trigger-activation-range: entry 10% exit 20%; writing-mode: vertical-rl	entry 10% exit 20%
+timeline-trigger-activation-range	timeline-trigger-activation-range: normal normal; timeline-trigger-activation-range-start: entry-crossing; writing-mode: vertical-rl	entry-crossing normal
+timeline-trigger-activation-range	timeline-trigger-activation-range-start: entry	entry normal
+timeline-trigger-activation-range	timeline-trigger-activation-range: normal normal; timeline-trigger-activation-range-end: contain calc(0%)	normal contain 0%
+timeline-trigger-activation-range	timeline-trigger-activation-range: entry 10% exit 20%; timeline-trigger-activation-range-end: 0%	entry 10% 0%
+timeline-trigger-activation-range	timeline-trigger-activation-range: entry 10% exit 20%; timeline-trigger-activation-range-start: entry	entry exit 20%
+timeline-trigger-active-range		auto
+timeline-trigger-active-range	timeline-trigger-active-range-end: 100%; timeline-trigger-active-range-start: exit-crossing 20px	exit-crossing 20px 100%
+timeline-trigger-active-range	timeline-trigger-active-range: cover auto; timeline-trigger-active-range-end: contain calc(100%); direction: rtl	cover contain
+timeline-trigger-active-range	timeline-trigger-active-range: 10% 20%	10% 20%
+timeline-trigger-active-range	timeline-trigger-active-range: cover; timeline-trigger-active-range-end: cover 0%	cover cover 0%
+timeline-trigger-active-range	timeline-trigger-active-range: cover auto; timeline-trigger-active-range-start: exit-crossing 20px; timeline-trigger-active-range-end: 0	exit-crossing 20px 0px
+timeline-trigger-active-range	timeline-trigger-active-range: 10px	10px
+timeline-trigger-active-range	timeline-trigger-active-range: auto; timeline-trigger-active-range-end: 100%; timeline-trigger-active-range-start: contain calc(100%)	contain 100% 100%
+timeline-trigger-active-range	timeline-trigger-active-range: 10% 20%; timeline-trigger-active-range-end: cover 0%; writing-mode: vertical-rl	10% cover 0%
+timeline-trigger-active-range	timeline-trigger-active-range: cover	cover
+transition	transition: SWASH; transition-timing-function: linear(0, 1 50%, 0.5 20%, 1)	SWASH linear(0 0%, 1 50%, 0.5 50%, 1 100%)
+transition	transition: --a 1s; transition-property: mark; transition-delay: 0s; transition-duration: calc(1s * 2)	mark 2s
+transition	transition: stacked-fractions; transition-behavior: allow-discrete; direction: rtl	stacked-fractions allow-discrete
+transition	transition: stacked-fractions; transition-timing-function: linear(0, 1 50%, 0.5 20%, 1); transition-delay: 0s; transition-property: -webkit-transform	-webkit-transform linear(0 0%, 1 50%, 0.5 50%, 1 100%)
+transition	transition: all 1s	1s
+transition	transition: --a 1s; transition-duration: calc(1s * 2); transition-behavior: allow-discrete; transition-property: --A	--A 2s allow-discrete
+transition	transition: color 1s steps(2)	color 1s steps(2)
+transition	transition: color -1s	color 0s -1s
+transition	transition: 1s; transition-delay: 1S	1s 1s
+transition	transition-property: COLOR	color
+view-timeline	view-timeline: --a 10px; view-timeline-axis: inline	--a inline 10px
+view-timeline		none
+view-timeline	view-timeline-inset: calc(1px + 1%); view-timeline-axis: inline	none inline calc(1% + 1px)
+view-timeline	view-timeline: --a 10px y	--a y 10px
+view-timeline	view-timeline: --a auto auto; view-timeline-inset: 10px 20%; direction: rtl	--a 10px 20%
+view-timeline	view-timeline: --a auto auto; view-timeline-axis: inline; view-timeline-inset: 10px 20%	--a inline 10px 20%
+view-timeline	view-timeline: --a auto auto; view-timeline-axis: inline	--a inline
+view-timeline	view-timeline-inset: auto auto; view-timeline-axis: inline; writing-mode: vertical-rl	none inline
+view-timeline	view-timeline: --a auto auto	--a
+view-timeline	view-timeline: --a 10px	--a 10px
+white-space		normal
+white-space	text-wrap-mode: nowrap; white-space-collapse: preserve-breaks	preserve-breaks nowrap
+white-space	white-space: pre	pre
+white-space	white-space: break-spaces	break-spaces
+white-space	white-space: wrap preserve-breaks	pre-line
+white-space	white-space: nowrap	nowrap
+white-space	white-space: pre-wrap	pre-wrap
+white-space	white-space: break-spaces nowrap	break-spaces nowrap

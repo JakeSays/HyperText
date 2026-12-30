@@ -7,7 +7,6 @@ using Std.Html.Layout.Styles;
 using Std.Html.Painting.Display;
 using Std.Html.Painting.Geometry;
 using Std.Html.Painting.Images;
-using Std.Html.Painting.Pages;
 using Std.Html.Style;
 
 namespace Std.Html.Painting.Backgrounds;

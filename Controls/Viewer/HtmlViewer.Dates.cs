@@ -34,7 +34,7 @@ public sealed partial class HtmlViewer
         var previousEditor = _dateEditor;
         _dateEditor = field is null
             ? null
-            : new DateEditor(field, FieldLabels.Texts);
+            : new DateEditor(field, FieldLabels);
         previousEditor?.Complete();
         ShowDatePart();
     }

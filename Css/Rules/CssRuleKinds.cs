@@ -46,4 +46,16 @@ internal static class CssRuleKinds
             _ => null,
         };
     }
+
+    // Whether the block of the rule contains descriptors instead of properties
+    public static bool HasDescriptors(CssRuleKind kind)
+    {
+        return kind is
+            CssRuleKind.FontFace or
+            CssRuleKind.FontPaletteValues or
+            CssRuleKind.CounterStyle or
+            CssRuleKind.Property or
+            CssRuleKind.ViewTransition or
+            CssRuleKind.Function;
+    }
 }

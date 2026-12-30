@@ -5,9 +5,11 @@ using Std.Html.Css.Rules;
 
 namespace Std.Html.Fuzzer.Styles;
 
-// Parses the input as a style sheet and as an attribute "style", and checks the results.
+// Parses the input as a style sheet and as an attribute "style", changes its rules, and checks the results.
 internal sealed class StyleCase : FuzzCase
 {
+    private const int MaximumChangedLength = 4000;
+
     private readonly CssParserContext _context;
 
     // Whether to read the result a second time. It can have more functions inside of each other than the input, so a small limit would remove
@@ -48,6 +50,12 @@ internal sealed class StyleCase : FuzzCase
             var inlineText = StyleSheetWriter.Write(inlineStyle);
             problem = comparer.FindProblem(sheetText, StyleSheetWriter.Write(CssStyleSheet.Parse(sheetText, _context).Rules))
                 ?? comparer.FindProblem(inlineText, StyleSheetWriter.Write(new CssRuleParser(inlineText, _context).ReadInlineStyle()));
+        }
+
+        // Every change reads the text again, so a large one would need too much time.
+        if (text.Length < MaximumChangedLength)
+        {
+            problem ??= new SheetChangeValidator(Number, _context, _checksText).FindProblem(text);
         }
 
         // The parser cannot stop by itself.

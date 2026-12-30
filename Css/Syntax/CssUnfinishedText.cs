@@ -91,7 +91,7 @@ internal static class CssUnfinishedText
         return kind switch
         {
             CssTokenKind.String when token.Length == 1 || token[^1] != token[0] || EndsWithBackslash(token[..^1]) => token[..1].ToString(),
-            CssTokenKind.Url when token[^1] is not ')' || EndsWithBackslash(token[..^1]) => ")",
+            CssTokenKind.Url or CssTokenKind.BadUrl when token[^1] is not ')' || EndsWithBackslash(token[..^1]) => ")",
             CssTokenKind.Comment when token.Length < "/**/".Length || !token.EndsWith("*/") => "*/",
             _ => "",
         };

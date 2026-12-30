@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Immutable;
-using Std.Html.Css.Colors;
 using Std.Html.Css.Selectors;
 using Std.Html.Dom;
 using Std.Html.Dom.Elements;
@@ -466,8 +465,7 @@ internal sealed partial class LayoutTreeBuilder
                 return;
             }
 
-            // The value always has the form "#rrggbb".
-            if (CssColor.FindHexadecimal(input.Value.AsSpan(1)) is { } color)
+            if (FieldColors.Find(input.Value) is { } color)
             {
                 swatchStyle = _tree.Styles.CreateFilled(swatchStyle, color);
             }

@@ -6,6 +6,7 @@ using Avalonia.Headless;
 using Avalonia.Media;
 using Avalonia.Threading;
 using Std.Html.Controls.Printing;
+using Std.Html.Painting.Printing;
 using Xunit;
 
 namespace Std.Html.Controls.Tests.Printing;
@@ -73,7 +74,7 @@ public sealed class PrintPreviewTests
     {
         return TestApplication.Run(async () =>
         {
-            var options = new PrintOptions { PaperSize = new PaperSize(100, 100), Margins = default(Thickness) };
+            var options = new PrintOptions { PaperSize = new PaperSize(100, 100), Margins = new PageMargins(0) };
             var preview = new PrintPreview
             {
                 Document = await PaginatedDocument.Create(new PrintableDocument(Markup), options, TestContext.Current.CancellationToken),

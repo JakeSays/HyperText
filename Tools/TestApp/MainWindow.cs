@@ -19,6 +19,8 @@ using Std.Html.Controls.Fields;
 using Std.Html.Controls.Html;
 using Std.Html.Controls.Viewer;
 using Std.Html.Editing.Email;
+using Std.Html.Painting;
+using Std.Html.Painting.Loading;
 using Std.Html.TestApp.Editor;
 using Std.Html.TestApp.Messages;
 using Std.Html.TestApp.Printing;

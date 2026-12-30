@@ -3,7 +3,6 @@ using System.Collections.Immutable;
 using System.Numerics;
 using Std.Html.Painting.Filters;
 using Std.Html.Painting.Geometry;
-using Std.Html.Painting.Pages;
 using Std.Html.Painting.Skia;
 
 namespace Std.Html.Painting.Display;
@@ -55,7 +54,7 @@ internal sealed class DisplayListBuilder
     // Whether the limits allow to draw a list once more.
     public bool AllowsCopy(DisplayList list)
     {
-        if (_innerShapeCount + list.ShapeCount > _limits.MaximumShapeCount)
+        if (_innerShapeCount + list.ShapeCount > _limits.MaximumSvgShapeCount)
         {
             return false;
         }
@@ -68,7 +67,7 @@ internal sealed class DisplayListBuilder
     {
         if (step.InnerDrawing is { } drawing)
         {
-            if (_innerShapeCount + drawing.ShapeCount > _limits.MaximumShapeCount || drawing.Depth >= _limits.MaximumImageDepth)
+            if (_innerShapeCount + drawing.ShapeCount > _limits.MaximumSvgShapeCount || drawing.Depth >= _limits.MaximumSvgImageDepth)
             {
                 return;
             }
@@ -208,7 +207,7 @@ internal sealed class DisplayListBuilder
     // The filter changes the next steps after they are complete. It counts like the shapes of an image.
     public void BeginFilter(PaintFilter filter)
     {
-        if (_innerShapeCount + filter.Weight > _limits.MaximumShapeCount)
+        if (_innerShapeCount + filter.Weight > _limits.MaximumSvgShapeCount)
         {
             BeginLayer(1);
             return;
@@ -221,7 +220,7 @@ internal sealed class DisplayListBuilder
     // The next steps are on top of a changed copy of everything that is below them.
     public void BeginLayer(float opacity, PaintBlendMode blendMode, Backdrop backdrop)
     {
-        if (_innerShapeCount + backdrop.Filter.Weight > _limits.MaximumShapeCount)
+        if (_innerShapeCount + backdrop.Filter.Weight > _limits.MaximumSvgShapeCount)
         {
             BeginLayer(opacity, blendMode);
             return;

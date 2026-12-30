@@ -94,13 +94,13 @@ internal sealed class DocumentPainter
 
     // The fragment is the result of the layout for the whole page. The size is that of the visible page, which can be larger than
     // the window.
-    public static DisplayList Paint(LayoutTree tree, BoxFragment page, SvgScene shapes, PhysicalSize pageSize)
+    public static DisplayList Paint(LayoutTree tree, BoxFragment page, SvgScene shapes, PhysicalSize pageSize, PaintColor? paperColor = null)
     {
         var painter = new DocumentPainter(tree, shapes, new DisplayListBuilder(shapes.Limits));
         var pageRect = new PhysicalRect(default, pageSize);
         if (!tree.IsImage)
         {
-            painter.DrawPaper(tree.Document, pageRect);
+            painter._list.Fill(PaintRect.Snap(pageRect), new SolidFill(paperColor ?? FindPaperColor(tree.Document)), default);
         }
 
         // The colors of the document never mix with what is behind the whole page.
@@ -246,17 +246,16 @@ internal sealed class DocumentPainter
             : root;
     }
 
-    // The color behind everything. A document with a dark design relies on a dark one.
-    private void DrawPaper(Document document, PhysicalRect pageRect)
+    // The usual color behind everything. A document with a dark design relies on a dark one.
+    private static PaintColor FindPaperColor(Document document)
     {
         const uint White = 0xFFFFFFFF;
         const uint Dark = 0xFF121212;
         var isDark = document.DocumentElement?.RenderingData is ElementStyle { Style.IsDark: true };
-        var usualColor = isDark
+        var color = isDark
             ? Dark
             : White;
-        var color = CssColor.CreateFromBytes(usualColor);
-        _list.Fill(PaintRect.Snap(pageRect), new SolidFill(PaintColor.Create(color)), default);
+        return PaintColor.Create(CssColor.CreateFromBytes(color));
     }
 
     private void DrawPageBackground(BoxFragment page, PhysicalRect pageRect)

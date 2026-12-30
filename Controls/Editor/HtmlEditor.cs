@@ -13,6 +13,7 @@ using Std.Html.Editing.Commands;
 using Std.Html.Editing.Formats;
 using Std.Html.Editing.History;
 using Std.Html.Editing.State;
+using Std.Html.Painting.Loading;
 
 namespace Std.Html.Controls.Editor;
 

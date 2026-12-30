@@ -27,6 +27,8 @@ internal sealed class SvgImage : SvgNode
         ? null
         : _bounds;
 
+    public override PaintRect Place => _bounds;
+
     // The content is null if the host has not delivered the file yet.
     public SvgImage(SvgImageElement element, ComputedStyle style, Vector2 viewport, SvgContainer? parent, ReplacedContent? content)
         : base(element, style, viewport, parent)

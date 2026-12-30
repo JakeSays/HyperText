@@ -60,6 +60,9 @@ internal abstract class SvgNode
     // The same with the lines
     public virtual PaintRect? StrokeBounds => FillBounds;
 
+    // The same as the first one for "getBoundingClientRect". A shape with a size of zero also has a place.
+    public virtual PaintRect Place => FillBounds ?? default;
+
     public bool IsVisible => Style.Text.Visibility is CssValueKeyword.Visible;
 
     protected SvgNode(SvgElement element, ComputedStyle style, Vector2 viewport, SvgContainer? parent)
@@ -110,8 +113,8 @@ internal abstract class SvgNode
     {
         return box switch
         {
-            CssValueKeyword.PaddingBox or CssValueKeyword.ContentBox or CssValueKeyword.FillBox => FillBounds ?? default,
-            CssValueKeyword.MarginBox or CssValueKeyword.BorderBox or CssValueKeyword.StrokeBox => StrokeBounds ?? default,
+            CssValueKeyword.PaddingBox or CssValueKeyword.ContentBox or CssValueKeyword.FillBox => Place,
+            CssValueKeyword.MarginBox or CssValueKeyword.BorderBox or CssValueKeyword.StrokeBox => StrokeBounds ?? Place,
             CssValueKeyword.ViewBox => new PaintRect(0, 0, Viewport.X, Viewport.Y),
             _ => throw new ArgumentOutOfRangeException(nameof(box), box, "The box is not defined."),
         };

@@ -7,6 +7,7 @@ using Std.Html.Dom;
 using Std.Html.Dom.Elements;
 using Std.Html.Dom.Forms;
 using Std.Html.Style;
+using Std.Html.Style.Values;
 using InputElement = Std.Html.Dom.Elements.InputElement;
 
 namespace Std.Html.Controls.Viewer;
@@ -50,7 +51,7 @@ public sealed partial class HtmlViewer
         });
     }
 
-    // The suggestions of the message that are complete colors
+    // The suggestions of the message, in the form for the value of the field
     private static ImmutableArray<string> FindSuggestedColors(InputElement field)
     {
         var colors = ImmutableArray.CreateBuilder<string>();
@@ -58,10 +59,9 @@ public sealed partial class HtmlViewer
         {
             foreach (var element in list.Options)
             {
-                if (element is OptionElement { IsActuallyDisabled: false } option
-                    && FieldRules.Sanitize(FieldKind.Color, option.Value).Equals(option.Value, StringComparison.OrdinalIgnoreCase))
+                if (element is OptionElement { IsActuallyDisabled: false } option && FieldColors.Find(option.Value) is not null)
                 {
-                    colors.Add(option.Value);
+                    colors.Add(FieldColors.Format(field, option.Value));
                 }
             }
         }
@@ -106,7 +106,7 @@ public sealed partial class HtmlViewer
         }
 
         var initialValue = field.Value;
-        var popup = new ColorPopup(this, bounds, initialValue, FindSuggestedColors(field), FieldLabels);
+        var popup = new ColorPopup(this, bounds, initialValue, field.AllowsTransparency, FindSuggestedColors(field), FieldLabels);
         popup.ValueChanged += (_, _) => UseField(() =>
         {
             field.ChangeValueByUser(popup.Value);

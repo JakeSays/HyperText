@@ -1,8 +1,13 @@
 using System;
+using System.Drawing;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Layout;
 using Avalonia.Media;
+using Std.Html.Painting.Printing;
+using Brushes = Avalonia.Media.Brushes;
+using Pen = Avalonia.Media.Pen;
+using Size = Avalonia.Size;
 
 namespace Std.Html.Controls.Printing;
 
@@ -215,7 +220,7 @@ public sealed class PrintPreview : Control
     }
 
     // The pages are in the middle of the preview.
-    private Rect CreatePageBounds(Size size, double top)
+    private Rect CreatePageBounds(SizeF size, double top)
     {
         var width = size.Width * Zoom;
         return new Rect(Math.Max(Spacing, (Bounds.Width - width) / 2), top, width, size.Height * Zoom);

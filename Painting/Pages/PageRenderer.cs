@@ -88,6 +88,9 @@ internal sealed class PageRenderer : IDisposable
     // The colors for a document that lacks a dark design, or null to show such a document in its own colors
     public DarkPalette? DarkPalette { get; set; }
 
+    // The color behind the document, or null for the usual one, which depends on its design
+    public PaintColor? PaperColor { get; set; }
+
     // The look of the scroll bars in the page. Those of the window belong to the caller.
     public ScrollbarKind ScrollbarKind
     {
@@ -252,6 +255,14 @@ internal sealed class PageRenderer : IDisposable
         _tree = null;
     }
 
+    // Whether the document or its styles have changed since the last layout. This brings the styles up to date.
+    public bool IsOutdated(CancellationToken cancellationToken)
+    {
+        Images.CancellationToken = cancellationToken;
+        FindChanges(cancellationToken);
+        return _tree is null || _isTreeOutdated;
+    }
+
     // Does everything that is necessary for the window with this size. The background covers at least the second size. Both are in
     // pixels of the screen.
     public RenderedPage Render(PhysicalSize window, PhysicalSize background, CancellationToken cancellationToken = default)
@@ -290,7 +301,7 @@ internal sealed class PageRenderer : IDisposable
         var size = PageMeasurer.Measure(root);
         var visibleSize = new PhysicalSize(LayoutUnit.Max(background.Width, size.Width), LayoutUnit.Max(background.Height, size.Height));
         cancellationToken.ThrowIfCancellationRequested();
-        var list = DocumentPainter.Paint(tree, root, shapes, visibleSize);
+        var list = DocumentPainter.Paint(tree, root, shapes, visibleSize, PaperColor);
         BackdropMap? backdrops = null;
         if (DarkPalette is { } palette && !HasDarkDesign())
         {
@@ -307,8 +318,8 @@ internal sealed class PageRenderer : IDisposable
         return new PhysicalOffset(LayoutUnit.Max(position.Left, LayoutUnit.Zero), LayoutUnit.Max(position.Top, LayoutUnit.Zero));
     }
 
-    // The boxes for the current state of the document
-    private LayoutTree UpdateTree(CancellationToken cancellationToken)
+    // Remembers whether the boxes are still right for the current state of the document.
+    private void FindChanges(CancellationToken cancellationToken)
     {
         if (UpdateStyles(cancellationToken) is not StyleChange.None || _document.ChangeCount != _changeCount)
         {
@@ -316,6 +327,12 @@ internal sealed class PageRenderer : IDisposable
         }
 
         _changeCount = _document.ChangeCount;
+    }
+
+    // The boxes for the current state of the document
+    private LayoutTree UpdateTree(CancellationToken cancellationToken)
+    {
+        FindChanges(cancellationToken);
         if (_tree is null)
         {
             _tree = new LayoutTree(_engine, _fonts, Images, cancellationToken, keepsBoxes: true, texts: Texts)
@@ -375,8 +392,13 @@ internal sealed class PageRenderer : IDisposable
     }
 
     // Renders an SVG file that is an image of another page. The window has whole pixels, in contrast to the image. The scale tells how much the other page
-    // distorts the result. Everything outside of the drawing is transparent.
-    public DisplayList RenderImage(PhysicalSize window, PhysicalSize imageSize, SvgFileView view, Vector2 scale, CancellationToken cancellationToken)
+    // distorts the result. Everything outside the drawing is transparent.
+    public DisplayList RenderImage(
+        PhysicalSize window,
+        PhysicalSize imageSize,
+        SvgFileView view,
+        Vector2 scale,
+        CancellationToken cancellationToken)
     {
         Images.CancellationToken = cancellationToken;
         LayoutTree tree;
@@ -466,7 +488,12 @@ internal sealed class PageRenderer : IDisposable
     {
         // The background of the other document also fills the page behind the header, and it can be dark.
         const string StyleSheet = "html { background: white }";
-        var styles = new StyleEngine(header, _environment, _limits.Styles, _limits.StyleSheets, ImageDecoder.Formats);
+        var styles = new StyleEngine(
+            header,
+            _environment,
+            _limits.Styles,
+            _limits.StyleSheets,
+            ImageDecoder.Formats);
         styles.ChangeUserSheet(StyleSheet);
         styles.Update(cancellationToken);
         return styles;
@@ -479,7 +506,11 @@ internal sealed class PageRenderer : IDisposable
 
     private SkiaFontProvider CreateFonts()
     {
-        return new SkiaFontProvider(_fontSettings, _fontRendering, _webFonts, maximumCachedLength: _limits.MaximumCachedTextLength);
+        return new SkiaFontProvider(
+            _fontSettings,
+            _fontRendering,
+            _webFonts,
+            maximumCachedLength: _limits.MaximumCachedTextLength);
     }
 
     // The sizes of characters belong to the settings, because units such as "ex" depend on them.

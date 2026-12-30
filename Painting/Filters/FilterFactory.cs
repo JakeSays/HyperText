@@ -108,7 +108,7 @@ internal static class FilterFactory
         }
 
         var filter = result.GetFilter(false);
-        return filter is not null && (filter.Weight > scene.Limits.MaximumShapeCount || filter.Depth > scene.Limits.MaximumFilterDepth)
+        return filter is not null && (filter.Weight > scene.Limits.MaximumSvgShapeCount || filter.Depth > scene.Limits.MaximumFilterDepth)
             ? null
             : filter;
     }

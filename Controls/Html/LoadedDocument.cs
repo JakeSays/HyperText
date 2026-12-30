@@ -66,7 +66,7 @@ internal sealed class LoadedDocument : IDisposable
             settings.CreateEnvironment(_measurer),
             settings.Fonts,
             settings.FontRendering,
-            limits.CreateRenderingLimits())
+            limits)
         {
             DarkPalette = settings.DarkPalette,
             ScrollbarKind = settings.ScrollbarKind,

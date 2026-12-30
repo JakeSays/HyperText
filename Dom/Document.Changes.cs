@@ -45,6 +45,20 @@ public sealed partial class Document
         _observers = _observers.Remove(observer);
     }
 
+    internal bool HasObserver<TObserver>()
+        where TObserver : DocumentObserver
+    {
+        foreach (var observer in _observers)
+        {
+            if (observer is TObserver)
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
     /// <summary>Creates a live range at the start of the document.</summary>
     /// <returns>The range.</returns>
     public DomRange CreateRange()

@@ -3,9 +3,9 @@ using System.Collections.Generic;
 using System.Threading.Tasks;
 using Avalonia;
 using Std.Html.Controls.Editor;
-using Std.Html.Controls.Html;
 using Std.Html.Editing.Email;
 using Std.Html.Editing.Formats;
+using Std.Html.Painting.Loading;
 
 namespace Std.Html.Controls.Email;
 

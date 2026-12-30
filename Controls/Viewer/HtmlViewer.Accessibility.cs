@@ -36,7 +36,7 @@ public sealed partial class HtmlViewer
             // Only a complete date in the form of HTML is possible.
             if (value.Length == 0 || date.FindMoment(value) is not null)
             {
-                UseField(() => new DateEditor(date, FieldLabels.Texts).Replace(value));
+                UseField(() => new DateEditor(date, FieldLabels).Replace(value));
             }
         }
         else if (field is TextFieldElement text && FieldText.IsTextField(text))

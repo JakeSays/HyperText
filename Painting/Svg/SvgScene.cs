@@ -58,7 +58,7 @@ internal sealed class SvgScene
         Limits = limits;
         Paper = paper;
         References = new SvgReferenceFinder(this);
-        Budget = new ShapeBudget(limits.MaximumShapeCount);
+        Budget = new ShapeBudget(limits.MaximumSvgShapeCount);
         _cycles = new SvgCycleFinder(this);
         Patterns = new SvgPatterns(this);
     }

@@ -4,6 +4,7 @@ using Std.Html.Dom;
 using Std.Html.Fuzzer;
 using Std.Html.Layout.Boxes;
 using Std.Html.Layout.Geometry;
+using Std.Html.Painting;
 using Std.Html.Painting.Fonts;
 using Std.Html.Painting.Layers;
 using Std.Html.Painting.Pages;

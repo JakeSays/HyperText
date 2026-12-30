@@ -40,13 +40,19 @@ internal sealed partial class CssRuleParser
     private readonly string _text;
     private readonly CssTokenStream _stream;
     private readonly CssParserContext _context;
-    private readonly CssNamespaces _namespaces = new();
+    private readonly CssNamespaces _namespaces;
     private readonly CssDeclarationParser _declarations;
     private readonly CssDescriptorParser _descriptors;
     private readonly CssValueReader _values;
 
-    public CssRuleParser(string text, CssParserContext context)
+    // Receives all declarations with their places, in the order of the text, or null if nobody needs them
+    private readonly List<CssDeclarationSource>? _sources;
+
+    // The namespaces are those that the text can already use. A rule "@namespace" in the text adds another one to them.
+    public CssRuleParser(string text, CssParserContext context, List<CssDeclarationSource>? sources = null, CssNamespaces? namespaces = null)
     {
+        _sources = sources;
+        _namespaces = namespaces ?? new CssNamespaces();
         _text = text;
         _stream = new CssTokenStream(text, 0, context.Options, []);
         _context = context;
@@ -68,6 +74,12 @@ internal sealed partial class CssRuleParser
         var content = new BlockContent();
         ReadBlockContent(CssRuleKind.Style, CssNestingKind.None, content);
         return content.CombineDeclarations(_context.IsQuirksMode);
+    }
+
+    // Reads declarations as if they were in the block of a rule. Only their places matter here.
+    public void ReadDeclarations(CssRuleKind kind)
+    {
+        ReadBlockContent(kind, CssNestingKind.None, new BlockContent());
     }
 
     private static ulong GetFlags(params ReadOnlySpan<CssRuleKind> kinds)

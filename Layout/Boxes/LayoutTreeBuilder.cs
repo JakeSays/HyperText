@@ -67,7 +67,7 @@ internal sealed partial class LayoutTreeBuilder
         }
     }
 
-    // Creates the boxes for HTML inside of an SVG image. The result is null if the element is not displayed as a box.
+    // Creates the boxes for HTML inside an SVG image. The result is null if the element is not displayed as a box.
     public LayoutBox? BuildForeignObject(SvgForeignObjectElement element)
     {
         if (element.RenderingData is not ElementStyle elementStyle || CreateNode(element, elementStyle.Style, null) is not LayoutBox box)
@@ -118,7 +118,7 @@ internal sealed partial class LayoutTreeBuilder
                     or LayoutBoxKind.Grid,
             })
         {
-            return previous is LayoutText text1 && (style.PreservesBreaks || !EndsWithSpace(text1));
+            return previous is LayoutText layoutText && (style.PreservesBreaks || !EndsWithSpace(layoutText));
         }
 
         if (style.PreservesBreaks)
@@ -298,7 +298,14 @@ internal sealed partial class LayoutTreeBuilder
             case LayoutFieldset fieldset:
                 return fieldset.Content;
             case LayoutBlock { Style.Box.Display: { IsBlock: true, Inside: CssValueKeyword.Ruby } } block:
-                return new LayoutInline(_tree, null, _tree.CreateAnonymousStyle(block.Style, new StyleDisplay(CssValueKeyword.Inline, CssValueKeyword.Ruby)))
+                return new LayoutInline(
+                    _tree,
+                    null,
+                    _tree.CreateAnonymousStyle(
+                        block.Style,
+                        new StyleDisplay(
+                            CssValueKeyword.Inline,
+                            CssValueKeyword.Ruby)))
                 {
                     Parent = block,
                 };

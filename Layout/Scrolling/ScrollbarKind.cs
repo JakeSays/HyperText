@@ -1,14 +1,14 @@
 namespace Std.Html.Layout.Scrolling;
 
-// How the scroll bars of a page look
-internal enum ScrollbarKind : byte
+/// <summary>How the scroll bars of boxes in a document look, for example with <c>overflow: auto</c>.</summary>
+public enum ScrollbarKind : byte
 {
-    // Nobody can scroll, for example on paper. Chrome also has this setting, for comparisons with pictures.
+    /// <summary>They are invisible and do not need any room, as on paper.</summary>
     Hidden,
 
-    // Beside the content, which has less room because of them
+    /// <summary>They are beside the content, which has less room because of them.</summary>
     Standard,
 
-    // On top of the content
+    /// <summary>They are on top of the content.</summary>
     Overlay,
 }

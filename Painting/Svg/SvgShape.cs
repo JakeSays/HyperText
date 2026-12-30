@@ -30,6 +30,8 @@ internal sealed class SvgShape : SvgNode
 
     public override PaintRect? FillBounds => _fillBounds;
 
+    public override PaintRect Place { get; }
+
     public override PaintRect? StrokeBounds
     {
         get
@@ -96,5 +98,6 @@ internal sealed class SvgShape : SvgNode
         _fillBounds = path is null
             ? null
             : bounds ?? path.FindTightBounds();
+        Place = _fillBounds ?? bounds ?? default;
     }
 }

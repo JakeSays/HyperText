@@ -1,7 +1,6 @@
 using System;
 using SkiaSharp;
 using Std.Html.Painting.Fonts;
-using Std.Html.Painting.Pages;
 using Xunit;
 
 namespace Std.Html.Painting.Tests.Fonts;

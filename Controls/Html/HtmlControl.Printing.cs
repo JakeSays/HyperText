@@ -1,6 +1,7 @@
 using System.Threading;
 using System.Threading.Tasks;
-using Std.Html.Controls.Printing;
+using Std.Html.Painting.Loading;
+using Std.Html.Painting.Printing;
 using Std.Html.Parsing;
 
 namespace Std.Html.Controls.Html;
@@ -28,14 +29,15 @@ public abstract partial class HtmlControl
             ResourceProvider = ResourceProvider,
             ShowImagePlaceholders = ShowImagePlaceholders,
             DefaultFontFamily = DefaultFontFamily,
+            SystemFontFamily = ApplicationFont.FamilyName,
             DefaultFontSize = DefaultFontSize,
             UserStyleSheet = UserStyleSheet,
-            FieldLabels = FieldLabels,
+            FieldTexts = FieldLabels,
             Limits = Limits,
         };
         var document = DocumentCopier.Copy(loadedDocument.Document, usedOptions.SelectionOnly);
         using var printer = new DocumentPrinter(document, loadedDocument.ParseOutcome is HtmlParseOutcome.Complete, settings, usedOptions);
-        printer.CopyFiles(loadedDocument);
+        printer.CopyFiles(loadedDocument.Fonts, loadedDocument.Images, loadedDocument.Styles.ExternalSheets);
         return await printer.Run(cancellationToken);
     }
 }

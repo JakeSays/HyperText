@@ -3,12 +3,11 @@ using System.Collections.Generic;
 using System.IO;
 using System.Threading;
 using System.Threading.Tasks;
-using Avalonia;
 using Avalonia.Media;
 using Avalonia.Threading;
-using Std.Html.Controls.Printing;
-using Std.Html.Controls.Resources;
-using Std.Html.Controls.Tests.Printing;
+using Std.Html.Painting.Loading;
+using Std.Html.Painting.Printing;
+using Std.Html.Painting.Tests.Printing;
 using Xunit;
 
 namespace Std.Html.Controls.Tests.Viewer;
@@ -129,6 +128,6 @@ public sealed class FontLoadingTests
 
     private static PrintOptions CreateOptions()
     {
-        return new PrintOptions { PaperSize = new PaperSize(100, 100), Margins = default(Thickness) };
+        return new PrintOptions { PaperSize = new PaperSize(100, 100), Margins = new PageMargins(0) };
     }
 }

@@ -1,6 +1,7 @@
 using System.Threading.Tasks;
 using Avalonia.Media;
 using Std.Html.Controls.Html;
+using Std.Html.Painting;
 using Xunit;
 using DrawingColor = System.Drawing.Color;
 

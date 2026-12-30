@@ -5,7 +5,7 @@ namespace Std.Html.Fuzzer.Styles;
 // Texts that have special rules in the tokenizer or the parsers of CSS. Each character stands for one byte.
 internal static class StylePieces
 {
-    private static readonly ImmutableArray<string> All =
+    public static readonly ImmutableArray<string> All =
     [
         // Blocks and everything that ends something.
         "{", "}", "(", ")", "[", "]", ";", ",", ":", "!", "!important", "/", "&", "*", "|", "||", ">", "+", "~", "@", "#", ".", "%", "=", "<", "$", "^",

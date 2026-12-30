@@ -78,6 +78,8 @@ internal sealed class StyleEngine : IDisposable
 
     public StyleOptions Options => _options;
 
+    public CssParserContext ParserContext => _parserContext;
+
     public StyleEnvironment Environment => _environment;
 
     // Whether the user can fill out forms. Some fields display small buttons then.
@@ -141,6 +143,7 @@ internal sealed class StyleEngine : IDisposable
         _defaultStyle = StyleBuilder.CreateDefault(environment, document);
         _matcher = new SelectorMatcher(document, _states, _options.MaximumVisitCount);
         _invalidator = new StyleInvalidator(this);
+        document.ColorFormatter = FieldColors.Format;
         document.AddObserver(_invalidator);
     }
 
@@ -817,6 +820,17 @@ internal sealed class StyleEngine : IDisposable
         return context.DependsOnDocument
             ? computedValue.Compute(new ResolvedValueContext(style.EffectiveZoom, null))
             : value;
+    }
+
+    // Removes what an earlier engine has left behind. The results are on the nodes of the document, so two engines would replace those of each other.
+    public static void PrepareDocument(Document document)
+    {
+        if (document.HasObserver<StyleInvalidator>())
+        {
+            throw new InvalidOperationException("The document already has styles.");
+        }
+
+        ClearStyles(document);
     }
 
     public static void ClearStyles(Node node)

@@ -27,8 +27,16 @@ public sealed partial class InputElement
     /// button the value that the form submits. For files, it only contains the name of the first one.
     /// </summary>
     /// <remarks>
+    /// <para>
     /// A new value is changed to be valid for the type. For example, a field for numbers becomes empty if the value is not
     /// a number.
+    /// </para>
+    /// <para>
+    /// A field for colors converts every color of CSS, such as <c>red</c>, to the form that its <c>alpha</c> and
+    /// <c>colorspace</c> attributes select. This needs a document that a control displays, or one with an object of the class
+    /// <c>DocumentStyles</c> from the library <c>Std.Html.Style</c>. In all others, only colors such as <c>#ff0000</c> are
+    /// valid.
+    /// </para>
     /// </remarks>
     /// <exception cref="DomException">The field is for files, and the new value is not empty.</exception>
     public override string Value
@@ -207,6 +215,14 @@ public sealed partial class InputElement
             case HtmlAttribute.Multiple or HtmlAttribute.Min or HtmlAttribute.Max or HtmlAttribute.Step when _value is not null:
                 _value = Sanitize(_value);
                 break;
+            case HtmlAttribute.Alpha or HtmlAttribute.Colorspace when FieldKind is FieldKind.Color:
+                if (_value is not null)
+                {
+                    _value = Sanitize(_value);
+                }
+
+                Document.CompleteStateChange(this);
+                break;
         }
     }
 
@@ -256,6 +272,11 @@ public sealed partial class InputElement
             }
 
             return string.Join(',', addresses);
+        }
+
+        if (kind is FieldKind.Color && Document.ColorFormatter is { } format)
+        {
+            return format(this, value);
         }
 
         var sanitized = FieldRules.Sanitize(kind, value);

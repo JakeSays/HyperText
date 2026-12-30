@@ -31,19 +31,25 @@ internal sealed class CssGridAreasValue : CssValue
                 output.Append(' ');
             }
 
-            output.Append('"');
-            for (var column = 0; column < ColumnCount; column++)
-            {
-                if (column > 0)
-                {
-                    output.Append(' ');
-                }
+            output.Append('"').Append(GetRowText(row)).Append('"');
+        }
+    }
 
-                output.Append(FindName(row, column));
+    // The names of all cells of a row, with spaces between them
+    public string GetRowText(int row)
+    {
+        var output = new StringBuilder();
+        for (var column = 0; column < ColumnCount; column++)
+        {
+            if (column > 0)
+            {
+                output.Append(' ');
             }
 
-            output.Append('"');
+            output.Append(FindName(row, column));
         }
+
+        return output.ToString();
     }
 
     private string FindName(int row, int column)
