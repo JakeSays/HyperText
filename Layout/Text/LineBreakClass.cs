@@ -12,7 +12,7 @@ internal enum LineBreakClass : byte
     CloseParenthesis,
     CombiningMark,
 
-    // A script such as Thai, where only a dictionary tells the words apart.
+    // A script such as Thai, where finding the words requires a dictionary.
     ComplexContext,
     Exclamation,
     HebrewLetter,

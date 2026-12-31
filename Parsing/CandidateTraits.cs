@@ -23,7 +23,7 @@ internal enum CandidateTraits
 {
     None = 0,
 
-    // Only bytes below 0x80 tell this encoding from others.
+    // This encoding only differs from others in bytes below 0x80.
     SevenBit = 1 << 0,
     Utf7 = 1 << 1,
     Hz = 1 << 2,
@@ -34,7 +34,8 @@ internal enum CandidateTraits
     Binary = 1 << 7,
     TwoByte = 1 << 8,
 
-    // For fonts of India, which put their letters in place of others. The statistics are not good enough to detect them.
+    // For fonts of India, which put their letters in place of others. The statistics are not good
+    // enough to detect them.
     Indic = 1 << 9,
 
     // The bytes from 0x80 on contain a full alphabet.

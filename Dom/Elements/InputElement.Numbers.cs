@@ -17,10 +17,13 @@ public sealed partial class InputElement
     private const long FirstWeek = -3 * DateRules.MillisecondsPerDay;
 
     /// <summary>
-    /// The value as a number, or <see cref="double.NaN" /> if it does not stand for one. A date counts in milliseconds
-    /// since the beginning of 1970, a time since midnight, and a month in months since January 1970.
+    /// The value as a number, or <see cref="double.NaN" /> if it does not stand for one. A date
+    /// counts in milliseconds since the beginning of 1970, a time since midnight, and a month in
+    /// months since January 1970.
     /// </summary>
-    /// <exception cref="DomException">The type of the field does not stand for a number.</exception>
+    /// <exception cref="DomException">
+    /// The type of the field does not stand for a number.
+    /// </exception>
     /// <exception cref="ArgumentOutOfRangeException">The new value is infinite.</exception>
     public double ValueAsNumber
     {
@@ -42,10 +45,13 @@ public sealed partial class InputElement
     }
 
     /// <summary>
-    /// The value as a date in UTC, or null. A month stands for its first day, a week for its Monday, and a time for that
-    /// time on the first day of 1970. Dates after the year 9999 are only available from <see cref="ValueAsNumber" />.
+    /// The value as a date in UTC, or null. A month stands for its first day, a week for its
+    /// Monday, and a time for that time on the first day of 1970. Dates after the year 9999 are
+    /// only available from <see cref="ValueAsNumber" />.
     /// </summary>
-    /// <exception cref="DomException">The type of the field is not a date, month, week or time.</exception>
+    /// <exception cref="DomException">
+    /// The type of the field is not a date, month, week or time.
+    /// </exception>
     public DateTime? ValueAsDate
     {
         get
@@ -90,7 +96,8 @@ public sealed partial class InputElement
     // Whether the value can change by steps. The attribute "step" can also allow any value.
     internal bool HasStep => FieldRules.IsNumeric(FieldKind) && GetStep(FieldKind) is not null;
 
-    // Whether the user can also choose the seconds of a time. Usually, a time only consists of the hour and the minute.
+    // Whether the user can also choose the seconds of a time. Usually, a time only consists of the
+    // hour and the minute.
     internal bool CountsSeconds => _dateParts?.HasSeconds ?? HasRemainder(DateRules.MillisecondsPerMinute);
 
     internal bool CountsMilliseconds => _dateParts?.HasMilliseconds ?? HasRemainder(DateRules.MillisecondsPerSecond);
@@ -98,35 +105,43 @@ public sealed partial class InputElement
     // A local time does not stand for a certain moment.
     private bool HasDateValue => FieldKind is FieldKind.Date or FieldKind.Month or FieldKind.Week or FieldKind.Time;
 
-    /// <summary>Increases the value by some steps, as far as the <c>max</c> attribute allows.</summary>
+    /// <summary>
+    /// Increases the value by some steps, as far as the <c>max</c> attribute allows.
+    /// </summary>
     /// <param name="count">The number of steps.</param>
     /// <exception cref="DomException">
-    /// The type of the field does not stand for a number, or the <c>step</c> attribute allows any value.
+    /// The type of the field does not stand for a number, or the <c>step</c> attribute allows any
+    /// value.
     /// </exception>
     public void StepUp(int count = 1)
     {
         MoveBySteps(count);
     }
 
-    /// <summary>Decreases the value by some steps, as far as the <c>min</c> attribute allows.</summary>
+    /// <summary>
+    /// Decreases the value by some steps, as far as the <c>min</c> attribute allows.
+    /// </summary>
     /// <param name="count">The number of steps.</param>
     /// <exception cref="DomException">
-    /// The type of the field does not stand for a number, or the <c>step</c> attribute allows any value.
+    /// The type of the field does not stand for a number, or the <c>step</c> attribute allows any
+    /// value.
     /// </exception>
     public void StepDown(int count = 1)
     {
         MoveBySteps(-count);
     }
 
-    // The places of the marks along a slider, from 0 to 1. The marks are the options of the element "datalist" that the slider allows.
+    // The places of the marks along a slider, from 0 to 1. The marks are the options of the element
+    // "datalist" that the slider allows.
     internal ImmutableArray<double> FindSliderMarks()
     {
         var range = CreateStepRange();
         return [.. FindMarkValues(range).Select(value => FindSliderPosition(range, value))];
     }
 
-    // The user moves the button of a slider to a place from 0 to 1. If a mark is not further away than the second number, the button goes there. The result is
-    // false if the value stays the same.
+    // The user moves the button of a slider to a place from 0 to 1. If a mark is not further away
+    // than the second number, the button goes there. The result is false if the value stays the
+    // same.
     internal bool MoveSliderTo(double position, double markDistance = 0)
     {
         var range = CreateStepRange();
@@ -148,7 +163,8 @@ public sealed partial class InputElement
         return MoveSliderToValue(newValue);
     }
 
-    // The user moves the button of a slider with a key. A large step is at least a tenth of the slider. If the slider allows any value, a small one is a hundredth of it.
+    // The user moves the button of a slider with a key. A large step is at least a tenth of the
+    // slider. If the slider allows any value, a small one is a hundredth of it.
     internal bool MoveSliderBySteps(int count, bool isLarge)
     {
         const double SmallStepCount = 100;
@@ -265,7 +281,8 @@ public sealed partial class InputElement
         return new StepRange(minimum, maximum, stepBase, GetStep(kind));
     }
 
-    // The unit of the "step" attribute depends on the type: days, weeks, seconds, months or numbers.
+    // The unit of the "step" attribute depends on the type: days, weeks, seconds, months or
+    // numbers.
     private double? GetStep(FieldKind kind)
     {
         var unit = kind switch

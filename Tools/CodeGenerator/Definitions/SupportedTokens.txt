@@ -1,4 +1,5 @@
-# The words that have a meaning in an attribute with a list of words. The fields are separated by "|":
+# The words that have a meaning in an attribute with a list of words. The fields are separated by
+# "|":
 # set | members | words
 # An attribute that is not here allows any word.
 LinkRelations | HTMLLinkElement.relList | alternate dns-prefetch expect icon manifest modulepreload next pingback preconnect prefetch preload search stylesheet

@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Threading.Tasks;
@@ -100,27 +99,35 @@ public sealed class StyleAnimationTests
         });
     }
 
+    // The computer can be busy, so the transition is much longer than the test.
     [Fact]
     public Task HoveringStartsTransition()
     {
-        const string Markup = """
-            <style>div { height: 40px; background: rgb(255, 0, 0); transition: background-color 200ms linear; } div:hover { background: rgb(0, 0, 255); }</style>
-            <body style='margin: 0'><div></div>
-            """;
-        return ViewerWindow.Run(Markup, static async window =>
+        return ViewerWindow.Run(CreateTransition("60s"), static async window =>
         {
+            const int MaximumSeconds = 10;
             Assert.Equal(Red, window.FindPixel(X, Y));
             window.MoveMouse(X, Y);
-            var colors = new HashSet<Color>();
             var clock = Stopwatch.StartNew();
-            while (clock.Elapsed < TimeSpan.FromSeconds(10) && !colors.Contains(Blue))
+            var color = window.FindPixel(X, Y);
+            while (color == Red)
             {
-                colors.Add(window.FindPixel(X, Y));
+                Assert.True(clock.Elapsed.TotalSeconds < MaximumSeconds, "The color never changes.");
                 await Task.Delay(1, TestContext.Current.CancellationToken);
+                color = window.FindPixel(X, Y);
             }
 
-            Assert.Contains(Blue, colors);
-            Assert.True(colors.Count > 2, "The color changes at once.");
+            Assert.True(color != Blue, "The color changes at once.");
+        });
+    }
+
+    [Fact]
+    public Task TransitionEnds()
+    {
+        return ViewerWindow.Run(CreateTransition("200ms"), static async window =>
+        {
+            window.MoveMouse(X, Y);
+            await WaitFor(window, Blue);
         });
     }
 
@@ -141,6 +148,18 @@ public sealed class StyleAnimationTests
 
             Assert.True(updateCount <= 1, $"There were {updateCount} layouts.");
         });
+    }
+
+    // An element that becomes blue below the mouse
+    private static string CreateTransition(string duration)
+    {
+        return $$"""
+            <style>
+            div { height: 40px; background: rgb(255, 0, 0); transition: background-color {{duration}} linear; }
+            div:hover { background: rgb(0, 0, 255); }
+            </style>
+            <body style='margin: 0'><div></div>
+            """;
     }
 
     private static async Task WaitFor(ViewerWindow window, Color color)

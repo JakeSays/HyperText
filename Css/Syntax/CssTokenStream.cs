@@ -10,13 +10,15 @@ using System.Diagnostics;
 
 namespace HyperText.Css.Syntax;
 
-// The input of all CSS parsers. They are recursive, and one token of lookahead is enough for most of the grammar.
+// The input of all CSS parsers. They are recursive, and one token of lookahead is enough for most
+// of the grammar.
 //
-// Where it is not enough, a parser remembers the position and goes back to it. That repeats work, so it should be rare. The
-// position must be in the same block, and the boundaries must be the same as before.
+// Where it is not enough, a parser remembers the position and goes back to it. That repeats work,
+// so it should be rare. The position must be in the same block, and the boundaries must be the same
+// as before.
 //
-// A block starts with a bracket or a function. Only a scope can enter it, and the stream has an end there. Outside of a
-// scope, a block counts as one unit that the stream can only skip.
+// A block starts with a bracket or a function. Only a scope can enter it, and the stream has an end
+// there. Outside of a scope, a block counts as one unit that the stream can only skip.
 internal sealed class CssTokenStream
 {
     private readonly CssTokenizer _tokenizer;
@@ -25,10 +27,12 @@ internal sealed class CssTokenStream
     private readonly int _maximumDepth;
     private int _depth;
 
-    // One entry for each tentative block that is open. The value is true after the block was completed.
+    // One entry for each tentative block that is open. The value is true after the block was
+    // completed.
     private readonly List<bool> _tentativeBlocks = [];
 
-    // The parts of the text that came from the function "attr()". They must not become a part of an address.
+    // The parts of the text that came from the function "attr()". They must not become a part of a
+    // URI.
     private ImmutableArray<CssSourceRange> _attributeRanges;
 
     // The kinds of tokens that count as the end. Each has one bit.
@@ -36,7 +40,8 @@ internal sealed class CssTokenStream
     private CssToken _next;
     private bool _hasNext;
 
-    // The place after the last token that was read. The next token can start later, after a comment.
+    // The place after the last token that was read. The next token can start later, after a
+    // comment.
     public int Position { get; private set; }
 
     public int NextStart
@@ -87,7 +92,8 @@ internal sealed class CssTokenStream
         return _tokenizer.GetText(start, length);
     }
 
-    // Adds everything that the original text lacks at the end of the input. The result has the same meaning in another place.
+    // Adds everything that the original text lacks at the end of the input. The result has the same
+    // meaning in another place.
     public string GetCompleteText(ReadOnlySpan<char> text)
     {
         EnsureNext();
@@ -152,7 +158,8 @@ internal sealed class CssTokenStream
         return token;
     }
 
-    // Skips a comment that is directly after the last token. The next token must not have been requested yet.
+    // Skips a comment that is directly after the last token. The next token must not have been
+    // requested yet.
     public bool SkipComment()
     {
         Debug.Assert(!_hasNext, "The next token already skipped the comments.");
@@ -168,8 +175,8 @@ internal sealed class CssTokenStream
         return true;
     }
 
-    // Stops at the end of the block or the text, or in front of one of these kinds. Those inside of other blocks do not
-    // count.
+    // Stops at the end of the block or the text, or in front of one of these kinds. Those inside of
+    // other blocks do not count.
     public void SkipUntil(params ReadOnlySpan<CssTokenKind> kinds)
     {
         var ends = _boundaries;
@@ -274,7 +281,8 @@ internal sealed class CssTokenStream
     {
         if (!_tentativeBlocks[index])
         {
-            // The tokenizer still counts the block as open, and going back to its start opens it a second time.
+            // The tokenizer still counts the block as open, and going back to its start opens it a
+            // second time.
             EnsureNext();
             _next = _tokenizer.Restore(_next, start);
             _tokenizer.LeaveBlock();
@@ -326,7 +334,8 @@ internal sealed class CssTokenStream
         }
     }
 
-    // The boundaries of the caller do not apply inside of the block. The result are those boundaries.
+    // The boundaries of the caller do not apply inside of the block. The result are those
+    // boundaries.
     private ulong EnterNextBlock()
     {
         EnsureNext();

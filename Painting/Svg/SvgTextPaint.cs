@@ -1,4 +1,4 @@
-using HyperText.Painting.Display;
+using HyperText.Layout.Paths;
 
 namespace HyperText.Painting.Svg;
 

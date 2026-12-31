@@ -9,15 +9,16 @@ using HyperText.Style.Environment;
 
 namespace HyperText.Style.Values;
 
-// The colors in form fields. Every color of CSS is possible there, and the attributes "alpha" and "colorspace" decide about the
-// form of the value.
+// The colors in form fields. Every color of CSS is possible there, and the attributes "alpha" and
+// "colorspace" decide about the form of the value.
 internal static class FieldColors
 {
     private const float ByteMaximum = 255;
 
     private static readonly CssColor Black = CssColor.CreateFromBytes(0xFF000000);
 
-    // The value of a field does not depend on the theme, so the colors of the system are always those of a light page.
+    // The value of a field does not depend on the theme, so the colors of the system are always
+    // those of a light page.
     private static readonly MediaValueContext Context = new(new StyleEnvironment());
 
     // The value of the field for this text. Everything that is not a color becomes black.
@@ -42,7 +43,8 @@ internal static class FieldColors
         return CssColor.Create(CssColorSpace.Srgb, channels.X, channels.Y, channels.Z, alpha).ToString();
     }
 
-    // The result is null if the text is not a color, or if the color depends on an element, as "currentcolor" does.
+    // The result is null if the text is not a color, or if the color depends on an element, as
+    // "currentcolor" does.
     public static CssColor? Find(string text)
     {
         var stream = new CssTokenStream(text);

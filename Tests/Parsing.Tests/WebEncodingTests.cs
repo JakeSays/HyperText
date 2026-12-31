@@ -7,7 +7,8 @@ namespace HyperText.Parsing.Tests;
 
 public sealed class WebEncodingTests
 {
-    // Every character that an encoding can write has to come back the same, except for the few that the standard replaces.
+    // Every character that an encoding can write has to come back the same, except for the few that
+    // the standard replaces.
     [Theory]
     [InlineData("windows-1252", 0)]
     [InlineData("windows-1251", 0)]
@@ -66,7 +67,8 @@ public sealed class WebEncodingTests
         Assert.Equal("a?b"u8.ToArray(), WebEncoding.Find("windows-1252")!.GetBytes("a\u3042b"));
     }
 
-    // The parts can end inside of a character, and the state of the encoding stays from one part to the next.
+    // The parts can end inside of a character, and the state of the encoding stays from one part to
+    // the next.
     [Fact]
     public void ATextCanArriveInParts()
     {
@@ -104,7 +106,7 @@ public sealed class WebEncodingTests
     }
 
     [Fact]
-    public void AddressesOfOldPagesUseTheirEncoding()
+    public void UrisOfOldPagesUseTheirEncoding()
     {
         var result = HtmlDecoder.Decode("<meta charset=windows-1251><a href='http://a.example/\u00E4?\u00E4&\u20AC'>"u8, "windows-1251");
         var document = new HtmlParser(new HtmlParserOptions()).ParseDocument(result.Text, TestContext.Current.CancellationToken).Document;

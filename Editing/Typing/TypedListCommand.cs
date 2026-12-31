@@ -4,7 +4,8 @@ using HyperText.Editing.Paragraphs;
 
 namespace HyperText.Editing.Typing;
 
-// Turns the paragraph with the caret into a list. The characters that the user has typed for it disappear.
+// Turns the paragraph with the caret into a list. The characters that the user has typed for it
+// disappear.
 internal sealed class TypedListCommand : ContentCommand
 {
     private readonly HtmlTag _listTag;

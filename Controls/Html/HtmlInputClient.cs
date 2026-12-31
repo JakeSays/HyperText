@@ -18,7 +18,8 @@ internal sealed class HtmlInputClient : TextInputMethodClient
 
     public override Rect CursorRectangle => _control.LastCaretBounds;
 
-    // The input method can only read the selection, because a paragraph is just a part of the message.
+    // The input method can only read the selection, because a paragraph is just a part of the
+    // message.
     public override TextSelection Selection
     {
         get

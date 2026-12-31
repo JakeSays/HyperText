@@ -2,7 +2,10 @@ using System;
 
 namespace HyperText.Dom.Geometry;
 
-/// <summary>A rectangle. The width and the height can be negative, and then the origin is not the corner at the top left.</summary>
+/// <summary>
+/// A rectangle. The width and the height can be negative, and then the origin is not the corner at
+/// the top left.
+/// </summary>
 public readonly struct DomRectangle : IEquatable<DomRectangle>
 {
     /// <summary>The horizontal position of the origin.</summary>
@@ -83,7 +86,9 @@ public readonly struct DomRectangle : IEquatable<DomRectangle>
         return HashCode.Combine(X, Y, Width, Height);
     }
 
-    /// <summary>Returns the form of a <c>viewBox</c> attribute, for example <c>0 0 200 100</c>.</summary>
+    /// <summary>
+    /// Returns the form of a <c>viewBox</c> attribute, for example <c>0 0 200 100</c>.
+    /// </summary>
     /// <returns>The text.</returns>
     public override string ToString()
     {

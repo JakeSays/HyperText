@@ -17,8 +17,9 @@ using System;
 
 namespace HyperText.Parsing;
 
-// Scores text that was converted from windows-1252 to UTF-8 twice. The first conversion turns a letter into two or three
-// bytes, and the second one into characters that start with a few typical bytes: C2, C3, C5, C6, CB and E2.
+// Scores text that was converted from windows-1252 to UTF-8 twice. The first conversion turns a
+// letter into two or three bytes, and the second one into characters that start with a few typical
+// bytes: C2, C3, C5, C6, CB and E2.
 internal sealed class DoubleUtf8SequenceCheck
 {
     private const int StateSize = 16;
@@ -33,8 +34,9 @@ internal sealed class DoubleUtf8SequenceCheck
     // A character of three bytes shifts the next pairs by one byte.
     private int _shift;
 
-    // The next state by the current one and the class of a pair. The classes are four each for: other pairs, E2 with
-    // 8x to Bx, a typical start of two bytes with 8x to Bx, and C3 with 8x to Bx. The states are:
+    // The next state by the current one and the class of a pair. The classes are four each for:
+    // other pairs, E2 with 8x to Bx, a typical start of two bytes with 8x to Bx, and C3 with 8x to
+    // Bx. The states are:
     // 0: start of a sequence
     // 1: after an error
     // 2: after C3 8x or C3 9x
@@ -53,7 +55,8 @@ internal sealed class DoubleUtf8SequenceCheck
         1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 1, 1, 1, 1,
     ];
 
-    // What happens at the same time: 0 for nothing, 1 for an error, and more for a complete sequence.
+    // What happens at the same time: 0 for nothing, 1 for an error, and more for a complete
+    // sequence.
     private static ReadOnlySpan<byte> Events =>
     [
         0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0,

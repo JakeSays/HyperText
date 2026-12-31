@@ -33,7 +33,8 @@ internal static class StaticPositions
             : offset + indent.Length.ToLayoutUnit(availableSize);
     }
 
-    // Which side of the box is at the position. The container is null if its alignment does not count.
+    // Which side of the box is at the position. The container is null if its alignment does not
+    // count.
     public static StaticEdge FindInlineEdge(ComputedStyle style, ComputedStyle? container, CssWritingDirection direction, bool isSwapped = false)
     {
         var position = style.ResolveJustifySelf(container, CssValueKeyword.Start).Position;

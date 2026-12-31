@@ -1,7 +1,7 @@
 namespace HyperText.Css.Properties;
 
-// The sides, directions and corners of a box. The first ones are always at the same place. For all others, the place depends
-// on the direction of the text.
+// The sides, directions and corners of a box. The first ones are always at the same place. For all
+// others, the place depends on the direction of the text.
 internal enum CssLogicalSide : byte
 {
     Top,
@@ -23,7 +23,8 @@ internal enum CssLogicalSide : byte
     Block,
     Inline,
 
-    // The first word is the end of the block direction, and the second one that of the line direction.
+    // The first word is the end of the block direction, and the second one that of the line
+    // direction.
     StartStart,
     StartEnd,
     EndStart,

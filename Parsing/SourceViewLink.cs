@@ -1,16 +1,17 @@
 namespace HyperText.Parsing;
 
-// The address in an attribute, which becomes a link in the source view.
+// The URI in an attribute, which becomes a link in the source view.
 internal sealed class SourceViewLink
 {
-    public string Address { get; }
+    public string Uri { get; }
 
-    // Whether it belongs to an <a> element. Other addresses are those of images, style sheets and similar files.
+    // Whether it belongs to an <a> element. Other URIs are those of images, style sheets and
+    // similar files.
     public bool IsAnchor { get; }
 
-    public SourceViewLink(string address, bool isAnchor)
+    public SourceViewLink(string uri, bool isAnchor)
     {
-        Address = address;
+        Uri = uri;
         IsAnchor = isAnchor;
     }
 }

@@ -58,7 +58,8 @@ internal sealed class CounterStyles
     // Every unknown name stands for the usual numbers.
     public CounterStyle GetStyle(string name)
     {
-        // Each rule can extend another one. If they do so in a circle, all of them extend the usual numbers instead.
+        // Each rule can extend another one. If they do so in a circle, all of them extend the usual
+        // numbers instead.
         var chain = new List<CssDescriptorRule>();
         var names = new Dictionary<string, int>(StringComparer.Ordinal);
         CounterStyle? style;
@@ -102,7 +103,8 @@ internal sealed class CounterStyles
         return style ?? Decimal;
     }
 
-    // The text of a number, between the prefix and the suffix. Styles can hand over the numbers that they do not cover.
+    // The text of a number, between the prefix and the suffix. Styles can hand over the numbers
+    // that they do not cover.
     public string CreateText(CounterStyle style, int number)
     {
         var text = style.FindText(number);

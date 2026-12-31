@@ -11,7 +11,8 @@ using Text = HyperText.Dom.Text;
 
 namespace HyperText.Editing.Tests;
 
-// All visible characters of a message with their formats, for a comparison with the state after a command.
+// All visible characters of a message with their formats, for a comparison with the state after a
+// command.
 internal sealed class CharacterSnapshot
 {
     private readonly List<char> _characters = [];
@@ -100,8 +101,8 @@ internal sealed class CharacterSnapshot
         return result.ToString();
     }
 
-    // Finds a difference to an earlier state, apart from the formats that the command changes. For selected characters, one format
-    // can have another value, and the others cannot.
+    // Finds a difference to an earlier state, apart from the formats that the command changes. For
+    // selected characters, one format can have another value, and the others cannot.
     public string? FindDifference(CharacterSnapshot before, CharacterFormat? changedFormat, ImmutableArray<CharacterFormat> ignoredFormats)
     {
         if (_characters.Count != before._characters.Count)

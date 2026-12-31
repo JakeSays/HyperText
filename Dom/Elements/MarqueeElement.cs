@@ -5,8 +5,8 @@ public sealed partial class MarqueeElement
     private const int EndlessLoop = -1;
 
     /// <summary>
-    /// How often the text moves, from the <c>loop</c> attribute. The value -1 means that it never stops. Setting another
-    /// value below 1 does nothing.
+    /// How often the text moves, from the <c>loop</c> attribute. The value -1 means that it never
+    /// stops. Setting another value below 1 does nothing.
     /// </summary>
     public int LoopCount
     {

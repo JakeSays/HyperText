@@ -5,7 +5,8 @@ using Xunit;
 
 namespace HyperText.Painting.Tests.Effects;
 
-// Boxes that change what is behind them, boxes with a reflection, and the order in which the parts of letters are drawn
+// Boxes that change what is behind them, boxes with a reflection, and the order in which the parts
+// of letters are drawn
 public sealed class BackdropTests
 {
     private const string Behind = "<div style='position: absolute; left: 0; top: 0; width: 60px; height: 60px; background: red'></div>";
@@ -48,7 +49,8 @@ public sealed class BackdropTests
         Assert.Equal(row, page.DescribeRow(2, 6));
     }
 
-    // Colors from outside of the box do not get into it, and the blur does not become transparent at its edges.
+    // Colors from outside of the box do not get into it, and the blur does not become transparent
+    // at its edges.
     [Theory]
     [InlineData("5px")]
     [InlineData("50px")]
@@ -69,7 +71,8 @@ public sealed class BackdropTests
     [InlineData("below 50%", "r-----", "b-----", "------", "b-----")]
     [InlineData("right", "rr----", "bb----", "------", "------")]
     [InlineData("right 10px", "r-r---", "b-b---", "------", "------")]
-    // The mask lets only the lower half of the box through, which is the upper one of the reflection.
+    // The mask lets only the lower half of the box through, which is the upper one of the
+    // reflection.
     [InlineData("below 0 linear-gradient(transparent 50%, black 50%)", "r-----", "b-----", "b-----", "------")]
     public void BoxesHaveReflections(string value, string firstRow, string secondRow, string thirdRow, string fourthRow)
     {

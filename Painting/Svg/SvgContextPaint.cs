@@ -1,4 +1,5 @@
 using HyperText.Css.Values;
+using HyperText.Layout.Svg;
 
 namespace HyperText.Painting.Svg;
 

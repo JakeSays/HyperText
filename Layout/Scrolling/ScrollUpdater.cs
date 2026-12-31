@@ -13,8 +13,9 @@ using HyperText.Style.Values;
 
 namespace HyperText.Layout.Scrolling;
 
-// Moves everything to its place at the current scroll positions: the content of the boxes that the user has scrolled, sticky boxes, and fixed boxes in the window. This
-// happens after each layout, because the layout itself does not depend on it.
+// Moves everything to its place at the current scroll positions: the content of the boxes that the
+// user has scrolled, sticky boxes, and fixed boxes in the window. This happens after each layout,
+// because the layout itself does not depend on it.
 internal sealed class ScrollUpdater
 {
     private readonly LayoutTree _tree;
@@ -71,7 +72,8 @@ internal sealed class ScrollUpdater
         return new PhysicalRect(default, box.Size).Shrink(box.Borders + box.ScrollbarRoom);
     }
 
-    // The window never leaves the page, even if the application displays something else around the message.
+    // The window never leaves the page, even if the application displays something else around the
+    // message.
     private PlacedBox CreateWindow()
     {
         var position = _tree.WindowPosition;
@@ -271,7 +273,8 @@ internal sealed class ScrollUpdater
         return builder?.MoveToImmutable() ?? original;
     }
 
-    // Finds the distances of the sticky elements in the lines of a box. Such an element consists of its parts in all lines.
+    // Finds the distances of the sticky elements in the lines of a box. Such an element consists of
+    // its parts in all lines.
     private void FindInlineDistances(PlacedBox box, PhysicalOffset place)
     {
         List<LayoutInline>? elements = null;
@@ -314,7 +317,8 @@ internal sealed class ScrollUpdater
         }
     }
 
-    // How far the sticky elements around a node in the same block have moved, together with the node itself if it is one of them
+    // How far the sticky elements around a node in the same block have moved, together with the
+    // node itself if it is one of them
     private PhysicalOffset FindInlineDistance(LayoutNode node)
     {
         var distance = default(PhysicalOffset);

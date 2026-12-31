@@ -9,7 +9,8 @@ using HyperText.Style.Environment;
 
 namespace HyperText.Style;
 
-// Returns the values of styles as text for an application. The caller brings the styles up to date before.
+// Returns the values of styles as text for an application. The caller brings the styles up to date
+// before.
 internal sealed class StyleReader
 {
     private readonly StyleEngine _engine;
@@ -25,7 +26,7 @@ internal sealed class StyleReader
 
     public string GetValue(Element element, string property)
     {
-        return GetText(FindStyle(element).Style, property);
+        return GetValue(FindStyle(element).Style, property);
     }
 
     // The value is null if the style sheets lack rules for the part.
@@ -37,11 +38,12 @@ internal sealed class StyleReader
             ? style.FindPseudoElement(pseudoElement)
             : style.FindInnerElement(name);
         return partStyle is not null
-            ? GetText(partStyle, property)
+            ? GetValue(partStyle, property)
             : null;
     }
 
-    private string GetText(ComputedStyle style, string property)
+    // The value in a style, which can be older than the current one of its element
+    public string GetValue(ComputedStyle style, string property)
     {
         if (CssIdentifierRules.IsCustomProperty(property))
         {
@@ -68,7 +70,8 @@ internal sealed class StyleReader
         return value?.ToString() ?? "";
     }
 
-    // The initial value from an "@property" rule. It cannot depend on an element, so it is the same for all of them.
+    // The initial value from an "@property" rule. It cannot depend on an element, so it is the same
+    // for all of them.
     private CssValue? FindInitialVariable(string name)
     {
         if (_engine.Definitions.FindProperty(name)?.InitialValue is not { } value)

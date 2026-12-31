@@ -2,7 +2,8 @@ using System;
 
 namespace HyperText.Dom.Geometry;
 
-// Angles in degrees. A quarter of a turn has exact results, which the functions for radians only approximate.
+// Angles in degrees. A quarter of a turn has exact results, which the functions for radians only
+// approximate.
 internal static class Angles
 {
     private const double HalfTurn = 180;

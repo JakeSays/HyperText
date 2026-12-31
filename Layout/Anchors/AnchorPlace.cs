@@ -10,10 +10,12 @@ internal sealed class AnchorPlace
 
     public AnchorArea Area { get; }
 
-    // The part that is not cut off by the boxes between the anchor and this one. The value is null if nothing is left.
+    // The part that is not cut off by the boxes between the anchor and this one. The value is null
+    // if nothing is left.
     public PhysicalRect? VisibleArea { get; }
 
-    // Whether the anchor is in an absolute box that directly relates to this one. Such boxes only know those before them.
+    // Whether the anchor is in an absolute box that directly relates to this one. Such boxes only
+    // know those before them.
     public bool IsAbsolute { get; }
 
     public AnchorPlace(LayoutNode node, AnchorArea area, PhysicalRect? visibleArea, bool isAbsolute)
@@ -38,7 +40,8 @@ internal sealed class AnchorPlace
         return new AnchorPlace(Node, new AnchorArea(Unite(Area.Bounds, other.Area.Bounds)), visibleArea, IsAbsolute);
     }
 
-    // Empty parts do not count, for example those in the lines around a block in an inline element. If there is nothing else, the last one counts.
+    // Empty parts do not count, for example those in the lines around a block in an inline element.
+    // If there is nothing else, the last one counts.
     private static PhysicalRect Unite(PhysicalRect first, PhysicalRect second)
     {
         if (first.IsEmpty)

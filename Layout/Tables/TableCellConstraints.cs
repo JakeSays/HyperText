@@ -5,7 +5,8 @@ namespace HyperText.Layout.Tables;
 // The decisions of a table about one of its cells.
 internal sealed class TableCellConstraints
 {
-    // The borders of the cell. If borders are shared between cells, these are halves of the shared ones.
+    // The borders of the cell. If borders are shared between cells, these are halves of the shared
+    // ones.
     public BoxStrut Borders { get; }
 
     public int ColumnIndex { get; }
@@ -18,7 +19,8 @@ internal sealed class TableCellConstraints
     // Whether the cell does not draw its borders and background if it is empty.
     public bool HidesIfEmpty { get; }
 
-    // Whether the height of the table is limited. Then, scroll containers in the cell start with their smallest height.
+    // Whether the height of the table is limited. Then, scroll containers in the cell start with
+    // their smallest height.
     public bool IsRestrictedBlockSize { get; }
 
     // Whether all columns of the cell are hidden.

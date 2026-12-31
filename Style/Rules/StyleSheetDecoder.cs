@@ -11,13 +11,13 @@ internal static class StyleSheetDecoder
     private const int MaximumRuleLength = 1024;
 
     // The encoding from the server is more important than the one in the style sheet.
-    public static string Decode(ReadOnlySpan<byte> bytes, string? charset)
+    public static string Decode(ReadOnlySpan<byte> bytes, string? encoding)
     {
-        return HtmlDecoder.Decode(bytes, charset ?? FindCharset(bytes) ?? Encoding.UTF8.WebName).Text;
+        return HtmlDecoder.Decode(bytes, encoding ?? FindEncoding(bytes) ?? Encoding.UTF8.WebName).Text;
     }
 
     // The rule only counts at the very start, and only if it looks exactly like this.
-    private static string? FindCharset(ReadOnlySpan<byte> bytes)
+    private static string? FindEncoding(ReadOnlySpan<byte> bytes)
     {
         var start = Encoding.Latin1.GetString(bytes[..int.Min(bytes.Length, MaximumRuleLength)]);
         if (!start.StartsWith(Rule, StringComparison.Ordinal))

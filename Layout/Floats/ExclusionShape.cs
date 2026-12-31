@@ -17,7 +17,8 @@ internal sealed class ExclusionShape : IEquatable<ExclusionShape>
         _insets = insets;
     }
 
-    // The part of a line that the shape covers in the formatting context, or null if the line stays free.
+    // The part of a line that the shape covers in the formatting context, or null if the line stays
+    // free.
     public ShapeInterval? FindInterval(FlowRect area, LayoutUnit lineOffset, LayoutUnit lineHeight)
     {
         var offset = lineOffset - (area.BlockStart + _insets.BlockStart);

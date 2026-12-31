@@ -42,7 +42,8 @@ internal sealed class XPathFunctionCall : XPathTerm
         }
     }
 
-    // A function of another kind goes through Evaluate, which converts its value. This is also true for the next two methods.
+    // A function of another kind goes through Evaluate, which converts its value. This is also true
+    // for the next two methods.
     public override bool EvaluateBoolean(in XPathContext context)
     {
         if (Kind is not XPathResultKind.Boolean)
@@ -97,7 +98,7 @@ internal sealed class XPathFunctionCall : XPathTerm
             XPathFunction.Concat => Concatenate(context),
             XPathFunction.LocalName => GetLocalName(FindFirstNode(context)),
             XPathFunction.Name => GetName(FindFirstNode(context)),
-            XPathFunction.NamespaceUri => GetNamespaceAddress(FindFirstNode(context)),
+            XPathFunction.NamespaceUri => GetNamespaceUri(FindFirstNode(context)),
             XPathFunction.NormalizeSpace => XPathText.NormalizeSpace(_arguments[0].EvaluateText(context)),
             XPathFunction.String => _arguments[0].EvaluateText(context),
             XPathFunction.Substring => GetSubstring(context),
@@ -172,24 +173,25 @@ internal sealed class XPathFunctionCall : XPathTerm
         };
     }
 
-    private static string GetNamespaceAddress(Node? node)
+    private static string GetNamespaceUri(Node? node)
     {
         return node switch
         {
-            Element element => element.Name.NamespaceAddress ?? "",
-            AttributeNode attribute => attribute.Name.NamespaceAddress ?? "",
+            Element element => element.Name.NamespaceUri ?? "",
+            AttributeNode attribute => attribute.Name.NamespaceUri ?? "",
             _ => "",
         };
     }
 
-    // The language of the closest element with the attribute xml:lang. "en" includes "en-US", for example.
+    // The language of the closest element with the attribute xml:lang. "en" includes "en-US", for
+    // example.
     private bool HasLanguage(in XPathContext context)
     {
         var language = _arguments[0].EvaluateText(context);
         var node = (context.Node as AttributeNode)?.OwnerElement ?? context.Node;
         while (node is not null)
         {
-            if (node is Element element && element.GetAttributeWithNamespace(NamespaceAddresses.Xml, "lang") is { } actualLanguage)
+            if (node is Element element && element.GetAttributeWithNamespace(NamespaceUris.Xml, "lang") is { } actualLanguage)
             {
                 var hasSuffix = actualLanguage.Length > language.Length && actualLanguage[language.Length] is '-';
                 var comparedLanguage = hasSuffix
@@ -204,7 +206,8 @@ internal sealed class XPathFunctionCall : XPathTerm
         return false;
     }
 
-    // The argument contains ids with white space between them. For nodes, this is the text of all of them.
+    // The argument contains ids with white space between them. For nodes, this is the text of all
+    // of them.
     private List<Node> FindElementsById(in XPathContext context)
     {
         var value = _arguments[0].Evaluate(context);

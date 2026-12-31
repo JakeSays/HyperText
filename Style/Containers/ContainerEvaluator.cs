@@ -145,7 +145,8 @@ internal sealed class ContainerEvaluator : FeatureEvaluator
         }
     }
 
-    // Whether a set contains the side that the value describes, or one of several sides. The word "none" stands for an empty set.
+    // Whether a set contains the side that the value describes, or one of several sides. The word
+    // "none" stands for an empty set.
     private bool Includes(ContainerSides sides, CssValue value)
     {
         var expectedSides = FindSides((value as CssKeywordValue)?.Keyword);

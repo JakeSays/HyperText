@@ -2,7 +2,7 @@ using System;
 
 namespace HyperText.Css.Properties;
 
-// Which kinds of images a place supports in addition to addresses.
+// Which kinds of images a place supports in addition to URIs.
 [Flags]
 internal enum CssImageOptions : byte
 {
@@ -14,7 +14,7 @@ internal enum CssImageOptions : byte
     // The function "image-set()".
     Set = 2,
 
-    // An address as a string, so that "url()" is not necessary.
+    // A URI as a string, so that "url()" is not necessary.
     String = 4,
 
     Usual = Generated | Set,

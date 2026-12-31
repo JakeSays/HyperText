@@ -10,7 +10,7 @@ using HyperText.Editing.Content;
 using HyperText.Layout.Boxes;
 using HyperText.Layout.Geometry;
 using HyperText.Layout.Positions;
-using HyperText.Painting.Scrolling;
+using HyperText.Layout.Scrolling;
 
 namespace HyperText.Controls.Html;
 
@@ -20,7 +20,8 @@ public abstract partial class HtmlControl
     // The distance between a place that the user should see and the edge of the visible part
     private const double UsualMargin = 8;
 
-    // The place of the caret if it is not clear from the selection, for example at the end of a wrapped line
+    // The place of the caret if it is not clear from the selection, for example at the end of a
+    // wrapped line
     private CaretPosition? _caret;
 
     // Where the user started to move up or down
@@ -121,7 +122,8 @@ public abstract partial class HtmlControl
         }
     }
 
-    // Scrolls everything around a place in the message until the user can see it. The node is the innermost box around it.
+    // Scrolls everything around a place in the message until the user can see it. The node is the
+    // innermost box around it.
     private protected void ShowPlace(LayoutNode? node, Rect bounds, double margin = UsualMargin)
     {
         ShowArea(ShowInBoxes(node, bounds, margin).Inflate(margin));
@@ -154,7 +156,8 @@ public abstract partial class HtmlControl
             rect.Size.Height.ToSingle() / scaling);
     }
 
-    // The movement that a key stands for, or null. The keys are the same as in a text box of Avalonia.
+    // The movement that a key stands for, or null. The keys are the same as in a text box of
+    // Avalonia.
     private protected CaretMovement? FindMovement(PlatformHotkeyConfiguration shortcuts, KeyEventArgs e, out bool extendsSelection)
     {
         extendsSelection = false;

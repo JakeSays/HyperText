@@ -15,15 +15,17 @@ using HyperText.Style;
 
 namespace HyperText.Layout.Ruby;
 
-// Finds out how far an annotation can hang over the text beside its column. See https://drafts.csswg.org/css-ruby/#ruby-overhang. As in Chrome, all
-// parts have their logical order here, because the result has an influence on the end of the line.
+// Finds out how far an annotation can hang over the text beside its column. See
+// https://drafts.csswg.org/css-ruby/#ruby-overhang. As in Chrome, all parts have their logical
+// order here, because the result has an influence on the end of the line.
 internal static class RubyOverhangs
 {
     // The empty parts of Chinese and Japanese punctuation marks, as a part of the font size
     private const float SideOfMark = 0.5f;
     private const float SideOfMiddleMark = 0.25f;
 
-    // The part with the given index is the column, or would be. The result does not depend on the text after it.
+    // The part with the given index is the column, or would be. The result does not depend on the
+    // text after it.
     public static RubyOverhang Measure(LayoutUnit columnWidth, LineInfo baseLine, LineInfo annotation, LineInfo line, int index)
     {
         var alignment = baseLine.Style.Text.RubyAlign;
@@ -96,7 +98,8 @@ internal static class RubyOverhangs
             : LayoutUnit.Zero;
     }
 
-    // Moves the text over which the annotation of the last column hangs. The result is the distance.
+    // Moves the text over which the annotation of the last column hangs. The result is the
+    // distance.
     public static LayoutUnit ApplyEnd(LineInfo line, InlineItem textItem, ShapedText shape)
     {
         if (FindPreviousColumn(line.Parts, line.Parts.Count, out var hasTextBetween) is not { RubyColumn: { } column } part
@@ -154,7 +157,8 @@ internal static class RubyOverhangs
         return textStyle.HasEmphasisMarks && textStyle.HasEmphasisBelow == rubyStyle.HasRubyBelow;
     }
 
-    // With "ruby-overhang: spaces", an annotation only hangs over spaces and the empty parts of punctuation marks.
+    // With "ruby-overhang: spaces", an annotation only hangs over spaces and the empty parts of
+    // punctuation marks.
     private static RubyOverhang MeasureSpaces(LayoutUnit space, LayoutUnit halfCharacter, LayoutUnit inset, bool isAtStart, LineInfo line, int index)
     {
         if (index == 0)
@@ -237,7 +241,8 @@ internal static class RubyOverhangs
             : LayoutUnit.FromPixels(shape.Slice(item.Start, end).Width) + MeasureStartOfMark(content, item, shape, end);
     }
 
-    // The empty part of a punctuation mark at the end of a text, unless the mark already is narrow because of the character after it
+    // The empty part of a punctuation mark at the end of a text, unless the mark already is narrow
+    // because of the character after it
     private static LayoutUnit MeasureEndOfMark(InlineContent content, InlineItem item, int index)
     {
         var text = content.Text;

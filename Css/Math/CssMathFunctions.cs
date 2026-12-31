@@ -7,10 +7,12 @@ using System;
 
 namespace HyperText.Css.Math;
 
-// Computes the operators and functions. All of them have a defined result for infinite numbers and for zero with a sign.
+// Computes the operators and functions. All of them have a defined result for infinite numbers and
+// for zero with a sign.
 internal static class CssMathFunctions
 {
-    // Unlike the constant of .NET, this one does not have the bit for a minus sign, which would appear in the text of a sum.
+    // Unlike the constant of .NET, this one does not have the bit for a minus sign, which would
+    // appear in the text of a sum.
     public static readonly double NotANumber = BitConverter.UInt64BitsToDouble(0x7FF8_0000_0000_0000);
 
     // The methods of .NET round in a different order than Chromium.
@@ -77,7 +79,8 @@ internal static class CssMathFunctions
             CssMathOperator.Sign => ComputeSign(operands[0]),
             CssMathOperator.Progress => ComputeProgress(operands[0], operands[1], operands[2]),
 
-            // As long as the size of the content is unknown, only a calculation that does not use it has a result.
+            // As long as the size of the content is unknown, only a calculation that does not use
+            // it has a result.
             CssMathOperator.CalculatedSize => operands[1],
             _ => throw new ArgumentOutOfRangeException(nameof(mathOperator), mathOperator, "The operator is not defined."),
         };
@@ -255,8 +258,8 @@ internal static class CssMathFunctions
             : number % step;
     }
 
-    // Multiples of half a right angle have an exact result. All other angles become one between 0 and 45 degrees first, which
-    // makes the result more precise.
+    // Multiples of half a right angle have an exact result. All other angles become one between 0
+    // and 45 degrees first, which makes the result more precise.
     public static void FindSineAndCosine(double degrees, out double sine, out double cosine)
     {
         if (double.Abs(degrees) >= MaximumTableAngle)

@@ -15,7 +15,8 @@ using HyperText.Style.Values;
 
 namespace HyperText.Painting.Boxes;
 
-// An image in the place of a border, from the property "border-image". The old property "-webkit-mask-box-image" has the same parts.
+// An image in the place of a border, from the property "border-image". The old property
+// "-webkit-mask-box-image" has the same parts.
 internal sealed class BorderImage
 {
     private const double FullPercentage = 100;
@@ -48,7 +49,8 @@ internal sealed class BorderImage
         RepeatY = FindKeyword(repeat?.Second);
     }
 
-    // Returns null if the style does not contain an image, or if the host has not delivered it yet. The usual border is visible then.
+    // Returns null if the style does not contain an image, or if the host has not delivered it yet.
+    // The usual border is visible then.
     public static BorderImage? Find(ComputedStyle style, ImageProvider images)
     {
         var border = style.Border;

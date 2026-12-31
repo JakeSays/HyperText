@@ -6,13 +6,15 @@ using HyperText.Style.Values;
 
 namespace HyperText.Layout.Styles;
 
-// The property "initial-letter" of the first letter of a block. See https://drafts.csswg.org/css-inline-3/#sizing-drop-initials.
+// The property "initial-letter" of the first letter of a block. See
+// https://drafts.csswg.org/css-inline-3/#sizing-drop-initials.
 internal readonly struct InitialLetter
 {
     // The height of the letter, as a number of lines
     public float Size { get; }
 
-    // The number of lines beside the letter. If the letter is higher, the rest is above the first line.
+    // The number of lines beside the letter. If the letter is higher, the rest is above the first
+    // line.
     public int Sink { get; }
 
     private InitialLetter(float size, int sink)

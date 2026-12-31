@@ -30,8 +30,9 @@ using HyperText.Dom;
 
 namespace HyperText.Parsing;
 
-// The modes before the body: Initial, BeforeHtml, BeforeHead, InHead, InHeadNoscript and AfterHead. The markup of a
-// message often starts with its content, and then these modes insert the missing <html>, <head> and <body>.
+// The modes before the body: Initial, BeforeHtml, BeforeHead, InHead, InHeadNoscript and AfterHead.
+// The markup of a message often starts with its content, and then these modes insert the missing
+// <html>, <head> and <body>.
 internal sealed partial class HtmlTreeBuilder
 {
     private static readonly TagActions<HeadStartTagAction> HeadStartTagActions = new TagActions<HeadStartTagAction>()
@@ -229,7 +230,8 @@ internal sealed partial class HtmlTreeBuilder
         return TokenDisposition.Reprocess;
     }
 
-    // Other modes use these rules too. The result is false for a tag that does not belong into the head.
+    // Other modes use these rules too. The result is false for a tag that does not belong into the
+    // head.
     private bool ProcessHeadContent(in HtmlTagToken token)
     {
         var action = HeadStartTagActions.GetAction(token.Tag);

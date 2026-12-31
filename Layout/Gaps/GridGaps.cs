@@ -10,8 +10,8 @@ using HyperText.Layout.Grids;
 
 namespace HyperText.Layout.Gaps;
 
-// The gaps between the tracks of a grid. Their places are only calculated when something needs them, because a grid can have millions of
-// tracks.
+// The gaps between the tracks of a grid. Their places are only calculated when something needs
+// them, because a grid can have millions of tracks.
 internal sealed class GridGaps : GapGeometry
 {
     private readonly GridSubtree _grid;
@@ -82,7 +82,8 @@ internal sealed class GridGaps : GapGeometry
         _rowEnds = source._rowEnds;
     }
 
-    // The gaps on one page. The places are those of the gaps between rows, and of the edges of the content.
+    // The gaps on one page. The places are those of the gaps between rows, and of the edges of the
+    // content.
     public GridGaps CreatePart(int firstRowGap, List<LayoutUnit> centers, LayoutUnit start, LayoutUnit end)
     {
         return new GridGaps(this, new GridGapLines(RowGaps, firstRowGap, centers, start, end), firstRowGap);
@@ -188,7 +189,8 @@ internal sealed class GridGaps : GapGeometry
             : _rowGaps ??= new GridGapLines(_grid.Tracks.GetTracks(GridAxis.Rows));
     }
 
-    // The end of the last item in a cell. The numbers are that of a track in the direction of the axis, and that of one across it.
+    // The end of the last item in a cell. The numbers are that of a track in the direction of the
+    // axis, and that of one across it.
     private int GetEnd(GridAxis axis, int track, int crossingTrack)
     {
         if (axis is GridAxis.Columns)

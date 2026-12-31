@@ -8,7 +8,7 @@ namespace HyperText.Dom.Tests;
 // Links in SVG images and in formulas.
 public sealed class ForeignLinkTests
 {
-    private const string XLinkAddress = "http://www.w3.org/1999/xlink";
+    private const string XLinkUri = "http://www.w3.org/1999/xlink";
 
     [Theory]
     [InlineData("<svg><a id=x href=b></a></svg>", "open https://example.com/b")]
@@ -39,17 +39,17 @@ public sealed class ForeignLinkTests
     {
         var link = new Page("<svg><a id=x></a></svg>").FindElement<SvgAnchorElement>();
         Assert.Equal("", link.Href);
-        link.SetAttributeWithNamespace(XLinkAddress, "xlink:href", "old");
+        link.SetAttributeWithNamespace(XLinkUri, "xlink:href", "old");
         Assert.Equal("old", link.Href);
         link.Href = "changed";
-        Assert.Equal("changed", link.GetAttributeWithNamespace(XLinkAddress, "href"));
+        Assert.Equal("changed", link.GetAttributeWithNamespace(XLinkUri, "href"));
         Assert.False(link.HasAttribute(HtmlAttribute.Href));
 
         link.SetAttribute("href", "new");
         Assert.Equal("new", link.Href);
         link.Href = "newer";
         Assert.Equal("newer", link.GetAttribute("href"));
-        Assert.Equal("changed", link.GetAttributeWithNamespace(XLinkAddress, "href"));
+        Assert.Equal("changed", link.GetAttributeWithNamespace(XLinkUri, "href"));
         link.RemoveAttribute("href");
         Assert.Equal("changed", link.Href);
     }
@@ -82,7 +82,7 @@ public sealed class ForeignLinkTests
     {
         var link = new Page("<svg><a id=x xlink:href='/b?c'></a></svg>").FindElement<SvgAnchorElement>();
         link.Search = "d";
-        Assert.Equal("https://example.com/b?d", link.GetAttributeWithNamespace(XLinkAddress, "href"));
+        Assert.Equal("https://example.com/b?d", link.GetAttributeWithNamespace(XLinkUri, "href"));
         Assert.False(link.HasAttribute(HtmlAttribute.Href));
     }
 

@@ -1,19 +1,23 @@
 <Project Sdk="Microsoft.NET.Sdk">
     <ItemGroup>
-        <EmbeddedResource Include="Addresses/*.txt" LogicalName="%(Filename)%(Extension)" />
+        <EmbeddedResource Include="Uris/*.txt" LogicalName="%(Filename)%(Extension)" />
     </ItemGroup>
 
     <ItemGroup>
-        <!-- The HTML parser builds trees with the unchecked methods and reads names with the recognizers. -->
+        <!-- The HTML parser builds trees with the unchecked methods and reads names with the
+             recognizers. -->
         <InternalsVisibleTo Include="HyperText.Parsing" />
         <InternalsVisibleTo Include="HyperText.Dom.Tests" />
         <!-- The paths of SVG are also values in CSS. -->
         <InternalsVisibleTo Include="HyperText.Css" />
-        <!-- The style engine keeps its results on the nodes, and selectors depend on the state of elements. -->
+        <!-- The style engine keeps its results on the nodes, and selectors depend on the state of
+             elements. -->
         <InternalsVisibleTo Include="HyperText.Style" />
         <InternalsVisibleTo Include="HyperText.Style.Tests" />
         <InternalsVisibleTo Include="HyperText.Layout" />
         <InternalsVisibleTo Include="HyperText.Layout.Tests" />
+        <InternalsVisibleTo Include="HyperText.Fonts" />
+        <InternalsVisibleTo Include="HyperText.Fonts.Tests" />
         <InternalsVisibleTo Include="HyperText.Painting" />
         <InternalsVisibleTo Include="HyperText.Painting.Tests" />
         <InternalsVisibleTo Include="HyperText.Controls" />

@@ -11,8 +11,8 @@ using HyperText.Css.Values;
 
 namespace HyperText.Css.Properties;
 
-// Animations, transitions and timelines. Each of these shorthands is a list, and each property gets a list with the same number of
-// items.
+// Animations, transitions and timelines. Each of these shorthands is a list, and each property gets
+// a list with the same number of items.
 internal sealed partial class CssShorthandReader
 {
     private const double RangeStartPercentage = 0;
@@ -70,7 +70,8 @@ internal sealed partial class CssShorthandReader
             return false;
         }
 
-        // Any word can be the name of a property, so this first part of a transition is the last to try.
+        // Any word can be the name of a property, so this first part of a transition is the last to
+        // try.
         var firstIndex = _shorthand is CssPropertyId.Transition
             ? 1
             : 0;
@@ -150,7 +151,8 @@ internal sealed partial class CssShorthandReader
             : name;
     }
 
-    // Reads "--name inline 10px". The last part is only possible for a timeline that depends on the visible part of an element.
+    // Reads "--name inline 10px". The last part is only possible for a timeline that depends on the
+    // visible part of an element.
     private bool ReadTimeline()
     {
         var properties = CssProperties.GetLonghands(_shorthand);

@@ -5,8 +5,8 @@ using HyperText.Dom.Forms;
 
 namespace HyperText.Parsing;
 
-// The elements whose state depends on others. The parser skips the usual notices for new nodes, so it brings these states
-// in order after the last token.
+// The elements whose state depends on others. The parser skips the usual notices for new nodes, so
+// it brings these states in order after the last token.
 internal sealed class ElementStates
 {
     private readonly List<InputElement> _checkedButtons = [];
@@ -36,7 +36,8 @@ internal sealed class ElementStates
             RadioGroups.Separate(_checkedButtons);
         }
 
-        // Of the details with the same name, only the first one stays open. The attribute disappears for the others.
+        // Of the details with the same name, only the first one stays open. The attribute
+        // disappears for the others.
         foreach (var details in DetailsElement.FindSurplus(_openDetails))
         {
             details.Attributes = details.Attributes.Remove(HtmlAttributeNames.Open);

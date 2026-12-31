@@ -13,7 +13,8 @@ using Xunit;
 
 namespace HyperText.Painting.Tests.Boxes;
 
-// The lines between the columns and rows of grids and flexboxes. Chrome draws them at the same places.
+// The lines between the columns and rows of grids and flexboxes. Chrome draws them at the same
+// places.
 public sealed class GapRuleTests
 {
     private const string Grid = "display: grid; width: 90px; grid-template-columns: 40px 40px; gap: 10px; ";
@@ -23,8 +24,8 @@ public sealed class GapRuleTests
     private const string Items = "<p></p><p></p><p></p><p></p>";
     private const string WideItem = "<p style='grid-column: span 2'></p><p></p><p></p>";
 
-    // Each rule is in the middle of its gap, and those between rows are on top. By default, only an item that covers the gap interrupts a
-    // rule.
+    // Each rule is in the middle of its gap, and those between rows are on top. By default, only an
+    // item that covers the gap interrupts a rule.
     [Theory]
     [InlineData(ColumnRule + RowRule, Items, "red 44,0 46,50; blue 0,23 90,27")]
     [InlineData(ColumnRule + RowRule + "rule-overlap: column-over-row", Items, "blue 0,23 90,27; red 44,0 46,50")]
@@ -60,7 +61,8 @@ public sealed class GapRuleTests
         Assert.Equal(expected, FindRules($"<div style='{Flexbox}{style}'>{FlexItems}</div>"));
     }
 
-    // A box that continues in the next column counts all of its gaps, also the one at the end of the column. That one is not visible.
+    // A box that continues in the next column counts all of its gaps, also the one at the end of
+    // the column. That one is not visible.
     [Theory]
     [InlineData("display: grid")]
     [InlineData("display: flex; flex-direction: column")]

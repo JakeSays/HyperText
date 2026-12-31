@@ -5,7 +5,8 @@ using SkiaSharp;
 
 namespace HyperText.Painting.Tests.Images;
 
-// Describes the frames of small images as text. The letters are the colors, a point is transparent, and a space is the end of a line.
+// Describes the frames of small images as text. The letters are the colors, a point is transparent,
+// and a space is the end of a line.
 internal static class FrameText
 {
     public static string[] DescribeAll(FrameDecoder decoder)

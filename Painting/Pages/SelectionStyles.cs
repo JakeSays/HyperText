@@ -51,7 +51,8 @@ internal sealed class SelectionStyles
         return result;
     }
 
-    // A color that lets the user see a picture behind it. In front of a white area, it looks like the original color.
+    // A color that lets the user see a picture behind it. In front of a white area, it looks like
+    // the original color.
     public static PaintColor MakeTransparent(PaintColor color)
     {
         const float FirstAlpha = 0.6f;

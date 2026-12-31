@@ -29,7 +29,8 @@ public sealed class LegacyFontSizeParserTests
         Assert.Equal(expected, size);
     }
 
-    // The standard would use the largest size. Chromium uses zero for a number that is too large for an integer.
+    // The standard would use the largest size. Chromium uses zero for a number that is too large
+    // for an integer.
     [Theory]
     [InlineData("2147483648", 1)]
     [InlineData("+2147483648", 3)]

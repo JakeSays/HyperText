@@ -7,7 +7,8 @@ using HyperText.Layout.Geometry;
 
 namespace HyperText.Layout.Scrolling;
 
-// Where a sticky box is in one direction. All places are those on the page after the user has scrolled, so the boxes around this one already have their own distances.
+// Where a sticky box is in one direction. All places are those on the page after the user has
+// scrolled, so the boxes around this one already have their own distances.
 internal sealed class StickyAxis
 {
     // The place from the layout
@@ -16,7 +17,8 @@ internal sealed class StickyAxis
     // The box never leaves the content of the box around it.
     public AxisRange Container { get; }
 
-    // How far the box stays away from both edges of the visible area, or null if it can move over the edge
+    // How far the box stays away from both edges of the visible area, or null if it can move over
+    // the edge
     public LayoutUnit? StartInset { get; }
 
     public LayoutUnit? EndInset { get; }
@@ -24,7 +26,8 @@ internal sealed class StickyAxis
     // How far the box has moved
     public LayoutUnit Distance { get; }
 
-    // The area is the visible part of the content that the user scrolls. In a reversed direction, the box prefers the end of the area if it is too large for both insets.
+    // The area is the visible part of the content that the user scrolls. In a reversed direction,
+    // the box prefers the end of the area if it is too large for both insets.
     public StickyAxis(AxisRange box, AxisRange container, AxisRange area, LayoutUnit? startInset, LayoutUnit? endInset, bool isReversed)
     {
         Box = box;

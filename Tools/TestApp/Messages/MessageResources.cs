@@ -3,12 +3,14 @@ using System.IO;
 using System.Net.Http;
 using System.Threading;
 using System.Threading.Tasks;
+using HyperText.Layout.Loading;
 using HyperText.Painting.Loading;
 using MimeKit;
 
 namespace HyperText.TestApp.Messages;
 
-// Hands out the files that a message contains. Files from the internet need the permission of the user.
+// Hands out the files that a message contains. Files from the internet need the permission of the
+// user.
 internal sealed class MessageResources : ResourceProvider
 {
     private const string ContentScheme = "cid";
@@ -38,25 +40,25 @@ internal sealed class MessageResources : ResourceProvider
 
     public override async Task<ResourceContent?> Load(ResourceRequest request, CancellationToken cancellationToken)
     {
-        if (!Uri.TryCreate(request.Address, UriKind.Absolute, out var address))
+        if (!Uri.TryCreate(request.ResolvedUri, UriKind.Absolute, out var uri))
         {
             return null;
         }
 
-        if (address.Scheme == ContentScheme)
+        if (uri.Scheme == ContentScheme)
         {
-            return FindPart(address);
+            return FindPart(uri);
         }
 
-        if (address.IsFile)
+        if (uri.IsFile)
         {
             // Only a page from the disk can refer to other files there. A message must never do so.
-            return _message.Mail is null && File.Exists(address.LocalPath)
-                ? new ResourceContent(await File.ReadAllBytesAsync(address.LocalPath, cancellationToken))
+            return _message.Mail is null && File.Exists(uri.LocalPath)
+                ? new ResourceContent(await File.ReadAllBytesAsync(uri.LocalPath, cancellationToken))
                 : null;
         }
 
-        if (address.Scheme is not ("http" or "https"))
+        if (uri.Scheme is not ("http" or "https"))
         {
             return null;
         }
@@ -67,7 +69,7 @@ internal sealed class MessageResources : ResourceProvider
             return ResourceContent.NotDownloaded;
         }
 
-        using var response = await Client.GetAsync(address, cancellationToken);
+        using var response = await Client.GetAsync(uri, cancellationToken);
         return response.IsSuccessStatusCode
             ? new ResourceContent(await response.Content.ReadAsByteArrayAsync(cancellationToken), response.Content.Headers.ContentType?.CharSet)
             : null;
@@ -82,9 +84,9 @@ internal sealed class MessageResources : ResourceProvider
         return client;
     }
 
-    private ResourceContent? FindPart(Uri address)
+    private ResourceContent? FindPart(Uri uri)
     {
-        var name = Uri.UnescapeDataString(address.OriginalString[(ContentScheme.Length + 1)..]);
+        var name = Uri.UnescapeDataString(uri.OriginalString[(ContentScheme.Length + 1)..]);
         foreach (var entity in _message.Mail?.BodyParts ?? [])
         {
             if (entity is MimePart { Content: { } content } part && part.ContentId == name)

@@ -12,7 +12,8 @@ using HyperText.Layout.Sizing;
 
 namespace HyperText.Layout.Fragmentation;
 
-// Divides a box into its fragments: what is left of the page at the start of its layout, and where the box ends on the page.
+// Divides a box into its fragments: what is left of the page at the start of its layout, and where
+// the box ends on the page.
 internal static class BoxBreaks
 {
     // Whether the box can break here, or has already done so.
@@ -21,8 +22,8 @@ internal static class BoxBreaks
         return space.Fragmentainer is not null || token is { IsBreakInside: true };
     }
 
-    // The height of the page. For the children of a box with "box-decoration-break: clone", the edges of the box do not count. The result is
-    // indefinite if the height is not known yet.
+    // The height of the page. For the children of a box with "box-decoration-break: clone", the
+    // edges of the box do not count. The result is indefinite if the height is not known yet.
     public static LayoutUnit GetCapacity(BoxFragmentBuilder builder, bool isForChildren)
     {
         if (builder.Space.Fragmentainer is not { HasKnownSize: true } fragmentainer)
@@ -30,7 +31,8 @@ internal static class BoxBreaks
             return LayoutUnit.Indefinite;
         }
 
-        // Every page has to contain at least one pixel. Otherwise the number of pages would not have a limit.
+        // Every page has to contain at least one pixel. Otherwise the number of pages would not
+        // have a limit.
         var minimum = LayoutUnit.FromPixels(1);
         var size = fragmentainer.BlockSize;
         var clonesEndEdge = builder.Breaks is { ClonesEndEdge: true };
@@ -120,7 +122,8 @@ internal static class BoxBreaks
             breaks.RequiresContentBeforeBreaking = requiresContent;
         }
 
-        // The captions of a table are before its border, so the layout of the table does this itself.
+        // The captions of a table are before its border, so the layout of the table does this
+        // itself.
         if (token is { IsBreakInside: true } && !clonesStartEdge && builder.Box is not LayoutTable)
         {
             builder.ClearStartEdge();
@@ -155,7 +158,8 @@ internal static class BoxBreaks
         return !builder.Space.IsNewFormattingContext && !breaks.HasInflowBreakInside;
     }
 
-    // Ends the fragment. The size of the builder is that of all fragments together before this, and that of this one afterward.
+    // Ends the fragment. The size of the builder is that of all fragments together before this, and
+    // that of this one afterward.
     public static BreakStatus Finish(BoxFragmentBuilder builder)
     {
         var breaks = builder.Breaks!;
@@ -167,12 +171,14 @@ internal static class BoxBreaks
             : LayoutUnit.Zero;
         var isPastEnd = token is { IsAtBlockEnd: true };
 
-        // The fragments so far always count up to the end of their page, so the rest can be negative.
+        // The fragments so far always count up to the end of their page, so the rest can be
+        // negative.
         var desiredSize = (builder.Size.Block - consumedSize).ClampNegativeToZero();
         var intrinsicSize = builder.IntrinsicBlockSize;
         var endEdge = builder.ContentEdges.BlockEnd;
 
-        // The page can end before the border and padding at the end, if at least something of the box is before the break.
+        // The page can end before the border and padding at the end, if at least something of the
+        // box is before the break.
         var canBreakBeforeEndEdge = !breaks.KeepsEndEdge && (desiredSize > endEdge || token is { MonolithicOverflow.IsZero: false });
         var removableEdge = canBreakBeforeEndEdge
             ? endEdge
@@ -191,7 +197,8 @@ internal static class BoxBreaks
         }
         else if (breaks.HasSpanner)
         {
-            // The box continues after the element with "column-span: all", even if it does not have any more content.
+            // The box continues after the element with "column-span: all", even if it does not have
+            // any more content.
             finalSize = (LayoutUnit.Min(finalSize, intrinsicSize) - endEdge).ClampNegativeToZero();
         }
         else if (!spaceLeft.IsIndefinite && desiredSize > spaceLeft)
@@ -214,7 +221,8 @@ internal static class BoxBreaks
         var isBrokenByChild = breaks.HasInflowBreakInside || (space.IsNewFormattingContext && builder.ExclusionSpace.HasBreak);
         if (spaceLeft.IsIndefinite || breaks.HasSpanner)
         {
-            // Only a break in the style or the element with "column-span: all" can have ended the layout.
+            // Only a break in the style or the element with "column-span: all" can have ended the
+            // layout.
             breaks.IsAtBlockEnd |= !isBrokenByChild || isPastEnd;
             return BreakStatus.Continue;
         }
@@ -234,7 +242,8 @@ internal static class BoxBreaks
         return BreakStatus.Continue;
     }
 
-    // Ends a page or column. Its height does not depend on its content, except for the first layout of columns.
+    // Ends a page or column. Its height does not depend on its content, except for the first layout
+    // of columns.
     public static void FinishPage(BoxFragmentBuilder builder)
     {
         var breaks = builder.Breaks!;
@@ -273,7 +282,8 @@ internal static class BoxBreaks
         return !isCovered && !token.IsAtBlockEnd;
     }
 
-    // Whether the rest of the box is certainly not higher than the rest of the page, for example because of its property "height".
+    // Whether the rest of the box is certainly not higher than the rest of the page, for example
+    // because of its property "height".
     private static bool FitsOnPage(BoxFragmentBuilder builder)
     {
         if (builder.Box is LayoutTable || builder.InitialSize.Inline.IsIndefinite)
@@ -336,7 +346,8 @@ internal static class BoxBreaks
 
         if (breaks.IsAtBlockEnd)
         {
-            // The content continues at the start of the next page, although the box ends before the end of this one.
+            // The content continues at the start of the next page, although the box ends before the
+            // end of this one.
             breaks.ConsumedBlockSize = consumedSize + LayoutUnit.Max(finalSize, spaceLeft);
         }
         else if (!breaks.ClonesEndEdge)
@@ -368,7 +379,8 @@ internal static class BoxBreaks
 
         if (desiredSize <= intrinsicSize)
         {
-            // Nothing is between the last child and the end of the box, so this is not a good place.
+            // Nothing is between the last child and the end of the box, so this is not a good
+            // place.
             if (breaks.EarlyBreak is not null)
             {
                 return BreakStatus.NeedsEarlierBreak;

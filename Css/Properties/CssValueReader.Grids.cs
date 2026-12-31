@@ -41,7 +41,8 @@ internal sealed partial class CssValueReader
         {
             if (ReadLineNames(false) is { } names)
             {
-                // The line at the end of the last row is the same as the one at the start of this row.
+                // The line at the end of the last row is the same as the one at the start of this
+                // row.
                 if (tracks is [.., CssLineNamesValue lastNames])
                 {
                     tracks[^1] = new CssLineNamesValue([.. lastNames.Names, .. names.Names]);
@@ -79,7 +80,8 @@ internal sealed partial class CssValueReader
         return _stream.IsAtEnd || _stream.Peek().IsDelimiter('!');
     }
 
-    // A line of the grid: its number, its name, or both. With "span", the numbers count from the opposite side of the item.
+    // A line of the grid: its number, its name, or both. With "span", the numbers count from the
+    // opposite side of the item.
     public CssValue? ReadGridLine()
     {
         if (ReadKeyword(CssValueKeyword.Auto) is { } automatic)
@@ -156,7 +158,8 @@ internal sealed partial class CssValueReader
             : ReadIdentifier();
     }
 
-    // Reads "[first second]". Empty brackets only have an effect in a grid that uses the lines of the one around it.
+    // Reads "[first second]". Empty brackets only have an effect in a grid that uses the lines of
+    // the one around it.
     private CssLineNamesValue? ReadLineNames(bool allowsEmpty)
     {
         if (_stream.Peek().Kind is not CssTokenKind.LeftBracket)
@@ -247,7 +250,8 @@ internal sealed partial class CssValueReader
                 return null;
             }
 
-            // The number of repetitions depends on the space, so the size of all others has to be known.
+            // The number of repetitions depends on the space, so the size of all others has to be
+            // known.
             if (hasAutomaticRepeat && !areAllFixed)
             {
                 return null;

@@ -16,8 +16,9 @@ using HyperText.Style.Images;
 
 namespace HyperText.Editing.Cleaning;
 
-// Copies the content of a message for another one. The copy looks the same, but does not need the style sheets, and only contains what the
-// user can see. Otherwise, people would pass on hidden text and tracking images that they do not know about.
+// Copies the content of a message for another one. The copy looks the same, but does not need the
+// style sheets, and only contains what the user can see. Otherwise, people would pass on hidden
+// text and tracking images that they do not know about.
 internal sealed partial class ContentCleaner
 {
     private const int CancellationInterval = 256;
@@ -42,11 +43,13 @@ internal sealed partial class ContentCleaner
     // Whether the body has an attribute with the color of links.
     private readonly bool _hasLinkColor;
 
-    // Whether the copy contains boxes that relate to the window, and boxes that can be longer than the content around them.
+    // Whether the copy contains boxes that relate to the window, and boxes that can be longer than
+    // the content around them.
     private bool _hasAbsoluteBoxes;
     private bool _hasFloatingBoxes;
 
-    // The page is the finished layout of the document. A draft becomes the whole new message, and not a part of it.
+    // The page is the finished layout of the document. A draft becomes the whole new message, and
+    // not a part of it.
     public ContentCleaner(StyleEngine styles, RenderedPage page, ImageSourceSelector imageSources, bool isDraft = false)
     {
         _isDraft = isDraft;
@@ -173,7 +176,8 @@ internal sealed partial class ContentCleaner
 
         if (!isPicture && element.Tag is HtmlTag.Noscript or HtmlTag.Object or HtmlTag.Slot)
         {
-            // Only the content matters. If the file of an object is not a picture, the user sees its content instead.
+            // Only the content matters. If the file of an object is not a picture, the user sees
+            // its content instead.
             PushContent(element, step.Target, step.IsShown);
             return;
         }
@@ -218,7 +222,8 @@ internal sealed partial class ContentCleaner
         }
     }
 
-    // Whether an element is one of the old kinds of "pre". The content of some of them can only be text, so the editor could not add a line break to it.
+    // Whether an element is one of the old kinds of "pre". The content of some of them can only be
+    // text, so the editor could not add a line break to it.
     public static bool IsOldPreformatted(Element element)
     {
         return element.Tag is HtmlTag.Listing or HtmlTag.Plaintext or HtmlTag.Xmp;
@@ -231,10 +236,11 @@ internal sealed partial class ContentCleaner
             return ElementName.Create(MarkupNamespace.Html, "pre");
         }
 
-        // The default style sheet adds quotation marks to the element "q", so a message with other marks needs another element.
+        // The default style sheet adds quotation marks to the element "q", so a message with other
+        // marks needs another element.
         var hasOtherMarks = element.Tag is HtmlTag.Q
             && (HasOwnPart(element, CssPseudoElement.Before) || HasOwnPart(element, CssPseudoElement.After));
-        return hasOtherMarks || (element is AnchorElement link && !AttributeCleaner.HasAddress(link))
+        return hasOtherMarks || (element is AnchorElement link && !AttributeCleaner.HasUri(link))
             ? ElementName.Create(MarkupNamespace.Html, "span")
             : element.Name;
     }
@@ -249,7 +255,7 @@ internal sealed partial class ContentCleaner
         var children = new List<Node>();
         foreach (var child in element.ComposedChildren)
         {
-            // The element "picture" only chooses the address of its image.
+            // The element "picture" only chooses the URI of its image.
             if (element is not PictureElement || child is ImageElement)
             {
                 children.Add(child);
@@ -288,7 +294,8 @@ internal sealed partial class ContentCleaner
 
         if (style.Box.Position is CssValueKeyword.Fixed)
         {
-            // The place would not depend on the original anymore, but on the window with the new message.
+            // The place would not depend on the original anymore, but on the window with the new
+            // message.
             StyleText.Set(copy, "position", "absolute");
         }
     }
@@ -305,7 +312,8 @@ internal sealed partial class ContentCleaner
 
         public ContainerNode Target { get; }
 
-        // Whether the node is in something that the user sees as a whole, such as a drawing. Its parts do not have boxes of their own.
+        // Whether the node is in something that the user sees as a whole, such as a drawing. Its
+        // parts do not have boxes of their own.
         public bool IsShown { get; }
 
         // Whether the node is a copy already.

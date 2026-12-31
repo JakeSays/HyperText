@@ -4,10 +4,12 @@ namespace HyperText.Dom.MathMl;
 
 public sealed partial class MathMlAnchorElement
 {
-    /// <summary>The absolute address from the <c>href</c> attribute, or its text if that is not an address.</summary>
+    /// <summary>
+    /// The absolute URI from the <c>href</c> attribute, or its text if that is not a URI.
+    /// </summary>
     public string Href
     {
-        get => GetAddress(HtmlAttribute.Href);
+        get => GetUri(HtmlAttribute.Href);
         set => SetAttribute(HtmlAttribute.Href, value);
     }
 
@@ -15,9 +17,9 @@ public sealed partial class MathMlAnchorElement
 
     internal override void Activate(Event activatingEvent)
     {
-        if (FindLinkAddress() is { } address)
+        if (FindLinkUri() is { } uri)
         {
-            OpenLink(address, GetAttribute(HtmlAttribute.Target));
+            OpenLink(uri, GetAttribute(HtmlAttribute.Target));
         }
     }
 }

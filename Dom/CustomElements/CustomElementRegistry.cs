@@ -6,15 +6,17 @@ using HyperText.Dom.Elements;
 
 namespace HyperText.Dom.CustomElements;
 
-/// <summary>Connects tags such as <c>my-button</c> with classes that add a behavior to the elements.</summary>
+/// <summary>
+/// Connects tags such as <c>my-button</c> with classes that add a behavior to the elements.
+/// </summary>
 /// <remarks>
 /// <para>
-/// Set <see cref="Document.CustomElementRegistry" /> to use a registry. Several documents can share one, and a shadow tree or a
-/// single element can have its own.
+/// Set <see cref="Document.CustomElementRegistry" /> to use a registry. Several documents can share
+/// one, and a shadow tree or a single element can have its own.
 /// </para>
 /// <para>
-/// Documents on different threads can use the same registry, but <see cref="Define" /> changes all of them. Call it before the
-/// other threads start, or on the thread that uses the documents.
+/// Documents on different threads can use the same registry, but <see cref="Define" /> changes all
+/// of them. Call it before the other threads start, or on the thread that uses the documents.
 /// </para>
 /// </remarks>
 public sealed class CustomElementRegistry
@@ -29,14 +31,18 @@ public sealed class CustomElementRegistry
     {
     }
 
-    /// <summary>Defines a name. Elements that already exist with this name get their behavior at once.</summary>
+    /// <summary>
+    /// Defines a name. Elements that already exist with this name get their behavior at once.
+    /// </summary>
     /// <param name="name">
-    /// The name, which starts with a lowercase letter, contains a hyphen and does not contain uppercase letters.
+    /// The name, which starts with a lowercase letter, contains a hyphen and does not contain
+    /// uppercase letters.
     /// </param>
     /// <param name="factory">Creates the behavior for an element.</param>
     /// <param name="options">The other properties, or null for the default ones.</param>
     /// <exception cref="DomException">
-    /// The name is not valid, the name or the factory is already in use, or the extended tag does not exist.
+    /// The name is not valid, the name or the factory is already in use, or the extended tag does
+    /// not exist.
     /// </exception>
     public void Define(string name, Func<HtmlElement, CustomElement> factory, ElementDefinitionOptions? options = null)
     {
@@ -77,7 +83,9 @@ public sealed class CustomElementRegistry
         waiting?.SetResult(factory);
     }
 
-    /// <summary>Finds what creates the behavior for a name. Browsers call this method "get".</summary>
+    /// <summary>
+    /// Finds what creates the behavior for a name. Browsers call this method "get".
+    /// </summary>
     /// <param name="name">The name.</param>
     /// <returns>The factory, or null if the name does not have a definition.</returns>
     public Func<HtmlElement, CustomElement>? GetFactory(string name)
@@ -101,7 +109,9 @@ public sealed class CustomElementRegistry
 
     /// <summary>Waits until a name has a definition.</summary>
     /// <param name="name">The name.</param>
-    /// <returns>The factory. If the name is not valid, the task fails with a <see cref="DomException" />.</returns>
+    /// <returns>
+    /// The factory. If the name is not valid, the task fails with a <see cref="DomException" />.
+    /// </returns>
     public Task<Func<HtmlElement, CustomElement>> WhenDefined(string name)
     {
         if (!CustomElementName.IsValid(name))
@@ -127,9 +137,12 @@ public sealed class CustomElementRegistry
     }
 
     /// <summary>
-    /// Adds the behaviors to a subtree outside of a document. Usually this happens when the elements become a part of one.
+    /// Adds the behaviors to a subtree outside of a document. Usually this happens when the
+    /// elements become a part of one.
     /// </summary>
-    /// <param name="root">The node that contains the elements. Those that use another registry stay as they are.</param>
+    /// <param name="root">
+    /// The node that contains the elements. Those that use another registry stay as they are.
+    /// </param>
     public void Upgrade(Node root)
     {
         using var operation = ChangeOperation.Begin();
@@ -143,7 +156,10 @@ public sealed class CustomElementRegistry
     }
 
     /// <summary>Assigns this registry to everything in a subtree that does not have one.</summary>
-    /// <param name="root">The node. If it is a document or a shadow root, new elements inside of it use the registry too.</param>
+    /// <param name="root">
+    /// The node. If it is a document or a shadow root, new elements inside of it use the registry
+    /// too.
+    /// </param>
     public void Initialize(Node root)
     {
         using var operation = ChangeOperation.Begin();

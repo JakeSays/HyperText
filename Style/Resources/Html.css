@@ -1,8 +1,10 @@
 /*
- * The default style of HTML elements. The rules follow the section "Rendering" of the HTML Standard. Where Chromium differs,
- * its values are used, because documents look there as their authors expect.
+ * The default style of HTML elements. The rules follow the section "Rendering" of the HTML
+ * Standard. Where Chromium differs, its values are used, because documents look there as their
+ * authors expect.
  *
- * The unit "__qem" is an "em" for margins that can disappear at the start and at the end of a cell or a page in quirks mode.
+ * The unit "__qem" is an "em" for margins that can disappear at the start and at the end of a cell
+ * or a page in quirks mode.
  */
 
 @namespace "http://www.w3.org/1999/xhtml";
@@ -176,7 +178,10 @@ td, th {
     vertical-align: inherit;
 }
 
-/* The style engine sets the padding of all other cells, because it depends on the attribute "cellpadding". */
+/*
+ * The style engine sets the padding of all other cells, because it depends on the attribute
+ * "cellpadding".
+ */
 td:not(table td), th:not(table th) {
     padding: 1px;
 }

@@ -3,7 +3,8 @@ using System.Collections.Generic;
 
 namespace HyperText.CodeGenerator;
 
-// The C# class for one interface of an element, or for a mixin that several interfaces have in common.
+// The C# class for one interface of an element, or for a mixin that several interfaces have in
+// common.
 internal sealed class ElementClass
 {
     // What comes in front of the tags of the other two languages.
@@ -30,7 +31,8 @@ internal sealed class ElementClass
 
     public string Summary { get; }
 
-    // The other part of the class is in the same directory of the project, so both parts have the same namespace.
+    // The other part of the class is in the same directory of the project, so both parts have the
+    // same namespace.
     public string Namespace => Directory.Length is 0
         ? RootNamespace
         : $"{RootNamespace}.{Directory}";

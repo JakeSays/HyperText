@@ -43,7 +43,8 @@ internal static class Program
             // Until here Ctrl+C ends the process, because there is nothing to finish.
             Console.CancelKeyPress += (_, eventArguments) =>
             {
-                // The first Ctrl+C finishes the current messages and signs out. The second ends the process.
+                // The first Ctrl+C finishes the current messages and signs out. The second ends the
+                // process.
                 eventArguments.Cancel = !stopSource.IsCancellationRequested;
                 stopSource.Cancel();
             };

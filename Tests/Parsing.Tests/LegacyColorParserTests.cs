@@ -83,7 +83,8 @@ public sealed class LegacyColorParserTests
         Assert.False(LegacyColorParser.Parse(text, out _));
     }
 
-    // Digits after the first 128 are ignored. The number sign does not count as one of them in Chromium.
+    // Digits after the first 128 are ignored. The number sign does not count as one of them in
+    // Chromium.
     [Fact]
     public void OnlyTheStartOfALongTextCounts()
     {

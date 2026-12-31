@@ -8,7 +8,8 @@ internal sealed class AnimationState
     // The transitions before the last update
     private Dictionary<PropertyKey, RunningTransition> _earlierTransitions = [];
 
-    // In the order of the property "animation-name". A later one changes the result of an earlier one.
+    // In the order of the property "animation-name". A later one changes the result of an earlier
+    // one.
     public List<RunningAnimation> Animations { get; } = [];
 
     public Dictionary<PropertyKey, RunningTransition> Transitions { get; private set; } = [];

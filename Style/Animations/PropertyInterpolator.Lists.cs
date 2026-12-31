@@ -87,7 +87,8 @@ internal sealed partial class PropertyInterpolator
             : mixer.MixAll(Repeat(first, length), Repeat(second, length));
     }
 
-    // The lines between columns or rows. A part of the list can repeat as often as there is space for it, and both lists need it in the same place then.
+    // The lines between columns or rows. A part of the list can repeat as often as there is space
+    // for it, and both lists need it in the same place then.
     private CssListValue? MixGapLists(CssValue first, CssValue second, ValueMixer mixer)
     {
         if (ExpandRepetitions(FindLayers(first), out var firstIndex) is not { } firstItems || ExpandRepetitions(FindLayers(second), out var secondIndex) is not { } secondItems)
@@ -124,8 +125,8 @@ internal sealed partial class PropertyInterpolator
         return new CssListValue(CssListSeparator.Comma, output.MoveToImmutable());
     }
 
-    // Replaces "repeat(2, red, blue)" by its content. The index is that of a part with "auto" instead of a number. The result is null if it would be too
-    // long.
+    // Replaces "repeat(2, red, blue)" by its content. The index is that of a part with "auto"
+    // instead of a number. The result is null if it would be too long.
     private ImmutableArray<CssValue>? ExpandRepetitions(ImmutableArray<CssValue> values, out int? automaticIndex)
     {
         automaticIndex = null;
@@ -159,8 +160,8 @@ internal sealed partial class PropertyInterpolator
         return output.DrainToImmutable();
     }
 
-    // The rows or columns of a grid. Each of them changes for itself, and one whose kind is another one jumps in the middle. The names of the lines are
-    // those of the nearer value.
+    // The rows or columns of a grid. Each of them changes for itself, and one whose kind is another
+    // one jumps in the middle. The names of the lines are those of the nearer value.
     private static CssListValue? MixTrackLists(CssValue first, CssValue second, ValueMixer mixer)
     {
         if (first is not CssListValue firstList || second is not CssListValue secondList)

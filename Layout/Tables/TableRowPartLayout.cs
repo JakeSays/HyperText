@@ -15,7 +15,8 @@ using HyperText.Layout.Sizing;
 
 namespace HyperText.Layout.Tables;
 
-// Lays out the part of a row that is on one page. Each cell continues on its own, and a break in one of them makes the row higher.
+// Lays out the part of a row that is on one page. Each cell continues on its own, and a break in
+// one of them makes the row higher.
 internal sealed class TableRowPartLayout
 {
     private readonly LayoutTableRow _row;
@@ -50,7 +51,8 @@ internal sealed class TableRowPartLayout
 
     private LayoutResult Layout()
     {
-        // The common baseline can be on another page than some of the cells, so only a row that cannot break has one.
+        // The common baseline can be on another page than some of the cells, so only a row that
+        // cannot break has one.
         LayoutUnit? baseline = null;
         if (_space.Fragmentainer is null)
         {
@@ -161,13 +163,15 @@ internal sealed class TableRowPartLayout
             return plan.SpanBlockSize;
         }
 
-        // Another cell can hang over the end of the previous page, so the row is further than this cell.
+        // Another cell can hang over the end of the previous page, so the row is further than this
+        // cell.
         return token is { IsBreakInside: true } && _token is { IsBreakInside: true }
             ? rowSize - (_token.ConsumedBlockSize - token.ConsumedBlockSize)
             : rowSize;
     }
 
-    // Whether more height because of a break also makes the row higher. With percentages in the cell, this would not have an end.
+    // Whether more height because of a break also makes the row higher. With percentages in the
+    // cell, this would not have an end.
     private bool CanGrow(LayoutTableCell cell, TableCellPlan plan)
     {
         var isInOneRow = plan.SpanBlockSize.IsIndefinite || plan.SpanBlockSize == _plan.BlockSize;

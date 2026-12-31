@@ -73,13 +73,13 @@ public sealed class DocumentChangeTests
     {
         return ViewerWindow.Run(Lines, static window =>
         {
-            var addresses = new List<string>();
-            window.Viewer.LinkActivated += (_, e) => addresses.Add(e.Address);
+            var uris = new List<string>();
+            window.Viewer.LinkActivated += (_, e) => uris.Add(e.Uri);
             Find(window, "a").InnerHtml = "<a href='https://b.example/'>a link in the first line</a>";
             window.Click(20, 10);
             Find(window, "a").Remove();
             window.Click(45, 10);
-            Assert.Equal(["https://b.example/", "https://a.example/"], addresses);
+            Assert.Equal(["https://b.example/", "https://a.example/"], uris);
         });
     }
 
@@ -117,7 +117,8 @@ public sealed class DocumentChangeTests
         });
     }
 
-    // The user goes on reading at the same place, also if there are several changes before the next layout.
+    // The user goes on reading at the same place, also if there are several changes before the next
+    // layout.
     [Fact]
     public Task TextKeepsItsPlace()
     {
@@ -248,7 +249,8 @@ public sealed class DocumentChangeTests
         });
     }
 
-    // Only a window runs layouts by itself, but the search and the selection still use the new text.
+    // Only a window runs layouts by itself, but the search and the selection still use the new
+    // text.
     [Fact]
     public Task ViewerDoesNotNeedWindow()
     {

@@ -1,4 +1,5 @@
 using System;
+using HyperText.Layout.Images;
 using SkiaSharp;
 
 namespace HyperText.Painting.Images;
@@ -19,7 +20,10 @@ internal sealed class CodecFrameDecoder : FrameDecoder
 
     // The object is the owner of the codec from now on.
     public CodecFrameDecoder(SKCodec codec)
-        : base(Array.ConvertAll(codec.FrameInfo, static frame => TimeSpan.FromMilliseconds(frame.Duration)), GetLoopCount(codec), codec.EncodedOrigin)
+        : base(
+            Array.ConvertAll(codec.FrameInfo, static frame => TimeSpan.FromMilliseconds(frame.Duration)),
+            GetLoopCount(codec),
+            (PixelOrigin)codec.EncodedOrigin)
     {
         _codec = codec;
         _format = new SKImageInfo(codec.Info.Width, codec.Info.Height, SKColorType.Rgba8888, SKAlphaType.Premul, _colorSpace);
@@ -65,7 +69,8 @@ internal sealed class CodecFrameDecoder : FrameDecoder
         return image;
     }
 
-    // The number of repetitions does not include the first time, and it is negative for an animation that never ends.
+    // The number of repetitions does not include the first time, and it is negative for an
+    // animation that never ends.
     private static int? GetLoopCount(SKCodec codec)
     {
         return codec.RepetitionCount < 0

@@ -21,7 +21,8 @@ internal sealed class FieldHistory
         _maximumSize = maximumSize;
     }
 
-    // Remembers the state before a change. Beyond the limit, the oldest states disappear, but never the last one.
+    // Remembers the state before a change. Beyond the limit, the oldest states disappear, but never
+    // the last one.
     public void Add(FieldState state)
     {
         _redoStates.Clear();

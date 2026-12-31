@@ -7,7 +7,8 @@ using Xunit;
 
 namespace HyperText.Dom.Tests;
 
-// Each node has an ID, and the shadow tree of "host" is: #root(p.box(slot.slot) b.inner). The host contains i.child.
+// Each node has an ID, and the shadow tree of "host" is: #root(p.box(slot.slot) b.inner). The host
+// contains i.child.
 public sealed class ShadowEventTests
 {
     private readonly Document _document = new();

@@ -14,7 +14,8 @@ internal readonly struct CssWritingDirection : IEquatable<CssWritingDirection>
     // Whether the second line is on the left of the first one.
     public bool HasReversedBlocks => WritingMode is CssValueKeyword.VerticalRl or CssValueKeyword.SidewaysRl;
 
-    // Whether the text starts at the right or at the bottom. In "sideways-lr", text from left to right starts at the bottom.
+    // Whether the text starts at the right or at the bottom. In "sideways-lr", text from left to
+    // right starts at the bottom.
     public bool HasReversedLines => IsRightToLeft != (WritingMode is CssValueKeyword.SidewaysLr);
 
     public CssWritingDirection(CssValueKeyword writingMode, bool isRightToLeft)
@@ -23,7 +24,8 @@ internal readonly struct CssWritingDirection : IEquatable<CssWritingDirection>
         IsRightToLeft = isRightToLeft;
     }
 
-    // Whether the start is on the right or at the bottom, for the horizontal or for the vertical direction.
+    // Whether the start is on the right or at the bottom, for the horizontal or for the vertical
+    // direction.
     public bool IsReversed(bool isHorizontal)
     {
         return isHorizontal == IsHorizontal

@@ -7,8 +7,8 @@ using HyperText.Layout.Sizing;
 
 namespace HyperText.Layout.Absolute;
 
-// A part of a container on a page after its end, for absolute boxes that hang over this end. It does not have any height, but its clips and
-// transforms still count.
+// A part of a container on a page after its end, for absolute boxes that hang over this end. It
+// does not have any height, but its clips and transforms still count.
 internal static class EmptyPart
 {
     public static BoxFragment Create(LayoutBox box, BoxFragment lastPart)

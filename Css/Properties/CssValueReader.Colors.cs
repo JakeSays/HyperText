@@ -13,7 +13,8 @@ using HyperText.Css.Values;
 
 namespace HyperText.Css.Properties;
 
-// Colors. A color with known numbers becomes one value here. All others stay as they are, because they depend on the element.
+// Colors. A color with known numbers becomes one value here. All others stay as they are, because
+// they depend on the element.
 internal sealed partial class CssValueReader
 {
     private const double FullTurn = 360;
@@ -253,7 +254,8 @@ internal sealed partial class CssValueReader
             : color;
     }
 
-    // Reads "in hsl longer hue". The result is false if there is an error. The method is null if the word "in" is missing.
+    // Reads "in hsl longer hue". The result is false if there is an error. The method is null if
+    // the word "in" is missing.
     private bool ReadColorInterpolation(out CssColorInterpolation? interpolation)
     {
         interpolation = null;
@@ -302,8 +304,8 @@ internal sealed partial class CssValueReader
             : CssColorSpaces.FindPredefined(name) ?? CssColorSpaces.FindFunction(name);
     }
 
-    // Reads all other functions, such as "rgb(255, 0, 0)" and "color(from red srgb r g b)". In "color()", the space is the
-    // first argument.
+    // Reads all other functions, such as "rgb(255, 0, 0)" and "color(from red srgb r g b)". In
+    // "color()", the space is the first argument.
     private CssValue? ReadColorFunction(CssColorSpace? functionSpace, CssColorRestriction restriction)
     {
         return ReadFunction(ReadArguments);
@@ -387,8 +389,8 @@ internal sealed partial class CssValueReader
         return space;
     }
 
-    // Reads a channel or alpha. A hue is an angle or a number, and all others are a number or a percentage. In a relative
-    // color, the names of the other color's channels are also possible.
+    // Reads a channel or alpha. A hue is an angle or a number, and all others are a number or a
+    // percentage. In a relative color, the names of the other color's channels are also possible.
     private CssValue? ReadColorPart(CssColorChannels? channels, bool isHue, CssColorRestriction restriction)
     {
         if (ReadKeyword(CssValueKeyword.None) is { } none)
@@ -449,7 +451,8 @@ internal sealed partial class CssValueReader
         return value is CssNumericValue { IsPercentage: true } or CssMathValue { Category: CssMathCategory.Percentage };
     }
 
-    // Calculates the color. The result is null if it depends on something that the parser does not know.
+    // Calculates the color. The result is null if it depends on something that the parser does not
+    // know.
     private static CssColor? FindColor(CssColorSpace space, ImmutableArray<CssValue>.Builder values, CssValue? alphaValue, bool hasCommas)
     {
         var channels = new double?[CssColorSpaces.ChannelCount];
@@ -494,7 +497,8 @@ internal sealed partial class CssValueReader
         return CreateColor(space, channels, alpha, false, hasCommas);
     }
 
-    // For the old functions, a calculation that consists of one number counts as that number. A division by zero results in zero.
+    // For the old functions, a calculation that consists of one number counts as that number. A
+    // division by zero results in zero.
     private static CssNumericValue? FindColorNumber(CssColorSpace space, CssValue value)
     {
         return value switch
@@ -513,8 +517,9 @@ internal sealed partial class CssValueReader
             : double.Clamp(number, double.MinValue, double.MaxValue);
     }
 
-    // Creates a color from the numbers in the source. The style engine also calls this for the results of calculations. A
-    // relative color can be outside of the usual range, because other calculations can use it.
+    // Creates a color from the numbers in the source. The style engine also calls this for the
+    // results of calculations. A relative color can be outside of the usual range, because other
+    // calculations can use it.
     public static CssColor CreateColor(CssColorSpace space, ReadOnlySpan<double?> numbers, double? alpha, bool isRelative, bool hasCommas)
     {
         Span<double?> channels = [.. numbers];

@@ -22,8 +22,8 @@ using System.Text;
 
 namespace HyperText.Parsing;
 
-// How frequent each encoding is for a top-level domain or a language. The result of a search is one score per candidate,
-// or null if nothing is known.
+// How frequent each encoding is for a top-level domain or a language. The result of a search is one
+// score per candidate, or null if nothing is known.
 internal sealed class EncodingHintTable
 {
     private const string ResourceName = "EncodingHints.txt";
@@ -63,7 +63,8 @@ internal sealed class EncodingHintTable
         return _domains.GetValueOrDefault(key.ToString());
     }
 
-    // Few regions are in the table. For all others, the hints of the language itself are the second choice.
+    // Few regions are in the table. For all others, the hints of the language itself are the second
+    // choice.
     public byte[]? FindLanguage(string tag)
     {
         if (_languages.TryGetValue(tag, out var scores))
@@ -89,7 +90,8 @@ internal sealed class EncodingHintTable
             && parts.Any(part => TraditionalChineseParts.Contains(part, StringComparer.OrdinalIgnoreCase));
     }
 
-    // Each line consists of a keyword, a key and the scores that are not zero, such as "domain ax Ascii=157 Utf8=162".
+    // Each line consists of a keyword, a key and the scores that are not zero, such as "domain ax
+    // Ascii=157 Utf8=162".
     private static EncodingHintTable Load()
     {
         var table = new EncodingHintTable();

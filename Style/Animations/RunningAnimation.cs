@@ -14,28 +14,33 @@ using HyperText.Style.Animations.Timelines;
 
 namespace HyperText.Style.Animations;
 
-// An animation of an "@keyframes" rule on an element or a part of it. The clock moves it forward, or the scroll position.
+// An animation of an "@keyframes" rule on an element or a part of it. The clock moves it forward,
+// or the scroll position.
 internal sealed class RunningAnimation
 {
     private readonly AnimationPlayer _player;
 
-    // Whether the property "animation-play-state" pauses the animation. A trigger does not have any effect then.
+    // Whether the property "animation-play-state" pauses the animation. A trigger does not have any
+    // effect then.
     private bool _isPausedByStyle;
 
     // What the last layout found out about the timeline. It is empty before the first one.
     private TimelineState _state;
     private AnimationRange _range;
 
-    // The current time of a paused animation that follows a scroll position, where the unit is the length of the timeline. It is null until the timeline has a position.
+    // The current time of a paused animation that follows a scroll position, where the unit is the
+    // length of the timeline. It is null until the timeline has a position.
     private double? _pausedTime;
 
-    // Which part of all repetitions has to be finished then, or null to use the position of the timeline
+    // Which part of all repetitions has to be finished then, or null to use the position of the
+    // timeline
     private double? _pausedProgress;
 
     // Which part of all repetitions the timeline had finished the last time
     private double _lastProgress;
 
-    // Whether the animation followed the clock before its current timeline, which has never had a position.
+    // Whether the animation followed the clock before its current timeline, which has never had a
+    // position.
     private bool _lostClock;
 
     // What the trigger did the last time
@@ -80,7 +85,8 @@ internal sealed class RunningAnimation
         _player = new AnimationPlayer(time, trigger is not null);
     }
 
-    // Uses the current properties of the element. A change of the duration, for example, does not start the animation again.
+    // Uses the current properties of the element. A change of the duration, for example, does not
+    // start the animation again.
     public void Change(
         AnimationTiming timing,
         TimelineReference? timeline,
@@ -143,7 +149,8 @@ internal sealed class RunningAnimation
         UpdateModel();
     }
 
-    // Stores what the layout found out about the timeline. The result tells whether the animation can look different because of it.
+    // Stores what the layout found out about the timeline. The result is true if the animation can
+    // look different because of it.
     public bool ChangeState(TimelineState state)
     {
         if (state == _state)
@@ -158,8 +165,8 @@ internal sealed class RunningAnimation
         return true;
     }
 
-    // Does what the trigger demands after a layout. The trigger is null if there is none with the name. The result tells whether the animation can
-    // look different because of it.
+    // Does what the trigger demands after a layout. The trigger is null if there is none with the
+    // name. The result is true if the animation can look different because of it.
     public bool FollowTrigger(TimelineTrigger? trigger, double time)
     {
         var status = trigger?.Status ?? TriggerStatus.Idle;
@@ -188,8 +195,8 @@ internal sealed class RunningAnimation
         return true;
     }
 
-    // If animations are switched off, each of them is finished at once, and endless ones do not have any effect. The layout then decides about the
-    // position of the others.
+    // If animations are switched off, each of them is finished at once, and endless ones do not
+    // have any effect. The layout then decides about the position of the others.
     public AnimationMoment FindMoment(double time, bool isFinished)
     {
         if (Timeline is not null)
@@ -261,7 +268,8 @@ internal sealed class RunningAnimation
         _modelRange = _range;
     }
 
-    // The part of the animation that is finished stays the same, as far as this is possible. A running animation always follows its new timeline.
+    // The part of the animation that is finished stays the same, as far as this is possible. A
+    // running animation always follows its new timeline.
     private void ChangeTimeline(AnimationTiming timing, TimelineReference? timeline, double time)
     {
         var progress = _lastProgress;
@@ -309,7 +317,8 @@ internal sealed class RunningAnimation
     {
         if (_state.IsMissing)
         {
-            // The animation stands still, usually at its start. If it followed the clock before, it does not have a time anymore.
+            // The animation stands still, usually at its start. If it followed the clock before, it
+            // does not have a time anymore.
             var end = Timing.EndTime;
             var frozenTime = double.IsFinite(end)
                 ? _lastProgress * end
@@ -357,7 +366,8 @@ internal sealed class RunningAnimation
             : double.Min(time, timing.EndTime);
     }
 
-    // At the last scroll position, the animation still has its last value, because the user cannot scroll any further.
+    // At the last scroll position, the animation still has its last value, because the user cannot
+    // scroll any further.
     private PhaseEdges FindExcludedEdges(double endDelay = 0)
     {
         if (_player.IsWaiting)
@@ -377,7 +387,8 @@ internal sealed class RunningAnimation
             : PhaseEdges.End;
     }
 
-    // An animation that is paused from the start gets its place when the timeline has a position for the first time.
+    // An animation that is paused from the start gets its place when the timeline has a position
+    // for the first time.
     private void KeepPausedTime()
     {
         if (!_player.IsPaused || Timeline is null)

@@ -3,7 +3,8 @@ using HyperText.Dom.Events;
 
 namespace HyperText.Dom.Elements;
 
-// Properties whose value depends on more than one attribute. Several of them are inherited from the ancestors.
+// Properties whose value depends on more than one attribute. Several of them are inherited from the
+// ancestors.
 public partial class HtmlElement
 {
     private const string TrueKeyword = "true";
@@ -18,8 +19,8 @@ public partial class HtmlElement
     private const string SentenceCapitalization = "sentences";
 
     /// <summary>
-    /// Whether a translation program can translate the content. The <c>translate</c> attribute of the element or of its
-    /// closest ancestor decides.
+    /// Whether a translation program can translate the content. The <c>translate</c> attribute of
+    /// the element or of its closest ancestor decides.
     /// </summary>
     public bool IsTranslated
     {
@@ -71,8 +72,8 @@ public partial class HtmlElement
     }
 
     /// <summary>
-    /// Whether the user can drag the element. If the <c>draggable</c> attribute is missing, this is true for images and
-    /// links.
+    /// Whether the user can drag the element. If the <c>draggable</c> attribute is missing, this is
+    /// true for images and links.
     /// </summary>
     public bool IsDraggable
     {
@@ -86,8 +87,8 @@ public partial class HtmlElement
     }
 
     /// <summary>
-    /// Whether an editor marks misspelled words in the content. The <c>spellcheck</c> attribute of the element or of its
-    /// closest ancestor decides.
+    /// Whether an editor marks misspelled words in the content. The <c>spellcheck</c> attribute of
+    /// the element or of its closest ancestor decides.
     /// </summary>
     public bool IsSpellChecked
     {
@@ -96,8 +97,8 @@ public partial class HtmlElement
     }
 
     /// <summary>
-    /// Whether an editor offers suggestions while the user types. The <c>writingsuggestions</c> attribute of the element
-    /// or of its closest ancestor decides.
+    /// Whether an editor offers suggestions while the user types. The <c>writingsuggestions</c>
+    /// attribute of the element or of its closest ancestor decides.
     /// </summary>
     public bool AllowsWritingSuggestions
     {
@@ -116,9 +117,9 @@ public partial class HtmlElement
     }
 
     /// <summary>
-    /// Which letters a keyboard on the screen writes in upper case: <c>none</c>, <c>sentences</c>, <c>words</c> or
-    /// <c>characters</c>. This is an empty string if neither the <c>autocapitalize</c> attribute of the element nor the
-    /// one of its form decides.
+    /// Which letters a keyboard on the screen writes in upper case: <c>none</c>, <c>sentences</c>,
+    /// <c>words</c> or <c>characters</c>. This is an empty string if neither the
+    /// <c>autocapitalize</c> attribute of the element nor the one of its form decides.
     /// </summary>
     public string Capitalization
     {
@@ -134,8 +135,9 @@ public partial class HtmlElement
     }
 
     /// <summary>
-    /// Whether an editor corrects words automatically. The <c>autocorrect</c> attribute of the element or of its form
-    /// decides. Fields for addresses and passwords are never corrected.
+    /// Whether an editor corrects words automatically. The <c>autocorrect</c> attribute of the
+    /// element or of its form decides. Fields for URIs, mail addresses and passwords are never
+    /// corrected.
     /// </summary>
     public bool IsAutocorrected
     {
@@ -186,8 +188,8 @@ public partial class HtmlElement
     }
 
     /// <summary>
-    /// Whether the user can edit the content, because of an attribute of this element or of an ancestor, or because the
-    /// whole document is in design mode.
+    /// Whether the user can edit the content, because of an attribute of this element or of an
+    /// ancestor, or because the whole document is in design mode.
     /// </summary>
     public bool IsContentEditable
     {
@@ -216,8 +218,8 @@ public partial class HtmlElement
     private bool InheritsFromForm => Tag is HtmlTag.Button or HtmlTag.Fieldset or HtmlTag.Input or HtmlTag.Output or HtmlTag.Select or HtmlTag.Textarea;
 
     /// <summary>
-    /// Does the same as a click of the user. The event <c>click</c> is not trusted, but what the element usually does
-    /// still happens. A disabled form field does nothing.
+    /// Does the same as a click of the user. The event <c>click</c> is not trusted, but what the
+    /// element usually does still happens. A disabled form field does nothing.
     /// </summary>
     public void Click()
     {

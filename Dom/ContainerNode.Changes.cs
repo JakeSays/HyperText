@@ -6,7 +6,9 @@ namespace HyperText.Dom;
 // The operations that change the children, with all rules and effects of the DOM Standard.
 public abstract partial class ContainerNode
 {
-    /// <summary>Adds a node after the last child. If the node has another place already, it moves.</summary>
+    /// <summary>
+    /// Adds a node after the last child. If the node has another place already, it moves.
+    /// </summary>
     /// <typeparam name="TNode">The type of the node.</typeparam>
     /// <param name="node">The node. The children of a fragment are inserted in its place.</param>
     /// <returns>The same node.</returns>
@@ -17,7 +19,9 @@ public abstract partial class ContainerNode
         return InsertBefore(node, null);
     }
 
-    /// <summary>Inserts a node before one of the children. If the node has another place already, it moves.</summary>
+    /// <summary>
+    /// Inserts a node before one of the children. If the node has another place already, it moves.
+    /// </summary>
     /// <typeparam name="TNode">The type of the node.</typeparam>
     /// <param name="node">The node. The children of a fragment are inserted in its place.</param>
     /// <param name="reference">The child after the new one, or null to insert at the end.</param>
@@ -34,7 +38,9 @@ public abstract partial class ContainerNode
         return node;
     }
 
-    /// <summary>Checks whether <see cref="InsertBefore" /> is possible, for example for dropped content.</summary>
+    /// <summary>
+    /// Checks whether <see cref="InsertBefore" /> is possible, for example for dropped content.
+    /// </summary>
     /// <param name="node">The node to insert.</param>
     /// <param name="reference">The child after the new one, or null to insert at the end.</param>
     /// <returns>True if the node can be there.</returns>
@@ -43,10 +49,16 @@ public abstract partial class ContainerNode
         return InsertionRules.FindError(this, node, reference, null) is null;
     }
 
-    /// <summary>Moves a node inside of the same tree and keeps its state, such as the focus.</summary>
+    /// <summary>
+    /// Moves a node inside of the same tree and keeps its state, such as the focus.
+    /// </summary>
     /// <param name="node">An element or a text, comment or processing instruction.</param>
-    /// <param name="reference">The child after the new one, or null to move the node to the end.</param>
-    /// <exception cref="DomException">The node cannot be there, or it is in another tree.</exception>
+    /// <param name="reference">
+    /// The child after the new one, or null to move the node to the end.
+    /// </param>
+    /// <exception cref="DomException">
+    /// The node cannot be there, or it is in another tree.
+    /// </exception>
     public void MoveBefore(Node node, Node? reference)
     {
         Document.RequireChangeable();
@@ -93,10 +105,14 @@ public abstract partial class ContainerNode
 
     /// <summary>Puts a node in place of one of the children.</summary>
     /// <typeparam name="TNode">The type of the old child.</typeparam>
-    /// <param name="node">The new node. The children of a fragment are inserted in its place.</param>
+    /// <param name="node">
+    /// The new node. The children of a fragment are inserted in its place.
+    /// </param>
     /// <param name="child">The old child.</param>
     /// <returns>The old child, which lacks a parent now.</returns>
-    /// <exception cref="DomException">The new node cannot be there, or the old one is not a child of this node.</exception>
+    /// <exception cref="DomException">
+    /// The new node cannot be there, or the old one is not a child of this node.
+    /// </exception>
     public TNode ReplaceChild<TNode>(Node node, TNode child)
         where TNode : Node
     {

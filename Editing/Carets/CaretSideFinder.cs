@@ -10,8 +10,9 @@ using HyperText.Layout.Inline;
 
 namespace HyperText.Editing.Carets;
 
-// Finds the place of the caret where texts with different directions meet. The paragraph goes on at the end of a text, even if the text has the
-// other direction. Otherwise, the caret would jump to the other side of the text with every space, which follows the paragraph.
+// Finds the place of the caret where texts with different directions meet. The paragraph goes on at
+// the end of a text, even if the text has the other direction. Otherwise, the caret would jump to
+// the other side of the text with every space, which follows the paragraph.
 internal sealed class CaretSideFinder
 {
     // The texts and boxes of the line from the left to the right

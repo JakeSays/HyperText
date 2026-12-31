@@ -157,7 +157,8 @@ internal sealed partial class BlockLayoutAlgorithm
 
             if (_builder.IsPage || _token!.MonolithicOverflow.IsZero)
             {
-                // The outermost box that still has content from the page before in it moves below that content.
+                // The outermost box that still has content from the page before in it moves below
+                // that content.
                 blockOffset += token.MonolithicOverflow;
             }
         }
@@ -185,8 +186,8 @@ internal sealed partial class BlockLayoutAlgorithm
         return new InflowChildData(offset, marginStrut, margins);
     }
 
-    // The margins of a child, and the free space beside it. For a new formatting context, both depend on the floating boxes, and
-    // the caller finds them.
+    // The margins of a child, and the free space beside it. For a new formatting context, both
+    // depend on the floating boxes, and the caller finds them.
     private BoxStrut ComputeChildMargins(LayoutBox child, bool isNewContext, out LayoutUnit lineOffset)
     {
         lineOffset = LayoutUnit.Zero;
@@ -240,8 +241,8 @@ internal sealed partial class BlockLayoutAlgorithm
         return child.Style.ResolveJustifySelf(_box.ContentStyle, CssValueKeyword.Normal);
     }
 
-    // Whether the child can be somewhere else than at the start of the line. The old attribute "align" of the container results
-    // in special values of "text-align".
+    // Whether the child can be somewhere else than at the start of the line. The old attribute
+    // "align" of the container results in special values of "text-align".
     private bool IsAligned(LayoutBox child)
     {
         return !ResolveJustifySelf(child).IsNormal
@@ -406,7 +407,8 @@ internal sealed partial class BlockLayoutAlgorithm
             var offset = isNewContext
                 ? childOffset!.Value
                 : space.ExpectedBlockOffset;
-            // An element with "column-span: all" would leave a transformed box, although everything inside relates to this box.
+            // An element with "column-span: all" would leave a transformed box, although everything
+            // inside relates to this box.
             var allowsSpanners = !isNewContext && child is not { ContainsFixedBoxes: true };
             space.Fragmentainer = ChildBreaks.CreateSpace(_builder, child, offset - _space.ExpectedBlockOffset, allowsSpanners);
         }
@@ -428,7 +430,8 @@ internal sealed partial class BlockLayoutAlgorithm
             : child?.FindLastPart(token);
         if (_space.Fragmentainer is not null && lastResult?.LayoutNumber != child?.Tree.LayoutNumber)
         {
-            // In columns, the first guess has an influence on the breaks. So a page after a change must not use guesses from before.
+            // In columns, the first guess has an influence on the breaks. So a page after a change
+            // must not use guesses from before.
             lastResult = null;
         }
 
@@ -439,7 +442,8 @@ internal sealed partial class BlockLayoutAlgorithm
             space.IgnoresWrongGuesses = _space.IgnoresWrongGuesses;
             if (_marginTrims.IsAtEnd)
             {
-                // The child does not know the margins before this block, but it has to expect the same position.
+                // The child does not know the margins before this block, but it has to expect the
+                // same position.
                 space.OptimisticBlockOffset ??= _space.ExpectedBlockOffset;
             }
         }

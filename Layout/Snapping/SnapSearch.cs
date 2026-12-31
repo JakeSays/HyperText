@@ -9,7 +9,8 @@ using HyperText.Layout.Geometry;
 
 namespace HyperText.Layout.Snapping;
 
-// Finds the best place to stop for the content of a box: https://drafts.csswg.org/css-scroll-snap-1/#choosing
+// Finds the best place to stop for the content of a box:
+// https://drafts.csswg.org/css-scroll-snap-1/#choosing
 internal sealed class SnapSearch
 {
     // Areas count as if they were at the right place if less than this number of pixels is missing.
@@ -30,7 +31,8 @@ internal sealed class SnapSearch
         var includesVertical = _strategy.Includes(false) && _container.Type.IncludesVertical;
         if (!includesHorizontal && !includesVertical)
         {
-            // The content has only moved in a direction that lacks areas, so it is still at the same ones in the other direction.
+            // The content has only moved in a direction that lacks areas, so it is still at the
+            // same ones in the other direction.
             return new SnapPosition(null, _container.Targets);
         }
 
@@ -55,7 +57,8 @@ internal sealed class SnapSearch
 
         if (includesHorizontal && includesVertical && !(horizontal is not null && vertical is not null && horizontal.IsVisibleWith(vertical)))
         {
-            // The user has to see both areas. One of them stays, and the other direction looks for something that fits.
+            // The user has to see both areas. One of them stays, and the other direction looks for
+            // something that fits.
             if (KeepsHorizontal(horizontal, vertical))
             {
                 vertical = FindClosest(false, horizontal!);
@@ -192,7 +195,8 @@ internal sealed class SnapSearch
         return _strategy.Allows(area, isHorizontal) && _container.Allows(area);
     }
 
-    // Searches everywhere for an area that needs a movement in both directions. The one with the shortest way in the vertical direction wins.
+    // Searches everywhere for an area that needs a movement in both directions. The one with the
+    // shortest way in the vertical direction wins.
     private SnapPosition? FindHiddenArea()
     {
         SnapPosition? result = null;
@@ -258,7 +262,8 @@ internal sealed class SnapSearch
         }
     }
 
-    // Whether the result for the horizontal direction is more important than the other one. One of them can be null.
+    // Whether the result for the horizontal direction is more important than the other one. One of
+    // them can be null.
     private bool KeepsHorizontal(SnapCandidate? horizontal, SnapCandidate? vertical)
     {
         if (horizontal is null || vertical is null)
@@ -271,7 +276,8 @@ internal sealed class SnapSearch
             return Math.Abs(horizontal.Position - _strategy.FindBasePosition(true)) <= Math.Abs(vertical.Position - _strategy.FindBasePosition(false));
         }
 
-        // The content follows the direction in which it has stopped before, then the focus, and then the direction of the blocks.
+        // The content follows the direction in which it has stopped before, then the focus, and
+        // then the direction of the blocks.
         var targets = _container.Targets;
         if (targets.Horizontal is null || targets.Vertical is null)
         {
@@ -286,7 +292,8 @@ internal sealed class SnapSearch
         return !_container.HasHorizontalLines;
     }
 
-    // Another area with the same position is the better one if it is also at the right place in the other direction. The last argument is this direction.
+    // Another area with the same position is the better one if it is also at the right place in the
+    // other direction. The last argument is this direction.
     private void ChooseAlternative(SnapCandidate? candidate, SnapCandidate? other, bool isOtherHorizontal)
     {
         if (candidate?.Alternative is null)

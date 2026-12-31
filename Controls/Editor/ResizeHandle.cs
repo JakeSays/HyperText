@@ -59,7 +59,8 @@ internal sealed class ResizeHandle
         return new Rect(left - (Extent / 2), top - (Extent / 2), Extent, Extent);
     }
 
-    // The new place of a picture after the mouse has moved the handle. The corners keep the proportions, and the sides do not.
+    // The new place of a picture after the mouse has moved the handle. The corners keep the
+    // proportions, and the sides do not.
     public Rect Resize(Rect picture, Vector distance)
     {
         var width = double.Max(MinimumSize, picture.Width + (_horizontalSide * distance.X));

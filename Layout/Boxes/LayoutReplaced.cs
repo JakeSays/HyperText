@@ -68,8 +68,8 @@ internal sealed class LayoutReplaced : LayoutBox
         return styleRatio;
     }
 
-    // The part of the image that is there for the layout and the painter, relative to the whole image with its natural size. The result is null if
-    // that is the whole image.
+    // The part of the image that is there for the layout and the painter, relative to the whole
+    // image with its natural size. The result is null if that is the whole image.
     public PhysicalRect? FindViewBox()
     {
         return Content?.Image is not null && NaturalWidth is { } width && NaturalHeight is { } height
@@ -122,7 +122,8 @@ internal sealed class LayoutReplaced : LayoutBox
         return builder.Build();
     }
 
-    // The boxes depend on the size, so each layout creates new ones. They only exist for the painter.
+    // The boxes depend on the size, so each layout creates new ones. They only exist for the
+    // painter.
     private void AddPlaceholder(BoxFragmentBuilder builder, BoxGeometry geometry)
     {
         var size = geometry.BorderBoxSize.Shrink(geometry.BorderPadding);

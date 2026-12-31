@@ -29,7 +29,8 @@ internal sealed class TimeLists
 
     public Control Content => _panel;
 
-    // Null until the user has chosen the first number. All others start with their first number then.
+    // Null until the user has chosen the first number. All others start with their first number
+    // then.
     public TimeSpan? Time => _hours.Number is null && _minutes.Number is null && _seconds?.Number is null
         ? null
         : new TimeSpan(_hours.Number ?? _hours.First, _minutes.Number ?? _minutes.First, _seconds?.Number ?? _seconds?.First ?? 0);
@@ -61,7 +62,7 @@ internal sealed class TimeLists
         _hours.List.ContainerFromIndex(int.Max(0, _hours.List.SelectedIndex))?.Focus(NavigationMethod.Tab);
     }
 
-    // In some languages, the hours go from 1 to 12, and a word tells which half of the day it is.
+    // In some languages, the hours go from 1 to 12, and a word stands for the half of the day.
     private static Func<int, string> CreateHourFormat(CultureInfo culture)
     {
         const string HourWithHalf = "h tt";

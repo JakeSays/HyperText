@@ -4,7 +4,6 @@ using HyperText.Dom;
 using HyperText.Dom.Focus;
 using HyperText.Layout.Geometry;
 using HyperText.Painting.Display;
-using HyperText.Painting.Geometry;
 using HyperText.Painting.Pages;
 using HyperText.Parsing;
 using HyperText.Style;

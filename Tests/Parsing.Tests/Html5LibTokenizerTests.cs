@@ -15,7 +15,8 @@ public sealed class Html5LibTokenizerTests
 
     private static readonly string TokenizerDirectory = Path.Combine(DataDirectory, "Html5Lib", "Tokenizer");
 
-    // The cases where shipping Chromium does something else. The descriptions in the file state the reasons.
+    // The cases where shipping Chromium does something else. The descriptions in the file state the
+    // reasons.
     private static readonly Dictionary<string, string> Differences = TokenizerTestFile
         .Read(Path.Combine(DataDirectory, "ChromiumTokenizerDifferences.test"))
         .ToDictionary(testCase => testCase.Key, testCase => testCase.Expected);

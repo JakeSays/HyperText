@@ -3,8 +3,8 @@ using HyperText.Dom;
 
 namespace HyperText.Parsing;
 
-// The HTML parser ignores the tags of html, head and body inside of a page. The XML parser creates elements for them, so a
-// range has to remove these, but keeps what is in them.
+// The HTML parser ignores the tags of html, head and body inside of a page. The XML parser creates
+// elements for them, so a range has to remove these, but keeps what is in them.
 internal static class PageElementRemover
 {
     // Such an element can only be at the top or inside of another one.

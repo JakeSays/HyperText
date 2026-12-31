@@ -1,6 +1,7 @@
 namespace HyperText.Dom.CustomElements;
 
-// Chooses the registries for the copies of one tree. The contents of a template and a shadow tree are trees of their own.
+// Chooses the registries for the copies of one tree. The contents of a template and a shadow tree
+// are trees of their own.
 internal readonly struct RegistryCopier
 {
     // For copies of elements that lack a registry. If this is null, the copies lack one too.
@@ -11,7 +12,8 @@ internal readonly struct RegistryCopier
         _replacement = replacement;
     }
 
-    // The definition applies at the end of the operation, when the copy has its attributes and children.
+    // The definition applies at the end of the operation, when the copy has its attributes and
+    // children.
     public void AssignRegistry(Element source, Element copy)
     {
         copy.Registry = source.CustomElementRegistry is null

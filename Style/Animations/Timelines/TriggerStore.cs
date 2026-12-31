@@ -10,13 +10,15 @@ using HyperText.Dom;
 
 namespace HyperText.Style.Animations.Timelines;
 
-// The triggers that animations of the page refer to. An element defines them with "timeline-trigger-name".
+// The triggers that animations of the page refer to. An element defines them with
+// "timeline-trigger-name".
 internal sealed class TriggerStore
 {
     private readonly Dictionary<(StyleTarget Owner, string Name), TimelineTrigger> _triggers = [];
 
-    // The elements with triggers for the current state of the styles, or null if they have to be collected again. The last one in the document
-    // counts, except for elements around the animation.
+    // The elements with triggers for the current state of the styles, or null if they have to be
+    // collected again. The last one in the document counts, except for elements around the
+    // animation.
     private Dictionary<string, List<StyleTarget>>? _owners;
     private TimelineReader? _reader;
 

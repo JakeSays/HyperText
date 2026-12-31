@@ -10,7 +10,8 @@ using HyperText.Dom.Elements;
 
 namespace HyperText.Layout.Forms;
 
-// Finds how many characters a field for numbers needs, if the document defines the smallest and the largest number.
+// Finds how many characters a field for numbers needs, if the document defines the smallest and the
+// largest number.
 internal static class NumberFieldSize
 {
     private const string AnyStep = "any";
@@ -48,7 +49,8 @@ internal static class NumberFieldSize
         return text is not null && double.TryParse(text, NumberStyles.Float, CultureInfo.InvariantCulture, out var number) && double.IsFinite(number);
     }
 
-    // Counts the characters before the exponent. A number with a positive exponent only counts its digits, as in Chromium.
+    // Counts the characters before the exponent. A number with a positive exponent only counts its
+    // digits, as in Chromium.
     private static NumberLength Measure(string text)
     {
         var parts = text.Split('e', 'E');

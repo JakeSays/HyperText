@@ -1,4 +1,5 @@
-// CodeGenerator produced this file from html.idl and ElementClasses.txt. Change them and run the tool again.
+// CodeGenerator produced this file from html.idl and ElementClasses.txt. Change them and run the
+// tool again.
 
 namespace HyperText.Dom.Elements;
 
@@ -12,7 +13,9 @@ public sealed partial class OrderedListElement : HtmlElement
         set => SetFlag(HtmlAttribute.Reversed, value);
     }
 
-    /// <summary>The number in the <c>start</c> attribute. If this is missing or not valid, the value is 1.</summary>
+    /// <summary>
+    /// The number in the <c>start</c> attribute. If this is missing or not valid, the value is 1.
+    /// </summary>
     public int Start
     {
         get => GetInteger(HtmlAttribute.Start, 1);

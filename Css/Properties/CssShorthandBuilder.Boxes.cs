@@ -19,7 +19,8 @@ internal sealed partial class CssShorthandBuilder
         const int RepeatIndex = 4;
         var parts = ReadParts(shorthand);
 
-        // The other parts only have an effect together with an image, but another rule can define one.
+        // The other parts only have an effect together with an image, but another rule can define
+        // one.
         var isSimple = IsKeyword(parts[0], CssValueKeyword.None)
             && (!_values.OmitsInitialValues || HaveInitialValues(CssProperties.GetLonghands(shorthand)));
         return isSimple

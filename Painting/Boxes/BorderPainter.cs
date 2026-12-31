@@ -7,16 +7,18 @@ using System;
 using System.Collections.Generic;
 using System.Numerics;
 using HyperText.Css;
+using HyperText.Layout.Borders;
 using HyperText.Layout.Geometry;
+using HyperText.Layout.Paths;
 using HyperText.Painting.Display;
-using HyperText.Painting.Geometry;
 using HyperText.Painting.Skia;
 using HyperText.Style;
 
 namespace HyperText.Painting.Boxes;
 
-// Draws the border of a box, or its outline. Most borders only need one step. All others consist of their four sides, and the
-// corners between sides with different colors or styles are cut diagonally.
+// Draws the border of a box, or its outline. Most borders only need one step. All others consist of
+// their four sides, and the corners between sides with different colors or styles are cut
+// diagonally.
 internal sealed class BorderPainter
 {
     private readonly DisplayListBuilder _list;
@@ -103,7 +105,7 @@ internal sealed class BorderPainter
         BoxSides sides = BoxSides.All,
         BleedAvoidance bleedAvoidance = BleedAvoidance.None)
     {
-        if (BorderPath.Find(style, rect) is { } path)
+        if (BorderPathPainter.Find(style, rect) is { } path)
         {
             path.Draw(list);
             return;
@@ -112,10 +114,11 @@ internal sealed class BorderPainter
         Draw(list, style, rect, sides, bleedAvoidance, BorderEdge.Create(style, sides));
     }
 
-    // Draws the border as a mask, for a background that is only visible in its place. The colors of the border do not matter.
+    // Draws the border as a mask, for a background that is only visible in its place. The colors of
+    // the border do not matter.
     public static void DrawMask(DisplayListBuilder list, ComputedStyle style, PhysicalRect rect, BoxSides sides, BleedAvoidance bleedAvoidance)
     {
-        if (BorderPath.Find(style, rect) is { } path)
+        if (BorderPathPainter.Find(style, rect) is { } path)
         {
             path.DrawMask(list);
             return;
@@ -245,7 +248,8 @@ internal sealed class BorderPainter
 
     private void DrawRing(RoundedRect outer, RoundedRect inner)
     {
-        // If the clipping cuts the outside already, a second soft edge at the same place would be too light.
+        // If the clipping cuts the outside already, a second soft edge at the same place would be
+        // too light.
         var usedOuter = _bleedAvoidance switch
         {
             BleedAvoidance.None or BleedAvoidance.ShrinkBackground => outer,
@@ -282,8 +286,8 @@ internal sealed class BorderPainter
         return BorderShapes.GetExpandedBorder(_style, _rect, _outerWidths - widths, _sides);
     }
 
-    // Sides with the same opacity are drawn together with opaque colors, so that they can overlap at the corners. Sides that are
-    // less opaque come first, inside of the layers of the others.
+    // Sides with the same opacity are drawn together with opaque colors, so that they can overlap
+    // at the corners. Sides that are less opaque come first, inside of the layers of the others.
     private void DrawGroups()
     {
         var sides = new List<BoxSide>(_edges.Length);
@@ -575,7 +579,8 @@ internal sealed class BorderPainter
 
     private void DrawCurvedDashes(PaintColor color, int width, int thickness, bool isDotted)
     {
-        // The line is wider than necessary, because the clipping cuts it. This makes the edges smooth.
+        // The line is wider than necessary, because the clipping cuts it. This makes the edges
+        // smooth.
         const float ExtraWidth = 2.2f;
         var shape = GetCenterShape();
         var dashes = DashPattern.Create(width, isDotted, (int)MeasureOutline(shape), true);
@@ -585,12 +590,13 @@ internal sealed class BorderPainter
         _list.DrawOutline(shape, lineWidth, dashes, color);
     }
 
-    // The length of the line around a shape. The formula of Ramanujan is exact enough for the corners.
+    // The length of the line around a shape. The formula of Ramanujan is exact enough for the
+    // corners.
     private static float MeasureOutline(RoundedRect shape)
     {
         if (shape.NeedsPath)
         {
-            return SkiaPaths.GetLength(shape.CreatePath());
+            return new PathMeasure(shape.CreatePath()).Length;
         }
 
         var length = 2 * (shape.Rect.Width + shape.Rect.Height);
@@ -604,8 +610,9 @@ internal sealed class BorderPainter
         return length;
     }
 
-    // Limits the next steps to one side and its half of the two corners. The points are in clockwise order, from the outside of
-    // the first corner to its inside, then to the inside of the second corner, and to its outside.
+    // Limits the next steps to one side and its half of the two corners. The points are in
+    // clockwise order, from the outside of the first corner to its inside, then to the inside of
+    // the second corner, and to its outside.
     private void ClipSide(BoxSide side, CornerCut firstCut, CornerCut secondCut)
     {
         if (_outer is { IsRounded: true, Curves: { IsRoundOrFuller: false } curves })
@@ -672,7 +679,8 @@ internal sealed class BorderPainter
 
         return;
 
-        // If the inside of the corner is round, the point moves farther inside, so that the whole half of the corner is visible.
+        // If the inside of the corner is round, the point moves farther inside, so that the whole
+        // half of the corner is visible.
         void MoveStart()
         {
             var radius = radii[first];
@@ -750,7 +758,8 @@ internal sealed class BorderPainter
         return firstStart + (first * position);
     }
 
-    // If the round corners at the inside do not fit beside each other, the shape grows toward the corner that is not round.
+    // If the round corners at the inside do not fit beside each other, the shape grows toward the
+    // corner that is not round.
     private RoundedRect AdjustInnerShape(BoxSide side)
     {
         const float Tolerance = 0.1f;

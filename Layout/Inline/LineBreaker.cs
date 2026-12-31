@@ -50,8 +50,8 @@ internal sealed partial class LineBreaker
     private LayoutUnit _availableWidth;
     private LayoutUnit _appliedIndent;
 
-    // The sizes of the edges that the open elements repeat at the start and at the end of the line. As in Chrome, only those at the start
-    // have an effect on where the line ends.
+    // The sizes of the edges that the open elements repeat at the start and at the end of the line.
+    // As in Chrome, only those at the start have an effect on where the line ends.
     private LayoutUnit _clonedStartSize;
     private LayoutUnit _clonedEndSize;
 
@@ -61,7 +61,8 @@ internal sealed partial class LineBreaker
     private Hyphenator? _hyphenator;
     private bool _wraps;
 
-    // Whether a word can be cut if it is too long for the line, and whether this already is necessary.
+    // Whether a word can be cut if it is too long for the line, and whether this already is
+    // necessary.
     private bool _canBreakWords;
     private bool _breaksWords;
 
@@ -80,7 +81,8 @@ internal sealed partial class LineBreaker
     private bool _hasHyphens;
     private int _leadingFloatIndex;
 
-    // The object that breaks the line around this one, or null. Base texts and annotations of ruby columns are lines within a line.
+    // The object that breaks the line around this one, or null. Base texts and annotations of ruby
+    // columns are lines within a line.
     private readonly LineBreaker? _parent;
 
     // The same for the outermost line. In that case, this is the object itself.
@@ -138,7 +140,8 @@ internal sealed partial class LineBreaker
     // The content that the lines come from. The first line can have one with other styles.
     public InlineContent Content => _content;
 
-    // The largest useful widths of the boxes in the lines, by the number of the item. This is a second result of the minimum size.
+    // The largest useful widths of the boxes in the lines, by the number of the item. This is a
+    // second result of the minimum size.
     public LayoutUnit[]? MaximumSizes { get; set; }
 
     // The way to the next element with "column-span: all", if it is in the block
@@ -192,7 +195,8 @@ internal sealed partial class LineBreaker
         ApplyStyle(_style);
     }
 
-    // Prepares a line within another one, from the given position up to an item. If the limit is null, it contains everything between them.
+    // Prepares a line within another one, from the given position up to an item. If the limit is
+    // null, it contains everything between them.
     private LineBreaker(
         LineBreaker parent,
         InlinePosition start,
@@ -295,7 +299,8 @@ internal sealed partial class LineBreaker
             return null;
         }
 
-        // The positions of an inner line are for this object, and not for the next line of the block.
+        // The positions of an inner line are for this object, and not for the next line of the
+        // block.
         var isPastFirstLine = !_isFirstLine || !_line.IsEmpty;
         return _parent is null
             ? _content.CreateContinuation(_current, _style, _hasForcedBreak, isPastFirstLine, _blockToken, _ruby)
@@ -374,7 +379,8 @@ internal sealed partial class LineBreaker
         AllowsBalancing = true;
         ApplyStyle(_style);
 
-        // As in Chrome, the style of an element that continues from the line before does not have an influence on this.
+        // As in Chrome, the style of an element that continues from the line before does not have
+        // an influence on this.
         AllowsScores = _start is not null || !_style.BreaksSpaces;
         _hyphenatedPart = null;
         _hasHyphens = false;
@@ -584,7 +590,8 @@ internal sealed partial class LineBreaker
     {
         _style = style;
         _letterSpacing = LetterSpacing.Create(style);
-        // Punctuation belongs to a large first letter, and stays in the same line even if it consists of several words.
+        // Punctuation belongs to a large first letter, and stays in the same line even if it
+        // consists of several words.
         _wraps = !_isUnlimited && style.WrapsLines && _content.Block is { IsInitialLetter: false, IsCombinedText: false };
         if (_wraps)
         {

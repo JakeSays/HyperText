@@ -5,6 +5,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using Avalonia.Media;
 using Avalonia.Threading;
+using HyperText.Layout.Loading;
 using HyperText.Painting.Loading;
 using HyperText.Painting.Printing;
 using HyperText.Painting.Tests.Printing;
@@ -12,7 +13,8 @@ using Xunit;
 
 namespace HyperText.Controls.Tests.Viewer;
 
-// The letters of the font are twice as wide as usual ones, so the red area only covers the middle of the page with it.
+// The letters of the font are twice as wide as usual ones, so the red area only covers the middle
+// of the page with it.
 public sealed class FontLoadingTests
 {
     private const string Markup = """
@@ -41,7 +43,7 @@ public sealed class FontLoadingTests
 
         public override async Task<ResourceContent?> Load(ResourceRequest request, CancellationToken cancellationToken)
         {
-            Requests.Add($"{request.Kind} {request.Text}");
+            Requests.Add($"{request.Kind} {request.Uri}");
             await Delivery.Task;
             return _hasFont
                 ? new ResourceContent(await File.ReadAllBytesAsync(Path.Combine(AppContext.BaseDirectory, "TestData", "mark-a.ttf"), cancellationToken))
@@ -75,7 +77,8 @@ public sealed class FontLoadingTests
         });
     }
 
-    // Most hosts first block files from the internet. The message requests them again after the permission of the user.
+    // Most hosts first block files from the internet. The message requests them again after the
+    // permission of the user.
     [Fact]
     public Task ReloadRequestsMissingFont()
     {
@@ -112,7 +115,8 @@ public sealed class FontLoadingTests
         Assert.Equal(expected, PagePixels.DescribeColumn(pages, 0, 50));
     }
 
-    // A message must not be able to change the letters in the header, for example those of the sender's address.
+    // A message must not be able to change the letters in the header, for example those of the
+    // sender's address.
     [Fact]
     public async Task HeaderDoesNotUseFontsOfMessage()
     {

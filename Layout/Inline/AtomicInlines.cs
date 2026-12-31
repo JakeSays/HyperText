@@ -34,8 +34,8 @@ internal static class AtomicInlines
         return box.Layout(childSpace);
     }
 
-    // The height of the box with its margins above and below the baseline of the line. A box that lacks a baseline of its own
-    // stands on that of the line.
+    // The height of the box with its margins above and below the baseline of the line. A box that
+    // lacks a baseline of its own stands on that of the line.
     public static LineMetrics GetMetrics(BoxFragment fragment, CssWritingDirection direction, BoxStrut margins, bool hasCentralBaseline)
     {
         var size = fragment.GetSize(direction).Block;

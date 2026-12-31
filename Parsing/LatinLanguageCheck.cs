@@ -17,8 +17,8 @@ using System;
 
 namespace HyperText.Parsing;
 
-// Tells the encodings of western, central European and Baltic languages apart. The accents alone look the same there, so
-// this check uses the frequent groups of three letters.
+// Distinguishes the encodings of western, central European and Baltic languages. The accents alone
+// look the same there, so this check uses the frequent groups of three letters.
 internal sealed class LatinLanguageCheck
 {
     private const int BlockLength = 32;

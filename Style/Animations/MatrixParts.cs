@@ -8,8 +8,8 @@ using System.Numerics;
 
 namespace HyperText.Style.Animations;
 
-// The movement, the size, the rotation and so on that a matrix consists of. The values between two matrices look natural only if each of these parts
-// changes by itself.
+// The movement, the size, the rotation and so on that a matrix consists of. The values between two
+// matrices look natural only if each of these parts changes by itself.
 internal sealed class MatrixParts
 {
     private readonly Vector3 _translation;
@@ -29,7 +29,8 @@ internal sealed class MatrixParts
         _rotation = rotation;
     }
 
-    // The matrix between two others. The result is null if one of them makes everything flat, because its parts are unknown then.
+    // The matrix between two others. The result is null if one of them makes everything flat,
+    // because its parts are unknown then.
     public static Matrix4x4? Mix(Matrix4x4 first, Matrix4x4 second, double progress)
     {
         if (Create(first) is not { } firstParts || Create(second) is not { } secondParts)
@@ -77,7 +78,8 @@ internal sealed class MatrixParts
             : CreateDeep(matrix);
     }
 
-    // The part of the standard for two dimensions. In contrast to the one for three, it only mirrors a single axis.
+    // The part of the standard for two dimensions. In contrast to the one for three, it only
+    // mirrors a single axis.
     private static MatrixParts? CreateFlat(Matrix4x4 matrix)
     {
         var first = new Vector2(matrix.M11, matrix.M12);

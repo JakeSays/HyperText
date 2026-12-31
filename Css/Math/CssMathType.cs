@@ -8,8 +8,8 @@ using System.Runtime.CompilerServices;
 
 namespace HyperText.Css.Math;
 
-// The type of a calculation as CSS Values and Units defines it: each base type has a power, so that "1px * 1px / 1px" is a
-// length again. The default value is the type of a number.
+// The type of a calculation as CSS Values and Units defines it: each base type has a power, so that
+// "1px * 1px / 1px" is a length again. The default value is the type of a number.
 //
 // A percentage hint is the base type that the percentages of the calculation belong to.
 internal readonly struct CssMathType : IEquatable<CssMathType>
@@ -26,7 +26,8 @@ internal readonly struct CssMathType : IEquatable<CssMathType>
 
     public bool IsIntermediate => IsValid && Category is CssMathCategory.Intermediate;
 
-    // Whether percentages and other units occur together, as in "100% / 10px". Only the layout knows the result then.
+    // Whether percentages and other units occur together, as in "100% / 10px". Only the layout
+    // knows the result then.
     public bool MixesPercentages => _powers[(int)BaseType.Percentage] != 0 && ((ReadOnlySpan<sbyte>)_powers)[..(int)BaseType.Percentage].ContainsAnyExcept((sbyte)0);
 
     private CssMathType(Powers powers, BaseType? hint, bool isInvalid = false)
@@ -69,7 +70,8 @@ internal readonly struct CssMathType : IEquatable<CssMathType>
         return new CssMathType(powers, hint);
     }
 
-    // The type of a function that returns a number, such as "sign()", with arguments of the other type.
+    // The type of a function that returns a number, such as "sign()", with arguments of the other
+    // type.
     public CssMathType WithArgumentHint(CssMathType arguments)
     {
         return arguments.IsValid
@@ -89,7 +91,8 @@ internal readonly struct CssMathType : IEquatable<CssMathType>
             return first;
         }
 
-        // If the hint is missing, "10% + 1px" is a length. Any base type can be the one that makes both types equal.
+        // If the hint is missing, "10% + 1px" is a length. Any base type can be the one that makes
+        // both types equal.
         var hasPercentage = first._powers[(int)BaseType.Percentage] != 0 || second._powers[(int)BaseType.Percentage] != 0;
         if (hasPercentage && (first.HasOtherThanPercentage() || second.HasOtherThanPercentage()))
         {
@@ -197,7 +200,8 @@ internal readonly struct CssMathType : IEquatable<CssMathType>
         return firstResult._hint == secondResult._hint;
     }
 
-    // From now on, percentages count as this base type. A type that already has a hint stays as it is.
+    // From now on, percentages count as this base type. A type that already has a hint stays as it
+    // is.
     private CssMathType ApplyHint(BaseType hint)
     {
         if (_hint is not null)
@@ -270,8 +274,8 @@ internal readonly struct CssMathType : IEquatable<CssMathType>
                 continue;
             }
 
-            // In "1% * 1% / 1px", the percentages count as lengths although a hint is missing. The base type for
-            // percentages is the last one, so that the other type is known here.
+            // In "1% * 1% / 1px", the percentages count as lengths although a hint is missing. The
+            // base type for percentages is the last one, so that the other type is known here.
             if (sum != 0 && (BaseType)i is not BaseType.Percentage)
             {
                 return CssMathCategory.Intermediate;

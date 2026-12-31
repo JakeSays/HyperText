@@ -4,8 +4,8 @@ using MailKit;
 
 namespace HyperText.MailDownloader;
 
-// A server that ends the connection says why in a BYE line, and MailKit does not pass that text on. Only
-// that line is kept, so neither the access token nor any mail is recorded.
+// A server that ends the connection says why in a BYE line, and MailKit does not pass that text on.
+// Only that line is kept, so neither the access token nor any mail is recorded.
 internal sealed class ServerErrorLog : IProtocolLogger
 {
     private static ReadOnlySpan<byte> GoodbyePrefix => "* BYE "u8;

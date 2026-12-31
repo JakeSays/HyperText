@@ -13,7 +13,8 @@ internal struct TextMapUnit
 {
     public TextMapKind Kind { get; set; }
 
-    // A text, or an element that does not contain text, such as an image. The latter counts as a single character.
+    // A text, or an element that does not contain text, such as an image. The latter counts as a
+    // single character.
     public Node Node { get; }
 
     public int NodeStart { get; set; }

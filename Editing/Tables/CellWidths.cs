@@ -8,10 +8,12 @@ using HyperText.Layout.Styles;
 
 namespace HyperText.Editing.Tables;
 
-// The widths of single cells. In CSS, a width does not include the padding and the border, and these exist once for each cell.
+// The widths of single cells. In CSS, a width does not include the padding and the border, and
+// these exist once for each cell.
 internal static class CellWidths
 {
-    // Sets the width of the first cell to that of all of them together. If their units are different, its width depends on the table.
+    // Sets the width of the first cell to that of all of them together. If their units are
+    // different, its width depends on the table.
     public static void Merge(ContentTree tree, List<TableCellElement> cells)
     {
         var style = AddUp(tree, cells, TableLength.FindInStyle);
@@ -30,7 +32,8 @@ internal static class CellWidths
             : width.Number * factor);
     }
 
-    // The width of the padding and the border, as far as the property "width" does not include them. This is in pixels.
+    // The width of the padding and the border, as far as the property "width" does not include
+    // them. This is in pixels.
     public static double FindEdges(ContentTree tree, TableCellElement cell)
     {
         var style = tree.GetStyle(cell);

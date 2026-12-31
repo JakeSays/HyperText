@@ -47,7 +47,8 @@ internal sealed class Justification
     private int _sharedSpace;
     private CharacterKind _previousKind;
 
-    // Whether a place for additional space already is before the next character. This also is the case at the start.
+    // Whether a place for additional space already is before the next character. This also is the
+    // case at the start.
     private bool _isAfterPlace = true;
 
     private Justification(string text, LayoutUnit freeSpace)
@@ -62,13 +63,15 @@ internal sealed class Justification
         return Distribute(line, freeSpace, false, true) is not null;
     }
 
-    // The same for a line in a ruby column. Both ends keep half of the distance between two letters free, and the result is its size.
+    // The same for a line in a ruby column. Both ends keep half of the distance between two letters
+    // free, and the result is its size.
     public static LayoutUnit? JustifyRuby(LineInfo line, LayoutUnit freeSpace)
     {
         return Distribute(line, freeSpace, true, true);
     }
 
-    // The free space at each end of a base text after justification, or null for an empty text. The line does not change.
+    // The free space at each end of a base text after justification, or null for an empty text. The
+    // line does not change.
     public static LayoutUnit? FindRubyInset(LineInfo baseLine, LayoutUnit freeSpace)
     {
         return Distribute(baseLine, freeSpace, true, false);
@@ -241,7 +244,8 @@ internal sealed class Justification
         {
             if (part.InlineSize > baseLine.Width)
             {
-                // The annotation is wider, so space between the letters of the base text does not change the width of the column.
+                // The annotation is wider, so space between the letters of the base text does not
+                // change the width of the column.
                 CountPlaces(method, InlineItemsBuilder.ObjectReplacement);
             }
             else if (baseLine.Parts.Count > 0)
@@ -293,7 +297,8 @@ internal sealed class Justification
         return rune.Value;
     }
 
-    // Tells for a character whether space can be before and after it. Both numbers are zero or one.
+    // Finds out for a character whether space can be before and after it. Both numbers are zero or
+    // one.
     private GlyphSpacing FindPlaces(CssValueKeyword method, int character)
     {
         if (IsInvisible(character))

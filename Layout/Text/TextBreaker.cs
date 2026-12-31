@@ -11,8 +11,8 @@ using HyperText.Layout.Hyphenation;
 
 namespace HyperText.Layout.Text;
 
-// Cuts a shaped text at the end of a line. The letters beside the cut can look different from those in the whole text, so they
-// are shaped again.
+// Cuts a shaped text at the end of a line. The letters beside the cut can look different from those
+// in the whole text, so they are shaped again.
 internal readonly ref struct TextBreaker
 {
     private const char SoftHyphen = '\u00AD';
@@ -414,8 +414,8 @@ internal readonly ref struct TextBreaker
         return new Opportunity(offset, null);
     }
 
-    // The last word of a paragraph should not be alone in its line, and a part of it even less. At the start of a line, however, it would not fit
-    // otherwise.
+    // The last word of a paragraph should not be alone in its line, and a part of it even less. At
+    // the start of a line, however, it would not fit otherwise.
     private bool CanHyphenate(int wordStart, int wordEnd, int lineStart)
     {
         return wordStart <= lineStart
@@ -454,7 +454,8 @@ internal readonly ref struct TextBreaker
         return position;
     }
 
-    // Spaces at the end of the line are not a part of the result, unless each of them can be the end.
+    // Spaces at the end of the line are not a part of the result, unless each of them can be the
+    // end.
     private Opportunity RemoveSpaces(Opportunity opportunity, int start)
     {
         return !_finder.BreaksAfterEverySpace && opportunity.VisibleEnd is { } visibleEnd

@@ -6,14 +6,16 @@ using HyperText.Css.Properties;
 
 namespace HyperText.Style.Anchors;
 
-// A word of the property "position-area" that stands for one side of an anchor. The words "center" and "span-all" are not among them.
+// A word of the property "position-area" that stands for one side of an anchor. The words "center"
+// and "span-all" are not among them.
 internal readonly struct AreaWord
 {
     private static readonly FrozenDictionary<CssValueKeyword, AreaWord> Words = CreateWords();
 
     private readonly AreaWordGroup _group;
 
-    // The place in the group: start and end of the horizontal or inline direction, and then of the other one
+    // The place in the group: start and end of the horizontal or inline direction, and then of the
+    // other one
     private readonly int _index;
 
     // Whether the word stands for the end, or for the right or bottom side.
@@ -22,10 +24,12 @@ internal readonly struct AreaWord
     // Whether the part beside the anchor is included.
     public bool IsSpan => _group.IsSpan;
 
-    // Whether the direction of the box itself decides where the start is, and not that of its container.
+    // Whether the direction of the box itself decides where the start is, and not that of its
+    // container.
     public bool IsSelf => _group.IsSelf;
 
-    // Whether the word stands for a side of the screen, so the direction of the text does not matter.
+    // Whether the word stands for a side of the screen, so the direction of the text does not
+    // matter.
     public bool IsPhysicalSide => _group.IsPhysicalSide;
 
     private AreaWord(AreaWordGroup group, int index)
@@ -63,7 +67,8 @@ internal readonly struct AreaWord
         }
     }
 
-    // Finds the word for the same side after a change of the position. The argument is only necessary for a word that lacks a direction.
+    // Finds the word for the same side after a change of the position. The argument is only
+    // necessary for a word that lacks a direction.
     public CssValueKeyword Flip(PositionFlip flip, CssWritingDirection direction, bool isInline)
     {
         switch (_group.Kind)

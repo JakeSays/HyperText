@@ -3,8 +3,8 @@ using HyperText.Css.Syntax;
 
 namespace HyperText.Css.Values;
 
-// A mixture of two images: "-webkit-cross-fade(url(a.png), url(b.png), 0.5)". Either of them can be the word "none". The form that lacks the prefix is
-// the value of an animation between two images.
+// A mixture of two images: "-webkit-cross-fade(url(a.png), url(b.png), 0.5)". Either of them can be
+// the word "none". The form that lacks the prefix is the value of an animation between two images.
 internal sealed class CssCrossFadeValue : CssValue
 {
     private readonly bool _hasPrefix;

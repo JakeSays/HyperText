@@ -8,7 +8,8 @@ using System.Runtime.InteropServices;
 
 namespace HyperText.Layout.Dictionaries;
 
-// The words of Chinese and Japanese, as a tree of 16-bit units that ICU created. Each word has a cost, which is low for frequent words.
+// The words of Chinese and Japanese, as a tree of 16-bit units that ICU created. Each word has a
+// cost, which is low for frequent words.
 internal sealed class IdeographDictionary
 {
     private const string ResourceName = "cjdict.dict";
@@ -19,7 +20,8 @@ internal sealed class IdeographDictionary
     private const int TypeMask = 7;
     private const int WideType = 1;
 
-    // A node below the first limit is a branch, and one below the second is a sequence of units. All others are values.
+    // A node below the first limit is a branch, and one below the second is a sequence of units.
+    // All others are values.
     private const int FirstSequence = 0x30;
     private const int FirstValue = 0x40;
     private const int FinalValueFlag = 0x8000;
@@ -64,7 +66,8 @@ internal sealed class IdeographDictionary
         stream.ReadExactly(MemoryMarshal.AsBytes(_units.AsSpan()));
     }
 
-    // Finds the words at the start of the text with their costs, from the shortest to the longest. The result is their number.
+    // Finds the words at the start of the text with their costs, from the shortest to the longest.
+    // The result is their number.
     public int FindWords(ReadOnlySpan<char> text, Span<int> lengths, Span<int> costs)
     {
         var count = 0;

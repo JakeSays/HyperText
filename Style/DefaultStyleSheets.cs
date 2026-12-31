@@ -32,7 +32,8 @@ internal static class DefaultStyleSheets
     // The rules for form fields that the user can fill out
     public static CssStyleSheet FieldControls => FieldControlsSheet.Value;
 
-    // The numbers and bullets of lists, such as "lower-roman". The rules are not a part of the cascade.
+    // The numbers and bullets of lists, such as "lower-roman". The rules are not a part of the
+    // cascade.
     public static CssStyleSheet CounterStyles => CounterStylesSheet.Value;
 
     private static CssStyleSheet Read(string name)

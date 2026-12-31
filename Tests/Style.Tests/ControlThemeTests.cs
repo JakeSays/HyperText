@@ -6,7 +6,8 @@ namespace HyperText.Style.Tests;
 
 public sealed class ControlThemeTests
 {
-    // A field only loses its usual look if the style sheet of the document really decides about its background or border.
+    // A field only loses its usual look if the style sheet of the document really decides about its
+    // background or border.
     [Theory]
     [InlineData("", ControlAppearance.TextField)]
     [InlineData("color: red", ControlAppearance.TextField)]

@@ -21,7 +21,7 @@ internal sealed class NamedColorGenerator
     public GeneratedFile CreateClass()
     {
         var source = new SourceBuilder();
-        source.AppendLine($"// CodeGenerator produced this file from {_definitionFile}. Change that file and run the tool again.");
+        source.AppendComment($"CodeGenerator produced this file from {_definitionFile}. Change that file and run the tool again.");
         source.AppendEmptyLine();
         source.AppendLine("using System;");
         source.AppendEmptyLine();

@@ -13,7 +13,8 @@ internal readonly struct EventPathItem
     // What the listeners see as the target of the event.
     public EventTarget VisibleTarget { get; }
 
-    // Whether the event is at its target here. This is also the case at the host of the target's shadow tree.
+    // Whether the event is at its target here. This is also the case at the host of the target's
+    // shadow tree.
     public bool IsAtTarget { get; }
 
     public EventTarget? OtherTarget { get; }
@@ -41,8 +42,8 @@ internal readonly struct EventPathItem
         IsSlotInClosedTree = isSlotInClosedTree;
     }
 
-    // The path enters a closed tree at a slot and leaves it at the root. Everything deeper inside than the listener is
-    // invisible for it, but trees that contain the listener are not.
+    // The path enters a closed tree at a slot and leaves it at the root. Everything deeper inside
+    // than the listener is invisible for it, but trees that contain the listener are not.
     public static ImmutableArray<EventTarget> GetVisibleTargets(ImmutableArray<EventPathItem> path, EventTarget listener)
     {
         var index = 0;

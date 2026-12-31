@@ -13,16 +13,17 @@ using HyperText.Layout.Geometry;
 using HyperText.Layout.Scrolling;
 using HyperText.Layout.Snapping;
 using HyperText.Layout.Styles;
-using HyperText.Painting.Scrolling;
 using HyperText.Style.Values;
 using Vector = Avalonia.Vector;
 
 namespace HyperText.Controls.Html;
 
-// Boxes in the message whose content stops at certain areas, and the smooth movement to a place in a box or in the whole message
+// Boxes in the message whose content stops at certain areas, and the smooth movement to a place in
+// a box or in the whole message
 public abstract partial class HtmlControl
 {
-    // The wheel moves the content step by step, so it only looks for the final place after the last step.
+    // The wheel moves the content step by step, so it only looks for the final place after the last
+    // step.
     private static readonly TimeSpan SnapPause = TimeSpan.FromMilliseconds(200);
 
     // The boxes whose content currently moves to a place
@@ -41,8 +42,9 @@ public abstract partial class HtmlControl
     private bool _hasTouchedHorizontally;
     private bool _hasTouchedVertically;
 
-    // Moves the content of a box to the best place. The result is false if the box does not have such places, or if none fits. The styles only depend on the direction if this is
-    // not a jump to a certain place.
+    // Moves the content of a box to the best place. The result is false if the box does not have
+    // such places, or if none fits. The styles only depend on the direction if this is not a jump
+    // to a certain place.
     private bool MoveToSnap(ScrollContainer container, SnapStrategy strategy, bool isJump)
     {
         if (_loadedDocument is not { } loadedDocument || loadedDocument.FindSnaps(container.Box) is not { Areas.IsEmpty: false } snaps)
@@ -69,7 +71,8 @@ public abstract partial class HtmlControl
         return true;
     }
 
-    // While the user moves the content, the area at which it would stop already counts as the current one.
+    // While the user moves the content, the area at which it would stop already counts as the
+    // current one.
     private void UpdateSnapTargets(LayoutBox box)
     {
         if (_loadedDocument is { } loadedDocument && loadedDocument.FindSnaps(box) is { Areas.IsEmpty: false } snaps)
@@ -104,7 +107,8 @@ public abstract partial class HtmlControl
         }
     }
 
-    // After the last step of the wheel, the content moves on to the next area in the same direction.
+    // After the last step of the wheel, the content moves on to the next area in the same
+    // direction.
     private void WaitForSnap(ScrollContainer container, Vector distance)
     {
         if (container.State.Snaps is null)
@@ -134,7 +138,8 @@ public abstract partial class HtmlControl
         return timer;
     }
 
-    // The user has let go of the content or of the thumb, so the content moves to the closest place.
+    // The user has let go of the content or of the thumb, so the content moves to the closest
+    // place.
     private void EndUserMovement(ScrollTarget? target, bool isHorizontal, bool isVertical)
     {
         if (target is { } box && CurrentPage?.Scrollers.Find(box) is { } container && _loadedDocument is { } loadedDocument)
@@ -193,7 +198,8 @@ public abstract partial class HtmlControl
         ScrollMarks?.ChangeDestination(target, null);
     }
 
-    // Changes where the whole message moves. The place in the message is that of the upper edge of the visible part after the movement.
+    // Changes where the whole message moves. The place in the message is that of the upper edge of
+    // the visible part after the movement.
     private void ChangeWindowMovement(SmoothMovement? movement, double top = 0)
     {
         _windowMovement = movement;

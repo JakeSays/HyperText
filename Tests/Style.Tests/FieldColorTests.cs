@@ -5,7 +5,8 @@ using Xunit;
 
 namespace HyperText.Style.Tests;
 
-// The values of the fields for colors. Most cases are from the published tests, which allow small differences.
+// The values of the fields for colors. Most cases are from the published tests, which allow small
+// differences.
 public sealed class FieldColorTests
 {
     private const string LimitedSrgb = "limited-srgb";
@@ -62,7 +63,8 @@ public sealed class FieldColorTests
             field.SetAttribute("value", value);
         }
 
-        // The markup keeps the whole color, so a change of the attributes in any order does not lose anything.
+        // The markup keeps the whole color, so a change of the attributes in any order does not
+        // lose anything.
         Check(field, false, DisplayP3, wide);
         Check(field, true, DisplayP3, wideAndTransparent);
         Check(field, true, LimitedSrgb, transparent);

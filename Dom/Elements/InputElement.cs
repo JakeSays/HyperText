@@ -4,8 +4,8 @@ using HyperText.Dom.Forms;
 
 namespace HyperText.Dom.Elements;
 
-// The value and the state. The attributes only describe the initial state: after the user or code changed something, the
-// element keeps its own.
+// The value and the state. The attributes only describe the initial state: after the user or code
+// changed something, the element keeps its own.
 public sealed partial class InputElement
 {
     private const string FakeDirectory = "C:\\fakepath\\";
@@ -16,29 +16,33 @@ public sealed partial class InputElement
     private string? _value;
     private bool? _isChecked;
 
-    // Whether the user or code changed the state. Then the attribute does not have an effect anymore.
+    // Whether the user or code changed the state. Then the attribute does not have an effect
+    // anymore.
     private bool _isCheckedStateDirty;
 
     private bool _isIndeterminate;
     private ImmutableArray<HostFile> _files = [];
 
     /// <summary>
-    /// The current value. For a button or a hidden field, this is the <c>value</c> attribute, and for a check box or radio
-    /// button the value that the form submits. For files, it only contains the name of the first one.
+    /// The current value. For a button or a hidden field, this is the <c>value</c> attribute, and
+    /// for a check box or radio button the value that the form submits. For files, it only contains
+    /// the name of the first one.
     /// </summary>
     /// <remarks>
     /// <para>
-    /// A new value is changed to be valid for the type. For example, a field for numbers becomes empty if the value is not
-    /// a number.
+    /// A new value is changed to be valid for the type. For example, a field for numbers becomes
+    /// empty if the value is not a number.
     /// </para>
     /// <para>
-    /// A field for colors converts every color of CSS, such as <c>red</c>, to the form that its <c>alpha</c> and
-    /// <c>colorspace</c> attributes select. This needs a document that a control displays, or one with an object of the class
-    /// <c>DocumentStyles</c> from the library <c>HyperText.Style</c>. In all others, only colors such as <c>#ff0000</c> are
-    /// valid.
+    /// A field for colors converts every color of CSS, such as <c>red</c>, to the form that its
+    /// <c>alpha</c> and <c>colorspace</c> attributes select. This needs a document that a control
+    /// displays, or one with an object of the class <c>DocumentStyles</c> from the library
+    /// <c>HyperText.Style</c>. In all others, only colors such as <c>#ff0000</c> are valid.
     /// </para>
     /// </remarks>
-    /// <exception cref="DomException">The field is for files, and the new value is not empty.</exception>
+    /// <exception cref="DomException">
+    /// The field is for files, and the new value is not empty.
+    /// </exception>
     public override string Value
     {
         get => FieldRules.GetValueMode(FieldKind) switch
@@ -82,7 +86,10 @@ public sealed partial class InputElement
         }
     }
 
-    /// <summary>Whether a check box or radio button is on. Of the radio buttons in a group, only one can be on.</summary>
+    /// <summary>
+    /// Whether a check box or radio button is on. Of the radio buttons in a group, only one can be
+    /// on.
+    /// </summary>
     public bool IsChecked
     {
         get => _isChecked ?? HasAttribute(HtmlAttribute.Checked);
@@ -95,7 +102,9 @@ public sealed partial class InputElement
         }
     }
 
-    /// <summary>Whether a check box looks neither on nor off. This does not change its state.</summary>
+    /// <summary>
+    /// Whether a check box looks neither on nor off. This does not change its state.
+    /// </summary>
     public bool IsIndeterminate
     {
         get => _isIndeterminate;
@@ -121,12 +130,12 @@ public sealed partial class InputElement
     }
 
     /// <summary>
-    /// The address that this button submits the form to, from the <c>formaction</c> attribute. If this is missing, the value
-    /// is the address of the document.
+    /// The URI that this button submits the form to, from the <c>formaction</c> attribute. If this
+    /// is missing, the value is the URI of the document.
     /// </summary>
     public string FormAction
     {
-        get => GetSubmissionAddress(HtmlAttribute.Formaction);
+        get => GetSubmissionUri(HtmlAttribute.Formaction);
         set => SetAttribute(HtmlAttribute.Formaction, value);
     }
 

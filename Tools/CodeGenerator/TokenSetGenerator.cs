@@ -10,7 +10,7 @@ internal static class TokenSetGenerator
     public static GeneratedFile CreateClass(string definitionFile, List<TokenSet> sets)
     {
         var source = new SourceBuilder();
-        source.AppendLine($"// CodeGenerator produced this file from {definitionFile}. Change that file and run the tool again.");
+        source.AppendComment($"CodeGenerator produced this file from {definitionFile}. Change that file and run the tool again.");
         source.AppendEmptyLine();
         source.AppendLine("using System.Collections.Immutable;");
         source.AppendEmptyLine();

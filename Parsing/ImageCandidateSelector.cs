@@ -58,7 +58,8 @@ internal sealed class ImageCandidateSelector
     {
         var candidates = SourceSetParser.Parse(sourceSet);
 
-        // The "src" attribute is one more candidate, but it lacks a width, so it does not compare to others that have one.
+        // The "src" attribute is one more candidate, but it lacks a width, so it does not compare
+        // to others that have one.
         var usesWidths = candidates.Any(candidate => candidate.Width is not null);
         var choices = new List<ImageCandidate>(candidates.Length + 1);
         foreach (var candidate in candidates)

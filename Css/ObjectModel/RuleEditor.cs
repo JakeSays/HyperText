@@ -3,7 +3,8 @@ using HyperText.Css.Syntax;
 
 namespace HyperText.Css.ObjectModel;
 
-// Finds the places in the text for adding and removing rules of a container. A new rule gets the space that the other ones have.
+// Finds the places in the text for adding and removing rules of a container. A new rule gets the
+// space that the other ones have.
 internal sealed class RuleEditor
 {
     private const string LineBreak = "\n";
@@ -82,7 +83,8 @@ internal sealed class RuleEditor
             return nextSpace;
         }
 
-        // The space in front of the first rule can also be the indentation of the whole style sheet.
+        // The space in front of the first rule can also be the indentation of the whole style
+        // sheet.
         var space = FindSpaceBefore(index - 1);
         if (TextScanner.HasLineBreak(space) || (space.Length > 0 && index > 1))
         {
@@ -99,7 +101,8 @@ internal sealed class RuleEditor
         return TextScanner.GetSpaceBefore(_text, _findRange(index).Start);
     }
 
-    // The place for the first rule: after all comments, but before anything that the parser does not understand
+    // The place for the first rule: after all comments, but before anything that the parser does
+    // not understand
     private RuleInsertion FindFirstInsertion()
     {
         var block = new CssSourceRange(0, _text.Length);

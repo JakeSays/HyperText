@@ -141,7 +141,8 @@ public sealed class TriggerTests
         Assert.Equal("0.5", document.GetValue("t", "opacity"));
     }
 
-    // The last value of a property such as "animation-play-state: paused" is stronger than a trigger.
+    // The last value of a property such as "animation-play-state: paused" is stronger than a
+    // trigger.
     [Fact]
     public void PausedAnimationIgnoresTrigger()
     {

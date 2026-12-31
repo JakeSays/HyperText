@@ -13,7 +13,8 @@ using HyperText.Style.Rules;
 
 namespace HyperText.Style.Animations;
 
-// All animations and transitions of a document. The style engine calls this class for each new style, and applies the effects that it returns.
+// All animations and transitions of a document. The style engine calls this class for each new
+// style, and applies the effects that it returns.
 internal sealed class AnimationStore
 {
     private readonly Dictionary<StyleTarget, AnimationState> _states = [];
@@ -49,13 +50,15 @@ internal sealed class AnimationStore
         }
     }
 
-    // Returns the seconds since the start of the page. If the clock is null, all animations are finished from the start.
+    // Returns the seconds since the start of the page. If the clock is null, all animations are
+    // finished from the start.
     public Func<double>? Clock { get; set; }
 
     // The largest number of repetitions, or null if the style sheet decides.
     public int? MaximumIterationCount { get; set; }
 
-    // Whether a new value can start a transition. This is not the case if a style sheet arrives later than the document, for example.
+    // Whether a new value can start a transition. This is not the case if a style sheet arrives
+    // later than the document, for example.
     public bool AllowsTransitions { get; set; } = true;
 
     public AnimationStore(CssParserContext parserContext, StyleOptions options)
@@ -82,9 +85,11 @@ internal sealed class AnimationStore
         return style.Motion != ComputedStyle.Initial.Motion;
     }
 
-    // Finds out what changes the element at the current time. The first style does not contain any animation. The second one is the same, but its
-    // parent does not have transitions either. The last one is the second one from the frame before, or null if the element is new. Within a frame,
-    // the element can get another style because of the layout. Everything that the first one started does not count then.
+    // Finds out what changes the element at the current time. The first style does not contain any
+    // animation. The second one is the same, but its parent does not have transitions either. The
+    // last one is the second one from the frame before, or null if the element is new. Within a
+    // frame, the element can get another style because of the layout. Everything that the first one
+    // started does not count then.
     public AnimationEffects? Update(
         StyleTarget target,
         ComputedStyle style,
@@ -187,12 +192,14 @@ internal sealed class AnimationStore
             && (state.HasNewPosition || (state.Time < _time && state.NextTime <= _time));
     }
 
-    // Reads the positions of all timelines after a layout, and starts the animations whose triggers are in their range now. The result tells whether
-    // other styles are necessary because of them, and another layout.
+    // Reads the positions of all timelines after a layout, and starts the animations whose triggers
+    // are in their range now. The result is true if other styles are necessary because of them, and
+    // another layout.
     public bool UpdateTimelines(Func<ScrollTimeline, TimelineState> measure)
     {
-        // An animation can change the length of its own timeline, which would never end. So only two results count in a frame, as in the CSS standard,
-        // and the page continues to change with the next one.
+        // An animation can change the length of its own timeline, which would never end. So only
+        // two results count in a frame, as in the CSS standard, and the page continues to change
+        // with the next one.
         const int MaximumPositionChangeCount = 2;
         var reader = new TimelineReader(measure);
         _triggers.Update(reader);
@@ -241,8 +248,8 @@ internal sealed class AnimationStore
         }
     }
 
-    // When something changes again, in seconds of the clock. The time is not in the future while an animation runs, and it is null if there is
-    // nothing to wait for.
+    // When something changes again, in seconds of the clock. The time is not in the future while an
+    // animation runs, and it is null if there is nothing to wait for.
     public double? FindNextTime()
     {
         double? time = null;
@@ -264,7 +271,8 @@ internal sealed class AnimationStore
             : first;
     }
 
-    // An animation with the same name continues, even if its place in the list or its duration changes.
+    // An animation with the same name continues, even if its place in the list or its duration
+    // changes.
     private void UpdateAnimations(AnimationState state, ComputedStyle style, bool wasDisplayed, StyleRules rules)
     {
         var motion = style.Motion;
@@ -330,7 +338,8 @@ internal sealed class AnimationStore
             MotionValues.FindItem(motion.AnimationDuration, index) is null or CssKeywordValue { Keyword: CssValueKeyword.Auto });
     }
 
-    // Starts a transition for each property that the style lists, and that has another value than before.
+    // Starts a transition for each property that the style lists, and that has another value than
+    // before.
     private void UpdateTransitions(AnimationState state, AnimationEffects effects, ComputedStyle earlierStyle, ComputedStyle style, StyleRules rules)
     {
         var motion = style.Motion;

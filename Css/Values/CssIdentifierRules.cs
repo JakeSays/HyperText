@@ -17,7 +17,8 @@ internal static class CssIdentifierRules
             || text.Equals("revert-rule", StringComparison.OrdinalIgnoreCase);
     }
 
-    // Whether this is the name of a custom property or a custom function. The name "--" alone is reserved.
+    // Whether this is the name of a custom property or a custom function. The name "--" alone is
+    // reserved.
     public static bool IsCustomProperty(ReadOnlySpan<char> text)
     {
         return text.Length > 2 && text.StartsWith("--");

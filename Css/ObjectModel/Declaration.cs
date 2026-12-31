@@ -1,12 +1,19 @@
 namespace HyperText.Css.ObjectModel;
 
-/// <summary>A property with its value, for example <c>color: red</c>. The object does not follow later changes of the rule.</summary>
+/// <summary>
+/// A property with its value, for example <c>color: red</c>. The object does not follow later
+/// changes of the rule.
+/// </summary>
 public sealed class Declaration
 {
-    /// <summary>The name in lower case, or the name of a variable such as <c>--Accent</c> as it is.</summary>
+    /// <summary>
+    /// The name in lower case, or the name of a variable such as <c>--Accent</c> as it is.
+    /// </summary>
     public string Name { get; }
 
-    /// <summary>The value in the form that browsers use. The word <c>!important</c> does not belong to it.</summary>
+    /// <summary>
+    /// The value in the form that browsers use. The word <c>!important</c> does not belong to it.
+    /// </summary>
     public string Value { get; }
 
     /// <summary>Whether the word <c>!important</c> follows the value.</summary>

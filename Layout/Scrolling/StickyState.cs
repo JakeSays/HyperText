@@ -2,7 +2,8 @@ using HyperText.Layout.Geometry;
 
 namespace HyperText.Layout.Scrolling;
 
-// Where a sticky box is at the current scroll position. A direction is null if nothing can scroll in it.
+// Where a sticky box is at the current scroll position. A direction is null if nothing can scroll
+// in it.
 internal sealed class StickyState
 {
     public StickyAxis? Horizontal { get; }

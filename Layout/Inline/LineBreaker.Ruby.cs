@@ -12,7 +12,8 @@ using HyperText.Layout.Styles;
 
 namespace HyperText.Layout.Inline;
 
-// Text with annotations. The base text and the annotation of each column are lines of their own, and only one break is possible for both of them.
+// Text with annotations. The base text and the annotation of each column are lines of their own,
+// and only one break is possible for both of them.
 internal sealed partial class LineBreaker
 {
     private void HandleOpenRubyColumn(InlineItem item)
@@ -68,8 +69,9 @@ internal sealed partial class LineBreaker
         throw new InvalidOperationException("The ruby column does not have an end.");
     }
 
-    // Adds a ruby column, or as much of it as fits. The width is that of an earlier attempt, and the base text now has to be narrower. Returns
-    // false if the column does not have an annotation.
+    // Adds a ruby column, or as much of it as fits. The width is that of an earlier attempt, and
+    // the base text now has to be narrower. Returns false if the column does not have an
+    // annotation.
     private bool HandleRuby(LayoutUnit? earlierWidth = null)
     {
         // Going back can set the field again.
@@ -125,7 +127,8 @@ internal sealed partial class LineBreaker
         baseLine = BreakRubyLine(baseStart, ruby.BaseEndItem, _mode, baseLimit, _trailingSpace, false);
         if (baseLine.Next is null)
         {
-            // The annotation has to be complete as well, because text after the column can follow in the same line.
+            // The annotation has to be complete as well, because text after the column can follow
+            // in the same line.
             var mode = _mode is LineBreakMode.MinimumSize
                 ? LineBreakMode.MaximumSize
                 : _mode;
@@ -174,7 +177,8 @@ internal sealed partial class LineBreaker
             || (baseLine.CountGlyphs() <= MaximumBaseGlyphCount && annotation.CountGlyphs() <= MaximumAnnotationGlyphCount);
     }
 
-    // Creates the line for a base text or an annotation. If the limit is null, it never ends before the given item.
+    // Creates the line for a base text or an annotation. If the limit is null, it never ends before
+    // the given item.
     private LineInfo BreakRubyLine(
         InlinePosition start,
         int endItem,
@@ -274,7 +278,8 @@ internal sealed partial class LineBreaker
         return end - item.End;
     }
 
-    // Only the text beside the break matters. A copy of all of it for each column would need too much time in a long text.
+    // Only the text beside the break matters. A copy of all of it for each column would need too
+    // much time in a long text.
     private static string CutContext(ReadOnlySpan<char> text, bool isBeforeBreak)
     {
         const int MaximumLength = 200;

@@ -26,7 +26,8 @@ internal sealed class LineGroup
 
     public LayoutUnit LastBaseline { get; }
 
-    // Whether something in the earlier block depends on a scroll position, although not necessarily in these lines.
+    // Whether something in the earlier block depends on a scroll position, although not necessarily
+    // in these lines.
     public bool DependsOnScrolling => _lines.DependsOnScrolling;
 
     // The line after the group, or null if the group contains the last line of the block
@@ -53,7 +54,8 @@ internal sealed class LineGroup
             : null;
     }
 
-    // The common area of the lines in a block with the given width. It starts at the top of the group.
+    // The common area of the lines in a block with the given width. It starts at the top of the
+    // group.
     public LogicalRect FindArea(CssWritingDirection direction, LayoutUnit blockWidth)
     {
         var area = _lines.GetLine(_firstLine).Rect;

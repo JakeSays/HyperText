@@ -13,7 +13,8 @@ using HyperText.Style.Values;
 
 namespace HyperText.Layout.Columns;
 
-// The number and the width of columns, from the style and the width of the element. See https://drafts.csswg.org/css-multicol-2/#pseudo-algorithm.
+// The number and the width of columns, from the style and the width of the element. See
+// https://drafts.csswg.org/css-multicol-2/#pseudo-algorithm.
 internal readonly struct ColumnSizes
 {
     // The number of columns beside each other
@@ -21,7 +22,8 @@ internal readonly struct ColumnSizes
 
     public LayoutUnit InlineSize { get; }
 
-    // The distance between the starts of the first column and the first one that does not fit. Dividing it only once saves rounding errors.
+    // The distance between the starts of the first column and the first one that does not fit.
+    // Dividing it only once saves rounding errors.
     public LayoutUnit Stride { get; }
 
     public LayoutUnit ColumnGap { get; }
@@ -77,7 +79,8 @@ internal readonly struct ColumnSizes
         var count = GetStyledCount(style);
         if (style.Column.ColumnWidth.IsAuto)
         {
-            // If both are "auto", there is one column, because the element only has the property "column-height".
+            // If both are "auto", there is one column, because the element only has the property
+            // "column-height".
             return count ?? 1;
         }
 
@@ -89,7 +92,8 @@ internal readonly struct ColumnSizes
             : fittingCount;
     }
 
-    // The size of several gaps together. The value "normal" stands for the size of the font, rounded to whole pixels.
+    // The size of several gaps together. The value "normal" stands for the size of the font,
+    // rounded to whole pixels.
     private static LayoutUnit GetGap(ComputedStyle style, StyleLength gap, LayoutUnit availableSize, int count)
     {
         var size = gap.Kind is StyleLengthKind.Keyword && gap.Keyword is CssValueKeyword.Normal

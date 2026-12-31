@@ -3,7 +3,8 @@ using HyperText.Layout.Scrolling;
 
 namespace HyperText.Layout.Snapping;
 
-// The areas at which the content of a box has stopped, which can be a different one in each direction. Null stands for none.
+// The areas at which the content of a box has stopped, which can be a different one in each
+// direction. Null stands for none.
 internal readonly struct SnapTargets : IEquatable<SnapTargets>
 {
     public ScrollTarget? Horizontal { get; }

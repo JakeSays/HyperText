@@ -28,7 +28,8 @@ public sealed class ShortcutTests
     [InlineData("<p style=\"text-align: center\">ab</p>", Key.L, ShiftedCommand, "<p>ab</p>")]
     [InlineData("<p>ab</p>", Key.OemCloseBrackets, Command, "<p style=\"margin-left: 40px\">ab</p>")]
     [InlineData("<p style=\"margin-left: 40px\">ab</p>", Key.OemOpenBrackets, Command, "<p>ab</p>")]
-    // The whole message is empty afterward, so the next text does not have the format of the old one.
+    // The whole message is empty afterward, so the next text does not have the format of the old
+    // one.
     [InlineData("<h1>ab</h1>", Key.Back, KeyModifiers.None, "<div><br></div>")]
     [InlineData("<h1>ab</h1>", Key.Delete, KeyModifiers.None, "<div><br></div>")]
     public Task KeyChangesSelection(string markup, Key key, KeyModifiers modifiers, string expected)

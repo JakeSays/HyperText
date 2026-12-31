@@ -1,5 +1,6 @@
 # HTML attributes that get an HtmlAttribute value, one per line in ordinal order.
-# The list is html_attribute_names.json5 of Chromium 159, complete, together with the attributes of WAI-ARIA.
+# The list is html_attribute_names.json5 of Chromium 159, complete, together with the attributes of
+# WAI-ARIA.
 abbr
 accept
 accept-charset

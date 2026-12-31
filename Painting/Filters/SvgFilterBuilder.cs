@@ -14,9 +14,10 @@ using System.Collections.Immutable;
 using System.Numerics;
 using HyperText.Css;
 using HyperText.Dom.Svg;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Svg;
 using HyperText.Painting.Display;
 using HyperText.Painting.Effects;
-using HyperText.Painting.Geometry;
 using HyperText.Painting.Images;
 using HyperText.Painting.Svg;
 using HyperText.Style;
@@ -31,7 +32,7 @@ internal sealed class SvgFilterBuilder
     private const string SourceAlphaName = "SourceAlpha";
     private const float FullSize = 100;
 
-    private readonly SvgScene _scene;
+    private readonly SvgPaintScene _scene;
     private readonly EffectTarget _target;
     private readonly SvgFilterElement _element;
 
@@ -43,7 +44,7 @@ internal sealed class SvgFilterBuilder
 
     private bool HasRelativeUnits => _element.PrimitiveUnits is SvgUnits.ObjectBoundingBox;
 
-    private SvgFilterBuilder(SvgScene scene, EffectTarget target, SvgFilterElement element, FilterResult source)
+    private SvgFilterBuilder(SvgPaintScene scene, EffectTarget target, SvgFilterElement element, FilterResult source)
     {
         _scene = scene;
         _target = target;
@@ -64,9 +65,9 @@ internal sealed class SvgFilterBuilder
             target.FilterViewport);
     }
 
-    // The result is null if the filter does not contain anything. The source is the element itself, or the result of the
-    // functions before this filter.
-    public static FilterResult? Build(SvgScene scene, EffectTarget target, SvgFilterElement element, FilterResult source)
+    // The result is null if the filter does not contain anything. The source is the element itself,
+    // or the result of the functions before this filter.
+    public static FilterResult? Build(SvgPaintScene scene, EffectTarget target, SvgFilterElement element, FilterResult source)
     {
         var builder = new SvgFilterBuilder(scene, target, element, source);
         return builder._region.IsEmpty
@@ -186,8 +187,9 @@ internal sealed class SvgFilterBuilder
         }
     }
 
-    // Whether an element calculates with the light instead of the usual colors. As in Chromium, only attributes count if the element is not displayed, and
-    // the usual colors are the default then.
+    // Whether an element calculates with the light instead of the usual colors. As in Chromium,
+    // only attributes count if the element is not displayed, and the usual colors are the default
+    // then.
     private bool IsLinear(SvgFilterPrimitiveElement element, ComputedStyle style)
     {
         const string Attribute = "color-interpolation-filters";
@@ -489,7 +491,8 @@ internal sealed class SvgFilterBuilder
             area);
     }
 
-    // The color of a visited link or another private color must not have an influence on the size of anything.
+    // The color of a visited link or another private color must not have an influence on the size
+    // of anything.
     private FilterResult CreateDisplacement(SvgFilterDisplacementMapElement element, FilterResult input, FilterResult displacement, bool isLinear)
     {
         var subregion = FindSubregion(element, [input, displacement]);
@@ -596,7 +599,8 @@ internal sealed class SvgFilterBuilder
         return new FilterResult(filter, isLinear, subregion, false, isPrivate);
     }
 
-    // As in Chromium, the pixels of the element itself do not repeat if the calculation uses the same units.
+    // As in Chromium, the pixels of the element itself do not repeat if the calculation uses the
+    // same units.
     private FilterResult CreateTile(SvgFilterTileElement element, FilterResult input, bool isLinear)
     {
         var subregion = FindSubregion(element, [input]);
@@ -661,7 +665,8 @@ internal sealed class SvgFilterBuilder
 
     private PaintFilter? CreateFileFilter(SvgFilterImageElement element, PaintRect destination, PaintRect area)
     {
-        // An SVG file first gets a size with its own ratio, so that it can fit like a picture with pixels.
+        // An SVG file first gets a size with its own ratio, so that it can fit like a picture with
+        // pixels.
         if (_scene.Images.FindContent(element) is not { Image: ImageFile file }
             || file.GetImage(file.CreateContent(1).FindSize(destination.Size), _target.FilterScale, false) is not { } image)
         {

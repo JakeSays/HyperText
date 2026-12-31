@@ -16,7 +16,7 @@ internal sealed class CssRadialGradientValue : CssGradientValue
     // Whether this is the old function "-webkit-radial-gradient()".
     public bool IsPrefixed { get; }
 
-    // The words "circle" or "ellipse". If this is null, the size tells which one it is.
+    // The words "circle" or "ellipse". If this is null, the shape follows from the size.
     public CssKeywordValue? Shape { get; }
 
     // The place in the box that the gradient ends at, such as "closest-side".

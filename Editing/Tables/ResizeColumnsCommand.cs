@@ -9,7 +9,8 @@ using HyperText.Editing.Formats;
 
 namespace HyperText.Editing.Tables;
 
-// Sets the widths of all columns of a table. They are in percent if the width of the table depends on that of the message, and otherwise in pixels.
+// Sets the widths of all columns of a table. They are in percent if the width of the table depends
+// on that of the message, and otherwise in pixels.
 internal sealed class ResizeColumnsCommand : ContentCommand
 {
     private const double WholeWidth = 100;
@@ -76,7 +77,8 @@ internal sealed class ResizeColumnsCommand : ContentCommand
         }
     }
 
-    // Each column needs at least one cell with its width. If all of its cells also cover others, the smallest one has to be enough.
+    // Each column needs at least one cell with its width. If all of its cells also cover others,
+    // the smallest one has to be enough.
     private static HashSet<GridCell> FindRequiredCells(TableGrid grid)
     {
         var cells = new HashSet<GridCell>();
@@ -121,7 +123,8 @@ internal sealed class ResizeColumnsCommand : ContentCommand
         var isFixed = tree.GetStyle(_table).Box.TableLayout is CssValueKeyword.Fixed;
         if (columns.Count == 0 && isFixed && grid.Cells.Exists(static cell => cell is { Row: 0, ColumnCount: > 1 }))
         {
-            // Only the first row decides about the widths, and it does not have a cell for each column.
+            // Only the first row decides about the widths, and it does not have a cell for each
+            // column.
             ColumnElements.Create(_table, _widths.Count);
         }
         else if (!columns.Exists(static column => HasWidth(column.Element)))

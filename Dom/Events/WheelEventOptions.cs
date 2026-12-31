@@ -15,7 +15,9 @@ public sealed class WheelEventOptions : MouseEventOptions
     /// <summary>The unit of the distances.</summary>
     public WheelDeltaMode DeltaMode { get; set; }
 
-    /// <summary>Whether the wheel or the fingers have stopped, and the scrolling only continues by itself.</summary>
+    /// <summary>
+    /// Whether the wheel or the fingers have stopped, and the scrolling only continues by itself.
+    /// </summary>
     public bool IsMomentum { get; set; }
 
     /// <summary>Creates options with the default values.</summary>

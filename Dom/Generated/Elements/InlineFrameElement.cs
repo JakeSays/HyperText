@@ -1,14 +1,17 @@
-// CodeGenerator produced this file from html.idl and ElementClasses.txt. Change them and run the tool again.
+// CodeGenerator produced this file from html.idl and ElementClasses.txt. Change them and run the
+// tool again.
 
 namespace HyperText.Dom.Elements;
 
 /// <summary>A document inside of another one.</summary>
 public sealed partial class InlineFrameElement : HtmlElement
 {
-    /// <summary>The absolute address from the <c>src</c> attribute, or its text if that is not an address.</summary>
+    /// <summary>
+    /// The absolute URI from the <c>src</c> attribute, or its text if that is not a URI.
+    /// </summary>
     public string Source
     {
-        get => GetAddress(HtmlAttribute.Src);
+        get => GetUri(HtmlAttribute.Src);
         set => SetAttribute(HtmlAttribute.Src, value);
     }
 
@@ -51,10 +54,10 @@ public sealed partial class InlineFrameElement : HtmlElement
     }
 
     /// <summary>
-    /// The keyword in the <c>referrerpolicy</c> attribute: <c>no-referrer</c>, <c>no-referrer-when-downgrade</c>,
-    /// <c>same-origin</c>, <c>origin</c>, <c>strict-origin</c>, <c>origin-when-cross-origin</c>,
-    /// <c>strict-origin-when-cross-origin</c> or <c>unsafe-url</c>. This is an empty string if the attribute is missing
-    /// or has another value.
+    /// The keyword in the <c>referrerpolicy</c> attribute: <c>no-referrer</c>,
+    /// <c>no-referrer-when-downgrade</c>, <c>same-origin</c>, <c>origin</c>, <c>strict-origin</c>,
+    /// <c>origin-when-cross-origin</c>, <c>strict-origin-when-cross-origin</c> or
+    /// <c>unsafe-url</c>. This is an empty string if the attribute is missing or has another value.
     /// </summary>
     public string ReferrerPolicy
     {
@@ -63,8 +66,8 @@ public sealed partial class InlineFrameElement : HtmlElement
     }
 
     /// <summary>
-    /// The keyword in the <c>loading</c> attribute: <c>lazy</c> or <c>eager</c>. This is <c>eager</c> if the attribute
-    /// is missing or has another value.
+    /// The keyword in the <c>loading</c> attribute: <c>lazy</c> or <c>eager</c>. This is
+    /// <c>eager</c> if the attribute is missing or has another value.
     /// </summary>
     public string Loading
     {
@@ -94,11 +97,11 @@ public sealed partial class InlineFrameElement : HtmlElement
     }
 
     /// <summary>
-    /// The absolute address from the <c>longdesc</c> attribute, or its text if that is not an address.
+    /// The absolute URI from the <c>longdesc</c> attribute, or its text if that is not a URI.
     /// </summary>
     public string LongDescription
     {
-        get => GetAddress(HtmlAttribute.Longdesc);
+        get => GetUri(HtmlAttribute.Longdesc);
         set => SetAttribute(HtmlAttribute.Longdesc, value);
     }
 

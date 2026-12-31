@@ -16,7 +16,8 @@ internal sealed class WordCandidates
     private int _count;
     private int _current;
 
-    // The number of characters that some word of the dictionary has at the start, even if none of them is complete
+    // The number of characters that some word of the dictionary has at the start, even if none of
+    // them is complete
     public int PrefixLength { get; private set; }
 
     // The length of the best word

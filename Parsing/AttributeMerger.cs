@@ -4,8 +4,9 @@ using HyperText.Dom;
 
 namespace HyperText.Parsing;
 
-// Collects the attributes that repeated <html> or <body> tags add to an element. The first value of each attribute
-// stays. The element changes only once, at the end, because hostile markup can repeat the tag thousands of times.
+// Collects the attributes that repeated <html> or <body> tags add to an element. The first value of
+// each attribute stays. The element changes only once, at the end, because hostile markup can
+// repeat the tag thousands of times.
 internal sealed class AttributeMerger
 {
     private readonly List<ElementAttribute> _entries;

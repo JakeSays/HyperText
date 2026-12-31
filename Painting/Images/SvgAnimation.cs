@@ -3,8 +3,8 @@ using System.Diagnostics;
 
 namespace HyperText.Painting.Images;
 
-// Plays everything that moves in an SVG file: the animations of its style sheets, and the animated images in it. The file has a time of its own, which
-// only passes while the user sees the image.
+// Plays everything that moves in an SVG file: the animations of its style sheets, and the animated
+// images in it. The file has a time of its own, which only passes while the user sees the image.
 internal sealed class SvgAnimation : ImageAnimation
 {
     // The time between two pictures of a usual screen
@@ -130,7 +130,8 @@ internal sealed class SvgAnimation : ImageAnimation
             return false;
         }
 
-        // If a drawing needs a lot of time, at least half of the time remains for the rest of the application.
+        // If a drawing needs a lot of time, at least half of the time remains for the rest of the
+        // application.
         var start = Stopwatch.GetTimestamp();
         _file.DrawCurrentMoment();
         var pause = Stopwatch.GetElapsedTime(start) * 2;

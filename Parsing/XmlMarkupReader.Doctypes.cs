@@ -5,8 +5,8 @@ using System.Text;
 
 namespace HyperText.Parsing;
 
-// The doctype with its declarations. Entities and default values of attributes change the tree. Everything else is only
-// checked.
+// The doctype with its declarations. Entities and default values of attributes change the tree.
+// Everything else is only checked.
 internal sealed partial class XmlMarkupReader
 {
     private const char NoSeparator = '\0';
@@ -482,8 +482,9 @@ internal sealed partial class XmlMarkupReader
         return Require("*");
     }
 
-    // For example (head, (p | list)*, foot?). The first parenthesis is read already. Groups can contain each other, and the
-    // depth depends on the document. So this is a loop instead of a recursion.
+    // For example (head, (p | list)*, foot?). The first parenthesis is read already. Groups can
+    // contain each other, and the depth depends on the document. So this is a loop instead of a
+    // recursion.
     private bool ReadContentGroups()
     {
         var separators = new Stack<char>();
@@ -536,7 +537,7 @@ internal sealed partial class XmlMarkupReader
         }
     }
 
-    // The character that tells how often something can occur.
+    // Skips the character for how often something can occur.
     private void SkipOccurrence()
     {
         if (!_input.IsAtEnd && _input.Current is '?' or '*' or '+')

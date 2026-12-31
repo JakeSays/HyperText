@@ -9,11 +9,13 @@ namespace HyperText.Parsing;
 /// <summary>Turns markup into the tree that Chromium creates for it.</summary>
 /// <remarks>
 /// <para>
-/// Invalid markup is not an error. The parser repairs it by the rules that all browsers share. Markup that would need
-/// too much memory or time stops the parser early, at the limits of <see cref="HtmlParserOptions" />.
+/// Invalid markup is not an error. The parser repairs it by the rules that all browsers share.
+/// Markup that would need too much memory or time stops the parser early, at the limits of
+/// <see cref="HtmlParserOptions" />.
 /// </para>
 /// <para>
-/// An instance can be used by several threads at the same time, except for fragments of the same document.
+/// An instance can be used by several threads at the same time, except for fragments of the same
+/// document.
 /// </para>
 /// </remarks>
 public sealed class HtmlParser
@@ -47,8 +49,8 @@ public sealed class HtmlParser
     /// <summary>Parses markup that will be the content of an element.</summary>
     /// <param name="markup">The markup.</param>
     /// <param name="contextElement">
-    /// The element, which decides how the markup is read. For example, a table row is only possible in a table. The
-    /// element itself does not change.
+    /// The element, which decides how the markup is read. For example, a table row is only possible
+    /// in a table. The element itself does not change.
     /// </param>
     /// <param name="cancellationToken">
     /// Stops the operation early. The result then has the nodes that were created so far.
@@ -59,8 +61,8 @@ public sealed class HtmlParser
         return ParseContent(markup, contextElement, contextElement, cancellationToken);
     }
 
-    // The container receives the nodes, and determines the definitions of custom elements. For a shadow root, this is not the
-    // context, which determines the rules for the markup.
+    // The container receives the nodes, and determines the definitions of custom elements. For a
+    // shadow root, this is not the context, which determines the rules for the markup.
     internal HtmlFragmentParseResult ParseContent(string markup, Element contextElement, ContainerNode? container, CancellationToken cancellationToken)
     {
         using var operation = ChangeOperation.Begin();
@@ -98,11 +100,13 @@ public sealed class HtmlParser
     }
 
     /// <summary>
-    /// Creates the document that a browser displays for the source of a page: numbered lines, with a class for each kind
-    /// of markup.
+    /// Creates the document that a browser displays for the source of a page: numbered lines, with
+    /// a class for each kind of markup.
     /// </summary>
     /// <param name="source">The source.</param>
-    /// <param name="isMarkup">Whether the source is HTML or XML. Any other text has only line numbers.</param>
+    /// <param name="isMarkup">
+    /// Whether the source is HTML or XML. Any other text has only line numbers.
+    /// </param>
     /// <param name="wrapsLines">Whether long lines are wrapped at first.</param>
     /// <param name="cancellationToken">
     /// Stops the operation early. The result then has the nodes that were created so far.

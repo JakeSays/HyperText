@@ -3,8 +3,8 @@ using System.Collections.Immutable;
 
 namespace HyperText.Style.CustomProperties;
 
-// The custom properties of an element, such as "--accent: red". They are inherited, so most elements share the object of
-// their parent.
+// The custom properties of an element, such as "--accent: red". They are inherited, so most
+// elements share the object of their parent.
 internal sealed class CustomPropertyValues
 {
     private static readonly ImmutableDictionary<string, SubstitutedText> NoValues = ImmutableDictionary.Create<string, SubstitutedText>(StringComparer.Ordinal);

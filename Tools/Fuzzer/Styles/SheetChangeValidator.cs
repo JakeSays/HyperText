@@ -8,7 +8,8 @@ using HyperText.Css.ObjectModel;
 
 namespace HyperText.Fuzzer.Styles;
 
-// Changes the rules of a style sheet like an application, and checks that each change only affects what it should.
+// Changes the rules of a style sheet like an application, and checks that each change only affects
+// what it should.
 internal sealed class SheetChangeValidator
 {
     private const int ChangeCount = 12;
@@ -76,7 +77,8 @@ internal sealed class SheetChangeValidator
         var container = containers[_random.Next(containers.Count)];
         var texts = rules.ToDictionary(static rule => rule, static rule => rule.ToString());
 
-        // The text of a rule contains everything in it, so a change is also one of the rules around it.
+        // The text of a rule contains everything in it, so a change is also one of the rules around
+        // it.
         for (var ancestor = container; ancestor is StyleSheetRule rule; ancestor = rule.Parent!)
         {
             texts.Remove(rule);
@@ -158,8 +160,8 @@ internal sealed class SheetChangeValidator
             return new Outcome(description, false, null);
         }
 
-        // The value alone in a rule has the same text. This does not apply to descriptors, which are not possible there.
-        // The value can end with a string that is still open.
+        // The value alone in a rule has the same text. This does not apply to descriptors, which
+        // are not possible there. The value can end with a string that is still open.
         var copy = new StyleSheet($"a {{ {name}: {value}", _context, null);
         var expected = copy.Rules is [{ Style: { } copiedStyle }]
             ? copiedStyle.FindValue(name)
@@ -196,7 +198,8 @@ internal sealed class SheetChangeValidator
             return new Outcome(description, false, null);
         }
 
-        // A rule that only consists of declarations disappears with the last one, and its object keeps the last state.
+        // A rule that only consists of declarations disappears with the last one, and its object
+        // keeps the last state.
         if (rule.Parent is null)
         {
             return new Outcome(description, true, null);

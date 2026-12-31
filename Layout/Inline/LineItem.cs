@@ -7,8 +7,8 @@ using HyperText.Style;
 
 namespace HyperText.Layout.Inline;
 
-// A part of a finished line. The items of a block are in one list, in the order from the left to the right. The content of an
-// item directly follows it.
+// A part of a finished line. The items of a block are in one list, in the order from the left to
+// the right. The content of an item directly follows it.
 internal readonly struct LineItem
 {
     public LineItemKind Kind { get; }

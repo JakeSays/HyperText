@@ -9,6 +9,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using HyperText.Dom;
 using HyperText.Dom.Elements;
+using HyperText.Layout.Loading;
 using HyperText.Painting.Loading;
 using HyperText.Painting.Printing;
 using HyperText.Painting.Tests.Printing;
@@ -24,10 +25,14 @@ public sealed class DocumentRendererTests
 {
     private const string Reset = "<!DOCTYPE html><style>body, p { margin: 0 } body { font: 16px/20px Arial }</style>";
 
-    // Delivers a blue picture with 30 x 10 pixels, a style sheet that refers to another picture, and nothing for all other addresses
+    // Delivers a blue picture with 30 x 10 pixels, a style sheet that refers to another picture,
+    // and nothing for all other URIs
     private sealed class FileProvider : ResourceProvider
     {
         public ConcurrentQueue<string> Requests { get; } = [];
+
+        // The URIs as they are in the document and in its style sheets
+        public ConcurrentQueue<string> OriginalUris { get; } = [];
 
         public Action? Loading { get; set; }
 
@@ -35,13 +40,14 @@ public sealed class DocumentRendererTests
         {
             const int BestQuality = 100;
             Loading?.Invoke();
-            Requests.Enqueue(request.Address);
+            Requests.Enqueue(request.ResolvedUri);
+            OriginalUris.Enqueue(request.Uri);
             if (request.Kind is ResourceKind.StyleSheet)
             {
                 return Task.FromResult<ResourceContent?>(new ResourceContent(Encoding.UTF8.GetBytes("div { height: 50px; background: url(back.png) }")));
             }
 
-            if (!request.Address.EndsWith(".png", StringComparison.Ordinal))
+            if (!request.ResolvedUri.EndsWith(".png", StringComparison.Ordinal))
             {
                 return Task.FromResult<ResourceContent?>(null);
             }
@@ -243,6 +249,8 @@ public sealed class DocumentRendererTests
         provider.Loading = () => Assert.Throws<InvalidOperationException>(() => renderer.FindBounds(image));
         Assert.Equal(LoadOutcome.Complete, await renderer.LoadResources(provider, Token));
         Assert.Equal(["https://a.example/a.png", "https://a.example/back.png", "https://a.example/missing.gif", "https://a.example/style.css"], provider.Requests.Order());
+        Assert.Contains("a.png", provider.OriginalUris);
+        Assert.Contains("style.css", provider.OriginalUris);
         Assert.Equal("0 0 30 10", Describe(renderer.FindBounds(image)));
         using var picture = SKBitmap.Decode(renderer.CreatePng());
         Assert.Equal(SKColors.Blue, picture.GetPixel(10, 40));
@@ -252,6 +260,22 @@ public sealed class DocumentRendererTests
         image.SetAttribute("src", "b.png");
         Assert.Equal(LoadOutcome.Complete, await renderer.LoadResources(provider, Token));
         Assert.Equal(["https://a.example/b.png", "https://a.example/missing.gif"], provider.Requests.Order());
+    }
+
+    // An application can load everything again, for example when the network is back.
+    [Fact]
+    public async Task MissingStyleSheetCanArriveLater()
+    {
+        using var renderer = CreateRenderer("<link rel=stylesheet href=style.css><div id=a></div>");
+        var provider = new FileProvider { Loading = static () => throw new IOException("The network is missing.") };
+        await renderer.LoadResources(provider, Token);
+        Assert.Equal("0 0 800 0", Describe(renderer.FindBounds(FindElement(renderer, "a"))));
+        Assert.Empty(provider.Requests);
+
+        provider.Loading = null;
+        await renderer.LoadResources(provider, Token);
+        Assert.Equal("0 0 800 50", Describe(renderer.FindBounds(FindElement(renderer, "a"))));
+        Assert.Equal(["https://a.example/back.png", "https://a.example/style.css"], provider.Requests.Order());
     }
 
     [Fact]
@@ -343,7 +367,8 @@ public sealed class DocumentRendererTests
         Assert.Equal(20, results.Count(static result => result.EndsWith("True", StringComparison.Ordinal)));
     }
 
-    // The place and the picture already contain a change of a rule, in the document as well as in a file.
+    // The place and the picture already contain a change of a rule, in the document as well as in a
+    // file.
     [Fact]
     public async Task RuleChangesPlace()
     {
@@ -353,7 +378,7 @@ public sealed class DocumentRendererTests
         Assert.Equal("0 0 10 10", Describe(renderer.FindBounds(element)));
         var styleSheets = renderer.FindStyleSheets();
         Assert.Equal(["style", "link", "style"], styleSheets.Select(static styleSheet => styleSheet.OwnerElement!.Name.LocalName));
-        Assert.Equal("https://a.example/style.css", styleSheets[1].Address);
+        Assert.Equal("https://a.example/style.css", styleSheets[1].Uri);
         Assert.True(styleSheets[2].Rules[0].Style!.SetValue("width", "20px"));
         Assert.Equal("0 0 20 10", Describe(renderer.FindBounds(element)));
         Assert.NotNull(styleSheets[1].AddRule("#a { margin-left: 5px }"));
@@ -372,7 +397,7 @@ public sealed class DocumentRendererTests
     private static Document ParseDocument(string content)
     {
         var document = new HtmlParser(new HtmlParserOptions()).ParseDocument(Reset + content, Token).Document;
-        document.Address = "https://a.example/";
+        document.Uri = "https://a.example/";
         return document;
     }
 

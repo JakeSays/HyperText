@@ -4,7 +4,8 @@ using HyperText.Dom;
 
 namespace HyperText.Style.Selectors;
 
-// Selectors that a caller passes as a text. Their result does not depend on the mouse, because only the viewer knows about it.
+// Selectors that a caller passes as a text. Their result does not depend on the mouse, because only
+// the viewer knows about it.
 internal sealed class SelectorQuery
 {
     private readonly CssSelectorList _selectors;

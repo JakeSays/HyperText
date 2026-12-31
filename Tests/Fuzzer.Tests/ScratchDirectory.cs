@@ -3,7 +3,8 @@ using System.IO;
 
 namespace HyperText.Fuzzer.Tests;
 
-// A new empty directory next to the test program. It is deleted with everything in it at the end of a test.
+// A new empty directory next to the test program. It is deleted with everything in it at the end of
+// a test.
 public sealed class ScratchDirectory : IDisposable
 {
     public string Path { get; }

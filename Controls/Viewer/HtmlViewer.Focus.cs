@@ -20,15 +20,18 @@ public sealed partial class HtmlViewer
 
     private string? _focusedLink;
 
-    // Where the user clicked. The Tab key goes on to the next element after this place, also if the document changes in the meantime.
+    // Where the user clicked. The Tab key goes on to the next element after this place, also if the
+    // document changes in the meantime.
     private DomRange? _focusStart;
 
-    // The scroll button or mark that had the focus last. A button loses it if it does not have an effect anymore, and the Tab key still continues there.
+    // The scroll button or mark that had the focus last. A button loses it if it does not have an
+    // effect anymore, and the Tab key still continues there.
     private StyleTarget? _lastPart;
 
     /// <summary>
-    /// The address of the link that the user has selected with the Tab key, or null. The message displays a ring around this link, and the
-    /// Enter key activates it. An application should display the address in the same place as <see cref="HtmlControl.HoveredLink" />.
+    /// The URI of the link that the user has selected with the Tab key, or null. The message
+    /// displays a ring around this link, and the Enter key activates it. An application should
+    /// display the URI in the same place as <see cref="HtmlControl.HoveredLink" />.
     /// </summary>
     public string? FocusedLink
     {
@@ -73,7 +76,8 @@ public sealed partial class HtmlViewer
     {
         base.OnGotFocus(e);
 
-        // For screen readers, an inner control has the focus in place of an element. The message is active in both cases.
+        // For screen readers, an inner control has the focus in place of an element. The message is
+        // active in both cases.
         if (Document is not { } document || e.Source is PeerOwner)
         {
             return;
@@ -91,7 +95,8 @@ public sealed partial class HtmlViewer
             return;
         }
 
-        // The first stop is the control itself, so that the keys for scrolling work. In the other direction, it is the last one.
+        // The first stop is the control itself, so that the keys for scrolling work. In the other
+        // direction, it is the last one.
         LeaveElement();
         if (e.KeyModifiers.HasFlag(KeyModifiers.Shift))
         {
@@ -194,7 +199,8 @@ public sealed partial class HtmlViewer
     {
         if (!isTab)
         {
-            // Like after the activation of a link in the message, the Tab key goes on to the content.
+            // Like after the activation of a link in the message, the Tab key goes on to the
+            // content.
             LeaveElement();
             RememberFocusStart(DomPosition.GetBefore(mark.Element));
         }
@@ -204,7 +210,8 @@ public sealed partial class HtmlViewer
         }
     }
 
-    // The box that the keys for scrolling relate to, or something in it. The focus decides, or else the last click.
+    // The box that the keys for scrolling relate to, or something in it. The focus decides, or else
+    // the last click.
     private LayoutNode? FindScrollStart()
     {
         if (ScrollMarks?.Focus is { } focus)
@@ -226,7 +233,8 @@ public sealed partial class HtmlViewer
             case Key.Tab when e.KeyModifiers is KeyModifiers.Shift:
                 if (FindCurrentStop() is null && _focusStart is null)
                 {
-                    // The control itself is the current stop, so the key goes back to the control before it.
+                    // The control itself is the current stop, so the key goes back to the control
+                    // before it.
                     return false;
                 }
 
@@ -328,7 +336,8 @@ public sealed partial class HtmlViewer
         var options = new FocusOptions { IsFocusVisible = isVisible };
         if (!FocusRules.IsFocusable(element))
         {
-            // The document does not contain the title that the browser displays, so the whole element "details" stands for it. The other elements are boxes with scroll bars.
+            // The document does not contain the title that the browser displays, so the whole
+            // element "details" stands for it. The other elements are boxes with scroll bars.
             element.Document.MoveFocus(element, options);
         }
         else
@@ -374,7 +383,7 @@ public sealed partial class HtmlViewer
     private void UpdateFocusedLink()
     {
         FocusedLink = FocusedElement is { } element && FocusStops.IsLink(element)
-            ? GetAddress(element)
+            ? GetUri(element)
             : null;
     }
 

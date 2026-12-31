@@ -21,7 +21,7 @@ internal sealed class SingleByteIndexGenerator
     public GeneratedFile CreateClass()
     {
         var source = new SourceBuilder();
-        source.AppendLine($"// CodeGenerator produced this file from {_definitionFile}. Change that file and run the tool again.");
+        source.AppendComment($"CodeGenerator produced this file from {_definitionFile}. Change that file and run the tool again.");
         source.AppendEmptyLine();
         source.AppendLine("using System;");
         source.AppendEmptyLine();
@@ -62,7 +62,7 @@ internal sealed class SingleByteIndexGenerator
 
     private void AppendLookup(SourceBuilder source)
     {
-        source.AppendLine("// The characters for the bytes from 0x80 on. U+FFFD stands for a byte that is not used.");
+        source.AppendComment("The characters for the bytes from 0x80 on. U+FFFD stands for a byte that is not used.");
         source.AppendLine("public static string GetCharacters(CharacterEncoding encoding)");
         source.OpenBlock();
         source.AppendLine("switch (encoding)");

@@ -19,8 +19,8 @@ using Xunit;
 
 namespace HyperText.Layout.Tests;
 
-// The places of all elements in the body of a document, in a window of 800 x 600 pixels. The test data contains such texts, with the results
-// of "getBoundingClientRect()" in Chrome.
+// The places of all elements in the body of a document, in a window of 800 x 600 pixels. The test
+// data contains such texts, with the results of "getBoundingClientRect()" in Chrome.
 internal sealed class ElementPlaces
 {
     private const int WindowWidth = 800;
@@ -37,8 +37,9 @@ internal sealed class ElementPlaces
         _includesTexts = includesTexts;
     }
 
-    // Compares the places in all documents of a file with those in Chrome 159. Each line contains a document and its places, and possibly also those of
-    // all parts of its texts. The action prepares each tree for its layout.
+    // Compares the places in all documents of a file with those in Chrome 159. Each line contains a
+    // document and its places, and possibly also those of all parts of its texts. The action
+    // prepares each tree for its layout.
     public static void CheckFile(string name, bool includesTexts = false, Action<LayoutTree>? configure = null)
     {
         const int DisplayedCount = 5;
@@ -56,8 +57,8 @@ internal sealed class ElementPlaces
         Assert.True(differences.Count == 0, string.Join('\n', differences.Take(DisplayedCount)));
     }
 
-    // The number of columns has a limit unless it is null. With "--scroll: 10,20" in its attribute "style", an element has another scroll position, and the body stands for
-    // the window.
+    // The number of columns has a limit unless it is null. With "--scroll: 10,20" in its attribute
+    // "style", an element has another scroll position, and the body stands for the window.
     public static string Describe(string html, int? maximumColumnCount = null, bool includesTexts = false, Action<LayoutTree>? configure = null)
     {
         const string StyleSheet = "<style>html { font-size: 20px } * { font-family: Ahem !important }</style>";
@@ -170,7 +171,8 @@ internal sealed class ElementPlaces
         }
     }
 
-    // Where the content of a box stops if a script changes one direction of its scroll position after the other
+    // Where the content of a box stops if a script changes one direction of its scroll position
+    // after the other
     private static PhysicalOffset FindEnd(LayoutTree tree, LayoutBox box, PhysicalOffset position, Dictionary<LayoutNode, ScrollState> states)
     {
         if (!states.TryGetValue(box, out var state) || state.Snaps is not { } snaps)
@@ -208,7 +210,8 @@ internal sealed class ElementPlaces
     {
         if (box.Node is { Source: { } source, PseudoElement: null })
         {
-            // A box can have parts in several columns. If all of them are empty, the last one counts.
+            // A box can have parts in several columns. If all of them are empty, the last one
+            // counts.
             var place = new PhysicalRect(offset, box.Size);
             _places[source] = _places.TryGetValue(source, out var earlierPlace) && !earlierPlace.IsEmpty
                 ? earlierPlace.Unite(place)

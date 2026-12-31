@@ -14,7 +14,8 @@ using HyperText.Layout.Text;
 
 namespace HyperText.Layout.Formulas;
 
-// Puts indices and exponents beside a part of a formula. Some elements also have pairs of them before the base.
+// Puts indices and exponents beside a part of a formula. Some elements also have pairs of them
+// before the base.
 internal sealed class ScriptLayout : FormulaLayoutAlgorithm
 {
     private readonly LayoutBox _base;
@@ -161,7 +162,8 @@ internal sealed class ScriptLayout : FormulaLayoutAlgorithm
         return Box.FormulaKind is FormulaKind.Superscript or FormulaKind.Overscript || _subscripts.Count > _superscripts.Count;
     }
 
-    // Finds the baselines of the scripts, which all pairs share, relative to that of the base. The result is the largest size above and below them.
+    // Finds the baselines of the scripts, which all pairs share, relative to that of the base. The
+    // result is the largest size above and below them.
     private LineMetrics FindScriptMetrics(
         FormulaItem content,
         List<FormulaItem> subscripts,
@@ -176,7 +178,8 @@ internal sealed class ScriptLayout : FormulaLayoutAlgorithm
         const float LimitPart = 5;
         var height = Metrics.XHeight;
 
-        // As in Chrome, the property "math-shift" does not have an effect on two limits beside a sum.
+        // As in Chrome, the property "math-shift" does not have an effect on two limits beside a
+        // sum.
         var isCompact = Style.User.MathShift is CssValueKeyword.Compact && Box.FormulaKind is not FormulaKind.UnderscriptAndOverscript;
         var superscriptConstant = isCompact
             ? FormulaConstant.SuperscriptShiftUpCramped
@@ -194,7 +197,8 @@ internal sealed class ScriptLayout : FormulaLayoutAlgorithm
         var metrics = default(LineMetrics);
         if (subscripts.Count + superscripts.Count == 1)
         {
-            // The size of a single script can be negative, for example that of a star, which is above the baseline.
+            // The size of a single script can be negative, for example that of a star, which is
+            // above the baseline.
             metrics = new LineMetrics(LayoutUnit.Minimum, LayoutUnit.Minimum);
         }
 

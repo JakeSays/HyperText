@@ -5,7 +5,8 @@ using HyperText.Dom;
 
 namespace HyperText.Layout.Anchors;
 
-// The memories of all boxes with several positions. Boxes are often created again, so the memories belong to the elements.
+// The memories of all boxes with several positions. Boxes are often created again, so the memories
+// belong to the elements.
 internal sealed class PositionStore
 {
     private readonly Dictionary<(Element Source, CssPseudoElement? Part), PositionMemory> _memories = [];

@@ -86,7 +86,8 @@ internal sealed class FieldEditor
         Focus = new FieldPosition(int.Min(field.SelectionEnd ?? start, Text.Length));
     }
 
-    // The value can have changed for another reason, for example because the user has reset the form. The user cannot undo this.
+    // The value can have changed for another reason, for example because the user has reset the
+    // form. The user cannot undo this.
     public void Update()
     {
         var text = Text;
@@ -118,7 +119,8 @@ internal sealed class FieldEditor
         Select(0, new FieldPosition(Text.Length));
     }
 
-    // Selects everything between two places of the mouse. After a double click, the selection consists of whole words, and after another click of whole lines.
+    // Selects everything between two places of the mouse. After a double click, the selection
+    // consists of whole words, and after another click of whole lines.
     public void Select(FieldPosition start, FieldPosition end, TextUnit unit)
     {
         if (unit is TextUnit.Letter)
@@ -148,7 +150,8 @@ internal sealed class FieldEditor
         }
     }
 
-    // Moves the caret, or the end of the selection. The text on the page is only necessary for movements that depend on the lines.
+    // Moves the caret, or the end of the selection. The text on the page is only necessary for
+    // movements that depend on the lines.
     public void Move(CaretMovement movement, bool extendsSelection, FieldText? page, LayoutUnit visibleLength)
     {
         var linePlace = _linePlace;
@@ -160,7 +163,8 @@ internal sealed class FieldEditor
         _linePlace = linePlace;
     }
 
-    // Replaces the selection. The result is false if nothing changes, because the field does not allow any part of the text.
+    // Replaces the selection. The result is false if nothing changes, because the field does not
+    // allow any part of the text.
     public bool Insert(string text, bool isTyped)
     {
         if (!IsEditable)
@@ -172,7 +176,8 @@ internal sealed class FieldEditor
         var insertion = Clean(text);
         if (insertion.Length == 0)
         {
-            // If a text is too long for the rest of the field, the selected text still disappears, as in Chrome. A wrong letter in a number does nothing.
+            // If a text is too long for the rest of the field, the selected text still disappears,
+            // as in Chrome. A wrong letter in a number does nothing.
             return HasSelection && Field is not InputElement { FieldKind: FieldKind.Number } && Delete(CaretMovement.PreviousLetter, null);
         }
 
@@ -196,7 +201,8 @@ internal sealed class FieldEditor
         return true;
     }
 
-    // Moves the selected text to another place in one step, so that the user can also reverse this at once.
+    // Moves the selected text to another place in one step, so that the user can also reverse this
+    // at once.
     public bool MoveSelection(int offset)
     {
         var start = Start;
@@ -293,7 +299,8 @@ internal sealed class FieldEditor
         }
     }
 
-    // Reports a change after the user has left the field or has pressed the Enter key. This also confirms the text of an input method.
+    // Reports a change after the user has left the field or has pressed the Enter key. This also
+    // confirms the text of an input method.
     public void Complete()
     {
         _isTyping = false;
@@ -342,7 +349,7 @@ internal sealed class FieldEditor
             case TextUnit.Letter:
                 return new TextRange(offset, offset);
             case TextUnit.Word:
-                // The start of a word would tell something about a password.
+                // The start of a word would reveal something about a password.
                 return IsPassword
                     ? new TextRange(0, text.Length)
                     : WordRules.Find(text, offset);

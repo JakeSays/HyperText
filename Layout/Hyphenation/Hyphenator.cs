@@ -15,7 +15,8 @@ using HyperText.Style;
 
 namespace HyperText.Layout.Hyphenation;
 
-// Finds the places where a word can break with a hyphen, for "hyphens: auto". A word can have punctuation marks around it.
+// Finds the places where a word can break with a hyphen, for "hyphens: auto". A word can have
+// punctuation marks around it.
 internal sealed class Hyphenator
 {
     // The limits for "auto" in the property "hyphenate-limit-chars"

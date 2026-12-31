@@ -1,4 +1,6 @@
 using System;
+using HyperText.Layout.Images;
+using HyperText.Layout.Images.Avif;
 using HyperText.Painting.Images.Avif;
 using HyperText.Style.Images;
 using SkiaSharp;
@@ -10,7 +12,8 @@ internal static class ImageDecoder
 {
     public static ImageFormats Formats { get; } = new(static () => Dav1dLibrary.Current is not null);
 
-    // The result is null if the format is unknown, the file is damaged, or the image has too many pixels.
+    // The result is null if the format is unknown, the file is damaged, or the image has too many
+    // pixels.
     public static BitmapFile? Decode(ReadOnlySpan<byte> file, long maximumPixelCount)
     {
         if (AvifFileReader.IsAvif(file))
@@ -23,7 +26,8 @@ internal static class ImageDecoder
         using var data = SKData.CreateCopy(file);
         var codec = SKCodec.Create(data);
 
-        // A small file can contain an enormous image, so the size counts before the pixels need memory.
+        // A small file can contain an enormous image, so the size counts before the pixels need
+        // memory.
         if (codec is null || codec.Info.Width <= 0 || codec.Info.Height <= 0 || (long)codec.Info.Width * codec.Info.Height > maximumPixelCount)
         {
             codec?.Dispose();
@@ -40,23 +44,25 @@ internal static class ImageDecoder
         {
             var origin = codec.EncodedFormat is SKEncodedImageFormat.Png
                 ? ExifDirection.FindInPng(file)
-                : codec.EncodedOrigin;
+                : (PixelOrigin)codec.EncodedOrigin;
 
-            // If the animation is damaged, the file still contains a picture for programs that do not know animations.
+            // If the animation is damaged, the file still contains a picture for programs that do
+            // not know animations.
             return PngAnimationReader.Read(file, origin) is { } decoder && CreateFile(decoder) is { } image
                 ? image
                 : DecodeSinglePicture(codec, data, origin);
         }
     }
 
-    // Whether there is something to see. The visible part of an incomplete file is better than nothing.
+    // Whether there is something to see. The visible part of an incomplete file is better than
+    // nothing.
     public static bool HasPixels(SKCodecResult result)
     {
         return result is SKCodecResult.Success or SKCodecResult.IncompleteInput or SKCodecResult.ErrorInInput;
     }
 
     // The pixels of the bitmap must not change after this.
-    public static SKImage CreateImage(SKBitmap bitmap, SKEncodedOrigin origin)
+    public static SKImage CreateImage(SKBitmap bitmap, PixelOrigin origin)
     {
         using var upright = Turn(bitmap, origin);
         var usedBitmap = upright ?? bitmap;
@@ -77,7 +83,7 @@ internal static class ImageDecoder
         return new BitmapFile(firstFrame, animation, origin: decoder.Origin);
     }
 
-    private static BitmapFile? DecodeSinglePicture(SKCodec codec, SKData file, SKEncodedOrigin origin)
+    private static BitmapFile? DecodeSinglePicture(SKCodec codec, SKData file, PixelOrigin origin)
     {
         using var colorSpace = SKColorSpace.CreateSrgb();
         var targetInfo = new SKImageInfo(codec.Info.Width, codec.Info.Height, SKColorType.Rgba8888, SKAlphaType.Premul, colorSpace);
@@ -91,10 +97,11 @@ internal static class ImageDecoder
         var jpegFile = result is SKCodecResult.Success && IsPlainJpeg(codec)
             ? SKImage.FromEncodedData(file)
             : null;
-        return new BitmapFile(CreateImage(bitmap, origin), null, jpegFile, origin);
+        return new BitmapFile(CreateImage(bitmap, origin), null, jpegFile, origin, CursorFile.FindHotspot(file.AsSpan()));
     }
 
-    // Whether other programs display the file like we do, even if they ignore the information about its colors and its direction.
+    // Whether other programs display the file like we do, even if they ignore the information about
+    // its colors and its direction.
     private static bool IsPlainJpeg(SKCodec codec)
     {
         return codec.EncodedFormat is SKEncodedImageFormat.Jpeg
@@ -103,9 +110,9 @@ internal static class ImageDecoder
     }
 
     // Returns null if the picture already is upright.
-    private static SKBitmap? Turn(SKBitmap bitmap, SKEncodedOrigin origin)
+    private static SKBitmap? Turn(SKBitmap bitmap, PixelOrigin origin)
     {
-        if (origin is SKEncodedOrigin.TopLeft)
+        if (origin is PixelOrigin.TopLeft)
         {
             return null;
         }

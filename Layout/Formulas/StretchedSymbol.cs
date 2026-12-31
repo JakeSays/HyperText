@@ -2,7 +2,8 @@ using HyperText.Layout.Text;
 
 namespace HyperText.Layout.Formulas;
 
-// A larger form of an operator, such as a parenthesis around a fraction. It is either a single glyph or consists of several ones.
+// A larger form of an operator, such as a parenthesis around a fraction. It is either a single
+// glyph or consists of several ones.
 internal sealed class StretchedSymbol
 {
     // The glyphs with their places relative to the start of the symbol on the baseline

@@ -1,5 +1,7 @@
 using System;
 using System.Collections.Immutable;
+using System.Drawing;
+using HyperText.Layout.Images.Avif;
 using SkiaSharp;
 
 namespace HyperText.Painting.Images.Avif;
@@ -17,7 +19,7 @@ internal sealed class AvifFrameDecoder : FrameDecoder
     private int _nextIndex;
 
     private AvifFrameDecoder(byte[] file, AvifPicture picture, long maximumPixelCount)
-        : base(GetDurations(picture), picture.LoopCount, PictureTransformer.FindOrigin(picture.Transformations))
+        : base(GetDurations(picture), picture.LoopCount, picture.FindOrigin())
     {
         _file = file;
         _picture = picture;
@@ -75,7 +77,8 @@ internal sealed class AvifFrameDecoder : FrameDecoder
             : CreateImage(picture, alpha);
     }
 
-    // Goes back to the closest picture that does not depend on earlier ones, unless the decoder is already behind it.
+    // Goes back to the closest picture that does not depend on earlier ones, unless the decoder is
+    // already behind it.
     private void Restart(int index)
     {
         var start = index;
@@ -117,7 +120,8 @@ internal sealed class AvifFrameDecoder : FrameDecoder
         return decoder?.Decode(_file, _nextIndex);
     }
 
-    // Decodes all tiles and puts them beside or on top of each other. The result is null if one of them is damaged.
+    // Decodes all tiles and puts them beside or on top of each other. The result is null if one of
+    // them is damaged.
     private AssembledPicture? Assemble(PictureSource source)
     {
         AssembledPicture? result = null;
@@ -141,7 +145,7 @@ internal sealed class AvifFrameDecoder : FrameDecoder
 
             result ??= CreateCanvas(source, tilePicture);
             var place = source.ColumnCount is { } columnCount
-                ? new SKPointI(i % columnCount * tile.Width, i / columnCount * tile.Height)
+                ? new Point(i % columnCount * tile.Width, i / columnCount * tile.Height)
                 : source.Places[i];
             if (!result.Add(tilePicture, place.X, place.Y))
             {
@@ -177,7 +181,7 @@ internal sealed class AvifFrameDecoder : FrameDecoder
         return canvas;
     }
 
-    // What the file tells about the samples, or null
+    // The description of the samples in the file, or null
     private ColorDescription? FindDescription(PictureSource source)
     {
         if (source == _picture.Colors)
@@ -206,7 +210,8 @@ internal sealed class AvifFrameDecoder : FrameDecoder
         return decoder?.Decode(_file, 0);
     }
 
-    // Chooses how to adapt the light to the screen. The result is null for pictures that are not brighter than white.
+    // Chooses how to adapt the light to the screen. The result is null for pictures that are not
+    // brighter than white.
     private LightConverter? CreateLightConverter(YuvPicture picture, YuvPicture? gainPicture, ColorDescription colors, SKColorSpace? profile)
     {
         if (_picture.GainMap is { } gainMap
@@ -241,8 +246,9 @@ internal sealed class AvifFrameDecoder : FrameDecoder
             : PictureColorSpace.FindPrimaries(properties.Colors.Primaries);
     }
 
-    // If the file and the coded picture contradict each other, the file wins. But in animations, Chrome only uses it for red, green and blue,
-    // and not for the brightness and the two color samples.
+    // If the file and the coded picture contradict each other, the file wins. But in animations,
+    // Chrome only uses it for red, green and blue, and not for the brightness and the two color
+    // samples.
     private ColorDescription FindColors(YuvPicture picture)
     {
         if (_picture.ColorDescription is not { } colors)

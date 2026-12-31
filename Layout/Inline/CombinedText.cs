@@ -15,7 +15,8 @@ internal static class CombinedText
     // The names of narrow glyphs in font files: a half, a third and a quarter of the usual width
     private static readonly string[] NarrowFeatures = ["hwid", "twid", "qwid"];
 
-    // Changes the glyphs if they are too wide. A font can contain narrow ones, or else the usual ones are compressed.
+    // Changes the glyphs if they are too wide. A font can contain narrow ones, or else the usual
+    // ones are compressed.
     public static void Fit(InlineContent content)
     {
         var maximumWidth = FindMaximumWidth(content.Block);
@@ -59,7 +60,8 @@ internal static class CombinedText
         }
     }
 
-    // Chrome allows a little more than the size of the font, unless there is a line beside the characters.
+    // Chrome allows a little more than the size of the font, unless there is a line beside the
+    // characters.
     private static float FindMaximumWidth(LayoutBlock block)
     {
         const float Tolerance = 1.1f;

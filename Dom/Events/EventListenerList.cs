@@ -6,7 +6,8 @@ namespace HyperText.Dom.Events;
 // The listeners of one target in the order in which they were added.
 internal sealed class EventListenerList
 {
-    // Immutable, because listeners can add and remove others while the dispatch goes through the list.
+    // Immutable, because listeners can add and remove others while the dispatch goes through the
+    // list.
     public ImmutableArray<RegisteredListener> Entries { get; private set; } = [];
 
     // The result is false if the same listener is there already.

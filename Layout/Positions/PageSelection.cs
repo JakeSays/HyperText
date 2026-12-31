@@ -10,8 +10,8 @@ namespace HyperText.Layout.Positions;
 // The part of a page between two positions, in terms of the layout
 internal sealed class PageSelection
 {
-    // The selected cells if the selection consists of cells of a table, and otherwise null. In an editor, they are a rectangle, so other cells
-    // can be between them.
+    // The selected cells if the selection consists of cells of a table, and otherwise null. In an
+    // editor, they are a rectangle, so other cells can be between them.
     private readonly List<Element>? _cells;
     private readonly HashSet<Node> _excludedCells = [];
 
@@ -55,7 +55,8 @@ internal sealed class PageSelection
             : null;
     }
 
-    // The order of the two positions does not matter. The result is null if one of them is not on the page.
+    // The order of the two positions does not matter. The result is null if one of them is not on
+    // the page.
     public static PageSelection? Create(PageText text, DomPosition anchor, DomPosition focus)
     {
         if (text.FindPosition(anchor) is not { } first || text.FindPosition(focus) is not { } second)
@@ -68,8 +69,8 @@ internal sealed class PageSelection
             : new PageSelection(text, second, first);
     }
 
-    // The same selection after the removal of empty texts at its ends, or null if it is empty. Within a line, the end of a text and the start
-    // of the next one are the same place.
+    // The same selection after the removal of empty texts at its ends, or null if it is empty.
+    // Within a line, the end of a text and the start of the next one are the same place.
     public PageSelection? Shrink()
     {
         var parts = Text.Parts;
@@ -134,7 +135,8 @@ internal sealed class PageSelection
         return new TextRange(start, end);
     }
 
-    // Marks everything between the two positions, apart from what the style excludes. In an SVG image with texts, only these are marked.
+    // Marks everything between the two positions, apart from what the style excludes. In an SVG
+    // image with texts, only these are marked.
     public void AddTo(PageMarks marks, MarkKind kind = MarkKind.Selection)
     {
         if (_cells is not null)

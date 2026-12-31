@@ -4,12 +4,13 @@ using System.Linq;
 
 namespace HyperText.CodeGenerator;
 
-// Generates the packed trie of the character references. Every unit of the table is a char, and a node consists of:
+// Generates the packed trie of the character references. Every unit of the table is a char, and a
+// node consists of:
 //
-// - a header with the number of children in the low byte and the length of the text above it
-// - the text that replaces the reference, if one ends at this node
-// - the characters that lead to the children
-// - the positions of the children, in the same order
+// 1. a header with the number of children in the low byte and the length of the text above it
+// 2. the text that replaces the reference, if one ends at this node
+// 3. the characters that lead to the children
+// 4. the positions of the children, in the same order
 internal sealed class ReferenceTrieGenerator
 {
     private const string OutputPath = "Parsing/Generated/CharacterReferenceTrie.cs";
@@ -33,7 +34,7 @@ internal sealed class ReferenceTrieGenerator
         AssignPositions();
         var units = CreateUnits();
         var source = new SourceBuilder();
-        source.AppendLine($"// CodeGenerator produced this file from {_definitionFile}. Change that file and run the tool again.");
+        source.AppendComment($"CodeGenerator produced this file from {_definitionFile}. Change that file and run the tool again.");
         source.AppendEmptyLine();
         source.AppendLine("using System;");
         source.AppendEmptyLine();
@@ -56,7 +57,8 @@ internal sealed class ReferenceTrieGenerator
         return new GeneratedFile(OutputPath, source.ToString());
     }
 
-    // A child directly follows its parent where possible, so a lookup mostly reads neighboring memory.
+    // A child directly follows its parent where possible, so a lookup mostly reads neighboring
+    // memory.
     private void AddNodes(ReferenceNode node)
     {
         _nodes.Add(node);

@@ -8,7 +8,8 @@ namespace HyperText.Controls.Accessibility;
 // Finds the headers for the cells of a table, while the builder of the tree goes through its rows.
 internal sealed class DataTable
 {
-    // Nobody can follow a table with more columns, and "colspan" could otherwise need a lot of memory.
+    // Nobody can follow a table with more columns, and "colspan" could otherwise need a lot of
+    // memory.
     private const int MaximumColumnCount = 1000;
 
     // The last header above each column
@@ -92,7 +93,8 @@ internal sealed class DataTable
 
     private static void AddHeader(AccessibleElement cell, AccessibleElement? header)
     {
-        // A header does not need another one, and a wide cell can be below the same header several times.
+        // A header does not need another one, and a wide cell can be below the same header several
+        // times.
         if (header is not null && cell.Role is ElementRole.Cell && !cell.Headers.Contains(header))
         {
             cell.Headers.Add(header);

@@ -33,7 +33,8 @@ internal sealed class GridSizingNode
     // The subgrids in the order of the items
     public List<GridSizingNode> Subgrids { get; } = [];
 
-    // The smallest and the largest useful size of a subgrid, in the direction in which it has its own tracks
+    // The smallest and the largest useful size of a subgrid, in the direction in which it has its
+    // own tracks
     public MinMaxSizes? MeasuredSizes { get; private set; }
 
     public GridSizingNode(GridSizingTree tree, LayoutBlock box, GridPlacement placement, List<GridItem> items)
@@ -51,7 +52,8 @@ internal sealed class GridSizingNode
         _measuredTracks = Tracks.GetTracks(axis.Opposite).Copy();
     }
 
-    // Clears the measured sizes if they belong to other tracks, here or in one of the subgrids. The result tells whether this happened.
+    // Clears the measured sizes if they belong to other tracks, here or in one of the subgrids. The
+    // result is true if this happened.
     public bool UpdateMeasuredSizes(GridAxis axis)
     {
         var isOutdated = false;

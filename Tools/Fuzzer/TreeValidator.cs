@@ -5,8 +5,8 @@ using HyperText.Dom.Elements;
 
 namespace HyperText.Fuzzer;
 
-// Checks that the links between the nodes of a tree are consistent, and that every node occurs once. An instance is for
-// a single tree.
+// Checks that the links between the nodes of a tree are consistent, and that every node occurs
+// once. An instance is for a single tree.
 internal sealed class TreeValidator
 {
     private readonly HashSet<Node> _seen = [];
@@ -20,8 +20,8 @@ internal sealed class TreeValidator
     // Includes the root and the contents of templates.
     public int NodeCount => _seen.Count;
 
-    // The level of the deepest node that can have children. The contents of a template are a tree of their own, so they
-    // start at zero again.
+    // The level of the deepest node that can have children. The contents of a template are a tree
+    // of their own, so they start at zero again.
     public int MaximumDepth { get; private set; }
 
     // The argument is null for a tree that contains everything from the markup.

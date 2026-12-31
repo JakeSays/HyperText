@@ -19,7 +19,9 @@ public sealed partial class Document : ContainerNode
     /// <summary>The language of the markup.</summary>
     public DocumentFormat Format { get; }
 
-    /// <summary>The media type of the markup, such as <c>text/html</c> or <c>image/svg+xml</c>.</summary>
+    /// <summary>
+    /// The media type of the markup, such as <c>text/html</c> or <c>image/svg+xml</c>.
+    /// </summary>
     public string ContentType { get; }
 
     /// <summary>
@@ -84,10 +86,12 @@ public sealed partial class Document : ContainerNode
     public HeadElement? Head => (HeadElement?)FindChildOfHtml(HtmlTag.Head, HtmlTag.Head);
 
     /// <summary>
-    /// The <c>body</c> element, or the <c>frameset</c> that old documents can have instead. A new element replaces the
-    /// current one.
+    /// The <c>body</c> element, or the <c>frameset</c> that old documents can have instead. A new
+    /// element replaces the current one.
     /// </summary>
-    /// <exception cref="DomException">The new element is another one, or the document is empty.</exception>
+    /// <exception cref="DomException">
+    /// The new element is another one, or the document is empty.
+    /// </exception>
     [DisallowNull]
     public HtmlElement? Body
     {
@@ -123,7 +127,8 @@ public sealed partial class Document : ContainerNode
     /// <summary>Creates an empty document.</summary>
     /// <param name="format">The language of the markup.</param>
     /// <param name="contentType">
-    /// The media type of the markup. If this is null, the type is <c>text/html</c> or <c>application/xml</c>.
+    /// The media type of the markup. If this is null, the type is <c>text/html</c> or
+    /// <c>application/xml</c>.
     /// </param>
     public Document(DocumentFormat format = DocumentFormat.Html, string? contentType = null)
         : this(format, contentType ?? GetContentType(format), new MicrotaskQueue())
@@ -139,30 +144,38 @@ public sealed partial class Document : ContainerNode
     }
 
     /// <summary>Finds the name object for an element in any namespace, or creates one.</summary>
-    /// <param name="namespaceAddress">The address of the namespace, or null.</param>
+    /// <param name="namespaceUri">The URI of the namespace, or null.</param>
     /// <param name="qualifiedName">The name with its prefix, if it has one.</param>
     /// <returns>The name object.</returns>
-    /// <exception cref="DomException">The name is not valid or does not fit the namespace.</exception>
-    public ElementName GetElementName(string? namespaceAddress, string qualifiedName)
+    /// <exception cref="DomException">
+    /// The name is not valid or does not fit the namespace.
+    /// </exception>
+    public ElementName GetElementName(string? namespaceUri, string qualifiedName)
     {
-        var name = QualifiedName.Parse(namespaceAddress, qualifiedName, true);
+        var name = QualifiedName.Parse(namespaceUri, qualifiedName, true);
         return _unknownNames.GetElementName(name);
     }
 
     /// <summary>Finds the name object for an attribute in any namespace, or creates one.</summary>
-    /// <param name="namespaceAddress">The address of the namespace, or null.</param>
+    /// <param name="namespaceUri">The URI of the namespace, or null.</param>
     /// <param name="qualifiedName">The name with its prefix, if it has one.</param>
     /// <returns>The name object.</returns>
-    /// <exception cref="DomException">The name is not valid or does not fit the namespace.</exception>
-    public AttributeName GetAttributeName(string? namespaceAddress, string qualifiedName)
+    /// <exception cref="DomException">
+    /// The name is not valid or does not fit the namespace.
+    /// </exception>
+    public AttributeName GetAttributeName(string? namespaceUri, string qualifiedName)
     {
-        var name = QualifiedName.Parse(namespaceAddress, qualifiedName, false);
+        var name = QualifiedName.Parse(namespaceUri, qualifiedName, false);
         return _unknownNames.GetAttributeName(name);
     }
 
-    /// <summary>Finds the name object for an element, or creates one if the name is new to this document.</summary>
+    /// <summary>
+    /// Finds the name object for an element, or creates one if the name is new to this document.
+    /// </summary>
     /// <param name="markupNamespace">HTML, SVG or MathML.</param>
-    /// <param name="localName">The name. The search is case-sensitive, and HTML uses lowercase letters.</param>
+    /// <param name="localName">
+    /// The name. The search is case-sensitive, and HTML uses lowercase letters.
+    /// </param>
     /// <returns>The name object.</returns>
     public ElementName GetElementName(MarkupNamespace markupNamespace, ReadOnlySpan<char> localName)
     {
@@ -174,7 +187,7 @@ public sealed partial class Document : ContainerNode
     internal ElementName GetElementName(QualifiedName name)
     {
         var markupNamespace = name.Prefix is null
-            ? NamespaceAddresses.FindNamespace(name.NamespaceAddress)
+            ? NamespaceUris.FindNamespace(name.NamespaceUri)
             : MarkupNamespace.Other;
         return markupNamespace is MarkupNamespace.Html or MarkupNamespace.Svg or MarkupNamespace.MathMl
             ? GetElementName(markupNamespace, name.LocalName)
@@ -183,12 +196,13 @@ public sealed partial class Document : ContainerNode
 
     internal AttributeName GetAttributeName(QualifiedName name)
     {
-        return name.NamespaceAddress is null
+        return name.NamespaceUri is null
             ? GetAttributeName(name.LocalName)
             : _unknownNames.GetAttributeName(name);
     }
 
-    // For a tag inside of an element that code created in any namespace. The new element belongs to the same one.
+    // For a tag inside of an element that code created in any namespace. The new element belongs to
+    // the same one.
     internal ElementName GetElementNameInNamespace(ElementName other, string localName)
     {
         if (other.Namespace is MarkupNamespace.Html or MarkupNamespace.Svg or MarkupNamespace.MathMl)
@@ -196,12 +210,16 @@ public sealed partial class Document : ContainerNode
             return GetElementName(other.Namespace, localName);
         }
 
-        var name = QualifiedName.CreateUnchecked(other.NamespaceAddress, localName);
+        var name = QualifiedName.CreateUnchecked(other.NamespaceUri, localName);
         return _unknownNames.GetElementName(name);
     }
 
-    /// <summary>Finds the name object for an attribute, or creates one if the name is new to this document.</summary>
-    /// <param name="localName">The name. The search is case-sensitive, and HTML uses lowercase letters.</param>
+    /// <summary>
+    /// Finds the name object for an attribute, or creates one if the name is new to this document.
+    /// </summary>
+    /// <param name="localName">
+    /// The name. The search is case-sensitive, and HTML uses lowercase letters.
+    /// </param>
     /// <returns>The name object.</returns>
     public AttributeName GetAttributeName(ReadOnlySpan<char> localName)
     {
@@ -221,8 +239,8 @@ public sealed partial class Document : ContainerNode
     /// <summary>Creates an element that is not in the tree yet.</summary>
     /// <param name="localName">The name of the tag. An HTML document ignores its case.</param>
     /// <returns>
-    /// An HTML element that lacks attributes and children. In an XML document that is not XHTML, the element does not have
-    /// a namespace.
+    /// An HTML element that lacks attributes and children. In an XML document that is not XHTML,
+    /// the element does not have a namespace.
     /// </returns>
     /// <exception cref="DomException">The name is not valid.</exception>
     public Element CreateElement(string localName)
@@ -231,13 +249,15 @@ public sealed partial class Document : ContainerNode
     }
 
     /// <summary>Creates an element in any namespace that is not in the tree yet.</summary>
-    /// <param name="namespaceAddress">The address of the namespace, or null.</param>
+    /// <param name="namespaceUri">The URI of the namespace, or null.</param>
     /// <param name="qualifiedName">The name with its prefix, if it has one.</param>
     /// <returns>An element that lacks attributes and children.</returns>
-    /// <exception cref="DomException">The name is not valid or does not fit the namespace.</exception>
-    public Element CreateElementWithNamespace(string? namespaceAddress, string qualifiedName)
+    /// <exception cref="DomException">
+    /// The name is not valid or does not fit the namespace.
+    /// </exception>
+    public Element CreateElementWithNamespace(string? namespaceUri, string qualifiedName)
     {
-        return CreateElement(GetElementName(namespaceAddress, qualifiedName));
+        return CreateElement(GetElementName(namespaceUri, qualifiedName));
     }
 
     /// <summary>Creates an attribute that does not belong to an element yet.</summary>
@@ -257,20 +277,26 @@ public sealed partial class Document : ContainerNode
         return new AttributeNode(this, GetAttributeName(name), "");
     }
 
-    /// <summary>Creates an attribute in any namespace that does not belong to an element yet.</summary>
-    /// <param name="namespaceAddress">The address of the namespace, or null.</param>
+    /// <summary>
+    /// Creates an attribute in any namespace that does not belong to an element yet.
+    /// </summary>
+    /// <param name="namespaceUri">The URI of the namespace, or null.</param>
     /// <param name="qualifiedName">The name with its prefix, if it has one.</param>
     /// <returns>An attribute with an empty value.</returns>
-    /// <exception cref="DomException">The name is not valid or does not fit the namespace.</exception>
-    public AttributeNode CreateAttributeWithNamespace(string? namespaceAddress, string qualifiedName)
+    /// <exception cref="DomException">
+    /// The name is not valid or does not fit the namespace.
+    /// </exception>
+    public AttributeNode CreateAttributeWithNamespace(string? namespaceUri, string qualifiedName)
     {
-        return new AttributeNode(this, GetAttributeName(namespaceAddress, qualifiedName), "");
+        return new AttributeNode(this, GetAttributeName(namespaceUri, qualifiedName), "");
     }
 
     /// <summary>Creates a marked section of an XML document that is not in the tree yet.</summary>
     /// <param name="data">The text between <c>&lt;![CDATA[</c> and <c>]]&gt;</c>.</param>
     /// <returns>The node.</returns>
-    /// <exception cref="DomException">This is an HTML document, or the text contains the end mark.</exception>
+    /// <exception cref="DomException">
+    /// This is an HTML document, or the text contains the end mark.
+    /// </exception>
     public CDataSection CreateCDataSection(string data)
     {
         if (!IsXml)
@@ -284,7 +310,9 @@ public sealed partial class Document : ContainerNode
     }
 
     /// <summary>Creates an element that is not in the tree yet.</summary>
-    /// <param name="name">The name, as <see cref="GetElementName(MarkupNamespace, ReadOnlySpan{char})" /> returns it.</param>
+    /// <param name="name">
+    /// The name, as <see cref="GetElementName(MarkupNamespace, ReadOnlySpan{char})" /> returns it.
+    /// </param>
     /// <returns>An element that lacks attributes and children.</returns>
     public Element CreateElement(ElementName name)
     {
@@ -314,7 +342,9 @@ public sealed partial class Document : ContainerNode
     /// <param name="target">The word directly after the question mark.</param>
     /// <param name="data">The text after the target.</param>
     /// <returns>The node.</returns>
-    /// <exception cref="DomException">The target is not an XML name, or the text contains the end mark.</exception>
+    /// <exception cref="DomException">
+    /// The target is not an XML name, or the text contains the end mark.
+    /// </exception>
     public ProcessingInstruction CreateProcessingInstruction(string target, string data)
     {
         if (!XmlCharacters.IsName(target))
@@ -327,12 +357,16 @@ public sealed partial class Document : ContainerNode
             : new ProcessingInstruction(this, target, data);
     }
 
-    /// <summary>Creates a doctype that is not in the tree yet. The mode of the document stays as it is.</summary>
+    /// <summary>
+    /// Creates a doctype that is not in the tree yet. The mode of the document stays as it is.
+    /// </summary>
     /// <param name="name">The name, which is "html" for an HTML document.</param>
     /// <param name="publicId">The public identifier, or an empty string.</param>
     /// <param name="systemId">The system identifier, or an empty string.</param>
     /// <returns>The node.</returns>
-    /// <exception cref="DomException">The name contains white space or another character that ends it.</exception>
+    /// <exception cref="DomException">
+    /// The name contains white space or another character that ends it.
+    /// </exception>
     public DocumentType CreateDocumentType(string name, string publicId, string systemId)
     {
         return NameRules.IsDoctypeName(name)
@@ -347,7 +381,9 @@ public sealed partial class Document : ContainerNode
         return new DocumentFragment(this, null);
     }
 
-    /// <summary>Finds the first element with an id. The contents of templates are not searched.</summary>
+    /// <summary>
+    /// Finds the first element with an id. The contents of templates are not searched.
+    /// </summary>
     /// <param name="id">The id. The search is case-sensitive.</param>
     /// <returns>The element, or null if the id does not occur.</returns>
     public Element? FindElementById(string id)
@@ -399,11 +435,12 @@ public sealed partial class Document : ContainerNode
         {
             Mode = Mode,
             Encoding = Encoding,
-            Address = Address,
+            Uri = Uri,
         };
     }
 
-    // HTML ignores the case of the name. In an XML document that is not XHTML, the element does not have a namespace.
+    // HTML ignores the case of the name. In an XML document that is not XHTML, the element does not
+    // have a namespace.
     private ElementName GetElementNameForCode(string localName)
     {
         if (!NameRules.IsElementLocalName(localName))

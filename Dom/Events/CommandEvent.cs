@@ -6,11 +6,14 @@ public class CommandEvent : Event
     private Element? _source;
 
     /// <summary>
-    /// The button with the command, or null. A listener outside of a shadow tree sees the host in place of a node inside.
+    /// The button with the command, or null. A listener outside of a shadow tree sees the host in
+    /// place of a node inside.
     /// </summary>
     public Element? Source => EventRetargeting.GetVisibleElement(_source, CurrentTarget);
 
-    /// <summary>The command, such as <c>show-modal</c>. Commands of the host start with two hyphens.</summary>
+    /// <summary>
+    /// The command, such as <c>show-modal</c>. Commands of the host start with two hyphens.
+    /// </summary>
     public string Command { get; private set; }
 
     /// <summary>Creates an event.</summary>

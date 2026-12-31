@@ -5,7 +5,8 @@ namespace HyperText.Css.ObjectModel;
 // The text in a "<style>" element
 internal sealed class ElementSheetSource : SheetSource
 {
-    // The state of the document when the text was compared the last time. The text can only be a different one after a change of the document.
+    // The state of the document when the text was compared the last time. The text can only be a
+    // different one after a change of the document.
     private Document _document;
     private long _changeCount;
 
@@ -38,7 +39,8 @@ internal sealed class ElementSheetSource : SheetSource
 
     public override void ChangeText(string text)
     {
-        // The same text node stays, so that selections and observers of the application keep their connection with it.
+        // The same text node stays, so that selections and observers of the application keep their
+        // connection with it.
         if (Element.FirstChild is Text node && node == Element.LastChild)
         {
             node.Data = text;

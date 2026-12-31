@@ -1,6 +1,7 @@
 namespace HyperText.Css.Conditions;
 
-// What "@media" and "@container" can test. The prefixes "min-" and "max-" are separate from the feature.
+// What "@media" and "@container" can test. The prefixes "min-" and "max-" are separate from the
+// feature.
 internal enum CssMediaFeature : byte
 {
     AnyHover,

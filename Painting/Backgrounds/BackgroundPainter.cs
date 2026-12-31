@@ -7,13 +7,15 @@ using System;
 using System.Numerics;
 using HyperText.Css;
 using HyperText.Css.Values;
+using HyperText.Layout.Backgrounds;
+using HyperText.Layout.Borders;
 using HyperText.Layout.Boxes;
 using HyperText.Layout.Geometry;
 using HyperText.Layout.Styles;
 using HyperText.Painting.Boxes;
 using HyperText.Painting.Display;
-using HyperText.Painting.Geometry;
 using HyperText.Painting.Pages;
+using HyperText.Painting.Skia;
 using HyperText.Painting.Svg;
 using HyperText.Style;
 
@@ -29,13 +31,14 @@ internal sealed class BackgroundPainter
     // The visible part of the page
     private readonly PhysicalRect _window;
 
-    // Whether a transformation applies to the current box. Its images move with it then, even if their style attaches them to the window.
+    // Whether a transformation applies to the current box. Its images move with it then, even if
+    // their style attaches them to the window.
     public bool IsTransformed { get; set; }
 
     // Whether an image so far stays at its place in the window when the user scrolls.
     public bool HasFixedImages { get; private set; }
 
-    public BackgroundPainter(DisplayListBuilder list, SvgScene scene, PhysicalRect window)
+    public BackgroundPainter(DisplayListBuilder list, SvgPaintScene scene, PhysicalRect window)
     {
         _list = list;
         _images = scene.Images;
@@ -43,8 +46,9 @@ internal sealed class BackgroundPainter
         _window = window;
     }
 
-    // The style of the box can differ from the one with the background, because cells draw the background of their row. The
-    // action draws the text of the box, for a background that is only visible inside of the letters.
+    // The style of the box can differ from the one with the background, because cells draw the
+    // background of their row. The action draws the text of the box, for a background that is only
+    // visible inside of the letters.
     public void Draw(
         ComputedStyle style,
         ComputedStyle boxStyle,
@@ -52,7 +56,7 @@ internal sealed class BackgroundPainter
         BleedAvoidance bleedAvoidance = BleedAvoidance.None,
         Action? drawText = null)
     {
-        if (area.PaintRect.IsEmpty || !BackgroundLayer.HasBackground(style))
+        if (area.PaintRect.IsEmpty || !BackgroundImages.HasBackground(style))
         {
             return;
         }
@@ -143,7 +147,8 @@ internal sealed class BackgroundPainter
         }
     }
 
-    // The form of the border does not matter for a background that moves with the content of its box.
+    // The form of the border does not matter for a background that moves with the content of its
+    // box.
     private void DrawLayerContent(
         ComputedStyle style,
         ComputedStyle boxStyle,
@@ -169,7 +174,7 @@ internal sealed class BackgroundPainter
         var isBorderArea = usedClip is CssValueKeyword.BorderArea;
         var borderPath = isScrolled || area.Kind is BackgroundAreaKind.Document or BackgroundAreaKind.Paper
             ? null
-            : BorderPath.Find(boxStyle, area.PaintRect);
+            : BorderPathPainter.Find(boxStyle, area.PaintRect);
         var shape = borderPath is null
             ? FindShape(boxStyle, area, usedClip, isRounded, bleedAvoidance)
             : FindShape(borderPath, area, isBorderArea);
@@ -232,9 +237,10 @@ internal sealed class BackgroundPainter
         }
     }
 
-    // The background is only visible inside of a border with a form of its own, but never outside of the box. If it belongs to the border, it can also
-    // be outside, because the lines of the border can be there.
-    private static RoundedRect FindShape(BorderPath border, BackgroundArea area, bool isBorderArea)
+    // The background is only visible inside of a border with a form of its own, but never outside
+    // of the box. If it belongs to the border, it can also be outside, because the lines of the
+    // border can be there.
+    private static RoundedRect FindShape(BorderPathPainter border, BackgroundArea area, bool isBorderArea)
     {
         var rect = PaintRect.Snap(area.PaintRect);
         return isBorderArea
@@ -390,7 +396,8 @@ internal sealed class BackgroundPainter
             : tileLength;
     }
 
-    // Parts of an image nearly always start at whole pixels, and a small rounding error would let the neighbors shine through.
+    // Parts of an image nearly always start at whole pixels, and a small rounding error would let
+    // the neighbors shine through.
     private static PaintRect SnapSource(PaintRect source)
     {
         const float Tolerance = 1f / LayoutUnit.PartsPerPixel;

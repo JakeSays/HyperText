@@ -53,7 +53,8 @@ internal sealed partial class BlockLayoutAlgorithm
         }
         else
         {
-            // Another position beside an anchor can exchange the alignments, but it is not chosen yet.
+            // Another position beside an anchor can exchange the alignments, but it is not chosen
+            // yet.
             var inlineEdge = StaticPositions.FindInlineEdge(child.OriginalStyle, _style, _space.Direction);
             var blockEdge = StaticPositions.FindBlockEdge(child.OriginalStyle, null, _space.Direction);
             offset.Inline += inlineEdge switch
@@ -125,14 +126,15 @@ internal sealed partial class BlockLayoutAlgorithm
         _builder.AddResult(floating.Result, offset);
     }
 
-    // A child whose content is independent of everything outside. It has to fit beside the floating boxes.
+    // A child whose content is independent of everything outside. It has to fit beside the floating
+    // boxes.
     private LayoutStatus HandleNewFormattingContext(LayoutBox child, BlockBreakToken? token, ref InflowPosition position)
     {
         var childData = ComputeChildData(position, child, true, token);
         var originLine = _space.FlowOffset.Line + _edges.GetLineLeft(_isRightToLeft);
 
-        // If the child is the first one, its margin can collapse with that of this block. This is only possible if the child is
-        // not below a floating box, however.
+        // If the child is the first one, its margin can collapse with that of this block. This is
+        // only possible if the child is not below a floating box, however.
         var adjoiningOffset = childData.EstimatedOffset.Block + childData.MarginStrut.Sum;
         var separateOffset = childData.EstimatedOffset.Block + position.MarginStrut.Sum;
         var estimatedOffset = adjoiningOffset;
@@ -170,7 +172,8 @@ internal sealed partial class BlockLayoutAlgorithm
             estimatedOffset = _builder.BlockOffset!.Value;
         }
 
-        // If the child does not fit beside the floating boxes, its margin does not collapse. The first attempt stops then.
+        // If the child does not fit beside the floating boxes, its margin does not collapse. The
+        // first attempt stops then.
         var stopsIfCleared = !childData.Margins.BlockStart.IsZero && !isMarginSeparated && hasDefinedOffset;
         var placed = PlaceNewFormattingContext(child, token, childData, new FlowOffset(originLine, estimatedOffset), stopsIfCleared);
         if (placed is null)
@@ -254,7 +257,8 @@ internal sealed partial class BlockLayoutAlgorithm
                 return null;
             }
 
-            // The margins can overlap floating boxes. Negative margins only count if there are none.
+            // The margins can overlap floating boxes. Negative margins only count if there are
+            // none.
             var hasFloatsLeft = opportunity.LineStart != origin.Line;
             var hasFloatsRight = opportunity.LineEnd != lineEnd;
             var isFree = !hasFloatsLeft && !hasFloatsRight;
@@ -319,10 +323,12 @@ internal sealed partial class BlockLayoutAlgorithm
         throw new InvalidOperationException("The last area always has the full width.");
     }
 
-    // A block in the same formatting context, or a line. The child is null for a line. The context tells where a line starts.
+    // A block in the same formatting context, or a line. The child is null for a line. The context
+    // contains the start of a line.
     private LayoutStatus HandleInflow(LayoutBox? child, BlockBreakToken? token, LineLayoutContext? lineContext, ref InflowPosition position)
     {
-        // If the child moves below floating boxes that depend on the position of this block, the position is final now.
+        // If the child moves below floating boxes that depend on the position of this block, the
+        // position is final now.
         var hasClearancePastFloats = _builder.BlockOffset is null && child is not null && HasClearancePastFloats(child);
         LayoutUnit? forcedOffset = null;
         if (hasClearancePastFloats)
@@ -382,7 +388,8 @@ internal sealed partial class BlockLayoutAlgorithm
             var offset = childOffset!.Value;
             if (hasNormalClearance)
             {
-                // If the child has the property "clear" itself, this block does not move with the child.
+                // If the child has the property "clear" itself, this block does not move with the
+                // child.
                 if (_space.ClearanceOffset == space.ClearanceOffset)
                 {
                     _builder.IsPushedByFloats = true;
@@ -449,8 +456,8 @@ internal sealed partial class BlockLayoutAlgorithm
             }
         }
 
-        // The position is known now, so the layout of the child can be repeated with it. The second repetition is for a child
-        // that finds out about a floating box only then.
+        // The position is known now, so the layout of the child can be repeated with it. The second
+        // repetition is for a child that finds out about a floating box only then.
         const int MaximumRepetitions = 2;
         for (var i = 0; i < MaximumRepetitions; i++)
         {
@@ -459,7 +466,8 @@ internal sealed partial class BlockLayoutAlgorithm
                 break;
             }
 
-            // As in Chrome, a line does not use the space above it if its layout has to be repeated.
+            // As in Chrome, a line does not use the space above it if its layout has to be
+            // repeated.
             childData.IsPushedByFloats = result.IsPushedByFloats;
             childData.AnnotationSpace = position.SiblingAnnotationSpace;
             var newSpace = CreateChildSpace(child, token, childData, _childAvailableSize, false, childOffset);
@@ -546,7 +554,8 @@ internal sealed partial class BlockLayoutAlgorithm
         return LayoutStatus.Success;
     }
 
-    // Decides about a break before a block in the same formatting context or a line, after its position is known.
+    // Decides about a break before a block in the same formatting context or a line, after its
+    // position is known.
     private BreakStatus BreakBeforeInflow(
         LayoutBox? child,
         LineLayoutContext? lineContext,
@@ -554,7 +563,8 @@ internal sealed partial class BlockLayoutAlgorithm
         LayoutUnit? childOffset,
         ref InflowPosition position)
     {
-        // A line that only goes on with a box from the page before does not push anything to the next page.
+        // A line that only goes on with a box from the page before does not push anything to the
+        // next page.
         if (_builder.BlockOffset is not null && childOffset is { } offset && lineContext?.Start is not { IsInParallelFlow: true })
         {
             var isLinePushed = result.LineBlockOffset > offset;
@@ -593,7 +603,8 @@ internal sealed partial class BlockLayoutAlgorithm
         var annotationSpace = LayoutUnit.Zero;
         if (result.IsSelfCollapsing)
         {
-            // An empty child does not need any room, but the property "clear" can move the following ones.
+            // An empty child does not need any room, but the property "clear" can move the
+            // following ones.
             blockOffset = position.BlockOffset;
             if (hasSelfCollapsingClearance)
             {
@@ -611,7 +622,8 @@ internal sealed partial class BlockLayoutAlgorithm
             }
             else
             {
-                // Annotations below the line can still share their space with the next line or with the padding of this block.
+                // Annotations below the line can still share their space with the next line or with
+                // the padding of this block.
                 blockOffset += LayoutUnit.Max(result.AnnotationOverflow, clearance);
                 annotationSpace = result.AnnotationOverflow > LayoutUnit.Zero
                     ? -(result.AnnotationOverflow - clearance).ClampNegativeToZero()
@@ -694,7 +706,8 @@ internal sealed partial class BlockLayoutAlgorithm
         _builder.ListMarker = null;
         var result = ListMarkers.Layout(marker, _box, _space);
 
-        // The margins before an item that lacks lines count again after it, as in Chrome. With other ones, the cached result is wrong.
+        // The margins before an item that lacks lines count again after it, as in Chrome. With
+        // other ones, the cached result is wrong.
         NotifyMarginStrutModified();
         if (!ResolveBlockOffset(ref position))
         {

@@ -3,17 +3,21 @@ using System;
 namespace HyperText.Dom;
 
 /// <summary>
-/// Goes through a subtree in document order, forward and backward. If its current node is removed from the tree, it
-/// continues at the closest remaining place.
+/// Goes through a subtree in document order, forward and backward. If its current node is removed
+/// from the tree, it continues at the closest remaining place.
 /// </summary>
 public sealed class NodeIterator : FilteredTraversal
 {
     private Document _document;
 
-    /// <summary>The last result, or the closest node if that one was removed. At first, this is the root.</summary>
+    /// <summary>
+    /// The last result, or the closest node if that one was removed. At first, this is the root.
+    /// </summary>
     public Node ReferenceNode { get; private set; }
 
-    /// <summary>Whether the current place is before <see cref="ReferenceNode" />, and not after it.</summary>
+    /// <summary>
+    /// Whether the current place is before <see cref="ReferenceNode" />, and not after it.
+    /// </summary>
     public bool IsBeforeReferenceNode { get; private set; } = true;
 
     internal NodeIterator(Node root, NodeKinds shown, Func<Node, NodeFilterResult>? filter)

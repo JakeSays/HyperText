@@ -13,8 +13,8 @@ internal readonly struct BoxPlace
 
     public PhysicalOffset Offset { get; }
 
-    // How far "position: relative" moved the fragment and its ancestors. This is a part of the offset, but does not matter for the page that
-    // something is on.
+    // How far "position: relative" moved the fragment and its ancestors. This is a part of the
+    // offset, but does not matter for the page that something is on.
     public PhysicalOffset RelativeOffset { get; }
 
     // The place in the usual flow, before that move

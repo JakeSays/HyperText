@@ -10,8 +10,8 @@ using Xunit;
 
 namespace HyperText.Layout.Tests;
 
-// The positions in the document that are closest to a point. Each letter is a square of 10 pixels, and the page starts at 8 pixels. The results are those
-// of Chrome.
+// The positions in the document that are closest to a point. Each letter is a square of 10 pixels,
+// and the page starts at 8 pixels. The results are those of Chrome.
 public sealed class PositionTests
 {
     [Theory]
@@ -34,7 +34,8 @@ public sealed class PositionTests
         Assert.Equal(expected, FindPosition(page, left, top));
     }
 
-    // Above the first line and below the last one, Windows also considers how far to the side the point is.
+    // Above the first line and below the last one, Windows also considers how far to the side the
+    // point is.
     [Theory]
     [InlineData(2, false, "ab 1")]
     [InlineData(2, true, "ab 0")]

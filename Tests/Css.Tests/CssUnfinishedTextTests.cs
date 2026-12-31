@@ -18,7 +18,8 @@ public sealed class CssUnfinishedTextTests
     [InlineData("(\"a", "(\"a\")")]
     [InlineData("\"a\\\"", "\"a\\\"\"")]
     [InlineData("\"a\\\\\"", "\"a\\\\\"")]
-    // A backslash at the end of the input does not belong to a string, but a name has an unknown character there.
+    // A backslash at the end of the input does not belong to a string, but a name has an unknown
+    // character there.
     [InlineData("'a\\", "'a'")]
     [InlineData("a\\", "a\uFFFD")]
     [InlineData("a\\\\", "a\\\\")]
@@ -37,7 +38,8 @@ public sealed class CssUnfinishedTextTests
         Assert.Equal(expected, CssUnfinishedText.Complete(text, true));
     }
 
-    // In the middle of the input, only a line break can follow a backslash that does not start an escape sequence.
+    // In the middle of the input, only a line break can follow a backslash that does not start an
+    // escape sequence.
     [Theory]
     [InlineData("a", "a")]
     [InlineData("a\\", "a\\\n")]

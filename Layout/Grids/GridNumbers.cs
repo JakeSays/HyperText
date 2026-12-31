@@ -8,7 +8,8 @@ internal static class GridNumbers
 {
     private const double Half = 0.5;
 
-    // The result of a calculation can have a fraction. A number that is too large for a grid becomes the largest one.
+    // The result of a calculation can have a fraction. A number that is too large for a grid
+    // becomes the largest one.
     public static int Create(CssValue value)
     {
         var number = value switch

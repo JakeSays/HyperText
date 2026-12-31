@@ -28,7 +28,8 @@ namespace HyperText.Layout.Boxes;
 // All boxes of a document, and what their layout depends on.
 internal sealed class LayoutTree
 {
-    // Nested columns can start again so often that the layout of a few lines would only end after hours.
+    // Nested columns can start again so often that the layout of a few lines would only end after
+    // hours.
     public const int DefaultMaximumColumnCount = 20_000;
 
     // The first position and five others, as in Chrome
@@ -39,10 +40,12 @@ internal sealed class LayoutTree
     // The images whose file depends on the size of the window
     private readonly HashSet<Element> _adaptiveImages = [];
 
-    // What the counter styles belong to. The style engine creates a new object after each change of the style sheets.
+    // What the counter styles belong to. The style engine creates a new object after each change of
+    // the style sheets.
     private StyleDefinitions _definitions;
 
-    // Whether a text contains the number of a counter. Such a text can change although its element stays the same.
+    // Whether a text contains the number of a counter. Such a text can change although its element
+    // stays the same.
     private bool _hasCounterTexts;
 
     // How much of the page above the document belongs to the header
@@ -60,7 +63,8 @@ internal sealed class LayoutTree
 
     public Document Document { get; }
 
-    // Whether the elements and blocks remember their boxes and lines, so that an update only has to lay out what has changed.
+    // Whether the elements and blocks remember their boxes and lines, so that an update only has to
+    // lay out what has changed.
     public bool KeepsBoxes { get; }
 
     // The styles of the elements
@@ -76,49 +80,57 @@ internal sealed class LayoutTree
 
     public FieldTexts Texts { get; }
 
-    // The size of the window. The tree stays if it changes, because the cache of each box notices this.
+    // The size of the window. The tree stays if it changes, because the cache of each box notices
+    // this.
     public PhysicalSize WindowSize { get; private set; }
 
-    // How many layouts of the page there were, including the current one. The caches distinguish earlier results with it.
+    // How many layouts of the page there were, including the current one. The caches distinguish
+    // earlier results with it.
     public int LayoutNumber { get; private set; }
 
-    // Whether the lines of a box run across those of its container. The window limits their length, and the caches do not notice when
-    // this limit changes.
+    // Whether the lines of a box run across those of its container. The window limits their length,
+    // and the caches do not notice when this limit changes.
     public bool HasOrthogonalRoots { get; set; }
 
-    // Whether ruby annotations or emphasis marks are somewhere in the document. As in Chrome, the free space between all lines and blocks only
-    // counts then.
+    // Whether ruby annotations or emphasis marks are somewhere in the document. As in Chrome, the
+    // free space between all lines and blocks only counts then.
     public bool HasAnnotations { get; private set; }
 
-    // How often absolute boxes became a part of finished columns. The caches distinguish earlier results with it.
+    // How often absolute boxes became a part of finished columns. The caches distinguish earlier
+    // results with it.
     public int ColumnNumber { get; set; }
 
-    // How many columns a layout can create, or a single page on paper. Those that it creates again with another height count as well. The last
-    // one contains the rest.
+    // How many columns a layout can create, or a single page on paper. Those that it creates again
+    // with another height count as well. The last one contains the rest.
     public int MaximumColumnCount { get; set; } = DefaultMaximumColumnCount;
 
     public bool HasTooManyColumns => _columnCount > MaximumColumnCount;
 
-    // How many positions the layout tries out for a box with the property "position-try-fallbacks", including the first one
+    // How many positions the layout tries out for a box with the property "position-try-fallbacks",
+    // including the first one
     public int MaximumPositionCount { get; set; } = DefaultMaximumPositionCount;
 
     // Whether the place of a box can depend on that of another one.
     public bool HasAnchors { get; set; }
 
-    // Whether an absolute box has looked for an anchor, so that it can be invisible if the anchor is missing.
+    // Whether an absolute box has looked for an anchor, so that it can be invisible if the anchor
+    // is missing.
     public bool HasAnchoredBoxes { get; set; }
 
-    // Whether a box can start with the content at another place than its beginning, because of the property "scroll-initial-target".
+    // Whether a box can start with the content at another place than its beginning, because of the
+    // property "scroll-initial-target".
     public bool HasInitialTargets { get; set; }
 
-    // The block with the caret of the editor, or null. The user has to see its whole text, so its lines never end with an ellipsis.
+    // The block with the caret of the editor, or null. The user has to see its whole text, so its
+    // lines never end with an ellipsis.
     public Element? CaretElement { get; set; }
 
-    // Whether a click above the first line leads to its start, and one below the last line to its end. As in Chrome, only Windows considers how
-    // far to the side the click is.
+    // Whether a click above the first line leads to its start, and one below the last line to its
+    // end. As in Chrome, only Windows considers how far to the side the click is.
     public bool UsesLineEdges { get; set; } = !OperatingSystem.IsWindows();
 
-    // Whether an element has scroll buttons, scroll marks or a group of links that work like scroll marks.
+    // Whether an element has scroll buttons, scroll marks or a group of links that work like scroll
+    // marks.
     public bool HasScrollParts { get; set; }
 
     // Finds the transforms of anchors.
@@ -133,16 +145,19 @@ internal sealed class LayoutTree
     // How far scrolling has moved the anchors
     public AnchorMoves AnchorMoves { get; } = new();
 
-    // The boxes that need another layout, because the last one has used wrong distances for the anchors in them
+    // The boxes that need another layout, because the last one has used wrong distances for the
+    // anchors in them
     public List<LayoutBox> MovedAnchorBoxes { get; } = [];
 
-    // The part of the page that the user sees, for animations that depend on the scroll position. It is null if nobody can scroll, as on paper.
+    // The part of the page that the user sees, for animations that depend on the scroll position.
+    // It is null if nobody can scroll, as on paper.
     public PhysicalRect? VisibleArea { get; set; }
 
     // Another document whose content is above this one on paper, or null
     public LayoutTree? Header { get; }
 
-    // The exact size of an SVG file that is an image of another page, or null if the document itself defines its size.
+    // The exact size of an SVG file that is an image of another page, or null if the document
+    // itself defines its size.
     public PhysicalSize? ImageSize { get; }
 
     // The part of such a file that the other page displays, or null for the whole file
@@ -151,10 +166,12 @@ internal sealed class LayoutTree
     // Whether the document is an image of another page, so that its background is transparent.
     public bool IsImage { get; set; }
 
-    // Whether the other page displays the image in a window, like the element "object". A drawing that lacks a view box keeps its own scale there.
+    // Whether the other page displays the image in a window, like the element "object". A drawing
+    // that lacks a view box keeps its own scale there.
     public bool IsFrame { get; set; }
 
-    // How much the other page distorts this image after the layout. Lines with a fixed width compensate for it.
+    // How much the other page distorts this image after the layout. Lines with a fixed width
+    // compensate for it.
     public Vector2 ImageScale { get; set; } = Vector2.One;
 
     // The look of the scroll bars. Nobody can scroll on paper.
@@ -175,8 +192,9 @@ internal sealed class LayoutTree
     // Whether the page looks different at another position of the window.
     public bool FollowsWindow { get; set; }
 
-    // The HTML in SVG images. The painting code creates it after the layout of the page, because its size depends on the image around it. An image in such HTML is
-    // after the one that contains it.
+    // The HTML in SVG images. The painting code creates it after the layout of the page, because
+    // its size depends on the image around it. An image in such HTML is after the one that contains
+    // it.
     public List<ForeignBox> ForeignBoxes { get; } = [];
 
     // The sticky boxes and elements of the last layout
@@ -202,7 +220,8 @@ internal sealed class LayoutTree
 
     public bool IsQuirksMode => Document.Mode is DocumentMode.Quirks;
 
-    // Whether a line can be lower than the text of its block. This also counts for many documents with an XHTML doctype.
+    // Whether a line can be lower than the text of its block. This also counts for many documents
+    // with an XHTML doctype.
     public bool HasQuirkyLines => Document.Mode is DocumentMode.Quirks or DocumentMode.LimitedQuirks;
 
     // The element whose overflow the window displays: the root element, or else the body.
@@ -211,10 +230,12 @@ internal sealed class LayoutTree
     // Creates the shapes for the property "shape-outside".
     public FloatShapeFactory FloatShapes { get; set; } = FloatShapeFactory.Empty;
 
-    // Finds the size of a box with everything that hangs over its edges. This includes transforms, so the painting code supplies it.
+    // Finds the size of a box with everything that hangs over its edges. This includes transforms,
+    // so the painting code supplies it.
     public Func<BoxFragment, PhysicalSize> MeasureOverflow { get; set; } = static box => box.Size;
 
-    // Finds the area inside of the borders of a box, together with everything in it that the user can see or scroll to.
+    // Finds the area inside of the borders of a box, together with everything in it that the user
+    // can see or scroll to.
     public Func<BoxFragment, PhysicalRect> MeasureContentArea { get; set; } = ScrollUpdater.FindVisibleArea;
 
     // Creates the object that finds the places of elements in the SVG image of a box.
@@ -225,7 +246,8 @@ internal sealed class LayoutTree
 
     public CancellationToken CancellationToken { get; private set; }
 
-    // The style engine has to be up to date. A tree that keeps its boxes can be updated, but the elements only remember one of them.
+    // The style engine has to be up to date. A tree that keeps its boxes can be updated, but the
+    // elements only remember one of them.
     public LayoutTree(
         StyleEngine engine,
         FontProvider fonts,
@@ -254,8 +276,9 @@ internal sealed class LayoutTree
         Build(false);
     }
 
-    // Creates the boxes for the current state of the document. Elements in which nothing has changed keep theirs, together with the
-    // finished layout. After a cancellation, the caller has to repeat this.
+    // Creates the boxes for the current state of the document. Elements in which nothing has
+    // changed keep theirs, together with the finished layout. After a cancellation, the caller has
+    // to repeat this.
     public void Update(CancellationToken cancellationToken = default)
     {
         CancellationToken = cancellationToken;
@@ -270,7 +293,8 @@ internal sealed class LayoutTree
         Build(KeepsBoxes && hasSameDefinitions && !_hasCounterTexts);
     }
 
-    // The size of the window can decide about the file of an image. The result tells whether an update is necessary.
+    // The size of the window can decide about the file of an image. The result is true if an update
+    // is necessary.
     public bool InvalidateAdaptiveImages()
     {
         foreach (var image in _adaptiveImages)
@@ -296,8 +320,9 @@ internal sealed class LayoutTree
             Build(false);
         }
 
-        // The scroll bars that appeared during the last layout had an influence on the widths around them. If anything is different now, these boxes start again, because an
-        // updated page has to look like a new one.
+        // The scroll bars that appeared during the last layout had an influence on the widths
+        // around them. If anything is different now, these boxes start again, because an updated
+        // page has to look like a new one.
         if (_isOutdated || windowSize != WindowSize || MovedAnchorBoxes.Count > 0)
         {
             foreach (var box in ChangedScrollbarBoxes)
@@ -347,7 +372,8 @@ internal sealed class LayoutTree
         return _placesInOrder.GetValueOrDefault(node);
     }
 
-    // Stops the work after a cancellation. A check of the token for every single box would cost more time than it saves.
+    // Stops the work after a cancellation. A check of the token for every single box would cost
+    // more time than it saves.
     public void CheckCancellation()
     {
         const int Interval = 256;
@@ -365,7 +391,8 @@ internal sealed class LayoutTree
         return !HasTooManyColumns;
     }
 
-    // Prepares the layout of all pages of a document. The size is that of the area for the content on the first page.
+    // Prepares the layout of all pages of a document. The size is that of the area for the content
+    // on the first page.
     public void StartPages(PhysicalSize size, CancellationToken cancellationToken)
     {
         CancellationToken = cancellationToken;
@@ -382,7 +409,8 @@ internal sealed class LayoutTree
         }
     }
 
-    // Puts the boxes of the header in front of those of the document. Both share the pages like two neighboring blocks.
+    // Puts the boxes of the header in front of those of the document. Both share the pages like two
+    // neighboring blocks.
     private void AttachHeader(LayoutTree header, PhysicalSize pageSize, CancellationToken cancellationToken)
     {
         Root.Children.RemoveAll(child => child.Tree == header);
@@ -413,7 +441,8 @@ internal sealed class LayoutTree
         }
     }
 
-    // Lays out one page. The token is that at the end of the page before, or null for the first one.
+    // Lays out one page. The token is that at the end of the page before, or null for the first
+    // one.
     public LayoutResult LayoutPage(PhysicalSize size, BlockBreakToken? token)
     {
         _columnCount = 0;
@@ -438,8 +467,9 @@ internal sealed class LayoutTree
         return Root.LayoutPage(space, token);
     }
 
-    // Lays out the HTML in the element "foreignObject" of an SVG image. The new boxes become a part of the box of the image, which is null for a copy
-    // or a pattern. The size is in pixels of the screen.
+    // Lays out the HTML in the element "foreignObject" of an SVG image. The new boxes become a part
+    // of the box of the image, which is null for a copy or a pattern. The size is in pixels of the
+    // screen.
     public BoxFragment? LayoutForeignObject(SvgForeignObjectElement element, PhysicalSize size, LayoutReplaced? image)
     {
         if (new LayoutTreeBuilder(this).BuildForeignObject(element) is not { } box)
@@ -489,7 +519,8 @@ internal sealed class LayoutTree
         return page;
     }
 
-    // The style of a box that does not belong to an element. Only the inherited properties are those of the parent.
+    // The style of a box that does not belong to an element. Only the inherited properties are
+    // those of the parent.
     public ComputedStyle CreateAnonymousStyle(ComputedStyle parent, StyleDisplay display, CssValueKeyword? direction = null)
     {
         return Styles.CreateAnonymous(parent, display, direction);
@@ -514,7 +545,8 @@ internal sealed class LayoutTree
         HasAnnotations = builder.HasAnnotations;
         if (builder.HasReusedBoxes && (_hasCounterTexts || HasAnnotations != hadAnnotations))
         {
-            // This is the first text with a counter, and the counters in the old boxes are missing. Or annotations have an influence on them now.
+            // This is the first text with a counter, and the counters in the old boxes are missing.
+            // Or annotations have an influence on them now.
             Build(false);
         }
     }

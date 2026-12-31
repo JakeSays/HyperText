@@ -1,4 +1,5 @@
-// CodeGenerator produced this file from HtmlAttributes.txt. Change that file and run the tool again.
+// CodeGenerator produced this file from HtmlAttributes.txt. Change that file and run the tool
+// again.
 
 namespace HyperText.Dom;
 

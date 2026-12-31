@@ -34,7 +34,8 @@ internal sealed class LineEditor
         SetCaret(DomPosition.GetAfter(lineBreak));
     }
 
-    // Starts a new paragraph with the content after the caret. At the start of the first table, this can also be a line before the table.
+    // Starts a new paragraph with the content after the caret. At the start of the first table,
+    // this can also be a line before the table.
     public void InsertParagraph(bool canLeaveTable = true)
     {
         var paragraph = _session.PrepareParagraph(out var index);
@@ -76,15 +77,16 @@ internal sealed class LineEditor
         Split(paragraph, index);
     }
 
-    // Divides the line at the caret, which is at the start of the second part at the end. This is the same everywhere, in contrast to
-    // the Enter key.
+    // Divides the line at the caret, which is at the start of the second part at the end. This is
+    // the same everywhere, in contrast to the Enter key.
     public void SplitLine()
     {
         var paragraph = _session.PrepareParagraph(out var index);
         Split(paragraph, index);
     }
 
-    // Whether the content of the block belongs together, so that another block of the same kind can follow it.
+    // Whether the content of the block belongs together, so that another block of the same kind can
+    // follow it.
     public bool IsSplittable(Element block)
     {
         if (block == _session.Root || _session.Tree.IsFrame(block))
@@ -97,7 +99,8 @@ internal sealed class LineEditor
             return true;
         }
 
-        // An element around several blocks is a part of the message, and the new line belongs to the same part.
+        // An element around several blocks is a part of the message, and the new line belongs to
+        // the same part.
         return block is DivElement or { Tag: HtmlTag.Address or HtmlTag.Dt or HtmlTag.Dd }
             && !DocumentParts.IsPart(block)
             && !ContainsBlock(block);
@@ -117,7 +120,8 @@ internal sealed class LineEditor
         SetCaret(new DomPosition(block, 0));
     }
 
-    // The outermost table if it is the first thing in the message and starts with the paragraph, or null
+    // The outermost table if it is the first thing in the message and starts with the paragraph, or
+    // null
     private Element? FindTableAtStart(Paragraph paragraph)
     {
         if (_session.Paragraphs.FindPrevious(paragraph) is not null)
@@ -137,7 +141,8 @@ internal sealed class LineEditor
         return table;
     }
 
-    // The user cannot place the caret before a table, so this is the only way to write something there.
+    // The user cannot place the caret before a table, so this is the only way to write something
+    // there.
     private void InsertLineBefore(Element table)
     {
         var line = _session.CreateLine();
@@ -200,8 +205,9 @@ internal sealed class LineEditor
         return false;
     }
 
-    // Puts a line break at a position, alone in copies of the inline elements around it. The result is the outermost of these
-    // copies. It is the right content for an empty line, because what the user types there has the same look.
+    // Puts a line break at a position, alone in copies of the inline elements around it. The result
+    // is the outermost of these copies. It is the right content for an empty line, because what the
+    // user types there has the same look.
     private Node Separate(Paragraph paragraph, int index)
     {
         var marker = _session.Document.CreateElement(HtmlTag.Br);

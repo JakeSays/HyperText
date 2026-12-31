@@ -24,6 +24,8 @@ public enum ParagraphStyle
     /// <summary>A heading of the sixth level.</summary>
     Heading6,
 
-    /// <summary>Text in a font with a fixed width that keeps all of its spaces, for example source code.</summary>
+    /// <summary>
+    /// Text in a font with a fixed width that keeps all of its spaces, for example source code.
+    /// </summary>
     Preformatted,
 }

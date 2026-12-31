@@ -33,11 +33,12 @@ using HyperText.Dom.Elements;
 
 namespace HyperText.Parsing;
 
-// Builds the tree from the tokens. This file holds the state, the dispatch by insertion mode, and all tokens other
-// than tags and text. The other parts of the class hold the modes.
+// Builds the tree from the tokens. This file holds the state, the dispatch by insertion mode, and
+// all tokens other than tags and text. The other parts of the class hold the modes.
 //
-// Blink moves on to the next mode by falling through a switch or by calling itself. Here, a mode returns Reprocess,
-// and a loop dispatches the token again, so the depth of the stack does not depend on the markup.
+// Blink moves on to the next mode by falling through a switch or by calling itself. Here, a mode
+// returns Reprocess, and a loop dispatches the token again, so the depth of the stack does not
+// depend on the markup.
 internal sealed partial class HtmlTreeBuilder
 {
     private readonly HtmlTokenizer _tokenizer;
@@ -53,7 +54,8 @@ internal sealed partial class HtmlTreeBuilder
 
     private readonly ElementTraits _contextTraits;
 
-    // One mode for each open template, because the content of a template can be anything, such as table rows.
+    // One mode for each open template, because the content of a template can be anything, such as
+    // table rows.
     private readonly List<HtmlInsertionMode> _templateInsertionModes = [];
 
     // The text that the mode InTableText collects.
@@ -76,7 +78,8 @@ internal sealed partial class HtmlTreeBuilder
 
     private bool IsParsingFragment => _contextElement is not null;
 
-    // The standard calls this the adjusted current node: at the root of a fragment, the context element counts.
+    // The standard calls this the adjusted current node: at the root of a fragment, the context
+    // element counts.
     private ElementTraits AdjustedCurrentTraits
     {
         get
@@ -176,7 +179,8 @@ internal sealed partial class HtmlTreeBuilder
         _openElements.PopAll();
     }
 
-    // The last step, after the end of the file. The result is false if the copies would exceed the node limit.
+    // The last step, after the end of the file. The result is false if the copies would exceed the
+    // node limit.
     public bool CopySelectedOptions(int maximumNodeCount)
     {
         var copier = new SelectedContentCopier(_document, maximumNodeCount - _site.NodeCount);
@@ -399,7 +403,8 @@ internal sealed partial class HtmlTreeBuilder
         }
     }
 
-    // Comments and processing instructions are kept everywhere. Outside of the body, they go to the document itself.
+    // Comments and processing instructions are kept everywhere. Outside of the body, they go to the
+    // document itself.
     private void ProcessLeaf(Node node)
     {
         if (_insertionMode is HtmlInsertionMode.InTableText)
@@ -441,7 +446,8 @@ internal sealed partial class HtmlTreeBuilder
         }
     }
 
-    // Selects the mode that fits the open elements, after an element was closed that had a mode of its own.
+    // Selects the mode that fits the open elements, after an element was closed that had a mode of
+    // its own.
     private void ResetInsertionMode()
     {
         for (var i = _openElements.Count - 1; i > 0; i--)

@@ -6,8 +6,9 @@ using System.Text;
 
 namespace HyperText.Layout.Text;
 
-// Changes the case of a text, with the rules of the Unicode standard for single languages and for characters whose upper case
-// has several letters. The methods of the framework only replace each character by one other.
+// Changes the case of a text, with the rules of the Unicode standard for single languages and for
+// characters whose upper case has several letters. The methods of the framework only replace each
+// character by one other.
 internal static class CaseMapping
 {
     private const char CommentMark = '#';
@@ -129,7 +130,8 @@ internal static class CaseMapping
         };
     }
 
-    // Changes the first letter of each word. The character before the text tells whether the text starts within a word.
+    // Changes the first letter of each word. The character before the text shows whether the text
+    // starts within a word.
     public static string Capitalize(string text, Rune previous, string language)
     {
         const char NoBreakSpace = '\u00A0';
@@ -160,7 +162,8 @@ internal static class CaseMapping
         return result.ToString();
     }
 
-    // The framework leaves characters unchanged whose capital letter is a usual Latin one, for example the Turkish "i" that lacks its dot.
+    // The framework leaves characters unchanged whose capital letter is a usual Latin one, for
+    // example the Turkish "i" that lacks its dot.
     private static Rune ToUpper(Rune character, bool isTurkic)
     {
         return character.Value switch
@@ -223,7 +226,8 @@ internal static class CaseMapping
         };
     }
 
-    // Small Lithuanian letters keep their dot below an accent. The result is null if the usual rule applies.
+    // Small Lithuanian letters keep their dot below an accent. The result is null if the usual rule
+    // applies.
     private static string? FindLithuanianForm(string text, int index)
     {
         return text[index] switch
@@ -286,7 +290,8 @@ internal static class CaseMapping
         return CharUnicodeInfo.GetUnicodeCategory(character) is UnicodeCategory.NonSpacingMark;
     }
 
-    // The marks with the combining class 230 in the usual blocks. The framework does not know this class.
+    // The marks with the combining class 230 in the usual blocks. The framework does not know this
+    // class.
     private static bool IsMarkAbove(char character)
     {
         return character is
@@ -337,7 +342,8 @@ internal static class CaseMapping
             && (language.Length == primary.Length || language[primary.Length] is '-' or '_');
     }
 
-    // Whether the letter "i" keeps its dot in both cases. An application can lack the cultures of the framework, so they do not decide about this.
+    // Whether the letter "i" keeps its dot in both cases. An application can lack the cultures of
+    // the framework, so they do not decide about this.
     private static bool IsTurkic(string language)
     {
         return IsLanguage(language, "tr") || IsLanguage(language, "az");
@@ -378,7 +384,8 @@ internal static class CaseMapping
                 hadAccent |= part != CombiningDiaeresis;
             }
 
-            // After the loss of the accent, two vowels would look like one sound, so the second one gets a mark.
+            // After the loss of the accent, two vowels would look like one sound, so the second one
+            // gets a mark.
             var isBeforeVowel = i + 1 < text.Length && text[i + 1] is '\u03B9' or '\u03C5';
             var isVowel = result[^1] is '\u03B1' or '\u03B5' or '\u03B7' or '\u03BF' or '\u03C5' or '\u0391' or '\u0395' or '\u0397' or '\u039F' or '\u03A5';
             if (hasDiaeresis)

@@ -31,12 +31,14 @@ public sealed partial class HtmlViewer
     private FieldProblem? _problem;
 
     /// <summary>
-    /// Whether the user can fill out the forms of a message. The default is false: the control displays the fields, but they do not react.
+    /// Whether the user can fill out the forms of a message. The default is false: the control
+    /// displays the fields, but they do not react.
     /// </summary>
     /// <remarks>
-    /// The control never sends anything itself. The event <see cref="FormSubmitted" /> reports the data to the host. Forms in messages are a common
-    /// way to steal passwords, so a host should tell the user where the data would go. The host can also read the current values of all fields from
-    /// the <see cref="Html.HtmlControl.Document" />.
+    /// The control never sends anything itself. The event <see cref="FormSubmitted" /> reports the
+    /// data to the host. Forms in messages are a common way to steal passwords, so a host should
+    /// display where the data would go. The host can also read the current values of all fields
+    /// from the <see cref="Html.HtmlControl.Document" />.
     /// </remarks>
     public bool InputEnabled
     {
@@ -52,8 +54,8 @@ public sealed partial class HtmlViewer
         : null;
 
     /// <summary>
-    /// The user has submitted a form, and all of its values are valid. This only happens if <see cref="InputEnabled" /> is true. The host decides
-    /// whether the data goes anywhere.
+    /// The user has submitted a form, and all of its values are valid. This only happens if
+    /// <see cref="InputEnabled" /> is true. The host decides whether the data goes anywhere.
     /// </summary>
     public event EventHandler<FormSubmittedEventArgs>? FormSubmitted;
 
@@ -254,7 +256,8 @@ public sealed partial class HtmlViewer
         return null;
     }
 
-    // The user has clicked a field. Most fields only display a ring if the user goes to them with the keyboard.
+    // The user has clicked a field. Most fields only display a ring if the user goes to them with
+    // the keyboard.
     private void FocusField(HtmlElement field)
     {
         if (field == CurrentElement)
@@ -283,7 +286,8 @@ public sealed partial class HtmlViewer
         UseField(() => element.ClickByUser(left, top));
     }
 
-    // Everything that the user does with a field goes through this method, because the document can change at other places at the same time.
+    // Everything that the user does with a field goes through this method, because the document can
+    // change at other places at the same time.
     private void UseField(Action action)
     {
         if (Document is not { } document)
@@ -329,7 +333,7 @@ public sealed partial class HtmlViewer
         }
     }
 
-    // The result tells whether the current field uses the key.
+    // The result is true if the current field uses the key.
     private bool ProcessFieldKey(KeyEventArgs e)
     {
         if (CurrentField is not { } field || e.KeyModifiers is not KeyModifiers.None)
@@ -345,7 +349,8 @@ public sealed partial class HtmlViewer
         switch (e.Key)
         {
             case Key.Space when FieldUse.ReactsToClick(field):
-                // The click only happens when the user releases the key. While the key is down, most systems repeat it.
+                // The click only happens when the user releases the key. While the key is down,
+                // most systems repeat it.
                 _spaceField = field;
                 ChangeActiveElement(field);
                 return true;

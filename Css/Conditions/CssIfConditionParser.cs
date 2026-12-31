@@ -7,7 +7,8 @@ using HyperText.Css.Syntax;
 
 namespace HyperText.Css.Conditions;
 
-// Reads the conditions of the function "if()", such as "media(print) or style(--a: 1)". All tests are functions.
+// Reads the conditions of the function "if()", such as "media(print) or style(--a: 1)". All tests
+// are functions.
 internal sealed class CssIfConditionParser : CssConditionParser
 {
     public CssIfConditionParser(CssTokenStream stream, CssParserContext context)

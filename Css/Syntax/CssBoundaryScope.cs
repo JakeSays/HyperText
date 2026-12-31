@@ -5,8 +5,8 @@
 
 namespace HyperText.Css.Syntax;
 
-// While this exists, a certain kind of token counts as the end of the text. This does not apply inside of blocks: with a
-// semicolon as the boundary, only the last one in "a[1;2;3]b;c" counts.
+// While this exists, a certain kind of token counts as the end of the text. This does not apply
+// inside of blocks: with a semicolon as the boundary, only the last one in "a[1;2;3]b;c" counts.
 internal readonly ref struct CssBoundaryScope
 {
     private readonly CssTokenStream _stream;

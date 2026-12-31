@@ -13,7 +13,8 @@ using HyperText.Style;
 
 namespace HyperText.Layout.Pagination;
 
-// The box of a page, whose content area is the room for the document. Like other boxes, it can have margins, borders and paddings.
+// The box of a page, whose content area is the room for the document. Like other boxes, it can have
+// margins, borders and paddings.
 internal sealed class PageBox
 {
     private readonly LayoutBlock _box;
@@ -29,7 +30,8 @@ internal sealed class PageBox
 
     public LogicalSize ContentSize => Size.Shrink(_geometry.BorderPadding);
 
-    // The size is that of the page with its margins. If the style also defines a width or a height, the result can be another one.
+    // The size is that of the page with its margins. If the style also defines a width or a height,
+    // the result can be another one.
     public PageBox(LayoutTree tree, ComputedStyle style, LogicalSize size, LayoutUnit unprintableMargin)
     {
         const LogicalSides AllSides = LogicalSides.InlineStart | LogicalSides.InlineEnd | LogicalSides.BlockStart | LogicalSides.BlockEnd;

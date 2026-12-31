@@ -13,7 +13,8 @@ using HyperText.Style;
 
 namespace HyperText.Layout.Inline;
 
-// A part of the inline content of a block: a piece of text with the same style, a box, or the start or end of an element.
+// A part of the inline content of a block: a piece of text with the same style, a box, or the start
+// or end of an element.
 internal sealed class InlineItem
 {
     // The style in the first line if it differs from that of the node, or null
@@ -51,7 +52,8 @@ internal sealed class InlineItem
     // Whether the item can also be in a block that does not have lines.
     public bool IsBlockLevel { get; set; }
 
-    // Whether an inline element needs a box, because its text alone does not tell its effect on the line.
+    // Whether an inline element needs a box, because its text alone does not show its effect on the
+    // line.
     public bool NeedsFragment { get; set; }
 
     // Even numbers stand for text from left to right.
@@ -120,7 +122,8 @@ internal sealed class InlineItem
         return rest;
     }
 
-    // Creates the same item for the first line, where it has another style, and where "text-transform" can change the number of characters.
+    // Creates the same item for the first line, where it has another style, and where
+    // "text-transform" can change the number of characters.
     public InlineItem CreateForFirstLine(ComputedStyle style, int start, int end)
     {
         var item = (InlineItem)MemberwiseClone();

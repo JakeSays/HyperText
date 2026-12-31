@@ -13,9 +13,9 @@ namespace HyperText.Idl.SemanticAnalysis;
 /// <remarks>
 /// Two forms that look alike and are not. A bare symbol is true when it is defined **and** its
 /// value is not <c>"0"</c>; <c>defined(X)</c> tests presence alone. So under
-/// <c>WEB_ENABLE_MEDIA=0</c>, <c>#ifdef WEB_ENABLE_MEDIA</c> holds where <c>#if WEB_ENABLE_MEDIA</c>
-/// does not. That asymmetry is inherited from the old C++ LibIDL and from C, and code depends on
-/// it.
+/// <c>WEB_ENABLE_MEDIA=0</c>, <c>#ifdef WEB_ENABLE_MEDIA</c> holds where
+/// <c>#if WEB_ENABLE_MEDIA</c> does not. That asymmetry is inherited from the old C++ LibIDL and
+/// from C, and code depends on it.
 /// </remarks>
 internal sealed class ConditionEvaluator
 {

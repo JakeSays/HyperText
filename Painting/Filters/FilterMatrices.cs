@@ -8,7 +8,8 @@ using System.Collections.Immutable;
 
 namespace HyperText.Painting.Filters;
 
-// The matrices of the functions that change colors. The numbers are those of the standard "Filter Effects".
+// The matrices of the functions that change colors. The numbers are those of the standard "Filter
+// Effects".
 internal static class FilterMatrices
 {
     // Only the opacity remains, and all colors become black.
@@ -96,7 +97,8 @@ internal static class FilterMatrices
         return [factor, 0, 0, 0, offset, 0, factor, 0, 0, offset, 0, 0, factor, 0, offset, 0, 0, 0, 1, 0];
     }
 
-    // The two numbers are the brightness of red and green. That of blue is the rest, so that white always stays white.
+    // The two numbers are the brightness of red and green. That of blue is the rest, so that white
+    // always stays white.
     private static ImmutableArray<float> CreateSaturation(float red, float green, float amount)
     {
         var otherRed = red - (red * amount);

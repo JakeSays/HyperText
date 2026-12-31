@@ -8,8 +8,8 @@ using HyperText.Dom;
 
 namespace HyperText.Layout.Formulas;
 
-// The properties of an operator: how much space is around it, and whether it grows with the parts beside it. They come from its attributes and from
-// the dictionary.
+// The properties of an operator: how much space is around it, and whether it grows with the parts
+// beside it. They come from its attributes and from the dictionary.
 internal sealed class FormulaOperator
 {
     // The unit for the space around operators: 18 of them are the size of the font.
@@ -94,7 +94,8 @@ internal sealed class FormulaOperator
         };
     }
 
-    // The value of an attribute that is either "true" or "false". Everything else is not valid, and the result is null then.
+    // The value of an attribute that is either "true" or "false". Everything else is not valid, and
+    // the result is null then.
     public static bool? FindAttribute(Element element, string name)
     {
         var value = element.GetAttribute(name);
@@ -144,7 +145,8 @@ internal sealed class FormulaOperator
             return category;
         }
 
-        // The dictionary often has only one form of an operator, and that one is better than nothing.
+        // The dictionary often has only one form of an operator, and that one is better than
+        // nothing.
         foreach (var otherForm in (ReadOnlySpan<OperatorForm>)[OperatorForm.Infix, OperatorForm.Postfix, OperatorForm.Prefix])
         {
             category = OperatorDictionary.Find(text, otherForm);

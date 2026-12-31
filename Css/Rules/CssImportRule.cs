@@ -4,13 +4,14 @@ using HyperText.Css.Values;
 
 namespace HyperText.Css.Rules;
 
-// Refers to another style sheet: "@import url(print.css) layer(print) print;". The parser does not load it.
+// Refers to another style sheet: "@import url(print.css) layer(print) print;". The parser does not
+// load it.
 internal sealed class CssImportRule : CssRule
 {
-    public CssUrlValue Address { get; }
+    public CssUrlValue Url { get; }
 
-    // The layer for the rules of the other style sheet. It is null if the rules do not belong to a layer, and empty if the
-    // layer does not have a name.
+    // The layer for the rules of the other style sheet. It is null if the rules do not belong to a
+    // layer, and empty if the layer does not have a name.
     public string? Layer { get; }
 
     // The text of the function "supports()", and whether it is true.
@@ -20,10 +21,10 @@ internal sealed class CssImportRule : CssRule
 
     public CssMediaQueryList Media { get; }
 
-    public CssImportRule(CssSourceRange range, CssUrlValue address, string? layer, string? condition, bool isSupported, CssMediaQueryList media)
+    public CssImportRule(CssSourceRange range, CssUrlValue url, string? layer, string? condition, bool isSupported, CssMediaQueryList media)
         : base(range)
     {
-        Address = address;
+        Url = url;
         Layer = layer;
         Condition = condition;
         IsSupported = isSupported;

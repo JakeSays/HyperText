@@ -38,7 +38,8 @@ internal sealed class EditSession
     // Whether the user has selected the content from its end to its start.
     public bool IsBackward => Document.Selection is { Anchor: { } anchor, Focus: { } focus } && anchor.CompareTo(focus) > 0;
 
-    // The first of the two ends of the selection. If nothing is selected, this is the start of the message.
+    // The first of the two ends of the selection. If nothing is selected, this is the start of the
+    // message.
     public DomPosition Start
     {
         get
@@ -87,8 +88,8 @@ internal sealed class EditSession
         Options = options;
     }
 
-    // The same message for reading its text. Some texts and pictures are left out, because a person cannot see them, although their style
-    // does not tell this.
+    // The same message for reading its text. Some texts and pictures are left out, because a person
+    // cannot see them, although their style does not show this.
     public EditSession HideNodes(HashSet<Node> hiddenNodes)
     {
         return new EditSession(Tree.HideNodes(hiddenNodes), Options);
@@ -102,7 +103,8 @@ internal sealed class EditSession
             : null;
     }
 
-    // The texts and symbols that are selected. The first and the last one can also be selected only in part.
+    // The texts and symbols that are selected. The first and the last one can also be selected only
+    // in part.
     public List<Node> FindSelectedLeaves()
     {
         if (FindCells() is not { } range)
@@ -138,7 +140,8 @@ internal sealed class EditSession
         Document.Selection.SetBaseAndExtent(anchor.Node, anchor.Offset, focus.Node, focus.Offset);
     }
 
-    // Whether two positions are the same place for the user, for example before an element and at the start of it.
+    // Whether two positions are the same place for the user, for example before an element and at
+    // the start of it.
     public bool IsSamePlace(DomPosition first, DomPosition second)
     {
         if (first == second)
@@ -192,7 +195,8 @@ internal sealed class EditSession
         }
     }
 
-    // The paragraph with the caret, in which all characters are visible. The index is the number of characters before the caret.
+    // The paragraph with the caret, in which all characters are visible. The index is the number of
+    // characters before the caret.
     public Paragraph PrepareParagraph(out int index)
     {
         var caret = Start;
@@ -205,7 +209,8 @@ internal sealed class EditSession
         return paragraph;
     }
 
-    // Remembers an element that a command has split or created, because its start can need protection.
+    // Remembers an element that a command has split or created, because its start can need
+    // protection.
     public void ProtectLater(Element element)
     {
         for (var inner = element; inner is not null; inner = inner.FirstChild as Element)
@@ -214,8 +219,9 @@ internal sealed class EditSession
         }
     }
 
-    // The parser ignores a line break directly after the start of preformatted text, so an element has to replace it there. This
-    // is the last step of each command, because the selection moves along with the change.
+    // The parser ignores a line break directly after the start of preformatted text, so an element
+    // has to replace it there. This is the last step of each command, because the selection moves
+    // along with the change.
     public void ProtectFirstLines()
     {
         _unprotected.Add(Tree.FindBlock(Start.Node));
@@ -231,8 +237,8 @@ internal sealed class EditSession
         _unprotected.Clear();
     }
 
-    // Moves the ends of the selection to the closest places in visible paragraphs, and removes the invisible spaces there. A later
-    // command then does not remove a text with one of the ends.
+    // Moves the ends of the selection to the closest places in visible paragraphs, and removes the
+    // invisible spaces there. A later command then does not remove a text with one of the ends.
     public void NormalizeSelection()
     {
         using var range = Document.CreateRange();
@@ -265,7 +271,8 @@ internal sealed class EditSession
         range.SetStart(startPosition.Node, startPosition.Offset);
     }
 
-    // The place for new content. At the start or at the end of a link, it does not belong to the link.
+    // The place for new content. At the start or at the end of a link, it does not belong to the
+    // link.
     public DomPosition LeaveLink(Paragraph paragraph, int index)
     {
         var position = paragraph.FindPosition(index);
@@ -284,7 +291,8 @@ internal sealed class EditSession
             : position;
     }
 
-    // Whether a position is at an index of a paragraph. A link can continue on other lines, and then its ends are not in the paragraph.
+    // Whether a position is at an index of a paragraph. A link can continue on other lines, and
+    // then its ends are not in the paragraph.
     private bool IsAtPlace(Paragraph paragraph, int index, DomPosition position)
     {
         return paragraph.FindIndex(position) == index && Paragraphs.Find(position).IsSame(paragraph);
@@ -342,7 +350,8 @@ internal sealed class EditSession
         return false;
     }
 
-    // Puts a line break between two paragraphs if only something that is gone now has kept them apart. The result is null if they still are.
+    // Puts a line break between two paragraphs if only something that is gone now has kept them
+    // apart. The result is null if they still are.
     public Element? KeepApart(Paragraph first, Paragraph second)
     {
         if (first.Leaves.FindLast(Root.Contains) is not { } last
@@ -355,7 +364,8 @@ internal sealed class EditSession
         return StartLine(next, last);
     }
 
-    // Starts a new line before a node. The line break goes as far outside as possible, but not outside of an element with the content before it.
+    // Starts a new line before a node. The line break goes as far outside as possible, but not
+    // outside of an element with the content before it.
     public Element StartLine(Node node, Node? previous)
     {
         var block = Tree.FindBlock(node.Parent!);
@@ -370,7 +380,8 @@ internal sealed class EditSession
         return lineBreak;
     }
 
-    // Adds a line break to a line that would not have any height otherwise. The container is the place where the content was.
+    // Adds a line break to a line that would not have any height otherwise. The container is the
+    // place where the content was.
     public void EnsureLine(DomPosition place)
     {
         var paragraph = Paragraphs.Find(place);
@@ -397,7 +408,8 @@ internal sealed class EditSession
         }
     }
 
-    // Commands never change anything outside of the message, for example in the head of the document.
+    // Commands never change anything outside of the message, for example in the head of the
+    // document.
     private DomPosition Limit(DomPosition position)
     {
         if (Root.Contains(position.Node))

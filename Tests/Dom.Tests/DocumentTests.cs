@@ -15,8 +15,8 @@ public sealed class DocumentTests
         Assert.Null(_document.DocumentElement);
         Assert.Null(_document.Head);
         Assert.Null(_document.Body);
-        Assert.Equal("about:blank", _document.Address);
-        Assert.Equal("about:blank", _document.BaseAddress);
+        Assert.Equal("about:blank", _document.Uri);
+        Assert.Equal("about:blank", _document.BaseUri);
         Assert.Equal(DocumentMode.NoQuirks, _document.Mode);
     }
 
@@ -58,14 +58,14 @@ public sealed class DocumentTests
     }
 
     [Fact]
-    public void TheFirstBaseElementWithAnAddressCounts()
+    public void TheFirstBaseElementWithAUriCounts()
     {
         var html = Append(_document, HtmlTag.Html);
         var head = Append(html, HtmlTag.Head);
         Append(head, HtmlTag.Base);
         AppendWithAttribute(head, HtmlTag.Base, HtmlAttribute.Href, "https://example.com/a/");
         AppendWithAttribute(head, HtmlTag.Base, HtmlAttribute.Href, "https://example.com/b/");
-        Assert.Equal("https://example.com/a/", _document.BaseAddress);
+        Assert.Equal("https://example.com/a/", _document.BaseUri);
     }
 
     [Theory]
@@ -74,17 +74,17 @@ public sealed class DocumentTests
     [InlineData("https://[", "https://example.com/dir/page")]
     [InlineData("data:text/html,x", "https://example.com/dir/page")]
     [InlineData("javascript:x", "https://example.com/dir/page")]
-    public void TheBaseAddressRefersToTheAddressOfTheDocument(string address, string expected)
+    public void TheBaseUriRefersToTheUriOfTheDocument(string uri, string expected)
     {
-        _document.Address = "https://example.com/dir/page";
+        _document.Uri = "https://example.com/dir/page";
         var html = _document.AppendChild(_document.CreateElement(HtmlTag.Html));
-        Assert.Equal("https://example.com/dir/page", html.BaseAddress);
+        Assert.Equal("https://example.com/dir/page", html.BaseUri);
         var element = html.AppendChild(_document.CreateElement(HtmlTag.Base));
-        element.SetAttribute(HtmlAttribute.Href, address);
-        Assert.Equal(expected, html.BaseAddress);
+        element.SetAttribute(HtmlAttribute.Href, uri);
+        Assert.Equal(expected, html.BaseUri);
         element.Remove();
-        Assert.Equal("https://example.com/dir/page", html.BaseAddress);
-        Assert.Throws<ArgumentException>(() => _document.Address = "page");
+        Assert.Equal("https://example.com/dir/page", html.BaseUri);
+        Assert.Throws<ArgumentException>(() => _document.Uri = "page");
     }
 
     [Fact]

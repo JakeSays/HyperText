@@ -1,28 +1,31 @@
 using System.Globalization;
-using HyperText.Dom.Addresses;
 using HyperText.Dom.Events;
+using HyperText.Dom.Uris;
 
 namespace HyperText.Dom.Elements;
 
 /// <remarks>
-/// The properties for the parts of the address are empty if the address is missing or not valid. Setting them does nothing
-/// then.
+/// The properties for the parts of the URI are empty if the URI is missing or not valid. Setting
+/// them does nothing then.
 /// </remarks>
 public abstract partial class HyperlinkElement
 {
-    /// <summary>The absolute address from the <c>href</c> attribute, or its text if that is not an address.</summary>
+    /// <summary>
+    /// The absolute URI from the <c>href</c> attribute, or its text if that is not a URI.
+    /// </summary>
     public string Href
     {
-        get => GetAddress(HtmlAttribute.Href);
+        get => GetUri(HtmlAttribute.Href);
         set => SetAttribute(HtmlAttribute.Href, value);
     }
 
-    // If the address is missing, a click also counts for the label around the element. Browsers differ from the standard here.
+    // If the URI is missing, a click also counts for the label around the element. Browsers differ
+    // from the standard here.
     internal override bool HasActivationBehavior => HasAttribute(HtmlAttribute.Href);
 
     internal override void Activate(Event activatingEvent)
     {
-        if (FindLinkAddress() is not { } address)
+        if (FindLinkUri() is not { } uri)
         {
             return;
         }
@@ -31,9 +34,9 @@ public abstract partial class HyperlinkElement
         if (activatingEvent is MouseEvent { OriginalTarget: ImageElement { IsServerSideMap: true } } click)
         {
             var place = string.Create(CultureInfo.InvariantCulture, $"?{(int)click.OffsetX},{(int)click.OffsetY}");
-            address = WebAddress.Parse(address.Href + place) ?? address;
+            uri = WebUri.Parse(uri.Href + place) ?? uri;
         }
 
-        OpenLink(address, GetAttribute(HtmlAttribute.Target));
+        OpenLink(uri, GetAttribute(HtmlAttribute.Target));
     }
 }

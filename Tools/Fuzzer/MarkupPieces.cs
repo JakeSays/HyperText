@@ -2,7 +2,8 @@ using System.Collections.Immutable;
 
 namespace HyperText.Fuzzer;
 
-// Markup that has special rules in the decoder, the tokenizer or the tree builder. Each character stands for one byte.
+// Markup that has special rules in the decoder, the tokenizer or the tree builder. Each character
+// stands for one byte.
 internal static class MarkupPieces
 {
     private static readonly ImmutableArray<string> All =
@@ -38,7 +39,8 @@ internal static class MarkupPieces
         "<?xml version='1.0'?>", "<!DOCTYPE a [", "]>", "<!ENTITY a 'b'>", "<!ENTITY a '&b;&b;'>", "<!ENTITY b '&a;<c/>'>", "<!ENTITY % a '", "%a;", "&a;", "&b;", "<!ELEMENT a (b|c)*>", "<!ATTLIST a b CDATA 'c'>",
         "<a>", "<a xmlns='urn:b'>", "<b:a xmlns:b='urn:c' b:d='e'>", "</b:a>", "<c/>",
 
-        // Encodings and unusual characters. The last ones are byte order marks and escape sequences.
+        // Encodings and unusual characters. The last ones are byte order marks and escape
+        // sequences.
         "<meta charset=utf-8>", "<meta charset=gb18030>", "<meta charset=iso-2022-jp>", "<meta charset=x>", "<meta http-equiv=content-type content='text/html; charset=big5'>",
         "\0", "\r", "\r\n", "\n", "\t", "\f", "\u001B", "\u00A0", "\u00ED\u00A0\u0080", "\u00F0\u009F\u0098\u0080", "\u00F0\u009F", "\u0081", "\u008F", "\u00FF",
         "\u00EF\u00BB\u00BF", "\u00FE\u00FF", "\u00FF\u00FE", "\u001B$B", "\u001B(B", "\u001B(I",

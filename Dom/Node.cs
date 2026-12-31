@@ -10,15 +10,16 @@ public abstract partial class Node : EventTarget
     public NodeKind Kind { get; }
 
     /// <summary>
-    /// The document that this node belongs to, even while the node is outside of its tree. A document is its own document.
+    /// The document that this node belongs to, even while the node is outside of its tree. A
+    /// document is its own document.
     /// </summary>
     public Document Document { get; internal set; }
 
     /// <summary>
-    /// What relative addresses refer to: the address in the first <c>base</c> element of the document, or the address of
-    /// the document itself.
+    /// What relative URIs refer to: the URI in the first <c>base</c> element of the document, or
+    /// the URI of the document itself.
     /// </summary>
-    public string BaseAddress => Document.GetBaseAddress().Href;
+    public string BaseUri => Document.GetBaseUri().Href;
 
     /// <summary>The node that contains this one, or null for a node outside of any tree.</summary>
     public ContainerNode? Parent { get; internal set; }
@@ -35,7 +36,9 @@ public abstract partial class Node : EventTarget
     /// <summary>The last child, or null if the node is empty or can only be a leaf.</summary>
     public virtual Node? LastChild => null;
 
-    /// <summary>The element that contains this node, or null if the parent is not an element.</summary>
+    /// <summary>
+    /// The element that contains this node, or null if the parent is not an element.
+    /// </summary>
     public Element? ParentElement => Parent as Element;
 
     /// <summary>The closest sibling before this node that is an element, or null.</summary>
@@ -68,7 +71,9 @@ public abstract partial class Node : EventTarget
         }
     }
 
-    /// <summary>A live list of the children. For a loop, the <c>Children</c> of a container are faster.</summary>
+    /// <summary>
+    /// A live list of the children. For a loop, the <c>Children</c> of a container are faster.
+    /// </summary>
     public NodeList ChildNodes => CollectionCache.GetCollection(this, new CollectionKey(CollectionKind.ChildNodes), () =>
     {
         LiveSequence nodes = this is ContainerNode container
@@ -80,16 +85,21 @@ public abstract partial class Node : EventTarget
     /// <summary>Whether the node has any children.</summary>
     public bool HasChildren => FirstChild is not null;
 
-    /// <summary>Whether the node is in the tree of a document. Shadow trees count as a part of it.</summary>
+    /// <summary>
+    /// Whether the node is in the tree of a document. Shadow trees count as a part of it.
+    /// </summary>
     public bool IsConnected => GetRootWithHosts() is Document;
 
     /// <summary>
-    /// The name that the DOM Standard defines for this kind of node, such as <c>#text</c>. For an HTML element, this is
-    /// its name in uppercase letters.
+    /// The name that the DOM Standard defines for this kind of node, such as <c>#text</c>. For an
+    /// HTML element, this is its name in uppercase letters.
     /// </summary>
     public abstract string NodeName { get; }
 
-    /// <summary>The text of a text node, a comment, a processing instruction or an attribute. For others, this is null.</summary>
+    /// <summary>
+    /// The text of a text node, a comment, a processing instruction or an attribute. For others,
+    /// this is null.
+    /// </summary>
     /// <remarks>Setting the value does nothing for the other kinds.</remarks>
     public virtual string? NodeValue
     {
@@ -100,8 +110,8 @@ public abstract partial class Node : EventTarget
     }
 
     /// <summary>
-    /// All text inside of the node, or null for a document and a doctype. Setting the value replaces the children with
-    /// text.
+    /// All text inside of the node, or null for a document and a doctype. Setting the value
+    /// replaces the children with text.
     /// </summary>
     public virtual string? TextContent
     {
@@ -120,8 +130,8 @@ public abstract partial class Node : EventTarget
 
     /// <summary>Finds the top of the tree that contains this node.</summary>
     /// <returns>
-    /// The document, the fragment, the shadow root or the topmost element. For a node outside of any tree, this is the
-    /// node itself.
+    /// The document, the fragment, the shadow root or the topmost element. For a node outside of
+    /// any tree, this is the node itself.
     /// </returns>
     public Node GetRoot()
     {
@@ -134,7 +144,9 @@ public abstract partial class Node : EventTarget
         return root;
     }
 
-    /// <summary>Finds the top of the tree that contains this node, and leaves shadow trees on the way.</summary>
+    /// <summary>
+    /// Finds the top of the tree that contains this node, and leaves shadow trees on the way.
+    /// </summary>
     /// <returns>As <see cref="GetRoot" />, but never a shadow root.</returns>
     public Node GetRootWithHosts()
     {
@@ -162,8 +174,12 @@ public abstract partial class Node : EventTarget
         return index;
     }
 
-    /// <summary>Counts the places inside of the node where a <see cref="DomPosition" /> can be.</summary>
-    /// <returns>The number of children, or of characters. For a doctype and an attribute, this is 0.</returns>
+    /// <summary>
+    /// Counts the places inside of the node where a <see cref="DomPosition" /> can be.
+    /// </summary>
+    /// <returns>
+    /// The number of children, or of characters. For a doctype and an attribute, this is 0.
+    /// </returns>
     public virtual int GetLength()
     {
         return 0;
@@ -171,7 +187,10 @@ public abstract partial class Node : EventTarget
 
     /// <summary>Checks whether another node is inside of this one.</summary>
     /// <param name="other">The other node, or null.</param>
-    /// <returns>True for the node itself and everything below it. The contents of templates and shadow trees are not.</returns>
+    /// <returns>
+    /// True for the node itself and everything below it. The contents of templates and shadow trees
+    /// are not.
+    /// </returns>
     public bool Contains(Node? other)
     {
         // A leaf only contains itself. This saves the way to the root.
@@ -237,7 +256,9 @@ public abstract partial class Node : EventTarget
             : TreePositions.Following;
     }
 
-    /// <summary>Finds the next node in document order: a parent comes before its children.</summary>
+    /// <summary>
+    /// Finds the next node in document order: a parent comes before its children.
+    /// </summary>
     /// <param name="subtree">The root of the tree part to stay in.</param>
     /// <returns>The next node, or null after the last node of the subtree.</returns>
     public Node? GetNext(Node subtree)
@@ -264,8 +285,12 @@ public abstract partial class Node : EventTarget
         return null;
     }
 
-    /// <summary>Finds the previous node in document order: a parent comes before its children.</summary>
-    /// <param name="subtree">The root of the tree part to stay in. The search can end at this node itself.</param>
+    /// <summary>
+    /// Finds the previous node in document order: a parent comes before its children.
+    /// </summary>
+    /// <param name="subtree">
+    /// The root of the tree part to stay in. The search can end at this node itself.
+    /// </param>
     /// <returns>The previous node, or null before the root of the subtree.</returns>
     public Node? GetPrevious(Node subtree)
     {
@@ -334,7 +359,8 @@ public abstract partial class Node : EventTarget
         return count;
     }
 
-    // Neither node contains the other one, and the ancestor contains both. An attribute can also belong to the ancestor.
+    // Neither node contains the other one, and the ancestor contains both. An attribute can also
+    // belong to the ancestor.
     private static bool IsBefore(Node first, Node second, Node ancestor)
     {
         if (first == ancestor || second == ancestor)
@@ -352,7 +378,8 @@ public abstract partial class Node : EventTarget
             second = second.Parent!;
         }
 
-        // Searching in both directions at once keeps this short for two nodes that are close together.
+        // Searching in both directions at once keeps this short for two nodes that are close
+        // together.
         var next = first.NextSibling;
         var previous = first.PreviousSibling;
         while (next is not null && previous is not null && next != second && previous != second)

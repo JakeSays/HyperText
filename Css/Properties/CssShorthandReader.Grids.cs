@@ -173,7 +173,8 @@ internal sealed partial class CssShorthandReader
         {
             if (i >= count)
             {
-                // The first half of the properties is for the start in both directions, and the second half for the end.
+                // The first half of the properties is for the start in both directions, and the
+                // second half for the end.
                 var opposite = lines[int.Max(i - (lines.Length / 2), 0)];
                 lines[i] = opposite is CssIdentifierValue
                     ? opposite

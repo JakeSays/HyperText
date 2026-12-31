@@ -5,7 +5,8 @@
 
 namespace HyperText.Layout.Fragmentation;
 
-// How good a place for a break is, from the worst to the best. The best one wins, and among equal ones the last.
+// How good a place for a break is, from the worst to the best. The best one wins, and among equal
+// ones the last.
 internal enum BreakAppeal : byte
 {
     // Nothing separates the content on both sides, for example before the first child of a box.

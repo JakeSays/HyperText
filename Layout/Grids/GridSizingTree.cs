@@ -3,8 +3,8 @@ using HyperText.Layout.Boxes;
 
 namespace HyperText.Layout.Grids;
 
-// A grid with all of its subgrids, while it looks for the sizes of the tracks. Only the outermost grid can do this, because the items of a
-// subgrid also change the sizes of the tracks around it.
+// A grid with all of its subgrids, while it looks for the sizes of the tracks. Only the outermost
+// grid can do this, because the items of a subgrid also change the sizes of the tracks around it.
 internal sealed class GridSizingTree
 {
     private readonly Dictionary<LayoutBox, GridSizingNode> _nodes = [];

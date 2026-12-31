@@ -7,14 +7,16 @@ namespace HyperText.Dom.Events;
 public sealed class DataTransfer
 {
     private const string PlainText = "text/plain";
-    private const string AddressList = "text/uri-list";
+    private const string UriList = "text/uri-list";
     private const string FilesType = "Files";
-    private const char AddressCommentMark = '#';
+    private const char UriCommentMark = '#';
 
     /// <summary>The effect of dropping the content at the current place.</summary>
     public DropEffect DropEffect { get; set; }
 
-    /// <summary>What the source allows. After the start of the drag, setting the value does nothing.</summary>
+    /// <summary>
+    /// What the source allows. After the start of the drag, setting the value does nothing.
+    /// </summary>
     public AllowedDropEffects AllowedEffects
     {
         get;
@@ -58,7 +60,9 @@ public sealed class DataTransfer
         }
     }
 
-    /// <summary>All files. While the content is still over the document, the list is empty.</summary>
+    /// <summary>
+    /// All files. While the content is still over the document, the list is empty.
+    /// </summary>
     public ImmutableArray<HostFile> Files
     {
         get
@@ -76,7 +80,9 @@ public sealed class DataTransfer
         }
     }
 
-    /// <summary>The element whose picture follows the pointer, or null for the usual picture.</summary>
+    /// <summary>
+    /// The element whose picture follows the pointer, or null for the usual picture.
+    /// </summary>
     public Element? DragImage { get; private set; }
 
     /// <summary>The horizontal place of the pointer in the picture.</summary>
@@ -99,20 +105,27 @@ public sealed class DataTransfer
 
     /// <summary>Returns the text in one format.</summary>
     /// <param name="format">
-    /// The media type, <c>text</c> for plain text, or <c>url</c> for the first address of a list of addresses.
+    /// The media type, <c>text</c> for plain text, or <c>url</c> for the first URI of a list of
+    /// URIs.
     /// </param>
-    /// <returns>The text, or an empty string if the content lacks this format or is still over the document.</returns>
+    /// <returns>
+    /// The text, or an empty string if the content lacks this format or is still over the document.
+    /// </returns>
     public string GetData(string format)
     {
         var name = AsciiLetters.ToLower(format);
         var text = Items.FindText(GetMediaType(name))?.GetText() ?? "";
         return name is "url"
-            ? FindFirstAddress(text)
+            ? FindFirstUri(text)
             : text;
     }
 
-    /// <summary>Sets the text in one format. If the content cannot be changed anymore, nothing happens.</summary>
-    /// <param name="format">The media type, <c>text</c> for plain text, or <c>url</c> for an address.</param>
+    /// <summary>
+    /// Sets the text in one format. If the content cannot be changed anymore, nothing happens.
+    /// </summary>
+    /// <param name="format">
+    /// The media type, <c>text</c> for plain text, or <c>url</c> for a URI.
+    /// </param>
     /// <param name="data">The text.</param>
     public void SetData(string format, string data)
     {
@@ -126,8 +139,12 @@ public sealed class DataTransfer
         Items.Add(data, mediaType);
     }
 
-    /// <summary>Removes texts, but not files. If the content cannot be changed anymore, nothing happens.</summary>
-    /// <param name="format">The format as for <see cref="SetData" />, or null for all formats.</param>
+    /// <summary>
+    /// Removes texts, but not files. If the content cannot be changed anymore, nothing happens.
+    /// </summary>
+    /// <param name="format">
+    /// The format as for <see cref="SetData" />, or null for all formats.
+    /// </param>
     public void ClearData(string? format = null)
     {
         if (!IsChangeable)
@@ -141,7 +158,9 @@ public sealed class DataTransfer
         Items.RemoveTexts(mediaType);
     }
 
-    /// <summary>Chooses the picture that follows the pointer. After the start of the drag, nothing happens.</summary>
+    /// <summary>
+    /// Chooses the picture that follows the pointer. After the start of the drag, nothing happens.
+    /// </summary>
     /// <param name="image">The element that is shown.</param>
     /// <param name="x">The horizontal place of the pointer in the picture.</param>
     /// <param name="y">The vertical place of the pointer in the picture.</param>
@@ -160,19 +179,19 @@ public sealed class DataTransfer
         return lowercaseFormat switch
         {
             "text" => PlainText,
-            "url" => AddressList,
+            "url" => UriList,
             _ => lowercaseFormat,
         };
     }
 
-    private static string FindFirstAddress(string list)
+    private static string FindFirstUri(string list)
     {
         foreach (var line in list.AsSpan().EnumerateLines())
         {
-            var address = line.Trim();
-            if (!address.IsEmpty && address[0] is not AddressCommentMark)
+            var uri = line.Trim();
+            if (!uri.IsEmpty && uri[0] is not UriCommentMark)
             {
-                return address.ToString();
+                return uri.ToString();
             }
         }
 

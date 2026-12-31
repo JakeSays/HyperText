@@ -6,8 +6,8 @@ using HyperText.Style.Rules;
 
 namespace HyperText.Style.Cascade;
 
-// The variables of a function from an "@function" rule while a value uses it. A value is null if it is not valid, and then hides a variable with
-// the same name outside of the function.
+// The variables of a function from an "@function" rule while a value uses it. A value is null if it
+// is not valid, and then hides a variable with the same name outside of the function.
 internal sealed class FunctionCall
 {
     public ScopedFunction Function { get; }
@@ -22,7 +22,8 @@ internal sealed class FunctionCall
 
     public Dictionary<string, SubstitutedText?> Variables { get; } = new(StringComparer.Ordinal);
 
-    // A default value of a parameter does not see the later parameters, but these hide variables outside of the function anyway.
+    // A default value of a parameter does not see the later parameters, but these hide variables
+    // outside of the function anyway.
     public FunctionCall(ScopedFunction function, FunctionCall? outer)
     {
         Function = function;

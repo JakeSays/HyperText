@@ -6,19 +6,19 @@
 using System.Numerics;
 using HyperText.Css;
 using HyperText.Css.Values;
+using HyperText.Layout.Backgrounds;
 using HyperText.Layout.Geometry;
 using HyperText.Layout.Styles;
-using HyperText.Painting.Backgrounds;
 using HyperText.Painting.Boxes;
 using HyperText.Painting.Display;
-using HyperText.Painting.Geometry;
 using HyperText.Painting.Svg;
 using HyperText.Style;
 using HyperText.Style.Values;
 
 namespace HyperText.Painting.Filters;
 
-// Creates the calculation for the property "-webkit-box-reflect". It shows the finished box a second time beside it, as in a mirror.
+// Creates the calculation for the property "-webkit-box-reflect". It shows the finished box a
+// second time beside it, as in a mirror.
 internal static class ReflectionFactory
 {
     public static bool HasReflection(ComputedStyle style)
@@ -26,8 +26,9 @@ internal static class ReflectionFactory
         return style.Rare.WebkitBoxReflect is CssListValue;
     }
 
-    // The coordinates start at the corner of the box on whole pixels. The input is the box with its other filters, or null for the box itself.
-    public static PaintFilter? Create(SvgScene scene, ComputedStyle style, BackgroundArea area, PaintFilter? input)
+    // The coordinates start at the corner of the box on whole pixels. The input is the box with its
+    // other filters, or null for the box itself.
+    public static PaintFilter? Create(SvgPaintScene scene, ComputedStyle style, BackgroundArea area, PaintFilter? input)
     {
         if (style.Rare.WebkitBoxReflect is not CssListValue { Values: [CssKeywordValue side, var distance, .. var masks] })
         {
@@ -57,7 +58,7 @@ internal static class ReflectionFactory
     }
 
     // Only the places are visible where the mask has a color.
-    private static PaintFilter AddMask(SvgScene scene, ComputedStyle style, BorderImage image, BackgroundArea area, PaintFilter? input)
+    private static PaintFilter AddMask(SvgPaintScene scene, ComputedStyle style, BorderImage image, BackgroundArea area, PaintFilter? input)
     {
         var rect = new PhysicalRect(default, area.PaintRect.Size);
         var list = new DisplayListBuilder(scene.Limits);

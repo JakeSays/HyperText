@@ -9,7 +9,8 @@ namespace HyperText.MailDownloader;
 // Downloads messages over one connection, and connects again when the connection is lost.
 internal sealed class DownloadWorker
 {
-    // After this many failures in a row the server is failing on purpose, usually because of a limit.
+    // After this many failures in a row the server is failing on purpose, usually because of a
+    // limit.
     private const int MaximumConsecutiveFailures = 3;
 
     private static readonly TimeSpan ReconnectDelay = TimeSpan.FromSeconds(5);
@@ -37,8 +38,8 @@ internal sealed class DownloadWorker
             }
             catch (AuthenticationException exception)
             {
-                // The mailbox was listed with the same token, so the server is limiting the number of
-                // connections. The other workers continue.
+                // The mailbox was listed with the same token, so the server is limiting the number
+                // of connections. The other workers continue.
                 _downloader.ReportConnectionProblem(exception.Message);
                 return;
             }
@@ -86,8 +87,8 @@ internal sealed class DownloadWorker
     {
         var folder = await connection.OpenFolder(message.FolderName);
 
-        // An empty section name is the whole message. The raw bytes are kept, because the parser tests
-        // need the original encoding and line breaks.
+        // An empty section name is the whole message. The raw bytes are kept, because the parser
+        // tests need the original encoding and line breaks.
         await using var content = await folder.GetStreamAsync(message.UniqueId, "", CancellationToken.None);
         await _store.Save(message.Name, content);
         _consecutiveFailures = 0;

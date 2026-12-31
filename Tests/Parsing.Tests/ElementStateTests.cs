@@ -32,7 +32,8 @@ public sealed class ElementStateTests
         Assert.Equal(expected, Describe(fragment));
     }
 
-    // The template is separate, but its own elements belong together. The same is true for a shadow tree.
+    // The template is separate, but its own elements belong together. The same is true for a shadow
+    // tree.
     [Fact]
     public void EachTreeHasItsOwnStates()
     {

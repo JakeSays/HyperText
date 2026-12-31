@@ -5,8 +5,9 @@ using HyperText.Idl.Semantics;
 
 namespace HyperText.CodeGenerator;
 
-// Turns the attributes of SVG interfaces into C# properties. In the interfaces, their types are objects such as
-// SVGAnimatedLength, and in C#, they are values. The getters and setters call the methods of SvgElement.
+// Turns the attributes of SVG interfaces into C# properties. In the interfaces, their types are
+// objects such as SVGAnimatedLength, and in C#, they are values. The getters and setters call the
+// methods of SvgElement.
 internal sealed class SvgPropertyFactory
 {
     private const string AnimatedPrefix = "SVGAnimated";
@@ -80,7 +81,7 @@ internal sealed class SvgPropertyFactory
 
     private static ReflectedProperty CreateText(string name, string attribute)
     {
-        // An address can also be in the attribute xlink:href.
+        // A URI can also be in the attribute xlink:href.
         return attribute is LinkAttribute
             ? new ReflectedProperty("string", name, "The text of the <c>href</c> or <c>xlink:href</c> attribute, or an empty string.", "LinkText ?? \"\"", "ChangeLinkText(value)")
             : new ReflectedProperty("string", name, $"The <c>{attribute}</c> attribute, or an empty string.", $"GetText(\"{attribute}\")", $"SetText(\"{attribute}\", value)");

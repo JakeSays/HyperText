@@ -10,18 +10,20 @@ internal sealed class ElementStyle : NodeRenderingData
 {
     public ComputedStyle Style { get; }
 
-    // The style that a box inside of the element relates to. It is another one than that of the element for
-    // "display: contents".
+    // The style that a box inside of the element relates to. It is another one than that of the
+    // element for "display: contents".
     public ComputedStyle LayoutStyle { get; }
 
-    // The style of an absolute box with its place beside an anchor, which only the layout finds out, or null for the usual one
+    // The style of an absolute box with its place beside an anchor, which only the layout finds
+    // out, or null for the usual one
     public ComputedStyle? PositionStyle { get; set; }
 
     // What children get from declarations such as "top: inherit"
     public ComputedStyle InheritedStyle => PositionStyle ?? Style;
 
-    // The style at the end of all transitions, including those of the elements around this one. Usually, it is the same object. Children compare it
-    // with their earlier one to find out whether they need transitions of their own.
+    // The style at the end of all transitions, including those of the elements around this one.
+    // Usually, it is the same object. Children compare it with their earlier one to find out
+    // whether they need transitions of their own.
     public ComputedStyle FinalStyle { get; private set; }
 
     // The styles of parts such as "::before", if a style sheet contains rules for them.
@@ -47,7 +49,7 @@ internal sealed class ElementStyle : NodeRenderingData
         PseudoElements = pseudoElements;
     }
 
-    // Tells the layout that a node has changed, and therefore everything around it.
+    // Marks the layout of a node and of everything around it as outdated.
     public static void InvalidateLayout(Node? start)
     {
         for (var node = start; node is not null; node = node.ParentOrHost)
@@ -59,7 +61,8 @@ internal sealed class ElementStyle : NodeRenderingData
         }
     }
 
-    // The owner is the part around this one, for example in "::before::marker". It is null for a part of the element itself.
+    // The owner is the part around this one, for example in "::before::marker". It is null for a
+    // part of the element itself.
     public ComputedStyle? FindPseudoElement(CssPseudoElement pseudoElement, CssPseudoElement? owner = null)
     {
         foreach (var item in PseudoElements)
@@ -101,7 +104,8 @@ internal sealed class ElementStyle : NodeRenderingData
         return null;
     }
 
-    // At its start, a transition does not change anything yet, so the other style is equal to this one. Only the end is another one.
+    // At its start, a transition does not change anything yet, so the other style is equal to this
+    // one. Only the end is another one.
     public void CopyFinalStyles(ElementStyle other)
     {
         FinalStyle = other.FinalStyle;

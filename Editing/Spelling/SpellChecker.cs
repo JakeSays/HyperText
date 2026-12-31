@@ -23,7 +23,8 @@ internal sealed class SpellChecker
     private readonly HashSet<string> _ignoredWords = [];
     private readonly int _maximumWordCount;
 
-    // The results so far, because most words are in a message several times. Beyond the limit, they start again.
+    // The results so far, because most words are in a message several times. Beyond the limit, they
+    // start again.
     private readonly Dictionary<string, bool> _results = [];
 
     // The state of the words of the user that the results belong to
@@ -42,8 +43,8 @@ internal sealed class SpellChecker
         _maximumWordCount = maximumWordCount;
     }
 
-    // Loads the dictionaries of some languages. If the host does not choose any, the language of the system counts. The result is null if
-    // all of them lack a dictionary.
+    // Loads the dictionaries of some languages. If the host does not choose any, the language of
+    // the system counts. The result is null if all of them lack a dictionary.
     public static SpellChecker? Create(
         ImmutableArray<string> languages,
         ImmutableArray<string> folders,
@@ -104,7 +105,8 @@ internal sealed class SpellChecker
         _personalWords?.Add(word);
     }
 
-    // The most likely words for a misspelled one. This can last some time, so the caller should do it in the background.
+    // The most likely words for a misspelled one. This can last some time, so the caller should do
+    // it in the background.
     public List<string> Suggest(string word, int maximumCount, CancellationToken cancellationToken)
     {
         var suggestions = new List<Suggestion>();
@@ -155,7 +157,8 @@ internal sealed class SpellChecker
         }
     }
 
-    // The caller does this for the whole message after every key press, so a known word must not create any object.
+    // The caller does this for the whole message after every key press, so a known word must not
+    // create any object.
     private bool IsCorrect(ReadOnlySpan<char> word)
     {
         var personalWordCount = _personalWords?.WordCount ?? 0;

@@ -24,7 +24,8 @@ internal sealed partial class ColumnLayoutAlgorithm
         _ => HasColumnHeight,
     };
 
-    // Whether the height of the rows is known. The property "column-height" or a fixed height of the element defines it.
+    // Whether the height of the rows is known. The property "column-height" or a fixed height of
+    // the element defines it.
     private bool HasRowSize => HasColumnHeight || _remainingBlockSize > LayoutUnit.Zero;
 
     private LayoutUnit RowSize => HasColumnHeight
@@ -72,19 +73,22 @@ internal sealed partial class ColumnLayoutAlgorithm
         return WrapsColumns && !GetOffsetInRow(offset).IsZero;
     }
 
-    // Whether further columns are beside the element. On a page, the content rather continues on the next one, unless the element ends on this page.
+    // Whether further columns are beside the element. On a page, the content rather continues on
+    // the next one, unless the element ends on this page.
     private bool CanOverflow(bool isKnownToFit)
     {
         return !WrapsColumns && (!_isLimited || isKnownToFit);
     }
 
-    // Finds the first guess for the height of balanced columns. For that, all content is in one endless column.
+    // Finds the first guess for the height of balanced columns. For that, all content is in one
+    // endless column.
     private void BalanceColumns(ColumnLine line)
     {
         _spannerPath = null;
         while (!MeasureContent(line))
         {
-            // The content before the first known element with "column-span: all" was at the wrong place.
+            // The content before the first known element with "column-span: all" was at the wrong
+            // place.
         }
     }
 
@@ -101,7 +105,8 @@ internal sealed partial class ColumnLayoutAlgorithm
             var result = _content.LayoutPage(space, token, _spannerPath);
             if (forcedBreakCount < _columns.Count || CanOverflow(false))
             {
-                // The margins at the end count here, although they can disappear at the end of a column.
+                // The margins at the end count here, although they can disappear at the end of a
+                // column.
                 runs.Add(LayoutUnit.Max(result.Breaks!.BlockSize, result.Box.GetSize(_space.Direction).Block));
             }
 
@@ -112,7 +117,8 @@ internal sealed partial class ColumnLayoutAlgorithm
                 _spannerPath = path;
                 if (forcedBreakCount > 0 && isNew)
                 {
-                    // Something could be beside the element, because the layout did not know about it before.
+                    // Something could be beside the element, because the layout did not know about
+                    // it before.
                     return false;
                 }
 

@@ -2,7 +2,8 @@ namespace HyperText.Dom;
 
 /// <summary>An attribute in the form of a node, for code that works with nodes only.</summary>
 /// <remarks>
-/// An element creates such a node when code requests it. The values themselves are in <see cref="Element.Attributes" />.
+/// An element creates such a node when code requests it. The values themselves are in
+/// <see cref="Element.Attributes" />.
 /// </remarks>
 public sealed class AttributeNode : Node
 {

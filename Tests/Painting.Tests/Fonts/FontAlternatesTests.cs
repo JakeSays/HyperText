@@ -1,5 +1,5 @@
 using System.Linq;
-using HyperText.Painting.Fonts.Web;
+using HyperText.Fonts.Web;
 using HyperText.Style.Selectors;
 using Xunit;
 

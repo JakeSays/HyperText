@@ -1,6 +1,9 @@
 namespace HyperText.Dom.Events;
 
-/// <summary>An event of the keyboard, the mouse or a touch screen, together with the state of the modifier keys.</summary>
+/// <summary>
+/// An event of the keyboard, the mouse or a touch screen, together with the state of the modifier
+/// keys.
+/// </summary>
 public abstract class InputDeviceEvent : UiEvent
 {
     /// <summary>The modifier keys that were pressed or locked.</summary>
@@ -24,7 +27,9 @@ public abstract class InputDeviceEvent : UiEvent
         Modifiers = options?.Modifiers ?? EventModifiers.None;
     }
 
-    /// <summary>Checks the state of a modifier key by the name that the UI Events standard defines.</summary>
+    /// <summary>
+    /// Checks the state of a modifier key by the name that the UI Events standard defines.
+    /// </summary>
     /// <param name="keyName">The name, such as <c>Control</c> or <c>CapsLock</c>.</param>
     /// <returns>Whether the key was pressed or locked. False for any other name.</returns>
     public bool GetModifierState(string keyName)

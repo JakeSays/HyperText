@@ -1,7 +1,8 @@
 using System;
 using System.Numerics;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Gradients;
 using HyperText.Painting.Display;
-using HyperText.Painting.Geometry;
 using SkiaSharp;
 
 namespace HyperText.Painting.Skia;
@@ -9,7 +10,8 @@ namespace HyperText.Painting.Skia;
 // Creates the shaders for gradients and repeated images.
 internal static class SkiaShaders
 {
-    // The angle between the start of a gradient in CSS, which is at the top, and in Skia, where it is on the right.
+    // The angle between the start of a gradient in CSS, which is at the top, and in Skia, where it
+    // is on the right.
     private const float QuarterTurn = 90;
 
     // The origin is the corner of the area at the top left.
@@ -49,7 +51,8 @@ internal static class SkiaShaders
 
         using var colorSpace = SKColorSpace.CreateSrgb();
 
-        // Skia does not create a gradient with an extent of zero. Only the last color is visible then.
+        // Skia does not create a gradient with an extent of zero. Only the last color is visible
+        // then.
         return CreateGradient(gradient, matrix, colors, colorSpace, positions) ?? SKShader.CreateColor(colors[^1], colorSpace);
     }
 
@@ -167,7 +170,8 @@ internal static class SkiaShaders
             FindTileBounds(pattern, source));
     }
 
-    // The steps of a drawing do not have a resolution, so the recording has the size of the tile on the screen.
+    // The steps of a drawing do not have a resolution, so the recording has the size of the tile on
+    // the screen.
     private static SKShader CreateDrawnPattern(PatternFill pattern, DrawnImage drawn)
     {
         var tile = pattern.Tile;

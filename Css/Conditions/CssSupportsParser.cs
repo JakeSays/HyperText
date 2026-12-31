@@ -11,7 +11,8 @@ using HyperText.Css.Syntax;
 
 namespace HyperText.Css.Conditions;
 
-// Reads the condition of "@supports" and finds out whether it is true. The result is null if there is an error.
+// Reads the condition of "@supports" and finds out whether it is true. The result is null if there
+// is an error.
 internal sealed class CssSupportsParser
 {
     private readonly CssTokenStream _stream;
@@ -33,7 +34,8 @@ internal sealed class CssSupportsParser
         return ReadCondition();
     }
 
-    // Reads a declaration such as "display: grid". The result is true if the property has this value.
+    // Reads a declaration such as "display: grid". The result is true if the property has this
+    // value.
     public bool ReadDeclaration()
     {
         if (_stream.Peek().Kind is not CssTokenKind.Identifier)
@@ -115,7 +117,8 @@ internal sealed class CssSupportsParser
         };
     }
 
-    // Reads the content of parentheses or a function. If the result is false, the stream is at the start again.
+    // Reads the content of parentheses or a function. If the result is false, the stream is at the
+    // start again.
     private bool ReadBlock(Func<bool> read)
     {
         using (var block = _stream.EnterTentativeBlock())

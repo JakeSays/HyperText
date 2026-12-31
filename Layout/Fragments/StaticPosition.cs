@@ -3,7 +3,8 @@ using HyperText.Layout.Geometry;
 
 namespace HyperText.Layout.Fragments;
 
-// The place where an absolute box would be if it was not absolute. It counts if the style does not define a place.
+// The place where an absolute box would be if it was not absolute. It counts if the style does not
+// define a place.
 internal readonly struct StaticPosition
 {
     public LogicalOffset Offset { get; }
@@ -12,7 +13,8 @@ internal readonly struct StaticPosition
 
     public StaticEdge BlockEdge { get; }
 
-    // Whether the property "align-self" moves the box along the lines, as in a flexbox with a column
+    // Whether the property "align-self" moves the box along the lines, as in a flexbox with a
+    // column
     public bool IsAlignedInline { get; }
 
     public StaticPosition(

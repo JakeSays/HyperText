@@ -30,8 +30,9 @@ internal sealed class InlineContent
 {
     private const char NoBreakSpace = '\u00A0';
 
-    // Only for the first line: the usual content of the block, the styles of the elements that the line changes, and the place of each character
-    // in the usual text. The last one is null if both texts have the same length.
+    // Only for the first line: the usual content of the block, the styles of the elements that the
+    // line changes, and the place of each character in the usual text. The last one is null if both
+    // texts have the same length.
     private readonly InlineContent? _usualContent;
     private readonly Dictionary<LayoutNode, ComputedStyle>? _lineStyles;
     private readonly int[]? _origins;
@@ -51,20 +52,24 @@ internal sealed class InlineContent
     // The style of the lines. This is that of the block, or that of "::first-line".
     public ComputedStyle Style { get; }
 
-    // The same content with the styles of the first line, or null if this line looks like all others
+    // The same content with the styles of the first line, or null if this line looks like all
+    // others
     public InlineContent? FirstLine { get; private set; }
 
     public List<InlineItem> Items { get; }
 
     public string Text { get; }
 
-    // The text for finding the smallest useful width. An image cannot move to another line then, in some old documents.
+    // The text for finding the smallest useful width. An image cannot move to another line then, in
+    // some old documents.
     public string TextForMeasuring { get; }
 
-    // Whether images in a table cell stay beside each other, which is a rule for old documents only.
+    // Whether images in a table cell stay beside each other, which is a rule for old documents
+    // only.
     public bool KeepsImagesTogether { get; }
 
-    // Whether nothing but floating and absolute boxes is in the block. Then, the block does not have lines.
+    // Whether nothing but floating and absolute boxes is in the block. Then, the block does not
+    // have lines.
     public bool IsBlockLevel { get; }
 
     // Whether the order of the characters on the screen can differ from that in the text.
@@ -73,7 +78,8 @@ internal sealed class InlineContent
     // Whether each paragraph finds its direction from its text.
     public bool HasPlainTextDirection => Block.Style.Box.UnicodeBidi is CssValueKeyword.Plaintext;
 
-    // Whether an element has its edges in each of its lines, because of "box-decoration-break: clone".
+    // Whether an element has its edges in each of its lines, because of "box-decoration-break:
+    // clone".
     public bool HasClonedEdges { get; }
 
     // Whether the first line contains a letter with the property "initial-letter".
@@ -88,7 +94,8 @@ internal sealed class InlineContent
     // The direction of the first paragraph
     public bool IsRightToLeft { get; private set; }
 
-    // The lines of the last layout, or else those from before the last change of the text. Only a tree that keeps its boxes has them.
+    // The lines of the last layout, or else those from before the last change of the text. Only a
+    // tree that keeps its boxes has them.
     public FinishedLines? FinishedLines
     {
         get => _finishedLines ?? _previous?._finishedLines;
@@ -102,7 +109,8 @@ internal sealed class InlineContent
     // The lines from earlier attempts to find the height of columns
     public LineCache LineCache => _lineCache ??= new LineCache();
 
-    // Where the characters come from. Only the selection and the like need this, so it does not exist before.
+    // Where the characters come from. Only the selection and the like need this, so it does not
+    // exist before.
     public TextMap Map => _map ??= CreateMap();
 
     public InlineContent(LayoutBlock block)
@@ -131,7 +139,8 @@ internal sealed class InlineContent
         }
     }
 
-    // Creates the content for the first line. As in Chrome, "text-transform" changes the whole text, even if elements in it have another value.
+    // Creates the content for the first line. As in Chrome, "text-transform" changes the whole
+    // text, even if elements in it have another value.
     private InlineContent(InlineContent usualContent, ComputedStyle style)
     {
         _usualContent = usualContent;
@@ -172,7 +181,7 @@ internal sealed class InlineContent
         return map.Build();
     }
 
-    // Lays out the next line. The context tells where it starts.
+    // Lays out the next line. The context contains its start.
     public LayoutResult LayoutLine(ConstraintSpace space, LineLayoutContext context)
     {
         Prepare();
@@ -199,7 +208,8 @@ internal sealed class InlineContent
         return FindOpenTags(0, endItem);
     }
 
-    // The same, but the tags before the start are not included. That has to be outside of all elements that end later.
+    // The same, but the tags before the start are not included. That has to be outside of all
+    // elements that end later.
     public List<InlineItem> FindOpenTags(int startItem, int endItem)
     {
         var openTags = new List<InlineItem>();
@@ -278,7 +288,8 @@ internal sealed class InlineContent
         return new InlinePosition(usualPosition.Item, FindCharacter(_origins, usualPosition.Text));
     }
 
-    // The first character that comes from the given place or from one after it, or a negative number
+    // The first character that comes from the given place or from one after it, or a negative
+    // number
     private static int FindCharacter(int[] origins, int usualCharacter)
     {
         for (var i = 0; i < origins.Length; i++)
@@ -314,7 +325,8 @@ internal sealed class InlineContent
         }
     }
 
-    // A line can also end between two characters that stand for the same one, such as "SS" for "ß". The next line then starts after it.
+    // A line can also end between two characters that stand for the same one, such as "SS" for "ß".
+    // The next line then starts after it.
     private int GetUsualCharacter(int character)
     {
         if (_origins is null)
@@ -332,7 +344,8 @@ internal sealed class InlineContent
 
     private List<InlineItem> CreateLineItems(List<InlineItem> usualItems, Dictionary<LayoutNode, ComputedStyle> lineStyles)
     {
-        // The elements around the current place, with their style in the line, or null if the line does not change it
+        // The elements around the current place, with their style in the line, or null if the line
+        // does not change it
         var styles = new Stack<ComputedStyle?>();
         styles.Push(Style);
         var items = new List<InlineItem>(usualItems.Count);
@@ -386,7 +399,8 @@ internal sealed class InlineContent
         return FindPosition(new InlinePosition(0, usualCharacter)).Text;
     }
 
-    // The texts remember their last content. This also works for an anonymous block, which is a new object in every tree.
+    // The texts remember their last content. This also works for an anonymous block, which is a new
+    // object in every tree.
     private void ReplacePrevious()
     {
         foreach (var item in Items)
@@ -413,7 +427,8 @@ internal sealed class InlineContent
         return text.ToString();
     }
 
-    // Finds the glyphs of all texts and their direction. The other methods do this if it is necessary.
+    // Finds the glyphs of all texts and their direction. The other methods do this if it is
+    // necessary.
     public void Prepare()
     {
         if (_isPrepared)
@@ -451,7 +466,8 @@ internal sealed class InlineContent
             ? null
             : Block.Style.Direction.IsRightToLeft;
 
-        // Floating and absolute boxes are not a part of the text, but have an influence on its direction.
+        // Floating and absolute boxes are not a part of the text, but have an influence on its
+        // direction.
         var text = new StringBuilder(Text);
         var boxCount = 0;
         foreach (var item in Items)
@@ -486,7 +502,8 @@ internal sealed class InlineContent
 
             if (item.Length == 0)
             {
-                // An end tag belongs to the text before it, and everything else to the text after it.
+                // An end tag belongs to the text before it, and everything else to the text after
+                // it.
                 if (item.Kind is InlineItemKind.CloseTag && i > 0)
                 {
                     item.BidiLevel = Items[i - 1].BidiLevel;

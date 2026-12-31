@@ -9,7 +9,8 @@ using HyperText.Editing.Tables;
 
 namespace HyperText.Editing.Formats;
 
-// Changes the look of characters. Only text that does not have it yet changes, judged by its computed style.
+// Changes the look of characters. Only text that does not have it yet changes, judged by its
+// computed style.
 internal sealed class FormatEditor
 {
     private readonly EditSession _session;
@@ -21,7 +22,8 @@ internal sealed class FormatEditor
         _session = session;
     }
 
-    // Sets a format for the selected text, or removes the format if the value is null. The selection stays.
+    // Sets a format for the selected text, or removes the format if the value is null. The
+    // selection stays.
     public void Apply(CharacterFormat format, string? value)
     {
         if (_session.IsCollapsed)
@@ -69,7 +71,8 @@ internal sealed class FormatEditor
         Complete(leaves);
     }
 
-    // The links around some leaves get the usual look of a link, unless they also contain other text.
+    // The links around some leaves get the usual look of a link, unless they also contain other
+    // text.
     private void ResetLinks(List<Node> leaves)
     {
         var selected = new HashSet<Node>(leaves);
@@ -156,8 +159,9 @@ internal sealed class FormatEditor
         return _session.Paragraphs.FindLeaves(_session.Start, _session.End);
     }
 
-    // Removes the format from the elements around some texts. The rest of the content of these elements keeps its look, except for
-    // the selected leaves. The usual look of an element can stay.
+    // Removes the format from the elements around some texts. The rest of the content of these
+    // elements keeps its look, except for the selected leaves. The usual look of an element can
+    // stay.
     private void RemoveSetters(CharacterFormat format, List<Node> leaves, List<Node>? selectedLeaves = null, bool keepsUsualLook = false)
     {
         var setters = new List<Element>();
@@ -222,7 +226,8 @@ internal sealed class FormatEditor
         setters.ForEach(setter => format.RemoveFrom(Tree, setter));
     }
 
-    // A style sheet can also set other formats for the elements that disappear, or for those that replace them.
+    // A style sheet can also set other formats for the elements that disappear, or for those that
+    // replace them.
     private Dictionary<CharacterFormat, List<FormattedLeaf>> FindOtherFormats(CharacterFormat format, List<Element> setters)
     {
         var values = new Dictionary<CharacterFormat, List<FormattedLeaf>>();
@@ -321,7 +326,8 @@ internal sealed class FormatEditor
             element.Remove();
             if (!hasFont)
             {
-                // A rule of a style sheet can set a font for the new element, and only this element itself can prevent that.
+                // A rule of a style sheet can set a font for the new element, and only this element
+                // itself can prevent that.
                 InheritedFormat.Font.Complete(Tree, replacement, null);
             }
         }
@@ -371,8 +377,9 @@ internal sealed class FormatEditor
         }
     }
 
-    // The usual size depends on the font. It is smaller in preformatted text, so a new element can also change the size of texts that are in
-    // another font there. The result is empty for messages that do not have rules, because only a rule leads to this.
+    // The usual size depends on the font. It is smaller in preformatted text, so a new element can
+    // also change the size of texts that are in another font there. The result is empty for
+    // messages that do not have rules, because only a rule leads to this.
     private List<FormattedLeaf> FindInnerSizes(CharacterFormat format, List<Node> nodes)
     {
         var sizes = new List<FormattedLeaf>();
@@ -536,8 +543,8 @@ internal sealed class FormatEditor
         _session.Select(start, end);
         if (_session.FindCells() is { } cells)
         {
-            // One end was outside of the table, and has to stay there. Otherwise, more cells would be selected than before. The texts with the ends can be
-            // parts of others now.
+            // One end was outside of the table, and has to stay there. Otherwise, more cells would
+            // be selected than before. The texts with the ends can be parts of others now.
             var outerStart = joiner.FindNewPosition(oldStart);
             var outerEnd = joiner.FindNewPosition(oldEnd);
             var newStart = IsOutside(cells, outerStart)

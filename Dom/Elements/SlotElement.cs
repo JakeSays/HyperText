@@ -17,7 +17,8 @@ public sealed partial class SlotElement
     private WeakList<Node>? _manualNodes;
 
     /// <summary>
-    /// The children of the host that this slot displays. If there are none, the slot displays its own children instead.
+    /// The children of the host that this slot displays. If there are none, the slot displays its
+    /// own children instead.
     /// </summary>
     public ImmutableArray<Node> AssignedNodes => FindAssignment() is { } assignment
         ? assignment.GetNodes(this)
@@ -31,8 +32,8 @@ public sealed partial class SlotElement
     internal bool HasAssignedNodes => FindAssignment() is { } assignment && assignment.HasNodes(this);
 
     /// <summary>
-    /// Lists what the slot finally displays: the assigned nodes, or its own children if there are none. In place of
-    /// another slot, the list contains the nodes that this one displays.
+    /// Lists what the slot finally displays: the assigned nodes, or its own children if there are
+    /// none. In place of another slot, the list contains the nodes that this one displays.
     /// </summary>
     /// <returns>The elements and texts, or nothing if the slot is not in a shadow tree.</returns>
     public ImmutableArray<Node> GetFlattenedNodes()
@@ -71,7 +72,10 @@ public sealed partial class SlotElement
         return nodes.DrainToImmutable();
     }
 
-    /// <summary>Lists the elements that the slot finally displays, as <see cref="GetFlattenedNodes" /> does for all nodes.</summary>
+    /// <summary>
+    /// Lists the elements that the slot finally displays, as <see cref="GetFlattenedNodes" /> does
+    /// for all nodes.
+    /// </summary>
     /// <returns>The elements.</returns>
     public ImmutableArray<Element> GetFlattenedElements()
     {
@@ -82,8 +86,12 @@ public sealed partial class SlotElement
     /// Chooses the nodes that this slot displays. This only matters in a shadow tree with
     /// <see cref="SlotAssignmentMode.Manual" />, and only for nodes that are children of its host.
     /// </summary>
-    /// <param name="nodes">Elements and texts, which replace the former choice. Other slots lose them.</param>
-    /// <exception cref="ArgumentException">One of the nodes is neither an element nor a text.</exception>
+    /// <param name="nodes">
+    /// Elements and texts, which replace the former choice. Other slots lose them.
+    /// </param>
+    /// <exception cref="ArgumentException">
+    /// One of the nodes is neither an element nor a text.
+    /// </exception>
     public void Assign(params ReadOnlySpan<Node> nodes)
     {
         foreach (var node in nodes)

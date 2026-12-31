@@ -79,8 +79,8 @@ internal sealed class PositionFallback : IEquatable<PositionFallback>
         return new PositionFallback(name, tree, changes.DrainToImmutable(), null);
     }
 
-    // Whether this is the position of a condition such as "fallback: flip-block". The directions are those of the container and of the box itself. The
-    // tree of a name does not matter.
+    // Whether this is the position of a condition such as "fallback: flip-block". The directions
+    // are those of the container and of the box itself. The tree of a name does not matter.
     public bool Matches(PositionFallback condition, CssWritingDirection container, CssWritingDirection self)
     {
         if (Area is not null && condition.Area is not null)

@@ -15,7 +15,8 @@ namespace HyperText.Controls.Viewer;
 // Choosing files and colors
 public sealed partial class HtmlViewer
 {
-    // Whether the dialog box for files is open. Some systems let the user go on in the window in the meantime.
+    // Whether the dialog box for files is open. Some systems let the user go on in the window in
+    // the meantime.
     private bool _isChoosingFiles;
 
     private ColorPopup? _colorPopup;

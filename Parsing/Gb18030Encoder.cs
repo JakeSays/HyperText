@@ -11,7 +11,8 @@ internal sealed class Gb18030Encoder : CharacterEncoder
     private const int EuroSign = 0x20AC;
     private const int EuroByte = 0x80;
 
-    // The standard leaves this one out, because the decoder produces another character for its bytes.
+    // The standard leaves this one out, because the decoder produces another character for its
+    // bytes.
     private const int ExcludedCharacter = 0xE5E5;
 
     private static readonly Lazy<EncodingPositions> Positions = new(() => new EncodingPositions(EncodingIndex.Gb18030));
@@ -61,7 +62,8 @@ internal sealed class Gb18030Encoder : CharacterEncoder
         return true;
     }
 
-    // Older versions of the encoding used private characters for these pairs. Text with them has to stay the same.
+    // Older versions of the encoding used private characters for these pairs. Text with them has to
+    // stay the same.
     private static int? FindFormerPair(Rune character)
     {
         return character.Value switch

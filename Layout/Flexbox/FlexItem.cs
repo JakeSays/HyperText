@@ -11,7 +11,8 @@ using HyperText.Layout.Geometry;
 
 namespace HyperText.Layout.Flexbox;
 
-// A child of a flexbox during the layout. The "main" size is along the line, and the "cross" size the other one.
+// A child of a flexbox during the layout. The "main" size is along the line, and the "cross" size
+// the other one.
 internal sealed class FlexItem
 {
     private readonly FlexItemMeasurer _measurer;
@@ -23,7 +24,8 @@ internal sealed class FlexItem
 
     public float Shrink { get; }
 
-    // The size before the distribution of the free space. It does not contain the border and the padding.
+    // The size before the distribution of the free space. It does not contain the border and the
+    // padding.
     public LayoutUnit BaseSize { get; }
 
     // The base size within the limits of the style
@@ -31,7 +33,8 @@ internal sealed class FlexItem
 
     public MinMaxSizes Limits { get; }
 
-    // The largest width of the content. Only the measurement of a flexbox with several columns needs it.
+    // The largest width of the content. Only the measurement of a flexbox with several columns
+    // needs it.
     public LayoutUnit? MaximumContribution { get; }
 
     // Automatic margins are zero.

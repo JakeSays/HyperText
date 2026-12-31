@@ -1,6 +1,8 @@
 namespace HyperText.Dom.Svg;
 
-/// <summary>Where an image is placed if its proportions are different from those of the available area.</summary>
+/// <summary>
+/// Where an image is placed if its proportions are different from those of the available area.
+/// </summary>
 public enum SvgAlignment
 {
     /// <summary><c>xMidYMid</c>: in the middle, which is the usual place.</summary>

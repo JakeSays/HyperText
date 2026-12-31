@@ -9,8 +9,8 @@ using HyperText.Layout.Ruby;
 
 namespace HyperText.Layout.Inline;
 
-// An element that needs a box in the line, because it has a border, for example. Only text from right to left can split the box
-// into several ones.
+// An element that needs a box in the line, because it has a border, for example. Only text from
+// right to left can split the box into several ones.
 internal sealed class LineBox
 {
     public InlineItem Item { get; }
@@ -26,7 +26,8 @@ internal sealed class LineBox
 
     public bool HasRightEdge { get; private set; }
 
-    // The sides are those of the line: the start of the block is above the letters, and the start of a line is on the left.
+    // The sides are those of the line: the start of the block is above the letters, and the start
+    // of a line is on the left.
     public BoxStrut Borders { get; private set; }
 
     public BoxStrut Padding { get; private set; }
@@ -79,7 +80,8 @@ internal sealed class LineBox
         ParentNumber = other.ParentNumber;
     }
 
-    // Collects the ruby columns that are completely in the element. An annotation can also be outside of the element with its base text.
+    // Collects the ruby columns that are completely in the element. An annotation can also be
+    // outside of the element with its base text.
     public void AddRubyColumns(List<PlacedRubyColumn> columns)
     {
         foreach (var column in columns)
@@ -92,7 +94,8 @@ internal sealed class LineBox
         }
     }
 
-    // Creates a box for another piece of the same element, to the right of this one. The right edge moves there.
+    // Creates a box for another piece of the same element, to the right of this one. The right edge
+    // moves there.
     public LineBox Split(int start, int end)
     {
         var borders = Borders;

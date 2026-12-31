@@ -58,7 +58,8 @@ internal sealed class XPathParser
     private readonly string _text;
     private readonly Func<string, string?>? _findNamespace;
 
-    // Parentheses, conditions and arguments inside of each other. The evaluation is recursive, so the stack limits them.
+    // Parentheses, conditions and arguments inside of each other. The evaluation is recursive, so
+    // the stack limits them.
     private readonly int _maximumDepth;
     private int _position;
     private int _depth;
@@ -318,7 +319,7 @@ internal sealed class XPathParser
         var localName = SkipText("*")
             ? null
             : ReadName("A name is missing after the prefix.");
-        return new XPathNodeTest(localName, true, FindNamespaceAddress(name));
+        return new XPathNodeTest(localName, true, FindNamespaceUri(name));
     }
 
     private XPathNodeTest ParseNodeTest(XPathNodeTestKind kind)
@@ -472,20 +473,20 @@ internal sealed class XPathParser
         return arguments.ToImmutable();
     }
 
-    private string? FindNamespaceAddress(string prefix)
+    private string? FindNamespaceUri(string prefix)
     {
-        var address = _findNamespace?.Invoke(prefix);
-        if (address is null)
+        var uri = _findNamespace?.Invoke(prefix);
+        if (uri is null)
         {
             // This prefix always has the same meaning.
             return prefix is "xml"
-                ? NamespaceAddresses.Xml
+                ? NamespaceUris.Xml
                 : throw new DomException(DomErrorKind.Namespace, $"The prefix '{prefix}' in the expression '{_text}' does not have a namespace.");
         }
 
-        return address is ""
+        return uri is ""
             ? null
-            : address;
+            : uri;
     }
 
     private XPathTerm RequireNodes(XPathTerm term)

@@ -7,16 +7,17 @@ using System;
 using System.Collections.Generic;
 using System.Numerics;
 using HyperText.Css;
+using HyperText.Layout.Borders;
 using HyperText.Layout.Geometry;
+using HyperText.Layout.Paths;
 using HyperText.Painting.Boxes;
 using HyperText.Painting.Display;
-using HyperText.Painting.Geometry;
-using HyperText.Painting.Skia;
 using HyperText.Style;
 
 namespace HyperText.Painting.Outlines;
 
-// Draws a single outline around several rectangles, for example around a link that continues in the next line.
+// Draws a single outline around several rectangles, for example around a link that continues in the
+// next line.
 internal sealed class JoinedOutlinePainter
 {
     private readonly DisplayListBuilder _list;
@@ -30,7 +31,8 @@ internal sealed class JoinedOutlinePainter
     private CssValueKeyword _lineStyle;
     private PaintColor _color;
 
-    // The rectangles are on whole pixels. The box is the first of them in its exact place, which matters for round corners.
+    // The rectangles are on whole pixels. The box is the first of them in its exact place, which
+    // matters for round corners.
     public JoinedOutlinePainter(DisplayListBuilder list, ComputedStyle style, List<PaintRect> rects, PhysicalRect box, int width, int distance)
     {
         _list = list;
@@ -125,8 +127,8 @@ internal sealed class JoinedOutlinePainter
         return BorderShapes.GetExpandedBorder(_style, _box, new EdgeWidths(_distance + distanceFromInside), BoxSides.All).Radii;
     }
 
-    // The second rectangle goes in the other direction, so everything inside of the path disappears. This also works where the edges of a
-    // thick line cross each other.
+    // The second rectangle goes in the other direction, so everything inside of the path
+    // disappears. This also works where the edges of a thick line cross each other.
     private void ClipOut(PaintPath path)
     {
         var builder = new PaintPathBuilder();
@@ -170,8 +172,8 @@ internal sealed class JoinedOutlinePainter
         }
 
         var path = CreateCenterPath(false);
-        var pattern = DashPattern.Create(_width, isDotted, (int)SkiaPaths.GetLength(path), true);
-        _list.DrawStroke(path, _color, new StrokeStyle(thickness, pattern));
+        var pattern = DashPattern.Create(_width, isDotted, (int)new PathMeasure(path).Length, true);
+        _list.DrawStroke(path, _color, DashPattern.CreateStroke(thickness, pattern));
     }
 
     // The outer half looks like the opposite of the inner one.
@@ -210,7 +212,8 @@ internal sealed class JoinedOutlinePainter
                 ? new RoundedContour(contour, radii, radii)
                 : null;
 
-            // With round corners, the cut starts at the corner of the outer edge, because the curves are longer there.
+            // With round corners, the cut starts at the corner of the outer edge, because the
+            // curves are longer there.
             var cutContour = _isRounded
                 ? _outerEdge.Contours[i]
                 : contour;
@@ -237,7 +240,8 @@ internal sealed class JoinedOutlinePainter
         }
     }
 
-    // An odd line is a bit wider, because its middle is not on a whole pixel. The clip cuts the rest.
+    // An odd line is a bit wider, because its middle is not on a whole pixel. The clip cuts the
+    // rest.
     private int FindThickness()
     {
         return _width % 2 == 0
@@ -245,7 +249,8 @@ internal sealed class JoinedOutlinePainter
             : _width + 2;
     }
 
-    // The distance between the inner edge and the middle. If the width is odd, one half is a pixel wider.
+    // The distance between the inner edge and the middle. If the width is odd, one half is a pixel
+    // wider.
     private int FindCenterDistance(bool prefersOutside)
     {
         return prefersOutside
@@ -270,7 +275,8 @@ internal sealed class JoinedOutlinePainter
         return center.Round(radii, radii);
     }
 
-    // Two sides meet at an angle of 45 degrees. The area has to be large enough for the round corners.
+    // Two sides meet at an angle of 45 degrees. The area has to be large enough for the round
+    // corners.
     private void ClipCorners(RightAngleContour contour, int index)
     {
         var start = contour.Corners[index];

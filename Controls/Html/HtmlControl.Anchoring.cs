@@ -7,8 +7,8 @@ using Vector = Avalonia.Vector;
 
 namespace HyperText.Controls.Html;
 
-// Keeps the text in its place while the message changes above it, for example because an image arrives, or because the zoom changes. The
-// container then scrolls by the same distance.
+// Keeps the text in its place while the message changes above it, for example because an image
+// arrives, or because the zoom changes. The container then scrolls by the same distance.
 public abstract partial class HtmlControl
 {
     // The page that the user sees, and its pixels of the screen for each unit of the control
@@ -18,10 +18,12 @@ public abstract partial class HtmlControl
     // What has to stay in its place, or null if the page has not changed since the last layout.
     private ScrollAnchor? _scrollAnchor;
 
-    // Renders the message for the current settings. This is the last moment to look at the previous page, because both use the same boxes.
+    // Renders the message for the current settings. This is the last moment to look at the previous
+    // page, because both use the same boxes.
     private RenderedPage RenderPage(LoadedDocument loadedDocument, PageSettings settings)
     {
-        // If an animation follows the scroll position, a correction of the position would move the animation again.
+        // If an animation follows the scroll position, a correction of the position would move the
+        // animation again.
         var isOutdated = !loadedDocument.IsUpToDate(settings) && !_isFollowingScroller;
         if (isOutdated && IsPageUpToDate)
         {
@@ -40,7 +42,8 @@ public abstract partial class HtmlControl
         }
     }
 
-    // At the start of the message, new content should push the rest down. The same is true if the user cannot see the message.
+    // At the start of the message, new content should push the rest down. The same is true if the
+    // user cannot see the message.
     private ScrollAnchor? FindScrollAnchor(RenderedPage page)
     {
         if (FindScroller(Orientation.Vertical) is not { } scroller || this.TranslatePoint(default, scroller) is not { } start)
@@ -61,7 +64,8 @@ public abstract partial class HtmlControl
             : null;
     }
 
-    // Runs after each layout of the window, because the container can only then scroll to all of the new content.
+    // Runs after each layout of the window, because the container can only then scroll to all of
+    // the new content.
     private void FollowScrollAnchor()
     {
         if (_scrollAnchor is not { } anchor)

@@ -42,7 +42,8 @@ public sealed class LineTests
     [InlineData("a[]b<div>c</div>", "a<div>[]b</div><div>c</div>")]
     [InlineData("a<table><tbody><tr><td>[]</td></tr></tbody></table>", "a<table><tbody><tr><td><br><div>[]<br></div></td></tr></tbody></table>")]
     [InlineData("<table><tbody><tr><td>a[]b</td></tr></tbody></table>", "<table><tbody><tr><td>a<div>[]b</div></td></tr></tbody></table>")]
-    // At the start of the first table, there is a new line before the table, unless something was selected.
+    // At the start of the first table, there is a new line before the table, unless something was
+    // selected.
     [InlineData("<table><tbody><tr><td>[]a</td></tr></tbody></table>", "<div>[]<br></div><table><tbody><tr><td>a</td></tr></tbody></table>")]
     [InlineData("<table><tbody><tr><td>[a]</td></tr></tbody></table>", "<table><tbody><tr><td><br><div>[]<br></div></td></tr></tbody></table>")]
     [InlineData("<div><div>a</div>b[]c</div>", "<div><div>a</div>b<div>[]c</div></div>")]

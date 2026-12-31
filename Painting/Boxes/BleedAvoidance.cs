@@ -1,7 +1,7 @@
 namespace HyperText.Painting.Boxes;
 
-// How to keep the background from shining through at the outside of round corners. Both have soft edges there, so a little of
-// the color below would remain visible.
+// How to keep the background from shining through at the outside of round corners. Both have soft
+// edges there, so a little of the color below would remain visible.
 internal enum BleedAvoidance : byte
 {
     None,

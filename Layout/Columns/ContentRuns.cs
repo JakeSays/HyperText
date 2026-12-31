@@ -8,8 +8,8 @@ using HyperText.Layout.Geometry;
 
 namespace HyperText.Layout.Columns;
 
-// The content of balanced columns, divided at the breaks that the style demands. The other breaks go to where the content is highest, which
-// results in a first guess for the height of the columns.
+// The content of balanced columns, divided at the breaks that the style demands. The other breaks
+// go to where the content is highest, which results in a first guess for the height of the columns.
 internal sealed class ContentRuns
 {
     // The highest columns come first.

@@ -58,7 +58,8 @@ public sealed class ShapeEffectTests
         Assert.Equal(page.GetElement("x"), PageHitTester.Find(page.Page, new Vector2(2, 20)).Element);
     }
 
-    // The corners of the margin are sharper than those of a line at the same distance from the border.
+    // The corners of the margin are sharper than those of a line at the same distance from the
+    // border.
     [Fact]
     public void MarginBoxHasSharperCorners()
     {

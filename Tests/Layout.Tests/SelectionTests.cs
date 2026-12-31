@@ -33,7 +33,8 @@ public sealed class SelectionTests
         Assert.True(differences.Count == 0, string.Join('\n', differences));
     }
 
-    // Each line contains a page, the searched text, whether its case matters, and the matches in Chrome.
+    // Each line contains a page, the searched text, whether its case matters, and the matches in
+    // Chrome.
     [Fact]
     public void MatchesAreThoseOfChrome()
     {
@@ -56,7 +57,8 @@ public sealed class SelectionTests
         Assert.True(differences.Count == 0, string.Join('\n', differences));
     }
 
-    // Chrome does not find some of these, and also finds hidden text. But only the text on the screen counts.
+    // Chrome does not find some of these, and also finds hidden text. But only the text on the
+    // screen counts.
     [Theory]
     [InlineData("<p>ab<span style=\"float: right\">x</span>cd</p>", "bc")]
     [InlineData("<p>ab<span style=\"position: absolute; top: 100px\">x</span>cd</p>", "bc")]
@@ -73,7 +75,8 @@ public sealed class SelectionTests
         Assert.Single(PageSearch.Find(PageText.Create(page.Tree, page.Fragment), text, false, CultureInfo.InvariantCulture));
     }
 
-    // The keyboard only has straight quotes, so they stand for the others, even if the case matters.
+    // The keyboard only has straight quotes, so they stand for the others, even if the case
+    // matters.
     [Theory]
     [InlineData("it\u2019s", "it's")]
     [InlineData("it's", "it\u2019s")]

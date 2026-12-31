@@ -4,8 +4,9 @@ using HyperText.Layout.Geometry;
 
 namespace HyperText.Layout.Anchors;
 
-// The place of an anchor. Transforms can turn its corners, but then only the area around them matters. As long as several boxes share the same space, the corners
-// can also be in front of the page or behind it.
+// The place of an anchor. Transforms can turn its corners, but then only the area around them
+// matters. As long as several boxes share the same space, the corners can also be in front of the
+// page or behind it.
 internal readonly struct AnchorArea
 {
     // The exact area of an anchor that is not transformed

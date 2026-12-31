@@ -11,7 +11,8 @@ using HyperText.Layout.Fragmentation;
 
 namespace HyperText.Layout.Flexbox;
 
-// Goes over the items of a flexbox on a page. Those that continue come first, and then those that did not start yet.
+// Goes over the items of a flexbox on a page. Those that continue come first, and then those that
+// did not start yet.
 internal sealed class FlexItemIterator
 {
     private readonly List<FlexPartLine> _lines;
@@ -66,7 +67,8 @@ internal sealed class FlexItemIterator
         }
     }
 
-    // The argument tells whether the last page ended before a whole line, which the token of its first item stands for.
+    // The argument is true if the last page ended before a whole line, which the token of its first
+    // item stands for.
     public bool MoveNext(bool brokeBeforeRow)
     {
         Token = null;
@@ -141,7 +143,8 @@ internal sealed class FlexItemIterator
     {
         if (!_isColumn && (ItemIndex != 0 || Token is not { IsBreakBefore: true } || !brokeBeforeRow))
         {
-            // All items of a line have started on the same page. Those that do not have a token are complete.
+            // All items of a line have started on the same page. Those that do not have a token are
+            // complete.
             _tokens = default;
             MoveToNextLine();
             return;

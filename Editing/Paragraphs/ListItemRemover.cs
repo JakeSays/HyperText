@@ -7,8 +7,8 @@ using HyperText.Editing.Formats;
 
 namespace HyperText.Editing.Paragraphs;
 
-// Turns an item into normal paragraphs, from any level. All other items keep their level, also those inside of it, and the numbers go on after the
-// paragraphs.
+// Turns an item into normal paragraphs, from any level. All other items keep their level, also
+// those inside of it, and the numbers go on after the paragraphs.
 internal sealed class ListItemRemover
 {
     private readonly EditSession _session;
@@ -77,7 +77,8 @@ internal sealed class ListItemRemover
         }
     }
 
-    // The first node after the item that remains in the lists, or null. Spaces beside the lists disappear, because they would become items of their own.
+    // The first node after the item that remains in the lists, or null. Spaces beside the lists
+    // disappear, because they would become items of their own.
     private Node? FindFollowing(ListItemElement item, Element outerList)
     {
         Node? following = null;
@@ -99,8 +100,8 @@ internal sealed class ListItemRemover
         return following;
     }
 
-    // The lists after the item start with copies of the elements around it. An outer item has its text before the item, so its copy would only
-    // consist of a bullet.
+    // The lists after the item start with copies of the elements around it. An outer item has its
+    // text before the item, so its copy would only consist of a bullet.
     private void CompleteRest(Node following, Element rest)
     {
         var lists = new List<Element>();
@@ -134,7 +135,8 @@ internal sealed class ListItemRemover
         }
     }
 
-    // Puts new lists around those in the item. The result is the outermost of them at the end of the item, or null if the item ends with something else.
+    // Puts new lists around those in the item. The result is the outermost of them at the end of
+    // the item, or null if the item ends with something else.
     private Element? KeepLevels(ListItemElement item)
     {
         var innerLists = new List<Element>();

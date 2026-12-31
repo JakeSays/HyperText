@@ -5,7 +5,8 @@ using Avalonia.Platform.Storage;
 
 namespace HyperText.Controls.Clipboard;
 
-// What the user has dropped. The platform only offers this during the event, so everything has to be read at once.
+// What the user has dropped. The platform only offers this during the event, so everything has to
+// be read at once.
 internal sealed class DroppedContent
 {
     public ImmutableArray<IStorageItem> Files { get; }

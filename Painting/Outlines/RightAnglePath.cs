@@ -8,12 +8,13 @@ using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Linq;
 using System.Numerics;
-using HyperText.Painting.Geometry;
+using HyperText.Layout.Geometry;
 using HyperText.Painting.Skia;
 
 namespace HyperText.Painting.Outlines;
 
-// The line around an area that consists of several rectangles, for example of a link that continues in the next line
+// The line around an area that consists of several rectangles, for example of a link that continues
+// in the next line
 internal sealed class RightAnglePath
 {
     public ImmutableArray<RightAngleContour> Contours { get; }
@@ -37,7 +38,8 @@ internal sealed class RightAnglePath
         Contours = contours;
     }
 
-    // The rectangles are on whole pixels. The first distance can be negative, and the second one cannot.
+    // The rectangles are on whole pixels. The first distance can be negative, and the second one
+    // cannot.
     public static RightAnglePath Create(List<PaintRect> rects, int distance, int additionalDistance)
     {
         var expandedRects = rects.ConvertAll(rect => rect.Expand(LimitDistance(rect, distance)).Expand(additionalDistance));

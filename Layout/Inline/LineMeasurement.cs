@@ -16,8 +16,9 @@ using HyperText.Style;
 
 namespace HyperText.Layout.Inline;
 
-// Finds the smallest and the largest useful width of the lines in a block. The first breaks the lines wherever possible. The
-// second follows from the same lines: it is the sum of their widths up to a forced break.
+// Finds the smallest and the largest useful width of the lines in a block. The first breaks the
+// lines wherever possible. The second follows from the same lines: it is the sum of their widths up
+// to a forced break.
 internal sealed class LineMeasurement
 {
     // As in Chromium, all lines have the style of the first one here.
@@ -29,7 +30,8 @@ internal sealed class LineMeasurement
     private LayoutUnit _minimum;
     private LayoutUnit _maximum;
 
-    // The width of the line if it only breaks at the necessary places, and the first item that it does not contain yet
+    // The width of the line if it only breaks at the necessary places, and the first item that it
+    // does not contain yet
     private LayoutUnit _position;
     private int _nextItem;
     private bool _isAfterBreak = true;
@@ -94,7 +96,8 @@ internal sealed class LineMeasurement
         return new MinMaxSizesResult(sizes, _dependsOnBlockConstraints);
     }
 
-    // An annotation that hangs over the text beside it depends on this text, so the largest width needs lines of its own.
+    // An annotation that hangs over the text beside it depends on this text, so the largest width
+    // needs lines of its own.
     private void MeasureWithoutBreaks(LayoutUnit floatSize)
     {
         _floats.Clear();
@@ -196,7 +199,8 @@ internal sealed class LineMeasurement
             switch (part.Item.Kind)
             {
                 case InlineItemKind.Text:
-                    // The width of a text is not the sum of the widths of its words, so the whole text counts later.
+                    // The width of a text is not the sum of the widths of its words, so the whole
+                    // text counts later.
                     break;
                 case InlineItemKind.Atomic:
                 case InlineItemKind.BlockInInline:
@@ -206,7 +210,8 @@ internal sealed class LineMeasurement
                     AddTabs(part);
                     break;
                 case InlineItemKind.OpenRubyColumn when part.RubyColumn is { } column:
-                    // A wide annotation that does not hang over only matters for the smallest width, as in Chrome.
+                    // A wide annotation that does not hang over only matters for the smallest
+                    // width, as in Chrome.
                     AddParts(column.BaseLine);
                     break;
                 case InlineItemKind.OpenRubyColumn:
@@ -259,7 +264,8 @@ internal sealed class LineMeasurement
         _position += LayoutUnit.Ceiling(width).ClampNegativeToZero();
     }
 
-    // Adds the floating boxes to the line, because they are beside it. The property "clear" moves some of them below others.
+    // Adds the floating boxes to the line, because they are beside it. The property "clear" moves
+    // some of them below others.
     private void FinishLine()
     {
         var lineSize = _position.ClampNegativeToZero();

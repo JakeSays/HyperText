@@ -1,4 +1,5 @@
-// CodeGenerator produced this file from SVG.idl and ElementClasses.txt. Change them and run the tool again.
+// CodeGenerator produced this file from SVG.idl and ElementClasses.txt. Change them and run the
+// tool again.
 
 using System.Collections.Immutable;
 
@@ -8,8 +9,8 @@ namespace HyperText.Dom.Svg;
 public abstract partial class SvgGradientElement : SvgElement
 {
     /// <summary>
-    /// The keyword in the <c>gradientUnits</c> attribute. If this is missing or not valid, the value is
-    /// <c>objectBoundingBox</c>.
+    /// The keyword in the <c>gradientUnits</c> attribute. If this is missing or not valid, the
+    /// value is <c>objectBoundingBox</c>.
     /// </summary>
     public SvgUnits GradientUnits
     {
@@ -18,8 +19,8 @@ public abstract partial class SvgGradientElement : SvgElement
     }
 
     /// <summary>
-    /// The transformations in the <c>gradientTransform</c> attribute. If this is missing or not valid, the list is
-    /// empty.
+    /// The transformations in the <c>gradientTransform</c> attribute. If this is missing or not
+    /// valid, the list is empty.
     /// </summary>
     public ImmutableArray<SvgTransform> GradientTransforms
     {
@@ -28,7 +29,8 @@ public abstract partial class SvgGradientElement : SvgElement
     }
 
     /// <summary>
-    /// The keyword in the <c>spreadMethod</c> attribute. If this is missing or not valid, the value is <c>pad</c>.
+    /// The keyword in the <c>spreadMethod</c> attribute. If this is missing or not valid, the value
+    /// is <c>pad</c>.
     /// </summary>
     public SvgSpreadMethod SpreadMethod
     {
@@ -36,7 +38,9 @@ public abstract partial class SvgGradientElement : SvgElement
         set => SetKeyword("spreadMethod", SvgKeywords.SpreadMethod, value);
     }
 
-    /// <summary>The text of the <c>href</c> or <c>xlink:href</c> attribute, or an empty string.</summary>
+    /// <summary>
+    /// The text of the <c>href</c> or <c>xlink:href</c> attribute, or an empty string.
+    /// </summary>
     public string Href
     {
         get => LinkText ?? "";

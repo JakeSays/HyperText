@@ -48,7 +48,8 @@ public sealed class FlexPageTests
     [Fact]
     public void RowBecomesHigherIfAnItemMovesItsLines()
     {
-        // The three lines of the first item stay together, so the page has room for 30 more pixels, and the row grows by this.
+        // The three lines of the first item stay together, so the page has room for 30 more pixels,
+        // and the row grows by this.
         const string Item = "<p id=a><span style='display: block; height: 150px'></span><span style='display: block; break-inside: avoid'>1<br>2<br>3<br>4</span></p>";
         Assert.Equal("f:0+200 a:0+200 b:0+200 | f:0+80 a:0+80 b:0+80", PrintedPages.DescribeBoxes(Create("display: flex", Item + "<p id=b>")));
     }

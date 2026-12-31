@@ -81,7 +81,8 @@ internal sealed class Validator
         return _diagnostics.ErrorCount == errorsBefore;
     }
 
-    // ---- inheritance -----------------------------------------------------------------------------
+    // ---- inheritance
+    // -----------------------------------------------------------------------------
 
     /// <summary>
     /// A rule that needs to know what a type is has nothing to say about one that never resolved.
@@ -185,7 +186,8 @@ internal sealed class Validator
         }
     }
 
-    // ---- members ---------------------------------------------------------------------------------
+    // ---- members
+    // ---------------------------------------------------------------------------------
 
     private void CheckMembers(ImmutableArray<MemberDefinition> members, Identifier owner)
     {
@@ -371,7 +373,8 @@ internal sealed class Validator
             + $"not {constant.Type}", constant.Value.Location);
     }
 
-    // ---- types -----------------------------------------------------------------------------------
+    // ---- types
+    // -----------------------------------------------------------------------------------
 
     /// <summary>
     /// Walks a type's structure, applying the rules that hold wherever the type is written.
@@ -441,7 +444,8 @@ internal sealed class Validator
             + $"{record.KeyType}", record.KeyType.Location);
     }
 
-    // ---- parameters ------------------------------------------------------------------------------
+    // ---- parameters
+    // ------------------------------------------------------------------------------
 
     /// <summary>
     /// Index lines 2000, 2054 and 2067: only the final argument may be variadic, that argument must

@@ -5,7 +5,8 @@ using System.Linq;
 
 namespace HyperText.CodeGenerator;
 
-// Generates the classes that store the computed style of an element. Each of them contains a group of related properties.
+// Generates the classes that store the computed style of an element. Each of them contains a group
+// of related properties.
 internal sealed class StyleGenerator
 {
     private const string OutputDirectory = "Style/Generated";
@@ -21,7 +22,8 @@ internal sealed class StyleGenerator
     // The effects of a property, from the strongest to the weakest.
     private static readonly string[] Effects = ["Layout", "Paint"];
 
-    // The result for a change of any other property. A style with such a change still has to replace the old one.
+    // The result for a change of any other property. A style with such a change still has to
+    // replace the old one.
     private const string InvisibleEffect = "Invisible";
 
     private readonly CssPropertyTable _table;
@@ -63,7 +65,7 @@ internal sealed class StyleGenerator
         var source = CreateSource(CssNamespace);
         source.AppendLine($"internal static class {ClassName}");
         source.OpenBlock();
-        source.AppendLine("// Whether the style stores the property. It replaces the others by another property first. The argument is not a shorthand.");
+        source.AppendComment("Whether the style stores the property. It replaces the others by another property first. The argument is not a shorthand.");
         source.AppendLine($"public static bool HasField({PropertyType} {PropertyParameter})");
         source.OpenBlock();
         source.AppendLine($"switch ({PropertyParameter})");
@@ -189,7 +191,7 @@ internal sealed class StyleGenerator
         source.AppendLine("return change;");
         source.CloseBlock();
         source.AppendEmptyLine();
-        source.AppendLine("// The computed value as a value of the parser, for its text.");
+        source.AppendComment("The computed value as a value of the parser, for its text.");
         AppendSwitch(source, "public CssValue GetValue", longhand =>
             $"return StyleValueWriter.{longhand.Field!.Writer}({longhand.Field.Group}.{longhand.Identifier});");
         return CloseFile(source, $"{ClassName}.Groups");
@@ -244,7 +246,8 @@ internal sealed class StyleGenerator
         return CloseFile(source, $"{ClassName}.Groups");
     }
 
-    // An element starts with the inherited groups of its parent and with the initial values of all others.
+    // An element starts with the inherited groups of its parent and with the initial values of all
+    // others.
     private static string SelectOrigin(IGrouping<string, CssLonghand> group)
     {
         return group.First().IsInherited
@@ -276,7 +279,8 @@ internal sealed class StyleGenerator
             + $"|    Change{group}().{longhand.Identifier} = {ToLocalName(longhand)};|}}||break;";
     }
 
-    // Values of the parser are objects, and equal ones can come from different places of a style sheet.
+    // Values of the parser are objects, and equal ones can come from different places of a style
+    // sheet.
     private static string CreateDifference(CssLonghand longhand, string first, string second)
     {
         return longhand.Field!.TypeName is ParsedValueType
@@ -331,7 +335,7 @@ internal sealed class StyleGenerator
     private static SourceBuilder CreateSource(params string[] namespaces)
     {
         var source = new SourceBuilder();
-        source.AppendLine($"// CodeGenerator produced this file from {CssPropertyTable.LonghandFile}. Change that file and run the tool again.");
+        source.AppendComment($"CodeGenerator produced this file from {CssPropertyTable.LonghandFile}. Change that file and run the tool again.");
         source.AppendEmptyLine();
         foreach (var name in namespaces)
         {

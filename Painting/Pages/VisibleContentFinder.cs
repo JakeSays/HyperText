@@ -7,22 +7,22 @@ using HyperText.Css;
 using HyperText.Css.Colors;
 using HyperText.Css.Values;
 using HyperText.Dom;
+using HyperText.Layout.Backgrounds;
 using HyperText.Layout.Boxes;
 using HyperText.Layout.Fragments;
 using HyperText.Layout.Geometry;
 using HyperText.Layout.Inline;
-using HyperText.Painting.Backgrounds;
-using HyperText.Painting.Effects;
-using HyperText.Painting.Geometry;
-using HyperText.Painting.Layers;
-using HyperText.Painting.Planes;
+using HyperText.Layout.Layers;
+using HyperText.Layout.Planes;
+using HyperText.Layout.Shapes;
 using HyperText.Style;
 using HyperText.Style.Values;
 
 namespace HyperText.Painting.Pages;
 
-// Finds the boxes and texts of a page that a person can see. Many messages contain more than that, for example a preview text that is
-// transparent, cut off, or in the color of its background. In case of doubt, the content counts as visible.
+// Finds the boxes and texts of a page that a person can see. Many messages contain more than that,
+// for example a preview text that is transparent, cut off, or in the color of its background. In
+// case of doubt, the content counts as visible.
 internal sealed class VisibleContentFinder
 {
     // In CSS pixels. A person cannot read smaller letters.
@@ -216,20 +216,22 @@ internal sealed class VisibleContentFinder
 
     private static PaintRect LimitToClipPath(BoxFragment box, PhysicalRect rect, Matrix4x4 matrix, PaintRect clip)
     {
-        // A clip path in an SVG image is an element with any content, and nobody uses it to hide text.
-        if (box.Node is not { Source: Element element, PseudoElement: null }
+        // A clip path in an SVG image is an element with any content, and nobody uses it to hide
+        // text.
+        if (box.Node is not { Source: Element, PseudoElement: null }
             || box.Style.Effect.ClipPath is CssUrlValue or CssKeywordValue { Keyword: CssValueKeyword.None or CssValueKeyword.Initial })
         {
             return clip;
         }
 
-        var target = new BoxEffectTarget(element, box.Style, new BackgroundArea(rect, box.Borders, box.Padding), null);
-        return EffectPainter.FindClipShape(target, box.Style.Effect.ClipPath) is { } path
+        var finder = new BoxClipPathFinder(box.Style, new BackgroundArea(rect, box.Borders, box.Padding));
+        return finder.Find(box.Style.Effect.ClipPath) is { } path
             ? clip.Intersect(path.FindBounds().Transform(matrix))
             : clip;
     }
 
-    // The user can scroll to the rest of a box with a scroll bar, unless the box does not have any size.
+    // The user can scroll to the rest of a box with a scroll bar, unless the box does not have any
+    // size.
     private static PaintRect LimitToOverflow(BoxFragment box, PhysicalOffset offset, Matrix4x4 matrix, PaintRect clip)
     {
         if (BoxClips.FindOverflowClip(box, offset) is not { } shape)
@@ -252,7 +254,8 @@ internal sealed class VisibleContentFinder
         return clip.Intersect(rect.Transform(matrix));
     }
 
-    // Whether a box can be at a place that belongs to others. This is the case for more boxes than necessary, but never for fewer.
+    // Whether a box can be at a place that belongs to others. This is the case for more boxes than
+    // necessary, but never for fewer.
     private static bool IsMoved(LayoutNode node)
     {
         var edges = node.Style.Edge;
@@ -269,7 +272,8 @@ internal sealed class VisibleContentFinder
         return node.IsVisible && FindOpacity(node) >= MinimumOpacity;
     }
 
-    // The product of the opacities of a box and of all boxes around it. Anonymous boxes only copy inherited properties.
+    // The product of the opacities of a box and of all boxes around it. Anonymous boxes only copy
+    // inherited properties.
     private float FindOpacity(LayoutNode start)
     {
         var path = new Stack<LayoutNode>();
@@ -347,7 +351,8 @@ internal sealed class VisibleContentFinder
         return true;
     }
 
-    // Whether nothing separates a text from its background. The result is false if the background contains more than a single color.
+    // Whether nothing separates a text from its background. The result is false if the background
+    // contains more than a single color.
     private static bool HasColorOfBackground(LineItem item)
     {
         const uint White = 0xFFFFFFFF;

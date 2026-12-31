@@ -3,7 +3,8 @@ using System.Diagnostics;
 
 namespace HyperText.Parsing;
 
-// Japanese in bytes below 0x80, a common encoding for mail. Escape sequences select the character set for what follows.
+// Japanese in bytes below 0x80, a common encoding for mail. Escape sequences select the character
+// set for what follows.
 internal sealed class Iso2022JpDecoder
 {
     private const byte Escape = 0x1B;
@@ -14,8 +15,8 @@ internal sealed class Iso2022JpDecoder
     private readonly CharacterBuffer _output = new();
     private CharacterSet _characterSet = CharacterSet.Ascii;
 
-    // An escape sequence directly after another one is an error in the standard, because a sequence that selects
-    // nothing could hide text from a filter.
+    // An escape sequence directly after another one is an error in the standard, because a sequence
+    // that selects nothing could hide text from a filter.
     private bool _isDirectlyAfterEscape;
 
     private enum CharacterSet
@@ -113,7 +114,8 @@ internal sealed class Iso2022JpDecoder
 
     private void AppendAscii(byte value)
     {
-        // The two control characters would select a character set in other variants of this encoding.
+        // The two control characters would select a character set in other variants of this
+        // encoding.
         if (value is 0x0E or 0x0F or >= 0x80)
         {
             AppendError();

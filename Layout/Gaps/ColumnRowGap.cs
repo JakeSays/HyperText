@@ -10,7 +10,8 @@ internal readonly struct ColumnRowGap
 
     public RowGapKind Kind { get; }
 
-    // If one of the rows does not have as many columns as the other one, the gap is beside an empty place from the first to the second number.
+    // If one of the rows does not have as many columns as the other one, the gap is beside an empty
+    // place from the first to the second number.
     private readonly int _emptyStart;
     private readonly int _emptyEnd;
     private readonly GapState _emptyState;

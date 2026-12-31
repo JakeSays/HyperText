@@ -17,13 +17,15 @@ internal sealed partial class CssRuleParser
     // Whether one of the rules around the current block has a selector.
     private bool _isInStyleRule;
 
-    // A nested rule ends at a semicolon after an error, because the text could be a broken declaration.
+    // A nested rule ends at a semicolon after an error, because the text could be a broken
+    // declaration.
     private CssStyleRule? ReadStyleRule(CssNestingKind nestingKind, bool isNested, out bool hasInvalidSelector)
     {
         hasInvalidSelector = false;
         var start = _stream.NextStart;
 
-        // The text "--name: value" always counts as a declaration, even where only rules are possible.
+        // The text "--name: value" always counts as a declaration, even where only rules are
+        // possible.
         var isCustomProperty = StartsCustomProperty();
         var selectors = CssSelectorParser.ReadPrelude(_stream, _context, _namespaces, nestingKind, isNested);
         if (selectors is null)
@@ -78,8 +80,9 @@ internal sealed partial class CssRuleParser
         return isDeclaration;
     }
 
-    // Reads up to the end of the block. Declarations after a nested rule become a rule of their own. In a block that cannot
-    // have declarations itself, such as that of "@media", this also applies to the first ones.
+    // Reads up to the end of the block. Declarations after a nested rule become a rule of their
+    // own. In a block that cannot have declarations itself, such as that of "@media", this also
+    // applies to the first ones.
     private void ReadBlockContent(CssRuleKind kind, CssNestingKind nestingKind, BlockContent content, bool wrapsDeclarations = false)
     {
         var allowsSelectors = nestingKind is CssNestingKind.Rule or CssNestingKind.Scope;
@@ -251,7 +254,8 @@ internal sealed partial class CssRuleParser
         content.Declarations.RemoveRange(start, count - start);
     }
 
-    // Reads the block of a rule such as "@media". Inside of a rule with a selector, it can also contain declarations.
+    // Reads the block of a rule such as "@media". Inside of a rule with a selector, it can also
+    // contain declarations.
     private ImmutableArray<CssRule> ReadGroupBlock(CssNestingKind nestingKind)
     {
         using var block = _stream.EnterBlock();

@@ -3,11 +3,15 @@ using HyperText.Dom.CustomElements;
 
 namespace HyperText.Dom;
 
-// The methods that change or copy the content of a range. The standard defines extracting and copying recursively. Here
-// they follow the path from the common ancestor to each end, because the recursion depth would follow the tree.
+// The methods that change or copy the content of a range. The standard defines extracting and
+// copying recursively. Here they follow the path from the common ancestor to each end, because the
+// recursion depth would follow the tree.
 public sealed partial class DomRange
 {
-    /// <summary>Removes the content of the range. Elements that are only partly inside lose that part and stay.</summary>
+    /// <summary>
+    /// Removes the content of the range. Elements that are only partly inside lose that part and
+    /// stay.
+    /// </summary>
     public void DeleteContents()
     {
         _start.Node.Document.RequireChangeable();
@@ -46,8 +50,8 @@ public sealed partial class DomRange
     }
 
     /// <summary>
-    /// Moves the content of the range to a new fragment. Elements that are only partly inside are split: a copy goes to
-    /// the fragment.
+    /// Moves the content of the range to a new fragment. Elements that are only partly inside are
+    /// split: a copy goes to the fragment.
     /// </summary>
     /// <returns>The fragment.</returns>
     /// <exception cref="DomException">The range contains a doctype.</exception>
@@ -65,7 +69,9 @@ public sealed partial class DomRange
         return MoveOrCopyContents(false);
     }
 
-    /// <summary>Inserts a node at the start of the range. Text is split there if necessary.</summary>
+    /// <summary>
+    /// Inserts a node at the start of the range. Text is split there if necessary.
+    /// </summary>
     /// <param name="node">The node. The children of a fragment are inserted in its place.</param>
     /// <exception cref="DomException">The node cannot be at this place.</exception>
     public void InsertNode(Node node)
@@ -106,9 +112,13 @@ public sealed partial class DomRange
         }
     }
 
-    /// <summary>Moves the content of the range into a node, and puts that node at the place of the range.</summary>
+    /// <summary>
+    /// Moves the content of the range into a node, and puts that node at the place of the range.
+    /// </summary>
     /// <param name="newParent">The node, which loses its own children.</param>
-    /// <exception cref="DomException">An element is only partly inside of the range, or the node cannot be a parent.</exception>
+    /// <exception cref="DomException">
+    /// An element is only partly inside of the range, or the node cannot be a parent.
+    /// </exception>
     public void SurroundContents(Node newParent)
     {
         var ancestor = CommonAncestor;
@@ -136,14 +146,15 @@ public sealed partial class DomRange
         SelectNode(newParent);
     }
 
-    // Whether an element below the common ancestor contains the end of the range. The range then contains only a part of
-    // that element.
+    // Whether an element below the common ancestor contains the end of the range. The range then
+    // contains only a part of that element.
     private static bool IsInsideOfElement(Node node, Node ancestor)
     {
         return node != ancestor && (node is not Text || node.Parent != ancestor);
     }
 
-    // Where the range is after its content is gone: at the start, but outside of an element that is only partly inside.
+    // Where the range is after its content is gone: at the start, but outside of an element that is
+    // only partly inside.
     private static DomPosition FindPositionAfterRemoval(DomPosition start, DomPosition end)
     {
         var ancestor = Node.FindCommonAncestor(start.Node, end.Node)!;

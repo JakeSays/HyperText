@@ -15,8 +15,9 @@
 
 namespace HyperText.Parsing;
 
-// How likely every pair of bytes is in one encoding. A full table would have 65,536 entries. Instead, the score is a sum
-// of three small tables, and of a fourth one for pairs that need more precision.
+// How likely every pair of bytes is in one encoding. A full table would have 65,536 entries.
+// Instead, the score is a sum of three small tables, and of a fourth one for pairs that need more
+// precision.
 internal sealed class PairScoreTable
 {
     // A cross score with this bit means that there is a precise table for the pair.
@@ -28,8 +29,8 @@ internal sealed class PairScoreTable
     private readonly byte[] _secondScores;
     private readonly byte[] _crossScores;
 
-    // The four precise tables are for the ranges 0x00, 0x20, 0x40 and 0x60 of the second byte. The upper half of the
-    // bytes shares them with the lower half.
+    // The four precise tables are for the ranges 0x00, 0x20, 0x40 and 0x60 of the second byte. The
+    // upper half of the bytes shares them with the lower half.
     public PairScoreTable(int usualScore, byte[]?[] preciseScores, byte[] firstScores, byte[] secondScores, byte[] crossScores)
     {
         _usualScore = usualScore;
@@ -47,7 +48,8 @@ internal sealed class PairScoreTable
 
     public int GetScore(byte first, byte second)
     {
-        // The highest bit separates pairs of two high bytes from others better if the index depends on both.
+        // The highest bit separates pairs of two high bytes from others better if the index depends
+        // on both.
         var firstScore = _firstScores[first ^ (second & 0x80)];
         var crossScore = _crossScores[GetCrossIndex(first, second)];
         var lastScore = (crossScore & PreciseMark) == 0

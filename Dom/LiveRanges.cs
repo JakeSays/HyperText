@@ -1,7 +1,7 @@
 namespace HyperText.Dom;
 
-// Moves the ends of all live ranges of a document when its nodes change, as the DOM Standard defines. While there are no
-// ranges, this costs nothing.
+// Moves the ends of all live ranges of a document when its nodes change, as the DOM Standard
+// defines. While there are no ranges, this costs nothing.
 internal sealed class LiveRanges
 {
     private readonly WeakList<DomRange> _ranges = new();
@@ -16,7 +16,8 @@ internal sealed class LiveRanges
         _ranges.Remove(range);
     }
 
-    // Call this before the nodes are inserted. If the reference is null, they go to the end, where they change nothing.
+    // Call this before the nodes are inserted. If the reference is null, they go to the end, where
+    // they change nothing.
     public void UpdateBeforeInsertion(ContainerNode parent, Node? reference, int count)
     {
         if (reference is null || _ranges.IsEmpty)
@@ -32,7 +33,8 @@ internal sealed class LiveRanges
                 continue;
             }
 
-            // Counting is slow in a large parent, so this only happens for a range that needs the number.
+            // Counting is slow in a large parent, so this only happens for a range that needs the
+            // number.
             if (index < 0)
             {
                 index = reference.GetIndex();
@@ -83,7 +85,8 @@ internal sealed class LiveRanges
         }
     }
 
-    // Call this after the second part became the next sibling, and before the first part becomes shorter.
+    // Call this after the second part became the next sibling, and before the first part becomes
+    // shorter.
     public void UpdateAfterSplit(Text first, Text second, int offset)
     {
         if (_ranges.IsEmpty)
@@ -101,8 +104,9 @@ internal sealed class LiveRanges
         }
     }
 
-    // Call this before the text nodes after the target are removed, whose text was appended to it. The offset is the
-    // former length of the target, and the last node is the last one of those text nodes.
+    // Call this before the text nodes after the target are removed, whose text was appended to it.
+    // The offset is the former length of the target, and the last node is the last one of those
+    // text nodes.
     public void UpdateBeforeMerge(Text target, int offset, Node last)
     {
         if (_ranges.IsEmpty)

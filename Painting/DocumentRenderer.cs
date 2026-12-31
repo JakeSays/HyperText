@@ -7,10 +7,11 @@ using System.Threading;
 using System.Threading.Tasks;
 using HyperText.Css.ObjectModel;
 using HyperText.Dom;
+using HyperText.Fonts;
 using HyperText.Layout.Geometry;
+using HyperText.Layout.Loading;
+using HyperText.Layout.Positions;
 using HyperText.Painting.Display;
-using HyperText.Painting.Fonts;
-using HyperText.Painting.Geometry;
 using HyperText.Painting.Loading;
 using HyperText.Painting.Pages;
 using HyperText.Painting.Printing;
@@ -24,21 +25,22 @@ using SkiaSharp;
 namespace HyperText.Painting;
 
 /// <summary>
-/// Lays out and draws a document that no control displays, for example on a server. The class finds the places of elements and texts, and creates
-/// pictures and PDF files.
+/// Lays out and draws a document that no control displays, for example on a server. The class finds
+/// the places of elements and texts, and creates pictures and PDF files.
 /// </summary>
 /// <remarks>
 /// <para>
-/// The layout happens when something needs it for the first time, and again after changes of the document. All places are in CSS pixels, and start at
-/// the upper left corner of the document. Animations look as if they were finished.
+/// The layout happens when something needs it for the first time, and again after changes of the
+/// document. All places are in CSS pixels, and start at the upper left corner of the document.
+/// Animations look as if they were finished.
 /// </para>
 /// <para>
-/// This class never loads anything itself. Images, style sheets and fonts at other addresses count as missing until
-/// <see cref="LoadResources" /> gets them from the application.
+/// This class never loads anything itself. Images, style sheets and fonts at other URIs count as
+/// missing until <see cref="LoadResources" /> gets them from the application.
 /// </para>
 /// <para>
-/// A document can only have one object of this class at a time. Like the document, it is for a single thread. Several documents can have different
-/// threads at the same time.
+/// A document can only have one object of this class at a time. Like the document, it is for a
+/// single thread. Several documents can have different threads at the same time.
 /// </para>
 /// </remarks>
 public sealed class DocumentRenderer : IDisposable
@@ -65,8 +67,9 @@ public sealed class DocumentRenderer : IDisposable
     public Document Document { get; }
 
     /// <summary>
-    /// The size of the whole document in CSS pixels. It can be larger or smaller than the window. A box outside of the window, for example after a
-    /// long word, belongs to it, but nothing on the left of the document or above it.
+    /// The size of the whole document in CSS pixels. It can be larger or smaller than the window. A
+    /// box outside of the window, for example after a long word, belongs to it, but nothing on the
+    /// left of the document or above it.
     /// </summary>
     public SizeF ContentSize
     {
@@ -78,11 +81,19 @@ public sealed class DocumentRenderer : IDisposable
     }
 
     /// <summary>Connects the layout with a document.</summary>
-    /// <param name="document">The document. If it refers to files with relative addresses, it needs an address itself.</param>
-    /// <param name="options">The window and the settings of the user, or null for the default of each.</param>
+    /// <param name="document">
+    /// The document. If it refers to files with relative URIs, it needs a URI itself.
+    /// </param>
+    /// <param name="options">
+    /// The window and the settings of the user, or null for the default of each.
+    /// </param>
     /// <param name="limits">The limits for the document, or null for the default of each.</param>
-    /// <exception cref="ArgumentOutOfRangeException">A size in the options is not possible.</exception>
-    /// <exception cref="InvalidOperationException">A control or another object already uses the document.</exception>
+    /// <exception cref="ArgumentOutOfRangeException">
+    /// A size in the options is not possible.
+    /// </exception>
+    /// <exception cref="InvalidOperationException">
+    /// A control or another object already uses the document.
+    /// </exception>
     public DocumentRenderer(Document document, DocumentRenderOptions? options = null, RenderingLimits? limits = null)
     {
         _options = options?.Copy() ?? new DocumentRenderOptions();
@@ -102,7 +113,9 @@ public sealed class DocumentRenderer : IDisposable
         UseOptions();
     }
 
-    /// <summary>Ends the connection with the document. After that, another object can use it.</summary>
+    /// <summary>
+    /// Ends the connection with the document. After that, another object can use it.
+    /// </summary>
     public void Dispose()
     {
         if (!_isDisposed)
@@ -114,8 +127,12 @@ public sealed class DocumentRenderer : IDisposable
     }
 
     /// <summary>Changes the window or the settings of the user.</summary>
-    /// <param name="options">The new options. Later changes of this object do not have an effect.</param>
-    /// <exception cref="ArgumentOutOfRangeException">A size in the options is not possible.</exception>
+    /// <param name="options">
+    /// The new options. Later changes of this object do not have an effect.
+    /// </param>
+    /// <exception cref="ArgumentOutOfRangeException">
+    /// A size in the options is not possible.
+    /// </exception>
     public void ChangeOptions(DocumentRenderOptions options)
     {
         CheckState();
@@ -137,18 +154,20 @@ public sealed class DocumentRenderer : IDisposable
     }
 
     /// <summary>
-    /// Requests all images, style sheets and fonts of the document from the application. This includes files that are only necessary because of others,
-    /// for example an image in a style sheet. After changes of the document, another call requests what is new.
+    /// Requests all images, style sheets and fonts of the document from the application. This
+    /// includes files that are only necessary because of others, for example an image in a style
+    /// sheet. After changes of the document, another call requests what is new.
     /// </summary>
     /// <remarks>
-    /// The layout happens in the background, and the provider runs on the current thread. Until the task ends, nobody can use the document or this
-    /// object.
+    /// The layout happens in the background, and the provider runs on the current thread. Until the
+    /// task ends, nobody can use the document or this object.
     /// </remarks>
     /// <param name="provider">Supplies the files.</param>
     /// <param name="cancellationToken">Ends the work early. What is missing stays missing.</param>
     /// <returns>
-    /// Whether the work was canceled, or whether a layout lasted longer than <see cref="RenderingLimits.MaximumLoadTime" />. Missing files do not have an
-    /// effect on the result.
+    /// Whether the work was canceled, or whether a layout lasted longer than
+    /// <see cref="RenderingLimits.MaximumLoadTime" />. Missing files do not have an effect on the
+    /// result.
     /// </returns>
     public async Task<LoadOutcome> LoadResources(ResourceProvider provider, CancellationToken cancellationToken = default)
     {
@@ -158,11 +177,10 @@ public sealed class DocumentRenderer : IDisposable
         try
         {
             _renderer.Images.IsBlocking = false;
-            _renderer.Images.ForgetFailures();
             _renderer.Fonts.IsBlocking = false;
-            _renderer.Fonts.ForgetFailures();
+            var loader = new ResourceLoader(_renderer, provider.LoadSafely);
+            loader.ForgetFailures();
             Invalidate();
-            var loader = new ResourceLoader(_renderer, provider);
             bool hasNewFiles;
             do
             {
@@ -199,8 +217,8 @@ public sealed class DocumentRenderer : IDisposable
     }
 
     /// <summary>
-    /// Lays out the document for its current state. This is only necessary to cancel the work for a large document. All other methods do it
-    /// themselves.
+    /// Lays out the document for its current state. This is only necessary to cancel the work for a
+    /// large document. All other methods do it themselves.
     /// </summary>
     /// <param name="cancellationToken">Cancels the work.</param>
     /// <exception cref="OperationCanceledException">The work was canceled.</exception>
@@ -209,20 +227,28 @@ public sealed class DocumentRenderer : IDisposable
         UpdatePage(cancellationToken);
     }
 
-    /// <summary>Finds the place of an element, like <c>getBoundingClientRect</c> in browsers.</summary>
-    /// <param name="element">The element. Its place includes its padding and its border, but not its margin.</param>
+    /// <summary>
+    /// Finds the place of an element, like <c>getBoundingClientRect</c> in browsers.
+    /// </summary>
+    /// <param name="element">
+    /// The element. Its place includes its padding and its border, but not its margin.
+    /// </param>
     /// <returns>
-    /// The smallest rectangle around the element after all transformations. It is null if the element does not have a box, for example because of
-    /// <c>display: none</c>.
+    /// The smallest rectangle around the element after all transformations. It is null if the
+    /// element does not have a box, for example because of <c>display: none</c>.
     /// </returns>
     public RectangleF? FindBounds(Element element)
     {
         return ToRectangle(PagePlaces.Unite(FindPlaces().Find(element)));
     }
 
-    /// <summary>Finds the place of the content between two positions, for example of a word.</summary>
+    /// <summary>
+    /// Finds the place of the content between two positions, for example of a word.
+    /// </summary>
     /// <param name="range">A range in the document.</param>
-    /// <returns>The smallest rectangle around the content, or null if nothing of it has a place.</returns>
+    /// <returns>
+    /// The smallest rectangle around the content, or null if nothing of it has a place.
+    /// </returns>
     /// <exception cref="ArgumentException">The range is in another document.</exception>
     public RectangleF? FindBounds(AbstractDomRange range)
     {
@@ -230,8 +256,8 @@ public sealed class DocumentRenderer : IDisposable
     }
 
     /// <summary>
-    /// Finds the places of all parts of an element, like <c>getClientRects</c> in browsers. An element in a text has a part in each line, and a box in
-    /// columns has one in each column.
+    /// Finds the places of all parts of an element, like <c>getClientRects</c> in browsers. An
+    /// element in a text has a part in each line, and a box in columns has one in each column.
     /// </summary>
     /// <param name="element">The element.</param>
     /// <returns>The rectangles. The list is empty if the element does not have a box.</returns>
@@ -241,8 +267,9 @@ public sealed class DocumentRenderer : IDisposable
     }
 
     /// <summary>
-    /// Finds the places of all texts and elements between two positions. A text has a rectangle in each line. For an element that is completely between them, this is
-    /// its box, and the elements inside of it do not count.
+    /// Finds the places of all texts and elements between two positions. A text has a rectangle in
+    /// each line. For an element that is completely between them, this is its box, and the elements
+    /// inside of it do not count.
     /// </summary>
     /// <param name="range">A range in the document.</param>
     /// <returns>The rectangles.</returns>
@@ -255,8 +282,9 @@ public sealed class DocumentRenderer : IDisposable
     /// <summary>Finds the element at a point, like a click with the mouse.</summary>
     /// <param name="point">The point in CSS pixels.</param>
     /// <returns>
-    /// The innermost element at the top, or null if the point is outside of the document. Elements with <c>pointer-events: none</c> do not count.
-    /// As in browsers, this is the root element where the document is empty.
+    /// The innermost element at the top, or null if the point is outside of the document. Elements
+    /// with <c>pointer-events: none</c> do not count. As in browsers, this is the root element
+    /// where the document is empty.
     /// </returns>
     public Element? FindElement(PointF point)
     {
@@ -272,27 +300,41 @@ public sealed class DocumentRenderer : IDisposable
             : null;
     }
 
-    /// <summary>Finds the value of a CSS property, like <see cref="DocumentStyles.GetValue" />.</summary>
+    /// <summary>
+    /// Finds the value of a CSS property, like <see cref="DocumentStyles.GetValue" />.
+    /// </summary>
     /// <remarks>
-    /// In contrast to <see cref="DocumentStyles" />, rules in <c>@container</c> have an effect. The value still does not contain results of the layout, so
-    /// a width of <c>auto</c> stays as it is. The method <see cref="FindBounds(Element)" /> finds the size.
+    /// In contrast to <see cref="DocumentStyles" />, rules in <c>@container</c> have an effect. The
+    /// value still does not contain results of the layout, so a width of <c>auto</c> stays as it
+    /// is. The method <see cref="FindBounds(Element)" /> finds the size.
     /// </remarks>
-    /// <param name="element">An element of the document. It can also be one with <c>display: none</c>.</param>
+    /// <param name="element">
+    /// An element of the document. It can also be one with <c>display: none</c>.
+    /// </param>
     /// <param name="property">The name of a property, a shorthand or a variable.</param>
     /// <returns>The value as text.</returns>
-    /// <exception cref="ArgumentException">The element is not in the document, or the property does not exist.</exception>
+    /// <exception cref="ArgumentException">
+    /// The element is not in the document, or the property does not exist.
+    /// </exception>
     public string GetValue(Element element, string property)
     {
         UpdatePage(CancellationToken.None);
         return _styles.GetValue(element, property);
     }
 
-    /// <summary>Finds the value of a property for a part of an element, like <see cref="DocumentStyles.FindPartValue" />.</summary>
+    /// <summary>
+    /// Finds the value of a property for a part of an element, like
+    /// <see cref="DocumentStyles.FindPartValue" />.
+    /// </summary>
     /// <param name="element">An element of the document.</param>
     /// <param name="part">The name of the part, for example <c>::before</c>.</param>
     /// <param name="property">The name of a property, a shorthand or a variable.</param>
-    /// <returns>The value as text, or null if the style sheets lack rules for this part of the element.</returns>
-    /// <exception cref="ArgumentException">The element is not in the document, or the property does not exist.</exception>
+    /// <returns>
+    /// The value as text, or null if the style sheets lack rules for this part of the element.
+    /// </returns>
+    /// <exception cref="ArgumentException">
+    /// The element is not in the document, or the property does not exist.
+    /// </exception>
     public string? FindPartValue(Element element, string part, string property)
     {
         UpdatePage(CancellationToken.None);
@@ -300,15 +342,20 @@ public sealed class DocumentRenderer : IDisposable
     }
 
     /// <summary>
-    /// Finds all style sheets of the document, so that the application can read and change their rules. The next picture or place already contains the
-    /// result of a change.
+    /// Finds all style sheets of the document, so that the application can read and change their
+    /// rules. The next picture or place already contains the result of a change.
     /// </summary>
     /// <remarks>
-    /// The result contains <c>&lt;style&gt;</c> elements, files of <c>&lt;link&gt;</c> elements, and files that other style sheets import, if
-    /// <see cref="LoadResources" /> loaded them. An imported one is directly in front of the one that imports it.
+    /// The result contains <c>&lt;style&gt;</c> elements, files of <c>&lt;link&gt;</c> elements,
+    /// and files that other style sheets import, if <see cref="LoadResources" /> loaded them. An
+    /// imported one is directly in front of the one that imports it.
     /// </remarks>
-    /// <returns>The style sheets in the order of the document, whether they apply to this window or not.</returns>
-    /// <exception cref="InvalidOperationException">The document is still loading its files.</exception>
+    /// <returns>
+    /// The style sheets in the order of the document, whether they apply to this window or not.
+    /// </returns>
+    /// <exception cref="InvalidOperationException">
+    /// The document is still loading its files.
+    /// </exception>
     public ImmutableArray<StyleSheet> FindStyleSheets()
     {
         CheckState();
@@ -316,11 +363,13 @@ public sealed class DocumentRenderer : IDisposable
     }
 
     /// <summary>
-    /// Creates a picture of the whole document. It is at least as wide as the window, and as high as the content. One CSS pixel has the number of pixels
-    /// in <see cref="DocumentStyleOptions.PixelRatio" />.
+    /// Creates a picture of the whole document. It is at least as wide as the window, and as high
+    /// as the content. One CSS pixel has the number of pixels in
+    /// <see cref="DocumentStyleOptions.PixelRatio" />.
     /// </summary>
     /// <returns>
-    /// The bytes of a PNG file. If the document has more pixels than <see cref="RenderingLimits.MaximumImagePixelCount" />, the end of it is missing.
+    /// The bytes of a PNG file. If the document has more pixels than
+    /// <see cref="RenderingLimits.MaximumImagePixelCount" />, the end of it is missing.
     /// </returns>
     public byte[] CreatePng()
     {
@@ -332,12 +381,17 @@ public sealed class DocumentRenderer : IDisposable
     }
 
     /// <summary>
-    /// Creates a picture of a part of the document, for example of the place of an element. What is outside of the document is transparent.
+    /// Creates a picture of a part of the document, for example of the place of an element. What is
+    /// outside of the document is transparent.
     /// </summary>
-    /// <param name="area">The area in CSS pixels. If it ends between two pixels of the picture, the picture includes both.</param>
+    /// <param name="area">
+    /// The area in CSS pixels. If it ends between two pixels of the picture, the picture includes
+    /// both.
+    /// </param>
     /// <returns>The bytes of a PNG file.</returns>
     /// <exception cref="ArgumentOutOfRangeException">
-    /// The area is empty, or has more pixels than <see cref="RenderingLimits.MaximumImagePixelCount" />.
+    /// The area is empty, or has more pixels than
+    /// <see cref="RenderingLimits.MaximumImagePixelCount" />.
     /// </exception>
     public byte[] CreatePng(RectangleF area)
     {
@@ -354,11 +408,16 @@ public sealed class DocumentRenderer : IDisposable
         return Encode(UpdatePage(CancellationToken.None), new Rectangle((int)left, (int)top, (int)width, (int)height));
     }
 
-    /// <summary>Draws a part of the document into memory. An application can use this for its own bitmaps.</summary>
-    /// <param name="area">The area in pixels of the picture. One CSS pixel has the number of them in <see cref="DocumentStyleOptions.PixelRatio" />.</param>
+    /// <summary>
+    /// Draws a part of the document into memory. An application can use this for its own bitmaps.
+    /// </summary>
+    /// <param name="area">
+    /// The area in pixels of the picture. One CSS pixel has the number of them in
+    /// <see cref="DocumentStyleOptions.PixelRatio" />.
+    /// </param>
     /// <param name="pixels">
-    /// The address of the first pixel. Each pixel has four bytes: blue, green, red and alpha. If it is partly transparent, the colors are already multiplied
-    /// with alpha.
+    /// The address of the first pixel. Each pixel has four bytes: blue, green, red and alpha. If it
+    /// is partly transparent, the colors are already multiplied with alpha.
     /// </param>
     /// <param name="rowBytes">The number of bytes from one row to the next one.</param>
     public void Draw(Rectangle area, nint pixels, int rowBytes)
@@ -368,11 +427,13 @@ public sealed class DocumentRenderer : IDisposable
     }
 
     /// <summary>
-    /// Lays out the document in pages, for example for a PDF file. This happens in the background with a copy of the document, so the application can go on
-    /// using the original.
+    /// Lays out the document in pages, for example for a PDF file. This happens in the background
+    /// with a copy of the document, so the application can go on using the original.
     /// </summary>
     /// <param name="options">The paper and the like, or null for the default options.</param>
-    /// <param name="cancellationToken">Cancels the preparation. The result is empty in this case.</param>
+    /// <param name="cancellationToken">
+    /// Cancels the preparation. The result is empty in this case.
+    /// </param>
     /// <returns>The pages.</returns>
     public async Task<PaginatedDocument> Paginate(PrintOptions? options = null, CancellationToken cancellationToken = default)
     {
@@ -494,7 +555,7 @@ public sealed class DocumentRenderer : IDisposable
     private PagePlaces FindPlaces()
     {
         var page = UpdatePage(CancellationToken.None);
-        return _places ??= new PagePlaces(page);
+        return _places ??= new PagePlaces(page.Tree, page.Root, page.Shapes, page.Text);
     }
 
     private List<PaintRect> FindInRange(AbstractDomRange range)

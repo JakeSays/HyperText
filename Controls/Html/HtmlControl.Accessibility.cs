@@ -6,7 +6,7 @@ using HyperText.Controls.Accessibility;
 using HyperText.Dom;
 using HyperText.Dom.Elements;
 using HyperText.Layout.Boxes;
-using HyperText.Painting.Geometry;
+using HyperText.Layout.Geometry;
 using HyperText.Style;
 
 namespace HyperText.Controls.Html;
@@ -18,7 +18,8 @@ public abstract partial class HtmlControl
     private PeerLayer? _peerLayer;
 
     /// <summary>
-    /// The words that a screen reader speaks in addition to the content of the message. A host replaces them to translate them.
+    /// The words that a screen reader speaks in addition to the content of the message. A host
+    /// replaces them to translate them.
     /// </summary>
     public SpokenLabels SpokenLabels { get; set; } = new();
 
@@ -39,9 +40,9 @@ public abstract partial class HtmlControl
             : null;
     }
 
-    internal static string GetLinkAddress(Element link)
+    internal static string GetLinkUri(Element link)
     {
-        return GetAddress(link);
+        return GetUri(link);
     }
 
     // Does what a click on a link, a scroll button or a scroll mark does.

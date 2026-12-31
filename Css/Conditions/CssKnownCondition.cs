@@ -2,7 +2,8 @@ using System.Text;
 
 namespace HyperText.Css.Conditions;
 
-// A condition whose result the parser already knows: "supports()" and "else" in the function "if()".
+// A condition whose result the parser already knows: "supports()" and "else" in the function
+// "if()".
 internal sealed class CssKnownCondition : CssCondition
 {
     public bool IsTrue { get; }

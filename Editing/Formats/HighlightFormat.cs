@@ -3,7 +3,8 @@ using HyperText.Editing.Content;
 
 namespace HyperText.Editing.Formats;
 
-// A color behind the text. It belongs to the element that sets it, and the text of inner elements is on top of it.
+// A color behind the text. It belongs to the element that sets it, and the text of inner elements
+// is on top of it.
 internal sealed class HighlightFormat : CharacterFormat
 {
     private const string PropertyName = "background-color";

@@ -12,8 +12,8 @@ using HyperText.Style.Values;
 
 namespace HyperText.Layout.Sizing;
 
-// Turns the properties for the size across the lines, such as "height", into the size of a box including its borders and
-// paddings.
+// Turns the properties for the size across the lines, such as "height", into the size of a box
+// including its borders and paddings.
 internal readonly struct BlockSizeResolver
 {
     private readonly ConstraintSpace _space;
@@ -81,7 +81,8 @@ internal readonly struct BlockSizeResolver
             return ResolveKeyword(keyword!.Value, role, autoKeyword);
         }
 
-        // A percentage of an unknown height has the same effect as the initial value of the property.
+        // A percentage of an unknown height has the same effect as the initial value of the
+        // property.
         var percentageBase = _percentageBase;
         if (length.HasPercentage && percentageBase.IsIndefinite)
         {

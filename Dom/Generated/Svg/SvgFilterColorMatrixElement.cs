@@ -1,4 +1,5 @@
-// CodeGenerator produced this file from filter-effects.idl and ElementClasses.txt. Change them and run the tool again.
+// CodeGenerator produced this file from filter-effects.idl and ElementClasses.txt. Change them and
+// run the tool again.
 
 using System.Collections.Immutable;
 
@@ -15,7 +16,8 @@ public sealed partial class SvgFilterColorMatrixElement : SvgFilterPrimitiveElem
     }
 
     /// <summary>
-    /// The keyword in the <c>type</c> attribute. If this is missing or not valid, the value is <c>matrix</c>.
+    /// The keyword in the <c>type</c> attribute. If this is missing or not valid, the value is
+    /// <c>matrix</c>.
     /// </summary>
     public SvgColorMatrixKind Type
     {
@@ -24,7 +26,8 @@ public sealed partial class SvgFilterColorMatrixElement : SvgFilterPrimitiveElem
     }
 
     /// <summary>
-    /// The numbers in the <c>values</c> attribute. If this is missing or not valid, the list is empty.
+    /// The numbers in the <c>values</c> attribute. If this is missing or not valid, the list is
+    /// empty.
     /// </summary>
     public ImmutableArray<double> Values
     {

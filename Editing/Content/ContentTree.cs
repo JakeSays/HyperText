@@ -10,14 +10,14 @@ using HyperText.Style.Rules;
 
 namespace HyperText.Editing.Content;
 
-// Finds the meaning of the nodes of a message for editing. This depends on computed styles and not on the kinds of the elements,
-// because a message can use any element for any purpose.
+// Finds the meaning of the nodes of a message for editing. This depends on computed styles and not
+// on the kinds of the elements, because a message can use any element for any purpose.
 internal sealed class ContentTree
 {
     private readonly StyleEngine _styles;
 
-    // Texts and pictures that a person cannot see, although they have a normal style, for example because they are cut off. This needs the
-    // layout, so the caller has to find them.
+    // Texts and pictures that a person cannot see, although they have a normal style, for example
+    // because they are cut off. This needs the layout, so the caller has to find them.
     private readonly HashSet<Node> _hiddenNodes;
     private int _depth;
     private long _depthChangeCount;
@@ -76,7 +76,8 @@ internal sealed class ContentTree
         return GetStyle(text.ParentElement ?? Root);
     }
 
-    // Whether a style sheet has rules for an element. Only quotes with their original CSS have style sheets.
+    // Whether a style sheet has rules for an element. Only quotes with their original CSS have
+    // style sheets.
     public bool HasRules(Element element)
     {
         return _styles.HasDocumentRules(element);
@@ -124,8 +125,8 @@ internal sealed class ContentTree
             return ContentKind.LineBreak;
         }
 
-        // Media queries for small screens often display the cells of a table as blocks, and menus often display list items inline. HTML still
-        // only allows them in a row or in a list.
+        // Media queries for small screens often display the cells of a table as blocks, and menus
+        // often display list items inline. HTML still only allows them in a row or in a list.
         var isItem = element is ListItemElement { Parent: OrderedListElement or UnorderedListElement };
         if (isItem || element is TableElement or TableSectionElement or TableRowElement || IsCell(element))
         {
@@ -181,8 +182,8 @@ internal sealed class ContentTree
         return Root;
     }
 
-    // The closest element around a node whose content never moves out of it when the user deletes something, for example the cell of
-    // a table.
+    // The closest element around a node whose content never moves out of it when the user deletes
+    // something, for example the cell of a table.
     public Element FindFrame(Node node)
     {
         for (var current = node; current is not null && current != Root; current = current.Parent)

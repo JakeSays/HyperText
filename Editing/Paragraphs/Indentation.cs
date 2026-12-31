@@ -6,7 +6,8 @@ using HyperText.Editing.Formats;
 
 namespace HyperText.Editing.Paragraphs;
 
-// The distance of a block from the edge where its lines start. This is the right one if the text goes from right to left.
+// The distance of a block from the edge where its lines start. This is the right one if the text
+// goes from right to left.
 internal static class Indentation
 {
     // The distance that browsers use for lists and quotes

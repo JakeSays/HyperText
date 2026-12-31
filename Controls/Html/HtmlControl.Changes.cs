@@ -4,7 +4,8 @@ using HyperText.Painting.Pages;
 
 namespace HyperText.Controls.Html;
 
-// Changes that the host makes in the displayed document. The page follows with the next layout, or earlier if something needs it.
+// Changes that the host makes in the displayed document. The page follows with the next layout, or
+// earlier if something needs it.
 public abstract partial class HtmlControl
 {
     private readonly ChangeWatcher _changeWatcher;
@@ -17,10 +18,12 @@ public abstract partial class HtmlControl
 
     private bool _isReportPending;
 
-    // Whether the host can change the document itself. In the editor, only commands can do this, because the user can undo them.
+    // Whether the host can change the document itself. In the editor, only commands can do this,
+    // because the user can undo them.
     private protected virtual bool AllowsHostChanges => false;
 
-    // The page from the last layout, or null before the first one. If the host has changed the document since then, this runs a new layout.
+    // The page from the last layout, or null before the first one. If the host has changed the
+    // document since then, this runs a new layout.
     private protected RenderedPage? CurrentPage
     {
         get
@@ -30,7 +33,8 @@ public abstract partial class HtmlControl
         }
     }
 
-    // Many changes together only need a single layout. Everything that the user does calls this first, because it relates to the new page.
+    // Many changes together only need a single layout. Everything that the user does calls this
+    // first, because it relates to the new page.
     private protected void ShowChanges()
     {
         if (!_isPageOutdated || _loadedDocument is not { } loadedDocument)
@@ -41,7 +45,8 @@ public abstract partial class HtmlControl
         UpdateLayout();
         if (_isPageOutdated)
         {
-            // The control is hidden or not in a window, so the layout of the window does not include it.
+            // The control is hidden or not in a window, so the layout of the window does not
+            // include it.
             RefreshPage(loadedDocument, _settings ?? CreateSettings(Bounds.Width));
         }
     }

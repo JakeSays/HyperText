@@ -3,8 +3,8 @@ using System.Collections.Generic;
 
 namespace HyperText.CodeGenerator.Tests;
 
-// The list of intended differences between the published interfaces and the classes of this repository. A line with "="
-// means that another member of a class does the same.
+// The list of intended differences between the published interfaces and the classes of this
+// repository. A line with "=" means that another member of a class does the same.
 internal sealed class InterfaceDifferences
 {
     private const char SectionStart = '[';

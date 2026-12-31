@@ -26,7 +26,8 @@ internal readonly struct MatchedBlock : IEquatable<MatchedBlock>
 
     public StyleOrigin Origin { get; }
 
-    // How many shadow trees are around the one with the style sheet. Outer style sheets win, except with "!important".
+    // How many shadow trees are around the one with the style sheet. Outer style sheets win, except
+    // with "!important".
     public int TreeDepth { get; }
 
     // A later layer wins, except with "!important".
@@ -34,13 +35,15 @@ internal readonly struct MatchedBlock : IEquatable<MatchedBlock>
 
     public CssSpecificity Specificity { get; }
 
-    // The number of steps from the element to the root of the closest "@scope". A smaller number wins.
+    // The number of steps from the element to the root of the closest "@scope". A smaller number
+    // wins.
     public int ScopeDistance { get; }
 
     // The place among all rules of the tree. A later one wins.
     public int Position { get; }
 
-    // The document or shadow root with the style sheet, or null for the default ones and that of the host. The names of functions relate to it.
+    // The document or shadow root with the style sheet, or null for the default ones and that of
+    // the host. The names of functions relate to it.
     public ContainerNode? Tree { get; }
 
     public MatchedBlock(
@@ -63,7 +66,8 @@ internal readonly struct MatchedBlock : IEquatable<MatchedBlock>
         Position = position;
     }
 
-    // The result is positive if this block wins. It only compares declarations of the same importance.
+    // The result is positive if this block wins. It only compares declarations of the same
+    // importance.
     public int Compare(in MatchedBlock other, bool isImportant)
     {
         if (Origin != other.Origin)
@@ -101,8 +105,9 @@ internal readonly struct MatchedBlock : IEquatable<MatchedBlock>
             : Position.CompareTo(other.Position);
     }
 
-    // Whether the usual declarations of this block lose because of their layer or their origin. Those with "!important" are in reverse
-    // order, but a word such as "revert-layer" still relates to this one.
+    // Whether the usual declarations of this block lose because of their layer or their origin.
+    // Those with "!important" are in reverse order, but a word such as "revert-layer" still relates
+    // to this one.
     public bool IsInLowerLayer(in MatchedBlock other)
     {
         if (Origin != other.Origin)
@@ -115,7 +120,8 @@ internal readonly struct MatchedBlock : IEquatable<MatchedBlock>
             : Layer < other.Layer;
     }
 
-    // The specificity does not matter here: blocks in the same order with the same layers have the same result.
+    // The specificity does not matter here: blocks in the same order with the same layers have the
+    // same result.
     public bool Equals(MatchedBlock other)
     {
         return Block == other.Block && Origin == other.Origin && TreeDepth == other.TreeDepth && Layer == other.Layer && Tree == other.Tree;

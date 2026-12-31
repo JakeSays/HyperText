@@ -5,6 +5,7 @@ internal enum TokenDisposition
 {
     Done,
 
-    // The mode has changed something, and the token is processed again in the mode that applies now.
+    // The mode has changed something, and the token is processed again in the mode that applies
+    // now.
     Reprocess,
 }

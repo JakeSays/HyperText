@@ -2,7 +2,7 @@ using System.Text;
 
 namespace HyperText.Dom;
 
-// Tells its owner about a character that an encoding lacks, and does not replace it.
+// Reports a character that an encoding lacks to its owner, and does not replace it.
 internal sealed class MissingCharacterFallback : EncoderFallback
 {
     private Rune? _missingCharacter;

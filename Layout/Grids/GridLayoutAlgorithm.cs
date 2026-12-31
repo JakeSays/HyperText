@@ -21,7 +21,8 @@ using HyperText.Style;
 
 namespace HyperText.Layout.Grids;
 
-// Lays out a grid: items in rows and columns, whose sizes depend on each other. See https://drafts.csswg.org/css-grid-2/.
+// Lays out a grid: items in rows and columns, whose sizes depend on each other. See
+// https://drafts.csswg.org/css-grid-2/.
 internal sealed partial class GridLayoutAlgorithm
 {
     private readonly LayoutBlock _box;
@@ -36,12 +37,14 @@ internal sealed partial class GridLayoutAlgorithm
     // Whether only the tracks of the style count, and not the items in them.
     private readonly bool _ignoresItems;
 
-    // The room for the tracks. The height is not known before the first layout if it depends on the content.
+    // The room for the tracks. The height is not known before the first layout if it depends on the
+    // content.
     private LogicalSize _availableSize;
     private LogicalSize _minimumSize;
     private LogicalSize _maximumSize;
 
-    // The values of "break-before" and "break-after" between the rows, or null if the grid is not on paper
+    // The values of "break-before" and "break-after" between the rows, or null if the grid is not
+    // on paper
     private CssValueKeyword[]? _breakValues;
 
     public CssWritingDirection Direction => _space.Direction;
@@ -62,7 +65,8 @@ internal sealed partial class GridLayoutAlgorithm
         _maximumSize = _availableSize;
         if (_availableSize.Inline.IsIndefinite)
         {
-            // This is a measurement, and a limit such as "min-content" would depend on its own result.
+            // This is a measurement, and a limit such as "min-content" would depend on its own
+            // result.
             var unknownSizes = new MinMaxSizesResult(new MinMaxSizes(LayoutUnit.Indefinite));
             var limits = BoxSizes.ComputeMinMaxInlineSizes(space, box, _borderPadding, null, _ => unknownSizes);
             _minimumSize.Inline = RemoveEdges(limits.Minimum, _edges.InlineSum);
@@ -157,7 +161,8 @@ internal sealed partial class GridLayoutAlgorithm
 
         var blockSize = BoxSizes.ComputeBlockSize(_space, _box, _borderPadding, intrinsicSize, _builder.InitialSize.Inline);
 
-        // The content does not change if the height of the grid becomes known, because the layout already used the final height.
+        // The content does not change if the height of the grid becomes known, because the layout
+        // already used the final height.
         _builder.MayHaveDescendantAboveStart = false;
         _builder.HasPercentageDescendant = false;
         _builder.HasStretchedDescendant = false;
@@ -298,7 +303,8 @@ internal sealed partial class GridLayoutAlgorithm
         }
         else if (tree is { HasSubgridWithIndefiniteTracks: true, HasBlockSizeDependentItem: true })
         {
-            // The first pass found the columns before the heights of the rows in the subgrids were known.
+            // The first pass found the columns before the heights of the rows in the subgrids were
+            // known.
             InitializeSizes(root, null, GridAxis.Columns);
             CompleteSizes(root, GridAxis.Columns, SizingConstraint.Layout);
         }

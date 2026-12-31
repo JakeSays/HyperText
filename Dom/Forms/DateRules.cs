@@ -3,8 +3,9 @@ using System.Globalization;
 
 namespace HyperText.Dom.Forms;
 
-// Dates and times in the forms that HTML uses. The year can have more than four digits, which .NET's date types do not
-// support, so this class counts the days itself. All dates follow the Gregorian calendar.
+// Dates and times in the forms that HTML uses. The year can have more than four digits, which
+// .NET's date types do not support, so this class counts the days itself. All dates follow the
+// Gregorian calendar.
 internal static class DateRules
 {
     public const long MillisecondsPerSecond = 1000;
@@ -183,7 +184,8 @@ internal static class DateRules
             : quotient;
     }
 
-    // The days since the beginning of 1970. The year starts in March here, so that a leap day is at its end.
+    // The days since the beginning of 1970. The year starts in March here, so that a leap day is at
+    // its end.
     private static long CountDays(long year, int month, int day)
     {
         var shiftedYear = month < FirstMonth
@@ -251,7 +253,8 @@ internal static class DateRules
             : (int)(CountDays(year, month + 1, 1) - CountDays(year, month, 1));
     }
 
-    // Reads the parts of a date one after another. Each method returns false if the next part is not there.
+    // Reads the parts of a date one after another. Each method returns false if the next part is
+    // not there.
     private ref struct DateReader
     {
         private ReadOnlySpan<char> _rest;

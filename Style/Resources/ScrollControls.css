@@ -1,4 +1,7 @@
-/* The usual look of scroll buttons and marks. An element only has these parts if the document defines them, so these rules are separate from all others. */
+/*
+ * The usual look of scroll buttons and marks. An element only has these parts if the document
+ * defines them, so these rules are separate from all others.
+ */
 
 ::scroll-button(*) {
     appearance: auto;

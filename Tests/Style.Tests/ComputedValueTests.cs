@@ -11,8 +11,8 @@ public sealed class ComputedValueTests
     // The documents with this mark lack a doctype.
     private const string QuirksMark = "<!quirks>";
 
-    // Each line contains the names of properties, a document, and the values that Chrome 159 computes for the element "t" in a
-    // window of 800 x 600 pixels.
+    // Each line contains the names of properties, a document, and the values that Chrome 159
+    // computes for the element "t" in a window of 800 x 600 pixels.
     [Theory]
     [InlineData("ComputedValues.txt")]
     [InlineData("MathValues.txt")]

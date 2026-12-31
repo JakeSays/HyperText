@@ -1,13 +1,14 @@
 using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Numerics;
+using HyperText.Layout.Geometry;
 using HyperText.Painting.Display;
-using HyperText.Painting.Geometry;
 
 namespace HyperText.Painting.Recoloring;
 
-// Turns the finished display list of a light page into a dark one. Light backgrounds become dark, and text and lines follow the color behind
-// them. Images stay the same, together with the text in front of them.
+// Turns the finished display list of a light page into a dark one. Light backgrounds become dark,
+// and text and lines follow the color behind them. Images stay the same, together with the text in
+// front of them.
 internal sealed class Recolorer
 {
     // Fills up to this width are lines and not backgrounds, in CSS pixels.
@@ -32,8 +33,8 @@ internal sealed class Recolorer
         _scale = scale;
     }
 
-    // The scale is the number of screen pixels in a CSS pixel. The backdrops tell the color for things that are drawn later, such as the
-    // caret.
+    // The scale is the number of screen pixels in a CSS pixel. The backdrops contain the colors for
+    // things that are drawn later, such as the caret.
     public static DisplayList Convert(DisplayList list, DarkPalette palette, float scale, out BackdropMap backdrops)
     {
         var recolorer = new Recolorer(palette, scale, list.Steps.Length);
@@ -54,7 +55,8 @@ internal sealed class Recolorer
                 _states.Push(_state);
                 break;
             case LayerStep layer:
-                // The colors of a mask are not visible, and a blend mode calculates with the original ones.
+                // The colors of a mask are not visible, and a blend mode calculates with the
+                // original ones.
                 _states.Push(_state);
                 _state = new State(_state.Matrix, _state.Clip, _state.KeepsColors || layer.IsLuminance || layer.BlendMode is not PaintBlendMode.Normal);
                 break;
@@ -143,7 +145,8 @@ internal sealed class Recolorer
             : step;
     }
 
-    // Converts a background, and remembers it for the content in front of it. The result is null if the fill stays the same.
+    // Converts a background, and remembers it for the content in front of it. The result is null if
+    // the fill stays the same.
     private PaintFill? ConvertFill(PaintFill fill, PaintRect rect)
     {
         switch (fill)
@@ -196,7 +199,8 @@ internal sealed class Recolorer
         return new PaintColor(new Vector3(average.X, average.Y, average.Z), average.W);
     }
 
-    // A transparent color only changes what is behind it a bit, so it has to become lighter where a dark one made the page darker.
+    // A transparent color only changes what is behind it a bit, so it has to become lighter where a
+    // dark one made the page darker.
     private PaintColor ConvertBackground(PaintColor color, Backdrop backdrop)
     {
         const float OpaqueAlpha = 0.9f;

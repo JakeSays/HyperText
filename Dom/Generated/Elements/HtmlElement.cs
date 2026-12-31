@@ -1,8 +1,11 @@
-// CodeGenerator produced this file from html.idl and ElementClasses.txt. Change them and run the tool again.
+// CodeGenerator produced this file from html.idl and ElementClasses.txt. Change them and run the
+// tool again.
 
 namespace HyperText.Dom.Elements;
 
-/// <summary>An element of HTML. Most elements belong to a class of their own with further properties.</summary>
+/// <summary>
+/// An element of HTML. Most elements belong to a class of their own with further properties.
+/// </summary>
 public partial class HtmlElement : Element
 {
     /// <summary>The <c>title</c> attribute, or an empty string.</summary>
@@ -20,8 +23,8 @@ public partial class HtmlElement : Element
     }
 
     /// <summary>
-    /// The keyword in the <c>dir</c> attribute: <c>ltr</c>, <c>rtl</c> or <c>auto</c>. This is an empty string if the
-    /// attribute is missing or has another value.
+    /// The keyword in the <c>dir</c> attribute: <c>ltr</c>, <c>rtl</c> or <c>auto</c>. This is an
+    /// empty string if the attribute is missing or has another value.
     /// </summary>
     public string TextDirection
     {
@@ -44,8 +47,9 @@ public partial class HtmlElement : Element
     }
 
     /// <summary>
-    /// The keyword in the <c>popover</c> attribute: <c>auto</c>, <c>manual</c> or <c>hint</c>. This is null if the
-    /// attribute is missing, <c>auto</c> if it is empty, and <c>manual</c> if it has another value.
+    /// The keyword in the <c>popover</c> attribute: <c>auto</c>, <c>manual</c> or <c>hint</c>. This
+    /// is null if the attribute is missing, <c>auto</c> if it is empty, and <c>manual</c> if it has
+    /// another value.
     /// </summary>
     public string? Popover
     {
@@ -54,7 +58,8 @@ public partial class HtmlElement : Element
     }
 
     /// <summary>
-    /// The number in the <c>headingoffset</c> attribute, from 0 to 8. If this is missing or not valid, the value is 0.
+    /// The number in the <c>headingoffset</c> attribute, from 0 to 8. If this is missing or not
+    /// valid, the value is 0.
     /// </summary>
     public int HeadingOffset
     {
@@ -70,9 +75,9 @@ public partial class HtmlElement : Element
     }
 
     /// <summary>
-    /// The keyword in the <c>enterkeyhint</c> attribute: <c>enter</c>, <c>done</c>, <c>go</c>, <c>next</c>,
-    /// <c>previous</c>, <c>search</c> or <c>send</c>. This is an empty string if the attribute is missing or has
-    /// another value.
+    /// The keyword in the <c>enterkeyhint</c> attribute: <c>enter</c>, <c>done</c>, <c>go</c>,
+    /// <c>next</c>, <c>previous</c>, <c>search</c> or <c>send</c>. This is an empty string if the
+    /// attribute is missing or has another value.
     /// </summary>
     public string EnterKeyHint
     {
@@ -81,9 +86,9 @@ public partial class HtmlElement : Element
     }
 
     /// <summary>
-    /// The keyword in the <c>inputmode</c> attribute: <c>none</c>, <c>text</c>, <c>tel</c>, <c>url</c>, <c>email</c>,
-    /// <c>numeric</c>, <c>decimal</c> or <c>search</c>. This is an empty string if the attribute is missing or has
-    /// another value.
+    /// The keyword in the <c>inputmode</c> attribute: <c>none</c>, <c>text</c>, <c>tel</c>,
+    /// <c>url</c>, <c>email</c>, <c>numeric</c>, <c>decimal</c> or <c>search</c>. This is an empty
+    /// string if the attribute is missing or has another value.
     /// </summary>
     public string InputMode
     {

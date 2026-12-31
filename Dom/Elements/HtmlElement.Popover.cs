@@ -31,9 +31,13 @@ public partial class HtmlElement
     }
 
     /// <summary>Opens an element with the <c>popover</c> attribute, or closes it.</summary>
-    /// <param name="options">The element that opens the popover, and the state at the end, or null.</param>
+    /// <param name="options">
+    /// The element that opens the popover, and the state at the end, or null.
+    /// </param>
     /// <returns>True if the element is open now.</returns>
-    /// <exception cref="DomException">The element lacks the attribute, or it is not in a document.</exception>
+    /// <exception cref="DomException">
+    /// The element lacks the attribute, or it is not in a document.
+    /// </exception>
     public bool TogglePopover(TogglePopoverOptions? options = null)
     {
         var isOpen = IsPopoverOpen;

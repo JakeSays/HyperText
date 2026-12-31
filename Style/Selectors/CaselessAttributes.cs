@@ -4,7 +4,8 @@ using HyperText.Dom;
 
 namespace HyperText.Style.Selectors;
 
-// The attributes of HTML for which selectors ignore the case of the value. The list is from the HTML Standard.
+// The attributes of HTML for which selectors ignore the case of the value. The list is from the
+// HTML Standard.
 internal static class CaselessAttributes
 {
     private static readonly FrozenSet<HtmlAttribute> Attributes = new HashSet<HtmlAttribute>

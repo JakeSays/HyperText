@@ -7,8 +7,9 @@ public enum StyleSheetRuleKind
     Style,
 
     /// <summary>
-    /// Declarations behind a nested rule or directly in a nested <c>@media</c>, for example <c>color: red</c> in
-    /// <c>p { b { color: blue } color: red }</c>. They apply to the elements of the rule around them.
+    /// Declarations behind a nested rule or directly in a nested <c>@media</c>, for example
+    /// <c>color: red</c> in <c>p { b { color: blue } color: red }</c>. They apply to the elements
+    /// of the rule around them.
     /// </summary>
     NestedDeclarations,
 
@@ -18,7 +19,9 @@ public enum StyleSheetRuleKind
     /// <summary>The rule <c>@namespace</c>.</summary>
     Namespace,
 
-    /// <summary>The rule <c>@media</c>, which contains rules for certain screens or for paper.</summary>
+    /// <summary>
+    /// The rule <c>@media</c>, which contains rules for certain screens or for paper.
+    /// </summary>
     Media,
 
     /// <summary>The rule <c>@supports</c>.</summary>
@@ -36,7 +39,10 @@ public enum StyleSheetRuleKind
     /// <summary>The rule <c>@layer</c> with other rules in it.</summary>
     Layer,
 
-    /// <summary>The rule <c>@layer</c> as a list such as <c>@layer reset, base;</c>, which only defines the order of layers.</summary>
+    /// <summary>
+    /// The rule <c>@layer</c> as a list such as <c>@layer reset, base;</c>, which only defines the
+    /// order of layers.
+    /// </summary>
     LayerOrder,
 
     /// <summary>The rule <c>@keyframes</c>, which contains the steps of an animation.</summary>
@@ -48,7 +54,9 @@ public enum StyleSheetRuleKind
     /// <summary>The rule <c>@page</c> for paper.</summary>
     Page,
 
-    /// <summary>The content of a part of the edge of a page, for example <c>@top-left</c>.</summary>
+    /// <summary>
+    /// The content of a part of the edge of a page, for example <c>@top-left</c>.
+    /// </summary>
     PageMargin,
 
     /// <summary>The rule <c>@font-face</c>.</summary>
@@ -57,7 +65,10 @@ public enum StyleSheetRuleKind
     /// <summary>The rule <c>@font-palette-values</c>.</summary>
     FontPaletteValues,
 
-    /// <summary>The rule <c>@font-feature-values</c>. An application can only read and replace it as a whole.</summary>
+    /// <summary>
+    /// The rule <c>@font-feature-values</c>. An application can only read and replace it as a
+    /// whole.
+    /// </summary>
     FontFeatureValues,
 
     /// <summary>The rule <c>@counter-style</c>.</summary>

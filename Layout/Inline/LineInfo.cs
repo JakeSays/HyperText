@@ -20,7 +20,8 @@ internal sealed class LineInfo
 
     public List<LinePart> Parts { get; } = [];
 
-    // The style of the block. The first line can have another one, and so do the lines in a ruby column.
+    // The style of the block. The first line can have another one, and so do the lines in a ruby
+    // column.
     public ComputedStyle Style { get; set; }
 
     public LineRole Role { get; set; }
@@ -42,13 +43,16 @@ internal sealed class LineInfo
 
     public LayoutUnit TextIndent { get; set; }
 
-    // How far the text is below the start of the line, because a large first letter needs room above it
+    // How far the text is below the start of the line, because a large first letter needs room
+    // above it
     public LayoutUnit InitialLetterAdjustment { get; set; }
 
-    // The same for ruby annotations and emphasis marks above the text. The number is negative if the line can use free space of the line before.
+    // The same for ruby annotations and emphasis marks above the text. The number is negative if
+    // the line can use free space of the line before.
     public LayoutUnit AnnotationAdjustment { get; set; }
 
-    // How far the line starts below its usual place. The area of a large first letter can also contain annotations.
+    // How far the line starts below its usual place. The area of a large first letter can also
+    // contain annotations.
     public LayoutUnit BlockStartAdjustment => AnnotationAdjustment < LayoutUnit.Zero
         ? AnnotationAdjustment + InitialLetterAdjustment
         : LayoutUnit.Max(AnnotationAdjustment, InitialLetterAdjustment);
@@ -91,7 +95,8 @@ internal sealed class LineInfo
     // Whether nothing is visible, so the line does not need any room.
     public bool IsEmpty { get; set; }
 
-    // Whether the line is as high as usual although nothing is in it, such as in an empty text field.
+    // Whether the line is as high as usual although nothing is in it, such as in an empty text
+    // field.
     public bool HasHeightIfEmpty { get; set; }
 
     public bool IsBlockInInline { get; set; }
@@ -107,7 +112,8 @@ internal sealed class LineInfo
     // Whether the width of the last letters matters.
     public bool NeedsExactEnd { get; }
 
-    // Whether an annotation in the line can hang over the text beside it. The width then is not simply the sum of the widths of all parts.
+    // Whether an annotation in the line can hang over the text beside it. The width then is not
+    // simply the sum of the widths of all parts.
     public bool MayHaveRubyOverhang { get; set; }
 
     public LayoutUnit VisibleWidth => Width - HangingWidth;
@@ -158,7 +164,8 @@ internal sealed class LineInfo
         return EndText;
     }
 
-    // The first character after the text and the boxes in the line. A line break at the end does not have to count.
+    // The first character after the text and the boxes in the line. A line break at the end does
+    // not have to count.
     public int FindContentEnd(bool ignoresLineBreak = false)
     {
         for (var i = Parts.Count - 1; i >= 0; i--)
@@ -239,7 +246,8 @@ internal sealed class LineInfo
         return character is ' ' or '\t' or '\u3000';
     }
 
-    // The property "text-align-last" is for the last line of a paragraph. Justified text ends with a line that is not justified.
+    // The property "text-align-last" is for the last line of a paragraph. Justified text ends with
+    // a line that is not justified.
     private CssValueKeyword FindTextAlign()
     {
         var textAlign = Style.Text.TextAlign;
@@ -264,7 +272,8 @@ internal sealed class LineInfo
             : textAlign;
     }
 
-    // The usual value of "ruby-align" only counts if the element does not have an alignment of its own.
+    // The usual value of "ruby-align" only counts if the element does not have an alignment of its
+    // own.
     private bool IsAnnotationJustified(CssValueKeyword textAlign)
     {
         return Style.Text.RubyAlign is CssValueKeyword.SpaceBetween

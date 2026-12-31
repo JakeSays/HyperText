@@ -1,11 +1,11 @@
 using System;
 using System.Buffers;
-using HyperText.Dom.Addresses;
+using HyperText.Dom.Uris;
 
 namespace HyperText.Dom.Forms;
 
-// What counts as a mail address in a form field. The HTML Standard has a simpler definition than the mail standards, which
-// also allow comments and quotation marks.
+// What counts as a mail address in a form field. The HTML Standard has a simpler definition than
+// the mail standards, which also allow comments and quotation marks.
 internal static class MailAddressRules
 {
     private const int MaximumLabelLength = 63;

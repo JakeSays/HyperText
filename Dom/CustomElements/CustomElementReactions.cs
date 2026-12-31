@@ -3,14 +3,16 @@ using System.Collections.Generic;
 
 namespace HyperText.Dom.CustomElements;
 
-// The calls to custom elements that wait for the end of the current operation. The HTML Standard has one stack of queues for
-// all documents that belong together. Here, all documents of a thread share this object.
+// The calls to custom elements that wait for the end of the current operation. The HTML Standard
+// has one stack of queues for all documents that belong together. Here, all documents of a thread
+// share this object.
 internal sealed class CustomElementReactions
 {
     [ThreadStatic]
     private static CustomElementReactions? _current;
 
-    // The number of operations that contain each other. Only the end of the outermost one makes the calls.
+    // The number of operations that contain each other. Only the end of the outermost one makes the
+    // calls.
     private int _depth;
 
     private List<Element>? _queue;
@@ -27,7 +29,8 @@ internal sealed class CustomElementReactions
         _depth--;
         if (_depth == 0 && _queue is { } queue)
         {
-            // The called methods can start operations of their own, which then make their calls at once.
+            // The called methods can start operations of their own, which then make their calls at
+            // once.
             _queue = null;
             foreach (var element in queue)
             {
@@ -46,12 +49,13 @@ internal sealed class CustomElementReactions
             return;
         }
 
-        // This change is not a part of an operation of the DOM, for example because an editor makes it.
+        // This change is not a part of an operation of the DOM, for example because an editor makes
+        // it.
         element.Document.Microtasks.Enqueue(() => Run(element));
     }
 
-    // Runs code of the host in the middle of an operation. The operations of that code make their own calls, and do not wait
-    // for the end of the outer one.
+    // Runs code of the host in the middle of an operation. The operations of that code make their
+    // own calls, and do not wait for the end of the outer one.
     public void RunSeparately(Action action)
     {
         if (_depth == 0)

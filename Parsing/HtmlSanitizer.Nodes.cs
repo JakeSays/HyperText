@@ -58,7 +58,7 @@ public sealed partial class HtmlSanitizer
         var remainingEntries = new List<ElementAttribute>(entries.Length);
         foreach (var entry in entries)
         {
-            if (KeepsAttribute(entry.Name, allowed, removed) && (_keepsJavaScriptAddresses || !LeadsToScript(element.Name, entry)))
+            if (KeepsAttribute(entry.Name, allowed, removed) && (_keepsJavaScriptUris || !LeadsToScript(element.Name, entry)))
             {
                 remainingEntries.Add(entry);
             }
@@ -104,27 +104,28 @@ public sealed partial class HtmlSanitizer
         return _keepsDataAttributes is true && IsDataAttribute(name);
     }
 
-    // Whether a browser could run a script because of the attribute, when the user follows a link or sends a form.
+    // Whether a browser could run a script because of the attribute, when the user follows a link
+    // or sends a form.
     private static bool LeadsToScript(ElementName element, ElementAttribute attribute)
     {
         if (element.Namespace is MarkupNamespace.Html)
         {
-            return attribute.Name.Attribute == GetAddressAttribute(element.Tag) && IsJavaScriptAddress(attribute.Value);
+            return attribute.Name.Attribute == GetUriAttribute(element.Tag) && IsJavaScriptUri(attribute.Value);
         }
 
         if (element.Namespace is MarkupNamespace.MathMl || element.Equals(SvgElementNames.A))
         {
             var isLink = attribute.Name.Attribute is HtmlAttribute.Href || attribute.Name.Equals(ForeignAttributeNames.XLinkHref);
-            return isLink && IsJavaScriptAddress(attribute.Value);
+            return isLink && IsJavaScriptUri(attribute.Value);
         }
 
-        // An animation could change the address of a link later.
+        // An animation could change the URI of a link later.
         var isAnimation = element.Equals(SvgElementNames.Animate) || element.Equals(SvgElementNames.AnimateTransform) || element.Equals(SvgElementNames.Set);
         return isAnimation && attribute.Name.Equals(AnimatedAttribute) && IsLinkAttribute(attribute.Value);
     }
 
     // Returns null for an element that does not lead anywhere.
-    private static HtmlAttribute? GetAddressAttribute(HtmlTag tag)
+    private static HtmlAttribute? GetUriAttribute(HtmlTag tag)
     {
         switch (tag)
         {
@@ -144,11 +145,12 @@ public sealed partial class HtmlSanitizer
         }
     }
 
-    // Browsers skip spaces and control characters in front of an address, and tabs and line breaks everywhere.
-    private static bool IsJavaScriptAddress(string address)
+    // Browsers skip spaces and control characters in front of a URI, and tabs and line breaks
+    // everywhere.
+    private static bool IsJavaScriptUri(string uri)
     {
         var matchedLength = 0;
-        foreach (var character in address)
+        foreach (var character in uri)
         {
             var isSkipped = character is '\t' or '\n' or '\r' || (matchedLength == 0 && character <= ' ');
             if (isSkipped)

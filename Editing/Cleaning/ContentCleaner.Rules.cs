@@ -45,7 +45,7 @@ internal sealed partial class ContentCleaner
 
     private bool IsVisible(Text text)
     {
-        // Spaces do not tell anything, and removing them could move the visible content.
+        // Spaces do not reveal anything, and removing them could move the visible content.
         return string.IsNullOrWhiteSpace(text.Data) || (_text.FindBox(text) is { } box && _visibleNodes.Contains(box));
     }
 
@@ -65,7 +65,8 @@ internal sealed partial class ContentCleaner
         return !style.Box.Display.IsNone && !IsWhole(element) && element is not ImageElement;
     }
 
-    // The elements "html" and "body" become normal blocks. Their size relates to the window, so it does not matter for the copy.
+    // The elements "html" and "body" become normal blocks. Their size relates to the window, so it
+    // does not matter for the copy.
     private Element CopyRoot(Element element)
     {
         var copy = _document.CreateElement(HtmlTag.Div);
@@ -114,7 +115,8 @@ internal sealed partial class ContentCleaner
         }
     }
 
-    // The copy of an image always has the picture that the user sees, even if the original offers several ones.
+    // The copy of an image always has the picture that the user sees, even if the original offers
+    // several ones.
     private void CopyImage(Element image, ComputedStyle style, ContainerNode target)
     {
         var isVisible = _text.FindBox(image) is not { } box || _visibleNodes.Contains(box);
@@ -135,13 +137,14 @@ internal sealed partial class ContentCleaner
             ? CreateCopy(image, image.Name)
             : EmbeddedPicture.CreateImage(image, _isDraft);
         CopyStyle(image, style, copy);
-        if (_imageSources.FindSource(image) is { } source && AttributeCleaner.CompleteAddress(_document, source.Address) is { } address)
+        if (_imageSources.FindSource(image) is { } source && AttributeCleaner.CompleteUri(_document, source.Uri) is { } uri)
         {
-            copy.SetAttribute(HtmlAttribute.Src, address);
-            if (source.Density != 1 && !address.Contains(' '))
+            copy.SetAttribute(HtmlAttribute.Src, uri);
+            if (source.Density != 1 && !uri.Contains(' '))
             {
-                // The picture has more pixels than its place, and only this attribute can tell that.
-                var sourceSet = string.Create(CultureInfo.InvariantCulture, $"{address} {source.Density}x");
+                // The picture has more pixels than its place, and only this attribute can express
+                // that.
+                var sourceSet = string.Create(CultureInfo.InvariantCulture, $"{uri} {source.Density}x");
                 copy.SetAttribute(HtmlAttribute.Srcset, sourceSet);
             }
         }
@@ -149,7 +152,8 @@ internal sealed partial class ContentCleaner
         target.AppendChild(copy);
     }
 
-    // Whether an image is too small to show anything. Such images tell the sender who reads a message.
+    // Whether an image is too small to show anything. With such images, the sender can see who
+    // reads a message.
     public static bool IsTracker(ComputedStyle style)
     {
         return IsTiny(style.Box.Width) && IsTiny(style.Box.Height);
@@ -176,8 +180,8 @@ internal sealed partial class ContentCleaner
         return spacer;
     }
 
-    // One empty element for each line of a removed text. The text can be a part of the line only, so the element is as high as the line,
-    // but does not move the rest of it.
+    // One empty element for each line of a removed text. The text can be a part of the line only,
+    // so the element is as high as the line, but does not move the rest of it.
     private void AddSpacers(List<Vector2> sizes, ContainerNode target)
     {
         foreach (var size in sizes)
@@ -198,7 +202,8 @@ internal sealed partial class ContentCleaner
             && _styles.FindDeclarations(element, part).Exists(static item => !item.IsImplicit);
     }
 
-    // The content of "::before" or "::after" as an element, or null. Such content cannot be directly in a table.
+    // The content of "::before" or "::after" as an element, or null. Such content cannot be
+    // directly in a table.
     private Element? CreatePart(Element element, CssPseudoElement part)
     {
         if (IsWhole(element)
@@ -215,8 +220,8 @@ internal sealed partial class ContentCleaner
         var declarations = _inliner.FindDeclarations(element, part);
         declarations.RemoveAll(static item => item.Property is CssPropertyId.Content);
         SetStyle(result, declarations);
-        var addresses = new Queue<string>();
-        CollectAddresses(style.Rare.Content, addresses);
+        var uris = new Queue<string>();
+        CollectUris(style.Rare.Content, uris);
         foreach (var node in _generatedContents.Find(element, part)!)
         {
             var isVisible = _visibleNodes.Contains(node);
@@ -227,10 +232,10 @@ internal sealed partial class ContentCleaner
                     result.AppendChild(_document.CreateText(text.Text));
                 }
             }
-            else if (addresses.TryDequeue(out var address) && isVisible)
+            else if (uris.TryDequeue(out var uri) && isVisible)
             {
                 var image = _document.CreateElement(HtmlTag.Img);
-                image.SetAttribute(HtmlAttribute.Src, address);
+                image.SetAttribute(HtmlAttribute.Src, uri);
                 result.AppendChild(image);
             }
         }
@@ -239,21 +244,21 @@ internal sealed partial class ContentCleaner
     }
 
     // The images in the property "content", in their order
-    private static void CollectAddresses(CssValue content, Queue<string> addresses)
+    private static void CollectUris(CssValue content, Queue<string> uris)
     {
         switch (content)
         {
             case CssUrlValue url:
-                addresses.Enqueue(url.Address);
+                uris.Enqueue(url.Uri);
                 break;
             case CssListValue { Separator: CssListSeparator.Slash } alternatives:
                 // The rest is a description of the images.
-                CollectAddresses(alternatives.Values[0], addresses);
+                CollectUris(alternatives.Values[0], uris);
                 break;
             case CssListValue list:
                 foreach (var item in list.Values)
                 {
-                    CollectAddresses(item, addresses);
+                    CollectUris(item, uris);
                 }
 
                 break;

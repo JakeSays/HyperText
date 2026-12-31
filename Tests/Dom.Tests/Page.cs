@@ -13,14 +13,15 @@ internal sealed class Page
 
     public RecordingHost Host { get; } = new();
 
-    // The events that happened, such as "click x", in the order in which the document sees them on their way down.
+    // The events that happened, such as "click x", in the order in which the document sees them on
+    // their way down.
     public List<string> Events { get; } = [];
 
     public Page(string body)
     {
         var parser = new HtmlParser(new HtmlParserOptions());
         Document = parser.ParseDocument($"<!DOCTYPE html><body>{body}", CancellationToken.None).Document;
-        Document.Address = "https://example.com/page?old#place";
+        Document.Uri = "https://example.com/page?old#place";
         Document.Host = Host;
     }
 
@@ -45,7 +46,8 @@ internal sealed class Page
         }
     }
 
-    // Returns the events since the last call, separated by commas, after everything that waits has happened.
+    // Returns the events since the last call, separated by commas, after everything that waits has
+    // happened.
     public string FlushEvents()
     {
         Document.Microtasks.Run();

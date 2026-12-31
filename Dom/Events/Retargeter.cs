@@ -2,9 +2,10 @@ using System.Collections.Generic;
 
 namespace HyperText.Dom.Events;
 
-// Finds what the listeners in each tree see in place of a node that can be in a shadow tree: the node itself if their
-// tree is inside of that tree, and otherwise a host around it. The caller reports each tree that the path of an event
-// enters and leaves, so that a single step does not have to search the whole way to the document again.
+// Finds what the listeners in each tree see in place of a node that can be in a shadow tree: the
+// node itself if their tree is inside of that tree, and otherwise a host around it. The caller
+// reports each tree that the path of an event enters and leaves, so that a single step does not
+// have to search the whole way to the document again.
 internal sealed class Retargeter
 {
     // What each tree around the node sees, by the root of the tree. Null if all trees see the same.

@@ -11,7 +11,8 @@ using HyperText.Parsing;
 
 namespace HyperText.Benchmarks;
 
-// Measures the time between an input of the user and the next picture, in a draft with the content of a message.
+// Measures the time between an input of the user and the next picture, in a draft with the content
+// of a message.
 internal sealed class TypingBenchmark
 {
     private const int PlaceCount = 3;

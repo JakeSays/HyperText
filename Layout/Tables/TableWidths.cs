@@ -209,7 +209,8 @@ internal sealed class TableWidths
         return sizes;
     }
 
-    // While the size of a cell or flexbox is measured, percentages in a table inside would make it far too wide.
+    // While the size of a cell or flexbox is measured, percentages in a table inside would make it
+    // far too wide.
     private static bool AllowsPercentages(LayoutTable table, bool isLayout)
     {
         if (SizeKeywords.Find(table.Style.LogicalWidth) is SizeKeyword.MaxContent)
@@ -236,7 +237,8 @@ internal sealed class TableWidths
         return true;
     }
 
-    // The box that the position of this one relates to. For an absolute box, this can be far outside.
+    // The box that the position of this one relates to. For an absolute box, this can be far
+    // outside.
     private static LayoutBox? FindContainer(LayoutBox box)
     {
         var container = box.FindContainingBox();

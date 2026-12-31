@@ -1,7 +1,7 @@
 namespace HyperText.Layout.Formulas;
 
-// The sizes that a font for formulas defines, with their numbers in its table "MATH". The names are those of the standard "OpenType", so that a search
-// finds the explanation of each of them.
+// The sizes that a font for formulas defines, with their numbers in its table "MATH". The names are
+// those of the standard "OpenType", so that a search finds the explanation of each of them.
 internal enum FormulaConstant
 {
     ScriptPercentScaleDown = 0,

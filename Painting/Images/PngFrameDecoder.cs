@@ -1,12 +1,13 @@
 using System;
 using System.Buffers.Binary;
 using System.Collections.Immutable;
+using HyperText.Layout.Images;
 using SkiaSharp;
 
 namespace HyperText.Painting.Images;
 
-// Reads the frames of an animated PNG file. Skia only supports PNG files with a single picture, so each frame becomes a small file of its
-// own, and this class combines the results.
+// Reads the frames of an animated PNG file. Skia only supports PNG files with a single picture, so
+// each frame becomes a small file of its own, and this class combines the results.
 internal sealed class PngFrameDecoder : FrameDecoder
 {
     private readonly byte[] _file;
@@ -31,7 +32,7 @@ internal sealed class PngFrameDecoder : FrameDecoder
         ImmutableArray<PngFrame> frames,
         SKSizeI size,
         int? loopCount,
-        SKEncodedOrigin origin)
+        PixelOrigin origin)
         : base([.. ImmutableArray.CreateRange(frames, static frame => frame.Duration)], loopCount, origin)
     {
         _file = file;

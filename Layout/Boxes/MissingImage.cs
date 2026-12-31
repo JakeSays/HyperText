@@ -41,7 +41,8 @@ internal static class MissingImage
         var hasFrame = HasFrame(tree, image, style, width, height);
         var hostStyle = tree.Styles.CreateMissingImage(style, width, height, hasFrame);
 
-        // As in Chrome, the text of a button can be a part of the line, while that of an image always has a box of its own.
+        // As in Chrome, the text of a button can be a part of the line, while that of an image
+        // always has a box of its own.
         LayoutContainer host = image is InputElement && hostStyle.Box.Display == StyleDisplay.Inline
             ? new LayoutInline(tree, image, hostStyle)
             : new LayoutBlock(tree, image, hostStyle);
@@ -69,8 +70,8 @@ internal static class MissingImage
         return host;
     }
 
-    // The alternative text, or else the title. The result is null if an image has neither of them. A button always has a text,
-    // because the user would not find it otherwise.
+    // The alternative text, or else the title. The result is null if an image has neither of them.
+    // A button always has a text, because the user would not find it otherwise.
     public static string? FindText(Element image, FieldTexts texts)
     {
         var text = image.GetAttribute(HtmlAttribute.Alt) ?? image.GetAttribute(HtmlAttribute.Title);
@@ -79,7 +80,8 @@ internal static class MissingImage
             : text;
     }
 
-    // An image with a known size keeps its place even if its text is missing. Old documents do so in all cases.
+    // An image with a known size keeps its place even if its text is missing. Old documents do so
+    // in all cases.
     private static bool HasFrame(LayoutTree tree, Element image, ComputedStyle style, StyleLength width, StyleLength height)
     {
         var hasSize = style.LogicalAspectRatio is not null

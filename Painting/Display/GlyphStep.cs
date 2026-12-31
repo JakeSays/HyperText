@@ -1,4 +1,6 @@
 using System.Numerics;
+using HyperText.Fonts.Glyphs;
+using HyperText.Layout.Paths;
 
 namespace HyperText.Painting.Display;
 

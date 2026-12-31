@@ -1,4 +1,5 @@
-// CodeGenerator produced this file from html.idl and ElementClasses.txt. Change them and run the tool again.
+// CodeGenerator produced this file from html.idl and ElementClasses.txt. Change them and run the
+// tool again.
 
 namespace HyperText.Dom.Elements;
 
@@ -33,7 +34,9 @@ public sealed partial class MarqueeElement : HtmlElement
         set => SetAttribute(HtmlAttribute.Height, value);
     }
 
-    /// <summary>The number in the <c>hspace</c> attribute. If this is missing or not valid, the value is 0.</summary>
+    /// <summary>
+    /// The number in the <c>hspace</c> attribute. If this is missing or not valid, the value is 0.
+    /// </summary>
     public int HorizontalSpace
     {
         get => GetNonNegativeInteger(HtmlAttribute.Hspace, 0);
@@ -41,7 +44,8 @@ public sealed partial class MarqueeElement : HtmlElement
     }
 
     /// <summary>
-    /// The number in the <c>scrollamount</c> attribute. If this is missing or not valid, the value is 6.
+    /// The number in the <c>scrollamount</c> attribute. If this is missing or not valid, the value
+    /// is 6.
     /// </summary>
     public int ScrollAmount
     {
@@ -50,7 +54,8 @@ public sealed partial class MarqueeElement : HtmlElement
     }
 
     /// <summary>
-    /// The number in the <c>scrolldelay</c> attribute. If this is missing or not valid, the value is 85.
+    /// The number in the <c>scrolldelay</c> attribute. If this is missing or not valid, the value
+    /// is 85.
     /// </summary>
     public int ScrollDelay
     {
@@ -65,7 +70,9 @@ public sealed partial class MarqueeElement : HtmlElement
         set => SetFlag(HtmlAttribute.Truespeed, value);
     }
 
-    /// <summary>The number in the <c>vspace</c> attribute. If this is missing or not valid, the value is 0.</summary>
+    /// <summary>
+    /// The number in the <c>vspace</c> attribute. If this is missing or not valid, the value is 0.
+    /// </summary>
     public int VerticalSpace
     {
         get => GetNonNegativeInteger(HtmlAttribute.Vspace, 0);

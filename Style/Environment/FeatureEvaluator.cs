@@ -5,7 +5,8 @@ using HyperText.Css.Values;
 
 namespace HyperText.Style.Environment;
 
-// Compares a feature such as "width" with the values of a condition. The result is null if the feature is unknown.
+// Compares a feature such as "width" with the values of a condition. The result is null if the
+// feature is unknown.
 internal abstract class FeatureEvaluator
 {
     // Layouts use this fraction of a pixel, so smaller differences do not count.
@@ -48,7 +49,8 @@ internal abstract class FeatureEvaluator
         return Compare(feature, test.RightValue, comparison);
     }
 
-    // The size of a length in CSS pixels, or the value of a number. The result is null for everything else.
+    // The size of a length in CSS pixels, or the value of a number. The result is null for
+    // everything else.
     public double? FindNumber(CssValue value)
     {
         return value.Compute(_context) switch

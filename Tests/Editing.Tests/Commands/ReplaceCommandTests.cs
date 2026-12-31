@@ -15,7 +15,7 @@ public sealed class ReplaceCommandTests
     [InlineData("<p>xay[]</p>", "b", "<p>xb[]y</p>")]
     [InlineData("<p>xay[]</p>", "", "<p>x[]y</p>")]
     [InlineData("<p>x<b>a</b>y[]</p>", "b", "<p>x<b>b[]</b>y</p>")]
-    // A link keeps its address.
+    // A link keeps its URI.
     [InlineData("<p><a href=\"x\">a</a>[]</p>", "b", "<p><a href=\"x\">b[]</a></p>")]
     [InlineData("<p>x a y[]</p>", "", "<p>x []&nbsp;y</p>")]
     [InlineData("<p>x a[]</p>", "b ", "<p>x b&nbsp;[]</p>")]

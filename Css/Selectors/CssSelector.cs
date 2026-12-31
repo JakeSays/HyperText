@@ -8,13 +8,15 @@ namespace HyperText.Css.Selectors;
 // A complete selector, such as "table > tbody tr.odd".
 internal sealed class CssSelector
 {
-    // From right to left. Matching starts with the element itself, which the rightmost compound describes.
+    // From right to left. Matching starts with the element itself, which the rightmost compound
+    // describes.
     public ImmutableArray<CssCompoundSelector> Compounds { get; }
 
     // The place in the style sheet.
     public CssSourceRange Range { get; }
 
-    // In ":has(> a)", the selector relates to the element with the ":has()". The leftmost compound then has a combinator too.
+    // In ":has(> a)", the selector relates to the element with the ":has()". The leftmost compound
+    // then has a combinator too.
     public bool IsRelative => Compounds[^1].Combinator is not CssCombinator.None;
 
     // Whether the selector finds a part of an element, such as "p::before".

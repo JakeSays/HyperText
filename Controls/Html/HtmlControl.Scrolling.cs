@@ -9,14 +9,15 @@ using Vector = Avalonia.Vector;
 
 namespace HyperText.Controls.Html;
 
-// The containers that move the message. An application can use one for both directions, or put each message of a long list into a container
-// that only moves to the side.
+// The containers that move the message. An application can use one for both directions, or put each
+// message of a long list into a container that only moves to the side.
 public abstract partial class HtmlControl
 {
     // Whether the next layout is only necessary because an animation follows the scroll position
     private bool _isFollowingScroller;
 
-    // The position of the container after the control has moved it to a certain place, for example because of a link
+    // The position of the container after the control has moved it to a certain place, for example
+    // because of a link
     private double? _jumpPosition;
 
     // Returns the closest container that can move the message in a direction.
@@ -44,7 +45,7 @@ public abstract partial class HtmlControl
         return visibility is not ScrollBarVisibility.Disabled;
     }
 
-    // Tells the message which part of it the user sees, because animations can depend on this.
+    // Updates the part of the message that the user sees, because animations can depend on this.
     private void UpdateVisibleArea()
     {
         if (_loadedDocument is null || _settings is not { } settings || FindVisibleArea() is not { } area)
@@ -69,8 +70,8 @@ public abstract partial class HtmlControl
         }
     }
 
-    // The visible part of the message, or null before the first layout. Another container around the message can hide a part of it, but the window of a
-    // page is always the whole container.
+    // The visible part of the message, or null before the first layout. Another container around
+    // the message can hide a part of it, but the window of a page is always the whole container.
     private Rect? FindVisibleArea()
     {
         if (_viewport.Width <= 0)
@@ -132,7 +133,8 @@ public abstract partial class HtmlControl
         this.BringIntoView(visibleArea);
         if (FindScroller(Orientation.Horizontal) != FindScroller(Orientation.Vertical))
         {
-            // The request ends at the first container that moves, so the other one needs a request of its own.
+            // The request ends at the first container that moves, so the other one needs a request
+            // of its own.
             this.BringIntoView(visibleArea);
         }
 

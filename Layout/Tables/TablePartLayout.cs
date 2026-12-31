@@ -17,7 +17,8 @@ using HyperText.Layout.Sizing;
 
 namespace HyperText.Layout.Tables;
 
-// Lays out the part of a table that is on one page. A low header and a low footer appear again on every page.
+// Lays out the part of a table that is on one page. A low header and a low footer appear again on
+// every page.
 internal sealed class TablePartLayout
 {
     // Only a header or footer that is not higher than this part of the page appears again.
@@ -79,12 +80,14 @@ internal sealed class TablePartLayout
     private bool _hasEndedGrid;
     private bool _isPastGrid;
 
-    // Whether the layout has to run again, because only its end showed that the border of the table ends on this page.
+    // Whether the layout has to run again, because only its end showed that the border of the table
+    // ends on this page.
     public bool NeedsLayoutAsLast { get; private set; }
 
     private bool IsPaged => _space.Fragmentainer is not null;
 
-    // Whether the end of the page is known. This is not the case while columns around the table find their height.
+    // Whether the end of the page is known. This is not the case while columns around the table
+    // find their height.
     private bool HasPageEnd => _space.Fragmentainer is { HasKnownSize: true };
 
     public TablePartLayout(
@@ -117,7 +120,8 @@ internal sealed class TablePartLayout
         _children = CreateIterator();
         if (isKnownToEnd)
         {
-            // The border at the end stays together with the content, even if it hangs over the end of the page.
+            // The border at the end stays together with the content, even if it hangs over the end
+            // of the page.
             _breaks.ClonesEndEdge = false;
             _breaks.KeepsEndEdge = true;
         }
@@ -196,7 +200,8 @@ internal sealed class TablePartLayout
         return new ChildIterator(_table, _boxes, _breaks.PreviousToken);
     }
 
-    // Finds out which of the header and the footer are on every page. The footer needs its room before the rows can use the page.
+    // Finds out which of the header and the footer are on every page. The footer needs its room
+    // before the rows can use the page.
     private void FindRepeatedSections()
     {
         var header = _table.Grid.Header;
@@ -236,7 +241,8 @@ internal sealed class TablePartLayout
         }
     }
 
-    // Decides on the first page of the table. Afterward, it would be too late to start with the repetition.
+    // Decides on the first page of the table. Afterward, it would be too late to start with the
+    // repetition.
     private bool CanRepeat(LayoutNode section, LayoutUnit blockSize)
     {
         return _previous is not { HasEnteredGrid: true }
@@ -348,7 +354,8 @@ internal sealed class TablePartLayout
         {
             if (_breaks.PreviousToken is { MonolithicOverflow: { IsZero: false } overflow })
             {
-                // Content that cannot break still covers this page. The header is at the start of the page nevertheless.
+                // Content that cannot break still covers this page. The header is at the start of
+                // the page nevertheless.
                 _offset = -overflow;
                 isOverContent = true;
             }
@@ -465,7 +472,8 @@ internal sealed class TablePartLayout
         return ChildBreaks.BreakBeforeIfNecessary(child, result, _builder, BoxBreaks.GetOffset(_builder, true) + offset, _hasSeparation);
     }
 
-    // The page ends before the footer, which is at the end of each page. The sections before it have to start on the next page.
+    // The page ends before the footer, which is at the end of each page. The sections before it
+    // have to start on the next page.
     private void AddFooter()
     {
         var footer = _table.Grid.Footer!;
@@ -479,7 +487,8 @@ internal sealed class TablePartLayout
             throw new InvalidOperationException("The footer of the table has to follow after the last child of the page.");
         }
 
-        // Content that cannot break can cover the end of the page. The footer is there nevertheless.
+        // Content that cannot break can cover the end of the page. The footer is there
+        // nevertheless.
         var token = _children.Token;
         var offset = _offset;
         var pageOffset = BoxBreaks.GetOffset(_builder, true);
@@ -564,7 +573,8 @@ internal sealed class TablePartLayout
         var intrinsicSize = blockSize - _inflation;
         if (!_hasEndedGrid && !_isPastGrid)
         {
-            // The border at the end always counts here. The calculation of the break decides whether it is on this page.
+            // The border at the end always counts here. The calculation of the break decides
+            // whether it is on this page.
             var endSize = _borderPadding.BlockEnd + _spacingAfterLast;
             intrinsicSize += endSize;
             blockSize += endSize;

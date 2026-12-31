@@ -20,8 +20,9 @@ internal sealed partial class CssValueReader
             : null;
     }
 
-    // Reads up to four values. An offset can follow the word for a side, and then the value consists of both. The old form
-    // with three values, such as "left 10px center", is only possible in backgrounds.
+    // Reads up to four values. An offset can follow the word for a side, and then the value
+    // consists of both. The old form with three values, such as "left 10px center", is only
+    // possible in backgrounds.
     private bool ReadPosition(bool hasUnitlessQuirk, bool allowsThreeValues, out CssValue? x, out CssValue? y)
     {
         x = null;

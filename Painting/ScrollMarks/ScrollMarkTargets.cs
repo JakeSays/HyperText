@@ -8,6 +8,7 @@ using HyperText.Css.Selectors;
 using HyperText.Dom;
 using HyperText.Layout.Boxes;
 using HyperText.Layout.Geometry;
+using HyperText.Layout.ScrollMarks;
 using HyperText.Painting.Pages;
 using HyperText.Style;
 using HyperText.Style.Selectors;
@@ -57,14 +58,17 @@ internal static class ScrollMarkTargets
             : Create(node);
     }
 
-    // The current place of a node on the page, or that of a column in it. The result is null if it is not displayed.
+    // The current place of a node on the page, or that of a column in it. The result is null if it
+    // is not displayed.
     public static PhysicalRect? FindArea(RenderedPage page, LayoutNode node, int? columnIndex)
     {
         return new ContentAreaFinder(page.Root, default, new HashSet<LayoutNode> { node }, true).Find(node, columnIndex);
     }
 
-    // The mark that becomes the current one if something in the content becomes visible, for example because of a link to it. This is the mark of the element itself, or the
-    // last one before it. The mark of a column is only the better one if the mark before the element is not for something in the same column.
+    // The mark that becomes the current one if something in the content becomes visible, for
+    // example because of a link to it. This is the mark of the element itself, or the last one
+    // before it. The mark of a column is only the better one if the mark before the element is not
+    // for something in the same column.
     public static ScrollMark? FindMark(RenderedPage page, ScrollMarkList list, LayoutNode target)
     {
         if (target == list.Owner)

@@ -16,7 +16,9 @@ public sealed class ProcessingInstruction : CharacterData
     /// <summary>The same as <see cref="Target" />.</summary>
     public override string NodeName => Target;
 
-    /// <summary>The attributes in <see cref="CharacterData.Data" />, if it consists of valid XML attributes.</summary>
+    /// <summary>
+    /// The attributes in <see cref="CharacterData.Data" />, if it consists of valid XML attributes.
+    /// </summary>
     public ImmutableArray<KeyValuePair<string, string>> Attributes
     {
         get
@@ -56,7 +58,10 @@ public sealed class ProcessingInstruction : CharacterData
         return FindAttribute(name) >= 0;
     }
 
-    /// <summary>Adds an attribute or changes its value. This replaces the whole <see cref="CharacterData.Data" />.</summary>
+    /// <summary>
+    /// Adds an attribute or changes its value. This replaces the whole
+    /// <see cref="CharacterData.Data" />.
+    /// </summary>
     /// <param name="name">The name.</param>
     /// <param name="value">The value.</param>
     /// <exception cref="DomException">The name is not valid.</exception>
@@ -84,7 +89,9 @@ public sealed class ProcessingInstruction : CharacterData
 
     /// <summary>Adds an empty attribute, or removes it if it is there.</summary>
     /// <param name="name">The name.</param>
-    /// <param name="isPresent">Whether the attribute is there at the end, or null for the opposite of now.</param>
+    /// <param name="isPresent">
+    /// Whether the attribute is there at the end, or null for the opposite of now.
+    /// </param>
     /// <exception cref="DomException">The name is not valid.</exception>
     public void ToggleAttribute(string name, bool? isPresent = null)
     {

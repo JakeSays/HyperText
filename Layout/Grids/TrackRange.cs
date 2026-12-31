@@ -2,8 +2,9 @@ using System;
 
 namespace HyperText.Layout.Grids;
 
-// Tracks next to each other that belong to the same part of the list in the style. No item starts or ends within a range, so all tracks with
-// the same size in the style also get the same size in the grid. They form a set.
+// Tracks next to each other that belong to the same part of the list in the style. No item starts
+// or ends within a range, so all tracks with the same size in the style also get the same size in
+// the grid. They form a set.
 internal readonly struct TrackRange : IEquatable<TrackRange>
 {
     // The first of the lines
@@ -16,7 +17,8 @@ internal readonly struct TrackRange : IEquatable<TrackRange>
     // The number of different sizes in the style. It is zero for collapsed tracks.
     public int SetCount { get; }
 
-    // The place in the style: the part of the list and the track in it. The part is null if the tracks are just "auto".
+    // The place in the style: the part of the list and the track in it. The part is null if the
+    // tracks are just "auto".
     public int? RepeaterIndex { get; }
 
     public int RepeaterOffset { get; }

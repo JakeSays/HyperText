@@ -11,7 +11,8 @@ internal sealed class CssCompoundSelector
     // The relation to the compound on the left.
     public CssCombinator Combinator { get; }
 
-    // Whether the parser added this compound, because a nested selector always starts at the parent rule or the scope.
+    // Whether the parser added this compound, because a nested selector always starts at the parent
+    // rule or the scope.
     public bool IsImplicit { get; }
 
     public CssNestingKind NestingKind

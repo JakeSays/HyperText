@@ -38,7 +38,8 @@ internal sealed class ValuePattern
         return newPattern;
     }
 
-    // A pattern that is not valid allows every value, and so does one that is too slow. Some patterns would need years.
+    // A pattern that is not valid allows every value, and so does one that is too slow. Some
+    // patterns would need years.
     public bool IsMatch(string value)
     {
         try

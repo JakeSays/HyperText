@@ -20,7 +20,8 @@ internal sealed class TrackListBuilder
     private int _trackCount;
     private int _lineCount;
 
-    // The number of the next line. The list of a subgrid only consists of lines, so each group in brackets is a line of its own there.
+    // The number of the next line. The list of a subgrid only consists of lines, so each group in
+    // brackets is a line of its own there.
     private int _line;
     private int _automaticStart;
 

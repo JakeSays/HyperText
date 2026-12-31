@@ -65,7 +65,7 @@ internal sealed class Analyzer
     /// Null is the whole failure signal; the errors are in the bag. A separate boolean would be a
     /// second way to say the same thing, and two signals for one condition eventually disagree.
     ///
-    /// Told to allow unresolved names, an undeclared one becomes a warning and the compilation
+    /// With unresolved names allowed, an undeclared one becomes a warning and the compilation
     /// comes back with the name listed in <see cref="Compilation.UnresolvedNames"/>. What makes
     /// that safe is that every reference to it reads <see cref="Unresolved"/>, which no consumer
     /// can mistake for a type it asked for. Everything else still fails the same way.
@@ -489,8 +489,9 @@ internal sealed class Analyzer
         return combined.ToImmutable();
     }
 
-    // The inherited ones are the extended attributes of the partial that contains these members. Web
-    // IDL makes them shorthand for annotating each member, and a member's own one wins on conflict.
+    // The inherited ones are the extended attributes of the partial that contains these members.
+    // Web IDL makes them shorthand for annotating each member, and a member's own one wins on
+    // conflict.
     private void AppendMembers(ImmutableArray<MemberDefinition>.Builder members,
         ImmutableArray<InterfaceMemberSyntax> syntax, MixinDefinition? origin,
         ImmutableArray<ExtendedAttributeSyntax> inherited = default)
@@ -701,7 +702,8 @@ internal sealed class Analyzer
     private Record ConvertRecord(RecordSyntax record) =>
         new(ConvertType(record.KeyType, record.Location, []), ConvertTypeUse(record.ValueType));
 
-    // ---- constants and extended attributes -------------------------------------------------------
+    // ---- constants and extended attributes
+    // -------------------------------------------------------
 
     private static IntegerConstant ConvertInteger(IntegerLiteralSyntax literal) =>
         new(literal.Location, literal.Value, literal.Base);
@@ -792,7 +794,8 @@ internal sealed class Analyzer
     private void Warning(string message, SourceLocation location) =>
         _diagnostics.AddWarning(message, location.Document, location.Start, location.End);
 
-    // ---- type mapping ----------------------------------------------------------------------------
+    // ---- type mapping
+    // ----------------------------------------------------------------------------
 
     private static IdlType MapPrimitive(PrimitiveKind kind) => kind switch
     {

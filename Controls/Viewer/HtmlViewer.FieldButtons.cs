@@ -10,10 +10,12 @@ using InputElement = HyperText.Dom.Elements.InputElement;
 
 namespace HyperText.Controls.Viewer;
 
-// The small buttons in text fields: the arrows beside a number, the cross that clears a search field, and the triangle that opens suggestions
+// The small buttons in text fields: the arrows beside a number, the cross that clears a search
+// field, and the triangle that opens suggestions
 public sealed partial class HtmlViewer
 {
-    // While the user presses an arrow, the number goes on after the first delay. The times are those of scroll bars.
+    // While the user presses an arrow, the number goes on after the first delay. The times are
+    // those of scroll bars.
     private static readonly TimeSpan FirstStepDelay = TimeSpan.FromMilliseconds(250);
     private static readonly TimeSpan StepInterval = TimeSpan.FromMilliseconds(50);
 

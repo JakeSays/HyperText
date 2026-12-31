@@ -1,6 +1,6 @@
 using System;
 using System.Collections.Immutable;
-using HyperText.Painting.Fonts.Web;
+using HyperText.Fonts.Web;
 using HyperText.Painting.Skia;
 using SkiaSharp;
 using Xunit;

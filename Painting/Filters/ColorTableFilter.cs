@@ -1,5 +1,5 @@
 using System.Collections.Immutable;
-using HyperText.Painting.Geometry;
+using HyperText.Layout.Geometry;
 
 namespace HyperText.Painting.Filters;
 

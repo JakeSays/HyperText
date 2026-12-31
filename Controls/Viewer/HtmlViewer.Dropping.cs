@@ -23,12 +23,14 @@ using InputElement = HyperText.Dom.Elements.InputElement;
 
 namespace HyperText.Controls.Viewer;
 
-// Dropping files and text on form fields, and dragging the selected text of a field to another place
+// Dropping files and text on form fields, and dragging the selected text of a field to another
+// place
 public sealed partial class HtmlViewer
 {
     private readonly EdgeScroller _dropScroller = new();
 
-    // The place of the mouse in the container that scrolls, while the user drags something over the message
+    // The place of the mouse in the container that scrolls, while the user drags something over the
+    // message
     private Point? _dropPoint;
 
     // The field that would get the content, and whether it can use it
@@ -38,7 +40,8 @@ public sealed partial class HtmlViewer
     // The caret at the place in a text field where the user would drop something, or null
     private DisplayList? _dropList;
 
-    // The mouse button that the user has pressed on the selection of a field. A movement drags the text, and a release removes the selection.
+    // The mouse button that the user has pressed on the selection of a field. A movement drags the
+    // text, and a release removes the selection.
     private PointerPressedEventArgs? _fieldSelectionPress;
 
     // The field whose selected text the user drags, or null
@@ -53,7 +56,8 @@ public sealed partial class HtmlViewer
         DragDrop.DropEvent.AddClassHandler<HtmlViewer>(static (viewer, e) => viewer.OnDrop(e));
     }
 
-    // Those of the dropped files that the field can use. A field for a single file does not choose one of several.
+    // Those of the dropped files that the field can use. A field for a single file does not choose
+    // one of several.
     private static ImmutableArray<IStorageItem> FindFiles(InputElement field, IDataTransfer data)
     {
         var items = data.TryGetFiles() ?? [];
@@ -182,7 +186,8 @@ public sealed partial class HtmlViewer
         LeaveDropField();
     }
 
-    // The place for a text, or null if the user cannot drop it there. A text cannot move into itself.
+    // The place for a text, or null if the user cannot drop it there. A text cannot move into
+    // itself.
     private FieldPosition? FindDropPosition(TextFieldElement field, Point point, out CaretPlace? caret)
     {
         caret = null;
@@ -201,7 +206,8 @@ public sealed partial class HtmlViewer
         return position;
     }
 
-    // Draws a caret where the text would go. The selection stays, because the user can still cancel this. The result is false if the text cannot go there.
+    // Draws a caret where the text would go. The selection stays, because the user can still cancel
+    // this. The result is false if the text cannot go there.
     private bool ShowDropPlace(TextFieldElement field, Point point)
     {
         _dropList = null;
@@ -288,7 +294,8 @@ public sealed partial class HtmlViewer
         UpdateSuggestions();
     }
 
-    // Whether the user has pressed the selected text of a field. The result is always false for a password.
+    // Whether the user has pressed the selected text of a field. The result is always false for a
+    // password.
     private bool StartFieldDrag(FieldEditor editor, PointerPressedEventArgs e)
     {
         if (e is not { ClickCount: 1, KeyModifiers: KeyModifiers.None } || editor.SelectedText.Length == 0 || CurrentPage is not { } page)
@@ -307,7 +314,7 @@ public sealed partial class HtmlViewer
         return true;
     }
 
-    // The result tells whether the user has pressed the selected text.
+    // The result is true if the user has pressed the selected text.
     private bool ContinueFieldDrag(PointerEventArgs e)
     {
         if (_fieldSelectionPress is not { } press)

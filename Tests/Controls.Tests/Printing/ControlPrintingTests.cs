@@ -4,6 +4,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using HyperText.Controls.Editor;
 using HyperText.Controls.Tests.Viewer;
+using HyperText.Layout.Loading;
 using HyperText.Painting.Loading;
 using HyperText.Painting.Printing;
 using HyperText.Painting.Tests.Printing;
@@ -18,7 +19,7 @@ public sealed class ControlPrintingTests
     private const string Reset = "<!DOCTYPE html><style>body, p { margin: 0 } p { print-color-adjust: exact }</style>";
     private const string Red = "<p style='height: 60px; background: #f00'></p>";
 
-    // Delivers a blue picture for each address, and remembers the requests.
+    // Delivers a blue picture for each URI, and remembers the requests.
     private sealed class PictureProvider : ResourceProvider
     {
         public ConcurrentQueue<string> Requests { get; } = [];
@@ -26,7 +27,7 @@ public sealed class ControlPrintingTests
         public override Task<ResourceContent?> Load(ResourceRequest request, CancellationToken cancellationToken)
         {
             const int BestQuality = 100;
-            Requests.Enqueue(request.Text);
+            Requests.Enqueue(request.Uri);
             using var bitmap = new SKBitmap(1, 1);
             bitmap.SetPixel(0, 0, SKColors.Blue);
             using var data = bitmap.Encode(SKEncodedImageFormat.Png, BestQuality);
@@ -54,7 +55,8 @@ public sealed class ControlPrintingTests
         });
     }
 
-    // In the first encoding, Hebrew letters already have the order of the screen, so the first one is on the left. It has a red background here.
+    // In the first encoding, Hebrew letters already have the order of the screen, so the first one
+    // is on the left. It has a red background here.
     [Theory]
     [InlineData("iso-8859-8", true)]
     [InlineData("iso-8859-8-i", false)]

@@ -10,7 +10,8 @@ using HyperText.Css.Values;
 
 namespace HyperText.Style.Anchors;
 
-// The property "position-area": which of the nine areas in and around an anchor a box can use. The start is the left or the top side here.
+// The property "position-area": which of the nine areas in and around an anchor a box can use. The
+// start is the left or the top side here.
 internal readonly struct PositionArea
 {
     public AreaSpan Vertical { get; }
@@ -41,8 +42,9 @@ internal readonly struct PositionArea
             : new PositionArea(firstSpan, secondSpan);
     }
 
-    // Whether this is the area of a condition such as "fallback: top". In conditions, the word "any" stands for everything in one direction, and a single word such
-    // as "top" does not limit the other direction.
+    // Whether this is the area of a condition such as "fallback: top". In conditions, the word
+    // "any" stands for everything in one direction, and a single word such as "top" does not limit
+    // the other direction.
     public bool Matches(CssValue condition, CssWritingDirection container, CssWritingDirection self)
     {
         Split(condition, CssValueKeyword.Any, out var first, out var second);
@@ -57,7 +59,8 @@ internal readonly struct PositionArea
             && (second is CssValueKeyword.Any || FindSpan(second, !isFirstHorizontal, container, self) == secondSpan);
     }
 
-    // The words for both directions. A single word can stand for both, or for one of them and all of the other one.
+    // The words for both directions. A single word can stand for both, or for one of them and all
+    // of the other one.
     public static void Split(CssValue value, out CssValueKeyword first, out CssValueKeyword second)
     {
         Split(value, CssValueKeyword.SpanAll, out first, out second);

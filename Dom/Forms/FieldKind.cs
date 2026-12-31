@@ -7,7 +7,7 @@ internal enum FieldKind
     Text,
     Search,
     Telephone,
-    WebAddress,
+    Uri,
     MailAddress,
     Password,
     Date,

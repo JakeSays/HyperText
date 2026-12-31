@@ -14,7 +14,8 @@ internal sealed class LayoutTableCell : LayoutBlock
 
     public int ColumnSpan { get; } = 1;
 
-    // The number can go beyond the last row of the section. In the document, zero stands for all rows until there.
+    // The number can go beyond the last row of the section. In the document, zero stands for all
+    // rows until there.
     public int RowSpan { get; } = 1;
 
     // Whether this is a cell of a table in a formula. Its content is in an anonymous row.

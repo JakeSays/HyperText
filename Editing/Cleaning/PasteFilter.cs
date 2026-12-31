@@ -10,8 +10,9 @@ using HyperText.Editing.Paragraphs;
 
 namespace HyperText.Editing.Cleaning;
 
-// Reduces clean content from the clipboard to what belongs into a message: text with its formats, lists, tables, images and formulas. The layout
-// of a web page does not work in the middle of a text, and form fields do not have any purpose there.
+// Reduces clean content from the clipboard to what belongs into a message: text with its formats,
+// lists, tables, images and formulas. The layout of a web page does not work in the middle of a
+// text, and form fields do not have any purpose there.
 internal sealed class PasteFilter
 {
     private const string Display = "display";
@@ -80,7 +81,8 @@ internal sealed class PasteFilter
             || StyleText.Find(element, Display) is "none";
     }
 
-    // Other programs refer to files on the disk. They only exist there, and their paths would tell something about the user.
+    // Other programs refer to files on the disk. They only exist there, and their paths would
+    // reveal something about the user.
     private static void ReplaceImage(ImageElement image)
     {
         if (HasProtocol(image.GetAttribute(HtmlAttribute.Src), "http:", "https:", "data:", "cid:"))
@@ -96,11 +98,11 @@ internal sealed class PasteFilter
         image.Remove();
     }
 
-    private static bool HasProtocol(string? address, params ReadOnlySpan<string> protocols)
+    private static bool HasProtocol(string? uri, params ReadOnlySpan<string> protocols)
     {
         foreach (var protocol in protocols)
         {
-            if (address?.TrimStart().StartsWith(protocol, StringComparison.OrdinalIgnoreCase) is true)
+            if (uri?.TrimStart().StartsWith(protocol, StringComparison.OrdinalIgnoreCase) is true)
             {
                 return true;
             }
@@ -109,7 +111,8 @@ internal sealed class PasteFilter
         return false;
     }
 
-    // Whether an element belongs to a formula. Its kind decides about the arrangement of its content, so it stays.
+    // Whether an element belongs to a formula. Its kind decides about the arrangement of its
+    // content, so it stays.
     private static bool IsInFormula(Element element)
     {
         var current = element;
@@ -133,7 +136,7 @@ internal sealed class PasteFilter
             return;
         }
 
-        // The display does not stay, so the element has to tell whether this is a block.
+        // The display does not stay, so the element has to show whether this is a block.
         var isDisplayedAsBlock = StyleText.Find(element, Display) is "block" or "flex" or "grid" or "table" or "list-item" or "flow-root" or "flow";
         var isDisplayedInLine = StyleText.Find(element, Display) is "inline";
         switch (element.Tag)
@@ -220,7 +223,8 @@ internal sealed class PasteFilter
             case HtmlTag.Wbr:
                 break;
             default:
-                // The names of all other elements do not matter. The style of a "span" can still be important.
+                // The names of all other elements do not matter. The style of a "span" can still be
+                // important.
                 var isBlock = isDisplayedAsBlock || (BlockTags.IsBlock(element) && !isDisplayedInLine) || BlockTags.ContainsBlock(element);
                 var tag = isBlock
                     ? HtmlTag.Div
@@ -252,7 +256,8 @@ internal sealed class PasteFilter
         return hasBlock;
     }
 
-    // Many programs create several elements for each piece of text. Those that do not do anything are left out.
+    // Many programs create several elements for each piece of text. Those that do not do anything
+    // are left out.
     private static void RemoveUselessElements(DocumentFragment content)
     {
         foreach (var element in CollectElements(content))

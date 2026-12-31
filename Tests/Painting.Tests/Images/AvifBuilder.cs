@@ -45,7 +45,8 @@ internal sealed class AvifBuilder
         return Add("grid", [[0, 0, (byte)(rowCount - 1), (byte)(columnCount - 1), .. CreateNumber(width, 2), .. CreateNumber(height, 2)]], [CreateSize(width, height), .. properties]);
     }
 
-    // The variant of the first item that a gain map creates. Programs prefer this item, whose number is 2. The gain map has to be the next one.
+    // The variant of the first item that a gain map creates. Programs prefer this item, whose
+    // number is 2. The gain map has to be the next one.
     public AvifBuilder AddVariant(byte[] gainMap, int width, int height, params byte[][] properties)
     {
         return Add("tmap", [gainMap], [CreateSize(width, height), .. properties])
@@ -68,7 +69,8 @@ internal sealed class AvifBuilder
 
     public byte[] Build()
     {
-        // The first attempt only finds the length of the description, because the places of the data depend on it.
+        // The first attempt only finds the length of the description, because the places of the
+        // data depend on it.
         var descriptionLength = CreateDescription(0).Length;
         var start = CreateBox("ftyp", ["avif"u8.ToArray(), new byte[4], "avifmif1tmap"u8.ToArray()]);
         const int HeaderLength = 8;
@@ -106,8 +108,9 @@ internal sealed class AvifBuilder
         return CreateBox("auxC", [new byte[4], "urn:mpeg:mpegB:cicp:systems:auxiliary:alpha\0"u8.ToArray()]);
     }
 
-    // The first two numbers are the logarithms of the brightest light in the main picture and in the variant. Each channel has the smallest and
-    // the largest logarithm of the factors, the gamma, and the offsets of the main picture and of the variant.
+    // The first two numbers are the logarithms of the brightest light in the main picture and in
+    // the variant. Each channel has the smallest and the largest logarithm of the factors, the
+    // gamma, and the offsets of the main picture and of the variant.
     public static byte[] CreateGainMap(double baseBrightness, double otherBrightness, bool usesBaseColors, params double[] channels)
     {
         const int Denominator = 1000;

@@ -42,7 +42,8 @@ internal readonly struct LetterSpacing
         return Resolve(style.Font.LetterSpacing, style.Font.FontSize);
     }
 
-    // A space at the start of the text only gets the distance between words if the block does not remove such spaces.
+    // A space at the start of the text only gets the distance between words if the block does not
+    // remove such spaces.
     public ShapedText Apply(ShapedText shape, string text, bool allowsFirstSpace)
     {
         if (IsNone)
@@ -80,7 +81,8 @@ internal readonly struct LetterSpacing
             : spacing.ToSingle(fontSize);
     }
 
-    // The characters that browsers ignore by default, and a few others that never have a width. As in Chrome, control characters count as visible. See
+    // The characters that browsers ignore by default, and a few others that never have a width. As
+    // in Chrome, control characters count as visible. See
     // https://www.unicode.org/reports/tr44/#Default_Ignorable_Code_Point.
     private static bool IsInvisible(char character)
     {

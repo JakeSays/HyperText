@@ -133,7 +133,8 @@ internal sealed partial class LineBreaker
         }
     }
 
-    // Finds the part of the text that fits. Returns false if the result is too wide. The second width also has room for a hyphen.
+    // Finds the part of the text that fits. Returns false if the result is too wide. The second
+    // width also has room for a hyphen.
     private bool BreakText(LinePart part, InlineItem item, ShapedText shape, LayoutUnit availableWidth, LayoutUnit widthWithHyphen)
     {
         var breaker = CreateTextBreaker(item, shape);
@@ -219,7 +220,8 @@ internal sealed partial class LineBreaker
 
     private ShapedText Reshape(InlineItem item, int start, int end, LineEdges edges)
     {
-        // The base text of a ruby column starts with the style of the block, whatever the style of its own is.
+        // The base text of a ruby column starts with the style of the block, whatever the style of
+        // its own is.
         var letterSpacing = item.Style == _style
             ? _letterSpacing
             : LetterSpacing.Create(item.Style);
@@ -247,7 +249,8 @@ internal sealed partial class LineBreaker
         return true;
     }
 
-    // Finds the longest word, and does not create a line for each one. Returns false if this is not possible.
+    // Finds the longest word, and does not create a line for each one. Returns false if this is not
+    // possible.
     private bool MeasureWords(LinePart part, InlineItem item, ShapedText shape)
     {
         var start = part.Start;
@@ -257,7 +260,8 @@ internal sealed partial class LineBreaker
             return false;
         }
 
-        // The first word belongs to the word before it, so it is not possible to put all words in one part.
+        // The first word belongs to the word before it, so it is not possible to put all words in
+        // one part.
         var isFirstWord = !_line.TextIndent.IsZero || _position != _line.TextIndent;
         if (isFirstWord)
         {
@@ -347,7 +351,8 @@ internal sealed partial class LineBreaker
         return true;
     }
 
-    // The width of the longest part of a word. The places are where it can break, from the end to the start.
+    // The width of the longest part of a word. The places are where it can break, from the end to
+    // the start.
     private LayoutUnit MeasureWord(LinePart part, InlineItem item, ShapedText shape, int start, int end, List<int>? places, bool hasHyphen)
     {
         var placeCount = places?.Count ?? 0;
@@ -377,7 +382,8 @@ internal sealed partial class LineBreaker
         return size;
     }
 
-    // Whether the exact width of the last letters matters: their form can depend on the text that continues in the next line.
+    // Whether the exact width of the last letters matters: their form can depend on the text that
+    // continues in the next line.
     private bool NeedsExactEnd(InlineItem item)
     {
         return _line.NeedsExactEnd || item.Style.HasBoxDecoration || !item.Style.Text.Decorations.IsEmpty;
@@ -395,7 +401,8 @@ internal sealed partial class LineBreaker
             return CanBreakBeforeRubyControls(item, controlCount);
         }
 
-        // A box allows a break before it. An image that has to stay on the line has another character in the text.
+        // A box allows a break before it. An image that has to stay on the line has another
+        // character in the text.
         if (GetCharacter(item.End) != InlineItemsBuilder.ObjectReplacement || FindAtomicAfter(item) is not { } atomicItem)
         {
             return _finder.IsBreakable(item.End);
@@ -546,7 +553,8 @@ internal sealed partial class LineBreaker
                 && item.Node is LayoutText { Kind: LayoutTextKind.LineBreak }
                 && ExclusionSpace.NeedsClearancePastPage(item.Style.GetClearSides(_space.Direction.IsRightToLeft)))
             {
-                // The break waits for the page where the floating box ends. The text before it does not have to.
+                // The break waits for the page where the floating box ends. The text before it does
+                // not have to.
                 _state = LineState.Done;
                 return;
             }
@@ -558,7 +566,8 @@ internal sealed partial class LineBreaker
             part.CanBreakAfter = true;
             MoveAfter(item);
 
-            // End tags after the break still belong to this line, because the next one would otherwise start with an empty box.
+            // End tags after the break still belong to this line, because the next one would
+            // otherwise start with an empty box.
             while (!IsAtEnd)
             {
                 var next = CurrentItem;

@@ -12,13 +12,16 @@ internal sealed class EditOptions
 
     private static readonly int DefaultMaximumTreeDepth = new HtmlParserOptions().MaximumTreeDepth;
 
-    // Whether the Enter key splits a quote at once, for a comment. Otherwise, only a second one on the new empty line does.
+    // Whether the Enter key splits a quote at once, for a comment. Otherwise, only a second one on
+    // the new empty line does.
     public bool SplitQuotes { get; set; }
 
-    // Whether new quotes have the mark and the look of those in email. Otherwise, they are plain "blockquote" elements.
+    // Whether new quotes have the mark and the look of those in email. Otherwise, they are plain
+    // "blockquote" elements.
     public bool UseCiteQuotes { get; set; }
 
-    // Whether misspelled words in quotes are marked. In a reply, quotes contain the text of somebody else.
+    // Whether misspelled words in quotes are marked. In a reply, quotes contain the text of
+    // somebody else.
     public bool CheckQuotes { get; set; } = true;
 
     // If this is false, the document only consists of lines of text and of quotes.
@@ -27,13 +30,15 @@ internal sealed class EditOptions
     // What changes on its own while the user types
     public AutomaticFormats AutomaticFormats { get; set; } = AutomaticFormats.All;
 
-    // Each sign for a quote at the start of a plain line becomes an element, and the layout cannot handle any number of them. The other
-    // signs remain a part of the text.
+    // Each sign for a quote at the start of a plain line becomes an element, and the layout cannot
+    // handle any number of them. The other signs remain a part of the text.
     public int MaximumQuoteLevel { get; set; } = DefaultMaximumQuoteLevel;
 
-    // How many elements can be inside of each other. This is the limit of the parser, so that a saved draft has the same structure later.
+    // How many elements can be inside of each other. This is the limit of the parser, so that a
+    // saved draft has the same structure later.
     public int MaximumTreeDepth { get; set; } = DefaultMaximumTreeDepth;
 
-    // The font, its size and its color for new lines. If they are missing, the settings of the reader apply.
+    // The font, its size and its color for new lines. If they are missing, the settings of the
+    // reader apply.
     public Dictionary<InheritedFormat, string> DefaultFormats { get; } = [];
 }

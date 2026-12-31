@@ -5,13 +5,15 @@
 
 using System;
 using HyperText.Css;
+using HyperText.Css.Colors;
 using HyperText.Layout.Geometry;
 using HyperText.Layout.Styles;
 using HyperText.Style;
 
 namespace HyperText.Layout.Tables;
 
-// A border between two cells, for "border-collapse: collapse". It comes from one side of a cell, row, column, section or table.
+// A border between two cells, for "border-collapse: collapse". It comes from one side of a cell,
+// row, column, section or table.
 internal readonly struct TableEdge
 {
     // The style of the box that wins, or null if a border is missing here.
@@ -19,7 +21,8 @@ internal readonly struct TableEdge
 
     public TableEdgeSide Side { get; }
 
-    // The rank of the box in the order in which boxes were compared. The painter needs it where edges meet.
+    // The rank of the box in the order in which boxes were compared. The painter needs it where
+    // edges meet.
     public int BoxOrder { get; }
 
     // The border "inset" looks like "ridge" between cells, and "outset" like "groove".
@@ -32,6 +35,25 @@ internal readonly struct TableEdge
         : FindWidth(Style, Side);
 
     public bool IsVisible => LineStyle is not CssValueKeyword.None and not CssValueKeyword.Hidden && !Width.IsZero;
+
+    // The color of a border that exists
+    public CssColor Color
+    {
+        get
+        {
+            var style = Style!;
+            var color = Side switch
+            {
+                TableEdgeSide.Top => style.Border.BorderTopColor,
+                TableEdgeSide.Right => style.Border.BorderRightColor,
+                TableEdgeSide.Bottom => style.Border.BorderBottomColor,
+                TableEdgeSide.Left => style.Border.BorderLeftColor,
+                TableEdgeSide.Hidden => throw new InvalidOperationException("A hidden border does not have a color."),
+                _ => throw new InvalidOperationException("The side is not defined."),
+            };
+            return style.Resolve(color);
+        }
+    }
 
     public TableEdge(ComputedStyle? style, TableEdgeSide side, int boxOrder)
     {
@@ -59,7 +81,8 @@ internal readonly struct TableEdge
         };
     }
 
-    // Whether the border of another box wins against this one: the wider one, and then the one with the stronger style.
+    // Whether the border of another box wins against this one: the wider one, and then the one with
+    // the stronger style.
     public bool IsWeakerThan(ComputedStyle style, TableEdgeSide side)
     {
         if (Side is TableEdgeSide.Hidden)

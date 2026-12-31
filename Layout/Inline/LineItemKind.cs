@@ -5,7 +5,8 @@ internal enum LineItemKind : byte
     // The line itself, followed by its content
     Line,
 
-    // The annotations of a line at the same place, followed by their content. They are inside of the line, after everything else.
+    // The annotations of a line at the same place, followed by their content. They are inside of
+    // the line, after everything else.
     Annotation,
     Text,
 

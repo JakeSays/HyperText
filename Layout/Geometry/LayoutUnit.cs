@@ -3,8 +3,9 @@ using System.Globalization;
 
 namespace HyperText.Layout.Geometry;
 
-// A length in 1/64 of a pixel. Comparisons are exact, and arithmetic stops at the limits, so absurd sizes in a document cannot
-// cause an overflow. The rounding of each operation is that of Chromium, because the same boxes need the same sizes.
+// A length in 1/64 of a pixel. Comparisons are exact, and arithmetic stops at the limits, so absurd
+// sizes in a document cannot cause an overflow. The rounding of each operation is that of Chromium,
+// because the same boxes need the same sizes.
 internal readonly struct LayoutUnit : IEquatable<LayoutUnit>, IComparable<LayoutUnit>
 {
     public const int PartsPerPixel = 64;
@@ -88,8 +89,8 @@ internal readonly struct LayoutUnit : IEquatable<LayoutUnit>, IComparable<Layout
             : second;
     }
 
-    // The whole number that results from moving a box to the device pixels: its size there depends on its position. A box never
-    // disappears, unless it is thinner than 1/16 of a pixel.
+    // The whole number that results from moving a box to the device pixels: its size there depends
+    // on its position. A box never disappears, unless it is thinner than 1/16 of a pixel.
     public static int SnapSize(LayoutUnit size, LayoutUnit location)
     {
         const int SmallestVisibleSize = 4;

@@ -1,22 +1,20 @@
-using System;
 using System.Collections.Immutable;
 using System.Linq;
 using System.Numerics;
 using HyperText.Css;
-using HyperText.Css.Values;
 using HyperText.Dom;
+using HyperText.Layout.Backgrounds;
 using HyperText.Layout.Fragments;
 using HyperText.Layout.Geometry;
-using HyperText.Layout.Styles;
+using HyperText.Layout.Pages;
+using HyperText.Layout.Shapes;
 using HyperText.Painting.Backgrounds;
-using HyperText.Painting.Boxes;
-using HyperText.Painting.Geometry;
-using HyperText.Painting.Pages;
 using HyperText.Style;
 
 namespace HyperText.Painting.Effects;
 
-// The box of an HTML element, or an inline element. Its lines have different areas, and the first one decides about most effects, as in Chrome.
+// The box of an HTML element, or an inline element. Its lines have different areas, and the first
+// one decides about most effects, as in Chrome.
 internal sealed class BoxEffectTarget : EffectTarget
 {
     // The border box, or the first line of an inline element
@@ -70,6 +68,8 @@ internal sealed class BoxEffectTarget : EffectTarget
 
     public override BackgroundArea BorderArea => _area;
 
+    public override ClipPathFinder ClipPath => new BoxClipPathFinder(Style, _area);
+
     public override bool AllowsReflection => _box is not null;
 
     // The box is null for an inline element.
@@ -114,27 +114,6 @@ internal sealed class BoxEffectTarget : EffectTarget
         return new BoxEffectTarget(Element, Style, area, null);
     }
 
-    // The corners of the box can be round.
-    public override PaintPath FindBoxPath(CssValueKeyword box)
-    {
-        var distances = FindDistances(box);
-        var widths = new EdgeWidths(
-            distances.Top.ToSingle(),
-            distances.Right.ToSingle(),
-            distances.Bottom.ToSingle(),
-            distances.Left.ToSingle());
-        var border = BorderShapes.GetExactBorder(Style, _rect);
-        var shape = box is CssValueKeyword.MarginBox
-            ? border.ExpandForShadow(widths * -1)
-            : border.Expand(widths * -1);
-        return shape.CreatePath();
-    }
-
-    public override PaintPath FindShapePath(CssValue shape, CssValueKeyword box)
-    {
-        return BasicShapes.Create(shape, PaintRect.FromExactRect(_rect.Shrink(FindDistances(box))), Style.EffectiveZoom);
-    }
-
     // For the value "no-clip", the mask covers everything that the element can draw to.
     public override BackgroundArea FindMaskArea(BackgroundLayer layer)
     {
@@ -148,29 +127,5 @@ internal sealed class BoxEffectTarget : EffectTarget
             : _rect.Offset;
         var visibleArea = PageMeasurer.MeasureVisibleArea(container).Move(offset.Left.ToSingle(), offset.Top.ToSingle());
         return _area.WithPaintRect(visibleArea.Unite(PaintRect.FromExactRect(_rect)).RoundUp().ToPhysicalRect());
-    }
-
-    // How far the edges of the box are from the outside of the border. The numbers are negative for the margin.
-    private PhysicalStrut FindDistances(CssValueKeyword box)
-    {
-        return box switch
-        {
-            CssValueKeyword.PaddingBox => _borders,
-            CssValueKeyword.ContentBox or CssValueKeyword.FillBox => _borders + _padding,
-            CssValueKeyword.BorderBox or CssValueKeyword.StrokeBox or CssValueKeyword.ViewBox => default,
-            CssValueKeyword.MarginBox => FindMargins(),
-            _ => throw new ArgumentOutOfRangeException(nameof(box), box, "The box is not defined."),
-        };
-    }
-
-    // The width of the container is not known here, so percentages do not count.
-    private PhysicalStrut FindMargins()
-    {
-        var edge = Style.Edge;
-        return new PhysicalStrut(
-            -edge.MarginTop.ToLayoutUnit(LayoutUnit.Zero),
-            -edge.MarginRight.ToLayoutUnit(LayoutUnit.Zero),
-            -edge.MarginBottom.ToLayoutUnit(LayoutUnit.Zero),
-            -edge.MarginLeft.ToLayoutUnit(LayoutUnit.Zero));
     }
 }

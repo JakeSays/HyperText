@@ -15,9 +15,9 @@ using HyperText.Style.Values;
 
 namespace HyperText.Layout.Flexbox;
 
-// Computes the size of one item along the line of a flexbox: the one that the style demands, and its limits. The lines of the
-// item can run along those of the flexbox or across them, so either the width or the height of the item counts. All sizes
-// contain the border and the padding.
+// Computes the size of one item along the line of a flexbox: the one that the style demands, and
+// its limits. The lines of the item can run along those of the flexbox or across them, so either
+// the width or the height of the item counts. All sizes contain the border and the padding.
 internal sealed class FlexItemMeasurer
 {
     private readonly LayoutBox _box;
@@ -35,14 +35,16 @@ internal sealed class FlexItemMeasurer
     // The space for lengths. It does not contain any decision about the size of the item.
     public ConstraintSpace BasisSpace { get; }
 
-    // Whether the base size depends on the content. This is only known after the computation of the base size.
+    // Whether the base size depends on the content. This is only known after the computation of the
+    // base size.
     public bool HasContentBasis { get; private set; }
 
     public LayoutUnit MainBorderPadding => _isInline
         ? _borderPadding.InlineSum
         : _borderPadding.BlockSum;
 
-    // Whether the sizes are wrong now, because scroll bars in the item have appeared or disappeared after the start of the measurement.
+    // Whether the sizes are wrong now, because scroll bars in the item have appeared or disappeared
+    // after the start of the measurement.
     public bool HasNewScrollbars => _box.Scrollbars != _scrollbars || (_usesInlineSizes && _box.ScrollbarChangeCount != _scrollbarChangeCount);
 
     // Whether the width of the item and its aspect ratio define its height.
@@ -115,7 +117,8 @@ internal sealed class FlexItemMeasurer
         return _styledSize.Value;
     }
 
-    // The smallest size with "min-width: auto": that of the content, or of the style if this one is smaller.
+    // The smallest size with "min-width: auto": that of the content, or of the style if this one is
+    // smaller.
     public LayoutUnit ComputeAutomaticMinimum()
     {
         var size = FindContentMinimum(ContentSizeKind.Content);

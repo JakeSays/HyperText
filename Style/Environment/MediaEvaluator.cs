@@ -6,8 +6,8 @@ using HyperText.Css.Values;
 
 namespace HyperText.Style.Environment;
 
-// Decides whether media queries apply. A condition with something unknown is neither true nor false, so its opposite does not
-// apply either.
+// Decides whether media queries apply. A condition with something unknown is neither true nor
+// false, so its opposite does not apply either.
 internal sealed class MediaEvaluator : FeatureEvaluator
 {
     private const string AllMedia = "all";
@@ -53,7 +53,8 @@ internal sealed class MediaEvaluator : FeatureEvaluator
         return EvaluateOptional(condition) is true;
     }
 
-    // Decides about a single test. The result is null for one that does not belong to a media query.
+    // Decides about a single test. The result is null for one that does not belong to a media
+    // query.
     public bool? EvaluateTest(CssCondition condition)
     {
         return condition is CssFeatureTest test
@@ -200,7 +201,8 @@ internal sealed class MediaEvaluator : FeatureEvaluator
         }
     }
 
-    // The current value of a feature that is a word. The result is null for a feature that never applies.
+    // The current value of a feature that is a word. The result is null for a feature that never
+    // applies.
     private CssValueKeyword? FindKeyword(CssMediaFeature feature)
     {
         switch (feature)

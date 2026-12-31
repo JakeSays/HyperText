@@ -117,7 +117,8 @@ internal sealed partial class CssValueReader
         }
     }
 
-    // The names of properties that a script will change soon. Any name is possible, except those with another meaning.
+    // The names of properties that a script will change soon. Any name is possible, except those
+    // with another meaning.
     private CssValue? ReadWillChange()
     {
         return (CssValue?)ReadKeyword(CssValueKeyword.Auto) ?? ReadCommaList(ReadSingleChange);

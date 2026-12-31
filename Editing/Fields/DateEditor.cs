@@ -48,7 +48,8 @@ internal sealed class DateEditor
         _texts = texts;
     }
 
-    // Goes to the part with a name of style sheets. The result is false if the field does not have such a part.
+    // Goes to the part with a name of style sheets. The result is false if the field does not have
+    // such a part.
     public bool MoveTo(string name)
     {
         var parts = Parts;
@@ -69,7 +70,8 @@ internal sealed class DateEditor
         ChangeIndex(int.Max(0, Parts.Length - 1));
     }
 
-    // Goes to the part before or after the current one. The result is false at the end of the field.
+    // Goes to the part before or after the current one. The result is false at the end of the
+    // field.
     public bool Move(int distance)
     {
         var index = _index + distance;
@@ -82,7 +84,8 @@ internal sealed class DateEditor
         return true;
     }
 
-    // The user leaves the current part. A number such as zero is only possible while the user types the next digit.
+    // The user leaves the current part. A number such as zero is only possible while the user types
+    // the next digit.
     public void Complete()
     {
         _typeAhead.Reset();
@@ -98,7 +101,8 @@ internal sealed class DateEditor
         }
     }
 
-    // Adds a digit to the current part, or finds a name with this letter. After the last possible digit, the next part is the current one.
+    // Adds a digit to the current part, or finds a name with this letter. After the last possible
+    // digit, the next part is the current one.
     public void Type(string text)
     {
         if (!IsEditable)

@@ -8,7 +8,8 @@ using Xunit;
 
 namespace HyperText.Controls.Tests;
 
-// Creates the first control before all tests. Avalonia registers its properties then, which must not happen on two threads at the same time.
+// Creates the first control before all tests. Avalonia registers its properties then, which must
+// not happen on two threads at the same time.
 public sealed class ApplicationFixture : IAsyncLifetime
 {
     public async ValueTask InitializeAsync()

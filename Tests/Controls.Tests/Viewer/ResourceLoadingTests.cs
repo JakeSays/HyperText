@@ -1,9 +1,12 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
+using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 using Avalonia.Media;
 using Avalonia.Threading;
+using HyperText.Layout.Loading;
 using HyperText.Painting.Loading;
 using SkiaSharp;
 using Xunit;
@@ -17,14 +20,17 @@ public sealed class ResourceLoadingTests
     {
         private readonly Dictionary<string, TaskCompletionSource<ResourceContent?>> _requests = new(StringComparer.Ordinal);
 
-        // The addresses in the order of the requests
-        public List<string> Addresses { get; } = [];
+        // The URIs in the order of the requests
+        public List<string> Uris { get; } = [];
+
+        public List<string> ResolvedUris { get; } = [];
 
         public override Task<ResourceContent?> Load(ResourceRequest request, CancellationToken cancellationToken)
         {
             var source = new TaskCompletionSource<ResourceContent?>();
-            Addresses.Add(request.Text);
-            _requests[request.Text] = source;
+            Uris.Add(request.Uri);
+            ResolvedUris.Add(request.ResolvedUri);
+            _requests[request.Uri] = source;
             return source.Task;
         }
 
@@ -133,17 +139,61 @@ public sealed class ResourceLoadingTests
             provider.Deliver("cid:second", CreatePicture());
             await Task.Delay(50, TestContext.Current.CancellationToken);
             Dispatcher.UIThread.RunJobs();
-            Assert.Equal(["cid:first", "cid:second", "cid:third"], provider.Addresses);
+            Assert.Equal(["cid:first", "cid:second", "cid:third"], provider.Uris);
 
             provider.Deliver("cid:third", null);
             await window.WaitForFiles();
             window.Viewer.ReloadResources();
             Dispatcher.UIThread.RunJobs();
-            Assert.Equal(["cid:first", "cid:second", "cid:third", "cid:third"], provider.Addresses);
+            Assert.Equal(["cid:first", "cid:second", "cid:third", "cid:third"], provider.Uris);
         });
     }
 
-    // The size of the message stays the same from the start to the end, although the text is as wide as the image.
+    [Fact]
+    public Task ReloadRequestsMissingStyleSheet()
+    {
+        return ViewerWindow.Run("", async window =>
+        {
+            var provider = new SlowProvider();
+            window.Viewer.ResourceProvider = provider;
+            await window.Viewer.Load("<style>body { margin: 0 }</style><link rel=stylesheet href='cid:a'><div style='height: 10px'></div>");
+            Dispatcher.UIThread.RunJobs();
+            provider.Deliver("cid:a", null);
+            await window.WaitForFiles();
+            Assert.NotEqual(Colors.Red, window.FindPixel(2, 2));
+
+            window.Viewer.ReloadResources();
+            Dispatcher.UIThread.RunJobs();
+            Assert.Equal(["cid:a", "cid:a"], provider.Uris);
+            provider.Deliver("cid:a", "div { background: #f00 }"u8.ToArray());
+            await window.WaitForFiles();
+            Assert.Equal(Colors.Red, window.FindPixel(2, 2));
+        });
+    }
+
+    // Hosts can look for a file by its URI in the document, for example in the parts of a message.
+    [Fact]
+    public Task RequestContainsUriOfDocument()
+    {
+        return ViewerWindow.Run("", async window =>
+        {
+            var provider = new SlowProvider();
+            window.Viewer.ResourceProvider = provider;
+            await window.Viewer.Load("<link rel=stylesheet href=' css/a.css '><img src='b.png#c'>", "https://a.example/d/");
+            Dispatcher.UIThread.RunJobs();
+            provider.Deliver("b.png#c", null);
+            provider.Deliver("css/a.css", Encoding.UTF8.GetBytes("@import '../e.css'; @font-face { font-family: f; src: url(f.woff2) } body { font-family: f }"));
+            await Task.Delay(50, TestContext.Current.CancellationToken);
+            Dispatcher.UIThread.RunJobs();
+            Assert.Equal(["../e.css", "b.png#c", "css/a.css", "f.woff2"], provider.Uris.Order(StringComparer.Ordinal));
+            Assert.Equal(
+                ["https://a.example/d/b.png", "https://a.example/d/css/a.css", "https://a.example/d/css/f.woff2", "https://a.example/d/e.css"],
+                provider.ResolvedUris.Order(StringComparer.Ordinal));
+        });
+    }
+
+    // The size of the message stays the same from the start to the end, although the text is as
+    // wide as the image.
     [Fact]
     public Task PlaceholderKeepsThePlaceOfAnImage()
     {
@@ -169,7 +219,7 @@ public sealed class ResourceLoadingTests
             // The placeholder stays during the download.
             window.Viewer.ReloadResources();
             Dispatcher.UIThread.RunJobs();
-            Assert.Equal(2, provider.Addresses.Count);
+            Assert.Equal(2, provider.Uris.Count);
             Assert.True(window.Viewer.IsLoadingResources);
             Assert.Equal(Color.FromRgb(0xF2, 0xF2, 0xF2), window.FindPixel(2, 2));
             provider.Deliver("cid:a", CreatePicture());

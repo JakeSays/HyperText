@@ -15,7 +15,9 @@ public class WheelEvent : MouseEvent
     /// <summary>The unit of the distances.</summary>
     public WheelDeltaMode DeltaMode { get; private set; }
 
-    /// <summary>Whether the wheel or the fingers had stopped, and the scrolling only continued by itself.</summary>
+    /// <summary>
+    /// Whether the wheel or the fingers had stopped, and the scrolling only continued by itself.
+    /// </summary>
     public bool IsMomentum { get; private set; }
 
     /// <summary>Creates an event.</summary>

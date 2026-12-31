@@ -10,8 +10,8 @@ using Xunit;
 
 namespace HyperText.CodeGenerator.Tests;
 
-// Compares the public classes with the interfaces that the standards publish. Every member has to be there, unless the
-// file Differences.txt contains a reason.
+// Compares the public classes with the interfaces that the standards publish. Every member has to
+// be there, unless the file Differences.txt contains a reason.
 public sealed class InterfaceCompletenessTests
 {
     private const string DefinitionDirectory = "Tools/CodeGenerator/Definitions";
@@ -104,7 +104,8 @@ public sealed class InterfaceCompletenessTests
         var knownNames = new HashSet<string>();
         foreach (var member in definition.Members)
         {
-            // Constants are the values of an enum in C#, and an operation that lacks a name is an indexer.
+            // Constants are the values of an enum in C#, and an operation that lacks a name is an
+            // indexer.
             if (member is ConstantDefinition || member.Name?.Text is not { } memberName || !knownNames.Add(memberName) || IsHandler(member, memberName))
             {
                 continue;

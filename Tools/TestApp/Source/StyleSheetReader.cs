@@ -12,7 +12,8 @@ internal sealed class StyleSheetReader
 
     private readonly string _source;
 
-    // The tokens, and the place where each of them starts. The last place is the end of the style sheet.
+    // The tokens, and the place where each of them starts. The last place is the end of the style
+    // sheet.
     private readonly List<CssTokenKind> _kinds = [];
     private readonly List<int> _starts = [];
 

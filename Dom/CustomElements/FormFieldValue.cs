@@ -28,7 +28,9 @@ public sealed class FormFieldValue
         File = file;
     }
 
-    /// <summary>Creates a value from several entries. The name of the field does not matter then.</summary>
+    /// <summary>
+    /// Creates a value from several entries. The name of the field does not matter then.
+    /// </summary>
     /// <param name="data">The entries, which are copied.</param>
     public FormFieldValue(FormData data)
     {

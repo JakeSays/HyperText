@@ -4,7 +4,8 @@ using System.Globalization;
 namespace HyperText.Layout.Forms;
 
 /// <summary>
-/// The words that form fields contain in addition to the content of the document. They are in English unless an application changes them.
+/// The words that form fields contain in addition to the content of the document. They are in
+/// English unless an application changes them.
 /// </summary>
 public class FieldTexts
 {
@@ -13,7 +14,10 @@ public class FieldTexts
 
     internal static readonly FieldTexts English = new();
 
-    /// <summary>The culture for the order of the parts of a date, and for the names of the months. The default is English.</summary>
+    /// <summary>
+    /// The culture for the order of the parts of a date, and for the names of the months. The
+    /// default is English.
+    /// </summary>
     public CultureInfo Culture { get; set; } = EnglishCulture;
 
     /// <summary>What a date field displays while the day is missing.</summary>
@@ -26,11 +30,15 @@ public class FieldTexts
     public string YearHint { get; set; } = "yyyy";
 
     /// <summary>
-    /// The content of a field for a week. The letters <c>w</c> and <c>y</c> stand for the week and the year, and other text is in quotation marks.
+    /// The content of a field for a week. The letters <c>w</c> and <c>y</c> stand for the week and
+    /// the year, and other text is in quotation marks.
     /// </summary>
     public string WeekPattern { get; set; } = "'Week' w, y";
 
-    /// <summary>The text between a date and a time in a field with both. As in Chrome, the comma is missing on Windows.</summary>
+    /// <summary>
+    /// The text between a date and a time in a field with both. As in Chrome, the comma is missing
+    /// on Windows.
+    /// </summary>
     public string DateTimeSeparator { get; set; } = OperatingSystem.IsWindows()
         ? " "
         : ", ";
@@ -50,10 +58,15 @@ public class FieldTexts
     /// <summary>What a field displays while the user has not chosen a file.</summary>
     public string NoFile { get; set; } = "No file chosen";
 
-    /// <summary>What a field with several files displays. The place for their number is <c>{0}</c>.</summary>
+    /// <summary>
+    /// What a field with several files displays. The place for their number is <c>{0}</c>.
+    /// </summary>
     public string SeveralFiles { get; set; } = "{0} files";
 
-    /// <summary>What a small list with several choices displays. The place for the number of selected options is <c>{0}</c>.</summary>
+    /// <summary>
+    /// What a small list with several choices displays. The place for the number of selected
+    /// options is <c>{0}</c>.
+    /// </summary>
     public string SeveralOptions { get; set; } = "{0} selected";
 
     /// <summary>The title of an element <c>details</c> whose summary is missing.</summary>
@@ -64,7 +77,8 @@ public class FieldTexts
         return string.Format(CultureInfo.CurrentCulture, text, number);
     }
 
-    // An application can leave out all cultures to become smaller. The invariant one is nearly equal to the English one.
+    // An application can leave out all cultures to become smaller. The invariant one is nearly
+    // equal to the English one.
     private static CultureInfo FindEnglishCulture()
     {
         const string Name = "en-US";

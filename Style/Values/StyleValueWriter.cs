@@ -7,7 +7,8 @@ using HyperText.Css.Values;
 
 namespace HyperText.Style.Values;
 
-// Turns the stored values back into values of the parser, whose text is that of a computed style in a browser.
+// Turns the stored values back into values of the parser, whose text is that of a computed style in
+// a browser.
 internal static class StyleValueWriter
 {
     private const float FullPercentage = 100;

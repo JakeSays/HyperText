@@ -30,7 +30,8 @@ internal sealed class FocusStops
 
     public bool IsStop(Element element)
     {
-        // If the title of "details" is missing, browsers display one that is not a part of the document.
+        // If the title of "details" is missing, browsers display one that is not a part of the
+        // document.
         return IsPossibleStop(element)
             && FindNumber(element) >= 0
             && (element is DetailsElement || FocusRules.IsFocusable(element));

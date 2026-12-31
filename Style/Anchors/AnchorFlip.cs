@@ -10,7 +10,8 @@ using HyperText.Css.Values;
 
 namespace HyperText.Style.Anchors;
 
-// Changes the value of a property for another version of the position. If "left" becomes "right", for example, the same happens to the side of the anchor.
+// Changes the value of a property for another version of the position. If "left" becomes "right",
+// for example, the same happens to the side of the anchor.
 internal readonly struct AnchorFlip
 {
     private const double FullPercentage = 100;

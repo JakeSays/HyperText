@@ -4,8 +4,9 @@ using System.Collections.Immutable;
 
 namespace HyperText.Dom;
 
-// Attributes such as "aria-labelledby" contain IDs of other elements. Code can also connect the elements directly, which
-// does not need IDs and works across the borders of shadow trees. This class keeps the direct connections of one element.
+// Attributes such as "aria-labelledby" contain IDs of other elements. Code can also connect the
+// elements directly, which does not need IDs and works across the borders of shadow trees. This
+// class keeps the direct connections of one element.
 internal sealed class ElementReferences
 {
     private readonly Dictionary<HtmlAttribute, WeakReference<Element>[]> _targets = [];
@@ -46,8 +47,8 @@ internal sealed class ElementReferences
         return targets.DrainToImmutable();
     }
 
-    // The target has to be in the same tree as the source or in a tree around it. Otherwise, code could look into the
-    // shadow trees of others.
+    // The target has to be in the same tree as the source or in a tree around it. Otherwise, code
+    // could look into the shadow trees of others.
     private static bool IsVisible(Element source, Element target)
     {
         var targetRoot = target.GetRoot();

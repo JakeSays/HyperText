@@ -15,7 +15,8 @@ using HyperText.Layout.Styles;
 
 namespace HyperText.Layout.Fragmentation;
 
-// Decides whether the page ends before or inside of a child, or at an earlier place. Lines do not have a box, so the child is null for them.
+// Decides whether the page ends before or inside of a child, or at an earlier place. Lines do not
+// have a box, so the child is null for them.
 internal static class ChildBreaks
 {
     // The height that has to fit on the page, with everything that hangs over the end of the child
@@ -26,7 +27,8 @@ internal static class ChildBreaks
             return breaks.BlockSize;
         }
 
-        // Annotations are not a part of the height of a line, but they must not cross the end of the page.
+        // Annotations are not a part of the height of a line, but they must not cross the end of
+        // the page.
         var size = result.Fragment.GetSize(direction).Block
             - (result.EndTrim ?? LayoutUnit.Zero)
             + result.AnnotationOffset
@@ -36,8 +38,9 @@ internal static class ChildBreaks
             : size;
     }
 
-    // The space for a child that can break on the same pages. The offset is that of the child from the start of its container. The last argument
-    // tells whether the child is in the same formatting context.
+    // The space for a child that can break on the same pages. The offset is that of the child from
+    // the start of its container. The last argument is true if the child is in the same formatting
+    // context.
     public static FragmentainerSpace? CreateSpace(BoxFragmentBuilder builder, LayoutBox? child, LayoutUnit offset, bool isInSameContext = false)
     {
         if (builder.Space.Fragmentainer is not { } parent || child is { IsMonolithic: true })
@@ -112,8 +115,9 @@ internal static class ChildBreaks
         breaks.SetPageName(FindPageName(child, result, builder));
     }
 
-    // The value of the first or the last child for the box around it. This is only for boxes that are not on a page yet, such as those in the
-    // first layout of a grid item. The result of all other layouts already contains it.
+    // The value of the first or the last child for the box around it. This is only for boxes that
+    // are not on a page yet, such as those in the first layout of a grid item. The result of all
+    // other layouts already contains it.
     private static CssValueKeyword FindInnerValue(LayoutBox box, bool isBefore)
     {
         var value = CssValueKeyword.Auto;
@@ -163,7 +167,8 @@ internal static class ChildBreaks
             : appeal;
     }
 
-    // The appeal of the break in a child. If the child did not break, the other appeal is that of a break that it could have.
+    // The appeal of the break in a child. If the child did not break, the other appeal is that of a
+    // break that it could have.
     public static BreakAppeal GetAppealInside(FragmentainerSpace? page, LayoutResult result, BreakAppeal? possibleAppeal = null)
     {
         if (result.Breaks is not { } breaks)
@@ -192,7 +197,8 @@ internal static class ChildBreaks
             : !result.Fragment.GetSize(space.Direction).Block.IsZero;
     }
 
-    // Lets the child stay, breaks before it, or finds out that an earlier place is better. The offset is that of the child on the page.
+    // Lets the child stay, breaks before it, or finds out that an earlier place is better. The
+    // offset is that of the child on the page.
     public static BreakStatus BreakBeforeIfNecessary(
         LayoutBox child,
         LayoutResult result,
@@ -219,7 +225,8 @@ internal static class ChildBreaks
             : BreakStatus.NeedsEarlierBreak;
     }
 
-    // Whether the child can stay where it is. Then, the place before it can still turn out to be the best one.
+    // Whether the child can stay where it is. Then, the place before it can still turn out to be
+    // the best one.
     public static bool MovePast(
         LayoutBox? child,
         LayoutResult result,
@@ -261,8 +268,8 @@ internal static class ChildBreaks
         return movesPast;
     }
 
-    // The same for a box of which the container does not collect anything, such as a floating one. The caller has to know that the box did not
-    // start on an earlier page.
+    // The same for a box of which the container does not collect anything, such as a floating one.
+    // The caller has to know that the box did not start on an earlier page.
     public static bool MovePast(
         LayoutResult result,
         FragmentainerSpace page,
@@ -324,7 +331,8 @@ internal static class ChildBreaks
         return appealInside >= appealBefore && (breaks?.EarlyBreak is not { } earlyBreak || appealInside >= earlyBreak.Appeal);
     }
 
-    // Breaks before the child, unless an earlier place is better. The size is only necessary if the result is missing.
+    // Breaks before the child, unless an earlier place is better. The size is only necessary if the
+    // result is missing.
     public static bool BreakSoftly(
         LayoutBox? child,
         LayoutResult? result,
@@ -387,7 +395,8 @@ internal static class ChildBreaks
             : new LineContinuation(default, builder.Style, false, false);
     }
 
-    // Tells the container how much higher its columns had to be so that the child fits. Pages do not need this.
+    // Reports to the container how much higher its columns had to be so that the child fits. Pages
+    // do not need this.
     public static void ReportShortage(LayoutResult? result, BoxFragmentBuilder builder, LayoutUnit offset, LayoutUnit? blockSize = null)
     {
         if (builder.Space.Fragmentainer is { Kind: FragmentainerKind.Column, HasKnownSize: true })
@@ -396,7 +405,8 @@ internal static class ChildBreaks
         }
     }
 
-    // The height that is missing for a box or line, or null if this is not known. The offset is that on the page.
+    // The height that is missing for a box or line, or null if this is not known. The offset is
+    // that on the page.
     public static LayoutUnit? FindShortage(
         LayoutResult? result,
         CssWritingDirection direction,
@@ -441,8 +451,8 @@ internal static class ChildBreaks
         return result.Fragment is BoxFragment { Part.IsFirst: false };
     }
 
-    // Whether even the first content of a page can move to the next one. This is only useful for columns in other columns or on paper: the next
-    // page can have more room for them.
+    // Whether even the first content of a page can move to the next one. This is only useful for
+    // columns in other columns or on paper: the next page can have more room for them.
     public static bool CanBreakAtStart(FragmentainerSpace? page, BreakBuilder? breaks)
     {
         return page is { MinimumAppeal: not BreakAppeal.LastResort } && breaks is { PreviousToken.IsBreakInside: true };
@@ -460,7 +470,8 @@ internal static class ChildBreaks
         return result.Breaks?.PageName ?? BreakValues.FindPageName(child.Style) ?? builder.Space.Fragmentainer?.PageName;
     }
 
-    // Remembers the place in the child or before it, if it is at least as good as the best one so far.
+    // Remembers the place in the child or before it, if it is at least as good as the best one so
+    // far.
     private static void UpdateEarlyBreak(LayoutBox child, LayoutResult result, BoxFragmentBuilder builder, BreakAppeal appealBefore)
     {
         var breaks = builder.Breaks!;

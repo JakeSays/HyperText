@@ -8,7 +8,8 @@ using Xunit;
 
 namespace HyperText.Dom.Tests;
 
-// Custom elements that are form fields, and their states. Most cases come from the Web Platform Tests.
+// Custom elements that are form fields, and their states. Most cases come from the Web Platform
+// Tests.
 public sealed class ElementInternalsTests
 {
     private readonly ElementRecorder _recorder = new();

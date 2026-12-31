@@ -149,7 +149,8 @@ public sealed class ClipboardTests
         });
     }
 
-    // A picture becomes a part of the message. Copying only this picture offers its pixels to other programs.
+    // A picture becomes a part of the message. Copying only this picture offers its pixels to other
+    // programs.
     [Fact]
     public Task PictureBecomesPartOfMessage()
     {

@@ -1,20 +1,23 @@
-// CodeGenerator produced this file from html.idl and ElementClasses.txt. Change them and run the tool again.
+// CodeGenerator produced this file from html.idl and ElementClasses.txt. Change them and run the
+// tool again.
 
 namespace HyperText.Dom.Elements;
 
 /// <summary>A connection with another resource, such as a style sheet.</summary>
 public sealed partial class LinkElement : HtmlElement
 {
-    /// <summary>The absolute address from the <c>href</c> attribute, or its text if that is not an address.</summary>
+    /// <summary>
+    /// The absolute URI from the <c>href</c> attribute, or its text if that is not a URI.
+    /// </summary>
     public string Href
     {
-        get => GetAddress(HtmlAttribute.Href);
+        get => GetUri(HtmlAttribute.Href);
         set => SetAttribute(HtmlAttribute.Href, value);
     }
 
     /// <summary>
-    /// The keyword in the <c>crossorigin</c> attribute: <c>anonymous</c> or <c>use-credentials</c>. This is null if the
-    /// attribute is missing, and <c>anonymous</c> if it has another value.
+    /// The keyword in the <c>crossorigin</c> attribute: <c>anonymous</c> or <c>use-credentials</c>.
+    /// This is null if the attribute is missing, and <c>anonymous</c> if it has another value.
     /// </summary>
     public string? CrossOrigin
     {
@@ -30,11 +33,12 @@ public sealed partial class LinkElement : HtmlElement
     }
 
     /// <summary>
-    /// The keyword in the <c>as</c> attribute: <c>audio</c>, <c>audioworklet</c>, <c>document</c>, <c>embed</c>,
-    /// <c>fetch</c>, <c>font</c>, <c>frame</c>, <c>iframe</c>, <c>image</c>, <c>json</c>, <c>manifest</c>,
-    /// <c>object</c>, <c>paintworklet</c>, <c>report</c>, <c>script</c>, <c>serviceworker</c>, <c>sharedworker</c>,
-    /// <c>style</c>, <c>text</c>, <c>track</c>, <c>video</c>, <c>webidentity</c>, <c>worker</c> or <c>xslt</c>. This is
-    /// an empty string if the attribute is missing or has another value.
+    /// The keyword in the <c>as</c> attribute: <c>audio</c>, <c>audioworklet</c>, <c>document</c>,
+    /// <c>embed</c>, <c>fetch</c>, <c>font</c>, <c>frame</c>, <c>iframe</c>, <c>image</c>,
+    /// <c>json</c>, <c>manifest</c>, <c>object</c>, <c>paintworklet</c>, <c>report</c>,
+    /// <c>script</c>, <c>serviceworker</c>, <c>sharedworker</c>, <c>style</c>, <c>text</c>,
+    /// <c>track</c>, <c>video</c>, <c>webidentity</c>, <c>worker</c> or <c>xslt</c>. This is an
+    /// empty string if the attribute is missing or has another value.
     /// </summary>
     public string As
     {
@@ -91,10 +95,10 @@ public sealed partial class LinkElement : HtmlElement
     }
 
     /// <summary>
-    /// The keyword in the <c>referrerpolicy</c> attribute: <c>no-referrer</c>, <c>no-referrer-when-downgrade</c>,
-    /// <c>same-origin</c>, <c>origin</c>, <c>strict-origin</c>, <c>origin-when-cross-origin</c>,
-    /// <c>strict-origin-when-cross-origin</c> or <c>unsafe-url</c>. This is an empty string if the attribute is missing
-    /// or has another value.
+    /// The keyword in the <c>referrerpolicy</c> attribute: <c>no-referrer</c>,
+    /// <c>no-referrer-when-downgrade</c>, <c>same-origin</c>, <c>origin</c>, <c>strict-origin</c>,
+    /// <c>origin-when-cross-origin</c>, <c>strict-origin-when-cross-origin</c> or
+    /// <c>unsafe-url</c>. This is an empty string if the attribute is missing or has another value.
     /// </summary>
     public string ReferrerPolicy
     {
@@ -113,8 +117,8 @@ public sealed partial class LinkElement : HtmlElement
     }
 
     /// <summary>
-    /// The keyword in the <c>fetchpriority</c> attribute: <c>high</c>, <c>low</c> or <c>auto</c>. This is <c>auto</c>
-    /// if the attribute is missing or has another value.
+    /// The keyword in the <c>fetchpriority</c> attribute: <c>high</c>, <c>low</c> or <c>auto</c>.
+    /// This is <c>auto</c> if the attribute is missing or has another value.
     /// </summary>
     public string FetchPriority
     {

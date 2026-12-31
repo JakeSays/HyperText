@@ -14,8 +14,9 @@ public sealed class InitialLetterTests
         ElementPlaces.CheckFile("InitialLetters.txt");
     }
 
-    // The letter starts at the top of the first line and ends at the baseline of the last one beside it. The capital letters of the test font have
-    // a height of 0.8, and the lines have a height of 20 pixels.
+    // The letter starts at the top of the first line and ends at the baseline of the last one
+    // beside it. The capital letters of the test font have a height of 0.8, and the lines have a
+    // height of 20 pixels.
     [Theory]
     [InlineData("1", 20)]
     [InlineData("2", 45)]

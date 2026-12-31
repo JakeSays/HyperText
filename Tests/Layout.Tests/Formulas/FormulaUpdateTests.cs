@@ -6,7 +6,8 @@ namespace HyperText.Layout.Tests.Formulas;
 // Formulas in a document that changes. Each letter is a square of 10 pixels.
 public sealed class FormulaUpdateTests
 {
-    // Between two other parts, a plus sign has a space of 4/18 of the size of the font at both sides.
+    // Between two other parts, a plus sign has a space of 4/18 of the size of the font at both
+    // sides.
     private static readonly LayoutUnit UsualSpace = LayoutUnit.FromPixels(10 * 4 / 18f);
 
     [Fact]

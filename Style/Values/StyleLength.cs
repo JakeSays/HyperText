@@ -16,7 +16,8 @@ internal readonly struct StyleLength : IEquatable<StyleLength>
     public static readonly StyleLength Auto = new(CssValueKeyword.Auto);
     public static readonly StyleLength Zero = CreatePixels(0);
 
-    // The calculation, which also defines the limits of the result. For a sum, the other two numbers are a shortcut.
+    // The calculation, which also defines the limits of the result. For a sum, the other two
+    // numbers are a shortcut.
     private readonly CssMathValue? _calculation;
 
     public StyleLengthKind Kind { get; }

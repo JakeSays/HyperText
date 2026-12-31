@@ -15,8 +15,8 @@ using HyperText.Style;
 
 namespace HyperText.Layout.Inline;
 
-// The box of a letter with the property "initial-letter". The box is as large as the visible part of the letter, and the lines of the paragraph
-// go around it.
+// The box of a letter with the property "initial-letter". The box is as large as the visible part
+// of the letter, and the lines of the paragraph go around it.
 internal static class InitialLetters
 {
     // The width of a line in the box
@@ -34,7 +34,8 @@ internal static class InitialLetters
         return width;
     }
 
-    // Moves the letters of a line in the box, so that their visible part starts at the edge. The result is the height of this part.
+    // Moves the letters of a line in the box, so that their visible part starts at the edge. The
+    // result is the height of this part.
     public static LineMetrics AdjustText(List<LineChild> children, FontProvider fonts)
     {
         var metrics = LineMetrics.Empty;
@@ -59,8 +60,8 @@ internal static class InitialLetters
         return metrics;
     }
 
-    // The parts of the letters that hang over the start and the end of the box, as negative numbers. They are in the margin unless the box has a
-    // border or a padding.
+    // The parts of the letters that hang over the start and the end of the box, as negative
+    // numbers. They are in the margin unless the box has a border or a padding.
     public static BoxStrut FindOverhang(BoxFragment box, FontProvider fonts)
     {
         var overhang = default(BoxStrut);
@@ -92,7 +93,8 @@ internal static class InitialLetters
         return overhang;
     }
 
-    // Finds the place of the box in its line, and the area that the following lines have to avoid. The offset is that of the line.
+    // Finds the place of the box in its line, and the area that the following lines have to avoid.
+    // The offset is that of the line.
     public static ExclusionArea Place(LineInfo line, LinePart part, List<LineChild> children, LineMetrics lineMetrics, ConstraintSpace space, FlowOffset lineOffset)
     {
         var child = children.Find(static child => child.Item?.Kind is InlineItemKind.InitialLetter)!;
@@ -137,8 +139,8 @@ internal static class InitialLetters
         return new ExclusionArea(rect, side, true);
     }
 
-    // The place of the box from the start of the area that it needs. The baseline of the letter is that of the last line beside it, or the letter
-    // is in the middle if the lines run down.
+    // The place of the box from the start of the area that it needs. The baseline of the letter is
+    // that of the last line beside it, or the letter is in the middle if the lines run down.
     private static LayoutUnit FindBlockOffset(
         BoxFragment box,
         LayoutUnit blockSize,

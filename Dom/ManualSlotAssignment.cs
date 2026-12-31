@@ -5,8 +5,8 @@ using HyperText.Dom.Elements;
 
 namespace HyperText.Dom;
 
-// Code decides which slot displays which child. A choice also stays while the node or the slot is somewhere else, and
-// counts again after both have returned.
+// Code decides which slot displays which child. A choice also stays while the node or the slot is
+// somewhere else, and counts again after both have returned.
 internal sealed class ManualSlotAssignment : SlotAssignment
 {
     public ManualSlotAssignment(ShadowRoot root)
@@ -71,7 +71,8 @@ internal sealed class ManualSlotAssignment : SlotAssignment
         }
     }
 
-    // The slots of this tree have new choices. The previous lists tell which of them really changed.
+    // The slots of this tree have new choices. A comparison with the previous lists shows which of
+    // them changed.
     public void SignalChangedSlots(Dictionary<SlotElement, ImmutableArray<Node>> previousNodes)
     {
         var changedSlots = new HashSet<SlotElement>();

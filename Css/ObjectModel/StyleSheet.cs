@@ -11,13 +11,15 @@ namespace HyperText.Css.ObjectModel;
 /// <summary>A style sheet whose rules an application can read and change.</summary>
 /// <remarks>
 /// <para>
-/// There are three ways to get one: the property <c>StyleSheet</c> of a <c>&lt;style&gt;</c> element, the method
-/// <c>FindStyleSheets</c> of the classes for styles and rendering, and <see cref="Parse" /> for a text of the application.
+/// There are three ways to get one: the property <c>StyleSheet</c> of a <c>&lt;style&gt;</c>
+/// element, the method <c>FindStyleSheets</c> of the classes for styles and rendering, and
+/// <see cref="Parse" /> for a text of the application.
 /// </para>
 /// <para>
-/// Each change only affects a small part of the text. Comments, the format and rules that the parser does not understand stay as
-/// they are. In a document, the new text is directly in the <c>&lt;style&gt;</c> element, so it is also there when the application
-/// saves the document. If the application changes the text of the element instead, the rules follow that.
+/// Each change only affects a small part of the text. Comments, the format and rules that the
+/// parser does not understand stay as they are. In a document, the new text is directly in the
+/// <c>&lt;style&gt;</c> element, so it is also there when the application saves the document. If
+/// the application changes the text of the element instead, the rules follow that.
 /// </para>
 /// <para>Like the document, a style sheet is for a single thread.</para>
 /// </remarks>
@@ -28,7 +30,8 @@ public sealed class StyleSheet : RuleContainer
     // In the order of the text
     private List<SheetRule> _sheetRules = [];
 
-    // The text with the ends of all blocks. Everything that an application adds has to be after the end of the last block, and not in it.
+    // The text with the ends of all blocks. Everything that an application adds has to be after the
+    // end of the last block, and not in it.
     private string _text = "";
 
     // The text in the document or from the application. Usually, both are the same.
@@ -36,15 +39,20 @@ public sealed class StyleSheet : RuleContainer
 
     private CssNamespaces _namespaces = new();
 
-    // Whether the text can contain a rule such as "@import" at a wrong place, which would become valid after the removal of others.
+    // Whether the text can contain a rule such as "@import" at a wrong place, which would become
+    // valid after the removal of others.
     private bool _hasIgnoredRules;
 
-    /// <summary>The address of the file, or null for a <c>&lt;style&gt;</c> element and for a text of the application.</summary>
-    public string? Address => Context.BaseAddress;
+    /// <summary>
+    /// The URI of the file, or null for a <c>&lt;style&gt;</c> element and for a text of the
+    /// application.
+    /// </summary>
+    public string? Uri => Context.BaseUri;
 
     /// <summary>
-    /// The <c>&lt;style&gt;</c> element that contains the style sheet, or the <c>&lt;link&gt;</c> element that refers to it. It is null
-    /// for a style sheet that another one imports, and for a text of the application.
+    /// The <c>&lt;style&gt;</c> element that contains the style sheet, or the <c>&lt;link&gt;</c>
+    /// element that refers to it. It is null for a style sheet that another one imports, and for a
+    /// text of the application.
     /// </summary>
     public Element? OwnerElement => _source?.Element;
 
@@ -62,7 +70,9 @@ public sealed class StyleSheet : RuleContainer
     /// <summary>Reads a style sheet that does not belong to a document.</summary>
     /// <param name="text">The CSS.</param>
     /// <param name="options">The limits of the parser, or null for the default of each.</param>
-    /// <returns>The style sheet. CSS does not have errors that make a whole style sheet invalid.</returns>
+    /// <returns>
+    /// The style sheet. CSS does not have errors that make a whole style sheet invalid.
+    /// </returns>
     public static StyleSheet Parse(string text, CssParserOptions? options = null)
     {
         ArgumentNullException.ThrowIfNull(text);
@@ -90,8 +100,9 @@ public sealed class StyleSheet : RuleContainer
         }
     }
 
-    // Changes a rule directly in this style sheet, or something in it. The places of the changes are those in the text that the rule has as its source. The result is
-    // false if the new text has other rules than those that the change describes. Then everything stays as it is.
+    // Changes a rule directly in this style sheet, or something in it. The places of the changes
+    // are those in the text that the rule has as its source. The result is false if the new text
+    // has other rules than those that the change describes. Then everything stays as it is.
     internal bool ChangeRule(StyleSheetRule rule, TextEdits edits, StructureChange change)
     {
         if (_source is { IsElementContent: true })
@@ -204,7 +215,8 @@ public sealed class StyleSheet : RuleContainer
         }
     }
 
-    // Reads the whole text again. This is only necessary for rules that have an influence on others.
+    // Reads the whole text again. This is only necessary for rules that have an influence on
+    // others.
     private bool ChangeAll(CssSourceRange range, string text, StructureChange change)
     {
         var newText = string.Concat(_text.AsSpan(0, range.Start), text, _text.AsSpan(range.End));
@@ -234,12 +246,14 @@ public sealed class StyleSheet : RuleContainer
         _sheetRules = [.. newRules.Select(static rule => new SheetRule(rule, rule.Node.Range.Start))];
         _hasIgnoredRules = HasIgnoredRules();
 
-        // The document tells its observers about a new text later, and those can already use the rules.
+        // The document notifies its observers of a new text later, and those can already use the
+        // rules.
         UpdateRules(oldRules, newRules, null, change);
         return true;
     }
 
-    // Whether a rule with a name can be between the others. Most style sheets only have white space and comments there.
+    // Whether a rule with a name can be between the others. Most style sheets only have white space
+    // and comments there.
     private bool HasIgnoredRules()
     {
         var position = 0;

@@ -16,6 +16,7 @@
         <ProjectReference Include="../../Controls/HyperText.Controls.csproj" />
         <ProjectReference Include="../../Css/HyperText.Css.csproj" />
         <ProjectReference Include="../../Dom/HyperText.Dom.csproj" />
+        <ProjectReference Include="../../Fonts/HyperText.Fonts.csproj" />
         <ProjectReference Include="../../Layout/HyperText.Layout.csproj" />
         <ProjectReference Include="../../Painting/HyperText.Painting.csproj" />
         <ProjectReference Include="../../Parsing/HyperText.Parsing.csproj" />

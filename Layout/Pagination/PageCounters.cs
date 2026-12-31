@@ -10,8 +10,9 @@ using HyperText.Style;
 
 namespace HyperText.Layout.Pagination;
 
-// The counters in the margins of pages, such as the number of the page. They start with those of the root element, because every page
-// inherits from it. The other elements of the document do not have an effect.
+// The counters in the margins of pages, such as the number of the page. They start with those of
+// the root element, because every page inherits from it. The other elements of the document do not
+// have an effect.
 internal sealed class PageCounters
 {
     private const string PageName = "page";
@@ -51,7 +52,8 @@ internal sealed class PageCounters
         var changes = CounterChange.FindAll(style);
         foreach (var change in changes ?? [])
         {
-            // A new counter hides that of the document. A changed one stays the same counter, or else it could not count the pages.
+            // A new counter hides that of the document. A changed one stays the same counter, or
+            // else it could not count the pages.
             if (change.Start is null || !Hide(change))
             {
                 Change(change, true);
@@ -76,7 +78,8 @@ internal sealed class PageCounters
         }
     }
 
-    // Every box in a margin calls this before its content. Its counters never have an effect outside.
+    // Every box in a margin calls this before its content. Its counters never have an effect
+    // outside.
     public void EnterMargin(ComputedStyle style)
     {
         foreach (var change in CounterChange.FindAll(style) ?? [])
@@ -97,7 +100,8 @@ internal sealed class PageCounters
         }
     }
 
-    // The numbers of all counters with the name, from the inside to the outside. There is always at least one.
+    // The numbers of all counters with the name, from the inside to the outside. There is always at
+    // least one.
     public List<int> FindNumbers(string name)
     {
         if (name == PageCountName)
@@ -175,7 +179,8 @@ internal sealed class PageCounters
         counters.Add(new Counter(number, isPageCounter));
     }
 
-    // Starts a counter with the current number and hides the outer ones. The result is false if there is nothing to hide.
+    // Starts a counter with the current number and hides the outer ones. The result is false if
+    // there is nothing to hide.
     private bool Hide(CounterChange change)
     {
         if (!_counters.TryGetValue(change.Name, out var counters) || counters is not [.., { } last])

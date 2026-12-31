@@ -128,7 +128,8 @@ internal sealed partial class CssSelectorParser
             : new CssPseudoClassSelector(pseudoClass, name, selectors);
     }
 
-    // Reads the argument of ":nth-child()", for example "2n+1 of .a". The part with "of" does not exist for types.
+    // Reads the argument of ":nth-child()", for example "2n+1 of .a". The part with "of" does not
+    // exist for types.
     private CssPseudoClassSelector? ReadPosition(CssPseudoClass pseudoClass, string name)
     {
         if (!CssPositionFormula.Read(_stream, out var formula))
@@ -295,8 +296,8 @@ internal sealed partial class CssSelectorParser
         return CssCharacters.ToLowercase(text) is "up" or "down" or "left" or "right" or "block-start" or "block-end" or "inline-start" or "inline-end";
     }
 
-    // Reads the name of a transition and its classes, such as "header.slow", "*" or ".slow". As in Chromium, white space is
-    // possible after a name, but not after "*".
+    // Reads the name of a transition and its classes, such as "header.slow", "*" or ".slow". As in
+    // Chromium, white space is possible after a name, but not after "*".
     private CssPseudoElementSelector? ReadViewTransition(CssPseudoElement pseudoElement, string name)
     {
         var arguments = ImmutableArray.CreateBuilder<string>();

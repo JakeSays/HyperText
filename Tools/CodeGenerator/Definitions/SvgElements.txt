@@ -1,5 +1,6 @@
-# SVG tags, one per line in ordinal order. The list follows svg_tag_names.json5 of Chromium 159, plus the four tags
-# that only its HTML parser knows: altGlyph, altGlyphDef, altGlyphItem and glyphRef.
+# SVG tags, one per line in ordinal order. The list follows svg_tag_names.json5 of Chromium 159,
+# plus the four tags that only its HTML parser knows: altGlyph, altGlyphDef, altGlyphItem and
+# glyphRef.
 a
 altGlyph
 altGlyphDef

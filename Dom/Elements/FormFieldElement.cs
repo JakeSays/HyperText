@@ -10,14 +10,14 @@ public abstract class FormFieldElement : HtmlElement
 
     /// <summary>The form that the field belongs to, or null.</summary>
     /// <remarks>
-    /// This is not always an ancestor. The <c>form</c> attribute can contain the ID of another form, and in broken markup
-    /// a field belongs to the form that was open at its place.
+    /// This is not always an ancestor. The <c>form</c> attribute can contain the ID of another
+    /// form, and in broken markup a field belongs to the form that was open at its place.
     /// </remarks>
     public FormElement? Form => FormOwner;
 
     /// <summary>
-    /// Whether the value is checked before the form is submitted. This is false for disabled and read-only fields, and for
-    /// elements whose value does not come from the user.
+    /// Whether the value is checked before the form is submitted. This is false for disabled and
+    /// read-only fields, and for elements whose value does not come from the user.
     /// </summary>
     public bool WillValidate => CanValidate && !IsActuallyDisabled && !IsInDataList;
 
@@ -34,7 +34,8 @@ public abstract class FormFieldElement : HtmlElement
     }
 
     /// <summary>
-    /// A text for the user about what is wrong with the value. It is empty if the value is valid or is not checked.
+    /// A text for the user about what is wrong with the value. It is empty if the value is valid or
+    /// is not checked.
     /// </summary>
     public string ValidationMessage
     {
@@ -75,8 +76,8 @@ public abstract class FormFieldElement : HtmlElement
     }
 
     /// <summary>
-    /// Checks the value as <see cref="CheckValidity()" /> does. If it is wrong, the host displays that to the user, unless
-    /// a listener prevents it.
+    /// Checks the value as <see cref="CheckValidity()" /> does. If it is wrong, the host displays
+    /// that to the user, unless a listener prevents it.
     /// </summary>
     /// <returns>True if the value is valid or is not checked.</returns>
     public bool ReportValidity()
@@ -95,14 +96,17 @@ public abstract class FormFieldElement : HtmlElement
     }
 
     /// <summary>Declares the value to be wrong, or ends that state.</summary>
-    /// <param name="message">What to tell the user, or an empty string if nothing is wrong.</param>
+    /// <param name="message">
+    /// The message for the user, or an empty string if nothing is wrong.
+    /// </param>
     public void SetCustomValidity(string message)
     {
         _customError = LineBreaks.Normalize(message, "\n");
         Document.CompleteStateChange(this);
     }
 
-    // The value is wrong if this returns false. In this case, a listener can have handled the problem already.
+    // The value is wrong if this returns false. In this case, a listener can have handled the
+    // problem already.
     internal bool CheckValidity(out bool isHandled)
     {
         isHandled = false;

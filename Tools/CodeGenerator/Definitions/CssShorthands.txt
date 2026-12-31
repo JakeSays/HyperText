@@ -1,6 +1,8 @@
-# The CSS properties that stand for several others, one per line in ordinal order. The fields are separated by "|":
+# The CSS properties that stand for several others, one per line in ordinal order. The fields are
+# separated by "|":
 # name | the other properties | the method of CssShorthandReader
-# The list is css_properties.json5 of Chromium 159, without the properties that are switched off there.
+# The list is css_properties.json5 of Chromium 159, without the properties that are switched off
+# there.
 -webkit-column-break-after | break-after | ColumnBreakBetween
 -webkit-column-break-before | break-before | ColumnBreakBetween
 -webkit-column-break-inside | break-inside | BreakInside

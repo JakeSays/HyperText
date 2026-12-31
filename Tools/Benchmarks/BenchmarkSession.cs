@@ -5,7 +5,8 @@ using System.IO;
 
 namespace HyperText.Benchmarks;
 
-// Repeats each operation and reports the fastest round. The others include the work of the compiler and of other programs.
+// Repeats each operation and reports the fastest round. The others include the work of the compiler
+// and of other programs.
 internal sealed class BenchmarkSession
 {
     // The runtime replaces the code of a method with a faster version after a number of calls.
@@ -30,7 +31,8 @@ internal sealed class BenchmarkSession
         WriteLine($"{_input.MessageCount} messages, {_input.CharacterCount} characters, {_input.NodeCount} nodes");
         WriteLine($"The trees keep {treeSize:F1} MB, {sizePerNode:F0} bytes per node.");
 
-        // The second column is the part of the time in which the garbage collector stopped the program.
+        // The second column is the part of the time in which the garbage collector stopped the
+        // program.
         WriteLine($"{"",-20}{"ms",10}{"GC ms",10}{"ns/node",10}{"ns/char",10}{"bytes/node",12}");
         Measure("decode", _input.Decode);
         Measure("parse", _input.Parse);

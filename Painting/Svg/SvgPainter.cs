@@ -9,9 +9,11 @@ using System.Runtime.CompilerServices;
 using HyperText.Css;
 using HyperText.Css.Values;
 using HyperText.Dom.Svg;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Outlines;
+using HyperText.Layout.Svg;
 using HyperText.Painting.Display;
 using HyperText.Painting.Effects;
-using HyperText.Painting.Geometry;
 using HyperText.Painting.Layers;
 using HyperText.Painting.Outlines;
 using HyperText.Painting.Pages;
@@ -23,13 +25,13 @@ namespace HyperText.Painting.Svg;
 internal sealed class SvgPainter
 {
     private readonly DisplayListBuilder _list;
-    private readonly SvgScene _scene;
+    private readonly SvgPaintScene _scene;
     private readonly SvgFillFactory _fills;
     private readonly SvgTextPainter _texts;
 
     public EffectPainter Effects { get; }
 
-    public SvgPainter(DisplayListBuilder list, SvgScene scene)
+    public SvgPainter(DisplayListBuilder list, SvgPaintScene scene)
     {
         _list = list;
         _scene = scene;
@@ -48,7 +50,8 @@ internal sealed class SvgPainter
         _list.Restore();
     }
 
-    // Draws some letters again with the colors for selected text. The current coordinates are those of the line with the letters.
+    // Draws some letters again with the colors for selected text. The current coordinates are those
+    // of the line with the letters.
     public void DrawSelectedText(SvgTextFragment fragment, SelectionStyle style)
     {
         _texts.DrawSelected(fragment, style);
@@ -85,7 +88,7 @@ internal sealed class SvgPainter
                 _texts.Draw(text, innerContext);
                 break;
             case SvgImage image:
-                if (image.IsVisible && !innerContext.HasOnlyShapes && image.CreateStep() is { } step)
+                if (image.IsVisible && !innerContext.HasOnlyShapes && SvgImagePainter.CreateStep(image) is { } step)
                 {
                     _list.Add(step);
                 }
@@ -106,7 +109,7 @@ internal sealed class SvgPainter
         }
 
         Effects.End(effects);
-        if (!context.HasOnlyShapes && node is not SvgForeignObject && OutlinePainter.IsVisible(node.Style))
+        if (!context.HasOnlyShapes && node is not SvgForeignObject && OutlineCollector.IsVisible(node.Style))
         {
             DrawOutline(node);
         }
@@ -220,7 +223,8 @@ internal sealed class SvgPainter
             return;
         }
 
-        // The path has the coordinates of the screen, so that its transformation does not change the line.
+        // The path has the coordinates of the screen, so that its transformation does not change
+        // the line.
         var transform = shape.FindFixedStrokeTransform();
         if (Matrix3x2.Invert(transform, out var inverse) && _fills.Create(shape, style.Stroke, style.StrokeOpacity, context, transform) is { } fixedFill)
         {
@@ -234,87 +238,19 @@ internal sealed class SvgPainter
     // Draws the symbols at the corners of a line, such as arrowheads.
     private void DrawMarkers(SvgShape shape, SvgPaintContext context)
     {
-        var style = shape.Style.Shape;
-        if (!shape.AllowsMarkers || (SvgPaints.IsNone(style.MarkerStart) && SvgPaints.IsNone(style.MarkerMid) && SvgPaints.IsNone(style.MarkerEnd)))
+        foreach (var place in SvgMarkerPlacer.Find(_scene, shape))
         {
-            return;
-        }
-
-        var start = FindMarker(shape, style.MarkerStart);
-        var middle = FindMarker(shape, style.MarkerMid);
-        var end = FindMarker(shape, style.MarkerEnd);
-        if (start is null && middle is null && end is null)
-        {
-            return;
-        }
-
-        var positions = shape.FindMarkerPositions();
-        for (var i = 0; i < positions.Count; i++)
-        {
-            // The only point of a path counts as its end.
-            if (i == positions.Count - 1)
+            _list.Save();
+            _list.Transform(place.Transform);
+            if (place.Clip is { } clip)
             {
-                DrawMarker(shape, end, positions[i], false, context);
+                _list.Clip(clip, false);
             }
-            else if (i == 0)
-            {
-                DrawMarker(shape, start, positions[i], true, context);
-            }
-            else
-            {
-                DrawMarker(shape, middle, positions[i], false, context);
-            }
+
+            var outerTransform = context.Paints?.Transform ?? Matrix3x2.Identity;
+            FindPainter(place.Scene).Draw(place.Content, context.WithPaints(CreatePaints(shape, context, place.Transform * outerTransform)));
+            _list.Restore();
         }
-    }
-
-    // An empty view box hides the symbol.
-    private SvgReference<SvgMarkerElement>? FindMarker(SvgShape shape, CssValue value)
-    {
-        return value is CssUrlValue url
-            && _scene.References.FindResource<SvgMarkerElement>(shape.Element, url) is { } marker
-            && !SvgViewBoxes.IsEmpty(marker.Element.ViewBox)
-            ? marker
-            : null;
-    }
-
-    private void DrawMarker(SvgShape shape, SvgReference<SvgMarkerElement>? reference, SvgMarkerPosition position, bool isStart, SvgPaintContext context)
-    {
-        if (reference is not { Element: var marker, Scene: var scene })
-        {
-            return;
-        }
-
-        const float HalfTurn = 180;
-        var content = scene.GetContent(marker);
-        var angle = marker.OrientationKind switch
-        {
-            SvgMarkerOrientation.Angle => (float)marker.OrientationAngle.Degrees,
-            SvgMarkerOrientation.Auto => position.Angle,
-            SvgMarkerOrientation.AutoStartReverse => isStart
-                ? position.Angle + HalfTurn
-                : position.Angle,
-            _ => throw new InvalidOperationException("The orientation is not defined."),
-        };
-        var scale = marker.MarkerUnits is SvgMarkerUnits.StrokeWidth
-            ? shape.FindMarkerScale()
-            : 1;
-        var reader = new SvgLengthReader(scene.Styles, marker, content.Style, content.Viewport);
-        var center = new Vector2(reader.Read("refX", SvgAxis.Horizontal), reader.Read("refY", SvgAxis.Vertical));
-        var transform = Matrix3x2.CreateTranslation(-Vector2.Transform(center, content.Transform))
-            * Matrix3x2.CreateScale(scale)
-            * Matrix3x2.CreateRotation(float.DegreesToRadians(angle))
-            * Matrix3x2.CreateTranslation(position.Point);
-        _list.Save();
-        _list.Transform(transform);
-        if (content.Style.Box.OverflowX is CssValueKeyword.Hidden or CssValueKeyword.Clip or CssValueKeyword.Scroll)
-        {
-            var size = scene.FindMarkerSize(marker);
-            _list.Clip(new PaintRect(0, 0, size.X, size.Y), false);
-        }
-
-        var outerTransform = context.Paints?.Transform ?? Matrix3x2.Identity;
-        FindPainter(scene).Draw(content, context.WithPaints(CreatePaints(shape, context, transform * outerTransform)));
-        _list.Restore();
     }
 
     // Draws the elements of another file into the same list.
@@ -322,6 +258,6 @@ internal sealed class SvgPainter
     {
         return scene == _scene
             ? this
-            : new SvgPainter(_list, scene);
+            : new SvgPainter(_list, (SvgPaintScene)scene);
     }
 }

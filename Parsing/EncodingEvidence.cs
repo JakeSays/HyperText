@@ -3,7 +3,8 @@ using System.Text;
 
 namespace HyperText.Parsing;
 
-// The places outside of the actual markup that tell its encoding. They are the same for HTML and XML.
+// The places outside of the actual markup that contain its encoding. They are the same for HTML and
+// XML.
 internal static class EncodingEvidence
 {
     private const byte Escape = 0x1B;
@@ -46,8 +47,9 @@ internal static class EncodingEvidence
 
     public static CharacterEncoding? FindCharset(ReadOnlySpan<byte> bytes, string? charset)
     {
-        // Mail programs use US-ASCII as the default for parts that they have not looked at. If the bytes prove the
-        // label wrong, the markup knows better. Browsers read such a page as windows-1252.
+        // Mail programs use US-ASCII as the default for parts that they have not looked at. If the
+        // bytes prove the label wrong, the markup knows better. Browsers read such a page as
+        // windows-1252.
         var isFalse = IsAsciiLabel(charset) && (!Ascii.IsValid(bytes) || bytes.Contains(Escape));
         return isFalse
             ? null

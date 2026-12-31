@@ -4,7 +4,8 @@ using HyperText.Editing.Content;
 
 namespace HyperText.Editing.Tables;
 
-// Changes the "col" elements of a table together with its columns. Most tables in messages do not have any.
+// Changes the "col" elements of a table together with its columns. Most tables in messages do not
+// have any.
 internal static class ColumnElements
 {
     // Adds a column that looks like the given one.
@@ -102,8 +103,8 @@ internal static class ColumnElements
         table.InsertBefore(group, reference);
     }
 
-    // The element that only describes this column. An element for several columns becomes up to three of them. The result is null if the table
-    // does not have an element for the column.
+    // The element that only describes this column. An element for several columns becomes up to
+    // three of them. The result is null if the table does not have an element for the column.
     public static TableColumnElement? Isolate(TableElement table, int column)
     {
         if (Find(table, column) is not { } found)

@@ -1,7 +1,7 @@
 namespace HyperText.Layout.Grids;
 
-// Lines at equal distances, for example those of "repeat(1000, [a] 10px 20px)". The style of a small page can define millions of lines, so
-// a list of their numbers would need too much memory.
+// Lines at equal distances, for example those of "repeat(1000, [a] 10px 20px)". The style of a
+// small page can define millions of lines, so a list of their numbers would need too much memory.
 internal readonly struct LineSeries
 {
     public int First { get; }
@@ -65,7 +65,8 @@ internal readonly struct LineSeries
             : null;
     }
 
-    // The same lines if they count from the other end. The argument is the number of the last line of the grid.
+    // The same lines if they count from the other end. The argument is the number of the last line
+    // of the grid.
     public LineSeries Reverse(int lastLine)
     {
         return new LineSeries(lastLine - Last, Step, Count);

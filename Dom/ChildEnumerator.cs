@@ -1,13 +1,17 @@
 namespace HyperText.Dom;
 
-/// <summary>Lets foreach go over children and allocates nothing. The loop must not remove the current child.</summary>
+/// <summary>
+/// Lets foreach go over children and allocates nothing. The loop must not remove the current child.
+/// </summary>
 public struct ChildEnumerator
 {
     private readonly ContainerNode _parent;
     private Node? _current;
     private bool _isStarted;
 
-    /// <summary>The current child. The value is only valid after <see cref="MoveNext" /> returned true.</summary>
+    /// <summary>
+    /// The current child. The value is only valid after <see cref="MoveNext" /> returned true.
+    /// </summary>
     public readonly Node Current => _current!;
 
     internal ChildEnumerator(ContainerNode parent)

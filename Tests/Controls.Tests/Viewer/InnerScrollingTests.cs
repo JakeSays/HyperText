@@ -8,8 +8,9 @@ using Xunit;
 
 namespace HyperText.Controls.Tests.Viewer;
 
-// Boxes in the message with scroll bars of their own. The box is 200 pixels wide and 100 high, and contains three areas with this height. Its scroll bar is 15 pixels wide.
-// The two buttons have a length of 18 pixels. The thumb between them is 21 pixels long and can move by 43.
+// Boxes in the message with scroll bars of their own. The box is 200 pixels wide and 100 high, and
+// contains three areas with this height. Its scroll bar is 15 pixels wide. The two buttons have a
+// length of 18 pixels. The thumb between them is 21 pixels long and can move by 43.
 public sealed class InnerScrollingTests
 {
     private const string Areas = "<div style='height: 100px; background: red'></div><div style='height: 100px; background: lime'></div>"
@@ -22,7 +23,8 @@ public sealed class InnerScrollingTests
     private static readonly Color Thumb = Color.FromRgb(0x8B, 0x8B, 0x8B);
     private static readonly Color HoveredThumb = Color.FromRgb(0x63, 0x63, 0x63);
 
-    // The distance that the user has scrolled the box, which the colors at its left side tell
+    // The distance that the user has scrolled the box, which is visible in the colors at its left
+    // side
     private static int FindPosition(ViewerWindow window)
     {
         const int Height = 100;

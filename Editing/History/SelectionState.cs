@@ -3,7 +3,8 @@ using HyperText.Dom.Selection;
 
 namespace HyperText.Editing.History;
 
-// What was selected at some time. The positions are only valid while the document is in the same state.
+// What was selected at some time. The positions are only valid while the document is in the same
+// state.
 internal readonly struct SelectionState
 {
     // Where the selection started, or null if nothing was selected.

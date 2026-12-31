@@ -9,7 +9,9 @@ public class TransitionEvent : Event
     /// <summary>How long the transition has been running, in seconds.</summary>
     public double ElapsedTime { get; private set; }
 
-    /// <summary>The pseudo-element that changes, such as <c>::before</c>, or an empty string.</summary>
+    /// <summary>
+    /// The pseudo-element that changes, such as <c>::before</c>, or an empty string.
+    /// </summary>
     public string PseudoElement { get; private set; } = "";
 
     /// <summary>Creates an event.</summary>

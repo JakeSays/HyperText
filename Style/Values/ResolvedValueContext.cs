@@ -7,8 +7,8 @@ using HyperText.Css.Values;
 
 namespace HyperText.Style.Values;
 
-// Removes the factor of "zoom" from computed values, and optionally replaces "currentcolor" by the color of the text. The
-// values are computed already, so they do not depend on anything else.
+// Removes the factor of "zoom" from computed values, and optionally replaces "currentcolor" by the
+// color of the text. The values are computed already, so they do not depend on anything else.
 internal sealed class ResolvedValueContext : CssValueContext
 {
     private readonly double _pixelSize;
@@ -45,8 +45,8 @@ internal sealed class ResolvedValueContext : CssValueContext
         throw CreateException();
     }
 
-    // The addresses are complete already.
-    public override string? FindAddress(CssUrlValue url)
+    // The URIs are complete already.
+    public override string? FindUri(CssUrlValue url)
     {
         return null;
     }

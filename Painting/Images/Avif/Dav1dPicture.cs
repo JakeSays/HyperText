@@ -2,8 +2,9 @@ using System.Runtime.InteropServices;
 
 namespace HyperText.Painting.Images.Avif;
 
-// The start of a picture from the native decoder, with the memory layout of the structure "Dav1dPicture" in the versions 7.x of its
-// interface. The rest of the structure is only for the decoder itself.
+// The start of a picture from the native decoder, with the memory layout of the structure
+// "Dav1dPicture" in the versions 7.x of its interface. The rest of the structure is only for the
+// decoder itself.
 [StructLayout(LayoutKind.Sequential)]
 internal struct Dav1dPicture
 {

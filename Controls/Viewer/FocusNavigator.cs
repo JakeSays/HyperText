@@ -5,9 +5,9 @@ using HyperText.Dom;
 using HyperText.Dom.Elements;
 using HyperText.Dom.Svg;
 using HyperText.Layout.Geometry;
+using HyperText.Layout.Links;
+using HyperText.Layout.ScrollMarks;
 using HyperText.Layout.Styles;
-using HyperText.Painting.Pages;
-using HyperText.Painting.ScrollMarks;
 using HyperText.Style;
 using HyperText.Style.Selectors;
 
@@ -29,8 +29,9 @@ internal sealed class FocusNavigator
         _rules = rules;
     }
 
-    // The next element or scroll control, or the previous one. The search starts at the current one, or else at a position in the document, for example where the user clicked.
-    // If both are null, the result is the first or the last one. After the end of the message, it is null.
+    // The next element or scroll control, or the previous one. The search starts at the current
+    // one, or else at a position in the document, for example where the user clicked. If both are
+    // null, the result is the first or the last one. After the end of the message, it is null.
     public StyleTarget? FindNext(StyleTarget? current, DomPosition? start, bool isForward)
     {
         var stops = new FocusOrder(_places, _marks, _rules).FindStops(_styles.Document);
@@ -48,7 +49,8 @@ internal sealed class FocusNavigator
         return null;
     }
 
-    // The place on the page, or null if the user cannot go there. For a link in an image, this is the whole image.
+    // The place on the page, or null if the user cannot go there. For a link in an image, this is
+    // the whole image.
     public PhysicalRect? FindPlace(StyleTarget stop)
     {
         if (stop.PseudoElement is not null)
@@ -85,7 +87,8 @@ internal sealed class FocusNavigator
 
         if (current is { PseudoElement: null, Element: var lastElement })
         {
-            // The user has clicked an element that the key skips, such as a radio button with another one that is on.
+            // The user has clicked an element that the key skips, such as a radio button with
+            // another one that is on.
             start ??= DomPosition.GetBefore(lastElement);
         }
 
@@ -107,7 +110,8 @@ internal sealed class FocusNavigator
             : next;
     }
 
-    // For a scroll mark that is not the current one of its group, the result is the place of the current one.
+    // For a scroll mark that is not the current one of its group, the result is the place of the
+    // current one.
     private int FindIndex(List<FocusStop> stops, StyleTarget target)
     {
         var index = stops.FindIndex(stop => stop.Target == target);

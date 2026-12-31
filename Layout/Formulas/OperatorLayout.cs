@@ -13,7 +13,8 @@ using HyperText.Style.Formulas;
 
 namespace HyperText.Layout.Formulas;
 
-// An operator with a larger form: a parenthesis that is as high as its neighbors, or the large sign of a sum.
+// An operator with a larger form: a parenthesis that is as high as its neighbors, or the large sign
+// of a sum.
 internal sealed class OperatorLayout : FormulaLayoutAlgorithm
 {
     private readonly FormulaOperator _operator;
@@ -26,7 +27,8 @@ internal sealed class OperatorLayout : FormulaLayoutAlgorithm
 
     public override LayoutResult Layout()
     {
-        // The usual text is in the box as well, for example for the selection, but the painter only draws the larger form.
+        // The usual text is in the box as well, for example for the selection, but the painter only
+        // draws the larger form.
         if (LayoutSingleLine() is { } line)
         {
             Builder.AddResult(line, default);
@@ -80,7 +82,8 @@ internal sealed class OperatorLayout : FormulaLayoutAlgorithm
         }
         else if (_operator.IsStretchy)
         {
-            // The other parts decide about the width of the operator, so only its usual form counts here.
+            // The other parts decide about the width of the operator, so only its usual form counts
+            // here.
             sizes.Encompass(LayoutUnit.FromPixels(font.Stretch(_operator.Character, false, isRightToLeft, 0).Width));
         }
         else
@@ -93,7 +96,8 @@ internal sealed class OperatorLayout : FormulaLayoutAlgorithm
         return new MinMaxSizesResult(sizes);
     }
 
-    // How far the operator should be above and below the baseline, within the limits from its attributes
+    // How far the operator should be above and below the baseline, within the limits from its
+    // attributes
     private LineMetrics FindTarget()
     {
         if (Space.StretchedHeight is not { } target)
@@ -133,7 +137,8 @@ internal sealed class OperatorLayout : FormulaLayoutAlgorithm
         }
     }
 
-    // How far the operator has to move down, so that its middle is at the same height as that of its neighbors
+    // How far the operator has to move down, so that its middle is at the same height as that of
+    // its neighbors
     private LayoutUnit FindDistance(LineMetrics symbol, LineMetrics target)
     {
         if (_operator is { IsStretchy: true, IsVertical: true })
@@ -146,7 +151,8 @@ internal sealed class OperatorLayout : FormulaLayoutAlgorithm
             : LayoutUnit.Zero;
     }
 
-    // The box can be wider than the symbol, because its width comes from all forms of the operator. The symbol is in the middle then.
+    // The box can be wider than the symbol, because its width comes from all forms of the operator.
+    // The symbol is in the middle then.
     private PhysicalOffset FindOrigin(LayoutUnit width, LineMetrics symbol)
     {
         var edges = Direction.ToPhysical(Builder.BorderPadding);

@@ -5,14 +5,15 @@ using HyperText.Css.Syntax;
 
 namespace HyperText.Css.Values;
 
-// Turns words such as "right" into percentages. Afterward a position consists only of lengths and percentages.
+// Turns words such as "right" into percentages. Afterward a position consists only of lengths and
+// percentages.
 internal static class PositionValues
 {
     private const double HalfPercentage = 50;
     private const double FullPercentage = 100;
 
-    // The place in one direction: a word, a length, or a length from the other side such as "right 10px". The parts of the
-    // value are computed already.
+    // The place in one direction: a word, a length, or a length from the other side such as "right
+    // 10px". The parts of the value are computed already.
     public static CssValue ConvertAxis(CssValue value)
     {
         return value switch

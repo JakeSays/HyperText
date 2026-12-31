@@ -8,7 +8,8 @@ using Xunit;
 
 namespace HyperText.Dom.Tests;
 
-// When custom elements get their behavior, and when they learn about changes. Most cases come from the Web Platform Tests.
+// When custom elements get their behavior, and when they learn about changes. Most cases come from
+// the Web Platform Tests.
 public sealed class CustomElementTests
 {
     private const string TreeOrder = "root shadow nested light leaf";

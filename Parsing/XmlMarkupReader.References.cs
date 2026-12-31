@@ -104,7 +104,8 @@ internal sealed partial class XmlMarkupReader
         return true;
     }
 
-    // The entity is null if it could be in another file. Such a reference is left out, but is not an error.
+    // The entity is null if it could be in another file. Such a reference is left out, but is not
+    // an error.
     private bool FindEntity(string name, out XmlEntity? entity)
     {
         entity = _declarations.FindEntity(name);
@@ -117,7 +118,8 @@ internal sealed partial class XmlMarkupReader
         return !entity.IsUnparsed || Fail($"The entity '{name}' is not XML.");
     }
 
-    // The entities that the parser always knows. A declaration in the document wins over the ones of HTML.
+    // The entities that the parser always knows. A declaration in the document wins over the ones
+    // of HTML.
     private string? FindFixedEntity(string name)
     {
         return name switch
@@ -248,8 +250,8 @@ internal sealed partial class XmlMarkupReader
         return true;
     }
 
-    // Reads ordinary text, one white space character or one reference. If that is an entity with more text, the caller has to
-    // expand it.
+    // Reads ordinary text, one white space character or one reference. If that is an entity with
+    // more text, the caller has to expand it.
     private bool ReadValuePart(XmlInput input, ReadOnlySpan<char> rest, out XmlEntity? entity)
     {
         entity = null;
@@ -306,7 +308,8 @@ internal sealed partial class XmlMarkupReader
         return entity is null or { Text: not null } || Fail($"The entity '{name}' is in another file, which is not possible in an attribute.");
     }
 
-    // Entities can contain each other, and the depth depends on the document. So this is a loop instead of a recursion.
+    // Entities can contain each other, and the depth depends on the document. So this is a loop
+    // instead of a recursion.
     private bool ExpandInValue(XmlEntity entity)
     {
         var inputs = new Stack<XmlInput>();

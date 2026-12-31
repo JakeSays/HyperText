@@ -12,7 +12,8 @@ using HyperText.Layout.Styles;
 
 namespace HyperText.Layout.Forms;
 
-// The size of a field with several lines of text, which has room for a certain number of lines and characters.
+// The size of a field with several lines of text, which has room for a certain number of lines and
+// characters.
 internal sealed class TextAreaTraits : FieldTraits
 {
     private readonly int _columnCount;

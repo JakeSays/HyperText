@@ -8,7 +8,8 @@ namespace HyperText.Editing.Tables;
 // Replaces the selection by a table with empty cells. The caret is in the first one at the end.
 internal sealed class InsertTableCommand : ContentCommand
 {
-    // The usual look in mail programs. Every cell has its own styles, because not all programs understand style sheets.
+    // The usual look in mail programs. Every cell has its own styles, because not all programs
+    // understand style sheets.
     private const string TableStyle = "border-collapse: collapse; width: 100%";
     private const string CellStyle = "border: 1px solid #a0a0a0; padding: 4px; vertical-align: top; width: ";
 

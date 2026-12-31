@@ -4,7 +4,8 @@ using HyperText.Editing.Commands;
 
 namespace HyperText.Editing.Tables;
 
-// Makes one cell of the selected ones. It has the look of the first cell and the content of all of them.
+// Makes one cell of the selected ones. It has the look of the first cell and the content of all of
+// them.
 internal sealed class MergeCellsCommand : ContentCommand
 {
     // The content of a cell can need a block of its own.

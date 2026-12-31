@@ -1,10 +1,11 @@
 using System;
-using HyperText.Painting.Images;
-using HyperText.Painting.Images.Avif;
+using HyperText.Layout.Images.Avif;
+using HyperText.Layout.Svg;
 
 namespace HyperText.Editing.Images;
 
-// The formats of pictures in mail. Only the content of a file matters, because its name and its header are often wrong.
+// The formats of pictures in mail. Only the content of a file matters, because its name and its
+// header are often wrong.
 internal sealed class ImageFileType
 {
     private static readonly ImageFileType Png = new("image/png", "png");
@@ -79,6 +80,6 @@ internal sealed class ImageFileType
     {
         const int MaximumStartLength = 4096;
         var start = file[..int.Min(file.Length, MaximumStartLength)];
-        return SvgFile.IsCandidate(start) && start.IndexOf("<svg"u8) >= 0;
+        return SvgFileReader.IsCandidate(start) && start.IndexOf("<svg"u8) >= 0;
     }
 }

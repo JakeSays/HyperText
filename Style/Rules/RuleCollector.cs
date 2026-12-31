@@ -13,7 +13,8 @@ using HyperText.Style.Selectors;
 
 namespace HyperText.Style.Rules;
 
-// Collects the rules of all style sheets of a tree that apply on the current device. Groups such as "@media" disappear here.
+// Collects the rules of all style sheets of a tree that apply on the current device. Groups such as
+// "@media" disappear here.
 internal sealed class RuleCollector
 {
     // Stands for the declarations directly inside of "@scope". The weight of this selector is zero.
@@ -36,7 +37,8 @@ internal sealed class RuleCollector
     private readonly List<LayeredRule<CssFontFeatureValuesRule>> _fontFeatures = [];
     private readonly List<LayeredRule<CssPageRule>> _pages = [];
 
-    // The outermost layer, which contains all others. All rules outside of layers count as the last one of it.
+    // The outermost layer, which contains all others. All rules outside of layers count as the last
+    // one of it.
     private readonly CascadeLayer _rootLayer = new();
     private int _position;
     private int _importDepth;
@@ -45,7 +47,8 @@ internal sealed class RuleCollector
     private StyleOrigin _origin;
     private Element? _ownerParent;
 
-    // All conditions with their results. If none of the results changes, the rules stay valid for another device.
+    // All conditions with their results. If none of the results changes, the rules stay valid for
+    // another device.
     public List<MediaResult> MediaResults { get; } = [];
 
     public RuleCollector(Document document, MediaEvaluator mediaEvaluator, StyleSheetStore store, int maximumImportDepth)
@@ -56,7 +59,8 @@ internal sealed class RuleCollector
         _store = store;
     }
 
-    // The tree is null for a style sheet that applies to every document. The owner is the "<style>" or "<link>" element.
+    // The tree is null for a style sheet that applies to every document. The owner is the "<style>"
+    // or "<link>" element.
     public void Add(CssStyleSheet sheet, StyleOrigin origin, ContainerNode? tree, Element? owner)
     {
         _origin = origin;
@@ -156,7 +160,8 @@ internal sealed class RuleCollector
                 AddAll(supports.Rules, place);
                 break;
             case CssContainerRule container:
-                // The conditions only matter to rules with selectors. Everything else, such as "@keyframes", exists in any case.
+                // The conditions only matter to rules with selectors. Everything else, such as
+                // "@keyframes", exists in any case.
                 AddAll(container.Rules, place.WithContainers(new ContainerGroup(container.Queries, place.Containers, context.Tree)));
                 break;
             case CssStartingStyleRule starting:
@@ -251,7 +256,7 @@ internal sealed class RuleCollector
         var inner = import.Layer is null
             ? place.Layer
             : (place.Layer ?? _rootLayer).AddChild(import.Layer);
-        if (StyleAddresses.Resolve(_document, import.Address) is not { } address || _store.Find(address) is not { } sheet)
+        if (StyleUris.Resolve(_document, import.Url) is not { } uri || _store.Find(import.Url.Uri, uri) is not { } sheet)
         {
             return;
         }

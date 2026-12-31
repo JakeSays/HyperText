@@ -21,7 +21,8 @@ internal sealed class DictionarySource
     // For example "de-AT"
     public string Language { get; }
 
-    // The common start of the paths of both files, or null for the dictionary that is a part of the editor
+    // The common start of the paths of both files, or null for the dictionary that is a part of the
+    // editor
     public string? FilePath { get; }
 
     private DictionarySource(string language, string? filePath)
@@ -30,8 +31,8 @@ internal sealed class DictionarySource
         FilePath = filePath;
     }
 
-    // Finds the dictionary for a language, or the closest one. For example, "de" and "de-LI" can both lead to "de-DE". The result is
-    // null if the language is not available at all.
+    // Finds the dictionary for a language, or the closest one. For example, "de" and "de-LI" can
+    // both lead to "de-DE". The result is null if the language is not available at all.
     public static DictionarySource? Find(string language, ImmutableArray<string> folders)
     {
         var sources = FindAll(folders);
@@ -46,7 +47,8 @@ internal sealed class DictionarySource
             ?? sources.Find(source => AreEqual(FindRoot(source.Language), root));
     }
 
-    // All available dictionaries, each language only once. The folders of the host come first, and those of the system last.
+    // All available dictionaries, each language only once. The folders of the host come first, and
+    // those of the system last.
     public static List<DictionarySource> FindAll(ImmutableArray<string> folders)
     {
         var sources = new List<DictionarySource>();
@@ -148,7 +150,8 @@ internal sealed class DictionarySource
         }
     }
 
-    // Some folders also contain variants such as "de_DE_frami", and files for other purposes such as "hyph_de".
+    // Some folders also contain variants such as "de_DE_frami", and files for other purposes such
+    // as "hyph_de".
     private static bool IsLanguage(string name)
     {
         const int ShortRoot = 2;

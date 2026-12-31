@@ -16,7 +16,8 @@ using Xunit;
 
 namespace HyperText.Layout.Tests.Pagination;
 
-// Prints a document whose letters are all squares of 20 pixels. A page has room for ten lines of twenty letters unless a test needs another size.
+// Prints a document whose letters are all squares of 20 pixels. A page has room for ten lines of
+// twenty letters unless a test needs another size.
 internal static class PrintedPages
 {
     private const int DefaultWidth = 400;
@@ -42,7 +43,8 @@ internal static class PrintedPages
         return string.Join(" | ", Create(html, settings).Pages.Select(static page => DescribePage(page, AddText)));
     }
 
-    // The top and the height of each element with an identifier on each page, for example "a:0+200 | a:0+50"
+    // The top and the height of each element with an identifier on each page, for example "a:0+200
+    // | a:0+50"
     public static string DescribeBoxes(string html, PaperSettings? settings = null)
     {
         return string.Join(" | ", Create(html, settings).Pages.Select(static page => DescribePage(page, AddIdentifier)));

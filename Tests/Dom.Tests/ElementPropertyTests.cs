@@ -5,7 +5,8 @@ using Xunit;
 
 namespace HyperText.Dom.Tests;
 
-// The properties that show an attribute. The generator creates them, so one example for each kind is enough.
+// The properties that show an attribute. The generator creates them, so one example for each kind
+// is enough.
 public sealed class ElementPropertyTests
 {
     private readonly Document _document = new();
@@ -138,13 +139,13 @@ public sealed class ElementPropertyTests
     }
 
     [Fact]
-    public void AnAddressIsAbsolute()
+    public void AUriIsAbsolute()
     {
         var image = Create<ImageElement>("img");
         Assert.Equal("", image.Source);
         image.Source = " a b.png ";
         Assert.Equal(" a b.png ", image.Source);
-        _document.Address = "https://example.com/x/y";
+        _document.Uri = "https://example.com/x/y";
         Assert.Equal("https://example.com/x/a%20b.png", image.Source);
         image.Source = "cid:1@example.com";
         Assert.Equal("cid:1@example.com", image.Source);
@@ -252,9 +253,9 @@ public sealed class ElementPropertyTests
     }
 
     [Fact]
-    public void TheAddressOfALinkHasParts()
+    public void TheUriOfALinkHasParts()
     {
-        _document.Address = "https://user:secret@example.com:8080/a?b#c";
+        _document.Uri = "https://user:secret@example.com:8080/a?b#c";
         var link = Create<AnchorElement>("a");
         Assert.Equal("", link.Href);
         Assert.Equal(":", link.Protocol);

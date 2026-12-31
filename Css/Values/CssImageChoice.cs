@@ -11,7 +11,8 @@ internal sealed class CssImageChoice
     // The number of pixels in the image for each pixel of the page.
     public CssValue Resolution { get; }
 
-    // The format of the image, such as "image/png". A browser ignores images with a format that it does not support.
+    // The format of the image, such as "image/png". A browser ignores images with a format that it
+    // does not support.
     public string? MimeType { get; }
 
     public CssImageChoice(CssValue image, CssValue resolution, string? mimeType)

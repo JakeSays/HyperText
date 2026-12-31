@@ -34,22 +34,25 @@ using HyperText.Dom;
 
 namespace HyperText.Parsing;
 
-// Splits markup into tokens. This file holds the input, the transitions between states and the dispatch. The other
-// parts of the class hold the states, one method for each.
+// Splits markup into tokens. This file holds the input, the transitions between states and the
+// dispatch. The other parts of the class hold the states, one method for each.
 //
-// The input is complete before the first token is read. Blink can stop at any character to wait for more, and that
-// machinery is left out. Blink does not report parse errors, and this port does not either.
+// The input is complete before the first token is read. Blink can stop at any character to wait for
+// more, and that machinery is left out. Blink does not report parse errors, and this port does not
+// either.
 internal sealed partial class HtmlTokenizer
 {
     public const char ReplacementCharacter = '\uFFFD';
 
-    // A NUL in the text is skipped or replaced when it is read, so this value can only mean the end.
+    // A NUL in the text is skipped or replaced when it is read, so this value can only mean the
+    // end.
     private const char EndOfInput = '\0';
 
     private readonly string _text;
     private readonly HtmlToken _token = new();
 
-    // The name of the last start tag. Only an end tag with this name ends the text of a title, style or script.
+    // The name of the last start tag. Only an end tag with this name ends the text of a title,
+    // style or script.
     private readonly CharacterBuffer _appropriateEndTagName = new();
 
     private int _position;
@@ -60,7 +63,8 @@ internal sealed partial class HtmlTokenizer
     // Where a name starts that may end the current text.
     private int _nameStart;
 
-    // The length of an end tag name that was found while the text before the tag was still unreported.
+    // The length of an end tag name that was found while the text before the tag was still
+    // unreported.
     private int _pendingEndTagLength;
 
     private HtmlTokenizerState _attributeValueState;
@@ -71,13 +75,15 @@ internal sealed partial class HtmlTokenizer
     // Set by the tree builder inside SVG and MathML.
     public bool AllowsCData { get; set; }
 
-    // Set by the tree builder where a NUL has to stay visible in some form. Elsewhere, NULs in text are skipped.
+    // Set by the tree builder where a NUL has to stay visible in some form. Elsewhere, NULs in text
+    // are skipped.
     public bool ReplacesNulls { get; set; }
 
     // The number of characters that were read so far.
     public int Position => _position;
 
-    // The end of the last token in the markup. An end tag can already be read while the text before it is reported.
+    // The end of the last token in the markup. An end tag can already be read while the text before
+    // it is reported.
     public int TokenEnd => _pendingEndTagLength > 0
         ? _nameStart - EndTagStart.Length
         : _position;
@@ -91,8 +97,8 @@ internal sealed partial class HtmlTokenizer
         _text = text;
     }
 
-    // Every call returns the same instance with new content. The end of the input is reported again if the caller
-    // continues after it.
+    // Every call returns the same instance with new content. The end of the input is reported again
+    // if the caller continues after it.
     public HtmlToken ReadToken()
     {
         _token.Clear();
@@ -115,7 +121,8 @@ internal sealed partial class HtmlTokenizer
         return _token;
     }
 
-    // An approximation of what the tree builder does after a start tag, for callers that only need the tokens.
+    // An approximation of what the tree builder does after a start tag, for callers that only need
+    // the tokens.
     public void SetStateAfterStartTag(HtmlTag tag, bool isScriptingEnabled)
     {
         if (tag is HtmlTag.Title or HtmlTag.Textarea)
@@ -145,7 +152,8 @@ internal sealed partial class HtmlTokenizer
             : 1;
     }
 
-    // Whether a NUL is skipped depends on the state at the moment of reading, so transitions set the state first.
+    // Whether a NUL is skipped depends on the state at the moment of reading, so transitions set
+    // the state first.
     private void ReadCurrent()
     {
         while (_position < _text.Length)
@@ -169,8 +177,9 @@ internal sealed partial class HtmlTokenizer
         _current = EndOfInput;
     }
 
-    // Moves past the current character and all that follow it up to one of the stops, and returns those that follow.
-    // Every set of stops contains NUL and CR, because they need a change before they can be used.
+    // Moves past the current character and all that follow it up to one of the stops, and returns
+    // those that follow. Every set of stops contains NUL and CR, because they need a change before
+    // they can be used.
     private ReadOnlySpan<char> ReadRun(SearchValues<char> stops)
     {
         SkipCurrent();
@@ -199,7 +208,8 @@ internal sealed partial class HtmlTokenizer
         return rest.Length >= keyword.Length && Ascii.EqualsIgnoreCase(rest[..keyword.Length], keyword);
     }
 
-    // The transitions return false, because they do not complete a token. A state can therefore end with one.
+    // The transitions return false, because they do not complete a token. A state can therefore end
+    // with one.
     private bool AdvanceTo(HtmlTokenizerState state)
     {
         State = state;

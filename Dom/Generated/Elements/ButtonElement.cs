@@ -1,4 +1,5 @@
-// CodeGenerator produced this file from html.idl and ElementClasses.txt. Change them and run the tool again.
+// CodeGenerator produced this file from html.idl and ElementClasses.txt. Change them and run the
+// tool again.
 
 namespace HyperText.Dom.Elements;
 
@@ -21,8 +22,8 @@ public sealed partial class ButtonElement : FormFieldElement
 
     /// <summary>
     /// The keyword in the <c>formenctype</c> attribute: <c>application/x-www-form-urlencoded</c>,
-    /// <c>multipart/form-data</c> or <c>text/plain</c>. This is an empty string if the attribute is missing, and
-    /// <c>application/x-www-form-urlencoded</c> if it has another value.
+    /// <c>multipart/form-data</c> or <c>text/plain</c>. This is an empty string if the attribute is
+    /// missing, and <c>application/x-www-form-urlencoded</c> if it has another value.
     /// </summary>
     public string FormEnctype
     {
@@ -31,8 +32,8 @@ public sealed partial class ButtonElement : FormFieldElement
     }
 
     /// <summary>
-    /// The keyword in the <c>formmethod</c> attribute: <c>get</c>, <c>post</c> or <c>dialog</c>. This is an empty
-    /// string if the attribute is missing, and <c>get</c> if it has another value.
+    /// The keyword in the <c>formmethod</c> attribute: <c>get</c>, <c>post</c> or <c>dialog</c>.
+    /// This is an empty string if the attribute is missing, and <c>get</c> if it has another value.
     /// </summary>
     public string FormMethod
     {
@@ -76,8 +77,8 @@ public sealed partial class ButtonElement : FormFieldElement
     }
 
     /// <summary>
-    /// The keyword in the <c>popovertargetaction</c> attribute: <c>toggle</c>, <c>show</c> or <c>hide</c>. This is
-    /// <c>toggle</c> if the attribute is missing or has another value.
+    /// The keyword in the <c>popovertargetaction</c> attribute: <c>toggle</c>, <c>show</c> or
+    /// <c>hide</c>. This is <c>toggle</c> if the attribute is missing or has another value.
     /// </summary>
     public string PopoverTargetAction
     {

@@ -57,7 +57,8 @@ public sealed class ContainerTests
         Assert.Equal(expected, FindWidth($"<style>{Rules}</style>{markup}"));
     }
 
-    // Each container needs the size of the one around it, so three layouts are necessary for the size of the last one.
+    // Each container needs the size of the one around it, so three layouts are necessary for the
+    // size of the last one.
     [Fact]
     public void NestedContainersNeedSeveralLayouts()
     {
@@ -105,7 +106,8 @@ public sealed class ContainerTests
         Assert.Equal("10px", FindWidth($"<style>{Rules} #a {{ width: --size(); }}</style><div id=outer><p id=a></p></div>"));
     }
 
-    // The size of an element that lacks containment depends on its content, so a condition cannot use it.
+    // The size of an element that lacks containment depends on its content, so a condition cannot
+    // use it.
     [Fact]
     public void InlineElementHasNoSize()
     {

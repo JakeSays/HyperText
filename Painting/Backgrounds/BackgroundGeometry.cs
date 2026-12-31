@@ -6,16 +6,16 @@
 using System;
 using System.Numerics;
 using HyperText.Css;
+using HyperText.Layout.Backgrounds;
 using HyperText.Layout.Boxes;
 using HyperText.Layout.Geometry;
 using HyperText.Layout.Styles;
-using HyperText.Painting.Boxes;
-using HyperText.Painting.Geometry;
 
 namespace HyperText.Painting.Backgrounds;
 
-// Finds the size, the place and the repetition of a background image. Most sizes exist in two forms: the exact one of the
-// layout, and one on whole pixels. The second one lets the images meet the borders exactly.
+// Finds the size, the place and the repetition of a background image. Most sizes exist in two
+// forms: the exact one of the layout, and one on whole pixels. The second one lets the images meet
+// the borders exactly.
 internal sealed class BackgroundGeometry
 {
     private PhysicalRect _exactArea;
@@ -46,8 +46,9 @@ internal sealed class BackgroundGeometry
     {
     }
 
-    // The natural size is in pixels of the screen. The window is the area of a fixed image, or null if the image is not fixed. The hidden
-    // sides are those with a border that nothing shines through.
+    // The natural size is in pixels of the screen. The window is the area of a fixed image, or null
+    // if the image is not fixed. The hidden sides are those with a border that nothing shines
+    // through.
     public static BackgroundGeometry Create(
         BackgroundLayer layer,
         BackgroundArea area,
@@ -77,7 +78,8 @@ internal sealed class BackgroundGeometry
             SnappedArea = snappedArea;
             if (layer.Clip is CssValueKeyword.BorderBox && area.Kind is BackgroundAreaKind.Box)
             {
-                // The image ends at the border, or else its last pixels would mix with the first ones of the next tile.
+                // The image ends at the border, or else its last pixels would mix with the first
+                // ones of the next tile.
                 var hiddenBorders = SelectSides(area.Borders, hiddenSides);
                 _exactArea = _exactArea.Shrink(hiddenBorders);
                 SnappedArea = SnappedArea.Shrink(TruncateBorders(hiddenBorders));
@@ -205,7 +207,8 @@ internal sealed class BackgroundGeometry
             : size.Height;
         _tileSize = new PhysicalSize(RoundOther(width, size.Width), RoundOther(height, size.Height));
 
-        // The size that does not fill the box is a whole number, so that the edge of the image is sharp.
+        // The size that does not fill the box is a whole number, so that the edge of the image is
+        // sharp.
         LayoutUnit RoundOther(LayoutUnit length, LayoutUnit boxLength)
         {
             var one = LayoutUnit.FromPixels(1);

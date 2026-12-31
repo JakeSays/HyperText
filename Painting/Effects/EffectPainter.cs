@@ -10,28 +10,31 @@ using HyperText.Css;
 using HyperText.Css.Values;
 using HyperText.Dom;
 using HyperText.Dom.Svg;
+using HyperText.Layout.Backgrounds;
+using HyperText.Layout.Geometry;
 using HyperText.Layout.Styles;
+using HyperText.Layout.Svg;
 using HyperText.Painting.Backgrounds;
 using HyperText.Painting.Boxes;
 using HyperText.Painting.Display;
 using HyperText.Painting.Filters;
-using HyperText.Painting.Geometry;
 using HyperText.Painting.Svg;
 
 namespace HyperText.Painting.Effects;
 
-// Changes the look of a finished element: its opacity, the visible part, and the way it mixes with everything behind it.
+// Changes the look of a finished element: its opacity, the visible part, and the way it mixes with
+// everything behind it.
 internal sealed class EffectPainter
 {
     // The area inside of more paths would need too much time to calculate, so a mask replaces them.
     private const int MaximumPathCount = 42;
 
     private readonly DisplayListBuilder _list;
-    private readonly SvgScene _scene;
+    private readonly SvgPaintScene _scene;
     private readonly SvgPainter _shapes;
     private readonly BackgroundPainter _backgrounds;
 
-    public EffectPainter(DisplayListBuilder list, SvgScene scene, SvgPainter shapes)
+    public EffectPainter(DisplayListBuilder list, SvgPaintScene scene, SvgPainter shapes)
     {
         _list = list;
         _scene = scene;
@@ -39,8 +42,8 @@ internal sealed class EffectPainter
         _backgrounds = new BackgroundPainter(list, scene, default);
     }
 
-    // The caller saves the state before this, and draws the element after it. In the content of a clip path, only other clip
-    // paths have an effect.
+    // The caller saves the state before this, and draws the element after it. In the content of a
+    // clip path, only other clip paths have an effect.
     public EffectScope Begin(EffectTarget target, bool hasOnlyShapes = false)
     {
         var effect = target.Style.Effect;
@@ -169,7 +172,8 @@ internal sealed class EffectPainter
             _list.LimitBackdrops();
         }
 
-        // If the element has a layer of its own, that mixes with what is behind it, while everything in the element is isolated already.
+        // If the element has a layer of its own, that mixes with what is behind it, while
+        // everything in the element is isolated already.
         var isIsolated = limitsBackdrops || scope.Target is not SvgEffectTarget || style.Effect.Isolation is CssValueKeyword.Isolate;
         if (isIsolated && !scope.HasLayer)
         {
@@ -177,7 +181,8 @@ internal sealed class EffectPainter
         }
     }
 
-    // Limits the drawing to the shapes of the property "clip-path". Those that are not possible as a path go to the list.
+    // Limits the drawing to the shapes of the property "clip-path". Those that are not possible as
+    // a path go to the list.
     private void AddClips(EffectTarget target, Element context, CssValue value, List<SvgReference<SvgClipPathElement>> masks)
     {
         switch (value)
@@ -200,27 +205,13 @@ internal sealed class EffectPainter
 
                 break;
             default:
-                if (FindClipShape(target, value) is { } shape)
+                if (target.ClipPath.Find(value) is { } shape)
                 {
                     _list.ClipPaths([shape]);
                 }
 
                 break;
         }
-    }
-
-    // The path of a function such as "circle()" or of a box. The result is null if the property does not hide anything.
-    public static PaintPath? FindClipShape(EffectTarget target, CssValue value)
-    {
-        return value switch
-        {
-            CssListValue { Values: [var shape, CssKeywordValue box] } => target.FindShapePath(shape, box.Keyword),
-            CssKeywordValue { Keyword: CssValueKeyword.None or CssValueKeyword.Initial } => null,
-            CssKeywordValue box => target.FindBoxPath(box.Keyword),
-            CssListValue { Values: [CssKeywordValue box] } => target.FindBoxPath(box.Keyword),
-            CssListValue { Values: [var shape] } => target.FindShapePath(shape, CssValueKeyword.BorderBox),
-            _ => target.FindShapePath(value, CssValueKeyword.BorderBox),
-        };
     }
 
     // The visible area is that inside of any of the paths. The result is null if this needs a mask.
@@ -287,8 +278,9 @@ internal sealed class EffectPainter
         return new Matrix3x2(box.Width, 0, 0, box.Height, box.Left, box.Top);
     }
 
-    // A mask that does not exist hides a box of HTML, but it does not have an effect in SVG. In Chrome, a mask with an image for the border always hides a shape
-    // completely, while we follow the CSS standard.
+    // A mask that does not exist hides a box of HTML, but it does not have an effect in SVG. In
+    // Chrome, a mask with an image for the border always hides a shape completely, while we follow
+    // the CSS standard.
     private bool HasMask(EffectTarget target)
     {
         var images = target.Style.Effect.MaskImage;
@@ -297,7 +289,7 @@ internal sealed class EffectPainter
             return true;
         }
 
-        if (BackgroundLayer.CountImages(images) == 0)
+        if (BackgroundImages.Count(images) == 0)
         {
             return false;
         }
@@ -357,7 +349,7 @@ internal sealed class EffectPainter
 
     private void DrawMaskLayer(EffectTarget target, BackgroundLayer layer)
     {
-        // The address of another file can stand for the whole image, or for an element "mask" in it.
+        // The URI of another file can stand for the whole image, or for an element "mask" in it.
         if (layer.Image is CssUrlValue url)
         {
             if (_scene.References.FindResource<SvgMaskElement>(target.Element, url) is { } mask)

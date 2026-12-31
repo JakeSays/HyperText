@@ -40,7 +40,9 @@ public readonly struct ElementAttribute : IEquatable<ElementAttribute>
         return HashCode.Combine(Name, Value);
     }
 
-    /// <summary>Describes the attribute for a debugger. The result is not safe to use as markup.</summary>
+    /// <summary>
+    /// Describes the attribute for a debugger. The result is not safe to use as markup.
+    /// </summary>
     /// <returns>The name and the value.</returns>
     public override string ToString()
     {

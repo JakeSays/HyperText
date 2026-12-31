@@ -1,6 +1,7 @@
 namespace HyperText.Dom;
 
-// Namespace declarations, such as xmlns:svg="…", only have a meaning in XML. The HTML parser ignores them.
+// Namespace declarations, such as xmlns:svg="…", only have a meaning in XML. The HTML parser
+// ignores them.
 public abstract partial class Node
 {
     private const string XmlPrefix = "xml";
@@ -17,25 +18,25 @@ public abstract partial class Node
     };
 
     /// <summary>Finds a prefix for a namespace.</summary>
-    /// <param name="namespaceAddress">The address of the namespace, or null.</param>
+    /// <param name="namespaceUri">The URI of the namespace, or null.</param>
     /// <returns>The prefix from the closest declaration, or null if there is none.</returns>
-    public string? LookupPrefix(string? namespaceAddress)
+    public string? LookupPrefix(string? namespaceUri)
     {
-        if (string.IsNullOrEmpty(namespaceAddress))
+        if (string.IsNullOrEmpty(namespaceUri))
         {
             return null;
         }
 
         for (var element = DeclaringElement; element is not null; element = element.ParentElement)
         {
-            if (element.Name.NamespaceAddress == namespaceAddress && element.Name.Prefix is not null)
+            if (element.Name.NamespaceUri == namespaceUri && element.Name.Prefix is not null)
             {
                 return element.Name.Prefix;
             }
 
             foreach (var attribute in element.Attributes.Entries)
             {
-                if (attribute.Name.Prefix is XmlnsPrefix && attribute.Value == namespaceAddress)
+                if (attribute.Name.Prefix is XmlnsPrefix && attribute.Value == namespaceUri)
                 {
                     return attribute.Name.LocalName;
                 }
@@ -47,7 +48,7 @@ public abstract partial class Node
 
     /// <summary>Finds the namespace that a prefix stands for.</summary>
     /// <param name="prefix">The prefix, or null for the default namespace.</param>
-    /// <returns>The address from the closest declaration, or null if there is none.</returns>
+    /// <returns>The URI from the closest declaration, or null if there is none.</returns>
     public string? LookupNamespace(string? prefix)
     {
         var searchedPrefix = prefix is ""
@@ -57,24 +58,24 @@ public abstract partial class Node
         {
             if (searchedPrefix is XmlPrefix)
             {
-                return NamespaceAddresses.Xml;
+                return NamespaceUris.Xml;
             }
 
             if (searchedPrefix is XmlnsPrefix)
             {
-                return NamespaceAddresses.Xmlns;
+                return NamespaceUris.Xmlns;
             }
 
-            if (element.Name.NamespaceAddress is not null && element.Name.Prefix == searchedPrefix)
+            if (element.Name.NamespaceUri is not null && element.Name.Prefix == searchedPrefix)
             {
-                return element.Name.NamespaceAddress;
+                return element.Name.NamespaceUri;
             }
 
-            if (FindDeclaration(element, searchedPrefix) is { } address)
+            if (FindDeclaration(element, searchedPrefix) is { } uri)
             {
-                return address is ""
+                return uri is ""
                     ? null
-                    : address;
+                    : uri;
             }
         }
 
@@ -82,14 +83,14 @@ public abstract partial class Node
     }
 
     /// <summary>Checks which namespace an unprefixed name belongs to.</summary>
-    /// <param name="namespaceAddress">The address of the namespace, or null.</param>
+    /// <param name="namespaceUri">The URI of the namespace, or null.</param>
     /// <returns>True if this is the default namespace.</returns>
-    public bool IsDefaultNamespace(string? namespaceAddress)
+    public bool IsDefaultNamespace(string? namespaceUri)
     {
-        var searchedAddress = namespaceAddress is ""
+        var searchedUri = namespaceUri is ""
             ? null
-            : namespaceAddress;
-        return LookupNamespace(null) == searchedAddress;
+            : namespaceUri;
+        return LookupNamespace(null) == searchedUri;
     }
 
     private static string? FindDeclaration(Element element, string? prefix)

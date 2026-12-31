@@ -19,8 +19,8 @@ using HyperText.Layout.Styles;
 
 namespace HyperText.Layout.Flexbox;
 
-// Lays out the part of a flexbox that is on one page. In a row, all items break on their own, and the row becomes as high as the highest of
-// them. In a column, the items after a break move down.
+// Lays out the part of a flexbox that is on one page. In a row, all items break on their own, and
+// the row becomes as high as the highest of them. In a column, the items after a break move down.
 internal sealed class FlexPartLayout
 {
     private readonly FlexLayoutAlgorithm _algorithm;
@@ -33,7 +33,8 @@ internal sealed class FlexPartLayout
     private readonly List<FlexPartLine> _lines;
     private readonly FlexItemIterator _items;
 
-    // How much a layout before this one found out that some lines are too low, or null in the first layout
+    // How much a layout before this one found out that some lines are too low, or null in the first
+    // layout
     private readonly Dictionary<int, LayoutUnit>? _growth;
     private readonly bool[] _hasBreakInside;
 
@@ -65,7 +66,8 @@ internal sealed class FlexPartLayout
     private bool _hasFinishedLine;
     private LayoutStatus _status = LayoutStatus.Success;
 
-    // How much higher the lines on this page have to be than they are. If there are any, the layout has to run again.
+    // How much higher the lines on this page have to be than they are. If there are any, the layout
+    // has to run again.
     public Dictionary<int, LayoutUnit> NewGrowth { get; } = [];
 
     private BoxStrut Edges => _builder.ContentEdges;
@@ -187,7 +189,8 @@ internal sealed class FlexPartLayout
             var line = _items.LineIndex;
             if (!_flex.IsColumn)
             {
-                // The items of a line are beside each other, so a break in one of them only ends the page for the next line.
+                // The items of a line are beside each other, so a break in one of them only ends
+                // the page for the next line.
                 if (line != 0 && _hasBreakInside[line - 1])
                 {
                     return;
@@ -326,13 +329,15 @@ internal sealed class FlexPartLayout
             : earlyBreak.IsBefore(box);
     }
 
-    // The place of an item that waited for this page, compared with a layout that ignores pages. The result is only for the item itself.
+    // The place of an item that waited for this page, compared with a layout that ignores pages.
+    // The result is only for the item itself.
     private LayoutUnit AdjustAfterBreak(BlockBreakToken token)
     {
         var line = _lines[_items.LineIndex];
         if (token.IsForced)
         {
-            // The previous page has already subtracted everything up to the break. So margins stay complete after it.
+            // The previous page has already subtracted everything up to the break. So margins stay
+            // complete after it.
             line.OffsetAdjustment += _flowOffset;
             return LayoutUnit.Zero;
         }
@@ -341,7 +346,8 @@ internal sealed class FlexPartLayout
         {
             if (_rowBreak is FlexRowBreak.First)
             {
-                // The gap before the line starts on the previous page. If the line before hangs over, this one starts below it.
+                // The gap before the line starts on the previous page. If the line before hangs
+                // over, this one starts below it.
                 var previousEnd = _items.LineIndex == 0
                     ? LayoutUnit.Zero
                     : _lines[_items.LineIndex - 1].CrossEnd;
@@ -548,7 +554,8 @@ internal sealed class FlexPartLayout
             return;
         }
 
-        // The size of an item that continues is not known yet. One part more than the page is enough for another page.
+        // The size of an item that continues is not known yet. One part more than the page is
+        // enough for another page.
         var growth = isAtEnd
             ? itemEnd - lineEnd
             : (_spaceLeft - lineEnd).AddPart();
@@ -592,7 +599,8 @@ internal sealed class FlexPartLayout
         }
     }
 
-    // Goes on after a break before the current item. Returns false if this was the last one that can be on the page.
+    // Goes on after a break before the current item. Returns false if this was the last one that
+    // can be on the page.
     private bool FinishBreak()
     {
         _hasBreakInside[_items.LineIndex] = true;
@@ -620,7 +628,8 @@ internal sealed class FlexPartLayout
         }
     }
 
-    // Nothing else can be on the rest of the page, so it belongs to the flexbox. The size is that of the content before the break.
+    // Nothing else can be on the rest of the page, so it belongs to the flexbox. The size is that
+    // of the content before the break.
     private void UseRestOfPage(FlexPartLine line, LayoutUnit size)
     {
         if (_breaks.ChildTokens[^1] is BlockBreakToken { IsForced: true })
@@ -653,7 +662,8 @@ internal sealed class FlexPartLayout
         line.OffsetAdjustment -= (gap - GetSpaceAfter(previousEnd)).ClampNegativeToZero();
     }
 
-    // Whether more height because of a break also makes the line or the column higher. With percentages in the item, this would not have an end.
+    // Whether more height because of a break also makes the line or the column higher. With
+    // percentages in the item, this would not have an end.
     private bool CanGrow(FlexPartItem item)
     {
         if (item.HasPercentageDescendant || item.Box.IsMonolithic)
@@ -683,7 +693,8 @@ internal sealed class FlexPartLayout
         return hasAutomaticSize && (!canShrink || _algorithm.HasAutomaticMinimum(item.Box));
     }
 
-    // Adds the absolute children whose place is on this page, and returns the others. Only the last page knows the whole height.
+    // Adds the absolute children whose place is on this page, and returns the others. Only the last
+    // page knows the whole height.
     private List<LayoutBox> AddAbsoluteBoxes(LayoutUnit intrinsicSize)
     {
         var remainingBoxes = new List<LayoutBox>();
@@ -736,7 +747,8 @@ internal sealed class FlexPartLayout
             return;
         }
 
-        // As in Chromium, a line ends together with its first item here. If the line continues on the next page, its last item counts.
+        // As in Chromium, a line ends together with its first item here. If the line continues on
+        // the next page, its last item counts.
         var gapLine = _gapLines.Find(other => other.Index == lineIndex);
         if (gapLine is null)
         {

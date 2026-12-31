@@ -4,10 +4,12 @@ using HyperText.Style;
 
 namespace HyperText.Layout.Boxes;
 
-// Finds the natural size of an SVG image. The rest of the layout happens in the coordinates of the image.
+// Finds the natural size of an SVG image. The rest of the layout happens in the coordinates of the
+// image.
 internal static class SvgContent
 {
-    // The attributes for the size are optional. The view box still provides a ratio then. The address of a file can select a part with another view box.
+    // The attributes for the size are optional. The view box still provides a ratio then. The URI
+    // of a file can select a part with another view box.
     public static ReplacedContent Create(StyleEngine styles, SvgRootElement element, ComputedStyle style, SvgView? part = null)
     {
         var width = FindSize(styles, element, style, "width");

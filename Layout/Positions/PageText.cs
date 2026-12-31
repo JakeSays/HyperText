@@ -11,8 +11,8 @@ using HyperText.Layout.Text;
 
 namespace HyperText.Layout.Positions;
 
-// All texts and images of a page in the order of the document. The order on the screen can be a different one, for example for
-// floating boxes. The selection, copying and searching use this.
+// All texts and images of a page in the order of the document. The order on the screen can be a
+// different one, for example for floating boxes. The selection, copying and searching use this.
 internal sealed partial class PageText
 {
     private readonly List<PageTextPart> _parts = [];
@@ -32,7 +32,8 @@ internal sealed partial class PageText
     // The images around the blocks of these texts
     private readonly Dictionary<LayoutNode, LayoutNode> _drawings = [];
 
-    // The boxes that hide their content completely, because they cut it off and do not have any size.
+    // The boxes that hide their content completely, because they cut it off and do not have any
+    // size.
     private readonly HashSet<LayoutNode> _closedBoxes = [];
 
     // Only during the creation: the parts before they are in the right order
@@ -42,12 +43,16 @@ internal sealed partial class PageText
 
     public List<PageTextPart> Parts => _parts;
 
+    // All nodes for which "FindBox" has a result
+    public Dictionary<Node, LayoutNode>.KeyCollection BoxedNodes => _boxes.Keys;
+
     private PageText(Document document)
     {
         Document = document;
     }
 
-    // The fragment is the result of the layout of the whole tree. The function finds a block for each text in the SVG image of a box.
+    // The fragment is the result of the layout of the whole tree. The function finds a block for
+    // each text in the SVG image of a box.
     public static PageText Create(LayoutTree tree, BoxFragment page, Func<SvgRootElement, List<LayoutBlock>>? findShapeTexts = null)
     {
         var text = new PageText(tree.Document);
@@ -64,13 +69,15 @@ internal sealed partial class PageText
         return _boxes.GetValueOrDefault(node);
     }
 
-    // The same for a node that can also be a part of a text in an SVG image. The boxes around such a node end with the text.
+    // The same for a node that can also be a part of a text in an SVG image. The boxes around such
+    // a node end with the text.
     public LayoutNode? FindTextNode(Node node)
     {
         return FindBox(node) ?? _shapeNodes.GetValueOrDefault(node);
     }
 
-    // The box of the SVG image that contains the text of a block, or null for the text of the page itself.
+    // The box of the SVG image that contains the text of a block, or null for the text of the page
+    // itself.
     public LayoutNode? FindDrawing(LayoutNode block)
     {
         return _drawings.GetValueOrDefault(block);
@@ -87,7 +94,8 @@ internal sealed partial class PageText
         return _ranges.GetValueOrDefault(node);
     }
 
-    // The start of a text in a block of its own, or null for nearly all texts. The usual part contains the characters after it.
+    // The start of a text in a block of its own, or null for nearly all texts. The usual part
+    // contains the characters after it.
     public PageTextPart? FindLetter(Node node)
     {
         return _letters.TryGetValue(node, out var letter)
@@ -104,8 +112,8 @@ internal sealed partial class PageText
             : part;
     }
 
-    // The place of a position in the document, or null if its node is not a part of the document. A position in a hidden text
-    // counts as the end of the visible text before.
+    // The place of a position in the document, or null if its node is not a part of the document. A
+    // position in a hidden text counts as the end of the visible text before.
     public PageTextPosition? FindPosition(DomPosition position)
     {
         if (!_ranges.TryGetValue(position.Node, out var range))
@@ -145,7 +153,8 @@ internal sealed partial class PageText
             : new PageTextPosition(range.End - 1, _parts[range.End - 1].Length);
     }
 
-    // A letter can consist of several characters, such as an emoji. A place inside of a letter moves to its end.
+    // A letter can consist of several characters, such as an emoji. A place inside of a letter
+    // moves to its end.
     private static int FindLetterEnd(string text, int offset)
     {
         // Between two plain characters is always the start of a letter.
@@ -265,8 +274,8 @@ internal sealed partial class PageText
             : part;
     }
 
-    // The box of a unit is that of the item with the same characters. A completely collapsed text lacks one, and the block serves
-    // in its place.
+    // The box of a unit is that of the item with the same characters. A completely collapsed text
+    // lacks one, and the block serves in its place.
     private static LayoutNode FindNode(InlineContent content, TextMapUnit unit)
     {
         var items = content.Items;

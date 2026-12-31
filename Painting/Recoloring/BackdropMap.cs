@@ -1,12 +1,12 @@
 using System;
 using System.Collections.Generic;
 using System.Numerics;
-using HyperText.Painting.Geometry;
+using HyperText.Layout.Geometry;
 
 namespace HyperText.Painting.Recoloring;
 
-// Remembers the areas that a page has filled, and finds what is behind a point. The page is divided into horizontal bands, so that a search
-// only sees the areas close to the point.
+// Remembers the areas that a page has filled, and finds what is behind a point. The page is divided
+// into horizontal bands, so that a search only sees the areas close to the point.
 internal sealed class BackdropMap
 {
     private const float BandHeight = 256;
@@ -14,7 +14,8 @@ internal sealed class BackdropMap
     // Areas that need more bands are in a list of their own.
     private const int MaximumBandCount = 8;
 
-    // Farther away, floating-point numbers are not exact enough for bands. Only a transformation can move something there.
+    // Farther away, floating-point numbers are not exact enough for bands. Only a transformation
+    // can move something there.
     private const float MaximumPosition = 100_000_000;
 
     // A message could stack any number of areas. After so many of them, the search ends.

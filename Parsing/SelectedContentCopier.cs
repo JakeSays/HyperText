@@ -5,12 +5,13 @@ using HyperText.Dom.Elements;
 
 namespace HyperText.Parsing;
 
-// Copies the selected option of a <select> into its <selectedcontent> element, which stands for the closed state of
-// the control. The HTML Standard makes this a part of parsing.
+// Copies the selected option of a <select> into its <selectedcontent> element, which stands for the
+// closed state of the control. The HTML Standard makes this a part of parsing.
 //
-// The standard copies each time a selected option ends, and this class copies once, after the last token. That way,
-// markup with many options and <selectedcontent> elements cannot multiply the work. The copy always replaces what the
-// markup puts into the element. In a browser, such content stays if it comes after the option.
+// The standard copies each time a selected option ends, and this class copies once, after the last
+// token. That way, markup with many options and <selectedcontent> elements cannot multiply the
+// work. The copy always replaces what the markup puts into the element. In a browser, such content
+// stays if it comes after the option.
 internal sealed class SelectedContentCopier
 {
     private readonly Document _document;
@@ -23,7 +24,8 @@ internal sealed class SelectedContentCopier
         _remainingNodeCount = remainingNodeCount;
     }
 
-    // The result is false if the node limit stops the operation. The rest of the elements then stay as they are.
+    // The result is false if the node limit stops the operation. The rest of the elements then stay
+    // as they are.
     public bool Copy(List<Element> selectedContents)
     {
         foreach (var selectedContent in selectedContents)
@@ -51,8 +53,8 @@ internal sealed class SelectedContentCopier
         return true;
     }
 
-    // The result is null where copying is disabled: inside of an option or another <selectedcontent>, where the copy
-    // would contain itself, and in nested controls.
+    // The result is null where copying is disabled: inside of an option or another
+    // <selectedcontent>, where the copy would contain itself, and in nested controls.
     private static SelectElement? FindSelect(Element selectedContent)
     {
         SelectElement? select = null;

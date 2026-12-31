@@ -10,7 +10,8 @@ internal sealed class CssStyleRule : CssGroupRule
 {
     public CssSelectorList Selectors { get; }
 
-    // The declarations in front of the first nested rule. Those after it are in rules of the type "CssNestedDeclarations".
+    // The declarations in front of the first nested rule. Those after it are in rules of the type
+    // "CssNestedDeclarations".
     public ImmutableArray<CssDeclaration> Declarations { get; }
 
     public CssStyleRule(

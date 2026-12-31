@@ -8,7 +8,8 @@ using Xunit;
 
 namespace HyperText.Dom.Tests;
 
-// The definitions themselves, and which registry an element uses. Most cases come from the Web Platform Tests.
+// The definitions themselves, and which registry an element uses. Most cases come from the Web
+// Platform Tests.
 public sealed class CustomElementRegistryTests
 {
     private const string WaitingHost = "<div id=h><template shadowrootmode=open shadowrootclonable shadowrootserializable shadowrootcustomelementregistry><p><a-b></a-b></p></template></div>";
@@ -139,8 +140,9 @@ public sealed class CustomElementRegistryTests
         Assert.NotNull(page.FindElement().CustomElement);
     }
 
-    // The expected texts are those of Chrome. An element that cannot stay in a table uses the registry of the element that was
-    // open at its place in the markup, and not the one of its parent.
+    // The expected texts are those of Chrome. An element that cannot stay in a table uses the
+    // registry of the element that was open at its place in the markup, and not the one of its
+    // parent.
     [Theory]
     [InlineData("<table><tr customelementregistry><td></td><a-b></a-b></table>", "a-b:null table:global tbody:global tr:null td:null")]
     [InlineData("<div customelementregistry><table><tr><a-b></a-b></table></div>", "div:null a-b:null table:null tbody:null tr:null")]
@@ -193,7 +195,7 @@ public sealed class CustomElementRegistryTests
 
         // A null value is different from the default.
         options.CustomElementRegistry = null;
-        var other = page.Document.CreateElementWithNamespace(NamespaceAddresses.Html, "a-b", options);
+        var other = page.Document.CreateElementWithNamespace(NamespaceUris.Html, "a-b", options);
         Assert.Null(other.CustomElementRegistry);
         page.Document.Body.AppendChild(other);
         Assert.Null(((Element)other.Clone(false)).CustomElementRegistry);

@@ -10,7 +10,8 @@ using HyperText.Css.Syntax;
 
 namespace HyperText.Css.Values;
 
-// The description of valid values in "@property", "@function" and "attr()", such as "<length> | auto".
+// The description of valid values in "@property", "@function" and "attr()", such as "<length> |
+// auto".
 internal sealed class CssSyntax
 {
     // The syntax "*", which every value has.
@@ -26,8 +27,8 @@ internal sealed class CssSyntax
         Components = components;
     }
 
-    // Reads the string of an "@property" rule. Unlike in a style sheet, a comment or a word that starts with "-" is an error
-    // there.
+    // Reads the string of an "@property" rule. Unlike in a style sheet, a comment or a word that
+    // starts with "-" is an error there.
     public static CssSyntax? Parse(string text)
     {
         if (text.Contains("/*", StringComparison.Ordinal))
@@ -53,7 +54,8 @@ internal sealed class CssSyntax
         return syntax;
     }
 
-    // The result is null if the text is not a valid syntax. Then the stream is at the same place as before.
+    // The result is null if the text is not a valid syntax. Then the stream is at the same place as
+    // before.
     public static CssSyntax? Read(CssTokenStream stream)
     {
         if (stream.Peek().IsDelimiter('*'))

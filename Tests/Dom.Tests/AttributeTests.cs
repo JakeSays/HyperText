@@ -60,11 +60,11 @@ public sealed class AttributeTests
     [InlineData("urn:x", "xmlns")]
     [InlineData("urn:x", "xmlns:b")]
     [InlineData("http://www.w3.org/2000/xmlns/", "b")]
-    public void ANamespaceMustFitThePrefix(string? address, string name)
+    public void ANamespaceMustFitThePrefix(string? uri, string name)
     {
         var element = _document.CreateElement("p");
-        CheckError(DomErrorKind.Namespace, () => element.SetAttributeWithNamespace(address, name, ""));
-        CheckError(DomErrorKind.Namespace, () => _document.CreateElementWithNamespace(address, name));
+        CheckError(DomErrorKind.Namespace, () => element.SetAttributeWithNamespace(uri, name, ""));
+        CheckError(DomErrorKind.Namespace, () => _document.CreateElementWithNamespace(uri, name));
     }
 
     [Fact]

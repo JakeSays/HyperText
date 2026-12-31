@@ -10,12 +10,16 @@ namespace HyperText.Controls.Html;
 public abstract partial class HtmlControl
 {
     /// <summary>
-    /// Lays out the displayed document in pages for printing. This happens in the background with a copy of the document, so the control stays as
-    /// it is, and the user can go on.
+    /// Lays out the displayed document in pages for printing. This happens in the background with a
+    /// copy of the document, so the control stays as it is, and the user can go on.
     /// </summary>
     /// <param name="options">The paper and the like, or null for the default options.</param>
-    /// <param name="cancellationToken">Cancels the preparation. The result is empty in this case.</param>
-    /// <returns>The pages. The result is empty while the control does not display a document.</returns>
+    /// <param name="cancellationToken">
+    /// Cancels the preparation. The result is empty in this case.
+    /// </param>
+    /// <returns>
+    /// The pages. The result is empty while the control does not display a document.
+    /// </returns>
     public async Task<PaginatedDocument> Paginate(PrintOptions? options = null, CancellationToken cancellationToken = default)
     {
         if (_loadedDocument is not { } loadedDocument)

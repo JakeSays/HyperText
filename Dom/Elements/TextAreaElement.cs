@@ -4,7 +4,8 @@ namespace HyperText.Dom.Elements;
 
 public sealed partial class TextAreaElement
 {
-    // Null as long as the text between the tags counts. Line breaks are as code or the user entered them.
+    // Null as long as the text between the tags counts. Line breaks are as code or the user entered
+    // them.
     private string? _value;
 
     /// <summary>Always <c>textarea</c>.</summary>
@@ -38,7 +39,8 @@ public sealed partial class TextAreaElement
     /// <summary>A live list of the labels.</summary>
     public NodeList Labels => GetLabels();
 
-    // The text as a form submits it. With the "wrap" attribute, the lines are as short as on the screen.
+    // The text as a form submits it. With the "wrap" attribute, the lines are as short as on the
+    // screen.
     internal string SubmittedValue => AsciiLetters.AreEqualIgnoringCase(Wrap, "hard")
         ? LineWrapper.Wrap(Value, Columns)
         : Value;

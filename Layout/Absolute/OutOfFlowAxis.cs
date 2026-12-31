@@ -12,7 +12,8 @@ using HyperText.Layout.Styles;
 
 namespace HyperText.Layout.Absolute;
 
-// Finds the position of an absolute box in one of the two directions. The coordinates are those of the box itself.
+// Finds the position of an absolute box in one of the two directions. The coordinates are those of
+// the box itself.
 internal struct OutOfFlowAxis
 {
     // Which side of the box stays at its place if the size changes
@@ -28,7 +29,8 @@ internal struct OutOfFlowAxis
     private LayoutUnit _originalStart;
     private LayoutUnit _originalEnd;
 
-    // How far the box can go beyond both sides of the area if it is too large. The distances are negative or zero.
+    // How far the box can go beyond both sides of the area if it is too large. The distances are
+    // negative or zero.
     private LayoutUnit _startLimit;
     private LayoutUnit _endLimit;
 
@@ -48,7 +50,8 @@ internal struct OutOfFlowAxis
     // The same, but negative if the distances in the style need more than there is
     public readonly LayoutUnit OriginalSize => _availableSize - _originalStart - _originalEnd;
 
-    // The insets are null for "auto". If both are, the static position counts, and has its own side for a box that is too large.
+    // The insets are null for "auto". If both are, the static position counts, and has its own side
+    // for a box that is too large.
     public static OutOfFlowAxis Create(
         LayoutUnit availableSize,
         LayoutUnit? insetStart,
@@ -109,7 +112,8 @@ internal struct OutOfFlowAxis
         return axis;
     }
 
-    // The side that counts if the box is too large. The result is null if the alignment does not demand a safe one.
+    // The side that counts if the box is too large. The result is null if the alignment does not
+    // demand a safe one.
     public static StaticEdge? FindSafeBias(
         BoxAlignment alignment,
         bool isInlineOfContainer,
@@ -121,7 +125,8 @@ internal struct OutOfFlowAxis
             : null;
     }
 
-    // The arguments are distances from the sides of the area. They are the smallest possible number if the user can scroll in this direction.
+    // The arguments are distances from the sides of the area. They are the smallest possible number
+    // if the user can scroll in this direction.
     public void SetLimits(LayoutUnit start, LayoutUnit end)
     {
         _startLimit = start;
@@ -133,7 +138,8 @@ internal struct OutOfFlowAxis
         _anchorCenter = center;
     }
 
-    // Finds the margins and the distances of the box from the sides of its container. Beside an anchor, automatic margins do not share the free space.
+    // Finds the margins and the distances of the box from the sides of its container. Beside an
+    // anchor, automatic margins do not share the free space.
     public readonly AxisPlace Place(
         LayoutUnit size,
         LayoutUnit? marginStart,

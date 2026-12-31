@@ -29,8 +29,8 @@ using System.Diagnostics;
 
 namespace HyperText.Parsing;
 
-// One piece of markup. The tokenizer fills the same instance again for every token, so the spans are only valid
-// until the next one.
+// One piece of markup. The tokenizer fills the same instance again for every token, so the spans
+// are only valid until the next one.
 internal sealed class HtmlToken
 {
     private const int InitialAttributeCapacity = 8;

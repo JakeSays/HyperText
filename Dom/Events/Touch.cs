@@ -3,12 +3,14 @@ namespace HyperText.Dom.Events;
 /// <summary>One finger or pen on the screen, as a part of a <see cref="TouchEvent" />.</summary>
 public sealed class Touch
 {
-    /// <summary>The number of the finger, which does not change while the finger touches the screen.</summary>
+    /// <summary>
+    /// The number of the finger, which does not change while the finger touches the screen.
+    /// </summary>
     public int Identifier { get; }
 
     /// <summary>
-    /// Where the finger touched the screen first. A listener outside of a shadow tree sees the host in place of a node
-    /// inside.
+    /// Where the finger touched the screen first. A listener outside of a shadow tree sees the host
+    /// in place of a node inside.
     /// </summary>
     public EventTarget Target { get; }
 

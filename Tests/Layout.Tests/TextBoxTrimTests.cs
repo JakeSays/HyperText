@@ -12,7 +12,8 @@ public sealed class TextBoxTrimTests
         ElementPlaces.CheckFile("TextBoxTrims.txt");
     }
 
-    // The lines have a height of 40 pixels, and the letters one of 16 pixels above the baseline and 4 below.
+    // The lines have a height of 40 pixels, and the letters one of 16 pixels above the baseline and
+    // 4 below.
     [Theory]
     [InlineData("none", 80)]
     [InlineData("trim-start", 70)]

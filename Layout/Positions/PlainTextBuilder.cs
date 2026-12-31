@@ -44,7 +44,8 @@ using HyperText.Style;
 
 namespace HyperText.Layout.Positions;
 
-// Turns the selected part of a page into plain text, with line breaks between blocks and tabs between cells.
+// Turns the selected part of a page into plain text, with line breaks between blocks and tabs
+// between cells.
 internal sealed class PlainTextBuilder
 {
     private const char Newline = '\n';
@@ -61,7 +62,8 @@ internal sealed class PlainTextBuilder
     private readonly int _startPart;
     private readonly int _endPart;
 
-    // The nodes that do not have anything visible after them. They do not need a line break at their end.
+    // The nodes that do not have anything visible after them. They do not need a line break at
+    // their end.
     private readonly HashSet<Node> _lastNodes = [];
 
     // The end of the output, or zero after an image
@@ -85,7 +87,8 @@ internal sealed class PlainTextBuilder
         _endOffset = end.Offset;
     }
 
-    // "text-transform" changes the text on the screen, but copied text usually has the case of the document.
+    // "text-transform" changes the text on the screen, but copied text usually has the case of the
+    // document.
     public static string Build(PageSelection selection, bool usesOriginalCase)
     {
         if (selection.Shrink() is not { } range)
@@ -133,7 +136,8 @@ internal sealed class PlainTextBuilder
 
         var box = _page.FindTextNode(node);
 
-        // An image can be empty because its file is missing, but it still separates the texts around it.
+        // An image can be empty because its file is missing, but it still separates the texts
+        // around it.
         var isClosed = box is not null && node is not ImageElement && _page.IsClosed(box);
         isClipped = isClosed || (isClipped && box is not { IsAbsolute: true });
         if (_usesOriginalCase && node is MathMlElement formula && box is LayoutFormula { IsRoot: true } && IsWhole(_page.FindParts(node)))
@@ -162,7 +166,8 @@ internal sealed class PlainTextBuilder
 
         if (box is null)
         {
-            // The children of an element with "display: contents" are visible. A group in an SVG image can contain texts.
+            // The children of an element with "display: contents" are visible. A group in an SVG
+            // image can contain texts.
             return node is not (Document or SvgElement or Element { RenderingData: ElementStyle { Style.Box.Display.IsContents: true } })
                 || VisitChildren(node, box, isClipped);
         }

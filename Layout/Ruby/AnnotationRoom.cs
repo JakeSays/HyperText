@@ -2,7 +2,8 @@ using HyperText.Layout.Geometry;
 
 namespace HyperText.Layout.Ruby;
 
-// The height of annotations and marks beyond the upper and the lower edge of their line, or else the free space at these edges
+// The height of annotations and marks beyond the upper and the lower edge of their line, or else
+// the free space at these edges
 internal readonly struct AnnotationRoom
 {
     public LayoutUnit OverflowAbove { get; }

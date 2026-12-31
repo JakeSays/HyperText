@@ -2,7 +2,8 @@ using HyperText.Css.Syntax;
 
 namespace HyperText.Css.ObjectModel;
 
-// A rule directly in a style sheet, with its place there. Each one can have a text of its own, so a change does not concern the others.
+// A rule directly in a style sheet, with its place there. Each one can have a text of its own, so a
+// change does not concern the others.
 internal readonly struct SheetRule
 {
     public ParsedRule Rule { get; }

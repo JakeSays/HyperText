@@ -22,7 +22,8 @@ internal sealed class ColumnLine
     // The rest of the page or column around the element, or an indefinite size
     public LayoutUnit OuterSpace { get; }
 
-    // Whether further columns can be beside the element, because the content cannot continue below or on another page.
+    // Whether further columns can be beside the element, because the content cannot continue below
+    // or on another page.
     public bool CanOverflow { get; }
 
     public LogicalSize ColumnSize { get; set; }
@@ -62,7 +63,8 @@ internal sealed class ColumnLine
 
     public int ForcedBreakCount { get; private set; }
 
-    // The worst break so far, or null if this does not matter. The next page would not have more room then.
+    // The worst break so far, or null if this does not matter. The next page would not have more
+    // room then.
     public BreakAppeal? MinimumAppeal { get; private set; }
 
     public ColumnLine(BlockBreakToken? token, LayoutUnit offset, LayoutUnit outerSpace, bool canOverflow)
@@ -92,7 +94,8 @@ internal sealed class ColumnLine
         var breaks = result.Breaks!;
         if (breaks.SpannerPath is not null)
         {
-            // This column ends because of the element with "column-span: all", so the place does not matter.
+            // This column ends because of the element with "column-span: all", so the place does
+            // not matter.
             return;
         }
 

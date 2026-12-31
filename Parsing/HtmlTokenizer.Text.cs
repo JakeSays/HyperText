@@ -49,7 +49,8 @@ internal sealed partial class HtmlTokenizer
             case '&':
                 return AdvanceTo(HtmlTokenizerState.CharacterReferenceInData);
             case '<':
-                // The text before a tag is a token of its own. The next call comes back to this character.
+                // The text before a tag is a token of its own. The next call comes back to this
+                // character.
                 if (HasText)
                 {
                     return true;
@@ -176,7 +177,8 @@ internal sealed partial class HtmlTokenizer
         return ReconsumeIn(textState);
     }
 
-    // The text before the end tag is a token of its own. If there is any, the next call begins the end tag.
+    // The text before the end tag is a token of its own. If there is any, the next call begins the
+    // end tag.
     private bool EndText(int nameLength, HtmlTokenizerState nextState)
     {
         State = nextState;

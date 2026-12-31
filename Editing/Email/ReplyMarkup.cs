@@ -11,8 +11,8 @@ namespace HyperText.Editing.Email;
 // Creates the text of a reply or of a forwarded message from the clean copy of the original.
 internal static class ReplyMarkup
 {
-    // The copy is below the place for the new text. The introduction is plain text and can have several lines. The formats are those of new
-    // text.
+    // The copy is below the place for the new text. The introduction is plain text and can have
+    // several lines. The formats are those of new text.
     public static string Create(
         DocumentFragment content,
         string introduction,

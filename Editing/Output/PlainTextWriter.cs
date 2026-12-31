@@ -11,8 +11,8 @@ using HyperText.Style.Values;
 
 namespace HyperText.Editing.Output;
 
-// Turns a message into plain text, in the way that people write such mails: with signs before quoted lines, numbers before the items of
-// lists, and addresses behind links.
+// Turns a message into plain text, in the way that people write such mails: with signs before
+// quoted lines, numbers before the items of lists, and URIs behind links.
 internal sealed class PlainTextWriter
 {
     private const char LineBreak = '\n';
@@ -35,8 +35,8 @@ internal sealed class PlainTextWriter
     // The number of the line that starts the paragraph with the caret
     public int CaretLine { get; private set; }
 
-    // The number of characters between the caret and the end of its paragraph. A list can add characters at the start, so this is the
-    // safer way to find the place again.
+    // The number of characters between the caret and the end of its paragraph. A list can add
+    // characters at the start, so this is the safer way to find the place again.
     public int LengthAfterCaret { get; private set; }
 
     public PlainTextWriter(EditSession session, bool includesQuotes = true)
@@ -136,7 +136,8 @@ internal sealed class PlainTextWriter
         return paragraph;
     }
 
-    // Cells with a single line each are beside each other. The result is the last paragraph of the row.
+    // Cells with a single line each are beside each other. The result is the last paragraph of the
+    // row.
     private Paragraph AddRow(Paragraph first, TableRowElement row)
     {
         const char Separator = '\t';
@@ -158,7 +159,8 @@ internal sealed class PlainTextWriter
         return last;
     }
 
-    // The row of a table that starts with the paragraph, or null. None of its cells contains more than one paragraph.
+    // The row of a table that starts with the paragraph, or null. None of its cells contains more
+    // than one paragraph.
     private TableRowElement? FindRow(Paragraph paragraph)
     {
         if (_session.Tree.FindFrame(paragraph.Block) is not TableCellElement { Parent: TableRowElement row }
@@ -227,7 +229,8 @@ internal sealed class PlainTextWriter
         return count;
     }
 
-    // The items around a paragraph with the outermost one first. Each of them tells whether its marker is beside the paragraph.
+    // The items around a paragraph with the outermost one first. Each of them contains whether its
+    // marker is beside the paragraph.
     private List<ListMarker> FindItems(Paragraph paragraph)
     {
         var items = new List<ListMarker>();

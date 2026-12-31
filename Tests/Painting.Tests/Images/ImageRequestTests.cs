@@ -9,7 +9,8 @@ namespace HyperText.Painting.Tests.Images;
 
 public sealed class ImageRequestTests
 {
-    // Only one image of the function is necessary: the first one with a known format, or the one for the screen.
+    // Only one image of the function is necessary: the first one with a known format, or the one
+    // for the screen.
     [Theory]
     [InlineData("image-set('a' type('image/jxl'), 'b' type('image/png'), 'c')", "b")]
     [InlineData("image-set('a' 2x type('image/jxl'), 'b' 2x, 'c' 1x type('image/jxl'))", "b")]
@@ -22,6 +23,6 @@ public sealed class ImageRequestTests
         using var renderer = new PageRenderer(document, new StyleEnvironment(new MediaEnvironment(), fonts: PageRenderer.CreateMeasurer()));
         var size = new PhysicalSize(LayoutUnit.FromPixels(100), LayoutUnit.FromPixels(100));
         renderer.Render(size, size, TestContext.Current.CancellationToken);
-        Assert.Equal(expected, renderer.Images.DequeueRequests().Select(static request => request.Address).SingleOrDefault());
+        Assert.Equal(expected, renderer.Images.DequeueRequests().Select(static request => request.ResolvedUri).SingleOrDefault());
     }
 }

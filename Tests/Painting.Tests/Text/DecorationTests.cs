@@ -3,7 +3,8 @@ using Xunit;
 
 namespace HyperText.Painting.Tests.Text;
 
-// Lines at texts. A text consists of tabs with a width of 10 pixels, and a thick line goes through it. The character "|" stands for a tab.
+// Lines at texts. A text consists of tabs with a width of 10 pixels, and a thick line goes through
+// it. The character "|" stands for a tab.
 public sealed class DecorationTests
 {
     private const string Style =
@@ -15,7 +16,8 @@ public sealed class DecorationTests
         </style>
         """;
 
-    // An element needs a box for a line of its own, but the lines of the elements around it always go through its text.
+    // An element needs a box for a line of its own, but the lines of the elements around it always
+    // go through its text.
     [Theory]
     [InlineData("<u>||</u>|", "rr----")]
     [InlineData("<u>||<s>||</s></u>|", "rrbb--")]

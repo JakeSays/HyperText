@@ -19,8 +19,9 @@ internal sealed partial class GeneratedStyles
 {
     private const double FullPercentage = 100;
 
-    // The box with the text of a text field. It has the properties of the field that matter for text. The user has to see the whole text of the field with the focus,
-    // and spaces that disappear would be confusing in a text that the user can change.
+    // The box with the text of a text field. It has the properties of the field that matter for
+    // text. The user has to see the whole text of the field with the focus, and spaces that
+    // disappear would be confusing in a text that the user can change.
     public ComputedStyle CreateInnerEditor(ComputedStyle field, FontMetrics metrics, bool hasSeveralLines, bool hasFocus, bool isEditable)
     {
         var display = hasSeveralLines
@@ -90,7 +91,8 @@ internal sealed partial class GeneratedStyles
         return new ComputedStyle(builder);
     }
 
-    // The text in a list that only displays the selected option. The option decides about the direction of its text.
+    // The text in a list that only displays the selected option. The option decides about the
+    // direction of its text.
     public ComputedStyle CreateMenuText(ComputedStyle list, FontMetrics metrics, ComputedStyle? option)
     {
         var builder = CreateChild(list, StyleDisplay.Block);
@@ -172,7 +174,8 @@ internal sealed partial class GeneratedStyles
         return new ComputedStyle(builder);
     }
 
-    // The border of a "fieldset" element. The title in the border does not scroll, but only the content.
+    // The border of a "fieldset" element. The title in the border does not scroll, but only the
+    // content.
     public ComputedStyle CreateFieldset(ComputedStyle style)
     {
         if (style.Box is { OverflowX: CssValueKeyword.Visible, OverflowY: CssValueKeyword.Visible })
@@ -187,7 +190,8 @@ internal sealed partial class GeneratedStyles
         return new ComputedStyle(builder);
     }
 
-    // The box for everything in a "fieldset" element except its title. The HTML Standard lists the properties that apply to this box.
+    // The box for everything in a "fieldset" element except its title. The HTML Standard lists the
+    // properties that apply to this box.
     public ComputedStyle CreateFieldsetContent(ComputedStyle fieldset)
     {
         var fieldsetInside = fieldset.Box.Display.Inside;

@@ -11,8 +11,8 @@ public sealed partial class Document
     private bool _hasFocus = true;
 
     /// <summary>
-    /// The element that has the focus. If there is none, this is the body or, if that is missing, the outermost element. For an
-    /// element inside of a shadow tree, this is the host of the tree.
+    /// The element that has the focus. If there is none, this is the body or, if that is missing,
+    /// the outermost element. For an element inside of a shadow tree, this is the host of the tree.
     /// </summary>
     public Element? FocusedElement
     {
@@ -29,8 +29,8 @@ public sealed partial class Document
     }
 
     /// <summary>
-    /// Whether the window with the document has the focus. The control sets this. The events <c>blur</c> and <c>focus</c>
-    /// tell the focused element about it.
+    /// Whether the window with the document has the focus. The control sets this. The events
+    /// <c>blur</c> and <c>focus</c> report it to the focused element.
     /// </summary>
     public bool HasFocus
     {
@@ -57,7 +57,8 @@ public sealed partial class Document
     // What the last call of the method "Focus" said about it.
     internal bool? IsFocusVisible { get; private set; }
 
-    // The user works with the keyboard now, so the ring around the element with the focus becomes visible, even if it was a click that moved the focus there.
+    // The user works with the keyboard now, so the ring around the element with the focus becomes
+    // visible, even if it was a click that moved the focus there.
     internal void ShowFocus()
     {
         if (IsFocusVisible is false)

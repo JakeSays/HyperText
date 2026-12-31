@@ -92,7 +92,7 @@ public sealed class OriginalCopierTests
     private static DocumentFragment CreateCopy(string markup, bool isDraft)
     {
         var document = new HtmlParser(new HtmlParserOptions()).ParseDocument(markup, TestContext.Current.CancellationToken).Document;
-        document.Address = "https://a.example/";
+        document.Uri = "https://a.example/";
         using var renderer = new PageRenderer(document, new StyleEnvironment(new MediaEnvironment()));
         renderer.Styles.Update(TestContext.Current.CancellationToken);
         return OriginalCopier.CreateCopy(renderer.Styles, renderer.Images.Selector, isDraft, TestContext.Current.CancellationToken);

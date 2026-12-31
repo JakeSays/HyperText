@@ -18,8 +18,8 @@ internal enum CssPseudoElement : byte
     GrammarError,
     Highlight,
 
-    // An element that the browser puts inside of another one, such as "::-webkit-slider-thumb". Every name that starts with
-    // "-webkit-" is valid.
+    // An element that the browser puts inside of another one, such as "::-webkit-slider-thumb".
+    // Every name that starts with "-webkit-" is valid.
     InnerElement,
     InterestButton,
     Marker,
@@ -30,7 +30,8 @@ internal enum CssPseudoElement : byte
     Placeholder,
     ScrollButton,
 
-    // The four boxes for "::scroll-button()". A selector only contains the general element above, with a direction as its argument.
+    // The four boxes for "::scroll-button()". A selector only contains the general element above,
+    // with a direction as its argument.
     ScrollButtonBlockStart,
     ScrollButtonInlineStart,
     ScrollButtonInlineEnd,

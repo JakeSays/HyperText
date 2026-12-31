@@ -31,7 +31,8 @@ namespace HyperText.Parsing;
 // Searches the start of a message for a <meta> tag that declares the encoding.
 internal static class MetaCharsetScanner
 {
-    // The search covers this much even if the head ends earlier, because many pages have the tag in the wrong place.
+    // The search covers this much even if the head ends earlier, because many pages have the tag in
+    // the wrong place.
     private const int MinimumLength = 1024;
 
     // Each character of the markup stands for one byte.

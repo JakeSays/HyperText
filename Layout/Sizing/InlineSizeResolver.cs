@@ -12,7 +12,8 @@ using HyperText.Style.Values;
 
 namespace HyperText.Layout.Sizing;
 
-// Turns the properties for the size along the lines, such as "width", into the size of a box including its borders and paddings.
+// Turns the properties for the size along the lines, such as "width", into the size of a box
+// including its borders and paddings.
 internal readonly struct InlineSizeResolver
 {
     private readonly ConstraintSpace _space;

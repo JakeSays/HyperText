@@ -24,15 +24,18 @@ public partial class HtmlEditor
 {
     private readonly EdgeScroller _dropScroller = new();
 
-    // The place of the mouse in the container that scrolls, while the user drags something over the message
+    // The place of the mouse in the container that scrolls, while the user drags something over the
+    // message
     private Point? _dropPoint;
 
     // Whether the user has dropped the selection of this control into the same message.
     private bool _isSelectionMoved;
 
     /// <summary>
-    /// The user has dropped or pasted files that the control cannot insert: files that are not pictures, folders, and pictures with more bytes
-    /// than <see cref="HtmlLimits.MaximumPasteSize" />. The host decides what to do with them. A mail program usually attaches them.
+    /// The user has dropped or pasted files that the control cannot insert: files that are not
+    /// pictures, folders, and pictures with more bytes than
+    /// <see cref="HtmlLimits.MaximumPasteSize" />. The host decides what to do with them. A mail
+    /// program usually attaches them.
     /// </summary>
     public event EventHandler<FilesReceivedEventArgs>? FilesReceived;
 
@@ -132,7 +135,8 @@ public partial class HtmlEditor
         return new PhysicalOffset(LayoutUnit.FromPixels((float)(point.X * scaling)), LayoutUnit.FromPixels((float)(point.Y * scaling)));
     }
 
-    // Draws a caret where the content would go. The selection stays, because the user can still cancel this.
+    // Draws a caret where the content would go. The selection stays, because the user can still
+    // cancel this.
     private void ShowDropPlace(Point point)
     {
         _dropList = null;
@@ -189,7 +193,8 @@ public partial class HtmlEditor
         }
     }
 
-    // Selects the content between a place and the caret, as other programs do after dropping something.
+    // Selects the content between a place and the caret, as other programs do after dropping
+    // something.
     private void SelectInserted(DocumentEditor editor, DomPosition start)
     {
         if (_editor == editor && editor.Session is { HasSelection: true } session && start.CompareTo(session.End) < 0)

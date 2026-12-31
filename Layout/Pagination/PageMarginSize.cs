@@ -8,7 +8,8 @@ using HyperText.Layout.Geometry;
 
 namespace HyperText.Layout.Pagination;
 
-// The room that a box in the margin of a page needs along the edge of the paper. Up to three boxes share an edge.
+// The room that a box in the margin of a page needs along the edge of the paper. Up to three boxes
+// share an edge.
 internal readonly struct PageMarginSize
 {
     // The box in the middle is always as far from both ends.
@@ -36,8 +37,8 @@ internal readonly struct PageMarginSize
         _isAuto = isAuto;
     }
 
-    // Finds the sizes of the boxes at the start, in the middle and at the end. They do not include the margins of the boxes. A box that does not
-    // exist is null.
+    // Finds the sizes of the boxes at the start, in the middle and at the end. They do not include
+    // the margins of the boxes. A box that does not exist is null.
     public static ImmutableArray<LayoutUnit> Distribute(PageMarginSize? start, PageMarginSize? center, PageMarginSize? end, LayoutUnit availableSize)
     {
         var first = start ?? default;
@@ -58,7 +59,8 @@ internal readonly struct PageMarginSize
         {
             if (middle._isAuto)
             {
-                // The larger one of the other two decides, or else the middle would not stay in the middle.
+                // The larger one of the other two decides, or else the middle would not stay in the
+                // middle.
                 var sizeBesideFirst = Share(middle, first.Double(), availableSize);
                 var sizeBesideLast = Share(middle, last.Double(), availableSize);
                 middleSize = LayoutUnit.Min(sizeBesideFirst, sizeBesideLast);

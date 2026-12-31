@@ -4,22 +4,22 @@ using System.Diagnostics;
 using System.Threading;
 using HyperText.Dom;
 using HyperText.Editing.Images;
+using HyperText.Fonts.Web;
 using HyperText.Layout.Boxes;
 using HyperText.Layout.Geometry;
+using HyperText.Layout.ScrollMarks;
 using HyperText.Layout.Scrolling;
 using HyperText.Layout.Snapping;
-using HyperText.Painting.Fonts.Web;
 using HyperText.Painting.Images;
 using HyperText.Painting.Pages;
-using HyperText.Painting.ScrollMarks;
 using HyperText.Parsing;
 using HyperText.Style;
 using HyperText.Style.Environment;
 
 namespace HyperText.Controls.Html;
 
-// A document with its styles and images, and the rendered page. The control creates a new instance for each document that it loads, and
-// disposes the previous one.
+// A document with its styles and images, and the rendered page. The control creates a new instance
+// for each document that it loads, and disposes the previous one.
 internal sealed class LoadedDocument : IDisposable
 {
     // Cancels the requests for files that are still running when the message is disposed.
@@ -32,7 +32,8 @@ internal sealed class LoadedDocument : IDisposable
     // The duration of the last layout
     public TimeSpan RenderTime { get; private set; }
 
-    // The pictures that the editor added. They stay even if the text does not refer to them anymore, because the user can undo that.
+    // The pictures that the editor added. They stay even if the text does not refer to them
+    // anymore, because the user can undo that.
     private readonly List<EmbeddedImage> _embeddedImages = [];
     private FontMeasurer _measurer;
     private PageSettings _settings;
@@ -75,6 +76,7 @@ internal sealed class LoadedDocument : IDisposable
         Styles.ChangeUserSheet(settings.StyleSheet);
         Styles.InputEnabled = settings.InputEnabled;
         Images.HasPlaceholders = settings.HasImagePlaceholders;
+        Images.LoadsCursors = settings.UsesCustomCursors;
         ChangeClock(settings);
     }
 
@@ -85,11 +87,12 @@ internal sealed class LoadedDocument : IDisposable
         _renderer.Dispose();
     }
 
-    // Adds a picture that the text will refer to. Large files need a while, so this can happen in the background. The result is null if
-    // the file does not contain a picture that we can display.
+    // Adds a picture that the text will refer to. Large files need a while, so this can happen in
+    // the background. The result is null if the file does not contain a picture that we can
+    // display.
     public ReplacedContent? AddImage(EmbeddedImage image)
     {
-        if (Images.Add(image.Address, image.Data) is not { } content)
+        if (Images.Add(image.Uri, image.Data) is not { } content)
         {
             return null;
         }
@@ -116,7 +119,8 @@ internal sealed class LoadedDocument : IDisposable
         _clock.Start();
     }
 
-    // How long the page stays as it is, or null if this does not depend on the time. A running animation changes it at once.
+    // How long the page stays as it is, or null if this does not depend on the time. A running
+    // animation changes it at once.
     public TimeSpan? FindRemainingTime()
     {
         return _renderer.FindNextAnimationTime() is { } time
@@ -127,8 +131,9 @@ internal sealed class LoadedDocument : IDisposable
     // Whether animations depend on the scroll position.
     public bool DependsOnVisibleArea => _renderer.DependsOnVisibleArea;
 
-    // Changes the part of the message that the user sees, in pixels of the screen. The result tells whether the page looks different because of it. The style of the page can
-    // depend on the direction of a movement by the user, but not on that of a jump to a certain place.
+    // Changes the part of the message that the user sees, in pixels of the screen. The result is
+    // true if the page looks different because of it. The style of the page can depend on the
+    // direction of a movement by the user, but not on that of a jump to a certain place.
     public bool ChangeVisibleArea(PhysicalRect area, bool isJump)
     {
         if (area == _renderer.VisibleArea)
@@ -155,13 +160,14 @@ internal sealed class LoadedDocument : IDisposable
         return true;
     }
 
-    // How far the user has scrolled a box in the message. The page can still display an earlier position.
+    // How far the user has scrolled a box in the message. The page can still display an earlier
+    // position.
     public PhysicalOffset FindScrollPosition(LayoutBox box)
     {
         return _renderer.ScrollPositions.Find(box);
     }
 
-    // Scrolls a box in the message. The result tells whether the page looks different because of it.
+    // Scrolls a box in the message. The result is true if the page looks different because of it.
     public bool Scroll(LayoutBox box, PhysicalOffset position)
     {
         if (position == FindScrollPosition(box))
@@ -174,7 +180,8 @@ internal sealed class LoadedDocument : IDisposable
         return true;
     }
 
-    // Remembers in which direction the user has moved the content of a box, because styles can depend on it. The page follows after the next scroll.
+    // Remembers in which direction the user has moved the content of a box, because styles can
+    // depend on it. The page follows after the next scroll.
     public void RememberDirection(LayoutBox box, PhysicalOffset distance)
     {
         _renderer.ScrollPositions.RememberDirection(box, distance);
@@ -186,13 +193,15 @@ internal sealed class LoadedDocument : IDisposable
         return _renderer.ScrollPositions.FindSnaps(box);
     }
 
-    // Tells the message at which areas the content of a box stops. After a change of the message, the content follows them.
+    // Changes the areas at which the content of a box stops. After a change of the message, the
+    // content follows them.
     public void ChangeSnapTargets(LayoutBox box, SnapTargets targets)
     {
         _renderer.ScrollPositions.ChangeSnapTargets(box, targets);
     }
 
-    // Tells the message what the mouse does with one of its scroll bars. The result tells whether the page looks different because of it.
+    // Stores what the mouse does with one of the scroll bars. The result is true if the page looks
+    // different because of it.
     public bool ChangeScrollbarPointer(ScrollbarPointer? pointer)
     {
         if (Equals(pointer, _renderer.ScrollbarPointer))
@@ -205,7 +214,8 @@ internal sealed class LoadedDocument : IDisposable
         return true;
     }
 
-    // Tells the message which block contains the caret. The result tells whether the page looks different because of it.
+    // Changes the block that contains the caret. The result is true if the page looks different
+    // because of it.
     public bool ChangeCaretElement(Element? element)
     {
         if (!_renderer.ChangeCaretElement(element))
@@ -244,6 +254,12 @@ internal sealed class LoadedDocument : IDisposable
                 _renderer.InvalidateBoxes();
             }
 
+            if (settings.UsesCustomCursors != _settings.UsesCustomCursors)
+            {
+                Images.LoadsCursors = settings.UsesCustomCursors;
+                _renderer.InvalidateBoxes();
+            }
+
             _settings = settings;
             ChangeClock(settings);
             Styles.InputEnabled = settings.InputEnabled;
@@ -272,13 +288,15 @@ internal sealed class LoadedDocument : IDisposable
         _isUpToDate = false;
     }
 
-    // The next layout displays the changes of the document, and the current state of the animations.
+    // The next layout displays the changes of the document, and the current state of the
+    // animations.
     public void ApplyChanges()
     {
         _isUpToDate = false;
     }
 
-    // Something else can be visible above the message, but the window of the page never starts before it.
+    // Something else can be visible above the message, but the window of the page never starts
+    // before it.
     private static PhysicalOffset LimitWindow(PhysicalOffset position)
     {
         return new PhysicalOffset(position.Left.ClampNegativeToZero(), position.Top.ClampNegativeToZero());

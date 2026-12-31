@@ -101,7 +101,7 @@ internal sealed class FormDataCollector
             case FieldKind.Text:
             case FieldKind.Search:
             case FieldKind.Telephone:
-            case FieldKind.WebAddress:
+            case FieldKind.Uri:
             case FieldKind.MailAddress:
             case FieldKind.Password:
                 Data.Append(name, input.Value);

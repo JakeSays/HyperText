@@ -10,7 +10,8 @@ using InputElement = HyperText.Dom.Elements.InputElement;
 
 namespace HyperText.Controls.Viewer;
 
-// Changing dates and times. One part of them, such as the month, is the current one, and the arrow keys and the Tab key go to the others.
+// Changing dates and times. One part of them, such as the month, is the current one, and the arrow
+// keys and the Tab key go to the others.
 public sealed partial class HtmlViewer
 {
     // The date field that has the focus, or null
@@ -70,7 +71,7 @@ public sealed partial class HtmlViewer
         }
     }
 
-    // The result tells whether the date uses the key. The digits and letters arrive later as text.
+    // The result is true if the date uses the key. The digits and letters arrive later as text.
     private bool ProcessDateKey(DateEditor editor, KeyEventArgs e)
     {
         var isPlain = e.KeyModifiers is KeyModifiers.None;

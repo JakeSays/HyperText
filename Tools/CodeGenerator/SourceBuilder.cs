@@ -8,6 +8,7 @@ internal sealed class SourceBuilder
 {
     private const int SpacesPerLevel = 4;
     private const int MaximumLineLength = 120;
+    private const int MaximumCommentLineLength = 100;
 
     private readonly StringBuilder _text = new();
     private int _level;
@@ -24,12 +25,18 @@ internal sealed class SourceBuilder
         _text.Append('\n');
     }
 
+    // A long comment continues on further lines.
+    public void AppendComment(string comment)
+    {
+        AppendWrapped(comment.Split(' '), "//", MaximumCommentLineLength - (_level * SpacesPerLevel));
+    }
+
     // A long summary continues on further lines.
     public void AppendSummary(string summary)
     {
         const string start = "/// <summary>";
         const string end = "</summary>";
-        var maximumLength = MaximumLineLength - (_level * SpacesPerLevel);
+        var maximumLength = MaximumCommentLineLength - (_level * SpacesPerLevel);
         if (start.Length + summary.Length + end.Length <= maximumLength)
         {
             AppendLine($"{start}{summary}{end}");

@@ -11,8 +11,9 @@ using System.Text;
 
 namespace HyperText.Css.Syntax;
 
-// The tokenizer of CSS Syntax. The standard first replaces NUL and lone surrogates in the whole text. Here that happens where
-// such a character is found, so that a token can be a part of the original text.
+// The tokenizer of CSS Syntax. The standard first replaces NUL and lone surrogates in the whole
+// text. Here that happens where such a character is found, so that a token can be a part of the
+// original text.
 internal sealed class CssTokenizer
 {
     // The end of the text. A NUL in the text itself becomes a replacement character first.
@@ -39,7 +40,8 @@ internal sealed class CssTokenizer
     // Where the last token starts. Comments in front of it do not count.
     public int TokenStart { get; private set; }
 
-    // Only the descriptor "unicode-range" allows these tokens. Everywhere else, "u+a" can be a part of a selector.
+    // Only the descriptor "unicode-range" allows these tokens. Everywhere else, "u+a" can be a part
+    // of a selector.
     public bool AllowsUnicodeRanges { get; set; }
 
     public bool IsAtEnd => Position >= _source.Length;
@@ -164,8 +166,9 @@ internal sealed class CssTokenizer
         }
     }
 
-    // Goes back to an earlier place and returns the token there. In between, blocks can only have been entered and left
-    // completely. So the last token is the only one whose effect on the open blocks has to be reversed.
+    // Goes back to an earlier place and returns the token there. In between, blocks can only have
+    // been entered and left completely. So the last token is the only one whose effect on the open
+    // blocks has to be reversed.
     public CssToken Restore(CssToken lastToken, int position)
     {
         switch (lastToken.BlockKind)
@@ -202,7 +205,8 @@ internal sealed class CssTokenizer
         };
     }
 
-    // The character at a distance from the current place. NUL can be a character of the text or stand for its end.
+    // The character at a distance from the current place. NUL can be a character of the text or
+    // stand for its end.
     private char Peek(int distance)
     {
         var index = Position + distance;
@@ -422,7 +426,7 @@ internal sealed class CssTokenizer
         }
     }
 
-    // An identifier, a function or an unquoted address.
+    // An identifier, a function or an unquoted URI.
     private CssToken ReadWord()
     {
         var name = ReadName();
@@ -434,7 +438,8 @@ internal sealed class CssTokenizer
         Position++;
         if (name.Span.Equals(UrlName, StringComparison.OrdinalIgnoreCase))
         {
-            // The standard keeps the white space in front of a quoted address as a token, but nothing would use that.
+            // The standard keeps the white space in front of a quoted URI as a token, but nothing
+            // would use that.
             SkipWhiteSpace();
             if (Peek(0) is not ('"' or '\''))
             {
@@ -527,7 +532,7 @@ internal sealed class CssTokenizer
         return character is > ' ' and not ('\\' or '"' or '\'' or '(' or ')' or '\u007F');
     }
 
-    // For an address with escape sequences or a NUL, or one that does not end directly after its text.
+    // For a URI with escape sequences or a NUL, or one that does not end directly after its text.
     private CssToken ReadReplacedUrl()
     {
         var output = new StringBuilder();
@@ -709,8 +714,8 @@ internal sealed class CssTokenizer
         }
     }
 
-    // Reads the rest of an escape sequence after the backslash. The result can be the first half of a surrogate pair. Then
-    // the other half follows in the text.
+    // Reads the rest of an escape sequence after the backslash. The result can be the first half of
+    // a surrogate pair. Then the other half follows in the text.
     private int ReadEscape()
     {
         if (!char.IsAsciiHexDigit(Peek(0)))

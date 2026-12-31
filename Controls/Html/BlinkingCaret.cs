@@ -9,7 +9,6 @@ using HyperText.Layout.Boxes;
 using HyperText.Layout.Geometry;
 using HyperText.Layout.Positions;
 using HyperText.Painting.Display;
-using HyperText.Painting.Geometry;
 using HyperText.Painting.Pages;
 using HyperText.Style;
 
@@ -39,7 +38,8 @@ internal sealed class BlinkingCaret
         ? List
         : null;
 
-    // The last place on the page. The window of an input method stays there if the caret is not on the page anymore.
+    // The last place on the page. The window of an input method stays there if the caret is not on
+    // the page anymore.
     public PhysicalRect PageRect { get; private set; }
 
     // The block around the caret

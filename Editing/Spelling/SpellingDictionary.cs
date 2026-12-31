@@ -9,12 +9,13 @@ using WeCantSpell.Hunspell;
 
 namespace HyperText.Editing.Spelling;
 
-// The words of a language, from two files in the format of Hunspell. Several threads can use the same object.
+// The words of a language, from two files in the format of Hunspell. Several threads can use the
+// same object.
 internal sealed class SpellingDictionary
 {
     private readonly WordList _words;
 
-    // The scripts of the language. An English dictionary cannot tell whether a Russian word is correct.
+    // The scripts of the language. An English dictionary is useless for Russian words.
     private readonly HashSet<uint> _scripts;
 
     // The small letters that the words consist of
@@ -31,13 +32,15 @@ internal sealed class SpellingDictionary
         Frequencies = frequencies;
     }
 
-    // Reads the file with the rules, whose name ends with "aff", and the one with the words, whose name ends with "dic".
+    // Reads the file with the rules, whose name ends with "aff", and the one with the words, whose
+    // name ends with "dic".
     public static SpellingDictionary Parse(ReadOnlySpan<byte> rules, ReadOnlySpan<byte> words, WordFrequencies? frequencies = null)
     {
         const string EncodingKeyword = "SET ";
         const string UsualEncoding = "SET UTF-8";
 
-        // Many dictionaries still use encodings that .NET only knows after a global registration. Our own decoder knows all of them.
+        // Many dictionaries still use encodings that .NET only knows after a global registration.
+        // Our own decoder knows all of them.
         var ruleText = Encoding.Latin1.GetString(rules);
         var lines = ruleText.Split('\n');
         var index = Array.FindIndex(lines, static line => line.StartsWith(EncodingKeyword, StringComparison.Ordinal));
@@ -64,7 +67,7 @@ internal sealed class SpellingDictionary
             frequencies ?? WordFrequencies.Empty);
     }
 
-    // Whether the dictionary can tell if a word is correct.
+    // Whether the dictionary covers words in this script.
     public bool Knows(uint script)
     {
         return _scripts.Contains(script);
@@ -75,7 +78,8 @@ internal sealed class SpellingDictionary
         return _words.Check(word);
     }
 
-    // Whether a word is correct and suitable as a suggestion. Offensive words are correct, but have a mark in the dictionary.
+    // Whether a word is correct and suitable as a suggestion. Offensive words are correct, but have
+    // a mark in the dictionary.
     public bool CanSuggest(string word)
     {
         var result = _words.CheckDetails(word);
@@ -155,7 +159,8 @@ internal sealed class SpellingDictionary
         return new MemoryStream(Encoding.UTF8.GetBytes(text));
     }
 
-    // Letters from words of other languages are rare, so they are left out. Behind a slash, each line contains marks for the rules.
+    // Letters from words of other languages are rare, so they are left out. Behind a slash, each
+    // line contains marks for the rules.
     private static char[] FindLetters(string words)
     {
         const int MinimumShare = 10_000;
@@ -191,7 +196,8 @@ internal sealed class SpellingDictionary
         return [.. letters];
     }
 
-    // Looks at some words from the whole file. Single words in another script, such as a Greek letter, do not count.
+    // Looks at some words from the whole file. Single words in another script, such as a Greek
+    // letter, do not count.
     private static HashSet<uint> FindScripts(string words)
     {
         const int SampleCount = 1000;

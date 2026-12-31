@@ -10,8 +10,9 @@ using System.Text;
 
 namespace HyperText.Layout.Dictionaries;
 
-// Estimates whether a Japanese phrase ends between two characters. Each of the characters around the place has a weight, and so do pairs and groups
-// of three. The weights result from machine learning: https://github.com/google/budoux
+// Estimates whether a Japanese phrase ends between two characters. Each of the characters around
+// the place has a weight, and so do pairs and groups of three. The weights result from machine
+// learning: https://github.com/google/budoux
 internal sealed class PhraseModel
 {
     // The characters that matter: three before the place, and three after it
@@ -73,7 +74,8 @@ internal sealed class PhraseModel
         _base = -sum / 2;
     }
 
-    // Whether a phrase ends in the middle of the window. A character before the start of the text or after its end is null.
+    // Whether a phrase ends in the middle of the window. A character before the start of the text
+    // or after its end is null.
     public bool IsPhraseEnd(ReadOnlySpan<Rune?> window)
     {
         var estimate = _base;

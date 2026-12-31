@@ -5,7 +5,8 @@
 
 namespace HyperText.Css.Syntax;
 
-// Whether a token starts or ends a block. A bracket that does not have a counterpart is an ordinary token.
+// Whether a token starts or ends a block. A bracket that does not have a counterpart is an ordinary
+// token.
 internal enum CssBlockKind : byte
 {
     None,

@@ -10,13 +10,14 @@ using HyperText.Layout.Boxes;
 
 namespace HyperText.Controls.Accessibility;
 
-// The meaning that elements have because of their tag. The standard "HTML Accessibility API Mappings" describes it.
+// The meaning that elements have because of their tag. The standard "HTML Accessibility API
+// Mappings" describes it.
 internal static class NativeRoles
 {
     private const int MaximumLevel = 9;
 
-    // The result is null for elements that only structure or format their content. Tables are not a part of this. The box is null for an
-    // element with "display: contents".
+    // The result is null for elements that only structure or format their content. Tables are not a
+    // part of this. The box is null for an element with "display: contents".
     public static ElementRole? Find(Element element, LayoutNode? box)
     {
         switch (element)
@@ -42,7 +43,8 @@ internal static class NativeRoles
             case ImageElement or SvgRootElement:
                 return ElementRole.Image;
             case MathMlElement { Name.LocalName: "math" }:
-                // A formula is a single text, unless it contains links or other elements of the page.
+                // A formula is a single text, unless it contains links or other elements of the
+                // page.
                 return ContainsPageContent(element)
                     ? null
                     : ElementRole.Text;
@@ -197,7 +199,8 @@ internal static class NativeRoles
         }
     }
 
-    // An image can also come from the style, and any element can look like a list item. The place for a file that we cannot display is empty.
+    // An image can also come from the style, and any element can look like a list item. The place
+    // for a file that we cannot display is empty.
     private static ElementRole? FindRole(LayoutNode? box)
     {
         if (box is LayoutReplaced { Content: not null })
@@ -219,7 +222,7 @@ internal static class NativeRoles
             case FieldKind.Text:
             case FieldKind.Search:
             case FieldKind.Telephone:
-            case FieldKind.WebAddress:
+            case FieldKind.Uri:
             case FieldKind.MailAddress:
             case FieldKind.Password:
             case FieldKind.Date:

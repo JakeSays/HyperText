@@ -26,16 +26,16 @@ internal sealed class LayoutResult
     // The number of the layout of the page that created this result
     public int LayoutNumber { get; }
 
-    // How often the tree had put absolute boxes into finished columns before this result. The boxes change the fragments, so an earlier result
-    // must not be used again.
+    // How often the tree had put absolute boxes into finished columns before this result. The boxes
+    // change the fragments, so an earlier result must not be used again.
     public int ColumnNumber { get; }
 
     public Fragment Fragment => _fragment!;
 
     public BoxFragment Box => (BoxFragment)_fragment!;
 
-    // The position in the formatting context. The second part is null if the box is empty, so that the margins before and after
-    // it touch each other.
+    // The position in the formatting context. The second part is null if the box is empty, so that
+    // the margins before and after it touch each other.
     public LayoutUnit LineOffset { get; }
 
     public LayoutUnit? BlockOffset { get; }
@@ -64,7 +64,8 @@ internal sealed class LayoutResult
 
     public bool HasPercentageDescendant { get; }
 
-    // Whether another height of the box can change its content, although nothing there has a height in percent.
+    // Whether another height of the box can change its content, although nothing there has a height
+    // in percent.
     public bool HasStretchedDescendant { get; }
 
     // Whether the height was not known during the layout of the content.
@@ -73,17 +74,20 @@ internal sealed class LayoutResult
     // The space after a line that ends with "<br clear=...>"
     public LayoutUnit? ClearanceAfterLine { get; }
 
-    // How much of the line does not count for the height of the block, because of the property "text-box-trim". It is null for every line but the
-    // last one.
+    // How much of the line does not count for the height of the block, because of the property
+    // "text-box-trim". It is null for every line but the last one.
     public LayoutUnit? EndTrim { get; }
 
-    // How far the annotations of a line hang over its end. The next line has to leave room for them.
+    // How far the annotations of a line hang over its end. The next line has to leave room for
+    // them.
     public LayoutUnit AnnotationOverflow { get; }
 
-    // The free space at the end of a line, or of the last line in a block, that the annotations of the next line can use.
+    // The free space at the end of a line, or of the last line in a block, that the annotations of
+    // the next line can use.
     public LayoutUnit AnnotationSpace { get; }
 
-    // How far a line moved because of its annotations. The distance is negative if the line moved up.
+    // How far a line moved because of its annotations. The distance is negative if the line moved
+    // up.
     public LayoutUnit AnnotationOffset { get; }
 
     // The number of columns of a table
@@ -95,11 +99,12 @@ internal sealed class LayoutResult
     // What the container needs to know about breaks in the box, or null if the box cannot break.
     public BreakResult? Breaks { get; }
 
-    // The smallest height that was missing for a part of the content, or null if everything fits into the column. This is also for lines,
-    // because floating boxes in them can break.
+    // The smallest height that was missing for a part of the content, or null if everything fits
+    // into the column. This is also for lines, because floating boxes in them can break.
     public LayoutUnit? SpaceShortage { get; }
 
-    // The height of the highest part of the content that must not break, but only in the first layout of columns
+    // The height of the highest part of the content that must not break, but only in the first
+    // layout of columns
     public LayoutUnit UnbreakableSize { get; }
 
     public LayoutResult(FragmentBuilder builder, LayoutStatus status, Fragment? fragment)
@@ -108,7 +113,8 @@ internal sealed class LayoutResult
         {
             if (builder.Node is LayoutBox box && box.Containment.HasFlag(Containment.Layout))
             {
-                // Breaks before the first child and after the last one do not concern anything outside.
+                // Breaks before the first child and after the last one do not concern anything
+                // outside.
                 breaks.ReplaceBreakValues(CssValueKeyword.Auto, CssValueKeyword.Auto);
             }
 
@@ -176,7 +182,8 @@ internal sealed class LayoutResult
         UnbreakableSize = other.UnbreakableSize;
     }
 
-    // A line of text from an earlier attempt that is now at another place. Nothing but text is around it.
+    // A line of text from an earlier attempt that is now at another place. Nothing but text is
+    // around it.
     public LayoutResult(LineFragment line, ConstraintSpace space, LayoutUnit lineOffset, LayoutUnit blockOffset)
     {
         _fragment = line;

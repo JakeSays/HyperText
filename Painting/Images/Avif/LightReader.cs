@@ -1,11 +1,12 @@
 using System;
 using System.Numerics;
+using HyperText.Layout.Images.Avif;
 using SkiaSharp;
 
 namespace HyperText.Painting.Images.Avif;
 
-// Turns the numbers of a picture into the light that they stand for. The results are red, green and blue of the standard ITU-R BT.2020, and
-// 1 is white.
+// Turns the numbers of a picture into the light that they stand for. The results are red, green and
+// blue of the standard ITU-R BT.2020, and 1 is white.
 internal sealed class LightReader
 {
     // The brightness of white paper in an HDR picture, in candela per square meter
@@ -90,7 +91,8 @@ internal sealed class LightReader
             : (MathF.Exp((signal - C) / A) + B) / UpperScale;
     }
 
-    // A screen in a dark room has more contrast than the original. The standard ITU-R BT.2100 defines this for the function above.
+    // A screen in a dark room has more contrast than the original. The standard ITU-R BT.2100
+    // defines this for the function above.
     private static float FindSurroundingsFactor(Vector3 light)
     {
         const float RedWeight = 0.2627f;

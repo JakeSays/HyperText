@@ -1,5 +1,6 @@
 using System.Numerics;
 using HyperText.Layout.Boxes;
+using HyperText.Layout.Images;
 using HyperText.Painting.Display;
 using SkiaSharp;
 
@@ -10,19 +11,25 @@ internal sealed class BitmapFile : ImageFile
 {
     private readonly BitmapImage _image;
 
-    // Where the first row and the first column of the pixels in the file belong. The image already is upright.
-    private readonly SKEncodedOrigin _origin;
+    // Where the first row and the first column of the pixels in the file belong. The image already
+    // is upright.
+    private readonly PixelOrigin _origin;
 
     public override FrameAnimation? Animation => _image.Animation;
+
+    // The pixel that points at something if the file is for a mouse pointer, otherwise null
+    public Vector2? Hotspot { get; }
 
     public BitmapFile(
         SKImage firstFrame,
         FrameAnimation? animation = null,
         SKImage? jpegFile = null,
-        SKEncodedOrigin origin = SKEncodedOrigin.TopLeft)
+        PixelOrigin origin = PixelOrigin.TopLeft,
+        Vector2? hotspot = null)
     {
         _image = new BitmapImage(firstFrame, animation, jpegFile);
         _origin = origin;
+        Hotspot = hotspot;
     }
 
     // The same image with its first frame only
@@ -34,9 +41,9 @@ internal sealed class BitmapFile : ImageFile
     }
 
     // The same image with the direction that the pixels have in the file
-    public ImageFile WithoutTurn()
+    public override ImageFile WithoutTurn()
     {
-        return _origin is SKEncodedOrigin.TopLeft
+        return _origin is PixelOrigin.TopLeft
             ? this
             : new UnturnedFile(_image, _origin);
     }

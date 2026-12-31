@@ -27,7 +27,8 @@ public sealed class MutationRecord
     public AttributeName? AttributeName { get; }
 
     /// <summary>
-    /// The former text or attribute value. It is null if the observer did not request it, or if the attribute is new.
+    /// The former text or attribute value. It is null if the observer did not request it, or if the
+    /// attribute is new.
     /// </summary>
     public string? OldValue { get; }
 

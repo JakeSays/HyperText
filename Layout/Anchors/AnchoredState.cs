@@ -20,7 +20,8 @@ internal sealed class AnchoredState
     // The direction of the box that the position relates to
     public CssWritingDirection ContainerDirection { get; }
 
-    // Whether neither the box nor its content is visible. This is also the case if the anchor itself is hidden or cut off.
+    // Whether neither the box nor its content is visible. This is also the case if the anchor
+    // itself is hidden or cut off.
     public bool IsHidden => _isRejected
         || (_anchor is not null
             && (_anchor.VisibleArea is null || _anchor.Node.Style.Text.Visibility is not CssValueKeyword.Visible || IsInHiddenBox(_anchor.Node)));
@@ -33,7 +34,8 @@ internal sealed class AnchoredState
         Fallback = fallback;
     }
 
-    // Whether a box that is invisible because of its anchor contains the node, or is the node itself.
+    // Whether a box that is invisible because of its anchor contains the node, or is the node
+    // itself.
     public static bool IsInHiddenBox(LayoutNode node)
     {
         for (var ancestor = node; ancestor is not null; ancestor = ancestor.Parent)

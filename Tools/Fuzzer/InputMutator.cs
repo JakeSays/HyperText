@@ -4,8 +4,8 @@ using System.Text;
 
 namespace HyperText.Fuzzer;
 
-// Changes the bytes of the input at random. All decisions come from the random number generator, so a generator with the
-// same start value produces the same input.
+// Changes the bytes of the input at random. All decisions come from the random number generator, so
+// a generator with the same start value produces the same input.
 internal sealed class InputMutator
 {
     // Large enough to exceed the limits of the parsers, and small enough to run many cases.
@@ -164,7 +164,8 @@ internal sealed class InputMutator
         return start..end;
     }
 
-    // A part can contain others of the same kind. The result is the position after the last character.
+    // A part can contain others of the same kind. The result is the position after the last
+    // character.
     private int FindPartEnd(int position, byte startCharacter, byte endCharacter)
     {
         var depth = 1;

@@ -7,7 +7,7 @@ namespace HyperText.Editing.Tests.Formats;
 
 public sealed class LinkCommandTests
 {
-    private const string Address = "https://a.example/";
+    private const string Uri = "https://a.example/";
 
     [Theory]
     [InlineData("<p>a[b]c</p>", "<p>a<a href=\"https://a.example/\">[b]</a>c</p>")]
@@ -22,9 +22,9 @@ public sealed class LinkCommandTests
     [InlineData("<p><a href=\"x\">a[]b</a>c</p>", "<p><a href=\"https://a.example/\">a[]b</a>c</p>")]
     [InlineData("<p>a[]b</p>", "<p>a<a href=\"https://a.example/\">https://a.example/[]</a>b</p>")]
     [InlineData("<p>a[<img src=\"x\">]</p>", "<p>a<a href=\"https://a.example/\">[<img src=\"x\">]</a></p>")]
-    public void SetsAddress(string markup, string expected)
+    public void SetsUri(string markup, string expected)
     {
-        EditedMessage.Check(markup, expected, EditCommands.SetLink(Address));
+        EditedMessage.Check(markup, expected, EditCommands.SetLink(Uri));
     }
 
     [Theory]
@@ -37,9 +37,9 @@ public sealed class LinkCommandTests
     // The same text keeps its formats.
     [InlineData("<p>[x <b>y</b>]</p>", "<p><a href=\"https://a.example/\">[x <b>y]</b></a></p>")]
     [InlineData("<p><a href=\"x\">x <b>[]y</b></a></p>", "<p><a href=\"https://a.example/\">x <b>[]y</b></a></p>")]
-    public void SetsAddressAndText(string markup, string expected)
+    public void SetsUriAndText(string markup, string expected)
     {
-        EditedMessage.Check(markup, expected, EditCommands.SetLink(Address, "x y"));
+        EditedMessage.Check(markup, expected, EditCommands.SetLink(Uri, "x y"));
     }
 
     [Theory]
@@ -70,7 +70,7 @@ public sealed class LinkCommandTests
         EditedMessage.Check(
             "<p>a[]</p>",
             "<p>a<a href=\"https://a.example/\">b</a>c[]</p>",
-            EditCommands.SetLink(Address, "b"),
+            EditCommands.SetLink(Uri, "b"),
             EditCommands.InsertText("c"));
     }
 
@@ -90,9 +90,9 @@ public sealed class LinkCommandTests
     [InlineData("java\tscript:alert(1)", "https://java\tscript:alert(1)")]
     [InlineData("data:text/html,a", null)]
     [InlineData(" ", null)]
-    public void AddressesGetTheirProtocol(string address, string? expected)
+    public void UrisGetTheirProtocol(string uri, string? expected)
     {
-        Assert.Equal(expected, LinkAddress.Complete(address));
+        Assert.Equal(expected, LinkUri.Complete(uri));
     }
 
     [Fact]

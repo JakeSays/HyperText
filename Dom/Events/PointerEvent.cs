@@ -5,7 +5,9 @@ namespace HyperText.Dom.Events;
 /// <summary>An event of a mouse, a pen or a finger.</summary>
 public class PointerEvent : MouseEvent
 {
-    /// <summary>The number of the pointer, which stays the same while the pointer is active.</summary>
+    /// <summary>
+    /// The number of the pointer, which stays the same while the pointer is active.
+    /// </summary>
     public int PointerId { get; private set; }
 
     /// <summary>The width of the contact area.</summary>
@@ -35,7 +37,10 @@ public class PointerEvent : MouseEvent
     /// <summary>The direction of the pen seen from above in radians.</summary>
     public double AzimuthAngle { get; private set; }
 
-    /// <summary>The kind of pointer: <c>mouse</c>, <c>pen</c>, <c>touch</c>, or an empty string if it is unknown.</summary>
+    /// <summary>
+    /// The kind of pointer: <c>mouse</c>, <c>pen</c>, <c>touch</c>, or an empty string if it is
+    /// unknown.
+    /// </summary>
     public string PointerType { get; private set; } = "";
 
     /// <summary>Whether this is the first of several pointers of the same kind.</summary>

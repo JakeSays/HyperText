@@ -1,7 +1,8 @@
 using System;
 using System.Numerics;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Paths;
 using HyperText.Painting.Display;
-using HyperText.Painting.Geometry;
 using SkiaSharp;
 
 namespace HyperText.Painting.Skia;
@@ -120,7 +121,8 @@ internal static class SkiaConversions
         };
     }
 
-    // Draws a part of an image, but not the pixels around it. Skia would otherwise mix them with those at the edges.
+    // Draws a part of an image, but not the pixels around it. Skia would otherwise mix them with
+    // those at the edges.
     public static void DrawPart(this SKCanvas canvas, SKImage image, PaintRect source, PaintRect destination, bool isPixelated, SKPaint? paint = null)
     {
         var sampling = GetSampling(isPixelated);

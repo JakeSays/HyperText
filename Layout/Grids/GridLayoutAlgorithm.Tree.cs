@@ -14,7 +14,8 @@ namespace HyperText.Layout.Grids;
 // Finds the places of the items in a grid and in all of its subgrids.
 internal sealed partial class GridLayoutAlgorithm
 {
-    // The children in the order of the property "order". The absolute ones are not a part of the layout.
+    // The children in the order of the property "order". The absolute ones are not a part of the
+    // layout.
     private List<LayoutBox> FindChildren(List<LayoutBox>? absoluteBoxes)
     {
         var children = new List<LayoutBox>();
@@ -46,7 +47,8 @@ internal sealed partial class GridLayoutAlgorithm
             : children;
     }
 
-    // The items of this grid. Those of a subgrid do not change the size of the tracks that the subgrid inherits.
+    // The items of this grid. Those of a subgrid do not change the size of the tracks that the
+    // subgrid inherits.
     private List<GridItem> CreateItems(List<LayoutBox> children, GridPlacement placement)
     {
         var sizesColumns = placement.Lines.FindSubgridSize(GridAxis.Columns) is null;
@@ -86,7 +88,8 @@ internal sealed partial class GridLayoutAlgorithm
             return node;
         }
 
-        // The number of lines with a name in a subgrid depends on its tracks here, so they have to exist before the items in it.
+        // The number of lines with a name in a subgrid depends on its tracks here, so they have to
+        // exist before the items in it.
         CreateSets(node, subgrid, GridAxis.Columns);
         CreateSets(node, subgrid, GridAxis.Rows);
         node.Tracks.FindSizingTracks(GridAxis.Columns)?.PlaceDefiniteSets();
@@ -118,8 +121,8 @@ internal sealed partial class GridLayoutAlgorithm
         return node;
     }
 
-    // Adds the items of all subgrids that can change the size of the tracks here. The list grows while the loop is running, because a subgrid
-    // can contain another one.
+    // Adds the items of all subgrids that can change the size of the tracks here. The list grows
+    // while the loop is running, because a subgrid can contain another one.
     private void AddItemsOfSubgrids(GridSizingNode node)
     {
         for (var i = 0; i < node.AllItems.Count; i++)
@@ -142,7 +145,8 @@ internal sealed partial class GridLayoutAlgorithm
         }
     }
 
-    // Divides the tracks at the edges of all items. A subgrid inherits the tracks of the grid around it.
+    // Divides the tracks at the edges of all items. A subgrid inherits the tracks of the grid
+    // around it.
     private void CreateTracks(GridSizingNode node)
     {
         if (node.Placement.Lines.FindSubgridSize(GridAxis.Columns) is null)
@@ -201,7 +205,8 @@ internal sealed partial class GridLayoutAlgorithm
         return placement;
     }
 
-    // How often the tracks of "repeat(auto-fill, …)" fit into the grid. The last argument is the number of tracks that a subgrid inherits.
+    // How often the tracks of "repeat(auto-fill, …)" fit into the grid. The last argument is the
+    // number of tracks that a subgrid inherits.
     private int FindRepetitions(GridAxis axis, int? subgridSize)
     {
         var tracks = _style.GetTracks(axis);

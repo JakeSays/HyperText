@@ -1,9 +1,11 @@
 using System.Collections.Immutable;
 using System.Numerics;
+using HyperText.Layout.Gradients;
 
 namespace HyperText.Painting.Display;
 
-// A gradient between two circles. With different scales for the width and the height, they become ellipses.
+// A gradient between two circles. With different scales for the width and the height, they become
+// ellipses.
 internal sealed class RadialGradientFill : GradientFill
 {
     public Vector2 StartCenter { get; }

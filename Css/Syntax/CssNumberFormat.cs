@@ -28,7 +28,8 @@ internal static class CssNumberFormat
             return;
         }
 
-        // The scientific format of .NET does not have a shortest form, but the usual one contains the same digits.
+        // The scientific format of .NET does not have a shortest form, but the usual one contains
+        // the same digits.
         var text = double.Abs(number).ToString("R", CultureInfo.InvariantCulture);
         Span<char> digits = stackalloc char[MaximumDigitCount];
         ReadDigits(text, digits, out var digitCount, out var pointPosition);
@@ -36,8 +37,9 @@ internal static class CssNumberFormat
         AppendDigits(output, digits[..digitCount], pointPosition, pointPosition is > MaximumPlainPosition or <= MinimumPlainPosition);
     }
 
-    // Appends the number with a limited count of digits, as "%g" does in C, for example "1e+10" and "1.5e-05". A number in the
-    // middle of two possible results becomes the one whose last digit is even.
+    // Appends the number with a limited count of digits, as "%g" does in C, for example "1e+10" and
+    // "1.5e-05". A number in the middle of two possible results becomes the one whose last digit is
+    // even.
     public static void AppendGeneral(StringBuilder output, double number, int digitCount)
     {
         if (number == 0)
@@ -67,9 +69,9 @@ internal static class CssNumberFormat
         output.Append(CultureInfo.InvariantCulture, $"e{exponent:+00;-00}");
     }
 
-    // Appends the number with a limited count of digits, as "toPrecision" does in JavaScript. A number in the middle of two
-    // possible results becomes the larger one. Zeros at the end of a fraction disappear. Chromium has this format for colors
-    // and tokens.
+    // Appends the number with a limited count of digits, as "toPrecision" does in JavaScript. A
+    // number in the middle of two possible results becomes the larger one. Zeros at the end of a
+    // fraction disappear. Chromium has this format for colors and tokens.
     public static void AppendRounded(StringBuilder output, double number, int digitCount)
     {
         if (number == 0)

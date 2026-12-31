@@ -18,8 +18,8 @@ internal sealed class RunningTransition
 
     public SubstitutedText? SecondText { get; }
 
-    // If a transition goes back to its start before it is finished, the way back is shorter as well. These two are the value that a way back
-    // leads to, and the part of the usual time.
+    // If a transition goes back to its start before it is finished, the way back is shorter as
+    // well. These two are the value that a way back leads to, and the part of the usual time.
     public AnimatedValue? ReversedValue { get; }
 
     public double ReversedPart { get; }

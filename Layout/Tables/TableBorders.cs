@@ -15,10 +15,11 @@ using HyperText.Style;
 
 namespace HyperText.Layout.Tables;
 
-// The borders of a table and its cells. With "border-collapse: collapse", neighbors share one border, and the class finds out
-// whose border it is.
+// The borders of a table and its cells. With "border-collapse: collapse", neighbors share one
+// border, and the class finds out whose border it is.
 //
-// The edges are in rows. Each row has two entries for a column: the edge at the start of the cell, and the edge above it.
+// The edges are in rows. Each row has two entries for a column: the edge at the start of the cell,
+// and the edge above it.
 internal sealed class TableBorders
 {
     private readonly CssWritingDirection _direction;
@@ -61,8 +62,9 @@ internal sealed class TableBorders
             : default;
     }
 
-    // The borders of a cell in the direction of the table. Chromium does not convert the borders of a single cell, so the left
-    // and the right one change their places if the cell has another direction.
+    // The borders of a cell in the direction of the table. Chromium does not convert the borders of
+    // a single cell, so the left and the right one change their places if the cell has another
+    // direction.
     public BoxStrut GetCellBorders(LayoutTableCell cell, int row, int column, int section)
     {
         return IsCollapsed
@@ -70,7 +72,8 @@ internal sealed class TableBorders
             : cell.Style.Direction.ToLogical(cell.Style.Borders);
     }
 
-    // Adds the borders of all boxes, from the innermost to the outermost. The first one wins if two borders are equal.
+    // Adds the borders of all boxes, from the innermost to the outermost. The first one wins if two
+    // borders are equal.
     private void Collapse(LayoutTable table)
     {
         var grid = table.Grid;
@@ -322,8 +325,9 @@ internal sealed class TableBorders
         }
     }
 
-    // One more row and column are necessary for the edges at the end. The size matters for the result: if a table only has a
-    // border at its start, Chromium does not add a column for the end, and finds the border of the next row there.
+    // One more row and column are necessary for the edges at the end. The size matters for the
+    // result: if a table only has a border at its start, Chromium does not add a column for the
+    // end, and finds the border of the next row there.
     private void EnsureEdges(int lastRow, int lastColumn)
     {
         var edgesPerRow = Math.Max((lastColumn + 2) * 2, EdgesPerRow);

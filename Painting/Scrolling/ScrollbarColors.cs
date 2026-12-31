@@ -13,10 +13,12 @@ using HyperText.Style.Values;
 
 namespace HyperText.Painting.Scrolling;
 
-// The colors of a scroll bar of the theme. A page can choose some of them with the property "scrollbar-color".
+// The colors of a scroll bar of the theme. A page can choose some of them with the property
+// "scrollbar-color".
 internal sealed class ScrollbarColors
 {
-    // The contrast between the usual color of a part and the one under the mouse, and the contrast of both with the color behind them
+    // The contrast between the usual color of a part and the one under the mouse, and the contrast
+    // of both with the color behind them
     private const float StateContrast = 1.8f;
     private const float VisibleContrast = 3;
 
@@ -30,7 +32,8 @@ internal sealed class ScrollbarColors
     private static readonly PaintColor DarkThinThumb = Create(0x8BFFFFFF);
     private static readonly PaintColor DarkestColor = Create(0xFF202124);
 
-    // The color behind the thumb and the arrows, which also fills the corner between two scroll bars
+    // The color behind the thumb and the arrows, which also fills the corner between two scroll
+    // bars
     public PaintColor Track { get; }
 
     // The color of the thumb and of the arrows
@@ -75,7 +78,8 @@ internal sealed class ScrollbarColors
         return PaintColor.Create(CssColor.CreateFromBytes(color));
     }
 
-    // Mixes a color with white or with a very dark one, but only as much as is necessary for the contrast.
+    // Mixes a color with white or with a very dark one, but only as much as is necessary for the
+    // contrast.
     private static PaintColor Contrast(PaintColor color, PaintColor background, float contrast)
     {
         const int StepCount = 8;

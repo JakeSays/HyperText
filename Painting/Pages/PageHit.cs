@@ -5,8 +5,8 @@ using HyperText.Layout.Boxes;
 using HyperText.Layout.Fragments;
 using HyperText.Layout.Geometry;
 using HyperText.Layout.Positions;
+using HyperText.Layout.Svg;
 using HyperText.Painting.Scrolling;
-using HyperText.Painting.Svg;
 using HyperText.Style;
 
 namespace HyperText.Painting.Pages;
@@ -28,7 +28,8 @@ internal readonly struct PageHit
     // The style of what is at the point, for example with the shape of the mouse pointer
     public ComputedStyle Style { get; }
 
-    // How close the box is to the user, if it shares its space with others. The largest number is in front.
+    // How close the box is to the user, if it shares its space with others. The largest number is
+    // in front.
     public float Depth { get; }
 
     // The scroll bar of the box at the point, or null
@@ -108,7 +109,8 @@ internal readonly struct PageHit
         return new PageHit(Node, Box, Point, _element, Style, Depth, Scrollbar, true);
     }
 
-    // The closest position in the texts of an SVG image. The result is null if the image does not contain any, or if the point is somewhere else.
+    // The closest position in the texts of an SVG image. The result is null if the image does not
+    // contain any, or if the point is somewhere else.
     public DomPosition? FindPositionInDrawing(SvgScene shapes)
     {
         if (Box is not { Node: LayoutReplaced { Source: SvgRootElement svg } })
@@ -120,7 +122,8 @@ internal readonly struct PageHit
         return SvgPositionFinder.Find(shapes, svg, Point - new Vector2(distance.Left.ToSingle(), distance.Top.ToSingle()));
     }
 
-    // The closest position in the document, or null if the page is empty. An SVG image counts as a single character.
+    // The closest position in the document, or null if the page is empty. An SVG image counts as a
+    // single character.
     public DomPosition? FindPosition()
     {
         var point = new PhysicalOffset(LayoutUnit.FromPixels(Point.X), LayoutUnit.FromPixels(Point.Y));

@@ -7,8 +7,8 @@ using HyperText.Dom;
 
 namespace HyperText.Editing.Formats;
 
-// Changes single properties in the "style" attribute of an element. All other properties stay exactly as they are, also those
-// that only other applications understand.
+// Changes single properties in the "style" attribute of an element. All other properties stay
+// exactly as they are, also those that only other applications understand.
 internal static class StyleText
 {
     private const char Separator = ';';
@@ -37,7 +37,8 @@ internal static class StyleText
         return Split(element.GetAttribute(HtmlAttribute.Style) ?? "").Exists(declaration => HasName(declaration, property) || Includes(declaration, property));
     }
 
-    // The declarations that only other applications understand, for example "mso-line-height-rule: exactly" for Outlook
+    // The declarations that only other applications understand, for example "mso-line-height-rule:
+    // exactly" for Outlook
     public static List<string> FindUnknown(Element element)
     {
         const string CustomPrefix = "--";
@@ -73,7 +74,8 @@ internal static class StyleText
         var shorthandIndex = declarations.FindLastIndex(declaration => Includes(declaration, property));
         if (shorthandIndex >= 0 && (value is null || index >= 0))
         {
-            // The property can only change alone if the parts of the shorthand are declarations of their own.
+            // The property can only change alone if the parts of the shorthand are declarations of
+            // their own.
             declarations = ReplaceShorthands(declarations, property);
             index = declarations.FindIndex(declaration => HasName(declaration, property));
         }
@@ -102,8 +104,8 @@ internal static class StyleText
         }
     }
 
-    // Sets a property for a purpose. A quote can have style sheets with rules that win against a normal declaration, and then this one gets
-    // the highest priority.
+    // Sets a property for a purpose. A quote can have style sheets with rules that win against a
+    // normal declaration, and then this one gets the highest priority.
     public static void Force(Element element, string property, string value, Func<bool> hasEffect)
     {
         const string Priority = " !important";
@@ -121,7 +123,8 @@ internal static class StyleText
         }
     }
 
-    // Sets a shorthand such as "border", and removes everything that it replaces. The new declaration is the last one.
+    // Sets a shorthand such as "border", and removes everything that it replaces. The new
+    // declaration is the last one.
     public static void SetShorthand(Element element, string shorthand, string value)
     {
         var declarations = Split(element.GetAttribute(HtmlAttribute.Style) ?? "");
@@ -196,7 +199,8 @@ internal static class StyleText
 
             foreach (var part in new CssRuleParser(declaration, Context).ReadInlineStyle())
             {
-                // A shorthand also sets everything that it does not mention. For most of these properties, nothing else would set them.
+                // A shorthand also sets everything that it does not mention. For most of these
+                // properties, nothing else would set them.
                 var isInitial = part.Value.ToString() == CssInitialValues.GetValue(part.Property).ToString();
                 if (!isInitial || part.Property is CssPropertyId.FontStyle or CssPropertyId.FontWeight or CssPropertyId.LineHeight)
                 {
@@ -208,7 +212,7 @@ internal static class StyleText
         return result;
     }
 
-    // A semicolon in quotes or parentheses is a part of the value, for example in an address.
+    // A semicolon in quotes or parentheses is a part of the value, for example in a URI.
     private static List<string> Split(string text)
     {
         var declarations = new List<string>();

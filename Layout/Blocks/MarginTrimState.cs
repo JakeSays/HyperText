@@ -10,8 +10,9 @@ using HyperText.Style;
 
 namespace HyperText.Layout.Blocks;
 
-// Removes the margins of the content at the start and at the end of a block, because of the property "margin-trim". Nobody knows in advance which child is the last
-// one that is not empty. So if there are margins after it, the block starts over.
+// Removes the margins of the content at the start and at the end of a block, because of the
+// property "margin-trim". Nobody knows in advance which child is the last one that is not empty. So
+// if there are margins after it, the block starts over.
 internal struct MarginTrimState
 {
     private readonly bool _trimsStart;
@@ -20,7 +21,8 @@ internal struct MarginTrimState
     // The margins before the block, which stay as they are
     private MarginStrut _outerMargins;
 
-    // The last child that is not empty, or null for a line. All margins after it are at the end of the block.
+    // The last child that is not empty, or null for a line. All margins after it are at the end of
+    // the block.
     private LayoutBox? _lastChild;
     private bool _hasLastChild;
 
@@ -62,7 +64,8 @@ internal struct MarginTrimState
         return margins;
     }
 
-    // Whether margins at the end of a child are at the end of this block as well. The child is null for a line.
+    // Whether margins at the end of a child are at the end of this block as well. The child is null
+    // for a line.
     public readonly bool ContainsEnd(LayoutBox? child)
     {
         return _isRepeated && (IsAtEnd || child == _lastChild);
@@ -92,7 +95,8 @@ internal struct MarginTrimState
         return default;
     }
 
-    // Finds the margins that leave the block at its end. The result is false if the layout has to start over. An ancestor can also demand that there are none.
+    // Finds the margins that leave the block at its end. The result is false if the layout has to
+    // start over. An ancestor can also demand that there are none.
     public readonly bool Finish(ref MarginStrut margins)
     {
         if (!IsActive)
@@ -118,7 +122,8 @@ internal struct MarginTrimState
         return true;
     }
 
-    // Whether the layout has to start over because margins would leave the block at the end of an ancestor.
+    // Whether the layout has to start over because margins would leave the block at the end of an
+    // ancestor.
     public readonly bool HasUnexpectedMargins(MarginStrut margins)
     {
         return !_isRepeated && !margins.IsEmpty;

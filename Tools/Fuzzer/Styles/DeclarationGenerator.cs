@@ -18,8 +18,8 @@ internal sealed class DeclarationGenerator
 
     private static readonly CssParserContext Context = new(true, false, new CssParserOptions());
 
-    // The words that each property supports, as soon as a case needs them. Two threads can find them at the same time, but the result is
-    // the same.
+    // The words that each property supports, as soon as a case needs them. Two threads can find
+    // them at the same time, but the result is the same.
     private readonly string[]?[] _words = new string[CssProperties.Count][];
 
     public byte[] Create(Random random)

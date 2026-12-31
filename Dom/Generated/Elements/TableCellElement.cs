@@ -1,4 +1,5 @@
-// CodeGenerator produced this file from html.idl and ElementClasses.txt. Change them and run the tool again.
+// CodeGenerator produced this file from html.idl and ElementClasses.txt. Change them and run the
+// tool again.
 
 namespace HyperText.Dom.Elements;
 
@@ -6,7 +7,8 @@ namespace HyperText.Dom.Elements;
 public sealed partial class TableCellElement : HtmlElement
 {
     /// <summary>
-    /// The number in the <c>colspan</c> attribute, from 1 to 1000. If this is missing or not valid, the value is 1.
+    /// The number in the <c>colspan</c> attribute, from 1 to 1000. If this is missing or not valid,
+    /// the value is 1.
     /// </summary>
     public int ColumnSpan
     {
@@ -15,7 +17,8 @@ public sealed partial class TableCellElement : HtmlElement
     }
 
     /// <summary>
-    /// The number in the <c>rowspan</c> attribute, from 0 to 65534. If this is missing or not valid, the value is 1.
+    /// The number in the <c>rowspan</c> attribute, from 0 to 65534. If this is missing or not
+    /// valid, the value is 1.
     /// </summary>
     public int RowSpan
     {
@@ -31,8 +34,8 @@ public sealed partial class TableCellElement : HtmlElement
     }
 
     /// <summary>
-    /// The keyword in the <c>scope</c> attribute: <c>row</c>, <c>col</c>, <c>rowgroup</c> or <c>colgroup</c>. This is
-    /// an empty string if the attribute is missing or has another value.
+    /// The keyword in the <c>scope</c> attribute: <c>row</c>, <c>col</c>, <c>rowgroup</c> or
+    /// <c>colgroup</c>. This is an empty string if the attribute is missing or has another value.
     /// </summary>
     public string Scope
     {

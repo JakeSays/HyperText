@@ -10,7 +10,8 @@ internal sealed class StyleScope
     // The scope around this one.
     public StyleScope? Outer { get; }
 
-    // The selectors for the root of the scope. If they are null, the root is the parent of the "<style>" element.
+    // The selectors for the root of the scope. If they are null, the root is the parent of the
+    // "<style>" element.
     public CssSelectorList? Start { get; }
 
     public CssSelectorList? End { get; }

@@ -1,4 +1,5 @@
-// CodeGenerator produced this file from SVG.idl and ElementClasses.txt. Change them and run the tool again.
+// CodeGenerator produced this file from SVG.idl and ElementClasses.txt. Change them and run the
+// tool again.
 
 namespace HyperText.Dom.Svg;
 
@@ -6,7 +7,8 @@ namespace HyperText.Dom.Svg;
 public sealed partial class SvgTextPathElement : SvgTextContentElement
 {
     /// <summary>
-    /// The length in the <c>startOffset</c> attribute. If this is missing or not valid, the value is <c>0</c>.
+    /// The length in the <c>startOffset</c> attribute. If this is missing or not valid, the value
+    /// is <c>0</c>.
     /// </summary>
     public SvgLength StartOffset
     {
@@ -15,7 +17,8 @@ public sealed partial class SvgTextPathElement : SvgTextContentElement
     }
 
     /// <summary>
-    /// The keyword in the <c>method</c> attribute. If this is missing or not valid, the value is <c>align</c>.
+    /// The keyword in the <c>method</c> attribute. If this is missing or not valid, the value is
+    /// <c>align</c>.
     /// </summary>
     public SvgTextPathMethod Method
     {
@@ -24,7 +27,8 @@ public sealed partial class SvgTextPathElement : SvgTextContentElement
     }
 
     /// <summary>
-    /// The keyword in the <c>spacing</c> attribute. If this is missing or not valid, the value is <c>exact</c>.
+    /// The keyword in the <c>spacing</c> attribute. If this is missing or not valid, the value is
+    /// <c>exact</c>.
     /// </summary>
     public SvgTextPathSpacing Spacing
     {
@@ -33,7 +37,8 @@ public sealed partial class SvgTextPathElement : SvgTextContentElement
     }
 
     /// <summary>
-    /// The keyword in the <c>side</c> attribute. If this is missing or not valid, the value is <c>left</c>.
+    /// The keyword in the <c>side</c> attribute. If this is missing or not valid, the value is
+    /// <c>left</c>.
     /// </summary>
     public SvgTextPathSide Side
     {
@@ -41,7 +46,9 @@ public sealed partial class SvgTextPathElement : SvgTextContentElement
         set => SetKeyword("side", SvgKeywords.TextPathSide, value);
     }
 
-    /// <summary>The text of the <c>href</c> or <c>xlink:href</c> attribute, or an empty string.</summary>
+    /// <summary>
+    /// The text of the <c>href</c> or <c>xlink:href</c> attribute, or an empty string.
+    /// </summary>
     public string Href
     {
         get => LinkText ?? "";

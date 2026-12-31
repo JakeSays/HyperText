@@ -17,7 +17,8 @@ internal static class TransferFunctions
 {
     private const int ValueCount = 256;
 
-    // The table replaces each value of a channel. If the element is missing, the values stay as they are.
+    // The table replaces each value of a channel. If the element is missing, the values stay as
+    // they are.
     public static ImmutableArray<byte> CreateTable(SvgTransferFunctionElement? element)
     {
         var table = ImmutableArray.CreateBuilder<byte>(ValueCount);

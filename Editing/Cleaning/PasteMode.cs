@@ -7,8 +7,8 @@ public enum PasteMode
     KeepFormatting,
 
     /// <summary>
-    /// Bold and italic text, links, lists, headings, tables and images. The font, its size and its color are those of the text at the
-    /// caret.
+    /// Bold and italic text, links, lists, headings, tables and images. The font, its size and its
+    /// color are those of the text at the caret.
     /// </summary>
     MatchDestination,
 

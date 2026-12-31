@@ -17,7 +17,8 @@ using HyperText.Style;
 
 namespace HyperText.Layout.Inline;
 
-// Collects the inline content of a block in one text, and removes the spaces that the style collapses.
+// Collects the inline content of a block in one text, and removes the spaces that the style
+// collapses.
 internal sealed class InlineItemsBuilder
 {
     // Stands for a box in the text.
@@ -58,7 +59,8 @@ internal sealed class InlineItemsBuilder
 
     public string Text => _text.ToString();
 
-    // Whether nothing but floating and absolute boxes is in the block. Then, the block does not have lines.
+    // Whether nothing but floating and absolute boxes is in the block. Then, the block does not
+    // have lines.
     public bool IsBlockLevel { get; private set; } = true;
 
     public bool HasFloats { get; private set; }
@@ -80,7 +82,8 @@ internal sealed class InlineItemsBuilder
     // Whether the content has ruby elements, even if they lack annotations.
     public bool HasRuby { get; private set; }
 
-    // Whether a line break in the text only results in a space, as in ruby text. See https://drafts.csswg.org/css-ruby/#anon-gen-unbreak.
+    // Whether a line break in the text only results in a space, as in ruby text. See
+    // https://drafts.csswg.org/css-ruby/#anon-gen-unbreak.
     private bool IgnoresLineBreaks => _isCombinedText || _rubyDepth > 0;
 
     // The map also collects where the characters come from. The layout does not need this.
@@ -113,7 +116,7 @@ internal sealed class InlineItemsBuilder
         return character is '\n' or '\t' or '\r' or '\f' or ZeroWidthNonJoiner;
     }
 
-    // Finds the end of the spaces. The result tells whether a line break is among them.
+    // Finds the end of the spaces. The result is true if a line break is among them.
     private static bool SkipSpaces(ReadOnlySpan<char> text, ref int index)
     {
         var hasNewline = false;
@@ -718,7 +721,8 @@ internal sealed class InlineItemsBuilder
         }
     }
 
-    // Each annotation ends a column. Another one starts right away, and disappears again if the ruby element does not have more content.
+    // Each annotation ends a column. Another one starts right away, and disappears again if the
+    // ruby element does not have more content.
     private void ExitAnnotation(LayoutInline annotation)
     {
         _rubyDepth--;

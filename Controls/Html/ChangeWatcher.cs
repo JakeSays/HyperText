@@ -3,7 +3,8 @@ using HyperText.Dom;
 
 namespace HyperText.Controls.Html;
 
-// Reports every change of a document together with the node where it happened, or null if the focus has moved.
+// Reports every change of a document together with the node where it happened, or null if the focus
+// has moved.
 internal sealed class ChangeWatcher : DocumentObserver
 {
     private readonly Action<Node?> _report;

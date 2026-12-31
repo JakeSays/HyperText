@@ -20,7 +20,8 @@ using HyperText.Layout.Text;
 
 namespace HyperText.Layout.Inline;
 
-// Lays out one line: finds a place beside the floating boxes, fills it with content, and aligns the content.
+// Lays out one line: finds a place beside the floating boxes, fills it with content, and aligns the
+// content.
 internal sealed class LineLayoutAlgorithm
 {
     private readonly InlineContent _content;
@@ -90,7 +91,8 @@ internal sealed class LineLayoutAlgorithm
             && _space.ExclusionSpace.GetFullClearance() <= StartOffset;
     }
 
-    // Whether the line does not contain anything that could look different in a column with another height.
+    // Whether the line does not contain anything that could look different in a column with another
+    // height.
     private bool IsOnlyText(LayoutResult result)
     {
         return result is { Status: LayoutStatus.Success, SpaceShortage: null, ClearanceAfterLine: null, IsPushedByFloats: false }
@@ -119,7 +121,8 @@ internal sealed class LineLayoutAlgorithm
             isPushedByFloats = true;
         }
 
-        // The line goes down until it fits beside the floating boxes. The last area always has the full width.
+        // The line goes down until it fits beside the floating boxes. The last area always has the
+        // full width.
         var origin = new FlowOffset(_space.FlowOffset.Line, blockOffset);
         var areas = exclusionSpace.FindOpportunities(origin, _space.AvailableSize.Inline, _isRightToLeft);
         var place = new LinePlace(_space, areas);
@@ -195,8 +198,8 @@ internal sealed class LineLayoutAlgorithm
         throw new InvalidOperationException("The last area always has the full width.");
     }
 
-    // The first line of a block with a large first letter is below the letter of an earlier block. For all other blocks, the property "clear" has the
-    // same effect.
+    // The first line of a block with a large first letter is below the letter of an earlier block.
+    // For all other blocks, the property "clear" has the same effect.
     private LayoutUnit FindInitialLetterClearance()
     {
         var sides = _content.HasInitialLetter
@@ -315,7 +318,8 @@ internal sealed class LineLayoutAlgorithm
         }
     }
 
-    // Finds the floating boxes and blocks that continue on the next page while the text goes on here.
+    // Finds the floating boxes and blocks that continue on the next page while the text goes on
+    // here.
     private void AddParallelTokens(LineInfo line)
     {
         foreach (var part in line.Parts)
@@ -333,7 +337,8 @@ internal sealed class LineLayoutAlgorithm
         }
     }
 
-    // The attribute "clear" of the element "br". Returns false if the floating box continues on the next page.
+    // The attribute "clear" of the element "br". Returns false if the floating box continues on the
+    // next page.
     private bool AddClearanceAfterLine(LineInfo line)
     {
         if (line.Parts.Count == 0 || line.Parts[^1].Item is not { Node: LayoutText { Kind: LayoutTextKind.LineBreak } } lineBreak)
@@ -349,7 +354,10 @@ internal sealed class LineLayoutAlgorithm
 
         var end = _builder.LineBlockOffset!.Value + _builder.LineHeight - (_builder.EndTrim ?? LayoutUnit.Zero);
         _builder.ClearanceAfterLine = (_builder.ExclusionSpace.GetClearance(sides) - end).ClampNegativeToZero();
-        return !_builder.ExclusionSpace.NeedsClearancePastPage(sides);
+
+        // The next page does not matter in a box that cannot break, for example with "contain:
+        // size".
+        return _space.Fragmentainer is null || !_builder.ExclusionSpace.NeedsClearancePastPage(sides);
     }
 
     private PlacedFloat PlaceFloat(LayoutBox box, LayoutUnit blockOffset, ref ExclusionSpace exclusionSpace)
@@ -357,7 +365,8 @@ internal sealed class LineLayoutAlgorithm
         return LineBreaker.CreateFloatPlacement(_block, box, _space, blockOffset).Place(ref exclusionSpace);
     }
 
-    // Floating boxes before any text get their place first, because they reduce the room for the line.
+    // Floating boxes before any text get their place first, because they reduce the room for the
+    // line.
     private LeadingFloats PlaceLeadingFloats(ref ExclusionSpace exclusionSpace)
     {
         if (_context.Start is { IsInParallelFlow: true } or { Ruby: not null })
@@ -568,8 +577,9 @@ internal sealed class LineLayoutAlgorithm
         _builder.MayHaveDescendantAboveStart |= result.Fragment.MayHaveDescendantAboveStart;
     }
 
-    // Finds the places of all annotations and emphasis marks. The result is the distance that the line has to move down because of them, or up if the
-    // annotations of the line before can use free space of this one.
+    // Finds the places of all annotations and emphasis marks. The result is the distance that the
+    // line has to move down because of them, or up if the annotations of the line before can use
+    // free space of this one.
     private LayoutUnit PlaceAnnotations(LineInfo line, LayoutUnit inlineSize, LineMetrics metrics)
     {
         var children = _builder.Children;
@@ -594,7 +604,8 @@ internal sealed class LineLayoutAlgorithm
             ? room.SpaceBelow
             : LayoutUnit.Zero;
 
-        // The space at the end of the line before, or the overflow of its annotations as a negative number
+        // The space at the end of the line before, or the overflow of its annotations as a negative
+        // number
         var previousSpace = _space.AnnotationSpace;
         if (previousSpace < LayoutUnit.Zero && !room.SpaceAbove.IsZero)
         {
@@ -606,7 +617,8 @@ internal sealed class LineLayoutAlgorithm
             : room.OverflowAbove;
     }
 
-    // Applies the property "text-box-trim". The line itself keeps its height, but starts earlier, and the block ends before the end of the line.
+    // Applies the property "text-box-trim". The line itself keeps its height, but starts earlier,
+    // and the block ends before the end of the line.
     private void TrimEdges(LineInfo line, bool isClamped)
     {
         var requested = _space.TextBoxTrims;
@@ -635,7 +647,8 @@ internal sealed class LineLayoutAlgorithm
         var hasFlippedLines = _space.Direction.HasFlippedLines;
         if (trims.HasFlag(TextBoxTrims.Start))
         {
-            // The place of the first letters is more important than the room for a large one, or for annotations.
+            // The place of the first letters is more important than the room for a large one, or
+            // for annotations.
             line.InitialLetterAdjustment = LayoutUnit.Zero;
             line.AnnotationAdjustment = LayoutUnit.Zero;
             _builder.LineBlockOffset -= hasFlippedLines

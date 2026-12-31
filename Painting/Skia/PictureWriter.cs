@@ -4,7 +4,8 @@ using SkiaSharp;
 
 namespace HyperText.Painting.Skia;
 
-// Creates pictures of a page in memory. The caller draws into a canvas whose origin is the corner of the page.
+// Creates pictures of a page in memory. The caller draws into a canvas whose origin is the corner
+// of the page.
 internal static class PictureWriter
 {
     private const int BytesPerPixel = 4;

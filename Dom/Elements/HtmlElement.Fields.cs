@@ -45,7 +45,8 @@ public partial class HtmlElement
         }
     }
 
-    // Tells the listeners that the value is wrong. The result is true if one of them handled that already.
+    // Notifies the listeners that the value is wrong. The result is true if one of them handled
+    // that already.
     internal bool SendInvalidEvent()
     {
         var options = new EventOptions
@@ -55,12 +56,13 @@ public partial class HtmlElement
         return !DispatchTrustedEvent(new Event("invalid", options));
     }
 
-    // The address in an attribute of a form or a button. If this is missing, the form goes to the document itself.
-    private protected string GetSubmissionAddress(HtmlAttribute attribute)
+    // The URI in an attribute of a form or a button. If this is missing, the form goes to the
+    // document itself.
+    private protected string GetSubmissionUri(HtmlAttribute attribute)
     {
         return string.IsNullOrEmpty(GetAttribute(attribute))
-            ? Document.Address
-            : GetAddress(attribute);
+            ? Document.Uri
+            : GetUri(attribute);
     }
 
     internal NodeList GetLabels()

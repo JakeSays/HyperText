@@ -16,8 +16,8 @@ using HyperText.Style.Values;
 
 namespace HyperText.Style;
 
-// Creates the style of one element. The caller sets the properties in a certain order: first those that others depend on,
-// such as the font, and then all others.
+// Creates the style of one element. The caller sets the properties in a certain order: first those
+// that others depend on, such as the font, and then all others.
 internal sealed partial class StyleBuilder
 {
     // Larger fonts can break the programs that draw them. This limit is the same as in browsers.
@@ -83,7 +83,8 @@ internal sealed partial class StyleBuilder
     // Whether the element is a part of ruby text.
     public bool IsInRuby { get; set; }
 
-    // The document or shadow root with the declaration of "animation-name", or null for the style sheet of the host
+    // The document or shadow root with the declaration of "animation-name", or null for the style
+    // sheet of the host
     public ContainerNode? AnimationTree { get; set; }
 
     // Where the names of anchors come from
@@ -138,8 +139,9 @@ internal sealed partial class StyleBuilder
         builder.SetInitialFont(builder._environment.FontSize);
         for (var property = CssProperties.FirstLonghand; property < CssProperties.FirstShorthand; property++)
         {
-            // The font already has its size. Its family depends on the user, and the word "initial" stands for it, because "serif" is another
-            // setting. The remaining properties do not have a field of their own.
+            // The font already has its size. Its family depends on the user, and the word "initial"
+            // stands for it, because "serif" is another setting. The remaining properties do not
+            // have a field of their own.
             var isKnown = property is CssPropertyId.FontSize or CssPropertyId.FontFamily || !StyleProperties.HasField(property);
             if (!isKnown && CssInitialValues.FindValue(property) is { } value)
             {
@@ -147,12 +149,14 @@ internal sealed partial class StyleBuilder
             }
         }
 
-        // The word "legacy" is the initial value in the standard, although browsers report "normal".
+        // The word "legacy" is the initial value in the standard, although browsers report
+        // "normal".
         builder.ChangeFlex().JustifyItems = CssKeywordValue.Create(CssValueKeyword.Legacy);
         return new ComputedStyle(builder);
     }
 
-    // Creates the style that the root element inherits. The user can choose the size of the font, and the zoom of the page.
+    // Creates the style that the root element inherits. The user can choose the size of the font,
+    // and the zoom of the page.
     public static ComputedStyle CreateDefault(StyleEnvironment environment, Document document)
     {
         var builder = new StyleBuilder(environment, null, ComputedStyle.Initial, ComputedStyle.Initial, null, false);
@@ -204,7 +208,8 @@ internal sealed partial class StyleBuilder
         CopyFrom(property, _initial);
     }
 
-    // Sets a value from the end of a cascade, for example one between two others. Its lengths are pixels of the screen, which already contain the zoom.
+    // Sets a value from the end of a cascade, for example one between two others. Its lengths are
+    // pixels of the screen, which already contain the zoom.
     public void SetComputed(CssPropertyId property, CssValue value)
     {
         const float NoZoom = 1;
@@ -270,7 +275,8 @@ internal sealed partial class StyleBuilder
         _context.IsVertical = Text.WritingMode is not CssValueKeyword.HorizontalTb;
     }
 
-    // Selects the light or the dark variant of colors. The element lists the variants that it supports, or relies on those of the page.
+    // Selects the light or the dark variant of colors. The element lists the variants that it
+    // supports, or relies on those of the page.
     public void FinishColorScheme(CssListValue? pageColorScheme)
     {
         var supportsLight = false;
@@ -329,7 +335,8 @@ internal sealed partial class StyleBuilder
         }
     }
 
-    // The words "start" and "end" stand for another side if the element has another direction than its parent.
+    // The words "start" and "end" stand for another side if the element has another direction than
+    // its parent.
     private void MatchParentAlignment()
     {
         var isRightToLeft = _parent.Text.Direction is CssValueKeyword.Rtl;
@@ -392,7 +399,8 @@ internal sealed partial class StyleBuilder
     {
         if (source.EffectiveZoom != EffectiveZoom && property is not CssPropertyId.FontSize)
         {
-            // A length in the value has to become larger or smaller together with the element. Only lengths change here.
+            // A length in the value has to become larger or smaller together with the element. Only
+            // lengths change here.
             var value = source.GetValue(property);
             var factor = source.EffectiveZoom / EffectiveZoom;
             if (value.Compute(new ResolvedValueContext(factor, null)) != value)
@@ -412,8 +420,8 @@ internal sealed partial class StyleBuilder
         }
     }
 
-    // The font "monospace" has a smaller size. A text that switches to or from it changes its size, unless the document defines
-    // a number of pixels.
+    // The font "monospace" has a smaller size. A text that switches to or from it changes its size,
+    // unless the document defines a number of pixels.
     private float FindSpecifiedSize()
     {
         if (Font.IsAbsoluteSize || Font.IsMonospace == _parent.Font.IsMonospace)
@@ -514,7 +522,8 @@ internal sealed partial class StyleBuilder
         };
     }
 
-    // A percentage relates to the font of this element, so descendants inherit the pixels and not the percentage.
+    // A percentage relates to the font of this element, so descendants inherit the pixels and not
+    // the percentage.
     private StyleLength ToLineHeight(CssValue value)
     {
         const float LayoutUnits = 64;

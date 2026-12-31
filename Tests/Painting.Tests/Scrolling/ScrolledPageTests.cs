@@ -1,15 +1,16 @@
 using HyperText.Layout.Boxes;
 using HyperText.Layout.Geometry;
+using HyperText.Layout.Pages;
+using HyperText.Layout.Planes;
 using HyperText.Layout.Scrolling;
 using HyperText.Layout.Tests;
-using HyperText.Painting.Pages;
-using HyperText.Painting.Planes;
 using HyperText.Painting.Tests.Boxes;
 using Xunit;
 
 namespace HyperText.Painting.Tests.Scrolling;
 
-// The places of everything after the user has scrolled a box or the window. The rows in these tests are 10 pixels high.
+// The places of everything after the user has scrolled a box or the window. The rows in these tests
+// are 10 pixels high.
 public sealed class ScrolledPageTests
 {
     private const string StyleSheet = """
@@ -22,10 +23,12 @@ public sealed class ScrolledPageTests
         </style>
         """;
 
-    // An anchor after 40 pixels in a box that can scroll, and another box beside the anchor that is not in the first one
+    // An anchor after 40 pixels in a box that can scroll, and another box beside the anchor that is
+    // not in the first one
     private const string Anchor = "<div class=scroller id=s><div style='height: 40px'></div><div id=anchor></div><div class=space></div></div>";
 
-    // The second file contains boxes whose content stops at certain areas, or starts with a certain element.
+    // The second file contains boxes whose content stops at certain areas, or starts with a certain
+    // element.
     [Theory]
     [InlineData("ScrolledPages.txt")]
     [InlineData("SnappedPages.txt")]
@@ -56,7 +59,8 @@ public sealed class ScrolledPageTests
         Assert.Equal("rr----", page.DescribeRow(3, 6));
     }
 
-    // Rows and sections with shared borders move, but the borders stay with the table, as in Chrome.
+    // Rows and sections with shared borders move, but the borders stay with the table, as in
+    // Chrome.
     [Fact]
     public void SharedBordersStayBehind()
     {
@@ -86,7 +90,8 @@ public sealed class ScrolledPageTests
         Assert.Equal(column, page.DescribeRow(5, 6).IndexOf('r'));
     }
 
-    // If the default anchor is somewhere else, the place of another one does not change while the user scrolls.
+    // If the default anchor is somewhere else, the place of another one does not change while the
+    // user scrolls.
     [Fact]
     public void BoxOnlyFollowsDefaultAnchor()
     {
@@ -144,7 +149,8 @@ public sealed class ScrolledPageTests
         Assert.Equal("-bbr--", page.DescribeRow(5, 6));
     }
 
-    // Both move with the page, so nothing changes between them. The other box only makes the page depend on the window.
+    // Both move with the page, so nothing changes between them. The other box only makes the page
+    // depend on the window.
     [Fact]
     public void AbsoluteBoxStaysBesideAnchorOnPage()
     {
@@ -172,7 +178,8 @@ public sealed class ScrolledPageTests
         Assert.Equal("-bbr--", page.DescribeRow(20, 6));
     }
 
-    // The lines after the change stay the same, and one of them is longer than the box. The user can still scroll to the padding after it.
+    // The lines after the change stay the same, and one of them is longer than the box. The user
+    // can still scroll to the padding after it.
     [Fact]
     public void UnchangedLinesKeepScrollRange()
     {
@@ -205,7 +212,8 @@ public sealed class ScrolledPageTests
         Assert.Equal(row, page.DescribeRow(4, 6));
     }
 
-    // The property "overflow" does not apply to the rows of a table and to their groups, so the content is visible beside them.
+    // The property "overflow" does not apply to the rows of a table and to their groups, so the
+    // content is visible beside them.
     [Theory]
     [InlineData("display: table-row; overflow: hidden", "bbbb--")]
     [InlineData("display: table-row-group; overflow: scroll", "bbbb--")]
@@ -218,7 +226,8 @@ public sealed class ScrolledPageTests
         Assert.Equal(row, page.DescribeRow(0, 6));
     }
 
-    // As in Chrome, a table finds its width before a scroll bar appears in it. An updated page has to do the same.
+    // As in Chrome, a table finds its width before a scroll bar appears in it. An updated page has
+    // to do the same.
     [Fact]
     public void ScrollbarsStartAgainAfterChange()
     {

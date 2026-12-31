@@ -3,6 +3,7 @@ using System.Runtime.CompilerServices;
 using HyperText.Css;
 using HyperText.Css.Properties;
 using HyperText.Css.Selectors;
+using HyperText.Css.Values;
 using HyperText.Dom;
 using HyperText.Dom.Elements;
 using HyperText.Dom.Forms;
@@ -33,11 +34,17 @@ internal sealed partial class LayoutTreeBuilder
     // The counters for the margins of pages, or null for the document
     private readonly PageCounters? _pageCounters;
 
-    // The number of shadow trees around the current place. Their elements do not notice when the content of a slot changes.
+    // The number of shadow trees around the current place. Their elements do not notice when the
+    // content of a slot changes.
     private int _shadowDepth;
 
-    // The number of elements before the current place that are ruby annotations or have emphasis marks
+    // The number of elements before the current place that are ruby annotations or have emphasis
+    // marks
     private int _annotationCount;
+
+    // The last images for the mouse pointer. All elements inside of the one that defines them
+    // inherit the same object.
+    private CssListValue? _cursors;
 
     public bool HasReusedBoxes { get; private set; }
 
@@ -67,7 +74,8 @@ internal sealed partial class LayoutTreeBuilder
         }
     }
 
-    // Creates the boxes for HTML inside an SVG image. The result is null if the element is not displayed as a box.
+    // Creates the boxes for HTML inside an SVG image. The result is null if the element is not
+    // displayed as a box.
     public LayoutBox? BuildForeignObject(SvgForeignObjectElement element)
     {
         if (element.RenderingData is not ElementStyle elementStyle || CreateNode(element, elementStyle.Style, null) is not LayoutBox box)
@@ -128,7 +136,8 @@ internal sealed partial class LayoutTreeBuilder
 
         return previous switch
         {
-            // If the source is missing, the container is the inline element in a ruby element that is a block.
+            // If the source is missing, the container is the inline element in a ruby element that
+            // is a block.
             null => context.Container is LayoutInline { Source: not null },
             LayoutListMarker => false,
             LayoutText previousText => !EndsWithSpace(previousText),
@@ -163,6 +172,12 @@ internal sealed partial class LayoutTreeBuilder
         var style = elementStyle.Style;
         var quoteDepth = _quoteDepth;
         _tree.HasScrollParts |= style.Scroll.ScrollTargetGroup is CssValueKeyword.Auto;
+        if (style.User.Cursor is CssListValue cursors && cursors != _cursors)
+        {
+            _cursors = cursors;
+            _tree.Images.RequestCursors(cursors, style);
+        }
+
         if (style.Box.Display.IsContents)
         {
             AddContent(element, elementStyle, context);
@@ -173,7 +188,8 @@ internal sealed partial class LayoutTreeBuilder
 
         if (element is HtmlElement { Tag: HtmlTag.Html } && element == _tree.Document.DocumentElement)
         {
-            // The direction of the page is that of the body, and the root element cannot have another one.
+            // The direction of the page is that of the body, and the root element cannot have
+            // another one.
             style = _tree.Styles.CreateWithDirection(style, _tree.Root.Style.Direction);
         }
 
@@ -290,7 +306,8 @@ internal sealed partial class LayoutTreeBuilder
         AttachFollowingParts(node, context);
     }
 
-    // The box that receives the content of an element. A ruby element that is a block contains an inline element with its text and annotations.
+    // The box that receives the content of an element. A ruby element that is a block contains an
+    // inline element with its text and annotations.
     private LayoutContainer FindContentContainer(LayoutNode node)
     {
         switch (node)
@@ -339,7 +356,8 @@ internal sealed partial class LayoutTreeBuilder
             : null;
     }
 
-    // The box, text or inline element from the last tree, or null if something changed. An item gets its number in any case.
+    // The box, text or inline element from the last tree, or null if something changed. An item
+    // gets its number in any case.
     private LayoutNode? FindUnchangedNode(Element element, ElementStyle style, bool isInFirstLine, out int? itemNumber)
     {
         itemNumber = null;
@@ -353,7 +371,8 @@ internal sealed partial class LayoutTreeBuilder
             itemNumber = _listNumbers.AddItem(element, style.Style);
         }
 
-        // The file for an image can depend on the elements before it, and so does the role of a "legend".
+        // The file for an image can depend on the elements before it, and so does the role of a
+        // "legend".
         var dependsOnSiblings = element is ImageElement { Parent: PictureElement } or HtmlElement { Tag: HtmlTag.Legend };
         var hasSameQuotes = !kept.HasQuotationMarks || kept.QuoteDepthBefore == _quoteDepth;
         if (dependsOnSiblings || isInFirstLine || kept.IsInFirstLine || !hasSameQuotes || itemNumber != kept.ItemNumber)
@@ -376,8 +395,8 @@ internal sealed partial class LayoutTreeBuilder
         return kept.Node;
     }
 
-    // An inline element stays the same object even if its content changes, because the unchanged lines still refer to it. The new
-    // content follows.
+    // An inline element stays the same object even if its content changes, because the unchanged
+    // lines still refer to it. The new content follows.
     private LayoutInline? FindEmptiedInline(Element element, ElementStyle style)
     {
         if (element is ObjectElement or VideoElement || FindKeptNode(style)?.Node is not LayoutInline inline)
@@ -443,7 +462,8 @@ internal sealed partial class LayoutTreeBuilder
         }
     }
 
-    // The summary is always the first part. The rest has a box of its own, whose style hides the content if the element is closed.
+    // The summary is always the first part. The rest has a box of its own, whose style hides the
+    // content if the element is closed.
     private void AddDetails(DetailsElement details, ElementStyle elementStyle, AttachContext context)
     {
         var style = elementStyle.Style;
@@ -529,7 +549,8 @@ internal sealed partial class LayoutTreeBuilder
             return;
         }
 
-        // The element around the text does not have a box, because of "display: contents". An anonymous one has its style.
+        // The element around the text does not have a box, because of "display: contents". An
+        // anonymous one has its style.
         var wrapperStyle = AdaptToLine(_tree.CreateAnonymousStyle(style, StyleDisplay.Inline), context.Container);
         var wrapper = new LayoutInline(_tree, null, wrapperStyle);
         var node = new LayoutText(_tree, text, wrapper.Style, text.Data);
@@ -537,8 +558,9 @@ internal sealed partial class LayoutTreeBuilder
         context.Add(wrapper, node);
     }
 
-    // The text of an element with "display: contents" is in a line of the box around the element, so the writing mode is that of the box. Chrome uses the
-    // one of the element, and draws the characters across the other lines.
+    // The text of an element with "display: contents" is in a line of the box around the element,
+    // so the writing mode is that of the box. Chrome uses the one of the element, and draws the
+    // characters across the other lines.
     private ComputedStyle AdaptToLine(ComputedStyle style, LayoutContainer container)
     {
         return _tree.Styles.CreateWithDirection(style, new CssWritingDirection(container.Style.Text.WritingMode, style.Direction.IsRightToLeft));
@@ -596,8 +618,9 @@ internal sealed partial class LayoutTreeBuilder
         }
     }
 
-    // The box for the file of an "object" or "embed", or for the poster of a video. The result is null if the element displays the content inside of its
-    // tag instead. We cannot show other pages or programs, so their place is empty.
+    // The box for the file of an "object" or "embed", or for the poster of a video. The result is
+    // null if the element displays the content inside of its tag instead. We cannot show other
+    // pages or programs, so their place is empty.
     private LayoutReplaced? CreateFile(Element element, ComputedStyle style)
     {
         if (_tree.Images.HasPicture(element))

@@ -7,11 +7,12 @@ using HyperText.Style.Values;
 
 namespace HyperText.Style;
 
-// The look of selected text that a document defines with "::selection". A descendant of an element has the same look if the document does not define
-// another one for it.
+// The look of selected text that a document defines with "::selection". A descendant of an element
+// has the same look if the document does not define another one for it.
 internal sealed class SelectionStyle
 {
-    // Whether the document defines a color. The usual colors of the selection do not have any effect then.
+    // Whether the document defines a color. The usual colors of the selection do not have any
+    // effect then.
     public bool HasColors { get; private set; }
 
     // The color of the text, or null if it does not change
@@ -26,7 +27,8 @@ internal sealed class SelectionStyle
     // The value of the property "text-shadow". Shadows of text that is not selected do not count.
     public CssValue Shadow { get; private set; } = CssKeywordValue.Create(CssValueKeyword.None);
 
-    // The colors for text in an SVG image, or null if they do not change. Such text does not have any of the other colors.
+    // The colors for text in an SVG image, or null if they do not change. Such text does not have
+    // any of the other colors.
     public CssValue? Fill { get; private set; }
 
     public CssValue? Stroke { get; private set; }
@@ -38,7 +40,8 @@ internal sealed class SelectionStyle
     {
     }
 
-    // The style contains the values, and the blocks tell which of them the document defines. The parent is that of the element around this one, or null.
+    // The style contains the values, and the blocks show which of them the document defines. The
+    // parent is that of the element around this one, or null.
     public static SelectionStyle Create(ComputedStyle style, List<MatchedBlock> blocks, SelectionStyle? parent)
     {
         var result = parent is null

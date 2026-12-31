@@ -12,7 +12,8 @@ using HyperText.Style.Formulas;
 
 namespace HyperText.Layout.Formulas;
 
-// The sizes for the parts of a formula in one style. If the font does not define them, the standard "MathML Core" has a replacement for each.
+// The sizes for the parts of a formula in one style. If the font does not define them, the standard
+// "MathML Core" has a replacement for each.
 internal readonly struct FormulaMetrics
 {
     private const float Half = 0.5f;
@@ -27,7 +28,8 @@ internal readonly struct FormulaMetrics
     // As in Chrome, distances in a formula only depend on the size in whole pixels.
     public int FontSize => (int)(_style.Font.FontSize + Half);
 
-    // Whether the formula has a paragraph of its own, so there is more space between its parts than in a line of text.
+    // Whether the formula has a paragraph of its own, so there is more space between its parts than
+    // in a line of text.
     public bool HasDisplayStyle => _style.User.MathStyle is CssValueKeyword.Normal;
 
     // The height of the line in a fraction above the baseline. Operators have their middle there.

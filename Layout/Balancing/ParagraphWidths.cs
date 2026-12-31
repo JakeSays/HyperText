@@ -14,8 +14,8 @@ using HyperText.Layout.Text;
 
 namespace HyperText.Layout.Balancing;
 
-// The available width of each line in a paragraph. This is only possible to know in advance if all lines have the same height, and if nothing but
-// floating boxes at the start reduces the width.
+// The available width of each line in a paragraph. This is only possible to know in advance if all
+// lines have the same height, and if nothing but floating boxes at the start reduces the width.
 internal sealed class ParagraphWidths
 {
     private readonly LayoutUnit _limitedWidth;
@@ -33,7 +33,8 @@ internal sealed class ParagraphWidths
         _limitedLineCount = limitedLineCount;
     }
 
-    // The first area is that of the next line, and the last one does not have a limit. Returns null if the widths are not known.
+    // The first area is that of the next line, and the last one does not have a limit. Returns null
+    // if the widths are not known.
     public static ParagraphWidths? Create(InlineContent content, List<FreeArea> areas, int areaIndex, LineContinuation? start)
     {
         const int MaximumAreaCount = 2;

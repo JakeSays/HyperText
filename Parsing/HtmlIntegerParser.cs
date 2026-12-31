@@ -28,7 +28,8 @@ using HyperText.Dom;
 
 namespace HyperText.Parsing;
 
-// Parses the whole numbers of attributes such as start, border and colspan. Text after the number is ignored.
+// Parses the whole numbers of attributes such as start, border and colspan. Text after the number
+// is ignored.
 internal static class HtmlIntegerParser
 {
     // The result is false for a value that is ignored.
@@ -57,8 +58,8 @@ internal static class HtmlIntegerParser
         return true;
     }
 
-    // For attributes that use the nearest allowed value in place of one that is too small or too large. The result is
-    // false for a value that is ignored, such as a negative number.
+    // For attributes that use the nearest allowed value in place of one that is too small or too
+    // large. The result is false for a value that is ignored, such as a negative number.
     public static bool ParseClamped(ReadOnlySpan<char> text, int minimum, int maximum, out int value)
     {
         value = minimum;

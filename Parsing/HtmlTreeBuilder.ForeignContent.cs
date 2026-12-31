@@ -31,8 +31,8 @@ using HyperText.Dom;
 
 namespace HyperText.Parsing;
 
-// Content of <svg> and <math>. The insertion modes do not apply there, except in a few elements that can contain
-// HTML, such as the <foreignObject> of SVG.
+// Content of <svg> and <math>. The insertion modes do not apply there, except in a few elements
+// that can contain HTML, such as the <foreignObject> of SVG.
 internal sealed partial class HtmlTreeBuilder
 {
     // The only MathML attribute with capital letters.
@@ -169,8 +169,8 @@ internal sealed partial class HtmlTreeBuilder
             return;
         }
 
-        // Blink keeps the corrected name for the HTML rules, so "</foreignobject>" does not end an HTML element that
-        // has this name.
+        // Blink keeps the corrected name for the HTML rules, so "</foreignobject>" does not end an
+        // HTML element that has this name.
         var htmlName = _document.GetElementName(MarkupNamespace.Html, localName);
         ProcessHtmlEndTag(htmlName);
     }

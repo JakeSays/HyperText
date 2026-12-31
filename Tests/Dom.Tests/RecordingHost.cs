@@ -1,7 +1,7 @@
 using System.Collections.Generic;
-using HyperText.Dom.Addresses;
 using HyperText.Dom.Elements;
 using HyperText.Dom.Forms;
+using HyperText.Dom.Uris;
 
 namespace HyperText.Dom.Tests;
 
@@ -12,15 +12,15 @@ internal sealed class RecordingHost : DocumentHost
 
     public FormSubmission? Submission { get; private set; }
 
-    protected internal override void OpenLink(Element link, WebAddress address, string target)
+    protected internal override void OpenLink(Element link, WebUri uri, string target)
     {
-        Requests.Add($"open {address} {target}".TrimEnd());
+        Requests.Add($"open {uri} {target}".TrimEnd());
     }
 
     protected internal override void SubmitForm(FormSubmission submission)
     {
         Submission = submission;
-        Requests.Add($"submit {submission.Address} {submission.Target}".TrimEnd());
+        Requests.Add($"submit {submission.Uri} {submission.Target}".TrimEnd());
     }
 
     protected internal override void ReportInvalidField(HtmlElement field, HtmlElement anchor, string message)

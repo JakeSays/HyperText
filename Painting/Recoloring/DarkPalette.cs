@@ -3,7 +3,8 @@ using HyperText.Painting.Display;
 
 namespace HyperText.Painting.Recoloring;
 
-// The two colors that replace white and black in a message that lacks a dark design. All others follow from them.
+// The two colors that replace white and black in a message that lacks a dark design. All others
+// follow from them.
 internal sealed class DarkPalette : IEquatable<DarkPalette>
 {
     public PaintColor Background { get; }

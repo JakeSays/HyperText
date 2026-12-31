@@ -1,6 +1,6 @@
 using System.Collections.Immutable;
 using HyperText.Dom.Svg;
-using HyperText.Painting.Geometry;
+using HyperText.Layout.Geometry;
 
 namespace HyperText.Painting.Filters;
 

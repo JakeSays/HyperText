@@ -5,8 +5,9 @@ using HyperText.Dom.Elements;
 
 namespace HyperText.Dom;
 
-// Decides which children of an element are displayed in which slots of its shadow tree, and reports each slot whose
-// nodes change. It exists from the first use on, and learns about every change after that.
+// Decides which children of an element are displayed in which slots of its shadow tree, and reports
+// each slot whose nodes change. It exists from the first use on, and learns about every change
+// after that.
 internal abstract class SlotAssignment
 {
     protected ShadowRoot Root { get; }
@@ -18,7 +19,8 @@ internal abstract class SlotAssignment
         Root = root;
     }
 
-    // The node is a child of the host, and it is an element or a text. The result is null if it is not displayed.
+    // The node is a child of the host, and it is an element or a text. The result is null if it is
+    // not displayed.
     public abstract SlotElement? FindSlot(Node node);
 
     // The slot is in the shadow tree.

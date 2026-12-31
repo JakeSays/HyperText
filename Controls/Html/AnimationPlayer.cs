@@ -5,7 +5,8 @@ using HyperText.Painting.Images;
 
 namespace HyperText.Controls.Html;
 
-// Moves the animated images of a message at the right time, also SVG files. The timer only runs while such an image is visible.
+// Moves the animated images of a message at the right time, also SVG files. The timer only runs
+// while such an image is visible.
 internal sealed class AnimationPlayer
 {
     private readonly Action _redraw;

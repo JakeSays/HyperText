@@ -7,8 +7,8 @@ using HyperText.Idl.Semantics;
 
 namespace HyperText.CodeGenerator;
 
-// Generates one file for each element class, and the class that chooses among them. Members that do more than to show
-// an attribute are in the other part of each class.
+// Generates one file for each element class, and the class that chooses among them. Members that do
+// more than to show an attribute are in the other part of each class.
 internal sealed class ElementClassGenerator
 {
     private const string FactoryFile = "Dom/Generated/ElementFactory.cs";
@@ -38,7 +38,7 @@ internal sealed class ElementClassGenerator
     public GeneratedFile CreateFactory()
     {
         var source = new SourceBuilder();
-        source.AppendLine($"// CodeGenerator produced this file from {DefinitionFile}. Change that file and run the tool again.");
+        source.AppendComment($"CodeGenerator produced this file from {DefinitionFile}. Change that file and run the tool again.");
         source.AppendEmptyLine();
         source.AppendLine("using System;");
         source.AppendLine("using HyperText.Dom.Elements;");
@@ -47,7 +47,7 @@ internal sealed class ElementClassGenerator
         source.AppendEmptyLine();
         source.AppendLine("namespace HyperText.Dom;");
         source.AppendEmptyLine();
-        source.AppendLine("// Chooses the class of an element.");
+        source.AppendComment("Chooses the class of an element.");
         source.AppendLine($"internal static class {FactoryClass}");
         source.OpenBlock();
         AppendHtmlMethod(source);
@@ -79,7 +79,8 @@ internal sealed class ElementClassGenerator
         source.CloseBlock();
     }
 
-    // The tags of SVG and MathML do not have an enum. An unknown one leads to the most general class.
+    // The tags of SVG and MathML do not have an enum. An unknown one leads to the most general
+    // class.
     private void AppendForeignMethod(SourceBuilder source, string methodName, string generalClass, string prefix)
     {
         source.AppendLine($"public static {generalClass} {methodName}(Document document, ElementName name, AttributeSet attributes)");
@@ -154,7 +155,7 @@ internal sealed class ElementClassGenerator
 
         var source = new SourceBuilder();
         var file = Path.GetFileName((mixin?.Location ?? definition!.Location).Document.Path);
-        source.AppendLine($"// CodeGenerator produced this file from {file} and {DefinitionFile}. Change them and run the tool again.");
+        source.AppendComment($"CodeGenerator produced this file from {file} and {DefinitionFile}. Change them and run the tool again.");
         source.AppendEmptyLine();
         var hasArrays = properties.Exists(property => property.Type.StartsWith(ArrayPrefix, StringComparison.Ordinal));
         if (hasArrays)
@@ -226,7 +227,8 @@ internal sealed class ElementClassGenerator
         return properties;
     }
 
-    // Whether the member comes from a mixin that has a class of its own, and this is the base of the class.
+    // Whether the member comes from a mixin that has a class of its own, and this is the base of
+    // the class.
     private bool IsInBaseClass(ElementClass item, AttributeDefinition member)
     {
         return item.BaseClass is not null && _classes.Exists(other => other.ClassName == item.BaseClass && other.InterfaceName == member.Origin?.Name.Text);

@@ -1,7 +1,8 @@
 namespace HyperText.Editing.Spelling;
 
-// How unlikely the usual mistakes are. The values are the result of a search for the best order of suggestions for about 1,200 typos
-// from public lists, except for those of missing spaces and hyphens, which these lists hardly contain.
+// How unlikely the usual mistakes are. The values are the result of a search for the best order of
+// suggestions for about 1,200 typos from public lists, except for those of missing spaces and
+// hyphens, which these lists hardly contain.
 internal sealed class MistakeCosts
 {
     // How much the frequency of a word counts in comparison with the mistakes

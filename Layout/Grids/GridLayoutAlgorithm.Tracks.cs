@@ -48,7 +48,8 @@ internal sealed partial class GridLayoutAlgorithm
         return new GridLayoutAlgorithm(subgrid.Box, space, BoxSizes.ComputeInitialGeometry(space, subgrid.Box, true));
     }
 
-    // The items whose width depends on the height of their rows, with the height that the measurement of the width used
+    // The items whose width depends on the height of their rows, with the height that the
+    // measurement of the width used
     private static List<LayoutUnit> FindRowSizes(GridSizingNode node, GridTracks rows)
     {
         var sizes = new List<LayoutUnit>();
@@ -69,8 +70,8 @@ internal sealed partial class GridLayoutAlgorithm
         return axis.GetSum(_edges) + node.Tracks.FindSizingTracks(axis)!.GetTotalSize();
     }
 
-    // Calls the action for each subgrid that is an item of this grid. The width of a subgrid with its own columns can only be measured after
-    // the initialization of all sizes.
+    // Calls the action for each subgrid that is an item of this grid. The width of a subgrid with
+    // its own columns can only be measured after the initialization of all sizes.
     private void ForEachSubgrid(GridSizingNode node, bool canMeasure, Action<GridLayoutAlgorithm, GridSizingNode, ItemInGrid> action)
     {
         var index = 0;
@@ -212,7 +213,8 @@ internal sealed partial class GridLayoutAlgorithm
         CompleteSizes(root, axis, constraint, false, ref needsAnotherPass);
     }
 
-    // Finds the sizes in one direction. The last argument is true afterward if the width of an item depended on a height that changed.
+    // Finds the sizes in one direction. The last argument is true afterward if the width of an item
+    // depended on a height that changed.
     private void CompleteSizes(GridSizingNode root, GridAxis axis, SizingConstraint constraint, bool checksRows, ref bool needsAnotherPass)
     {
         root.UpdateMeasuredSizes(axis);
@@ -274,7 +276,8 @@ internal sealed partial class GridLayoutAlgorithm
             (kind, item) => new ItemMeasurer(this, node, item, axis, constraint).Measure(kind));
     }
 
-    // Makes room for the margins, borders and paddings of the subgrids, because the tracks at their edges can be empty.
+    // Makes room for the margins, borders and paddings of the subgrids, because the tracks at their
+    // edges can be empty.
     private static void AddMarginsOfSubgrids(GridSizingNode node, GridSizingTracks tracks)
     {
         foreach (var item in node.AllItems)

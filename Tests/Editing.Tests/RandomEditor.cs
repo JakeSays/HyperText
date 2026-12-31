@@ -36,7 +36,8 @@ internal sealed class RandomEditor
     private readonly Random _random;
     private readonly StringBuilder _report = new();
 
-    // Whether the message follows the rules for lists and headings at the start. Commands do not repair the parts that they do not touch.
+    // Whether the message follows the rules for lists and headings at the start. Commands do not
+    // repair the parts that they do not touch.
     private bool _checksStructure;
 
     // The current command, for a tool that watches its duration
@@ -53,7 +54,8 @@ internal sealed class RandomEditor
         return Run(new RandomMarkup(_random).Create(), commandCount);
     }
 
-    // The same with a style sheet, as a quote with its original CSS has it. Its rules work against the commands for characters.
+    // The same with a style sheet, as a quote with its original CSS has it. Its rules work against
+    // the commands for characters.
     public string? RunWithRules(int commandCount)
     {
         const int MaximumRuleCount = 3;
@@ -169,8 +171,9 @@ internal sealed class RandomEditor
         return null;
     }
 
-    // The deepest level that the message may have after a command. An empty message gets its first line with any command, and a new paragraph its
-    // line break. Writing and deleting are always possible, also with formats that the user has chosen before.
+    // The deepest level that the message may have after a command. An empty message gets its first
+    // line with any command, and a new paragraph its line break. Writing and deleting are always
+    // possible, also with formats that the user has chosen before.
     private static int FindMaximumDepth(EditSession session, EditCommand command)
     {
         const int LineLevelCount = 2;
@@ -179,7 +182,8 @@ internal sealed class RandomEditor
             : int.MaxValue;
     }
 
-    // The values of a format in the selection, each with the elements around the first text that has it
+    // The values of a format in the selection, each with the elements around the first text that
+    // has it
     private static string FindOtherTexts(EditSession session, CharacterFormat format)
     {
         var values = new Dictionary<string, string>();

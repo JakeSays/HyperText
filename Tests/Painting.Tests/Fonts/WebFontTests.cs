@@ -1,5 +1,6 @@
 using System;
-using HyperText.Painting.Fonts;
+using HyperText.Fonts;
+using HyperText.Fonts.Tests;
 using SkiaSharp;
 using Xunit;
 
@@ -10,7 +11,8 @@ public sealed class WebFontTests
     private const string MarkA = "@font-face { font-family: web; src: url(mark-a.ttf) }";
     private const string MarkB = "@font-face { font-family: other; src: url(mark-b.ttf) }";
 
-    // A font that nobody needs would only tell the sender that somebody reads the message.
+    // The request for a font that nobody needs would only show the sender that somebody reads the
+    // message.
     [Theory]
     [InlineData("<p style='font-family: web'>A</p>", "mark-a.ttf")]
     [InlineData("<p style='font-family: WEB, other'>A</p>", "mark-a.ttf")]
@@ -141,7 +143,8 @@ public sealed class WebFontTests
         Assert.NotEqual(normal.FindLetterWidth(), page.FindLetterWidth());
     }
 
-    // The painter only makes letters bold if the rule tells that the font does not have such letters.
+    // The painter only makes letters bold if the font does not have such letters according to the
+    // rule.
     [Theory]
     [InlineData("", false)]
     [InlineData("font-weight: 100 900", false)]

@@ -11,11 +11,13 @@ using HyperText.Layout.Geometry;
 
 namespace HyperText.Layout.Columns;
 
-// Lays out columns beside each other. If their height depends on the content, they start again with a larger one until everything fits.
+// Lays out columns beside each other. If their height depends on the content, they start again with
+// a larger one until everything fits.
 internal sealed partial class ColumnLayoutAlgorithm
 {
-    // The result is that of the last column, or null if the page ends before the line. The minimum height is zero except for a repetition with
-    // content that hangs over the end of the page anyway.
+    // The result is that of the last column, or null if the page ends before the line. The minimum
+    // height is zero except for a repetition with content that hangs over the end of the page
+    // anyway.
     private LayoutResult? LayoutLine(
         BlockBreakToken? token,
         LayoutUnit offset,
@@ -103,7 +105,8 @@ internal sealed partial class ColumnLayoutAlgorithm
             : LayoutUnit.Indefinite;
         if (_box.Tree.HasTooManyColumns)
         {
-            // Everything is in a single column. A measurement on each level of nested columns would double the time.
+            // Everything is in a single column. A measurement on each level of nested columns would
+            // double the time.
             return new ColumnLine(token, offset, outerSpace, true)
             {
                 ColumnSize = new LogicalSize(_columns.InlineSize, blockSize),
@@ -116,7 +119,8 @@ internal sealed partial class ColumnLayoutAlgorithm
         {
             ColumnSize = new LogicalSize(_columns.InlineSize, blockSize),
 
-            // While the columns around the element find their height, this one must not report more than it needs.
+            // While the columns around the element find their height, this one must not report more
+            // than it needs.
             IsBalanced = _style.Column.ColumnFill is CssValueKeyword.Balance || _space.Fragmentainer is { HasKnownSize: false },
         };
         if (line.IsBalanced || (blockSize.IsIndefinite && !_isLimited))
@@ -132,7 +136,8 @@ internal sealed partial class ColumnLayoutAlgorithm
         return line;
     }
 
-    // Lays out the columns with the current height. If the result is not null, the line has to start again, and to be at least so high.
+    // Lays out the columns with the current height. If the result is not null, the line has to
+    // start again, and to be at least so high.
     private LayoutUnit? LayoutColumns(ColumnLine line, bool canImprove, LayoutUnit minimumBlockSize)
     {
         var token = line.Token;
@@ -180,8 +185,8 @@ internal sealed partial class ColumnLayoutAlgorithm
         return null;
     }
 
-    // Content that cannot break can be higher than the rest of the page. The columns should contain it nevertheless. The result is the height for
-    // that, or null if everything fits.
+    // Content that cannot break can be higher than the rest of the page. The columns should contain
+    // it nevertheless. The result is the height for that, or null if everything fits.
     private LayoutUnit? FindOverflow(ColumnLine line, LayoutResult result, LayoutUnit minimumBlockSize)
     {
         line.LimitAppeal(result.Breaks!.Appeal);
@@ -201,7 +206,8 @@ internal sealed partial class ColumnLayoutAlgorithm
             : null;
     }
 
-    // Decides whether balanced columns are high enough. Returns false if they are, or if they cannot become higher.
+    // Decides whether balanced columns are high enough. Returns false if they are, or if they
+    // cannot become higher.
     private bool StretchColumns(ColumnLine line)
     {
         var result = line.Result!;
@@ -219,8 +225,8 @@ internal sealed partial class ColumnLayoutAlgorithm
         LayoutUnit size;
         if (_columns.Count <= line.ForcedBreakCount + 1)
         {
-            // The style alone already demands more columns than there are, so a larger height does not help. On a page, the element nevertheless
-            // needs all of the rest.
+            // The style alone already demands more columns than there are, so a larger height does
+            // not help. On a page, the element nevertheless needs all of the rest.
             if (!_isLimited)
             {
                 return false;
@@ -230,7 +236,8 @@ internal sealed partial class ColumnLayoutAlgorithm
         }
         else
         {
-            // If the columns were high enough for everything, but the content grows with them, nothing helps.
+            // If the columns were high enough for everything, but the content grows with them,
+            // nothing helps.
             var stretch = FindStretch(line);
             size = line.IsFinal
                 ? line.ContentSize
@@ -253,8 +260,9 @@ internal sealed partial class ColumnLayoutAlgorithm
         return true;
     }
 
-    // How much higher the columns become. The smallest missing height leads to the best result, but there must not be too many attempts. The height
-    // of the content can also depend on that of the columns, and then it never fits.
+    // How much higher the columns become. The smallest missing height leads to the best result, but
+    // there must not be too many attempts. The height of the content can also depend on that of the
+    // columns, and then it never fits.
     private LayoutUnit FindStretch(ColumnLine line)
     {
         const int MaximumExactCount = 1000;

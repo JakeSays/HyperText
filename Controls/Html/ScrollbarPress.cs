@@ -53,7 +53,8 @@ internal sealed class ScrollbarPress
             && Target.Equals(new ScrollTarget(hit.Places.Box));
     }
 
-    // The scroll position for the thumb at the mouse. In the other direction, the position stays as it is.
+    // The scroll position for the thumb at the mouse. In the other direction, the position stays as
+    // it is.
     public PhysicalOffset FindPosition(PhysicalOffset currentPosition)
     {
         var position = Places.FindPosition(_firstThumbOffset + (int)(_coordinate - _firstCoordinate));
@@ -62,7 +63,8 @@ internal sealed class ScrollbarPress
             : new PhysicalOffset(currentPosition.Left, position.Top);
     }
 
-    // Whether the thumb has arrived at the mouse after some steps. The container is the box on the current page.
+    // Whether the thumb has arrived at the mouse after some steps. The container is the box on the
+    // current page.
     public bool IsThumbAtMouse(ScrollContainer container)
     {
         return ScrollbarPlaces.Create(container.Fragment, Places.Offset, IsHorizontal)?.IsThumbAt(_coordinate) is not false;

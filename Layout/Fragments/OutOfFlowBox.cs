@@ -22,7 +22,8 @@ internal readonly struct OutOfFlowBox
     // How far relative positions moved the inline element.
     public LogicalOffset InlineContainerOffset { get; }
 
-    // Whether the first content of the box has to stay on the page where the box starts, even if this content is too high.
+    // Whether the first content of the box has to stay on the page where the box starts, even if
+    // this content is too high.
     public bool RequiresContentBeforeBreaking { get; }
 
     public OutOfFlowBox(
@@ -46,8 +47,8 @@ internal readonly struct OutOfFlowBox
         return Copy(Position.Move(distance), Direction, InlineContainer, InlineContainerOffset);
     }
 
-    // Looks for an inline element around the box that defines its position. A box in another absolute box does not pass the lines around the
-    // latter, so nothing else notices this element.
+    // Looks for an inline element around the box that defines its position. A box in another
+    // absolute box does not pass the lines around the latter, so nothing else notices this element.
     public OutOfFlowBox FindContainer()
     {
         var node = Box.Parent;
@@ -86,7 +87,8 @@ internal readonly struct OutOfFlowBox
         return Copy(Position.Convert(Direction, direction, outerSize), direction, InlineContainer, offset);
     }
 
-    // Adds the offset of the content that contains the box. The relative part only counts for a box inside of the moved content.
+    // Adds the offset of the content that contains the box. The relative part only counts for a box
+    // inside of the moved content.
     public OutOfFlowBox Propagate(LogicalOffset offset, LogicalOffset relativeOffset)
     {
         if (InlineContainer is not null)

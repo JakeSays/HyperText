@@ -10,7 +10,8 @@ using HyperText.Layout.Text;
 
 namespace HyperText.Layout.Inline;
 
-// Finds all places where the lines of a paragraph can end, for "text-wrap: balance" and "text-wrap: pretty", and ends a line at such a place.
+// Finds all places where the lines of a paragraph can end, for "text-wrap: balance" and "text-wrap:
+// pretty", and ends a line at such a place.
 internal sealed partial class LineBreaker
 {
     // Where the line has to end, whatever its width is, or null
@@ -57,7 +58,8 @@ internal sealed partial class LineBreaker
         return parts.Exists(CanBreakInside);
     }
 
-    // Adds every possible line end in a text. The text also contains the spaces at the end of the line, which are not in the part.
+    // Adds every possible line end in a text. The text also contains the spaces at the end of the
+    // line, which are not in the part.
     public void FindCandidates(LinePart part, LineInfo line, LineEndCandidates candidates)
     {
         var item = part.Item;
@@ -144,7 +146,8 @@ internal sealed partial class LineBreaker
         return _finder.FindNext(part.Start + 1, part.End) < part.End;
     }
 
-    // Adds the end of the word that starts at the given character, and all places where the word can break. The result is the start of the next word.
+    // Adds the end of the word that starts at the given character, and all places where the word
+    // can break. The result is the start of the next word.
     private int FindCandidate(LinePart part, int start, int end, float origin, LineEndCandidates candidates)
     {
         var item = part.Item;
@@ -230,7 +233,8 @@ internal sealed partial class LineBreaker
             : advance;
     }
 
-    // Adds text up to the end of the line, or up to the end of the item if the line goes on after it.
+    // Adds text up to the end of the line, or up to the end of the item if the line goes on after
+    // it.
     private void HandleTextUpTo(LineEnd end, LinePart part, InlineItem item, ShapedText shape)
     {
         var isLastPart = item.Index >= end.VisibleEnd.Item;

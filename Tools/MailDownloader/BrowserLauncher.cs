@@ -6,14 +6,14 @@ namespace HyperText.MailDownloader;
 
 internal static class BrowserLauncher
 {
-    public static void Open(string address)
+    public static void Open(string uri)
     {
         Console.WriteLine("Sign in with the browser window that opens. If none opens, go to this address:");
-        Console.WriteLine(address);
+        Console.WriteLine(uri);
         Console.WriteLine();
 
         // In a session of its own, the browser does not receive the Ctrl+C that stops the download.
-        var startInfo = new ProcessStartInfo("setsid", ["--fork", "xdg-open", address])
+        var startInfo = new ProcessStartInfo("setsid", ["--fork", "xdg-open", uri])
         {
             RedirectStandardOutput = true,
             RedirectStandardError = true,

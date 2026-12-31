@@ -21,8 +21,8 @@ using HyperText.Layout.Styles;
 
 namespace HyperText.Layout.Tables;
 
-// Lays out a table: finds the width of the columns, measures all cells, distributes the height, and then lays out the sections
-// with these sizes.
+// Lays out a table: finds the width of the columns, measures all cells, distributes the height, and
+// then lays out the sections with these sizes.
 internal sealed class TableLayoutAlgorithm
 {
     private readonly LayoutTable _table;
@@ -30,7 +30,8 @@ internal sealed class TableLayoutAlgorithm
     private readonly BoxFragmentBuilder _builder;
     private readonly BoxStrut _borderPadding;
 
-    // The border and the padding together with the room for scroll bars. As in Chrome, the columns do not leave this room free, but it moves them.
+    // The border and the padding together with the room for scroll bars. As in Chrome, the columns
+    // do not leave this room free, but it moves them.
     private readonly BoxStrut _edges;
     private readonly LogicalSize _spacing;
     private readonly CssWritingDirection _direction;
@@ -74,7 +75,8 @@ internal sealed class TableLayoutAlgorithm
         return TableWidths.ComputeMinMaxSizes(_table, _space, _borderPadding);
     }
 
-    // Only the end of the layout shows whether the table ends on this page. If this makes a difference, the layout runs again.
+    // Only the end of the layout shows whether the table ends on this page. If this makes a
+    // difference, the layout runs again.
     public static LayoutResult Layout(LayoutTable table, ConstraintSpace space, BoxGeometry geometry, BreakInput input)
     {
         var result = new TableLayoutAlgorithm(table, space, geometry, input).Layout(input, false, out var needsLayoutAsLast);
@@ -141,8 +143,8 @@ internal sealed class TableLayoutAlgorithm
         return captions;
     }
 
-    // Applies the height that the style defines, unless this happened on an earlier page. Returns the smallest height of the table, in which
-    // the captions do not count.
+    // Applies the height that the style defines, unless this happened on an earlier page. Returns
+    // the smallest height of the table, in which the captions do not count.
     private LayoutUnit DistributeBlockSize(TableMeasurement measurement, LayoutUnit inlineSize, LayoutUnit captionsSize, bool isDistributed)
     {
         var styledSize = ComputeStyledBlockSize(inlineSize, captionsSize);

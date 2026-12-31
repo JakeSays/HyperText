@@ -5,7 +5,8 @@ using HyperText.Dom.Elements;
 
 namespace HyperText.Editing.Cleaning;
 
-// A picture in an "object" or "embed" becomes a usual image in the copy, because most mail programs do not display these elements.
+// A picture in an "object" or "embed" becomes a usual image in the copy, because most mail programs
+// do not display these elements.
 internal static class EmbeddedPicture
 {
     // They only have a meaning for the original element.
@@ -28,7 +29,7 @@ internal static class EmbeddedPicture
         "typemustmatch",
     ];
 
-    // The new image still lacks its address and its style.
+    // The new image still lacks its URI and its style.
     public static Element CreateImage(Element element, bool isDraft)
     {
         var image = element.Document.CreateElement(HtmlTag.Img);
@@ -46,7 +47,8 @@ internal static class EmbeddedPicture
         return image;
     }
 
-    // The content of the tag is for programs that cannot display the picture, just like the alternative text of an image.
+    // The content of the tag is for programs that cannot display the picture, just like the
+    // alternative text of an image.
     private static string FindText(Element element)
     {
         const char Space = ' ';

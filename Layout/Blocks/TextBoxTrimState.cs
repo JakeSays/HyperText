@@ -13,8 +13,9 @@ using HyperText.Layout.Styles;
 
 namespace HyperText.Layout.Blocks;
 
-// Decides which lines of a block, or of the blocks inside, lose the space above or below their letters. The last line with content is only known
-// at the end. If the end of the wrong line, or of none, was cut off, the layout of the block runs again with the right one.
+// Decides which lines of a block, or of the blocks inside, lose the space above or below their
+// letters. The last line with content is only known at the end. If the end of the wrong line, or of
+// none, was cut off, the layout of the block runs again with the right one.
 // See https://drafts.csswg.org/css-inline-3/#propdef-text-box-trim.
 internal struct TextBoxTrimState
 {
@@ -48,10 +49,12 @@ internal struct TextBoxTrimState
         }
     }
 
-    // The layout of columns starts here too, because the property also has an effect on everything in them.
+    // The layout of columns starts here too, because the property also has an effect on everything
+    // in them.
     public static TextBoxTrims FindTrims(LayoutBlock block, BoxFragmentBuilder builder, bool isResuming)
     {
-        // The other values are for lines, or for blocks in the same formatting context. The layout of the block sets them again.
+        // The other values are for lines, or for blocks in the same formatting context. The layout
+        // of the block sets them again.
         const TextBoxTrims InheritedTrims = TextBoxTrims.Start | TextBoxTrims.End | TextBoxTrims.ColumnStart | TextBoxTrims.ColumnEnd;
         var space = builder.Space;
         var trims = space.TextBoxTrims & InheritedTrims;
@@ -98,7 +101,8 @@ internal struct TextBoxTrimState
             trims |= TextBoxTrims.ColumnEnd;
         }
 
-        // The breaks between the columns around the block do not count for the property of the block itself.
+        // The breaks between the columns around the block do not count for the property of the
+        // block itself.
         if (!space.IsAnonymous && style.Border.BoxDecorationBreak is not CssValueKeyword.Clone)
         {
             if (ownTrims.HasFlag(TextBoxTrims.Start))
@@ -115,7 +119,8 @@ internal struct TextBoxTrimState
         return trims;
     }
 
-    // The part of the state that matters for a child. The last argument tells whether more content certainly follows after the child.
+    // The part of the state that matters for a child. The last argument is true if more content
+    // certainly follows after the child.
     public static TextBoxTrims CreateForChild(TextBoxTrims trims, bool hasSuccessor)
     {
         return hasSuccessor
@@ -167,7 +172,8 @@ internal struct TextBoxTrimState
         }
     }
 
-    // The line does not fit into the column, but maybe it does as soon as the space below its letters is gone.
+    // The line does not fit into the column, but maybe it does as soon as the space below its
+    // letters is gone.
     public void KeepLastLine(LineLayoutContext context)
     {
         LastLine = GetPosition(context.Start);

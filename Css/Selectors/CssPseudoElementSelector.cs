@@ -4,20 +4,22 @@ using HyperText.Css.Syntax;
 
 namespace HyperText.Css.Selectors;
 
-// A selector for something that is not an element of the document, such as "::before" or "::part(button)".
+// A selector for something that is not an element of the document, such as "::before" or
+// "::part(button)".
 internal sealed class CssPseudoElementSelector : CssSimpleSelector
 {
     private const string Universal = "*";
 
     public CssPseudoElement PseudoElement { get; }
 
-    // The name in lowercase. For inner elements, only the name tells them apart.
+    // The name in lowercase. Inner elements only differ in their names.
     public string Name { get; }
 
     // The argument of "::slotted()" and "::cue()".
     public CssSelectorList? Selectors { get; }
 
-    // Whether the argument starts with "*", as in "::highlight(*)" and "::view-transition-old(*.a)".
+    // Whether the argument starts with "*", as in "::highlight(*)" and
+    // "::view-transition-old(*.a)".
     public bool IsUniversal { get; }
 
     // All other arguments. For a view transition, the classes follow after the name.

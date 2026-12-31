@@ -2,7 +2,8 @@ using System.Collections.Generic;
 
 namespace HyperText.CodeGenerator;
 
-// Reads the attributes with keywords. A line looks like "Loading | *.loading | eager | eager | eager | lazy eager".
+// Reads the attributes with keywords. A line looks like "Loading | *.loading | eager | eager |
+// eager | lazy eager".
 internal static class KeywordSetReader
 {
     private const int FieldCount = 6;

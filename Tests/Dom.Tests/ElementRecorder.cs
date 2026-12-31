@@ -6,7 +6,8 @@ using HyperText.Dom.Elements;
 
 namespace HyperText.Dom.Tests;
 
-// Defines custom elements that remember every call, such as "x connected" for the element with the ID "x".
+// Defines custom elements that remember every call, such as "x connected" for the element with the
+// ID "x".
 internal sealed class ElementRecorder
 {
     private readonly List<string> _calls = [];

@@ -4,10 +4,13 @@ using System.IO;
 using System.Numerics;
 using System.Runtime.CompilerServices;
 using System.Text;
+using HyperText.Fonts;
+using HyperText.Fonts.Colors;
+using HyperText.Fonts.Glyphs;
+using HyperText.Fonts.Tests;
+using HyperText.Layout.Decorations;
 using HyperText.Layout.Text;
 using HyperText.Painting.Display;
-using HyperText.Painting.Fonts;
-using HyperText.Painting.Fonts.Colors;
 using HyperText.Painting.Skia;
 using SkiaSharp;
 using Xunit;
@@ -22,7 +25,8 @@ public sealed class ColorGlyphTests
     private const int Circles = 0xF0505;
     private static readonly SKColor Green = new(0, 128, 0);
 
-    // The colors are those of Chrome, at places of a square with 100 pixels on a white background. The color of the text is green.
+    // The colors are those of Chrome, at places of a square with 100 pixels on a white background.
+    // The color of the text is green.
     [Theory]
 
     // Gradients along a line, in circles and around a point
@@ -191,8 +195,9 @@ public sealed class ColorGlyphTests
     // A single glyph that starts at zero
     private static GlyphBlock CreateBlock(SizedFont font, ushort glyph)
     {
-        var mark = new EmphasisMark("", default, font, glyph, GlyphPose.Turned);
-        return GlyphBlock.CreateMarks(mark, font, [font.FindCenter(glyph).X], 0);
+        var center = font.FindCenter(glyph);
+        var mark = new EmphasisMark("", default, font, font.Metrics, glyph, center, GlyphPose.Turned);
+        return GlyphBlock.Create(new PlacedMarks(mark, [center.X], 0, 0));
     }
 
     private static GlyphStep CreateStep(int character, PaintFill fill, float blur = 0, bool isShadow = false)

@@ -19,12 +19,12 @@ using HyperText.Layout.Geometry;
 using HyperText.Layout.Scrolling;
 using HyperText.Layout.Styles;
 using HyperText.Painting.Pages;
-using HyperText.Painting.Scrolling;
 using HyperText.Style;
 
 namespace HyperText.Controls.Viewer;
 
-// Changing the size of a box with the mouse, usually that of a text area. As in browsers, the new size becomes a part of the attribute "style".
+// Changing the size of a box with the mouse, usually that of a text area. As in browsers, the new
+// size becomes a part of the attribute "style".
 public sealed partial class HtmlViewer
 {
     // The element whose size the user changes, or null

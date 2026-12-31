@@ -2,7 +2,8 @@ using System;
 
 namespace HyperText.Style.Environment;
 
-// Everything outside of the document that its style depends on. The defaults are the same as in Chromium.
+// Everything outside of the document that its style depends on. The defaults are the same as in
+// Chromium.
 internal sealed class StyleEnvironment
 {
     // The font of dialogs, for example for "font: message-box". Its size is that of normal text.
@@ -39,8 +40,9 @@ internal sealed class StyleEnvironment
 
     public string MenuFontFamily { get; }
 
-    // How many pixels of the screen a CSS pixel has. This is the scale factor of the screen, multiplied by the zoom that the
-    // user chose. All lengths of a style are in pixels of the screen, so that lines are sharp and text has the right size.
+    // How many pixels of the screen a CSS pixel has. This is the scale factor of the screen,
+    // multiplied by the zoom that the user chose. All lengths of a style are in pixels of the
+    // screen, so that lines are sharp and text has the right size.
     public float Zoom { get; }
 
     public StyleEnvironment(
@@ -89,7 +91,8 @@ internal sealed class StyleEnvironment
             zoom);
     }
 
-    // The same settings with other sizes of characters, because the document contains fonts of its own
+    // The same settings with other sizes of characters, because the document contains fonts of its
+    // own
     public StyleEnvironment WithFonts(FontMeasurer fonts)
     {
         return new StyleEnvironment(

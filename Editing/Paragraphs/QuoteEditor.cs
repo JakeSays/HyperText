@@ -6,7 +6,8 @@ using HyperText.Editing.Content;
 
 namespace HyperText.Editing.Paragraphs;
 
-// Moves paragraphs into quotes and out of them, and splits quotes for comments. A quote is a "blockquote" element.
+// Moves paragraphs into quotes and out of them, and splits quotes for comments. A quote is a
+// "blockquote" element.
 internal sealed class QuoteEditor
 {
     // Mail programs recognize this attribute, and the border shows the quote in all others.
@@ -22,8 +23,8 @@ internal sealed class QuoteEditor
         _blocks = new BlockEditor(session);
     }
 
-    // The innermost quote around a paragraph, or null. The cell of a table inside of the quote cannot be split, so its content does
-    // not count.
+    // The innermost quote around a paragraph, or null. The cell of a table inside of the quote
+    // cannot be split, so its content does not count.
     public Element? FindQuote(Paragraph paragraph)
     {
         for (var element = paragraph.Block; element is not null && element != _session.Root; element = element.ParentElement)

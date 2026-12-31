@@ -16,7 +16,7 @@ internal static class SvgKeywordGenerator
     public static GeneratedFile CreateClass(string definitionFile, List<SvgKeywordSet> sets)
     {
         var source = CreateSource(definitionFile);
-        source.AppendLine("// The keywords have the same order as the values of the enum.");
+        source.AppendComment("The keywords have the same order as the values of the enum.");
         source.AppendLine($"internal static class {ClassName}");
         source.OpenBlock();
         var isFirst = true;
@@ -64,7 +64,7 @@ internal static class SvgKeywordGenerator
     private static SourceBuilder CreateSource(string definitionFile)
     {
         var source = new SourceBuilder();
-        source.AppendLine($"// CodeGenerator produced this file from {definitionFile}. Change that file and run the tool again.");
+        source.AppendComment($"CodeGenerator produced this file from {definitionFile}. Change that file and run the tool again.");
         source.AppendEmptyLine();
         source.AppendLine("namespace HyperText.Dom.Svg;");
         source.AppendEmptyLine();

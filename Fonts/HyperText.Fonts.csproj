@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <PropertyGroup>
+        <!-- The compiler creates the code for calls into fontconfig, which needs pointers. -->
+        <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="HarfBuzzSharp" />
+        <PackageReference Include="HarfBuzzSharp.NativeAssets.Linux" />
+        <PackageReference Include="SkiaSharp" />
+        <PackageReference Include="SkiaSharp.NativeAssets.Linux" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="../Css/HyperText.Css.csproj" />
+        <ProjectReference Include="../Dom/HyperText.Dom.csproj" />
+        <ProjectReference Include="../Layout/HyperText.Layout.csproj" />
+        <ProjectReference Include="../Style/HyperText.Style.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <EmbeddedResource Include="Resources/*" LogicalName="%(Filename)%(Extension)" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <InternalsVisibleTo Include="HyperText.Fonts.Tests" />
+        <InternalsVisibleTo Include="HyperText.Painting" />
+        <InternalsVisibleTo Include="HyperText.Painting.Tests" />
+        <InternalsVisibleTo Include="HyperText.Controls" />
+        <InternalsVisibleTo Include="HyperText.Editing" />
+        <InternalsVisibleTo Include="HyperText.Editing.Tests" />
+        <InternalsVisibleTo Include="html-benchmarks" />
+        <InternalsVisibleTo Include="test-app" />
+    </ItemGroup>
+</Project>

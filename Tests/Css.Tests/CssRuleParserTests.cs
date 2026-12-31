@@ -64,7 +64,7 @@ public sealed class CssRuleParserTests
         var sheet = CssStyleSheet.Parse("@import url('a.css') layer(b.c) supports((foo: bar)) print;", CssParserContext.Default);
 
         var rule = Assert.IsType<CssImportRule>(Assert.Single(sheet.Rules));
-        Assert.Equal("a.css", rule.Address.Address);
+        Assert.Equal("a.css", rule.Url.Uri);
         Assert.Equal("b.c", rule.Layer);
         Assert.Equal("(foo: bar)", rule.Condition);
         Assert.False(rule.IsSupported);

@@ -32,7 +32,8 @@ internal static class RadioGroups
         return button == other || (key.IsGroup && other.FieldKind is FieldKind.RadioButton && new RadioGroupKey(other).Equals(key));
     }
 
-    // The buttons after a button in its group, or those before it, starting with the closest one. After the last one, the first one follows.
+    // The buttons after a button in its group, or those before it, starting with the closest one.
+    // After the last one, the first one follows.
     public static List<InputElement> FindNeighbors(InputElement button, bool isForward)
     {
         var after = new List<InputElement>();
@@ -116,7 +117,8 @@ internal static class RadioGroups
         }
     }
 
-    // Of the buttons in a group, the last one of the list stays on. One pass over each tree is enough for all groups.
+    // Of the buttons in a group, the last one of the list stays on. One pass over each tree is
+    // enough for all groups.
     public static void Separate(List<InputElement> buttons)
     {
         var winners = new Dictionary<RadioGroupKey, InputElement>();

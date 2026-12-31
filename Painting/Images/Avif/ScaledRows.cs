@@ -3,7 +3,8 @@ using System.Numerics;
 
 namespace HyperText.Painting.Images.Avif;
 
-// Reads the rows of a picture in the size of another one. The results are mixtures of the closest pixels.
+// Reads the rows of a picture in the size of another one. The results are mixtures of the closest
+// pixels.
 internal sealed class ScaledRows
 {
     private const float Half = 0.5f;

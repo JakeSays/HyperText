@@ -1,5 +1,6 @@
-# The interfaces and members that the DOM does not have, or has in another form. The test reports each line that is not
-# necessary anymore. "*" at the end of a line stands for any text, and "*." at the start for any interface.
+# The interfaces and members that the DOM does not have, or has in another form. The test reports
+# each line that is not necessary anymore. "*" at the end of a line stands for any text, and "*." at
+# the start for any interface.
 
 [Other form: the member belongs to another class here]
 *.afterHTML = HtmlMarkupExtensions.AfterHtml
@@ -23,7 +24,7 @@ AbstractRange.endOffset = AbstractDomRange.End
 AbstractRange.startContainer = AbstractDomRange.Start
 AbstractRange.startOffset = AbstractDomRange.Start
 Attr.localName = AttributeName.LocalName
-Attr.namespaceURI = AttributeName.NamespaceAddress
+Attr.namespaceURI = AttributeName.NamespaceUri
 Attr.prefix = AttributeName.Prefix
 CompositionEvent.initCompositionEvent = Event.Initialize
 CustomEvent.initCustomEvent = Event.Initialize
@@ -45,7 +46,7 @@ Element.getAttributeNames = Element.Attributes
 Element.insertAdjacentElement = Element.InsertAdjacent
 Element.insertAdjacentText = Element.InsertAdjacent
 Element.localName = ElementName.LocalName
-Element.namespaceURI = ElementName.NamespaceAddress
+Element.namespaceURI = ElementName.NamespaceUri
 Element.prefix = ElementName.Prefix
 Element.setAttributeNodeNS = Element.SetAttributeNode
 Element.tagName = Node.NodeName
@@ -57,7 +58,7 @@ KeyboardEvent.initKeyboardEvent = Event.Initialize
 MouseEvent.initMouseEvent = Event.Initialize
 MouseEvent.x = MouseEvent.ClientX
 MouseEvent.y = MouseEvent.ClientY
-MutationRecord.attributeNamespace = AttributeName.NamespaceAddress
+MutationRecord.attributeNamespace = AttributeName.NamespaceUri
 NamedNodeMap.getNamedItem = AttributeMap.Item
 NamedNodeMap.setNamedItemNS = AttributeMap.Set
 Node.appendChild = ContainerNode.AppendChild

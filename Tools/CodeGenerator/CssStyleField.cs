@@ -6,7 +6,8 @@ namespace HyperText.CodeGenerator;
 // Where and how the computed style stores the value of a property.
 internal sealed class CssStyleField
 {
-    // The C# type for each type in the definitions. The name of the type also selects the method that converts the value.
+    // The C# type for each type in the definitions. The name of the type also selects the method
+    // that converts the value.
     private static readonly Dictionary<string, string> TypeNames = new(StringComparer.Ordinal)
     {
         ["Keyword"] = "CssValueKeyword",

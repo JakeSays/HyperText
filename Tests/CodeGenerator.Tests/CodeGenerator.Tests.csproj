@@ -21,7 +21,8 @@
     </ItemGroup>
 
     <ItemGroup>
-        <!-- The tests compare the generated files in the repository with what the definitions produce. -->
+        <!-- The tests compare the generated files in the repository with what the definitions
+             produce. -->
         <AssemblyMetadata Include="RepositoryDirectory" Value="$(MSBuildThisFileDirectory)../.." />
     </ItemGroup>
 </Project>

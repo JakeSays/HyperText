@@ -56,7 +56,8 @@ internal static class SourcePage
         return Doctype + document.DocumentElement!.OuterHtml;
     }
 
-    // If a line is too long for the window, its other parts start a little to the right of the first one.
+    // If a line is too long for the window, its other parts start a little to the right of the
+    // first one.
     private static void IndentWrappedText(Element line)
     {
         const int AdditionalSpace = 4;

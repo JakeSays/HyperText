@@ -27,7 +27,8 @@
 
 namespace HyperText.Parsing;
 
-// The states have the names and the order they have in Blink, so a later change there can be compared.
+// The states have the names and the order they have in Blink, so a later change there can be
+// compared.
 internal enum HtmlTokenizerState
 {
     Data,

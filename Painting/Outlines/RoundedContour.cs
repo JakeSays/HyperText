@@ -5,7 +5,7 @@
 
 using System;
 using System.Numerics;
-using HyperText.Painting.Geometry;
+using HyperText.Layout.Geometry;
 
 namespace HyperText.Painting.Outlines;
 
@@ -57,8 +57,8 @@ internal sealed class RoundedContour
         path.Close();
     }
 
-    // One straight part with the corners at both ends. They can be too short to fill the place up to the next part, so the path is a bit
-    // longer than necessary.
+    // One straight part with the corners at both ends. They can be too short to fill the place up
+    // to the next part, so the path is a bit longer than necessary.
     public PaintPath CreatePart(int index, int extension)
     {
         var path = new PaintPathBuilder();

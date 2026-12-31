@@ -7,7 +7,8 @@ using HyperText.Css;
 
 namespace HyperText.Style.Animations;
 
-// Compares two styles of an element, and starts or stops its transitions. Neither style contains the effects of transitions.
+// Compares two styles of an element, and starts or stops its transitions. Neither style contains
+// the effects of transitions.
 internal sealed class StyleTransitions
 {
     private readonly AnimationState _state;
@@ -16,7 +17,8 @@ internal sealed class StyleTransitions
     private readonly ComputedStyle _style;
     private readonly double _time;
 
-    // Whether a new value can start a transition. Otherwise, only the ones that are running already continue.
+    // Whether a new value can start a transition. Otherwise, only the ones that are running already
+    // continue.
     private readonly bool _allowsStart;
 
     // How many parts a value between two others can have

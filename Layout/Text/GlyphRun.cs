@@ -5,8 +5,8 @@ namespace HyperText.Layout.Text;
 // Neighboring glyphs of the same font. Their order is from left to right.
 internal sealed class GlyphRun
 {
-    // The font as an object of the font provider, for the painter. The layout does not look at it.
-    public object? Font { get; }
+    // The font, or null for an empty area
+    public RunFont? Font { get; }
 
     // The sizes of that font, or null for an empty area.
     public FontMetrics? Metrics { get; }
@@ -19,23 +19,25 @@ internal sealed class GlyphRun
 
     public ShapedGlyph[] Glyphs { get; }
 
-    // The offsets of all glyphs, or null if all of them are zero. Those of upright glyphs relate to the middle of the line, and "Y" is the
-    // direction of the line.
+    // The offsets of all glyphs, or null if all of them are zero. Those of upright glyphs relate to
+    // the middle of the line, and "Y" is the direction of the line.
     public GlyphOffset[]? Offsets { get; }
 
-    // The text that contains the characters of the glyphs. It is null on the screen, where nobody needs it for drawing.
+    // The text that contains the characters of the glyphs. It is null on the screen, where nobody
+    // needs it for drawing.
     public string? Text { get; }
 
     public GlyphPose Pose { get; }
 
-    // The width of the glyphs relative to their usual one. It is only different from one if several characters share the place of a single one.
+    // The width of the glyphs relative to their usual one. It is only different from one if several
+    // characters share the place of a single one.
     public float WidthScale { get; }
 
     // Whether the glyphs are below each other instead of beside each other.
     public bool IsUpright => Pose is GlyphPose.Upright or GlyphPose.UprightSlanted;
 
     public GlyphRun(
-        object? font,
+        RunFont? font,
         FontMetrics? metrics,
         bool isCursive,
         ShapedGlyph[] glyphs,

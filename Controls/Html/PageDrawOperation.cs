@@ -9,8 +9,9 @@ using SkiaSharp;
 
 namespace HyperText.Controls.Html;
 
-// Draws a page with Skia. Avalonia does this on a thread of its own, so everything in here stays the same. The only exception are the frames
-// of animated images, which have a lock for this reason.
+// Draws a page with Skia. Avalonia does this on a thread of its own, so everything in here stays
+// the same. The only exception are the frames of animated images, which have a lock for this
+// reason.
 internal sealed class PageDrawOperation : ICustomDrawOperation
 {
     private readonly DisplayList _page;
@@ -87,7 +88,8 @@ internal sealed class PageDrawOperation : ICustomDrawOperation
         canvas.RestoreToCount(saveCount);
     }
 
-    // The page is already in pixels of the screen. If it also starts at a whole pixel, all lines and letters are sharp.
+    // The page is already in pixels of the screen. If it also starts at a whole pixel, all lines
+    // and letters are sharp.
     private void UsePixels(SKCanvas canvas)
     {
         const float Tolerance = 0.001f;

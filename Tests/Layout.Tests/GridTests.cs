@@ -13,7 +13,8 @@ public sealed class GridTests
         ElementPlaces.CheckFile("Grids.txt");
     }
 
-    // Percentages, automatic heights and nested grids need several passes, whose number must not multiply with each level.
+    // Percentages, automatic heights and nested grids need several passes, whose number must not
+    // multiply with each level.
     [Fact]
     public void NestedGridsAreFast()
     {
@@ -39,7 +40,8 @@ public sealed class GridTests
         Assert.NotEmpty(ElementPlaces.Describe(html));
     }
 
-    // The lines of a subgrid in the opposite direction keep the names from the grid around it. Chrome loses some of them.
+    // The lines of a subgrid in the opposite direction keep the names from the grid around it.
+    // Chrome loses some of them.
     [Fact]
     public void SubgridsInOppositeDirectionKeepNames()
     {

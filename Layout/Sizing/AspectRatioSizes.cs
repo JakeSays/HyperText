@@ -7,8 +7,8 @@ using HyperText.Layout.Geometry;
 
 namespace HyperText.Layout.Sizing;
 
-// Finds one size of a box from the other one and the aspect ratio. All sizes include borders and paddings, but the ratio only
-// does with "box-sizing: border-box".
+// Finds one size of a box from the other one and the aspect ratio. All sizes include borders and
+// paddings, but the ratio only does with "box-sizing: border-box".
 internal static class AspectRatioSizes
 {
     public static LayoutUnit GetInlineSize(BoxStrut borderPadding, LogicalSize ratio, bool isBorderBox, LayoutUnit blockSize)

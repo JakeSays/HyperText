@@ -2,7 +2,7 @@ using Xunit;
 
 namespace HyperText.Style.Tests;
 
-// Layers, nested rules, and style sheets that are a part of their address
+// Layers, nested rules, and style sheets that are a part of their URI
 public sealed class CascadeLayerTests
 {
     // An important declaration goes back to the layers that are below for usual declarations, too.
@@ -40,11 +40,11 @@ public sealed class CascadeLayerTests
     [InlineData("data:text/css;base64,cHt3aWR0aDoxcHh9")]
     [InlineData("data:text/css;charset=utf-16le;base64,cAB7AHcAaQBkAHQAaAA6ADEAcAB4AH0A")]
     [InlineData("data:text/css,@import%20'data:text/css,p%257bwidth:1px%257d';")]
-    public void AddressContainsSheet(string address)
+    public void UriContainsSheet(string uri)
     {
-        using var document = new StyledDocument($"<link rel=stylesheet href=\"{address}\"><p id=p>text</p>");
+        using var document = new StyledDocument($"<link rel=stylesheet href=\"{uri}\"><p id=p>text</p>");
 
         Assert.Equal("1px", document.GetValue("p", "width"));
-        Assert.Empty(document.Engine.ExternalSheets.MissingAddresses);
+        Assert.Empty(document.Engine.ExternalSheets.MissingSheets);
     }
 }

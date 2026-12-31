@@ -5,7 +5,7 @@
 
 using System.Numerics;
 using HyperText.Css;
-using HyperText.Painting.Geometry;
+using HyperText.Layout.Geometry;
 
 namespace HyperText.Painting.Boxes;
 
@@ -17,7 +17,8 @@ internal sealed class BorderImagePiece
 
     public PaintRect Destination { get; }
 
-    // The enlargement of the part before it repeats. It does not matter in a direction with the word "stretch".
+    // The enlargement of the part before it repeats. It does not matter in a direction with the
+    // word "stretch".
     public Vector2 Scale { get; }
 
     public CssValueKeyword RepeatX { get; }

@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using HyperText.Fonts.Glyphs;
+using HyperText.Fonts.Tests;
 using HyperText.Layout.Fragments;
 using HyperText.Layout.Geometry;
 using HyperText.Layout.Inline;
@@ -26,7 +28,7 @@ internal sealed class WebFontPage : IDisposable
     public WebFontPage(string markup, RenderingLimits? limits = null)
     {
         var document = new HtmlParser(new HtmlParserOptions()).ParseDocument(Reset + markup, TestContext.Current.CancellationToken).Document;
-        document.Address = "https://example.com/";
+        document.Uri = "https://example.com/";
         var environment = new StyleEnvironment(new MediaEnvironment(Width, Height), fonts: PageRenderer.CreateMeasurer());
         _renderer = new PageRenderer(document, environment, limits: limits);
     }
@@ -44,12 +46,12 @@ internal sealed class WebFontPage : IDisposable
         return _renderer.Render(size, size, TestContext.Current.CancellationToken);
     }
 
-    // Displays the page and returns the last parts of the addresses of the fonts that it is missing.
+    // Displays the page and returns the last parts of the URIs of the fonts that it is missing.
     public string FindRequests()
     {
         const string Start = "https://example.com/";
         Render();
-        return string.Join(' ', _renderer.Fonts.DequeueRequests().Select(static request => request.Address.Replace(Start, "", StringComparison.Ordinal)));
+        return string.Join(' ', _renderer.Fonts.DequeueRequests().Select(static request => request.ResolvedUri.Replace(Start, "", StringComparison.Ordinal)));
     }
 
     public void Add(string name, byte[] file)

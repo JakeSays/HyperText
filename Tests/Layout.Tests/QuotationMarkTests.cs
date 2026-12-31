@@ -15,8 +15,8 @@ public sealed class QuotationMarkTests
         .contents { display: contents }
         """;
 
-    // With "contain: style", the marks in an element do not count for those after it, but the element still starts with the number of open
-    // quotes around it.
+    // With "contain: style", the marks in an element do not count for those after it, but the
+    // element still starts with the number of open quotes around it.
     [Theory]
     [InlineData("<div class='open close'><b class=open></b></div>", "A19")]
     [InlineData("<div class='open close'><b class='open own'></b></div>", "A1Z")]

@@ -7,7 +7,8 @@ using HyperText.Layout.Geometry;
 
 namespace HyperText.Layout.Columns;
 
-// Lays out the absolute boxes in columns that are on a page or in other columns. The columns can be on several of those.
+// Lays out the absolute boxes in columns that are on a page or in other columns. The columns can be
+// on several of those.
 internal sealed class NestedColumnPaginator : AbsoluteBoxPaginator
 {
     private readonly AbsoluteBoxPaginator _outer;

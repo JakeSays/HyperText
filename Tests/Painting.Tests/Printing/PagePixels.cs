@@ -19,7 +19,8 @@ internal static class PagePixels
         return string.Join(" | ", Enumerable.Range(0, document.PageSizes.Length).Select(page => DescribeColumn(document, page, Middle)));
     }
 
-    // The colors of a column of pixels from the top to the bottom. Each run of the same color counts once.
+    // The colors of a column of pixels from the top to the bottom. Each run of the same color
+    // counts once.
     public static string DescribeColumn(PaginatedDocument document, int page, int x)
     {
         var colors = new List<string>();

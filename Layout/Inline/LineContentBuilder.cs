@@ -45,7 +45,8 @@ internal sealed class LineContentBuilder
         _isQuirky = _block.Tree.HasQuirkyLines;
     }
 
-    // Creates the state of the elements that are open at the start of the line. Only those after the given item can be.
+    // Creates the state of the elements that are open at the start of the line. Only those after
+    // the given item can be.
     public void RestoreBoxes(LineInfo line, int startItem, int endItem)
     {
         var children = new List<LineChild>();
@@ -63,7 +64,8 @@ internal sealed class LineContentBuilder
         var state = _boxes.Begin(line.Style, line.IsEmpty, _isQuirky, _children);
         if (_isQuirky && line.Style.Box.Display.IsListItem)
         {
-            // An element that started on an earlier line loses the height of its own lines here, as in Chromium.
+            // An element that started on an earlier line loses the height of its own lines here, as
+            // in Chromium.
             state.AddTextMetrics(line.Style);
         }
 
@@ -123,7 +125,8 @@ internal sealed class LineContentBuilder
             case InlineItemKind.Atomic:
                 return AddAtomicBox(part);
             case InlineItemKind.InitialLetter:
-                // The letter does not have an influence on the baseline and the height of the line. The place in the line follows later.
+                // The letter does not have an influence on the baseline and the height of the line.
+                // The place in the line follows later.
                 InitialLetter = part;
                 _children.Add(LineChild.CreateBox(item, part.Result!, new LogicalOffset(part.Margins.InlineStart, LayoutUnit.Zero), part.InlineSize));
                 return state;
@@ -244,7 +247,8 @@ internal sealed class LineContentBuilder
         _children.Add(LineChild.CreateBox(part.Item, result, default, part.InlineSize));
     }
 
-    // Adds the base text to the line, and lays out the annotation separately. The line is the outermost one.
+    // Adds the base text to the line, and lays out the annotation separately. The line is the
+    // outermost one.
     private InlineBoxState AddRubyColumn(LineInfo line, LinePart part, RubyColumn column, InlineBoxState state)
     {
         var isAtStart = false;
@@ -274,7 +278,8 @@ internal sealed class LineContentBuilder
             Insets = new RubyInsets(insets.Left + part.SpacingBefore, insets.Right),
         };
 
-        // The order of the columns decides about the distances of the annotations, so this one is before those in its base text.
+        // The order of the columns decides about the distances of the annotations, so this one is
+        // before those in its base text.
         _boxes.RubyColumns.Add(placedColumn);
         foreach (var basePart in column.BaseLine.Parts)
         {
@@ -310,8 +315,8 @@ internal sealed class LineContentBuilder
         placedColumn.Boxes.ComputeInlinePositions(children, part.SpacingBefore, false);
     }
 
-    // Moves the text of a ruby column away from the edges. The space becomes a part of the first and the last text, so that the line below or above it
-    // has the full width.
+    // Moves the text of a ruby column away from the edges. The space becomes a part of the first
+    // and the last text, so that the line below or above it has the full width.
     private static void AddInsets(RubyInsets insets, List<LineChild> children, int start, int end)
     {
         if (insets.Left.IsZero && insets.Right.IsZero)
@@ -377,7 +382,8 @@ internal sealed class LineContentBuilder
         }
     }
 
-    // The parts of a base text stay beside each other, because the invisible characters around them isolate their direction.
+    // The parts of a base text stay beside each other, because the invisible characters around them
+    // isolate their direction.
     private void ReorderRubyColumns(int[] order)
     {
         var places = new int[order.Length];
@@ -398,7 +404,8 @@ internal sealed class LineContentBuilder
             column.Start = start;
         }
 
-        // An outer column has to stay before the inner ones. This sort keeps the order of equal ones.
+        // An outer column has to stay before the inner ones. This sort keeps the order of equal
+        // ones.
         var sorted = columns.OrderBy(static column => column.Start).ThenByDescending(static column => column.Count).ToArray();
         columns.Clear();
         columns.AddRange(sorted);

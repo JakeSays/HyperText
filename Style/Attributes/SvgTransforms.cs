@@ -7,7 +7,8 @@ using HyperText.Dom.Svg;
 
 namespace HyperText.Style.Attributes;
 
-// Turns the attribute "transform" of SVG into a value of the property with the same name. The attribute has its own grammar.
+// Turns the attribute "transform" of SVG into a value of the property with the same name. The
+// attribute has its own grammar.
 internal static class SvgTransforms
 {
     // The result is null if the text contains an error.

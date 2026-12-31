@@ -1,13 +1,13 @@
-using HyperText.Dom.Addresses;
 using HyperText.Dom.Forms;
+using HyperText.Dom.Uris;
 
 namespace HyperText.Dom.Elements;
 
 // What can be wrong with the value.
 public sealed partial class InputElement
 {
-    // Whether the user typed something that is not a value of this type, such as a word in a field for numbers. The value
-    // itself is empty then.
+    // Whether the user typed something that is not a value of this type, such as a word in a field
+    // for numbers. The value itself is empty then.
     internal bool HasBadInput { get; set; }
 
     private protected override bool CanValidate => !(FieldKind is FieldKind.Hidden or FieldKind.Reset or FieldKind.Button || IsActuallyReadOnly);
@@ -75,7 +75,7 @@ public sealed partial class InputElement
             : null;
         foreach (var item in values)
         {
-            if ((kind is FieldKind.WebAddress && WebAddress.Parse(item) is null) || (kind is FieldKind.MailAddress && !MailAddressRules.IsValid(item)))
+            if ((kind is FieldKind.Uri && WebUri.Parse(item) is null) || (kind is FieldKind.MailAddress && !MailAddressRules.IsValid(item)))
             {
                 problems |= ValidityProblems.TypeMismatch;
             }
@@ -100,7 +100,8 @@ public sealed partial class InputElement
         var isTooSmall = number < range.Minimum;
         var isTooLarge = number > range.Maximum;
 
-        // A range of times can include midnight, such as from 23:00 to 01:00. Then only the times between its ends are wrong.
+        // A range of times can include midnight, such as from 23:00 to 01:00. Then only the times
+        // between its ends are wrong.
         if (kind is FieldKind.Time && range.Maximum < range.Minimum)
         {
             isTooSmall = isTooSmall && isTooLarge;

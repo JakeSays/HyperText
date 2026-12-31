@@ -7,13 +7,14 @@ using HyperText.Style.Animations;
 
 namespace HyperText.Style;
 
-// The values that browsers report to scripts for an element that is not displayed. For a few properties, they differ from the computed ones
-// because old pages depend on them.
+// The values that browsers report to scripts for an element that is not displayed. For a few
+// properties, they differ from the computed ones because old pages depend on them.
 internal sealed class ReportedValues : CssShorthandSource
 {
     private readonly ComputedStyle _style;
 
-    // The font of text if the document does not define one. The style itself does not know its name.
+    // The font of text if the document does not define one. The style itself does not know its
+    // name.
     private readonly string _defaultFontFamily;
 
     public override bool OmitsInitialValues => false;
@@ -24,7 +25,8 @@ internal sealed class ReportedValues : CssShorthandSource
         _defaultFontFamily = defaultFontFamily;
     }
 
-    // The result is null for a shorthand that cannot express the values of its parts, for example "border" for different sides.
+    // The result is null for a shorthand that cannot express the values of its parts, for example
+    // "border" for different sides.
     public CssValue? FindShorthand(CssPropertyId shorthand)
     {
         return new CssShorthandBuilder(this).Build(shorthand);
@@ -96,7 +98,8 @@ internal sealed class ReportedValues : CssShorthandSource
         return CssNumericValue.Create(factor.Number * size.Number, CssUnit.Pixel);
     }
 
-    // Only the first version of CSS animations did not have the word "auto". It means zero, unless the animation has a timeline of its own.
+    // Only the first version of CSS animations did not have the word "auto". It means zero, unless
+    // the animation has a timeline of its own.
     private CssValue ReplaceAutomaticDurations(CssValue value)
     {
         if (value is not CssListValue durations

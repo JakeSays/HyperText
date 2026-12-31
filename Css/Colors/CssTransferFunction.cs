@@ -7,8 +7,9 @@ using System.Numerics;
 
 namespace HyperText.Css.Colors;
 
-// Converts the channels of a color space to an amount of light. Near zero the function is a line, and then a power:
-// "scale * x + offset" up to the limit, "(factor * x + shift) ^ exponent + lift" after it.
+// Converts the channels of a color space to an amount of light. Near zero the function is a line,
+// and then a power: "scale * x + offset" up to the limit, "(factor * x + shift) ^ exponent + lift"
+// after it.
 internal readonly struct CssTransferFunction
 {
     // In this space, the channels already are amounts of light.

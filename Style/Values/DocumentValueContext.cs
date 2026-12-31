@@ -6,8 +6,9 @@ using HyperText.Css.Values;
 
 namespace HyperText.Style.Values;
 
-// Computes a value and remembers whether the result depends on the document around the element: on the root element, on the size of the
-// window, on the colors of the reader, or on the siblings. In another document, the same value would have another meaning.
+// Computes a value and remembers whether the result depends on the document around the element: on
+// the root element, on the size of the window, on the colors of the reader, or on the siblings. In
+// another document, the same value would have another meaning.
 internal sealed class DocumentValueContext : CssValueContext
 {
     private readonly ElementValueContext _context;
@@ -64,8 +65,8 @@ internal sealed class DocumentValueContext : CssValueContext
         return _context.GetRandomNumber(key);
     }
 
-    public override string? FindAddress(CssUrlValue url)
+    public override string? FindUri(CssUrlValue url)
     {
-        return _context.FindAddress(url);
+        return _context.FindUri(url);
     }
 }

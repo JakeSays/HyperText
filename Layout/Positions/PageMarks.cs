@@ -26,7 +26,8 @@ internal sealed class PageMarks
     // Whether the letters are on top of the caret, if this covers one of them.
     public bool IsCaretBehindText { get; private set; }
 
-    // The drawing is the box of the SVG image that contains the block, or null for all other blocks.
+    // The drawing is the box of the SVG image that contains the block, or null for all other
+    // blocks.
     public void Add(LayoutBlock block, TextRange range, MarkKind kind, LayoutNode? drawing = null)
     {
         if (!_marks.TryGetValue(block, out var marks))

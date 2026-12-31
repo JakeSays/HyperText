@@ -10,21 +10,24 @@ using HyperText.Layout.Text;
 
 namespace HyperText.Layout.Ruby;
 
-// All annotations at the same height above or below a line. The base text itself is such a line, too.
+// All annotations at the same height above or below a line. The base text itself is such a line,
+// too.
 internal sealed class RubyLine
 {
-    // The way from the base text to these annotations. The number 1 stands for the first line above another one, and -1 for the first below it. An
-    // empty list stands for the base text.
+    // The way from the base text to these annotations. The number 1 stands for the first line above
+    // another one, and -1 for the first below it. An empty list stands for the base text.
     public int[] Level { get; }
 
     public List<PlacedRubyColumn> Columns { get; } = [];
 
-    // The parts of the base text below or above the annotations, but only for the first line on each side
+    // The parts of the base text below or above the annotations, but only for the first line on
+    // each side
     public List<int> BaseParts { get; } = [];
 
     public LineMetrics Metrics { get; private set; }
 
-    // The distance from the baseline of the line that has these annotations, and that from the base text. A negative one is upward.
+    // The distance from the baseline of the line that has these annotations, and that from the base
+    // text. A negative one is upward.
     public LayoutUnit RelativeOffset { get; set; }
 
     public LayoutUnit Offset { get; private set; }
@@ -64,7 +67,8 @@ internal sealed class RubyLine
         LinesBelow.Sort(CompareDistance);
     }
 
-    // Finds the height of the annotations. An element with a border or a margin around all of an annotation counts instead of the text.
+    // Finds the height of the annotations. An element with a border or a margin around all of an
+    // annotation counts instead of the text.
     public void Measure(AnnotationExtents extents)
     {
         var metrics = default(LineMetrics);
@@ -85,7 +89,8 @@ internal sealed class RubyLine
         Metrics = metrics;
     }
 
-    // Moves the annotations to their place. The number is the place of the line that has these annotations.
+    // Moves the annotations to their place. The number is the place of the line that has these
+    // annotations.
     public void Place(LayoutUnit parentOffset)
     {
         Offset = parentOffset + RelativeOffset;

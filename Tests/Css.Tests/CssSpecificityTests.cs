@@ -52,7 +52,8 @@ public sealed class CssSpecificityTests
         Assert.Equal(expected, GetSpecificity(source, CssNestingKind.None, CssSpecificity.Zero));
     }
 
-    // The parent counts whether the selector mentions it or not. The start of a scope only counts if it is mentioned.
+    // The parent counts whether the selector mentions it or not. The start of a scope only counts
+    // if it is mentioned.
     [Theory]
     [InlineData("a", CssNestingKind.Rule, "1,2,4")]
     [InlineData("& a", CssNestingKind.Rule, "1,2,4")]

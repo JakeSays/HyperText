@@ -8,18 +8,18 @@ using HyperText.Css.Values;
 
 namespace HyperText.Css.Properties;
 
-// Addresses of images and other files.
+// URIs of images and other files.
 internal sealed partial class CssValueReader
 {
-    // An address that does not have quotes is a single token. With quotes, options can follow it.
+    // A URI that does not have quotes is a single token. With quotes, options can follow it.
     public CssUrlValue? ReadUrl()
     {
         var start = _stream.Position;
         var kind = _stream.Peek().Kind;
         if (kind is CssTokenKind.Url)
         {
-            var address = _stream.Read().Text.ToString();
-            return CheckUrlSource(start, new CssUrlValue(address, _context.BaseAddress));
+            var uri = _stream.Read().Text.ToString();
+            return CheckUrlSource(start, new CssUrlValue(uri, _context.BaseUri));
         }
 
         if (kind is not CssTokenKind.Function || PeekFunction() is not CssValueKeyword.Url)
@@ -36,7 +36,7 @@ internal sealed partial class CssValueReader
                 return null;
             }
 
-            var address = _stream.ReadAndSkipWhiteSpace().Text.ToString();
+            var uri = _stream.ReadAndSkipWhiteSpace().Text.ToString();
             CssUrlOptions? options = null;
             if (!_stream.IsAtEnd)
             {
@@ -47,7 +47,7 @@ internal sealed partial class CssValueReader
                 }
             }
 
-            url = new CssUrlValue(address, _context.BaseAddress, options);
+            url = new CssUrlValue(uri, _context.BaseUri, options);
             if (!block.Complete())
             {
                 return null;
@@ -57,15 +57,16 @@ internal sealed partial class CssValueReader
         return CheckUrlSource(start, url);
     }
 
-    // Reads an address where a string is also possible, as in "@import".
+    // Reads a URI where a string is also possible, as in "@import".
     public CssUrlValue? ReadUrlOrString()
     {
-        return ReadString() is { } address
-            ? new CssUrlValue(address.Text, _context.BaseAddress)
+        return ReadString() is { } uri
+            ? new CssUrlValue(uri.Text, _context.BaseUri)
             : ReadUrl();
     }
 
-    // An address must not contain the text of an attribute, because the request would send it to a server.
+    // A URI must not contain the text of an attribute, because the request would send it to a
+    // server.
     private CssUrlValue? CheckUrlSource(int start, CssUrlValue url)
     {
         var range = new CssSourceRange(start, _stream.Position);

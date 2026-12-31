@@ -2,7 +2,8 @@ using HyperText.Dom;
 
 namespace HyperText.Controls.Html;
 
-// The content that stays at its place on the screen when the rest of the message changes, for example when an image arrives above it.
+// The content that stays at its place on the screen when the rest of the message changes, for
+// example when an image arrives above it.
 internal sealed class ScrollAnchor
 {
     // A letter in a text, or an element that counts as a whole

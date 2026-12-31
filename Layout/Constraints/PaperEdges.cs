@@ -2,7 +2,8 @@ using HyperText.Layout.Geometry;
 
 namespace HyperText.Layout.Constraints;
 
-// Which sides of a box are at the edge of the paper. Only a page and the boxes in its margins have this information.
+// Which sides of a box are at the edge of the paper. Only a page and the boxes in its margins have
+// this information.
 internal sealed class PaperEdges
 {
     public LogicalSides Sides { get; }

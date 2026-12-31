@@ -5,7 +5,8 @@ using HyperText.Layout.Positions;
 
 namespace HyperText.Editing.Commands;
 
-// Exchanges the texts at some places in one step. Each new text looks like the first character of the old one.
+// Exchanges the texts at some places in one step. Each new text looks like the first character of
+// the old one.
 internal sealed class ReplaceCommand : ContentCommand
 {
     private const char Space = ' ';
@@ -17,7 +18,8 @@ internal sealed class ReplaceCommand : ContentCommand
 
     internal override bool IsAllowedInPlainText => true;
 
-    // The places are in the order of the document. If the selection does not stay, the caret is after the first new text at the end.
+    // The places are in the order of the document. If the selection does not stay, the caret is
+    // after the first new text at the end.
     public ReplaceCommand(List<PositionRange> places, string text, bool keepsSelection)
     {
         _places = places;
@@ -76,8 +78,8 @@ internal sealed class ReplaceCommand : ContentCommand
             return;
         }
 
-        // The new text comes first, so that its element never becomes empty. The spaces must not disappear while the lines are
-        // incomplete.
+        // The new text comes first, so that its element never becomes empty. The spaces must not
+        // disappear while the lines are incomplete.
         var usedText = session.Tree.CollapsesSpaces(text)
             ? _text.Replace(Space, NoBreakSpace)
             : _text;

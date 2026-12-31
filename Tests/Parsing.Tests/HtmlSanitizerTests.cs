@@ -13,7 +13,8 @@ public sealed class HtmlSanitizerTests
 {
     private const string Markup = "<div data-a=1 title=2>a<!-- b --><?c d?><a href='javascript:e'>f</a><script>g</script></div>";
 
-    // Each configuration is the state before a change, and the expected one lists the parts to compare.
+    // Each configuration is the state before a change, and the expected one lists the parts to
+    // compare.
     [Theory]
     [InlineData("""{ "attributes": [] }""", "allowAttribute", "\"id\"", true, """{ "attributes": ["id"] }""")]
     [InlineData("""{ "attributes": ["id"] }""", "allowAttribute", "\"id\"", false, """{ "attributes": ["id"] }""")]
@@ -203,7 +204,7 @@ public sealed class HtmlSanitizerTests
             "removeProcessingInstruction" => sanitizer.RemoveInstruction(element.Name.LocalName),
             "setComments" => sanitizer.SetKeepsComments(flag),
             "setDataAttributes" => sanitizer.SetKeepsDataAttributes(flag),
-            "setJavascriptURLs" => sanitizer.SetKeepsJavaScriptAddresses(flag),
+            "setJavascriptURLs" => sanitizer.SetKeepsJavaScriptUris(flag),
             _ => throw new ArgumentOutOfRangeException(nameof(change), change, "The change is unknown."),
         };
     }
@@ -233,7 +234,7 @@ public sealed class HtmlSanitizerTests
             Select(rules.RemovedInstructions, actual.RemovedInstructions),
             Select(rules.KeepsComments, actual.KeepsComments),
             Select(rules.KeepsDataAttributes, actual.KeepsDataAttributes),
-            Select(rules.KeepsJavaScriptAddresses, actual.KeepsJavaScriptAddresses)));
+            Select(rules.KeepsJavaScriptUris, actual.KeepsJavaScriptUris)));
     }
 
     private static bool? Select(bool? expected, bool? actual)
@@ -257,7 +258,8 @@ public sealed class HtmlSanitizerTests
         {
             Assert.Equal(expectedElement.AllowedAttributes, actualElement.AllowedAttributes);
 
-            // An element that lacks both lists has an empty list of removed attributes in the result.
+            // An element that lacks both lists has an empty list of removed attributes in the
+            // result.
             Assert.Equal(expectedElement.RemovedAttributes ?? [], actualElement.RemovedAttributes ?? []);
         }
 
@@ -269,6 +271,6 @@ public sealed class HtmlSanitizerTests
         Assert.Equal(expected.RemovedInstructions, actual.RemovedInstructions);
         Assert.Equal(expected.KeepsComments, actual.KeepsComments);
         Assert.Equal(expected.KeepsDataAttributes, actual.KeepsDataAttributes);
-        Assert.Equal(expected.KeepsJavaScriptAddresses, actual.KeepsJavaScriptAddresses);
+        Assert.Equal(expected.KeepsJavaScriptUris, actual.KeepsJavaScriptUris);
     }
 }

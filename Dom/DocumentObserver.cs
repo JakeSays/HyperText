@@ -3,10 +3,12 @@ using System;
 namespace HyperText.Dom;
 
 /// <summary>
-/// Learns about every change of the nodes of a document, also about those outside of its tree. Each notice contains
-/// enough to reverse the change.
+/// Learns about every change of the nodes of a document, also about those outside of its tree. Each
+/// notice contains enough to reverse the change.
 /// </summary>
-/// <remarks>The methods are called directly after each change. They must not change any node themselves.</remarks>
+/// <remarks>
+/// The methods are called directly after each change. They must not change any node themselves.
+/// </remarks>
 public abstract class DocumentObserver
 {
     /// <summary>Is called after nodes got a parent.</summary>
@@ -43,22 +45,26 @@ public abstract class DocumentObserver
     }
 
     /// <summary>
-    /// Is called after something changed that is not an attribute, such as the value of a form field, the option that is
-    /// chosen in a list, or whether a dialog box is modal.
+    /// Is called after something changed that is not an attribute, such as the value of a form
+    /// field, the option that is chosen in a list, or whether a dialog box is modal.
     /// </summary>
     /// <param name="element">The element with its new state.</param>
     protected internal virtual void NotifyStateChanged(Element element)
     {
     }
 
-    /// <summary>Is called after the focus moved. This is not a change of the document itself.</summary>
+    /// <summary>
+    /// Is called after the focus moved. This is not a change of the document itself.
+    /// </summary>
     /// <param name="previous">The element that had the focus, or null.</param>
     /// <param name="current">The element that has the focus now, or null.</param>
     protected internal virtual void NotifyFocusChanged(Element? previous, Element? current)
     {
     }
 
-    /// <summary>Is called after code created a shadow root for an element. This change cannot be reversed.</summary>
+    /// <summary>
+    /// Is called after code created a shadow root for an element. This change cannot be reversed.
+    /// </summary>
     /// <param name="host">The element with its shadow root.</param>
     protected internal virtual void NotifyShadowRootAttached(Element host)
     {

@@ -1,9 +1,9 @@
 using HyperText.Dom.Svg;
-using HyperText.Painting.Geometry;
+using HyperText.Layout.Geometry;
 
 namespace HyperText.Painting.Filters;
 
-// Moves the pixels of the first input. The colors of the second one tell how far.
+// Moves the pixels of the first input. The distance comes from the colors of the second one.
 internal sealed class DisplacementFilter : PaintFilter
 {
     public SvgColorChannel HorizontalChannel { get; }

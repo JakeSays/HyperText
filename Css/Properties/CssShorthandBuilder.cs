@@ -10,7 +10,8 @@ using HyperText.Css.Values;
 
 namespace HyperText.Css.Properties;
 
-// Combines the values of several properties into the value of their shorthand, such as "margin". The text of the result is valid CSS.
+// Combines the values of several properties into the value of their shorthand, such as "margin".
+// The text of the result is valid CSS.
 internal sealed partial class CssShorthandBuilder
 {
     private readonly CssShorthandSource _values;
@@ -245,7 +246,8 @@ internal sealed partial class CssShorthandBuilder
         return values.MoveToImmutable();
     }
 
-    // The values of a property that is a list, for example with one value for each layer of the background
+    // The values of a property that is a list, for example with one value for each layer of the
+    // background
     private ImmutableArray<CssValue> ReadItems(CssPropertyId property)
     {
         return FindItems(Read(property));

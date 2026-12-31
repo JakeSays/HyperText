@@ -5,8 +5,8 @@
 
 using System;
 using System.Numerics;
+using HyperText.Layout.Geometry;
 using HyperText.Painting.Display;
-using HyperText.Painting.Geometry;
 
 namespace HyperText.Painting.Scrolling;
 
@@ -18,7 +18,8 @@ internal static class ArrowButtonPainter
     private const float PressedArrowSize = 7;
     private const float ButtonLength = 18;
 
-    // The arrow is a triangle that consists of whole pixels. It points to the left or up if the button goes back.
+    // The arrow is a triangle that consists of whole pixels. It points to the left or up if the
+    // button goes back.
     public static void Draw(DisplayListBuilder list, PaintRect button, bool isHorizontal, bool isBack, bool isPressed, PaintColor background, PaintColor color)
     {
         list.Fill(button, background);
@@ -47,7 +48,8 @@ internal static class ArrowButtonPainter
 
     private static PaintPath CreateArrow(PaintRect rect, bool isHorizontal, bool isBack)
     {
-        // The triangle is a bit higher than a half of the square around it. At first, it points to the right or up.
+        // The triangle is a bit higher than a half of the square around it. At first, it points to
+        // the right or up.
         var size = isHorizontal
             ? rect.Width
             : rect.Height;

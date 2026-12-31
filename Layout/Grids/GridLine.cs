@@ -17,7 +17,8 @@ internal readonly struct GridLine
 
     public GridLineKind Kind { get; }
 
-    // The number of the line, or the size of the span. Negative numbers count from the end of the grid.
+    // The number of the line, or the size of the span. Negative numbers count from the end of the
+    // grid.
     public int Number { get; }
 
     public string? Name { get; }

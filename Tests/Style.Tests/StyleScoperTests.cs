@@ -78,9 +78,9 @@ public sealed class StyleScoperTests
     [InlineData("p { background: url(cid:b) } b { clip-path: url(#c) }", ".q p { background: url(\"cid:b\") }\n.q b { clip-path: url(\"#c\") }\n")]
     [InlineData("p { background: url(javascript:run) }", ".q p { background: url(\"\") }\n")]
     [InlineData("@font-face { font-family: f; src: local(f), url(f.woff) format('woff') }", "@font-face { font-family: f; src: local(f), url(\"https://a.example/f.woff\") format('woff') }\n")]
-    public void AddressesAreAbsolute(string text, string expected)
+    public void UrisAreAbsolute(string text, string expected)
     {
-        Assert.Equal(expected, Scope(text, address: "https://a.example/"));
+        Assert.Equal(expected, Scope(text, uri: "https://a.example/"));
     }
 
     // The other document has a root element with another font.
@@ -150,20 +150,20 @@ public sealed class StyleScoperTests
         return engine.GetStyle(document.QuerySelector(selector)!).Style.TextColor.ToString();
     }
 
-    private static string Scope(string text, string? address = null)
+    private static string Scope(string text, string? uri = null)
     {
-        var document = Parse(Html, address);
+        var document = Parse(Html, uri);
         document.Head!.AppendChild(document.CreateElement(HtmlTag.Style)).TextContent = text;
         using var engine = new StyleEngine(document, new StyleEnvironment(new MediaEnvironment()));
         return new StyleScoper(engine, "q").Write(engine.FindSheets().Single().Sheet);
     }
 
-    private static Document Parse(string markup, string? address)
+    private static Document Parse(string markup, string? uri)
     {
         var document = new HtmlParser(new HtmlParserOptions()).ParseDocument("<!DOCTYPE html>" + markup, TestContext.Current.CancellationToken).Document;
-        if (address is not null)
+        if (uri is not null)
         {
-            document.Address = address;
+            document.Uri = uri;
         }
 
         return document;

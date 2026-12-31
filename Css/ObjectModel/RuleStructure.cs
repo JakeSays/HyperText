@@ -39,7 +39,8 @@ internal static class RuleStructure
         };
     }
 
-    // The kind of rule that decides which declarations are possible, or null if the rule does not have declarations.
+    // The kind of rule that decides which declarations are possible, or null if the rule does not
+    // have declarations.
     public static CssRuleKind? FindBlockKind(CssRule rule)
     {
         return rule switch
@@ -74,19 +75,22 @@ internal static class RuleStructure
         };
     }
 
-    // Whether the rule only consists of declarations. Two of them cannot follow each other directly.
+    // Whether the rule only consists of declarations. Two of them cannot follow each other
+    // directly.
     public static bool IsDeclarations(CssRule rule)
     {
         return rule is CssNestedDeclarations or CssFunctionDeclarations;
     }
 
-    // Whether the rule has an influence on the rules around it. The others are valid at every place after these.
+    // Whether the rule has an influence on the rules around it. The others are valid at every place
+    // after these.
     public static bool DependsOnOrder(CssRule rule)
     {
         return rule is CssImportRule or CssNamespaceRule or CssLayerOrderRule;
     }
 
-    // Whether the new rules are the old ones after a change. The parser ignores rules with errors, so a mistake at one place can make others disappear.
+    // Whether the new rules are the old ones after a change. The parser ignores rules with errors,
+    // so a mistake at one place can make others disappear.
     public static bool Matches(ImmutableArray<ParsedRule> oldRules, ImmutableArray<ParsedRule> newRules, CssRule? container, StructureChange change)
     {
         var part = change.GetPart(container);
@@ -121,7 +125,8 @@ internal static class RuleStructure
         return oldRule.Kind == newRule.Kind && Matches(oldRule.FindChildren(), newRule.FindChildren(), oldRule.Node, change);
     }
 
-    // Finds the rules that a different text has instead of the old ones. If a rule still has the same kind at the same place, it counts as the same rule.
+    // Finds the rules that a different text has instead of the old ones. If a rule still has the
+    // same kind at the same place, it counts as the same rule.
     public static StructureChange FindChange(ImmutableArray<ParsedRule> oldRules, ImmutableArray<ParsedRule> newRules)
     {
         var maximumCount = int.Min(oldRules.Length, newRules.Length);

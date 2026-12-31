@@ -7,7 +7,8 @@ internal sealed class SvgPaintContext
 {
     public static readonly SvgPaintContext Default = new(null, false, false);
 
-    // For the content of the element "clipPath". Only the outlines of the shapes matter there, so all of them are black.
+    // For the content of the element "clipPath". Only the outlines of the shapes matter there, so
+    // all of them are black.
     public static readonly SvgPaintContext ClipShapes = new(null, true, false);
 
     // For the content of the element "mask". Its colors can be proportional to the light.

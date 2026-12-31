@@ -140,8 +140,8 @@ internal sealed partial class CssValueReader
         return CreateSpaceList([.. alternates.Values]);
     }
 
-    // Reads all values that "font-variant" stands for, in any order. The keys are the properties. The result is null if there
-    // is an error.
+    // Reads all values that "font-variant" stands for, in any order. The keys are the properties.
+    // The result is null if there is an error.
     public Dictionary<CssPropertyId, CssValue>? ReadFontVariants()
     {
         var eastAsianWords = new SortedDictionary<VariantGroup, CssValue>();
@@ -217,7 +217,8 @@ internal sealed partial class CssValueReader
         }
     }
 
-    // Reads words of certain groups. Some properties have an order for them, and others keep that of the source.
+    // Reads words of certain groups. Some properties have an order for them, and others keep that
+    // of the source.
     private CssListValue? ReadVariants(Predicate<VariantGroup> isAllowed, bool isSorted)
     {
         var groups = new List<VariantGroup>();
@@ -298,8 +299,9 @@ internal sealed partial class CssValueReader
         }
     }
 
-    // Reads a function that refers to "@font-feature-values", or the word "historical-forms". The keys are in the order of the
-    // text. The word can appear several times, but each function only once.
+    // Reads a function that refers to "@font-feature-values", or the word "historical-forms". The
+    // keys are in the order of the text. The word can appear several times, but each function only
+    // once.
     private bool ReadFontAlternate(SortedDictionary<int, CssValue> output)
     {
         const int HistoricalPosition = 1;

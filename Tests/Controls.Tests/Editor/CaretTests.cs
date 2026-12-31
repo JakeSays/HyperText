@@ -7,7 +7,8 @@ using Xunit;
 
 namespace HyperText.Controls.Tests.Editor;
 
-// The look of the caret. It is at the start of the only line, which consists of spaces with a width of about 12 pixels.
+// The look of the caret. It is at the start of the only line, which consists of spaces with a width
+// of about 12 pixels.
 public sealed class CaretTests
 {
     private const int LastPixel = 60;
@@ -63,7 +64,8 @@ public sealed class CaretTests
         });
     }
 
-    // A message can cut off a long line, but the user has to see the whole line while the caret is in it. Here, the last letter only fits partly.
+    // A message can cut off a long line, but the user has to see the whole line while the caret is
+    // in it. Here, the last letter only fits partly.
     [Fact]
     public Task LineWithCaretIsComplete()
     {

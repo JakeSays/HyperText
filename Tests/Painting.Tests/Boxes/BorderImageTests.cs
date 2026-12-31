@@ -2,7 +2,6 @@ using System.Collections.Generic;
 using System.Globalization;
 using HyperText.Layout.Geometry;
 using HyperText.Painting.Display;
-using HyperText.Painting.Geometry;
 using HyperText.Painting.Pages;
 using HyperText.Parsing;
 using HyperText.Style.Environment;
@@ -17,7 +16,8 @@ public sealed class BorderImageTests
     private const string Box = "box-sizing: border-box; width: 100px; height: 100px; border: 10px solid; ";
     private const string Corners = "0,0 10,10; 0,90 10,100; ";
 
-    // First the corners and the edge on the left, then those on the right, and at last the upper edge, the lower one and the middle
+    // First the corners and the edge on the left, then those on the right, and at last the upper
+    // edge, the lower one and the middle
     [Theory]
     [InlineData("border-width: 0; border-image: " + Gradient + " 0 fill", "0,0 100,100")]
     [InlineData("border-width: 0; border-image: " + Gradient, "")]

@@ -72,7 +72,8 @@ internal sealed class ColumnGapCollector
         _columnCounts.Add(columns.Count);
     }
 
-    // The result is null for a single column. The last argument is the end of the last row if its height is fixed, or null.
+    // The result is null for a single column. The last argument is the end of the last row if its
+    // height is fixed, or null.
     public ColumnGaps? Create(BoxFragmentBuilder builder, int firstRowGap, LayoutUnit? rowEnd)
     {
         if (_start is not { } start)

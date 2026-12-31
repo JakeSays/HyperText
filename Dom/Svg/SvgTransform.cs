@@ -5,7 +5,10 @@ using HyperText.Dom.Geometry;
 
 namespace HyperText.Dom.Svg;
 
-/// <summary>One transformation of a <c>transform</c> attribute, for example <c>rotate(45)</c>. An instance never changes.</summary>
+/// <summary>
+/// One transformation of a <c>transform</c> attribute, for example <c>rotate(45)</c>. An instance
+/// never changes.
+/// </summary>
 public sealed class SvgTransform
 {
     // The numbers in the parentheses.
@@ -178,7 +181,8 @@ public sealed class SvgTransform
         };
     }
 
-    // The result is null if the closing parenthesis is missing, or if there is something else than numbers.
+    // The result is null if the closing parenthesis is missing, or if there is something else than
+    // numbers.
     private static ImmutableArray<double>? ReadArguments(ref SvgReader reader)
     {
         var arguments = ImmutableArray.CreateBuilder<double>();

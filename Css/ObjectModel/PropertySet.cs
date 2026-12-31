@@ -7,7 +7,8 @@ using HyperText.Css.Values;
 
 namespace HyperText.Css.ObjectModel;
 
-// Everything that a name in a declaration stands for: one property, all parts of a shorthand, a variable or a descriptor
+// Everything that a name in a declaration stands for: one property, all parts of a shorthand, a
+// variable or a descriptor
 internal sealed class PropertySet
 {
     // All places that the start and the end of lines and blocks can have
@@ -95,7 +96,8 @@ internal sealed class PropertySet
         return source.Properties.Any(Contains) || (source.Properties is [{ Property: CssPropertyId.All }] && _properties.Any(IsInAll));
     }
 
-    // Whether the order of the declarations matters although they are for different properties: "margin-inline-start" can be the same as "margin-left".
+    // Whether the order of the declarations matters although they are for different properties:
+    // "margin-inline-start" can be the same as "margin-left".
     public bool DependsOnOrder(CssDeclarationSource source)
     {
         return source.Properties.Any(declaration => _properties.Any(property => CanBeSame(property, declaration.Property)));

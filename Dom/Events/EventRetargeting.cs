@@ -2,7 +2,8 @@ using System.Collections.Generic;
 
 namespace HyperText.Dom.Events;
 
-// Finds what a listener may see of an element that some events refer to in addition to their target.
+// Finds what a listener may see of an element that some events refer to in addition to their
+// target.
 internal static class EventRetargeting
 {
     // The result is the element itself or a host around it, whose tree also contains the listener.

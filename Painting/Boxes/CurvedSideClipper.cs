@@ -6,13 +6,14 @@
 using System;
 using System.Collections.Immutable;
 using System.Numerics;
+using HyperText.Layout.Geometry;
 using HyperText.Painting.Display;
-using HyperText.Painting.Geometry;
 
 namespace HyperText.Painting.Boxes;
 
-// Limits the drawing to one side of a border whose corners are flat or curve to the inside. Such corners can come close to the opposite side. At first,
-// everything outside of the side and its two corners disappears, and then the half of each corner that belongs to the neighbor.
+// Limits the drawing to one side of a border whose corners are flat or curve to the inside. Such
+// corners can come close to the opposite side. At first, everything outside of the side and its two
+// corners disappears, and then the half of each corner that belongs to the neighbor.
 internal sealed class CurvedSideClipper
 {
     private readonly DisplayListBuilder _list;
@@ -44,7 +45,8 @@ internal sealed class CurvedSideClipper
         }
     }
 
-    // The first corner is that at the top or at the left. The corners only have to be cut if the neighbors look different.
+    // The first corner is that at the top or at the left. The corners only have to be cut if the
+    // neighbors look different.
     public void Clip(BoxSide side, bool isFirstSoft, bool isSecondSoft, bool needsCuts)
     {
         // The corners follow each other clockwise, starting with the first one of this side.
@@ -112,13 +114,15 @@ internal sealed class CurvedSideClipper
         _list.ClipPaths([path.Build()]);
     }
 
-    // Removes the half of a corner that belongs to the neighbor. The other corner belongs to the same side and goes in the opposite direction.
+    // Removes the half of a corner that belongs to the neighbor. The other corner belongs to the
+    // same side and goes in the opposite direction.
     private void CutHalfCorner(Corner corner, Corner other, Vector2 opposite, Vector2 adjacent, bool isSoft)
     {
         var start = corner.Outer.Outer;
         var edge = corner.InnerEdge;
 
-        // If the corners overlap each other, the cut ends where the curve of the other corner begins.
+        // If the corners overlap each other, the cut ends where the curve of the other corner
+        // begins.
         var otherInner = other.Inner;
         var otherDirection = otherInner.IsConcave
             ? otherInner.FindControlPoint()
@@ -163,7 +167,8 @@ internal sealed class CurvedSideClipper
             return new Corner(Outer.Reverse(), Inner.Reverse(), InnerEdge);
         }
 
-        // If the border is wider than the radius, the corner also contains the area between the curve and the inside of the border.
+        // If the border is wider than the radius, the corner also contains the area between the
+        // curve and the inside of the border.
         public Corner IncludeEdge()
         {
             if (Outer.Start == Outer.End || Outer.IsStraight || Inner.IsEmpty)

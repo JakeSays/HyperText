@@ -14,8 +14,8 @@ using InputElement = HyperText.Dom.Elements.InputElement;
 
 namespace HyperText.Controls.Accessibility;
 
-// Supplies an element of the message to a screen reader. The object stays the same as long as the element exists, although every layout
-// creates a new tree.
+// Supplies an element of the message to a screen reader. The object stays the same as long as the
+// element exists, although every layout creates a new tree.
 internal sealed class ElementPeer
     : ControlAutomationPeer,
       IInvokeProvider,
@@ -65,7 +65,7 @@ internal sealed class ElementPeer
     bool IValueProvider.IsReadOnly => !CanChangeValue;
 
     string? IValueProvider.Value => Item.Role is ElementRole.Link
-        ? _message.GetAddress(Item.Element!)
+        ? _message.GetUri(Item.Element!)
         : FieldStates.FindValue(Item.Element!);
 
     // Whether the element is a form field that the user can work with.
@@ -86,7 +86,8 @@ internal sealed class ElementPeer
         owner.PeerCount++;
     }
 
-    // The same element after a new layout. Programs only get to know about differences that they can have noticed.
+    // The same element after a new layout. Programs only get to know about differences that they
+    // can have noticed.
     public void Update(AccessibleElement item)
     {
         Item = item;
@@ -261,7 +262,8 @@ internal sealed class ElementPeer
             return Item.Element?.Name.LocalName ?? Item.Part?.Name ?? "text";
         }
 
-        // On Linux, a screen reader speaks this if the name is empty. Quotes and rows do not have a type of their own there.
+        // On Linux, a screen reader speaks this if the name is empty. Quotes and rows do not have a
+        // type of their own there.
         return Item.Role is ElementRole.Quote or ElementRole.Row
             ? GetLocalizedControlTypeCore()
             : "";
@@ -377,7 +379,8 @@ internal sealed class ElementPeer
             : (item.PartState & PartState.Current) != 0;
     }
 
-    // The state of a list that the user can open, or of an element "details". The result is null if nothing can expand.
+    // The state of a list that the user can open, or of an element "details". The result is null if
+    // nothing can expand.
     private ExpandCollapseState? FindExpandState()
     {
         if (Item.Element is not { } element)
@@ -422,7 +425,7 @@ internal sealed class ElementPeer
         return new PeerState(isSelected, toggleState, FindExpandState(), value, number);
     }
 
-    // Tells programs what has changed since the last update.
+    // Reports to other programs what has changed since the last update.
     private void ReportState()
     {
         var previous = _state;
@@ -492,7 +495,8 @@ internal sealed class ElementPeer
             return Item.Role is ElementRole.ProgressBar or ElementRole.Slider or ElementRole.SpinButton;
         }
 
-        // On Windows, the value of a link is its address. On Linux, Avalonia would announce the address as the text.
+        // On Windows, the value of a link is its URI. On Linux, Avalonia would announce the URI as
+        // the text.
         return type == typeof(IValueProvider)
             && (Item.Role is ElementRole.TextField or ElementRole.ComboBox || (Item.Role is ElementRole.Link && OperatingSystem.IsWindows()));
     }

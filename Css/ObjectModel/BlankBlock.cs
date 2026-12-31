@@ -16,7 +16,8 @@ internal static class BlankBlock
             : new RuleInsertion(block, " ", " ");
     }
 
-    // The line break and the indentation for a line in the block. The closing brace has the indentation of the rule.
+    // The line break and the indentation for a line in the block. The closing brace has the
+    // indentation of the rule.
     public static string CreateLineStart(string text, CssSourceRange block)
     {
         var indentation = TextScanner.GetIndentation(text, block.End);

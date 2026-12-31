@@ -22,8 +22,8 @@ internal sealed partial class CssValueReader
         return (CssValue?)ReadKeyword(CssValueKeyword.None) ?? ReadCommaList(() => ReadSingleShadow(allowsInset));
     }
 
-    // Reads "red 1px 2px 3px 4px inset", where the color and the word "inset" can be on both sides. Only the shadow of a box
-    // has the last two parts.
+    // Reads "red 1px 2px 3px 4px inset", where the color and the word "inset" can be on both sides.
+    // Only the shadow of a box has the last two parts.
     public CssShadowValue? ReadSingleShadow(bool allowsInset)
     {
         var color = ReadColor();
@@ -65,7 +65,7 @@ internal sealed partial class CssValueReader
         return new CssShadowValue(color, horizontalOffset, verticalOffset, blur, spread, isInset, allowsInset);
     }
 
-    // Reads filters one after the other, or the word "none". An address stands for a filter in SVG.
+    // Reads filters one after the other, or the word "none". A URI stands for a filter in SVG.
     private CssValue? ReadFilterList()
     {
         if (ReadKeyword(CssValueKeyword.None) is { } none)

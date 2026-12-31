@@ -5,11 +5,12 @@ using HyperText.Dom.Elements;
 
 namespace HyperText.Dom.Forms;
 
-// The "selectedcontent" elements of a list. They contain a copy of the option that is chosen, for a button that stands
-// for the closed list.
+// The "selectedcontent" elements of a list. They contain a copy of the option that is chosen, for a
+// button that stands for the closed list.
 internal static class SelectedContents
 {
-    // Finds the elements that have to contain a copy. A list with several choices does not have any.
+    // Finds the elements that have to contain a copy. A list with several choices does not have
+    // any.
     public static List<SelectedContentElement> Find(SelectElement select)
     {
         var found = new List<SelectedContentElement>();

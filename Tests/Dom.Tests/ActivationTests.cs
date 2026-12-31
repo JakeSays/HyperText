@@ -165,7 +165,7 @@ public sealed class ActivationTests
         Assert.Equal("v", page.FindElement<DialogElement>("d").ReturnValue);
         Assert.Equal("command d, command d", page.FlushEvents());
 
-        // The host can have its own commands, and only an event tells it about them.
+        // The host can have its own commands, which only arrive there with an event.
         var button = page.FindElement<ButtonElement>();
         button.Command = "--Mine";
         var command = "";

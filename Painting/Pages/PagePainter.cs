@@ -6,23 +6,25 @@ using System.Numerics;
 using System.Threading;
 using HyperText.Css;
 using HyperText.Layout.Boxes;
+using HyperText.Layout.Fragments;
 using HyperText.Layout.Geometry;
+using HyperText.Layout.Layers;
 using HyperText.Layout.Pagination;
-using HyperText.Painting.Boxes;
 using HyperText.Painting.Display;
-using HyperText.Painting.Geometry;
 using HyperText.Painting.Layers;
 using HyperText.Painting.Svg;
 
 namespace HyperText.Painting.Pages;
 
-// Creates the display lists of printed pages. A box can hang over the end of its page, and the rest of it is on the next one then.
+// Creates the display lists of printed pages. A box can hang over the end of its page, and the rest
+// of it is on the next one then.
 internal sealed class PagePainter
 {
-    private readonly SvgScene _shapes;
+    private readonly SvgPaintScene _shapes;
     private readonly ImmutableArray<PageFragment> _pages;
 
-    // For each page, the others that contain layers of its absolute boxes. The list is empty if the document does not have such boxes.
+    // For each page, the others that contain layers of its absolute boxes. The list is empty if the
+    // document does not have such boxes.
     private readonly ImmutableArray<SortedSet<int>> _links;
     private readonly List<DisplayList> _contents = [];
     private readonly List<PaintRect> _bounds = [];
@@ -30,10 +32,11 @@ internal sealed class PagePainter
     // The size of the document element with all its parts, or null if it does not have a box
     private PhysicalSize? _rootSize;
 
-    // The distance from the start of the first page to the document element. Only a header above it counts, as in Chrome.
+    // The distance from the start of the first page to the document element. Only a header above it
+    // counts, as in Chrome.
     private LayoutUnit _rootStart;
 
-    private PagePainter(SvgScene shapes, ImmutableArray<PageFragment> pages)
+    private PagePainter(SvgPaintScene shapes, ImmutableArray<PageFragment> pages)
     {
         _shapes = shapes;
         _pages = pages;
@@ -43,7 +46,7 @@ internal sealed class PagePainter
         MeasureRoot();
     }
 
-    public static ImmutableArray<PrintedPage> Paint(SvgScene shapes, PageSequence sequence, CancellationToken cancellationToken)
+    public static ImmutableArray<PrintedPage> Paint(SvgPaintScene shapes, PageSequence sequence, CancellationToken cancellationToken)
     {
         var painter = new PagePainter(shapes, sequence.Pages);
         foreach (var page in sequence.Pages)
@@ -105,7 +108,8 @@ internal sealed class PagePainter
         }
     }
 
-    // The property "page-orientation" turns a finished page, for example because of a wide table. The paper turns together with it.
+    // The property "page-orientation" turns a finished page, for example because of a wide table.
+    // The paper turns together with it.
     private PrintedPage Rotate(PrintedPage page, CssValueKeyword orientation)
     {
         const float QuarterTurn = MathF.PI / 2;
@@ -188,7 +192,8 @@ internal sealed class PagePainter
         return numbers;
     }
 
-    // The contents of the pages in the coordinates of one of them, together with the pages that they need for their layers.
+    // The contents of the pages in the coordinates of one of them, together with the pages that
+    // they need for their layers.
     private List<PaintLayer> CreateLayers(PageFragment page, SortedSet<int> numbers)
     {
         var allNumbers = numbers;

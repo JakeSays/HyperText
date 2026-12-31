@@ -129,10 +129,10 @@ public sealed class NodeOperationTests
     [Fact]
     public void ACopyOfADocumentKeepsItsOrigin()
     {
-        _document.Address = "https://example.com/a";
+        _document.Uri = "https://example.com/a";
         _document.Encoding = Encoding.Latin1;
         var copy = (Document)_document.Clone(false);
-        Assert.Equal("https://example.com/a", copy.Address);
+        Assert.Equal("https://example.com/a", copy.Uri);
         Assert.Same(Encoding.Latin1, copy.Encoding);
     }
 

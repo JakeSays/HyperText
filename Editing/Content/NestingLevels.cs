@@ -5,8 +5,9 @@ using HyperText.Editing.Commands;
 
 namespace HyperText.Editing.Content;
 
-// Counts how many elements are inside of each other. The parser of the reader only allows a certain number, and moves deeper elements to other
-// places. Replies add levels to the original, so long conversations come close to the limit.
+// Counts how many elements are inside of each other. The parser of the reader only allows a certain
+// number, and moves deeper elements to other places. Replies add levels to the original, so long
+// conversations come close to the limit.
 internal static class NestingLevels
 {
     // The number of elements around the node, including itself

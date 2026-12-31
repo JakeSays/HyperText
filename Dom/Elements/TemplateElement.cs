@@ -7,7 +7,8 @@ public sealed partial class TemplateElement
     /// <summary>The nodes between the start and end tags.</summary>
     public DocumentFragment Contents { get; }
 
-    // Until the end tag of a template that creates a shadow root or replaces other nodes, its content goes here.
+    // Until the end tag of a template that creates a shadow root or replaces other nodes, its
+    // content goes here.
     internal ContainerNode? ParserTarget { get; set; }
 
     // The content goes in front of this node of the target, or to the end if this is null.

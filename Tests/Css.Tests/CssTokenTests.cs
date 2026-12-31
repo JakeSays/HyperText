@@ -67,7 +67,8 @@ public sealed class CssTokenTests
     [InlineData("url(a b)", "url(()")]
     public void ATokenHasATextForm(string source, string expected)
     {
-        // The end of the text after a backslash becomes a replacement character, which does not need an escape sequence.
+        // The end of the text after a backslash becomes a replacement character, which does not
+        // need an escape sequence.
         var actualExpected = source is "\\"
             ? "\uFFFD"
             : expected;
@@ -84,8 +85,8 @@ public sealed class CssTokenTests
         Assert.Equal("U+20-2F", tokenizer.ReadToken().ToString());
     }
 
-    // The table of the section "Serialization" of CSS Syntax. A token needs a separator if the text of both together would
-    // have another meaning.
+    // The table of the section "Serialization" of CSS Syntax. A token needs a separator if the text
+    // of both together would have another meaning.
     [Theory]
     [InlineData("a", "b url(c) url(d'e) -g 1 2% 3px --> ( f(", ") ; # @ * 'x'")]
     [InlineData("@a", "b url(c) url(d'e) -g 1 2% 3px --> f(", "( ; # @ *")]

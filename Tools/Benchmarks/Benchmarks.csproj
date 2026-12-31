@@ -11,6 +11,7 @@
         <!-- The fuzzer already reads the HTML of messages. -->
         <ProjectReference Include="../Fuzzer/Fuzzer.csproj" />
         <ProjectReference Include="../../Editing/HyperText.Editing.csproj" />
+        <ProjectReference Include="../../Fonts/HyperText.Fonts.csproj" />
         <ProjectReference Include="../../Layout/HyperText.Layout.csproj" />
         <ProjectReference Include="../../Painting/HyperText.Painting.csproj" />
         <ProjectReference Include="../../Style/HyperText.Style.csproj" />

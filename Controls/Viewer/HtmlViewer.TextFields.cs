@@ -31,7 +31,8 @@ public sealed partial class HtmlViewer
     private readonly HtmlInputClient _inputClient;
     private readonly DispatcherTimer _fieldDragTimer = new() { Interval = DragInterval };
 
-    // The fields that the user has worked with. Their changes stay reversible after the user has left them.
+    // The fields that the user has worked with. Their changes stay reversible after the user has
+    // left them.
     private readonly Dictionary<TextFieldElement, FieldEditor> _fieldEditors = [];
 
     // The text field that has the focus, or null
@@ -205,7 +206,8 @@ public sealed partial class HtmlViewer
         return editor;
     }
 
-    // Tells the input method which kind of text comes next. Phones display different keyboards for them.
+    // Passes the kind of text to the input method. Phones display different keyboards for each
+    // kind.
     private void AdaptInputMethod(TextFieldElement? field)
     {
         var kind = (field as InputElement)?.FieldKind;
@@ -213,7 +215,7 @@ public sealed partial class HtmlViewer
         {
             FieldKind.Search => TextInputContentType.Search,
             FieldKind.Telephone => TextInputContentType.Digits,
-            FieldKind.WebAddress => TextInputContentType.Url,
+            FieldKind.Uri => TextInputContentType.Url,
             FieldKind.MailAddress => TextInputContentType.Email,
             FieldKind.Password => TextInputContentType.Password,
             FieldKind.Number => TextInputContentType.Number,
@@ -279,7 +281,8 @@ public sealed partial class HtmlViewer
         return isDone;
     }
 
-    // The place of the caret depends on the layout, so this happens at once. A click does not scroll the text, because the user already sees the place.
+    // The place of the caret depends on the layout, so this happens at once. A click does not
+    // scroll the text, because the user already sees the place.
     private void ShowTextChange(bool scrollsToCaret = true)
     {
         UpdatePage();
@@ -375,7 +378,8 @@ public sealed partial class HtmlViewer
         _fieldDragTimer.Stop();
     }
 
-    // The result tells whether the text field uses the key. All other keys produce text, or move the focus.
+    // The result is true if the text field uses the key. All other keys produce text, or move the
+    // focus.
     private bool ProcessTextKey(FieldEditor editor, KeyEventArgs e)
     {
         // The input method uses all keys while the user composes a text.

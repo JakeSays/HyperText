@@ -5,7 +5,8 @@ using HyperText.Editing.Content;
 
 namespace HyperText.Editing.Paragraphs;
 
-// Chooses the bullets or numbers of the whole lists that contain the selected paragraphs. Paragraphs outside of lists become a new one.
+// Chooses the bullets or numbers of the whole lists that contain the selected paragraphs.
+// Paragraphs outside of lists become a new one.
 internal sealed class ListMarkerCommand : ContentCommand
 {
     private readonly ListMarkerStyle _style;

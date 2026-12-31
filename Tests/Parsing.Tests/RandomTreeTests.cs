@@ -10,7 +10,8 @@ public sealed class RandomTreeTests
     private const int DocumentCount = 10_000;
     private const int MaximumPieceCount = 60;
 
-    // The number of different pieces in one document. With few of them, the same rules meet more often.
+    // The number of different pieces in one document. With few of them, the same rules meet more
+    // often.
     private const int MaximumChoiceCount = 14;
 
     private static readonly string[] Pieces =

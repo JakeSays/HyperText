@@ -17,7 +17,8 @@ internal static class DocumentCopier
         return copy;
     }
 
-    // Removes everything before and after the selection. The elements around it stay, because its styles depend on them.
+    // Removes everything before and after the selection. The elements around it stay, because its
+    // styles depend on them.
     private static void RemoveUnselected(DomPosition start, DomPosition end, Document copy)
     {
         if ((Node?)copy.Body is not { } body

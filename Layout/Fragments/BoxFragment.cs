@@ -18,8 +18,9 @@ internal sealed class BoxFragment : Fragment
 {
     private readonly bool _isFormattingContextRoot;
 
-    // The boxes in this one, except those in lines. If the user has scrolled the box, or if something in it is sticky, these are the places on the screen. On paper,
-    // absolute boxes follow after the layout of the last page.
+    // The boxes in this one, except those in lines. If the user has scrolled the box, or if
+    // something in it is sticky, these are the places on the screen. On paper, absolute boxes
+    // follow after the layout of the last page.
     public ImmutableArray<FragmentLink> Children { get; private set; }
 
     // The same boxes at the places from the layout
@@ -31,7 +32,8 @@ internal sealed class BoxFragment : Fragment
     // The areas for these boxes in a grid, or null for all other boxes
     public AbsoluteAreas? AbsoluteAreas { get; }
 
-    // The lines with everything in them, in the order of the text. The list is empty if the box does not contain lines. These are also the places on the screen.
+    // The lines with everything in them, in the order of the text. The list is empty if the box
+    // does not contain lines. These are also the places on the screen.
     public ImmutableArray<LineItem> Lines { get; private set; }
 
     // The same lines at the places from the layout
@@ -50,15 +52,18 @@ internal sealed class BoxFragment : Fragment
     // The scroll bars that are visible in this room or on top of the content
     public Scrollbars Scrollbars { get; }
 
-    // The area of the content with its margins, except for absolute boxes, if the user can scroll in the box. The value is null for all other boxes.
+    // The area of the content with its margins, except for absolute boxes, if the user can scroll
+    // in the box. The value is null for all other boxes.
     public PhysicalRect? ContentBounds { get; }
 
-    // The baselines of the first and of the last line, from the start of the block. Only a box with text has them.
+    // The baselines of the first and of the last line, from the start of the block. Only a box with
+    // text has them.
     public LayoutUnit? FirstBaseline { get; }
 
     public LayoutUnit? LastBaseline { get; }
 
-    // The places of these lines, even if they are outside of the visible part of a box that can scroll
+    // The places of these lines, even if they are outside of the visible part of a box that can
+    // scroll
     public LayoutUnit? FirstLineBaseline { get; }
 
     public LayoutUnit? LastLineBaseline { get; }
@@ -66,25 +71,29 @@ internal sealed class BoxFragment : Fragment
     // Whether the last baseline counts in a line around the box, instead of the first one.
     public bool UsesLastBaseline { get; }
 
-    // Whether this is a part of a line, such as "<span>", instead of a box with a layout of its own.
+    // Whether this is a part of a line, such as "<span>", instead of a box with a layout of its
+    // own.
     public bool IsInlineBox { get; }
 
-    // Whether the left and the right edge of an inline element are in this line. All other boxes have both.
+    // Whether the left and the right edge of an inline element are in this line. All other boxes
+    // have both.
     public bool HasLeftEdge { get; }
 
     public bool HasRightEdge { get; }
 
-    // Whether this is an inline element that only contains a block here. Neither its background nor its border is visible around
-    // the block, and the mouse goes through it.
+    // Whether this is an inline element that only contains a block here. Neither its background nor
+    // its border is visible around the block, and the mouse goes through it.
     public bool HasOnlyBlock { get; }
 
     // The parts of a table that are not boxes, or null for all other boxes.
     public TableParts? Table { get; }
 
-    // Whether this is a hidden row, or a cell that is empty or in hidden columns. Nothing of it is visible then.
+    // Whether this is a hidden row, or a cell that is empty or in hidden columns. Nothing of it is
+    // visible then.
     public bool IsHidden { get; }
 
-    // The gaps between the items of a grid or of a flexbox, or null if the style does not contain rules for them.
+    // The gaps between the items of a grid or of a flexbox, or null if the style does not contain
+    // rules for them.
     public GapGeometry? Gaps { get; }
 
     // What the painter draws for a part of a formula, or null for all other boxes
@@ -98,7 +107,8 @@ internal sealed class BoxFragment : Fragment
 
     public override bool IsFormattingContextRoot => _isFormattingContextRoot;
 
-    // A scroll container does not have a baseline for the line around it, so the line uses the end of the box.
+    // A scroll container does not have a baseline for the line around it, so the line uses the end
+    // of the box.
     public bool SynthesizesInlineBaseline => UsesLastBaseline
         && Style.IsScrollableBlock
         && !IsInlineBox
@@ -178,7 +188,8 @@ internal sealed class BoxFragment : Fragment
         return edges;
     }
 
-    // The baseline of a scroll container is never outside of the box, because the text there is not visible.
+    // The baseline of a scroll container is never outside of the box, because the text there is not
+    // visible.
     private static LayoutUnit? LimitBaseline(BoxFragmentBuilder builder, LayoutUnit? baseline)
     {
         if (builder.Box is { Kind: not LayoutBoxKind.TableCell } box && box.Containment.HasFlag(Containment.Layout))

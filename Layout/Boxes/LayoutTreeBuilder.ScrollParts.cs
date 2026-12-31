@@ -24,7 +24,8 @@ namespace HyperText.Layout.Boxes;
 // The scroll buttons, the scroll marks, and the boxes with the marks.
 internal sealed partial class LayoutTreeBuilder
 {
-    // Creates the scroll mark of an element, which waits for the box of its group. The counters are those at the start of the element.
+    // Creates the scroll mark of an element, which waits for the box of its group. The counters are
+    // those at the start of the element.
     private void AddScrollMark(Element element, ElementStyle elementStyle, LayoutNode node)
     {
         if (elementStyle.FindPseudoElement(CssPseudoElement.ScrollMarker) is { } style && HasBox(style))
@@ -55,7 +56,8 @@ internal sealed partial class LayoutTreeBuilder
         }
     }
 
-    // Creates the empty box for the marks in an element. Only the root element and elements that scroll have one.
+    // Creates the empty box for the marks in an element. Only the root element and elements that
+    // scroll have one.
     private void AddScrollMarkGroup(Element element, ElementStyle elementStyle, LayoutNode node)
     {
         if (!ScrollMarkGroup.Exists(elementStyle.Style)
@@ -220,12 +222,14 @@ internal sealed partial class LayoutTreeBuilder
             return node;
         }
 
-        // Quotation marks are only visible in the group, so they do not count for the content of the element.
+        // Quotation marks are only visible in the group, so they do not count for the content of
+        // the element.
         var quoteDepth = _quoteDepth;
         var origin = new CounterOrigin(element, part);
         if (ScrollControl.IsButton(part))
         {
-            // Buttons cannot change a counter. Unlike the element "button", an empty one has the usual baseline.
+            // Buttons cannot change a counter. Unlike the element "button", an empty one has the
+            // usual baseline.
             (node as LayoutBlock)?.Traits = new FieldTraits { Alignment = ContentAlignment.SafeCenter };
             AddContentParts(style.Rare.Content, origin, usedStyle, new AttachContext(container));
         }

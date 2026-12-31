@@ -21,7 +21,8 @@ using HyperText.Style;
 
 namespace HyperText.Layout.Fragments;
 
-// Collects the result of a layout while it is running. A line uses the same object again if it has to start over.
+// Collects the result of a layout while it is running. A line uses the same object again if it has
+// to start over.
 internal abstract class FragmentBuilder
 {
     // The parts of the content that are or contain anchors, or null
@@ -38,8 +39,8 @@ internal abstract class FragmentBuilder
     // The direction of all logical positions
     public CssWritingDirection Direction { get; }
 
-    // The direction for the positions of absolute boxes. In lines it can be another one, because these positions start where the
-    // block starts, and not at the top of the letters.
+    // The direction for the positions of absolute boxes. In lines it can be another one, because
+    // these positions start where the block starts, and not at the top of the letters.
     private CssWritingDirection OutOfFlowDirection => new(Style.Text.WritingMode, Direction.IsRightToLeft);
 
     public LogicalSize Size { get; set; }
@@ -72,10 +73,12 @@ internal abstract class FragmentBuilder
 
     public bool MayHaveDescendantAboveStart { get; set; }
 
-    // Whether absolute boxes in the content wait for the end of all pages or columns, or would do so if the height of the columns were known.
+    // Whether absolute boxes in the content wait for the end of all pages or columns, or would do
+    // so if the height of the columns were known.
     public bool HasPostponedBoxes { get; set; }
 
-    // Whether this or something in the content can scroll, or gets its final place from a scroll position.
+    // Whether this or something in the content can scroll, or gets its final place from a scroll
+    // position.
     public bool DependsOnScrolling { get; set; }
 
     public bool IsInitialBlockSizeIndefinite { get; protected set; }
@@ -101,13 +104,15 @@ internal abstract class FragmentBuilder
     // The height that was missing for a part of the content in a column, or null
     public abstract LayoutUnit? SpaceShortage { get; }
 
-    // The height of the highest part of the content that must not break, but only in the first layout of columns
+    // The height of the highest part of the content that must not break, but only in the first
+    // layout of columns
     public abstract LayoutUnit UnbreakableSize { get; }
 
     // Whether the content has absolute boxes that do not have their place yet.
     public bool HasOutOfFlowCandidates => _outOfFlowCandidates is { Count: > 0 };
 
-    // The absolute boxes in the content that do not have their place yet. Most boxes do not contain any, so the list only exists on demand.
+    // The absolute boxes in the content that do not have their place yet. Most boxes do not contain
+    // any, so the list only exists on demand.
     public List<OutOfFlowBox> OutOfFlowCandidates => _outOfFlowCandidates ??= [];
 
     protected FragmentBuilder(LayoutNode node, ComputedStyle style, ConstraintSpace space, CssWritingDirection direction)
@@ -173,7 +178,8 @@ internal abstract class FragmentBuilder
         return collector.Finish();
     }
 
-    // Collects the absolute boxes from some parts of a line. The origin is the position of this fragment in the line.
+    // Collects the absolute boxes from some parts of a line. The origin is the position of this
+    // fragment in the line.
     public void AddLineChildren(List<LineChild> children, int start, int end, LogicalOffset origin, LayoutUnit lineHeight)
     {
         var index = start;
@@ -247,7 +253,8 @@ internal abstract class FragmentBuilder
         }
     }
 
-    // The static position of an absolute box depends on its display type: a block would start a new line, for example.
+    // The static position of an absolute box depends on its display type: a block would start a new
+    // line, for example.
     private void AddAbsoluteBox(InlineItem item, LogicalOffset offset, LayoutUnit lineHeight)
     {
         var box = item.Box;
@@ -266,8 +273,8 @@ internal abstract class FragmentBuilder
         OutOfFlowCandidates.Add(new OutOfFlowBox(box, new StaticPosition(offset, inlineEdge, blockEdge), OutOfFlowDirection));
     }
 
-    // Collects what matters from the content of a child. The relative offset is a part of the position that does not matter
-    // for the layout, but for absolute boxes.
+    // Collects what matters from the content of a child. The relative offset is a part of the
+    // position that does not matter for the layout, but for absolute boxes.
     protected void PropagateFrom(Fragment child, LogicalOffset offset, LogicalOffset relativeOffset)
     {
         foreach (var item in child.OutOfFlowBoxes)

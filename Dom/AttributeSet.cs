@@ -3,7 +3,9 @@ using System.Collections.Immutable;
 
 namespace HyperText.Dom;
 
-/// <summary>The attributes of an element. Elements with equal attributes share one object.</summary>
+/// <summary>
+/// The attributes of an element. Elements with equal attributes share one object.
+/// </summary>
 public sealed class AttributeSet
 {
     /// <summary>The set of every element that lacks attributes.</summary>
@@ -12,7 +14,8 @@ public sealed class AttributeSet
     /// <summary>The attributes in the order of the markup.</summary>
     public ImmutableArray<ElementAttribute> Entries { get; }
 
-    // The id and the classes are prepared here, because selector matching reads them for every element.
+    // The id and the classes are prepared here, because selector matching reads them for every
+    // element.
 
     /// <summary>The value of the id attribute, or null if it is missing or empty.</summary>
     public string? Id { get; }
@@ -52,7 +55,9 @@ public sealed class AttributeSet
     }
 
     /// <summary>Finds the value of an attribute by its name.</summary>
-    /// <param name="name">The name, as <see cref="Document.GetAttributeName(ReadOnlySpan{char})" /> returns it.</param>
+    /// <param name="name">
+    /// The name, as <see cref="Document.GetAttributeName(ReadOnlySpan{char})" /> returns it.
+    /// </param>
     /// <returns>The value, or null if the attribute is missing.</returns>
     public string? GetValue(AttributeName name)
     {
@@ -62,7 +67,8 @@ public sealed class AttributeSet
             : null;
     }
 
-    // Finds a name in the form that appears in markup. In XML, two attributes can look equal there, and the first counts.
+    // Finds a name in the form that appears in markup. In XML, two attributes can look equal there,
+    // and the first counts.
     internal AttributeName? FindName(ReadOnlySpan<char> qualifiedName)
     {
         foreach (var entry in Entries)

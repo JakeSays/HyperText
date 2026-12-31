@@ -4,10 +4,12 @@ using HyperText.Css.Values;
 
 namespace HyperText.Layout.Styles;
 
-// The value of a property such as "align-self" or "justify-content": a position, and a rule for boxes that are too large.
+// The value of a property such as "align-self" or "justify-content": a position, and a rule for
+// boxes that are too large.
 internal readonly struct BoxAlignment : IEquatable<BoxAlignment>
 {
-    // The word for the position, such as "center" or "space-between". For the last baseline, this is "last".
+    // The word for the position, such as "center" or "space-between". For the last baseline, this
+    // is "last".
     public CssValueKeyword Position { get; }
 
     // The word "safe" or "unsafe", or null if the value contains neither.

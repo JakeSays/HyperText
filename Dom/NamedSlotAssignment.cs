@@ -5,7 +5,8 @@ using HyperText.Dom.Elements;
 
 namespace HyperText.Dom;
 
-// The usual kind of assignment: each child of the host goes to the first slot with the name in its slot attribute.
+// The usual kind of assignment: each child of the host goes to the first slot with the name in its
+// slot attribute.
 internal sealed class NamedSlotAssignment : SlotAssignment
 {
     private readonly Dictionary<string, Group> _groups = new(StringComparer.Ordinal);
@@ -102,7 +103,8 @@ internal sealed class NamedSlotAssignment : SlotAssignment
         var removedSlots = new List<List<SlotElement>>();
         var removedSlotsByGroup = new Dictionary<Group, Queue<SlotElement>>();
 
-        // The former order of the tree. The first slot of a group was removed, so all others were behind it.
+        // The former order of the tree. The first slot of a group was removed, so all others were
+        // behind it.
         var order = new Dictionary<SlotElement, int>();
         foreach (var removedRoot in removedRoots)
         {
@@ -148,8 +150,8 @@ internal sealed class NamedSlotAssignment : SlotAssignment
             order.Add(slot, order.Count);
         }
 
-        // The nodes leave the tree one after another. So a slot that is removed later can get nodes for a moment, and
-        // this counts as a change too.
+        // The nodes leave the tree one after another. So a slot that is removed later can get nodes
+        // for a moment, and this counts as a change too.
         foreach (var slots in removedSlots)
         {
             var gainingSlots = new List<SlotElement>();
@@ -251,8 +253,8 @@ internal sealed class NamedSlotAssignment : SlotAssignment
         RemoveIfUnused(group);
     }
 
-    // Each candidate replaces the first slot of its group if it is in front of that one. The result contains all slots
-    // that get or lose nodes this way.
+    // Each candidate replaces the first slot of its group if it is in front of that one. The result
+    // contains all slots that get or lose nodes this way.
     private HashSet<SlotElement> ChooseFirstSlots(Dictionary<Group, SlotElement> candidates)
     {
         var changedSlots = new HashSet<SlotElement>();
@@ -275,7 +277,8 @@ internal sealed class NamedSlotAssignment : SlotAssignment
             return changedSlots;
         }
 
-        // One pass through the tree decides about all groups. The first rival of each group is the winner.
+        // One pass through the tree decides about all groups. The first rival of each group is the
+        // winner.
         var openGroupCount = rivals.Count / 2;
         foreach (var node in Root.Descendants)
         {
@@ -317,7 +320,8 @@ internal sealed class NamedSlotAssignment : SlotAssignment
         group.First = slot;
     }
 
-    // The result is in the order of the tree. A group is missing if the tree does not contain a slot for it anymore.
+    // The result is in the order of the tree. A group is missing if the tree does not contain a
+    // slot for it anymore.
     private OrderedDictionary<Group, SlotElement> FindFirstSlots(ReadOnlySpan<Group> groups)
     {
         var slots = new OrderedDictionary<Group, SlotElement>();

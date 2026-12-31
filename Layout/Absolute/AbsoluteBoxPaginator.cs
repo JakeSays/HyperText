@@ -18,14 +18,16 @@ using HyperText.Layout.Geometry;
 
 namespace HyperText.Layout.Absolute;
 
-// Lays out the absolute boxes on several pages or columns after everything else. The size of their containers is only known then, and a box can
-// even start on an earlier page than its place in the document. Each fragment of a box becomes a child of its container on the same page. If the
+// Lays out the absolute boxes on several pages or columns after everything else. The size of their
+// containers is only known then, and a box can even start on an earlier page than its place in the
+// document. Each fragment of a box becomes a child of its container on the same page. If the
 // container ends before this page, the fragment hangs over from an earlier one.
 internal abstract class AbsoluteBoxPaginator
 {
     private readonly List<Page> _pages = [];
 
-    // The places of all boxes that can contain absolute ones or change their shape, in the order of the pages
+    // The places of all boxes that can contain absolute ones or change their shape, in the order of
+    // the pages
     private readonly Dictionary<LayoutBox, List<BoxPlace>> _containers = [];
 
     // Empty parts of these boxes on pages after their end
@@ -113,7 +115,8 @@ internal abstract class AbsoluteBoxPaginator
         return place.Offset + Direction.ToPhysical(pageRect, parentPage.Content.Size).Offset - parent.Offset;
     }
 
-    // Finds the container of a box that relates to an ancestor of the box around it. The place is that of the latter.
+    // Finds the container of a box that relates to an ancestor of the box around it. The place is
+    // that of the latter.
     public void AddBoxInside(OutOfFlowBox box, BoxPlace place)
     {
         box = box.FindContainer();
@@ -138,8 +141,9 @@ internal abstract class AbsoluteBoxPaginator
         _boxes.Enqueue(new PostponedBox(box.Propagate(offset, default), parent, null));
     }
 
-    // Tells everything around a new box about the anchors in it, because their layout is already finished. The places relate to the box. If they are null, these
-    // are the anchors in the fragment, and the box itself if it is one.
+    // Passes the anchors in a new box to everything around it, because their layout is already
+    // finished. The places relate to the box. If they are null, these are the anchors in the
+    // fragment, and the box itself if it is one.
     public void AddAnchors(BoxPlace place, ImmutableArray<AnchorPlace>? anchors)
     {
         var current = place;
@@ -181,12 +185,14 @@ internal abstract class AbsoluteBoxPaginator
         }
     }
 
-    // Does the same for everything around the pages or columns. The places relate to the page or column.
+    // Does the same for everything around the pages or columns. The places relate to the page or
+    // column.
     protected virtual void AddAnchorsOutside(BoxPlace content, ImmutableArray<AnchorPlace> anchors)
     {
     }
 
-    // Creates another page at the end, and adds it with "AddPage". Returns false if this would be too many.
+    // Creates another page at the end, and adds it with "AddPage". Returns false if this would be
+    // too many.
     protected abstract bool CreatePage();
 
     // Keeps a box that relates to something outside of the pages.
@@ -197,7 +203,8 @@ internal abstract class AbsoluteBoxPaginator
     {
     }
 
-    // Lays out a box that relates to the document itself, and not to one of its elements. This is only possible on paper.
+    // Lays out a box that relates to the document itself, and not to one of its elements. This is
+    // only possible on paper.
     protected virtual void LayoutBoxOfDocument(OutOfFlowBox box, int page, LayoutUnit? clipOffset)
     {
         throw new InvalidOperationException("Only pages contain boxes that relate to the document.");
@@ -218,8 +225,9 @@ internal abstract class AbsoluteBoxPaginator
         return _pages[page].BlockSize;
     }
 
-    // Finds the page that a box starts on, and the offset there. Returns false if there would be too many pages. A container that cuts off its
-    // content only shows the box if this starts on the same page or later.
+    // Finds the page that a box starts on, and the offset there. Returns false if there would be
+    // too many pages. A container that cuts off its content only shows the box if this starts on
+    // the same page or later.
     protected bool FindPage(ref LogicalOffset offset, LayoutUnit blockSize, LayoutUnit? clipOffset, out int page)
     {
         page = FindPage(offset.Block, blockSize, clipOffset);
@@ -251,8 +259,8 @@ internal abstract class AbsoluteBoxPaginator
         return Direction.ToPhysical(new LogicalRect(offset, fragment.GetSize(Direction)), _pages[page].Content.Size).Offset;
     }
 
-    // Lays out the box on this page, and then on the next ones as long as something of it is left. The relative offset is that of the container,
-    // which moves all parts afterward.
+    // Lays out the box on this page, and then on the next ones as long as something of it is left.
+    // The relative offset is that of the container, which moves all parts afterward.
     protected void LayoutParts(
         LayoutBox container,
         LayoutBox box,
@@ -296,7 +304,8 @@ internal abstract class AbsoluteBoxPaginator
             {
                 if (clipOffset is null && Kind is FragmentainerKind.Page)
                 {
-                    // The movement does not have an influence on breaks, but the user still has to see the end of the box.
+                    // The movement does not have an influence on breaks, but the user still has to
+                    // see the end of the box.
                     var movement = Direction.ToLogical(relativeOffset, default, default).Block;
                     CreatePagesForOverflow(fragment, page, offset.Block + movement);
                 }
@@ -309,7 +318,8 @@ internal abstract class AbsoluteBoxPaginator
         }
     }
 
-    // Boxes with the innermost containers are first, because they can be anchors for the others. The rest has the order of the document.
+    // Boxes with the innermost containers are first, because they can be anchors for the others.
+    // The rest has the order of the document.
     private void SortBoxes()
     {
         var boxes = _boxes.ToArray();
@@ -323,7 +333,8 @@ internal abstract class AbsoluteBoxPaginator
         }
     }
 
-    // Finds the absolute boxes in a fragment. The offset is that of the closest ancestor that cuts off its content, or null.
+    // Finds the absolute boxes in a fragment. The offset is that of the closest ancestor that cuts
+    // off its content, or null.
     private void Collect(BoxPlace place, LayoutUnit? clipOffset)
     {
         // Boxes that cannot break already contain their absolute boxes.
@@ -377,7 +388,8 @@ internal abstract class AbsoluteBoxPaginator
             Collect(new BoxPlace(inner, place.Page, place.Offset + item.Rect.Offset, relativeOffset), clipOffset);
         }
 
-        // Boxes that relate to something inside of this one are first, because they can be anchors for the others.
+        // Boxes that relate to something inside of this one are first, because they can be anchors
+        // for the others.
         if (fragment.Node is LayoutBox)
         {
             foreach (var postponedBox in fragment.PostponedBoxes)
@@ -429,7 +441,8 @@ internal abstract class AbsoluteBoxPaginator
         columns.Add(parent, column);
     }
 
-    // The boxes in nested columns that relate to something in these columns do not matter for the pages.
+    // The boxes in nested columns that relate to something in these columns do not matter for the
+    // pages.
     private void LayoutNestedColumns()
     {
         if (!IsMeasuring)
@@ -464,7 +477,8 @@ internal abstract class AbsoluteBoxPaginator
         }
     }
 
-    // The place of an absolute box as if there was only one long page. Its container can have another direction than the pages.
+    // The place of an absolute box as if there was only one long page. Its container can have
+    // another direction than the pages.
     private LogicalOffset FindFlowOffset(LayoutBox container, BoxPlace place, LogicalRect rect)
     {
         var direction = container.Style.Direction;
@@ -526,7 +540,8 @@ internal abstract class AbsoluteBoxPaginator
         }
     }
 
-    // Makes the fragment a child of its container, on the same page or on the closest one before it.
+    // Makes the fragment a child of its container, on the same page or on the closest one before
+    // it.
     private void Attach(LayoutBox container, BoxPlace place, LayoutUnit? clipOffset)
     {
         var parent = FindOrAddParent(container, place.Page);
@@ -538,15 +553,17 @@ internal abstract class AbsoluteBoxPaginator
 
         Collect(place, clipOffset);
 
-        // An absolute box can contain others that relate to an ancestor, for example with "position: fixed".
+        // An absolute box can contain others that relate to an ancestor, for example with
+        // "position: fixed".
         foreach (var box in place.Fragment.OutOfFlowBoxes)
         {
             AddBoxInside(box, place);
         }
     }
 
-    // If the container or something around it ended before the page, an empty part of it is there. This only matters for clips and transforms, and
-    // the last part is good enough for everything else.
+    // If the container or something around it ended before the page, an empty part of it is there.
+    // This only matters for clips and transforms, and the last part is good enough for everything
+    // else.
     private BoxPlace FindOrAddParent(LayoutBox container, int page)
     {
         var last = FindParent(container, page);

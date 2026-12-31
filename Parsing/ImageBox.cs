@@ -2,7 +2,8 @@ using System;
 
 namespace HyperText.Parsing;
 
-// The space for an image on the page in CSS pixels, which comes from its "sizes" attribute or the layout.
+// The space for an image on the page in CSS pixels, which comes from its "sizes" attribute or the
+// layout.
 internal readonly struct ImageBox
 {
     public float Width { get; }
@@ -12,8 +13,8 @@ internal readonly struct ImageBox
 
     public ObjectFit Fit { get; }
 
-    // The width divided by the height, for candidates whose height is unknown. It comes from the attributes of the
-    // element.
+    // The width divided by the height, for candidates whose height is unknown. It comes from the
+    // attributes of the element.
     public float? DefaultAspectRatio { get; }
 
     public ImageBox(float width)
@@ -29,7 +30,8 @@ internal readonly struct ImageBox
         DefaultAspectRatio = defaultAspectRatio;
     }
 
-    // The width of the image after it is fitted into the box. The width of the candidate must be known.
+    // The width of the image after it is fitted into the box. The width of the candidate must be
+    // known.
     public float GetDisplayedWidth(ImageCandidate candidate)
     {
         var aspectRatio = candidate.Height is { } height

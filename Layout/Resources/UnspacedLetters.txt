@@ -1,4 +1,5 @@
-# The letters, digits and punctuation marks with the width of an ideograph that do not get a space beside one, from the data of Unicode 17.0.0.
+# The letters, digits and punctuation marks with the width of an ideograph that do not get a space
+# beside one, from the data of Unicode 17.0.0.
 # Each line is the first and the last character. All numbers are hexadecimal.
 3001 3003
 303D 303D

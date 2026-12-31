@@ -8,11 +8,12 @@ namespace HyperText.Parsing;
 
 /// <summary>Reads and changes parts of a tree in the form of markup.</summary>
 /// <remarks>
-/// The methods whose name ends with <c>Unsafe</c> keep scripts and event attributes, which some other program could run
-/// later. The others always remove them.
+/// The methods whose name ends with <c>Unsafe</c> keep scripts and event attributes, which some
+/// other program could run later. The others always remove them.
 /// <para>
-/// In an XML document, <c>InnerHtml</c>, <c>OuterHtml</c>, <c>InsertAdjacentHtml</c> and <c>CreateFragment</c> use XML.
-/// Markup with an error causes an exception then, and nothing changes. The other methods always use HTML.
+/// In an XML document, <c>InnerHtml</c>, <c>OuterHtml</c>, <c>InsertAdjacentHtml</c> and
+/// <c>CreateFragment</c> use XML. Markup with an error causes an exception then, and nothing
+/// changes. The other methods always use HTML.
 /// </para>
 /// </remarks>
 public static class HtmlMarkupExtensions
@@ -23,16 +24,18 @@ public static class HtmlMarkupExtensions
     private static readonly XmlParser PropertyXmlParser = new(new XmlParserOptions());
 
     /// <summary>The members of everything that has children.</summary>
-    /// <param name="container">An element, a shadow root or another fragment. Setting markup is an error for a document.</param>
+    /// <param name="container">
+    /// An element, a shadow root or another fragment. Setting markup is an error for a document.
+    /// </param>
     extension(ContainerNode container)
     {
         /// <summary>
-        /// The markup of the content. Setting it replaces the content. Nothing is removed from the markup, except that
-        /// templates do not become shadow roots.
+        /// The markup of the content. Setting it replaces the content. Nothing is removed from the
+        /// markup, except that templates do not become shadow roots.
         /// </summary>
         /// <exception cref="DomException">
-        /// The node is a document, the new markup is not valid XML, or the content of an XML document cannot be expressed in
-        /// XML.
+        /// The node is a document, the new markup is not valid XML, or the content of an XML
+        /// document cannot be expressed in XML.
         /// </exception>
         public string InnerHtml
         {
@@ -48,7 +51,9 @@ public static class HtmlMarkupExtensions
         }
 
         /// <summary>Creates the markup of the content.</summary>
-        /// <param name="options">What to include besides the ordinary nodes, such as shadow roots.</param>
+        /// <param name="options">
+        /// What to include besides the ordinary nodes, such as shadow roots.
+        /// </param>
         /// <returns>The markup.</returns>
         public string GetHtml(HtmlSerializerOptions options)
         {
@@ -57,8 +62,12 @@ public static class HtmlMarkupExtensions
 
         /// <summary>Replaces the content with markup and removes its scripts.</summary>
         /// <param name="markup">The markup.</param>
-        /// <param name="sanitizer">Decides what else to remove, or null for the default rules.</param>
-        /// <returns>Whether the parser stopped at a limit. The element <c>script</c> does not change.</returns>
+        /// <param name="sanitizer">
+        /// Decides what else to remove, or null for the default rules.
+        /// </param>
+        /// <returns>
+        /// Whether the parser stopped at a limit. The element <c>script</c> does not change.
+        /// </returns>
         /// <exception cref="DomException">The node is a document.</exception>
         public HtmlParseOutcome SetHtml(string markup, HtmlSanitizer? sanitizer = null)
         {
@@ -77,9 +86,15 @@ public static class HtmlMarkupExtensions
 
         /// <summary>Adds markup after the last child and removes its scripts.</summary>
         /// <param name="markup">The markup.</param>
-        /// <param name="sanitizer">Decides what else to remove, or null for the default rules.</param>
-        /// <returns>Whether the parser stopped at a limit. The element <c>script</c> does not change.</returns>
-        /// <exception cref="DomException">The node is a document or its <c>html</c> element.</exception>
+        /// <param name="sanitizer">
+        /// Decides what else to remove, or null for the default rules.
+        /// </param>
+        /// <returns>
+        /// Whether the parser stopped at a limit. The element <c>script</c> does not change.
+        /// </returns>
+        /// <exception cref="DomException">
+        /// The node is a document or its <c>html</c> element.
+        /// </exception>
         public HtmlParseOutcome AppendHtml(string markup, HtmlSanitizer? sanitizer = null)
         {
             return InsertMarkup(container, GetTarget(container), null, markup, CreateSafeOptions(sanitizer), true);
@@ -89,7 +104,9 @@ public static class HtmlMarkupExtensions
         /// <param name="markup">The markup.</param>
         /// <param name="options">The limits and rules, or null for the default ones.</param>
         /// <returns>Whether the parser stopped at a limit.</returns>
-        /// <exception cref="DomException">The node is a document or its <c>html</c> element.</exception>
+        /// <exception cref="DomException">
+        /// The node is a document or its <c>html</c> element.
+        /// </exception>
         public HtmlParseOutcome AppendHtmlUnsafe(string markup, HtmlParserOptions? options = null)
         {
             return InsertMarkup(container, GetTarget(container), null, markup, options ?? UnsafeOptions, false);
@@ -97,9 +114,15 @@ public static class HtmlMarkupExtensions
 
         /// <summary>Adds markup before the first child and removes its scripts.</summary>
         /// <param name="markup">The markup.</param>
-        /// <param name="sanitizer">Decides what else to remove, or null for the default rules.</param>
-        /// <returns>Whether the parser stopped at a limit. The element <c>script</c> does not change.</returns>
-        /// <exception cref="DomException">The node is a document or its <c>html</c> element.</exception>
+        /// <param name="sanitizer">
+        /// Decides what else to remove, or null for the default rules.
+        /// </param>
+        /// <returns>
+        /// Whether the parser stopped at a limit. The element <c>script</c> does not change.
+        /// </returns>
+        /// <exception cref="DomException">
+        /// The node is a document or its <c>html</c> element.
+        /// </exception>
         public HtmlParseOutcome PrependHtml(string markup, HtmlSanitizer? sanitizer = null)
         {
             var target = GetTarget(container);
@@ -110,7 +133,9 @@ public static class HtmlMarkupExtensions
         /// <param name="markup">The markup.</param>
         /// <param name="options">The limits and rules, or null for the default ones.</param>
         /// <returns>Whether the parser stopped at a limit.</returns>
-        /// <exception cref="DomException">The node is a document or its <c>html</c> element.</exception>
+        /// <exception cref="DomException">
+        /// The node is a document or its <c>html</c> element.
+        /// </exception>
         public HtmlParseOutcome PrependHtmlUnsafe(string markup, HtmlParserOptions? options = null)
         {
             var target = GetTarget(container);
@@ -124,7 +149,9 @@ public static class HtmlMarkupExtensions
     {
         /// <summary>Inserts markup before the node and removes its scripts.</summary>
         /// <param name="markup">The markup.</param>
-        /// <param name="sanitizer">Decides what else to remove, or null for the default rules.</param>
+        /// <param name="sanitizer">
+        /// Decides what else to remove, or null for the default rules.
+        /// </param>
         /// <returns>Whether the parser stopped at a limit.</returns>
         /// <exception cref="DomException">Markup is not possible at this place.</exception>
         public HtmlParseOutcome BeforeHtml(string markup, HtmlSanitizer? sanitizer = null)
@@ -144,7 +171,9 @@ public static class HtmlMarkupExtensions
 
         /// <summary>Inserts markup after the node and removes its scripts.</summary>
         /// <param name="markup">The markup.</param>
-        /// <param name="sanitizer">Decides what else to remove, or null for the default rules.</param>
+        /// <param name="sanitizer">
+        /// Decides what else to remove, or null for the default rules.
+        /// </param>
         /// <returns>Whether the parser stopped at a limit.</returns>
         /// <exception cref="DomException">Markup is not possible at this place.</exception>
         public HtmlParseOutcome AfterHtml(string markup, HtmlSanitizer? sanitizer = null)
@@ -164,7 +193,9 @@ public static class HtmlMarkupExtensions
 
         /// <summary>Puts markup in place of the node and removes its scripts.</summary>
         /// <param name="markup">The markup.</param>
-        /// <param name="sanitizer">Decides what else to remove, or null for the default rules.</param>
+        /// <param name="sanitizer">
+        /// Decides what else to remove, or null for the default rules.
+        /// </param>
         /// <returns>Whether the parser stopped at a limit.</returns>
         /// <exception cref="DomException">Markup is not possible at this place.</exception>
         public HtmlParseOutcome ReplaceWithHtml(string markup, HtmlSanitizer? sanitizer = null)
@@ -188,12 +219,12 @@ public static class HtmlMarkupExtensions
     extension(Element element)
     {
         /// <summary>
-        /// The markup of the element with everything in it. Setting it puts the new markup in place of the element. At the
-        /// top of a tree, nothing happens.
+        /// The markup of the element with everything in it. Setting it puts the new markup in place
+        /// of the element. At the top of a tree, nothing happens.
         /// </summary>
         /// <exception cref="DomException">
-        /// The element is the root of a document, which cannot be replaced, the new markup is not valid XML, or an element of
-        /// an XML document cannot be expressed in XML.
+        /// The element is the root of a document, which cannot be replaced, the new markup is not
+        /// valid XML, or an element of an XML document cannot be expressed in XML.
         /// </exception>
         public string OuterHtml
         {
@@ -215,11 +246,14 @@ public static class HtmlMarkupExtensions
             }
         }
 
-        /// <summary>Inserts markup at the edge of the element. Nothing is removed from the markup.</summary>
+        /// <summary>
+        /// Inserts markup at the edge of the element. Nothing is removed from the markup.
+        /// </summary>
         /// <param name="position">Where to insert.</param>
         /// <param name="markup">The markup.</param>
         /// <exception cref="DomException">
-        /// The place is outside of an element that is a root, or the markup for an XML document is not valid.
+        /// The place is outside of an element that is a root, or the markup for an XML document is
+        /// not valid.
         /// </exception>
         public void InsertAdjacentHtml(AdjacentPosition position, string markup)
         {
@@ -240,7 +274,10 @@ public static class HtmlMarkupExtensions
     /// <param name="range">The range.</param>
     extension(AbstractDomRange range)
     {
-        /// <summary>Turns markup into nodes for insertion at the start of the range. The range does not change.</summary>
+        /// <summary>
+        /// Turns markup into nodes for insertion at the start of the range. The range does not
+        /// change.
+        /// </summary>
         /// <param name="markup">The markup, from which nothing is removed.</param>
         /// <returns>The nodes.</returns>
         /// <exception cref="DomException">The markup for an XML document is not valid.</exception>
@@ -272,7 +309,8 @@ public static class HtmlMarkupExtensions
         return new HtmlParserOptions(sanitizer: safeSanitizer);
     }
 
-    // Uses the language of the document. XML is all or nothing, so an error only causes an exception there.
+    // Uses the language of the document. XML is all or nothing, so an error only causes an
+    // exception there.
     private static DocumentFragment ParseForDocument(string markup, Element context, ContainerNode? container)
     {
         if (!context.Document.IsXml)
@@ -404,8 +442,8 @@ public static class HtmlMarkupExtensions
         }
     }
 
-    // A template displays its contents, and not its children. For a fragment outside of a host, the element that will contain
-    // the markup is unknown.
+    // A template displays its contents, and not its children. For a fragment outside of a host, the
+    // element that will contain the markup is unknown.
     private static void RequireOrdinaryParent(ContainerNode parent)
     {
         if (parent is TemplateElement or DocumentFragment { Host: null })

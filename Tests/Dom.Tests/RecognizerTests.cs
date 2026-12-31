@@ -84,7 +84,8 @@ public sealed class RecognizerTests
         Assert.Throws<ArgumentOutOfRangeException>(() => HtmlAttributeNames.GetAttributeName(HtmlAttribute.Unknown));
     }
 
-    // Changes every known text in small ways. The result must be found exactly when it is a known text itself.
+    // Changes every known text in small ways. The result must be found exactly when it is a known
+    // text itself.
     private static void CheckSimilarText(IEnumerable<string> knownTexts, Func<string, string?> find)
     {
         var known = knownTexts.ToHashSet();

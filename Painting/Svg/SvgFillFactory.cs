@@ -10,6 +10,7 @@ using HyperText.Css;
 using HyperText.Css.Colors;
 using HyperText.Css.Values;
 using HyperText.Dom.Svg;
+using HyperText.Layout.Svg;
 using HyperText.Painting.Display;
 
 namespace HyperText.Painting.Svg;
@@ -17,14 +18,15 @@ namespace HyperText.Painting.Svg;
 // Finds the colors for the properties "fill" and "stroke".
 internal sealed class SvgFillFactory
 {
-    private readonly SvgScene _scene;
+    private readonly SvgPaintScene _scene;
 
-    public SvgFillFactory(SvgScene scene)
+    public SvgFillFactory(SvgPaintScene scene)
     {
         _scene = scene;
     }
 
-    // The matrix is for a shape that is drawn with other coordinates than its own. The result is null if there is nothing to draw.
+    // The matrix is for a shape that is drawn with other coordinates than its own. The result is
+    // null if there is nothing to draw.
     public SvgFill? Create(SvgNode node, CssValue paint, float opacity, SvgPaintContext context, Matrix3x2? additionalTransform = null)
     {
         if (SvgContextPaints.Resolve(node, paint, context.Paints) is not { } source)
@@ -74,12 +76,13 @@ internal sealed class SvgFillFactory
             return SvgGradients.Create(gradient.Scene, gradient.Element, node.FillBounds ?? default);
         }
 
-        return _scene.References.FindResource<SvgPatternElement>(node.Element, url) is { } pattern
-            ? pattern.Scene.Patterns.GetFill(pattern.Element, node.FillBounds ?? default, isMask)
+        return _scene.References.FindResource<SvgPatternElement>(node.Element, url) is { Scene: SvgPaintScene scene } pattern
+            ? scene.Patterns.GetFill(pattern.Element, node.FillBounds ?? default, isMask)
             : null;
     }
 
-    // The brightness of a mask is its opacity. With "color-interpolation: linearRGB", this is the amount of light.
+    // The brightness of a mask is its opacity. With "color-interpolation: linearRGB", this is the
+    // amount of light.
     private static PaintFill ConvertForMask(PaintFill fill, SvgNode node, SvgPaintContext context)
     {
         return context.IsMask && node.Style.Shape.ColorInterpolation is CssValueKeyword.Linearrgb

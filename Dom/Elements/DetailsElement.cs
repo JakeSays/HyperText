@@ -18,7 +18,8 @@ public sealed partial class DetailsElement
         document.HasDetails = true;
     }
 
-    // Finds the new elements whose group has an open one already. One pass over the tree is enough for all groups together.
+    // Finds the new elements whose group has an open one already. One pass over the tree is enough
+    // for all groups together.
     internal static List<DetailsElement> FindSurplus(List<DetailsElement> added)
     {
         var surplus = new List<DetailsElement>();

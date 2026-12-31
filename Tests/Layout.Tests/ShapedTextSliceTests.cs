@@ -9,9 +9,10 @@ namespace HyperText.Layout.Tests;
 public sealed class ShapedTextSliceTests
 {
     private const int Start = 3;
-    private static readonly object Font = new();
+    private static readonly AhemFont Font = new(16);
 
-    // Several characters can share a glyph, and one character can have several. The first characters of the glyphs are given for each part.
+    // Several characters can share a glyph, and one character can have several. The first
+    // characters of the glyphs are given for each part.
     public static TheoryData<int[][], int> Texts { get; } = new()
     {
         { [[3, 4, 5]], 6 },

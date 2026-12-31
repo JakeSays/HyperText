@@ -5,7 +5,8 @@ namespace HyperText.Dom.Svg;
 
 internal static class SvgPathConverter
 {
-    // The same path, but the coordinates of all commands relate to the origin. The kinds of the commands stay as they are.
+    // The same path, but the coordinates of all commands relate to the origin. The kinds of the
+    // commands stay as they are.
     public static ImmutableArray<SvgPathSegment> ConvertToAbsolute(ImmutableArray<SvgPathSegment> segments)
     {
         var output = ImmutableArray.CreateBuilder<SvgPathSegment>(segments.Length);

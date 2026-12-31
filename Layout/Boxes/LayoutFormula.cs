@@ -24,7 +24,8 @@ namespace HyperText.Layout.Boxes;
 // A part of a formula: a text, an operator, or an arrangement of other parts.
 internal sealed class LayoutFormula : LayoutBlock
 {
-    // Whether everything in the document can be inside, and not only parts of a formula. This is the case for the row in a cell.
+    // Whether everything in the document can be inside, and not only parts of a formula. This is
+    // the case for the row in a cell.
     private readonly bool _acceptsAll;
 
     private List<LayoutBox>? _parts;
@@ -50,7 +51,8 @@ internal sealed class LayoutFormula : LayoutBlock
     // The text of the element, or null if it also contains other elements
     public string? ElementText { get; }
 
-    // Whether the text needs only the room of its visible part, instead of a line with the usual height.
+    // Whether the text needs only the room of its visible part, instead of a line with the usual
+    // height.
     public bool IsTextOnly => ElementText is not null && HasLines;
 
     // The boxes in the element, except for absolute ones
@@ -62,7 +64,8 @@ internal sealed class LayoutFormula : LayoutBlock
     // Whether the box only separates other parts, so it does not matter for an operator beside it.
     public bool IsSpace => _isSpace ??= FindIsSpace();
 
-    // The operator that this box consists of, apart from spaces and scripts, or null. The part around the box treats it like the operator alone.
+    // The operator that this box consists of, apart from spaces and scripts, or null. The part
+    // around the box treats it like the operator alone.
     public LayoutFormula? CoreOperator
     {
         get
@@ -79,10 +82,12 @@ internal sealed class LayoutFormula : LayoutBlock
 
     protected override bool CanBreak => false;
 
-    // Whether the content of the element is in an anonymous row, because the element itself only arranges a single part.
+    // Whether the content of the element is in an anonymous row, because the element itself only
+    // arranges a single part.
     private bool HasInnerRow => FormulaKind is FormulaKind.SquareRoot or FormulaKind.Padded;
 
-    // Whether the number of parts fits the element. Otherwise, the parts are just beside each other.
+    // Whether the number of parts fits the element. Otherwise, the parts are just beside each
+    // other.
     private bool HasExpectedParts => FormulaKind switch
     {
         FormulaKind.Row or
@@ -280,7 +285,8 @@ internal sealed class LayoutFormula : LayoutBlock
         return parts;
     }
 
-    // Whether each script has a partner, and the pairs before the base are separate from those after it.
+    // Whether each script has a partner, and the pairs before the base are separate from those
+    // after it.
     private bool HasPairedScripts()
     {
         if (Parts.Count == 0 || Parts[0] is LayoutFormula { IsScriptSeparator: true })

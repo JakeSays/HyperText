@@ -28,7 +28,8 @@ internal sealed class FloatPlacement
     private readonly bool _isRightToLeft;
     private readonly FloatSides _clearSides;
 
-    // The page, or null if the content around the box cannot break. The offset is that of the formatting context.
+    // The page, or null if the content around the box cannot break. The offset is that of the
+    // formatting context.
     public FragmentainerSpace? Page { get; set; }
 
     // Where the box continues, or null at its start
@@ -78,7 +79,8 @@ internal sealed class FloatPlacement
             {
                 if (result.FindBlockToken() is { IsAtBlockEnd: false })
                 {
-                    // The margin after the box belongs to its last fragment. At the start of a page, Chromium overlooks this.
+                    // The margin after the box belongs to its last fragment. At the start of a
+                    // page, Chromium overlooks this.
                     margins.BlockEnd = LayoutUnit.Zero;
                 }
 
@@ -177,7 +179,8 @@ internal sealed class FloatPlacement
         return exclusionSpace.FindOpportunity(origin, _availableSize.Inline, _isRightToLeft, outerSize).Rect;
     }
 
-    // The shape from the property "shape-outside", or null if the lines have to stay outside of the whole area.
+    // The shape from the property "shape-outside", or null if the lines have to stay outside of the
+    // whole area.
     private ExclusionShape? CreateShape(LayoutResult result, BoxStrut margins)
     {
         if (_box.Style.Rare.ShapeOutside is CssKeywordValue { Keyword: CssValueKeyword.None } || result.Fragment is not BoxFragment fragment)
@@ -209,7 +212,8 @@ internal sealed class FloatPlacement
         return new ExclusionShape(shape, insets);
     }
 
-    // The layout depends on the place on the page, but the place depends on the width. The first attempt assumes that nothing is in the way.
+    // The layout depends on the place on the page, but the place depends on the width. The first
+    // attempt assumes that nothing is in the way.
     private LayoutResult LayoutOnPage(ExclusionSpace exclusionSpace, BoxStrut margins, out FlowRect area)
     {
         var offset = _origin.Block + margins.BlockStart;

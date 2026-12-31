@@ -7,10 +7,12 @@ internal sealed class PopoverState
 {
     public bool IsOpen { get; set; }
 
-    // The value of the attribute when the popover opened: "auto", "hint" or "manual". Null if it is closed.
+    // The value of the attribute when the popover opened: "auto", "hint" or "manual". Null if it is
+    // closed.
     public string? Mode { get; set; }
 
-    // Whether the popover is opening or closing at the moment. A listener can call the methods again.
+    // Whether the popover is opening or closing at the moment. A listener can call the methods
+    // again.
     public bool IsChanging { get; set; }
 
     // The button that opened the popover. The popover counts as being inside of it.

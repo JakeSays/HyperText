@@ -5,12 +5,13 @@ using HyperText.Idl.Semantics;
 
 namespace HyperText.CodeGenerator;
 
-// Turns the attributes of an interface that "reflect" an attribute of the markup into C# properties. The getters and
-// setters call the methods of Element that contain the rules of the HTML Standard for each type.
+// Turns the attributes of an interface that "reflect" an attribute of the markup into C#
+// properties. The getters and setters call the methods of Element that contain the rules of the
+// HTML Standard for each type.
 internal sealed class ReflectedPropertyFactory
 {
     private const string PlainRule = "Reflect";
-    private const string AddressRule = "ReflectURL";
+    private const string UriRule = "ReflectURL";
     private const string NonNegativeRule = "ReflectNonNegative";
     private const string PositiveRule = "ReflectPositive";
     private const string PositiveWithFallbackRule = "ReflectPositiveWithFallback";
@@ -19,27 +20,28 @@ internal sealed class ReflectedPropertyFactory
     private const string TokenListInterface = "DOMTokenList";
     private const string ElementInterface = "Element";
 
-    // The part of the interfaces that all links have in common, and its member with a special rule for a missing address.
+    // The part of the interfaces that all links have in common, and its member with a special rule
+    // for a missing URI.
     private const string LinkInterface = "HyperlinkElementUtils";
     private const string ProtocolMember = "protocol";
 
     // What a length has if the attribute is missing.
     private const string MissingLength = "-1";
 
-    private static readonly string[] Rules = [PlainRule, AddressRule, NonNegativeRule, PositiveRule, PositiveWithFallbackRule];
+    private static readonly string[] Rules = [PlainRule, UriRule, NonNegativeRule, PositiveRule, PositiveWithFallbackRule];
 
-    // The members that show a part of the address of a link.
+    // The members that show a part of the URI of a link.
     private static readonly Dictionary<string, string> LinkSummaries = new()
     {
-        ["origin"] = "The scheme, the host and the port of the address.",
-        [ProtocolMember] = "The scheme of the address with a colon. For a missing address, this is only a colon.",
-        ["username"] = "The name of the user in the address.",
-        ["password"] = "The password in the address.",
-        ["host"] = "The host in the address with its port, if this is not the usual one of the scheme.",
-        ["hostname"] = "The host in the address, but not the port.",
-        ["port"] = "The port in the address, or an empty string for the usual one of the scheme.",
-        ["pathname"] = "The path in the address.",
-        ["search"] = "The query of the address with its question mark.",
+        ["origin"] = "The scheme, the host and the port of the URI.",
+        [ProtocolMember] = "The scheme of the URI with a colon. For a missing URI, this is only a colon.",
+        ["username"] = "The name of the user in the URI.",
+        ["password"] = "The password in the URI.",
+        ["host"] = "The host in the URI with its port, if this is not the usual one of the scheme.",
+        ["hostname"] = "The host in the URI, but not the port.",
+        ["port"] = "The port in the URI, or an empty string for the usual one of the scheme.",
+        ["pathname"] = "The path in the URI.",
+        ["search"] = "The query of the URI with its question mark.",
         ["hash"] = "The place in the target document with its number sign.",
     };
 
@@ -92,8 +94,8 @@ internal sealed class ReflectedPropertyFactory
         var markupName = member.ExtendedAttributes.Find<ExtendedAttributeString>(rule)?.Value.Value ?? memberName.ToLowerInvariant();
         switch (member.Type.Target)
         {
-            case DomString or UsvString when rule is AddressRule:
-                return CreateAddress(name, markupName);
+            case DomString or UsvString when rule is UriRule:
+                return CreateUri(name, markupName);
             case DomString or UsvString:
                 return CreateText(name, markupName, member.Type.Nullable);
             case Bool:
@@ -140,15 +142,15 @@ internal sealed class ReflectedPropertyFactory
             : $"This is {missing} if the attribute is missing, and {invalid} if it has another value.";
     }
 
-    // The parts have the same names in the class for addresses.
+    // The parts have the same names in the class for URIs.
     private static ReflectedProperty CreateLinkPart(string name, string memberName, string summary, bool isReadOnly)
     {
         var getter = memberName is ProtocolMember
             ? "GetLinkProtocol()"
-            : $"GetLinkPart(address => address.{name})";
+            : $"GetLinkPart(uri => uri.{name})";
         var setter = isReadOnly
             ? null
-            : $"ChangeLink(address => address.{name} = value)";
+            : $"ChangeLink(uri => uri.{name} = value)";
         return new ReflectedProperty("string", name, summary, getter, setter);
     }
 
@@ -169,11 +171,11 @@ internal sealed class ReflectedPropertyFactory
             : new ReflectedProperty("string", name, $"The <c>{markupName}</c> attribute, or an empty string.", $"GetAttribute({attribute}) ?? \"\"", $"SetAttribute({attribute}, value)");
     }
 
-    private ReflectedProperty CreateAddress(string name, string markupName)
+    private ReflectedProperty CreateUri(string name, string markupName)
     {
         var attribute = GetAttribute(markupName);
-        var summary = $"The absolute address from the <c>{markupName}</c> attribute, or its text if that is not an address.";
-        return new ReflectedProperty("string", name, summary, $"GetAddress({attribute})", $"SetAttribute({attribute}, value)");
+        var summary = $"The absolute URI from the <c>{markupName}</c> attribute, or its text if that is not a URI.";
+        return new ReflectedProperty("string", name, summary, $"GetUri({attribute})", $"SetAttribute({attribute}, value)");
     }
 
     private ReflectedProperty CreateFlag(string name, string markupName)

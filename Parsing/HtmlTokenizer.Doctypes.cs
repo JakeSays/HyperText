@@ -32,7 +32,8 @@ namespace HyperText.Parsing;
 
 // The states for doctypes. Almost every mistake in a doctype forces quirks mode.
 //
-// Four pairs of states differ only in the parse errors they report, so each pair shares a method here.
+// Four pairs of states differ only in the parse errors they report, so each pair shares a method
+// here.
 internal sealed partial class HtmlTokenizer
 {
     private const string PublicKeyword = "public";
@@ -209,7 +210,8 @@ internal sealed partial class HtmlTokenizer
             case EndOfInput:
                 return EmitQuirksDoctypeAtEndOfInput();
             default:
-                // Only this mistake, extra text after a complete doctype, does not force quirks mode.
+                // Only this mistake, extra text after a complete doctype, does not force quirks
+                // mode.
                 return AdvanceTo(HtmlTokenizerState.BogusDoctype);
         }
     }

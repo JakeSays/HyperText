@@ -13,7 +13,7 @@ internal static class FieldRules
             "text" => FieldKind.Text,
             "search" => FieldKind.Search,
             "tel" => FieldKind.Telephone,
-            "url" => FieldKind.WebAddress,
+            "url" => FieldKind.Uri,
             "email" => FieldKind.MailAddress,
             "password" => FieldKind.Password,
             "date" => FieldKind.Date,
@@ -42,7 +42,7 @@ internal static class FieldRules
             case FieldKind.Text:
             case FieldKind.Search:
             case FieldKind.Telephone:
-            case FieldKind.WebAddress:
+            case FieldKind.Uri:
             case FieldKind.MailAddress:
             case FieldKind.Password:
             case FieldKind.Date:
@@ -73,7 +73,7 @@ internal static class FieldRules
     // The types whose value is free text. They have a limit for the length and a pattern.
     public static bool IsText(FieldKind kind)
     {
-        return kind is FieldKind.Text or FieldKind.Search or FieldKind.Telephone or FieldKind.WebAddress or FieldKind.MailAddress or FieldKind.Password;
+        return kind is FieldKind.Text or FieldKind.Search or FieldKind.Telephone or FieldKind.Uri or FieldKind.MailAddress or FieldKind.Password;
     }
 
     // For historical reasons, code cannot access the selection in a field for mail addresses.
@@ -109,8 +109,8 @@ internal static class FieldRules
         return IsNumeric(kind) || kind is FieldKind.Color || (IsText(kind) && kind is not FieldKind.Password);
     }
 
-    // The number for a value, which is in milliseconds for dates and in months for a month. Null means that the text is
-    // not a value of this type.
+    // The number for a value, which is in milliseconds for dates and in months for a month. Null
+    // means that the text is not a value of this type.
     public static double? ConvertToNumber(FieldKind kind, string text)
     {
         switch (kind)
@@ -132,7 +132,7 @@ internal static class FieldRules
             case FieldKind.Text:
             case FieldKind.Search:
             case FieldKind.Telephone:
-            case FieldKind.WebAddress:
+            case FieldKind.Uri:
             case FieldKind.MailAddress:
             case FieldKind.Password:
             case FieldKind.Color:
@@ -149,8 +149,8 @@ internal static class FieldRules
         }
     }
 
-    // The opposite of the method above, for the types that stand for a number. The text is empty if the date is too early
-    // or too late.
+    // The opposite of the method above, for the types that stand for a number. The text is empty if
+    // the date is too early or too late.
     public static string ConvertToText(FieldKind kind, double number)
     {
         if (kind is FieldKind.Number or FieldKind.Range)
@@ -176,7 +176,8 @@ internal static class FieldRules
         };
     }
 
-    // Changes a value so that it is valid for its type. The types "range" and "email" need more than the text itself.
+    // Changes a value so that it is valid for its type. The types "range" and "email" need more
+    // than the text itself.
     public static string Sanitize(FieldKind kind, string value)
     {
         switch (kind)
@@ -186,7 +187,7 @@ internal static class FieldRules
             case FieldKind.Telephone:
             case FieldKind.Password:
                 return RemoveLineBreaks(value);
-            case FieldKind.WebAddress:
+            case FieldKind.Uri:
             case FieldKind.MailAddress:
                 return AsciiWhiteSpace.Trim(RemoveLineBreaks(value));
             case FieldKind.Date:

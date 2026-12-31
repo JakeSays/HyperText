@@ -11,11 +11,12 @@ using HyperText.Style;
 
 namespace HyperText.Layout.Positions;
 
-// Copies the selected part of a page together with its look, for the clipboard. The copy does not need the style sheets of the
-// page, and does not contain anything that is hidden.
+// Copies the selected part of a page together with its look, for the clipboard. The copy does not
+// need the style sheets of the page, and does not contain anything that is hidden.
 internal sealed class SelectedContentBuilder
 {
-    // The copy is not inside of the elements around the selection, so it needs what they pass on to their content.
+    // The copy is not inside of the elements around the selection, so it needs what they pass on to
+    // their content.
     private static readonly ImmutableArray<CssPropertyId> TextProperties =
     [
         CssPropertyId.Color,
@@ -59,7 +60,8 @@ internal sealed class SelectedContentBuilder
         _inliner = new StyleInliner(styles);
     }
 
-    // An element with a copy of the selected content, or null if nothing is selected. It is not in the tree of the document.
+    // An element with a copy of the selected content, or null if nothing is selected. It is not in
+    // the tree of the document.
     public static Element? Build(PageSelection selection, StyleEngine styles)
     {
         return selection.Shrink() is { } range
@@ -88,7 +90,8 @@ internal sealed class SelectedContentBuilder
             AppendChildren(root, content);
         }
 
-        // Several texts need an element for their common look. A block is only allowed in another block.
+        // Several texts need an element for their common look. A block is only allowed in another
+        // block.
         var tag = _hasBlocks
             ? HtmlTag.Div
             : HtmlTag.Span;
@@ -122,8 +125,9 @@ internal sealed class SelectedContentBuilder
         return null;
     }
 
-    // Some content only makes sense together with an element around it: rows with their table, items with their list, and a text with its link. The lines and
-    // the background of a text also come from the elements around it, and are not inherited.
+    // Some content only makes sense together with an element around it: rows with their table,
+    // items with their list, and a text with its link. The lines and the background of a text also
+    // come from the elements around it, and are not inherited.
     private static Element? FindOuterElement(Element root)
     {
         switch (root)
@@ -208,7 +212,8 @@ internal sealed class SelectedContentBuilder
         }
     }
 
-    // Whether a part of the node is in the selection. Empty elements between the ends count as well.
+    // Whether a part of the node is in the selection. Empty elements between the ends count as
+    // well.
     private bool IsSelected(Node node)
     {
         if (_selection.IsExcluded(node))
@@ -230,7 +235,8 @@ internal sealed class SelectedContentBuilder
             && (_selection.End.Part > last || (_selection.End.Part == last && _selection.End.Offset >= _text.Parts[last].Length));
     }
 
-    // Copies an SVG image with everything in it. Its elements can refer to each other, so they keep their names.
+    // Copies an SVG image with everything in it. Its elements can refer to each other, so they keep
+    // their names.
     private Element CopyDrawing(Element element)
     {
         var copy = CopyElement(element, true);
@@ -285,7 +291,8 @@ internal sealed class SelectedContentBuilder
         }
     }
 
-    // The copy only keeps attributes that have a meaning outside of the page. In an SVG image, other elements can refer to the name of an element.
+    // The copy only keeps attributes that have a meaning outside of the page. In an SVG image,
+    // other elements can refer to the name of an element.
     private Element CopyElement(Element element, bool isInDrawing = false)
     {
         const string EventPrefix = "on";
@@ -312,7 +319,7 @@ internal sealed class SelectedContentBuilder
                 case HtmlAttribute.Cite:
                 case HtmlAttribute.Data when element is ObjectElement:
                 case HtmlAttribute.Poster:
-                    copy.SetAttribute(name, _document.ResolveAddress(attribute.Value)?.Href ?? attribute.Value);
+                    copy.SetAttribute(name, _document.ResolveUri(attribute.Value)?.Href ?? attribute.Value);
                     break;
                 default:
                     if (!name.LocalName.StartsWith(EventPrefix, StringComparison.Ordinal))

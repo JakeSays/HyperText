@@ -9,6 +9,7 @@ internal enum RegistrySource
     // Code or an attribute in the markup chose it. This can also be none at all.
     Own,
 
-    // The markup says that a shadow tree gets its registry later. Until then, there is none, even in another document.
+    // The markup says that a shadow tree gets its registry later. Until then, there is none, even
+    // in another document.
     Waiting,
 }

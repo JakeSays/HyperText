@@ -20,16 +20,17 @@ using System.Linq;
 
 namespace HyperText.Parsing;
 
-// One search through a text. It looks for pairs of bytes that say something about the encoding, and stops as soon as
-// there is a clear winner.
+// One search through a text. It looks for pairs of bytes that say something about the encoding, and
+// stops as soon as there is a clear winner.
 internal ref struct EncodingDetection
 {
-    // Seven-bit encodings are only possible in the first part of a text. The search is slower there. Each part gets
-    // longer if such an encoding is still likely at the end.
+    // Seven-bit encodings are only possible in the first part of a text. The search is slower
+    // there. Each part gets longer if such an encoding is still likely at the end.
     private const int SlowPartLength = 16 * 1_024;
     private const int MaximumLength = 256 * 1_024;
 
-    // Text in tags often has another encoding, so only a few of its pairs count, and with less weight.
+    // Text in tags often has another encoding, so only a few of its pairs count, and with less
+    // weight.
     private const int MaximumTagPairCount = 12;
     private const int TagWeightShift = 4;
 
@@ -223,7 +224,8 @@ internal ref struct EncodingDetection
         }
     }
 
-    // Chromium looks at four bytes at once. The last step can go past the last byte, which is ignored then.
+    // Chromium looks at four bytes at once. The last step can go past the last byte, which is
+    // ignored then.
     private readonly int GetQuickSearchEnd()
     {
         const int StepLength = 4;
@@ -234,8 +236,8 @@ internal ref struct EncodingDetection
         return Math.Max(_position + stepCount * StepLength, _start.Length - 1);
     }
 
-    // The searches end before the last byte. The result is false if that byte is not interesting, or if the search ended
-    // earlier.
+    // The searches end before the last byte. The result is false if that byte is not interesting,
+    // or if the search ended earlier.
     private readonly bool AddLastByte()
     {
         if (_position != _text.Length - 1 || !_interestingBytes.Contains(_text[_position]))
@@ -248,7 +250,8 @@ internal ref struct EncodingDetection
         return true;
     }
 
-    // Adds the pair at the current position and continues after it. The result is true if the scores changed.
+    // Adds the pair at the current position and continues after it. The result is true if the
+    // scores changed.
     private bool AddPair(int weightShift)
     {
         var pair = new BytePair(_text[_position], _text[_position + 1], _position, weightShift);
@@ -294,8 +297,8 @@ internal ref struct EncodingDetection
             || EncodingCandidateInfo.GetInfo(candidate).Base is EncodingCandidate.EucJp or EncodingCandidate.ShiftJis or EncodingCandidate.Big5 or EncodingCandidate.Gb2312 or EncodingCandidate.EucKr;
     }
 
-    // Raises encodings with accents for every accented letter between ASCII letters, and lowers them for long sequences of
-    // other bytes.
+    // Raises encodings with accents for every accented letter between ASCII letters, and lowers
+    // them for long sequences of other bytes.
     private readonly void ScoreAccents()
     {
         var hasChange = false;
@@ -355,7 +358,8 @@ internal ref struct EncodingDetection
             : candidate;
     }
 
-    // Repeats the search in the second half of the rest. If both results are not the same, a simple comparison decides.
+    // Repeats the search in the second half of the rest. If both results are not the same, a simple
+    // comparison decides.
     private readonly EncodingDetectionResult CompareWithMiddle(EncodingCandidate best, EncodingCandidate secondBest, EncodingCandidate? mark)
     {
         var restLength = _text.Length - _position;
@@ -394,7 +398,8 @@ internal ref struct EncodingDetection
         return new EncodingDetectionResult(CompareAll(candidates), secondBest, middleResult.IsReliable);
     }
 
-    // The position is even, because the text could be UTF-16. It is after an ASCII character if possible.
+    // The position is even, because the text could be UTF-16. It is after an ASCII character if
+    // possible.
     private readonly int FindMiddle(int restLength)
     {
         var middle = (_position + restLength / 2) & ~1;

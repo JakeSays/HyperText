@@ -32,7 +32,8 @@ internal sealed class BackgroundLayer
 
     public CssValueKeyword Clip { get; }
 
-    // Whether the image is also visible in the text if it is only visible in the place of the border.
+    // Whether the image is also visible in the text if it is only visible in the place of the
+    // border.
     public bool IncludesText { get; private set; }
 
     public bool IsFixed { get; private set; }
@@ -43,8 +44,8 @@ internal sealed class BackgroundLayer
     // For a mask, this combines the layer with those below.
     public PaintBlendMode BlendMode { get; private set; }
 
-    // Whether the drawn area is that of the whole box, even if the image is smaller and does not repeat. The operation of a mask also changes the empty places
-    // around its image.
+    // Whether the drawn area is that of the whole box, even if the image is smaller and does not
+    // repeat. The operation of a mask also changes the empty places around its image.
     public bool FillsArea { get; private set; }
 
     // What the opacity of a mask comes from: "alpha", "luminance", or "match-source"
@@ -84,36 +85,6 @@ internal sealed class BackgroundLayer
         RepeatY = repeatValue?.Vertical ?? CssValueKeyword.Repeat;
         Origin = origin;
         Clip = clip;
-    }
-
-    // Whether at least one of the layers has an image.
-    public static bool HasImage(ComputedStyle style)
-    {
-        return CountImages(style.Background.BackgroundImage) > 0;
-    }
-
-    public static int CountImages(CssValue images)
-    {
-        if (images is not CssListValue list)
-        {
-            return images is CssKeywordValue
-                ? 0
-                : 1;
-        }
-
-        var count = 0;
-        foreach (var image in list.Values)
-        {
-            count += CountImages(image);
-        }
-
-        return count;
-    }
-
-    // Whether the background is visible at all.
-    public static bool HasBackground(ComputedStyle style)
-    {
-        return HasImage(style) || style.Resolve(style.Background.BackgroundColor).Alpha > 0;
     }
 
     // The layers from the top to the bottom. The background color belongs to the last one.
@@ -197,7 +168,8 @@ internal sealed class BackgroundLayer
             : defaultKeyword;
     }
 
-    // The combination of the border area and the text is not supported yet, so it counts as the border area.
+    // The combination of the border area and the text is not supported yet, so it counts as the
+    // border area.
     private static CssValueKeyword FindClip(BackgroundStyleGroup style, int index)
     {
         return FindItem(style.BackgroundClip, index) is CssPairValue

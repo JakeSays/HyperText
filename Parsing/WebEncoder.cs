@@ -109,8 +109,8 @@ internal sealed class WebEncoder : Encoder
             return;
         }
 
-        // The only ASCII characters that can be missing would change the meaning of the text after them. The standard
-        // reports them as unknown characters.
+        // The only ASCII characters that can be missing would change the meaning of the text after
+        // them. The standard reports them as unknown characters.
         var missingCharacter = character.IsAscii
             ? Rune.ReplacementChar
             : character;

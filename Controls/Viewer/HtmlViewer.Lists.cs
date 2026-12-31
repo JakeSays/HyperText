@@ -11,7 +11,8 @@ using HyperText.Style;
 
 namespace HyperText.Controls.Viewer;
 
-// Choosing options in lists. A list with a single visible option opens a popup, and all others display their options in the message.
+// Choosing options in lists. A list with a single visible option opens a popup, and all others
+// display their options in the message.
 public sealed partial class HtmlViewer
 {
     private readonly TypeAhead _typeAhead = new();
@@ -56,7 +57,7 @@ public sealed partial class HtmlViewer
         }
     }
 
-    // The result tells whether the user presses a list with visible options.
+    // The result is true if the user presses a list with visible options.
     private bool ContinueListDrag(PointerEventArgs e)
     {
         if (_pressedField is not SelectElement select || IsMenu(select))

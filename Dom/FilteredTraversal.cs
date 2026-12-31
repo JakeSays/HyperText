@@ -2,7 +2,9 @@ using System;
 
 namespace HyperText.Dom;
 
-/// <summary>What <see cref="NodeIterator" /> and <see cref="TreeWalker" /> have in common.</summary>
+/// <summary>
+/// What <see cref="NodeIterator" /> and <see cref="TreeWalker" /> have in common.
+/// </summary>
 public abstract class FilteredTraversal
 {
     private bool _isFiltering;

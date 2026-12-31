@@ -51,7 +51,8 @@ internal sealed partial class ShapedText
         return int.Min(glyphs.Offset, otherGlyphs.Offset);
     }
 
-    // The glyphs of the same character belong together, so a character only counts after all of them.
+    // The glyphs of the same character belong together, so a character only counts after all of
+    // them.
     private static int CountFromEnd(GlyphCursor glyphs, GlyphCursor otherGlyphs)
     {
         var count = 0;
@@ -87,12 +88,14 @@ internal sealed partial class ShapedText
 
         private readonly bool IsAtEnd => _part < 0 || _part >= _text.Parts.Length;
 
-        // The number of characters before the current glyph. After the last glyph, this is the length of the text.
+        // The number of characters before the current glyph. After the last glyph, this is the
+        // length of the text.
         public readonly int Offset => IsAtEnd
             ? _text.Length
             : _text.Parts[_part].GetCharacter(_glyph) - _text.Start;
 
-        // The number of characters from the current glyph to the end. After the last glyph, this is more than the length of the text.
+        // The number of characters from the current glyph to the end. After the last glyph, this is
+        // more than the length of the text.
         public readonly int OffsetFromEnd => IsAtEnd
             ? _text.Length + 1
             : _text.Length - Offset;

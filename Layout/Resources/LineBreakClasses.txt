@@ -1,4 +1,5 @@
-# The line breaking classes of Unicode 17.0.0, as far as the properties "word-break" and "hyphens" need them.
+# The line breaking classes of Unicode 17.0.0, as far as the properties "word-break" and "hyphens"
+# need them.
 # Each line is a class, the first and the last character. All numbers are hexadecimal.
 CM 0 8
 BA 9 9

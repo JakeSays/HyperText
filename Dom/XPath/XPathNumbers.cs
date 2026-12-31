@@ -8,8 +8,8 @@ internal static class XPathNumbers
 {
     private const char Exponent = 'E';
 
-    // The text consists of digits with an optional decimal point, a minus sign in front and white space around them. Everything
-    // else is not a number.
+    // The text consists of digits with an optional decimal point, a minus sign in front and white
+    // space around them. Everything else is not a number.
     public static double Parse(string text)
     {
         var number = text.AsSpan().Trim(" \t\n\r");

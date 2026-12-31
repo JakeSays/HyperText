@@ -9,7 +9,8 @@ using HyperText.Layout.Geometry;
 
 namespace HyperText.Layout.Fragmentation;
 
-// The page or column that a box is on, as far as the layout of the box depends on it. A box that cannot break does not have one.
+// The page or column that a box is on, as far as the layout of the box depends on it. A box that
+// cannot break does not have one.
 internal sealed class FragmentainerSpace : IEquatable<FragmentainerSpace>
 {
     // Everything that also counts for a box with a formatting context of its own
@@ -19,10 +20,12 @@ internal sealed class FragmentainerSpace : IEquatable<FragmentainerSpace>
 
     public FragmentainerKind Kind { get; }
 
-    // The height is indefinite in the first layout of columns, which only finds out how high the content is.
+    // The height is indefinite in the first layout of columns, which only finds out how high the
+    // content is.
     public LayoutUnit BlockSize { get; }
 
-    // The distance of the box from the start of the page, or a negative number if the box starts on an earlier one.
+    // The distance of the box from the start of the page, or a negative number if the box starts on
+    // an earlier one.
     public LayoutUnit Offset { get; }
 
     // The name of the page from the property "page" of the box or of its ancestors, or null
@@ -30,7 +33,8 @@ internal sealed class FragmentainerSpace : IEquatable<FragmentainerSpace>
 
     public FragmentainerTraits Traits { get; }
 
-    // Breaks that are worse than this are not allowed as long as the content can move to the next page.
+    // Breaks that are worse than this are not allowed as long as the content can move to the next
+    // page.
     public BreakAppeal MinimumAppeal { get; }
 
     public bool HasKnownSize => !BlockSize.IsIndefinite;
@@ -68,8 +72,8 @@ internal sealed class FragmentainerSpace : IEquatable<FragmentainerSpace>
         return new FragmentainerSpace(Kind, BlockSize, Offset + distance, PageName, Traits, MinimumAppeal);
     }
 
-    // The same page for a box at a distance that does not have to stay together with its container. The last argument is the part of the distance
-    // that is the margin of a floating box.
+    // The same page for a box at a distance that does not have to stay together with its container.
+    // The last argument is the part of the distance that is the margin of a floating box.
     public FragmentainerSpace MoveTo(LayoutBox box, LayoutUnit distance, LayoutUnit margin = default)
     {
         var offset = Offset + distance;
@@ -91,7 +95,8 @@ internal sealed class FragmentainerSpace : IEquatable<FragmentainerSpace>
         return new FragmentainerSpace(Kind, blockSize, Offset, PageName, Traits, MinimumAppeal);
     }
 
-    // The same page for a child of the box. The offset is relative to the page, and only the traits are those of the child.
+    // The same page for a child of the box. The offset is relative to the page, and only the traits
+    // are those of the child.
     public FragmentainerSpace CreateForChild(LayoutBox? child, LayoutUnit blockSize, LayoutUnit offset, FragmentainerTraits traits)
     {
         return new FragmentainerSpace(Kind, blockSize, offset, FindPageName(child), (Traits & InheritedTraits) | traits, MinimumAppeal);

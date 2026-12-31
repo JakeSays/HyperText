@@ -7,12 +7,14 @@ namespace HyperText.Dom.Svg;
 public sealed class SvgPathSegment : IEquatable<SvgPathSegment>
 {
     /// <summary>
-    /// The letter of the command. A lowercase one means that the coordinates are relative to the end of the previous command.
+    /// The letter of the command. A lowercase one means that the coordinates are relative to the
+    /// end of the previous command.
     /// </summary>
     /// <remarks>
-    /// <c>M</c> starts a new part of the path, <c>L</c> is a line, <c>H</c> and <c>V</c> are horizontal and vertical lines,
-    /// <c>C</c> and <c>S</c> are cubic curves, <c>Q</c> and <c>T</c> are quadratic ones, <c>A</c> is an arc of an ellipse, and
-    /// <c>Z</c> is a line back to the start.
+    /// <c>M</c> starts a new part of the path, <c>L</c> is a line, <c>H</c> and <c>V</c> are
+    /// horizontal and vertical lines, <c>C</c> and <c>S</c> are cubic curves, <c>Q</c> and <c>T</c>
+    /// are quadratic ones, <c>A</c> is an arc of an ellipse, and <c>Z</c> is a line back to the
+    /// start.
     /// </remarks>
     public char Command { get; }
 
@@ -28,10 +30,12 @@ public sealed class SvgPathSegment : IEquatable<SvgPathSegment>
     /// <summary>Creates a command.</summary>
     /// <param name="command">The letter.</param>
     /// <param name="values">
-    /// The numbers: 2 for <c>M</c>, <c>L</c> and <c>T</c>, 1 for <c>H</c> and <c>V</c>, 4 for <c>S</c> and <c>Q</c>, 6 for
-    /// <c>C</c>, 7 for <c>A</c>, and an empty list for <c>Z</c>.
+    /// The numbers: 2 for <c>M</c>, <c>L</c> and <c>T</c>, 1 for <c>H</c> and <c>V</c>, 4 for
+    /// <c>S</c> and <c>Q</c>, 6 for <c>C</c>, 7 for <c>A</c>, and an empty list for <c>Z</c>.
     /// </param>
-    /// <exception cref="ArgumentException">The letter is unknown, or the numbers do not fit the command.</exception>
+    /// <exception cref="ArgumentException">
+    /// The letter is unknown, or the numbers do not fit the command.
+    /// </exception>
     public SvgPathSegment(char command, ImmutableArray<double> values)
     {
         if (GetValueCount(command) is not { } count)
@@ -72,7 +76,9 @@ public sealed class SvgPathSegment : IEquatable<SvgPathSegment>
     /// <summary>Checks whether two commands are different.</summary>
     /// <param name="left">The first command, or null.</param>
     /// <param name="right">The second command, or null.</param>
-    /// <returns>True if the letter or a number is different, or if only one of them is null.</returns>
+    /// <returns>
+    /// True if the letter or a number is different, or if only one of them is null.
+    /// </returns>
     public static bool operator !=(SvgPathSegment? left, SvgPathSegment? right)
     {
         return !(left == right);
@@ -112,7 +118,8 @@ public sealed class SvgPathSegment : IEquatable<SvgPathSegment>
         return isValid;
     }
 
-    // Adds the numbers of two commands with a weight for each of them. The result is null if the commands are different ones.
+    // Adds the numbers of two commands with a weight for each of them. The result is null if the
+    // commands are different ones.
     internal SvgPathSegment? Mix(SvgPathSegment other, double weight, double otherWeight)
     {
         if (Command != other.Command)

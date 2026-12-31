@@ -26,7 +26,8 @@ internal sealed class DocumentEditor : IDisposable
     // The start of the text from the input method, or null. The caret is at its end.
     public DomPosition? CompositionStart { get; private set; }
 
-    // Whether the Tab key changes the level in a list, because nothing is between the caret and the bullet.
+    // Whether the Tab key changes the level in a list, because nothing is between the caret and the
+    // bullet.
     public bool IsAtStartOfItem
     {
         get
@@ -74,7 +75,7 @@ internal sealed class DocumentEditor : IDisposable
         return isAllowed && !History.IsRunning && command.CanExecute(this);
     }
 
-    // Runs a command. The result tells whether this was possible.
+    // Runs a command. The result is true if this was possible.
     public bool Execute(EditCommand command)
     {
         if (!CanExecute(command))
@@ -87,8 +88,9 @@ internal sealed class DocumentEditor : IDisposable
         return true;
     }
 
-    // Call this after the user has moved the caret or selected something. The formats for new text stay if the caret is still at the same
-    // place, because many people click into the text after they have chosen a font.
+    // Call this after the user has moved the caret or selected something. The formats for new text
+    // stay if the caret is still at the same place, because many people click into the text after
+    // they have chosen a font.
     public void EndTyping()
     {
         History.EndStep();
@@ -102,7 +104,8 @@ internal sealed class DocumentEditor : IDisposable
         }
     }
 
-    // Adds what the user types. Several calls form one step of the history, but an automatic change is a step of its own.
+    // Adds what the user types. Several calls form one step of the history, but an automatic change
+    // is a step of its own.
     public void Type(string text)
     {
         Execute(new InsertTextCommand(text, EditStepKind.Typing));
@@ -112,7 +115,8 @@ internal sealed class DocumentEditor : IDisposable
         }
     }
 
-    // Starts a new paragraph or a new line in the same one, because the user has pressed the Enter key.
+    // Starts a new paragraph or a new line in the same one, because the user has pressed the Enter
+    // key.
     public void TypeLineEnd(bool isParagraph)
     {
         CompleteLink();
@@ -133,19 +137,22 @@ internal sealed class DocumentEditor : IDisposable
         }
     }
 
-    // Turns an address directly before the caret into a link. The result is false if there is not one.
+    // Turns an address directly before the caret into a link. The result is false if there is not
+    // one.
     public bool CompleteLink()
     {
         return !HasComposition && new AutomaticFormatter(Session).FindLink() is { } link && Execute(link);
     }
 
-    // The text between the start of the paragraph and the caret, or an empty one if something is selected
+    // The text between the start of the paragraph and the caret, or an empty one if something is
+    // selected
     public string GetTextBeforeCaret()
     {
         return TypedText.Create(Session)?.Characters ?? "";
     }
 
-    // The finished document. The images are all that this editor added, and their files become a part of the text.
+    // The finished document. The images are all that this editor added, and their files become a
+    // part of the text.
     public string CreateHtml(ReadOnlySpan<EmbeddedImage> images)
     {
         var composition = SuspendComposition();
@@ -154,14 +161,15 @@ internal sealed class DocumentEditor : IDisposable
         return html;
     }
 
-    // The document as plain text. If the quotes of a reply are left out, only the text of the user remains.
+    // The document as plain text. If the quotes of a reply are left out, only the text of the user
+    // remains.
     public string CreatePlainText(bool includesQuotes)
     {
         return new PlainTextWriter(Session, includesQuotes).Write();
     }
 
-    // Displays a text from an input method at the caret, or removes it if it is empty. The user has not confirmed it yet, so it is
-    // neither in the history nor in the finished document.
+    // Displays a text from an input method at the caret, or removes it if it is empty. The user has
+    // not confirmed it yet, so it is neither in the history nor in the finished document.
     public void SetComposition(string text)
     {
         RemoveComposition();
@@ -189,7 +197,8 @@ internal sealed class DocumentEditor : IDisposable
         History.RemoveProvisionalChanges();
     }
 
-    // Removes the text from the input method and returns it. The caller displays it again after reading the document.
+    // Removes the text from the input method and returns it. The caller displays it again after
+    // reading the document.
     public string SuspendComposition()
     {
         var composition = _composition;

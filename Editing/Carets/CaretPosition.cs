@@ -3,7 +3,8 @@ using HyperText.Dom;
 
 namespace HyperText.Editing.Carets;
 
-// A place for the caret. Where a line wraps, the end of one line and the start of the next one are the same position in the document.
+// A place for the caret. Where a line wraps, the end of one line and the start of the next one are
+// the same position in the document.
 internal readonly struct CaretPosition : IEquatable<CaretPosition>
 {
     public DomPosition Position { get; }

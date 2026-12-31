@@ -45,7 +45,7 @@ public sealed class PasteFilterTests
     [InlineData("<img src=\"https://a.example/b.png\">", "<img src=\"https://a.example/b.png\">")]
     [InlineData("<img src=\"file:///home/b/c.png\" alt=\"a\">", "a")]
     [InlineData("<img src=\"file:///home/b/c.png\">", "")]
-    public void KeepsSafeAddresses(string markup, string expected)
+    public void KeepsSafeUris(string markup, string expected)
     {
         Assert.Equal(expected, Filter(markup));
     }

@@ -3,7 +3,8 @@ using System.Collections.Immutable;
 
 namespace HyperText.Dom.Svg;
 
-// The texts for the values of an enum, in the same order. Uppercase and lowercase letters are different in SVG.
+// The texts for the values of an enum, in the same order. Uppercase and lowercase letters are
+// different in SVG.
 internal sealed class SvgKeywordSet<TValue>
     where TValue : struct, Enum
 {

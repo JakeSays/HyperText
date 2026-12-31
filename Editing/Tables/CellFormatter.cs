@@ -84,7 +84,8 @@ internal sealed class CellFormatter
         return _session.Tree.GetStyle(_selection.Table).List.BorderCollapse is CssValueKeyword.Collapse;
     }
 
-    // The stronger of two borders wins, so the cells beside the selected ones need the same one on this side.
+    // The stronger of two borders wins, so the cells beside the selected ones need the same one on
+    // this side.
     private void SetSharedBorders(string border)
     {
         var grid = new TableGrid(_selection.Table);

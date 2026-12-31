@@ -8,7 +8,8 @@ namespace HyperText.Layout.Tables;
 // What the painter needs to know about a table beyond its boxes.
 internal sealed class TableParts
 {
-    // The table between its captions. Only this area has the borders and the background of the table.
+    // The table between its captions. Only this area has the borders and the background of the
+    // table.
     public LogicalRect GridRect { get; }
 
     public ImmutableArray<TableColumnLocation> Columns { get; }

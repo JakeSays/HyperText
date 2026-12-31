@@ -21,7 +21,7 @@ public sealed class DocumentSheetTests
         var styleSheet = element.StyleSheet!;
         Assert.Same(styleSheet, element.StyleSheet);
         Assert.Same(element, styleSheet.OwnerElement);
-        Assert.Null(styleSheet.Address);
+        Assert.Null(styleSheet.Uri);
         Assert.True(styleSheet.Rules[0].Style!.SetValue("color", "blue"));
         Assert.Equal("rgb(0, 0, 255)", styles.GetValue(paragraph, "color"));
         Assert.NotNull(styleSheet.AddRule("p { margin: 1px }"));
@@ -125,7 +125,7 @@ public sealed class DocumentSheetTests
         styles.AddStyleSheet("https://example.com/c.css", "@import 'b.css'; p { right: 1px }");
         var styleSheets = styles.FindStyleSheets();
         string?[] expected = ["https://example.com/a.css", "https://example.com/c.css", "https://example.com/b.css", null];
-        Assert.Equal(expected, styleSheets.Select(static styleSheet => styleSheet.Address));
+        Assert.Equal(expected, styleSheets.Select(static styleSheet => styleSheet.Uri));
         Assert.Equal(["link", null, null, "style"], styleSheets.Select(static styleSheet => styleSheet.OwnerElement?.Name.LocalName));
         Assert.Equal(styleSheets, styles.FindStyleSheets());
 

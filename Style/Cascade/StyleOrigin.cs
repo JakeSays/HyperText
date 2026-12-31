@@ -1,6 +1,7 @@
 namespace HyperText.Style.Cascade;
 
-// Where a style comes from. A later one wins, but the order is the opposite one for declarations with "!important".
+// Where a style comes from. A later one wins, but the order is the opposite one for declarations
+// with "!important".
 internal enum StyleOrigin : byte
 {
     // The style sheet that every document has.

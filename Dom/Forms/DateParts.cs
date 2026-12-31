@@ -4,7 +4,8 @@ using System.Globalization;
 
 namespace HyperText.Dom.Forms;
 
-// The numbers in a field for a date or a time. Some of them can be missing while the user fills out the field.
+// The numbers in a field for a date or a time. Some of them can be missing while the user fills out
+// the field.
 internal sealed class DateParts
 {
     private const int Noon = 12;
@@ -13,7 +14,8 @@ internal sealed class DateParts
 
     private readonly FieldKind _kind;
 
-    // The number for each part, or null. The hour is only here in its form with two halves of the day.
+    // The number for each part, or null. The hour is only here in its form with two halves of the
+    // day.
     private readonly ImmutableArray<int?> _numbers;
 
     // Whether the field also displays the seconds of a time.
@@ -86,7 +88,8 @@ internal sealed class DateParts
         return new DateParts(_kind, _numbers.SetItem((int)part, number), HasSeconds, HasMilliseconds);
     }
 
-    // The value in the form of HTML. It is empty if a number is missing. A date such as "2026-02-31" is still possible.
+    // The value in the form of HTML. It is empty if a number is missing. A date such as
+    // "2026-02-31" is still possible.
     public string Format()
     {
         switch (_kind)

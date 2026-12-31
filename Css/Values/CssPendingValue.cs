@@ -2,8 +2,8 @@ using System.Text;
 
 namespace HyperText.Css.Values;
 
-// The value of a property whose shorthand contains a function such as "var()". The shorthand has to be read again for each
-// element to find the value of this property.
+// The value of a property whose shorthand contains a function such as "var()". The shorthand has to
+// be read again for each element to find the value of this property.
 internal sealed class CssPendingValue : CssValue
 {
     public CssPropertyId Shorthand { get; }

@@ -3,17 +3,22 @@ using System.Collections.Immutable;
 
 namespace HyperText.Dom.XPath;
 
-/// <summary>An expression of XPath 1.0, such as <c>//table[@class='data']/tbody/tr[1]</c>.</summary>
+/// <summary>
+/// An expression of XPath 1.0, such as <c>//table[@class='data']/tbody/tr[1]</c>.
+/// </summary>
 /// <remarks>
 /// <para>
-/// In an HTML document, a simple name such as <c>table</c> stands for an element of HTML, and uppercase and lowercase
-/// letters are the same. In an XML document, such a name stands for an element outside of every namespace.
+/// In an HTML document, a simple name such as <c>table</c> stands for an element of HTML, and
+/// uppercase and lowercase letters are the same. In an XML document, such a name stands for an
+/// element outside of every namespace.
 /// </para>
 /// <para>
-/// As in browsers, the axis <c>namespace</c> is always empty. Variables are not possible, because the DOM Standard does not
-/// have any way to define them.
+/// As in browsers, the axis <c>namespace</c> is always empty. Variables are not possible, because
+/// the DOM Standard does not have any way to define them.
 /// </para>
-/// <para>An instance can be used for any number of documents, and by several threads at the same time.</para>
+/// <para>
+/// An instance can be used for any number of documents, and by several threads at the same time.
+/// </para>
 /// </remarks>
 public sealed class XPathExpression
 {
@@ -36,15 +41,19 @@ public sealed class XPathExpression
     /// <summary>Checks and prepares an expression.</summary>
     /// <param name="text">The expression.</param>
     /// <param name="findNamespace">
-    /// Returns the address of the namespace for a prefix, or null for an unknown one. <see cref="Node.LookupNamespace" /> of a
-    /// node fits here. If this method is null, only the prefix <c>xml</c> is possible.
+    /// Returns the URI of the namespace for a prefix, or null for an unknown one.
+    /// <see cref="Node.LookupNamespace" /> of a node fits here. If this method is null, only the
+    /// prefix <c>xml</c> is possible.
     /// </param>
     /// <param name="maximumDepth">
-    /// How many parentheses, conditions and function calls can be inside of each other. Each level needs space on the stack,
-    /// so a very large value makes it possible to end the process with an expression from a source that is not trusted.
+    /// How many parentheses, conditions and function calls can be inside of each other. Each level
+    /// needs space on the stack, so a very large value makes it possible to end the process with an
+    /// expression from a source that is not trusted.
     /// </param>
     /// <returns>The expression.</returns>
-    /// <exception cref="DomException">The expression is not valid, has an unknown prefix, or is nested too deeply.</exception>
+    /// <exception cref="DomException">
+    /// The expression is not valid, has an unknown prefix, or is nested too deeply.
+    /// </exception>
     public static XPathExpression Parse(string text, Func<string, string?>? findNamespace = null, int maximumDepth = DefaultMaximumDepth)
     {
         ArgumentOutOfRangeException.ThrowIfLessThan(maximumDepth, 1);
@@ -53,8 +62,8 @@ public sealed class XPathExpression
 
     /// <summary>Evaluates the expression.</summary>
     /// <param name="contextNode">
-    /// The node where a relative path starts. For an absolute path, this is any node of the tree, which can also be a shadow
-    /// tree or a fragment.
+    /// The node where a relative path starts. For an absolute path, this is any node of the tree,
+    /// which can also be a shadow tree or a fragment.
     /// </param>
     /// <returns>The result, which does not follow later changes of the tree.</returns>
     /// <exception cref="DomException">The context node is a doctype.</exception>

@@ -10,11 +10,12 @@ using HyperText.Css.Values;
 
 namespace HyperText.Css.Properties;
 
-// Animations, transitions and what starts them. Most of these properties have a list with an item for each animation.
+// Animations, transitions and what starts them. Most of these properties have a list with an item
+// for each animation.
 internal sealed partial class CssValueReader
 {
-    // Reads one item of the property, for a shorthand that combines the items of several properties. The result is null for the
-    // properties that the shorthand only resets.
+    // Reads one item of the property, for a shorthand that combines the items of several
+    // properties. The result is null for the properties that the shorthand only resets.
     public CssValue? ReadAnimationItem(CssPropertyId property)
     {
         return property switch
@@ -41,8 +42,8 @@ internal sealed partial class CssValueReader
         return list.Values.Length < 2 || !list.Values.Contains(CssKeywordValue.Create(CssValueKeyword.None));
     }
 
-    // Reads "cover 10%" or a similar place in the time of an animation. A percentage that is the usual one for the name is left
-    // out.
+    // Reads "cover 10%" or a similar place in the time of an animation. A percentage that is the
+    // usual one for the name is left out.
     public CssValue? ReadAnimationRange(double usualPercentage, bool allowsAuto)
     {
         var keyword = ReadKeyword(CssValueKeyword.Normal);
@@ -290,8 +291,8 @@ internal sealed partial class CssValueReader
         return ReadCommaList(ReadTimelineInset);
     }
 
-    // An animation can follow a box that scrolls, or the visible part of the element itself. The arguments can be in any order,
-    // and the usual ones are left out.
+    // An animation can follow a box that scrolls, or the visible part of the element itself. The
+    // arguments can be in any order, and the usual ones are left out.
     private CssFunctionValue? ReadTimelineFunction()
     {
         return PeekFunction() switch

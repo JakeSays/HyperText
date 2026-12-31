@@ -1,5 +1,6 @@
 # The quotation marks of languages, from the Common Locale Data Repository (CLDR) in ICU.
-# Each line is a language, and the marks at the start and end of a quote, and of a quote within another one.
+# Each line is a language, and the marks at the start and end of a quote, and of a quote within
+# another one.
 # If a language is missing, the marks are those of the shorter name, or else “ ” ‘ ’.
 am « » ‹ ›
 ar ” “ ’ ‘

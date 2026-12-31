@@ -5,7 +5,8 @@ using Xunit;
 
 namespace HyperText.Parsing.Tests;
 
-// The cases with hexadecimal bytes are from the Web Platform Tests, except where a comment says otherwise.
+// The cases with hexadecimal bytes are from the Web Platform Tests, except where a comment says
+// otherwise.
 public sealed class CharacterEncodingDecoderTests
 {
     private const int RandomCount = 2_000;

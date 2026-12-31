@@ -8,7 +8,8 @@ using HyperText.Css.Values;
 
 namespace HyperText.Style.Values;
 
-// Creates matrices from the computed values of "transform" and similar properties. Percentages relate to a size, which is that of the box.
+// Creates matrices from the computed values of "transform" and similar properties. Percentages
+// relate to a size, which is that of the box.
 internal static class TransformFunctions
 {
     private const float FullPercentage = 100;
@@ -110,7 +111,8 @@ internal static class TransformFunctions
         };
     }
 
-    // The axis of the functions and of the property "rotate". It is that of the depth if the value does not contain one.
+    // The axis of the functions and of the property "rotate". It is that of the depth if the value
+    // does not contain one.
     public static Vector3 FindAxis(CssValueKeyword? name, ImmutableArray<CssValue> arguments)
     {
         const int CompleteLength = 4;
@@ -271,8 +273,8 @@ internal static class TransformFunctions
     // The axis has the length 1.
     private static Matrix4x4 CreateRotation(Vector3 axis, CssValue angle)
     {
-        // The functions for four dimensions do not have exact results for a quarter or half of a turn, and a printed page would then be a
-        // little wider than the paper.
+        // The functions for four dimensions do not have exact results for a quarter or half of a
+        // turn, and a printed page would then be a little wider than the paper.
         var turn = Matrix3x2.CreateRotation(ToRadians(angle));
         var cosine = turn.M11;
         var first = axis * axis.X * (1 - cosine);

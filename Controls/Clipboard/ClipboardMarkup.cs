@@ -41,7 +41,8 @@ internal static class ClipboardMarkup
         var start = 0;
         if (hasHeader)
         {
-            // A negative number or a missing one means that the text lacks the elements around the selection.
+            // A negative number or a missing one means that the text lacks the elements around the
+            // selection.
             start = int.Max(0, FindNumber(content, StartName) ?? FindNumber(content, "StartFragment:") ?? 0);
         }
 
@@ -59,14 +60,15 @@ internal static class ClipboardMarkup
             : Encoding.UTF8.GetString(characters);
     }
 
-    // The second byte of most characters is zero, so only whole characters at the end can be removed.
+    // The second byte of most characters is zero, so only whole characters at the end can be
+    // removed.
     private static string DecodeWideCharacters(ReadOnlySpan<byte> text)
     {
         return Encoding.Unicode.GetString(text).TrimEnd('\0');
     }
 
-    // The text starts with the positions of its parts, counted in bytes. All numbers have the same length, so that the header has
-    // the same length as well.
+    // The text starts with the positions of its parts, counted in bytes. All numbers have the same
+    // length, so that the header has the same length as well.
     public static byte[] EncodeForWindows(string markup)
     {
         const string DocumentStart = "<html><body>" + FragmentStart;

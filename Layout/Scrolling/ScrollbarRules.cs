@@ -38,7 +38,8 @@ internal static class ScrollbarRules
             && FindOwner(box).Style.Scroll.ScrollbarWidth is not CssValueKeyword.None;
     }
 
-    // The box whose style decides about the look of the scroll bars. The content of a "fieldset" element is a box of its own.
+    // The box whose style decides about the look of the scroll bars. The content of a "fieldset"
+    // element is a box of its own.
     public static LayoutBox FindOwner(LayoutBox box)
     {
         return box is { Source: null, Parent: LayoutFieldset fieldset }
@@ -69,8 +70,8 @@ internal static class ScrollbarRules
         return result;
     }
 
-    // The scroll bars that the box needs for its content. The layout has used the current ones of the box. The last argument tells whether they are still allowed to
-    // disappear together.
+    // The scroll bars that the box needs for its content. The layout has used the current ones of
+    // the box. The last argument is true if they are still allowed to disappear together.
     public static Scrollbars FindNecessary(LayoutBox box, BoxFragment fragment, bool canRemove)
     {
         var result = FindUsual(box);
@@ -108,7 +109,8 @@ internal static class ScrollbarRules
             : result;
     }
 
-    // The room between the border and the padding of the box for its current scroll bars. The property "scrollbar-gutter" can keep it free, too.
+    // The room between the border and the padding of the box for its current scroll bars. The
+    // property "scrollbar-gutter" can keep it free, too.
     public static PhysicalStrut FindRoom(LayoutBox box)
     {
         return FindRoom(box, box.Scrollbars);
@@ -174,7 +176,17 @@ internal static class ScrollbarRules
         return box.Tree.ScrollbarKind is ScrollbarKind.Overlay && !HasCustomLook(box);
     }
 
-    // The room that a scroll bar needs if the page does not define another look. This also counts if the scroll bars are hidden.
+    // Whether the box has scroll bars or a resizer above its content. If the scroll bars are
+    // missing, a resizer always covers a part of the content.
+    public static bool AreOnTop(BoxFragment box)
+    {
+        return box.Scrollbars is Scrollbars.None
+            ? ScrollCorner.HasResizer(box)
+            : IsOverlay((LayoutBox)box.Node);
+    }
+
+    // The room that a scroll bar needs if the page does not define another look. This also counts
+    // if the scroll bars are hidden.
     public static LayoutUnit FindUsualThickness(LayoutBox box)
     {
         return box.Tree.ScrollbarKind is ScrollbarKind.Overlay
@@ -188,8 +200,8 @@ internal static class ScrollbarRules
         return Round(FindScaledSize(box, UsualThickness));
     }
 
-    // The width of a vertical scroll bar, or the height of a horizontal one. Scroll bars on top of the content have this size, too. Pages can define another one with
-    // "::-webkit-scrollbar".
+    // The width of a vertical scroll bar, or the height of a horizontal one. Scroll bars on top of
+    // the content have this size, too. Pages can define another one with "::-webkit-scrollbar".
     public static int FindThickness(LayoutBox box, bool isHorizontal)
     {
         var usualSize = FindThemeThickness(box);
@@ -228,7 +240,8 @@ internal static class ScrollbarRules
         return (int)MathF.Round(value, MidpointRounding.AwayFromZero);
     }
 
-    // The width or the height of a part of a scroll bar with its own style. The usual size replaces words such as "auto", and percentages relate to the whole scroll bar.
+    // The width or the height of a part of a scroll bar with its own style. The usual size replaces
+    // words such as "auto", and percentages relate to the whole scroll bar.
     public static int FindPartSize(ComputedStyle style, bool isWidth, int barSize, int usualSize)
     {
         var box = style.Box;
@@ -262,7 +275,8 @@ internal static class ScrollbarRules
         }
     }
 
-    // Whether the page defines the look of the scroll bars with "::-webkit-scrollbar". The standard properties are more important.
+    // Whether the page defines the look of the scroll bars with "::-webkit-scrollbar". The standard
+    // properties are more important.
     public static bool HasCustomLook(LayoutBox box)
     {
         var owner = FindOwner(box);
@@ -272,7 +286,8 @@ internal static class ScrollbarRules
             && style.FindPseudoElement(CssPseudoElement.Scrollbar) is not null;
     }
 
-    // The style of a part of the scroll bars, of their corner or of the symbol in it. The result is null if the page does not define it.
+    // The style of a part of the scroll bars, of their corner or of the symbol in it. The result is
+    // null if the page does not define it.
     public static ComputedStyle? FindPartStyle(
         LayoutBox box,
         CssPseudoElement pseudoElement,

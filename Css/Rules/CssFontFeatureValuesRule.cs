@@ -3,7 +3,8 @@ using HyperText.Css.Syntax;
 
 namespace HyperText.Css.Rules;
 
-// Defines words for the numbers of font features: "@font-feature-values Gabriola { @swash { flowing: 1 } }".
+// Defines words for the numbers of font features: "@font-feature-values Gabriola { @swash {
+// flowing: 1 } }".
 internal sealed class CssFontFeatureValuesRule : CssRule
 {
     public ImmutableArray<string> Families { get; }

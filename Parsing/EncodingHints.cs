@@ -1,14 +1,18 @@
 namespace HyperText.Parsing;
 
-/// <summary>What a host knows about the origin of a message whose encoding is not declared.</summary>
+/// <summary>
+/// What a host knows about the origin of a message whose encoding is not declared.
+/// </summary>
 /// <remarks>
-/// <see cref="HtmlDecoder" /> guesses such an encoding from the bytes. The hints help with short texts, because many
-/// encodings are possible there. They change nothing if the encoding is declared or the text is valid UTF-8.
+/// <see cref="HtmlDecoder" /> guesses such an encoding from the bytes. The hints help with short
+/// texts, because many encodings are possible there. They change nothing if the encoding is
+/// declared or the text is valid UTF-8.
 /// </remarks>
 public sealed class EncodingHints
 {
     /// <summary>
-    /// The domain that the message is from, such as <c>example.co.jp</c>. Only the part after the last dot counts.
+    /// The domain that the message is from, such as <c>example.co.jp</c>. Only the part after the
+    /// last dot counts.
     /// </summary>
     public string? Domain { get; }
 
@@ -16,8 +20,8 @@ public sealed class EncodingHints
     public string? Language { get; }
 
     /// <summary>
-    /// The encoding of the document around this one, for example around a frame. All labels of the Encoding Standard are
-    /// possible, such as <see cref="HtmlDecodeResult.EncodingName" />.
+    /// The encoding of the document around this one, for example around a frame. All labels of the
+    /// Encoding Standard are possible, such as <see cref="HtmlDecodeResult.EncodingName" />.
     /// </summary>
     public string? OuterEncoding { get; }
 

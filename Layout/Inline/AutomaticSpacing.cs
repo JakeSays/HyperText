@@ -13,7 +13,8 @@ using HyperText.Layout.Text;
 
 namespace HyperText.Layout.Inline;
 
-// Adds a small space between ideographs and other letters, as the property "text-autospace" demands. See https://unicode.org/reports/tr59/.
+// Adds a small space between ideographs and other letters, as the property "text-autospace"
+// demands. See https://unicode.org/reports/tr59/.
 internal sealed class AutomaticSpacing
 {
     private readonly InlineContent _content;
@@ -42,7 +43,8 @@ internal sealed class AutomaticSpacing
         }
     }
 
-    // Annotations do not have an influence on the text around them, so an accent, which does not count, replaces each of their characters.
+    // Annotations do not have an influence on the text around them, so an accent, which does not
+    // count, replaces each of their characters.
     private static string HideAnnotations(InlineContent content)
     {
         const char Accent = '\u0300';
@@ -139,7 +141,8 @@ internal sealed class AutomaticSpacing
             || item.Style.Text.HasUprightLetters;
     }
 
-    // The current item is afterward the one with the character, or the one before it if that one does not have such spaces.
+    // The current item is afterward the one with the character, or the one before it if that one
+    // does not have such spaces.
     private void AddSpace(int character)
     {
         if (_index < 0)
@@ -183,7 +186,8 @@ internal sealed class AutomaticSpacing
         }
     }
 
-    // Whether the first item to change follows after this one. In ruby text, empty items are between the others.
+    // Whether the first item to change follows after this one. In ruby text, empty items are
+    // between the others.
     private bool IsBeforeCharacter(InlineItem item, int character)
     {
         return character > item.End

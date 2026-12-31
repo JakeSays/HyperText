@@ -1,11 +1,13 @@
 namespace HyperText.Dom;
 
-/// <summary>A list of nodes outside of the document's tree, such as the contents of a template.</summary>
+/// <summary>
+/// A list of nodes outside of the document's tree, such as the contents of a template.
+/// </summary>
 public class DocumentFragment : ContainerNode
 {
     /// <summary>
-    /// The template whose contents this fragment holds, or the element that a <see cref="ShadowRoot" /> belongs to. For
-    /// any other fragment, the value is null.
+    /// The template whose contents this fragment holds, or the element that a
+    /// <see cref="ShadowRoot" /> belongs to. For any other fragment, the value is null.
     /// </summary>
     /// <remarks>An element must not end up inside its own fragment.</remarks>
     public Element? Host { get; }

@@ -15,7 +15,8 @@ internal enum Containment
     BlockSize = 1 << 1,
     Size = InlineSize | BlockSize,
 
-    // Nothing from outside can be between the content, and all absolute boxes relate to the element.
+    // Nothing from outside can be between the content, and all absolute boxes relate to the
+    // element.
     Layout = 1 << 2,
 
     // The content is not visible outside of the element.

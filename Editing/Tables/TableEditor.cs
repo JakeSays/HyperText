@@ -37,7 +37,8 @@ internal sealed class TableEditor
         _lastCell = _grid.Cells.IndexOf(cells[^1]);
     }
 
-    // Adds a row before or after the selected ones. The caret is in the same column of it at the end.
+    // Adds a row before or after the selected ones. The caret is in the same column of it at the
+    // end.
     public void InsertRow(bool isAfter)
     {
         var row = isAfter
@@ -46,7 +47,8 @@ internal sealed class TableEditor
         SetCaret(InsertRow(row, isAfter), _firstColumn);
     }
 
-    // Adds a column before or after the selected ones. The caret is in the same row of it at the end.
+    // Adds a column before or after the selected ones. The caret is in the same row of it at the
+    // end.
     public void InsertColumn(bool isAfter)
     {
         var model = isAfter
@@ -103,7 +105,8 @@ internal sealed class TableEditor
             }
         }
 
-        // The rest of a deleted cell starts in the next row. Several of them can move to the same place there, so their order matters.
+        // The rest of a deleted cell starts in the next row. Several of them can move to the same
+        // place there, so their order matters.
         foreach (var cell in _grid.Cells.Where(cell => cell.Row >= _firstRow && cell.Row < end && cell.RowEnd > end).OrderBy(static cell => cell.Column))
         {
             cell.SetRowCount(cell.RowEnd - end);
@@ -167,7 +170,8 @@ internal sealed class TableEditor
         new ContentRemover(_session).RemoveBlock(_grid.Table);
     }
 
-    // Selects the content of the next or the previous cell. After the last one, the table gets another row.
+    // Selects the content of the next or the previous cell. After the last one, the table gets
+    // another row.
     public void SelectNeighbor(bool isForward)
     {
         var place = isForward
@@ -238,7 +242,8 @@ internal sealed class TableEditor
             || _grid.Cells.Where(cell => cell.Row == row).All(static cell => cell.Element.Tag is HtmlTag.Th);
     }
 
-    // Removes rows that do not have a cell anymore. A row that a cell of another row covers has to stay.
+    // Removes rows that do not have a cell anymore. A row that a cell of another row covers has to
+    // stay.
     private void RemoveEmptyRows()
     {
         var grid = new TableGrid(_grid.Table);

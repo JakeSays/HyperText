@@ -9,7 +9,9 @@ namespace HyperText.Dom;
 // The operations that change a node or its place, and those that copy and compare whole subtrees.
 public abstract partial class Node
 {
-    /// <summary>Removes the node from its parent. If the parent is missing, nothing happens.</summary>
+    /// <summary>
+    /// Removes the node from its parent. If the parent is missing, nothing happens.
+    /// </summary>
     public void Remove()
     {
         Document.RequireChangeable();
@@ -17,7 +19,9 @@ public abstract partial class Node
         Parent?.RemoveAllowed(this, true);
     }
 
-    /// <summary>Inserts nodes or text before this node. If the parent is missing, nothing happens.</summary>
+    /// <summary>
+    /// Inserts nodes or text before this node. If the parent is missing, nothing happens.
+    /// </summary>
     /// <param name="items">What to insert.</param>
     /// <exception cref="DomException">One of the nodes cannot be there.</exception>
     public void Before(params ReadOnlySpan<NodeOrText> items)
@@ -42,7 +46,9 @@ public abstract partial class Node
         parent.InsertNodes(nodes, reference);
     }
 
-    /// <summary>Inserts nodes or text after this node. If the parent is missing, nothing happens.</summary>
+    /// <summary>
+    /// Inserts nodes or text after this node. If the parent is missing, nothing happens.
+    /// </summary>
     /// <param name="items">What to insert.</param>
     /// <exception cref="DomException">One of the nodes cannot be there.</exception>
     public void After(params ReadOnlySpan<NodeOrText> items)
@@ -59,7 +65,9 @@ public abstract partial class Node
         parent.InsertNodes(nodes, next);
     }
 
-    /// <summary>Puts nodes or text in place of this node. If the parent is missing, nothing happens.</summary>
+    /// <summary>
+    /// Puts nodes or text in place of this node. If the parent is missing, nothing happens.
+    /// </summary>
     /// <param name="items">What to insert, which can include this node.</param>
     /// <exception cref="DomException">One of the nodes cannot be there.</exception>
     public void ReplaceWith(params ReadOnlySpan<NodeOrText> items)
@@ -86,7 +94,8 @@ public abstract partial class Node
     }
 
     /// <summary>
-    /// Joins neighboring text nodes everywhere below this node, and removes empty ones. The text stays the same.
+    /// Joins neighboring text nodes everywhere below this node, and removes empty ones. The text
+    /// stays the same.
     /// </summary>
     public void Normalize()
     {
@@ -112,10 +121,14 @@ public abstract partial class Node
         }
     }
 
-    /// <summary>Copies the node. The copy belongs to the same document, but is not inside of any tree.</summary>
+    /// <summary>
+    /// Copies the node. The copy belongs to the same document, but is not inside of any tree.
+    /// </summary>
     /// <param name="includesDescendants">Whether everything below the node is copied too.</param>
     /// <returns>The copy, which is of the same kind.</returns>
-    /// <exception cref="DomException">The node is a shadow root, which is only copied together with its element.</exception>
+    /// <exception cref="DomException">
+    /// The node is a shadow root, which is only copied together with its element.
+    /// </exception>
     public Node Clone(bool includesDescendants)
     {
         if (this is ShadowRoot)
@@ -129,7 +142,9 @@ public abstract partial class Node
 
     /// <summary>Compares two nodes and everything below them.</summary>
     /// <param name="other">The node to compare with, or null.</param>
-    /// <returns>True if the kind, the name, the value, the attributes and the children are equal.</returns>
+    /// <returns>
+    /// True if the kind, the name, the value, the attributes and the children are equal.
+    /// </returns>
     public bool IsEqualTo(Node? other)
     {
         if (other is null)
@@ -176,7 +191,8 @@ public abstract partial class Node
         return false;
     }
 
-    // An import has a registry for the copies of elements that lack one. If this is null, the copies lack one too.
+    // An import has a registry for the copies of elements that lack one. If this is null, the
+    // copies lack one too.
     internal Node CloneInto(Document document, bool includesDescendants, RegistryAssignment? registry)
     {
         var copy = CloneAlone(document);
@@ -203,8 +219,9 @@ public abstract partial class Node
             CloneDescendants(this, copy, copyDocument, pending, copier);
         }
 
-        // A shadow tree belongs to its element, so all of it is copied even if the children of the element are not. If it
-        // lacks a registry, the copies in it lack one too. This is also true for the contents of a template.
+        // A shadow tree belongs to its element, so all of it is copied even if the children of the
+        // element are not. If it lacks a registry, the copies in it lack one too. This is also true
+        // for the contents of a template.
         RegistryCopier? invisibleCopier = usesRegistries
             ? new RegistryCopier(null)
             : null;

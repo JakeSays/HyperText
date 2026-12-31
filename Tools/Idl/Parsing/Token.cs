@@ -40,9 +40,9 @@ internal sealed class Token
     public int Length => End.Offset - Start.Offset;
 
     /// <summary>
-    ///     The exact source spelling, sliced out of the document rather than copied. A string literal
-    ///     keeps its quotes; converting to a value is the parser's job when it builds the literal node,
-    ///     which keeps the token lossless for diagnostics. Empty for
+    ///     The exact source spelling, sliced out of the document rather than copied. A string
+    ///     literal keeps its quotes; converting to a value is the parser's job when it builds the
+    ///     literal node, which keeps the token lossless for diagnostics. Empty for
     ///     <see cref="TokenKind.EndOfFile" />.
     /// </summary>
     public ReadOnlySpan<char> Text => Document.Slice(Start.Offset, Length);

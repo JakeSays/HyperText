@@ -3,7 +3,8 @@ using HyperText.Editing.Content;
 
 namespace HyperText.Editing.Commands;
 
-// Moves the selected content to another place in one step. The caret is after the content at the end.
+// Moves the selected content to another place in one step. The caret is after the content at the
+// end.
 internal sealed class MoveSelectionCommand : ContentCommand
 {
     private readonly string _markup;

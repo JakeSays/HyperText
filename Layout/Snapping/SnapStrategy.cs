@@ -8,12 +8,14 @@ using HyperText.Layout.Geometry;
 
 namespace HyperText.Layout.Snapping;
 
-// Chooses the best place to stop after a kind of scrolling. Some kinds have a direction, for example a key, and others just end somewhere.
+// Chooses the best place to stop after a kind of scrolling. Some kinds have a direction, for
+// example a key, and others just end somewhere.
 internal abstract class SnapStrategy
 {
     private readonly PhysicalOffset _currentPosition;
 
-    // Whether the areas at which the content has stopped before are the best ones, as long as they still exist.
+    // Whether the areas at which the content has stopped before are the best ones, as long as they
+    // still exist.
     public virtual bool PrefersTargets => false;
 
     // Whether positions in the other direction are only possible if there is nothing else.
@@ -51,10 +53,12 @@ internal abstract class SnapStrategy
         return area.FindAlignment(isHorizontal) is not SnapAlignment.None;
     }
 
-    // Chooses between the closest position and the intended one, at which an area fills the visible part. Each of them can be null.
+    // Chooses between the closest position and the intended one, at which an area fills the visible
+    // part. Each of them can be null.
     public abstract SnapCandidate? Choose(SnapCandidate? closest, SnapCandidate? covering);
 
-    // Compares two positions with both directions. The result is negative if the first one is better, and zero if both are equally good.
+    // Compares two positions with both directions. The result is negative if the first one is
+    // better, and zero if both are equally good.
     public virtual int Compare(Vector2 first, Vector2 second)
     {
         var basePosition = FindBasePosition();

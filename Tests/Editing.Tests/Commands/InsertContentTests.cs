@@ -44,7 +44,8 @@ public sealed class InsertContentTests
         EditedMessage.Check(markup, expected, new InsertContentCommand(content));
     }
 
-    // A link around whole paragraphs moves into their lines, so that the line with the caret stays a single one.
+    // A link around whole paragraphs moves into their lines, so that the line with the caret stays
+    // a single one.
     [Theory]
     [InlineData(
         "<a href=\"y\"><p>a[]b</p></a>",

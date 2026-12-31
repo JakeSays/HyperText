@@ -9,7 +9,8 @@ namespace HyperText.Style.Tests.Anchors;
 
 public sealed class PositionFlipTests
 {
-    // The sides are those whose values end up at the start and end along the lines, and then at those across them.
+    // The sides are those whose values end up at the start and end along the lines, and then at
+    // those across them.
     [Theory]
     [InlineData("flip-inline", "InlineEnd InlineStart BlockStart BlockEnd")]
     [InlineData("flip-block", "InlineStart InlineEnd BlockEnd BlockStart")]

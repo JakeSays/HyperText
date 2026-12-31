@@ -18,12 +18,15 @@ public partial class HtmlEditor
     // The place of the selected picture, or null
     private Rect? _picture;
 
-    // The handle that the user drags, the start of the movement, and the place of the picture so far
+    // The handle that the user drags, the start of the movement, and the place of the picture so
+    // far
     private ResizeHandle? _handle;
     private Point _handleStart;
     private Rect _newPicture;
 
-    /// <summary>Draws the visible part of the message, and the handles of the selected picture.</summary>
+    /// <summary>
+    /// Draws the visible part of the message, and the handles of the selected picture.
+    /// </summary>
     /// <param name="context">The target.</param>
     public override void Render(DrawingContext context)
     {

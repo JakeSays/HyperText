@@ -14,7 +14,9 @@ public enum NodeKind
     /// <summary>A <see cref="Dom.DocumentType" />.</summary>
     DocumentType,
 
-    /// <summary>An <see cref="Element" />, which includes a <see cref="TemplateElement" />.</summary>
+    /// <summary>
+    /// An <see cref="Element" />, which includes a <see cref="TemplateElement" />.
+    /// </summary>
     Element,
 
     /// <summary>A <see cref="Dom.Text" />.</summary>

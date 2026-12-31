@@ -59,7 +59,7 @@ public sealed class CharacterReferenceTests
     [InlineData("copy2")]
     [InlineData("copyright")]
     [InlineData("notit;")]
-    public void ParametersInAddressesAreLeftAlone(string text)
+    public void ParametersInUrisAreLeftAlone(string text)
     {
         Assert.False(CharacterReferenceReader.Read(text, true, out _));
         Assert.True(CharacterReferenceReader.Read(text, false, out _));

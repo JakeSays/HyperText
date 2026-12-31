@@ -3,7 +3,8 @@ using HyperText.Dom.Elements;
 
 namespace HyperText.Dom;
 
-// Tells the slots of shadow trees about changes. A document that lacks shadow roots skips all of this.
+// Notifies the slots of shadow trees of changes. A document that lacks shadow roots skips all of
+// this.
 public sealed partial class Document
 {
     internal bool HasShadowRoots { get; set; }

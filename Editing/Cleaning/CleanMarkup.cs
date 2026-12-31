@@ -1,8 +1,8 @@
 using System;
 using System.Threading;
 using HyperText.Dom;
-using HyperText.Dom.Addresses;
 using HyperText.Dom.Elements;
+using HyperText.Dom.Uris;
 using HyperText.Parsing;
 
 namespace HyperText.Editing.Cleaning;
@@ -24,7 +24,8 @@ internal static class CleanMarkup
         return "";
     }
 
-    // Whether the markup only consists of an image, perhaps with a link around it, and does not contain the file itself.
+    // Whether the markup only consists of an image, perhaps with a link around it, and does not
+    // contain the file itself.
     public static bool IsSingleRemoteImage(string markup)
     {
         const int MaximumLength = 10_000;
@@ -40,7 +41,7 @@ internal static class CleanMarkup
         {
             if (node is ImageElement image)
             {
-                if (DataAddress.IsData(image.GetAttribute(HtmlAttribute.Src) ?? ""))
+                if (DataUri.IsData(image.GetAttribute(HtmlAttribute.Src) ?? ""))
                 {
                     return false;
                 }

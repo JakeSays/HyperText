@@ -3,7 +3,8 @@ using HyperText.Layout.Floats;
 
 namespace HyperText.Layout.Inline;
 
-// The floating boxes at the start of a line, before any text. They get their place before the line does.
+// The floating boxes at the start of a line, before any text. They get their place before the line
+// does.
 internal sealed class LeadingFloats
 {
     public static readonly LeadingFloats None = new();

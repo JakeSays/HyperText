@@ -59,7 +59,8 @@ internal sealed partial class GridLayoutAlgorithm
         node.Tracks.SetBaselines(axis, baselines);
     }
 
-    // The baseline of a subgrid depends on its items, and one of them can be another subgrid. So the innermost subgrids come first.
+    // The baseline of a subgrid depends on its items, and one of them can be another subgrid. So
+    // the innermost subgrids come first.
     private void AddMissingBaselines(GridSizingNode node)
     {
         ForEachSubgrid(node, true, static (algorithm, child, _) => algorithm.AddMissingBaselines(child));

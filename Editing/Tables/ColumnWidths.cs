@@ -4,8 +4,9 @@ using HyperText.Dom;
 
 namespace HyperText.Editing.Tables;
 
-// The widths of columns in percent. Their sum has to stay the same if the number of columns changes. All other widths can stay as
-// they are, because browsers and mail programs adjust them to the width of the table.
+// The widths of columns in percent. Their sum has to stay the same if the number of columns
+// changes. All other widths can stay as they are, because browsers and mail programs adjust them to
+// the width of the table.
 internal static class ColumnWidths
 {
     // The width of each column, or null if the table does not define all of them in percent

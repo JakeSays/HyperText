@@ -17,7 +17,8 @@ internal static class PageSizes
     private const float PixelsPerInch = 96;
     private const float MillimetersPerInch = 25.4f;
 
-    // The size with the margins. Unless the host allows other sizes, the style only decides between portrait and landscape.
+    // The size with the margins. Unless the host allows other sizes, the style only decides between
+    // portrait and landscape.
     public static PhysicalSize FindSize(ComputedStyle style, PaperSettings settings)
     {
         var paper = settings.PaperSize;
@@ -61,7 +62,8 @@ internal static class PageSizes
         return new PhysicalSize(size.Height, size.Width);
     }
 
-    // The value is one of "auto", a length for both sides, two lengths, the name of a paper, or an orientation. The latter two can be together.
+    // The value is one of "auto", a length for both sides, two lengths, the name of a paper, or an
+    // orientation. The latter two can be together.
     private static PhysicalSize? FindFixedSize(CssValue value)
     {
         switch (value)

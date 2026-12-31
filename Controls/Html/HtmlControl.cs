@@ -15,13 +15,14 @@ using ResourceProvider = HyperText.Painting.Loading.ResourceProvider;
 namespace HyperText.Controls.Html;
 
 /// <summary>
-/// The common base of <see cref="HtmlViewer" /> and <see cref="HtmlEditor" />. It displays an HTML document, for example an
-/// email message, and lets the user select, copy and search text.
+/// The common base of <see cref="HtmlViewer" /> and <see cref="HtmlEditor" />. It displays an HTML
+/// document, for example an email message, and lets the user select, copy and search text.
 /// </summary>
 /// <remarks>
-/// The control uses the width of its container and reports the height that it needs, so it is usually inside a
-/// <see cref="ScrollViewer" />. It never loads anything from the internet, never runs a script, and never opens a link. The host does
-/// all of this, or decides against it. The application has to draw with Skia, which is the default of Avalonia.
+/// The control uses the width of its container and reports the height that it needs, so it is
+/// usually inside a <see cref="ScrollViewer" />. It never loads anything from the internet, never
+/// runs a script, and never opens a link. The host does all of this, or decides against it. The
+/// application has to draw with Skia, which is the default of Avalonia.
 /// </remarks>
 public abstract partial class HtmlControl : Control
 {
@@ -68,7 +69,8 @@ public abstract partial class HtmlControl : Control
     private Size _viewport;
 
     /// <summary>
-    /// Supplies images and other files. If it is null, the control only displays what the message itself contains.
+    /// Supplies images and other files. If it is null, the control only displays what the message
+    /// itself contains.
     /// </summary>
     public ResourceProvider? ResourceProvider
     {
@@ -83,14 +85,18 @@ public abstract partial class HtmlControl : Control
         set => SetValue(ZoomProperty, value);
     }
 
-    /// <summary>The font for messages that do not choose one. The default is Times New Roman.</summary>
+    /// <summary>
+    /// The font for messages that do not choose one. The default is Times New Roman.
+    /// </summary>
     public string DefaultFontFamily
     {
         get => GetValue(DefaultFontFamilyProperty);
         set => SetValue(DefaultFontFamilyProperty, value);
     }
 
-    /// <summary>The size of the font for messages that do not choose one. The default is 16.</summary>
+    /// <summary>
+    /// The size of the font for messages that do not choose one. The default is 16.
+    /// </summary>
     public double DefaultFontSize
     {
         get => GetValue(DefaultFontSizeProperty);
@@ -98,11 +104,13 @@ public abstract partial class HtmlControl : Control
     }
 
     /// <summary>
-    /// A style sheet for every message, or null. Its rules have less weight than those of the message, except for important ones, which
-    /// have more. For example, <c>body { font-family: Arial !important }</c> replaces the font of most messages.
+    /// A style sheet for every message, or null. Its rules have less weight than those of the
+    /// message, except for important ones, which have more. For example,
+    /// <c>body { font-family: Arial !important }</c> replaces the font of most messages.
     /// </summary>
     /// <remarks>
-    /// The style sheet only changes how the control displays a message. A message from the editor never contains any of its rules.
+    /// The style sheet only changes how the control displays a message. A message from the editor
+    /// never contains any of its rules.
     /// </remarks>
     public string? UserStyleSheet
     {
@@ -118,7 +126,8 @@ public abstract partial class HtmlControl : Control
     }
 
     /// <summary>
-    /// The words that form fields contain in addition to the content of the message. A host replaces them to translate them.
+    /// The words that form fields contain in addition to the content of the message. A host
+    /// replaces them to translate them.
     /// </summary>
     public FieldLabels FieldLabels
     {
@@ -132,8 +141,8 @@ public abstract partial class HtmlControl : Control
     } = new();
 
     /// <summary>
-    /// The address of the link under the mouse, or null. An application should display it, because the text of a link can
-    /// contain another address.
+    /// The URI of the link under the mouse, or null. An application should display it, because the
+    /// text of a link can contain another URI.
     /// </summary>
     public string? HoveredLink
     {
@@ -142,11 +151,13 @@ public abstract partial class HtmlControl : Control
     }
 
     /// <summary>
-    /// The document of the current message, or null. A host can use it on the thread of the control.
+    /// The document of the current message, or null. A host can use it on the thread of the
+    /// control.
     /// </summary>
     /// <remarks>
-    /// In an <see cref="HtmlViewer" />, the host can also change the document. The page displays all changes with the next layout. In an
-    /// <see cref="HtmlEditor" />, only commands may change it, because the user can undo them.
+    /// In an <see cref="HtmlViewer" />, the host can also change the document. The page displays
+    /// all changes with the next layout. In an <see cref="HtmlEditor" />, only commands may change
+    /// it, because the user can undo them.
     /// </remarks>
     public Document? Document => _loadedDocument?.Document;
 
@@ -169,7 +180,7 @@ public abstract partial class HtmlControl : Control
         }
     }
 
-    /// <summary>The user activated a link. The host decides whether to open the address.</summary>
+    /// <summary>The user activated a link. The host decides whether to open the URI.</summary>
     public event EventHandler<LinkEventArgs>? LinkActivated;
 
     static HtmlControl()
@@ -178,7 +189,7 @@ public abstract partial class HtmlControl : Control
         AffectsMeasure<HtmlControl>(ColorSchemeProperty, UnsupportedDarkModeProperty, DarkBackgroundProperty, DarkTextProperty);
         AffectsMeasure<HtmlControl>(PlayAnimationsProperty, AnimationLoopCountProperty);
         AffectsRender<HtmlControl>(PlayAnimationsProperty, AnimationLoopCountProperty);
-        AffectsMeasure<HtmlControl>(OverlayScrollBarsProperty, ShowImagePlaceholdersProperty);
+        AffectsMeasure<HtmlControl>(OverlayScrollBarsProperty, ShowImagePlaceholdersProperty, UseCustomCursorsProperty);
         AffectsRender<HtmlControl>(OverlayScrollBarsProperty, ShowImagePlaceholdersProperty);
         AffectsRender<HtmlControl>(ZoomProperty, DefaultFontFamilyProperty, DefaultFontSizeProperty, UserStyleSheetProperty);
         AffectsRender<HtmlControl>(ColorSchemeProperty, UnsupportedDarkModeProperty, DarkBackgroundProperty, DarkTextProperty);
@@ -239,6 +250,10 @@ public abstract partial class HtmlControl : Control
         {
             _animations.ChangeSettings(PlayAnimations, AnimationLoopCount);
         }
+        else if (change.Property == UseCustomCursorsProperty)
+        {
+            _isCursorOutdated = true;
+        }
     }
 
     /// <summary>Uses all of the place that the container assigns.</summary>
@@ -276,6 +291,7 @@ public abstract partial class HtmlControl : Control
         }
 
         EffectiveViewportChanged -= OnViewportChanged;
+        ClearCursors();
         base.OnDetachedFromVisualTree(e);
     }
 
@@ -289,7 +305,8 @@ public abstract partial class HtmlControl : Control
             : _loadedDocument?.Render(_settings ?? CreateSettings(Bounds.Width));
     }
 
-    // Lays out the document for the settings, and brings everything up to date that belongs to the page.
+    // Lays out the document for the settings, and brings everything up to date that belongs to the
+    // page.
     private RenderedPage RefreshPage(LoadedDocument loadedDocument, PageSettings settings)
     {
         if (_isPageOutdated)
@@ -298,7 +315,8 @@ public abstract partial class HtmlControl : Control
             OnContentChanging();
         }
 
-        // A host that blocks files does so at once, so the second layout already displays the alternative texts.
+        // A host that blocks files does so at once, so the second layout already displays the
+        // alternative texts.
         var previousPage = loadedDocument.Page;
         RenderPage(loadedDocument, settings);
         RequestFiles(loadedDocument);
@@ -327,6 +345,7 @@ public abstract partial class HtmlControl : Control
             RepeatHover();
         }
 
+        UpdateCursor();
         if (_isDrawnHidden && IsEffectivelyVisible)
         {
             InvalidateVisual();
@@ -345,10 +364,12 @@ public abstract partial class HtmlControl : Control
         return TopLevel.GetTopLevel(this)?.RenderScaling ?? 1;
     }
 
-    // In a container that scrolls to the side, the available width is endless, but the message should fit into the visible part.
+    // In a container that scrolls to the side, the available width is endless, but the message
+    // should fit into the visible part.
     private void OnViewportChanged(object? sender, EffectiveViewportChangedEventArgs e)
     {
-        // Another container around the message can hide a part of it, but the window of a page is always the whole container.
+        // Another container around the message can hide a part of it, but the window of a page is
+        // always the whole container.
         var height = FindScroller(Orientation.Vertical)?.Viewport.Height ?? e.EffectiveViewport.Height;
         var size = new Size(e.EffectiveViewport.Width, height);
         if (size.Width > 0 && size != _viewport)
@@ -404,6 +425,7 @@ public abstract partial class HtmlControl : Control
             scrollbarKind,
             FieldsEnabled,
             FieldLabels,
-            ShowImagePlaceholders);
+            ShowImagePlaceholders,
+            UseCustomCursors);
     }
 }

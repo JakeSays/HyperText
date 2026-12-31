@@ -4,8 +4,9 @@ using HyperText.Dom.Elements;
 
 namespace HyperText.Editing.Tables;
 
-// The selected cells if the two ends of the selection are in different cells of a table. As in word processors, this is the rectangle between the two
-// cells, and each cell in it is selected completely.
+// The selected cells if the two ends of the selection are in different cells of a table. As in word
+// processors, this is the rectangle between the two cells, and each cell in it is selected
+// completely.
 internal sealed class CellRange
 {
     public TableGrid Grid { get; }
@@ -39,7 +40,8 @@ internal sealed class CellRange
         ColumnEnd = first.ColumnEnd;
         Include(second);
 
-        // A cell that covers several rows or columns can make the rectangle larger, and then it can touch further cells.
+        // A cell that covers several rows or columns can make the rectangle larger, and then it can
+        // touch further cells.
         while (Grid.Cells.Find(cell => Touches(cell) && !Includes(cell)) is { } cell)
         {
             Include(cell);
@@ -48,7 +50,8 @@ internal sealed class CellRange
         Cells = Grid.Cells.FindAll(Includes);
     }
 
-    // Finds the innermost table with both positions. The result is null if they are in the same cell, or if one of them is outside of all cells.
+    // Finds the innermost table with both positions. The result is null if they are in the same
+    // cell, or if one of them is outside of all cells.
     public static CellRange? Find(Element root, DomPosition start, DomPosition end)
     {
         var node = start.Node;
@@ -95,8 +98,8 @@ internal sealed class CellRange
         return FindCell(Grid.Table, node) is { } element && Cells.Exists(cell => cell.Element == element);
     }
 
-    // The first cell after a position between the parts of a table, or the last one before it. The result is null for other positions, for example
-    // in the caption.
+    // The first cell after a position between the parts of a table, or the last one before it. The
+    // result is null for other positions, for example in the caption.
     private static TableCellElement? FindCellBeside(TableElement table, DomPosition position, bool isAfter)
     {
         if (position.Node is not (TableElement or TableSectionElement or TableRowElement))

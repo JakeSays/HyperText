@@ -62,7 +62,8 @@ internal sealed class FormatReader
             : value;
     }
 
-    // Whether the texts have a format, or for some formats, a certain value of it. The format is mixed if only a part of the texts has it.
+    // Whether the texts have a format, or for some formats, a certain value of it. The format is
+    // mixed if only a part of the texts has it.
     public FormatState FindState(CharacterFormat format, string? expectedValue = null)
     {
         if (_pending.TryGetValue(format, out var pendingValue))

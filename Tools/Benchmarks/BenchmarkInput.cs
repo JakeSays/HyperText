@@ -8,7 +8,8 @@ using HyperText.Parsing;
 
 namespace HyperText.Benchmarks;
 
-// The messages with their trees, and the operations to measure. Each operation leaves the trees as they were.
+// The messages with their trees, and the operations to measure. Each operation leaves the trees as
+// they were.
 internal sealed class BenchmarkInput
 {
     // An operation adds this attribute and removes it again, so it must not occur in a message.

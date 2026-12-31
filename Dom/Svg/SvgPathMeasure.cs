@@ -55,7 +55,8 @@ internal sealed class SvgPathMeasure
         }
     }
 
-    // A distance outside of the path leads to one of its ends. The start is the first point even if a jump follows it.
+    // A distance outside of the path leads to one of its ends. The start is the first point even if
+    // a jump follows it.
     public DomPoint GetPointAtLength(double distance)
     {
         if (_parts.Count == 0 || distance <= 0)
@@ -67,7 +68,8 @@ internal sealed class SvgPathMeasure
         return part.Curve.GetPointAtLength(double.Clamp(distance - part.StartDistance, 0, part.Length));
     }
 
-    // The start of the path belongs to its first command, and the end of a command still belongs to it.
+    // The start of the path belongs to its first command, and the end of a command still belongs to
+    // it.
     public int GetSegmentIndex(double distance)
     {
         return distance <= 0 || _parts.Count == 0

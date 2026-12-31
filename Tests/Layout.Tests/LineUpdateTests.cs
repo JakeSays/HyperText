@@ -8,7 +8,8 @@ using Xunit;
 
 namespace HyperText.Layout.Tests;
 
-// A change in a long text only affects the lines around it. All other lines stay, and those below only move.
+// A change in a long text only affects the lines around it. All other lines stay, and those below
+// only move.
 public sealed class LineUpdateTests
 {
     [Fact]
@@ -18,7 +19,8 @@ public sealed class LineUpdateTests
         using var page = new UpdatedPage($"<div id=text>{lines}</div>");
         ChangeText(page, "number 5", "changed number 5");
 
-        // The first line depends on the margins. The word after a line decides about its end, so the line before the change is new, too.
+        // The first line depends on the margins. The word after a line decides about its end, so
+        // the line before the change is new, too.
         Assert.Equal([0, 4, 5], FindNewLines(page));
         page.Check();
     }
@@ -123,7 +125,8 @@ public sealed class LineUpdateTests
     [Fact]
     public void LineBesideFloatDoesNotStay()
     {
-        // In a block with the width 0, a line beside the floating box is as narrow as all others. The box still moves the line.
+        // In a block with the width 0, a line beside the floating box is as narrow as all others.
+        // The box still moves the line.
         const string Content = "<div style=\"float: left; width: 20px\" id=float>a<br>b<br>c</div>";
         using var page = new UpdatedPage($"<div style=\"width: 0\">{Content}<div id=text>one two three four five six</div></div>");
         page.GetElement("float").InnerHtml = "a";
@@ -131,7 +134,8 @@ public sealed class LineUpdateTests
         page.Check();
     }
 
-    // Only the height of a block around the text changes, but some places in the lines depend on it.
+    // Only the height of a block around the text changes, but some places in the lines depend on
+    // it.
     [Theory]
     [InlineData("<span style=\"position: relative; top: 10%\">moved</span>")]
     [InlineData("<span style=\"position: relative; bottom: 10%\">moved</span>")]

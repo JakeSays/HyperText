@@ -44,7 +44,8 @@ internal sealed partial class LineBreaker
             + BoxEdges.ComputePadding(space, style).InlineEnd;
     }
 
-    // Whether the element has its edges in each line, and not only in the first and in the last one.
+    // Whether the element has its edges in each line, and not only in the first and in the last
+    // one.
     private static bool HasClonedEdges(InlineItem item)
     {
         return item.Style.Border.BoxDecorationBreak is CssValueKeyword.Clone;
@@ -114,8 +115,8 @@ internal sealed partial class LineBreaker
             }
         }
 
-        // Even if wrapping starts here, the text before does not allow a break at its end. Chromium intends to allow the break,
-        // but compares the wrong item and never does.
+        // Even if wrapping starts here, the text before does not allow a break at its end. Chromium
+        // intends to allow the break, but compares the wrong item and never does.
         SetStyle(item.Style);
         MoveAfter(item);
     }
@@ -191,7 +192,8 @@ internal sealed partial class LineBreaker
                 return;
             }
 
-            // The line does not have another opportunity. The box still fits if its margin is negative.
+            // The line does not have another opportunity. The box still fits if its margin is
+            // negative.
             ignoresOverflow = true;
         }
 
@@ -264,7 +266,8 @@ internal sealed partial class LineBreaker
             return item.End == _text.Length || !_content.KeepsImagesTogether || _mode is LineBreakMode.Content || !item.IsImage;
         }
 
-        // The characters are a part of the text in this regard, although they have a box of their own.
+        // The characters are a part of the text in this regard, although they have a box of their
+        // own.
         var textAfter = GetCharacter(item.End) == InlineItemsBuilder.ObjectReplacement && FindAtomicAfter(item) is { Node: LayoutBlock { IsCombinedText: true } next }
             ? next.InlineContent.Text
             : _text[item.End..];
@@ -273,7 +276,8 @@ internal sealed partial class LineBreaker
 
     private void MeasureBox(InlineItem item, LinePart part)
     {
-        // The outermost object collects the results, and the mode of an inner line only tells where that line ends.
+        // The outermost object collects the results, and the mode of an inner line only affects the
+        // end of that line.
         if (_root is { _mode: LineBreakMode.MaximumSize, MaximumSizes: not null })
         {
             part.InlineSize = _root.MaximumSizes[item.Index];
@@ -303,7 +307,8 @@ internal sealed partial class LineBreaker
         _root.MaximumSizes[item.Index] = result.Sizes.Maximum + margins;
     }
 
-    // Goes on with a box that started on an earlier page. The text after it is already there or in another line.
+    // Goes on with a box that started on an earlier page. The text after it is already there or in
+    // another line.
     private void ContinueBox(BlockBreakToken token)
     {
         var item = CurrentItem;
@@ -323,7 +328,8 @@ internal sealed partial class LineBreaker
         _line.Offset = new FlowOffset(_opportunity.Left, _opportunity.BlockOffset);
     }
 
-    // A block within an inline element is alone in its line. The token is null unless the block started on an earlier page.
+    // A block within an inline element is alone in its line. The token is null unless the block
+    // started on an earlier page.
     private void HandleBlockInInline(InlineItem item, BlockBreakToken? token)
     {
         if (_line.Parts.Count > 0)
@@ -371,8 +377,8 @@ internal sealed partial class LineBreaker
         _state = LineState.Done;
     }
 
-    // A line always follows after a block in an inline element, but can be empty. The layout only finds out later whether it is, and then requests
-    // the end of exactly this line.
+    // A line always follows after a block in an inline element, but can be empty. The layout only
+    // finds out later whether it is, and then requests the end of exactly this line.
     private ConstraintSpace CreateBlockSpace()
     {
         const TextBoxTrims EndTrims = TextBoxTrims.End | TextBoxTrims.LineEnd;
@@ -434,7 +440,8 @@ internal sealed partial class LineBreaker
             return;
         }
 
-        // A box that does not fit beside the line waits until the end of the line, and then moves below it.
+        // A box that does not fit beside the line waits until the end of the line, and then moves
+        // below it.
         var box = item.Box;
         var placement = CreateFloatPlacement(_content.Block, box, _space, _opportunity.BlockOffset);
         placement.Token = token;

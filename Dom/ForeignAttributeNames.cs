@@ -27,7 +27,8 @@ internal static class ForeignAttributeNames
 
     public static AttributeName XmlnsXLink { get; } = new(MarkupNamespace.Xmlns, "xmlns", "xlink");
 
-    // Finds a name in the form that appears in markup. The result is null for an ordinary attribute.
+    // Finds a name in the form that appears in markup. The result is null for an ordinary
+    // attribute.
     public static AttributeName? Find(ReadOnlySpan<char> qualifiedName)
     {
         switch (qualifiedName)

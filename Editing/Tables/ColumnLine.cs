@@ -14,8 +14,8 @@ using HyperText.Layout.Tables;
 
 namespace HyperText.Editing.Tables;
 
-// The line after a column of a table. The user can move it with the mouse to change the widths of the columns on both sides, or the width of the
-// table if this is the last column.
+// The line after a column of a table. The user can move it with the mouse to change the widths of
+// the columns on both sides, or the width of the table if this is the last column.
 internal sealed class ColumnLine
 {
     // Below this, the user could not find the column anymore. This is in CSS pixels.
@@ -28,7 +28,8 @@ internal sealed class ColumnLine
     private readonly List<double> _widths;
     private readonly double _tableWidth;
 
-    // The number of layout pixels for each CSS pixel. It is negative if the next column is on the left.
+    // The number of layout pixels for each CSS pixel. It is negative if the next column is on the
+    // left.
     private readonly double _scale;
 
     private bool IsLast => _column == _widths.Count - 1;
@@ -143,7 +144,8 @@ internal sealed class ColumnLine
         return null;
     }
 
-    // A merged cell only has lines at its edges. In the space between cells, all lines are possible.
+    // A merged cell only has lines at its edges. In the space between cells, all lines are
+    // possible.
     private static List<int> FindCandidates(TableGrid grid, TableCellElement? cell)
     {
         if (cell is null)
@@ -162,7 +164,8 @@ internal sealed class ColumnLine
             : [place.Column - 1, place.ColumnEnd - 1];
     }
 
-    // The distance of the line after a column from the start of the rows. If there is a space between the columns, the line is in its middle.
+    // The distance of the line after a column from the start of the rows. If there is a space
+    // between the columns, the line is in its middle.
     private static LayoutUnit FindEnd(ImmutableArray<TableColumnLocation> columns, int column)
     {
         var end = columns[column].Offset + columns[column].Size;

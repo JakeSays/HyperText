@@ -181,7 +181,7 @@ internal static class SanitizerPresets
         allowedInstructions: [],
         keepsComments: false,
         keepsDataAttributes: false,
-        keepsJavaScriptAddresses: false);
+        keepsJavaScriptUris: false);
 
     // The elements that can run scripts or load other pages.
     public static ImmutableArray<ElementName> UnsafeElements { get; } =

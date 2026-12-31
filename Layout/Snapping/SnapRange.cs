@@ -20,7 +20,8 @@ internal readonly struct SnapRange
         End = end;
     }
 
-    // A large "scroll-padding" or a negative "scroll-margin" can make the rectangle smaller than nothing. As in Chrome, only its start counts then.
+    // A large "scroll-padding" or a negative "scroll-margin" can make the rectangle smaller than
+    // nothing. As in Chrome, only its start counts then.
     public static SnapRange Create(PhysicalRect rect, bool isHorizontal)
     {
         var start = isHorizontal

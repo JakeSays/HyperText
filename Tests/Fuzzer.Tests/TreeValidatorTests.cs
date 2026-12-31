@@ -26,7 +26,8 @@ public sealed class TreeValidatorTests
         var validator = new TreeValidator(null);
         Assert.Null(validator.FindProblem(_document));
 
-        // The document, html, head, body, two paragraphs with text, the template, its contents, and i with text.
+        // The document, html, head, body, two paragraphs with text, the template, its contents, and
+        // i with text.
         Assert.Equal(12, validator.NodeCount);
         Assert.Equal(3, validator.MaximumDepth);
     }

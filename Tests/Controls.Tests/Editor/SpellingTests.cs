@@ -13,7 +13,8 @@ using Xunit;
 
 namespace HyperText.Controls.Tests.Editor;
 
-// Marks for misspelled words, and their menu. Each line is 40 pixels high, and each letter has a width of 12 pixels.
+// Marks for misspelled words, and their menu. Each line is 40 pixels high, and each letter has a
+// width of 12 pixels.
 public sealed class SpellingTests
 {
     private const int LineHeight = 40;

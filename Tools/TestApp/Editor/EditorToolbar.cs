@@ -81,7 +81,8 @@ internal sealed class EditorToolbar : WrapPanel
     // What each button displays
     private readonly Dictionary<ToggleButton, Func<EditorState, FormatState>> _toggles = [];
 
-    // The buttons that are only available if their command can run, and those that a plain text does not need
+    // The buttons that are only available if their command can run, and those that a plain text
+    // does not need
     private readonly Dictionary<Button, EditCommand> _commands = [];
     private readonly List<Control> _formatControls = [];
 

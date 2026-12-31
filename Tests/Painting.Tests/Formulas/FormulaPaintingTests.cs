@@ -1,11 +1,12 @@
 using System;
+using HyperText.Fonts.Tests;
 using HyperText.Painting.Tests.Boxes;
-using HyperText.Painting.Tests.Fonts;
 using Xunit;
 
 namespace HyperText.Painting.Tests.Formulas;
 
-// The fonts of these tests have the table with sizes and large operators for formulas. Their glyphs are rectangles.
+// The fonts of these tests have the table with sizes and large operators for formulas. Their glyphs
+// are rectangles.
 public sealed class FormulaPaintingTests
 {
     private const string Space = "<mspace style=\"background: red\" width=\"50px\" height=\"20px\"></mspace>";

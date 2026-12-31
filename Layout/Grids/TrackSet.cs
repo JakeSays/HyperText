@@ -8,7 +8,8 @@ using HyperText.Layout.Styles;
 
 namespace HyperText.Layout.Grids;
 
-// Tracks that always get the same size, while the grid looks for it. All sizes are those of the whole set.
+// Tracks that always get the same size, while the grid looks for it. All sizes are those of the
+// whole set.
 internal sealed class TrackSet
 {
     public int TrackCount { get; }
@@ -24,7 +25,8 @@ internal sealed class TrackSet
     // The argument of "fit-content()", or indefinite
     public LayoutUnit ContentLimit { get; }
 
-    // How much the items of the current group add. It is indefinite if none of them is in these tracks.
+    // How much the items of the current group add. It is indefinite if none of them is in these
+    // tracks.
     public LayoutUnit PlannedIncrease { get; set; }
 
     // The same for a single item

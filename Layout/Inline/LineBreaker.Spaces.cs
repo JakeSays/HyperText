@@ -13,7 +13,8 @@ namespace HyperText.Layout.Inline;
 // The spaces at the end of a line.
 internal sealed partial class LineBreaker
 {
-    // The ruby columns around the part with the space at the end of the line, from the inside to the outside
+    // The ruby columns around the part with the space at the end of the line, from the inside to
+    // the outside
     private readonly List<LinePart> _trailingSpaceColumns = [];
 
     private void HandleTrailingSpaces(InlineItem item, ShapedText shape)
@@ -279,7 +280,8 @@ internal sealed partial class LineBreaker
         return ShapedText.Join(shape.Slice(part.Start, lastSafe), LetterSpacing.Create(part.Item.Style).Apply(last, _text, false));
     }
 
-    // Spaces at the end of a line have the direction of the paragraph, even if they are in a text with another direction.
+    // Spaces at the end of a line have the direction of the paragraph, even if they are in a text
+    // with another direction.
     private void SplitTrailingSpaces()
     {
         if (_trailingSpace is TrailingSpaceState.Leading or TrailingSpaceState.None

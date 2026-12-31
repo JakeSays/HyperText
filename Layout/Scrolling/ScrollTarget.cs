@@ -5,7 +5,8 @@ using HyperText.Layout.Boxes;
 
 namespace HyperText.Layout.Scrolling;
 
-// The part of the document that a scroll position belongs to. The boxes can be new ones in the next frame.
+// The part of the document that a scroll position belongs to. The boxes can be new ones in the next
+// frame.
 internal readonly struct ScrollTarget : IEquatable<ScrollTarget>
 {
     private const int NoColumn = -1;

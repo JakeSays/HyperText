@@ -1,4 +1,5 @@
-// CodeGenerator produced this file from filter-effects.idl and ElementClasses.txt. Change them and run the tool again.
+// CodeGenerator produced this file from filter-effects.idl and ElementClasses.txt. Change them and
+// run the tool again.
 
 namespace HyperText.Dom.Svg;
 
@@ -6,7 +7,8 @@ namespace HyperText.Dom.Svg;
 public sealed partial class SvgFilterDistantLightElement : SvgElement
 {
     /// <summary>
-    /// The number in the <c>azimuth</c> attribute. If this is missing or not valid, the value is <c>0</c>.
+    /// The number in the <c>azimuth</c> attribute. If this is missing or not valid, the value is
+    /// <c>0</c>.
     /// </summary>
     public double Azimuth
     {
@@ -15,7 +17,8 @@ public sealed partial class SvgFilterDistantLightElement : SvgElement
     }
 
     /// <summary>
-    /// The number in the <c>elevation</c> attribute. If this is missing or not valid, the value is <c>0</c>.
+    /// The number in the <c>elevation</c> attribute. If this is missing or not valid, the value is
+    /// <c>0</c>.
     /// </summary>
     public double Elevation
     {

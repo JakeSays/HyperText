@@ -72,7 +72,8 @@ public sealed class CompositionTests
         Assert.False(message.Editor.HasComposition);
     }
 
-    // The host can save a draft while the user writes. The text is not a part of it, but stays visible.
+    // The host can save a draft while the user writes. The text is not a part of it, but stays
+    // visible.
     [Fact]
     public void FinishedMessageLacksText()
     {

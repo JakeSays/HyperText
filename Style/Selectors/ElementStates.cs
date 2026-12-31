@@ -31,10 +31,12 @@ internal sealed class ElementStates
     // The option that the arrow keys have only gone to, but have not chosen
     public Element? CurrentOption { get; set; }
 
-    // The elements that ":target" matches. There is at most one, except in a file whose elements another document uses.
+    // The elements that ":target" matches. There is at most one, except in a file whose elements
+    // another document uses.
     public HashSet<Element> Targets { get; } = [];
 
-    // The scroll button or mark that the mouse points at, the group around it, and the button or mark that it presses
+    // The scroll button or mark that the mouse points at, the group around it, and the button or
+    // mark that it presses
     public StyleTarget? HoveredPart { get; set; }
 
     public StyleTarget? HoveredGroup { get; set; }
@@ -108,7 +110,7 @@ internal sealed class ElementStates
         return _columnCounts.GetValueOrDefault(element);
     }
 
-    // The result tells whether the number is a different one now.
+    // The result is true if the number is a different one now.
     public bool ChangeColumnCount(Element element, int count)
     {
         var hasChanged = count != FindColumnCount(element);
@@ -116,7 +118,8 @@ internal sealed class ElementStates
         return hasChanged;
     }
 
-    // Changes the states of a part that are in the mask. The result tells whether any of them is a different one now.
+    // Changes the states of a part that are in the mask. The result is true if any of them is a
+    // different one now.
     public bool ChangePart(StyleTarget target, PartState mask, PartState state)
     {
         var previousState = FindPart(target);

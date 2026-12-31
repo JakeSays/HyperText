@@ -8,8 +8,8 @@ using HyperText.Layout.Geometry;
 
 namespace HyperText.Layout.Floats;
 
-// The floating boxes of a formatting context up to some point of the layout. A space never changes: adding a box creates
-// another one. The spaces share their list as long as the boxes are equal.
+// The floating boxes of a formatting context up to some point of the layout. A space never changes:
+// adding a box creates another one. The spaces share their list as long as the boxes are equal.
 internal sealed class ExclusionSpace
 {
     public static readonly ExclusionSpace Empty = new([], 0);
@@ -119,7 +119,8 @@ internal sealed class ExclusionSpace
         return result;
     }
 
-    // Whether content with the property "clear" can only be on the next page, because a floating box continues there.
+    // Whether content with the property "clear" can only be on the next page, because a floating
+    // box continues there.
     public bool NeedsClearancePastPage(FloatSides sides)
     {
         return ((_breaksBefore | _breaksInside) & sides) is not FloatSides.None;
@@ -171,7 +172,8 @@ internal sealed class ExclusionSpace
         return LayoutUnit.Max(GetClearance(FloatSides.Both), GetInitialLetterClearance(FloatSides.Both));
     }
 
-    // Finds the first area below the offset that is wide enough. If none is, this is the first area with the full width.
+    // Finds the first area below the offset that is wide enough. If none is, this is the first area
+    // with the full width.
     public FreeArea FindOpportunity(FlowOffset offset, LayoutUnit availableSize, bool isRightToLeft, LayoutUnit minimumSize)
     {
         return offset.Block >= GetFullClearance()
@@ -179,7 +181,8 @@ internal sealed class ExclusionSpace
             : GetGeometry(offset.Block).FindOpportunity(offset, availableSize, isRightToLeft, minimumSize);
     }
 
-    // All areas below the offset, from the top to the bottom. The last one has the full width and does not end.
+    // All areas below the offset, from the top to the bottom. The last one has the full width and
+    // does not end.
     public List<FreeArea> FindOpportunities(FlowOffset offset, LayoutUnit availableSize, bool isRightToLeft)
     {
         return offset.Block >= GetFullClearance()
@@ -222,7 +225,8 @@ internal sealed class ExclusionSpace
         return new FreeArea(new FlowRect(offset, new FlowOffset(offset.Line + availableSize.ClampNegativeToZero(), LayoutUnit.Maximum)));
     }
 
-    // The letter can be above floating boxes that already have a place, but the areas are sorted by their start. So, this always needs a new list.
+    // The letter can be above floating boxes that already have a place, but the areas are sorted by
+    // their start. So, this always needs a new list.
     private ExclusionSpace AddInitialLetter(ExclusionArea area)
     {
         var start = area.Rect.BlockStart;
@@ -294,7 +298,8 @@ internal sealed class ExclusionSpace
         }
         else
         {
-            // An earlier box can extend down to the limit, so go back to one that is below all others before it.
+            // An earlier box can extend down to the limit, so go back to one that is below all
+            // others before it.
             index--;
             while (index > 0 && !_areas[index].IsPastOthers)
             {

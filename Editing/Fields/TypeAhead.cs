@@ -21,7 +21,8 @@ internal sealed class TypeAhead
     // Whether the next letter continues the last ones.
     public bool IsActive => _text.Length > 0 && Stopwatch.GetElapsedTime(_lastTime) <= Timeout;
 
-    // The number of the option that fits, or null. The search starts after the current option, which is -1 if there is none.
+    // The number of the option that fits, or null. The search starts after the current option,
+    // which is -1 if there is none.
     public int? Find(string typedText, List<string> options, int current)
     {
         if (!IsActive)

@@ -5,7 +5,8 @@ using HyperText.Css.Values;
 
 namespace HyperText.Style.Animations;
 
-// The speed of a change: which part of it is finished after a part of the time. Both are numbers from 0 to 1, but the result can go beyond.
+// The speed of a change: which part of it is finished after a part of the time. Both are numbers
+// from 0 to 1, but the result can go beyond.
 internal abstract class EasingFunction
 {
     public static readonly EasingFunction Linear = new LinearEasing();
@@ -37,7 +38,8 @@ internal abstract class EasingFunction
         };
     }
 
-    // The function jumps to its next value at the start or at the end of a step. Before the first moment, it still has the value before the jump.
+    // The function jumps to its next value at the start or at the end of a step. Before the first
+    // moment, it still has the value before the jump.
     public abstract double Evaluate(double progress, bool isBefore = false);
 
     private static EasingFunction CreateFunction(CssFunctionValue function)

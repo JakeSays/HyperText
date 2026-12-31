@@ -12,7 +12,8 @@ using HyperText.Layout.Grids;
 
 namespace HyperText.Layout.Gaps;
 
-// The gaps between the lines of a flexbox, and those between the items of each line. The latter do not line up.
+// The gaps between the lines of a flexbox, and those between the items of each line. The latter do
+// not line up.
 internal sealed class FlexGaps : GapGeometry
 {
     private readonly GridAxis _lineAxis;
@@ -48,8 +49,9 @@ internal sealed class FlexGaps : GapGeometry
 
     public override long CellCount => _gapLines.Length + _lines.Length;
 
-    // The lines have the order of the screen. The first size is that of the gap between two lines, and the others are the edges of the content
-    // in the direction of the items. The numbers are those of the gaps in each line of the whole flexbox.
+    // The lines have the order of the screen. The first size is that of the gap between two lines,
+    // and the others are the edges of the content in the direction of the items. The numbers are
+    // those of the gaps in each line of the whole flexbox.
     public FlexGaps(
         FlexStyle style,
         List<FlexGapLine> lines,
@@ -78,7 +80,8 @@ internal sealed class FlexGaps : GapGeometry
                 gapLines.Add(i);
             }
 
-            // As in Chromium, only the last line with a gap counts. In a column, the content always ends at the edge of the box.
+            // As in Chromium, only the last line with a gap counts. In a column, the content always
+            // ends at the edge of the box.
             if (!style.IsColumn && (lines[i].GapCount > 0 || i < lines.Count - 1))
             {
                 _end = lines[i].GapCount == 0

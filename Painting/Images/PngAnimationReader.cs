@@ -1,12 +1,13 @@
 using System;
 using System.Buffers.Binary;
 using System.Collections.Generic;
+using HyperText.Layout.Images;
 using SkiaSharp;
 
 namespace HyperText.Painting.Images;
 
-// Finds the frames in an animated PNG file. A mistake in the file ends the animation there, and the frames before it still play, as in
-// Chrome.
+// Finds the frames in an animated PNG file. A mistake in the file ends the animation there, and the
+// frames before it still play, as in Chrome.
 internal sealed class PngAnimationReader
 {
     private const int NumberSize = sizeof(uint);
@@ -17,14 +18,16 @@ internal sealed class PngAnimationReader
     private Range _header;
     private SKSizeI _size;
 
-    // The numbers of frames and loops at the start of the file. Zero loops mean that the animation never ends.
+    // The numbers of frames and loops at the start of the file. Zero loops mean that the animation
+    // never ends.
     private uint _frameCount;
     private uint _loopCount;
 
     // The blocks of the frames have numbers, so that their order is certain.
     private uint _nextNumber;
 
-    // Whether the picture for programs that only support single pictures has started, and whether it is also the first frame.
+    // Whether the picture for programs that only support single pictures has started, and whether
+    // it is also the first frame.
     private bool _hasImageData;
     private bool _isImageFirstFrame;
 
@@ -33,11 +36,11 @@ internal sealed class PngAnimationReader
         _file = file;
     }
 
-    // The result is null if the file does not contain an animation. If there is a single frame, it replaces the picture for other
-    // programs.
-    public static PngFrameDecoder? Read(ReadOnlySpan<byte> file, SKEncodedOrigin origin)
+    // The result is null if the file does not contain an animation. If there is a single frame, it
+    // replaces the picture for other programs.
+    public static PngFrameDecoder? Read(ReadOnlySpan<byte> file, PixelOrigin origin)
     {
-        if (!file.StartsWith(PngFileBuilder.Signature) || file.IndexOf("acTL"u8) < 0)
+        if (!file.StartsWith(PngFormat.Signature) || file.IndexOf("acTL"u8) < 0)
         {
             return null;
         }
@@ -50,7 +53,7 @@ internal sealed class PngAnimationReader
     // Each block consists of the length, the type, the data and a checksum.
     private void ReadChunks()
     {
-        var position = PngFileBuilder.Signature.Length;
+        var position = PngFormat.Signature.Length;
         var continues = true;
         while (continues && position + (2 * NumberSize) <= _file.Length)
         {
@@ -68,7 +71,7 @@ internal sealed class PngAnimationReader
         }
     }
 
-    private PngFrameDecoder? CreateDecoder(SKEncodedOrigin origin)
+    private PngFrameDecoder? CreateDecoder(PixelOrigin origin)
     {
         if (_frames.Count == 0 || (_frames.Count == 1 && _isImageFirstFrame))
         {
@@ -81,7 +84,7 @@ internal sealed class PngAnimationReader
         return new PngFrameDecoder(_file, _header, [.. _sharedChunks], [.. _frames], _size, loopCount, origin);
     }
 
-    // The result tells whether the file continues.
+    // The result is true if the file continues.
     private bool ReadChunk(PngChunkType type, Range data, Range chunk)
     {
         switch (type)

@@ -8,13 +8,15 @@ using HyperText.Style.Selectors;
 
 namespace HyperText.Style;
 
-// Remembers which elements a change of the document can affect. Each entry stands for a whole subtree.
+// Remembers which elements a change of the document can affect. Each entry stands for a whole
+// subtree.
 internal sealed class StyleInvalidator : DocumentObserver
 {
     private readonly StyleEngine _engine;
     private readonly HashSet<Element> _roots = [];
 
-    // Nodes that left their parent. Most of them are somewhere else in the document shortly after that.
+    // Nodes that left their parent. Most of them are somewhere else in the document shortly after
+    // that.
     private readonly List<Node> _removedNodes = [];
     private bool _isAllMarked = true;
 
@@ -36,8 +38,8 @@ internal sealed class StyleInvalidator : DocumentObserver
         _roots.Add(element);
     }
 
-    // Marks everything that the change from one mouse target to another can affect. The ancestors that both have in common stay
-    // as they are.
+    // Marks everything that the change from one mouse target to another can affect. The ancestors
+    // that both have in common stay as they are.
     public void MarkTargets(PointerTarget? previous, PointerTarget? current)
     {
         if (previous is not null && previous.Element == current?.Element)
@@ -180,7 +182,8 @@ internal sealed class StyleInvalidator : DocumentObserver
         MarkForContent(parent);
     }
 
-    // The space around an operator in a formula depends on whether other elements are before and after it.
+    // The space around an operator in a formula depends on whether other elements are before and
+    // after it.
     private static void InvalidateOperators(ContainerNode parent)
     {
         if (parent is not MathMlElement)
@@ -245,7 +248,8 @@ internal sealed class StyleInvalidator : DocumentObserver
 
     protected internal override void NotifyFocusChanged(Element? previous, Element? current)
     {
-        // The field with the focus displays its whole text, even if its style cuts off long lines. So it needs another box.
+        // The field with the focus displays its whole text, even if its style cuts off long lines.
+        // So it needs another box.
         if (previous is TextFieldElement)
         {
             ElementStyle.InvalidateLayout(previous);
@@ -280,7 +284,8 @@ internal sealed class StyleInvalidator : DocumentObserver
         _roots.Add(host);
     }
 
-    // The history of an editor can keep removed nodes for a long time. Otherwise, they would keep an old layout, too.
+    // The history of an editor can keep removed nodes for a long time. Otherwise, they would keep
+    // an old layout, too.
     private void ClearRemovedNodes()
     {
         foreach (var node in _removedNodes)
@@ -299,7 +304,8 @@ internal sealed class StyleInvalidator : DocumentObserver
         return (_engine.Features & feature) != 0;
     }
 
-    // Other content can also change the direction of an ancestor, or the elements that a selector such as ":empty" matches.
+    // Other content can also change the direction of an ancestor, or the elements that a selector
+    // such as ":empty" matches.
     private void MarkForContent(ContainerNode parent)
     {
         MarkPicture(parent);
@@ -321,7 +327,8 @@ internal sealed class StyleInvalidator : DocumentObserver
         }
     }
 
-    // The attributes and the state of an element can affect its descendants, and its neighbors if there are such selectors.
+    // The attributes and the state of an element can affect its descendants, and its neighbors if
+    // there are such selectors.
     public void MarkForState(Element element)
     {
         if (HasFeature(SelectorFeatures.Relatives))

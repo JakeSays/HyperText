@@ -8,7 +8,8 @@ using HyperText.Css;
 
 namespace HyperText.Style.Animations.Timelines;
 
-// What the last layout found out about a timeline. All positions are distances from the start of the content, in pixels of the screen.
+// What the last layout found out about a timeline. All positions are distances from the start of
+// the content, in pixels of the screen.
 internal readonly struct TimelineState : IEquatable<TimelineState>
 {
     // The state of a timeline that does not exist, in contrast to one that lacks a position
@@ -25,12 +26,14 @@ internal readonly struct TimelineState : IEquatable<TimelineState>
     // The last possible scroll position. The first one is zero.
     public double Limit { get; }
 
-    // The positions at which the timeline starts and ends. For an element on its way, they can be outside of the limits.
+    // The positions at which the timeline starts and ends. For an element on its way, they can be
+    // outside of the limits.
     public double Start { get; }
 
     public double End { get; }
 
-    // How far the user scrolls until an element is completely visible, and then from its first cut to its end. Both are zero for a scroll container.
+    // How far the user scrolls until an element is completely visible, and then from its first cut
+    // to its end. Both are zero for a scroll container.
     public double EntryDistance { get; }
 
     public double ExitDistance { get; }
@@ -38,7 +41,8 @@ internal readonly struct TimelineState : IEquatable<TimelineState>
     // Whether the user can move the timeline. Otherwise, animations do not have any effect.
     public bool IsActive => End > Start;
 
-    // Which part of the timeline is finished. The number is below 0 or above 1 outside of the timeline.
+    // Which part of the timeline is finished. The number is below 0 or above 1 outside of the
+    // timeline.
     public double Progress => (Position - Start) / (End - Start);
 
     private bool HasParts => EntryDistance != 0 || ExitDistance != 0;
@@ -59,7 +63,8 @@ internal readonly struct TimelineState : IEquatable<TimelineState>
         ExitDistance = exitDistance;
     }
 
-    // Finds the part of the timeline at which a place such as "entry 25%" is. The result can be below 0 or above 1.
+    // Finds the part of the timeline at which a place such as "entry 25%" is. The result can be
+    // below 0 or above 1.
     public double FindProgress(TimelineBoundary boundary)
     {
         if (!IsActive)
@@ -136,8 +141,9 @@ internal readonly struct TimelineState : IEquatable<TimelineState>
     // Finds the scroll positions for a part of the way of an element.
     private void FindRange(CssValueKeyword name, out double start, out double end)
     {
-        // The positions at which the end of the element becomes visible, and at which its start is not visible anymore. An element that is larger
-        // than the visible part has them in the opposite order.
+        // The positions at which the end of the element becomes visible, and at which its start is
+        // not visible anymore. An element that is larger than the visible part has them in the
+        // opposite order.
         var entryEnd = Start + EntryDistance;
         var exitStart = End - ExitDistance;
         switch (name)

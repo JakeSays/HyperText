@@ -3,7 +3,8 @@ using Xunit;
 
 namespace HyperText.Painting.Tests.Fonts;
 
-// The property "font-variant-caps" with a font of 20 pixels that lacks the glyphs for it. Letters of 14 pixels then replace them.
+// The property "font-variant-caps" with a font of 20 pixels that lacks the glyphs for it. Letters
+// of 14 pixels then replace them.
 public sealed class SmallCapitalTests
 {
     private const string StyleSheet = "<style>@font-face { font-family: web; src: url(japanese.otf) } p { font-family: web }</style>";
@@ -18,7 +19,8 @@ public sealed class SmallCapitalTests
     [InlineData("unicase", "aA1", "20:1 14:2")]
     [InlineData("titling-caps", "aA1", "20:3")]
     [InlineData("small-caps; font-synthesis: none", "aA1", "20:3")]
-    // The capital of the German sharp "s" consists of two letters, and that of the ligature of three
+    // The capital of the German sharp "s" consists of two letters, and that of the ligature of
+    // three
     [InlineData("small-caps", "\u00DF", "14:2")]
     [InlineData("small-caps", "a\u00DFa1", "14:4 20:1")]
     [InlineData("small-caps", "\uFB03", "14:3")]

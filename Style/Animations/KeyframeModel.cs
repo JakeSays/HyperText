@@ -15,12 +15,14 @@ using HyperText.Style.Values;
 
 namespace HyperText.Style.Animations;
 
-// The steps of an "@keyframes" rule for each property. The rule only contains some of the properties in each step.
+// The steps of an "@keyframes" rule for each property. The rule only contains some of the
+// properties in each step.
 internal sealed class KeyframeModel
 {
     private const double FullPercentage = 100;
 
-    // The steps are in the order of the time. There is always one for the start and one for the end.
+    // The steps are in the order of the time. There is always one for the start and one for the
+    // end.
     public Dictionary<PropertyKey, List<PropertyKeyframe>> Properties { get; } = [];
 
     // The document or shadow root with the style sheet
@@ -29,8 +31,9 @@ internal sealed class KeyframeModel
     // Whether the rule contains places such as "entry 25%", which depend on the timeline.
     public bool HasRangeNames { get; }
 
-    // The easing and the composition are those of the element. A step can replace them. The timeline and the range only matter for places such as
-    // "entry 25%". The clock does not have such places, so its timeline is the empty one.
+    // The easing and the composition are those of the element. A step can replace them. The
+    // timeline and the range only matter for places such as "entry 25%". The clock does not have
+    // such places, so its timeline is the empty one.
     public KeyframeModel(
         CssKeyframesRule rule,
         ContainerNode? tree,
@@ -58,7 +61,8 @@ internal sealed class KeyframeModel
 
         foreach (var (key, places) in framesByPlace)
         {
-            // Two different places can be at the same time. The value then jumps from the first one to the second one.
+            // Two different places can be at the same time. The value then jumps from the first one
+            // to the second one.
             var frames = places.Values.OrderBy(static frame => frame.Offset).ToList();
             if (frames[0].Offset > 0)
             {
@@ -74,7 +78,8 @@ internal sealed class KeyframeModel
         }
     }
 
-    // The step after the current progress, which is at least the second one. The progress is between this step and the one before it.
+    // The step after the current progress, which is at least the second one. The progress is
+    // between this step and the one before it.
     public static int FindNext(List<PropertyKeyframe> frames, double progress)
     {
         var index = 1;
@@ -86,7 +91,8 @@ internal sealed class KeyframeModel
         return index;
     }
 
-    // The part of the time for a step. The result is null if the timeline does not have such a place.
+    // The part of the time for a step. The result is null if the timeline does not have such a
+    // place.
     private static double? FindOffset(CssKeyframeOffset place, TimelineState timeline, AnimationRange range)
     {
         if (place.RangeName is not { } name)

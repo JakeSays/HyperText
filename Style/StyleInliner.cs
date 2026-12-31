@@ -10,7 +10,8 @@ using HyperText.Style.Values;
 
 namespace HyperText.Style;
 
-// Moves the declarations of style sheets into "style" attributes, so that elements look the same in another document.
+// Moves the declarations of style sheets into "style" attributes, so that elements look the same in
+// another document.
 internal sealed class StyleInliner
 {
     private readonly StyleEngine _engine;
@@ -20,7 +21,8 @@ internal sealed class StyleInliner
         _engine = engine;
     }
 
-    // The inherited look of a text as declarations, for a copy that does not contain the elements around it. Usual values are left out.
+    // The inherited look of a text as declarations, for a copy that does not contain the elements
+    // around it. Usual values are left out.
     public static string? FindInheritedStyleText(ComputedStyle style, ImmutableArray<CssPropertyId> properties)
     {
         var declarations = new List<CssDeclaration>();
@@ -36,15 +38,16 @@ internal sealed class StyleInliner
         return Write(declarations);
     }
 
-    // The text for the "style" attribute of an element, or null if it does not need one. This is the existing text if possible, because
-    // that can contain properties for other applications.
+    // The text for the "style" attribute of an element, or null if it does not need one. This is
+    // the existing text if possible, because that can contain properties for other applications.
     public string? FindStyleText(Element element)
     {
         const string VariableFunction = "var(";
         var text = element.GetAttribute(HtmlAttribute.Style);
         var declarations = FindDeclarations(element);
 
-        // A variable can come from a style sheet, even if the element itself does not have a rule there.
+        // A variable can come from a style sheet, even if the element itself does not have a rule
+        // there.
         var isIndependent = !_engine.HasDocumentRules(element)
             && text?.Contains(VariableFunction, StringComparison.OrdinalIgnoreCase) is not true
             && HasSameValues(_engine.FindDeclarations(element), declarations);
@@ -66,8 +69,8 @@ internal sealed class StyleInliner
         return true;
     }
 
-    // The declarations for an element, with values that do not depend on the document. A copy with another kind of element also needs
-    // the effect of attributes such as "bgcolor".
+    // The declarations for an element, with values that do not depend on the document. A copy with
+    // another kind of element also needs the effect of attributes such as "bgcolor".
     public List<CssDeclaration> FindDeclarations(Element element, bool includesAttributes = false)
     {
         var declarations = _engine.FindDeclarations(element, includesAttributes);
@@ -118,7 +121,8 @@ internal sealed class StyleInliner
             return NormalizeBoxes(declaration.Value);
         }
 
-        // The font of the system has a single word for all of its properties, and is another one on other computers.
+        // The font of the system has a single word for all of its properties, and is another one on
+        // other computers.
         if (declaration.Value is CssSystemFontValue)
         {
             return style.GetResolvedValue(property);
@@ -133,7 +137,7 @@ internal sealed class StyleInliner
         // Some mail programs do not understand calculations.
         return value is CssMathValue calculation
             ? calculation.FindResult() ?? value
-            : CompleteAddresses(value);
+            : CompleteUris(value);
     }
 
     // The properties with a prefix use shorter words for the boxes of a background.
@@ -147,17 +151,17 @@ internal sealed class StyleInliner
         };
     }
 
-    // An address relates to the style sheet, which the other document does not have.
-    private CssValue CompleteAddresses(CssValue value)
+    // A URI relates to the style sheet, which the other document does not have.
+    private CssValue CompleteUris(CssValue value)
     {
         switch (value)
         {
             case CssUrlValue { IsLocal: false } url:
-                return StyleAddresses.Resolve(_engine.Document, url) is { } address && address != url.Address
-                    ? new CssUrlValue(address, null, url.Options)
+                return StyleUris.Resolve(_engine.Document, url) is { } uri && uri != url.Uri
+                    ? new CssUrlValue(uri, null, url.Options)
                     : value;
             case CssListValue list:
-                var values = ImmutableArray.CreateRange(list.Values, CompleteAddresses);
+                var values = ImmutableArray.CreateRange(list.Values, CompleteUris);
                 for (var i = 0; i < values.Length; i++)
                 {
                     if (values[i] != list.Values[i])

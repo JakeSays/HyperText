@@ -8,7 +8,8 @@ internal enum PaintBlendMode : byte
     // Keeps only what is behind the visible parts of the layer.
     Mask,
 
-    // The next modes combine the layers of a mask. The source is the new layer, and the destination is everything below.
+    // The next modes combine the layers of a mask. The source is the new layer, and the destination
+    // is everything below.
     Clear,
     Copy,
     SourceIn,

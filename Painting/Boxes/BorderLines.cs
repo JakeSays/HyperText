@@ -6,16 +6,16 @@
 using System;
 using System.Numerics;
 using HyperText.Css;
+using HyperText.Layout.Geometry;
 using HyperText.Painting.Display;
-using HyperText.Painting.Geometry;
 
 namespace HyperText.Painting.Boxes;
 
 // Draws the straight sides of a border. Where two sides meet, the end of a side can be slanted.
 internal static class BorderLines
 {
-    // The two widths are those of the neighbors if the ends of the side have to be slanted, or else zero. They are negative if
-    // the slant goes in the other direction.
+    // The two widths are those of the neighbors if the ends of the side have to be slanted, or else
+    // zero. They are negative if the slant goes in the other direction.
     public static void Draw(
         DisplayListBuilder list,
         int left,
@@ -365,8 +365,8 @@ internal static class BorderLines
         list.DrawLine(start, end, thickness, dashes, color);
     }
 
-    // For narrow lines, both ends need a whole dot, and the rest belongs to the gaps beside them. Skia only knows equal gaps, so
-    // the dots at the ends are drawn separately.
+    // For narrow lines, both ends need a whole dot, and the rest belongs to the gaps beside them.
+    // Skia only knows equal gaps, so the dots at the ends are drawn separately.
     private static void AddDotsAtEnds(
         DisplayListBuilder list,
         ref Vector2 start,

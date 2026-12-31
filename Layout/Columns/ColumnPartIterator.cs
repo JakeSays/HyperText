@@ -9,7 +9,8 @@ using HyperText.Layout.Fragmentation;
 
 namespace HyperText.Layout.Columns;
 
-// Goes over the parts of an element with columns: content in columns, and the elements with "column-span: all" between them.
+// Goes over the parts of an element with columns: content in columns, and the elements with
+// "column-span: all" between them.
 internal sealed class ColumnPartIterator
 {
     private readonly LayoutBox _content;
@@ -50,7 +51,8 @@ internal sealed class ColumnPartIterator
         }
     }
 
-    // Goes on with this element. The token tells where the columns continue after it, if there is more content.
+    // Goes on with this element. The token contains the place where the columns continue after it,
+    // if there is more content.
     public void MoveToSpanner(LayoutBox spanner, BlockBreakToken? nextColumnToken)
     {
         Restart(spanner, nextColumnToken);
@@ -61,7 +63,8 @@ internal sealed class ColumnPartIterator
         Restart(null, token);
     }
 
-    // Elements with "column-span: all" that directly follow each other do not have columns between them.
+    // Elements with "column-span: all" that directly follow each other do not have columns between
+    // them.
     private static LayoutBox? FindNextSpanner(LayoutBox spanner)
     {
         var siblings = spanner.Parent!.Children;

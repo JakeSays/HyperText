@@ -7,8 +7,8 @@ using HyperText.Controls.Html;
 
 namespace HyperText.TestApp;
 
-// Searches in the current message. Enter goes to the next match, Shift+Enter to the previous one, and Escape ends the search. In an
-// editor, the bar can also exchange the matches.
+// Searches in the current message. Enter goes to the next match, Shift+Enter to the previous one,
+// and Escape ends the search. In an editor, the bar can also exchange the matches.
 internal sealed class SearchBar : StackPanel
 {
     private const double SpaceSize = 4;

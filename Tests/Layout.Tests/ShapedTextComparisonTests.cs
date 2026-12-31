@@ -6,7 +6,7 @@ namespace HyperText.Layout.Tests;
 
 public sealed class ShapedTextComparisonTests
 {
-    private static readonly object Font = new();
+    private static readonly AhemFont Font = new(16);
 
     [Theory]
     [InlineData("abcdef", "abcdef", 6, 6)]

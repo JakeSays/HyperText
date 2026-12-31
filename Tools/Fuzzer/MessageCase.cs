@@ -6,7 +6,8 @@ using HyperText.Parsing;
 
 namespace HyperText.Fuzzer;
 
-// Decodes and parses a message, as a document and as a fragment, in HTML and in XML, and checks the results.
+// Decodes and parses a message, as a document and as a fragment, in HTML and in XML, and checks the
+// results.
 internal sealed class MessageCase : FuzzCase
 {
     // The document itself and the elements that every one has.

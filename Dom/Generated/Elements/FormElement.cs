@@ -1,4 +1,5 @@
-// CodeGenerator produced this file from html.idl and ElementClasses.txt. Change them and run the tool again.
+// CodeGenerator produced this file from html.idl and ElementClasses.txt. Change them and run the
+// tool again.
 
 namespace HyperText.Dom.Elements;
 
@@ -13,8 +14,8 @@ public sealed partial class FormElement : HtmlElement
     }
 
     /// <summary>
-    /// The keyword in the <c>autocomplete</c> attribute: <c>on</c> or <c>off</c>. This is <c>on</c> if the attribute is
-    /// missing or has another value.
+    /// The keyword in the <c>autocomplete</c> attribute: <c>on</c> or <c>off</c>. This is <c>on</c>
+    /// if the attribute is missing or has another value.
     /// </summary>
     public string Autocomplete
     {
@@ -24,8 +25,8 @@ public sealed partial class FormElement : HtmlElement
 
     /// <summary>
     /// The keyword in the <c>enctype</c> attribute: <c>application/x-www-form-urlencoded</c>,
-    /// <c>multipart/form-data</c> or <c>text/plain</c>. This is <c>application/x-www-form-urlencoded</c> if the
-    /// attribute is missing or has another value.
+    /// <c>multipart/form-data</c> or <c>text/plain</c>. This is
+    /// <c>application/x-www-form-urlencoded</c> if the attribute is missing or has another value.
     /// </summary>
     public string Enctype
     {
@@ -35,8 +36,8 @@ public sealed partial class FormElement : HtmlElement
 
     /// <summary>
     /// The keyword in the <c>enctype</c> attribute: <c>application/x-www-form-urlencoded</c>,
-    /// <c>multipart/form-data</c> or <c>text/plain</c>. This is <c>application/x-www-form-urlencoded</c> if the
-    /// attribute is missing or has another value.
+    /// <c>multipart/form-data</c> or <c>text/plain</c>. This is
+    /// <c>application/x-www-form-urlencoded</c> if the attribute is missing or has another value.
     /// </summary>
     public string Encoding
     {
@@ -45,8 +46,8 @@ public sealed partial class FormElement : HtmlElement
     }
 
     /// <summary>
-    /// The keyword in the <c>method</c> attribute: <c>get</c>, <c>post</c> or <c>dialog</c>. This is <c>get</c> if the
-    /// attribute is missing or has another value.
+    /// The keyword in the <c>method</c> attribute: <c>get</c>, <c>post</c> or <c>dialog</c>. This
+    /// is <c>get</c> if the attribute is missing or has another value.
     /// </summary>
     public string Method
     {

@@ -6,7 +6,8 @@ namespace HyperText.Css.Selectors;
 // A selector for the name of an element, such as "div", "svg|a" or "*".
 internal sealed class CssTypeSelector : CssSimpleSelector
 {
-    // The prefix is null if the selector does not have one, or if it stands for the default namespace.
+    // The prefix is null if the selector does not have one, or if it stands for the default
+    // namespace.
     public string? Prefix { get; }
 
     // An empty string stands for elements outside of all namespaces. Null matches every namespace.
@@ -15,13 +16,14 @@ internal sealed class CssTypeSelector : CssSimpleSelector
     // Null matches every name.
     public string? LocalName { get; }
 
-    // The parser adds a type selector if a default namespace has to apply to a selector such as ".a".
+    // The parser adds a type selector if a default namespace has to apply to a selector such as
+    // ".a".
     public bool IsImplicit { get; }
 
-    public CssTypeSelector(string? prefix, string? namespaceAddress, string? localName, bool isImplicit)
+    public CssTypeSelector(string? prefix, string? namespaceUri, string? localName, bool isImplicit)
     {
         Prefix = prefix;
-        Namespace = namespaceAddress;
+        Namespace = namespaceUri;
         LocalName = localName;
         IsImplicit = isImplicit;
     }

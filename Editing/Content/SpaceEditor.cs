@@ -4,8 +4,8 @@ using HyperText.Dom;
 
 namespace HyperText.Editing.Content;
 
-// Keeps the spaces of a paragraph visible. HTML removes spaces at the ends of a line and beside each other, which would confuse
-// every command that counts characters.
+// Keeps the spaces of a paragraph visible. HTML removes spaces at the ends of a line and beside
+// each other, which would confuse every command that counts characters.
 internal sealed class SpaceEditor
 {
     private const char Space = ' ';
@@ -19,8 +19,8 @@ internal sealed class SpaceEditor
         _tree = tree;
     }
 
-    // Removes all characters that the layout ignores, so that every remaining one is visible. The result is the same paragraph,
-    // and it does not contain empty texts.
+    // Removes all characters that the layout ignores, so that every remaining one is visible. The
+    // result is the same paragraph, and it does not contain empty texts.
     public Paragraph RemoveInvisibleSpaces(Paragraph paragraph)
     {
         // The last space, which disappears if the line ends after it.
@@ -90,8 +90,8 @@ internal sealed class SpaceEditor
         Balance(paragraph, -1, -1);
     }
 
-    // The same after a change of some characters. Beside these, it also does the opposite, so that lines can still wrap at the
-    // spaces that the user has typed.
+    // The same after a change of some characters. Beside these, it also does the opposite, so that
+    // lines can still wrap at the spaces that the user has typed.
     public void Balance(Paragraph paragraph, int changeStart, int changeEnd)
     {
         var characters = new List<char>();

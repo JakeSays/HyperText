@@ -10,10 +10,10 @@ using System.Collections.Generic;
 using System.Numerics;
 using System.Runtime.CompilerServices;
 using System.Threading;
-using HyperText.Dom.Addresses;
 using HyperText.Dom.Svg;
 using HyperText.Layout.Boxes;
 using HyperText.Layout.Geometry;
+using HyperText.Layout.Svg;
 using HyperText.Painting.Display;
 using HyperText.Painting.Pages;
 using HyperText.Parsing;
@@ -22,17 +22,16 @@ using DrawingKey = (HyperText.Painting.Images.SvgFileView View, System.Numerics.
 
 namespace HyperText.Painting.Images;
 
-// An SVG file that a page displays as an image. It is a document of its own, and its layout depends on the size of the image.
+// An SVG file that a page displays as an image. It is a document of its own, and its layout depends
+// on the size of the image.
 internal sealed class SvgFile : ImageFile
 {
-    private const string ContentType = "image/svg+xml";
-
     private readonly ImageStore _store;
     private readonly string _markup;
     private readonly SvgRootElement _root;
     private readonly SvgFileView _wholeFile;
 
-    // The parts that addresses select, with the text after the number sign as the key
+    // The parts that URIs select, with the text after the number sign as the key
     private readonly Dictionary<string, SvgFileView> _parts = new(StringComparer.Ordinal);
     private readonly SvgAnimation _animation;
     private readonly Dictionary<DrawingKey, AnimatedDrawing> _drawings = [];
@@ -42,7 +41,8 @@ internal sealed class SvgFile : ImageFile
     // Only for a file whose elements a page uses
     private LayoutTree? _tree;
 
-    // Whether the animations of the style sheets run or wait. Otherwise, the file looks as if they were finished.
+    // Whether the animations of the style sheets run or wait. Otherwise, the file looks as if they
+    // were finished.
     private bool _hasClock;
     private int? _maximumIterationCount;
     private bool _hasReducedMotion;
@@ -66,17 +66,8 @@ internal sealed class SvgFile : ImageFile
         _wholeFile = CreateView(null);
     }
 
-    // Whether the file could contain SVG. All formats for pixels start with something else.
-    public static bool IsCandidate(ReadOnlySpan<byte> file)
-    {
-        // The marks for the encoding, and the empty half of characters in UTF-16
-        ReadOnlySpan<byte> ignoredBytes = [0xEF, 0xBB, 0xBF, 0xFE, 0xFF, 0, (byte)' ', (byte)'\t', (byte)'\r', (byte)'\n'];
-        var start = file.IndexOfAnyExcept(ignoredBytes);
-        return start >= 0 && file[start] == (byte)'<';
-    }
-
-    // The result is null if the file is not valid. As in browsers, a single mistake in the markup is enough for that. An image
-    // can contain others as data, so the depth is limited.
+    // The result is null if the file is not valid. An image can contain others as data, so the
+    // depth is limited.
     public static SvgFile? Create(ReadOnlySpan<byte> file, ImageStore store)
     {
         return RuntimeHelpers.TryEnsureSufficientExecutionStack()
@@ -84,31 +75,24 @@ internal sealed class SvgFile : ImageFile
             : null;
     }
 
-    // The address only matters if other files are relative to it.
-    private static SvgFile? Create(string markup, ImageStore store, string? address = null)
+    // The URI only matters if other files are relative to it.
+    private static SvgFile? Create(string markup, ImageStore store, string? uri = null)
     {
-        var result = new XmlParser(store.FileSettings.Limits.SvgFiles).ParseDocument(markup, ContentType, CancellationToken.None);
-        if (result is not { Error: null, Outcome: XmlParseOutcome.Complete, Document.DocumentElement: SvgRootElement root })
-        {
-            return null;
-        }
-
-        if (address is not null && !DataAddress.IsData(address) && WebAddress.Parse(address) is not null)
-        {
-            root.Document.Address = address;
-        }
-
-        return new SvgFile(store, markup, root);
+        return SvgFileReader.Read(markup, store.FileSettings.Limits.SvgFiles, uri) is { } root
+            ? new SvgFile(store, markup, root)
+            : null;
     }
 
-    // The same file for the images of another page, which can have other settings and run on another thread
-    public SvgFile? CreateCopy(ImageStore store, string? address = null)
+    // The same file for the images of another page, which can have other settings and run on
+    // another thread
+    public SvgFile? CreateCopy(ImageStore store, string? uri = null)
     {
-        return Create(_markup, store, address);
+        return Create(_markup, store, uri);
     }
 
-    // The part that an address with this text after the number sign selects. If the text is empty or does not mean anything, that is the whole file.
-    public SvgFileView FindPart(string fragment)
+    // The part that a URI with this text after the number sign selects. If the text is empty or
+    // does not mean anything, that is the whole file.
+    public override SvgFileView FindPart(string fragment)
     {
         if (fragment.Length == 0)
         {
@@ -136,11 +120,11 @@ internal sealed class SvgFile : ImageFile
         return _wholeFile.GetImage(size, zoom, isDark);
     }
 
-    // The scale tells how much the caller distorts the image.
+    // The scale is the factor by which the caller distorts the image.
     public PaintImage? GetImage(SvgFileView view, Vector2 size, Vector2 scale, float zoom, bool isDark)
     {
-        // The window of the file has whole CSS pixels, while the image fills the exact size. The painter compensates the
-        // difference.
+        // The window of the file has whole CSS pixels, while the image fills the exact size. The
+        // painter compensates the difference.
         var exactSize = size / zoom;
         var windowSize = FindWindowSize(exactSize);
         if (windowSize is not { X: > 0, Y: > 0 } || !RuntimeHelpers.TryEnsureSufficientExecutionStack())
@@ -161,7 +145,8 @@ internal sealed class SvgFile : ImageFile
         return _renderer.Images.GetAnimations();
     }
 
-    // When the style sheets change something again, in the time of the file. The result is null if nothing changes anymore.
+    // When the style sheets change something again, in the time of the file. The result is null if
+    // nothing changes anymore.
     public double? FindNextTime()
     {
         return _renderer.FindNextAnimationTime();
@@ -179,7 +164,8 @@ internal sealed class SvgFile : ImageFile
         return isVisible;
     }
 
-    // Draws what the file looks like now. An image that nobody sees waits until it is visible again.
+    // Draws what the file looks like now. An image that nobody sees waits until it is visible
+    // again.
     public void DrawCurrentMoment(bool isWaiting = false)
     {
         foreach (var (key, drawing) in _drawings)
@@ -255,26 +241,11 @@ internal sealed class SvgFile : ImageFile
 
     private SvgFileView CreateView(SvgView? part)
     {
-        return new SvgFileView(this, FindNaturalSize(part), part);
+        return new SvgFileView(this, SvgFileReader.FindNaturalSize(_renderer.Styles, _root, part, _store.CancellationToken), part);
     }
 
-    private ReplacedContent FindNaturalSize(SvgView? part)
-    {
-        _renderer.Styles.Update(_store.CancellationToken);
-        var style = _renderer.Styles.GetStyle(_root).Style;
-        if (style.Box.Display.IsNone)
-        {
-            return ReplacedContent.Undefined;
-        }
-
-        // If its size is not fixed, an image that does not keep its ratio always fills the available space.
-        var content = SvgContent.Create(_renderer.Styles, _root, style, part);
-        return content is { Width: not null, Height: not null } || _root.AspectRatio.Alignment is not SvgAlignment.None
-            ? content
-            : ReplacedContent.Undefined;
-    }
-
-    // The styles and boxes of the file, for a page that uses single elements of it. As in Chrome, animations do not run there.
+    // The styles and boxes of the file, for a page that uses single elements of it. As in Chrome,
+    // animations do not run there.
     public LayoutTree GetTree()
     {
         UpdateSettings();

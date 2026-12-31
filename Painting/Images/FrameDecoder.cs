@@ -1,12 +1,13 @@
 using System;
 using System.Collections.Immutable;
 using System.Threading;
+using HyperText.Layout.Images;
 using SkiaSharp;
 
 namespace HyperText.Painting.Images;
 
-// Reads the frames of an animated image. Most of them only contain the difference to an earlier frame, so reading them in their order is
-// much faster than any other one.
+// Reads the frames of an animated image. Most of them only contain the difference to an earlier
+// frame, so reading them in their order is much faster than any other one.
 internal abstract class FrameDecoder
 {
     // The user can restart an animation while another thread still reads a frame.
@@ -18,10 +19,11 @@ internal abstract class FrameDecoder
     // How often the file should play, or null if it never ends.
     public int? LoopCount { get; }
 
-    // Where the first row and the first column of the pixels in the file belong. The decoded frames already are upright.
-    public SKEncodedOrigin Origin { get; }
+    // Where the first row and the first column of the pixels in the file belong. The decoded frames
+    // already are upright.
+    public PixelOrigin Origin { get; }
 
-    protected FrameDecoder(TimeSpan[] durations, int? loopCount, SKEncodedOrigin origin)
+    protected FrameDecoder(TimeSpan[] durations, int? loopCount, PixelOrigin origin)
     {
         Durations = [.. Array.ConvertAll(durations, AdaptDuration)];
         LoopCount = loopCount;
@@ -39,7 +41,8 @@ internal abstract class FrameDecoder
 
     protected abstract SKImage? DecodeFrame(int index);
 
-    // Some files contain very short times, to flash as fast as possible. Like all browsers, we make them slower.
+    // Some files contain very short times, to flash as fast as possible. Like all browsers, we make
+    // them slower.
     private static TimeSpan AdaptDuration(TimeSpan duration)
     {
         const int ShortestDuration = 10;

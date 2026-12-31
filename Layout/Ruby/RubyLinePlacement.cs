@@ -11,8 +11,8 @@ using HyperText.Layout.Text;
 
 namespace HyperText.Layout.Ruby;
 
-// Puts the annotations of a line above and below it. Annotations of different base texts are at the same height if they are at the same distance from
-// them.
+// Puts the annotations of a line above and below it. Annotations of different base texts are at the
+// same height if they are at the same distance from them.
 internal sealed class RubyLinePlacement
 {
     private readonly AnnotationExtents _extents;
@@ -26,7 +26,8 @@ internal sealed class RubyLinePlacement
     // All annotations of the line, including those of other annotations
     public List<PlacedRubyColumn> Columns { get; } = [];
 
-    // The height of all annotations together above and below the baseline. An empty side has the number zero.
+    // The height of all annotations together above and below the baseline. An empty side has the
+    // number zero.
     public LineMetrics Metrics { get; private set; }
 
     private RubyLinePlacement(AnnotationExtents extents, List<LineChild> children, LineMetrics lineMetrics)
@@ -76,7 +77,8 @@ internal sealed class RubyLinePlacement
         }
     }
 
-    // Finds the line for each annotation. If the base text of a column contains other columns, its annotation is farther away than theirs.
+    // Finds the line for each annotation. If the base text of a column contains other columns, its
+    // annotation is farther away than theirs.
     private void AddColumns(RubyLine baseLine, List<PlacedRubyColumn> columns)
     {
         var openColumns = new Stack<OpenColumn>();
@@ -145,7 +147,8 @@ internal sealed class RubyLinePlacement
         Metrics = new LineMetrics(ascent, descent);
     }
 
-    // Finds the distances of all annotations of a line. The result is the height of the line together with them.
+    // Finds the distances of all annotations of a line. The result is the height of the line
+    // together with them.
     private LineMetrics Measure(RubyLine line)
     {
         LineMetrics metrics;
@@ -174,8 +177,8 @@ internal sealed class RubyLinePlacement
             PlaceSide(line, line.LinesBelow, false, metrics.Descent, decorations.Descent, marks.Descent));
     }
 
-    // Places the annotations on one side, from the inside to the outside. All numbers are distances from the baseline. The emphasis marks of the text
-    // are outside of its annotations.
+    // Places the annotations on one side, from the inside to the outside. All numbers are distances
+    // from the baseline. The emphasis marks of the text are outside of its annotations.
     private LayoutUnit PlaceSide(RubyLine line, List<RubyLine> annotations, bool isAbove, LayoutUnit size, LayoutUnit decorationSize, LayoutUnit markSize)
     {
         if (annotations.Count == 0)
@@ -274,7 +277,8 @@ internal sealed class RubyLinePlacement
         }
     }
 
-    // A column whose base text is not finished yet, and the numbers of the outermost lines above and below it
+    // A column whose base text is not finished yet, and the numbers of the outermost lines above
+    // and below it
     private sealed class OpenColumn
     {
         private int _levelAbove;
@@ -299,7 +303,8 @@ internal sealed class RubyLinePlacement
             return _levelAbove;
         }
 
-        // An inner column is finished, so the annotation of this one has to be outside of its annotation.
+        // An inner column is finished, so the annotation of this one has to be outside of its
+        // annotation.
         public void Unite(OpenColumn inner)
         {
             _levelAbove = Math.Max(_levelAbove, inner._levelAbove);

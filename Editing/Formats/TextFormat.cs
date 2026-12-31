@@ -9,8 +9,8 @@ namespace HyperText.Editing.Formats;
 public sealed class TextFormat
 {
     /// <summary>
-    /// The font, or several of them, separated by commas. The first one that the computer of the reader has is used. Null leaves the
-    /// choice to the mail program of the reader.
+    /// The font, or several of them, separated by commas. The first one that the computer of the
+    /// reader has is used. Null leaves the choice to the mail program of the reader.
     /// </summary>
     public string? Font { get; }
 

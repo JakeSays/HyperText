@@ -12,7 +12,8 @@ internal sealed class ParentGrid
     // Whether the rows of the subgrid run in the direction of those of the grid around it.
     public bool IsParallel { get; }
 
-    // The area contains the tracks that the subgrid uses, in its own direction. The span is automatic for tracks of its own.
+    // The area contains the tracks that the subgrid uses, in its own direction. The span is
+    // automatic for tracks of its own.
     public ParentGrid(GridLineResolver lines, GridArea area, bool isParallel, bool hasReversedColumns, bool hasReversedRows)
     {
         Lines = lines;
@@ -22,7 +23,8 @@ internal sealed class ParentGrid
         _hasReversedRows = hasReversedRows;
     }
 
-    // The tracks of the grid around the subgrid, or null if the subgrid has its own tracks in this direction
+    // The tracks of the grid around the subgrid, or null if the subgrid has its own tracks in this
+    // direction
     public GridSpan? FindSpan(GridAxis axis)
     {
         var span = _area.GetSpan(axis);

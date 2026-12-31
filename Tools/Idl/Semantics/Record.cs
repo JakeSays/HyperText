@@ -6,8 +6,8 @@ using System.Diagnostics.CodeAnalysis;
 namespace HyperText.Idl.Semantics;
 
 /// <summary>
-/// <c>record&lt;K, V&gt;</c>: an ordered map. The key must be one of the concrete string types — not
-/// any string type, so an enumeration will not do — which validation enforces, since the parser
+/// <c>record&lt;K, V&gt;</c>: an ordered map. The key must be one of the concrete string types —
+/// not any string type, so an enumeration will not do — which validation enforces, since the parser
 /// accepts a general type there to keep the diagnostic useful.
 /// </summary>
 /// <remarks>

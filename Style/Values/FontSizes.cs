@@ -3,7 +3,8 @@ using HyperText.Css;
 
 namespace HyperText.Style.Values;
 
-// The sizes for words such as "small" and "x-large". They depend on the size that the user chose for "medium".
+// The sizes for words such as "small" and "x-large". They depend on the size that the user chose
+// for "medium".
 internal static class FontSizes
 {
     public const int MediumIndex = 3;
@@ -13,7 +14,8 @@ internal static class FontSizes
     // The factor for "larger" and "smaller"
     private const double RelativeFactor = 1.2;
 
-    // The tables cover these sizes of "medium". All browsers have about the same tables since the 1990s.
+    // The tables cover these sizes of "medium". All browsers have about the same tables since the
+    // 1990s.
     private const int MinimumMedium = 9;
     private const int MaximumMedium = 16;
 

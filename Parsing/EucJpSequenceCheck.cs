@@ -15,8 +15,8 @@
 
 namespace HyperText.Parsing;
 
-// Helps EUC-JP after a character of three bytes. The next pairs then consist of the second byte of one character and the
-// first byte of another, and have low scores.
+// Helps EUC-JP after a character of three bytes. The next pairs then consist of the second byte of
+// one character and the first byte of another, and have low scores.
 internal sealed class EucJpSequenceCheck
 {
     // The first byte of a character of three bytes.

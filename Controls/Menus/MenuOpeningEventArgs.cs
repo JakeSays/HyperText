@@ -5,8 +5,8 @@ using HyperText.Dom;
 namespace HyperText.Controls.Menus;
 
 /// <summary>
-/// Describes a context menu before the user sees it. The host can add, change and remove entries, or cancel the event and display
-/// something of its own.
+/// Describes a context menu before the user sees it. The host can add, change and remove entries,
+/// or cancel the event and display something of its own.
 /// </summary>
 public sealed class MenuOpeningEventArgs : CancelEventArgs
 {

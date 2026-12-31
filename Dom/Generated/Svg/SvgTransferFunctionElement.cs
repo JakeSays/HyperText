@@ -1,4 +1,5 @@
-// CodeGenerator produced this file from filter-effects.idl and ElementClasses.txt. Change them and run the tool again.
+// CodeGenerator produced this file from filter-effects.idl and ElementClasses.txt. Change them and
+// run the tool again.
 
 using System.Collections.Immutable;
 
@@ -8,7 +9,8 @@ namespace HyperText.Dom.Svg;
 public abstract partial class SvgTransferFunctionElement : SvgElement
 {
     /// <summary>
-    /// The keyword in the <c>type</c> attribute. If this is missing or not valid, the value is <c>identity</c>.
+    /// The keyword in the <c>type</c> attribute. If this is missing or not valid, the value is
+    /// <c>identity</c>.
     /// </summary>
     public SvgTransferFunctionKind Type
     {
@@ -17,7 +19,8 @@ public abstract partial class SvgTransferFunctionElement : SvgElement
     }
 
     /// <summary>
-    /// The numbers in the <c>tableValues</c> attribute. If this is missing or not valid, the list is empty.
+    /// The numbers in the <c>tableValues</c> attribute. If this is missing or not valid, the list
+    /// is empty.
     /// </summary>
     public ImmutableArray<double> TableValues
     {
@@ -26,7 +29,8 @@ public abstract partial class SvgTransferFunctionElement : SvgElement
     }
 
     /// <summary>
-    /// The number in the <c>slope</c> attribute. If this is missing or not valid, the value is <c>1</c>.
+    /// The number in the <c>slope</c> attribute. If this is missing or not valid, the value is
+    /// <c>1</c>.
     /// </summary>
     public double Slope
     {
@@ -35,7 +39,8 @@ public abstract partial class SvgTransferFunctionElement : SvgElement
     }
 
     /// <summary>
-    /// The number in the <c>intercept</c> attribute. If this is missing or not valid, the value is <c>0</c>.
+    /// The number in the <c>intercept</c> attribute. If this is missing or not valid, the value is
+    /// <c>0</c>.
     /// </summary>
     public double Intercept
     {
@@ -44,7 +49,8 @@ public abstract partial class SvgTransferFunctionElement : SvgElement
     }
 
     /// <summary>
-    /// The number in the <c>amplitude</c> attribute. If this is missing or not valid, the value is <c>1</c>.
+    /// The number in the <c>amplitude</c> attribute. If this is missing or not valid, the value is
+    /// <c>1</c>.
     /// </summary>
     public double Amplitude
     {
@@ -53,7 +59,8 @@ public abstract partial class SvgTransferFunctionElement : SvgElement
     }
 
     /// <summary>
-    /// The number in the <c>exponent</c> attribute. If this is missing or not valid, the value is <c>1</c>.
+    /// The number in the <c>exponent</c> attribute. If this is missing or not valid, the value is
+    /// <c>1</c>.
     /// </summary>
     public double Exponent
     {
@@ -62,7 +69,8 @@ public abstract partial class SvgTransferFunctionElement : SvgElement
     }
 
     /// <summary>
-    /// The number in the <c>offset</c> attribute. If this is missing or not valid, the value is <c>0</c>.
+    /// The number in the <c>offset</c> attribute. If this is missing or not valid, the value is
+    /// <c>0</c>.
     /// </summary>
     public double Offset
     {

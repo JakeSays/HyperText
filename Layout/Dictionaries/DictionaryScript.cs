@@ -8,10 +8,12 @@ using HyperText.Layout.Text;
 
 namespace HyperText.Layout.Dictionaries;
 
-// A script that lacks spaces between the words, and the properties of its words. All characters are pairs of the first and the last one of a range.
+// A script that lacks spaces between the words, and the properties of its words. All characters are
+// pairs of the first and the last one of a range.
 internal sealed class DictionaryScript
 {
-    // The mark for an abbreviation, and the one for a repeated word. Both belong to the word before them.
+    // The mark for an abbreviation, and the one for a repeated word. Both belong to the word before
+    // them.
     public const char ThaiAbbreviation = '\u0E2F';
     public const char ThaiRepetition = '\u0E46';
 
@@ -85,7 +87,8 @@ internal sealed class DictionaryScript
         MinimumLength = minimumLength;
     }
 
-    // Whether the text can contain characters of these scripts. This is quick, and most texts do not.
+    // Whether the text can contain characters of these scripts. This is quick, and most texts do
+    // not.
     public static bool CanContainWords(ReadOnlySpan<char> text)
     {
         return text.IndexOfAnyInRange(First, Last) >= 0;

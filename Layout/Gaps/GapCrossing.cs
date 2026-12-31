@@ -7,7 +7,8 @@ using HyperText.Layout.Geometry;
 
 namespace HyperText.Layout.Gaps;
 
-// A place where a gap meets one in the other direction, or the edge of the content. A rule in the gap can end there.
+// A place where a gap meets one in the other direction, or the edge of the content. A rule in the
+// gap can end there.
 internal readonly struct GapCrossing
 {
     public LayoutUnit Offset { get; }
@@ -15,7 +16,8 @@ internal readonly struct GapCrossing
     // The size of the gap that crosses here. It is zero at the edge of the content.
     public LayoutUnit Size { get; }
 
-    // What a percentage for the distance between the rule and this place relates to: the size of the gap or of the whole window
+    // What a percentage for the distance between the rule and this place relates to: the size of
+    // the gap or of the whole window
     public LayoutUnit PercentageBase { get; }
 
     public GapWindow Window { get; }

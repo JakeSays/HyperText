@@ -1,7 +1,7 @@
 namespace HyperText.Parsing;
 
-// Finds the encoding that a text most likely has because of its origin alone, for bytes that the detector does not
-// recognize.
+// Finds the encoding that a text most likely has because of its origin alone, for bytes that the
+// detector does not recognize.
 internal static class DefaultEncodingTable
 {
     public static CharacterEncoding Find(EncodingHints? hints)
@@ -12,7 +12,8 @@ internal static class DefaultEncodingTable
             ?? CharacterEncoding.Windows1252;
     }
 
-    // The decoder only looks here for bytes that are not valid UTF-8, and UTF-16 would make all tags unreadable.
+    // The decoder only looks here for bytes that are not valid UTF-8, and UTF-16 would make all
+    // tags unreadable.
     private static CharacterEncoding? FindOuter(string? label)
     {
         var encoding = EncodingRegistry.FindEncoding(label);
@@ -21,7 +22,8 @@ internal static class DefaultEncodingTable
             : encoding;
     }
 
-    // Has the entries of Chromium's table. Chromium confuses the Arabic with the Baltic encoding there.
+    // Has the entries of Chromium's table. Chromium confuses the Arabic with the Baltic encoding
+    // there.
     private static CharacterEncoding? FindForDomain(string? domain)
     {
         if (domain is null)
@@ -52,7 +54,8 @@ internal static class DefaultEncodingTable
         };
     }
 
-    // The table of the HTML Standard. The values for the languages of Chromium's own interface are the same there.
+    // The table of the HTML Standard. The values for the languages of Chromium's own interface are
+    // the same there.
     private static CharacterEncoding? FindForLanguage(string? tag)
     {
         if (tag is null)

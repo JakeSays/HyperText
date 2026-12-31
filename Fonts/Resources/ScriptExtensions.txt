@@ -1,0 +1,184 @@
+# The characters that belong to several scripts, from Unicode 17.0.0. Each line is the first and the
+# last character, and the scripts.
+# The most likely script is the first one. If "Zyyy" or "Zinh" precedes it, the character fits all
+# scripts.
+B7 B7 Copt Geor Goth Grek Hani Latn Shaw Glag Perm Cari Lydi Avst Dupl Elba Mahj Gong
+2BC 2BC Beng Cyrl Deva Latn Thai Lisu Toto
+2C7 2C7 Bopo Latn
+2C9 2CB Bopo Latn
+2CD 2CD Lisu Latn
+2D7 2D7 Thai Latn
+2D9 2D9 Bopo Latn
+300 300 Zinh Cher Cyrl Grek Latn Tale Perm Sunu Copt
+301 301 Zinh Cher Grek Latn Tale Osge Sunu Todr Cyrl
+302 302 Zinh Cher Latn Tfng Cyrl
+303 303 Zinh Latn Thai Glag Sunu Syrc
+304 304 Zinh Cher Cyrl Goth Grek Latn Syrc Tfng Aghb Osge Todr Copt
+305 305 Zinh Copt Kana Latn Glag Elba Goth
+306 306 Zinh Cyrl Latn Tfng Perm Grek
+307 307 Zinh Copt Latn Syrc Tale Tfng Perm Dupl Todr Hebr
+308 308 Zinh Armn Goth Grek Hebr Latn Syrc Tale Tfng Perm Dupl Cyrl
+309 309 Zinh Latn Tfng
+30A 30A Zinh Latn Dupl Syrc
+30B 30B Zinh Cher Latn Osge Cyrl
+30C 30C Zinh Cher Latn Tale
+30D 30D Zinh Latn Sunu
+30E 30E Zinh Ethi Latn
+310 310 Zinh Latn Sunu
+311 311 Zinh Cyrl Latn Todr
+313 313 Zinh Grek Latn Todr Perm
+323 323 Zinh Cher Latn Syrc Tfng Dupl Kana
+324 324 Zinh Cher Latn Dupl Syrc
+325 325 Zinh Latn Syrc
+32D 32D Zinh Latn Sunu Syrc
+32E 32E Zinh Latn Syrc
+330 330 Zinh Cher Latn Syrc
+331 331 Zinh Cher Latn Syrc Thai Aghb Sunu Goth
+342 342 Zinh Grek
+345 345 Zinh Grek
+358 358 Zinh Latn Osge
+35E 35E Zinh Latn Todr Aghb
+363 36F Zinh Latn
+374 374 Copt Grek
+375 375 Grek Copt
+483 483 Cyrl Perm
+484 484 Cyrl Glag
+485 486 Zinh Cyrl Latn
+487 487 Cyrl Glag
+589 589 Armn Geor Glag
+60C 60C Arab Syrc Thaa Nkoo Rohg Yezi Gara
+61B 61B Arab Syrc Thaa Nkoo Rohg Yezi Gara
+61C 61C Arab Syrc Thaa
+61F 61F Arab Syrc Thaa Nkoo Adlm Rohg Yezi Gara
+640 640 Arab Syrc Mand Mani Phlp Adlm Rohg Sogd Ougr
+64B 655 Zinh Arab Syrc
+660 669 Arab Thaa Yezi
+670 670 Zinh Arab Syrc
+6D4 6D4 Arab Rohg
+951 951 Zinh Beng Gujr Guru Knda Latn Mlym Orya Taml Telu Gran Shrd Tirh Newa Nand Deva
+952 952 Zinh Beng Gujr Guru Knda Latn Mlym Orya Taml Telu Gran Tirh Newa Deva
+964 964 Beng Deva Gujr Guru Knda Mlym Orya Sinh Taml Telu Sylo Gran Sind Takr Tirh Mahj Gonm Dogr Gong Nand Onao
+965 965 Beng Deva Gujr Guru Knda Mlym Orya Sinh Taml Telu Limb Sylo Gran Sind Takr Tirh Mahj Gonm Dogr Gong Nand Gukh Onao
+966 96F Deva Kthi Mahj Dogr
+9E6 9EF Beng Sylo Cakm
+A66 A6F Guru Mult
+AE6 AEF Gujr Khoj
+BE6 BF3 Taml Gran
+CE6 CEF Knda Nand Tutg
+1040 1049 Mymr Tale Cakm
+10FB 10FB Geor Latn Glag
+16EB 16ED Zyyy Runr
+1735 1736 Tglg Hano Buhd Tagb
+1802 1803 Mong Phag
+1805 1805 Mong Phag
+1CD0 1CD0 Zinh Beng Knda Gran Deva
+1CD1 1CD1 Zinh Deva
+1CD2 1CD2 Zinh Beng Knda Gran Deva
+1CD3 1CD3 Deva Knda Gran
+1CD4 1CD4 Zinh Deva
+1CD5 1CD5 Zinh Beng Telu Tirh Newa Deva
+1CD6 1CD6 Zinh Beng Telu Deva
+1CD7 1CD7 Zinh Deva Newa Shrd
+1CD8 1CD8 Zinh Beng Telu Newa Deva
+1CD9 1CD9 Zinh Deva Shrd
+1CDA 1CDA Zinh Deva Mlym Orya Taml Telu Knda
+1CDB 1CDB Zinh Deva
+1CDC 1CDD Zinh Deva Shrd
+1CDE 1CDF Zinh Deva
+1CE0 1CE0 Zinh Deva Shrd
+1CE1 1CE1 Beng Deva
+1CE2 1CE2 Zinh Deva Newa Tirh
+1CE3 1CE8 Zinh Deva
+1CE9 1CE9 Deva Newa Nand
+1CEA 1CEA Beng Deva Shrd
+1CEB 1CEB Deva Newa
+1CEC 1CEC Zyyy Deva
+1CED 1CED Zinh Beng Shrd Newa Deva
+1CEE 1CF1 Zyyy Deva
+1CF2 1CF2 Beng Deva Knda Mlym Orya Sinh Telu Gran Tirh Nand Tutg
+1CF3 1CF3 Deva Gran
+1CF4 1CF4 Zinh Deva Gran Tutg Knda
+1CF5 1CF6 Beng Deva
+1CF7 1CF7 Zyyy Beng
+1CF8 1CF9 Zinh Deva Gran
+1CFA 1CFA Zyyy Nand
+1DC0 1DC1 Zinh Grek
+1DF8 1DF8 Zinh Cyrl Latn Syrc
+1DFA 1DFA Zinh Syrc
+202F 202F Mong Latn Phag
+204F 204F Arab Adlm
+205A 205A Geor Glag Hung Orkh Cari Lyci
+205D 205D Grek Hung Mero Cari
+20F0 20F0 Zinh Deva Latn Gran
+2E17 2E17 Copt Latn
+2E30 2E30 Orkh Avst
+2E31 2E31 Geor Hung Cari Lydi Avst Kthi Samr
+2E3C 2E3C Zyyy Dupl
+2E41 2E41 Arab Hung Adlm
+2E43 2E43 Cyrl Glag
+2FF0 2FFF Hani Tang
+3001 3001 Bopo Hani Hang Hira Kana Mong Yiii
+3002 3002 Bopo Hani Hang Hira Kana Mong Yiii Phag
+3003 3003 Bopo Hani Hang Hira Kana
+3006 3006 Zyyy Hani
+3008 3009 Bopo Hani Hang Hira Kana Mong Tibt Yiii
+300A 300B Bopo Hani Hang Hira Kana Mong Tibt Yiii Lisu
+300C 3011 Bopo Hani Hang Hira Kana Yiii
+3013 3013 Bopo Hani Hang Hira Kana
+3014 301B Bopo Hani Hang Hira Kana Yiii
+301C 301F Bopo Hani Hang Hira Kana
+302A 302D Zinh Bopo Hani
+3030 3030 Bopo Hani Hang Hira Kana
+3031 3035 Hira Kana
+3037 3037 Bopo Hani Hang Hira Kana
+303C 303D Hani Hira Kana
+303E 303F Zyyy Hani
+3099 309A Zinh Hira Kana
+309B 309C Hira Kana
+30A0 30A0 Hira Kana
+30FB 30FB Bopo Hani Hang Hira Kana Yiii
+30FC 30FC Hira Kana
+3190 319F Zyyy Hani
+31C0 31E5 Zyyy Hani
+31EF 31EF Hani Tang
+3220 3247 Zyyy Hani
+3280 32B0 Zyyy Hani
+32C0 32CB Zyyy Hani
+32FF 32FF Zyyy Hani
+3358 3370 Zyyy Hani
+337B 337F Zyyy Hani
+33E0 33FE Zyyy Hani
+A66F A66F Cyrl Glag
+A700 A707 Hani Latn
+A830 A832 Deva Gujr Guru Knda Mlym Kthi Sind Shrd Takr Khoj Tirh Mahj Modi Dogr Nand Tutg
+A833 A835 Deva Gujr Guru Knda Kthi Sind Shrd Takr Khoj Tirh Mahj Modi Dogr Nand Tutg
+A836 A837 Deva Gujr Guru Kthi Sind Takr Khoj Tirh Mahj Modi Dogr
+A838 A838 Deva Gujr Guru Kthi Sind Shrd Takr Khoj Tirh Mahj Modi Dogr
+A839 A839 Deva Gujr Guru Kthi Sind Takr Khoj Tirh Mahj Modi Dogr
+A8F1 A8F1 Deva Beng Tutg
+A8F3 A8F3 Deva Taml
+A92E A92E Mymr Latn Kali
+A9CF A9CF Bugi Java
+FD3E FD3F Arab Nkoo
+FDF2 FDF2 Arab Thaa
+FDFD FDFD Arab Thaa
+FE45 FE46 Bopo Hani Hang Hira Kana
+FF61 FF65 Bopo Hani Hang Hira Kana Yiii
+FF70 FF70 Hira Kana
+FF9E FF9F Hira Kana
+10100 10101 Cprt Linb Cpmn
+10102 10102 Cprt Linb
+10107 10133 Cprt Linb Lina
+10137 1013F Cprt Linb
+102E0 102E0 Zinh Arab Copt
+102E1 102FB Arab Copt
+10AF2 10AF2 Mani Ougr
+11301 11301 Gran Taml
+11303 11303 Gran Taml
+1133B 1133B Zinh Taml Gran
+1133C 1133C Gran Taml
+11FD0 11FD1 Taml Gran
+11FD3 11FD3 Taml Gran
+1BCA0 1BCA3 Zyyy Dupl
+1D360 1D371 Zyyy Hani
+1F250 1F251 Zyyy Hani

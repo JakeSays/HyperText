@@ -23,8 +23,9 @@ internal sealed class MarkerTexts
         _styles = new CounterStyles(tree.Definitions, tree.Environment);
     }
 
-    // The text before the first line of a paragraph. The other lines get spaces with the same length. The caller has to do this for all
-    // paragraphs in their order, because the numbers depend on the items before.
+    // The text before the first line of a paragraph. The other lines get spaces with the same
+    // length. The caller has to do this for all paragraphs in their order, because the numbers
+    // depend on the items before.
     public string CreateText(List<ListMarker> items, out string indentation)
     {
         var first = new StringBuilder();

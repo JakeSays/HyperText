@@ -1,9 +1,11 @@
-// CodeGenerator produced this file from html.idl and ElementClasses.txt. Change them and run the tool again.
+// CodeGenerator produced this file from html.idl and ElementClasses.txt. Change them and run the
+// tool again.
 
 namespace HyperText.Dom.Elements;
 
 /// <summary>
-/// A place in a shadow tree that displays children of the host. The event <c>slotchange</c> reports that they changed.
+/// A place in a shadow tree that displays children of the host. The event <c>slotchange</c> reports
+/// that they changed.
 /// </summary>
 public sealed partial class SlotElement : HtmlElement
 {

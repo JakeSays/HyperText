@@ -3,7 +3,9 @@ using System.Collections.Generic;
 
 namespace HyperText.Dom;
 
-/// <summary>A node, or a string that becomes a text node. Both convert to this type on their own.</summary>
+/// <summary>
+/// A node, or a string that becomes a text node. Both convert to this type on their own.
+/// </summary>
 public readonly struct NodeOrText
 {
     /// <summary>The node, or null for a string.</summary>
@@ -40,9 +42,10 @@ public readonly struct NodeOrText
         return new NodeOrText(text);
     }
 
-    // A single node stays at its place. Several nodes lose their parents here, and their children replace fragments.
-    // The standard moves several nodes into a temporary fragment instead. The result is the same tree, but each node would
-    // move twice. As in Chromium, a list can therefore contain a doctype, and after an error the nodes lack a parent.
+    // A single node stays at its place. Several nodes lose their parents here, and their children
+    // replace fragments. The standard moves several nodes into a temporary fragment instead. The
+    // result is the same tree, but each node would move twice. As in Chromium, a list can therefore
+    // contain a doctype, and after an error the nodes lack a parent.
     internal static Node[] Collect(Document document, ReadOnlySpan<NodeOrText> items)
     {
         if (items.Length == 1)

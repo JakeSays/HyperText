@@ -15,7 +15,9 @@ public sealed partial class TableSectionElement
     }
 
     /// <summary>Removes a row.</summary>
-    /// <param name="index">The position among the <see cref="Rows" />, or -1 for the last one, if there is any.</param>
+    /// <param name="index">
+    /// The position among the <see cref="Rows" />, or -1 for the last one, if there is any.
+    /// </param>
     /// <exception cref="DomException">The position is outside of the section.</exception>
     public void DeleteRow(int index)
     {

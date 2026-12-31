@@ -1,15 +1,17 @@
 namespace HyperText.Dom;
 
 /// <summary>
-/// Lets foreach go over all nodes below a container in document order and allocates nothing. The loop must not remove
-/// the current node.
+/// Lets foreach go over all nodes below a container in document order and allocates nothing. The
+/// loop must not remove the current node.
 /// </summary>
 public struct DescendantEnumerator
 {
     private readonly ContainerNode _root;
     private Node? _current;
 
-    /// <summary>The current node. The value is only valid after <see cref="MoveNext" /> returned true.</summary>
+    /// <summary>
+    /// The current node. The value is only valid after <see cref="MoveNext" /> returned true.
+    /// </summary>
     public readonly Node Current => _current!;
 
     internal DescendantEnumerator(ContainerNode root)

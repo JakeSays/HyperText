@@ -10,7 +10,8 @@ using HyperText.Style.Values;
 
 namespace HyperText.Layout.Snapping;
 
-// Moves the content of a box to the right place after a layout, if its style defines areas at which it stops, or an element that is visible first.
+// Moves the content of a box to the right place after a layout, if its style defines areas at which
+// it stops, or an element that is visible first.
 internal static class SnapUpdater
 {
     // The inside of the property "scroll-padding"
@@ -25,8 +26,9 @@ internal static class SnapUpdater
         return visibleArea.Shrink(edges);
     }
 
-    // The state is that of a box with the last position, and the result can have another one. The content of a "fieldset" element does not have its property
-    // "scroll-snap-type", so nothing stops there.
+    // The state is that of a box with the last position, and the result can have another one. The
+    // content of a "fieldset" element does not have its property "scroll-snap-type", so nothing
+    // stops there.
     public static ScrollState Update(BoxFragment fragment, ScrollState state)
     {
         var box = (LayoutBox)fragment.Node;
@@ -74,8 +76,8 @@ internal static class SnapUpdater
             : padding.ToLayoutUnit(length);
     }
 
-    // The first element with "scroll-initial-target" is visible until the user scrolls. Its property "scroll-snap-align" decides where, but with the physical directions, as in
-    // Chrome.
+    // The first element with "scroll-initial-target" is visible until the user scrolls. Its
+    // property "scroll-snap-align" decides where, but with the physical directions, as in Chrome.
     private static PhysicalOffset FindInitialPosition(BoxFragment fragment, SnapAreaCollector collector, ScrollState state)
     {
         var align = collector.InitialTarget!.Style.Scroll.ScrollSnapAlign as CssPairValue;

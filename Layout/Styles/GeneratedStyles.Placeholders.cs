@@ -17,7 +17,8 @@ internal sealed partial class GeneratedStyles
     // Content that is too large starts at the edge, so that its beginning stays visible.
     private static readonly CssPairValue SafeCenter = new(CssKeywordValue.Create(CssValueKeyword.Safe), CssKeywordValue.Create(CssValueKeyword.Center));
 
-    // The style of the box with the small picture and the text in the middle. The colors are transparent, so that they are visible on every background.
+    // The style of the box with the small picture and the text in the middle. The colors are
+    // transparent, so that they are visible on every background.
     public ComputedStyle CreatePlaceholder(ComputedStyle image, bool hasFrame)
     {
         const uint BackgroundColor = 0x1A808080;
@@ -70,7 +71,8 @@ internal sealed partial class GeneratedStyles
         return new ComputedStyle(builder);
     }
 
-    // The style of the alternative text. It ends with an ellipsis after this number of lines, unless the number is null.
+    // The style of the alternative text. It ends with an ellipsis after this number of lines,
+    // unless the number is null.
     public ComputedStyle CreatePlaceholderText(ComputedStyle placeholder, int? lineCount)
     {
         var builder = CreateChild(placeholder, StyleDisplay.FlowRoot);
@@ -86,7 +88,8 @@ internal sealed partial class GeneratedStyles
         return new ComputedStyle(builder);
     }
 
-    // Many messages set the height of their lines to zero around an image, and everything else here is only meant for running text.
+    // Many messages set the height of their lines to zero around an image, and everything else here
+    // is only meant for running text.
     private static void ResetTextLayout(StyleBuilder builder)
     {
         builder.Reset(CssPropertyId.LineHeight);

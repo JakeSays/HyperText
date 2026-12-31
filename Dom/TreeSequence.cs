@@ -2,8 +2,8 @@ using System;
 
 namespace HyperText.Dom;
 
-// Some of the elements in the whole tree that contains a certain element, such as all fields that belong to a form. When
-// the element moves to another tree, the collection follows it.
+// Some of the elements in the whole tree that contains a certain element, such as all fields that
+// belong to a form. When the element moves to another tree, the collection follows it.
 internal sealed class TreeSequence : LiveSequence
 {
     private readonly Func<Element, bool> _isIncluded;

@@ -5,8 +5,8 @@ using HyperText.Css.Values;
 
 namespace HyperText.Style.Values;
 
-// A computed color. It can depend on the color of the text, which is only known for a certain element: a descendant that
-// inherits "currentcolor" can have another one.
+// A computed color. It can depend on the color of the text, which is only known for a certain
+// element: a descendant that inherits "currentcolor" can have another one.
 internal readonly struct StyleColor : IEquatable<StyleColor>
 {
     public static readonly StyleColor Current = new(CssKeywordValue.Create(CssValueKeyword.Currentcolor));

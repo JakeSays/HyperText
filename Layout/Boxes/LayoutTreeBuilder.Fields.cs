@@ -12,7 +12,8 @@ using HyperText.Style.Values;
 
 namespace HyperText.Layout.Boxes;
 
-// Creates the content of form fields. Browsers use hidden elements for this, and style sheets can change some of them.
+// Creates the content of form fields. Browsers use hidden elements for this, and style sheets can
+// change some of them.
 internal sealed partial class LayoutTreeBuilder
 {
     private const string GroupIndent = "    ";
@@ -36,7 +37,7 @@ internal sealed partial class LayoutTreeBuilder
             FieldKind.Text or
             FieldKind.Search or
             FieldKind.Telephone or
-            FieldKind.WebAddress or
+            FieldKind.Uri or
             FieldKind.MailAddress or
             FieldKind.Password or
             FieldKind.Number;
@@ -114,7 +115,7 @@ internal sealed partial class LayoutTreeBuilder
             case FieldKind.Text:
             case FieldKind.Search:
             case FieldKind.Telephone:
-            case FieldKind.WebAddress:
+            case FieldKind.Uri:
             case FieldKind.MailAddress:
             case FieldKind.Password:
             case FieldKind.Number:
@@ -136,7 +137,8 @@ internal sealed partial class LayoutTreeBuilder
         }
     }
 
-    // The theme draws the mark. If the document switches the theme off, it usually draws another one with "::before".
+    // The theme draws the mark. If the document switches the theme off, it usually draws another
+    // one with "::before".
     private void AddCheckMark(InputElement input, ElementStyle style, LayoutBlock box)
     {
         if (style.Style.Rare.ControlAppearance is ControlAppearance.CheckBox or ControlAppearance.RadioButton)
@@ -258,7 +260,8 @@ internal sealed partial class LayoutTreeBuilder
             AddLines(text, editor);
             if (text.EndsWith(LineBreak, StringComparison.Ordinal))
             {
-                // The last break of a text usually does not start another line, but the user goes on typing there.
+                // The last break of a text usually does not start another line, but the user goes
+                // on typing there.
                 editor.Add(new LayoutText(_tree, null, style, LineBreak, LayoutTextKind.LineBreak));
             }
         }
@@ -337,7 +340,8 @@ internal sealed partial class LayoutTreeBuilder
 
         if (select.IsMultiple)
         {
-            // The number of selected options can also appear, and the largest number needs the most room.
+            // The number of selected options can also appear, and the largest number needs the most
+            // room.
             texts.Add(FieldTexts.Insert(_tree.Texts.SeveralOptions, options.Count));
         }
 
@@ -441,7 +445,13 @@ internal sealed partial class LayoutTreeBuilder
         };
         AddPart(input, style, PartNames.SliderContainer, box, container =>
         {
-            ((LayoutBlock)container).Traits = new FieldTraits { HidesBaseline = true };
+            // A style sheet can turn the parts into something else, for example into inline
+            // elements.
+            if (container is LayoutBlock containerBlock)
+            {
+                containerBlock.Traits = new FieldTraits { HidesBaseline = true };
+            }
+
             AddPart(input, style, PartNames.SliderTrack, container, track =>
             {
                 AddPart(input, style, PartNames.SliderThumb, track, thumb =>
@@ -474,7 +484,8 @@ internal sealed partial class LayoutTreeBuilder
         });
     }
 
-    // The theme draws the whole bar. If the document switches the theme off, the parts have colors of their own.
+    // The theme draws the whole bar. If the document switches the theme off, the parts have colors
+    // of their own.
     private void AddProgress(ProgressElement progress, ElementStyle style, LayoutBlock box)
     {
         if (style.Style.Rare.ControlAppearance is ControlAppearance.ProgressBar)

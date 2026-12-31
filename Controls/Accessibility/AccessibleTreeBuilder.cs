@@ -15,8 +15,10 @@ using HyperText.Dom.Svg;
 using HyperText.Layout.Boxes;
 using HyperText.Layout.Formulas;
 using HyperText.Layout.Inline;
+using HyperText.Layout.Links;
 using HyperText.Layout.Lists;
 using HyperText.Layout.Positions;
+using HyperText.Layout.ScrollMarks;
 using HyperText.Layout.Styles;
 using HyperText.Painting.Pages;
 using HyperText.Painting.ScrollMarks;
@@ -24,12 +26,14 @@ using HyperText.Style;
 
 namespace HyperText.Controls.Accessibility;
 
-// Creates the tree for screen readers. It only contains elements that matter to a listener, so most boxes are missing in it.
+// Creates the tree for screen readers. It only contains elements that matter to a listener, so most
+// boxes are missing in it.
 internal sealed class AccessibleTreeBuilder
 {
     private const char LineBreak = '\n';
 
-    // In CSS pixels. Smaller images only count the readers of a message or keep other content apart.
+    // In CSS pixels. Smaller images only count the readers of a message or keep other content
+    // apart.
     private const float MinimumImageSize = 3;
 
     private readonly RenderedPage _page;
@@ -49,7 +53,8 @@ internal sealed class AccessibleTreeBuilder
     private readonly ImmutableArray<TextPiece>.Builder _pieces = ImmutableArray.CreateBuilder<TextPiece>();
     private int _pieceStart;
 
-    // Whether the current text only consists of the number of a list item. The text of the item continues it.
+    // Whether the current text only consists of the number of a list item. The text of the item
+    // continues it.
     private bool _isMarker;
 
     // The element that gets the next one as its child
@@ -133,7 +138,8 @@ internal sealed class AccessibleTreeBuilder
         }
     }
 
-    // Adds a scroll button, a scroll mark, or the group of the marks. The marks work like tabs or like links.
+    // Adds a scroll button, a scroll mark, or the group of the marks. The marks work like tabs or
+    // like links.
     private void VisitScrollPart(StyleTarget part, LayoutNode node, BlockText? block)
     {
         var isGroup = part.PseudoElement is CssPseudoElement.ScrollMarkerGroup;
@@ -200,7 +206,8 @@ internal sealed class AccessibleTreeBuilder
         SeparateBox(node);
     }
 
-    // Numbers and texts of the style belong to the text. Bullets and images do not, unless they have an alternative text.
+    // Numbers and texts of the style belong to the text. Bullets and images do not, unless they
+    // have an alternative text.
     private void VisitGenerated(LayoutNode node, BlockText? block)
     {
         if (node is LayoutText text)
@@ -312,7 +319,8 @@ internal sealed class AccessibleTreeBuilder
         _labels.Add(new LabeledRange(new TextRange(start, _text.Length), label, _labels.Count));
     }
 
-    // What an element contributes to the names around it in place of its content, or null if the content is the best name
+    // What an element contributes to the names around it in place of its content, or null if the
+    // content is the best name
     private static string? FindOuterLabel(Element element, bool hasContent)
     {
         switch (element)
@@ -457,7 +465,8 @@ internal sealed class AccessibleTreeBuilder
         }
     }
 
-    // The alternative text is a part of the text around the image. A map contains the links of an image.
+    // The alternative text is a part of the text around the image. A map contains the links of an
+    // image.
     private void AddImageContent(Element element)
     {
         if (AccessibleNames.FindAlternativeText(element) is { Length: > 0 } text)
@@ -487,7 +496,7 @@ internal sealed class AccessibleTreeBuilder
         }
     }
 
-    // Adds a finished element to its parent, unless it does not tell a listener anything.
+    // Adds a finished element to its parent, unless it is useless for a listener.
     private void Complete(AccessibleElement item, Element element)
     {
         switch (item.Role)
@@ -607,7 +616,8 @@ internal sealed class AccessibleTreeBuilder
         }
     }
 
-    // An empty alternative text marks a decoration. If the text is missing, the listener should know that there is an image.
+    // An empty alternative text marks a decoration. If the text is missing, the listener should
+    // know that there is an image.
     private bool IsImportant(AccessibleElement item, Element element)
     {
         if (item.Children.Count > 0 || AccessibleNames.HasLabel(element))
@@ -628,7 +638,8 @@ internal sealed class AccessibleTreeBuilder
             && area.Height > minimumSize;
     }
 
-    // Whether the text of a label is already the name of its check box, and nothing else is in the label.
+    // Whether the text of a label is already the name of its check box, and nothing else is in the
+    // label.
     private static bool IsRedundant(LabelElement label)
     {
         return label.Control is InputElement { FieldKind: FieldKind.CheckBox or FieldKind.RadioButton } field
@@ -663,7 +674,8 @@ internal sealed class AccessibleTreeBuilder
         SeparateBox(box);
     }
 
-    // Neighbors with the same element around them belong together, even if this element does not have a box.
+    // Neighbors with the same element around them belong together, even if this element does not
+    // have a box.
     private void VisitChildren(Content content, BlockText? block)
     {
         var index = 0;
@@ -688,7 +700,8 @@ internal sealed class AccessibleTreeBuilder
         }
     }
 
-    // The outermost element with "display: contents" between the current element and a box, or null if there is none
+    // The outermost element with "display: contents" between the current element and a box, or null
+    // if there is none
     private Element? FindElementWithoutBox(LayoutNode node)
     {
         if (node is { Source: null } and LayoutContainer { Children: [var first, .. var rest] })
@@ -715,7 +728,8 @@ internal sealed class AccessibleTreeBuilder
             : FindOutermostElementWithoutBox(parent);
     }
 
-    // Neighbors have the same ancestors. The dictionary avoids a very long time for many boxes in many nested elements.
+    // Neighbors have the same ancestors. The dictionary avoids a very long time for many boxes in
+    // many nested elements.
     private Element? FindOutermostElementWithoutBox(Node start)
     {
         if (_outermostContainer != _container)
@@ -803,7 +817,8 @@ internal sealed class AccessibleTreeBuilder
         }
     }
 
-    // A box starts or ends. The number of a list item waits for its text, which can be in another box.
+    // A box starts or ends. The number of a list item waits for its text, which can be in another
+    // box.
     private void EndText()
     {
         if (!_isMarker)
@@ -867,7 +882,8 @@ internal sealed class AccessibleTreeBuilder
 
         public Content(LayoutNode box)
         {
-            // The box of a missing image contains its alternative text, which is a name and not a content.
+            // The box of a missing image contains its alternative text, which is a name and not a
+            // content.
             Box = box;
             Nodes = box is LayoutContainer { Source: not ImageElement } container
                 ? container.Children

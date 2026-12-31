@@ -1,4 +1,5 @@
 using System.Numerics;
+using HyperText.Layout.Scrolling;
 using HyperText.Painting.Pages;
 using HyperText.Style.Selectors;
 
@@ -21,7 +22,8 @@ internal sealed class ScrollbarHit
         _fromPage = fromPage;
     }
 
-    // The place of the mouse along the scroll bar, which can also be outside of it. The point belongs to the page.
+    // The place of the mouse along the scroll bar, which can also be outside of it. The point
+    // belongs to the page.
     public float FindCoordinate(Vector2 point)
     {
         HitPoint.Project(point, _fromPage, out var place);

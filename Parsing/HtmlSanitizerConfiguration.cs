@@ -5,10 +5,12 @@ using HyperText.Dom;
 
 namespace HyperText.Parsing;
 
-/// <summary>The rules of an <see cref="HtmlSanitizer" />, as in the HTML Standard's <c>SanitizerConfig</c>.</summary>
+/// <summary>
+/// The rules of an <see cref="HtmlSanitizer" />, as in the HTML Standard's <c>SanitizerConfig</c>.
+/// </summary>
 /// <remarks>
-/// Elements, attributes and processing instructions each have either a list of allowed ones or a list of removed ones. A
-/// property that is null is not specified.
+/// Elements, attributes and processing instructions each have either a list of allowed ones or a
+/// list of removed ones. A property that is null is not specified.
 /// </remarks>
 public sealed class HtmlSanitizerConfiguration
 {
@@ -37,13 +39,13 @@ public sealed class HtmlSanitizerConfiguration
     public bool? KeepsComments { get; }
 
     /// <summary>
-    /// Whether every attribute stays whose name starts with <c>data-</c>. This is only possible together with
-    /// <see cref="AllowedAttributes" />.
+    /// Whether every attribute stays whose name starts with <c>data-</c>. This is only possible
+    /// together with <see cref="AllowedAttributes" />.
     /// </summary>
     public bool? KeepsDataAttributes { get; }
 
-    /// <summary>Whether links and forms keep addresses that start with <c>javascript:</c>.</summary>
-    public bool? KeepsJavaScriptAddresses { get; }
+    /// <summary>Whether links and forms keep URIs that start with <c>javascript:</c>.</summary>
+    public bool? KeepsJavaScriptUris { get; }
 
     // The standard treats a list with a repeated entry as an error.
     internal bool HasDuplicates
@@ -68,11 +70,19 @@ public sealed class HtmlSanitizerConfiguration
     /// <param name="replacedElements">The elements to remove while their content stays.</param>
     /// <param name="allowedAttributes">The attributes to keep on every element.</param>
     /// <param name="removedAttributes">The attributes to remove from every element.</param>
-    /// <param name="allowedInstructions">The targets of the processing instructions to keep.</param>
-    /// <param name="removedInstructions">The targets of the processing instructions to remove.</param>
+    /// <param name="allowedInstructions">
+    /// The targets of the processing instructions to keep.
+    /// </param>
+    /// <param name="removedInstructions">
+    /// The targets of the processing instructions to remove.
+    /// </param>
     /// <param name="keepsComments">Whether comments stay.</param>
-    /// <param name="keepsDataAttributes">Whether every attribute stays whose name starts with <c>data-</c>.</param>
-    /// <param name="keepsJavaScriptAddresses">Whether addresses stay that start with <c>javascript:</c>.</param>
+    /// <param name="keepsDataAttributes">
+    /// Whether every attribute stays whose name starts with <c>data-</c>.
+    /// </param>
+    /// <param name="keepsJavaScriptUris">
+    /// Whether URIs stay that start with <c>javascript:</c>.
+    /// </param>
     public HtmlSanitizerConfiguration(
         ImmutableList<SanitizerElement>? allowedElements = null,
         ImmutableList<ElementName>? removedElements = null,
@@ -83,7 +93,7 @@ public sealed class HtmlSanitizerConfiguration
         ImmutableList<string>? removedInstructions = null,
         bool? keepsComments = null,
         bool? keepsDataAttributes = null,
-        bool? keepsJavaScriptAddresses = null)
+        bool? keepsJavaScriptUris = null)
     {
         AllowedElements = allowedElements;
         RemovedElements = removedElements;
@@ -94,7 +104,7 @@ public sealed class HtmlSanitizerConfiguration
         RemovedInstructions = removedInstructions;
         KeepsComments = keepsComments;
         KeepsDataAttributes = keepsDataAttributes;
-        KeepsJavaScriptAddresses = keepsJavaScriptAddresses;
+        KeepsJavaScriptUris = keepsJavaScriptUris;
     }
 
     private static bool ContainsDuplicate<TItem>(ImmutableList<TItem>? items)

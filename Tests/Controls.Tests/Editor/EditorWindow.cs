@@ -158,7 +158,8 @@ internal sealed class EditorWindow
         Dispatcher.UIThread.RunJobs();
     }
 
-    // Moves the selection to another place. The first movement starts the drag, and the second one is a part of it.
+    // Moves the selection to another place. The first movement starts the drag, and the second one
+    // is a part of it.
     public void DragSelection(int startX, int startY, int endX, int endY, KeyModifiers modifiers = KeyModifiers.None)
     {
         const int Distance = 5;

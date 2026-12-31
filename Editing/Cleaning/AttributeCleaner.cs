@@ -8,8 +8,8 @@ using HyperText.Style.Images;
 
 namespace HyperText.Editing.Cleaning;
 
-// Copies the attributes that have a meaning in another message, and leaves out everything that could run a script. The attribute "style"
-// is not among them, because the copy gets a new one.
+// Copies the attributes that have a meaning in another message, and leaves out everything that
+// could run a script. The attribute "style" is not among them, because the copy gets a new one.
 internal static class AttributeCleaner
 {
     private const string EventPrefix = "on";
@@ -48,7 +48,8 @@ internal static class AttributeCleaner
                 case HtmlAttribute.Rel when isPlace:
                     break;
                 case HtmlAttribute.Name when isPlace:
-                    // Links to a place in the message find every element by its identifier, but only anchors by their name.
+                    // Links to a place in the message find every element by its identifier, but
+                    // only anchors by their name.
                     if (!source.HasAttribute(HtmlAttribute.Id))
                     {
                         target.SetAttribute(HtmlAttribute.Id, attribute.Value);
@@ -71,9 +72,9 @@ internal static class AttributeCleaner
                 case HtmlAttribute.Longdesc:
                 case HtmlAttribute.Poster:
                 case HtmlAttribute.Src:
-                    if (CompleteAddress(source.Document, attribute.Value) is { } address)
+                    if (CompleteUri(source.Document, attribute.Value) is { } uri)
                     {
-                        target.SetAttribute(name, address);
+                        target.SetAttribute(name, uri);
                     }
 
                     break;
@@ -96,7 +97,7 @@ internal static class AttributeCleaner
         var candidates = new List<string>();
         foreach (var candidate in SourceSetParser.Parse(text))
         {
-            if (CompleteAddress(source.Document, candidate.Address) is not { } address || address.Contains(' '))
+            if (CompleteUri(source.Document, candidate.Uri) is not { } uri || uri.Contains(' '))
             {
                 continue;
             }
@@ -104,7 +105,7 @@ internal static class AttributeCleaner
             var size = candidate.Width is { } width
                 ? $"{width}w"
                 : string.Create(CultureInfo.InvariantCulture, $"{candidate.Density}x");
-            candidates.Add($"{address} {size}");
+            candidates.Add($"{uri} {size}");
         }
 
         if (candidates.Count > 0)
@@ -118,36 +119,37 @@ internal static class AttributeCleaner
         }
     }
 
-    // Whether an anchor is a link. One that does not lead anywhere still prevents links in its content.
-    public static bool HasAddress(AnchorElement link)
+    // Whether an anchor is a link. One that does not lead anywhere still prevents links in its
+    // content.
+    public static bool HasUri(AnchorElement link)
     {
-        return link.GetAttribute(HtmlAttribute.Href) is { } address && CompleteAddress(link.Document, address) is not null;
+        return link.GetAttribute(HtmlAttribute.Href) is { } uri && CompleteUri(link.Document, uri) is not null;
     }
 
-    // An address that does not need the original message, or null if it is a script.
-    public static string? CompleteAddress(Document document, string address)
+    // A URI that does not need the original message, or null if it is a script.
+    public static string? CompleteUri(Document document, string uri)
     {
         const char FragmentStart = '#';
         const string ScriptProtocol = "javascript:";
         const string OldScriptProtocol = "vbscript:";
-        if (address.TrimStart().StartsWith(FragmentStart))
+        if (uri.TrimStart().StartsWith(FragmentStart))
         {
             // A place in the message, which moves along
-            return address;
+            return uri;
         }
 
-        if (document.ResolveAddress(address) is not { } resolvedAddress)
+        if (document.ResolveUri(uri) is not { } resolvedUri)
         {
-            return address;
+            return uri;
         }
 
-        return resolvedAddress.Protocol is ScriptProtocol or OldScriptProtocol
+        return resolvedUri.Protocol is ScriptProtocol or OldScriptProtocol
             ? null
-            : resolvedAddress.Href;
+            : resolvedUri.Href;
     }
 
-    // An original from this editor can contain a quote and a signature of its own. Only those of the new message may be found by their
-    // classes. The result is null if nothing is left.
+    // An original from this editor can contain a quote and a signature of its own. Only those of
+    // the new message may be found by their classes. The result is null if nothing is left.
     private static string? RemoveOwnClasses(string text)
     {
         if (!text.Contains(DocumentParts.QuoteClass, StringComparison.Ordinal) && !text.Contains(DocumentParts.SignatureClass, StringComparison.Ordinal))

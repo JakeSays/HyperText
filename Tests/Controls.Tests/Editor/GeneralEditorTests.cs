@@ -36,7 +36,8 @@ public sealed class GeneralEditorTests
         });
     }
 
-    // In a reply, the user comments on the quote. In all other documents, the user writes the quote.
+    // In a reply, the user comments on the quote. In all other documents, the user writes the
+    // quote.
     [Fact]
     public Task EnterDependsOnEditor()
     {

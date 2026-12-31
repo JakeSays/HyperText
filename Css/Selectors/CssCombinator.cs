@@ -18,8 +18,8 @@ internal enum CssCombinator : byte
     // "~"
     SubsequentSibling,
 
-    // The next kinds do not have a character of their own. A pseudo-element implies them, because it stands for another
-    // element than the rest of its compound.
+    // The next kinds do not have a character of their own. A pseudo-element implies them, because
+    // it stands for another element than the rest of its compound.
 
     // From a host to an element of its shadow tree with a certain "part" attribute.
     Part,
@@ -27,6 +27,7 @@ internal enum CssCombinator : byte
     // From a slot to an element that is assigned to it.
     SlottedElement,
 
-    // From an element to one that the browser itself put inside, such as the placeholder of a text field.
+    // From an element to one that the browser itself put inside, such as the placeholder of a text
+    // field.
     InnerElement,
 }

@@ -12,7 +12,8 @@ internal sealed class OptionSelector
 
     private readonly SelectElement _select;
 
-    // The options that were on before the user pressed the mouse button. Together with the Control key, the others stay as they are.
+    // The options that were on before the user pressed the mouse button. Together with the Control
+    // key, the others stay as they are.
     private HashSet<OptionElement> _initialOptions = [];
 
     // The options after the last event
@@ -23,10 +24,12 @@ internal sealed class OptionSelector
 
     public SelectElement Select => _select;
 
-    // Whether something else has changed the choice since the last event, for example because the user has reset the form.
+    // Whether something else has changed the choice since the last event, for example because the
+    // user has reset the form.
     public bool IsOutdated => !FindSelected().SetEquals(_reportedOptions);
 
-    // Whether the last movement did not choose anything, so that the user can choose the option with the Space key.
+    // Whether the last movement did not choose anything, so that the user can choose the option
+    // with the Space key.
     public bool IsMovingOnly { get; private set; }
 
     // The option that the last action has changed. The next key starts there.
@@ -55,7 +58,8 @@ internal sealed class OptionSelector
         return options;
     }
 
-    // The user presses an option with the mouse. The Shift key extends the choice, and the Control key only changes this option.
+    // The user presses an option with the mouse. The Shift key extends the choice, and the Control
+    // key only changes this option.
     public void Press(OptionElement option, bool extends, bool toggles)
     {
         _initialOptions = FindSelected();
@@ -86,7 +90,8 @@ internal sealed class OptionSelector
         }
     }
 
-    // Goes to another option with the keyboard. The result is false if the key does not have a meaning here.
+    // Goes to another option with the keyboard. The result is false if the key does not have a
+    // meaning here.
     public bool Move(Key key, bool extends, bool movesOnly, int? pageSize)
     {
         var options = FindOptions();

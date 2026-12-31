@@ -8,7 +8,8 @@ using HyperText.Style.Values;
 
 namespace HyperText.Editing.Formats;
 
-// Lines below or through the text. The line of an outer element always stays visible, so an inner one cannot switch it off.
+// Lines below or through the text. The line of an outer element always stays visible, so an inner
+// one cannot switch it off.
 internal sealed class DecorationFormat : CharacterFormat
 {
     private const string On = "on";
@@ -90,7 +91,8 @@ internal sealed class DecorationFormat : CharacterFormat
             StyleText.Set(element, property, rest);
         }
 
-        // The style sheet of the browser underlines links, and a style sheet of a quote can do so with any other element.
+        // The style sheet of the browser underlines links, and a style sheet of a quote can do so
+        // with any other element.
         if (IsSetBy(tree, element) && (isLink || !IsPurpose(element)))
         {
             StyleText.Force(element, ShorthandName, Off, () => !IsSetBy(tree, element));

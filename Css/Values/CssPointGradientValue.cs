@@ -9,8 +9,8 @@ using System.Text;
 
 namespace HyperText.Css.Values;
 
-// The oldest form of a gradient: "-webkit-gradient(linear, 0% 0%, 0% 100%, from(red), to(blue))". It is between two points or
-// between two circles. All numbers are pixels or percentages.
+// The oldest form of a gradient: "-webkit-gradient(linear, 0% 0%, 0% 100%, from(red), to(blue))".
+// It is between two points or between two circles. All numbers are pixels or percentages.
 internal sealed class CssPointGradientValue : CssGradientValue
 {
     public CssValue StartX { get; }

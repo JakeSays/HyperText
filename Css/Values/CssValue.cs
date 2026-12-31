@@ -6,18 +6,20 @@ namespace HyperText.Css.Values;
 // The value of a property, or a part of it. Values never change after the parser created them.
 internal abstract class CssValue
 {
-    // Whether the value means the same everywhere in a document. A font size of "2em" does not. The initial value of a custom
-    // property has to be independent.
+    // Whether the value means the same everywhere in a document. A font size of "2em" does not. The
+    // initial value of a custom property has to be independent.
     public virtual bool IsIndependent => true;
 
-    // Replaces everything that depends on the element. Lengths are in pixels then, but percentages stay as they are, because
-    // only the layout knows what they relate to. The color of the text also stays, so that descendants can inherit the word.
+    // Replaces everything that depends on the element. Lengths are in pixels then, but percentages
+    // stay as they are, because only the layout knows what they relate to. The color of the text
+    // also stays, so that descendants can inherit the word.
     public virtual CssValue Compute(CssValueContext context)
     {
         return this;
     }
 
-    // Whether two computed values mean the same. Different elements often have equal values from different places.
+    // Whether two computed values mean the same. Different elements often have equal values from
+    // different places.
     public static bool AreEqual(CssValue first, CssValue second)
     {
         return ReferenceEquals(first, second) || (first.GetType() == second.GetType() && HasSameContent(first, second));
@@ -46,7 +48,8 @@ internal abstract class CssValue
         return values;
     }
 
-    // Appends the text of the value as the CSS Object Model defines it. The source can look different.
+    // Appends the text of the value as the CSS Object Model defines it. The source can look
+    // different.
     public abstract void AppendTo(StringBuilder output);
 
     public override string ToString()

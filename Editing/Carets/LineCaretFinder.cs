@@ -15,7 +15,8 @@ internal sealed class LineCaretFinder
     private readonly InlineContent _content;
     private readonly LayoutUnit _width;
 
-    // The characters of an item in the text of its block, or null if the caret cannot be there, for example beside generated content
+    // The characters of an item in the text of its block, or null if the caret cannot be there, for
+    // example beside generated content
     private readonly Func<LineItem, TextRange?> _findCharacters;
 
     public LineCaretFinder(FragmentLink box, InlineContent content, LayoutUnit width, Func<LineItem, TextRange?> findCharacters)
@@ -26,7 +27,8 @@ internal sealed class LineCaretFinder
         _findCharacters = findCharacters;
     }
 
-    // Within a line, the caret continues the character before it. This also decides between texts with different directions.
+    // Within a line, the caret continues the character before it. This also decides between texts
+    // with different directions.
     public CaretPlace? Find(int character, bool isLineEnd)
     {
         var lines = _box.Fragment.Lines;
@@ -125,8 +127,8 @@ internal sealed class LineCaretFinder
             : first;
     }
 
-    // At the end of a full line, the caret would be outside of the message. As in Chrome, it covers a part of the last letter there. In a box that scrolls, the line can be longer
-    // than the box.
+    // At the end of a full line, the caret would be outside of the message. As in Chrome, it covers
+    // a part of the last letter there. In a box that scrolls, the line can be longer than the box.
     private static PhysicalRect KeepInside(PhysicalRect rect, BoxFragment box, PhysicalRect line)
     {
         var excess = box.Style.Direction.IsHorizontal

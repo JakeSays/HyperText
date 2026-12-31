@@ -4,7 +4,8 @@ using System.Text;
 
 namespace HyperText.Dom.XPath;
 
-// The functions for text. By the standard, a character is a whole code point and not half of a surrogate pair.
+// The functions for text. By the standard, a character is a whole code point and not half of a
+// surrogate pair.
 internal static class XPathText
 {
     public static int CountCharacters(string text)
@@ -21,7 +22,8 @@ internal static class XPathText
         return count;
     }
 
-    // Leaves one space between the words and nothing around them. Only the white space of XML counts.
+    // Leaves one space between the words and nothing around them. Only the white space of XML
+    // counts.
     public static string NormalizeSpace(string text)
     {
         var words = text.Split([' ', '\t', '\n', '\r'], StringSplitOptions.RemoveEmptyEntries);
@@ -44,8 +46,8 @@ internal static class XPathText
             : text[(index + separator.Length)..];
     }
 
-    // The first character has the position 1. Both numbers can be infinite, negative or not a number, and the end is the
-    // rounded start plus the rounded length.
+    // The first character has the position 1. Both numbers can be infinite, negative or not a
+    // number, and the end is the rounded start plus the rounded length.
     public static string GetSubstring(string text, double start, double length)
     {
         var first = XPathNumbers.Round(start);
@@ -76,8 +78,8 @@ internal static class XPathText
         return output.ToString();
     }
 
-    // Replaces each character by the one at the same position of the other list. If that list is shorter, the character
-    // disappears.
+    // Replaces each character by the one at the same position of the other list. If that list is
+    // shorter, the character disappears.
     public static string Translate(string text, string characters, string replacements)
     {
         var replacementTable = new Dictionary<Rune, Rune?>();

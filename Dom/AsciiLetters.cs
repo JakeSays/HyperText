@@ -2,7 +2,8 @@ using System;
 
 namespace HyperText.Dom;
 
-// HTML only ignores the case of the letters from A to Z. .NET's invariant methods would also change letters such as "É".
+// HTML only ignores the case of the letters from A to Z. .NET's invariant methods would also change
+// letters such as "É".
 internal static class AsciiLetters
 {
     // The difference between "a" and "A".
@@ -22,7 +23,8 @@ internal static class AsciiLetters
             : text;
     }
 
-    // Ascii.EqualsIgnoreCase returns false as soon as it finds any other letter, even if it is the same in both.
+    // Ascii.EqualsIgnoreCase returns false as soon as it finds any other letter, even if it is the
+    // same in both.
     public static bool AreEqualIgnoringCase(string first, string second)
     {
         if (first.Length != second.Length)

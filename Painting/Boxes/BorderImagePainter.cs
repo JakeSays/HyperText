@@ -6,16 +6,16 @@
 using System;
 using System.Numerics;
 using HyperText.Css;
+using HyperText.Layout.Backgrounds;
 using HyperText.Layout.Geometry;
 using HyperText.Layout.Styles;
-using HyperText.Painting.Backgrounds;
 using HyperText.Painting.Display;
-using HyperText.Painting.Geometry;
 using HyperText.Style;
 
 namespace HyperText.Painting.Boxes;
 
-// Draws an image in the place of a border. The corners of the image become the corners of the box, and the sides become longer or repeat.
+// Draws an image in the place of a border. The corners of the image become the corners of the box,
+// and the sides become longer or repeat.
 internal sealed class BorderImagePainter
 {
     private readonly DisplayListBuilder _list;
@@ -41,7 +41,8 @@ internal sealed class BorderImagePainter
             return;
         }
 
-        // The image belongs to a single long line, and each part of the element displays a piece of it.
+        // The image belongs to a single long line, and each part of the element displays a piece of
+        // it.
         list.Save();
         list.Clip(PaintRect.Snap(FindVisibleRect(area, image.FindOutsets(style))));
         Draw(list, style, image, area.PositioningRect, sides);

@@ -31,7 +31,8 @@ internal sealed class GridCell
         ColumnCount = columnCount;
     }
 
-    // Changes how many rows the element covers. This object keeps the old number, because a change of the table needs another grid.
+    // Changes how many rows the element covers. This object keeps the old number, because a change
+    // of the table needs another grid.
     public void SetRowCount(int count)
     {
         // Zero means the rest of the section, however many rows it has.

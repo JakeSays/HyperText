@@ -11,10 +11,12 @@ internal sealed class CssShapeCommand
 {
     public static readonly CssShapeCommand Close = new('Z', null);
 
-    // The letter of the same command in a path. A lowercase one means that the end relates to the start.
+    // The letter of the same command in a path. A lowercase one means that the end relates to the
+    // start.
     public char Letter { get; }
 
-    // The end of the command: a pair, or a single place for a horizontal or vertical line. Only "close" does not have one.
+    // The end of the command: a pair, or a single place for a horizontal or vertical line. Only
+    // "close" does not have one.
     public CssValue? End { get; }
 
     // The points that bend a curve

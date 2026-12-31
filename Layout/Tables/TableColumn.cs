@@ -31,7 +31,8 @@ internal sealed class TableColumn
     // Whether "visibility: collapse" hides the column.
     public bool IsCollapsed { get; }
 
-    // Whether the column only exists because of cells that span several columns. Then, it does not need any width.
+    // Whether the column only exists because of cells that span several columns. Then, it does not
+    // need any width.
     public bool IsMergeable { get; set; }
 
     public bool IsFixed => IsConstrained && Percentage is null && Maximum is not null;

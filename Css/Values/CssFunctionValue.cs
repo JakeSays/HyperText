@@ -36,7 +36,8 @@ internal sealed class CssFunctionValue : CssValue
             : new CssFunctionValue(Name, arguments, Separator);
     }
 
-    // The filters whose argument is a number or a percentage. The computed value always is a number.
+    // The filters whose argument is a number or a percentage. The computed value always is a
+    // number.
     private static bool IsFilterAmount(CssValueKeyword name)
     {
         return name is

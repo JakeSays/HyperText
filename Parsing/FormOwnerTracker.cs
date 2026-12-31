@@ -4,12 +4,12 @@ using HyperText.Dom.Elements;
 
 namespace HyperText.Parsing;
 
-// Connects form fields with the form that is open when they are created. In broken markup, that form is often not an
-// ancestor of the field, for example with <table><form><tr><td><input>.
+// Connects form fields with the form that is open when they are created. In broken markup, that
+// form is often not an ancestor of the field, for example with <table><form><tr><td><input>.
 //
-// The connection ends when the field or the form later moves to another place. The parser moves nodes when it
-// repairs wrongly nested tags. Instead of searching each moved subtree for fields, this class remembers when each node
-// was moved, and compares the times at the end.
+// The connection ends when the field or the form later moves to another place. The parser moves
+// nodes when it repairs wrongly nested tags. Instead of searching each moved subtree for fields,
+// this class remembers when each node was moved, and compares the times at the end.
 internal sealed class FormOwnerTracker
 {
     private readonly List<FormConnection> _connections = [];

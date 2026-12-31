@@ -11,33 +11,36 @@ using HyperText.Css.Values;
 using HyperText.Dom;
 using HyperText.Dom.Elements;
 using HyperText.Dom.Svg;
+using HyperText.Layout.Backgrounds;
+using HyperText.Layout.Borders;
 using HyperText.Layout.Boxes;
 using HyperText.Layout.Fragments;
 using HyperText.Layout.Geometry;
 using HyperText.Layout.Inline;
+using HyperText.Layout.Layers;
+using HyperText.Layout.Planes;
 using HyperText.Layout.Scrolling;
 using HyperText.Layout.Styles;
-using HyperText.Painting.Backgrounds;
+using HyperText.Layout.Svg;
 using HyperText.Painting.Boxes;
 using HyperText.Painting.Effects;
-using HyperText.Painting.Geometry;
-using HyperText.Painting.Layers;
-using HyperText.Painting.Planes;
 using HyperText.Painting.Scrolling;
+using HyperText.Painting.Skia;
 using HyperText.Painting.Svg;
 using HyperText.Style;
 using HyperText.Style.Selectors;
 
 namespace HyperText.Painting.Pages;
 
-// Finds what is at a point of a page, for example under the mouse. The search goes through the page in the order of drawing, and
-// what is drawn last is on top.
+// Finds what is at a point of a page, for example under the mouse. The search goes through the page
+// in the order of drawing, and what is drawn last is on top.
 internal sealed class PageHitTester
 {
     private readonly SvgScene _shapes;
     private readonly LayerCollector _layers = new();
 
-    // The plane of the current layer, and the point in the coordinates of its container, or null if the layer does not share its space
+    // The plane of the current layer, and the point in the coordinates of its container, or null if
+    // the layer does not share its space
     private PlaneTransform _plane = PlaneTransform.Container;
     private HitPoint? _spacePoint;
 
@@ -49,7 +52,8 @@ internal sealed class PageHitTester
         _shapes = shapes;
     }
 
-    // What is at the point, which is in pixels of the screen. Outside of everything else, this is the page itself.
+    // What is at the point, which is in pixels of the screen. Outside of everything else, this is
+    // the page itself.
     public static PageHit Find(RenderedPage page, Vector2 point)
     {
         return new PageHitTester(page.Shapes).FindInLayer(new PaintLayer(page.Root, default, null, null), HitPoint.Create(point), true)
@@ -62,7 +66,8 @@ internal sealed class PageHitTester
         return new PageHitTester(shapes).FindInBoxLayer(new PaintLayer(element.Box, element.Offset, null, null), point, true, false);
     }
 
-    // The point is on the plane of the outer layer, or null if the user looks at the edge of this plane.
+    // The point is on the plane of the outer layer, or null if the user looks at the edge of this
+    // plane.
     private PageHit? FindInLayer(PaintLayer layer, HitPoint? point, bool isPage = false)
     {
         if (!RuntimeHelpers.TryEnsureSufficientExecutionStack())
@@ -142,7 +147,8 @@ internal sealed class PageHitTester
             : null;
     }
 
-    // Boxes that share their space can cover each other in any order. The point is null if the user looks at the edge of the box itself.
+    // Boxes that share their space can cover each other in any order. The point is null if the user
+    // looks at the edge of the box itself.
     private PageHit? FindInSpace(PaintLayer layer, PlaneTransform plane, HitPoint? point)
     {
         PageHit? result = null;
@@ -276,10 +282,11 @@ internal sealed class PageHitTester
             ?? FindInContent(box, offset, point, PaintPhase.BlockBackgrounds);
     }
 
-    // Only the box itself, and not its content. The mouse goes through the rows of a table. An anonymous box belongs to the element around it.
+    // Only the box itself, and not its content. The mouse goes through the rows of a table. An
+    // anonymous box belongs to the element around it.
     private PageHit? FindBox(BoxFragment box, PhysicalOffset offset, HitPoint point)
     {
-        if (!ScrollbarPainter.AreOnTop(box) && FindScrollbar(box, offset, point) is { } scrollbarHit)
+        if (!ScrollbarRules.AreOnTop(box) && FindScrollbar(box, offset, point) is { } scrollbarHit)
         {
             return scrollbarHit;
         }
@@ -301,7 +308,7 @@ internal sealed class PageHitTester
             return null;
         }
 
-        if (box.Node.Source is ImageElement image && ImageMaps.FindArea(image, hit.Point / box.Style.EffectiveZoom) is { } area)
+        if (box.Node.Source is ImageElement image && AreaFinder.Find(image, hit.Point / box.Style.EffectiveZoom) is { } area)
         {
             return hit.WithElement(area, _shapes.Styles.GetStyle(area).Style);
         }
@@ -367,7 +374,7 @@ internal sealed class PageHitTester
             return null;
         }
 
-        if (BoxClips.FindOverflowClip(box, offset) is { } clip && !point.Touches(clip))
+        if (BoxClips.FindOverflowClip(box, offset) is { } clip && !point.Touches(clip.GetArea()))
         {
             return null;
         }
@@ -418,8 +425,8 @@ internal sealed class PageHitTester
             : null;
     }
 
-    // The items are in the order of drawing, so the last one that fits is on top. The container is the node that has the box with
-    // these items.
+    // The items are in the order of drawing, so the last one that fits is on top. The container is
+    // the node that has the box with these items.
     private PageHit? FindInItems(
         BoxFragment block,
         PhysicalOffset offset,
@@ -487,7 +494,8 @@ internal sealed class PageHitTester
         }
     }
 
-    // The empty part of a line belongs to its block, even if the line is outside of it. Boxes behind the block win if there are any.
+    // The empty part of a line belongs to its block, even if the line is outside of it. Boxes
+    // behind the block win if there are any.
     private PageHit? FindLine(BoxFragment block, PhysicalOffset offset, int index, HitPoint point)
     {
         var item = block.Lines[index];
@@ -502,8 +510,8 @@ internal sealed class PageHitTester
             : null;
     }
 
-    // An inline element that lacks a box covers the exact area of its texts, which can be a fraction of a pixel larger. This finds the
-    // innermost of those that start with the item.
+    // An inline element that lacks a box covers the exact area of its texts, which can be a
+    // fraction of a pixel larger. This finds the innermost of those that start with the item.
     private static PageHit? FindElementWithoutBox(
         BoxFragment block,
         PhysicalOffset offset,
@@ -546,7 +554,8 @@ internal sealed class PageHitTester
         return false;
     }
 
-    // Whether a block interrupts an inline element here. Its background is behind all texts, so it does not belong to the area of the element.
+    // Whether a block interrupts an inline element here. Its background is behind all texts, so it
+    // does not belong to the area of the element.
     private static bool IsBlockInInline(LineItem item)
     {
         return item.Node is LayoutBlock { IsBlockInInline: true } || item.Box is { HasOnlyBlock: true };
@@ -588,10 +597,11 @@ internal sealed class PageHitTester
             : null;
     }
 
-    // The mouse goes through the corners of a box if they are round, and through everything outside of a border with another form.
+    // The mouse goes through the corners of a box if they are round, and through everything outside
+    // of a border with another form.
     private static bool IsInsideBorder(ComputedStyle style, PhysicalRect rect, HitPoint point)
     {
-        if (BorderPath.Find(style, rect) is { } path)
+        if (BorderPathPainter.Find(style, rect) is { } path)
         {
             return point.Touches(path.Outer);
         }
@@ -603,7 +613,7 @@ internal sealed class PageHitTester
     {
         for (var clip = clips; clip is not null; clip = clip.Parent)
         {
-            if (!point.Touches(clip.Shape))
+            if (!point.Touches(clip.Clip.GetArea()))
             {
                 return false;
             }

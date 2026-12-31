@@ -6,7 +6,8 @@ internal enum FormulaKind
     // Several parts beside each other
     Row,
 
-    // The same for elements such as "annotation", which do not count as a group. An operator in them is never one for the parts around the element.
+    // The same for elements such as "annotation", which do not count as a group. An operator in
+    // them is never one for the parts around the element.
     OtherRow,
 
     // A text such as a name or a number

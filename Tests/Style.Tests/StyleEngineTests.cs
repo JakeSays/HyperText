@@ -15,11 +15,11 @@ public sealed class StyleEngineTests
     public void HostAddsSheetOfLink()
     {
         using var document = new StyledDocument("<link rel=stylesheet href=a.css><p id=t>x");
-        Assert.Equal(["https://example.com/a.css"], document.Engine.ExternalSheets.MissingAddresses);
+        CheckRequest(document, "a.css", "https://example.com/a.css");
 
         document.Engine.AddExternalSheet("https://example.com/a.css", "p{color:red;background:url(b.png)}");
 
-        Assert.Empty(document.Engine.ExternalSheets.MissingAddresses);
+        Assert.Empty(document.Engine.ExternalSheets.MissingSheets);
         Assert.Equal("rgb(255, 0, 0)", document.GetValue("t", "color"));
         Assert.Equal("url(\"https://example.com/b.png\")", document.GetValue("t", "background-image"));
     }
@@ -30,7 +30,7 @@ public sealed class StyleEngineTests
         using var document = new StyledDocument("<style>@import 'css/a.css' layer(x) screen;p{width:1px}</style><p id=t>x");
         document.Engine.AddExternalSheet("https://example.com/css/a.css", "@import 'b.css';p{color:red;width:2px}");
         Assert.Equal("rgb(255, 0, 0)", document.GetValue("t", "color"));
-        Assert.Equal(["https://example.com/css/b.css"], document.Engine.ExternalSheets.MissingAddresses);
+        CheckRequest(document, "b.css", "https://example.com/css/b.css");
 
         document.Engine.AddExternalSheet("https://example.com/css/b.css", "p{height:3px;color:blue}");
 
@@ -81,7 +81,7 @@ public sealed class StyleEngineTests
         document.Engine.AddExternalSheet("https://example.com/a.css", null);
 
         Assert.Equal("rgb(0, 0, 0)", document.GetValue("t", "color"));
-        Assert.Empty(document.Engine.ExternalSheets.MissingAddresses);
+        Assert.Empty(document.Engine.ExternalSheets.MissingSheets);
     }
 
     [Theory]
@@ -94,7 +94,7 @@ public sealed class StyleEngineTests
     {
         using var document = new StyledDocument(link);
 
-        Assert.Empty(document.Engine.ExternalSheets.MissingAddresses);
+        Assert.Empty(document.Engine.ExternalSheets.MissingSheets);
     }
 
     [Fact]
@@ -126,7 +126,8 @@ public sealed class StyleEngineTests
         Assert.Equal("auto", document.GetValue("t", "height"));
     }
 
-    // Counter styles, animations and fonts of the host also work in the document, unless this defines them itself.
+    // Counter styles, animations and fonts of the host also work in the document, unless this
+    // defines them itself.
     [Fact]
     public void DefinitionsOfHostHaveLessWeight()
     {
@@ -241,5 +242,15 @@ public sealed class StyleEngineTests
         using var document = new StyledDocument("<div style='color:red'>" + string.Concat(Enumerable.Repeat("<div>", 400)) + "<b id=t>x");
 
         Assert.Equal("rgb(255, 0, 0)", document.GetValue("t", "color"));
+    }
+
+    // A single style sheet is missing. The host gets its URI as it is in the document, and the
+    // absolute one.
+    private static void CheckRequest(StyledDocument document, string uri, string resolvedUri)
+    {
+        var (key, request) = Assert.Single(document.Engine.ExternalSheets.MissingSheets);
+        Assert.Equal(resolvedUri, key);
+        Assert.Equal(resolvedUri, request.ResolvedUri);
+        Assert.Equal(uri, request.Uri);
     }
 }

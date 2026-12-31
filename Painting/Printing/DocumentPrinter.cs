@@ -3,9 +3,10 @@ using System.Collections.Immutable;
 using System.Threading;
 using System.Threading.Tasks;
 using HyperText.Dom;
+using HyperText.Fonts;
+using HyperText.Fonts.Web;
+using HyperText.Layout.Loading;
 using HyperText.Layout.Pagination;
-using HyperText.Painting.Fonts;
-using HyperText.Painting.Fonts.Web;
 using HyperText.Painting.Images;
 using HyperText.Painting.Loading;
 using HyperText.Painting.Pages;
@@ -55,7 +56,7 @@ internal sealed class DocumentPrinter : IDisposable
         _renderer.Fonts.IsBlocking = settings.ResourceProvider is null;
         _renderer.Styles.ChangeUserSheet(options.CreateStyleSheet(settings.UserStyleSheet));
         _loader = settings.ResourceProvider is { } provider
-            ? new ResourceLoader(_renderer, provider)
+            ? new ResourceLoader(_renderer, provider.LoadSafely)
             : null;
     }
 
@@ -72,7 +73,8 @@ internal sealed class DocumentPrinter : IDisposable
         _renderer.Styles.ExternalSheets.Copy(sheets);
     }
 
-    // The provider gets its requests on the thread of the caller, and everything else happens in the background.
+    // The provider gets its requests on the thread of the caller, and everything else happens in
+    // the background.
     public async Task<PaginatedDocument> Run(CancellationToken cancellationToken)
     {
         var pages = ImmutableArray<PrintedPage>.Empty;
@@ -107,7 +109,8 @@ internal sealed class DocumentPrinter : IDisposable
         return new PaginatedDocument(pages, outcome);
     }
 
-    // An own document type at the start makes sure that the header does not fill the page like some old documents.
+    // An own document type at the start makes sure that the header does not fill the page like some
+    // old documents.
     private static Document ParseHeader(string header, RenderingLimits limits)
     {
         const string DocumentType = "<!DOCTYPE html>";

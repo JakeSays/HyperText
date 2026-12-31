@@ -3,7 +3,8 @@ using HyperText.Layout.Geometry;
 
 namespace HyperText.Layout.Sizing;
 
-// The height that the content of a box needs. It is usually known already. Otherwise, a function computes it on demand, which can be expensive.
+// The height that the content of a box needs. It is usually known already. Otherwise, a function
+// computes it on demand, which can be expensive.
 internal readonly struct BlockContentSize
 {
     private readonly Func<ContentSizeKind, LayoutUnit>? _measure;

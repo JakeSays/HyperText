@@ -95,7 +95,8 @@ public sealed class HtmlParserTests
         TreeCheck.Run(completeResult.Document);
     }
 
-    // A generated report can leave one element open in every line. With a larger limit, all of it appears.
+    // A generated report can leave one element open in every line. With a larger limit, all of it
+    // appears.
     [Fact]
     public void AMissingEndTagInEveryLineLosesNothingWithALargerLimit()
     {
@@ -144,7 +145,8 @@ public sealed class HtmlParserTests
     [Fact]
     public void CancellationStopsARunningOperation()
     {
-        // Each unknown end tag searches all of the open elements, so the complete operation would last minutes.
+        // Each unknown end tag searches all of the open elements, so the complete operation would
+        // last minutes.
         var markup = "<x><div>" + Repeat("<span>", LargeCount) + Repeat("</x>", 10 * LargeCount);
         using var source = new CancellationTokenSource(TimeSpan.FromMilliseconds(50));
         var result = _unlimitedParser.ParseDocument(markup, source.Token);
@@ -177,7 +179,8 @@ public sealed class HtmlParserTests
         var divs = TreeSearch.FindAll(document, HtmlTag.Div);
         Assert.Equal(DivCount, divs.Count);
 
-        // The <html> and <body> elements count too. With the smallest limit, the elements end up beside <body>.
+        // The <html> and <body> elements count too. With the smallest limit, the elements end up
+        // beside <body>.
         Assert.Equal(Math.Min(maximumTreeDepth + 1L, DivCount + 2L), divs.Max(CountLevels));
     }
 
@@ -258,7 +261,8 @@ public sealed class HtmlParserTests
         Assert.Equal(expected, TreeLog.Describe(result.Fragment));
     }
 
-    // Blink loses the text in this case, because it returns before the last step for the end of the input.
+    // Blink loses the text in this case, because it returns before the last step for the end of the
+    // input.
     [Fact]
     public void AFragmentForColumnsKeepsTextInAnOpenTemplate()
     {

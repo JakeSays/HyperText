@@ -3,7 +3,8 @@ using System.Collections.Immutable;
 
 namespace HyperText.Css.Conditions;
 
-// The features that Chromium 159 supports. An unknown feature makes a condition neither true nor false.
+// The features that Chromium 159 supports. An unknown feature makes a condition neither true nor
+// false.
 internal static class CssMediaFeatures
 {
     private const CssFeatureScopes MediaAndSize = CssFeatureScopes.Media | CssFeatureScopes.Size;
@@ -151,7 +152,8 @@ internal static class CssMediaFeatures
         CssValueKeyword.Y,
     ];
 
-    // The case of the name does not matter. The result is null for an unknown feature, and for one that is not possible here.
+    // The case of the name does not matter. The result is null for an unknown feature, and for one
+    // that is not possible here.
     public static CssMediaFeatureDefinition? Find(ReadOnlySpan<char> name, CssFeatureScopes scope, out CssFeaturePrefix prefix)
     {
         prefix = CssFeaturePrefix.None;

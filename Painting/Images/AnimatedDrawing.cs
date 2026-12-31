@@ -4,8 +4,8 @@ using HyperText.Painting.Display;
 
 namespace HyperText.Painting.Images;
 
-// The drawing of an SVG file for one size. The thread of the user interface replaces the steps while the file moves, and the one that draws the page
-// uses them.
+// The drawing of an SVG file for one size. The thread of the user interface replaces the steps
+// while the file moves, and the one that draws the page uses them.
 internal sealed class AnimatedDrawing
 {
     private readonly Action _notifyAppeared;
@@ -13,7 +13,8 @@ internal sealed class AnimatedDrawing
     // Protects the other fields, because both threads use them.
     private readonly Lock _lock = new();
 
-    // Whether the current steps were drawn at least once. Otherwise, the image is not in the visible part of the window.
+    // Whether the current steps were drawn at least once. Otherwise, the image is not in the
+    // visible part of the window.
     private bool _wasDrawn;
 
     // Whether the animation continues after the next drawing of the image.
@@ -51,7 +52,8 @@ internal sealed class AnimatedDrawing
         return steps;
     }
 
-    // The last argument is false if the caller continues with the next picture after a certain time.
+    // The last argument is false if the caller continues with the next picture after a certain
+    // time.
     public void ChangeSteps(DisplayList steps, bool isWaiting)
     {
         lock (_lock)
@@ -64,7 +66,8 @@ internal sealed class AnimatedDrawing
         IsOutdated = false;
     }
 
-    // Whether the current steps are visible. If they are not, the method follows as soon as this changes.
+    // Whether the current steps are visible. If they are not, the method follows as soon as this
+    // changes.
     public bool CheckVisibility()
     {
         lock (_lock)

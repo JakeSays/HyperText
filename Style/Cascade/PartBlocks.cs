@@ -6,7 +6,8 @@ namespace HyperText.Style.Cascade;
 // The blocks that apply to a part of an element, such as "::before".
 internal sealed class PartBlocks
 {
-    // The part around this one, for example in "::before::marker", or null for a part of the element itself
+    // The part around this one, for example in "::before::marker", or null for a part of the
+    // element itself
     public CssPseudoElement? Owner { get; }
 
     public CssPseudoElement PseudoElement { get; }

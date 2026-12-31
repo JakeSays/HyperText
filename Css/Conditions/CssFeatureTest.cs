@@ -4,7 +4,8 @@ using HyperText.Css.Values;
 
 namespace HyperText.Css.Conditions;
 
-// Compares a feature with up to two values: "width", "min-width: 100px" or "100px < width <= 500px".
+// Compares a feature with up to two values: "width", "min-width: 100px" or "100px < width <=
+// 500px".
 internal sealed class CssFeatureTest : CssCondition
 {
     public CssMediaFeatureDefinition Definition { get; }

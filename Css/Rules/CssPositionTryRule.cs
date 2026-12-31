@@ -4,7 +4,8 @@ using HyperText.Css.Syntax;
 
 namespace HyperText.Css.Rules;
 
-// Another position for an element that does not fit next to its anchor: "@position-try --below { top: anchor(bottom) }".
+// Another position for an element that does not fit next to its anchor: "@position-try --below {
+// top: anchor(bottom) }".
 internal sealed class CssPositionTryRule : CssRule
 {
     public string Name { get; }

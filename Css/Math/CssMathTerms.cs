@@ -37,7 +37,8 @@ internal static class CssMathTerms
         return terms;
     }
 
-    // The terms in the order for the text of a value: the number, the percentage, other units by name, and then the rest.
+    // The terms in the order for the text of a value: the number, the percentage, other units by
+    // name, and then the rest.
     public static List<CssMathTerm> Sort(CssMathOperation root)
     {
         var numbers = new List<CssMathTerm>();
@@ -76,7 +77,8 @@ internal static class CssMathTerms
             : node;
     }
 
-    // An operation with "1px * 1px" inside of it stays together, because the order matters for its type.
+    // An operation with "1px * 1px" inside of it stays together, because the order matters for its
+    // type.
     private static bool CanEnter(CssMathOperation operation, CssMathOperator mathOperator)
     {
         if (operation.HasIntermediate)

@@ -4,7 +4,8 @@ using HyperText.Css.Values;
 
 namespace HyperText.Layout.Grids;
 
-// The property "grid-template-areas". Each area also defines the lines around it, for example "menu-start" and "menu-end".
+// The property "grid-template-areas". Each area also defines the lines around it, for example
+// "menu-start" and "menu-end".
 internal sealed class GridTemplateAreas
 {
     public const string StartSuffix = "-start";

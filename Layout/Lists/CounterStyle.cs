@@ -12,7 +12,8 @@ namespace HyperText.Layout.Lists;
 // Turns the number of a list item or of another counter into its text.
 internal sealed class CounterStyle
 {
-    // The standard demands at least 60 characters. Longer texts use the fallback, so that a page cannot demand endless ones.
+    // The standard demands at least 60 characters. Longer texts use the fallback, so that a page
+    // cannot demand endless ones.
     private const int MaximumLength = 120;
 
     private const string UsualFallback = "decimal";
@@ -63,8 +64,9 @@ internal sealed class CounterStyle
         Suffix = " ";
     }
 
-    // A rule of a style sheet. Everything that the rule does not have comes from the style that it extends. The context is for calculations
-    // with lengths, which are not in the predefined styles.
+    // A rule of a style sheet. Everything that the rule does not have comes from the style that it
+    // extends. The context is for calculations with lengths, which are not in the predefined
+    // styles.
     public CounterStyle(
         CssDescriptorRule rule,
         CounterStyle? extended,

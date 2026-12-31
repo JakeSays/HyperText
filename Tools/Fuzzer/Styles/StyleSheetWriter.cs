@@ -96,7 +96,7 @@ internal sealed class StyleSheetWriter
                     _output.Append(' ');
                 }
 
-                CssTextFormat.AppendString(_output, namespaceRule.Address);
+                CssTextFormat.AppendString(_output, namespaceRule.Uri);
                 _output.Append(';');
                 break;
             case CssKeyframesRule keyframes:
@@ -148,7 +148,7 @@ internal sealed class StyleSheetWriter
 
     private void AppendImport(CssImportRule rule)
     {
-        _output.Append("@import ").Append(rule.Address);
+        _output.Append("@import ").Append(rule.Url);
         if (rule.Layer is { } layer)
         {
             var name = layer.Length == 0

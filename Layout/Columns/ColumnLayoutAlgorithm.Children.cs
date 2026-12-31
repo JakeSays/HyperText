@@ -21,7 +21,8 @@ internal sealed partial class ColumnLayoutAlgorithm
     // Returns false if the page ends at a bad place, and an earlier one is better.
     private bool LayoutChildren()
     {
-        // Here, the property "margin-trim" is only for elements with "column-span: all". The columns do the same for the rest, because margins stay inside of them.
+        // Here, the property "margin-trim" is only for elements with "column-span: all". The
+        // columns do the same for the rest, because margins stay inside of them.
         var margins = new MarginStrut { TrimsMargins = _style.TrimsStartMargins };
         var parts = new ColumnPartIterator(_content, _token);
         while (!parts.IsFinished)
@@ -94,13 +95,15 @@ internal sealed partial class ColumnLayoutAlgorithm
 
         if (parts.IsFinished && !breaks.HasInflowBreakInside)
         {
-            // The element can still be higher than its content, and then only its empty rest continues.
+            // The element can still be higher than its content, and then only its empty rest
+            // continues.
             breaks.HasSeenAllChildren = true;
             _intrinsicBlockSize += margins.Sum;
             return true;
         }
 
-        // The rest of the page belongs to the element, and everything else has to continue on the next one.
+        // The rest of the page belongs to the element, and everything else has to continue on the
+        // next one.
         _intrinsicBlockSize = LayoutUnit.Max(_intrinsicBlockSize, BoxBreaks.GetSpaceLeft(_builder, true));
         while (!parts.IsFinished)
         {
@@ -119,8 +122,9 @@ internal sealed partial class ColumnLayoutAlgorithm
         return true;
     }
 
-    // Lays out columns until the end of the content, or until an element with "column-span: all" interrupts them. If they can continue below, this
-    // results in several lines. The result is null if the page ends before the first one.
+    // Lays out columns until the end of the content, or until an element with "column-span: all"
+    // interrupts them. If they can continue below, this results in several lines. The result is
+    // null if the page ends before the first one.
     private LayoutResult? LayoutLines(BlockBreakToken? token, ref MarginStrut margins)
     {
         LayoutResult? result = null;
@@ -128,7 +132,8 @@ internal sealed partial class ColumnLayoutAlgorithm
         var isFirst = true;
         do
         {
-            // The columns can turn out to be empty. Then the margins of the elements before and after them still collapse.
+            // The columns can turn out to be empty. Then the margins of the elements before and
+            // after them still collapse.
             var offset = _intrinsicBlockSize + margins.Sum;
             if (isFirst)
             {
@@ -199,7 +204,8 @@ internal sealed partial class ColumnLayoutAlgorithm
         var blockSize = result.Fragment.GetSize(_space.Direction).Block;
         if (IsWithinRow(offset) && GetRemainingRowSize(_intrinsicBlockSize) < margins.Sum + blockSize)
         {
-            // The rest of the row is not high enough. In a whole row, the element can still hang over the end.
+            // The rest of the row is not high enough. In a whole row, the element can still hang
+            // over the end.
             _intrinsicBlockSize += GetRemainingRowSize(_intrinsicBlockSize);
             _gaps?.AddRowGap(_intrinsicBlockSize);
             _intrinsicBlockSize += _columns.RowGap;
@@ -289,7 +295,8 @@ internal sealed partial class ColumnLayoutAlgorithm
         _builder.Size = new LogicalSize(_builder.Size.Inline, LayoutUnit.Max(_builder.Size.Block, size.Block));
     }
 
-    // The first baseline is that of the highest first line, and the last one is that of the lowest last line.
+    // The first baseline is that of the highest first line, and the last one is that of the lowest
+    // last line.
     private void PropagateBaselines(BoxFragment child, LayoutUnit offset)
     {
         _builder.UsesLastBaseline = true;

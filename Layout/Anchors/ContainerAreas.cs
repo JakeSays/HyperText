@@ -2,7 +2,8 @@ using HyperText.Layout.Geometry;
 
 namespace HyperText.Layout.Anchors;
 
-// The areas of a container for an absolute box. If the container can scroll, a box with an anchor can use all of its content.
+// The areas of a container for an absolute box. If the container can scroll, a box with an anchor
+// can use all of its content.
 internal readonly struct ContainerAreas
 {
     // The area that the position relates to. In a grid, it can be a part of the container.

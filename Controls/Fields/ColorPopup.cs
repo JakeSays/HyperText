@@ -215,7 +215,8 @@ internal sealed class ColorPopup
             return;
         }
 
-        // The box also reports the text of this class, and only later. This must not replace a color that is more precise than its number.
+        // The box also reports the text of this class, and only later. This must not replace a
+        // color that is more precise than its number.
         var value = Format(Parse($"#{digits}"));
         if (value != Format(Parse(Value)))
         {

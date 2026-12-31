@@ -5,8 +5,8 @@
 
 using System;
 using System.Numerics;
+using HyperText.Layout.Geometry;
 using HyperText.Painting.Display;
-using HyperText.Painting.Geometry;
 
 namespace HyperText.Painting.Forms;
 

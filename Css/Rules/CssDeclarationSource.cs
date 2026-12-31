@@ -6,7 +6,8 @@ using HyperText.Css.Values;
 
 namespace HyperText.Css.Rules;
 
-// A valid declaration together with its place in the text. Only applications that change rules need the places.
+// A valid declaration together with its place in the text. Only applications that change rules need
+// the places.
 internal sealed class CssDeclarationSource
 {
     // From the name to the end of the value. White space and comments can follow at the end.
@@ -15,7 +16,8 @@ internal sealed class CssDeclarationSource
     // The usual name of the property, the shorthand or the descriptor
     public string Name { get; }
 
-    // The properties with their values. There are several for a shorthand, and none for a descriptor.
+    // The properties with their values. There are several for a shorthand, and none for a
+    // descriptor.
     public ImmutableArray<CssDeclaration> Properties { get; }
 
     // The value of a descriptor, or null for properties
@@ -46,7 +48,8 @@ internal sealed class CssDeclarationSource
         DescriptorValue = descriptorValue;
     }
 
-    // The parser uses the word "initial" for some parts that a shorthand does not contain. In the text itself, it can only be the whole value.
+    // The parser uses the word "initial" for some parts that a shorthand does not contain. In the
+    // text itself, it can only be the whole value.
     private static ImmutableArray<CssDeclaration> ReplaceMissingParts(ImmutableArray<CssDeclaration> properties)
     {
         if (properties.All(IsInitial))

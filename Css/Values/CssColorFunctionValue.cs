@@ -12,8 +12,8 @@ using HyperText.Css.Syntax;
 
 namespace HyperText.Css.Values;
 
-// A color with calculations that depend on the element, such as "rgb(calc(1em / 1px) 0 0)", or with the channels of another
-// color, such as "rgb(from red g r b)".
+// A color with calculations that depend on the element, such as "rgb(calc(1em / 1px) 0 0)", or with
+// the channels of another color, such as "rgb(from red g r b)".
 internal sealed class CssColorFunctionValue : CssValue
 {
     private const double PercentagesPerNumber = 100;
@@ -23,7 +23,8 @@ internal sealed class CssColorFunctionValue : CssValue
     // The other color, if there is one.
     public CssValue? Origin { get; }
 
-    // The word "none" stands for a missing channel. A percentage is relative to the scale of the space.
+    // The word "none" stands for a missing channel. A percentage is relative to the scale of the
+    // space.
     public ImmutableArray<CssValue> Channels { get; }
 
     // If this is null, the color is opaque, or it has the same value as the other color.
@@ -87,7 +88,8 @@ internal sealed class CssColorFunctionValue : CssValue
         output.Append(')');
     }
 
-    // A known percentage appears as a number, and every known number is within the limits of the channel.
+    // A known percentage appears as a number, and every known number is within the limits of the
+    // channel.
     private void AppendChannel(StringBuilder output, int index)
     {
         var channel = Channels[index];

@@ -5,7 +5,8 @@ namespace HyperText.Painting.Tests.Boxes;
 
 public sealed class FirstLineDrawingTests
 {
-    // The background is behind the letters of the first line, and not in the space that the height of the line adds above and below them.
+    // The background is behind the letters of the first line, and not in the space that the height
+    // of the line adds above and below them.
     [Fact]
     public void BackgroundIsOnlyBehindLetters()
     {
@@ -26,7 +27,8 @@ public sealed class FirstLineDrawingTests
         Assert.Equal("bbrrbb--", page.DescribeRow(1, 8));
     }
 
-    // Only the padding defines the size, because "width" and "height" do not have an effect on a letter.
+    // Only the padding defines the size, because "width" and "height" do not have an effect on a
+    // letter.
     [Fact]
     public void FloatingLetterHasItsOwnBox()
     {
@@ -38,7 +40,8 @@ public sealed class FirstLineDrawingTests
         Assert.Equal("------", page.DescribeRow(3, 6));
     }
 
-    // The background of a trimmed element is smaller, but the lines at its text stay where they are.
+    // The background of a trimmed element is smaller, but the lines at its text stay where they
+    // are.
     [Fact]
     public void TrimmedBoxKeepsUnderline()
     {

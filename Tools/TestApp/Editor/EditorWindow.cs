@@ -68,7 +68,7 @@ internal sealed class EditorWindow : Window
         Content = CreateContent();
         AddHandler(KeyDownEvent, OnShortcut, RoutingStrategies.Tunnel);
         _editor.StateChanged += (_, _) => DescribeState();
-        _editor.LinkActivated += (_, e) => _status.Text = $"Link: {e.Address}";
+        _editor.LinkActivated += (_, e) => _status.Text = $"Link: {e.Uri}";
         _editor.FilesReceived += async (_, e) => await Attach(e.Items);
         _attachmentButton.Click += (_, _) =>
         {
@@ -97,7 +97,7 @@ internal sealed class EditorWindow : Window
         {
             case EditorPurpose.Edit:
                 _subject.Text = message.Title;
-                await _editor.Load(message.Markup, message.Address);
+                await _editor.Load(message.Markup, message.Uri);
                 break;
             case EditorPurpose.Reply:
                 _to.Text = message.Mail is null
@@ -107,14 +107,14 @@ internal sealed class EditorWindow : Window
                 var replyIntroduction = message.Mail is null
                     ? ""
                     : MessageHeaders.CreateReplyIntroduction(message.Mail);
-                await _editor.StartReply(message.Markup, replyIntroduction, message.Address);
+                await _editor.StartReply(message.Markup, replyIntroduction, message.Uri);
                 break;
             case EditorPurpose.Forward:
                 _subject.Text = MessageHeaders.CreateForwardSubject(message.Title);
                 var forwardIntroduction = message.Mail is null
                     ? ""
                     : MessageHeaders.CreateForwardIntroduction(message.Mail);
-                await _editor.StartForward(message.Markup, forwardIntroduction, message.Address);
+                await _editor.StartForward(message.Markup, forwardIntroduction, message.Uri);
                 break;
             default:
                 throw new ArgumentOutOfRangeException(nameof(purpose), purpose, "The purpose is not defined.");

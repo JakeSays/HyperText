@@ -4,7 +4,8 @@
     </PropertyGroup>
 
     <ItemGroup>
-        <!-- Avalonia 12 uses these versions of Skia and HarfBuzz, and both have to be the same in the whole application. -->
+        <!-- Avalonia 12 uses these versions of Skia and HarfBuzz, and both have to be the same in
+             the whole application. -->
         <PackageVersion Include="Avalonia" Version="12.2.2" />
         <PackageVersion Include="Avalonia.Desktop" Version="12.2.2" />
         <PackageVersion Include="Avalonia.HarfBuzz" Version="12.2.2" />

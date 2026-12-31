@@ -8,17 +8,20 @@ using HyperText.Css.Values;
 
 namespace HyperText.Style.Animations.Timelines;
 
-// Starts animations when the scroll position enters a range, as in the property "timeline-trigger". Other animations of the page refer to its name.
+// Starts animations when the scroll position enters a range, as in the property "timeline-trigger".
+// Other animations of the page refer to its name.
 internal sealed class TimelineTrigger
 {
     private const float FullPercentage = 100;
 
-    // The smallest distance that the layout knows. Smaller ones only come from the calculations here.
+    // The smallest distance that the layout knows. Smaller ones only come from the calculations
+    // here.
     private const double Tolerance = 1.0 / 64;
 
     public TriggerStatus Status { get; private set; }
 
-    // Finds out whether the scroll position has entered the range or left it. The number is the place of the trigger in the lists of its element.
+    // Finds out whether the scroll position has entered the range or left it. The number is the
+    // place of the trigger in the lists of its element.
     public void Update(ComputedStyle style, int index, TimelineState? state)
     {
         if (state is not { } timeline)
@@ -58,7 +61,8 @@ internal sealed class TimelineTrigger
         return MotionValues.FindItem(value, index) is null or CssKeywordValue { Keyword: CssValueKeyword.Auto };
     }
 
-    // The scroll position for a boundary. The start or the end of the timeline replaces the word "normal".
+    // The scroll position for a boundary. The start or the end of the timeline replaces the word
+    // "normal".
     private static double FindPosition(CssValue value, int index, float usualPercentage, TimelineState timeline)
     {
         var progress = TimelineBoundary.Create(MotionValues.FindItem(value, index), usualPercentage) is { } boundary

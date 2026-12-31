@@ -3,8 +3,8 @@ using HyperText.Dom.CustomElements;
 
 namespace HyperText.Dom;
 
-// Reading and changing attributes. A name in the form of a string means the name in the markup, and HTML ignores its
-// case. A name object and a value of HtmlAttribute mean exactly one attribute.
+// Reading and changing attributes. A name in the form of a string means the name in the markup, and
+// HTML ignores its case. A name object and a value of HtmlAttribute mean exactly one attribute.
 public partial class Element
 {
     /// <summary>The value of the <c>id</c> attribute, or an empty string.</summary>
@@ -21,7 +21,10 @@ public partial class Element
         set => SetAttribute(HtmlAttribute.Class, value);
     }
 
-    /// <summary>The value of the <c>slot</c> attribute, which means a place in a shadow tree, or an empty string.</summary>
+    /// <summary>
+    /// The value of the <c>slot</c> attribute, which means a place in a shadow tree, or an empty
+    /// string.
+    /// </summary>
     public string SlotName
     {
         get => GetAttribute(HtmlAttribute.Slot) ?? "";
@@ -31,7 +34,10 @@ public partial class Element
     /// <summary>A live view of the words in the <c>class</c> attribute.</summary>
     public TokenList ClassList => new(this, HtmlAttributeNames.Class);
 
-    /// <summary>A live view of the words in the <c>part</c> attribute, which styles outside of a shadow tree can use.</summary>
+    /// <summary>
+    /// A live view of the words in the <c>part</c> attribute, which styles outside of a shadow tree
+    /// can use.
+    /// </summary>
     public TokenList PartList => new(this, HtmlAttributeNames.Part);
 
     /// <summary>A live view of the attributes whose name starts with <c>data-</c>.</summary>
@@ -55,7 +61,9 @@ public partial class Element
     }
 
     /// <summary>Finds the value of an attribute by its name.</summary>
-    /// <param name="name">The name, as <see cref="Document.GetAttributeName(System.ReadOnlySpan{char})" /> returns it.</param>
+    /// <param name="name">
+    /// The name, as <see cref="Document.GetAttributeName(System.ReadOnlySpan{char})" /> returns it.
+    /// </param>
     /// <returns>The value, or null if the element lacks the attribute.</returns>
     public string? GetAttribute(AttributeName name)
     {
@@ -73,12 +81,12 @@ public partial class Element
     }
 
     /// <summary>Finds the value of an attribute in a namespace.</summary>
-    /// <param name="namespaceAddress">The address of the namespace, or null.</param>
+    /// <param name="namespaceUri">The URI of the namespace, or null.</param>
     /// <param name="localName">The unprefixed name. Upper and lower case are different.</param>
     /// <returns>The value, or null if the element lacks the attribute.</returns>
-    public string? GetAttributeWithNamespace(string? namespaceAddress, string localName)
+    public string? GetAttributeWithNamespace(string? namespaceUri, string localName)
     {
-        return FindAttributeName(namespaceAddress, localName) is { } name
+        return FindAttributeName(namespaceUri, localName) is { } name
             ? Attributes.GetValue(name)
             : null;
     }
@@ -108,12 +116,12 @@ public partial class Element
     }
 
     /// <summary>Checks whether the element has an attribute in a namespace.</summary>
-    /// <param name="namespaceAddress">The address of the namespace, or null.</param>
+    /// <param name="namespaceUri">The URI of the namespace, or null.</param>
     /// <param name="localName">The unprefixed name. Upper and lower case are different.</param>
     /// <returns>True if the attribute is there.</returns>
-    public bool HasAttributeWithNamespace(string? namespaceAddress, string localName)
+    public bool HasAttributeWithNamespace(string? namespaceUri, string localName)
     {
-        return FindAttributeName(namespaceAddress, localName) is not null;
+        return FindAttributeName(namespaceUri, localName) is not null;
     }
 
     /// <summary>Adds an attribute that HTML defines, or changes its value.</summary>
@@ -125,7 +133,9 @@ public partial class Element
     }
 
     /// <summary>Adds an attribute or changes its value.</summary>
-    /// <param name="name">The name. If the attribute exists with another prefix, that one stays.</param>
+    /// <param name="name">
+    /// The name. If the attribute exists with another prefix, that one stays.
+    /// </param>
     /// <param name="value">The value.</param>
     public void SetAttribute(AttributeName name, string value)
     {
@@ -144,13 +154,15 @@ public partial class Element
     }
 
     /// <summary>Adds an attribute in a namespace or changes its value.</summary>
-    /// <param name="namespaceAddress">The address of the namespace, or null.</param>
+    /// <param name="namespaceUri">The URI of the namespace, or null.</param>
     /// <param name="qualifiedName">The name with its prefix, if it has one.</param>
     /// <param name="value">The value.</param>
-    /// <exception cref="DomException">The name is not valid or does not fit the namespace.</exception>
-    public void SetAttributeWithNamespace(string? namespaceAddress, string qualifiedName, string value)
+    /// <exception cref="DomException">
+    /// The name is not valid or does not fit the namespace.
+    /// </exception>
+    public void SetAttributeWithNamespace(string? namespaceUri, string qualifiedName, string value)
     {
-        SetAttribute(Document.GetAttributeName(namespaceAddress, qualifiedName), value);
+        SetAttribute(Document.GetAttributeName(namespaceUri, qualifiedName), value);
     }
 
     /// <summary>Removes an attribute that HTML defines.</summary>
@@ -182,11 +194,11 @@ public partial class Element
     }
 
     /// <summary>Removes an attribute in a namespace.</summary>
-    /// <param name="namespaceAddress">The address of the namespace, or null.</param>
+    /// <param name="namespaceUri">The URI of the namespace, or null.</param>
     /// <param name="localName">The unprefixed name. Upper and lower case are different.</param>
-    public void RemoveAttributeWithNamespace(string? namespaceAddress, string localName)
+    public void RemoveAttributeWithNamespace(string? namespaceUri, string localName)
     {
-        if (FindAttributeName(namespaceAddress, localName) is { } name)
+        if (FindAttributeName(namespaceUri, localName) is { } name)
         {
             RemoveAttribute(name);
         }
@@ -194,7 +206,9 @@ public partial class Element
 
     /// <summary>Adds an empty attribute, or removes it if it is there.</summary>
     /// <param name="qualifiedName">The name as it is in the markup.</param>
-    /// <param name="isPresent">Whether the attribute is there at the end, or null for the opposite of now.</param>
+    /// <param name="isPresent">
+    /// Whether the attribute is there at the end, or null for the opposite of now.
+    /// </param>
     /// <returns>True if the attribute is there now.</returns>
     /// <exception cref="DomException">The name is not valid.</exception>
     public bool ToggleAttribute(string qualifiedName, bool? isPresent = null)
@@ -217,7 +231,9 @@ public partial class Element
 
     /// <summary>Returns an attribute in the form of a node.</summary>
     /// <param name="qualifiedName">The name with its prefix, as it is in the markup.</param>
-    /// <returns>The node, which is the same for each call, or null if the element lacks the attribute.</returns>
+    /// <returns>
+    /// The node, which is the same for each call, or null if the element lacks the attribute.
+    /// </returns>
     public AttributeNode? GetAttributeNode(string qualifiedName)
     {
         return FindAttributeName(qualifiedName) is { } name
@@ -227,7 +243,9 @@ public partial class Element
 
     /// <summary>Returns an attribute in the form of a node.</summary>
     /// <param name="name">The name.</param>
-    /// <returns>The node, which is the same for each call, or null if the element lacks the attribute.</returns>
+    /// <returns>
+    /// The node, which is the same for each call, or null if the element lacks the attribute.
+    /// </returns>
     public AttributeNode? GetAttributeNode(AttributeName name)
     {
         if (FindAttributeNode(name) is { } existing)
@@ -248,17 +266,21 @@ public partial class Element
     }
 
     /// <summary>Returns an attribute in a namespace in the form of a node.</summary>
-    /// <param name="namespaceAddress">The address of the namespace, or null.</param>
+    /// <param name="namespaceUri">The URI of the namespace, or null.</param>
     /// <param name="localName">The unprefixed name. Upper and lower case are different.</param>
-    /// <returns>The node, which is the same for each call, or null if the element lacks the attribute.</returns>
-    public AttributeNode? GetAttributeNodeWithNamespace(string? namespaceAddress, string localName)
+    /// <returns>
+    /// The node, which is the same for each call, or null if the element lacks the attribute.
+    /// </returns>
+    public AttributeNode? GetAttributeNodeWithNamespace(string? namespaceUri, string localName)
     {
-        return FindAttributeName(namespaceAddress, localName) is { } name
+        return FindAttributeName(namespaceUri, localName) is { } name
             ? GetAttributeNode(name)
             : null;
     }
 
-    /// <summary>Adds an attribute, in place of the one with the same name if there is one.</summary>
+    /// <summary>
+    /// Adds an attribute, in place of the one with the same name if there is one.
+    /// </summary>
     /// <param name="attribute">The attribute, which must not belong to another element.</param>
     /// <returns>The former attribute, or null.</returns>
     /// <exception cref="DomException">The attribute belongs to another element.</exception>
@@ -303,7 +325,8 @@ public partial class Element
         return attribute;
     }
 
-    // Reverses a change of a single attribute, so that the element has exactly the same attributes as before in the same order.
+    // Reverses a change of a single attribute, so that the element has exactly the same attributes
+    // as before in the same order.
     internal void RestoreAttributes(AttributeSet attributes)
     {
         Document.RequireChangeable();
@@ -343,8 +366,8 @@ public partial class Element
         }
     }
 
-    // For elements whose state depends on an attribute. The method can change other attributes, because the observers know
-    // this change already.
+    // For elements whose state depends on an attribute. The method can change other attributes,
+    // because the observers know this change already.
     private protected virtual void UpdateAfterAttributeChange(AttributeName name, string? oldValue)
     {
         if (name.Attribute is HtmlAttribute.Nonce && _extras is not null)
@@ -401,14 +424,14 @@ public partial class Element
         return Attributes.FindName(name);
     }
 
-    private AttributeName? FindAttributeName(string? namespaceAddress, string localName)
+    private AttributeName? FindAttributeName(string? namespaceUri, string localName)
     {
-        var address = namespaceAddress is ""
+        var uri = namespaceUri is ""
             ? null
-            : namespaceAddress;
+            : namespaceUri;
         foreach (var attribute in Attributes.Entries)
         {
-            if (attribute.Name.LocalName == localName && attribute.Name.NamespaceAddress == address)
+            if (attribute.Name.LocalName == localName && attribute.Name.NamespaceUri == uri)
             {
                 return attribute.Name;
             }

@@ -5,7 +5,8 @@ using HyperText.Style;
 
 namespace HyperText.Layout.Tests;
 
-// The font Ahem as a font for formulas. It lacks a table with sizes for them, and each operator has only one form.
+// The font Ahem as a font for formulas. It lacks a table with sizes for them, and each operator has
+// only one form.
 internal sealed class AhemFormulaFont : FormulaFont
 {
     // The font file contains this thickness for a line below the text.

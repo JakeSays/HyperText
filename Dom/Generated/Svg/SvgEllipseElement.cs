@@ -1,4 +1,5 @@
-// CodeGenerator produced this file from SVG.idl and ElementClasses.txt. Change them and run the tool again.
+// CodeGenerator produced this file from SVG.idl and ElementClasses.txt. Change them and run the
+// tool again.
 
 namespace HyperText.Dom.Svg;
 
@@ -6,7 +7,8 @@ namespace HyperText.Dom.Svg;
 public sealed partial class SvgEllipseElement : SvgGeometryElement
 {
     /// <summary>
-    /// The length in the <c>cx</c> attribute. If this is missing or not valid, the value is <c>0</c>.
+    /// The length in the <c>cx</c> attribute. If this is missing or not valid, the value is
+    /// <c>0</c>.
     /// </summary>
     public SvgLength CenterX
     {
@@ -15,7 +17,8 @@ public sealed partial class SvgEllipseElement : SvgGeometryElement
     }
 
     /// <summary>
-    /// The length in the <c>cy</c> attribute. If this is missing or not valid, the value is <c>0</c>.
+    /// The length in the <c>cy</c> attribute. If this is missing or not valid, the value is
+    /// <c>0</c>.
     /// </summary>
     public SvgLength CenterY
     {
@@ -24,7 +27,8 @@ public sealed partial class SvgEllipseElement : SvgGeometryElement
     }
 
     /// <summary>
-    /// The length in the <c>rx</c> attribute. If this is missing or not valid, the value is <c>0</c>.
+    /// The length in the <c>rx</c> attribute. If this is missing or not valid, the value is
+    /// <c>0</c>.
     /// </summary>
     public SvgLength RadiusX
     {
@@ -33,7 +37,8 @@ public sealed partial class SvgEllipseElement : SvgGeometryElement
     }
 
     /// <summary>
-    /// The length in the <c>ry</c> attribute. If this is missing or not valid, the value is <c>0</c>.
+    /// The length in the <c>ry</c> attribute. If this is missing or not valid, the value is
+    /// <c>0</c>.
     /// </summary>
     public SvgLength RadiusY
     {

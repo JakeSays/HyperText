@@ -5,8 +5,8 @@ using System.Text;
 
 namespace HyperText.Parsing.Tests;
 
-// Reads the tree construction format of html5lib: sections that start with a line such as "#data", and an empty line
-// between two cases.
+// Reads the tree construction format of html5lib: sections that start with a line such as "#data",
+// and an empty line between two cases.
 internal static class TreeTestFile
 {
     private const string DescriptionSection = "description";

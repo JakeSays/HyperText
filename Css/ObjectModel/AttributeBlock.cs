@@ -5,7 +5,8 @@ using HyperText.Dom;
 
 namespace HyperText.Css.ObjectModel;
 
-// The declarations of a "style" attribute. The attribute always contains the current text, so there is nothing to update.
+// The declarations of a "style" attribute. The attribute always contains the current text, so there
+// is nothing to update.
 internal sealed class AttributeBlock : BlockPlace
 {
     private readonly Element _element;

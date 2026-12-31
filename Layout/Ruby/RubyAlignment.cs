@@ -10,10 +10,12 @@ using HyperText.Layout.Inline;
 
 namespace HyperText.Layout.Ruby;
 
-// Distributes the free space of a base text or an annotation that is narrower than its column. See https://drafts.csswg.org/css-ruby/#ruby-align-property.
+// Distributes the free space of a base text or an annotation that is narrower than its column. See
+// https://drafts.csswg.org/css-ruby/#ruby-align-property.
 internal static class RubyAlignment
 {
-    // Text at an edge of its line does not keep any space free there, see https://drafts.csswg.org/css-ruby/#line-edge.
+    // Text at an edge of its line does not keep any space free there, see
+    // https://drafts.csswg.org/css-ruby/#line-edge.
     public static RubyInsets Align(LineInfo line, LayoutUnit availableWidth, bool isAtStart, bool isAtEnd)
     {
         var space = availableWidth - line.VisibleWidth;

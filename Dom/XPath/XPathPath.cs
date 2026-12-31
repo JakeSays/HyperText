@@ -17,7 +17,8 @@ internal sealed class XPathPath : XPathTerm
 
     public override bool DependsOnPosition => _start is { DependsOnPosition: true };
 
-    // Whether the path is the name of a single attribute. Its value is available directly from the element.
+    // Whether the path is the name of a single attribute. Its value is available directly from the
+    // element.
     public bool IsAttribute => _isSingleStep && _steps[0].IsAttribute;
 
     private bool IsContextNode => _isSingleStep && _steps[0].IsAnySelf;

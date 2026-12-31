@@ -4,7 +4,8 @@ using System.Text;
 
 namespace HyperText.Parsing;
 
-// Traditional Chinese. The additions for Hong Kong can be read, but the standard never produces them.
+// Traditional Chinese. The additions for Hong Kong can be read, but the standard never produces
+// them.
 internal sealed class Big5Encoder : CharacterEncoder
 {
     private const int CharactersPerLead = 157;

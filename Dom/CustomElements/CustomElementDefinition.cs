@@ -4,8 +4,8 @@ using HyperText.Dom.Elements;
 
 namespace HyperText.Dom.CustomElements;
 
-// An entry of a registry. For a name such as "my-button", both names are equal. For an extension of a tag, the local name
-// is the tag.
+// An entry of a registry. For a name such as "my-button", both names are equal. For an extension of
+// a tag, the local name is the tag.
 internal sealed class CustomElementDefinition
 {
     public string Name { get; }

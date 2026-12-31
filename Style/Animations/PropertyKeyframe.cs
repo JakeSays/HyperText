@@ -6,7 +6,8 @@ namespace HyperText.Style.Animations;
 // The value of one property at a certain step of an animation
 internal sealed class PropertyKeyframe
 {
-    // The part of the time, from 0 to 1. It can be outside of these limits if it is a place such as "entry 25%".
+    // The part of the time, from 0 to 1. It can be outside of these limits if it is a place such as
+    // "entry 25%".
     public double Offset { get; }
 
     // The speed from here to the next step

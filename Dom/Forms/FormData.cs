@@ -21,11 +21,16 @@ public sealed class FormData : IEnumerable<FormDataEntry>
 
     /// <summary>Collects the entries of a form, as its submission does it.</summary>
     /// <param name="form">The form.</param>
-    /// <param name="submitter">The button that submits the form, or null. Other buttons do not have an entry.</param>
+    /// <param name="submitter">
+    /// The button that submits the form, or null. Other buttons do not have an entry.
+    /// </param>
     /// <exception cref="DomException">
-    /// The button does not belong to the form, or a listener of the event <c>formdata</c> calls this for its own form.
+    /// The button does not belong to the form, or a listener of the event <c>formdata</c> calls
+    /// this for its own form.
     /// </exception>
-    /// <exception cref="ArgumentException">The element is not a button that submits a form.</exception>
+    /// <exception cref="ArgumentException">
+    /// The element is not a button that submits a form.
+    /// </exception>
     public FormData(FormElement form, HtmlElement? submitter = null)
     {
         if (submitter is not null)

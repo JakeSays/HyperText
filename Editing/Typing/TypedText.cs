@@ -14,7 +14,8 @@ internal sealed class TypedText
 
     public Paragraph Paragraph { get; }
 
-    // Every space is a normal one here, because the editor also uses the others to keep spaces visible.
+    // Every space is a normal one here, because the editor also uses the others to keep spaces
+    // visible.
     public string Characters { get; }
 
     // Whether the caret is at the end of the paragraph.

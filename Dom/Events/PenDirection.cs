@@ -2,8 +2,8 @@ using System;
 
 namespace HyperText.Dom.Events;
 
-// The direction of a pen in the two forms that the Pointer Events standard defines. If only one form is known, the other
-// one is computed with the formulas of the standard.
+// The direction of a pen in the two forms that the Pointer Events standard defines. If only one
+// form is known, the other one is computed with the formulas of the standard.
 internal readonly struct PenDirection
 {
     private const double UprightAltitude = Math.PI / 2;
@@ -83,7 +83,7 @@ internal readonly struct PenDirection
                 : 0;
         }
 
-        // A pen that lies flat in one direction does not tell anything about the other one.
+        // If a pen lies flat in one direction, its angle in the other one is unknown.
         if (int.Abs(tiltX) == FlatTilt || int.Abs(tiltY) == FlatTilt)
         {
             return 0;

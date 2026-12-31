@@ -1,11 +1,12 @@
 using System.Collections.Generic;
 using System.Numerics;
+using HyperText.Layout.Geometry;
 using HyperText.Painting.Filters;
-using HyperText.Painting.Geometry;
 
 namespace HyperText.Painting.Display;
 
-// Finds the area where a display list draws something. The actual area can be smaller, but never larger.
+// Finds the area where a display list draws something. The actual area can be smaller, but never
+// larger.
 internal sealed class DisplayListMeasurer
 {
     private readonly Stack<State> _states = new();

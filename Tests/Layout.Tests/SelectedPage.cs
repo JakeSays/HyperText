@@ -6,7 +6,8 @@ using HyperText.Style;
 
 namespace HyperText.Layout.Tests;
 
-// A page whose markup contains "[" and "]" around the selection. Both are in texts, and are not a part of the page.
+// A page whose markup contains "[" and "]" around the selection. Both are in texts, and are not a
+// part of the page.
 internal sealed class SelectedPage : IDisposable
 {
     private const char StartMark = '[';

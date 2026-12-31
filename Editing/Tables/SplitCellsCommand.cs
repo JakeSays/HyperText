@@ -8,11 +8,13 @@ using HyperText.Editing.Formats;
 
 namespace HyperText.Editing.Tables;
 
-// Divides each selected cell into several ones. The content stays in the first of them. If the table does not have enough rows or columns at
-// this place, it gets more of them, and all other cells there become larger.
+// Divides each selected cell into several ones. The content stays in the first of them. If the
+// table does not have enough rows or columns at this place, it gets more of them, and all other
+// cells there become larger.
 internal sealed class SplitCellsCommand : ContentCommand
 {
-    // The numbers of rows and columns of the parts, or null for one part in each row and column that a merged cell covers
+    // The numbers of rows and columns of the parts, or null for one part in each row and column
+    // that a merged cell covers
     private readonly int? _rowCount;
     private readonly int? _columnCount;
 
@@ -169,7 +171,8 @@ internal sealed class SplitCellsCommand : ContentCommand
         SetWidths(session, parts, columnCounts, cell.ColumnCount);
     }
 
-    // Each part gets its share of the old width. Columns that are new share the place of the last old one.
+    // Each part gets its share of the old width. Columns that are new share the place of the last
+    // old one.
     private static void SetWidths(EditSession session, List<TableCellElement> parts, List<int> columnCounts, int oldCount)
     {
         var shares = new List<double>();

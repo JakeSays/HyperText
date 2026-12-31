@@ -1,4 +1,5 @@
-// CodeGenerator produced this file from filter-effects.idl and ElementClasses.txt. Change them and run the tool again.
+// CodeGenerator produced this file from filter-effects.idl and ElementClasses.txt. Change them and
+// run the tool again.
 
 using System.Collections.Immutable;
 
@@ -15,7 +16,8 @@ public sealed partial class SvgFilterConvolveMatrixElement : SvgFilterPrimitiveE
     }
 
     /// <summary>
-    /// The first number in the <c>order</c> attribute. If this is missing or not valid, the value is <c>3</c>.
+    /// The first number in the <c>order</c> attribute. If this is missing or not valid, the value
+    /// is <c>3</c>.
     /// </summary>
     public int OrderX
     {
@@ -24,7 +26,8 @@ public sealed partial class SvgFilterConvolveMatrixElement : SvgFilterPrimitiveE
     }
 
     /// <summary>
-    /// The second number in the <c>order</c> attribute. If this is missing or not valid, the value is <c>3</c>.
+    /// The second number in the <c>order</c> attribute. If this is missing or not valid, the value
+    /// is <c>3</c>.
     /// </summary>
     public int OrderY
     {
@@ -33,7 +36,8 @@ public sealed partial class SvgFilterConvolveMatrixElement : SvgFilterPrimitiveE
     }
 
     /// <summary>
-    /// The numbers in the <c>kernelMatrix</c> attribute. If this is missing or not valid, the list is empty.
+    /// The numbers in the <c>kernelMatrix</c> attribute. If this is missing or not valid, the list
+    /// is empty.
     /// </summary>
     public ImmutableArray<double> KernelMatrix
     {
@@ -42,7 +46,8 @@ public sealed partial class SvgFilterConvolveMatrixElement : SvgFilterPrimitiveE
     }
 
     /// <summary>
-    /// The number in the <c>divisor</c> attribute. If this is missing or not valid, the value is <c>1</c>.
+    /// The number in the <c>divisor</c> attribute. If this is missing or not valid, the value is
+    /// <c>1</c>.
     /// </summary>
     public double Divisor
     {
@@ -51,7 +56,8 @@ public sealed partial class SvgFilterConvolveMatrixElement : SvgFilterPrimitiveE
     }
 
     /// <summary>
-    /// The number in the <c>bias</c> attribute. If this is missing or not valid, the value is <c>0</c>.
+    /// The number in the <c>bias</c> attribute. If this is missing or not valid, the value is
+    /// <c>0</c>.
     /// </summary>
     public double Bias
     {
@@ -60,7 +66,8 @@ public sealed partial class SvgFilterConvolveMatrixElement : SvgFilterPrimitiveE
     }
 
     /// <summary>
-    /// The number in the <c>targetX</c> attribute. If this is missing or not valid, the value is <c>0</c>.
+    /// The number in the <c>targetX</c> attribute. If this is missing or not valid, the value is
+    /// <c>0</c>.
     /// </summary>
     public int TargetX
     {
@@ -69,7 +76,8 @@ public sealed partial class SvgFilterConvolveMatrixElement : SvgFilterPrimitiveE
     }
 
     /// <summary>
-    /// The number in the <c>targetY</c> attribute. If this is missing or not valid, the value is <c>0</c>.
+    /// The number in the <c>targetY</c> attribute. If this is missing or not valid, the value is
+    /// <c>0</c>.
     /// </summary>
     public int TargetY
     {
@@ -78,7 +86,8 @@ public sealed partial class SvgFilterConvolveMatrixElement : SvgFilterPrimitiveE
     }
 
     /// <summary>
-    /// The keyword in the <c>edgeMode</c> attribute. If this is missing or not valid, the value is <c>duplicate</c>.
+    /// The keyword in the <c>edgeMode</c> attribute. If this is missing or not valid, the value is
+    /// <c>duplicate</c>.
     /// </summary>
     public SvgEdgeMode EdgeMode
     {
@@ -87,8 +96,8 @@ public sealed partial class SvgFilterConvolveMatrixElement : SvgFilterPrimitiveE
     }
 
     /// <summary>
-    /// The first number in the <c>kernelUnitLength</c> attribute. If this is missing or not valid, the value is
-    /// <c>0</c>.
+    /// The first number in the <c>kernelUnitLength</c> attribute. If this is missing or not valid,
+    /// the value is <c>0</c>.
     /// </summary>
     public double KernelUnitLengthX
     {
@@ -97,8 +106,8 @@ public sealed partial class SvgFilterConvolveMatrixElement : SvgFilterPrimitiveE
     }
 
     /// <summary>
-    /// The second number in the <c>kernelUnitLength</c> attribute. If this is missing or not valid, the value is
-    /// <c>0</c>.
+    /// The second number in the <c>kernelUnitLength</c> attribute. If this is missing or not valid,
+    /// the value is <c>0</c>.
     /// </summary>
     public double KernelUnitLengthY
     {

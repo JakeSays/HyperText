@@ -3,7 +3,8 @@ using System.Linq;
 
 namespace HyperText.CodeGenerator;
 
-// Generates the class for one case table. The table only has entries with capital letters, such as "viewBox".
+// Generates the class for one case table. The table only has entries with capital letters, such as
+// "viewBox".
 internal sealed class CaseTableGenerator
 {
     private const string OutputDirectory = "Parsing/Generated";
@@ -23,13 +24,13 @@ internal sealed class CaseTableGenerator
     public GeneratedFile CreateClass()
     {
         var source = new SourceBuilder();
-        source.AppendLine($"// CodeGenerator produced this file from {_table.DefinitionFile}. Change that file and run the tool again.");
+        source.AppendComment($"CodeGenerator produced this file from {_table.DefinitionFile}. Change that file and run the tool again.");
         source.AppendEmptyLine();
         source.AppendLine("using System;");
         source.AppendEmptyLine();
         source.AppendLine("namespace HyperText.Parsing;");
         source.AppendEmptyLine();
-        source.AppendLine("// Restores the case of a name, because the tokenizer reports every name in lower case.");
+        source.AppendComment("Restores the case of a name, because the tokenizer reports every name in lower case.");
         source.AppendLine($"internal static class {_table.ClassName}");
         source.OpenBlock();
         var recognizer = new RecognizerGenerator(source, "string");

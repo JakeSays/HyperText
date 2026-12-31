@@ -27,7 +27,8 @@ public sealed partial class HtmlViewer
             : base.FindMenuPoint();
     }
 
-    // The entries for a text field relate to its text, so it needs the focus. A click outside of the selected text moves the caret.
+    // The entries for a text field relate to its text, so it needs the focus. A click outside of
+    // the selected text moves the caret.
     private protected override void PrepareMenu(Point point)
     {
         if (FindHit(point) is not { } hit || FindField(hit) is not { IsActuallyDisabled: false } field || !FieldText.IsTextField(field))

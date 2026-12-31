@@ -6,8 +6,8 @@ using System.Linq;
 
 namespace HyperText.Dom.XPath;
 
-// Values with "=" and "!=" between them, or with the operators for less and greater. A comparison with a list of nodes is true
-// if it is true for any of the nodes.
+// Values with "=" and "!=" between them, or with the operators for less and greater. A comparison
+// with a list of nodes is true if it is true for any of the nodes.
 internal sealed class XPathComparison : XPathOperation
 {
     public override XPathResultKind Kind => XPathResultKind.Boolean;
@@ -46,7 +46,8 @@ internal sealed class XPathComparison : XPathOperation
             return operand.Evaluate(context);
         }
 
-        // Most comparisons are those of an attribute. Its value is enough then, and a node for the attribute is unnecessary.
+        // Most comparisons are those of an attribute. Its value is enough then, and a node for the
+        // attribute is unnecessary.
         return path.FindAttributeValue(context.Node) is { } value
             ? new XPathValue(value)
             : new XPathValue([]);
@@ -101,7 +102,8 @@ internal sealed class XPathComparison : XPathOperation
         }
     }
 
-    // Some number on the left is less than one on the right if the smallest one is less than the greatest one.
+    // Some number on the left is less than one on the right if the smallest one is less than the
+    // greatest one.
     private static bool CompareExtremes(XPathOperator operation, List<double> left, List<double> right)
     {
         left.RemoveAll(double.IsNaN);

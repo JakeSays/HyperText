@@ -1,4 +1,5 @@
-// CodeGenerator produced this file from filter-effects.idl and ElementClasses.txt. Change them and run the tool again.
+// CodeGenerator produced this file from filter-effects.idl and ElementClasses.txt. Change them and
+// run the tool again.
 
 namespace HyperText.Dom.Svg;
 
@@ -20,7 +21,8 @@ public sealed partial class SvgFilterCompositeElement : SvgFilterPrimitiveElemen
     }
 
     /// <summary>
-    /// The keyword in the <c>operator</c> attribute. If this is missing or not valid, the value is <c>over</c>.
+    /// The keyword in the <c>operator</c> attribute. If this is missing or not valid, the value is
+    /// <c>over</c>.
     /// </summary>
     public SvgCompositeOperator Operator
     {
@@ -29,7 +31,8 @@ public sealed partial class SvgFilterCompositeElement : SvgFilterPrimitiveElemen
     }
 
     /// <summary>
-    /// The number in the <c>k1</c> attribute. If this is missing or not valid, the value is <c>0</c>.
+    /// The number in the <c>k1</c> attribute. If this is missing or not valid, the value is
+    /// <c>0</c>.
     /// </summary>
     public double K1
     {
@@ -38,7 +41,8 @@ public sealed partial class SvgFilterCompositeElement : SvgFilterPrimitiveElemen
     }
 
     /// <summary>
-    /// The number in the <c>k2</c> attribute. If this is missing or not valid, the value is <c>0</c>.
+    /// The number in the <c>k2</c> attribute. If this is missing or not valid, the value is
+    /// <c>0</c>.
     /// </summary>
     public double K2
     {
@@ -47,7 +51,8 @@ public sealed partial class SvgFilterCompositeElement : SvgFilterPrimitiveElemen
     }
 
     /// <summary>
-    /// The number in the <c>k3</c> attribute. If this is missing or not valid, the value is <c>0</c>.
+    /// The number in the <c>k3</c> attribute. If this is missing or not valid, the value is
+    /// <c>0</c>.
     /// </summary>
     public double K3
     {
@@ -56,7 +61,8 @@ public sealed partial class SvgFilterCompositeElement : SvgFilterPrimitiveElemen
     }
 
     /// <summary>
-    /// The number in the <c>k4</c> attribute. If this is missing or not valid, the value is <c>0</c>.
+    /// The number in the <c>k4</c> attribute. If this is missing or not valid, the value is
+    /// <c>0</c>.
     /// </summary>
     public double K4
     {

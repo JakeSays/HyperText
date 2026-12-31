@@ -4,7 +4,8 @@ using HyperText.Css.Values;
 
 namespace HyperText.Css.Rules;
 
-// A function of the author: "@function --double(--x <length>) returns <length> { result: calc(var(--x) * 2) }".
+// A function of the author: "@function --double(--x <length>) returns <length> { result:
+// calc(var(--x) * 2) }".
 internal sealed class CssFunctionRule : CssGroupRule
 {
     public string Name { get; }

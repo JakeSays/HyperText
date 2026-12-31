@@ -4,7 +4,8 @@ using HyperText.Controls.Email;
 
 namespace HyperText.TestApp.Editor;
 
-// Has a field for the signature. A real mail program has a signature for each sender, and adds it to every new message.
+// Has a field for the signature. A real mail program has a signature for each sender, and adds it
+// to every new message.
 internal sealed class SignatureForm : FlyoutForm
 {
     private const double FieldHeight = 90;

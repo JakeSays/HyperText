@@ -3,7 +3,8 @@ namespace HyperText.Layout.Text;
 // The bidirectional classes of Unicode.
 internal enum BidiClass : byte
 {
-    // The table does not contain this value. It stands for a character whose class is not known yet.
+    // The table does not contain this value. It stands for a character whose class is not known
+    // yet.
     Unknown,
     LeftToRight,
     RightToLeft,

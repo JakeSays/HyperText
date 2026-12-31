@@ -4,8 +4,9 @@ using System.Text;
 
 namespace HyperText.Parsing;
 
-// Parses the colors of old attributes such as bgcolor. Nearly every text is a color by these rules of the HTML Standard,
-// even "chucknorris". The details that the standard leaves out follow Chromium.
+// Parses the colors of old attributes such as bgcolor. Nearly every text is a color by these rules
+// of the HTML Standard, even "chucknorris". The details that the standard leaves out follow
+// Chromium.
 internal static class LegacyColorParser
 {
     private const string Transparent = "transparent";
@@ -56,8 +57,8 @@ internal static class LegacyColorParser
         return NamedColors.Find(lowercase[..value.Length]);
     }
 
-    // Everything that is not a hexadecimal digit counts as zero. The digits are then split into three parts of equal
-    // length, with zeros added at the end if necessary.
+    // Everything that is not a hexadecimal digit counts as zero. The digits are then split into
+    // three parts of equal length, with zeros added at the end if necessary.
     private static RgbColor ParseDigits(ReadOnlySpan<char> value)
     {
         var source = value is ['#', ..]
@@ -83,7 +84,8 @@ internal static class LegacyColorParser
         var green = digits.Slice(componentLength, componentLength);
         var blue = digits.Slice(2 * componentLength, componentLength);
 
-        // Zeros that all three parts start with are left out, so that the two digits with the largest values count.
+        // Zeros that all three parts start with are left out, so that the two digits with the
+        // largest values count.
         var start = Math.Max(0, componentLength - MaximumSignificantLength);
         while (componentLength - start > ResultLength && red[start] is '0' && green[start] is '0' && blue[start] is '0')
         {
@@ -99,7 +101,8 @@ internal static class LegacyColorParser
         return byte.Parse(digits, NumberStyles.AllowHexSpecifier, CultureInfo.InvariantCulture);
     }
 
-    // The standard only removes ASCII white space. Chromium also removes the vertical tab and the wide Unicode spaces.
+    // The standard only removes ASCII white space. Chromium also removes the vertical tab and the
+    // wide Unicode spaces.
     private static ReadOnlySpan<char> TrimSpaces(ReadOnlySpan<char> text)
     {
         var start = 0;

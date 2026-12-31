@@ -11,8 +11,9 @@ namespace HyperText.Css.Properties;
 // Grids and the lines between their cells
 internal sealed partial class CssShorthandBuilder
 {
-    // The shorthand contains either the template, or the size of the automatic rows or columns together with the other half of the template.
-    // Chrome returns all parts with slashes between them instead, which is not valid CSS.
+    // The shorthand contains either the template, or the size of the automatic rows or columns
+    // together with the other half of the template. Chrome returns all parts with slashes between
+    // them instead, which is not valid CSS.
     private CssValue? BuildGrid()
     {
         var flow = Read(CssPropertyId.GridAutoFlow);
@@ -90,7 +91,8 @@ internal sealed partial class CssShorthandBuilder
             : null;
     }
 
-    // Puts the names of the areas before the size of their row. The result is null if the numbers of rows differ.
+    // Puts the names of the areas before the size of their row. The result is null if the numbers
+    // of rows differ.
     private static CssListValue? BuildNamedRows(ImmutableArray<CssValue> tracks, CssGridAreasValue areas)
     {
         var values = ImmutableArray.CreateBuilder<CssValue>();
@@ -140,7 +142,8 @@ internal sealed partial class CssShorthandBuilder
         return true;
     }
 
-    // The parts are the start of the row, the start of the column, the end of the row, and the end of the column.
+    // The parts are the start of the row, the start of the column, the end of the row, and the end
+    // of the column.
     private static CssValue BuildGridArea(ImmutableArray<CssValue> parts)
     {
         const int RowEndIndex = 2;
@@ -169,8 +172,8 @@ internal sealed partial class CssShorthandBuilder
             : parts[0];
     }
 
-    // If a line is missing in the shorthand, it has the same name as the other one. If that one has a number instead of a name, the
-    // missing line is "auto".
+    // If a line is missing in the shorthand, it has the same name as the other one. If that one has
+    // a number instead of a name, the missing line is "auto".
     private static bool IsNecessaryLine(CssValue start, CssValue line)
     {
         return start is CssIdentifierValue

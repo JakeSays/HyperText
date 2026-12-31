@@ -30,8 +30,9 @@ internal static class ControlTheme
         };
     }
 
-    // The appearance after the property and the other styles of the document. A document that defines the border or the
-    // background of a button also expects that the theme does not draw another one.
+    // The appearance after the property and the other styles of the document. A document that
+    // defines the border or the background of a button also expects that the theme does not draw
+    // another one.
     public static ControlAppearance FindActual(StyleBuilder builder, Element element)
     {
         var appearance = FindRequested(builder.Rare.Appearance, element);
@@ -131,7 +132,7 @@ internal static class ControlTheme
                 return ControlAppearance.SearchField;
             case FieldKind.Text:
             case FieldKind.Telephone:
-            case FieldKind.WebAddress:
+            case FieldKind.Uri:
             case FieldKind.MailAddress:
             case FieldKind.Password:
             case FieldKind.Number:

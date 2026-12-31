@@ -1,7 +1,9 @@
 using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
-using HyperText.Painting.Fonts;
+using HyperText.Fonts;
+using HyperText.Fonts.Files;
+using HyperText.Fonts.Tests;
 using SkiaSharp;
 using Xunit;
 
@@ -56,7 +58,8 @@ public sealed class FontFaceTests
         }
     }
 
-    // Each message has fonts of its own, so nothing of them can stay when the user opens the next one.
+    // Each message has fonts of its own, so nothing of them can stay when the user opens the next
+    // one.
     [Fact]
     public void FontsLeaveMemory()
     {
@@ -96,7 +99,7 @@ public sealed class FontFaceTests
 
     private static FontFace CreateFace(string name)
     {
-        var tables = Painting.Fonts.Files.FontUnpacker.Read(TestFonts.Load(name), 1_000_000)!;
+        var tables = FontUnpacker.Read(TestFonts.Load(name), 1_000_000)!;
         using var data = SKData.CreateCopy(tables.CreateFile());
         return new FontFace(SKTypeface.FromData(data));
     }

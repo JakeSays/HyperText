@@ -23,7 +23,8 @@ internal sealed class SelectionKeeper
             : FindPlace(session.End);
     }
 
-    // The joiner knows which texts became a part of others in the meantime. It is null if nothing was joined.
+    // The joiner knows which texts became a part of others in the meantime. It is null if nothing
+    // was joined.
     public void Restore(NeighborJoiner? joiner = null)
     {
         var start = FindPosition(_start, joiner);

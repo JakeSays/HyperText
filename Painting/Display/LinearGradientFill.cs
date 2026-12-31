@@ -1,5 +1,6 @@
 using System.Collections.Immutable;
 using System.Numerics;
+using HyperText.Layout.Gradients;
 
 namespace HyperText.Painting.Display;
 

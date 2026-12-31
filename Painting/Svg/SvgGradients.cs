@@ -10,8 +10,10 @@ using System.Collections.Immutable;
 using System.Numerics;
 using HyperText.Css;
 using HyperText.Dom.Svg;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Gradients;
+using HyperText.Layout.Svg;
 using HyperText.Painting.Display;
-using HyperText.Painting.Geometry;
 using HyperText.Style;
 
 namespace HyperText.Painting.Svg;
@@ -27,7 +29,8 @@ internal static class SvgGradients
     // How many stops replace a transition in another color space
     private const int StepCount = 16;
 
-    // The rectangle is that of the shape. The result is null if the gradient does not have an effect, so that another color applies.
+    // The rectangle is that of the shape. The result is null if the gradient does not have an
+    // effect, so that another color applies.
     public static PaintFill? Create(SvgScene scene, SvgGradientElement gradient, PaintRect bounds)
     {
         var chain = SvgScene.FindChain(gradient);
@@ -90,7 +93,8 @@ internal static class SvgGradients
         return new LinearGradientFill(start, end, stops, spread);
     }
 
-    // The gradient starts at the focus, which is the center unless the element contains another place.
+    // The gradient starts at the focus, which is the center unless the element contains another
+    // place.
     private static RadialGradientFill CreateRadial(
         List<SvgGradientElement> chain,
         SvgLengthReader reader,

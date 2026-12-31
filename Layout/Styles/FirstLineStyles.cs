@@ -7,12 +7,13 @@ using HyperText.Style;
 
 namespace HyperText.Layout.Styles;
 
-// Finds the style that "::first-line" defines for the first line of a block, and for the elements in this line. See
-// https://drafts.csswg.org/css-pseudo-4/#first-line-pseudo.
+// Finds the style that "::first-line" defines for the first line of a block, and for the elements
+// in this line. See https://drafts.csswg.org/css-pseudo-4/#first-line-pseudo.
 internal static class FirstLineStyles
 {
-    // Whether "::first-line" and "::first-letter" work for the block. The content of a text field is separate from the document, a block with
-    // ruby text consists of an inline element, and the parts of a formula never have these styles.
+    // Whether "::first-line" and "::first-letter" work for the block. The content of a text field
+    // is separate from the document, a block with ruby text consists of an inline element, and the
+    // parts of a formula never have these styles.
     public static bool Supports(LayoutBox? box)
     {
         return box is LayoutBlock { Kind: LayoutBoxKind.Block or LayoutBoxKind.TableCell or LayoutBoxKind.TableCaption, IsSvgText: false } and not LayoutFormula
@@ -20,8 +21,8 @@ internal static class FirstLineStyles
             && box.Source is not (TextAreaElement or InputElement);
     }
 
-    // The style of the first line, or null if the line looks like all others. The first line of a block is also that of the block around it, so
-    // the rule can be for one of the outer blocks.
+    // The style of the first line, or null if the line looks like all others. The first line of a
+    // block is also that of the block around it, so the rule can be for one of the outer blocks.
     public static ComputedStyle? Find(LayoutBlock block)
     {
         var current = block;
@@ -41,8 +42,9 @@ internal static class FirstLineStyles
         return null;
     }
 
-    // The style of an element in the first line. The arguments are the usual style of its parent, and that in the line. The result is null if
-    // the line does not have an influence on the element.
+    // The style of an element in the first line. The arguments are the usual style of its parent,
+    // and that in the line. The result is null if the line does not have an influence on the
+    // element.
     public static ComputedStyle? Find(LayoutInline inline, ComputedStyle parentStyle)
     {
         if (inline.Source is not Element element)
@@ -58,7 +60,8 @@ internal static class FirstLineStyles
             case CssPseudoElement.After:
                 return inline.Tree.Engine.FindPartStyle(element, inline.PseudoElement.Value, parentStyle);
             default:
-                // The first letter already inherits from the line, and markers are not a part of it, as in Chrome.
+                // The first letter already inherits from the line, and markers are not a part of
+                // it, as in Chrome.
                 return null;
         }
     }
@@ -69,7 +72,8 @@ internal static class FirstLineStyles
         return FindForContainer(container) ?? container.Style;
     }
 
-    // Whether the block is still empty, except for markers, and a style for the first letter or the first line will affect its content
+    // Whether the block is still empty, except for markers, and a style for the first letter or the
+    // first line will affect its content
     public static bool HasStyledStart(LayoutBlock block)
     {
         var current = block.ColumnContent ?? block;
@@ -122,8 +126,8 @@ internal static class FirstLineStyles
         return (element.RenderingData as ElementStyle)?.FindPseudoElement(CssPseudoElement.FirstLine, owner);
     }
 
-    // The block around this one, if both have the same first line. While the tree is under construction, the block is not among the children of
-    // its parent yet.
+    // The block around this one, if both have the same first line. While the tree is under
+    // construction, the block is not among the children of its parent yet.
     private static LayoutBlock? FindOuterBlock(LayoutBlock block)
     {
         if (block.IsInlineLevel || block.IsFloatingOrAbsolute || block.Parent is not LayoutBlock parent)

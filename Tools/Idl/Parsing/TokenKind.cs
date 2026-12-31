@@ -20,11 +20,11 @@ namespace HyperText.Idl.Parsing;
 /// No type name appears among them, and none had to: a type name in a name position was never
 /// anything but an identifier, so there was nothing to admit back.
 ///
-/// What stays is the words that have to be told apart before the parser knows what it is reading at
-/// all — the definition and member introducers — plus the six literals. Those are in the same order
-/// as the terminals extracted from <c>Grammar/WebIdlGrammar.txt</c>, so the two can be compared
-/// line by line. The one deliberate departure is <see cref="NegativeInfinity"/>, which sorts with
-/// the punctuation but reads better beside <see cref="Infinity"/>.
+/// What stays is the words that have to be distinguished before the parser knows what it is reading
+/// at all — the definition and member introducers — plus the six literals. Those are in the same
+/// order as the terminals extracted from <c>Grammar/WebIdlGrammar.txt</c>, so the two can be
+/// compared line by line. The one deliberate departure is <see cref="NegativeInfinity"/>, which
+/// sorts with the punctuation but reads better beside <see cref="Infinity"/>.
 /// </remarks>
 internal enum TokenKind
 {

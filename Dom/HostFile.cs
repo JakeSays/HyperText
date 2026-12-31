@@ -14,7 +14,10 @@ public sealed class HostFile
     /// <summary>The name, which does not include the directory.</summary>
     public string Name { get; }
 
-    /// <summary>The media type in lowercase letters, such as <c>image/png</c>, or an empty string if it is unknown.</summary>
+    /// <summary>
+    /// The media type in lowercase letters, such as <c>image/png</c>, or an empty string if it is
+    /// unknown.
+    /// </summary>
     public string MediaType { get; }
 
     /// <summary>The number of bytes.</summary>
@@ -23,7 +26,10 @@ public sealed class HostFile
     /// <summary>When the file was changed last.</summary>
     public DateTimeOffset LastModified { get; }
 
-    /// <summary>The path below the directory that the user chose, or an empty string if the user chose the file itself.</summary>
+    /// <summary>
+    /// The path below the directory that the user chose, or an empty string if the user chose the
+    /// file itself.
+    /// </summary>
     public string RelativePath { get; }
 
     /// <summary>Creates a file whose content is in memory.</summary>
@@ -40,9 +46,13 @@ public sealed class HostFile
     /// <param name="name">The name, which does not include the directory.</param>
     /// <param name="mediaType">The media type, or an empty string.</param>
     /// <param name="size">The number of bytes.</param>
-    /// <param name="open">Opens the content. Each call returns a new stream that starts at the beginning.</param>
+    /// <param name="open">
+    /// Opens the content. Each call returns a new stream that starts at the beginning.
+    /// </param>
     /// <param name="lastModified">When the file was changed last, or null for now.</param>
-    /// <param name="relativePath">The path below the directory that the user chose, or an empty string.</param>
+    /// <param name="relativePath">
+    /// The path below the directory that the user chose, or an empty string.
+    /// </param>
     public HostFile(string name, string mediaType, long size, Func<Stream> open, DateTimeOffset? lastModified = null, string relativePath = "")
     {
         Name = name;

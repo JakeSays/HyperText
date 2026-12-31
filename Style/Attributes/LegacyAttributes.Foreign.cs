@@ -84,23 +84,23 @@ internal static partial class LegacyAttributes
     private static void AddSvgAttribute(Element element, ElementAttribute attribute, DeclarationBuilder output)
     {
         var name = attribute.Name;
-        if (name is { LocalName: "lang", NamespaceAddress: null or NamespaceAddresses.Xml })
+        if (name is { LocalName: "lang", NamespaceUri: null or NamespaceUris.Xml })
         {
             AddLanguage(attribute.Value, output);
         }
-        else if (name.NamespaceAddress is null && SvgProperties.Contains(name.LocalName) && CssDeclarationParser.FindProperty(name.LocalName) is { } property)
+        else if (name.NamespaceUri is null && SvgProperties.Contains(name.LocalName) && CssDeclarationParser.FindProperty(name.LocalName) is { } property)
         {
             output.AddText(property, attribute.Value, SvgContext);
         }
-        else if (name.NamespaceAddress is null && FindSvgGeometry(element, name.LocalName) is { } geometry)
+        else if (name.NamespaceUri is null && FindSvgGeometry(element, name.LocalName) is { } geometry)
         {
             AddSvgLength(element, geometry, attribute.Value, output);
         }
-        else if (name.NamespaceAddress is null && IsTransform(element, name.LocalName) && SvgTransforms.CreateValue(attribute.Value) is { } transform)
+        else if (name.NamespaceUri is null && IsTransform(element, name.LocalName) && SvgTransforms.CreateValue(attribute.Value) is { } transform)
         {
             output.Add(CssPropertyId.Transform, transform);
         }
-        else if (name is { LocalName: "space", NamespaceAddress: NamespaceAddresses.Xml } && element is SvgTextContentElement)
+        else if (name is { LocalName: "space", NamespaceUri: NamespaceUris.Xml } && element is SvgTextContentElement)
         {
             var collapse = attribute.Value is "preserve"
                 ? CssValueKeyword.Preserve
@@ -108,7 +108,7 @@ internal static partial class LegacyAttributes
             output.Add(CssPropertyId.WhiteSpaceCollapse, collapse);
             output.Add(CssPropertyId.TextWrapMode, CssValueKeyword.Nowrap);
         }
-        else if (name is { LocalName: "d", NamespaceAddress: null } && element is SvgPathElement)
+        else if (name is { LocalName: "d", NamespaceUri: null } && element is SvgPathElement)
         {
             // If the text contains an error, the commands before it are still visible.
             var segments = SvgPathSegment.ParseList(attribute.Value);
@@ -131,7 +131,8 @@ internal static partial class LegacyAttributes
         };
     }
 
-    // If the text is not a length, or has a sign that the property does not allow, the element has its usual size instead.
+    // If the text is not a length, or has a sign that the property does not allow, the element has
+    // its usual size instead.
     private static void AddSvgLength(Element element, CssPropertyId property, string text, DeclarationBuilder output)
     {
         var declarations = new DeclarationBuilder();
@@ -154,8 +155,8 @@ internal static partial class LegacyAttributes
         output.Add(property, CssNumericValue.Create(percentage, CssUnit.Percentage));
     }
 
-    // The attributes for sizes and places only have an effect on elements with a shape. The size of an image inside of another one
-    // does not count as a property.
+    // The attributes for sizes and places only have an effect on elements with a shape. The size of
+    // an image inside of another one does not count as a property.
     private static CssPropertyId? FindSvgGeometry(Element element, string name)
     {
         var tag = element.Name.LocalName;

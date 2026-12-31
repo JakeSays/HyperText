@@ -4,7 +4,8 @@ using HyperText.Style.Values;
 
 namespace HyperText.Style.Animations.Timelines;
 
-// A scroll container, or an element on its way through one. The layout finds out about the current position.
+// A scroll container, or an element on its way through one. The layout finds out about the current
+// position.
 internal readonly struct ScrollTimeline : IEquatable<ScrollTimeline>
 {
     public static readonly ScrollTimeline Missing = new(TimelineKind.Missing, default);
@@ -18,8 +19,8 @@ internal readonly struct ScrollTimeline : IEquatable<ScrollTimeline>
     // One of the words "block", "inline", "x" and "y"
     public CssValueKeyword Axis { get; }
 
-    // The distances from the edges of the visible part at which the way of an element starts and ends. The word "auto" stands for the property
-    // "scroll-padding".
+    // The distances from the edges of the visible part at which the way of an element starts and
+    // ends. The word "auto" stands for the property "scroll-padding".
     public StyleLength InsetStart { get; }
 
     public StyleLength InsetEnd { get; }

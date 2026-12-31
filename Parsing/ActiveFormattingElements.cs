@@ -31,8 +31,8 @@ using HyperText.Dom;
 
 namespace HyperText.Parsing;
 
-// The formatting elements, such as <b> and <font>, that lack an end tag so far. They are created again where a
-// block ends inside of them.
+// The formatting elements, such as <b> and <font>, that lack an end tag so far. They are created
+// again where a block ends inside of them.
 internal sealed class ActiveFormattingElements
 {
     // A further equal element replaces the earliest one.
@@ -44,8 +44,8 @@ internal sealed class ActiveFormattingElements
     // Null is a marker. Formatting outside of a table cell or template does not continue inside.
     private readonly List<Element?> _entries = [];
 
-    // The attributes in the markup, for the elements that lost some of them to a sanitizer. These attributes still decide
-    // which elements are equal.
+    // The attributes in the markup, for the elements that lost some of them to a sanitizer. These
+    // attributes still decide which elements are equal.
     private readonly Dictionary<Element, AttributeSet> _originalAttributes = [];
 
     public int Count => _entries.Count;
@@ -145,7 +145,8 @@ internal sealed class ActiveFormattingElements
         }
     }
 
-    // The method of the list calls Equals for each entry, which is several times slower in a long list.
+    // The method of the list calls Equals for each entry, which is several times slower in a long
+    // list.
     private int LastIndexOf(Element element)
     {
         var entries = CollectionsMarshal.AsSpan(_entries);
@@ -177,7 +178,8 @@ internal sealed class ActiveFormattingElements
                 continue;
             }
 
-            // The list never has more equal entries than the maximum, so there is nothing left to find after this one.
+            // The list never has more equal entries than the maximum, so there is nothing left to
+            // find after this one.
             equalCount++;
             if (equalCount == MaximumEqualCount)
             {

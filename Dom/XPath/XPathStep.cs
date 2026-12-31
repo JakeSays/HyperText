@@ -11,7 +11,8 @@ internal sealed class XPathStep
     private readonly XPathNodeTest _test;
     private readonly ImmutableArray<XPathPredicate> _predicates;
 
-    // Whether each condition only depends on the node itself. Then the search checks them immediately, and can stop early.
+    // Whether each condition only depends on the node itself. Then the search checks them
+    // immediately, and can stop early.
     private readonly bool _checksImmediately;
 
     public XPathAxis Axis { get; }
@@ -36,8 +37,8 @@ internal sealed class XPathStep
         _checksImmediately = !predicates.Any(predicate => predicate.IsPositional);
     }
 
-    // Combines this step with "//" in front of it, so that the search does not need a list of all nodes in between. The result
-    // is null if the positions in the conditions would change.
+    // Combines this step with "//" in front of it, so that the search does not need a list of all
+    // nodes in between. The result is null if the positions in the conditions would change.
     public XPathStep? CombineWithDescendants()
     {
         var isBelow = Axis is XPathAxis.Child or XPathAxis.Descendant;
@@ -196,7 +197,8 @@ internal sealed class XPathStep
         }
         else
         {
-            // With a constant as the first condition, such as [1], the nodes after this position do not matter.
+            // With a constant as the first condition, such as [1], the nodes after this position do
+            // not matter.
             var maximumPosition = _predicates[0].MaximumPosition;
             if (maximumPosition < 1)
             {
@@ -364,7 +366,7 @@ internal sealed class XPathStep
         }
     }
 
-    // The result tells whether the search has to continue.
+    // The result is true if the search has to continue.
     private bool Add(Node node, List<Node> result, int maximumCount)
     {
         if (_test.Matches(node) && (!_checksImmediately || AreConditionsTrue(node)))

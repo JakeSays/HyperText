@@ -42,8 +42,8 @@ public sealed class CaretTests
         Assert.Equal($"{left} {top}", $"{place.PageRect.Left.ToSingle():0} {place.PageRect.Top.ToSingle():0}");
     }
 
-    // The paragraph goes on at the end of a text, even if the text has the other direction. The caret then stays at one side of the
-    // line while the user types words, spaces and full stops.
+    // The paragraph goes on at the end of a text, even if the text has the other direction. The
+    // caret then stays at one side of the line while the user types words, spaces and full stops.
     [Theory]
     [InlineData("<div dir=\"rtl\">[]ab</div>", 99)]
     [InlineData("<div dir=\"rtl\">a[]b</div>", 90)]

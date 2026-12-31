@@ -15,13 +15,15 @@ using HyperText.Style.Scoping;
 
 namespace HyperText.Editing.Cleaning;
 
-// Copies a message for a quote with its original CSS, which includes the media queries and the hidden elements. The "style" elements are at
-// the start of the copy, and their rules only apply inside of it.
+// Copies a message for a quote with its original CSS, which includes the media queries and the
+// hidden elements. The "style" elements are at the start of the copy, and their rules only apply
+// inside of it.
 internal sealed class OriginalCopier
 {
     private const int CancellationInterval = 256;
 
-    // The new element for "html" is a box of its own, as the window was before. Nothing in it can cover the new text.
+    // The new element for "html" is a box of its own, as the window was before. Nothing in it can
+    // cover the new text.
     private const string Isolation = "display: flow-root; position: relative; z-index: 0";
 
     // They only have a meaning for the body of a document.
@@ -68,7 +70,8 @@ internal sealed class OriginalCopier
         _writer = new StyleScoper(styles, null);
     }
 
-    // The copy is not in the tree of the document. A draft becomes the whole new message, and not a part of it.
+    // The copy is not in the tree of the document. A draft becomes the whole new message, and not a
+    // part of it.
     public static DocumentFragment CreateCopy(StyleEngine styles, ImageSourceSelector imageSources, bool isDraft, CancellationToken cancellationToken)
     {
         var copier = new OriginalCopier(styles, imageSources, isDraft);
@@ -117,7 +120,8 @@ internal sealed class OriginalCopier
         }
     }
 
-    // Adds the style sheets and the outermost elements. The result is the element for the content of the body.
+    // Adds the style sheets and the outermost elements. The result is the element for the content
+    // of the body.
     private ContainerNode AddSheets(Element root, BodyElement body)
     {
         var foreignSheets = new List<DocumentSheet>();
@@ -212,11 +216,12 @@ internal sealed class OriginalCopier
         }
     }
 
-    // The picture of an "object" or "embed". The rules for these elements do not apply to the new one.
-    private Element CreatePicture(Element element, string address)
+    // The picture of an "object" or "embed". The rules for these elements do not apply to the new
+    // one.
+    private Element CreatePicture(Element element, string uri)
     {
         var image = EmbeddedPicture.CreateImage(element, _isDraft);
-        image.SetAttribute(HtmlAttribute.Src, address);
+        image.SetAttribute(HtmlAttribute.Src, uri);
         if (_inliner.FindStyleText(element) is { } style)
         {
             image.SetAttribute(HtmlAttribute.Style, style);
@@ -227,15 +232,15 @@ internal sealed class OriginalCopier
 
     private void CopyElement(Element element, ContainerNode target)
     {
-        var pictureAddress = element is ObjectElement or EmbedElement && _imageSources.FindSource(element) is { } source
-            ? AttributeCleaner.CompleteAddress(_document, source.Address)
+        var pictureUri = element is ObjectElement or EmbedElement && _imageSources.FindSource(element) is { } source
+            ? AttributeCleaner.CompleteUri(_document, source.Uri)
             : null;
-        if (pictureAddress is null && ContentCleaner.IsRemoved(element))
+        if (pictureUri is null && ContentCleaner.IsRemoved(element))
         {
             return;
         }
 
-        var isImage = element is ImageElement || pictureAddress is not null;
+        var isImage = element is ImageElement || pictureUri is not null;
         if (isImage && _styles.GetStyle(element).Style is var imageStyle && ContentCleaner.IsTracker(imageStyle))
         {
             // Such an image can keep other content apart by a pixel.
@@ -247,15 +252,16 @@ internal sealed class OriginalCopier
             return;
         }
 
-        if (pictureAddress is not null)
+        if (pictureUri is not null)
         {
-            target.AppendChild(CreatePicture(element, pictureAddress));
+            target.AppendChild(CreatePicture(element, pictureUri));
             return;
         }
 
         if (element.Tag is HtmlTag.Noscript or HtmlTag.Object or HtmlTag.Slot)
         {
-            // Only the content matters. If the file of an object is not a picture, the user sees its content instead.
+            // Only the content matters. If the file of an object is not a picture, the user sees
+            // its content instead.
             PushContent(element, target);
             return;
         }
@@ -288,7 +294,7 @@ internal sealed class OriginalCopier
     // An element of another kind for the copy, or null if the copy has the same kind
     private Element? CreateReplacement(Element element)
     {
-        if (element is AnchorElement link && !AttributeCleaner.HasAddress(link))
+        if (element is AnchorElement link && !AttributeCleaner.HasUri(link))
         {
             return _document.CreateElement(HtmlTag.Span);
         }

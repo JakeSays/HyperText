@@ -26,7 +26,8 @@ internal sealed class InlineBoxState
 
     public ComputedStyle Style { get; private set; }
 
-    // The height of the content above and below the baseline, and the same for the text of the element alone.
+    // The height of the content above and below the baseline, and the same for the text of the
+    // element alone.
     public LineMetrics Metrics { get; set; } = LineMetrics.Empty;
 
     public LineMetrics TextMetrics { get; private set; } = LineMetrics.Empty;
@@ -48,12 +49,14 @@ internal sealed class InlineBoxState
 
     public BoxStrut Padding { get; set; }
 
-    // Whether all fonts of the text count for the height, and not only the first one. This is the case for "line-height: normal".
+    // Whether all fonts of the text count for the height, and not only the first one. This is the
+    // case for "line-height: normal".
     public bool CountsAllFonts { get; private set; }
 
     public bool NeedsFragment { get; set; }
 
-    // The content that aligns with the top or bottom of this element, so its place depends on the rest of the content.
+    // The content that aligns with the top or bottom of this element, so its place depends on the
+    // rest of the content.
     public List<PendingContent> Pending { get; } = [];
 
     public InlineBoxState(FontProvider fonts, ComputedStyle style, bool hasCentralBaseline)
@@ -68,7 +71,8 @@ internal sealed class InlineBoxState
         Style = style;
     }
 
-    // Adds the height of a line. It can come from another style, but the font is always that of the box.
+    // Adds the height of a line. It can come from another style, but the font is always that of the
+    // box.
     public void AddTextMetrics(ComputedStyle? lineStyle = null)
     {
         var style = lineStyle ?? Style;
@@ -99,8 +103,8 @@ internal sealed class InlineBoxState
         TextHeight = LayoutUnit.Zero;
     }
 
-    // Some characters can be from other fonts, which can be higher than the first one. As in Chrome, the baseline is that of the element here,
-    // even if the block has another one.
+    // Some characters can be from other fonts, which can be higher than the first one. As in
+    // Chrome, the baseline is that of the element here, even if the block has another one.
     public void AddFonts(ShapedText shape)
     {
         var hasCentralBaseline = Style.HasCentralBaseline;
@@ -144,7 +148,8 @@ internal sealed class InlineBoxState
         return _fonts.GetMetrics(Style).GetLineMetrics(_hasCentralBaseline);
     }
 
-    // The lower edge of the letters. In vertical lines, Chromium does not round this one to whole pixels.
+    // The lower edge of the letters. In vertical lines, Chromium does not round this one to whole
+    // pixels.
     public LayoutUnit GetTextBottom()
     {
         var metrics = GetFontMetrics();

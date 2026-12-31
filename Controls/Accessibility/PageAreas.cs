@@ -5,10 +5,9 @@ using HyperText.Layout.Boxes;
 using HyperText.Layout.Fragments;
 using HyperText.Layout.Geometry;
 using HyperText.Layout.Inline;
+using HyperText.Layout.Planes;
 using HyperText.Layout.Positions;
-using HyperText.Painting.Geometry;
 using HyperText.Painting.Pages;
-using HyperText.Painting.Planes;
 
 namespace HyperText.Controls.Accessibility;
 
@@ -30,7 +29,8 @@ internal sealed class PageAreas
         return areas;
     }
 
-    // The area of a box, or of everything in an inline element. The result is null if the node is not on the page.
+    // The area of a box, or of everything in an inline element. The result is null if the node is
+    // not on the page.
     public PaintRect? Find(LayoutNode node)
     {
         if (_boxes.TryGetValue(node, out var box))

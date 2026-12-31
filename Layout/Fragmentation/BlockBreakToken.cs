@@ -20,7 +20,8 @@ internal sealed class BlockBreakToken : BreakToken
     // The height of all fragments so far
     public LayoutUnit ConsumedBlockSize { get; }
 
-    // How far content that cannot break hangs into the next page. The content there starts below it.
+    // How far content that cannot break hangs into the next page. The content there starts below
+    // it.
     public LayoutUnit MonolithicOverflow { get; }
 
     // The children that continue. All of those before them are finished.

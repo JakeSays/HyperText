@@ -10,7 +10,8 @@ using HyperText.Css.Syntax;
 
 namespace HyperText.Css.Selectors;
 
-// Reads selectors. The files "CssSelectorParser.Compounds.cs" and "CssSelectorParser.Pseudo.cs" contain the smaller parts.
+// Reads selectors. The files "CssSelectorParser.Compounds.cs" and "CssSelectorParser.Pseudo.cs"
+// contain the smaller parts.
 internal sealed partial class CssSelectorParser
 {
     private readonly CssTokenStream _stream;
@@ -20,10 +21,12 @@ internal sealed partial class CssSelectorParser
     private readonly bool _isBuiltIn;
     private readonly CssNamespaces _namespaces;
 
-    // In a test of "@supports", an unknown part inside of ":is()" makes the whole selector unsupported.
+    // In a test of "@supports", an unknown part inside of ":is()" makes the whole selector
+    // unsupported.
     private readonly bool _isSupportTest;
 
-    // Set by an error that cannot be a missing part. It applies to the whole list, except inside of ":is()" and ":where()".
+    // Set by an error that cannot be a missing part. It applies to the whole list, except inside of
+    // ":is()" and ":where()".
     private bool _hasFailed;
 
     // The place after the last compound. White space and comments can follow.
@@ -52,11 +55,12 @@ internal sealed partial class CssSelectorParser
             : null;
     }
 
-    // Reads the selectors in front of the block of a rule. After an error, the stream is at the next comma or at the block. The
-    // caller skips the rest.
+    // Reads the selectors in front of the block of a rule. After an error, the stream is at the
+    // next comma or at the block. The caller skips the rest.
     //
-    // Inside of another rule, text such as "//color: red;" is not a declaration, so it becomes a selector. It then has to end
-    // at the semicolon. Outside of rules, a semicolon does not end it, because old pages depend on that.
+    // Inside of another rule, text such as "//color: red;" is not a declaration, so it becomes a
+    // selector. It then has to end at the semicolon. Outside of rules, a semicolon does not end it,
+    // because old pages depend on that.
     public static CssSelectorList? ReadPrelude(CssTokenStream stream, CssParserContext context, CssNamespaces namespaces, CssNestingKind nestingKind, bool endsAtSemicolon)
     {
         var parser = new CssSelectorParser(stream, context, namespaces, false);
@@ -99,7 +103,8 @@ internal sealed partial class CssSelectorParser
             : null;
     }
 
-    // Whether the rest of the block is a single selector that browsers know, for "@supports selector()".
+    // Whether the rest of the block is a single selector that browsers know, for "@supports
+    // selector()".
     public static bool IsSupported(CssTokenStream stream, CssParserContext context, CssNamespaces namespaces)
     {
         var parser = new CssSelectorParser(stream, context, namespaces, true);
@@ -162,7 +167,8 @@ internal sealed partial class CssSelectorParser
             : new CssSelectorList(selectors.DrainToImmutable());
     }
 
-    // For the arguments of pseudo-classes. Inside of ":host()" and a few others, there can be only compounds.
+    // For the arguments of pseudo-classes. Inside of ":host()" and a few others, there can be only
+    // compounds.
     private CssSelectorList? ReadArgumentList()
     {
         return _state.AllowsOnlyCompounds
@@ -202,7 +208,8 @@ internal sealed partial class CssSelectorParser
         return CreateSelector(compounds, start);
     }
 
-    // Reads the argument of ":is()" and ":where()". An entry with an error is left out, and the others still count.
+    // Reads the argument of ":is()" and ":where()". An entry with an error is left out, and the
+    // others still count.
     private CssSelectorList? ReadForgivingList()
     {
         if (_isSupportTest)
@@ -254,7 +261,8 @@ internal sealed partial class CssSelectorParser
         return ReadInvalidEntry();
     }
 
-    // Skips an entry with an error. If the entry refers to the parent rule, the selector as a whole still does too.
+    // Skips an entry with an error. If the entry refers to the parent rule, the selector as a whole
+    // still does too.
     private CssSelector? ReadInvalidEntry()
     {
         var start = _stream.NextStart;
@@ -364,8 +372,8 @@ internal sealed partial class CssSelectorParser
             : null;
     }
 
-    // A selector in a nested rule always relates to the parent. If it does not say so itself, the parser adds "&" at the start,
-    // or ":scope" inside of "@scope".
+    // A selector in a nested rule always relates to the parent. If it does not say so itself, the
+    // parser adds "&" at the start, or ":scope" inside of "@scope".
     private CssSelector? ReadSelector(CssNestingKind nestingKind)
     {
         if (nestingKind is not CssNestingKind.None)
@@ -426,7 +434,8 @@ internal sealed partial class CssSelectorParser
         return new CssSelector(compounds.DrainToImmutable(), new CssSourceRange(start, _compoundEnd));
     }
 
-    // Reads all compounds that follow after the first one. The result is false if there is an error.
+    // Reads all compounds that follow after the first one. The result is false if there is an
+    // error.
     private bool ReadOtherCompounds(ImmutableArray<CssCompoundSelector>.Builder compounds)
     {
         while (ReadCombinator() is not CssCombinator.None and var combinator)

@@ -12,7 +12,8 @@ internal readonly struct LineStart
 
     public InlinePosition Position { get; }
 
-    // Whether the line only depends on its content and on the width of the block, and not on a floating box for example.
+    // Whether the line only depends on its content and on the width of the block, and not on a
+    // floating box for example.
     public bool IsIndependent { get; }
 
     public LineStart(LineContinuation? start, bool isIndependent)

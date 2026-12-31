@@ -15,10 +15,11 @@ using HyperText.Style.Rules;
 
 namespace HyperText.Style.Cascade;
 
-// Finds the declaration that wins for each property of an element, and creates the style from them. One object serves many
-// elements, one after the other.
+// Finds the declaration that wins for each property of an element, and creates the style from them.
+// One object serves many elements, one after the other.
 //
-// The other files contain custom properties ("Variables"), the functions that need an element ("References"), and those of the author ("Functions").
+// The other files contain custom properties ("Variables"), the functions that need an element
+// ("References"), and those of the author ("Functions").
 internal sealed partial class StyleCascade
 {
     // Other values can depend on these properties, so they are set first.
@@ -34,8 +35,8 @@ internal sealed partial class StyleCascade
         CssPropertyId.MathDepth,
     ];
 
-    // Everything that selects the font, because units such as "ex" are different for each font. The size is the last one, because
-    // it depends on the family.
+    // Everything that selects the font, because units such as "ex" are different for each font. The
+    // size is the last one, because it depends on the family.
     private static readonly ImmutableArray<CssPropertyId> FontProperties =
     [
         CssPropertyId.FontFamily,
@@ -70,13 +71,15 @@ internal sealed partial class StyleCascade
     private readonly StyleOptions _options;
     private readonly ContainerStates _containers;
 
-    // The winners by the number of the property. The position is that in the order of the cascade, and starts with 1.
+    // The winners by the number of the property. The position is that in the order of the cascade,
+    // and starts with 1.
     private readonly CssDeclaration?[] _winners = new CssDeclaration?[(int)CssProperties.FirstShorthand];
     private readonly int[] _positions = new int[(int)CssProperties.FirstShorthand];
     private readonly List<CssPropertyId> _changedProperties = [];
     private int _position;
 
-    // The blocks in the order of the cascade, followed by those with "!important" in their own order.
+    // The blocks in the order of the cascade, followed by those with "!important" in their own
+    // order.
     private readonly List<CascadeLevel> _levels = [];
 
     // The state for the current element.
@@ -87,7 +90,8 @@ internal sealed partial class StyleCascade
     private bool _isDirectionKnown;
     private bool _isFontFinished;
 
-    // The document or shadow root with the style sheet of the current value. The names of functions relate to it.
+    // The document or shadow root with the style sheet of the current value. The names of functions
+    // relate to it.
     private ContainerNode? _tree;
 
     // The style of the element, if it exists already and only a condition is tested, or else null
@@ -122,8 +126,9 @@ internal sealed partial class StyleCascade
         _options = options;
     }
 
-    // The blocks are in ascending order. The root is the style of the root element, or null for the root itself. The element is
-    // the one that attributes come from. The part is null if the result is for the element itself. The effects are those of animations.
+    // The blocks are in ascending order. The root is the style of the root element, or null for the
+    // root itself. The element is the one that attributes come from. The part is null if the result
+    // is for the element itself. The effects are those of animations.
     public StyleBuilder Run(
         List<MatchedBlock> blocks,
         Element element,
@@ -138,7 +143,8 @@ internal sealed partial class StyleCascade
         return builder;
     }
 
-    // The same for a box whose position depends on anchors. The blocks also contain the declarations for another position.
+    // The same for a box whose position depends on anchors. The blocks also contain the
+    // declarations for another position.
     public StyleBuilder RunPosition(
         List<MatchedBlock> blocks,
         Element element,
@@ -294,7 +300,8 @@ internal sealed partial class StyleCascade
             SetWinner(property, declaration, level);
         }
 
-        // As in Chromium, every declaration of a width wins over that of the image. Position 0 is below all of them.
+        // As in Chromium, every declaration of a width wins over that of the image. Position 0 is
+        // below all of them.
         foreach (var property in PropertyAliases.BorderWidths)
         {
             var hasWidth = _winners[(int)property] is { Property: not CssPropertyId.WebkitBorderImage };
@@ -395,7 +402,8 @@ internal sealed partial class StyleCascade
         _builder.HasAuthorBox = _builder.Rare.Appearance is not CssValueKeyword.None && _changedProperties.Exists(IsAuthorBox);
     }
 
-    // The old properties for a single direction only count if their declaration wins over that of the whole origin.
+    // The old properties for a single direction only count if their declaration wins over that of
+    // the whole origin.
     private void ReplaceOriginPart(CssPropertyId part, CssPropertyId origin)
     {
         if (_winners[(int)part] is not null && (_winners[(int)origin] is null || _positions[(int)part] > _positions[(int)origin]))
@@ -404,7 +412,8 @@ internal sealed partial class StyleCascade
         }
     }
 
-    // Whether the property is a part of the border or of the background, and has a value from the document.
+    // Whether the property is a part of the border or of the background, and has a value from the
+    // document.
     private bool IsAuthorBox(CssPropertyId property)
     {
         return property is
@@ -455,13 +464,15 @@ internal sealed partial class StyleCascade
         ApplyEffects(CssPropertyId.Color);
     }
 
-    // The word for the color of all documents can stand for black or white, so the root element has to look at it again.
+    // The word for the color of all documents can stand for black or white, so the root element has
+    // to look at it again.
     private void ApplyDeclaredTextColor(bool isRoot)
     {
         var specifiedValue = FindValue(CssPropertyId.Color, out var origin);
         var isBuiltIn = origin is StyleOrigin.BuiltIn;
 
-        // In old documents, a table has the text color of the body and not that of the elements around it.
+        // In old documents, a table has the text color of the body and not that of the elements
+        // around it.
         if (_parserContext.IsQuirksMode && _element is TableElement && isBuiltIn)
         {
             var body = _element.Document.Body?.RenderingData as ElementStyle;
@@ -487,7 +498,8 @@ internal sealed partial class StyleCascade
         }
     }
 
-    // A property such as "margin-inline-start" competes with "margin-left" if the text runs from left to right.
+    // A property such as "margin-inline-start" competes with "margin-left" if the text runs from
+    // left to right.
     private void ReplaceLogicalProperties()
     {
         _isDirectionKnown = true;
@@ -537,7 +549,8 @@ internal sealed partial class StyleCascade
     {
         var value = FindValue(property, out var origin);
 
-        // The cells of a header are centered, except if the text around them has an alignment already.
+        // The cells of a header are centered, except if the text around them has an alignment
+        // already.
         if (property is CssPropertyId.TextAlign
             && origin is StyleOrigin.BuiltIn
             && _part is null
@@ -587,9 +600,9 @@ internal sealed partial class StyleCascade
         }
     }
 
-    // The value of the winner, which can be the word "inherit" or "initial". The result is null if the property keeps the value
-    // that it had before the cascade. The caller also learns where the decision comes from. The origin is null if all
-    // declarations are gone.
+    // The value of the winner, which can be the word "inherit" or "initial". The result is null if
+    // the property keeps the value that it had before the cascade. The caller also learns where the
+    // decision comes from. The origin is null if all declarations are gone.
     private CssValue? FindValue(CssPropertyId property, out StyleOrigin? origin)
     {
         _valueFlip = null;
@@ -603,7 +616,8 @@ internal sealed partial class StyleCascade
         return origin;
     }
 
-    // The value in the first position of a box, from the property that this change of the position uses for another one
+    // The value in the first position of a box, from the property that this change of the position
+    // uses for another one
     private CssValue FindFlippedValue(FlippedValue flippedValue, int level)
     {
         var source = FindPhysicalProperty(flippedValue.Source);
@@ -645,8 +659,9 @@ internal sealed partial class StyleCascade
         return null;
     }
 
-    // The declarations of the document that won in the last run, optionally with attributes such as "bgcolor". Variables are replaced,
-    // and properties for the start or the end of a line are those for a side. Implicit declarations are not necessary.
+    // The declarations of the document that won in the last run, optionally with attributes such as
+    // "bgcolor". Variables are replaced, and properties for the start or the end of a line are
+    // those for a side. Implicit declarations are not necessary.
     public List<CssDeclaration> FindDocumentDeclarations(bool includesAttributes)
     {
         var declarations = new List<CssDeclaration>();
@@ -658,7 +673,8 @@ internal sealed partial class StyleCascade
                 continue;
             }
 
-            // Nothing is left after a word such as "revert" if the default style sheet does not define the property.
+            // Nothing is left after a word such as "revert" if the default style sheet does not
+            // define the property.
             var value = FindValue(property, out var origin);
             origin ??= _levels[_winnerLevels[(int)property]].Block.Origin;
             if (origin is not StyleOrigin.Author && !(includesAttributes && origin is StyleOrigin.LegacyAttribute))
@@ -676,7 +692,8 @@ internal sealed partial class StyleCascade
                 continue;
             }
 
-            // A shorthand such as "font" also sets many properties to their usual value, which most elements have anyway.
+            // A shorthand such as "font" also sets many properties to their usual value, which most
+            // elements have anyway.
             var initialValue = CssInitialValues.FindValue(property) ?? CssKeywordValue.Create(CssValueKeyword.Initial);
             var isInitial = value is CssKeywordValue { Keyword: CssValueKeyword.Initial } || value.ToString() == initialValue.ToString();
             var declaration = isInitial && IsUsuallyInitial(property)
@@ -697,7 +714,8 @@ internal sealed partial class StyleCascade
         return declarations;
     }
 
-    // Whether a style sheet of the document or the attribute "style" defines the property, even if this is only its usual value.
+    // Whether a style sheet of the document or the attribute "style" defines the property, even if
+    // this is only its usual value.
     public bool IsDefinedByDocument(CssPropertyId property)
     {
         return _winners[(int)property] is not null && _levels[_winnerLevels[(int)property]].Block.Origin is StyleOrigin.Author;
@@ -717,7 +735,8 @@ internal sealed partial class StyleCascade
             || CssValue.AreEqual(_parent.GetResolvedValue(property), ComputedStyle.Initial.GetResolvedValue(property));
     }
 
-    // Whether the default style sheet, the user or an old attribute defines the property for the element.
+    // Whether the default style sheet, the user or an old attribute defines the property for the
+    // element.
     private bool HasDefaultValue(CssPropertyId property)
     {
         foreach (var level in _levels)
@@ -755,13 +774,15 @@ internal sealed partial class StyleCascade
             || (_isDirectionKnown && FindPhysicalProperty(PropertyAliases.GetTarget(declaration.Property)) == property);
     }
 
-    // This is a method of its own because a lambda needs memory, and nearly all properties of all elements are values of their own.
+    // This is a method of its own because a lambda needs memory, and nearly all properties of all
+    // elements are values of their own.
     private CssDeclaration? FindLowerDeclaration(CssPropertyId property, CssValueKeyword keyword, ref int level)
     {
         return FindLowerDeclaration(keyword, ref level, candidate => Affects(candidate, property));
     }
 
-    // Finds the declaration that wins if some of the others do not count: those of the same rule, layer or origin.
+    // Finds the declaration that wins if some of the others do not count: those of the same rule,
+    // layer or origin.
     private CssDeclaration? FindLowerDeclaration(CssValueKeyword keyword, ref int level, Func<CssDeclaration, bool> affects)
     {
         var current = _levels[level];

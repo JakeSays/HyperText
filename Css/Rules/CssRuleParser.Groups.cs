@@ -190,8 +190,8 @@ internal sealed partial class CssRuleParser
         return new CssLayerRule(GetRange(start), layer, rules);
     }
 
-    // Reads identifiers with dots between them. White space is not possible inside. The result contains escape sequences, so
-    // that it differs for "a.b" and "a\.b".
+    // Reads identifiers with dots between them. White space is not possible inside. The result
+    // contains escape sequences, so that it differs for "a.b" and "a\.b".
     private string? ReadLayerName()
     {
         if (_stream.Peek().Kind is not CssTokenKind.Identifier)

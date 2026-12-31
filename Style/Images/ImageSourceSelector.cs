@@ -3,16 +3,17 @@ using System.Collections.Generic;
 using HyperText.Css;
 using HyperText.Css.Conditions;
 using HyperText.Dom;
-using HyperText.Dom.Addresses;
 using HyperText.Dom.Elements;
 using HyperText.Dom.Forms;
 using HyperText.Dom.Svg;
+using HyperText.Dom.Uris;
 using HyperText.Style.Environment;
 
 namespace HyperText.Style.Images;
 
-// Chooses the address of an image from the attributes "src", "srcset" and "sizes", and from the "source" elements of a
-// "picture". The choice is that of Chromium: the smallest image that has enough pixels for the screen.
+// Chooses the URI of an image from the attributes "src", "srcset" and "sizes", and from the
+// "source" elements of a "picture". The choice is that of Chromium: the smallest image that has
+// enough pixels for the screen.
 internal sealed class ImageSourceSelector
 {
     private const string Automatic = "auto";
@@ -34,8 +35,8 @@ internal sealed class ImageSourceSelector
         _evaluator = new MediaEvaluator(environment);
     }
 
-    // Whether the layout decides about the file of an image. The loading of such an image starts after the layout, as the author allows this
-    // with the attribute "loading".
+    // Whether the layout decides about the file of an image. The loading of such an image starts
+    // after the layout, as the author allows this with the attribute "loading".
     public bool NeedsLayoutWidth(Element element)
     {
         if (element is not ImageElement image || !AllowsAutomaticSize(image))
@@ -50,28 +51,30 @@ internal sealed class ImageSourceSelector
             && SourceSetParser.Parse(sourceSet).Exists(static candidate => candidate.Width is not null);
     }
 
-    // The address of an image, of a button with an image, of a picture in an "object" or "embed", or of the poster for a video. The result is null if
-    // the element does not have such an address at all. The width is that of the image in the layout, in CSS pixels, or null if it is not known.
+    // The URI of an image, of a button with an image, of a picture in an "object" or "embed", or of
+    // the poster for a video. The result is null if the element does not have such a URI at all.
+    // The width is that of the image in the layout, in CSS pixels, or null if it is not known.
     public ImageCandidate? FindSource(Element element, float? layoutWidth = null)
     {
         return element switch
         {
             ImageElement image => FindImageSource(image, layoutWidth),
-            InputElement { FieldKind: FieldKind.Image } input => input.GetAttribute(HtmlAttribute.Src) is { } address
-                ? new ImageCandidate(address)
+            InputElement { FieldKind: FieldKind.Image } input => input.GetAttribute(HtmlAttribute.Src) is { } uri
+                ? new ImageCandidate(uri)
                 : null,
             ObjectElement when string.IsNullOrEmpty(element.GetAttribute(HtmlAttribute.Classid)) => FindFile(element, HtmlAttribute.Data),
             EmbedElement => FindFile(element, HtmlAttribute.Src),
-            VideoElement => element.GetAttribute(HtmlAttribute.Poster) is { Length: > 0 } address
-                ? new ImageCandidate(address)
+            VideoElement => element.GetAttribute(HtmlAttribute.Poster) is { Length: > 0 } uri
+                ? new ImageCandidate(uri)
                 : null,
-            SvgImageElement { Href: var address } => new ImageCandidate(address),
-            SvgFilterImageElement { Href: var address } => new ImageCandidate(address),
+            SvgImageElement { Href: var uri } => new ImageCandidate(uri),
+            SvgFilterImageElement { Href: var uri } => new ImageCandidate(uri),
             _ => null,
         };
     }
 
-    // The first "source" before the image that applies, or null if the image is not in a "picture" or uses its own attributes
+    // The first "source" before the image that applies, or null if the image is not in a "picture"
+    // or uses its own attributes
     public SourceElement? FindPictureSource(ImageElement image)
     {
         if (image.Parent is not PictureElement picture)
@@ -99,19 +102,20 @@ internal sealed class ImageSourceSelector
         return null;
     }
 
-    // The file of an element that could also display something else than a picture, such as another page. As in Chrome, the type comes from the
-    // attribute or from the end of the address, because the file is not there yet.
+    // The file of an element that could also display something else than a picture, such as another
+    // page. As in Chrome, the type comes from the attribute or from the end of the URI, because the
+    // file is not there yet.
     private ImageCandidate? FindFile(Element element, HtmlAttribute attribute)
     {
-        var address = element.GetAttribute(attribute) ?? "";
+        var uri = element.GetAttribute(attribute) ?? "";
         var type = element.GetAttribute(HtmlAttribute.Type);
         if (string.IsNullOrEmpty(type))
         {
-            type = FileTypes.FindAddressType(element.Document.ResolveAddress(address)?.Href ?? address);
+            type = FileTypes.FindUriType(element.Document.ResolveUri(uri)?.Href ?? uri);
         }
 
         return type.Length > 0 && _formats.Supports(type)
-            ? new ImageCandidate(address)
+            ? new ImageCandidate(uri)
             : null;
     }
 
@@ -151,17 +155,17 @@ internal sealed class ImageSourceSelector
             return FindBest(SourceSetParser.Parse(source.GetAttribute(HtmlAttribute.Srcset)!), FindSizes(image, source), usedWidth, null);
         }
 
-        var address = image.GetAttribute(HtmlAttribute.Src);
+        var uri = image.GetAttribute(HtmlAttribute.Src);
         if (image.GetAttribute(HtmlAttribute.Srcset) is not { } sourceSet)
         {
-            return address is null
+            return uri is null
                 ? null
-                : new ImageCandidate(address);
+                : new ImageCandidate(uri);
         }
 
-        var usualSource = string.IsNullOrEmpty(address)
+        var usualSource = string.IsNullOrEmpty(uri)
             ? null
-            : new ImageCandidate(address);
+            : new ImageCandidate(uri);
         return FindBest(SourceSetParser.Parse(sourceSet), FindSizes(image, null), usedWidth, usualSource);
     }
 

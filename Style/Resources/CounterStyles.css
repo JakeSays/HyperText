@@ -4,7 +4,10 @@
  * Modifications Copyright (c) Jake Helfert.
  */
 
-/* The counter styles that every page has. Those without a system have an algorithm in the class CounterStyles. */
+/*
+ * The counter styles that every page has. Those without a system have an algorithm in the class
+ * CounterStyles.
+ */
 
 @counter-style decimal {
     system: numeric;

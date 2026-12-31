@@ -8,7 +8,8 @@ internal sealed class CssCursorImageValue : CssValue
 {
     public CssValue Image { get; }
 
-    // The pixel of the image that points at something. If it is null, the image itself can define one.
+    // The pixel of the image that points at something. If it is null, the image itself can define
+    // one.
     public int? HotspotX { get; }
 
     public int? HotspotY { get; }

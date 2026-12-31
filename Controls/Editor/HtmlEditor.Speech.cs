@@ -9,7 +9,8 @@ using HyperText.Layout.Positions;
 
 namespace HyperText.Controls.Editor;
 
-// Tells a screen reader what is at the caret. Avalonia cannot pass on the caret itself. A screen reader repeats typed letters on its own.
+// Passes the text at the caret to a screen reader. Avalonia cannot pass on the caret itself. A
+// screen reader repeats typed letters on its own.
 public partial class HtmlEditor
 {
     internal override bool IsEditable => true;
@@ -20,7 +21,8 @@ public partial class HtmlEditor
         Execute(EditCommands.InsertText(text));
     }
 
-    // The user has moved the caret, or the end of the selection. Null stands for an unknown previous place.
+    // The user has moved the caret, or the end of the selection. Null stands for an unknown
+    // previous place.
     private void SpeakMovement(CaretMovement movement, bool extendsSelection, DomPosition? previousFocus)
     {
         if (Peer is not { } peer || FindCaret() is not { } caret)
@@ -66,7 +68,8 @@ public partial class HtmlEditor
         }
     }
 
-    // The text that a key is going to delete. It is only necessary for an active screen reader, and null otherwise.
+    // The text that a key is going to delete. It is only necessary for an active screen reader, and
+    // null otherwise.
     private string? FindDeletedText(EditCommand command)
     {
         if (Peer is null || FindCaret() is not { } caret)
@@ -148,7 +151,8 @@ public partial class HtmlEditor
         peer.Speak(SpokenLabels.Insert(text, name));
     }
 
-    // If the end of the selection comes closer to its start, the text between the two places is not selected anymore.
+    // If the end of the selection comes closer to its start, the text between the two places is not
+    // selected anymore.
     private void SpeakSelection(HtmlControlPeer peer, DomPosition previousFocus, DomPosition focus)
     {
         if (Document?.Selection.Anchor is not { } anchor)

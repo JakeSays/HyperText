@@ -15,7 +15,8 @@ internal sealed class ParagraphFinder
         _tree = tree;
     }
 
-    // The visible paragraph with the position, or the closest one. The result is null if the message does not have any.
+    // The visible paragraph with the position, or the closest one. The result is null if the
+    // message does not have any.
     public Paragraph? FindVisible(DomPosition position)
     {
         var paragraph = Find(position);
@@ -126,7 +127,8 @@ internal sealed class ParagraphFinder
         return paragraphs;
     }
 
-    // The texts and symbols between two positions. A text that is only in part between them counts, too.
+    // The texts and symbols between two positions. A text that is only in part between them counts,
+    // too.
     public List<Node> FindLeaves(DomPosition start, DomPosition end)
     {
         const string SingleSpace = " ";
@@ -193,7 +195,8 @@ internal sealed class ParagraphFinder
         return paragraphs;
     }
 
-    // Whether a paragraph only consists of something like a table or a horizontal line, which is always alone on its line.
+    // Whether a paragraph only consists of something like a table or a horizontal line, which is
+    // always alone on its line.
     public bool IsBlockSymbol(Paragraph paragraph)
     {
         return paragraph.Leaves.Count == 1 && _tree.Classify(paragraph.Leaves[0]) is ContentKind.BlockSymbol;
@@ -209,7 +212,8 @@ internal sealed class ParagraphFinder
         return FindPrevious(new DomPosition(_tree.Root, _tree.Root.GetLength()), _tree.Root) ?? CreateHolder(_tree.Root);
     }
 
-    // Whether nothing follows a line break until the next block. If its line has any content, the user does not see the line break.
+    // Whether nothing follows a line break until the next block. If its line has any content, the
+    // user does not see the line break.
     public bool IsUseless(Node lineBreak)
     {
         var leaves = new List<Node>();
@@ -351,7 +355,8 @@ internal sealed class ParagraphFinder
         return null;
     }
 
-    // Finds the last visible paragraph that ends before the start of another one. The search stays within an element.
+    // Finds the last visible paragraph that ends before the start of another one. The search stays
+    // within an element.
     private Paragraph? FindPrevious(DomPosition start, Element limit)
     {
         ContainerNode parent;
@@ -412,7 +417,8 @@ internal sealed class ParagraphFinder
         }
     }
 
-    // Some elements have a line of their own even if they are empty. The result is null for all others.
+    // Some elements have a line of their own even if they are empty. The result is null for all
+    // others.
     private Paragraph? CreateHolder(Element element)
     {
         return _tree.HasHeightWithoutContent(element) && !HasVisibleContent(element)
@@ -472,7 +478,8 @@ internal sealed class ParagraphFinder
         return new Paragraph(block, leaves, lineBreak, !isEmpty || lineBreak is not null, isEmpty);
     }
 
-    // Collects the content before a place, up to a line break or the edge of a block. The last one comes first.
+    // Collects the content before a place, up to a line break or the edge of a block. The last one
+    // comes first.
     private void CollectBackward(ContainerNode start, Node? startBefore, List<Node> leaves)
     {
         var parent = start;

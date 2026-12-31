@@ -5,9 +5,12 @@ using HyperText.Css.Syntax;
 
 namespace HyperText.Css.ObjectModel;
 
-/// <summary>A rule of a style sheet, for example <c>p { color: red }</c> or <c>@media print { … }</c>.</summary>
+/// <summary>
+/// A rule of a style sheet, for example <c>p { color: red }</c> or <c>@media print { … }</c>.
+/// </summary>
 /// <remarks>
-/// After the removal of a rule, its object still contains the last state, but every further change reports that it is not possible.
+/// After the removal of a rule, its object still contains the last state, but every further change
+/// reports that it is not possible.
 /// </remarks>
 public sealed class StyleSheetRule : RuleContainer
 {
@@ -17,7 +20,10 @@ public sealed class StyleSheetRule : RuleContainer
     /// <summary>The kind of the rule.</summary>
     public StyleSheetRuleKind Kind => Current.Kind;
 
-    /// <summary>The style sheet, or a rule such as <c>@media</c> around this one. It is null after the removal of the rule.</summary>
+    /// <summary>
+    /// The style sheet, or a rule such as <c>@media</c> around this one. It is null after the
+    /// removal of the rule.
+    /// </summary>
     public RuleContainer? Parent
     {
         get
@@ -27,7 +33,9 @@ public sealed class StyleSheetRule : RuleContainer
         }
     }
 
-    /// <summary>The style sheet that contains the rule, or null after the removal of the rule.</summary>
+    /// <summary>
+    /// The style sheet that contains the rule, or null after the removal of the rule.
+    /// </summary>
     public StyleSheet? StyleSheet
     {
         get
@@ -38,18 +46,19 @@ public sealed class StyleSheetRule : RuleContainer
     }
 
     /// <summary>
-    /// The text in front of the block: the selector of a rule for elements, the condition of <c>@media</c>, the name of
-    /// <c>@keyframes</c> and so on. It is empty if the rule does not have one.
+    /// The text in front of the block: the selector of a rule for elements, the condition of
+    /// <c>@media</c>, the name of <c>@keyframes</c> and so on. It is empty if the rule does not
+    /// have one.
     /// </summary>
     /// <remarks>
-    /// The text has the form that browsers use, with single spaces and nothing in place of comments. For example, <c>h1,h2</c>
-    /// becomes <c>h1, h2</c>.
+    /// The text has the form that browsers use, with single spaces and nothing in place of
+    /// comments. For example, <c>h1,h2</c> becomes <c>h1, h2</c>.
     /// </remarks>
     public string Prelude => PreludeText.Create(Current);
 
     /// <summary>
-    /// The declarations directly in the rule, or null for rules that cannot have any, such as <c>@media</c>, <c>@import</c> and
-    /// <c>@font-feature-values</c>.
+    /// The declarations directly in the rule, or null for rules that cannot have any, such as
+    /// <c>@media</c>, <c>@import</c> and <c>@font-feature-values</c>.
     /// </summary>
     public DeclarationBlock? Style { get; }
 
@@ -95,7 +104,9 @@ public sealed class StyleSheetRule : RuleContainer
         return Change(PreludeText.CreateChange(Current, prelude), default);
     }
 
-    /// <summary>Returns the text of the rule as it is in the style sheet, with comments and all rules in it.</summary>
+    /// <summary>
+    /// Returns the text of the rule as it is in the style sheet, with comments and all rules in it.
+    /// </summary>
     /// <returns>The CSS.</returns>
     public override string ToString()
     {
@@ -125,7 +136,8 @@ public sealed class StyleSheetRule : RuleContainer
         _parent = null;
     }
 
-    // Changes the declarations in the block. A rule that only consists of declarations disappears with the last one.
+    // Changes the declarations in the block. A rule that only consists of declarations disappears
+    // with the last one.
     internal bool ChangeDeclarations(TextEdits edits, bool isEmpty)
     {
         if (!isEmpty || !RuleStructure.IsDeclarations(_current.Node) || _parent is not StyleSheetRule parent)
@@ -178,7 +190,8 @@ public sealed class StyleSheetRule : RuleContainer
         return outermost._parent is StyleSheet styleSheet && styleSheet.ChangeRule(outermost, edits, change);
     }
 
-    // Whether the rule behind the one with this index consists of declarations that belong to those in front of it after a removal.
+    // Whether the rule behind the one with this index consists of declarations that belong to those
+    // in front of it after a removal.
     private bool JoinsNext(int index)
     {
         var children = RuleStructure.FindChildren(_current.Node);

@@ -16,8 +16,8 @@ using HyperText.Layout.Styles;
 
 namespace HyperText.Layout.Grids;
 
-// Lays out the part of a grid that is on one page. The page ends between two rows, or inside of the items of a row. In the latter case, the row
-// can become higher.
+// Lays out the part of a grid that is on one page. The page ends between two rows, or inside of the
+// items of a row. In the latter case, the row can become higher.
 internal sealed class GridPartLayout
 {
     // Stands for a set of rows after the last one.
@@ -40,8 +40,9 @@ internal sealed class GridPartLayout
     private readonly LayoutUnit _clonedStartEdge;
     private readonly List<PlacedItem> _items = [];
 
-    // The height of the page for the content. An item that hangs over its end makes it higher. The size is indefinite as long as the height of
-    // the columns around the grid is not known, and if the grid is not on a page at all.
+    // The height of the page for the content. An item that hangs over its end makes it higher. The
+    // size is indefinite as long as the height of the columns around the grid is not known, and if
+    // the grid is not on a page at all.
     private LayoutUnit _spaceLeft = LayoutUnit.Indefinite;
     private GridBaselines _baselines;
 
@@ -160,7 +161,8 @@ internal sealed class GridPartLayout
         _builder.Size = new LogicalSize(_builder.InitialSize.Inline, blockSize);
     }
 
-    // Lays out all items of this page. If a row becomes higher or moves to the next page, this has to run again.
+    // Lays out all items of this page. If a row becomes higher or moves to the next page, this has
+    // to run again.
     private void PlaceItems()
     {
         _items.Clear();
@@ -205,7 +207,8 @@ internal sealed class GridPartLayout
         var missingSize = LayoutUnit.Zero;
         if (isContinuing)
         {
-            // Another item can hang over the end of the previous page, so the row is further than this item.
+            // Another item can hang over the end of the previous page, so the row is further than
+            // this item.
             missingSize = _flowOffset - offset.Block - token!.ConsumedBlockSize;
             offset.Block = Edges.BlockStart;
         }
@@ -229,7 +232,8 @@ internal sealed class GridPartLayout
         {
             if (_space.Fragmentainer is { IsBalanced: true, HasKnownSize: true })
             {
-                // The item is in one of the next columns. This only finds out how high they had to be for it.
+                // The item is in one of the next columns. This only finds out how high they had to
+                // be for it.
                 var nextResult = item.Box.Layout(space, new BreakInput(token));
                 ChildBreaks.ReportShortage(nextResult, _builder, BoxBreaks.GetOffset(_builder, true) + offset.Block);
             }
@@ -261,7 +265,8 @@ internal sealed class GridPartLayout
                 _growth = LayoutUnit.Zero;
             }
 
-            // The size of an item that continues is not known yet. One part more than the page is enough for another page.
+            // The size of an item that continues is not known yet. One part more than the page is
+            // enough for another page.
             var growth = result.FindBlockToken() is null
                 ? blockSize - area.BlockEnd
                 : (_spaceLeft - area.BlockEnd).AddPart();
@@ -326,8 +331,9 @@ internal sealed class GridPartLayout
         return Rows.GetSetOffset(set) + _state.RowAdjustments[set] + _state.GapAdjustment - _flowOffset;
     }
 
-    // Only an item with an automatic height can make its row higher, and only if the style does not define the height of the row either. With
-    // percentages in the item, this would not have an end.
+    // Only an item with an automatic height can make its row higher, and only if the style does not
+    // define the height of the row either. With percentages in the item, this would not have an
+    // end.
     private bool CanGrow(GridItem item, GridPartItem part)
     {
         if (part.HasPercentageDescendant || item.Box.IsMonolithic)
@@ -368,7 +374,8 @@ internal sealed class GridPartLayout
         return true;
     }
 
-    // Moves everything from the row with the break to the end of the page. Returns false if nothing changes.
+    // Moves everything from the row with the break to the end of the page. Returns false if nothing
+    // changes.
     private bool MoveRowToNextPage()
     {
         if (_breakSet == NoSet)
@@ -378,7 +385,8 @@ internal sealed class GridPartLayout
 
         if (!HasLimit)
         {
-            // The style demands this break, so the column ends here although its height is not known yet.
+            // The style demands this break, so the column ends here although its height is not
+            // known yet.
             _spaceLeft = GetRowOffset(_breakSet);
             return true;
         }
@@ -413,7 +421,8 @@ internal sealed class GridPartLayout
         }
     }
 
-    // Finds the gaps between the rows on this page. What is left of a gap at the end of the page does not continue on the next one.
+    // Finds the gaps between the rows on this page. What is left of a gap at the end of the page
+    // does not continue on the next one.
     private void PlaceGaps()
     {
         if (_previous.Gaps is not { } gaps || !HasLimit)
@@ -469,7 +478,8 @@ internal sealed class GridPartLayout
 
         if (isCovered)
         {
-            // An item covers the gap and has to keep its height, so only the next row starts earlier.
+            // An item covers the gap and has to keep its height, so only the next row starts
+            // earlier.
             _state.Subtree = _state.Subtree.MoveRows(nextSet, -rest, true);
         }
         else
@@ -482,7 +492,8 @@ internal sealed class GridPartLayout
         return true;
     }
 
-    // Adds the absolute children whose place is on this page. Only the last page knows the final heights of all rows.
+    // Adds the absolute children whose place is on this page. Only the last page knows the final
+    // heights of all rows.
     private void AddAbsoluteBoxes()
     {
         _builder.AbsoluteAreas = new AbsoluteAreas(_state.Subtree);

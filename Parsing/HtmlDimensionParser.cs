@@ -35,8 +35,8 @@ using HyperText.Dom;
 
 namespace HyperText.Parsing;
 
-// Parses the lengths of old attributes such as width: a number that a percent sign can follow. Any other text after the
-// number is ignored, so "200px" and "200in" are both 200 pixels.
+// Parses the lengths of old attributes such as width: a number that a percent sign can follow. Any
+// other text after the number is ignored, so "200px" and "200in" are both 200 pixels.
 internal static class HtmlDimensionParser
 {
     // The result is false for a value that is ignored.
@@ -56,7 +56,8 @@ internal static class HtmlDimensionParser
             length += CountDigits(value[length..]);
         }
 
-        // An asterisk is the unit of <frameset>. Chromium ignores such a value here, unlike the standard.
+        // An asterisk is the unit of <frameset>. Chromium ignores such a value here, unlike the
+        // standard.
         var rest = value[length..];
         if (rest is ['*', ..])
         {

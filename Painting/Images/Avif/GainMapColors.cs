@@ -1,11 +1,13 @@
 using System;
 using System.Linq;
 using System.Numerics;
+using HyperText.Layout.Images.Avif;
 using SkiaSharp;
 
 namespace HyperText.Painting.Images.Avif;
 
-// Turns an HDR picture into the variant that its author intends for a usual screen. The calculation is that of Skia.
+// Turns an HDR picture into the variant that its author intends for a usual screen. The calculation
+// is that of Skia.
 internal sealed class GainMapColors : LightConverter
 {
     private const int FactorCount = 4096;
@@ -23,7 +25,8 @@ internal sealed class GainMapColors : LightConverter
     private readonly Vector3 _baseOffset;
     private readonly Vector3 _otherOffset;
 
-    // From the colors of the light to those for the calculation, and from these to the ones of the screen
+    // From the colors of the light to those for the calculation, and from these to the ones of the
+    // screen
     private readonly Matrix4x4 _toMapColors;
     private readonly Matrix4x4 _toScreenColors;
 

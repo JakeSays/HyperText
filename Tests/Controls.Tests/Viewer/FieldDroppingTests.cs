@@ -12,7 +12,8 @@ using InputElement = HyperText.Dom.Elements.InputElement;
 
 namespace HyperText.Controls.Tests.Viewer;
 
-// Dropping text and files on form fields. Each letter is about 12 pixels wide, and the text starts at the edge of the control.
+// Dropping text and files on form fields. Each letter is about 12 pixels wide, and the text starts
+// at the edge of the control.
 public sealed class FieldDroppingTests
 {
     private const int RowMiddle = 10;
@@ -72,7 +73,8 @@ public sealed class FieldDroppingTests
         });
     }
 
-    // The field for one file does not choose one of several, and the content of the files can come later.
+    // The field for one file does not choose one of several, and the content of the files can come
+    // later.
     [Fact]
     public Task FilesNeedFileField()
     {

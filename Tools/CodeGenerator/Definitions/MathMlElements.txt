@@ -1,4 +1,5 @@
-# MathML tags, one per line in ordinal order. The list follows mathml_tag_names.json5 of Chromium 159.
+# MathML tags, one per line in ordinal order. The list follows mathml_tag_names.json5 of Chromium
+# 159.
 a
 annotation
 annotation-xml

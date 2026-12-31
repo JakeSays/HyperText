@@ -2,7 +2,8 @@ using System.Collections.Generic;
 
 namespace HyperText.CodeGenerator;
 
-// Reads the attributes with a list of known words. A line looks like "Blocking | *.blocking | render".
+// Reads the attributes with a list of known words. A line looks like "Blocking | *.blocking |
+// render".
 internal static class TokenSetReader
 {
     private const int FieldCount = 3;

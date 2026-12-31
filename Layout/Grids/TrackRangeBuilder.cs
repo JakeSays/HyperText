@@ -65,7 +65,8 @@ internal sealed class TrackRangeBuilder
         var line = 0;
         var set = 0;
 
-        // The current part of the list. Before the first one and after the last one, the grid creates its own tracks.
+        // The current part of the list. Before the first one and after the last one, the grid
+        // creates its own tracks.
         int? repeaterIndex = null;
         var repeaterStart = _offset;
         int? nextRepeaterStart = _repeaters.IsEmpty
@@ -130,7 +131,8 @@ internal sealed class TrackRangeBuilder
                 : new TrackRange(line, trackCount, set, int.Min(size, trackCount), index, offset, TrackTraits.None);
         }
 
-        // The sizes also repeat before the first track of the style, and the last of them is next to it.
+        // The sizes also repeat before the first track of the style, and the last of them is next
+        // to it.
         var automaticSize = _automaticTracks.TrackCount;
         var automaticOffset = (line + automaticSize - (repeaterStart % automaticSize)) % automaticSize;
         return new TrackRange(line, trackCount, set, int.Min(automaticSize, trackCount), 0, automaticOffset, TrackTraits.Implicit);

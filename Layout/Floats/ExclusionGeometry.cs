@@ -8,8 +8,9 @@ using HyperText.Layout.Geometry;
 
 namespace HyperText.Layout.Floats;
 
-// The free areas beside floating boxes. A shelf is an area that is open at the bottom, so further boxes can still limit it.
-// Below the last box, a shelf with the full width remains. A box that extends into a shelf closes the part above it.
+// The free areas beside floating boxes. A shelf is an area that is open at the bottom, so further
+// boxes can still limit it. Below the last box, a shelf with the full width remains. A box that
+// extends into a shelf closes the part above it.
 internal sealed class ExclusionGeometry
 {
     private readonly List<Shelf> _shelves;
@@ -20,7 +21,8 @@ internal sealed class ExclusionGeometry
     // This object only contains the boxes from here on.
     public LayoutUnit Limit { get; }
 
-    // Whether the free areas also contain the boxes at their sides. This is only necessary if one of the boxes has a shape.
+    // Whether the free areas also contain the boxes at their sides. This is only necessary if one
+    // of the boxes has a shape.
     public bool KeepsShapes { get; }
 
     public ExclusionGeometry(LayoutUnit limit, bool keepsShapes)
@@ -140,7 +142,8 @@ internal sealed class ExclusionGeometry
         }
     }
 
-    // Closes the part of a shelf above a box, if boxes on both sides extend down there and the new box is in the way.
+    // Closes the part of a shelf above a box, if boxes on both sides extend down there and the new
+    // box is in the way.
     private void Close(Shelf shelf, ExclusionArea area)
     {
         var start = area.Rect.BlockStart;
@@ -165,8 +168,9 @@ internal sealed class ExclusionGeometry
         _closedAreas.Insert(0, closedArea);
     }
 
-    // Whether one of the boxes at an edge is beside the range. An area that is limited by boxes far above it is not usable. The
-    // edge of the whole area is always there, which an empty list stands for.
+    // Whether one of the boxes at an edge is beside the range. An area that is limited by boxes far
+    // above it is not usable. The edge of the whole area is always there, which an empty list
+    // stands for.
     private static bool HasSolidEdge(List<Edge> edges, LayoutUnit start, LayoutUnit end)
     {
         if (edges.Count == 0)
@@ -236,7 +240,8 @@ internal sealed class ExclusionGeometry
             };
         }
 
-        // The shelf that remains below an offset, where some of the boxes have already ended. Their shapes do not matter for the lines there.
+        // The shelf that remains below an offset, where some of the boxes have already ended. Their
+        // shapes do not matter for the lines there.
         public Shelf CreateBelow(LayoutUnit offset)
         {
             var shelf = new Shelf(offset, Shapes)
@@ -318,7 +323,8 @@ internal sealed class ExclusionGeometry
             return new FreeArea(rect, CopyShapes());
         }
 
-        // The shelf changes when another box follows, but the areas that it handed out stay the same.
+        // The shelf changes when another box follows, but the areas that it handed out stay the
+        // same.
         public ShapedAreas? CopyShapes()
         {
             return HasShapes

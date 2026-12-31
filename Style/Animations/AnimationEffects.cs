@@ -2,7 +2,8 @@ using System.Collections.Generic;
 
 namespace HyperText.Style.Animations;
 
-// Everything that changes an element or a part of it at the current time. The cascade applies it after all declarations.
+// Everything that changes an element or a part of it at the current time. The cascade applies it
+// after all declarations.
 internal sealed class AnimationEffects
 {
     private readonly Dictionary<PropertyKey, List<PropertyEffect>> _effects = [];

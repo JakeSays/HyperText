@@ -13,8 +13,8 @@ using HyperText.Style;
 
 namespace HyperText.Layout.Flexbox;
 
-// The properties of a flexbox. The old value "-webkit-box" of the property "display" has properties of its own, which mean the
-// same in most cases.
+// The properties of a flexbox. The old value "-webkit-box" of the property "display" has properties
+// of its own, which mean the same in most cases.
 internal sealed class FlexStyle
 {
     private readonly ComputedStyle _style;
@@ -33,10 +33,12 @@ internal sealed class FlexStyle
 
     public bool HasSeveralLines { get; }
 
-    // Whether the items follow each other horizontally on the screen. This also depends on the direction of the text.
+    // Whether the items follow each other horizontally on the screen. This also depends on the
+    // direction of the text.
     public bool IsHorizontal { get; }
 
-    // The number of lines whose lengths should be nearly the same, or null if each line contains as many items as possible.
+    // The number of lines whose lengths should be nearly the same, or null if each line contains as
+    // many items as possible.
     public int? BalancedLineCount { get; }
 
     public FlexStyle(ComputedStyle style)
@@ -85,7 +87,8 @@ internal sealed class FlexStyle
             : item.Flex.FlexShrink;
     }
 
-    // Where the items of a line are, if they do not fill it. The words "left" and "right" become logical ones.
+    // Where the items of a line are, if they do not fill it. The words "left" and "right" become
+    // logical ones.
     public BoxAlignment ResolveJustifyContent()
     {
         if (IsWebkitBox)
@@ -114,7 +117,8 @@ internal sealed class FlexStyle
         }
         else if (_direction.IsHorizontal)
         {
-            // The items follow each other from the top to the bottom, so none of the two sides makes sense.
+            // The items follow each other from the top to the bottom, so none of the two sides
+            // makes sense.
             isStart = true;
         }
         else
@@ -128,8 +132,8 @@ internal sealed class FlexStyle
         return new BoxAlignment(position, alignment.Overflow);
     }
 
-    // Where an item is across the line. The result is one of the words "stretch", "flow-start", "flow-end", "center",
-    // "baseline" and "last".
+    // Where an item is across the line. The result is one of the words "stretch", "flow-start",
+    // "flow-end", "center", "baseline" and "last".
     public CssValueKeyword ResolveAlignSelf(ComputedStyle item, bool isAbsolute = false)
     {
         // If a margin uses the free space, nothing is left for the alignment.

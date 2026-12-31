@@ -5,7 +5,8 @@ using HyperText.Style.Values;
 
 namespace HyperText.Layout.Styles;
 
-// What the layout needs to know about a size in a style. A size with "calc-size()" behaves like the word that it starts with.
+// What the layout needs to know about a size in a style. A size with "calc-size()" behaves like the
+// word that it starts with.
 internal static class LengthExtensions
 {
     private const float FullPercentage = 100;
@@ -31,7 +32,8 @@ internal static class LengthExtensions
 
         public bool IsZeroPixels => length.IsPixels && length.Number == 0;
 
-        // Whether the size does not have any effect on a line. This is also the case for "margin: auto".
+        // Whether the size does not have any effect on a line. This is also the case for "margin:
+        // auto".
         public bool IsWithoutEffect => length.Kind is StyleLengthKind.Keyword || (length.Calculation is null && length.Number == 0 && length.Percentage == 0);
 
         // Whether the size is a calculation that starts with a word.
@@ -56,7 +58,8 @@ internal static class LengthExtensions
             return LayoutUnit.FromPixels(length.ToSingle(percentageBase.ToSingle()));
         }
 
-        // The size for a calculation with "calc-size()". The second argument is the result for the word that it starts with.
+        // The size for a calculation with "calc-size()". The second argument is the result for the
+        // word that it starts with.
         public LayoutUnit ToLayoutUnit(LayoutUnit percentageBase, LayoutUnit contentSize)
         {
             var calculation = length.Calculation!;

@@ -14,7 +14,8 @@ internal static class AnimationProperties
     // The same with "allow-discrete", which adds the properties whose value jumps
     public static readonly ImmutableArray<CssPropertyId> All = FindProperties(true);
 
-    // Properties that decide about the animations themselves, or about the meaning of others, cannot change over time.
+    // Properties that decide about the animations themselves, or about the meaning of others,
+    // cannot change over time.
     public static bool CanAnimate(CssPropertyId property)
     {
         switch (PropertyAliases.GetTarget(property))
@@ -75,7 +76,8 @@ internal static class AnimationProperties
             : target;
     }
 
-    // Whether a value below zero is not possible. Some curves of time go beyond both ends for a moment.
+    // Whether a value below zero is not possible. Some curves of time go beyond both ends for a
+    // moment.
     public static bool IsNonNegative(CssPropertyId property)
     {
         switch (property)
@@ -142,7 +144,8 @@ internal static class AnimationProperties
         }
     }
 
-    // Whether the size can be that of the content, for example "auto". The property "interpolate-size" allows values between such a size and others.
+    // Whether the size can be that of the content, for example "auto". The property
+    // "interpolate-size" allows values between such a size and others.
     public static bool IsBoxSize(CssPropertyId property)
     {
         return property is
@@ -358,7 +361,8 @@ internal static class AnimationProperties
         var properties = ImmutableArray.CreateBuilder<CssPropertyId>();
         for (var property = CssProperties.FirstLonghand; property < CssProperties.FirstShorthand; property++)
         {
-            // The old properties for a single coordinate would compete with those for the whole point.
+            // The old properties for a single coordinate would compete with those for the whole
+            // point.
             var isPartOfOrigin = property is
                 CssPropertyId.WebkitPerspectiveOriginX or
                 CssPropertyId.WebkitPerspectiveOriginY or

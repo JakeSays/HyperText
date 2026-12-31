@@ -111,7 +111,8 @@ internal sealed class BenchmarkTool
         var messages = ImmutableArray.CreateBuilder<Seed>(count);
         for (var i = 0; i < count; i++)
         {
-            // The files are sorted, so equal steps find messages of all ages and from all directories.
+            // The files are sorted, so equal steps find messages of all ages and from all
+            // directories.
             var index = (long)i * paths.Count / count;
             if (Seed.Read(paths[(int)index]) is { } message)
             {

@@ -3,7 +3,8 @@ using System.Globalization;
 
 namespace HyperText.Dom.Svg;
 
-// Reads the parts of an attribute value of SVG. If a method finds something else, the position stays the same.
+// Reads the parts of an attribute value of SVG. If a method finds something else, the position
+// stays the same.
 internal ref struct SvgReader
 {
     private readonly ReadOnlySpan<char> _text;
@@ -29,7 +30,8 @@ internal ref struct SvgReader
         }
     }
 
-    // White space with a single comma in it, or only one of them. The result tells whether there was a comma.
+    // White space with a single comma in it, or only one of them. The result is true if there was a
+    // comma.
     public bool SkipSeparator()
     {
         SkipSpaces();
@@ -116,7 +118,8 @@ internal ref struct SvgReader
         return _text[start.._position];
     }
 
-    // Everything between a parenthesis at the position and the one that belongs to it. There can be other pairs in the text.
+    // Everything between a parenthesis at the position and the one that belongs to it. There can be
+    // other pairs in the text.
     public bool ReadParentheses(out ReadOnlySpan<char> content)
     {
         content = default;
@@ -159,7 +162,8 @@ internal ref struct SvgReader
         return end;
     }
 
-    // An "e" can also be the start of the units "em" and "ex". Otherwise, at least one digit has to follow.
+    // An "e" can also be the start of the units "em" and "ex". Otherwise, at least one digit has to
+    // follow.
     private readonly bool SkipExponent(int start, out int end)
     {
         end = start;

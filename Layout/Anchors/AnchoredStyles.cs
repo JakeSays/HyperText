@@ -3,10 +3,11 @@ using HyperText.Layout.Boxes;
 
 namespace HyperText.Layout.Anchors;
 
-// Tells the style engine about the places beside anchors, because children can inherit them.
+// Passes the places beside anchors to the style engine, because children can inherit them.
 internal static class AnchoredStyles
 {
-    // The result tells whether another layout is necessary, because styles change after the last one, or because anchors have moved.
+    // The result is true if another layout is necessary, because styles change after the last one,
+    // or because anchors have moved.
     public static bool Update(LayoutTree tree)
     {
         var hasChanged = tree.MovedAnchorBoxes.Count > 0;

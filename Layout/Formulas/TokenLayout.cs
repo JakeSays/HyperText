@@ -12,7 +12,8 @@ using HyperText.Layout.Sizing;
 
 namespace HyperText.Layout.Formulas;
 
-// A text in a formula. It is only as high as its visible part, so that the parts of a fraction are close to the line between them.
+// A text in a formula. It is only as high as its visible part, so that the parts of a fraction are
+// close to the line between them.
 internal sealed class TokenLayout : FormulaLayoutAlgorithm
 {
     private readonly BoxGeometry _geometry;
@@ -25,7 +26,8 @@ internal sealed class TokenLayout : FormulaLayoutAlgorithm
 
     public override LayoutResult Layout()
     {
-        // Chrome only displays the first line of a long text. The standard demands usual lines then.
+        // Chrome only displays the first line of a long text. The standard demands usual lines
+        // then.
         if (LayoutSingleLine() is not { Fragment: LineFragment line } result)
         {
             return BlockLayoutAlgorithm.Layout(Box, Space, _geometry, default);

@@ -9,7 +9,8 @@ using HyperText.Layout.Geometry;
 
 namespace HyperText.Layout.Snapping;
 
-// Finds the next place in a direction, for example after the arrow keys, the wheel, or the keys for a page
+// Finds the next place in a direction, for example after the arrow keys, the wheel, or the keys for
+// a page
 internal sealed class DirectionSnapStrategy : SnapStrategy
 {
     // The preferred part of a page that the content moves by
@@ -18,7 +19,8 @@ internal sealed class DirectionSnapStrategy : SnapStrategy
 
     private readonly PhysicalOffset _step;
 
-    // Whether the place should be about as far away as the step, and not the first one in the direction.
+    // Whether the place should be about as far away as the step, and not the first one in the
+    // direction.
     private readonly bool _prefersDistance;
 
     // The preferred distances for the keys that scroll by a page, or null
@@ -43,7 +45,8 @@ internal sealed class DirectionSnapStrategy : SnapStrategy
         _onlyAllowsStops = onlyAllowsStops;
     }
 
-    // A place that is about one page away. The direction consists of the numbers -1, 0 and 1, and the page is the visible part of the box.
+    // A place that is about one page away. The direction consists of the numbers -1, 0 and 1, and
+    // the page is the visible part of the box.
     public static DirectionSnapStrategy CreateForPage(PhysicalOffset position, PhysicalOffset direction, PhysicalSize pageSize)
     {
         return new DirectionSnapStrategy(position, FindPageStep(direction, pageSize), pageSize, false);
@@ -79,7 +82,8 @@ internal sealed class DirectionSnapStrategy : SnapStrategy
             : FindCurrentPosition(isHorizontal);
     }
 
-    // The current position consists of whole pixels, but an area does not. So less than a pixel does not count.
+    // The current position consists of whole pixels, but an area does not. So less than a pixel
+    // does not count.
     public override bool IsValid(bool isHorizontal, double position)
     {
         var distance = Math.Truncate(position - FindCurrentPosition(isHorizontal));

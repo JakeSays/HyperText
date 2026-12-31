@@ -389,7 +389,8 @@ public sealed class CssSelectorParserTests
         Assert.Equal(expected, CssSelectorParser.Parse(source, CssParserContext.Default, CreateNamespaces())?.ToString());
     }
 
-    // The default namespace is a part of each compound, except of the ones inside of ":is()" for the element itself.
+    // The default namespace is a part of each compound, except of the ones inside of ":is()" for
+    // the element itself.
     [Theory]
     [InlineData(".a", "urn:default")]
     [InlineData("n|a", "urn:n")]
@@ -578,7 +579,8 @@ public sealed class CssSelectorParserTests
         return CssSelectorParser.Parse(source, CssParserContext.Default, new CssNamespaces(), nestingKind);
     }
 
-    // The namespace of each compound: its address, "*" for all, or "missing" for a compound that lacks a type selector.
+    // The namespace of each compound: its URI, "*" for all, or "missing" for a compound that lacks
+    // a type selector.
     private static string DescribeNamespaces(CssSelectorList selectors)
     {
         var parts = selectors.Selectors.SelectMany(selector => selector.Compounds).SelectMany(DescribeNamespaces);

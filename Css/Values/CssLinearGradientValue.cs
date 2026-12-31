@@ -17,8 +17,8 @@ internal sealed class CssLinearGradientValue : CssGradientValue
     // The angle of a gradient from the top to the bottom.
     private const double DefaultAngle = 180;
 
-    // Whether this is the old function "-webkit-linear-gradient()". The sides mean the start there, and not the end. An angle
-    // of zero points to the right, and larger ones turn to the left.
+    // Whether this is the old function "-webkit-linear-gradient()". The sides mean the start there,
+    // and not the end. An angle of zero points to the right, and larger ones turn to the left.
     public bool IsPrefixed { get; }
 
     public CssValue? Angle { get; }

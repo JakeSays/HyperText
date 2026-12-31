@@ -5,8 +5,9 @@ using System.Threading;
 
 namespace HyperText.Editing.Spelling;
 
-// Finds the words that somebody can have meant with a misspelled one. Hunspell does not know which words are common, so it often puts
-// rare ones first. Here, a common word with a likely mistake wins.
+// Finds the words that somebody can have meant with a misspelled one. Hunspell does not know which
+// words are common, so it often puts rare ones first. Here, a common word with a likely mistake
+// wins.
 internal sealed class SuggestionFinder
 {
     private const char Space = ' ';
@@ -62,8 +63,9 @@ internal sealed class SuggestionFinder
         return (FindFrequency(lowerWord) * _costs.FrequencyWeight) - FindCost(typed, word, lowerWord);
     }
 
-    // The place of a word among the suggestions of Hunspell also says something, because its rules know the usual mistakes of the
-    // language. If the frequencies are missing, nothing else is better.
+    // The place of a word among the suggestions of Hunspell also says something, because its rules
+    // know the usual mistakes of the language. If the frequencies are missing, nothing else is
+    // better.
     public double FindBonus(int place)
     {
         var bonus = _dictionary.Frequencies.Values.Count == 0
@@ -96,8 +98,8 @@ internal sealed class SuggestionFinder
         return cost;
     }
 
-    // Some of the common words are not correct, or need a capital letter, which can change their place. Only the dictionary contains
-    // this information.
+    // Some of the common words are not correct, or need a capital letter, which can change their
+    // place. Only the dictionary contains this information.
     private List<Suggestion> Select(string typed, string word, List<Suggestion> candidates, int maximumCount)
     {
         const int ReserveFactor = 3;
@@ -130,7 +132,8 @@ internal sealed class SuggestionFinder
             : suggestions;
     }
 
-    // The word as it is in the dictionary, for example with a capital letter. The result is null if the dictionary does not contain it.
+    // The word as it is in the dictionary, for example with a capital letter. The result is null if
+    // the dictionary does not contain it.
     private string? FindForm(string word)
     {
         if (word.Contains(Space))
@@ -197,8 +200,8 @@ internal sealed class SuggestionFinder
             : char.ToUpper(word[0], CultureInfo.InvariantCulture) + word[1..];
     }
 
-    // Several words are as common as the rarest one of them. A single letter is not a word, apart from the few that the list of the
-    // language contains as very common ones.
+    // Several words are as common as the rarest one of them. A single letter is not a word, apart
+    // from the few that the list of the language contains as very common ones.
     private double FindFrequency(string words)
     {
         const double CommonLetter = 7;
@@ -223,8 +226,9 @@ internal sealed class SuggestionFinder
         return smallest;
     }
 
-    // The list starts with the most common words. The more good candidates are known, the fewer mistakes a rarer word can have to be
-    // among the best ones, so most words need very little time.
+    // The list starts with the most common words. The more good candidates are known, the fewer
+    // mistakes a rarer word can have to be among the best ones, so most words need very little
+    // time.
     private void AddCommonWords(string typed, Dictionary<string, double> candidates, int count)
     {
         const int MaximumLengthDifference = 3;

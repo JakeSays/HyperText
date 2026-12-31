@@ -2,16 +2,18 @@ namespace HyperText.Dom.Elements;
 
 public sealed partial class ScriptElement
 {
-    /// <summary>The absolute address from the <c>src</c> attribute, or its text if that is not an address.</summary>
+    /// <summary>
+    /// The absolute URI from the <c>src</c> attribute, or its text if that is not a URI.
+    /// </summary>
     public string Source
     {
-        get => GetAddress(HtmlAttribute.Src);
+        get => GetUri(HtmlAttribute.Src);
         set => SetAttribute(HtmlAttribute.Src, value);
     }
 
     /// <summary>
-    /// Whether the document does not wait for the script. This is also true for an element that code created, until the
-    /// <c>async</c> attribute changes.
+    /// Whether the document does not wait for the script. This is also true for an element that
+    /// code created, until the <c>async</c> attribute changes.
     /// </summary>
     public bool IsAsynchronous
     {

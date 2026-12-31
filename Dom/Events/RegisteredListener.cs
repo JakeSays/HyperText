@@ -18,7 +18,8 @@ internal sealed class RegisteredListener
 
     public bool IsPassive { get; }
 
-    // A listener that another one removes is not called anymore, even if the event is already at this target.
+    // A listener that another one removes is not called anymore, even if the event is already at
+    // this target.
     public bool IsRemoved { get; private set; }
 
     public RegisteredListener(string type, Action<Event> callback, bool isCapture, bool isOnce, bool isPassive)

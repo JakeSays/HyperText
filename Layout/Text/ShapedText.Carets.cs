@@ -11,7 +11,8 @@ namespace HyperText.Layout.Text;
 // The places between the letters, for the selection and the cursor
 internal sealed partial class ShapedText
 {
-    // The place that is closest to a distance from the left edge. The text is that of the whole block.
+    // The place that is closest to a distance from the left edge. The text is that of the whole
+    // block.
     public int FindNearestCaret(float position, string text)
     {
         var leftEnd = IsRightToLeft
@@ -30,7 +31,8 @@ internal sealed partial class ShapedText
                 continue;
             }
 
-            // A single glyph can show several letters, such as "fi". Each of them gets the same part of its width.
+            // A single glyph can show several letters, such as "fi". Each of them gets the same
+            // part of its width.
             var count = CountLetters(text, current.Start, current.End);
             var letterWidth = (current.Right - current.Left) / (float)count;
             var edge = (int)MathF.Ceiling(((target - current.Left) / letterWidth) - 0.5f);
@@ -102,7 +104,8 @@ internal sealed partial class ShapedText
             : null;
     }
 
-    // All glyphs with the same character belong together, because the text cannot be separated there.
+    // All glyphs with the same character belong together, because the text cannot be separated
+    // there.
     private Cluster? FindCluster(int partIndex, int glyphIndex, long left, int? previousCharacter)
     {
         int? character = null;

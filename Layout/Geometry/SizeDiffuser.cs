@@ -5,8 +5,8 @@
 
 namespace HyperText.Layout.Geometry;
 
-// Divides a size into equal shares. The remainder of the division goes to some of them, evenly spread, so that the sum is
-// exactly the size.
+// Divides a size into equal shares. The remainder of the division goes to some of them, evenly
+// spread, so that the sum is exactly the size.
 internal sealed class SizeDiffuser
 {
     private readonly long _step;

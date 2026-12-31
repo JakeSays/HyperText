@@ -13,7 +13,8 @@ using HyperText.Style;
 
 namespace HyperText.Editing.Carets;
 
-// The area of a caret with the property "caret-shape". Usually, it is a thin line before the next letter.
+// The area of a caret with the property "caret-shape". Usually, it is a thin line before the next
+// letter.
 internal static class CaretShapes
 {
     // The place in the box of the caret
@@ -42,7 +43,8 @@ internal static class CaretShapes
             return Widen(place.Rect, place.Style, place.IsRightToLeft, width);
         }
 
-        // At the end of a text, the next one supplies the letter. If the text is empty, the width is that of the digit zero.
+        // At the end of a text, the next one supplies the letter. If the text is empty, the width
+        // is that of the digit zero.
         var content = block.InlineContent.Text;
         var letterText = text;
         var character = place.Character;
@@ -64,7 +66,8 @@ internal static class CaretShapes
             : new PhysicalRect(new PhysicalOffset(letterText.Rect.Left, rect.Top), new PhysicalSize(letterText.Rect.Size.Width, rect.Size.Height));
     }
 
-    // The line below the next letter, or beside it in vertical text. It is as thick as the usual caret.
+    // The line below the next letter, or beside it in vertical text. It is as thick as the usual
+    // caret.
     private static PhysicalRect FindLowerEdge(CaretPlace place)
     {
         var rect = FindBlock(place);
@@ -84,7 +87,8 @@ internal static class CaretShapes
         }
     }
 
-    // Changes the size in the direction of the line. The edge before the next letter stays at its place.
+    // Changes the size in the direction of the line. The edge before the next letter stays at its
+    // place.
     private static PhysicalRect Widen(PhysicalRect caret, ComputedStyle style, bool isRightToLeft, LayoutUnit width)
     {
         if (style.Direction.IsHorizontal)

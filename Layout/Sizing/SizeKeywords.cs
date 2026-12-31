@@ -7,7 +7,8 @@ namespace HyperText.Layout.Sizing;
 
 internal static class SizeKeywords
 {
-    // The word of a size, or the word that "calc-size()" starts with. The result is null for a length.
+    // The word of a size, or the word that "calc-size()" starts with. The result is null for a
+    // length.
     public static SizeKeyword? Find(StyleLength length)
     {
         return length.FindSizeKeyword() switch

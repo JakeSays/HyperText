@@ -7,7 +7,8 @@ using HyperText.Dom;
 
 namespace HyperText.Style.Selectors;
 
-// A button of "::scroll-button()", a mark of "::scroll-marker", or the group of the marks, as selectors see it
+// A button of "::scroll-button()", a mark of "::scroll-marker", or the group of the marks, as
+// selectors see it
 internal sealed class ScrollControl
 {
     // The buttons in the order of their boxes
@@ -38,7 +39,8 @@ internal sealed class ScrollControl
         _direction = direction;
     }
 
-    // Describes a button, a mark or a group of an element for the style engine. The mark of a column has its number.
+    // Describes a button, a mark or a group of an element for the style engine. The mark of a
+    // column has its number.
     public static StyleTarget CreateTarget(Element element, CssPseudoElement pseudoElement, int? columnIndex = null)
     {
         return columnIndex is { } index
@@ -79,7 +81,8 @@ internal sealed class ScrollControl
             or CssPseudoElement.ScrollButtonBlockEnd;
     }
 
-    // The side of the screen toward which a button scrolls. The direction is that of the element with the content.
+    // The side of the screen toward which a button scrolls. The direction is that of the element
+    // with the content.
     public static CssLogicalSide FindSide(CssPseudoElement button, CssWritingDirection direction)
     {
         var side = button switch
@@ -101,7 +104,8 @@ internal sealed class ScrollControl
         return FindSide(button.PseudoElement!.Value, direction);
     }
 
-    // Whether the pseudo-element of a selector stands for this control. The argument of a button can be a direction or "*".
+    // Whether the pseudo-element of a selector stands for this control. The argument of a button
+    // can be a direction or "*".
     public bool Matches(CssPseudoElementSelector selector)
     {
         if (selector.PseudoElement is not CssPseudoElement.ScrollButton)

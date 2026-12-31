@@ -8,7 +8,8 @@ using HyperText.Layout.Geometry;
 
 namespace HyperText.Layout.Grids;
 
-// The areas for absolute boxes that relate to a grid. Such a box can also have lines in its style, but it cannot create new tracks.
+// The areas for absolute boxes that relate to a grid. Such a box can also have lines in its style,
+// but it cannot create new tracks.
 internal sealed class AbsoluteAreas
 {
     private readonly GridSubtree _grid;
@@ -28,7 +29,8 @@ internal sealed class AbsoluteAreas
         return new LogicalRect(start, size);
     }
 
-    // If the style lacks a line for an edge, the edge is that of the grid with its padding, which is the second argument.
+    // If the style lacks a line for an edge, the edge is that of the grid with its padding, which
+    // is the second argument.
     public LogicalRect GetArea(LayoutBox box, LogicalRect paddingBox)
     {
         var flex = box.Style.Flex;

@@ -6,7 +6,8 @@ using HyperText.Css.Values;
 
 namespace HyperText.Css.ObjectModel;
 
-// The values of the declarations in a block. If there are several for a property, the one with the most weight counts.
+// The values of the declarations in a block. If there are several for a property, the one with the
+// most weight counts.
 internal sealed class DeclaredValues : CssShorthandSource
 {
     private readonly List<CssDeclarationSource> _sources;
@@ -18,8 +19,8 @@ internal sealed class DeclaredValues : CssShorthandSource
         _sources = sources;
     }
 
-    // The value of a property, a shorthand, a variable or a descriptor. The result is null if the block does not define it, or if the values of its parts
-    // do not fit into a shorthand.
+    // The value of a property, a shorthand, a variable or a descriptor. The result is null if the
+    // block does not define it, or if the values of its parts do not fit into a shorthand.
     public string? FindText(string name)
     {
         if (FindDescriptor(name) is { } descriptor)
@@ -46,7 +47,8 @@ internal sealed class DeclaredValues : CssShorthandSource
 
         if (!CssProperties.IsShorthand(property))
         {
-            // A part of a shorthand with "var()" and a font of the system do not have a text of their own.
+            // A part of a shorthand with "var()" and a font of the system do not have a text of
+            // their own.
             return FindDeclaration(property) is { } declaration && !IsPartOfWhole(declaration)
                 ? declaration.Value.ToString()
                 : null;
@@ -57,7 +59,8 @@ internal sealed class DeclaredValues : CssShorthandSource
             : null;
     }
 
-    // Whether the value of a property has the word "!important". For a shorthand, all of its parts must have it.
+    // Whether the value of a property has the word "!important". For a shorthand, all of its parts
+    // must have it.
     public bool IsImportant(string name)
     {
         if (CssIdentifierRules.IsCustomProperty(name))
@@ -124,7 +127,8 @@ internal sealed class DeclaredValues : CssShorthandSource
                 : null;
         }
 
-        // The result of a function is only known for a certain element, so it could be something that is not possible in the shorthand.
+        // The result of a function is only known for a certain element, so it could be something
+        // that is not possible in the shorthand.
         return parts.Exists(static part => IsPartOfWhole(part) || part.Value is CssUnparsedValue)
             ? null
             : new CssShorthandBuilder(this).Build(shorthand)?.ToString();
@@ -179,7 +183,8 @@ internal sealed class DeclaredValues : CssShorthandSource
         return result;
     }
 
-    // The declarations for all parts of a shorthand, or null if one is missing or if only some of them are important
+    // The declarations for all parts of a shorthand, or null if one is missing or if only some of
+    // them are important
     private List<CssDeclaration>? FindParts(CssPropertyId shorthand)
     {
         var properties = CssProperties.GetLonghands(shorthand);

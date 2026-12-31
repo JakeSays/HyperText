@@ -30,7 +30,8 @@ using HyperText.Dom;
 
 namespace HyperText.Parsing;
 
-// The start tags of the mode InBody. Captions, table cells and misplaced table content follow these rules too.
+// The start tags of the mode InBody. Captions, table cells and misplaced table content follow these
+// rules too.
 internal sealed partial class HtmlTreeBuilder
 {
     private static readonly TagActions<BodyStartTagAction> BodyStartTagActions = new TagActions<BodyStartTagAction>()
@@ -344,7 +345,8 @@ internal sealed partial class HtmlTreeBuilder
         }
     }
 
-    // A list item ends the one before it, unless a nested list or another special element is open in between.
+    // A list item ends the one before it, unless a nested list or another special element is open
+    // in between.
     private void CloseItem(HtmlTag tag, HtmlTag alternativeTag)
     {
         _allowsFrameset = false;

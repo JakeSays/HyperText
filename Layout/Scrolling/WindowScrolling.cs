@@ -7,7 +7,8 @@ namespace HyperText.Layout.Scrolling;
 // The scroll position and the limits of the page itself
 internal static class WindowScrolling
 {
-    // The result is null on paper, where nobody can scroll. The page depends on the position of the window from now on.
+    // The result is null on paper, where nobody can scroll. The page depends on the position of the
+    // window from now on.
     public static ScrollState? CreateState(LayoutTree tree)
     {
         if (tree.IsPrint || tree.Root.LastResult?.Box is not { } page)

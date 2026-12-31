@@ -3,7 +3,8 @@ using System.Text;
 
 namespace HyperText.Parsing;
 
-// One of the old encodings of the web, for code that needs .NET's class. The encodings of .NET have other tables.
+// One of the old encodings of the web, for code that needs .NET's class. The encodings of .NET have
+// other tables.
 internal sealed class WebEncoding : Encoding
 {
     private const int MaximumBytesPerCharacter = 8;

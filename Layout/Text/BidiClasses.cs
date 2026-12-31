@@ -1,6 +1,6 @@
 using System.IO;
 using System.Text;
-using HyperText.Dom.Addresses;
+using HyperText.Dom.Uris;
 
 namespace HyperText.Layout.Text;
 

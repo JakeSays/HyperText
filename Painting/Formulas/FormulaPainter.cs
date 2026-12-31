@@ -4,10 +4,10 @@
 // Modifications Copyright (c) Jake Helfert.
 
 using System.Numerics;
+using HyperText.Fonts.Glyphs;
 using HyperText.Layout.Formulas;
 using HyperText.Layout.Geometry;
 using HyperText.Painting.Display;
-using HyperText.Painting.Geometry;
 
 namespace HyperText.Painting.Formulas;
 
@@ -31,16 +31,9 @@ internal static class FormulaPainter
             }
         }
 
-        if (parts.Bar is not { } bar)
+        if (parts.FindBar(offset) is { } bar)
         {
-            return;
-        }
-
-        // The place is that of the middle of the line. All lines have a whole number of pixels, so that they look equal.
-        var rect = PaintRect.Snap(bar.Move(offset));
-        if (!rect.IsEmpty)
-        {
-            list.Fill(rect.Move(0, -float.Floor(rect.Height / 2)), fill, default);
+            list.Fill(bar, fill, default);
         }
     }
 }

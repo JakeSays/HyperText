@@ -18,7 +18,8 @@ using HyperText.Style.Values;
 
 namespace HyperText.Layout.Forms;
 
-// Lays out a "fieldset" element: first the title in the upper border, and then the content below it.
+// Lays out a "fieldset" element: first the title in the upper border, and then the content below
+// it.
 internal sealed class FieldsetLayoutAlgorithm
 {
     private readonly LayoutFieldset _box;
@@ -58,7 +59,8 @@ internal sealed class FieldsetLayoutAlgorithm
         var minimumSize = LayoutUnit.Zero;
         if (_box.Legend is { } legend)
         {
-            // The title is on the first page, but it reduces the height for the content on all of them.
+            // The title is on the first page, but it reduces the height for the content on all of
+            // them.
             LayoutUnit legendSize;
             if (_token is { Data: LayoutUnit previousSize })
             {
@@ -115,7 +117,8 @@ internal sealed class FieldsetLayoutAlgorithm
 
         OutOfFlowLayout.Run(_builder);
 
-        // The height of the content depends on that of the element, so a percentage there counts as one in the content.
+        // The height of the content depends on that of the element, so a percentage there counts as
+        // one in the content.
         _builder.HasPercentageDescendant |= DependsOnPercentage(_style.LogicalHeight)
             || DependsOnPercentage(_style.LogicalMinHeight)
             || DependsOnPercentage(_style.LogicalMaxHeight);
@@ -160,7 +163,8 @@ internal sealed class FieldsetLayoutAlgorithm
         return new MinMaxSizesResult(sizes, content.DependsOnBlockConstraints);
     }
 
-    // The side of the border on which the title is. Automatic margins and the alignment of the text decide about it.
+    // The side of the border on which the title is. Automatic margins and the alignment of the text
+    // decide about it.
     private static StaticEdge FindLegendEdge(ComputedStyle legend, ComputedStyle fieldset)
     {
         var isStartAuto = legend.GetMarginInlineStart(fieldset).IsAuto;
@@ -215,8 +219,8 @@ internal sealed class FieldsetLayoutAlgorithm
         var result = legend.Layout(builder.Build());
         var size = result.Fragment.GetSize(_space.Direction);
 
-        // The title is in the middle of the border if this is higher. Otherwise, the title starts at the upper edge of the
-        // element, and the border moves down when it is drawn.
+        // The title is in the middle of the border if this is higher. Otherwise, the title starts
+        // at the upper edge of the element, and the border moves down when it is drawn.
         var blockOffset = (_borders.BlockStart - size.Block).ClampNegativeToZero() / 2;
         _intrinsicBlockSize = LayoutUnit.Max(_intrinsicBlockSize, blockOffset + size.Block + margins.BlockEnd);
         var inlineOffset = _borderPadding.InlineStart + margins.InlineStart;
@@ -251,7 +255,8 @@ internal sealed class FieldsetLayoutAlgorithm
             : null;
         var result = LayoutContentBox(size, token);
 
-        // If only the maximum height is known and the content is higher, the content scrolls within this height.
+        // If only the maximum height is known and the content is higher, the content scrolls within
+        // this height.
         var maximumSize = size.Block.IsIndefinite
             ? new BlockSizeResolver(_space, _style, _borderPadding).ResolveMaximum()
             : LayoutUnit.Maximum;

@@ -70,12 +70,12 @@ public sealed class ViewerPeerTests
     {
         return ViewerWindow.Run(TwoLinks, window =>
         {
-            var addresses = new List<string>();
-            window.Viewer.LinkActivated += (_, e) => addresses.Add(e.Address);
+            var uris = new List<string>();
+            window.Viewer.LinkActivated += (_, e) => uris.Add(e.Uri);
             var children = CreatePeer(window).GetChildren();
             Assert.Null(children[0].GetProvider<IInvokeProvider>());
             children[1].GetProvider<IInvokeProvider>()!.Invoke();
-            Assert.Equal(["https://a.example/1"], addresses);
+            Assert.Equal(["https://a.example/1"], uris);
         });
     }
 
@@ -144,8 +144,8 @@ public sealed class ViewerPeerTests
     {
         return ViewerWindow.Run(TwoLinks, window =>
         {
-            var addresses = new List<string>();
-            window.Viewer.LinkActivated += (_, e) => addresses.Add(e.Address);
+            var uris = new List<string>();
+            window.Viewer.LinkActivated += (_, e) => uris.Add(e.Uri);
             var children = CreatePeer(window).GetChildren();
             window.FirstButton.Focus();
             window.Press(Key.Tab);
@@ -158,7 +158,7 @@ public sealed class ViewerPeerTests
             Assert.Same(children[2], FindFocusedPeer(window));
             Assert.False(children[1].HasKeyboardFocus());
             window.Press(Key.Enter);
-            Assert.Equal(["https://a.example/2"], addresses);
+            Assert.Equal(["https://a.example/2"], uris);
             window.Press(Key.Tab, KeyModifiers.Shift);
             Assert.Equal("https://a.example/1", window.Viewer.FocusedLink);
             window.Press(Key.Tab, KeyModifiers.Shift);

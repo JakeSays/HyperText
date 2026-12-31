@@ -1,4 +1,5 @@
-// CodeGenerator produced this file from html.idl and ElementClasses.txt. Change them and run the tool again.
+// CodeGenerator produced this file from html.idl and ElementClasses.txt. Change them and run the
+// tool again.
 
 using System.Collections.Immutable;
 
@@ -13,7 +14,9 @@ public partial class ElementInternals
         set => SetOptionalAttribute(HtmlAttribute.Role, value);
     }
 
-    /// <summary>The element that the <c>aria-activedescendant</c> attribute refers to, or null.</summary>
+    /// <summary>
+    /// The element that the <c>aria-activedescendant</c> attribute refers to, or null.
+    /// </summary>
     public Element? AriaActiveDescendantElement
     {
         get => GetReference(HtmlAttribute.AriaActivedescendant);
@@ -41,7 +44,9 @@ public partial class ElementInternals
         set => SetOptionalAttribute(HtmlAttribute.AriaBraillelabel, value);
     }
 
-    /// <summary>The <c>aria-brailleroledescription</c> attribute, or null if it is missing.</summary>
+    /// <summary>
+    /// The <c>aria-brailleroledescription</c> attribute, or null if it is missing.
+    /// </summary>
     public string? AriaBrailleRoleDescription
     {
         get => GetAttribute(HtmlAttribute.AriaBrailleroledescription);
@@ -90,7 +95,9 @@ public partial class ElementInternals
         set => SetOptionalAttribute(HtmlAttribute.AriaColspan, value);
     }
 
-    /// <summary>The elements that the <c>aria-controls</c> attribute refers to, or null if it is missing.</summary>
+    /// <summary>
+    /// The elements that the <c>aria-controls</c> attribute refers to, or null if it is missing.
+    /// </summary>
     public ImmutableArray<Element>? AriaControlsElements
     {
         get => GetReferences(HtmlAttribute.AriaControls);
@@ -104,7 +111,9 @@ public partial class ElementInternals
         set => SetOptionalAttribute(HtmlAttribute.AriaCurrent, value);
     }
 
-    /// <summary>The elements that the <c>aria-describedby</c> attribute refers to, or null if it is missing.</summary>
+    /// <summary>
+    /// The elements that the <c>aria-describedby</c> attribute refers to, or null if it is missing.
+    /// </summary>
     public ImmutableArray<Element>? AriaDescribedByElements
     {
         get => GetReferences(HtmlAttribute.AriaDescribedby);
@@ -118,7 +127,9 @@ public partial class ElementInternals
         set => SetOptionalAttribute(HtmlAttribute.AriaDescription, value);
     }
 
-    /// <summary>The elements that the <c>aria-details</c> attribute refers to, or null if it is missing.</summary>
+    /// <summary>
+    /// The elements that the <c>aria-details</c> attribute refers to, or null if it is missing.
+    /// </summary>
     public ImmutableArray<Element>? AriaDetailsElements
     {
         get => GetReferences(HtmlAttribute.AriaDetails);
@@ -132,7 +143,10 @@ public partial class ElementInternals
         set => SetOptionalAttribute(HtmlAttribute.AriaDisabled, value);
     }
 
-    /// <summary>The elements that the <c>aria-errormessage</c> attribute refers to, or null if it is missing.</summary>
+    /// <summary>
+    /// The elements that the <c>aria-errormessage</c> attribute refers to, or null if it is
+    /// missing.
+    /// </summary>
     public ImmutableArray<Element>? AriaErrorMessageElements
     {
         get => GetReferences(HtmlAttribute.AriaErrormessage);
@@ -146,7 +160,9 @@ public partial class ElementInternals
         set => SetOptionalAttribute(HtmlAttribute.AriaExpanded, value);
     }
 
-    /// <summary>The elements that the <c>aria-flowto</c> attribute refers to, or null if it is missing.</summary>
+    /// <summary>
+    /// The elements that the <c>aria-flowto</c> attribute refers to, or null if it is missing.
+    /// </summary>
     public ImmutableArray<Element>? AriaFlowToElements
     {
         get => GetReferences(HtmlAttribute.AriaFlowto);
@@ -188,7 +204,9 @@ public partial class ElementInternals
         set => SetOptionalAttribute(HtmlAttribute.AriaLabel, value);
     }
 
-    /// <summary>The elements that the <c>aria-labelledby</c> attribute refers to, or null if it is missing.</summary>
+    /// <summary>
+    /// The elements that the <c>aria-labelledby</c> attribute refers to, or null if it is missing.
+    /// </summary>
     public ImmutableArray<Element>? AriaLabelledByElements
     {
         get => GetReferences(HtmlAttribute.AriaLabelledby);
@@ -237,7 +255,9 @@ public partial class ElementInternals
         set => SetOptionalAttribute(HtmlAttribute.AriaOrientation, value);
     }
 
-    /// <summary>The elements that the <c>aria-owns</c> attribute refers to, or null if it is missing.</summary>
+    /// <summary>
+    /// The elements that the <c>aria-owns</c> attribute refers to, or null if it is missing.
+    /// </summary>
     public ImmutableArray<Element>? AriaOwnsElements
     {
         get => GetReferences(HtmlAttribute.AriaOwns);

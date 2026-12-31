@@ -14,7 +14,8 @@ internal sealed class PlacedBox
     // The box around this one, or null for the page
     public PlacedBox? Outer { get; }
 
-    // The closest boxes that move this content when the user scrolls, or null if there is none. They can be this box.
+    // The closest boxes that move this content when the user scrolls, or null if there is none.
+    // They can be this box.
     public PlacedBox? HorizontalScroller { get; }
 
     public PlacedBox? VerticalScroller { get; }

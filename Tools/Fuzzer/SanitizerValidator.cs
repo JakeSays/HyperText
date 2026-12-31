@@ -8,14 +8,14 @@ using HyperText.Parsing;
 
 namespace HyperText.Fuzzer;
 
-// Checks that a tree only contains what the rules of a sanitizer keep. This class uses the published rules, not the code
-// of the sanitizer itself.
+// Checks that a tree only contains what the rules of a sanitizer keep. This class uses the
+// published rules, not the code of the sanitizer itself.
 internal sealed class SanitizerValidator
 {
     private const string JavaScriptScheme = "javascript:";
     private const string DataAttributePrefix = "data-";
 
-    // Browsers skip these in front of an address.
+    // Browsers skip these in front of a URI.
     private static readonly SearchValues<char> SkippedCharacters = SearchValues.Create([.. Enumerable.Range(0, ' ' + 1).Select(code => (char)code)]);
 
     private readonly HtmlSanitizerConfiguration _rules;
@@ -72,10 +72,10 @@ internal sealed class SanitizerValidator
             }
         }
 
-        var address = element.Tag is HtmlTag.A
+        var uri = element.Tag is HtmlTag.A
             ? element.GetAttribute(HtmlAttribute.Href)
             : null;
-        return _rules.KeepsJavaScriptAddresses is not true && IsJavaScriptAddress(address)
+        return _rules.KeepsJavaScriptUris is not true && IsJavaScriptUri(uri)
             ? "The sanitizer kept a script in a link."
             : null;
     }
@@ -98,18 +98,19 @@ internal sealed class SanitizerValidator
             return _allowedAttributes.Contains(name) || (isData && _rules.KeepsDataAttributes is true);
         }
 
-        // If the general list contains the removed attributes, a list of allowed ones can only belong to the element.
+        // If the general list contains the removed attributes, a list of allowed ones can only
+        // belong to the element.
         return rule?.AllowedAttributes is null && !_removedAttributes!.Contains(name);
     }
 
-    private static bool IsJavaScriptAddress(string? address)
+    private static bool IsJavaScriptUri(string? uri)
     {
-        if (address is null)
+        if (uri is null)
         {
             return false;
         }
 
-        var text = string.Concat(address.Split('\t', '\n', '\r'));
+        var text = string.Concat(uri.Split('\t', '\n', '\r'));
         var start = text.AsSpan().IndexOfAnyExcept(SkippedCharacters);
         return start >= 0 && text.AsSpan(start).StartsWith(JavaScriptScheme, StringComparison.OrdinalIgnoreCase);
     }

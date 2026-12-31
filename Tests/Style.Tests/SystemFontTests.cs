@@ -9,7 +9,8 @@ public sealed class SystemFontTests
 {
     private const float Tolerance = 0.001f;
 
-    // Menus have a font of their own on Windows. Everywhere else, only the text of controls is smaller than normal text.
+    // Menus have a font of their own on Windows. Everywhere else, only the text of controls is
+    // smaller than normal text.
     [Theory]
     [InlineData("menu", true)]
     [InlineData("small-caption", true)]

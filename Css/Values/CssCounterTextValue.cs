@@ -3,7 +3,8 @@ using HyperText.Css.Syntax;
 
 namespace HyperText.Css.Values;
 
-// The text of a counter: "counter(chapter, upper-roman)", or "counters(item, '.')" for those of all levels.
+// The text of a counter: "counter(chapter, upper-roman)", or "counters(item, '.')" for those of all
+// levels.
 internal sealed class CssCounterTextValue : CssValue
 {
     public string Name { get; }
@@ -23,7 +24,7 @@ internal sealed class CssCounterTextValue : CssValue
 
     public override void AppendTo(StringBuilder output)
     {
-        // Chromium cannot tell an empty separator from a missing one.
+        // Chromium handles an empty separator like a missing one.
         var hasSeparator = !string.IsNullOrEmpty(Separator);
         output.Append(hasSeparator
             ? "counters("

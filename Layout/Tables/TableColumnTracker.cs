@@ -8,7 +8,8 @@ using HyperText.Layout.Boxes;
 
 namespace HyperText.Layout.Tables;
 
-// Finds the column of each cell in a section. Cells of earlier rows can continue in the current one.
+// Finds the column of each cell in a section. Cells of earlier rows can continue in the current
+// one.
 internal sealed class TableColumnTracker
 {
     private readonly List<Reservation> _reservations = [];

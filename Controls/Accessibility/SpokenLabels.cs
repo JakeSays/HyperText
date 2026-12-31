@@ -5,11 +5,15 @@ using HyperText.Css.Properties;
 namespace HyperText.Controls.Accessibility;
 
 /// <summary>
-/// The words that a screen reader speaks in addition to the content of the message. They are in English unless the host changes them.
+/// The words that a screen reader speaks in addition to the content of the message. They are in
+/// English unless the host changes them.
 /// </summary>
 public sealed class SpokenLabels
 {
-    /// <summary>The name of the control if it does not have another one, and the message does not have a title.</summary>
+    /// <summary>
+    /// The name of the control if it does not have another one, and the message does not have a
+    /// title.
+    /// </summary>
     public string Message { get; set; } = "Message";
 
     /// <summary>The kind of element for a part of another message.</summary>
@@ -18,16 +22,24 @@ public sealed class SpokenLabels
     /// <summary>The kind of element for a row of a table.</summary>
     public string Row { get; set; } = "row";
 
-    /// <summary>The name of a button that scrolls up, unless the message contains another one.</summary>
+    /// <summary>
+    /// The name of a button that scrolls up, unless the message contains another one.
+    /// </summary>
     public string ScrollUp { get; set; } = "Scroll up";
 
-    /// <summary>The name of a button that scrolls to the right, unless the message contains another one.</summary>
+    /// <summary>
+    /// The name of a button that scrolls to the right, unless the message contains another one.
+    /// </summary>
     public string ScrollRight { get; set; } = "Scroll right";
 
-    /// <summary>The name of a button that scrolls down, unless the message contains another one.</summary>
+    /// <summary>
+    /// The name of a button that scrolls down, unless the message contains another one.
+    /// </summary>
     public string ScrollDown { get; set; } = "Scroll down";
 
-    /// <summary>The name of a button that scrolls to the left, unless the message contains another one.</summary>
+    /// <summary>
+    /// The name of a button that scrolls to the left, unless the message contains another one.
+    /// </summary>
     public string ScrollLeft { get; set; } = "Scroll left";
 
     /// <summary>The caret is in an empty line.</summary>

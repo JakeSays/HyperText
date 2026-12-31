@@ -9,8 +9,8 @@ namespace HyperText.Fuzzer;
 // Runs all cases on several threads, and notices a case that never ends.
 internal sealed class FuzzSession
 {
-    // The parser stops by itself at the time limit. If it does not, it is stuck. The longer time allows for a computer
-    // that is busy.
+    // The parser stops by itself at the time limit. If it does not, it is stuck. The longer time
+    // allows for a computer that is busy.
     private const int StuckFactor = 3;
 
     private static readonly TimeSpan CheckInterval = TimeSpan.FromSeconds(1);

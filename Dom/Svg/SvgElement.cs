@@ -1,11 +1,12 @@
 using System.Text;
-using HyperText.Dom.Addresses;
+using HyperText.Dom.Uris;
 
 namespace HyperText.Dom.Svg;
 
 /// <remarks>
-/// A property always shows the current text of its attribute. If this is not valid, the attribute stays in the tree, and the
-/// property has its initial value. An animation does not change the properties.
+/// A property always shows the current text of its attribute. If this is not valid, the attribute
+/// stays in the tree, and the property has its initial value. An animation does not change the
+/// properties.
 /// </remarks>
 public partial class SvgElement
 {
@@ -14,8 +15,8 @@ public partial class SvgElement
     private const char FragmentStart = '#';
 
     /// <summary>
-    /// The nearest <c>svg</c> element around this one. The value is null for the outermost one of an image, and also for one
-    /// directly inside of a <c>foreignObject</c> element.
+    /// The nearest <c>svg</c> element around this one. The value is null for the outermost one of
+    /// an image, and also for one directly inside of a <c>foreignObject</c> element.
     /// </summary>
     public SvgRootElement? OwnerSvg
     {
@@ -36,7 +37,9 @@ public partial class SvgElement
         }
     }
 
-    /// <summary>The nearest element around this one that has coordinates of its own, or null.</summary>
+    /// <summary>
+    /// The nearest element around this one that has coordinates of its own, or null.
+    /// </summary>
     public SvgElement? ViewportElement
     {
         get
@@ -52,14 +55,14 @@ public partial class SvgElement
     }
 
     // Old images only have the attribute of the XLink standard.
-    private protected sealed override string? LinkText => GetAttribute(HtmlAttribute.Href) ?? GetAttributeWithNamespace(NamespaceAddresses.XLink, LinkAttribute);
+    private protected sealed override string? LinkText => GetAttribute(HtmlAttribute.Href) ?? GetAttributeWithNamespace(NamespaceUris.XLink, LinkAttribute);
 
     // The old attribute changes if it is the only one.
     private protected sealed override void ChangeLinkText(string text)
     {
-        if (!HasAttribute(HtmlAttribute.Href) && HasAttributeWithNamespace(NamespaceAddresses.XLink, LinkAttribute))
+        if (!HasAttribute(HtmlAttribute.Href) && HasAttributeWithNamespace(NamespaceUris.XLink, LinkAttribute))
         {
-            SetAttributeWithNamespace(NamespaceAddresses.XLink, QualifiedLinkAttribute, text);
+            SetAttributeWithNamespace(NamespaceUris.XLink, QualifiedLinkAttribute, text);
         }
         else
         {
@@ -79,7 +82,7 @@ public partial class SvgElement
         return FindReferencedElement(fragment) ?? FindReferencedElement(decodedFragment);
     }
 
-    // The base address of the document does not matter for a fragment alone.
+    // The base URI of the document does not matter for a fragment alone.
     private string? FindFragment()
     {
         if (LinkText is { } text && AsciiWhiteSpace.Trim(text) is [FragmentStart, .. var ownFragment])
@@ -87,14 +90,14 @@ public partial class SvgElement
             return ownFragment;
         }
 
-        if (FindLinkAddress() is not { Hash: [FragmentStart, .. var fragment] } address || WebAddress.Parse(Document.Address) is not { } documentAddress)
+        if (FindLinkUri() is not { Hash: [FragmentStart, .. var fragment] } uri || WebUri.Parse(Document.Uri) is not { } documentUri)
         {
             return null;
         }
 
-        address.Hash = "";
-        documentAddress.Hash = "";
-        return address.Href == documentAddress.Href
+        uri.Hash = "";
+        documentUri.Hash = "";
+        return uri.Href == documentUri.Href
             ? fragment
             : null;
     }

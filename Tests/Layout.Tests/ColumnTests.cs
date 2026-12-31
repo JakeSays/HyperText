@@ -6,15 +6,17 @@ namespace HyperText.Layout.Tests;
 
 public sealed class ColumnTests
 {
-    // The first lines show one part of the layout in columns or of the containment each, and the others are random.
+    // The first lines show one part of the layout in columns or of the containment each, and the
+    // others are random.
     [Fact]
     public void ColumnsAreLikeInChrome()
     {
         ElementPlaces.CheckFile("Columns.txt");
     }
 
-    // Chrome never finishes most of these documents. In some, the height of the columns depends on their content and the other way around. In
-    // others, a row of columns is higher than the column around it.
+    // Chrome never finishes most of these documents. In some, the height of the columns depends on
+    // their content and the other way around. In others, a row of columns is higher than the column
+    // around it.
     [Theory]
     [InlineData("<div style='columns: 3; height: 50px'><div style='padding: 3px 7px; column-height: 100px'></div></div>")]
     [InlineData("<div style='columns: 2'><div style='column-height: 100px; border: 2px solid'></div></div>")]
@@ -30,7 +32,18 @@ public sealed class ColumnTests
         Assert.NotEmpty(ElementPlaces.Describe(html));
     }
 
-    // Every level finds the best height for its columns with several attempts, whose number must not multiply endlessly.
+    // The floating box continues in the next column. A line in a box without breaks cannot follow
+    // it.
+    [Fact]
+    public void LineInUnbreakableBoxStaysInColumn()
+    {
+        const string Html = "<div style='columns: 2; column-gap: 0; width: 100px; column-fill: auto; height: 100px'><p style='margin: 0; height: 90px'></p>"
+            + "<b style='float: left; width: 10px; height: 20px'></b><h1 style='margin: 0; contain: size'><br clear=left></h1></div>";
+        Assert.EndsWith("h1 [8 98 50 0]", ElementPlaces.Describe(Html), StringComparison.Ordinal);
+    }
+
+    // Every level finds the best height for its columns with several attempts, whose number must
+    // not multiply endlessly.
     [Theory]
     [InlineData("columns: 2")]
     [InlineData("columns: 2; column-fill: auto; height: 50px")]

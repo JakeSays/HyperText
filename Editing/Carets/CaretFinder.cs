@@ -68,7 +68,8 @@ internal sealed class CaretFinder
             : null;
     }
 
-    // The place of an element on the page, for example of a picture. The result is null if the element does not have a box.
+    // The place of an element on the page, for example of a picture. The result is null if the
+    // element does not have a box.
     public PhysicalRect? FindArea(Element element)
     {
         return _text.FindBox(element) is { } node && FindBox(_root, node) is { } box

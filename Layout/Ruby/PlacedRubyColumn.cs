@@ -6,7 +6,8 @@ using HyperText.Layout.Text;
 
 namespace HyperText.Layout.Ruby;
 
-// A ruby column while its line is under construction. The base text is a part of the line, and the annotation is a list of its own.
+// A ruby column while its line is under construction. The base text is a part of the line, and the
+// annotation is a list of its own.
 internal sealed class PlacedRubyColumn
 {
     // The parts of the line that belong to the base text
@@ -35,7 +36,8 @@ internal sealed class PlacedRubyColumn
     // The annotations of the line at the same height
     public RubyLine? Line { get; set; }
 
-    // The height of this annotation and those of the inner columns above and below the baseline of the base text
+    // The height of this annotation and those of the inner columns above and below the baseline of
+    // the base text
     public LineMetrics Extent { get; set; }
 
     // Whether an element around the column already contains the absolute boxes from the annotation.

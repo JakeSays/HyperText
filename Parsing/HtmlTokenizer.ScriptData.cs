@@ -32,8 +32,9 @@ using System.Text;
 
 namespace HyperText.Parsing;
 
-// The states for scripts. A script never runs, but its end has to be found where Blink finds it. A script inside
-// "<!--" is escaped, and a script element inside of that is double escaped: its end tag does not end the outer one.
+// The states for scripts. A script never runs, but its end has to be found where Blink finds it. A
+// script inside "<!--" is escaped, and a script element inside of that is double escaped: its end
+// tag does not end the outer one.
 internal sealed partial class HtmlTokenizer
 {
     private const string ScriptName = "script";
@@ -206,7 +207,8 @@ internal sealed partial class HtmlTokenizer
         return ReadScriptTagInEscapedText(HtmlTokenizerState.ScriptDataEscaped, HtmlTokenizerState.ScriptDataDoubleEscaped);
     }
 
-    // Reads the rest of a tag name. A script tag changes the state, and any other tag is ordinary text.
+    // Reads the rest of a tag name. A script tag changes the state, and any other tag is ordinary
+    // text.
     private bool ReadScriptTagInEscapedText(HtmlTokenizerState scriptState, HtmlTokenizerState otherState)
     {
         if (char.IsAsciiLetter(_current))

@@ -31,7 +31,8 @@ internal static class CssUnits
             or (>= CssUnit.ViewportWidth and <= CssUnit.ContainerMaximum);
     }
 
-    // Whether the unit has the same size in the whole document. A percentage counts as such, because it stays as it is.
+    // Whether the unit has the same size in the whole document. A percentage counts as such,
+    // because it stays as it is.
     public static bool IsIndependent(CssUnit unit)
     {
         return unit is not ((>= CssUnit.Em and <= CssUnit.Rlh) or (>= CssUnit.ContainerWidth and <= CssUnit.ContainerMaximum));
@@ -54,7 +55,8 @@ internal static class CssUnits
         };
     }
 
-    // The unit that others of the same kind can be converted to. The result is "Unknown" for relative units.
+    // The unit that others of the same kind can be converted to. The result is "Unknown" for
+    // relative units.
     public static CssUnit GetCanonicalUnit(CssUnit unit)
     {
         return IsRelative(unit)

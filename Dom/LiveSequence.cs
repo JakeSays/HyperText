@@ -2,8 +2,8 @@ using System;
 
 namespace HyperText.Dom;
 
-// The nodes of a live collection in their order. The last position is kept until the next change of the document, so a
-// loop with an index does not start from the beginning each time.
+// The nodes of a live collection in their order. The last position is kept until the next change of
+// the document, so a loop with an index does not start from the beginning each time.
 internal abstract class LiveSequence
 {
     private Document? _document;

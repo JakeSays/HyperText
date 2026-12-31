@@ -16,7 +16,8 @@ using HyperText.Layout.Styles;
 
 namespace HyperText.Layout.Pagination;
 
-// Lays out the absolute boxes on paper. A box can relate to the paper itself, and then all pages show it if its position is fixed.
+// Lays out the absolute boxes on paper. A box can relate to the paper itself, and then all pages
+// show it if its position is fixed.
 internal sealed class PageBoxPaginator : AbsoluteBoxPaginator
 {
     // Creates another page at the end. The result is null if this would be too many pages.

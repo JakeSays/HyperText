@@ -6,8 +6,8 @@ using HyperText.Style.Animations;
 
 namespace HyperText.Style.Values;
 
-// The state of an animation between two lists of transformations that do not consist of the same functions. If they contain percentages, the
-// matrices are only known after the layout.
+// The state of an animation between two lists of transformations that do not consist of the same
+// functions. If they contain percentages, the matrices are only known after the layout.
 internal sealed class TransformMixValue : CssValue
 {
     private readonly CssListValue _first;

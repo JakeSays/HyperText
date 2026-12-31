@@ -10,8 +10,9 @@ using HyperText.Layout.Inline;
 
 namespace HyperText.Layout.Balancing;
 
-// Finds the best ends for the lines of a paragraph, similar to the algorithm of Donald Knuth for TeX. Every possible way to divide the text has a score,
-// which depends on the free space in the lines, on hyphens, and on whether a single word is in the last line.
+// Finds the best ends for the lines of a paragraph, similar to the algorithm of Donald Knuth for
+// TeX. Every possible way to divide the text has a score, which depends on the free space in the
+// lines, on hyphens, and on whether a single word is in the last line.
 internal sealed class LineOptimizer
 {
     private const float Infinity = float.MaxValue;
@@ -36,7 +37,8 @@ internal sealed class LineOptimizer
         _zoom = style.EffectiveZoom;
         _isJustified = style.Text.TextAlign is CssValueKeyword.Justify;
 
-        // These numbers are those of Android. In justified text, a hyphen is better than wide spaces, and the number of lines does not matter.
+        // These numbers are those of Android. In justified text, a hyphen is better than wide
+        // spaces, and the number of lines does not matter.
         var area = widths.FullWidth.ClampNegativeToZero().ToSingle() * style.Font.FontSize / _zoom;
         if (_isJustified)
         {
@@ -49,7 +51,8 @@ internal sealed class LineOptimizer
         }
     }
 
-    // The lines are the usual ones, each as full as possible. Returns null if nothing else is possible or better.
+    // The lines are the usual ones, each as full as possible. Returns null if nothing else is
+    // possible or better.
     public List<LineEnd>? FindEnds(List<LineInfo> lines, LineBreaker breaker)
     {
         var candidates = new LineEndCandidates(_hyphenPenalty);
@@ -83,7 +86,8 @@ internal sealed class LineOptimizer
         return ends;
     }
 
-    // Finds the best start of a line for each candidate as its end. The score includes all lines before.
+    // Finds the best start of a line for each candidate as its end. The score includes all lines
+    // before.
     private List<LineScore> ComputeScores(LineEndCandidates candidates)
     {
         var scores = new List<LineScore>(candidates.Count) { new(0, 0, 0) };
@@ -98,7 +102,8 @@ internal sealed class LineOptimizer
             var availableWidth = GetAvailableWidth(line);
             var startEdge = candidate.EndPosition - availableWidth.ToSingle();
 
-            // The free space only becomes larger with each further start, so all later ones are worse than this.
+            // The free space only becomes larger with each further start, so all later ones are
+            // worse than this.
             var bestPossible = 0f;
             for (var start = firstStart; start < end; start++)
             {
@@ -149,7 +154,8 @@ internal sealed class LineOptimizer
         return scores;
     }
 
-    // Free space in the last line only counts for balanced lines. A hyphen before the last line is worse than one elsewhere.
+    // Free space in the last line only counts for balanced lines. A hyphen before the last line is
+    // worse than one elsewhere.
     private float ScoreLine(float freeSpace, bool isLast, float startPenalty)
     {
         if (freeSpace < 0)

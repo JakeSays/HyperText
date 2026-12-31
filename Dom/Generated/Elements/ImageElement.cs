@@ -1,4 +1,5 @@
-// CodeGenerator produced this file from html.idl and ElementClasses.txt. Change them and run the tool again.
+// CodeGenerator produced this file from html.idl and ElementClasses.txt. Change them and run the
+// tool again.
 
 namespace HyperText.Dom.Elements;
 
@@ -12,10 +13,12 @@ public sealed partial class ImageElement : HtmlElement
         set => SetAttribute(HtmlAttribute.Alt, value);
     }
 
-    /// <summary>The absolute address from the <c>src</c> attribute, or its text if that is not an address.</summary>
+    /// <summary>
+    /// The absolute URI from the <c>src</c> attribute, or its text if that is not a URI.
+    /// </summary>
     public string Source
     {
-        get => GetAddress(HtmlAttribute.Src);
+        get => GetUri(HtmlAttribute.Src);
         set => SetAttribute(HtmlAttribute.Src, value);
     }
 
@@ -34,8 +37,8 @@ public sealed partial class ImageElement : HtmlElement
     }
 
     /// <summary>
-    /// The keyword in the <c>crossorigin</c> attribute: <c>anonymous</c> or <c>use-credentials</c>. This is null if the
-    /// attribute is missing, and <c>anonymous</c> if it has another value.
+    /// The keyword in the <c>crossorigin</c> attribute: <c>anonymous</c> or <c>use-credentials</c>.
+    /// This is null if the attribute is missing, and <c>anonymous</c> if it has another value.
     /// </summary>
     public string? CrossOrigin
     {
@@ -65,10 +68,10 @@ public sealed partial class ImageElement : HtmlElement
     }
 
     /// <summary>
-    /// The keyword in the <c>referrerpolicy</c> attribute: <c>no-referrer</c>, <c>no-referrer-when-downgrade</c>,
-    /// <c>same-origin</c>, <c>origin</c>, <c>strict-origin</c>, <c>origin-when-cross-origin</c>,
-    /// <c>strict-origin-when-cross-origin</c> or <c>unsafe-url</c>. This is an empty string if the attribute is missing
-    /// or has another value.
+    /// The keyword in the <c>referrerpolicy</c> attribute: <c>no-referrer</c>,
+    /// <c>no-referrer-when-downgrade</c>, <c>same-origin</c>, <c>origin</c>, <c>strict-origin</c>,
+    /// <c>origin-when-cross-origin</c>, <c>strict-origin-when-cross-origin</c> or
+    /// <c>unsafe-url</c>. This is an empty string if the attribute is missing or has another value.
     /// </summary>
     public string ReferrerPolicy
     {
@@ -77,8 +80,8 @@ public sealed partial class ImageElement : HtmlElement
     }
 
     /// <summary>
-    /// The keyword in the <c>decoding</c> attribute: <c>sync</c>, <c>async</c> or <c>auto</c>. This is <c>auto</c> if
-    /// the attribute is missing or has another value.
+    /// The keyword in the <c>decoding</c> attribute: <c>sync</c>, <c>async</c> or <c>auto</c>. This
+    /// is <c>auto</c> if the attribute is missing or has another value.
     /// </summary>
     public string Decoding
     {
@@ -87,8 +90,8 @@ public sealed partial class ImageElement : HtmlElement
     }
 
     /// <summary>
-    /// The keyword in the <c>loading</c> attribute: <c>lazy</c> or <c>eager</c>. This is <c>eager</c> if the attribute
-    /// is missing or has another value.
+    /// The keyword in the <c>loading</c> attribute: <c>lazy</c> or <c>eager</c>. This is
+    /// <c>eager</c> if the attribute is missing or has another value.
     /// </summary>
     public string Loading
     {
@@ -97,8 +100,8 @@ public sealed partial class ImageElement : HtmlElement
     }
 
     /// <summary>
-    /// The keyword in the <c>fetchpriority</c> attribute: <c>high</c>, <c>low</c> or <c>auto</c>. This is <c>auto</c>
-    /// if the attribute is missing or has another value.
+    /// The keyword in the <c>fetchpriority</c> attribute: <c>high</c>, <c>low</c> or <c>auto</c>.
+    /// This is <c>auto</c> if the attribute is missing or has another value.
     /// </summary>
     public string FetchPriority
     {
@@ -113,10 +116,12 @@ public sealed partial class ImageElement : HtmlElement
         set => SetAttribute(HtmlAttribute.Name, value);
     }
 
-    /// <summary>The absolute address from the <c>lowsrc</c> attribute, or its text if that is not an address.</summary>
+    /// <summary>
+    /// The absolute URI from the <c>lowsrc</c> attribute, or its text if that is not a URI.
+    /// </summary>
     public string LowResolutionSource
     {
-        get => GetAddress(HtmlAttribute.Lowsrc);
+        get => GetUri(HtmlAttribute.Lowsrc);
         set => SetAttribute(HtmlAttribute.Lowsrc, value);
     }
 
@@ -127,14 +132,18 @@ public sealed partial class ImageElement : HtmlElement
         set => SetAttribute(HtmlAttribute.Align, value);
     }
 
-    /// <summary>The number in the <c>hspace</c> attribute. If this is missing or not valid, the value is 0.</summary>
+    /// <summary>
+    /// The number in the <c>hspace</c> attribute. If this is missing or not valid, the value is 0.
+    /// </summary>
     public int HorizontalSpace
     {
         get => GetNonNegativeInteger(HtmlAttribute.Hspace, 0);
         set => SetNonNegativeInteger(HtmlAttribute.Hspace, value, 0);
     }
 
-    /// <summary>The number in the <c>vspace</c> attribute. If this is missing or not valid, the value is 0.</summary>
+    /// <summary>
+    /// The number in the <c>vspace</c> attribute. If this is missing or not valid, the value is 0.
+    /// </summary>
     public int VerticalSpace
     {
         get => GetNonNegativeInteger(HtmlAttribute.Vspace, 0);
@@ -142,11 +151,11 @@ public sealed partial class ImageElement : HtmlElement
     }
 
     /// <summary>
-    /// The absolute address from the <c>longdesc</c> attribute, or its text if that is not an address.
+    /// The absolute URI from the <c>longdesc</c> attribute, or its text if that is not a URI.
     /// </summary>
     public string LongDescription
     {
-        get => GetAddress(HtmlAttribute.Longdesc);
+        get => GetUri(HtmlAttribute.Longdesc);
         set => SetAttribute(HtmlAttribute.Longdesc, value);
     }
 

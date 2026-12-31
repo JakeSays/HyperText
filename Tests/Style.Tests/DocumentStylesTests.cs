@@ -106,7 +106,7 @@ public sealed class DocumentStylesTests
     public void ApplicationSuppliesLinkedStyleSheets()
     {
         var document = Parse("<link rel=stylesheet href=a.css><link rel=stylesheet href='https://b.example/b.css'><p id=a>Text");
-        document.Address = "https://a.example/pages/page.html";
+        document.Uri = "https://a.example/pages/page.html";
         using var styles = new DocumentStyles(document);
         var element = Find(document, "a");
         Assert.Equal(["https://a.example/pages/a.css", "https://b.example/b.css"], styles.FindMissingStyleSheets().Order());

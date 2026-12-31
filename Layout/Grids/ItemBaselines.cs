@@ -14,7 +14,8 @@ namespace HyperText.Layout.Grids;
 // The baselines of items in a row or in a column, which line up with each other.
 internal static class ItemBaselines
 {
-    // The baseline that the item shares with others. An item in several tracks lines up in its first or in its last one.
+    // The baseline that the item shares with others. An item in several tracks lines up in its
+    // first or in its last one.
     public static LayoutUnit GetTrackBaseline(ItemAxis itemAxis, GridTrackData tracks, GridAxis axis)
     {
         return tracks.FindBaselines(axis)?.GetBaseline(FindSet(itemAxis), itemAxis.IsInMajorBaselineGroup) ?? LayoutUnit.Minimum;
@@ -30,7 +31,8 @@ internal static class ItemBaselines
             : baseline;
     }
 
-    // The distance between the edge of the tracks and the item. The last argument is the direction of the grid.
+    // The distance between the edge of the tracks and the item. The last argument is the direction
+    // of the grid.
     public static LayoutUnit GetMargin(ItemInGrid item, ConstraintSpace space, GridAxis axis, ItemAxis itemAxis, CssWritingDirection direction)
     {
         var margins = BoxEdges.ComputeMargins(space, item.Item.Box.Style, itemAxis.BaselineDirection);

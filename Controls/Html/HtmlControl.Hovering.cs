@@ -10,7 +10,8 @@ using HyperText.Style.Selectors;
 
 namespace HyperText.Controls.Html;
 
-// What the mouse points at: the address of a link, the shape of the pointer, and the states ":hover" and ":active" of style sheets
+// What the mouse points at: the URI of a link, the shape of the pointer, and the states ":hover"
+// and ":active" of style sheets
 public abstract partial class HtmlControl
 {
     // The place of the mouse in the window, or null if it is outside of the control
@@ -25,7 +26,8 @@ public abstract partial class HtmlControl
     // The place in the control that the shape of the pointer belongs to
     private protected Point HoverPoint { get; private set; }
 
-    // The upper arrow of a field for numbers increases the number. In vertical text, this is the right one. The place is on one of the two.
+    // The upper arrow of a field for numbers increases the number. In vertical text, this is the
+    // right one. The place is on one of the two.
     private protected static bool IsAtIncrease(PageHit hit)
     {
         var size = hit.Box.Size;
@@ -98,7 +100,7 @@ public abstract partial class HtmlControl
         var link = FindLink(hit);
         HoveredLink = link is null
             ? null
-            : GetAddress(link);
+            : GetUri(link);
         Cursor = FindCursor(hit, _mouseModifiers);
         ChangeStates(CreateTarget(hit), _activeTarget);
     }
@@ -145,7 +147,8 @@ public abstract partial class HtmlControl
         }
     }
 
-    // The user has opened a link to this element. It is null for a place that does not belong to one.
+    // The user has opened a link to this element. It is null for a place that does not belong to
+    // one.
     private void ChangeTarget(Element? target)
     {
         if (_loadedDocument is { } loadedDocument)
@@ -155,7 +158,8 @@ public abstract partial class HtmlControl
         }
     }
 
-    // Draws the page again if the user has changed a style, or if the theme draws a field in another way.
+    // Draws the page again if the user has changed a style, or if the theme draws a field in
+    // another way.
     private void ShowStates(LoadedDocument loadedDocument, bool hasNewLook)
     {
         if (hasNewLook)

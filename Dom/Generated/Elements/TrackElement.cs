@@ -1,4 +1,5 @@
-// CodeGenerator produced this file from html.idl and ElementClasses.txt. Change them and run the tool again.
+// CodeGenerator produced this file from html.idl and ElementClasses.txt. Change them and run the
+// tool again.
 
 namespace HyperText.Dom.Elements;
 
@@ -6,9 +7,9 @@ namespace HyperText.Dom.Elements;
 public sealed partial class TrackElement : HtmlElement
 {
     /// <summary>
-    /// The keyword in the <c>kind</c> attribute: <c>subtitles</c>, <c>captions</c>, <c>descriptions</c>,
-    /// <c>chapters</c> or <c>metadata</c>. This is <c>subtitles</c> if the attribute is missing, and <c>metadata</c> if
-    /// it has another value.
+    /// The keyword in the <c>kind</c> attribute: <c>subtitles</c>, <c>captions</c>,
+    /// <c>descriptions</c>, <c>chapters</c> or <c>metadata</c>. This is <c>subtitles</c> if the
+    /// attribute is missing, and <c>metadata</c> if it has another value.
     /// </summary>
     public string TextKind
     {
@@ -16,10 +17,12 @@ public sealed partial class TrackElement : HtmlElement
         set => SetAttribute(HtmlAttribute.Kind, value);
     }
 
-    /// <summary>The absolute address from the <c>src</c> attribute, or its text if that is not an address.</summary>
+    /// <summary>
+    /// The absolute URI from the <c>src</c> attribute, or its text if that is not a URI.
+    /// </summary>
     public string Source
     {
-        get => GetAddress(HtmlAttribute.Src);
+        get => GetUri(HtmlAttribute.Src);
         set => SetAttribute(HtmlAttribute.Src, value);
     }
 

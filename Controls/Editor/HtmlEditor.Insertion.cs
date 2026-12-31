@@ -14,12 +14,16 @@ namespace HyperText.Controls.Editor;
 public partial class HtmlEditor
 {
     /// <summary>
-    /// Replaces the selection by HTML from the host. Scripts, hidden text and the like are left out, as in pasted content. The work happens
-    /// in the background, and the user can go on writing in the meantime.
+    /// Replaces the selection by HTML from the host. Scripts, hidden text and the like are left
+    /// out, as in pasted content. The work happens in the background, and the user can go on
+    /// writing in the meantime.
     /// </summary>
     /// <param name="markup">The HTML text.</param>
     /// <param name="mode">What the content keeps of its look.</param>
-    /// <returns>False if the text does not contain anything, or if the message was exchanged in the meantime.</returns>
+    /// <returns>
+    /// False if the text does not contain anything, or if the message was exchanged in the
+    /// meantime.
+    /// </returns>
     public Task<bool> InsertHtml(string markup, PasteMode mode = PasteMode.KeepFormatting)
     {
         ArgumentNullException.ThrowIfNull(markup);
@@ -44,19 +48,24 @@ public partial class HtmlEditor
     }
 
     /// <summary>
-    /// Replaces the selection by a picture, which becomes a part of the message. A picture that is too wide is displayed in a smaller size,
-    /// but the file stays the same.
+    /// Replaces the selection by a picture, which becomes a part of the message. A picture that is
+    /// too wide is displayed in a smaller size, but the file stays the same.
     /// </summary>
     /// <param name="file">The content of the file. It must not change after this.</param>
-    /// <param name="fileName">The name for the readers of the message, which does not contain a folder, or null.</param>
-    /// <param name="alternativeText">What the picture shows, for readers who cannot see it, or null.</param>
+    /// <param name="fileName">
+    /// The name for the readers of the message, which does not contain a folder, or null.
+    /// </param>
+    /// <param name="alternativeText">
+    /// What the picture shows, for readers who cannot see it, or null.
+    /// </param>
     /// <param name="maximumWidth">
-    /// The largest width in pixels of the message, or null for the width of the place with the caret. This place is as wide as the window,
-    /// and the readers of the message have other windows.
+    /// The largest width in pixels of the message, or null for the width of the place with the
+    /// caret. This place is as wide as the window, and the readers of the message have other
+    /// windows.
     /// </param>
     /// <returns>
-    /// False if the file is not a picture that the control can display, if the message is a plain text, or if the message was exchanged
-    /// in the meantime.
+    /// False if the file is not a picture that the control can display, if the message is a plain
+    /// text, or if the message was exchanged in the meantime.
     /// </returns>
     public Task<bool> InsertImage(ReadOnlyMemory<byte> file, string? fileName = null, string? alternativeText = null, double? maximumWidth = null)
     {
@@ -73,7 +82,7 @@ public partial class HtmlEditor
             var width = maximumWidth ?? FindAvailableWidth();
             return content is null
                 ? null
-                : new InsertImageCommand(image.Address, content.Width, content.Height, width, alternativeText);
+                : new InsertImageCommand(image.Uri, content.Width, content.Height, width, alternativeText);
         });
     }
 
@@ -98,8 +107,8 @@ public partial class HtmlEditor
         return FallbackWidth;
     }
 
-    // Runs a command that needs some time for its preparation. The user can write in the meantime, so the place moves along with
-    // everything that comes before it.
+    // Runs a command that needs some time for its preparation. The user can write in the meantime,
+    // so the place moves along with everything that comes before it.
     private async Task<bool> InsertLater(Func<LoadedDocument, Task<EditCommand?>> prepare)
     {
         if (_editor is not { } editor || LoadedDocument is not { } loadedDocument)
@@ -126,7 +135,8 @@ public partial class HtmlEditor
         return Clean(markup, target, content => PasteFilter.Apply(content, mode));
     }
 
-    // Prepares content for the document. The result is empty if nothing is left, or if the work lasts too long.
+    // Prepares content for the document. The result is empty if nothing is left, or if the work
+    // lasts too long.
     private protected async Task<DocumentSource> Clean(string markup, LoadedDocument target, Action<DocumentFragment>? filter)
     {
         var limits = Limits;

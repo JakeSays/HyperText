@@ -1,11 +1,12 @@
 using System.Numerics;
 using HyperText.Css.Colors;
-using HyperText.Css.Syntax;
 using HyperText.Css.Values;
 using HyperText.Layout.Boxes;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Gradients;
+using HyperText.Layout.Images;
 using HyperText.Layout.Styles;
 using HyperText.Painting.Display;
-using HyperText.Painting.Geometry;
 using HyperText.Painting.Images;
 using HyperText.Style;
 
@@ -58,7 +59,7 @@ internal sealed class StyleImage
     {
         return _gradient is null
             ? new SolidFill(_color ?? default)
-            : GradientFactory.Create(_gradient, style, size);
+            : GradientFills.Create(GradientFactory.Create(_gradient, style, size));
     }
 
     // Draws the whole image into an area.
@@ -85,7 +86,7 @@ internal sealed class StyleImage
                 var imageColor = CssColorComputer.FindColor(color.Color, style.TextColor) ?? style.TextColor;
                 return new StyleImage(PaintColor.Create(imageColor));
             case CssUrlValue url:
-                if (images.FindImage(url.Address, style) is not { Image: ImageFile file } content)
+                if (images.FindImage(url.Uri, style) is not { Image: ImageFile file } content)
                 {
                     return null;
                 }
@@ -96,8 +97,8 @@ internal sealed class StyleImage
                     : 1;
                 return new StyleImage(file, content.Scale(style.EffectiveZoom / usedResolution));
             case CssImageSetValue set:
-                return FindBestChoice(set, style) is { } choice
-                    ? Find(choice.Image, style, images, FindResolution(choice))
+                return StyleImageRules.FindBestChoice(set, style, ImageDecoder.Formats) is { } choice
+                    ? Find(choice.Image, style, images, StyleImageRules.FindResolution(choice))
                     : null;
             case CssCrossFadeValue mixture:
                 return Mix(mixture, style, images, resolution);
@@ -106,7 +107,8 @@ internal sealed class StyleImage
         }
     }
 
-    // Both images have to be there. If one of them is "none", nothing is visible, but the image still exists.
+    // Both images have to be there. If one of them is "none", nothing is visible, but the image
+    // still exists.
     private static StyleImage? Mix(CssCrossFadeValue mixture, ComputedStyle style, ImageProvider images, float resolution)
     {
         if (mixture.First is CssKeywordValue || mixture.Second is CssKeywordValue)
@@ -120,59 +122,7 @@ internal sealed class StyleImage
         }
 
         var limits = (images as ImageStore)?.FileSettings.Limits ?? RenderingLimits.Default;
-        var file = new MixedImageFile(first, second, FindAmount(mixture), style, limits);
+        var file = new MixedImageFile(first, second, StyleImageRules.FindAmount(mixture), style, limits);
         return new StyleImage(file, file.CreateContent(resolution));
-    }
-
-    private static float FindAmount(CssCrossFadeValue mixture)
-    {
-        const float Middle = 0.5f;
-        const double FullPercentage = 100;
-        var amount = mixture.Amount switch
-        {
-            CssNumericValue { Unit: CssUnit.Percentage } percentage => percentage.Number / FullPercentage,
-            CssNumericValue number => number.Number,
-            CssMathValue calculation => calculation.FindKnownNumber(),
-            _ => null,
-        };
-        return float.Clamp((float?)amount ?? Middle, 0, 1);
-    }
-
-    // The first image with enough pixels for the screen, or else the one with the most pixels
-    private static CssImageChoice? FindBestChoice(CssImageSetValue set, ComputedStyle style)
-    {
-        CssImageChoice? best = null;
-        foreach (var choice in set.Choices)
-        {
-            var resolution = FindResolution(choice);
-            if (resolution <= 0 || !ImageDecoder.Formats.Supports(choice.MimeType))
-            {
-                continue;
-            }
-
-            if (best is null || IsBetter(resolution, FindResolution(best)))
-            {
-                best = choice;
-            }
-        }
-
-        return best;
-
-        bool IsBetter(float resolution, float bestResolution)
-        {
-            return bestResolution < style.EffectiveZoom
-                ? resolution > bestResolution
-                : resolution >= style.EffectiveZoom && resolution < bestResolution;
-        }
-    }
-
-    private static float FindResolution(CssImageChoice choice)
-    {
-        return choice.Resolution switch
-        {
-            CssNumericValue number => (float)(number.Number * CssUnits.GetCanonicalFactor(number.Unit)),
-            CssMathValue calculation => (float)(calculation.FindKnownNumber() ?? 1),
-            _ => 1,
-        };
     }
 }

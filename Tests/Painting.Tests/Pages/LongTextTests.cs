@@ -23,7 +23,8 @@ public sealed class LongTextTests
     [InlineData("direction: rtl; unicode-bidi: bidi-override")]
     public void PageAppearsSoon(string style)
     {
-        // The last character is not Latin, because marks then depend on the characters and not on the glyphs.
+        // The last character is not Latin, because marks then depend on the characters and not on
+        // the glyphs.
         var text = string.Concat(Enumerable.Repeat("aaaa ", LineCount));
         var start = Stopwatch.GetTimestamp();
         using var page = new DrawnPage($"<div style='width: 30px'><span style='{style}'>{text}\u4E00</span></div>");

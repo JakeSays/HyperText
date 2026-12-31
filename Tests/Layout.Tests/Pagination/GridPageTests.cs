@@ -38,7 +38,8 @@ public sealed class GridPageTests
     [Fact]
     public void RowBecomesHigherIfAnItemMovesItsLines()
     {
-        // The four lines stay together, so 50 pixels at the end of the page remain empty. The row is higher by this.
+        // The four lines stay together, so 50 pixels at the end of the page remain empty. The row
+        // is higher by this.
         const string Item = "<p id=a><span style='display: block; height: 150px'></span><span style='display: block; break-inside: avoid'>1<br>2<br>3<br>4</span></p>";
         Assert.Equal("g:0+200 a:0+200 | g:0+100 a:0+80 b:80+20", PrintedPages.DescribeBoxes(Create("", Item + "<p id=b>x")));
     }

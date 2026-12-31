@@ -5,7 +5,8 @@ using HyperText.Css.Values;
 
 namespace HyperText.Style.Animations;
 
-// Reads the lists of properties such as "animation-duration". Shorter lists start again for the other animations.
+// Reads the lists of properties such as "animation-duration". Shorter lists start again for the
+// other animations.
 internal static class MotionValues
 {
     // The value for an animation, or null if the property has its initial value.
@@ -53,7 +54,8 @@ internal static class MotionValues
             : EasingFunction.Ease;
     }
 
-    // The animations or transitions of the style. The result is zero if the property has its initial value.
+    // The animations or transitions of the style. The result is zero if the property has its
+    // initial value.
     public static int GetCount(CssValue value)
     {
         return (value as CssListValue)?.Values.Length ?? 0;

@@ -32,7 +32,8 @@ internal abstract class LayoutContainer : LayoutNode
     {
     }
 
-    // Adds a child at the end, together with the anonymous boxes that the standard demands around it.
+    // Adds a child at the end, together with the anonymous boxes that the standard demands around
+    // it.
     public virtual void Add(LayoutNode child)
     {
         if (!NeedsTable(child))

@@ -7,8 +7,9 @@ using HyperText.Style.Selectors;
 
 namespace HyperText.Style.Scoping;
 
-// Changes selectors for a document that contains another one: a "<div>" with a class stands for "<html>", and its only child for "<body>".
-// Each selector gets the weight of one more class, so the order among the rules stays the same.
+// Changes selectors for a document that contains another one: a "<div>" with a class stands for
+// "<html>", and its only child for "<body>". Each selector gets the weight of one more class, so
+// the order among the rules stays the same.
 internal sealed class SelectorScoper
 {
     private const string RootName = "html";
@@ -148,7 +149,8 @@ internal sealed class SelectorScoper
         return new CssCompoundSelector([.. selectors], compound.Combinator, compound.IsImplicit);
     }
 
-    // The class goes behind the type, because nothing but a pseudo-class can be behind a pseudo-element.
+    // The class goes behind the type, because nothing but a pseudo-class can be behind a
+    // pseudo-element.
     private CssCompoundSelector AddClass(CssCompoundSelector compound)
     {
         var index = compound.Selectors is [CssTypeSelector, ..]

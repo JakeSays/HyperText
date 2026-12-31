@@ -13,7 +13,8 @@ using HyperText.Layout.Styles;
 
 namespace HyperText.Layout.Forms;
 
-// The height of a list with several visible options. Each option counts as if it was as high as the highest one.
+// The height of a list with several visible options. Each option counts as if it was as high as the
+// highest one.
 internal sealed class ListBoxTraits : FieldTraits
 {
     // The padding below the text of an option

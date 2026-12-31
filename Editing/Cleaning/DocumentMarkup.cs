@@ -29,7 +29,8 @@ internal static class DocumentMarkup
             .ToString();
     }
 
-    // Removes the style sheets of a copy with its original CSS, because they belong into the head of the document.
+    // Removes the style sheets of a copy with its original CSS, because they belong into the head
+    // of the document.
     private static List<Element> RemoveSheets(DocumentFragment content)
     {
         var sheets = new List<Element>();
@@ -45,7 +46,8 @@ internal static class DocumentMarkup
         return sheets;
     }
 
-    // The original was made for the rules that its doctype selects, so the new document needs the same one.
+    // The original was made for the rules that its doctype selects, so the new document needs the
+    // same one.
     public static void AppendDoctype(DocumentType? doctype, StringBuilder output)
     {
         const char Quote = '"';

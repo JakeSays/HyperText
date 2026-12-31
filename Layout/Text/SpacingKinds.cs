@@ -19,7 +19,8 @@ internal static class SpacingKinds
     private static readonly Lazy<CharacterRanges> Ideographs = new(static () => Load("SpacedIdeographs.txt"));
     private static readonly Lazy<CharacterRanges> UnspacedLetters = new(static () => Load("UnspacedLetters.txt"));
 
-    // The variants of Chinese, from the registry of languages at https://www.iana.org/assignments/language-subtag-registry.
+    // The variants of Chinese, from the registry of languages at
+    // https://www.iana.org/assignments/language-subtag-registry.
     private static readonly HashSet<string> ChineseLanguages = new(StringComparer.OrdinalIgnoreCase)
     {
         "cdo", "cjy", "cmn", "cnp", "cpx", "csp", "czh", "czo", "gan", "hak", "hnm", "hsn", "luh", "lzh", "mnp", "nan", "sjc", "wuu", "yue", "zh",
@@ -37,7 +38,8 @@ internal static class SpacingKinds
     // A fast check that excludes nearly every text that lacks ideographs.
     public static bool CanHaveIdeographs(string text)
     {
-        // Between these characters are many signs that other texts have, too, such as quotation marks.
+        // Between these characters are many signs that other texts have, too, such as quotation
+        // marks.
         const char FirstSkipped = '\u1200';
         const char LastSkipped = '\u3004';
         const char ObjectReplacement = '\uFFFC';

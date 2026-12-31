@@ -9,7 +9,8 @@ namespace HyperText.Editing.Tests.Standard;
 // Finds our commands for the standard ones. See https://w3c.github.io/editing/docs/execCommand/.
 internal static class StandardCommands
 {
-    // Whether a command only changes how later ones create their markup. This does not matter for us.
+    // Whether a command only changes how later ones create their markup. This does not matter for
+    // us.
     public static bool IsSetting(string name)
     {
         return name.ToLowerInvariant() is "stylewithcss" or "usecss" or "defaultparagraphseparator";
@@ -42,7 +43,7 @@ internal static class StandardCommands
             "inserthorizontalrule" => EditCommands.InsertHorizontalLine,
             "inserthtml" => new InsertContentCommand(value),
             "unlink" => EditCommands.RemoveLink,
-            "createlink" when EditCommands.IsLinkAddress(value) => EditCommands.SetLink(value),
+            "createlink" when EditCommands.IsLinkUri(value) => EditCommands.SetLink(value),
             "inserttext" when value.Length > 0 => EditCommands.InsertText(value),
             "fontname" when value.Length > 0 => EditCommands.SetFont(value),
             "fontsize" when FindSize(value) is { } size => EditCommands.SetFontSize(size),

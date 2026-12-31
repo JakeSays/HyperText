@@ -6,13 +6,15 @@ namespace HyperText.Dom.Elements;
 // What a click does.
 public partial class HtmlElement
 {
-    // The class HtmlElement also stands for the "summary" element, which opens and closes the details around it.
+    // The class HtmlElement also stands for the "summary" element, which opens and closes the
+    // details around it.
     internal override bool HasActivationBehavior => IsDetailsSummary;
 
     // Whether the element is the visible title of a "details" element.
     internal bool IsDetailsSummary => Tag is HtmlTag.Summary && Parent is DetailsElement details && details.FindChild(HtmlTag.Summary) == this;
 
-    // The elements that do something themselves if the user clicks them. A label around them does nothing then.
+    // The elements that do something themselves if the user clicks them. A label around them does
+    // nothing then.
     internal bool IsInteractive => this switch
     {
         AnchorElement => HasAttribute(HtmlAttribute.Href),
@@ -23,7 +25,8 @@ public partial class HtmlElement
         _ => HasAttribute(HtmlAttribute.Tabindex),
     };
 
-    // The user has clicked the element, or has pressed a key that stands for a click. The place starts at the corner of the element. Forms submit it for images.
+    // The user has clicked the element, or has pressed a key that stands for a click. The place
+    // starts at the corner of the element. Forms submit it for images.
     internal void ClickByUser(double left, double top)
     {
         if (IsActuallyDisabled)
@@ -53,7 +56,8 @@ public partial class HtmlElement
         }
     }
 
-    // Whether the click was inside of an element that has done something already, or inside of the field of a label.
+    // Whether the click was inside of an element that has done something already, or inside of the
+    // field of a label.
     private protected bool IsOnInteractiveContent(Event activatingEvent, HtmlElement? field)
     {
         for (var node = activatingEvent.OriginalTarget as Node; node is not null && node != this; node = node.ParentOrHost)

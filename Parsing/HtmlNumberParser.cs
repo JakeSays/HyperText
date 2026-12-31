@@ -30,7 +30,8 @@ using HyperText.Dom;
 
 namespace HyperText.Parsing;
 
-// Parses numbers that can have a fraction and an exponent, such as the value of a meter or the corners of an image map.
+// Parses numbers that can have a fraction and an exponent, such as the value of a meter or the
+// corners of an image map.
 internal static class HtmlNumberParser
 {
     private const string ListDelimiters = " \t\n\f\r,;";
@@ -53,8 +54,8 @@ internal static class HtmlNumberParser
         return ReadNumber(text, out value, out var length) && length == text.Length;
     }
 
-    // Spaces, commas and semicolons separate the numbers. A part that is not a number counts as zero, so that the
-    // others keep their places.
+    // Spaces, commas and semicolons separate the numbers. A part that is not a number counts as
+    // zero, so that the others keep their places.
     public static ImmutableArray<double> ParseList(ReadOnlySpan<char> text)
     {
         var numbers = ImmutableArray.CreateBuilder<double>();

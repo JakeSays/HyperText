@@ -14,18 +14,21 @@ internal enum FragmentainerTraits : byte
     // An ancestor has "break-inside: avoid".
     IsInsideBreakAvoid = 2,
 
-    // The columns become higher until their content is evenly distributed, so the layout has to report how much space is missing.
+    // The columns become higher until their content is evenly distributed, so the layout has to
+    // report how much space is missing.
     IsBalanced = 4,
 
     // An absolute box in the first layout of columns, which only measures their content
     IgnoresForcedBreaks = 8,
 
-    // The box is in the formatting context of the column, so an element with "column-span: all" in it can interrupt the columns.
+    // The box is in the formatting context of the column, so an element with "column-span: all" in
+    // it can interrupt the columns.
     AllowsSpanners = 16,
 
     // Something before the box already continues in the next column.
     IsPastBreak = 32,
 
-    // Only the margin of a floating box is before it. This margin does not disappear at the start of a page.
+    // Only the margin of a floating box is before it. This margin does not disappear at the start
+    // of a page.
     IsAfterMargin = 64,
 }

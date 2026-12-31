@@ -3,10 +3,13 @@ using System.Runtime.CompilerServices;
 
 namespace HyperText.Dom.Events;
 
-/// <summary>Something that events happen to, and that has listeners for them. Every node is one.</summary>
+/// <summary>
+/// Something that events happen to, and that has listeners for them. Every node is one.
+/// </summary>
 public class EventTarget
 {
-    // Very few targets have listeners, so this is not a field. Elements have a better place for them.
+    // Very few targets have listeners, so this is not a field. Elements have a better place for
+    // them.
     private static readonly ConditionalWeakTable<EventTarget, EventListenerList> ListenerLists = [];
 
     // Null as long as nobody has added a listener.
@@ -18,7 +21,8 @@ public class EventTarget
         set => ListenerLists.AddOrUpdate(this, value!);
     }
 
-    // Whether a click does something here, such as following a link. The three methods below describe what.
+    // Whether a click does something here, such as following a link. The three methods below
+    // describe what.
     internal virtual bool HasActivationBehavior => false;
 
     /// <summary>Creates a target that is not a node.</summary>
@@ -27,7 +31,9 @@ public class EventTarget
     }
 
     /// <summary>Adds a listener. If the same one is there already, nothing happens.</summary>
-    /// <param name="type">The type of the events, such as <c>click</c>. Upper and lower case are different.</param>
+    /// <param name="type">
+    /// The type of the events, such as <c>click</c>. Upper and lower case are different.
+    /// </param>
     /// <param name="listener">What to call for each event.</param>
     /// <param name="options">When to call the listener, or null for the usual behavior.</param>
     public void AddEventListener(string type, Action<Event> listener, EventListenerOptions? options = null)
@@ -50,7 +56,9 @@ public class EventTarget
     /// <summary>Removes a listener. If it is not there, nothing happens.</summary>
     /// <param name="type">The type of the events.</param>
     /// <param name="listener">The same delegate as for <see cref="AddEventListener" />.</param>
-    /// <param name="isCapture">Whether the listener was added for the way down to the target.</param>
+    /// <param name="isCapture">
+    /// Whether the listener was added for the way down to the target.
+    /// </param>
     public void RemoveEventListener(string type, Action<Event> listener, bool isCapture = false)
     {
         Listeners?.Remove(type, listener, isCapture);
@@ -59,7 +67,9 @@ public class EventTarget
     /// <summary>Calls the listeners of this target and of everything around it.</summary>
     /// <param name="dispatchedEvent">The event. The same one can be dispatched again later.</param>
     /// <returns>False if a listener prevented the default action.</returns>
-    /// <exception cref="DomException">The event is being dispatched already, or it still needs a type.</exception>
+    /// <exception cref="DomException">
+    /// The event is being dispatched already, or it still needs a type.
+    /// </exception>
     public bool DispatchEvent(Event dispatchedEvent)
     {
         if (dispatchedEvent.IsDispatching || !dispatchedEvent.IsInitialized)
@@ -84,7 +94,8 @@ public class EventTarget
         return null;
     }
 
-    // Runs before the listeners. A checkbox changes its state here, so that listeners see the new one.
+    // Runs before the listeners. A checkbox changes its state here, so that listeners see the new
+    // one.
     internal virtual void PrepareActivation()
     {
     }
@@ -98,7 +109,8 @@ public class EventTarget
     {
     }
 
-    // Listeners for scrolling usually do not prevent it. On a whole page, only an explicit option can say that one does.
+    // Listeners for scrolling usually do not prevent it. On a whole page, only an explicit option
+    // can say that one does.
     private bool IsPassiveByDefault(string type)
     {
         return type is "touchstart" or "touchmove" or "wheel" or "mousewheel"

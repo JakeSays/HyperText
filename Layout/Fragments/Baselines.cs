@@ -14,7 +14,8 @@ namespace HyperText.Layout.Fragments;
 // The baselines of the items of a flexbox or a grid, which line up with each other.
 internal static class Baselines
 {
-    // The writing mode in which the baselines of an item count. Baselines are only comparable if they run along the row or the column.
+    // The writing mode in which the baselines of an item count. Baselines are only comparable if
+    // they run along the row or the column.
     public static CssValueKeyword FindWritingMode(CssWritingDirection container, CssValueKeyword mode, bool isRow)
     {
         var isParallel = container.IsParallelTo(new CssWritingDirection(mode, false));
@@ -40,7 +41,8 @@ internal static class Baselines
             : CssValueKeyword.VerticalLr;
     }
 
-    // Whether the baselines count from the start of the container. All others are a group of their own, which counts from the end.
+    // Whether the baselines count from the start of the container. All others are a group of their
+    // own, which counts from the end.
     public static bool IsInMajorGroup(CssWritingDirection container, CssValueKeyword baselineMode, bool isRow)
     {
         return isRow

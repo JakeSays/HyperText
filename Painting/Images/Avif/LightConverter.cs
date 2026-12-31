@@ -11,8 +11,8 @@ internal abstract class LightConverter
     // The byte for each amount of light on the screen
     private static readonly byte[] Bytes = CreateBytes();
 
-    // Turns red, green and blue between 0 and 1 into the bytes red, green, blue and 255. The rows have to be in their order from top to
-    // bottom.
+    // Turns red, green and blue between 0 and 1 into the bytes red, green, blue and 255. The rows
+    // have to be in their order from top to bottom.
     public abstract void ConvertRow(int row, ReadOnlySpan<Vector4> source, Span<uint> target);
 
     // The colors are those of the screen, and 1 is white. Brighter light becomes white, too.

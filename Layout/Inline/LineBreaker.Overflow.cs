@@ -65,7 +65,8 @@ internal sealed partial class LineBreaker
 
             if (excess < LayoutUnit.Zero && part.CanBreakInside && part.RubyColumn is { } column)
             {
-                // The break after a later part is not possible anymore, because that part is not in the line.
+                // The break after a later part is not possible anymore, because that part is not in
+                // the line.
                 breakBefore = 0;
                 if (BreakInside(i, column))
                 {
@@ -74,7 +75,8 @@ internal sealed partial class LineBreaker
             }
         }
 
-        // The first line has more room if its indentation disappears. This only counts if a floating box is beside it.
+        // The first line has more room if its indentation disappears. This only counts if a
+        // floating box is beside it.
         if (!_appliedIndent.IsZero && excess > LayoutUnit.Zero && _isFirstLine && _leadingFloats.Floats.Count > 0)
         {
             _position -= _appliedIndent;
@@ -118,7 +120,8 @@ internal sealed partial class LineBreaker
 
         if (parts is [.., { RubyColumn.End: not null }])
         {
-            // The rest of the column has to be in the next line, although this one did not become shorter.
+            // The rest of the column has to be in the next line, although this one did not become
+            // shorter.
             _state = LineState.Done;
             return;
         }
@@ -183,7 +186,8 @@ internal sealed partial class LineBreaker
         return false;
     }
 
-    // Ends the line within a ruby column. Everything after the column belongs to the next line, even if the column does not become narrower.
+    // Ends the line within a ruby column. Everything after the column belongs to the next line,
+    // even if the column does not become narrower.
     private bool BreakInside(int index, RubyColumn column)
     {
         var width = column.BaseLine.Width;

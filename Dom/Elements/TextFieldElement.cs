@@ -6,8 +6,9 @@ namespace HyperText.Dom.Elements;
 
 /// <summary>The base of the elements that a user can type text into.</summary>
 /// <remarks>
-/// Some types of <see cref="InputElement" /> are not text. The members for the selection do not work for them, and also not
-/// for mail addresses and numbers. All positions count UTF-16 code units.
+/// Some types of <see cref="InputElement" /> are not text. The members for the selection do not
+/// work for them, and also not for mail addresses and numbers. All positions count UTF-16 code
+/// units.
 /// </remarks>
 public abstract class TextFieldElement : FormFieldElement
 {
@@ -25,8 +26,9 @@ public abstract class TextFieldElement : FormFieldElement
     public abstract string Value { get; set; }
 
     /// <summary>
-    /// What a program can fill into the field, such as <c>email</c> or <c>shipping street-address</c>. This is an empty
-    /// string if the <c>autocomplete</c> attribute is missing or not valid.
+    /// What a program can fill into the field, such as <c>email</c> or
+    /// <c>shipping street-address</c>. This is an empty string if the <c>autocomplete</c> attribute
+    /// is missing or not valid.
     /// </summary>
     public string Autocomplete
     {
@@ -34,7 +36,9 @@ public abstract class TextFieldElement : FormFieldElement
         set => SetAttribute(HtmlAttribute.Autocomplete, value);
     }
 
-    /// <summary>The start of the selected text, or the place of the cursor. Null if the field is not text.</summary>
+    /// <summary>
+    /// The start of the selected text, or the place of the cursor. Null if the field is not text.
+    /// </summary>
     /// <exception cref="DomException">The field is not text.</exception>
     public int? SelectionStart
     {
@@ -48,7 +52,9 @@ public abstract class TextFieldElement : FormFieldElement
         }
     }
 
-    /// <summary>The end of the selected text, or the place of the cursor. Null if the field is not text.</summary>
+    /// <summary>
+    /// The end of the selected text, or the place of the cursor. Null if the field is not text.
+    /// </summary>
     /// <exception cref="DomException">The field is not text.</exception>
     public int? SelectionEnd
     {
@@ -74,7 +80,8 @@ public abstract class TextFieldElement : FormFieldElement
     // Only a text that the user typed can be too long or too short.
     private protected bool IsLastChangeByUser { get; set; }
 
-    // The text that the user sees and types. It differs from the value as long as it is not a valid one, for example the start of a number.
+    // The text that the user sees and types. It differs from the value as long as it is not a valid
+    // one, for example the start of a number.
     internal string VisibleText => _typedText ?? Value;
 
     private int CurrentStart => int.Min(_selectionStart, Value.Length);
@@ -97,7 +104,9 @@ public abstract class TextFieldElement : FormFieldElement
 
     /// <summary>Selects a part of the text.</summary>
     /// <param name="start">Where the selection starts.</param>
-    /// <param name="end">Where the selection ends. If this is before the start, it only moves the cursor.</param>
+    /// <param name="end">
+    /// Where the selection ends. If this is before the start, it only moves the cursor.
+    /// </param>
     /// <param name="direction">Which end moves when the user extends the selection.</param>
     /// <exception cref="DomException">The field is not text.</exception>
     public void SetSelectionRange(int start, int end, SelectionDirection direction = Forms.SelectionDirection.None)
@@ -119,7 +128,9 @@ public abstract class TextFieldElement : FormFieldElement
     /// <param name="start">The start of the part.</param>
     /// <param name="end">The end of the part.</param>
     /// <param name="selection">What is selected at the end.</param>
-    /// <exception cref="DomException">The field is not text, or the end is before the start.</exception>
+    /// <exception cref="DomException">
+    /// The field is not text, or the end is before the start.
+    /// </exception>
     public void SetRangeText(string replacement, int start, int end, ReplacementSelection selection = ReplacementSelection.Preserve)
     {
         RequireSelection();
@@ -160,7 +171,8 @@ public abstract class TextFieldElement : FormFieldElement
         ChangeSelection(selectionStart, selectionEnd, Forms.SelectionDirection.None);
     }
 
-    // The control calls this for each key that the user presses, and reports the change with events itself.
+    // The control calls this for each key that the user presses, and reports the change with events
+    // itself.
     internal virtual void ChangeValueByUser(string text)
     {
         ReplaceValue(text);
@@ -171,7 +183,8 @@ public abstract class TextFieldElement : FormFieldElement
         WasChangedByUser = true;
     }
 
-    // The user has selected another part of the visible text. Some types of fields do not report this.
+    // The user has selected another part of the visible text. Some types of fields do not report
+    // this.
     internal void SelectByUser(int start, int end, SelectionDirection direction)
     {
         if (HasSelection)
@@ -268,8 +281,8 @@ public abstract class TextFieldElement : FormFieldElement
         QueueChangeEvent();
     }
 
-    // Several changes in a row cause one event of each kind. The event "select" does not report that the cursor moved
-    // together with a new value.
+    // Several changes in a row cause one event of each kind. The event "select" does not report
+    // that the cursor moved together with a new value.
     private void QueueChangeEvent()
     {
         if (!_isChangeEventQueued)

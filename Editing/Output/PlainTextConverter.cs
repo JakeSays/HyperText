@@ -8,8 +8,9 @@ using HyperText.Editing.Paragraphs;
 
 namespace HyperText.Editing.Output;
 
-// Creates a copy of a message that only consists of plain lines, and of quotes around lines with signs for them. It contains exactly what
-// the reader of a plain text gets. The signature and the original remain parts of their own.
+// Creates a copy of a message that only consists of plain lines, and of quotes around lines with
+// signs for them. It contains exactly what the reader of a plain text gets. The signature and the
+// original remain parts of their own.
 internal sealed class PlainTextConverter
 {
     private const char QuoteSign = '>';
@@ -97,7 +98,8 @@ internal sealed class PlainTextConverter
         }
     }
 
-    // People put spaces between the signs or leave them out. The first space after the signs separates them from the text.
+    // People put spaces between the signs or leave them out. The first space after the signs
+    // separates them from the text.
     private ReadOnlySpan<char> RemoveQuoteSigns(ReadOnlySpan<char> line, out int level)
     {
         level = 0;

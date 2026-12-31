@@ -86,7 +86,8 @@ internal sealed class BlockEditor
         {
             if (paragraph.Leaves.Count == 0 && paragraph.Break is null)
             {
-                // An empty item only has a height because of its bullet, and other blocks need a line break for that.
+                // An empty item only has a height because of its bullet, and other blocks need a
+                // line break for that.
                 block.AppendChild(_session.Document.CreateElement(HtmlTag.Br));
             }
 
@@ -116,8 +117,9 @@ internal sealed class BlockEditor
         return wrapper;
     }
 
-    // Moves a block out of all elements that cannot contain one. The parser would do the same with the finished message, but in other
-    // places. Such elements can be around a block because a style can display any element as a block.
+    // Moves a block out of all elements that cannot contain one. The parser would do the same with
+    // the finished message, but in other places. Such elements can be around a block because a
+    // style can display any element as a block.
     public void MakeRoom(Element block)
     {
         var ancestor = block.ParentElement;
@@ -125,7 +127,8 @@ internal sealed class BlockEditor
         {
             var next = ancestor.ParentElement;
 
-            // Some messages use headings as containers. Such a heading decides about the look of its blocks, so it usually stays.
+            // Some messages use headings as containers. Such a heading decides about the look of
+            // its blocks, so it usually stays.
             if (ancestor is ParagraphElement or PreformattedElement || (ancestor is HeadingElement && block is HeadingElement))
             {
                 Isolate(block, block, ancestor.Parent!);
@@ -136,8 +139,9 @@ internal sealed class BlockEditor
         }
     }
 
-    // Some lists show several items in one line. If such a line becomes an item, it must not directly contain others, and it needs a
-    // style of its own to be a line. Other blocks stay as they are.
+    // Some lists show several items in one line. If such a line becomes an item, it must not
+    // directly contain others, and it needs a style of its own to be a line. Other blocks stay as
+    // they are.
     public void CompleteItem(Element block)
     {
         const string PropertyName = "display";
@@ -165,8 +169,8 @@ internal sealed class BlockEditor
         }
     }
 
-    // Splits all elements between some neighbors and one of their ancestors, so that the elements contain nothing else. The result is
-    // the outermost of these elements.
+    // Splits all elements between some neighbors and one of their ancestors, so that the elements
+    // contain nothing else. The result is the outermost of these elements.
     public Node Isolate(Node first, Node last, ContainerNode ancestor)
     {
         var outer = first;
@@ -192,7 +196,8 @@ internal sealed class BlockEditor
         return outer;
     }
 
-    // Exchanges a line break in a text for an element. The result is the text after it, which can be empty and outside of the tree.
+    // Exchanges a line break in a text for an element. The result is the text after it, which can
+    // be empty and outside of the tree.
     public static Text ReplaceLineBreak(Text text, int index)
     {
         var rest = text.SplitText(index);

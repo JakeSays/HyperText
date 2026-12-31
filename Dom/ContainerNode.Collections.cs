@@ -31,7 +31,8 @@ public abstract partial class ContainerNode
 
     /// <summary>Finds all elements below this node with the same tag.</summary>
     /// <param name="qualifiedName">
-    /// The name with its prefix, or <c>*</c> for all elements. An HTML document ignores the case for HTML elements.
+    /// The name with its prefix, or <c>*</c> for all elements. An HTML document ignores the case
+    /// for HTML elements.
     /// </param>
     /// <returns>A live collection in document order.</returns>
     public ElementCollection FindElementsByTagName(string qualifiedName)
@@ -44,24 +45,29 @@ public abstract partial class ContainerNode
     }
 
     /// <summary>Finds all elements below this node with the same name in a namespace.</summary>
-    /// <param name="namespaceAddress">The address of the namespace, null for none, or <c>*</c> for any.</param>
-    /// <param name="localName">The unprefixed name, or <c>*</c> for all. Upper and lower case are different.</param>
+    /// <param name="namespaceUri">
+    /// The URI of the namespace, null for none, or <c>*</c> for any.
+    /// </param>
+    /// <param name="localName">
+    /// The unprefixed name, or <c>*</c> for all. Upper and lower case are different.
+    /// </param>
     /// <returns>A live collection in document order.</returns>
-    public ElementCollection FindElementsByTagNameWithNamespace(string? namespaceAddress, string localName)
+    public ElementCollection FindElementsByTagNameWithNamespace(string? namespaceUri, string localName)
     {
-        var address = namespaceAddress is ""
+        var uri = namespaceUri is ""
             ? null
-            : namespaceAddress;
-        return CollectionCache.GetCollection(this, new CollectionKey(CollectionKind.NamespaceAndName, localName, address), () =>
+            : namespaceUri;
+        return CollectionCache.GetCollection(this, new CollectionKey(CollectionKind.NamespaceAndName, localName, uri), () =>
         {
             return new ElementCollection(new DescendantSequence(this, element =>
-                (address is AnyName || element.Name.NamespaceAddress == address) && (localName is AnyName || element.Name.LocalName == localName)));
+                (uri is AnyName || element.Name.NamespaceUri == uri) && (localName is AnyName || element.Name.LocalName == localName)));
         });
     }
 
     /// <summary>Finds all elements below this node that have certain classes.</summary>
     /// <param name="classNames">
-    /// One or more classes, separated by white space. An element needs all of them. A document in quirks mode ignores the case.
+    /// One or more classes, separated by white space. An element needs all of them. A document in
+    /// quirks mode ignores the case.
     /// </param>
     /// <returns>A live collection in document order.</returns>
     public ElementCollection FindElementsByClassName(string classNames)

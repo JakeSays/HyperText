@@ -45,7 +45,8 @@ internal sealed class RandomCommand
         new("color", EditCommands.SetTextColor(Color.Red), InheritedFormat.Color, Red, false),
         new("highlight", EditCommands.SetHighlight(Color.Yellow), HighlightFormat.Instance, Yellow, false),
 
-        // If nothing is selected, these commands change the whole link with the caret, or insert a new one.
+        // If nothing is selected, these commands change the whole link with the caret, or insert a
+        // new one.
         new("link", EditCommands.SetLink("https://a.example/"), null),
         new("link text", EditCommands.SetLink("https://a.example/", "12"), null),
         new("no link", EditCommands.RemoveLink, false),
@@ -101,7 +102,8 @@ internal sealed class RandomCommand
     // Whether the command removes the format if the whole selection has it.
     public bool IsToggle { get; }
 
-    // The text that replaces the selection, apart from its spaces, or null if the test does not check this
+    // The text that replaces the selection, apart from its spaces, or null if the test does not
+    // check this
     public string? Replacement { get; }
 
     // Whether the text stays the same.

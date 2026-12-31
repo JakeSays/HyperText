@@ -3,7 +3,8 @@ using System.Text;
 
 namespace HyperText.Parsing;
 
-// Japanese, in the variant of Unix. The second table can be read, but the standard never produces it.
+// Japanese, in the variant of Unix. The second table can be read, but the standard never produces
+// it.
 internal sealed class EucJpEncoder : JapaneseEncoder
 {
     private const int CharactersPerLead = 94;

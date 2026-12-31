@@ -3,7 +3,8 @@ using HyperText.Css;
 
 namespace HyperText.Layout.Inline;
 
-// Finds the lines of the last layout that a change of the text has not affected. In a long text, this saves nearly the whole layout.
+// Finds the lines of the last layout that a change of the text has not affected. In a long text,
+// this saves nearly the whole layout.
 internal sealed class UnchangedLines
 {
     // Whether a line can end at a place depends on the characters beside this place.
@@ -19,7 +20,8 @@ internal sealed class UnchangedLines
     // The first line that starts after the change
     private readonly int _firstAfterChange;
 
-    // Whether the text after the change is still in the same elements, or null as long as nobody needs to know.
+    // Whether the text after the change is still in the same elements, or null as long as nobody
+    // needs to know.
     private bool? _hasSameElements;
 
     private UnchangedLines(FinishedLines lines, InlineContent content)
@@ -29,13 +31,15 @@ internal sealed class UnchangedLines
         _change = ContentChange.Find(lines.Content, content);
         var starts = lines.Starts;
 
-        // The first word of the next line decides about the end of a line. This line therefore has to be the same, too.
+        // The first word of the next line decides about the end of a line. This line therefore has
+        // to be the same, too.
         var firstChangedLine = FindFirstLine(starts, _change.Start - CharactersBesideBreak + 1);
         _countBeforeChange = int.Max(firstChangedLine - 2, 0);
         _firstAfterChange = FindFirstLine(starts, _change.OldEnd + CharactersBesideBreak);
     }
 
-    // Returns null if the earlier lines have another width or direction, or if there are not any. In balanced text, a change also affects the lines before.
+    // Returns null if the earlier lines have another width or direction, or if there are not any.
+    // In balanced text, a change also affects the lines before.
     public static UnchangedLines? Create(InlineContent content, LineWidths widths)
     {
         if (content.FinishedLines is not { } lines
@@ -52,7 +56,8 @@ internal sealed class UnchangedLines
         return new UnchangedLines(lines, content);
     }
 
-    // Returns the lines from this place on that are still right, or null if the next line is another one.
+    // Returns the lines from this place on that are still right, or null if the next line is
+    // another one.
     public LineGroup? Find(LineContinuation start)
     {
         var line = FindFirstLine(_lines.Starts, start.Position.Text);
@@ -68,7 +73,8 @@ internal sealed class UnchangedLines
             : null;
     }
 
-    // Counts independent lines from the given one up to the end, if the given one starts at the right place.
+    // Counts independent lines from the given one up to the end, if the given one starts at the
+    // right place.
     private int FindCount(int line, int end, LineContinuation start, int itemDistance, int textDistance)
     {
         // The first line of a block depends on the margins before it.
@@ -118,7 +124,8 @@ internal sealed class UnchangedLines
 
         for (var i = 0; i < oldTags.Count; i++)
         {
-            // The same element can need a box now that it did not need before, for example around a block.
+            // The same element can need a box now that it did not need before, for example around a
+            // block.
             if (oldTags[i].Node != newTags[i].Node || oldTags[i].NeedsFragment != newTags[i].NeedsFragment)
             {
                 return false;

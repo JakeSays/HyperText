@@ -33,8 +33,8 @@ using System;
 
 namespace HyperText.Css.Syntax;
 
-// The character classes of CSS Syntax. The standard replaces "\r" and "\f" with "\n" first. Here they stay in the text, so
-// these methods include them.
+// The character classes of CSS Syntax. The standard replaces "\r" and "\f" with "\n" first. Here
+// they stay in the text, so these methods include them.
 internal static class CssCharacters
 {
     // The difference between "A" and "a".
@@ -60,7 +60,8 @@ internal static class CssCharacters
         return IsNameStart(character) || char.IsAsciiDigit(character) || character is '-';
     }
 
-    // Whether a backslash and the next character are an escape sequence. NUL also stands for the end of the text.
+    // Whether a backslash and the next character are an escape sequence. NUL also stands for the
+    // end of the text.
     public static bool IsEscape(char first, char second)
     {
         return first is '\\' && !IsNewLine(second);

@@ -3,8 +3,8 @@ using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Numerics;
 using System.Runtime.InteropServices;
-using HyperText.Painting.Display;
-using HyperText.Painting.Geometry;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Paths;
 using SkiaSharp;
 
 namespace HyperText.Painting.Skia;
@@ -102,7 +102,8 @@ internal static class SkiaPaths
             : first;
     }
 
-    // The area of a path together with that of a line around it, or only the part inside of the line
+    // The area of a path together with that of a line around it, or only the part inside of the
+    // line
     public static PaintPath Widen(PaintPath source, StrokeStyle stroke, bool isLarger)
     {
         using var result = CreateArea(source);
@@ -147,7 +148,8 @@ internal static class SkiaPaths
                     AddQuadratic(path, points[0].ToVector(), points[1].ToVector(), points[2].ToVector());
                     break;
                 case SKPathVerb.Conic:
-                    // Our own paths only have conics for quarters of an ellipse. This is a cut one with another weight.
+                    // Our own paths only have conics for quarters of an ellipse. This is a cut one
+                    // with another weight.
                     var count = SKPath.ConvertConicToQuads(points[0], points[1], points[2], iterator.ConicWeight(), quadratics, QuadraticExponent);
                     for (var i = 0; i < count; i++)
                     {
@@ -176,7 +178,8 @@ internal static class SkiaPaths
         path.CurveTo(Vector2.Lerp(start, control, ControlPart), Vector2.Lerp(end, control, ControlPart), end);
     }
 
-    // An element can have thousands of lines. Each step combines two areas of about the same size, because Skia copies both of them.
+    // An element can have thousands of lines. Each step combines two areas of about the same size,
+    // because Skia copies both of them.
     private static SKRegion CreateRegion(ReadOnlySpan<PaintRect> rects)
     {
         if (rects.IsEmpty)
@@ -196,8 +199,9 @@ internal static class SkiaPaths
         return region;
     }
 
-    // The points of each closed line around the area that the rectangles cover together. A line goes clockwise around the area, and in the
-    // other direction around a hole. The rectangles are on whole pixels.
+    // The points of each closed line around the area that the rectangles cover together. A line
+    // goes clockwise around the area, and in the other direction around a hole. The rectangles are
+    // on whole pixels.
     public static List<List<Vector2>> FindBoundary(List<PaintRect> rects)
     {
         var contours = new List<List<Vector2>>();
@@ -241,20 +245,6 @@ internal static class SkiaPaths
         return contours;
     }
 
-    public static float GetLength(PaintPath source)
-    {
-        using var path = Create(source);
-        using var measure = new SKPathMeasure(path);
-        var length = 0f;
-        do
-        {
-            length += measure.Length;
-        }
-        while (measure.NextContour());
-
-        return length;
-    }
-
     // Whether the point is inside of the path.
     public static bool Contains(PaintPath source, Vector2 point)
     {
@@ -269,19 +259,6 @@ internal static class SkiaPaths
         const float Precision = 16;
         using var outline = CreateOutline(source, stroke, Precision);
         return outline is not null && outline.Contains(point.X, point.Y);
-    }
-
-    // The smallest rectangle around a line along the path
-    public static PaintRect FindStrokeBounds(PaintPath source, StrokeStyle stroke)
-    {
-        using var outline = CreateOutline(source, stroke);
-        if (outline is null)
-        {
-            return default;
-        }
-
-        var bounds = outline.ComputeTightBounds();
-        return new PaintRect(bounds.Left, bounds.Top, bounds.Right, bounds.Bottom);
     }
 
     // The area of a line along the path. The precision is the size of a unit in pixels.

@@ -9,8 +9,8 @@ using Text = HyperText.Dom.Text;
 
 namespace HyperText.Editing.Output;
 
-// The characters of a paragraph for a plain text. Each link has its address behind it, each picture is represented by its
-// description, and each formula is in one line.
+// The characters of a paragraph for a plain text. Each link has its URI behind it, each picture is
+// represented by its description, and each formula is in one line.
 internal sealed class ParagraphText
 {
     private const string SafeProtocol = "https://";
@@ -19,7 +19,8 @@ internal sealed class ParagraphText
 
     private readonly StringBuilder _output = new();
 
-    // The link that the last character belongs to, and the place of its first character in the output
+    // The link that the last character belongs to, and the place of its first character in the
+    // output
     private AnchorElement? _link;
     private int _linkStart;
 
@@ -94,13 +95,13 @@ internal sealed class ParagraphText
 
     private void CompleteLink()
     {
-        if (_link?.GetAttribute(HtmlAttribute.Href)?.Trim() is not { } address || !IsUseful(address))
+        if (_link?.GetAttribute(HtmlAttribute.Href)?.Trim() is not { } uri || !IsUseful(uri))
         {
             return;
         }
 
         var text = _output.ToString(_linkStart, _output.Length - _linkStart).Trim();
-        if (Simplify(text).Equals(Simplify(address), StringComparison.OrdinalIgnoreCase))
+        if (Simplify(text).Equals(Simplify(uri), StringComparison.OrdinalIgnoreCase))
         {
             return;
         }
@@ -110,16 +111,16 @@ internal sealed class ParagraphText
             _output.Append(' ');
         }
 
-        _output.Append('<').Append(address).Append('>');
+        _output.Append('<').Append(uri).Append('>');
     }
 
     // A link to a place in the message does not lead anywhere in a plain text.
-    private static bool IsUseful(string address)
+    private static bool IsUseful(string uri)
     {
         const string PhoneProtocol = "tel:";
         foreach (var protocol in (ReadOnlySpan<string>)[SafeProtocol, Protocol, MailProtocol, PhoneProtocol])
         {
-            if (address.StartsWith(protocol, StringComparison.OrdinalIgnoreCase))
+            if (uri.StartsWith(protocol, StringComparison.OrdinalIgnoreCase))
             {
                 return true;
             }
@@ -128,17 +129,17 @@ internal sealed class ParagraphText
         return false;
     }
 
-    // Many texts of links are their own address in a shorter form.
-    private static string Simplify(string address)
+    // Many texts of links are their own URI in a shorter form.
+    private static string Simplify(string uri)
     {
         foreach (var protocol in (ReadOnlySpan<string>)[SafeProtocol, Protocol, MailProtocol])
         {
-            if (address.StartsWith(protocol, StringComparison.OrdinalIgnoreCase))
+            if (uri.StartsWith(protocol, StringComparison.OrdinalIgnoreCase))
             {
-                return address[protocol.Length..].TrimEnd('/');
+                return uri[protocol.Length..].TrimEnd('/');
             }
         }
 
-        return address.TrimEnd('/');
+        return uri.TrimEnd('/');
     }
 }

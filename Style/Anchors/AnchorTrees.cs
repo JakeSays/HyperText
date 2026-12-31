@@ -4,7 +4,8 @@ using HyperText.Dom;
 
 namespace HyperText.Style.Anchors;
 
-// The shadow roots with the style sheets that contain the names in the properties for anchors. A name from the document does not have one.
+// The shadow roots with the style sheets that contain the names in the properties for anchors. A
+// name from the document does not have one.
 internal sealed class AnchorTrees
 {
     // The style of nearly every element

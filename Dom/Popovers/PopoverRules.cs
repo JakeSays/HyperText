@@ -5,8 +5,8 @@ using HyperText.Dom.Focus;
 
 namespace HyperText.Dom.Popovers;
 
-// Opens and closes popovers, as the HTML Standard defines it. A popover with the mode "auto" closes the others, except for
-// those that it belongs to.
+// Opens and closes popovers, as the HTML Standard defines it. A popover with the mode "auto" closes
+// the others, except for those that it belongs to.
 internal static class PopoverRules
 {
     private const string AutoMode = "auto";
@@ -151,7 +151,8 @@ internal static class PopoverRules
         }
     }
 
-    // Finds the open popover that a new one belongs to: one around it, or one around the button that opens it.
+    // Finds the open popover that a new one belongs to: one around it, or one around the button
+    // that opens it.
     public static HtmlElement? FindOwner(HtmlElement element, List<HtmlElement> popovers, Element? source)
     {
         var closest = -1;
@@ -299,7 +300,8 @@ internal static class PopoverRules
 
     private static void HideAll(List<HtmlElement> popovers, bool restoresFocus, bool sendsEvents)
     {
-        // A popover that opens again during its event would keep this loop going, so the later rounds are silent.
+        // A popover that opens again during its event would keep this loop going, so the later
+        // rounds are silent.
         while (popovers.Count > 0)
         {
             for (var count = popovers.Count; count > 0 && popovers.Count > 0; count--)

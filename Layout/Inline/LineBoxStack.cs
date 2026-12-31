@@ -18,8 +18,8 @@ using HyperText.Style;
 
 namespace HyperText.Layout.Inline;
 
-// The elements that are open while a line grows. They remain open for the next line. The class also finds the height of the
-// line, and the vertical place of everything in it.
+// The elements that are open while a line grows. They remain open for the next line. The class also
+// finds the height of the line, and the vertical place of everything in it.
 internal sealed class LineBoxStack
 {
     private readonly FontProvider _fonts;
@@ -32,13 +32,14 @@ internal sealed class LineBoxStack
     // The line itself
     public InlineBoxState Line => _states[0];
 
-    // Whether the baseline of the block is in the middle of the letters. All elements in the block have the same one.
+    // Whether the baseline of the block is in the middle of the letters. All elements in the block
+    // have the same one.
     public bool HasCentralBaseline { get; }
 
     public bool HasRubyColumns => _rubyColumns is { Count: > 0 };
 
-    // The ruby columns in the line. If the base text of a column contains others, the outer one is first. Those in annotations are not here. The list only
-    // exists on demand.
+    // The ruby columns in the line. If the base text of a column contains others, the outer one is
+    // first. Those in annotations are not here. The list only exists on demand.
     public List<PlacedRubyColumn> RubyColumns => _rubyColumns ??= [];
 
     public LineBoxStack(FontProvider fonts, bool hasCentralBaseline)
@@ -174,7 +175,8 @@ internal sealed class LineBoxStack
                     continue;
                 }
 
-                // The part already is in an inner element. Its outermost one gets this element as its parent.
+                // The part already is in an inner element. Its outermost one gets this element as
+                // its parent.
                 while (childNumber != number)
                 {
                     var inner = _boxes[childNumber - 1];
@@ -231,7 +233,8 @@ internal sealed class LineBoxStack
         }
     }
 
-    // Puts all parts beside each other, and finds the width of the elements around them. Returns the width of the line.
+    // Puts all parts beside each other, and finds the width of the elements around them. Returns
+    // the width of the line.
     public LayoutUnit ComputeInlinePositions(List<LineChild> children, LayoutUnit position, bool ignoresEdges)
     {
         foreach (var child in children)
@@ -259,7 +262,8 @@ internal sealed class LineBoxStack
             }
         }
 
-        // The boxes are sorted from the inside to the outside, so the edges of the inner ones add up.
+        // The boxes are sorted from the inside to the outside, so the edges of the inner ones add
+        // up.
         var leftEdges = new LayoutUnit[children.Count];
         var rightEdges = new LayoutUnit[children.Count];
         foreach (var box in _boxes)
@@ -286,8 +290,8 @@ internal sealed class LineBoxStack
         return position;
     }
 
-    // The margins of the element around the whole line, or null if there is none or if it does not have any vertical edges. This is only necessary
-    // for annotations.
+    // The margins of the element around the whole line, or null if there is none or if it does not
+    // have any vertical edges. This is only necessary for annotations.
     public BoxStrut? FindOuterMargins()
     {
         if (_boxes is not [{ Start: 0 } box, ..])
@@ -313,7 +317,8 @@ internal sealed class LineBoxStack
         }
     }
 
-    // Moves the elements with "position: relative", after everything else has its place. An annotation also moves with its base text.
+    // Moves the elements with "position: relative", after everything else has its place. An
+    // annotation also moves with its base text.
     public void ApplyRelativePositions(ConstraintSpace space, List<LineChild> children, LogicalOffset outerDistance = default)
     {
         if (_boxes.Count == 0 && !HasRubyColumns && outerDistance == default)
@@ -390,7 +395,8 @@ internal sealed class LineBoxStack
         }
     }
 
-    // Creates the boxes of the elements, from the inside to the outside. Each one follows its start in the list.
+    // Creates the boxes of the elements, from the inside to the outside. Each one follows its start
+    // in the list.
     public void CreateFragments(ConstraintSpace space, List<LineChild> children, LayoutUnit lineHeight, bool isBlockInInline)
     {
         if (_rubyColumns is not null)
@@ -479,7 +485,8 @@ internal sealed class LineBoxStack
         }
     }
 
-    // Removes the space above or below the letters. If the lines go up, the start of the block is below them.
+    // Removes the space above or below the letters. If the lines go up, the start of the block is
+    // below them.
     public LineMetrics TrimText(LineMetrics metrics, ComputedStyle style, TextBoxTrims trims)
     {
         var trimsStart = trims.HasFlag(TextBoxTrims.Start);
@@ -539,7 +546,8 @@ internal sealed class LineBoxStack
             return;
         }
 
-        // An empty element gets its box right away. This way, it moves with its neighbors when the order of the text changes.
+        // An empty element gets its box right away. This way, it moves with its neighbors when the
+        // order of the text changes.
         var size = box.LeftEdgeSize + box.RightEdgeSize;
         var relativeOffset = RelativePositions.GetLineOffset(state.Style, space.Direction, space.AvailableSize);
         placeholder.Move(relativeOffset + new LogicalOffset(box.MarginLeft, LayoutUnit.Zero));
@@ -554,7 +562,8 @@ internal sealed class LineBoxStack
         return CreateFragment(box, space, [], LayoutUnit.Zero, false);
     }
 
-    // Applies the property "vertical-align". Returns true if the place depends on an element that is still open.
+    // Applies the property "vertical-align". Returns true if the place depends on an element that
+    // is still open.
     private bool AlignVertically(int index, List<LineChild> children)
     {
         if (_hasBlock)
@@ -638,7 +647,8 @@ internal sealed class LineBoxStack
             return;
         }
 
-        // The text of the element is known, but the height of the line depends on the content that aligns with it.
+        // The text of the element is known, but the height of the line depends on the content that
+        // aligns with it.
         foreach (var content in state.Pending)
         {
             if (content.Alignment is CssValueKeyword.TextTop)
@@ -678,7 +688,8 @@ internal sealed class LineBoxStack
         MoveDown(children, content.Start, content.End, distance);
     }
 
-    // The top and bottom for content that aligns with the line. It can itself be higher than everything else.
+    // The top and bottom for content that aligns with the line. It can itself be higher than
+    // everything else.
     private LineMetrics FindLineLimits(InlineBoxState state, List<LineChild> children)
     {
         var metrics = state.Metrics;
@@ -735,7 +746,8 @@ internal sealed class LineBoxStack
             return index;
         }
 
-        // Go on to the end of the element. Inner elements replace their number with that of this one.
+        // Go on to the end of the element. Inner elements replace their number with that of this
+        // one.
         var number = children[index].BoxNumber;
         var box = _boxes[number - 1];
         var start = index;

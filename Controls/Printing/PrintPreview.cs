@@ -12,8 +12,8 @@ using Size = Avalonia.Size;
 namespace HyperText.Controls.Printing;
 
 /// <summary>
-/// Displays the pages of a message as sheets of paper, one below the other. It reports the size that all pages need, so it is usually inside a
-/// <see cref="ScrollViewer" />.
+/// Displays the pages of a message as sheets of paper, one below the other. It reports the size
+/// that all pages need, so it is usually inside a <see cref="ScrollViewer" />.
 /// </summary>
 public sealed class PrintPreview : Control
 {
@@ -59,7 +59,10 @@ public sealed class PrintPreview : Control
         set => SetValue(ZoomProperty, value);
     }
 
-    /// <summary>The distance between two pages, and around them. The default is 16, and the zoom does not change it.</summary>
+    /// <summary>
+    /// The distance between two pages, and around them. The default is 16, and the zoom does not
+    /// change it.
+    /// </summary>
     public double Spacing
     {
         get => GetValue(SpacingProperty);
@@ -113,14 +116,19 @@ public sealed class PrintPreview : Control
     {
         var bounds = FindPageBounds(page);
 
-        // The edge above the page also becomes visible, and with the height of the viewport, the page is at its top.
+        // The edge above the page also becomes visible, and with the height of the viewport, the
+        // page is at its top.
         var area = new Rect(bounds.X, bounds.Y - Spacing, bounds.Width, Math.Max(_viewport.Height, 1));
         this.BringIntoView(area);
     }
 
     /// <summary>Finds the zoom with which the pages fit into an area.</summary>
-    /// <param name="area">The size of the area, usually the viewport of the <see cref="ScrollViewer" />.</param>
-    /// <param name="wholePage">Whether a whole page fits into the area, and not only its width.</param>
+    /// <param name="area">
+    /// The size of the area, usually the viewport of the <see cref="ScrollViewer" />.
+    /// </param>
+    /// <param name="wholePage">
+    /// Whether a whole page fits into the area, and not only its width.
+    /// </param>
     /// <returns>The zoom for the largest page. The result is 1 if the preview is empty.</returns>
     public double FindFittingZoom(Size area, bool wholePage)
     {

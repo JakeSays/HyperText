@@ -66,7 +66,8 @@ internal sealed class GridStyle
             : _rowAlignment;
     }
 
-    // The space between two tracks. The word "normal" leads to the gap of the grid around a subgrid, or to none.
+    // The space between two tracks. The word "normal" leads to the gap of the grid around a
+    // subgrid, or to none.
     public StyleLength GetGap(GridAxis axis)
     {
         return axis is GridAxis.Columns

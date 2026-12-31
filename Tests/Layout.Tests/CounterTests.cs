@@ -10,7 +10,8 @@ public sealed class CounterTests
     // The rule adds a number in front of each "p" element.
     private const string StyleSheet = "p::before { counter-increment: c; content: counter(c) } i::before { content: counters(c, '.') }";
 
-    // A counter is there for the following siblings of its element as well. If the page never starts one, each part has its own.
+    // A counter is there for the following siblings of its element as well. If the page never
+    // starts one, each part has its own.
     [Theory]
     [InlineData("<p></p><p></p>", "1 1")]
     [InlineData("<div style='counter-reset: c 5'><p></p></div><p></p>", "6 7")]

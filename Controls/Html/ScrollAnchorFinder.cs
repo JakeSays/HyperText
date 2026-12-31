@@ -9,8 +9,9 @@ using HyperText.Layout.Styles;
 
 namespace HyperText.Controls.Html;
 
-// Finds the content that the user looks at. This is the first text that starts in the visible part of the page. If the user only sees
-// images, it is the first one of them, and otherwise the box at the upper edge.
+// Finds the content that the user looks at. This is the first text that starts in the visible part
+// of the page. If the user only sees images, it is the first one of them, and otherwise the box at
+// the upper edge.
 internal sealed class ScrollAnchorFinder
 {
     // The visible part
@@ -33,7 +34,8 @@ internal sealed class ScrollAnchorFinder
         _bottom = bottom;
     }
 
-    // The result is a letter in a text, or the start of an element that counts as a whole. It is null if the visible part is empty.
+    // The result is a letter in a text, or the start of an element that counts as a whole. It is
+    // null if the visible part is empty.
     public static DomPosition? Find(BoxFragment page, LayoutUnit top, LayoutUnit bottom, out LayoutUnit place)
     {
         var finder = new ScrollAnchorFinder(top, bottom);
@@ -58,7 +60,8 @@ internal sealed class ScrollAnchorFinder
 
     private void AddBox(BoxFragment box, PhysicalOffset offset)
     {
-        // Boxes with a fixed place do not move with the content above them, and nobody sees the text of a closed box.
+        // Boxes with a fixed place do not move with the content above them, and nobody sees the
+        // text of a closed box.
         var isClosed = box.Style.HasClippedOverflow && box.Size.IsEmpty;
         if (box.Node.IsAbsolute || isClosed || !RuntimeHelpers.TryEnsureSufficientExecutionStack())
         {
@@ -112,7 +115,8 @@ internal sealed class ScrollAnchorFinder
             _imageTop = rect.Top;
         }
 
-        // The box that starts closest to the edge has the least content above the edge that can still change.
+        // The box that starts closest to the edge has the least content above the edge that can
+        // still change.
         if (rect.Top < _top && rect.Bottom > _top && rect.Top >= _edgeBoxTop && element.IsConnected)
         {
             _edgeBox = element;

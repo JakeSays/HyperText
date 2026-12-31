@@ -13,7 +13,10 @@ public partial class HtmlEditor
 
     internal override Rect LastCaretBounds => FindBounds(_blinkingCaret.PageRect);
 
-    /// <summary>Creates an empty editor. The next call is <see cref="StartDocument" /> or <see cref="Load" />.</summary>
+    /// <summary>
+    /// Creates an empty editor. The next call is <see cref="StartDocument" /> or
+    /// <see cref="Load" />.
+    /// </summary>
     public HtmlEditor()
     {
         // The default depends on the class.

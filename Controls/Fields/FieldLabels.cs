@@ -5,8 +5,9 @@ using HyperText.Layout.Forms;
 namespace HyperText.Controls.Fields;
 
 /// <summary>
-/// The words that form fields contain in addition to the content of the document, and those that the user sees while filling out a form. They are in
-/// English unless the host changes them. A change counts for documents that the control loads afterward.
+/// The words that form fields contain in addition to the content of the document, and those that
+/// the user sees while filling out a form. They are in English unless the host changes them. A
+/// change counts for documents that the control loads afterward.
 /// </summary>
 public sealed class FieldLabels : FieldTexts
 {
@@ -37,7 +38,9 @@ public sealed class FieldLabels : FieldTexts
     /// <summary>The part of blue in a color.</summary>
     public string Blue { get; set; } = "Blue";
 
-    /// <summary>How opaque a color is. This only appears if a field allows transparent colors.</summary>
+    /// <summary>
+    /// How opaque a color is. This only appears if a field allows transparent colors.
+    /// </summary>
     public string Opacity { get; set; } = "Opacity";
 
     /// <summary>The hexadecimal number of a color.</summary>
@@ -102,11 +105,11 @@ public sealed class FieldLabels : FieldTexts
         set => Problems.MissingFile = value;
     }
 
-    /// <summary>The text is not a web address.</summary>
-    public string WrongWebAddress
+    /// <summary>The text is not a URI.</summary>
+    public string WrongUri
     {
-        get => Problems.WrongWebAddress;
-        set => Problems.WrongWebAddress = value;
+        get => Problems.WrongUri;
+        set => Problems.WrongUri = value;
     }
 
     /// <summary>The text is not a mail address.</summary>
@@ -116,14 +119,19 @@ public sealed class FieldLabels : FieldTexts
         set => Problems.WrongMailAddress = value;
     }
 
-    /// <summary>The text does not have the required format, and the message does not describe this format.</summary>
+    /// <summary>
+    /// The text does not have the required format, and the message does not describe this format.
+    /// </summary>
     public string WrongFormat
     {
         get => Problems.WrongFormat;
         set => Problems.WrongFormat = value;
     }
 
-    /// <summary>The text does not have the required format. The place for its description in the message is <c>{0}</c>.</summary>
+    /// <summary>
+    /// The text does not have the required format. The place for its description in the message is
+    /// <c>{0}</c>.
+    /// </summary>
     public string WrongDescribedFormat
     {
         get => Problems.WrongDescribedFormat;
@@ -144,14 +152,18 @@ public sealed class FieldLabels : FieldTexts
         set => Problems.TooShort = value;
     }
 
-    /// <summary>The number or the date is too small. The place for the smallest one is <c>{0}</c>.</summary>
+    /// <summary>
+    /// The number or the date is too small. The place for the smallest one is <c>{0}</c>.
+    /// </summary>
     public string TooSmall
     {
         get => Problems.TooSmall;
         set => Problems.TooSmall = value;
     }
 
-    /// <summary>The number or the date is too large. The place for the largest one is <c>{0}</c>.</summary>
+    /// <summary>
+    /// The number or the date is too large. The place for the largest one is <c>{0}</c>.
+    /// </summary>
     public string TooLarge
     {
         get => Problems.TooLarge;

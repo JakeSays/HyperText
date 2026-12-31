@@ -15,11 +15,11 @@ internal sealed class CustomElementData
 
     public ElementInternals? Internals { get; set; }
 
-    // The calls that wait for the end of the current operation. Each element has its own queue, so that a call never comes
-    // before an older one of the same element.
+    // The calls that wait for the end of the current operation. Each element has its own queue, so
+    // that a call never comes before an older one of the same element.
     public Queue<Action> Reactions { get; } = [];
 
-    // What the last calls about the form told the behavior.
+    // The values of the last calls that informed the behavior about the form
     public FormElement? ReportedForm { get; set; }
 
     public bool IsReportedDisabled { get; set; }

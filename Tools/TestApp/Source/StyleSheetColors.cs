@@ -5,7 +5,8 @@ using HyperText.Dom;
 
 namespace HyperText.TestApp.Source;
 
-// Colors the style sheets in the view of a source, because the parser only marks the kinds of HTML there.
+// Colors the style sheets in the view of a source, because the parser only marks the kinds of HTML
+// there.
 internal static class StyleSheetColors
 {
     private const char LineBreak = '\n';
@@ -14,7 +15,8 @@ internal static class StyleSheetColors
     // Each line of the source is a cell of a table.
     public static void Apply(ImmutableArray<Element> lines)
     {
-        // The lines of the current style sheet, in which an empty line is null. The list is null outside of a style sheet.
+        // The lines of the current style sheet, in which an empty line is null. The list is null
+        // outside of a style sheet.
         List<Text?>? texts = null;
         foreach (var line in lines)
         {

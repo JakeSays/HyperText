@@ -40,7 +40,8 @@ public sealed class AccessibleTreeTests
     [InlineData("<a href='#x'><img src=x alt='Shop now'></a>", "Link:Shop now")]
     [InlineData("<a href='#x' aria-label='Home'>H</a>", "Link:Home")]
     [InlineData("<a name=x>a</a>", "Text:a")]
-    // A label inside of the heading only changes the name, because the text alone is not an element with a meaning.
+    // A label inside of the heading only changes the name, because the text alone is not an element
+    // with a meaning.
     [InlineData("<h1>Hotel <span aria-label='5 stars'>*****</span></h1><p><span aria-label='5 stars'>*****</span>", "Heading1:Hotel 5 stars Text:*****")]
     // The label also counts for the text around the link.
     [InlineData("<h1><a href='#x' aria-label='Home'>H</a> page</h1>", "Heading1:Home page[Link:Home Text:page]")]
@@ -72,7 +73,8 @@ public sealed class AccessibleTreeTests
         return Check(markup, expected);
     }
 
-    // The style sheet decides whether the group of the marks is before or after the box. With tabs, the rest of the content is missing.
+    // The style sheet decides whether the group of the marks is before or after the box. With tabs,
+    // the rest of the content is missing.
     [Theory]
     [InlineData("scroll-marker-group: after", "Text:a Text:b Group/Navigation[Link:1 Link:two]")]
     [InlineData("scroll-marker-group: before", "Group/Navigation[Link:1 Link:two] Text:a Text:b")]

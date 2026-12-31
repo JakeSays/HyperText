@@ -5,15 +5,16 @@ using HyperText.Css.Rules;
 
 namespace HyperText.Fuzzer.Styles;
 
-// Parses the input as a style sheet and as an attribute "style", changes its rules, and checks the results.
+// Parses the input as a style sheet and as an attribute "style", changes its rules, and checks the
+// results.
 internal sealed class StyleCase : FuzzCase
 {
     private const int MaximumChangedLength = 4000;
 
     private readonly CssParserContext _context;
 
-    // Whether to read the result a second time. It can have more functions inside of each other than the input, so a small limit would remove
-    // some values from it.
+    // Whether to read the result a second time. It can have more functions inside of each other
+    // than the input, so a small limit would remove some values from it.
     private readonly bool _checksText;
 
     public override string FileExtension => "css";

@@ -3,7 +3,8 @@ using HyperText.Css.Syntax;
 
 namespace HyperText.Css.Math;
 
-// The names that a relative color can use for the channels of the original color, such as "r" in "rgb(from red r 0 0)".
+// The names that a relative color can use for the channels of the original color, such as "r" in
+// "rgb(from red r 0 0)".
 internal sealed class CssColorChannels
 {
     private readonly ImmutableArray<CssValueKeyword> _names;

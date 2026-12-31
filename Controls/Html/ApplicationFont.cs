@@ -1,7 +1,7 @@
 using System;
 using System.Linq;
 using Avalonia.Media;
-using HyperText.Painting.Fonts;
+using HyperText.Fonts;
 
 namespace HyperText.Controls.Html;
 
@@ -10,7 +10,8 @@ internal static class ApplicationFont
 {
     private static readonly Lazy<string?> Name = new(FindName);
 
-    // An application can contain a font that is not installed. The name is null then, and the operating system decides.
+    // An application can contain a font that is not installed. The name is null then, and the
+    // operating system decides.
     public static string? FamilyName => Name.Value;
 
     // The first font is for text that lacks any other font. It is null for the usual one.

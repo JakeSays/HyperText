@@ -14,7 +14,8 @@ internal sealed class StructureEditor
         _tree = tree;
     }
 
-    // An empty element with the same attributes. An identifier has to be unique, so the copy does not have it.
+    // An empty element with the same attributes. An identifier has to be unique, so the copy does
+    // not have it.
     public static Element CloneEmpty(Element element)
     {
         var clone = (Element)element.Clone(false);
@@ -22,8 +23,8 @@ internal sealed class StructureEditor
         return clone;
     }
 
-    // Splits all elements between a node and one of its ancestors, so that nothing is before the node in them. The result is the
-    // child of the ancestor that starts with the node.
+    // Splits all elements between a node and one of its ancestors, so that nothing is before the
+    // node in them. The result is the child of the ancestor that starts with the node.
     public static Node SplitBefore(Node node, ContainerNode ancestor)
     {
         var current = node;
@@ -31,7 +32,8 @@ internal sealed class StructureEditor
         {
             if (current.PreviousSibling is not null)
             {
-                // The new element gets the content before, so that all references to the old one stay with the node.
+                // The new element gets the content before, so that all references to the old one
+                // stay with the node.
                 var clone = CloneEmpty(parent);
                 parent.Parent!.InsertBefore(clone, parent);
                 while (parent.FirstChild is { } child && child != current)
@@ -46,7 +48,8 @@ internal sealed class StructureEditor
         return current;
     }
 
-    // The same for the content after the node. The result is the child of the ancestor that ends with the node.
+    // The same for the content after the node. The result is the child of the ancestor that ends
+    // with the node.
     public static Node SplitAfter(Node node, ContainerNode ancestor)
     {
         var current = node;
@@ -68,7 +71,8 @@ internal sealed class StructureEditor
         return current;
     }
 
-    // Splits a text at a position in it. The result is the first node after the position in the same parent, or null.
+    // Splits a text at a position in it. The result is the first node after the position in the
+    // same parent, or null.
     public static Node? SplitText(DomPosition position)
     {
         if (position.Node is not Text text)
@@ -97,8 +101,8 @@ internal sealed class StructureEditor
         return child;
     }
 
-    // Makes the content of a paragraph direct children of its block, together with its line break. The result has these children,
-    // and is empty if the paragraph is.
+    // Makes the content of a paragraph direct children of its block, together with its line break.
+    // The result has these children, and is empty if the paragraph is.
     public static List<Node> IsolateParagraph(Paragraph paragraph)
     {
         var first = paragraph.Leaves.Count > 0
@@ -152,8 +156,8 @@ internal sealed class StructureEditor
         element.Remove();
     }
 
-    // Removes inline elements that have become empty, starting with the given one and going outwards. The result is the first
-    // element that stays.
+    // Removes inline elements that have become empty, starting with the given one and going
+    // outwards. The result is the first element that stays.
     public ContainerNode RemoveEmptyInlines(ContainerNode start)
     {
         var current = start;
@@ -166,8 +170,8 @@ internal sealed class StructureEditor
         return current;
     }
 
-    // Removes blocks that have become empty, starting with the given one and going outwards. A table keeps its cells, and everything
-    // around the place of the caret stays, too.
+    // Removes blocks that have become empty, starting with the given one and going outwards. A
+    // table keeps its cells, and everything around the place of the caret stays, too.
     public void RemoveEmptyBlocks(ContainerNode start, Node? place = null)
     {
         var current = start;

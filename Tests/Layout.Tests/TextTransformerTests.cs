@@ -5,7 +5,8 @@ namespace HyperText.Layout.Tests;
 
 public sealed class TextTransformerTests
 {
-    // The places of the letters in the document, for example for the selection. The last one is that of the end.
+    // The places of the letters in the document, for example for the selection. The last one is
+    // that of the end.
     [Theory]
     [InlineData("a\u00DFb", "", "uppercase", "ASSB", new[] { 0, 1, 1, 2, 3 })]
     [InlineData("\uD83D\uDE00\u00DF", "", "uppercase", "\uD83D\uDE00SS", new[] { 0, 0, 2, 2, 3 })]

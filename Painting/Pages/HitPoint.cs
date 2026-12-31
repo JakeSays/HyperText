@@ -7,13 +7,14 @@ using System;
 using System.Collections.Immutable;
 using System.Linq;
 using System.Numerics;
-using HyperText.Painting.Geometry;
-using HyperText.Painting.Planes;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Planes;
 using HyperText.Painting.Skia;
 
 namespace HyperText.Painting.Pages;
 
-// The place of the mouse. It covers a whole pixel of the screen, which can have any size inside of a transformed box.
+// The place of the mouse. It covers a whole pixel of the screen, which can have any size inside of
+// a transformed box.
 internal sealed class HitPoint
 {
     // The corners of the pixel, in the order around it
@@ -63,7 +64,8 @@ internal sealed class HitPoint
         return new HitPoint(Point + distance, [.. _corners.Select(corner => corner + distance)], matrix);
     }
 
-    // The same place in the coordinates of a shape. The pixel only stays exact if it becomes smaller.
+    // The same place in the coordinates of a shape. The pixel only stays exact if it becomes
+    // smaller.
     public HitPoint Transform(Matrix3x2 matrix)
     {
         if (matrix.IsIdentity)
@@ -71,7 +73,8 @@ internal sealed class HitPoint
             return this;
         }
 
-        // A pixel that only turns around or moves does not become smaller, but the calculation is not exact.
+        // A pixel that only turns around or moves does not become smaller, but the calculation is
+        // not exact.
         const float SmallestWholeSize = 0.9999f;
         var point = Vector2.Transform(Point, matrix);
         var bounds = _bounds.Transform(matrix);
@@ -83,8 +86,8 @@ internal sealed class HitPoint
             : Create(point, fromPage);
     }
 
-    // The same place in the coordinates of a transformed box. The result is null if the user looks at the edge of the box, or if
-    // the box is behind the user there.
+    // The same place in the coordinates of a transformed box. The result is null if the user looks
+    // at the edge of the box, or if the box is behind the user there.
     public HitPoint? TransformBack(Matrix4x4 matrix)
     {
         if (matrix.IsIdentity)
@@ -182,7 +185,7 @@ internal sealed class HitPoint
         }
     }
 
-    // The result tells whether the user sees the front of the plane at this point.
+    // The result is true if the user sees the front of the plane at this point.
     public static bool Project(Vector2 point, Matrix4x4 matrix, out Vector2 result)
     {
         var place = Vector4.Transform(new Vector4(point, 0, 1), matrix);
@@ -190,7 +193,8 @@ internal sealed class HitPoint
         return place.W > 0;
     }
 
-    // Whether a side is horizontal or vertical. Tiny differences come from the calculation of a rotation.
+    // Whether a side is horizontal or vertical. Tiny differences come from the calculation of a
+    // rotation.
     private static bool IsUpright(Vector2 start, Vector2 end)
     {
         const float Tolerance = 0.0001f;

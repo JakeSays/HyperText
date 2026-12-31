@@ -3,7 +3,8 @@ using System.Collections.Generic;
 
 namespace HyperText.Style.Rules;
 
-// A layer of the cascade: "@layer base { … }". Layers can contain others. The order is known after all rules were collected.
+// A layer of the cascade: "@layer base { … }". Layers can contain others. The order is known after
+// all rules were collected.
 internal sealed class CascadeLayer
 {
     private readonly List<CascadeLayer> _children = [];
@@ -12,8 +13,8 @@ internal sealed class CascadeLayer
     // Later layers have a larger number.
     public int Order { get; private set; }
 
-    // Finds or adds a layer inside of this one. The name can have several parts with dots between them. A layer that does not
-    // have a name is always a new one.
+    // Finds or adds a layer inside of this one. The name can have several parts with dots between
+    // them. A layer that does not have a name is always a new one.
     public CascadeLayer AddChild(string name)
     {
         if (name.Length == 0)
@@ -39,8 +40,8 @@ internal sealed class CascadeLayer
         return layer;
     }
 
-    // The rules directly in a layer win against those in the layers inside of it. The argument is the first free number, and
-    // the result the next free one.
+    // The rules directly in a layer win against those in the layers inside of it. The argument is
+    // the first free number, and the result the next free one.
     public int AssignOrder(int order)
     {
         foreach (var child in _children)

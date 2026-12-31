@@ -174,7 +174,8 @@ internal static class BoxEdges
         return space.Direction.ToPhysical(space.PercentageSize.ClampIndefiniteToZero());
     }
 
-    // The property "page-margin-safety" keeps the content away from the edge that the printer cannot print on.
+    // The property "page-margin-safety" keeps the content away from the edge that the printer
+    // cannot print on.
     private static BoxStrut AdjustForPaper(BoxStrut margins, ComputedStyle style, PaperEdges edges)
     {
         var safety = style.Column.PageMarginSafety;

@@ -10,7 +10,8 @@ namespace HyperText.Layout.Inline;
 // What the lines of a block share while the block is laid out.
 internal sealed class LineLayoutContext
 {
-    // Where the block continues after a break: first the boxes that hang over from the page before, and then the text
+    // Where the block continues after a break: first the boxes that hang over from the page before,
+    // and then the text
     private readonly ImmutableArray<BreakToken> _tokens;
     private readonly bool _isFinished;
     private int _nextToken;
@@ -25,10 +26,12 @@ internal sealed class LineLayoutContext
     // Where the current line starts, or null for the first one.
     public LineContinuation? Start { get; private set; }
 
-    // Where the line after the current one starts. The layout of a line can happen several times until its position is final.
+    // Where the line after the current one starts. The layout of a line can happen several times
+    // until its position is final.
     public LineContinuation? Next { get; set; }
 
-    // The boxes in the current line that continue on the next page while the text goes on, or null if there are none
+    // The boxes in the current line that continue on the next page while the text goes on, or null
+    // if there are none
     public List<LineContinuation>? ParallelTokens { get; private set; }
 
     // Whether all lines are on earlier pages.
@@ -90,7 +93,8 @@ internal sealed class LineLayoutContext
         ParallelTokens?.Clear();
     }
 
-    // The current line is one that already exists. The line after it has to find the open elements itself.
+    // The current line is one that already exists. The line after it has to find the open elements
+    // itself.
     public void UseLine(LineFragment line)
     {
         ClearParallelTokens();
@@ -98,7 +102,8 @@ internal sealed class LineLayoutContext
         _boxes = null;
     }
 
-    // The elements that are still open at the start of the current line, or null if the line before did not end there.
+    // The elements that are still open at the start of the current line, or null if the line before
+    // did not end there.
     public LineBoxStack? RemoveBoxes()
     {
         var boxes = Start is not null && _boxesItem == Start.Position.Item

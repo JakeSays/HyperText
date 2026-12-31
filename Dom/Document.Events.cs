@@ -6,15 +6,18 @@ namespace HyperText.Dom;
 public sealed partial class Document
 {
     /// <summary>
-    /// Creates an event that still needs a type. <see cref="Event.Initialize" /> sets it. New code uses the constructors
-    /// of the event classes instead.
+    /// Creates an event that still needs a type. <see cref="Event.Initialize" /> sets it. New code
+    /// uses the constructors of the event classes instead.
     /// </summary>
     /// <param name="interfaceName">
-    /// The name of a browser interface, such as <c>MouseEvent</c>, or an old one, such as <c>HTMLEvents</c>.
+    /// The name of a browser interface, such as <c>MouseEvent</c>, or an old one, such as
+    /// <c>HTMLEvents</c>.
     /// The case does not matter.
     /// </param>
     /// <returns>The event.</returns>
-    /// <exception cref="DomException">The interface is unknown, or it belongs to a feature that only browsers have.</exception>
+    /// <exception cref="DomException">
+    /// The interface is unknown, or it belongs to a feature that only browsers have.
+    /// </exception>
     public Event CreateEvent(string interfaceName)
     {
         var created = AsciiLetters.ToLower(interfaceName) switch

@@ -33,7 +33,8 @@ internal sealed partial class LayoutTreeBuilder
     // The number of quotation marks before the current place, whether they are visible or not
     private int _quotationMarkCount;
 
-    // Creates the box in the margin of a page. The result is null if the style does not define any content.
+    // Creates the box in the margin of a page. The result is null if the style does not define any
+    // content.
     public static LayoutBlock? BuildPageMargin(LayoutTree tree, ComputedStyle style, PageCounters counters)
     {
         if (style.Rare.Content is CssKeywordValue { Keyword: CssValueKeyword.None or CssValueKeyword.Normal })
@@ -98,7 +99,8 @@ internal sealed partial class LayoutTreeBuilder
         context.Add(node);
     }
 
-    // An absolute part of an element can be beside the element itself, even if the style sheet does not define any anchor.
+    // An absolute part of an element can be beside the element itself, even if the style sheet does
+    // not define any anchor.
     private void MarkAnchor(LayoutNode part)
     {
         _tree.HasAnchors |= part.IsAnchor;
@@ -120,7 +122,8 @@ internal sealed partial class LayoutTreeBuilder
         }
     }
 
-    // A single image in the property "content" replaces everything inside of a normal element. Texts do not have this effect.
+    // A single image in the property "content" replaces everything inside of a normal element.
+    // Texts do not have this effect.
     private ReplacedContent? FindContentImage(ComputedStyle style, bool isRequired)
     {
         var content = style.Rare.Content is CssListValue { Separator: CssListSeparator.Slash } alternatives
@@ -153,7 +156,8 @@ internal sealed partial class LayoutTreeBuilder
         return value is CssGradientValue or CssColorImageValue or CssFunctionValue { Name: CssValueKeyword.Paint };
     }
 
-    // Adds the texts and images of the property "content". The origin is null in the margin of a page, which does not belong to an element.
+    // Adds the texts and images of the property "content". The origin is null in the margin of a
+    // page, which does not belong to an element.
     private void AddContentParts(CssValue content, CounterOrigin? origin, ComputedStyle style, AttachContext context)
     {
         switch (content)
@@ -328,7 +332,8 @@ internal sealed partial class LayoutTreeBuilder
         context.Add(summary);
     }
 
-    // The triangle that shows that a field has suggestions. As in Chromium, it is like the marker of an open summary.
+    // The triangle that shows that a field has suggestions. As in Chromium, it is like the marker
+    // of an open summary.
     private void AddTriangle(InputElement input, LayoutContainer indicator)
     {
         const string TriangleStyle = "disclosure-open";
@@ -381,7 +386,8 @@ internal sealed partial class LayoutTreeBuilder
             : null;
     }
 
-    // An image that lacks a size becomes as large as a bullet. If it has a ratio, it only has to fit into this place.
+    // An image that lacks a size becomes as large as a bullet. If it has a ratio, it only has to
+    // fit into this place.
     private ReplacedContent CreateMarkerImage(ReplacedContent image, ComputedStyle style)
     {
         if (image.Width is > 0 && image.Height is > 0)

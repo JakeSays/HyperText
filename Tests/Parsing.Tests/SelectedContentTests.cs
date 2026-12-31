@@ -58,7 +58,8 @@ public sealed class SelectedContentTests
         TreeCheck.Run(fragment);
     }
 
-    // The copies count too. Otherwise, a short message could multiply a long option thousands of times.
+    // The copies count too. Otherwise, a short message could multiply a long option thousands of
+    // times.
     [Fact]
     public void CopiesStopAtTheNodeLimit()
     {

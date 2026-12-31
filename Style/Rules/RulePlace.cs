@@ -16,7 +16,8 @@ internal sealed class RulePlace
 
     public ContainerGroup? Containers { get; private set; }
 
-    // Whether the rule is in "@starting-style", and only counts for the start of transitions on new elements.
+    // Whether the rule is in "@starting-style", and only counts for the start of transitions on new
+    // elements.
     public bool IsStartingStyle { get; private set; }
 
     public RulePlace(SelectorContext context)

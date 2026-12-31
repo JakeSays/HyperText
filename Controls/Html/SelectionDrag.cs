@@ -8,7 +8,8 @@ internal sealed class SelectionDrag
 {
     private readonly TextUnit _unit;
 
-    // The word or paragraph at the start stays selected, whether the mouse moves forward or backward. This range follows changes of the document.
+    // The word or paragraph at the start stays selected, whether the mouse moves forward or
+    // backward. This range follows changes of the document.
     private readonly DomRange _start;
 
     private SelectionDrag(TextUnit unit, PositionRange start)

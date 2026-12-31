@@ -119,8 +119,8 @@ internal sealed class PairScorer
         return true;
     }
 
-    // Adds the pairs since the last call to the scores, and removes candidates. The position is the first byte that was
-    // not looked at.
+    // Adds the pairs since the last call to the scores, and removes candidates. The position is the
+    // first byte that was not looked at.
     public void Update(ReadOnlySpan<byte> text, int position, PruneReason reason)
     {
         var isFinal = reason is PruneReason.TextEnd;
@@ -168,7 +168,8 @@ internal sealed class PairScorer
     {
         IsReliable = OtherPairs.Count == 0 || _scores.IsBestReliable || IsSinglePairTypical();
 
-        // Members of one family do not compete, so waiting for a decision between them is pointless.
+        // Members of one family do not compete, so waiting for a decision between them is
+        // pointless.
         var activeCount = _scores.Active.Length;
         if (activeCount == 1 || (activeCount is 2 or 3 && _updateCount >= MinimumUpdateCount && _scores.HasSingleFamily()))
         {
@@ -263,7 +264,7 @@ internal sealed class PairScorer
                 isInvalid = true;
             }
 
-            // Tells Cyrillic, Arabic, Greek, Hebrew and Thai from encodings with accents.
+            // Distinguishes Cyrillic, Arabic, Greek, Hebrew and Thai from encodings with accents.
             if (isInHighText && EncodingCandidateInfo.GetInfo(candidate).Traits.HasFlag(CandidateTraits.HighAlphabet))
             {
                 _scores.Raise(candidate, SmallBonus >> pair.WeightShift);

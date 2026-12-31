@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using HyperText.Layout.Images;
 using HyperText.Painting.Images;
 using HyperText.Painting.Tests.Boxes;
 using SkiaSharp;
@@ -7,7 +8,8 @@ using Xunit;
 
 namespace HyperText.Painting.Tests.Images;
 
-// Images from style sheets, and the properties that choose a part or the direction of an image. A square of the page has 10 pixels.
+// Images from style sheets, and the properties that choose a part or the direction of an image. A
+// square of the page has 10 pixels.
 public sealed class StyleImageTests
 {
     // A red and a blue half beside each other, each with a width of 20 pixels and a height of 10
@@ -32,7 +34,8 @@ public sealed class StyleImageTests
         Assert.Equal(expected, content.DescribeRow(0, 6));
     }
 
-    // As in Chrome, a gradient only fills generated content if it is not a part of another function.
+    // As in Chrome, a gradient only fills generated content if it is not a part of another
+    // function.
     [Theory]
     [InlineData("linear-gradient(red, red)", "rrrr--")]
     [InlineData("image(blue)", "bbbb--")]
@@ -45,7 +48,8 @@ public sealed class StyleImageTests
         Assert.Equal(expected, page.DescribeRow(0, 6));
     }
 
-    // The picture consists of a red and a blue pixel. The edge between them is only sharp with some values.
+    // The picture consists of a red and a blue pixel. The edge between them is only sharp with some
+    // values.
     [Theory]
     [InlineData("auto", false)]
     [InlineData("pixelated", true)]
@@ -56,8 +60,8 @@ public sealed class StyleImageTests
         bitmap.SetPixel(0, 0, SKColors.Red);
         bitmap.SetPixel(1, 0, SKColors.Blue);
         using var file = bitmap.Encode(SKEncodedImageFormat.Png, 100);
-        var address = $"data:image/png;base64,{Convert.ToBase64String(file.ToArray())}";
-        using var page = new DrawnPage($"<img src='{address}' style='display: block; width: 40px; height: 10px; image-rendering: {rendering}'>");
+        var uri = $"data:image/png;base64,{Convert.ToBase64String(file.ToArray())}";
+        using var page = new DrawnPage($"<img src='{uri}' style='display: block; width: 40px; height: 10px; image-rendering: {rendering}'>");
 
         Assert.Equal(isSharp, page.FindColor(19, 5) == "#ff0000");
     }
@@ -75,7 +79,8 @@ public sealed class StyleImageTests
         Assert.Equal("r-", page.DescribeRow(0, 2));
     }
 
-    // Percentages relate to the free space, which is negative for a large image. So the smaller one of them is at the right side of the image.
+    // Percentages relate to the free space, which is negative for a large image. So the smaller one
+    // of them is at the right side of the image.
     [Theory]
     [InlineData("0%", "rr")]
     [InlineData("min(0%, 100%)", "bb")]
@@ -137,10 +142,10 @@ public sealed class StyleImageTests
     [InlineData("image-orientation: none", true, "rrbb--")]
     public void PageCanIgnoreDirection(string style, bool isBackground, string expected)
     {
-        var address = $"data:image/png;base64,{Convert.ToBase64String(CreateUpsideDownPicture())}";
+        var uri = $"data:image/png;base64,{Convert.ToBase64String(CreateUpsideDownPicture())}";
         var markup = isBackground
-            ? $"<div style='height: 10px; background: url({address}) no-repeat; {style}'></div>"
-            : $"<img style='display: block; {style}' src='{address}'>";
+            ? $"<div style='height: 10px; background: url({uri}) no-repeat; {style}'></div>"
+            : $"<img style='display: block; {style}' src='{uri}'>";
         using var page = new DrawnPage(markup);
 
         Assert.Equal(expected, page.DescribeRow(0, 6));
@@ -167,7 +172,7 @@ public sealed class StyleImageTests
         // A list with one entry: the tag 0x0112, a short number, one of them, and the direction
         var builder = new PngFileBuilder();
         builder.Add(PngChunkType.CameraData, [(byte)'M', (byte)'M', 0, 42, 0, 0, 0, 8, 0, 1, 1, 0x12, 0, 3, 0, 0, 0, 1, 0, 3, 0, 0, 0, 0, 0, 0]);
-        output.Write(builder.Build().AsSpan(PngFileBuilder.Signature.Length));
+        output.Write(builder.Build().AsSpan(PngFormat.Signature.Length));
         output.Write(bytes.AsSpan(HeaderSize));
         return output.ToArray();
     }

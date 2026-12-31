@@ -5,7 +5,8 @@ using HyperText.Dom.Elements;
 namespace HyperText.Dom.CustomElements;
 
 /// <summary>
-/// The states of a custom element, such as <c>checked</c>. A style sheet can use them with <c>:state(checked)</c>.
+/// The states of a custom element, such as <c>checked</c>. A style sheet can use them with
+/// <c>:state(checked)</c>.
 /// </summary>
 public sealed class CustomStateSet : IEnumerable<string>
 {

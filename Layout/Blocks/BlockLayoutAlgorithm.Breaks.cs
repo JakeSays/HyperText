@@ -31,14 +31,15 @@ internal sealed partial class BlockLayoutAlgorithm
         return LayoutStatus.Success;
     }
 
-    // An element with "column-span: all" interrupts the columns, so the layout ends before it. The layout of the columns then adds the
-    // element, and goes on after it.
+    // An element with "column-span: all" interrupts the columns, so the layout ends before it. The
+    // layout of the columns then adds the element, and goes on after it.
     private void BreakBeforeSpanner(LayoutBox spanner, FragmentainerSpace column, ref ChildIterator children)
     {
         var breaks = _builder.Breaks!;
         if (column.Traits.HasFlag(FragmentainerTraits.IsPastBreak) || breaks.HasChildBreak)
         {
-            // Something before the element continues in the next column. The element has to wait for it.
+            // Something before the element continues in the next column. The element has to wait
+            // for it.
             ChildBreaks.AddBreakBefore(spanner, _builder, BreakAppeal.Perfect, true);
             breaks.SetSpanner(null);
             return;
@@ -48,7 +49,8 @@ internal sealed partial class BlockLayoutAlgorithm
         breaks.IsEmptyBeforeSpanner = _isResuming && _builder.Children.Count == 0;
         while (children.MoveNext())
         {
-            // More elements of this kind follow directly after the first one, and the layout of the columns finds them itself.
+            // More elements of this kind follow directly after the first one, and the layout of the
+            // columns finds them itself.
             if (children.Current is LayoutBox { IsSpanner: false } next)
             {
                 ChildBreaks.AddBreakBefore(next, _builder, BreakAppeal.Perfect, true);
@@ -57,7 +59,8 @@ internal sealed partial class BlockLayoutAlgorithm
         }
     }
 
-    // Boxes outside of the normal flow also move to the next page if the block before them demands it.
+    // Boxes outside of the normal flow also move to the next page if the block before them demands
+    // it.
     private bool BreakBeforeLooseBox(LayoutBox child)
     {
         if (_space.Fragmentainer is null || !BreakValues.IsForced(_space.Fragmentainer, _builder.Breaks!.PreviousBreakAfter))
@@ -69,8 +72,8 @@ internal sealed partial class BlockLayoutAlgorithm
         return true;
     }
 
-    // Decides about a break before a child in the normal flow. The child is null for a line, and the offset is that in the
-    // formatting context.
+    // Decides about a break before a child in the normal flow. The child is null for a line, and
+    // the offset is that in the formatting context.
     private BreakStatus BreakBeforeIfNecessary(
         LayoutBox? child,
         LayoutResult result,
@@ -105,7 +108,8 @@ internal sealed partial class BlockLayoutAlgorithm
                 _firstOverflowingLine = lineCount;
             }
 
-            // After an earlier break, the lines here are the end of the block for the previous page and its start for the next one.
+            // After an earlier break, the lines here are the end of the block for the previous page
+            // and its start for the next one.
             var minimumLineCount = _token is null
                 ? _style.List.Orphans
                 : Math.Max(_style.List.Orphans, _style.List.Widows);
@@ -119,7 +123,8 @@ internal sealed partial class BlockLayoutAlgorithm
             else if (!_textTrims.CanShortenColumn
                 && (lineCount - _firstOverflowingLine + 1 < _style.List.Widows || result.Fragment is LineFragment { IsEmpty: true }))
             {
-                // More lines have to follow. Otherwise, some of those that fit have to move to the next page, too.
+                // More lines have to follow. Otherwise, some of those that fit have to move to the
+                // next page, too.
                 return BreakStatus.Continue;
             }
 

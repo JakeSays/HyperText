@@ -26,11 +26,11 @@ internal sealed class EncodingExpectations
     // The score of a pair is the sum of three numbers, so the same applies to the other statistics.
     private const int ScoresPerPair = 3;
 
-    // Browsers do not use anything longer, because it could be an address instead.
+    // Browsers do not use anything longer, because it could be a URI instead.
     private const int MaximumDomainLength = 10;
     private const string GenericDomain = "com";
 
-    // It is hard to tell Hungarian from western languages.
+    // Hungarian is hard to distinguish from western languages.
     private const string HungarianDomain = "hu";
 
     private readonly EncodingScores _scores;
@@ -40,8 +40,8 @@ internal sealed class EncodingExpectations
 
     public EncodingCandidate SecondFavorite { get; private set; } = EncodingCandidate.Ascii;
 
-    // The most frequent encoding of the top-level domain, or null if the domain is not in the table. If the domain is
-    // missing, this is ASCII, which is compatible with every result.
+    // The most frequent encoding of the top-level domain, or null if the domain is not in the
+    // table. If the domain is missing, this is ASCII, which is compatible with every result.
     public EncodingCandidate? DomainCandidate { get; }
 
     // Whether the text could be in a central European or Baltic language.

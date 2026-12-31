@@ -27,7 +27,8 @@ internal readonly struct CssPositionFormula
         Offset = offset;
     }
 
-    // Leaves the stream after the last token of the formula. The result is false if the formula is not valid.
+    // Leaves the stream after the last token of the formula. The result is false if the formula is
+    // not valid.
     public static bool Read(CssTokenStream stream, out CssPositionFormula formula)
     {
         formula = default;
@@ -70,7 +71,8 @@ internal readonly struct CssPositionFormula
         return true;
     }
 
-    // Whether the formula has this position for any "n" that is zero or larger. The first position is 1.
+    // Whether the formula has this position for any "n" that is zero or larger. The first position
+    // is 1.
     public bool Matches(int position)
     {
         var distance = (long)position - Offset;

@@ -8,32 +8,22 @@ using HyperText.Css;
 using HyperText.Layout.Geometry;
 using HyperText.Painting.Boxes;
 using HyperText.Painting.Display;
-using HyperText.Painting.Geometry;
 using HyperText.Style;
 
 namespace HyperText.Painting.Outlines;
 
-// Draws the property "outline". It surrounds everything that belongs to an element, for example all lines of a link.
+// Draws the property "outline". It surrounds everything that belongs to an element, for example all
+// lines of a link.
 internal static class OutlinePainter
 {
-    public static bool IsVisible(ComputedStyle style)
-    {
-        var border = style.Border;
-        return style.Text.Visibility is CssValueKeyword.Visible && border.OutlineStyle switch
-        {
-            CssValueKeyword.None or CssValueKeyword.Hidden => false,
-            CssValueKeyword.Auto => true,
-            _ => border.OutlineWidth >= 1,
-        };
-    }
-
     // The first rectangle is that of the box, or of the first line of an inline element.
     public static void Draw(DisplayListBuilder list, ComputedStyle style, List<PhysicalRect> rects)
     {
         Draw(list, style, rects, (int)style.Border.OutlineWidth, (int)style.Border.OutlineOffset);
     }
 
-    // The same with another unit for the width and for the distance between the rectangles and the outline
+    // The same with another unit for the width and for the distance between the rectangles and the
+    // outline
     public static void Draw(DisplayListBuilder list, ComputedStyle style, List<PhysicalRect> rects, int width, int distance)
     {
         var isFocusRing = style.Border.OutlineStyle is CssValueKeyword.Auto;
@@ -54,7 +44,7 @@ internal static class OutlinePainter
             return;
         }
 
-        if (BorderPath.Find(style, rects[0])?.DrawOutline(list, width, distance) is true)
+        if (BorderPathPainter.Find(style, rects[0])?.DrawOutline(list, width, distance) is true)
         {
             return;
         }

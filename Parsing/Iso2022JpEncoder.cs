@@ -12,8 +12,8 @@ internal sealed class Iso2022JpEncoder : JapaneseEncoder
     private const int ShiftOut = 0x0E;
     private const int ShiftIn = 0x0F;
 
-    // The decoder knows the narrow letters, but mail programs did not support them. The wide ones replace them here, in the
-    // order of the narrow ones.
+    // The decoder knows the narrow letters, but mail programs did not support them. The wide ones
+    // replace them here, in the order of the narrow ones.
     private const string FullwidthKatakana = "。「」、・ヲァィゥェォャュョッーアイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワン゛゜";
 
     private CharacterSet _characterSet = CharacterSet.Ascii;
@@ -77,7 +77,8 @@ internal sealed class Iso2022JpEncoder : JapaneseEncoder
         return true;
     }
 
-    // An ASCII text replaces a missing character. The other two character sets both contain everything for this text.
+    // An ASCII text replaces a missing character. The other two character sets both contain
+    // everything for this text.
     private void LeaveTwoBytes(IBufferWriter<byte> output)
     {
         if (_characterSet is CharacterSet.TwoBytes)

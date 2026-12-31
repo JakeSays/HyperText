@@ -8,7 +8,8 @@ public sealed class RandomMarkupTests
     private const int DocumentCount = 20_000;
     private const int MaximumPieceCount = 40;
 
-    // Pieces that move the tokenizer between states. Random characters would rarely get past the text states.
+    // Pieces that move the tokenizer between states. Random characters would rarely get past the
+    // text states.
     private static readonly string[] Pieces =
     [
         "<", ">", "/", "!", "?", "-", "--", "=", "\"", "'", "&", ";", "#", "]", "]]>", " ", "\n", "\r", "\t", "\0", "x",

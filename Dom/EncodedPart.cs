@@ -11,7 +11,8 @@ internal sealed class EncodedPart
     // Enough for a character in any encoding, with an escape sequence in front of it.
     private const int MaximumBytesPerCharacter = 16;
 
-    // One encoding uses these to switch between its character sets, so they are never a part of a text there.
+    // One encoding uses these to switch between its character sets, so they are never a part of a
+    // text there.
     private static readonly SearchValues<char> SwitchingCharacters = SearchValues.Create("\u000E\u000F\u001B");
 
     public byte[] Bytes { get; }
@@ -30,7 +31,7 @@ internal sealed class EncodedPart
         var isSimple = Ascii.IsValid(text) && !text.AsSpan().ContainsAny(SwitchingCharacters);
         if (isSimple || encoding is UTF8Encoding or UnicodeEncoding)
         {
-            // Forms and addresses never use an encoding with two bytes for each letter.
+            // Forms and URIs never use an encoding with two bytes for each letter.
             parts.Add(new EncodedPart(Encoding.UTF8.GetBytes(text), null));
             return parts;
         }

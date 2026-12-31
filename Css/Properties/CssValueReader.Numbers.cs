@@ -10,7 +10,8 @@ using HyperText.Css.Values;
 
 namespace HyperText.Css.Properties;
 
-// Numbers and their units. A calculation is valid in all these places if its result has the right type.
+// Numbers and their units. A calculation is valid in all these places if its result has the right
+// type.
 internal sealed partial class CssValueReader
 {
     private const double PercentagesPerNumber = 100;

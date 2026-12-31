@@ -3,7 +3,8 @@ using System.Text;
 
 namespace HyperText.Parsing;
 
-// Turns bytes into text by the rules of the Encoding Standard. Invalid bytes become U+FFFD, and nothing fails.
+// Turns bytes into text by the rules of the Encoding Standard. Invalid bytes become U+FFFD, and
+// nothing fails.
 internal static class CharacterEncodingDecoder
 {
     private const int FirstIndexByte = 0x80;
@@ -44,7 +45,8 @@ internal static class CharacterEncodingDecoder
             case CharacterEncoding.XMacCyrillic:
                 return DecodeSingleBytes(SingleByteIndexes.GetCharacters(encoding), bytes);
             case CharacterEncoding.Iso88598I:
-                // The label once told browsers in which order the text is stored. The characters are the same.
+                // The label once stood for the order in which the text is stored. The characters
+                // are the same.
                 return DecodeSingleBytes(SingleByteIndexes.GetCharacters(CharacterEncoding.Iso88598), bytes);
             case CharacterEncoding.Gbk:
             case CharacterEncoding.Gb18030:

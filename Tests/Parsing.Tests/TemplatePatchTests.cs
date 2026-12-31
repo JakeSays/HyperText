@@ -35,7 +35,8 @@ public sealed class TemplatePatchTests
         Assert.Equal(expected, Parse(markup));
     }
 
-    // In a table, white space waits for the next tag, which can be the start or the end of the template.
+    // In a table, white space waits for the next tag, which can be the start or the end of the
+    // template.
     [Theory]
     [InlineData("<table><?start name=\"a\"><!--old--> <template for=a><tr></template></table>", "| <table>\n|   \" \"\n|   <tr>")]
     [InlineData("<table><?marker name=\"a\"><template for=a><caption></caption> </template></table>", "| <table>\n|   <caption>\n|   \" \"")]

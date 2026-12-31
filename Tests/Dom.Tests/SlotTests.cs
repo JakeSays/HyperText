@@ -212,7 +212,8 @@ public sealed class SlotTests
     [Fact]
     public void NestedSlotsAreFlattened()
     {
-        // The slot of the outer tree is a child of an inner host, and its nodes appear in the slot of that one.
+        // The slot of the outer tree is a child of an inner host, and its nodes appear in the slot
+        // of that one.
         var root = Attach();
         var text = _host.AppendChild(_document.CreateText("x"));
         var innerHost = root.AppendChild(_document.CreateElement("div"));

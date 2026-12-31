@@ -18,7 +18,8 @@ internal sealed class XmlTreeWriter
     private readonly bool _requiresValidXml;
     private readonly XmlNamespaces _namespaces = new();
 
-    // Each frame contains the nodes that are left at one level of the tree, so a deep tree does not need recursion.
+    // Each frame contains the nodes that are left at one level of the tree, so a deep tree does not
+    // need recursion.
     private readonly Stack<SiblingList> _frames = new();
 
     // The prefixes that an element declares itself.
@@ -166,8 +167,8 @@ internal sealed class XmlTreeWriter
         _frames.Push(new SiblingList(content.FirstChild, tagName, childNamespace));
     }
 
-    // The result is the default namespace that the element declares, or null. In an HTML document, such an attribute does not
-    // have a namespace itself.
+    // The result is the default namespace that the element declares, or null. In an HTML document,
+    // such an attribute does not have a namespace itself.
     private string? BindAttributes(Element element)
     {
         string? ownDefault = null;
@@ -188,14 +189,14 @@ internal sealed class XmlTreeWriter
         return ownDefault;
     }
 
-    // Also adds the declaration that the tag needs. The declaration of the element itself is left out if it is superfluous or
-    // wrong.
+    // Also adds the declaration that the tag needs. The declaration of the element itself is left
+    // out if it is superfluous or wrong.
     private string WriteTagName(Element element, string? ownDefault, ref string? defaultNamespace, out bool dropsOwnDefault)
     {
         var name = element.Name;
-        var address = name.NamespaceAddress;
+        var uri = name.NamespaceUri;
         dropsOwnDefault = false;
-        if (defaultNamespace == address)
+        if (defaultNamespace == uri)
         {
             dropsOwnDefault = ownDefault is not null;
             var inheritedName = name.Namespace is MarkupNamespace.Xml
@@ -206,12 +207,12 @@ internal sealed class XmlTreeWriter
         }
 
         Require(name.Prefix is not DeclarationName, "An element cannot use the prefix 'xmlns'.");
-        var knownPrefix = address is null
+        var knownPrefix = uri is null
             ? null
-            : _namespaces.FindPrefix(address, name.Prefix);
+            : _namespaces.FindPrefix(uri, name.Prefix);
         if (knownPrefix is not null)
         {
-            if (ownDefault is not null and not NamespaceAddresses.Xml)
+            if (ownDefault is not null and not NamespaceUris.Xml)
             {
                 defaultNamespace = GetNamespace(ownDefault);
             }
@@ -221,12 +222,12 @@ internal sealed class XmlTreeWriter
             return knownName;
         }
 
-        if (name.Prefix is not null && address is not null)
+        if (name.Prefix is not null && uri is not null)
         {
             var prefix = _localPrefixes.Contains(name.Prefix)
                 ? CreatePrefix()
                 : name.Prefix;
-            _namespaces.Bind(prefix, address);
+            _namespaces.Bind(prefix, uri);
             if (ownDefault is not null)
             {
                 defaultNamespace = GetNamespace(ownDefault);
@@ -234,16 +235,16 @@ internal sealed class XmlTreeWriter
 
             var prefixedName = $"{prefix}:{name.LocalName}";
             _output.Append(prefixedName);
-            WriteDeclaration(prefix, address);
+            WriteDeclaration(prefix, uri);
             return prefixedName;
         }
 
-        defaultNamespace = address;
+        defaultNamespace = uri;
         _output.Append(name.LocalName);
-        if (ownDefault is null || GetNamespace(ownDefault) != address)
+        if (ownDefault is null || GetNamespace(ownDefault) != uri)
         {
             dropsOwnDefault = true;
-            WriteDeclaration(null, address ?? "");
+            WriteDeclaration(null, uri ?? "");
         }
 
         return name.LocalName;
@@ -264,7 +265,7 @@ internal sealed class XmlTreeWriter
             }
 
             var prefix = FindAttributePrefix(attribute);
-            Require(name.NamespaceAddress is not null || name.LocalName is not DeclarationName, "An attribute cannot have the name 'xmlns'.");
+            Require(name.NamespaceUri is not null || name.LocalName is not DeclarationName, "An attribute cannot have the name 'xmlns'.");
             RequireName(name.LocalName);
             _output.Append(' ');
             if (prefix is not null)
@@ -283,31 +284,31 @@ internal sealed class XmlTreeWriter
     private string? FindAttributePrefix(ElementAttribute attribute)
     {
         var name = attribute.Name;
-        if (name.NamespaceAddress is not { } address)
+        if (name.NamespaceUri is not { } uri)
         {
             return null;
         }
 
         if (name.Namespace is MarkupNamespace.Xmlns)
         {
-            var isPossible = attribute.Value is not NamespaceAddresses.Xmlns && (attribute.Value is not "" || name.Prefix is null);
+            var isPossible = attribute.Value is not NamespaceUris.Xmlns && (attribute.Value is not "" || name.Prefix is null);
             Require(isPossible, $"The declaration '{name}' is not possible in XML.");
             return name.LocalName is DeclarationName && name.Prefix is null
                 ? null
                 : DeclarationName;
         }
 
-        if (_namespaces.FindPrefix(address, name.Prefix) is { } knownPrefix)
+        if (_namespaces.FindPrefix(uri, name.Prefix) is { } knownPrefix)
         {
             return knownPrefix;
         }
 
         // The prefix of the attribute is as good as any other, unless it stands for something else.
-        var prefix = name.Prefix is null or DeclarationName || _namespaces.FindAddress(name.Prefix) is not null
+        var prefix = name.Prefix is null or DeclarationName || _namespaces.FindUri(name.Prefix) is not null
             ? CreatePrefix()
             : name.Prefix;
-        _namespaces.Bind(prefix, address);
-        WriteDeclaration(prefix, address);
+        _namespaces.Bind(prefix, uri);
+        WriteDeclaration(prefix, uri);
         return prefix;
     }
 
@@ -317,7 +318,7 @@ internal sealed class XmlTreeWriter
         {
             var prefix = $"{GeneratedPrefix}{_prefixNumber}";
             _prefixNumber++;
-            if (_namespaces.FindAddress(prefix) is null)
+            if (_namespaces.FindUri(prefix) is null)
             {
                 return prefix;
             }
@@ -325,7 +326,7 @@ internal sealed class XmlTreeWriter
     }
 
     // If the prefix is null, this declares the default namespace.
-    private void WriteDeclaration(string? prefix, string address)
+    private void WriteDeclaration(string? prefix, string uri)
     {
         _output.Append(' ').Append(DeclarationName);
         if (prefix is not null)
@@ -334,8 +335,8 @@ internal sealed class XmlTreeWriter
         }
 
         _output.Append("=\"");
-        RequireCharacters(address);
-        MarkupEscaper.AppendXmlAttribute(_output, address);
+        RequireCharacters(uri);
+        MarkupEscaper.AppendXmlAttribute(_output, uri);
         _output.Append('"');
     }
 
@@ -362,11 +363,11 @@ internal sealed class XmlTreeWriter
         return name.Prefix is null && name.LocalName is DeclarationName;
     }
 
-    private static string? GetNamespace(string address)
+    private static string? GetNamespace(string uri)
     {
-        return address is ""
+        return uri is ""
             ? null
-            : address;
+            : uri;
     }
 
     // The standard has its own list here, which differs from the one for HTML.

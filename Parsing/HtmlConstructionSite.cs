@@ -34,8 +34,8 @@ using HyperText.Dom.Elements;
 
 namespace HyperText.Parsing;
 
-// Creates the nodes for the tree builder and puts them into the tree: usually into the current element, but in front of
-// the table for content that cannot be inside of one.
+// Creates the nodes for the tree builder and puts them into the tree: usually into the current
+// element, but in front of the table for content that cannot be inside of one.
 internal sealed class HtmlConstructionSite
 {
     private readonly Document _document;
@@ -48,13 +48,15 @@ internal sealed class HtmlConstructionSite
 
     private InsertionLocation _pendingTextLocation;
 
-    // The last text node that was extended, with its complete text. Joining strings for each piece would need quadratic
-    // time for a table with misplaced text in every row, because all of it becomes one node.
+    // The last text node that was extended, with its complete text. Joining strings for each piece
+    // would need quadratic time for a table with misplaced text in every row, because all of it
+    // becomes one node.
     private readonly CharacterBuffer _extendedText = new();
 
     private Text? _extendedNode;
 
-    // The names of all markers in the markup so far. Only a template that refers to one of them has to search the tree.
+    // The names of all markers in the markup so far. Only a template that refers to one of them has
+    // to search the tree.
     private readonly HashSet<string> _markerNames = [];
 
     // The open templates that replace other nodes.
@@ -74,7 +76,8 @@ internal sealed class HtmlConstructionSite
     // At this depth, a new element becomes a sibling of the current one instead of a child.
     private readonly int _maximumTreeDepth;
 
-    // The places in front of a table where elements would be that the sanitizer replaces with their content.
+    // The places in front of a table where elements would be that the sanitizer replaces with their
+    // content.
     private readonly Dictionary<Node, InsertionLocation> _replacedLocations = [];
 
     private AttributeMerger? _htmlAttributes;
@@ -193,8 +196,9 @@ internal sealed class HtmlConstructionSite
         Head = (Element)OpenElements.Current.Node;
     }
 
-    // A template with a "shadowrootmode" attribute creates the shadow root of the current element, and one with a "for"
-    // attribute replaces other nodes. Neither becomes a part of the tree itself.
+    // A template with a "shadowrootmode" attribute creates the shadow root of the current element,
+    // and one with a "for" attribute replaces other nodes. Neither becomes a part of the tree
+    // itself.
     public void InsertTemplate(in HtmlTagToken token, bool allowsShadowRoots)
     {
         var template = (TemplateElement)CreateElement(token.Name, token.Attributes);
@@ -209,7 +213,8 @@ internal sealed class HtmlConstructionSite
         // Chromium ignores an empty name.
         if (isKept && template.GetAttribute(HtmlAttribute.For) is { Length: > 0 } name && _markerNames.Contains(name))
         {
-            // White space in front of the template can still be pending here. It does not belong to the old content.
+            // White space in front of the template can still be pending here. It does not belong to
+            // the old content.
             var location = new InsertionLocation(parent, null);
             if (TemplatePatch.Create(template, name, location.Parent) is { } patch)
             {
@@ -229,8 +234,8 @@ internal sealed class HtmlConstructionSite
         }
     }
 
-    // The result is false if the element cannot have a shadow root or already has one. The template is an ordinary one
-    // then.
+    // The result is false if the element cannot have a shadow root or already has one. The template
+    // is an ordinary one then.
     private bool AttachShadowRoot(TemplateElement template, Element? host)
     {
         var mode = template.GetAttribute(HtmlAttribute.Shadowrootmode);
@@ -304,7 +309,8 @@ internal sealed class HtmlConstructionSite
         var element = CreateElement(token.Name, token.Attributes);
         InsertElement(element, true);
 
-        // Chromium does not repeat an element with this attribute. In browsers it marks a custom element.
+        // Chromium does not repeat an element with this attribute. In browsers it marks a custom
+        // element.
         if (token.Attributes.GetValue(HtmlAttribute.Is) is null)
         {
             ActiveFormattingElements.Add(element, token.Attributes);
@@ -387,7 +393,8 @@ internal sealed class HtmlConstructionSite
         _pendingText.Clear();
     }
 
-    // Until this call, one text node can lack its last pieces, and <html> and <body> can lack attributes.
+    // Until this call, one text node can lack its last pieces, and <html> and <body> can lack
+    // attributes.
     public void Finish()
     {
         FlushPendingText();
@@ -399,7 +406,8 @@ internal sealed class HtmlConstructionSite
         _states.Finish();
     }
 
-    // Applies the sanitizer to a node before it becomes a part of the tree. A node that stays can lose attributes.
+    // Applies the sanitizer to a node before it becomes a part of the tree. A node that stays can
+    // lose attributes.
     public SanitizerAction Sanitize(Node node)
     {
         if (_sanitizer is null)
@@ -429,7 +437,8 @@ internal sealed class HtmlConstructionSite
         }
     }
 
-    // For formatting elements. The copy has all attributes from the markup until the sanitizer removes some of them again.
+    // For formatting elements. The copy has all attributes from the markup until the sanitizer
+    // removes some of them again.
     public Element CreateCopy(Element element)
     {
         return CreateElement(element.Name, ActiveFormattingElements.GetOriginalAttributes(element));
@@ -446,7 +455,8 @@ internal sealed class HtmlConstructionSite
         Move(child, location);
     }
 
-    // For the parent that the adoption agency selects. If that is part of a table, the child goes in front of it.
+    // For the parent that the adoption agency selects. If that is part of a table, the child goes
+    // in front of it.
     public void MoveIntoOpenElement(Node child, in OpenElement parent)
     {
         var location = parent.Has(ElementTraits.FosterParenting)
@@ -502,7 +512,8 @@ internal sealed class HtmlConstructionSite
         return element;
     }
 
-    // If the attribute is missing, the element uses the same definitions of custom elements as its parent.
+    // If the attribute is missing, the element uses the same definitions of custom elements as its
+    // parent.
     private void AssignRegistry(Element element)
     {
         if (element.GetAttribute(HtmlAttribute.Customelementregistry) is not null)
@@ -543,7 +554,8 @@ internal sealed class HtmlConstructionSite
             : _document.GetSharedString(text);
     }
 
-    // The location is decided before the element is opened, because it depends on the current element.
+    // The location is decided before the element is opened, because it depends on the current
+    // element.
     private void InsertElement(Element element, bool staysOpen)
     {
         var requiresFosterParent = RequiresFosterParent;
@@ -578,7 +590,8 @@ internal sealed class HtmlConstructionSite
 
     private SanitizerAction Insert(Node child, InsertionLocation location)
     {
-        // The sanitizer handles <html> at the end. Browsers do not apply it to comments outside of <html>.
+        // The sanitizer handles <html> at the end. Browsers do not apply it to comments outside of
+        // <html>.
         if (location.Parent is not Document && Sanitize(child) is not SanitizerAction.Keep and var action)
         {
             return action;
@@ -589,8 +602,8 @@ internal sealed class HtmlConstructionSite
         return SanitizerAction.Keep;
     }
 
-    // Since the location was determined, a template or a repair can have removed the later neighbor from its place. The
-    // node is dropped then, as in Chromium.
+    // Since the location was determined, a template or a repair can have removed the later neighbor
+    // from its place. The node is dropped then, as in Chromium.
     private static void InsertAt(InsertionLocation location, Node node)
     {
         if (location.NextSibling is null || location.NextSibling.Parent == location.Parent)
@@ -638,8 +651,9 @@ internal sealed class HtmlConstructionSite
 
     private void Move(Node child, InsertionLocation unsanitizedLocation)
     {
-        // The stack of open elements and the tree can disagree about what contains what, because foster parenting and
-        // the depth limit change only the tree. A node must not end up inside itself, so it is dropped instead.
+        // The stack of open elements and the tree can disagree about what contains what, because
+        // foster parenting and the depth limit change only the tree. A node must not end up inside
+        // itself, so it is dropped instead.
         var location = SkipReplacedParents(unsanitizedLocation);
         var isInside = IsInside(unsanitizedLocation.Parent, child) || (location.Parent != unsanitizedLocation.Parent && IsInside(location.Parent, child));
         if (isInside)
@@ -681,7 +695,8 @@ internal sealed class HtmlConstructionSite
         return false;
     }
 
-    // Misplaced content of a table goes in front of the table. In a template, it stays in the contents.
+    // Misplaced content of a table goes in front of the table. In a template, it stays in the
+    // contents.
     private InsertionLocation FindFosterLocation()
     {
         var templateIndex = OpenElements.LastIndexOf(HtmlTag.Template);

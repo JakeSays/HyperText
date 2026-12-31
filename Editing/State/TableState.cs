@@ -11,7 +11,9 @@ namespace HyperText.Editing.State;
 /// <summary>The look of the selected cells, or of the one with the caret.</summary>
 public sealed class TableState
 {
-    /// <summary>The color behind the content, or null if the cells do not have one or have several of them.</summary>
+    /// <summary>
+    /// The color behind the content, or null if the cells do not have one or have several of them.
+    /// </summary>
     public Color? CellBackground { get; }
 
     /// <summary>Whether lines are around the cells.</summary>

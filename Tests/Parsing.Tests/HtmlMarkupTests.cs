@@ -30,7 +30,7 @@ public sealed class HtmlMarkupTests
 
         var other = _document.CreateElementWithNamespace("urn:x", "a");
         other.InnerHtml = "<o:c/>d";
-        Assert.Equal("urn:x", other.FirstElementChild!.Name.NamespaceAddress);
+        Assert.Equal("urn:x", other.FirstElementChild!.Name.NamespaceUri);
         Assert.Equal("d", other.LastChild!.TextContent);
     }
 

@@ -11,7 +11,8 @@ using HyperText.Layout.Geometry;
 
 namespace HyperText.Layout.Grids;
 
-// Finds the sizes of the rows or of the columns. See https://drafts.csswg.org/css-grid-2/#algo-track-sizing.
+// Finds the sizes of the rows or of the columns. See
+// https://drafts.csswg.org/css-grid-2/#algo-track-sizing.
 internal sealed class TrackSizer
 {
     // Two shares of the free space with a smaller difference count as equal.
@@ -97,7 +98,8 @@ internal sealed class TrackSizer
         return first.CompareTo(second);
     }
 
-    // Distributes the space among the sets, up to their limits. After that, the sets of the second list grow beyond their limits.
+    // Distributes the space among the sets, up to their limits. After that, the sets of the second
+    // list grow beyond their limits.
     private static void DistributeEqually(
         LayoutUnit space,
         ContributionKind kind,
@@ -114,7 +116,8 @@ internal sealed class TrackSizer
             }
         }
 
-        // The sets with the smallest limits come first, because they leave a part of their share to the others.
+        // The sets with the smallest limits come first, because they leave a part of their share to
+        // the others.
         if (trackCount > 0 || kind.IsForMaximum)
         {
             var isSameList = setsBeyondLimit == sets;
@@ -189,7 +192,8 @@ internal sealed class TrackSizer
         }
     }
 
-    // Distributes the space among the sets according to their share of the free space. They do not have a limit.
+    // Distributes the space among the sets according to their share of the free space. They do not
+    // have a limit.
     private static void DistributeByShare(LayoutUnit space, float shareSum, List<TrackSet> sets)
     {
         foreach (var set in sets)
@@ -452,7 +456,8 @@ internal sealed class TrackSizer
             ? FindLargestShareUnit()
             : FindShareUnit(new SetSpan(0, _tracks.Sets.Count), _availableSize);
 
-        // A size has 64 parts per pixel. What the rounding of one track leaves goes to the next one.
+        // A size has 64 parts per pixel. What the rounding of one track leaves goes to the next
+        // one.
         var remainder = 0f;
         foreach (var set in _tracks.Sets)
         {
@@ -471,7 +476,8 @@ internal sealed class TrackSizer
         }
     }
 
-    // The size of "1fr" in parts of a pixel, if the space is not known. The items need a certain size in this case.
+    // The size of "1fr" in parts of a pixel, if the space is not known. The items need a certain
+    // size in this case.
     private float FindLargestShareUnit()
     {
         var unit = 0f;
@@ -523,7 +529,8 @@ internal sealed class TrackSizer
             return 0;
         }
 
-        // A track whose base size is larger than its share keeps this size. Those with the largest size for each share come first.
+        // A track whose base size is larger than its share keeps this size. Those with the largest
+        // size for each share come first.
         var comparer = Comparer<TrackSet>.Create(static (first, second) =>
             (second.BaseSize.RawValue * first.Share).CompareTo(first.BaseSize.RawValue * second.Share));
         sets = [.. sets.OrderBy(static set => set, comparer)];

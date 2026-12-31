@@ -1,8 +1,8 @@
 using System.Numerics;
 using HyperText.Layout.Boxes;
+using HyperText.Layout.Geometry;
 using HyperText.Painting.Backgrounds;
 using HyperText.Painting.Display;
-using HyperText.Painting.Geometry;
 using HyperText.Style;
 
 namespace HyperText.Painting.Images;

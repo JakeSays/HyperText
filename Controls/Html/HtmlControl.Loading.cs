@@ -4,6 +4,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using Avalonia;
 using Avalonia.Threading;
+using HyperText.Layout.Loading;
 using HyperText.Painting.Loading;
 using HyperText.Parsing;
 using HyperText.Style.Rules;
@@ -13,7 +14,7 @@ namespace HyperText.Controls.Html;
 // Loading messages, and the files that they refer to
 public abstract partial class HtmlControl
 {
-    // The addresses of style sheets that the host already knows about
+    // The URIs of style sheets that the host already knows about
     private readonly HashSet<string> _requestedSheets = new(StringComparer.Ordinal);
 
     // The preparation of the next message, while it runs
@@ -37,12 +38,14 @@ public abstract partial class HtmlControl
         AvaloniaProperty.Register<HtmlControl, bool>(nameof(ShowImagePlaceholders), true);
 
     /// <summary>
-    /// Whether an image that the host has not downloaded appears as a frame with a small picture and the alternative text. If the message
-    /// defines the size of the image, the frame already has it, so the text does not move when the image arrives. Otherwise, such an image looks
+    /// Whether an image that the host has not downloaded appears as a frame with a small picture
+    /// and the alternative text. If the message defines the size of the image, the frame already
+    /// has it, so the text does not move when the image arrives. Otherwise, such an image looks
     /// broken. The default is true.
     /// </summary>
     /// <remarks>
-    /// This applies to the images for which the host returns <see cref="ResourceContent.NotDownloaded" />, and to all missing images if there is no
+    /// This applies to the images for which the host returns
+    /// <see cref="ResourceContent.NotDownloaded" />, and to all missing images if there is no
     /// <see cref="ResourceProvider" />.
     /// </remarks>
     public bool ShowImagePlaceholders
@@ -52,8 +55,9 @@ public abstract partial class HtmlControl
     }
 
     /// <summary>
-    /// Whether the message still waits for images, style sheets or fonts from the <see cref="ResourceProvider" />. This starts with each new
-    /// message, and ends when all files are visible or not available. A host can wait for this before it displays the control.
+    /// Whether the message still waits for images, style sheets or fonts from the
+    /// <see cref="ResourceProvider" />. This starts with each new message, and ends when all files
+    /// are visible or not available. A host can wait for this before it displays the control.
     /// </summary>
     public bool IsLoadingResources
     {
@@ -62,7 +66,8 @@ public abstract partial class HtmlControl
     }
 
     /// <summary>
-    /// Requests all files again that were not available. A host calls this after the user has allowed remote images.
+    /// Requests all files again that were not available. A host calls this after the user has
+    /// allowed remote images.
     /// </summary>
     public void ReloadResources()
     {
@@ -72,6 +77,7 @@ public abstract partial class HtmlControl
         }
 
         _requestedSheets.Clear();
+        _loadedDocument.Styles.ForgetFailedSheets();
         _loadedDocument.Images.ForgetFailures();
         _loadedDocument.Images.IsBlocking = ResourceProvider is null;
         _loadedDocument.Fonts.IsBlocking = ResourceProvider is null;
@@ -88,13 +94,16 @@ public abstract partial class HtmlControl
         Show(null);
     }
 
-    // Displays a message. The caller supplies its text, and everything else happens in the background.
-    private protected async Task<LoadOutcome> LoadDocument(Func<CancellationToken, Task<DocumentSource>> createSource, string? address)
+    // Displays a message. The caller supplies its text, and everything else happens in the
+    // background.
+    private protected async Task<LoadOutcome> LoadDocument(Func<CancellationToken, Task<DocumentSource>> createSource, string? uri)
     {
         // The setting has to be valid before anything starts.
-        var baseAddress = DocumentAddress.Normalize(address);
+        var baseUri = DocumentUri.Normalize(uri);
         var limits = Limits;
-        var settings = _settings ?? CreateSettings(Bounds.Width);
+
+        // The host can have changed something since the last layout, which only knows the width.
+        var settings = CreateSettings(_settings?.Width ?? Bounds.Width);
         var isBlocking = ResourceProvider is null;
         _preparation?.Cancel();
         var preparation = new CancellationTokenSource(limits.MaximumLoadTime);
@@ -105,7 +114,7 @@ public abstract partial class HtmlControl
         {
             var source = await createSource(preparation.Token);
             isSourceComplete = source.IsComplete;
-            loadedDocument = await Task.Run(() => Prepare(source, baseAddress, settings, limits, isBlocking, preparation.Token));
+            loadedDocument = await Task.Run(() => Prepare(source, baseUri, settings, limits, isBlocking, preparation.Token));
         }
         catch (OperationCanceledException) when (preparation.IsCancellationRequested)
         {
@@ -133,7 +142,7 @@ public abstract partial class HtmlControl
     // Runs in the background, so nothing in here can use the control.
     private protected static LoadedDocument Prepare(
         DocumentSource source,
-        string? baseAddress,
+        string? baseUri,
         PageSettings settings,
         HtmlLimits limits,
         bool isBlocking,
@@ -141,12 +150,12 @@ public abstract partial class HtmlControl
     {
         var result = new HtmlParser(limits.Parser).ParseDocument(source.Markup, cancellationToken);
         cancellationToken.ThrowIfCancellationRequested();
-        if (baseAddress is not null)
+        if (baseUri is not null)
         {
-            result.Document.Address = baseAddress;
+            result.Document.Uri = baseUri;
         }
 
-        // The addresses of links and the order of Hebrew letters can depend on it.
+        // The URIs of links and the order of Hebrew letters can depend on it.
         if (source.Encoding is { } encoding)
         {
             result.Document.Encoding = encoding;
@@ -183,6 +192,7 @@ public abstract partial class HtmlControl
         OnDocumentChanged();
         Peer?.ScheduleUpdate();
         ClearHover();
+        ClearCursors();
         ClearSearch();
         ReportSelection();
         InvalidateMeasure();
@@ -213,23 +223,21 @@ public abstract partial class HtmlControl
 
         foreach (var request in loadedDocument.Images.DequeueRequests())
         {
-            var imageRequest = new ResourceRequest(ResourceKind.Image, request.Text, request.Address, request.Width, request.Height);
-            _ = AddFile(loadedDocument, AddImage(loadedDocument, provider, imageRequest));
+            _ = AddFile(loadedDocument, AddImage(loadedDocument, provider, request));
         }
 
-        foreach (var address in loadedDocument.Styles.ExternalSheets.MissingAddresses)
+        foreach (var request in loadedDocument.Styles.ExternalSheets.MissingSheets.Values)
         {
-            if (_requestedSheets.Add(address))
+            if (_requestedSheets.Add(request.ResolvedUri))
             {
-                var sheetRequest = new ResourceRequest(ResourceKind.StyleSheet, address, address, null, null);
+                var sheetRequest = new ResourceRequest(ResourceKind.StyleSheet, request.Uri, request.ResolvedUri);
                 _ = AddFile(loadedDocument, AddStyleSheet(loadedDocument, provider, sheetRequest));
             }
         }
 
         foreach (var request in loadedDocument.Fonts.DequeueRequests())
         {
-            var fontRequest = new ResourceRequest(ResourceKind.Font, request.Text, request.Address, null, null);
-            _ = AddFile(loadedDocument, AddFont(loadedDocument, provider, fontRequest));
+            _ = AddFile(loadedDocument, AddFont(loadedDocument, provider, request));
         }
     }
 
@@ -262,20 +270,21 @@ public abstract partial class HtmlControl
 
         if (content is null)
         {
-            loadedDocument.Images.AddFailure(request.Address);
+            loadedDocument.Images.AddFailure(request.ResolvedUri);
         }
         else if (content == ResourceContent.NotDownloaded)
         {
-            loadedDocument.Images.Postpone(request.Address);
+            loadedDocument.Images.Postpone(request.ResolvedUri);
         }
         else
         {
             // Large images need a while, so this happens in the background as well.
-            await Task.Run(() => loadedDocument.Images.Add(request.Address, content.Data));
+            await Task.Run(() => loadedDocument.Images.Add(request.ResolvedUri, content.Data));
         }
 
         if (!lifetime.IsCancellationRequested)
         {
+            _isCursorOutdated = true;
             loadedDocument.Invalidate();
             ScheduleUpdate();
         }
@@ -289,8 +298,8 @@ public abstract partial class HtmlControl
         {
             var text = content is null
                 ? null
-                : StyleSheetDecoder.Decode(content.Data.Span, content.Charset);
-            loadedDocument.Styles.AddExternalSheet(request.Address, text);
+                : StyleSheetDecoder.Decode(content.Data.Span, content.Encoding);
+            loadedDocument.Styles.AddExternalSheet(request.ResolvedUri, text);
             loadedDocument.Invalidate();
             ScheduleUpdate();
         }
@@ -307,12 +316,12 @@ public abstract partial class HtmlControl
 
         if (content is null)
         {
-            loadedDocument.Fonts.AddFailure(request.Address);
+            loadedDocument.Fonts.AddFailure(request.ResolvedUri);
         }
         else
         {
             // The decompression of a large font needs a while.
-            await Task.Run(() => loadedDocument.Fonts.Add(request.Address, content.Data));
+            await Task.Run(() => loadedDocument.Fonts.Add(request.ResolvedUri, content.Data));
         }
 
         if (!lifetime.IsCancellationRequested)
@@ -341,7 +350,8 @@ public abstract partial class HtmlControl
         InvalidateVisual();
         if (_pendingFileCount == 0 && IsLoadingResources)
         {
-            // With the last file, the message can need more of them, for example the images of a style sheet.
+            // With the last file, the message can need more of them, for example the images of a
+            // style sheet.
             UpdateLayout();
         }
 

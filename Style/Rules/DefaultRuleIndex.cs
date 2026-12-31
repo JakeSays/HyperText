@@ -4,7 +4,8 @@ using HyperText.Style.Environment;
 
 namespace HyperText.Style.Rules;
 
-// The sorted rules of the default style sheets. They are equal for all documents of the same kind, so the whole process shares them.
+// The sorted rules of the default style sheets. They are equal for all documents of the same kind,
+// so the whole process shares them.
 internal sealed class DefaultRuleIndex
 {
     private static ImmutableArray<DefaultRuleIndex> _knownIndexes = [];
@@ -13,7 +14,8 @@ internal sealed class DefaultRuleIndex
     private readonly bool _isQuirksMode;
     private readonly bool _inputEnabled;
 
-    // The conditions in the style sheets with their results, for example whether the document is for paper
+    // The conditions in the style sheets with their results, for example whether the document is
+    // for paper
     public ImmutableArray<MediaResult> MediaResults { get; }
 
     public DefaultRuleIndex(RuleIndex index, bool isQuirksMode, bool inputEnabled, List<MediaResult> mediaResults)

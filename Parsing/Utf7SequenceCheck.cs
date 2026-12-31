@@ -25,8 +25,8 @@ internal sealed class Utf7SequenceCheck
     private const int MaximumStartCount = 8;
     private const int MissingSequencePenalty = 8 * EncodingScores.PairPenalty;
 
-    // Eight Base64 characters are three UTF-16 units. A sequence can also end after one or two units, and then the last
-    // character has unused bits, which must be zero.
+    // Eight Base64 characters are three UTF-16 units. A sequence can also end after one or two
+    // units, and then the last character has unused bits, which must be zero.
     private const int CharactersPerGroup = 8;
     private const int OneUnitLength = 3;
     private const int TwoUnitLength = 6;

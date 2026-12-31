@@ -3,13 +3,14 @@ using System.Collections.Immutable;
 using System.Runtime.CompilerServices;
 using HyperText.Layout.Boxes;
 using HyperText.Layout.Fragments;
+using HyperText.Layout.Layers;
 using HyperText.Layout.Pagination;
-using HyperText.Painting.Layers;
 
 namespace HyperText.Painting.Pages;
 
-// Finds the pages that belong together because of their layers. An absolute box can be on another page than the element that defines its
-// layer, for example one with "opacity". The box then needs the page of that element as well.
+// Finds the pages that belong together because of their layers. An absolute box can be on another
+// page than the element that defines its layer, for example one with "opacity". The box then needs
+// the page of that element as well.
 internal sealed class LinkedPages
 {
     // The pages with a part of each stacking context

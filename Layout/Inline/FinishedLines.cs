@@ -3,7 +3,8 @@ using HyperText.Layout.Fragments;
 
 namespace HyperText.Layout.Inline;
 
-// The lines from the last layout of a block. After a change of the text, most of them are still right.
+// The lines from the last layout of a block. After a change of the text, most of them are still
+// right.
 internal sealed class FinishedLines
 {
     // The place of each line in the list of the items

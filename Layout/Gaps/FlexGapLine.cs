@@ -8,7 +8,8 @@ internal sealed class FlexGapLine
 {
     private readonly List<LayoutUnit> _centers = [];
 
-    // The place of each gap in the whole line. On paper, some items of the line can end on an earlier page.
+    // The place of each gap in the whole line. On paper, some items of the line can end on an
+    // earlier page.
     private readonly List<int> _indices = [];
 
     // The number of the line in the whole flexbox. On paper, other lines can be on other pages.
@@ -19,7 +20,8 @@ internal sealed class FlexGapLine
 
     public LayoutUnit End { get; private set; }
 
-    // The place of the first item in the line, or null for a column that does not have any item on this page
+    // The place of the first item in the line, or null for a column that does not have any item on
+    // this page
     public LayoutUnit? FirstOffset { get; private set; }
 
     // The size of a gap, with the space that the alignment adds between two items
@@ -34,7 +36,8 @@ internal sealed class FlexGapLine
         Index = index;
     }
 
-    // Adds the next item with the size of the gap after it. As in Chromium, the size of the first gap counts for the whole line.
+    // Adds the next item with the size of the gap after it. As in Chromium, the size of the first
+    // gap counts for the whole line.
     public void AddItem(LayoutUnit offset, LayoutUnit gapAfter, int itemIndex, bool hasGapBefore)
     {
         if (FirstOffset is null)

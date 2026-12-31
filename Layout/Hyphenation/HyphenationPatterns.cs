@@ -7,8 +7,9 @@ using System.Runtime.InteropServices;
 
 namespace HyperText.Layout.Hyphenation;
 
-// The hyphenation patterns of a language, for Liang's algorithm. Each pattern is a part of a word with numbers between its letters. The largest number
-// for a place in a word counts, and an odd one allows a break there. The files have the format of Android.
+// The hyphenation patterns of a language, for Liang's algorithm. Each pattern is a part of a word
+// with numbers between its letters. The largest number for a place in a word counts, and an odd one
+// allows a break there. The files have the format of Android.
 internal sealed class HyphenationPatterns
 {
     // No break is closer to the ends of a word.
@@ -25,7 +26,8 @@ internal sealed class HyphenationPatterns
     private const int TrieIndex = 3;
     private const int PatternIndex = 4;
 
-    // An alphabet starts with its kind. The first kind is an array of bytes for a range of characters, and the second one is a sorted list.
+    // An alphabet starts with its kind. The first kind is an array of bytes for a range of
+    // characters, and the second one is a sorted list.
     private const uint ArrayAlphabet = 0;
     private const int ArrayAlphabetHeaderSize = 3;
     private const int ListAlphabetHeaderSize = 2;
@@ -65,13 +67,15 @@ internal sealed class HyphenationPatterns
         using var stream = typeof(HyphenationPatterns).Assembly.GetManifestResourceStream(resourceName)
             ?? throw new InvalidOperationException($"The resource '{resourceName}' does not exist.");
 
-        // The size of the last file is not a multiple of four, but all numbers are at such positions.
+        // The size of the last file is not a multiple of four, but all numbers are at such
+        // positions.
         var file = new byte[stream.Length];
         stream.ReadExactly(file);
         return new HyphenationPatterns(language, file);
     }
 
-    // Marks each place in the word where it can break. The marks need to have the length of the word.
+    // Marks each place in the word where it can break. The marks need to have the length of the
+    // word.
     public void FindBreaks(ReadOnlySpan<char> word, Span<bool> breaks)
     {
         breaks.Clear();

@@ -1,11 +1,13 @@
 using System;
+using System.Numerics;
 
 namespace HyperText.Layout.Text;
 
 // Some of the glyphs of a run. Lines share the runs of the whole text this way.
 internal readonly struct GlyphPart
 {
-    // How far the characters are behind those of the run. If a text moves within its block, the glyphs stay the same.
+    // How far the characters are behind those of the run. If a text moves within its block, the
+    // glyphs stay the same.
     private readonly int _distance;
 
     public GlyphRun Run { get; }
@@ -14,7 +16,8 @@ internal readonly struct GlyphPart
 
     public int Count { get; }
 
-    // The characters of these glyphs can have another distance. "GetCharacter" returns the right ones.
+    // The characters of these glyphs can have another distance. "GetCharacter" returns the right
+    // ones.
     public ReadOnlySpan<ShapedGlyph> Glyphs => Run.Glyphs.AsSpan(Start, Count);
 
     public GlyphPart(GlyphRun run)
@@ -36,7 +39,19 @@ internal readonly struct GlyphPart
         return Run.Glyphs[Start + index].Character + _distance;
     }
 
-    // The glyphs for some of the characters. They are always beside each other, because the characters have the order of the text or the opposite one.
+    // The place of a glyph relative to the start of the text on the baseline. The distance is that
+    // before the glyph, without its own offset. For upright glyphs in a vertical line, the result
+    // has the coordinates of the screen.
+    public Vector2 FindPlace(int index, float distance)
+    {
+        var offset = GetOffset(index);
+        return Run is { IsUpright: true, Metrics: { } metrics }
+            ? UprightGlyphs.FindPlace(metrics, distance, offset)
+            : new Vector2(distance + offset.X, offset.Y);
+    }
+
+    // The glyphs for some of the characters. They are always beside each other, because the
+    // characters have the order of the text or the opposite one.
     public GlyphPart Slice(int startCharacter, int endCharacter, bool isRightToLeft)
     {
         var left = isRightToLeft

@@ -12,8 +12,9 @@ public sealed partial class ButtonElement
     private const string HostCommandPrefix = "--";
 
     /// <summary>
-    /// What the button does: <c>submit</c>, <c>reset</c> or <c>button</c>. If the <c>type</c> attribute is missing, a button
-    /// submits its form, unless it has a command for another element.
+    /// What the button does: <c>submit</c>, <c>reset</c> or <c>button</c>. If the <c>type</c>
+    /// attribute is missing, a button submits its form, unless it has a command for another
+    /// element.
     /// </summary>
     public string Type
     {
@@ -35,8 +36,8 @@ public sealed partial class ButtonElement
     }
 
     /// <summary>
-    /// The command for another element, such as <c>show-modal</c>. Commands of the host start with two hyphens. This is an
-    /// empty string if the command is not known.
+    /// The command for another element, such as <c>show-modal</c>. Commands of the host start with
+    /// two hyphens. This is an empty string if the command is not known.
     /// </summary>
     public string Command
     {
@@ -58,12 +59,12 @@ public sealed partial class ButtonElement
     }
 
     /// <summary>
-    /// The address that this button submits the form to, from the <c>formaction</c> attribute. If this is missing, the value
-    /// is the address of the document.
+    /// The URI that this button submits the form to, from the <c>formaction</c> attribute. If this
+    /// is missing, the value is the URI of the document.
     /// </summary>
     public string FormAction
     {
-        get => GetSubmissionAddress(HtmlAttribute.Formaction);
+        get => GetSubmissionUri(HtmlAttribute.Formaction);
         set => SetAttribute(HtmlAttribute.Formaction, value);
     }
 

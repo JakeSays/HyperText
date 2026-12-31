@@ -30,7 +30,9 @@ public sealed class DataTransferItem
     }
 
     /// <summary>Returns the text.</summary>
-    /// <returns>The text, or null for a file and while the content is still over the document.</returns>
+    /// <returns>
+    /// The text, or null for a file and while the content is still over the document.
+    /// </returns>
     public string? GetText()
     {
         return _owner.IsReadable
@@ -39,7 +41,9 @@ public sealed class DataTransferItem
     }
 
     /// <summary>Returns the file.</summary>
-    /// <returns>The file, or null for a text and while the content is still over the document.</returns>
+    /// <returns>
+    /// The file, or null for a text and while the content is still over the document.
+    /// </returns>
     public HostFile? GetFile()
     {
         return _owner.IsReadable

@@ -10,13 +10,15 @@ using System.Collections.Generic;
 
 namespace HyperText.Layout.Hyphenation;
 
-// Finds the hyphenation patterns for the language of a text. Each file is only read when the first text needs it.
+// Finds the hyphenation patterns for the language of a text. Each file is only read when the first
+// text needs it.
 internal static class HyphenationLanguages
 {
     private const string ResourcePrefix = "hyph-";
     private const string ResourceSuffix = ".hyb";
 
-    // As in Chrome, "en" alone selects the American patterns, and most countries select the British ones.
+    // As in Chrome, "en" alone selects the American patterns, and most countries select the British
+    // ones.
     private const string English = "en";
     private const string AmericanEnglish = "en-us";
 

@@ -11,12 +11,13 @@ public partial class HtmlElement
     internal ElementInternals? Internals => Extras?.Custom?.Internals;
 
     /// <summary>
-    /// Creates the object for what only the custom element itself decides, such as its value in a form. Usually the
-    /// constructor of a <see cref="CustomElement" /> does this.
+    /// Creates the object for what only the custom element itself decides, such as its value in a
+    /// form. Usually the constructor of a <see cref="CustomElement" /> does this.
     /// </summary>
     /// <returns>The object.</returns>
     /// <exception cref="DomException">
-    /// The element does not have a definition for its own tag, the definition does not allow this, or the object exists already.
+    /// The element does not have a definition for its own tag, the definition does not allow this,
+    /// or the object exists already.
     /// </exception>
     public ElementInternals AttachInternals()
     {
@@ -40,8 +41,12 @@ public partial class HtmlElement
         return custom.Internals;
     }
 
-    /// <summary>Returns the state of a custom form field, for a host that keeps unfinished forms.</summary>
-    /// <returns>The state, or null if the element is not such a field or did not define a state.</returns>
+    /// <summary>
+    /// Returns the state of a custom form field, for a host that keeps unfinished forms.
+    /// </summary>
+    /// <returns>
+    /// The state, or null if the element is not such a field or did not define a state.
+    /// </returns>
     public FormFieldValue? GetFormState()
     {
         return Internals?.State;
@@ -61,7 +66,7 @@ public partial class HtmlElement
         }
     }
 
-    // Tells the behavior about another form, and about being disabled, if that is new.
+    // Notifies the behavior of another form, and of being disabled, if that is new.
     internal void ReportFormState()
     {
         var custom = CreateCustomData();

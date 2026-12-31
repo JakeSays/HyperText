@@ -11,8 +11,8 @@ using HyperText.Layout.Positions;
 namespace HyperText.Editing.Commands;
 
 /// <summary>
-/// Creates the commands for messages. If nothing is selected, a command for the look of characters applies to the text that the user
-/// types next.
+/// Creates the commands for messages. If nothing is selected, a command for the look of characters
+/// applies to the text that the user types next.
 /// </summary>
 public static partial class EditCommands
 {
@@ -36,10 +36,14 @@ public static partial class EditCommands
     /// <summary>Deletes the selection or the character after the caret.</summary>
     public static EditCommand DeleteForward { get; } = new DeleteCommand(true, TextUnit.Letter);
 
-    /// <summary>Deletes the selection, or everything from the start of the word to the caret.</summary>
+    /// <summary>
+    /// Deletes the selection, or everything from the start of the word to the caret.
+    /// </summary>
     public static EditCommand DeleteWordBackward { get; } = new DeleteCommand(false, TextUnit.Word);
 
-    /// <summary>Deletes the selection, or everything from the caret to the end of the word.</summary>
+    /// <summary>
+    /// Deletes the selection, or everything from the caret to the end of the word.
+    /// </summary>
     public static EditCommand DeleteWordForward { get; } = new DeleteCommand(true, TextUnit.Word);
 
     /// <summary>Makes the text bold, or normal if it already is.</summary>
@@ -63,50 +67,62 @@ public static partial class EditCommands
     /// <summary>Removes all formats of the text.</summary>
     public static EditCommand ClearFormat { get; } = new ClearFormatCommand();
 
-    /// <summary>Turns the paragraphs into a list with bullets, or back into normal paragraphs.</summary>
+    /// <summary>
+    /// Turns the paragraphs into a list with bullets, or back into normal paragraphs.
+    /// </summary>
     public static EditCommand ToggleBulletedList { get; } = new ListCommand(HtmlTag.Ul);
 
-    /// <summary>Turns the paragraphs into a list with numbers, or back into normal paragraphs.</summary>
+    /// <summary>
+    /// Turns the paragraphs into a list with numbers, or back into normal paragraphs.
+    /// </summary>
     public static EditCommand ToggleNumberedList { get; } = new ListCommand(HtmlTag.Ol);
 
     /// <summary>Puts the paragraphs into a quote, or moves them out of it.</summary>
     public static EditCommand ToggleQuote { get; } = new QuoteCommand();
 
-    /// <summary>Moves the paragraphs away from the edge, or items of a list one level down.</summary>
+    /// <summary>
+    /// Moves the paragraphs away from the edge, or items of a list one level down.
+    /// </summary>
     public static EditCommand Indent { get; } = new IndentCommand(false);
 
     /// <summary>Moves the paragraphs back to the edge, or items of a list one level up.</summary>
     public static EditCommand Outdent { get; } = new IndentCommand(true);
 
-    /// <summary>Turns links into normal text. If nothing is selected, this is the link with the caret.</summary>
+    /// <summary>
+    /// Turns links into normal text. If nothing is selected, this is the link with the caret.
+    /// </summary>
     public static EditCommand RemoveLink { get; } = new LinkCommand(null, null);
 
     /// <summary>Replaces the selection by a horizontal line.</summary>
     public static EditCommand InsertHorizontalLine { get; } = new InsertHorizontalLineCommand();
 
-    /// <summary>Whether <see cref="SetLink" /> allows an address.</summary>
-    /// <param name="address">The address that the user has typed.</param>
-    /// <returns>False if the address is empty or a script.</returns>
-    public static bool IsLinkAddress(string address)
+    /// <summary>Whether <see cref="SetLink" /> allows a URI.</summary>
+    /// <param name="uri">The URI that the user has typed.</param>
+    /// <returns>False if the URI is empty or a script.</returns>
+    public static bool IsLinkUri(string uri)
     {
-        ArgumentNullException.ThrowIfNull(address);
-        return LinkAddress.Complete(address) is not null;
+        ArgumentNullException.ThrowIfNull(uri);
+        return LinkUri.Complete(uri) is not null;
     }
 
     /// <summary>
-    /// Turns the selected text into a link. If nothing is selected, the command changes the link with the caret, or inserts a new one.
+    /// Turns the selected text into a link. If nothing is selected, the command changes the link
+    /// with the caret, or inserts a new one.
     /// </summary>
-    /// <param name="address">
-    /// The address. If it lacks a protocol, it gets <c>mailto:</c> or <c>https://</c>. Scripts are not allowed.
+    /// <param name="uri">
+    /// The URI. If it lacks a protocol, it gets <c>mailto:</c> or <c>https://</c>. Scripts are not
+    /// allowed.
     /// </param>
-    /// <param name="text">The text of the link, or null to keep the old one. A new link displays its address then.</param>
+    /// <param name="text">
+    /// The text of the link, or null to keep the old one. A new link displays its URI then.
+    /// </param>
     /// <returns>The command.</returns>
-    public static EditCommand SetLink(string address, string? text = null)
+    public static EditCommand SetLink(string uri, string? text = null)
     {
-        ArgumentNullException.ThrowIfNull(address);
-        return LinkAddress.Complete(address) is { } usedAddress
-            ? new LinkCommand(usedAddress, text)
-            : throw new ArgumentException("The address is empty or a script.", nameof(address));
+        ArgumentNullException.ThrowIfNull(uri);
+        return LinkUri.Complete(uri) is { } usedUri
+            ? new LinkCommand(usedUri, text)
+            : throw new ArgumentException("The URI is empty or a script.", nameof(uri));
     }
 
     /// <summary>Replaces the selection by a text.</summary>
@@ -119,8 +135,9 @@ public static partial class EditCommands
     }
 
     /// <summary>
-    /// Replaces the last characters before the caret, for example <c>:smile</c> by an emoji. The new text looks like the first one of
-    /// these characters. The command cannot run if something is selected, or if the paragraph has fewer characters before the caret.
+    /// Replaces the last characters before the caret, for example <c>:smile</c> by an emoji. The
+    /// new text looks like the first one of these characters. The command cannot run if something
+    /// is selected, or if the paragraph has fewer characters before the caret.
     /// </summary>
     /// <param name="length">The number of characters to replace.</param>
     /// <param name="text">The new text. Line breaks in it become spaces.</param>
@@ -134,7 +151,8 @@ public static partial class EditCommands
 
     /// <summary>Changes the font.</summary>
     /// <param name="family">
-    /// The font, or several of them, separated by commas. The first one that the computer of the reader has is used.
+    /// The font, or several of them, separated by commas. The first one that the computer of the
+    /// reader has is used.
     /// </param>
     /// <returns>The command.</returns>
     public static EditCommand SetFont(string family)
@@ -180,7 +198,9 @@ public static partial class EditCommands
     }
 
     /// <summary>Changes the distance of the lines in the paragraphs.</summary>
-    /// <param name="factor">A multiple of the font size such as 1.5, or null if the font decides.</param>
+    /// <param name="factor">
+    /// A multiple of the font size such as 1.5, or null if the font decides.
+    /// </param>
     /// <returns>The command.</returns>
     public static EditCommand SetLineHeight(double? factor)
     {
@@ -188,7 +208,10 @@ public static partial class EditCommands
         return new LineHeightCommand(factor);
     }
 
-    /// <summary>Changes the side where the lines of the paragraphs start. In a list, this applies to all items.</summary>
+    /// <summary>
+    /// Changes the side where the lines of the paragraphs start. In a list, this applies to all
+    /// items.
+    /// </summary>
     /// <param name="direction">The direction.</param>
     /// <returns>The command.</returns>
     public static EditCommand SetDirection(WritingDirection direction)
@@ -205,7 +228,8 @@ public static partial class EditCommands
     }
 
     /// <summary>
-    /// Chooses the bullets or numbers of the lists that contain the selected paragraphs. Paragraphs outside of a list become a new one.
+    /// Chooses the bullets or numbers of the lists that contain the selected paragraphs. Paragraphs
+    /// outside of a list become a new one.
     /// </summary>
     /// <param name="style">The bullets or numbers.</param>
     /// <returns>The command.</returns>
@@ -215,8 +239,8 @@ public static partial class EditCommands
     }
 
     /// <summary>
-    /// Changes the first number of the list with the caret, for example to continue an earlier list. This is only possible in a list
-    /// with numbers.
+    /// Changes the first number of the list with the caret, for example to continue an earlier
+    /// list. This is only possible in a list with numbers.
     /// </summary>
     /// <param name="number">The number of the first item.</param>
     /// <returns>The command.</returns>

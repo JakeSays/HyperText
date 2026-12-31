@@ -12,15 +12,15 @@ internal sealed class CssStyleSheet
     // The source, which the ranges of the rules refer to
     public string Text { get; }
 
-    // The address of the file, or null if the style sheet is a part of the document
-    public string? BaseAddress { get; }
+    // The URI of the file, or null if the style sheet is a part of the document
+    public string? BaseUri { get; }
 
-    public CssStyleSheet(ImmutableArray<CssRule> rules, CssNamespaces namespaces, string text, string? baseAddress)
+    public CssStyleSheet(ImmutableArray<CssRule> rules, CssNamespaces namespaces, string text, string? baseUri)
     {
         Rules = rules;
         Namespaces = namespaces;
         Text = text;
-        BaseAddress = baseAddress;
+        BaseUri = baseUri;
     }
 
     public static CssStyleSheet Parse(string text, CssParserContext context)

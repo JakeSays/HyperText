@@ -13,7 +13,8 @@ internal static class FocusRules
         return element.IsConnected && HasFocusArea(element) && !IsInert(element);
     }
 
-    // The place in the order of the Tab key: 0 for elements that a user works with, and -1 for all others.
+    // The place in the order of the Tab key: 0 for elements that a user works with, and -1 for all
+    // others.
     public static int GetDefaultTabIndex(Element element)
     {
         var hasPlace = element is HyperlinkElement or SvgAnchorElement or MathMlAnchorElement or ButtonElement or FrameElement or InlineFrameElement
@@ -39,7 +40,8 @@ internal static class FocusRules
             : null;
     }
 
-    // Moves the focus into a dialog box that just opened. If nothing inside can have it, the dialog box itself gets it.
+    // Moves the focus into a dialog box that just opened. If nothing inside can have it, the dialog
+    // box itself gets it.
     public static void EnterDialog(DialogElement dialog)
     {
         var target = dialog.HasAutofocus
@@ -66,7 +68,8 @@ internal static class FocusRules
         }
     }
 
-    // The element with the "autofocus" attribute comes first, and then the first one that can have the focus.
+    // The element with the "autofocus" attribute comes first, and then the first one that can have
+    // the focus.
     private static Element? FindInside(Element element, bool needsAutofocus)
     {
         ContainerNode root = element;
@@ -127,7 +130,8 @@ internal static class FocusRules
         };
     }
 
-    // Whether the user cannot work with the element, because of an attribute or because a dialog box is in front of it.
+    // Whether the user cannot work with the element, because of an attribute or because a dialog
+    // box is in front of it.
     private static bool IsInert(Element element)
     {
         var modalDialog = element.Document.OpenElements.ModalDialog;

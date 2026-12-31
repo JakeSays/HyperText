@@ -1,9 +1,11 @@
-// CodeGenerator produced this file from html.idl and ElementClasses.txt. Change them and run the tool again.
+// CodeGenerator produced this file from html.idl and ElementClasses.txt. Change them and run the
+// tool again.
 
 namespace HyperText.Dom.Elements;
 
 /// <summary>
-/// An HTML template. Its contents are outside of the tree, so they are neither displayed nor found by a search.
+/// An HTML template. Its contents are outside of the tree, so they are neither displayed nor found
+/// by a search.
 /// </summary>
 public sealed partial class TemplateElement : HtmlElement
 {
@@ -15,8 +17,8 @@ public sealed partial class TemplateElement : HtmlElement
     }
 
     /// <summary>
-    /// The keyword in the <c>shadowrootmode</c> attribute: <c>open</c> or <c>closed</c>. This is an empty string if the
-    /// attribute is missing or has another value.
+    /// The keyword in the <c>shadowrootmode</c> attribute: <c>open</c> or <c>closed</c>. This is an
+    /// empty string if the attribute is missing or has another value.
     /// </summary>
     public string ShadowRootMode
     {
@@ -39,8 +41,8 @@ public sealed partial class TemplateElement : HtmlElement
     }
 
     /// <summary>
-    /// The keyword in the <c>shadowrootslotassignment</c> attribute: <c>named</c> or <c>manual</c>. This is
-    /// <c>named</c> if the attribute is missing or has another value.
+    /// The keyword in the <c>shadowrootslotassignment</c> attribute: <c>named</c> or <c>manual</c>.
+    /// This is <c>named</c> if the attribute is missing or has another value.
     /// </summary>
     public string ShadowRootSlotAssignment
     {

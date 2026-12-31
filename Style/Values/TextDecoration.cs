@@ -5,7 +5,8 @@ using HyperText.Css.Values;
 
 namespace HyperText.Style.Values;
 
-// The lines that an element draws at its text. Descendants show them too, with the color and the style of this element.
+// The lines that an element draws at its text. Descendants show them too, with the color and the
+// style of this element.
 internal sealed class TextDecoration
 {
     public StyleTextLines Lines { get; }
@@ -20,7 +21,8 @@ internal sealed class TextDecoration
 
     public StyleLength UnderlineOffset { get; }
 
-    // How much shorter the line is than the text at its start and at its end. Either both are the keyword "auto" or none of them.
+    // How much shorter the line is than the text at its start and at its end. Either both are the
+    // keyword "auto" or none of them.
     public StyleLength StartInset { get; }
 
     public StyleLength EndInset { get; }
@@ -64,7 +66,8 @@ internal sealed class TextDecoration
         }
     }
 
-    // How much shorter a line is at both ends with the keyword "auto". The lines of two words beside each other do not touch then.
+    // How much shorter a line is at both ends with the keyword "auto". The lines of two words
+    // beside each other do not touch then.
     public static float FindAutomaticInset(float thickness)
     {
         const float Minimum = 1;

@@ -12,7 +12,8 @@ namespace HyperText.Layout.Styles;
 // Some styles of the body stand for the whole page: its direction, its overflow and its background.
 internal static class PropagatedStyles
 {
-    // The body if its styles count for the page, or null. The property "contain" on it or on the root element prevents this.
+    // The body if its styles count for the page, or null. The property "contain" on it or on the
+    // root element prevents this.
     public static Element? FindBody(Document document)
     {
         return document.DocumentElement is HtmlElement { Tag: HtmlTag.Html } root

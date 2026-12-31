@@ -4,8 +4,8 @@ using HyperText.Css.Values;
 
 namespace HyperText.Css.Shapes;
 
-// A rectangle with the places of its edges, such as "rect(10px 50px 60px auto)". All of them relate to the corner at the top
-// left.
+// A rectangle with the places of its edges, such as "rect(10px 50px 60px auto)". All of them relate
+// to the corner at the top left.
 internal sealed class CssEdgeRectValue : CssValue
 {
     private readonly CssValue _top;

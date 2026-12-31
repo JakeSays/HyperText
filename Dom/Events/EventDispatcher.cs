@@ -9,7 +9,8 @@ internal static class EventDispatcher
     // The result is false if a listener prevented the default action.
     public static bool Dispatch(Event dispatchedEvent, EventTarget target)
     {
-        // Only a node has a document that can report errors. For other targets, the caller gets the first one.
+        // Only a node has a document that can report errors. For other targets, the caller gets the
+        // first one.
         var errors = new ErrorCollector((target as Node)?.Document.Microtasks.ErrorHandler);
         var builder = new EventPathBuilder(dispatchedEvent, target);
         var path = builder.Build();
@@ -134,7 +135,8 @@ internal static class EventDispatcher
         }
     }
 
-    // The result tells whether there is any listener for the type, even if it is for the other direction.
+    // The result is true if there is any listener for the type, even if it is for the other
+    // direction.
     private static bool CallListeners(
         Event dispatchedEvent,
         EventListenerList list,
@@ -174,7 +176,8 @@ internal static class EventDispatcher
         return isFound;
     }
 
-    // The types from before these events became a standard. They only count where nobody listens to the new name.
+    // The types from before these events became a standard. They only count where nobody listens to
+    // the new name.
     private static string? GetLegacyType(string type)
     {
         return type switch

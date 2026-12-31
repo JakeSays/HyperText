@@ -34,7 +34,8 @@ internal sealed partial class CssValueReader
         return ReadKeyword(CssValueKeyword.None) ?? (CssValue?)ReadCommaList(() => ReadPositionTactic() ?? ReadPositionArea(false));
     }
 
-    // When the element is invisible. The words can be in any order in the source, but not in the value.
+    // When the element is invisible. The words can be in any order in the source, but not in the
+    // value.
     private CssValue? ReadPositionVisibility()
     {
         if (ReadKeyword(CssValueKeyword.Always) is { } always)
@@ -247,7 +248,8 @@ internal sealed partial class CssValueReader
         }
     }
 
-    // The words of an area belong to a direction. Two of them have to be for different directions of the same system.
+    // The words of an area belong to a direction. Two of them have to be for different directions
+    // of the same system.
     private enum AreaKind : byte
     {
         None,

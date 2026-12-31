@@ -10,7 +10,8 @@ public sealed class SuggestionTests
 {
     private const int Count = 5;
 
-    // The built-in dictionary is large, so all tests share the checker. Several threads can use it for suggestions.
+    // The built-in dictionary is large, so all tests share the checker. Several threads can use it
+    // for suggestions.
     private static readonly SpellChecker English = SpellChecker.Create(["en-US"], [], null)!;
 
     [Theory]

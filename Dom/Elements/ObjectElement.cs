@@ -6,7 +6,8 @@ public sealed partial class ObjectElement
 {
     private const string Spaces = " \t\n\f\r";
 
-    // Whether the tag contains something for programs that cannot display the file. Settings and spaces do not count.
+    // Whether the tag contains something for programs that cannot display the file. Settings and
+    // spaces do not count.
     internal bool HasFallbackContent
     {
         get

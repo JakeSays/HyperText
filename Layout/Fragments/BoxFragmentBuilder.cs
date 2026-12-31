@@ -33,8 +33,9 @@ internal sealed class BoxFragmentBuilder : FragmentBuilder
     private readonly LogicalSides _scrollableSides;
     private LogicalRect? _contentArea;
 
-    // The area with the whole content except for absolute boxes, together with its margins. At least this area is reachable for the user. The value is null if the box is
-    // empty, or if nobody can scroll in it.
+    // The area with the whole content except for absolute boxes, together with its margins. At
+    // least this area is reachable for the user. The value is null if the box is empty, or if
+    // nobody can scroll in it.
     public LogicalRect? ContentArea => _scrollableSides is not LogicalSides.None && AbsoluteAreas is { } areas
         ? areas.GetGridArea()
         : _contentArea;
@@ -54,13 +55,16 @@ internal sealed class BoxFragmentBuilder : FragmentBuilder
     // Everything around the content
     public BoxStrut Edges => Border + Padding + ScrollbarRoom;
 
-    // The same for the content of this fragment. After a break, the edge at the start is on another page.
+    // The same for the content of this fragment. After a break, the edge at the start is on another
+    // page.
     public BoxStrut ContentEdges { get; private set; }
 
-    // The borders and paddings of all fragments together. With "box-decoration-break: clone", each of them has its own.
+    // The borders and paddings of all fragments together. With "box-decoration-break: clone", each
+    // of them has its own.
     public BoxStrut TotalBorderPadding { get; set; }
 
-    // What the layout finds out about breaks, or null if the box cannot break. On the screen, this is the case outside of columns.
+    // What the layout finds out about breaks, or null if the box cannot break. On the screen, this
+    // is the case outside of columns.
     public BreakBuilder? Breaks { get; }
 
     // Which part of the box the fragment is, after the end of the layout.
@@ -96,13 +100,16 @@ internal sealed class BoxFragmentBuilder : FragmentBuilder
 
     public TableParts? Table { get; set; }
 
-    // Whether the box is a part of a table that the style hides, so its content is not visible either.
+    // Whether the box is a part of a table that the style hides, so its content is not visible
+    // either.
     public bool IsHidden { get; set; }
 
-    // The areas for absolute boxes in a grid, or null for all other boxes. There, each of them relates to the whole box.
+    // The areas for absolute boxes in a grid, or null for all other boxes. There, each of them
+    // relates to the whole box.
     public AbsoluteAreas? AbsoluteAreas { get; set; }
 
-    // The gaps between the items of a grid or of a flexbox, or null if the style does not contain rules for them.
+    // The gaps between the items of a grid or of a flexbox, or null if the style does not contain
+    // rules for them.
     public GapGeometry? Gaps { get; set; }
 
     // What the painter draws for a part of a formula, or null for all other boxes
@@ -111,7 +118,8 @@ internal sealed class BoxFragmentBuilder : FragmentBuilder
     // The marker of a list item as long as the line for it is not known
     public LayoutListMarker? ListMarker { get; set; }
 
-    // The absolute boxes on paper that relate to this box, or null if there are none. Their layout has to wait for the last page.
+    // The absolute boxes on paper that relate to this box, or null if there are none. Their layout
+    // has to wait for the last page.
     public List<OutOfFlowBox>? PostponedBoxes { get; set; }
 
     public List<LogicalChild> Children => _children;
@@ -131,14 +139,15 @@ internal sealed class BoxFragmentBuilder : FragmentBuilder
             || box.Style.LogicalMaxHeight.HasStretch
             || (Space.IsOrthogonalRoot && HasVariableWidth);
 
-    // The box whose style decides about the height. In Chromium, columns are fragments of the element itself, so it ignores that their content
-    // can depend on this height. The place of the content is a different one in some cases if we do not.
+    // The box whose style decides about the height. In Chromium, columns are fragments of the
+    // element itself, so it ignores that their content can depend on this height. The place of the
+    // content is a different one in some cases if we do not.
     private LayoutBox? SizedBox => Box is LayoutBlock { IsColumnContent: true, Parent: LayoutBox container }
         ? container
         : Box;
 
-    // The length of vertical lines is a height for a container with horizontal ones, and with "auto" it depends on the height of the
-    // container.
+    // The length of vertical lines is a height for a container with horizontal ones, and with
+    // "auto" it depends on the height of the container.
     private bool HasVariableWidth => Style.LogicalWidth.HasAuto
         || Style.LogicalWidth.HasFitContent
         || Style.LogicalWidth.HasPercentageOrStretch
@@ -229,7 +238,8 @@ internal sealed class BoxFragmentBuilder : FragmentBuilder
         }
     }
 
-    // Collects the breaks in a child. A line that only consists of a block has the breaks of this block.
+    // Collects the breaks in a child. A line that only consists of a block has the breaks of this
+    // block.
     private void AddBreaks(LayoutResult result, LogicalOffset offset)
     {
         var breaks = Breaks!;
@@ -270,7 +280,8 @@ internal sealed class BoxFragmentBuilder : FragmentBuilder
             offset.Block - result.AnnotationOffset + ChildBreaks.GetBlockSize(result, Direction));
         breaks.IsBlockSizeClamped |= fragmentainer.RequiresContentBeforeBreaking && result.Breaks is { IsBlockSizeClamped: true };
 
-        // Floating boxes and content that hangs over the end of a box do not hold up the content after them.
+        // Floating boxes and content that hangs over the end of a box do not hold up the content
+        // after them.
         var token = result.FindBlockToken();
         var box = result.Fragment is BoxFragment
             ? result.Fragment.Node as LayoutBox
@@ -314,7 +325,8 @@ internal sealed class BoxFragmentBuilder : FragmentBuilder
         }
     }
 
-    // Content that cannot break, such as a high picture, continues on the next page. Nothing else must be at the same place there.
+    // Content that cannot break, such as a high picture, continues on the next page. Nothing else
+    // must be at the same place there.
     private void ReserveOverflow(LayoutResult result, LogicalOffset offset)
     {
         var fragment = result.Fragment;
@@ -337,7 +349,8 @@ internal sealed class BoxFragmentBuilder : FragmentBuilder
         AddChild(child, offset, _childAvailableSize);
     }
 
-    // Adds lines from an earlier layout. Together they are as wide as the block, but the user can only scroll to the end of the longest one.
+    // Adds lines from an earlier layout. Together they are as wide as the block, but the user can
+    // only scroll to the end of the longest one.
     public void AddLines(LineGroupFragment fragment, LineGroup lines, LayoutUnit blockOffset)
     {
         var offset = new LogicalOffset(LayoutUnit.Zero, blockOffset);
@@ -381,7 +394,8 @@ internal sealed class BoxFragmentBuilder : FragmentBuilder
         _children.Add(link);
     }
 
-    // Enlarges the area of the content by a child with its margins. The offset does not contain the distance for "position: relative".
+    // Enlarges the area of the content by a child with its margins. The offset does not contain the
+    // distance for "position: relative".
     private void AddToContentArea(Fragment child, LogicalOffset offset, MarginStrut endMargins, bool isSelfCollapsing)
     {
         if (_scrollableSides is LogicalSides.None || child is BoxFragment { Node.IsAbsolute: true })
@@ -405,7 +419,8 @@ internal sealed class BoxFragmentBuilder : FragmentBuilder
         _contentArea = _contentArea?.Unite(area) ?? area;
     }
 
-    // A negative margin makes the content smaller, but only on the side that the user can scroll to.
+    // A negative margin makes the content smaller, but only on the side that the user can scroll
+    // to.
     private static BoxStrut LimitMargins(BoxStrut margins, LogicalSize size, LogicalSides scrollableSides)
     {
         return new BoxStrut(
@@ -458,7 +473,8 @@ internal sealed class BoxFragmentBuilder : FragmentBuilder
     {
         if (HasOutOfFlowCandidates && Node is LayoutInline { ContainsAbsoluteBoxes: true } inline)
         {
-            // Absolute boxes in a positioned inline element relate to the element, not to the block around it.
+            // Absolute boxes in a positioned inline element relate to the element, not to the block
+            // around it.
             for (var i = 0; i < OutOfFlowCandidates.Count; i++)
             {
                 if (OutOfFlowCandidates[i] is { InlineContainer: null } candidate && (inline.ContainsFixedBoxes || !candidate.Box.Style.IsFixed))
@@ -485,7 +501,8 @@ internal sealed class BoxFragmentBuilder : FragmentBuilder
 
         if (breaks.PreviousToken is { IsAtBlockEnd: true })
         {
-            // Only the content that hangs over the end is here. The margin after the box is on an earlier page.
+            // Only the content that hangs over the end is here. The margin after the box is on an
+            // earlier page.
             EndMarginStrut = default;
         }
 
@@ -517,7 +534,8 @@ internal sealed class BoxFragmentBuilder : FragmentBuilder
         return new FragmentPart(breaks, token);
     }
 
-    // Columns should become high enough for all of a box with "break-inside: avoid" at once, and not grow by one line after the other.
+    // Columns should become high enough for all of a box with "break-inside: avoid" at once, and
+    // not grow by one line after the other.
     private void ReportShortageOfWholeBox(BreakBuilder breaks)
     {
         if (Space.Fragmentainer is not { IsBalanced: true, IsInsideBreakAvoid: false, HasKnownSize: true } column

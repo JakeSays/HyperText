@@ -41,7 +41,8 @@ internal sealed class ViewerWindow
         _window = new Window { Width = Width, Height = Height, Content = grid };
     }
 
-    // Displays a message and runs a test with it. The lines are 20 pixels high, and the text starts at the edge of the control.
+    // Displays a message and runs a test with it. The lines are 20 pixels high, and the text starts
+    // at the edge of the control.
     public static Task Run(string markup, Func<ViewerWindow, Task> test)
     {
         const string Style = "<!DOCTYPE html><style>body { margin: 0; font-size: 14px; line-height: 20px }</style>";
@@ -122,14 +123,16 @@ internal sealed class ViewerWindow
         Dispatcher.UIThread.RunJobs();
     }
 
-    // Moves the mouse while its button is down. This drags the selection if the user has pressed that.
+    // Moves the mouse while its button is down. This drags the selection if the user has pressed
+    // that.
     public void DragMouse(double x, double y, KeyModifiers modifiers = KeyModifiers.None)
     {
         _window.MouseMove(Viewer.TranslatePoint(new Point(x, y), _window)!.Value, RawInputModifiers.LeftMouseButton | (RawInputModifiers)modifiers);
         Dispatcher.UIThread.RunJobs();
     }
 
-    // The point is relative to the viewer. A positive number of steps moves the message toward its end.
+    // The point is relative to the viewer. A positive number of steps moves the message toward its
+    // end.
     public void TurnWheel(double x, double y, double steps, KeyModifiers modifiers = KeyModifiers.None)
     {
         _window.MouseWheel(Viewer.TranslatePoint(new Point(x, y), _window)!.Value, new Vector(0, -steps), (RawInputModifiers)modifiers);
@@ -150,7 +153,8 @@ internal sealed class ViewerWindow
         Dispatcher.UIThread.RunJobs();
     }
 
-    // Drags something from outside over the viewer. The result tells what would happen to it at this place.
+    // Drags something from outside over the viewer. The result is the effect of dropping it at this
+    // place.
     public DragDropEffects Drag(double x, double y, IDataTransfer data, DragDropEffects effects = DragDropEffects.Copy)
     {
         return SendDrag(x, y, RawDragEventType.DragOver, data, effects);

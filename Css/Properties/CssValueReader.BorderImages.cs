@@ -71,8 +71,8 @@ internal sealed partial class CssValueReader
         return ReadBorderImage(true);
     }
 
-    // The image of a box in a mirror at one of its sides. As in Chromium, a document cannot use the word "none", although it is the
-    // initial value.
+    // The image of a box in a mirror at one of its sides. As in Chromium, a document cannot use the
+    // word "none", although it is the initial value.
     private CssValue? ReadReflection()
     {
         if (_mode is CssValueMode.BuiltIn && ReadKeyword(CssValueKeyword.None) is { } none)

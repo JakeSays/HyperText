@@ -3,7 +3,8 @@ using HyperText.Layout.Positions;
 
 namespace HyperText.Controls.Fields;
 
-// A selection that the user makes with the mouse in a text field. After a double click, it grows by whole words.
+// A selection that the user makes with the mouse in a text field. After a double click, it grows by
+// whole words.
 internal sealed class FieldDrag
 {
     private readonly FieldEditor _editor;

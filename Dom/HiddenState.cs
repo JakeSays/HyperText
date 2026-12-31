@@ -9,6 +9,8 @@ public enum HiddenState
     /// <summary>The element is not displayed.</summary>
     Hidden,
 
-    /// <summary>The element is not displayed until a search in the page or a link leads to it.</summary>
+    /// <summary>
+    /// The element is not displayed until a search in the page or a link leads to it.
+    /// </summary>
     UntilFound,
 }

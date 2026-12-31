@@ -8,7 +8,8 @@ using InputElement = HyperText.Dom.Elements.InputElement;
 
 namespace HyperText.Controls.Tests.Viewer;
 
-// The parts of fields that react to the mouse: the button of a slider, the small buttons in text fields, and suggestions
+// The parts of fields that react to the mouse: the button of a slider, the small buttons in text
+// fields, and suggestions
 public sealed class FieldPartTests
 {
     // Where the middle of a slider's button is at both ends
@@ -75,7 +76,8 @@ public sealed class FieldPartTests
         });
     }
 
-    // The theme draws a field in darker colors under the mouse, but only if the user can fill it out.
+    // The theme draws a field in darker colors under the mouse, but only if the user can fill it
+    // out.
     [Fact]
     public Task FieldsReactToMouse()
     {

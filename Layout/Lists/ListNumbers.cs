@@ -15,7 +15,8 @@ namespace HyperText.Layout.Lists;
 // The numbers of list items, while the tree builder goes through the document.
 internal sealed class ListNumbers
 {
-    // The number of the last item of each list. The key can also be another element, if its items are not in a list.
+    // The number of the last item of each list. The key can also be another element, if its items
+    // are not in a list.
     private readonly Dictionary<Node, int> _lastNumbers = [];
 
     // The elements between a list and its items
@@ -39,7 +40,8 @@ internal sealed class ListNumbers
         return GetStep(FindList(item));
     }
 
-    // The number of the next item. The caller has to do this for every item in the order of the document.
+    // The number of the next item. The caller has to do this for every item in the order of the
+    // document.
     public int AddItem(Element item, ComputedStyle style)
     {
         return AddItem(item.GetComposedParent(), FindList(item), item, style);
@@ -54,7 +56,8 @@ internal sealed class ListNumbers
         return AddItem(element, list, null, style);
     }
 
-    // Whether an element contains items of a list outside of it. Their numbers depend on the items before the element.
+    // Whether an element contains items of a list outside of it. Their numbers depend on the items
+    // before the element.
     public bool ContainsOuterItems(Element element)
     {
         return _itemContainers.Contains(element);

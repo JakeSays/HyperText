@@ -14,12 +14,13 @@ namespace HyperText.Parsing;
 /// <summary>Removes unwanted elements, attributes and other parts while markup is parsed.</summary>
 /// <remarks>
 /// <para>
-/// This is the sanitizer of the HTML Standard. Use it through <see cref="HtmlParserOptions" />. The methods that change
-/// the rules return false if the rules already had that effect.
+/// This is the sanitizer of the HTML Standard. Use it through <see cref="HtmlParserOptions" />. The
+/// methods that change the rules return false if the rules already had that effect.
 /// </para>
 /// <para>
-/// A sanitizer removes exactly what its rules exclude. For markup from a source that is not trusted, call
-/// <see cref="RemoveUnsafe" /> after the last change, or use the default rules, which are safe.
+/// A sanitizer removes exactly what its rules exclude. For markup from a source that is not
+/// trusted, call <see cref="RemoveUnsafe" /> after the last change, or use the default rules, which
+/// are safe.
 /// </para>
 /// </remarks>
 public sealed partial class HtmlSanitizer
@@ -43,7 +44,7 @@ public sealed partial class HtmlSanitizer
     private readonly Dictionary<ElementName, HashSet<AttributeName>> _removedAttributesPerElement = [];
 
     private bool _keepsComments;
-    private bool _keepsJavaScriptAddresses;
+    private bool _keepsJavaScriptUris;
 
     // Null if there is a list of removed attributes, because every other attribute stays then.
     private bool? _keepsDataAttributes;
@@ -73,8 +74,9 @@ public sealed partial class HtmlSanitizer
     }
 
     /// <summary>
-    /// Creates a sanitizer with the default rules of the standard. They keep text with its structure and links, and remove
-    /// scripts, styles, images, forms, comments and everything that can load another page.
+    /// Creates a sanitizer with the default rules of the standard. They keep text with its
+    /// structure and links, and remove scripts, styles, images, forms, comments and everything that
+    /// can load another page.
     /// </summary>
     public HtmlSanitizer()
         : this(SanitizerPresets.Default, false)
@@ -115,7 +117,7 @@ public sealed partial class HtmlSanitizer
         }
 
         _keepsComments = configuration.KeepsComments ?? keepsUnspecified;
-        _keepsJavaScriptAddresses = configuration.KeepsJavaScriptAddresses ?? keepsUnspecified;
+        _keepsJavaScriptUris = configuration.KeepsJavaScriptUris ?? keepsUnspecified;
         _keepsDataAttributes = _allowedAttributes is null
             ? configuration.KeepsDataAttributes
             : configuration.KeepsDataAttributes ?? keepsUnspecified;
@@ -124,12 +126,13 @@ public sealed partial class HtmlSanitizer
     /// <summary>Creates a sanitizer with other rules.</summary>
     /// <param name="configuration">The rules.</param>
     /// <param name="keepsUnspecified">
-    /// Whether comments, <c>data-</c> attributes, processing instructions and <c>javascript:</c> addresses stay if the
-    /// configuration does not specify them. Elements and attributes always stay then.
+    /// Whether comments, <c>data-</c> attributes, processing instructions and <c>javascript:</c>
+    /// URIs stay if the configuration does not specify them. Elements and attributes always stay
+    /// then.
     /// </param>
     /// <returns>
-    /// The sanitizer, or null if the configuration contradicts itself, for example because the same element is allowed and
-    /// removed.
+    /// The sanitizer, or null if the configuration contradicts itself, for example because the same
+    /// element is allowed and removed.
     /// </returns>
     public static HtmlSanitizer? Create(HtmlSanitizerConfiguration configuration, bool keepsUnspecified)
     {
@@ -145,7 +148,9 @@ public sealed partial class HtmlSanitizer
     }
 
     /// <summary>Lists the current rules.</summary>
-    /// <returns>A configuration in which everything is specified, with all lists in alphabetical order.</returns>
+    /// <returns>
+    /// A configuration in which everything is specified, with all lists in alphabetical order.
+    /// </returns>
     public HtmlSanitizerConfiguration GetConfiguration()
     {
         return new HtmlSanitizerConfiguration(
@@ -158,7 +163,7 @@ public sealed partial class HtmlSanitizer
             Sort(_removedInstructions),
             _keepsComments,
             _keepsDataAttributes,
-            _keepsJavaScriptAddresses);
+            _keepsJavaScriptUris);
     }
 
     /// <summary>Creates a sanitizer with the same rules.</summary>
@@ -180,8 +185,9 @@ public sealed partial class HtmlSanitizer
     /// <summary>Keeps an element, with rules of its own for its attributes.</summary>
     /// <param name="element">The element and its attributes.</param>
     /// <returns>
-    /// True if the rules changed. The result is always false if the sanitizer has a list of removed elements and the
-    /// element has attribute rules, because only a list of allowed elements can store them.
+    /// True if the rules changed. The result is always false if the sanitizer has a list of removed
+    /// elements and the element has attribute rules, because only a list of allowed elements can
+    /// store them.
     /// </returns>
     public bool AllowElement(SanitizerElement element)
     {
@@ -241,8 +247,8 @@ public sealed partial class HtmlSanitizer
 
     /// <summary>Removes an element while its content stays.</summary>
     /// <param name="name">
-    /// The name of the element. The rules do not change for <c>html</c>, <c>svg</c> and <c>math</c>, because their content
-    /// makes sense only inside of them.
+    /// The name of the element. The rules do not change for <c>html</c>, <c>svg</c> and
+    /// <c>math</c>, because their content makes sense only inside of them.
     /// </param>
     /// <returns>True if the rules changed.</returns>
     public bool ReplaceElement(ElementName name)
@@ -306,7 +312,9 @@ public sealed partial class HtmlSanitizer
     }
 
     /// <summary>Keeps the processing instructions with a target.</summary>
-    /// <param name="target">The word directly after the question mark. Upper and lower case are different.</param>
+    /// <param name="target">
+    /// The word directly after the question mark. Upper and lower case are different.
+    /// </param>
     /// <returns>True if the rules changed.</returns>
     public bool AllowInstruction(string target)
     {
@@ -314,7 +322,9 @@ public sealed partial class HtmlSanitizer
     }
 
     /// <summary>Removes the processing instructions with a target.</summary>
-    /// <param name="target">The word directly after the question mark. Upper and lower case are different.</param>
+    /// <param name="target">
+    /// The word directly after the question mark. Upper and lower case are different.
+    /// </param>
     /// <returns>True if the rules changed.</returns>
     public bool RemoveInstruction(string target)
     {
@@ -331,15 +341,18 @@ public sealed partial class HtmlSanitizer
         return isChanged;
     }
 
-    /// <summary>Changes whether every attribute stays whose name starts with <c>data-</c>.</summary>
+    /// <summary>
+    /// Changes whether every attribute stays whose name starts with <c>data-</c>.
+    /// </summary>
     /// <param name="keepsDataAttributes">The new value.</param>
     /// <returns>
-    /// True if the rules changed. The result is always false if the sanitizer has a list of removed attributes, because
-    /// this value only matters for a list of allowed ones.
+    /// True if the rules changed. The result is always false if the sanitizer has a list of removed
+    /// attributes, because this value only matters for a list of allowed ones.
     /// </returns>
     public bool SetKeepsDataAttributes(bool keepsDataAttributes)
     {
-        // Chromium stores the value in any case, which can lead to rules that contradict each other.
+        // Chromium stores the value in any case, which can lead to rules that contradict each
+        // other.
         if (_allowedAttributes is null || _keepsDataAttributes == keepsDataAttributes)
         {
             return false;
@@ -358,19 +371,21 @@ public sealed partial class HtmlSanitizer
         return true;
     }
 
-    /// <summary>Changes whether links and forms keep addresses that start with <c>javascript:</c>.</summary>
-    /// <param name="keepsJavaScriptAddresses">The new value.</param>
+    /// <summary>
+    /// Changes whether links and forms keep URIs that start with <c>javascript:</c>.
+    /// </summary>
+    /// <param name="keepsJavaScriptUris">The new value.</param>
     /// <returns>True if the rules changed.</returns>
-    public bool SetKeepsJavaScriptAddresses(bool keepsJavaScriptAddresses)
+    public bool SetKeepsJavaScriptUris(bool keepsJavaScriptUris)
     {
-        var isChanged = _keepsJavaScriptAddresses != keepsJavaScriptAddresses;
-        _keepsJavaScriptAddresses = keepsJavaScriptAddresses;
+        var isChanged = _keepsJavaScriptUris != keepsJavaScriptUris;
+        _keepsJavaScriptUris = keepsJavaScriptUris;
         return isChanged;
     }
 
     /// <summary>
-    /// Removes everything that could run a script in a browser: scripts, embedded pages and objects, event attributes and
-    /// <c>javascript:</c> addresses.
+    /// Removes everything that could run a script in a browser: scripts, embedded pages and
+    /// objects, event attributes and <c>javascript:</c> URIs.
     /// </summary>
     /// <returns>True if the rules for elements or attributes changed.</returns>
     public bool RemoveUnsafe()
@@ -386,7 +401,7 @@ public sealed partial class HtmlSanitizer
             isChanged |= RemoveAttribute(name);
         }
 
-        _keepsJavaScriptAddresses = false;
+        _keepsJavaScriptUris = false;
         return isChanged;
     }
 
@@ -423,7 +438,8 @@ public sealed partial class HtmlSanitizer
         return name.Namespace is MarkupNamespace.None && name.LocalName.StartsWith(DataAttributePrefix, StringComparison.Ordinal);
     }
 
-    // Changes the attribute list of one element. The result is false if the new list is equal to the old one.
+    // Changes the attribute list of one element. The result is false if the new list is equal to
+    // the old one.
     private static bool Store(Dictionary<ElementName, HashSet<AttributeName>> attributesPerElement, ElementName name, HashSet<AttributeName>? attributes)
     {
         if (attributes is null)

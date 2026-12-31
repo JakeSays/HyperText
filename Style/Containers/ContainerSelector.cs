@@ -13,7 +13,8 @@ using HyperText.Style.Environment;
 
 namespace HyperText.Style.Containers;
 
-// Selects the element that a condition of "@container" relates to: the closest one with the right name and the right type
+// Selects the element that a condition of "@container" relates to: the closest one with the right
+// name and the right type
 internal sealed class ContainerSelector
 {
     private readonly string? _name;
@@ -39,7 +40,8 @@ internal sealed class ContainerSelector
         return FindTypes(style.Rare.ContainerType);
     }
 
-    // The same for conditions and units. The sizes of shapes do not count, only that of a whole drawing.
+    // The same for conditions and units. The sizes of shapes do not count, only that of a whole
+    // drawing.
     public static ContainerTypes FindTypes(Element element, ComputedStyle style)
     {
         const ContainerTypes Sizes = ContainerTypes.InlineSize | ContainerTypes.BlockSize;

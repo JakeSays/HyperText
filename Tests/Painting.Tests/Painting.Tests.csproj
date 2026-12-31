@@ -13,6 +13,9 @@
     </ItemGroup>
 
     <ItemGroup>
+        <Compile Include="../Fonts.Tests/TestFonts.cs" Link="Fonts/TestFonts.cs" />
+        <Compile Include="../Layout.Tests/AhemFont.cs" Link="Scrolling/AhemFont.cs" />
+        <Compile Include="../Layout.Tests/AhemGlyphFont.cs" Link="Scrolling/AhemGlyphFont.cs" />
         <Compile Include="../Layout.Tests/AhemFontProvider.cs" Link="Scrolling/AhemFontProvider.cs" />
         <Compile Include="../Layout.Tests/AhemFormulaFont.cs" Link="Scrolling/AhemFormulaFont.cs" />
         <Compile Include="../Layout.Tests/ElementPlaces.cs" Link="Scrolling/ElementPlaces.cs" />
@@ -20,5 +23,6 @@
 
     <ItemGroup>
         <None Include="TestData/**" CopyToOutputDirectory="PreserveNewest" />
+        <None Include="../Fonts.Tests/TestData/Fonts/*" Link="TestData/Fonts/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
     </ItemGroup>
 </Project>

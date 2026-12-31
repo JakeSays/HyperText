@@ -2,8 +2,9 @@ using System;
 
 namespace HyperText.Layout.Geometry;
 
-// A position in a formatting context, which is the area where floating boxes affect the lines around them. The position in the
-// line starts at the left side of the lines, whatever the direction of the text.
+// A position in a formatting context, which is the area where floating boxes affect the lines
+// around them. The position in the line starts at the left side of the lines, whatever the
+// direction of the text.
 internal struct FlowOffset : IEquatable<FlowOffset>
 {
     public LayoutUnit Line { get; set; }

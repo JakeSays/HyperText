@@ -26,16 +26,16 @@ public sealed class ImageSourceSelectorTests
     public void FormatDecides(string type, bool supportsAvif, string expected)
     {
         var markup = $"<picture><source type='{type}' srcset='a'><source type='image/png' srcset='b'><img src='c'></picture>";
-        Assert.Equal(expected, FindAddress(markup, supportsAvif));
+        Assert.Equal(expected, FindUri(markup, supportsAvif));
     }
 
     [Fact]
     public void ImageWithoutSuitableSourceStays()
     {
-        Assert.Equal("c", FindAddress("<picture><source type='image/avif' srcset='a'><img src='c'></picture>", false));
+        Assert.Equal("c", FindUri("<picture><source type='image/avif' srcset='a'><img src='c'></picture>", false));
 
         // If the type is missing, the source could have any format.
-        Assert.Equal("a", FindAddress("<picture><source srcset='a'><img src='c'></picture>", false));
+        Assert.Equal("a", FindUri("<picture><source srcset='a'><img src='c'></picture>", false));
     }
 
     // Only an image that is loaded later can choose its file by the width in the layout.
@@ -49,7 +49,7 @@ public sealed class ImageSourceSelectorTests
     [InlineData("<img loading=lazy sizes=auto src=a>", false, "a", "a")]
     [InlineData("<picture><source srcset='a 100w, b 300w'><img loading=lazy sizes=auto></picture>", true, "a", "b")]
     [InlineData("<picture><source sizes=20px srcset='a 100w, b 300w'><img loading=lazy sizes=auto></picture>", false, "a", "a")]
-    public void WidthInLayoutDecides(string markup, bool needsWidth, string addressForSmallImage, string addressForLargeImage)
+    public void WidthInLayoutDecides(string markup, bool needsWidth, string uriForSmallImage, string uriForLargeImage)
     {
         const float SmallWidth = 50;
         const float LargeWidth = 200;
@@ -57,11 +57,11 @@ public sealed class ImageSourceSelectorTests
         var selector = CreateSelector(false);
 
         Assert.Equal(needsWidth, selector.NeedsLayoutWidth(image));
-        Assert.Equal(addressForSmallImage, selector.FindSource(image, SmallWidth)?.Address);
-        Assert.Equal(addressForLargeImage, selector.FindSource(image, LargeWidth)?.Address);
+        Assert.Equal(uriForSmallImage, selector.FindSource(image, SmallWidth)?.Uri);
+        Assert.Equal(uriForLargeImage, selector.FindSource(image, LargeWidth)?.Uri);
     }
 
-    // Each line contains an image and the address that Chrome chooses.
+    // Each line contains an image and the URI that Chrome chooses.
     [Fact]
     public void ChoiceIsThatOfChrome()
     {
@@ -69,19 +69,19 @@ public sealed class ImageSourceSelectorTests
         foreach (var line in File.ReadLines(Path.Combine(AppContext.BaseDirectory, "TestData", "ImageSources.txt")))
         {
             var fields = line.Split('\t');
-            var address = FindAddress(fields[0], true) ?? "";
-            if (address != fields[1])
+            var uri = FindUri(fields[0], true) ?? "";
+            if (uri != fields[1])
             {
-                differences.Add($"{fields[0]} | {fields[1]} | {address}");
+                differences.Add($"{fields[0]} | {fields[1]} | {uri}");
             }
         }
 
         Assert.Empty(differences);
     }
 
-    private static string? FindAddress(string markup, bool supportsAvif)
+    private static string? FindUri(string markup, bool supportsAvif)
     {
-        return CreateSelector(supportsAvif).FindSource(Parse(markup).QuerySelector("img")!)?.Address;
+        return CreateSelector(supportsAvif).FindSource(Parse(markup).QuerySelector("img")!)?.Uri;
     }
 
     private static Document Parse(string markup)

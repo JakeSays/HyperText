@@ -5,8 +5,9 @@ using Xunit;
 
 namespace HyperText.Layout.Tests;
 
-// Elements can be nested so deeply that the stack of the thread is too small. The innermost boxes are empty then. Which box this is depends on the size
-// of the stack, so each test tries out many sizes.
+// Elements can be nested so deeply that the stack of the thread is too small. The innermost boxes
+// are empty then. Which box this is depends on the size of the stack, so each test tries out many
+// sizes.
 public sealed class DeepNestingTests
 {
     private const int Depth = 200;

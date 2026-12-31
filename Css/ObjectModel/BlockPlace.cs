@@ -29,6 +29,7 @@ internal abstract class BlockPlace
     // The content of an empty block that gets its first declaration
     public abstract string CreateContent(string declaration);
 
-    // Changes the text. The result is false if the block does not belong to a style sheet anymore, or if the change would affect other rules.
+    // Changes the text. The result is false if the block does not belong to a style sheet anymore,
+    // or if the change would affect other rules.
     public abstract bool Change(TextEdits edits, bool isEmpty);
 }

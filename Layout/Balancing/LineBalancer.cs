@@ -13,8 +13,9 @@ using HyperText.Layout.Inline;
 
 namespace HyperText.Layout.Balancing;
 
-// Decides about the ends of the lines in a block with "text-wrap: balance" or "text-wrap: pretty". The former is for headings: all lines have about the
-// same length. The latter only avoids a single word in the last line, and looks at the last lines of each paragraph.
+// Decides about the ends of the lines in a block with "text-wrap: balance" or "text-wrap: pretty".
+// The former is for headings: all lines have about the same length. The latter only avoids a single
+// word in the last line, and looks at the last lines of each paragraph.
 internal sealed class LineBalancer
 {
     // Longer texts would need too much time. They have the usual lines.
@@ -31,14 +32,16 @@ internal sealed class LineBalancer
     // The usual lines from the next one on
     private readonly List<LineInfo> _lines = [];
 
-    // The best ends of the lines from the given start on. The list is empty if the usual lines are good enough.
+    // The best ends of the lines from the given start on. The list is empty if the usual lines are
+    // good enough.
     private readonly List<LineEnd> _ends = [];
     private InlinePosition _endsStart;
 
     // The width of all lines in the block, or null
     private LayoutUnit? _width;
 
-    // Whether the rest of the paragraph has its usual lines, because there is not anything to improve.
+    // Whether the rest of the paragraph has its usual lines, because there is not anything to
+    // improve.
     private bool _isSuspended;
 
     // Whether the line that is in progress changed this state.
@@ -53,7 +56,8 @@ internal sealed class LineBalancer
         _content = content;
         _isBalanced = isBalanced;
 
-        // The width of a tab depends on the text before it, and the first line possibly has another font than the others.
+        // The width of a tab depends on the text before it, and the first line possibly has another
+        // font than the others.
         _allowsScores = content is { HasInitialLetter: false, HasRuby: false, FirstLine: null }
             && !content.Items.Exists(item => item.Kind is InlineItemKind.Control && content.Text[item.Start] == '\t');
         _allowsWidth = !content.HasInitialLetter
@@ -71,7 +75,8 @@ internal sealed class LineBalancer
         };
     }
 
-    // Looks ahead from the start of a line. The areas from the given one on are where the line can be.
+    // Looks ahead from the start of a line. The areas from the given one on are where the line can
+    // be.
     public void Prepare(
         ConstraintSpace space,
         List<FreeArea> areas,
@@ -114,7 +119,8 @@ internal sealed class LineBalancer
         }
     }
 
-    // The line at the given start, if it is known already. The next line follows it in the list then.
+    // The line at the given start, if it is known already. The next line follows it in the list
+    // then.
     public LineInfo? DequeueLine(LineContinuation? start)
     {
         if (_lines.Count == 0)
@@ -133,7 +139,7 @@ internal sealed class LineBalancer
         return line;
     }
 
-    // Tells the object that breaks the line where the line has to end.
+    // Passes the end of the line to the object that breaks it.
     public void SetEnd(LineBreaker breaker, LineContinuation? start)
     {
         if (_width is { } width)
@@ -171,7 +177,8 @@ internal sealed class LineBalancer
         return line.IsLastLine || line.HasForcedBreak;
     }
 
-    // Whether the usual lines have an obvious flaw: a single short word in the last one, or two lines with hyphens before it.
+    // Whether the usual lines have an obvious flaw: a single short word in the last one, or two
+    // lines with hyphens before it.
     private static bool HasFlaw(List<LineInfo> lines, LineBreaker breaker)
     {
         const int ShortLineFactor = 3;
@@ -199,8 +206,8 @@ internal sealed class LineBalancer
         _isPrepared = false;
     }
 
-    // Finds the end of the line that starts at the given place. The line before can end after the last character of an item, which is the same place as
-    // the start of the next item.
+    // Finds the end of the line that starts at the given place. The line before can end after the
+    // last character of an item, which is the same place as the start of the next item.
     private LineEnd? FindEnd(InlinePosition start)
     {
         LineEnd? result = null;
@@ -250,8 +257,8 @@ internal sealed class LineBalancer
         }
     }
 
-    // Creates the usual lines up to the end of the paragraph. The result is the object for the last of them, or null if the end is too far away, or if the
-    // content is not suitable.
+    // Creates the usual lines up to the end of the paragraph. The result is the object for the last
+    // of them, or null if the end is too far away, or if the content is not suitable.
     private LineBreaker? CreateLines(ConstraintSpace space, ParagraphWidths widths, LeadingFloats leadingFloats, LineContinuation? start, ExclusionSpace exclusionSpace)
     {
         var next = _lines.Count > 0
@@ -297,7 +304,8 @@ internal sealed class LineBalancer
         }
     }
 
-    // Whether the first line would not have any content beside the floating boxes at its start, or not even all of these boxes.
+    // Whether the first line would not have any content beside the floating boxes at its start, or
+    // not even all of these boxes.
     private static bool LeavesFloats(LineInfo line, LeadingFloats leadingFloats, ParagraphWidths widths, LineEnd end)
     {
         if (leadingFloats.Floats.Count == 0 && !widths.HasFloats)

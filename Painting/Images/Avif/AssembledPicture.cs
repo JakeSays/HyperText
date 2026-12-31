@@ -1,4 +1,5 @@
 using System;
+using HyperText.Layout.Images.Avif;
 
 namespace HyperText.Painting.Images.Avif;
 
@@ -25,7 +26,8 @@ internal sealed class AssembledPicture : YuvPicture
         _planes[plane]?.AsSpan().Fill(value);
     }
 
-    // Copies a tile to its place. The result is false if the samples of the tile have another format.
+    // Copies a tile to its place. The result is false if the samples of the tile have another
+    // format.
     public bool Add(YuvPicture tile, int left, int top)
     {
         if (tile.Depth != Depth || tile.Layout != Layout)

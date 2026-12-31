@@ -11,7 +11,8 @@ using HyperText.Layout.Inline;
 
 namespace HyperText.Layout.Fragmentation;
 
-// Collects what the layout of a box finds out about breaks. The layout for the screen does not create this object.
+// Collects what the layout of a box finds out about breaks. The layout for the screen does not
+// create this object.
 internal sealed class BreakBuilder
 {
     // Where the previous fragment of the box ended, or null if this is the first one
@@ -35,12 +36,14 @@ internal sealed class BreakBuilder
 
     public bool IsMonolithic { get; set; }
 
-    // Whether the rest of the box certainly fits on the page, because its height does not depend on its content.
+    // Whether the rest of the box certainly fits on the page, because its height does not depend on
+    // its content.
     public bool IsKnownToFit { get; set; }
 
     public bool RequiresContentBeforeBreaking { get; set; }
 
-    // Whether every fragment has its own border and padding at the end, because of "box-decoration-break: clone".
+    // Whether every fragment has its own border and padding at the end, because of
+    // "box-decoration-break: clone".
     public bool ClonesEndEdge { get; set; }
 
     // Whether the page cannot end between the content and the padding of the box.
@@ -90,7 +93,8 @@ internal sealed class BreakBuilder
 
     public bool HasEndEdge { get; set; } = true;
 
-    // The smallest height that was missing for the next piece of content, or null if everything fits. Columns become higher by it.
+    // The smallest height that was missing for the next piece of content, or null if everything
+    // fits. Columns become higher by it.
     public LayoutUnit? SpaceShortage { get; private set; }
 
     // The height of the highest piece that must not break. The first layout of columns finds it.
@@ -99,16 +103,19 @@ internal sealed class BreakBuilder
     // The way to the element with "column-span: all" that ended the layout, or null
     public SpannerPath? SpannerPath { get; private set; }
 
-    // Whether such an element ended the layout. If the path is null, its layout has to wait for the content before it.
+    // Whether such an element ended the layout. If the path is null, its layout has to wait for the
+    // content before it.
     public bool HasSpanner { get; private set; }
 
     // Whether nothing is between this element and the one before it.
     public bool IsEmptyBeforeSpanner { get; set; }
 
-    // Whether an element with "column-span: all" is in the box. Then, nothing after the box can be beside its content.
+    // Whether an element with "column-span: all" is in the box. Then, nothing after the box can be
+    // beside its content.
     public bool StaysInFlow { get; set; }
 
-    // Whether the box has a fixed height that fits. Then it stays on the page, together with its first content.
+    // Whether the box has a fixed height that fits. Then it stays on the page, together with its
+    // first content.
     public bool MustStay => IsKnownToFit && IsFirstForBox;
 
     // Whether anything in the box needs the next page.
@@ -172,7 +179,8 @@ internal sealed class BreakBuilder
         UnbreakableSize = LayoutUnit.Max(UnbreakableSize, size);
     }
 
-    // Ends the layout before an element with "column-span: all". The path is null if content before it has to continue first.
+    // Ends the layout before an element with "column-span: all". The path is null if content before
+    // it has to continue first.
     public void SetSpanner(SpannerPath? path)
     {
         SpannerPath = path;

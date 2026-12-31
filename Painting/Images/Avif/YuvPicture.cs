@@ -1,8 +1,10 @@
 using System;
+using HyperText.Layout.Images.Avif;
 
 namespace HyperText.Painting.Images.Avif;
 
-// A decoded picture that consists of brightness and color samples. The brightness is the plane 0, and the colors are the planes 1 and 2.
+// A decoded picture that consists of brightness and color samples. The brightness is the plane 0,
+// and the colors are the planes 1 and 2.
 internal abstract class YuvPicture : IDisposable
 {
     public const int PlaneCount = 3;

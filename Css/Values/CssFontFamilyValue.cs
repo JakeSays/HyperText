@@ -27,7 +27,8 @@ internal sealed class CssFontFamilyValue : CssValue
         }
     }
 
-    // Quotes are necessary if the name also has another meaning. Browsers show them around a name with spaces too.
+    // Quotes are necessary if the name also has another meaning. Browsers show them around a name
+    // with spaces too.
     private static bool NeedsQuotes(ReadOnlySpan<char> name)
     {
         if (CssIdentifierRules.IsUniversalKeyword(name) || name.Equals("default", StringComparison.OrdinalIgnoreCase) || IsGeneric(name))

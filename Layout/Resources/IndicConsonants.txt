@@ -1,4 +1,5 @@
-# The consonants of Indic scripts, from DerivedCoreProperties.txt of Unicode 17.0.0 (InCB=Consonant).
+# The consonants of Indic scripts, from DerivedCoreProperties.txt of Unicode 17.0.0
+# (InCB=Consonant).
 # Each line is the first and the last character. All numbers are hexadecimal.
 915 939
 958 95F

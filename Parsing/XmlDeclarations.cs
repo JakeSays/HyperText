@@ -29,12 +29,12 @@ internal sealed class XmlDeclarations
     // Whether the document is complete by its XML declaration, so that other files are unimportant.
     public bool IsStandalone { get; set; }
 
-    // Whether the document has parts in other files, which are never loaded. An unknown entity is not an error then, because it
-    // could be in one of them.
+    // Whether the document has parts in other files, which are never loaded. An unknown entity is
+    // not an error then, because it could be in one of them.
     public bool HasOtherParts { get; set; }
 
-    // Whether the declarations that follow are ignored, because an unknown part in front of them could contain the same
-    // ones.
+    // Whether the declarations that follow are ignored, because an unknown part in front of them
+    // could contain the same ones.
     public bool IsClosed { get; set; }
 
     public bool HasHtmlEntities { get; private set; }

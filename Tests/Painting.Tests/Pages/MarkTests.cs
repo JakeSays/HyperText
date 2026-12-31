@@ -10,7 +10,8 @@ using Xunit;
 
 namespace HyperText.Painting.Tests.Pages;
 
-// The marks on top of a page. Each letter has a width of 12 pixels, and each line a height of 30 pixels.
+// The marks on top of a page. Each letter has a width of 12 pixels, and each line a height of 30
+// pixels.
 public sealed class MarkTests
 {
     private const string StyleSheet = "<style>p { font: 20px/30px Courier New; margin: 0 }</style>";
@@ -59,7 +60,8 @@ public sealed class MarkTests
         Assert.Equal(White, page.FindColor(30, 1));
     }
 
-    // Unconfirmed text gets a line, and a misspelled word gets a wave. The text itself stays visible.
+    // Unconfirmed text gets a line, and a misspelled word gets a wave. The text itself stays
+    // visible.
     [Fact]
     public void SomeMarksAreLines()
     {

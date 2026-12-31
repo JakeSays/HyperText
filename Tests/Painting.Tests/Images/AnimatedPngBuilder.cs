@@ -1,6 +1,7 @@
 using System.Buffers.Binary;
 using System.IO;
 using System.IO.Compression;
+using HyperText.Layout.Images;
 using HyperText.Painting.Images;
 using SkiaSharp;
 

@@ -10,8 +10,9 @@ using HyperText.Css.Values;
 
 namespace HyperText.Css.Conditions;
 
-// Reads the test of a single feature. The name can be at the start, at the end or between two values, so this tries one form
-// after the other. If the result is null, the stream can be anywhere.
+// Reads the test of a single feature. The name can be at the start, at the end or between two
+// values, so this tries one form after the other. If the result is null, the stream can be
+// anywhere.
 internal sealed class CssFeatureParser
 {
     private readonly CssTokenStream _stream;
@@ -98,7 +99,8 @@ internal sealed class CssFeatureParser
             : null;
     }
 
-    // Reads "100px < width" or "100px < width < 200px". The feature tells how to read the first value.
+    // Reads "100px < width" or "100px < width < 200px". The kind of the first value depends on the
+    // feature.
     private CssFeatureTest? ReadValueFirst(CssFeatureScopes scope)
     {
         var start = _stream.Position;
@@ -296,7 +298,8 @@ internal sealed class CssFeatureParser
             : value;
     }
 
-    // A length of zero can lack the unit. Unlike everywhere else, this also applies to a calculation.
+    // A length of zero can lack the unit. Unlike everywhere else, this also applies to a
+    // calculation.
     private CssValue? ReadZero()
     {
         var start = _stream.Position;

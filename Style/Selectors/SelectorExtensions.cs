@@ -4,7 +4,9 @@ using HyperText.Dom;
 
 namespace HyperText.Style.Selectors;
 
-/// <summary>Finds elements with the selectors of CSS, such as <c>table > tr:first-child</c>.</summary>
+/// <summary>
+/// Finds elements with the selectors of CSS, such as <c>table > tr:first-child</c>.
+/// </summary>
 public static class SelectorExtensions
 {
     extension(Element element)
@@ -19,7 +21,9 @@ public static class SelectorExtensions
             return query.Matches(element);
         }
 
-        /// <summary>Finds the closest element that matches: the element itself or one of its ancestors.</summary>
+        /// <summary>
+        /// Finds the closest element that matches: the element itself or one of its ancestors.
+        /// </summary>
         /// <param name="selectors">The selectors, separated by commas.</param>
         /// <returns>The element, or null if none of them matches.</returns>
         /// <exception cref="DomException">A selector is not valid.</exception>
@@ -56,7 +60,10 @@ public static class SelectorExtensions
 
         /// <summary>Finds all descendants that match any of the selectors.</summary>
         /// <param name="selectors">The selectors, separated by commas.</param>
-        /// <returns>The elements in the order of the document. Later changes of the document do not affect the result.</returns>
+        /// <returns>
+        /// The elements in the order of the document. Later changes of the document do not affect
+        /// the result.
+        /// </returns>
         /// <exception cref="DomException">A selector is not valid.</exception>
         public ImmutableArray<Element> QuerySelectorAll(string selectors)
         {

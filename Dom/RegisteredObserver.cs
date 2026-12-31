@@ -4,8 +4,9 @@ using System.Runtime.CompilerServices;
 
 namespace HyperText.Dom;
 
-// The connection of a mutation observer with one node. A removed node keeps the observers of its former ancestors until
-// the next report, so that changes to it in between are not lost. Such a connection is transient.
+// The connection of a mutation observer with one node. A removed node keeps the observers of its
+// former ancestors until the next report, so that changes to it in between are not lost. Such a
+// connection is transient.
 internal sealed class RegisteredObserver
 {
     // Very few nodes are observed, so this is not a field of the nodes.
@@ -115,7 +116,7 @@ internal sealed class RegisteredObserver
         }
     }
 
-    // The value of each observer tells whether it requested the former value.
+    // The value of each observer is true if it requested the former value.
     private static OrderedDictionary<MutationObserver, bool> FindObservers(Node target, Func<MutationObserverOptions, bool> isIncluded, Func<MutationObserverOptions, bool> isValueKept)
     {
         var observers = new OrderedDictionary<MutationObserver, bool>();

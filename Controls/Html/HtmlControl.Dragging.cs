@@ -13,7 +13,8 @@ namespace HyperText.Controls.Html;
 // Dragging the selected part of the message to another place or program
 public abstract partial class HtmlControl
 {
-    // The mouse button that the user has pressed on the selection. A movement drags it, and a release removes it.
+    // The mouse button that the user has pressed on the selection. A movement drags it, and a
+    // release removes it.
     private PointerPressedEventArgs? _selectionPress;
 
     private protected bool IsDraggingSelection { get; private set; }
@@ -47,7 +48,8 @@ public abstract partial class HtmlControl
             place.X >= rect.Left && place.X < rect.Right && place.Y >= rect.Top && place.Y < rect.Bottom);
     }
 
-    // Whether the mouse is so far away from the place where the user has pressed it that this is a movement. Hands are never completely still.
+    // Whether the mouse is so far away from the place where the user has pressed it that this is a
+    // movement. Hands are never completely still.
     private protected bool IsMovement(PointerPressedEventArgs press, PointerEventArgs e)
     {
         const double MinimumDistance = 4;
@@ -55,7 +57,8 @@ public abstract partial class HtmlControl
         return Math.Abs(distance.X) >= MinimumDistance || Math.Abs(distance.Y) >= MinimumDistance;
     }
 
-    // What happens to dropped content. Moving is only usual within the same message, and everything else stays where it comes from.
+    // What happens to dropped content. Moving is only usual within the same message, and everything
+    // else stays where it comes from.
     private protected static DragDropEffects FindDropEffect(DragEventArgs e, bool isFromDocument)
     {
         var copies = OperatingSystem.IsMacOS()
@@ -82,7 +85,7 @@ public abstract partial class HtmlControl
         EndDrag();
     }
 
-    // The result tells whether the mouse moves something that the user has pressed.
+    // The result is true if the mouse moves something that the user has pressed.
     private bool ContinueSelectionDrag(PointerEventArgs e)
     {
         if (_selectionPress is not { } press)
@@ -107,10 +110,10 @@ public abstract partial class HtmlControl
         }
 
         var changeCount = document.ChangeCount;
-        var item = CreateTransferItem(loadedDocument, selection, out var pictureAddress);
-        if (pictureAddress is not null)
+        var item = CreateTransferItem(loadedDocument, selection, out var pictureUri);
+        if (pictureUri is not null)
         {
-            item.SetBitmap(ImageClipboard.CreateBitmap(loadedDocument.Images, pictureAddress));
+            item.SetBitmap(ImageClipboard.CreateBitmap(loadedDocument.Images, pictureUri));
         }
 
         var data = new DataTransfer();

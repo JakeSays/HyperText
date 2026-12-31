@@ -10,8 +10,9 @@ internal static class ImageSize
     private const string WidthProperty = "width";
     private const string HeightProperty = "height";
 
-    // Sets the size in pixels. A missing one follows from the other one and the proportions of the file. Some mail programs only
-    // understand the attributes, and in others the style is more important.
+    // Sets the size in pixels. A missing one follows from the other one and the proportions of the
+    // file. Some mail programs only understand the attributes, and in others the style is more
+    // important.
     public static void Set(Element image, double? width, double? height)
     {
         var widthText = FindText(width);

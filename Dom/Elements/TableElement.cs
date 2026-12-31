@@ -5,7 +5,8 @@ namespace HyperText.Dom.Elements;
 public sealed partial class TableElement
 {
     /// <summary>
-    /// The first <c>caption</c>, or null. A new one replaces it and becomes the first child of the table.
+    /// The first <c>caption</c>, or null. A new one replaces it and becomes the first child of the
+    /// table.
     /// </summary>
     public TableCaptionElement? Caption
     {
@@ -21,7 +22,9 @@ public sealed partial class TableElement
         }
     }
 
-    /// <summary>The first <c>thead</c>, or null. A new one replaces it and becomes the first section.</summary>
+    /// <summary>
+    /// The first <c>thead</c>, or null. A new one replaces it and becomes the first section.
+    /// </summary>
     /// <exception cref="DomException">The new value is another kind of section.</exception>
     public TableSectionElement? Head
     {
@@ -38,7 +41,10 @@ public sealed partial class TableElement
         }
     }
 
-    /// <summary>The first <c>tfoot</c>, or null. A new one replaces it and becomes the last child of the table.</summary>
+    /// <summary>
+    /// The first <c>tfoot</c>, or null. A new one replaces it and becomes the last child of the
+    /// table.
+    /// </summary>
     /// <exception cref="DomException">The new value is another kind of section.</exception>
     public TableSectionElement? Foot
     {
@@ -59,8 +65,8 @@ public sealed partial class TableElement
     public ElementCollection Bodies => GetChildCollection(CollectionKind.TableBodies, element => element.Tag is HtmlTag.Tbody);
 
     /// <summary>
-    /// A live collection of all rows. Those of the <c>thead</c> elements come first and those of the <c>tfoot</c>
-    /// elements last.
+    /// A live collection of all rows. Those of the <c>thead</c> elements come first and those of
+    /// the <c>tfoot</c> elements last.
     /// </summary>
     public ElementCollection Rows => CollectionCache.GetCollection(
         this,
@@ -113,7 +119,9 @@ public sealed partial class TableElement
         return InsertBefore(Create<TableSectionElement>(HtmlTag.Tbody), FindLastBody()?.NextSibling);
     }
 
-    /// <summary>Adds an empty row. If the table lacks rows, the new one gets into a <c>tbody</c>.</summary>
+    /// <summary>
+    /// Adds an empty row. If the table lacks rows, the new one gets into a <c>tbody</c>.
+    /// </summary>
     /// <param name="index">The position among the <see cref="Rows" />, or -1 for the end.</param>
     /// <returns>The new row.</returns>
     /// <exception cref="DomException">The position is outside of the table.</exception>
@@ -138,7 +146,9 @@ public sealed partial class TableElement
     }
 
     /// <summary>Removes a row.</summary>
-    /// <param name="index">The position among the <see cref="Rows" />, or -1 for the last one, if there is any.</param>
+    /// <param name="index">
+    /// The position among the <see cref="Rows" />, or -1 for the last one, if there is any.
+    /// </param>
     /// <exception cref="DomException">The position is outside of the table.</exception>
     public void DeleteRow(int index)
     {

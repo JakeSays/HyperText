@@ -6,6 +6,7 @@ using System.Linq;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
+using HyperText.Layout.Loading;
 using HyperText.Painting.Loading;
 using HyperText.Painting.Printing;
 using SkiaSharp;
@@ -19,25 +20,25 @@ public sealed class PaginationTests
     private const string Red = "<p style='height: 60px; background: #f00'></p>";
     private const string Blue = "<p style='height: 60px; background: #00f'></p>";
 
-    // Delivers a picture with one color for each address, and remembers the requests.
+    // Delivers a picture with one color for each URI, and remembers the requests.
     private sealed class PictureProvider : ResourceProvider
     {
         public ConcurrentQueue<string> Requests { get; } = [];
 
         public override Task<ResourceContent?> Load(ResourceRequest request, CancellationToken cancellationToken)
         {
-            Requests.Enqueue(request.Text);
+            Requests.Enqueue(request.Uri);
             if (request.Kind is ResourceKind.StyleSheet)
             {
                 return Task.FromResult<ResourceContent?>(new ResourceContent(Encoding.UTF8.GetBytes("div { height: 30px; background: url(cid:late); print-color-adjust: exact }")));
             }
 
-            if (request.Text.Contains("later", StringComparison.Ordinal))
+            if (request.Uri.Contains("later", StringComparison.Ordinal))
             {
                 return Task.FromResult<ResourceContent?>(ResourceContent.NotDownloaded);
             }
 
-            var content = request.Text.Contains("missing", StringComparison.Ordinal)
+            var content = request.Uri.Contains("missing", StringComparison.Ordinal)
                 ? null
                 : new ResourceContent(CreatePicture(SKColors.Blue));
             return Task.FromResult(content);
@@ -115,7 +116,8 @@ public sealed class PaginationTests
         Assert.Equal("lime | lime red white", PagePixels.Describe(await PaginatedDocument.Create(new PrintableDocument(Reset + Red), options, Token)));
     }
 
-    // The edges of the header are between two pixels in most resolutions, and a trace of the other color would remain there.
+    // The edges of the header are between two pixels in most resolutions, and a trace of the other
+    // color would remain there.
     [Fact]
     public async Task BackgroundStartsBelowTheHeader()
     {
@@ -184,7 +186,8 @@ public sealed class PaginationTests
         Assert.Equal(["cid:first", "cid:late", "cid:missing", "cid:style"], provider.Requests.Order());
     }
 
-    // An image that is not downloaded has its place on paper too. If it looks broken instead, its text only needs a single line.
+    // An image that is not downloaded has its place on paper too. If it looks broken instead, its
+    // text only needs a single line.
     [Theory]
     [InlineData(true)]
     [InlineData(false)]

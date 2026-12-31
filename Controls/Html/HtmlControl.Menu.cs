@@ -18,8 +18,8 @@ public abstract partial class HtmlControl
     public MenuLabels MenuLabels { get; } = new();
 
     /// <summary>
-    /// The user opens the context menu. If the host sets <see cref="Control.ContextMenu" /> or <see cref="Control.ContextFlyout" />, that
-    /// menu appears in place of the one of this control.
+    /// The user opens the context menu. If the host sets <see cref="Control.ContextMenu" /> or
+    /// <see cref="Control.ContextFlyout" />, that menu appears in place of the one of this control.
     /// </summary>
     public event EventHandler<MenuOpeningEventArgs>? MenuOpening;
 
@@ -108,7 +108,7 @@ public abstract partial class HtmlControl
         }
 
         menu.Add(MenuLabels.OpenLink, () => Activate(link));
-        menu.Add(MenuLabels.CopyLinkAddress, () => _ = CopyText(GetAddress(link)));
+        menu.Add(MenuLabels.CopyLinkAddress, () => _ = CopyText(GetUri(link)));
     }
 
     private protected async Task CopyText(string text)

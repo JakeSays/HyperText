@@ -12,7 +12,8 @@ internal sealed class SnapCandidate
     private readonly SnapRange _otherPort;
     private readonly SnapRange _otherLimits;
 
-    // Where the area is in the other direction, or null if the candidate is only the start of the search
+    // Where the area is in the other direction, or null if the candidate is only the start of the
+    // search
     private SnapRange? _otherRange;
 
     public double Position { get; }
@@ -21,12 +22,14 @@ internal sealed class SnapCandidate
 
     public bool HasFocus => Area is { HasFocus: true };
 
-    // Another area for the same position, which is the better choice if the position in the other direction also fits. Null stands for none.
+    // Another area for the same position, which is the better choice if the position in the other
+    // direction also fits. Null stands for none.
     public SnapArea? Alternative { get; private set; }
 
     public double AlternativeOtherPosition { get; private set; }
 
-    // The positions in the other direction at which the user can see the area, or null if there are none
+    // The positions in the other direction at which the user can see the area, or null if there are
+    // none
     public SnapRange? OtherPositions => _otherRange is { } range
         ? new SnapRange(range.Start - _otherPort.End, range.End - _otherPort.Start).Intersect(_otherLimits)
         : _otherLimits;
@@ -57,7 +60,8 @@ internal sealed class SnapCandidate
         _otherLimits = other._otherLimits;
     }
 
-    // Whether the user can see the areas of both candidates, one for each direction, if the content stops at both of them.
+    // Whether the user can see the areas of both candidates, one for each direction, if the content
+    // stops at both of them.
     public bool IsVisibleWith(SnapCandidate other)
     {
         return OtherPositions is { } positions

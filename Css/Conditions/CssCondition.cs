@@ -2,7 +2,8 @@ using System.Text;
 
 namespace HyperText.Css.Conditions;
 
-// A part of the condition of "@media", "@container" or "if()". The style engine finds out whether it is true.
+// A part of the condition of "@media", "@container" or "if()". The style engine finds out whether
+// it is true.
 internal abstract class CssCondition
 {
     public abstract void AppendTo(StringBuilder output);

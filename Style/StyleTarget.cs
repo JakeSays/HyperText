@@ -13,7 +13,8 @@ internal readonly struct StyleTarget : IEquatable<StyleTarget>
     // The part, or null for the element itself
     public CssPseudoElement? PseudoElement { get; }
 
-    // The name of the part, which tells the parts of form fields apart. For the scroll mark of a column, it is the number of the column.
+    // The name of the part, which distinguishes the parts of form fields. For the scroll mark of a
+    // column, it is the number of the column.
     public string Name { get; }
 
     // The part around this one, for example in "::before::marker", or null

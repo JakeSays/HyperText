@@ -11,7 +11,9 @@ public sealed class InputEventOptions : UiEventOptions
     /// <summary>Whether an input method is composing the text.</summary>
     public bool IsComposing { get; set; }
 
-    /// <summary>The kind of change, such as <c>insertText</c> or <c>deleteContentBackward</c>.</summary>
+    /// <summary>
+    /// The kind of change, such as <c>insertText</c> or <c>deleteContentBackward</c>.
+    /// </summary>
     public string InputType { get; set; } = "";
 
     /// <summary>The content that is pasted or dropped, or null.</summary>

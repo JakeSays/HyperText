@@ -7,7 +7,8 @@ namespace HyperText.Css.Values;
 // A number, a percentage or a dimension, such as "12px".
 internal sealed class CssNumericValue : CssValue
 {
-    // Chromium shares the objects for small whole numbers. A side effect is that "1.0" counts as an integer.
+    // Chromium shares the objects for small whole numbers. A side effect is that "1.0" counts as an
+    // integer.
     private const int MaximumSharedNumber = 255;
 
     private static readonly CssNumericValue?[] SharedPixels = new CssNumericValue?[MaximumSharedNumber + 1];
@@ -105,7 +106,8 @@ internal sealed class CssNumericValue : CssValue
         }
     }
 
-    // Two threads can create the same value at the same time. Then one of them is not shared, which does not matter.
+    // Two threads can create the same value at the same time. Then one of them is not shared, which
+    // does not matter.
     private static CssNumericValue Share(CssNumericValue?[] values, int number, CssUnit unit)
     {
         return values[number] ??= new CssNumericValue(number, unit);

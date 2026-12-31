@@ -8,10 +8,12 @@ using HyperText.Style.Animations.Timelines;
 
 namespace HyperText.Layout.Timelines;
 
-// Makes a "view()" timeline longer for an element in a sticky box: the element does not move while the box stays at an edge.
+// Makes a "view()" timeline longer for an element in a sticky box: the element does not move while
+// the box stays at an edge.
 internal static class StickyTimeline
 {
-    // The place is that of the element before the box moves, in the same coordinates as the box. As in Chrome, only the closest sticky box counts.
+    // The place is that of the element before the box moves, in the same coordinates as the box. As
+    // in Chrome, only the closest sticky box counts.
     public static TimelineState Extend(TimelineState state, StickyAxis box, double place, double size, double visibleSize)
     {
         var start = state.Start;

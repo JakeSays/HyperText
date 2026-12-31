@@ -9,12 +9,12 @@ using HyperText.Layout.Geometry;
 
 namespace HyperText.Layout.Flexbox;
 
-// Finds the lines of a flexbox with the smallest sum of the squares of their free space, for "flex-wrap: balance". This is the
-// line breaking of Knuth and Plass.
+// Finds the lines of a flexbox with the smallest sum of the squares of their free space, for
+// "flex-wrap: balance". This is the line breaking of Knuth and Plass.
 //
-// The score of an item is the best result for all items up to this one, if a line ends after it. The search for it starts with
-// the longest possible line, because this one has the smallest score of its own. It ends as soon as the score of the line alone
-// is worse than the best result.
+// The score of an item is the best result for all items up to this one, if a line ends after it.
+// The search for it starts with the longest possible line, because this one has the smallest score
+// of its own. It ends as soon as the score of the line alone is worse than the best result.
 internal sealed class FlexLineBalancer
 {
     private const ulong Infinity = ulong.MaxValue;
@@ -35,7 +35,8 @@ internal sealed class FlexLineBalancer
         ulong sum = 0;
         for (var i = 0; i < _sums.Length; i++)
         {
-            // The search relies on sums that never become smaller, which a negative margin could cause.
+            // The search relies on sums that never become smaller, which a negative margin could
+            // cause.
             sum += ToNumber(items[i].HypotheticalMarginBoxSize.ClampNegativeToZero() + gap);
             _sums[i] = sum;
             _scores[i] = new ItemScore();
@@ -218,7 +219,8 @@ internal sealed class FlexLineBalancer
             return;
         }
 
-        // With equal items, no length results in exactly this number. So those that just fit into their line become a bit larger.
+        // With equal items, no length results in exactly this number. So those that just fit into
+        // their line become a bit larger.
         var fittingItems = FindFittingItems();
         for (var i = fittingItems.Count; i >= 1; i--)
         {

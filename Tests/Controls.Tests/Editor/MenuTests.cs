@@ -58,13 +58,13 @@ public sealed class MenuTests
     {
         return Run($"<p {Style}><a href=\"https://a.example/b\">abc</a></p>", static async (window, opening) =>
         {
-            var address = "";
-            window.Editor.LinkActivated += (_, e) => address = e.Address;
+            var uri = "";
+            window.Editor.LinkActivated += (_, e) => uri = e.Uri;
             window.ClickRight(20, 18);
             var items = await opening.WaitForItems();
             Assert.Equal(["Open link", "Copy link address", "Remove link", "|", "Cut -"], Describe(items)[..5]);
             Click(items, "Open link");
-            Assert.Equal("https://a.example/b", address);
+            Assert.Equal("https://a.example/b", uri);
             Click(items, "Copy link address");
             var clipboard = TopLevel.GetTopLevel(window.Editor)!.Clipboard!;
             Assert.Equal("https://a.example/b", await clipboard.TryGetTextAsync());
@@ -120,7 +120,8 @@ public sealed class MenuTests
         });
     }
 
-    // The names of the entries. A line separates groups, and "-" stands for an entry that the user cannot choose.
+    // The names of the entries. A line separates groups, and "-" stands for an entry that the user
+    // cannot choose.
     private static string[] Describe(ItemCollection items)
     {
         return [.. items.Select(static item => item switch

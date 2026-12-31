@@ -4,7 +4,8 @@ using HyperText.Css.Values;
 
 namespace HyperText.Layout.Grids;
 
-// The tracks in the property "grid-template-columns" or "grid-template-rows", together with the names of the lines between them.
+// The tracks in the property "grid-template-columns" or "grid-template-rows", together with the
+// names of the lines between them.
 internal sealed class TrackList
 {
     public static readonly TrackList Empty = new([], false, 0, 0, NamedLines.Empty, NamedLines.Empty, 0);
@@ -23,10 +24,12 @@ internal sealed class TrackList
     // The number of lines in all other parts. Only the list of a subgrid needs it.
     public int FixedLineCount { get; }
 
-    // The names of the lines. The automatic part counts as a single track here, because the number of its repetitions is not known yet.
+    // The names of the lines. The automatic part counts as a single track here, because the number
+    // of its repetitions is not known yet.
     public NamedLines Names { get; }
 
-    // The names within one repetition of the automatic part. The first line there has the number zero.
+    // The names within one repetition of the automatic part. The first line there has the number
+    // zero.
     public NamedLines RepeatedNames { get; }
 
     // The line where the automatic part starts

@@ -10,7 +10,8 @@ using HyperText.Layout.Geometry;
 
 namespace HyperText.Layout.Tables;
 
-// The plan of a table for its sections, rows and cells. The table measures all cells first, and then lays them out with it.
+// The plan of a table for its sections, rows and cells. The table measures all cells first, and
+// then lays them out with it.
 internal sealed class TableConstraints
 {
     public CssWritingDirection Direction { get; }
@@ -50,7 +51,8 @@ internal sealed class TableConstraints
         HasCollapsedBorders = hasCollapsedBorders;
     }
 
-    // Whether a row of this plan and a row of another one have the same place and size for each cell.
+    // Whether a row of this plan and a row of another one have the same place and size for each
+    // cell.
     public bool HasSameRow(TableConstraints other, int index, int otherIndex)
     {
         return (this == other && index == otherIndex) || (HasSameTable(other) && AreRowsEqual(other, index, otherIndex));

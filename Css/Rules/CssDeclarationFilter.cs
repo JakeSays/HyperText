@@ -11,11 +11,12 @@ using HyperText.Css.Properties;
 
 namespace HyperText.Css.Rules;
 
-// Removes the declarations of a block that do not have an effect, because another one of the same property follows.
+// Removes the declarations of a block that do not have an effect, because another one of the same
+// property follows.
 internal static class CssDeclarationFilter
 {
-    // The result contains all normal declarations and then the important ones. An important one has priority over a normal one
-    // that follows it.
+    // The result contains all normal declarations and then the important ones. An important one has
+    // priority over a normal one that follows it.
     public static ImmutableArray<CssDeclaration> Combine(List<CssDeclaration> declarations, int start, bool isQuirksMode)
     {
         var count = declarations.Count - start;

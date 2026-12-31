@@ -9,10 +9,12 @@ using HyperText.Css.Values;
 
 namespace HyperText.Css.Properties;
 
-// The lines between the columns and rows of a box. Each property has a list for one gap after the other.
+// The lines between the columns and rows of a box. Each property has a list for one gap after the
+// other.
 internal sealed partial class CssValueReader
 {
-    // Reads "medium solid red" with the parts in any order. A part that is missing gets its usual value.
+    // Reads "medium solid red" with the parts in any order. A part that is missing gets its usual
+    // value.
     public bool ReadGapRule(out CssValue width, out CssValue style, out CssValue color)
     {
         CssValue? foundWidth = null;
@@ -47,7 +49,8 @@ internal sealed partial class CssValueReader
         }
     }
 
-    // How often a function such as "repeat(3, red, blue)" repeats its list: a number, or the word "auto" for all other gaps.
+    // How often a function such as "repeat(3, red, blue)" repeats its list: a number, or the word
+    // "auto" for all other gaps.
     public CssValue? ReadGapRepetition()
     {
         return ReadKeyword(CssValueKeyword.Auto) ?? ReadPositiveInteger();

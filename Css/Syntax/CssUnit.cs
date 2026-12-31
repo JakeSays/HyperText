@@ -1,6 +1,7 @@
 namespace HyperText.Css.Syntax;
 
-// The units of CSS Values and Units, together with the units for sizes of containers and for flexible grid tracks.
+// The units of CSS Values and Units, together with the units for sizes of containers and for
+// flexible grid tracks.
 internal enum CssUnit : byte
 {
     Unknown,
@@ -24,7 +25,8 @@ internal enum CssUnit : byte
     Ric,
     Rlh,
 
-    // The unit "__qem" of old default style sheets. A margin with this unit can disappear in quirks mode.
+    // The unit "__qem" of old default style sheets. A margin with this unit can disappear in quirks
+    // mode.
     QuirkyEm,
 
     // Lengths with a fixed size

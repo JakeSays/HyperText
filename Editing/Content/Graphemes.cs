@@ -18,7 +18,8 @@ internal static class Graphemes
     // The start of the character that ends at the index
     public static int FindPrevious(string text, int index)
     {
-        // A text element can only start after a character that does not belong to it, and counting has to start at such a place.
+        // A text element can only start after a character that does not belong to it, and counting
+        // has to start at such a place.
         var start = FindSafeStart(text, index);
         while (true)
         {
@@ -32,8 +33,8 @@ internal static class Graphemes
         }
     }
 
-    // The start of what Backspace removes. This is a single accent or connected consonant, which the user has typed on its own, but always a
-    // whole emoji.
+    // The start of what Backspace removes. This is a single accent or connected consonant, which
+    // the user has typed on its own, but always a whole emoji.
     public static int FindBackspaceStart(string text, int index)
     {
         var start = FindPrevious(text, index);

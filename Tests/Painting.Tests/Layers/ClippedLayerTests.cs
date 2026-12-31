@@ -37,7 +37,8 @@ public sealed class ClippedLayerTests
         Assert.NotEqual(page.GetElement("x"), PageHitTester.Find(page.Page, new Vector2(45, 25)).Element);
     }
 
-    // Transforms do not have an effect on an inline element, so it cannot be the stacking context of the box either.
+    // Transforms do not have an effect on an inline element, so it cannot be the stacking context
+    // of the box either.
     [Fact]
     public void InlineElementDoesNotHideFixedBox()
     {

@@ -3,10 +3,12 @@ using HyperText.Editing.Content;
 
 namespace HyperText.Editing.Formats;
 
-// A look of characters that a command can change, such as bold. A value is a text, and null means that the format is off.
+// A look of characters that a command can change, such as bold. A value is a text, and null means
+// that the format is off.
 internal abstract class CharacterFormat
 {
-    // Whether the elements that set this format can also be blocks. Their content cannot switch it off on its own.
+    // Whether the elements that set this format can also be blocks. Their content cannot switch it
+    // off on its own.
     public virtual bool IncludesBlocks => false;
 
     // Whether images and the like can have the format as well.
@@ -21,8 +23,9 @@ internal abstract class CharacterFormat
     // The value that a text directly inside of the element has
     public abstract string? FindValueIn(ContentTree tree, Element container);
 
-    // The same with all details that matter for the look of the text. Commands do not make a difference between them, for example between light and normal
-    // text, but text that stays as it is must not lose them.
+    // The same with all details that matter for the look of the text. Commands do not make a
+    // difference between them, for example between light and normal text, but text that stays as it
+    // is must not lose them.
     public virtual string? FindExactValueIn(ContentTree tree, Element container)
     {
         return FindValueIn(tree, container);
@@ -57,7 +60,8 @@ internal abstract class CharacterFormat
     // Creates an element whose content has the value. The result is null if this is not possible.
     public abstract Element? CreateWrapper(Document document, string? value);
 
-    // Changes a wrapper that does not have the value at its place in the message. Most wrappers do not need this.
+    // Changes a wrapper that does not have the value at its place in the message. Most wrappers do
+    // not need this.
     public virtual void Complete(ContentTree tree, Element wrapper, string? value)
     {
     }

@@ -16,7 +16,8 @@ internal readonly struct CascadeLevel
         IsImportant = isImportant;
     }
 
-    // Whether these declarations still count after a word such as "revert-layer" in the other ones, which are above.
+    // Whether these declarations still count after a word such as "revert-layer" in the other ones,
+    // which are above.
     public bool IsBelow(in CascadeLevel other, CssValueKeyword keyword)
     {
         switch (keyword)

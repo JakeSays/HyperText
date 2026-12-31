@@ -2,8 +2,8 @@ using System;
 
 namespace HyperText.Dom.CustomElements;
 
-// An operation that can change several nodes. Custom elements learn about the changes at its end, when the tree is in order
-// again.
+// An operation that can change several nodes. Custom elements learn about the changes at its end,
+// when the tree is in order again.
 internal readonly struct ChangeOperation : IDisposable
 {
     private readonly CustomElementReactions _reactions;

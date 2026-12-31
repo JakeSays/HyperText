@@ -2,7 +2,8 @@ using Xunit;
 
 namespace HyperText.Painting.Tests.Boxes;
 
-// Elements with parts in several columns. The columns are 50 pixels wide and 50 pixels high, and directly beside each other.
+// Elements with parts in several columns. The columns are 50 pixels wide and 50 pixels high, and
+// directly beside each other.
 public sealed class ColumnDrawingTests
 {
     private const string Columns = "columns: 3; column-gap: 0; column-fill: auto; width: 150px; height: 50px; ";
@@ -30,7 +31,8 @@ public sealed class ColumnDrawingTests
         Assert.Equal("---------------", page.DescribeRow(7, 15));
     }
 
-    // An absolute box can need more columns than its container. A clip or a transform of the container also counts there.
+    // An absolute box can need more columns than its container. A clip or a transform of the
+    // container also counts there.
     [Theory]
     [InlineData("overflow: clip", "bbbbbbbbbb-----")]
     [InlineData("overflow-y: clip", "bbbbbbbbbb-----")]
@@ -43,7 +45,8 @@ public sealed class ColumnDrawingTests
         Assert.Equal(expected, page.DescribeRow(2, 15));
     }
 
-    // The background continues where that of the last part ended. The caption above the table does not count.
+    // The background continues where that of the last part ended. The caption above the table does
+    // not count.
     [Fact]
     public void BackgroundOfTableContinues()
     {
@@ -68,7 +71,8 @@ public sealed class ColumnDrawingTests
         Assert.Equal("-------", page.DescribeRow(2, 7));
     }
 
-    // The boxes belong to the element, so they are above all of its lines, and not only above the first one.
+    // The boxes belong to the element, so they are above all of its lines, and not only above the
+    // first one.
     [Fact]
     public void InnerBoxesAreAboveAllLines()
     {

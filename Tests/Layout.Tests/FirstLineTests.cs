@@ -6,7 +6,8 @@ namespace HyperText.Layout.Tests;
 
 public sealed class FirstLineTests
 {
-    // The first documents show one rule for "::first-letter" or "::first-line" each, and the others are random.
+    // The first documents show one rule for "::first-letter" or "::first-line" each, and the others
+    // are random.
     [Fact]
     public void FirstLinesAreLikeInChrome()
     {

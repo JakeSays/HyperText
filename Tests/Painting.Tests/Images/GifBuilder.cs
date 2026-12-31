@@ -2,8 +2,8 @@ using System.IO;
 
 namespace HyperText.Painting.Tests.Images;
 
-// Creates GIF files whose frames are rectangles with a single color. The colors have the numbers 0 for black, 1 for red, 2 for green and
-// 3 for blue.
+// Creates GIF files whose frames are rectangles with a single color. The colors have the numbers 0
+// for black, 1 for red, 2 for green and 3 for blue.
 internal sealed class GifBuilder
 {
     public const int KeepFrame = 1;
@@ -72,8 +72,8 @@ internal sealed class GifBuilder
         return _stream.ToArray();
     }
 
-    // The format compresses pixels, and the codes become longer with each of them. Starting again after every second pixel keeps all codes
-    // at three bits.
+    // The format compresses pixels, and the codes become longer with each of them. Starting again
+    // after every second pixel keeps all codes at three bits.
     private void WritePixels(int color, int count)
     {
         const byte ColorBits = 2;

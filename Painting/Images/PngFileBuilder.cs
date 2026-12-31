@@ -1,6 +1,7 @@
 using System;
 using System.Buffers.Binary;
 using System.IO;
+using HyperText.Layout.Images;
 
 namespace HyperText.Painting.Images;
 
@@ -11,12 +12,9 @@ internal sealed class PngFileBuilder
 
     private readonly MemoryStream _stream = new();
 
-    // The bytes at the start of every file
-    public static ReadOnlySpan<byte> Signature => [0x89, (byte)'P', (byte)'N', (byte)'G', (byte)'\r', (byte)'\n', 0x1A, (byte)'\n'];
-
     public PngFileBuilder()
     {
-        _stream.Write(Signature);
+        _stream.Write(PngFormat.Signature);
     }
 
     public void Add(PngChunkType type, ReadOnlySpan<byte> data)

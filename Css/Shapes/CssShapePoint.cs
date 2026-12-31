@@ -8,7 +8,8 @@ internal sealed class CssShapePoint
 {
     public CssPairValue Point { get; }
 
-    // What the coordinates relate to: "origin" for the box, or "start" or "end" for the ends of the curve
+    // What the coordinates relate to: "origin" for the box, or "start" or "end" for the ends of the
+    // curve
     public CssValueKeyword Base { get; }
 
     public CssShapePoint(CssPairValue point, CssValueKeyword baseKeyword)

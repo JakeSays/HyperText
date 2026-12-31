@@ -7,20 +7,22 @@ using HyperText.Style;
 
 namespace HyperText.Layout.Text;
 
-// Changes a text of the document before the layout, for "text-transform" and "-webkit-text-security".
+// Changes a text of the document before the layout, for "text-transform" and
+// "-webkit-text-security".
 internal static class TextTransformer
 {
     // The character before a text that starts with a new word
     public static readonly Rune Space = new(' ');
 
-    // The character before this text tells whether a word starts here.
+    // The character before this text shows whether a word starts here.
     public static string Transform(LayoutText node, Rune previous)
     {
         return Transform(Hide(node.Text, node.Style.Text.WebkitTextSecurity), node.Style, previous);
     }
 
-    // The offset in the document for each character of the changed text, and for its end. The result is null if both texts have
-    // the same length, because each character then has its own place.
+    // The offset in the document for each character of the changed text, and for its end. The
+    // result is null if both texts have the same length, because each character then has its own
+    // place.
     public static int[]? FindOrigins(LayoutText node, string transformedText)
     {
         return FindOrigins(node.Text, node.Style, transformedText);
@@ -67,8 +69,8 @@ internal static class TextTransformer
         return origins;
     }
 
-    // The last character in a text or box, or null if it does not have any influence on the text after it. As in Chromium, the
-    // text of a button counts, but an image counts as a space.
+    // The last character in a text or box, or null if it does not have any influence on the text
+    // after it. As in Chromium, the text of a button counts, but an image counts as a space.
     public static Rune? FindLastCharacter(LayoutNode node)
     {
         if (node is LayoutText text)

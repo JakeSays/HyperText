@@ -12,8 +12,8 @@ public sealed class XmlDocumentParseResult
     public XmlParseOutcome Outcome { get; }
 
     /// <summary>
-    /// The first error, or null. If the outcome is <see cref="XmlParseOutcome.Complete" />, the error is one that does not stop
-    /// the parser, such as an unknown prefix.
+    /// The first error, or null. If the outcome is <see cref="XmlParseOutcome.Complete" />, the
+    /// error is one that does not stop the parser, such as an unknown prefix.
     /// </summary>
     public XmlParseError? Error { get; }
 

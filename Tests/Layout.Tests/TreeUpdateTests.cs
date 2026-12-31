@@ -4,7 +4,8 @@ using Xunit;
 
 namespace HyperText.Layout.Tests;
 
-// Elements in which nothing has changed keep their boxes. Everything outside that has an influence on them has to end this.
+// Elements in which nothing has changed keep their boxes. Everything outside that has an influence
+// on them has to end this.
 public sealed class TreeUpdateTests
 {
     [Fact]
@@ -53,7 +54,8 @@ public sealed class TreeUpdateTests
         page.Check();
     }
 
-    // The only column of the table is hidden, so the table always has the same width. Its row still becomes higher in a narrow container.
+    // The only column of the table is hidden, so the table always has the same width. Its row still
+    // becomes higher in a narrow container.
     [Fact]
     public void HiddenColumnFollowsContainer()
     {

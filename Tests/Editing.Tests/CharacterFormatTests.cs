@@ -37,7 +37,8 @@ public sealed class CharacterFormatTests
     [InlineData("<div style=\"text-decoration: underline\">a[b]c</div>", "<div><u>a</u>[b]<u>c</u></div>")]
     [InlineData("<div><span style=\"text-decoration: underline line-through\">[ab]</span></div>", "<div><span style=\"text-decoration: line-through\">[ab]</span></div>")]
     [InlineData("<div><a href=\"x\">[ab]</a></div>", "<div><a href=\"x\" style=\"text-decoration: none\">[ab]</a></div>")]
-    // The selection starts before the table and still does so afterward, because the whole cells would be selected otherwise.
+    // The selection starts before the table and still does so afterward, because the whole cells
+    // would be selected otherwise.
     [InlineData(
         "[<table><tbody><tr><td>a</td><td>b<u>c]d</u></td></tr></tbody></table>",
         "[<table><tbody><tr><td><u>a</u></td><td><u>bc]d</u></td></tr></tbody></table>")]
@@ -160,7 +161,8 @@ public sealed class CharacterFormatTests
         Assert.Equal("<div>ax[]b</div>", message.GetMarkup());
     }
 
-    // The user can click at the caret, which leads to another position for the same place. The number is that of the child in the block.
+    // The user can click at the caret, which leads to another position for the same place. The
+    // number is that of the child in the block.
     [Theory]
     [InlineData("<div>a[]</div>", 1, "<div>a<b>x[]</b></div>")]
     [InlineData("<div>[]a</div>", 0, "<div><b>x[]</b>a</div>")]

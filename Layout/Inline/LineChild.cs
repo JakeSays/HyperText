@@ -14,8 +14,8 @@ using HyperText.Style;
 
 namespace HyperText.Layout.Inline;
 
-// A part of a line while the line is under construction. The positions start on the left side of the line, and vertically from
-// its baseline.
+// A part of a line while the line is under construction. The positions start on the left side of
+// the line, and vertically from its baseline.
 internal sealed class LineChild
 {
     private LogicalRect _rect;
@@ -43,12 +43,14 @@ internal sealed class LineChild
     // The text of a hyphen or an ellipsis
     public string? GeneratedText { get; private set; }
 
-    // The block that an ellipsis belongs to, or null for everything else, and the style of the line with the ellipsis
+    // The block that an ellipsis belongs to, or null for everything else, and the style of the line
+    // with the ellipsis
     public LayoutBlock? EllipsisBlock { get; private set; }
 
     public ComputedStyle? EllipsisStyle { get; private set; }
 
-    // Whether the part is behind an ellipsis. It still counts for the size of the elements around it.
+    // Whether the part is behind an ellipsis. It still counts for the size of the elements around
+    // it.
     public bool IsHidden { get; set; }
 
     public LayoutResult? Result { get; set; }
@@ -56,7 +58,8 @@ internal sealed class LineChild
     // The place of a floating box in the formatting context
     public FlowOffset FlowOffset { get; set; }
 
-    // The distance of emphasis marks from the upper and the lower edge of the text. It is negative if the marks are within the font.
+    // The distance of emphasis marks from the upper and the lower edge of the text. It is negative
+    // if the marks are within the font.
     public LineMetrics MarkDistance { get; set; }
 
     // The direction of the text, or null for the start of an element.
@@ -67,7 +70,8 @@ internal sealed class LineChild
     // Whether this is the start of an element with a visible left edge.
     public bool HasVisibleStart { get; private set; }
 
-    // The number of the innermost element that contains this part, starting at one. Zero means that there is none.
+    // The number of the innermost element that contains this part, starting at one. Zero means that
+    // there is none.
     public int BoxNumber { get; set; }
 
     // How many parts belong to this one, itself included.
@@ -160,7 +164,8 @@ internal sealed class LineChild
         };
     }
 
-    // The start or the end of a ruby text. Its margins are negative if an annotation hangs over the neighboring text.
+    // The start or the end of a ruby text. Its margins are negative if an annotation hangs over the
+    // neighboring text.
     public static LineChild CreateRubyPlaceholder(LinePart part)
     {
         var width = part.InlineSize + part.Margins.InlineSum;
@@ -213,7 +218,8 @@ internal sealed class LineChild
         };
     }
 
-    // The same text with fewer letters. As in Chrome, its emphasis marks are at the usual distance again.
+    // The same text with fewer letters. As in Chrome, its emphasis marks are at the usual distance
+    // again.
     public LineChild CreatePart(ShapedText shape)
     {
         var width = shape.SnappedWidth;

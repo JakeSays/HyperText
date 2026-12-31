@@ -15,13 +15,15 @@ using HyperText.Style;
 
 namespace HyperText.Layout.Grids;
 
-// What the layout of a grid knows about an item in one direction: along the columns or along the rows
+// What the layout of a grid knows about an item in one direction: along the columns or along the
+// rows
 internal sealed class ItemAxis
 {
     private readonly ItemEdge _alignment;
     private readonly bool _isOverflowSafe;
 
-    // Whether something in this direction can change the size of the tracks. This is not the case for tracks from another grid.
+    // Whether something in this direction can change the size of the tracks. This is not the case
+    // for tracks from another grid.
     private readonly bool _sizesTracks;
 
     // Replaces the baseline if the item is not a part of the alignment
@@ -30,10 +32,12 @@ internal sealed class ItemAxis
     // Whether a subgrid uses the tracks of the grid around it.
     public bool IsSubgridded { get; }
 
-    // Whether the lines of the item count from the other end, compared with the grid that lays it out.
+    // Whether the lines of the item count from the other end, compared with the grid that lays it
+    // out.
     public bool IsReversed { get; }
 
-    // Whether the size of the item changes that of its tracks. The items of a subgrid do this instead of the subgrid itself.
+    // Whether the size of the item changes that of its tracks. The items of a subgrid do this
+    // instead of the subgrid itself.
     public bool IsConsideredForSizing { get; }
 
     // Whether the items of this subgrid change the size of the tracks.
@@ -71,10 +75,12 @@ internal sealed class ItemAxis
 
     public bool IsLastBaselineSpecified => _alignment is ItemEdge.LastBaseline;
 
-    // The parent is the grid that contains the item. It can be a subgrid of the other grid, whose direction counts for everything.
+    // The parent is the grid that contains the item. It can be a subgrid of the other grid, whose
+    // direction counts for everything.
     public ItemAxis(LayoutBox box, GridAxis axis, ComputedStyle parent, ComputedStyle grid, bool isSubgridded, bool sizesTracks)
     {
-        // Another position beside an anchor can exchange the alignments of an absolute box, but it is not chosen yet.
+        // Another position beside an anchor can exchange the alignments of an absolute box, but it
+        // is not chosen yet.
         var style = box.OriginalStyle;
         var direction = grid.Direction;
         IsSubgridded = isSubgridded;
@@ -133,8 +139,8 @@ internal sealed class ItemAxis
         }
     }
 
-    // An item that lacks text is not a part of the alignment of baselines if its size depends on that of the tracks, which would depend on
-    // the alignment.
+    // An item that lacks text is not a part of the alignment of baselines if its size depends on
+    // that of the tracks, which would depend on the alignment.
     public void UpdateFallback(LayoutBox box, bool hasOwnBaseline, bool isParallel, GridAxis axis)
     {
         if (!IsBaselineSpecified)

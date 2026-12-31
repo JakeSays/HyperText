@@ -7,7 +7,8 @@ internal enum CssMathOperator : byte
     Subtract,
     Multiply,
 
-    // The parser turns a division into a multiplication with an inverted value, unless it can compute the result.
+    // The parser turns a division into a multiplication with an inverted value, unless it can
+    // compute the result.
     Divide,
     Invert,
 

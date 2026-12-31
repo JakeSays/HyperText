@@ -5,6 +5,7 @@
 
 using System;
 using System.Buffers.Binary;
+using HyperText.Layout.Images;
 using SkiaSharp;
 
 namespace HyperText.Painting.Images;
@@ -14,7 +15,8 @@ internal static class PngColors
 {
     private const int NumberSize = sizeof(uint);
 
-    // The format for reading the pixels. If the color space is missing, Skia does not change the colors.
+    // The format for reading the pixels. If the color space is missing, Skia does not change the
+    // colors.
     public static SKImageInfo FindFormat(ReadOnlySpan<byte> file, SKImageInfo format)
     {
         return HasUsualGammaOnly(file)
@@ -22,17 +24,17 @@ internal static class PngColors
             : format;
     }
 
-    // Many programs store the usual gamma value and nothing else about the colors. Chrome does not change the pixels of such a file, because
-    // rounding would change some of them a little.
+    // Many programs store the usual gamma value and nothing else about the colors. Chrome does not
+    // change the pixels of such a file, because rounding would change some of them a little.
     private static bool HasUsualGammaOnly(ReadOnlySpan<byte> file)
     {
-        if (!file.StartsWith(PngFileBuilder.Signature))
+        if (!file.StartsWith(PngFormat.Signature))
         {
             return false;
         }
 
         var hasUsualGamma = false;
-        var rest = file[PngFileBuilder.Signature.Length..];
+        var rest = file[PngFormat.Signature.Length..];
         while (rest.Length >= 2 * NumberSize)
         {
             var length = BinaryPrimitives.ReadUInt32BigEndian(rest);

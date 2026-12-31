@@ -17,7 +17,8 @@ using HyperText.Style.Anchors;
 
 namespace HyperText.Layout.Anchors;
 
-// Finds the anchors of a box, and the lengths that depend on them. All places relate to the container of the box with its border.
+// Finds the anchors of a box, and the lengths that depend on them. All places relate to the
+// container of the box with its border.
 internal sealed class AnchorResolver : AnchorSource
 {
     private const float FullPercentage = 100;
@@ -36,7 +37,8 @@ internal sealed class AnchorResolver : AnchorSource
 
     public override CssWritingDirection ContainerDirection => _containerDirection;
 
-    // Whether the place depends on the default anchor, or on another one that moves together with it.
+    // Whether the place depends on the default anchor, or on another one that moves together with
+    // it.
     public bool FollowsDefaultAnchor { get; private set; }
 
     // Whether a function relates to the default anchor.
@@ -105,7 +107,8 @@ internal sealed class AnchorResolver : AnchorSource
         return new AnchoredPosition(area, _areas.AnchoredLimitArea, positionArea, center);
     }
 
-    // Whether a property places the box beside its default anchor, although its value does not contain a function.
+    // Whether a property places the box beside its default anchor, although its value does not
+    // contain a function.
     public static bool IsBesideAnchor(ComputedStyle style)
     {
         return PositionArea.IsArea(style.Rare.PositionArea) || IsCentered(style.Flex.AlignSelf) || IsCentered(style.Flex.JustifySelf);
@@ -127,13 +130,15 @@ internal sealed class AnchorResolver : AnchorSource
         return start + LayoutUnit.Round((end - start).ToSingle() * Half);
     }
 
-    // Whether the box follows an anchor when the user scrolls, because the anchor is in the same scroll container as the default one.
+    // Whether the box follows an anchor when the user scrolls, because the anchor is in the same
+    // scroll container as the default one.
     private static bool MovesTogether(AnchorPlace anchor, AnchorPlace? defaultAnchor, bool isHorizontal)
     {
         return defaultAnchor is not null && AnchorMoves.AreMovedTogether(anchor.Node, defaultAnchor.Node, isHorizontal);
     }
 
-    // The current place of an anchor. If the box does not follow it in a direction, this is the place before scrolling.
+    // The current place of an anchor. If the box does not follow it in a direction, this is the
+    // place before scrolling.
     private PhysicalRect FindBounds(AnchorPlace anchor, AnchorPlace? defaultAnchor)
     {
         var bounds = anchor.Area.Bounds;
@@ -190,7 +195,8 @@ internal sealed class AnchorResolver : AnchorSource
         return null;
     }
 
-    // Finds the last element with a name in the order of the document. Its layout must be finished before that of the box.
+    // Finds the last element with a name in the order of the document. Its layout must be finished
+    // before that of the box.
     private AnchorPlace? FindAnchor(string name, ShadowRoot? tree)
     {
         AnchorPlace? result = null;
@@ -216,8 +222,9 @@ internal sealed class AnchorResolver : AnchorSource
         return result;
     }
 
-    // Finds the closest element that limits a name to its content, which can be the element of the node itself. The scope is null for the whole document. The result
-    // is false if the node is a part such as "::before" with a scope of its own, because nothing else can be in it.
+    // Finds the closest element that limits a name to its content, which can be the element of the
+    // node itself. The scope is null for the whole document. The result is false if the node is a
+    // part such as "::before" with a scope of its own, because nothing else can be in it.
     private static bool FindScope(LayoutNode node, string name, ShadowRoot? tree, out Element? scope)
     {
         scope = null;
@@ -264,7 +271,8 @@ internal sealed class AnchorResolver : AnchorSource
         return new PhysicalRect(new PhysicalOffset(left, top), new PhysicalSize(right - left, bottom - top));
     }
 
-    // Finds both ends of an area in one direction. If the anchor is outside of the container, the area can also be there.
+    // Finds both ends of an area in one direction. If the anchor is outside of the container, the
+    // area can also be there.
     private static void FindEdges(
         AreaSpan span,
         LayoutUnit containerStart,
@@ -290,8 +298,8 @@ internal sealed class AnchorResolver : AnchorSource
         };
     }
 
-    // The distance between a side of the anchor and that side of the area that the property belongs to. The result is null if the side is one of the other
-    // direction.
+    // The distance between a side of the anchor and that side of the area that the property belongs
+    // to. The result is null if the side is one of the other direction.
     private LayoutUnit? FindSide(PhysicalRect anchor, CssValueKeyword? side, float percentage, CssPropertyId property, PhysicalRect area)
     {
         bool isHorizontal;
@@ -359,7 +367,8 @@ internal sealed class AnchorResolver : AnchorSource
             : place - areaStart;
     }
 
-    // Whether a word stands for the right or bottom side, or null if it belongs to the other direction. The last argument is that of the property.
+    // Whether a word stands for the right or bottom side, or null if it belongs to the other
+    // direction. The last argument is that of the property.
     private bool? IsEndSide(CssValueKeyword side, bool isHorizontal, bool isEnd)
     {
         return side switch

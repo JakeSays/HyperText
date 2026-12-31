@@ -25,7 +25,8 @@ public abstract partial class HtmlControl
     private string _searchedText = "";
     private bool _matchesCase;
 
-    // The results on the page below. They belong to its boxes, so every new page needs a new search.
+    // The results on the page below. They belong to its boxes, so every new page needs a new
+    // search.
     private List<PageMatch> _matches = [];
     private RenderedPage? _searchedPage;
 
@@ -42,7 +43,10 @@ public abstract partial class HtmlControl
         private set => SetAndRaise(MatchCountProperty, ref _matchCount, value);
     }
 
-    /// <summary>The number of the match that the user looks at, starting with 1. It is 0 if nothing was found.</summary>
+    /// <summary>
+    /// The number of the match that the user looks at, starting with 1. It is 0 if nothing was
+    /// found.
+    /// </summary>
     public int CurrentMatch
     {
         get => _currentMatch;
@@ -50,11 +54,14 @@ public abstract partial class HtmlControl
     }
 
     /// <summary>
-    /// Marks every occurrence of a text, and scrolls to the first one after the caret or after the start of the selection. The search ignores
-    /// accents. The marks stay until <see cref="ClearSearch" />, or until the control displays another message.
+    /// Marks every occurrence of a text, and scrolls to the first one after the caret or after the
+    /// start of the selection. The search ignores accents. The marks stay until
+    /// <see cref="ClearSearch" />, or until the control displays another message.
     /// </summary>
     /// <param name="text">The text. An empty one removes the marks.</param>
-    /// <param name="matchesCase">Whether small and capital letters are different. Accents then matter as well.</param>
+    /// <param name="matchesCase">
+    /// Whether small and capital letters are different. Accents then matter as well.
+    /// </param>
     /// <returns>True if the message contains the text.</returns>
     public bool Find(string text, bool matchesCase = false)
     {
@@ -68,13 +75,17 @@ public abstract partial class HtmlControl
         return MatchCount > 0;
     }
 
-    /// <summary>Moves on to the next match. After the last one, this is the first one again.</summary>
+    /// <summary>
+    /// Moves on to the next match. After the last one, this is the first one again.
+    /// </summary>
     public void FindNext()
     {
         MoveToMatch(1);
     }
 
-    /// <summary>Moves back to the previous match. Before the first one, this is the last one.</summary>
+    /// <summary>
+    /// Moves back to the previous match. Before the first one, this is the last one.
+    /// </summary>
     public void FindPrevious()
     {
         MoveToMatch(-1);
@@ -113,7 +124,8 @@ public abstract partial class HtmlControl
             : null;
     }
 
-    // Moves on to the first match after a position. After the last one, this is the first one again.
+    // Moves on to the first match after a position. After the last one, this is the first one
+    // again.
     private protected void MoveToMatchAfter(DomPosition position)
     {
         if (!PrepareMatches() || _matches.Count == 0)
@@ -127,8 +139,8 @@ public abstract partial class HtmlControl
         ShowCurrentMatch();
     }
 
-    // The matches belong to the last layout. If the document has changed since then, it needs a new one. The result is false if this is
-    // not possible, because the control is not in a window.
+    // The matches belong to the last layout. If the document has changed since then, it needs a new
+    // one. The result is false if this is not possible, because the control is not in a window.
     private bool PrepareMatches()
     {
         UpdateLayout();

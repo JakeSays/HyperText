@@ -10,8 +10,8 @@ using HyperText.Style.Values;
 
 namespace HyperText.Layout.Grids;
 
-// The size of a row or a column in the style: the smallest and the largest one. Each of them is a length or one of the words "auto",
-// "min-content" and "max-content".
+// The size of a row or a column in the style: the smallest and the largest one. Each of them is a
+// length or one of the words "auto", "min-content" and "max-content".
 internal sealed class TrackSize
 {
     public static readonly TrackSize Automatic = new(StyleLength.Auto, StyleLength.Auto);

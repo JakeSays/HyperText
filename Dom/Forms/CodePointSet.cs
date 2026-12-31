@@ -5,8 +5,8 @@ using System.Text;
 
 namespace HyperText.Dom.Forms;
 
-// A set of Unicode characters as sorted ranges. .NET's regular expressions see a character such as an emoji as two, so the
-// text form of a set lists both halves.
+// A set of Unicode characters as sorted ranges. .NET's regular expressions see a character such as
+// an emoji as two, so the text form of a set lists both halves.
 internal sealed class CodePointSet
 {
     private const int LastCodePoint = 0x10FFFF;

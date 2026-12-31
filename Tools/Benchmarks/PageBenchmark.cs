@@ -1,11 +1,12 @@
 using System.Collections.Generic;
 using System.Threading;
 using HyperText.Dom;
+using HyperText.Fonts;
 using HyperText.Fuzzer;
 using HyperText.Layout.Boxes;
 using HyperText.Layout.Geometry;
+using HyperText.Layout.Pages;
 using HyperText.Painting;
-using HyperText.Painting.Fonts;
 using HyperText.Painting.Layers;
 using HyperText.Painting.Pages;
 using HyperText.Painting.Svg;
@@ -78,7 +79,7 @@ internal sealed class PageBenchmark
         clock.End("boxes");
         var root = tree.Layout(CreateSize(Width), CancellationToken.None);
         clock.End("layout");
-        var shapes = SvgScene.Create(tree, root, _fonts, RenderingLimits.Default);
+        var shapes = SvgPaintScene.Create(tree, root, RenderingLimits.Default);
         DocumentPainter.Paint(tree, root, shapes, PageMeasurer.Measure(root));
         clock.End("display list");
     }

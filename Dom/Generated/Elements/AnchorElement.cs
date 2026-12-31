@@ -1,4 +1,5 @@
-// CodeGenerator produced this file from html.idl and ElementClasses.txt. Change them and run the tool again.
+// CodeGenerator produced this file from html.idl and ElementClasses.txt. Change them and run the
+// tool again.
 
 namespace HyperText.Dom.Elements;
 
@@ -30,10 +31,10 @@ public sealed partial class AnchorElement : HyperlinkElement
     public TokenList RelationList => new(this, HtmlAttributeNames.Rel, SupportedTokens.HyperlinkRelations);
 
     /// <summary>
-    /// The keyword in the <c>referrerpolicy</c> attribute: <c>no-referrer</c>, <c>no-referrer-when-downgrade</c>,
-    /// <c>same-origin</c>, <c>origin</c>, <c>strict-origin</c>, <c>origin-when-cross-origin</c>,
-    /// <c>strict-origin-when-cross-origin</c> or <c>unsafe-url</c>. This is an empty string if the attribute is missing
-    /// or has another value.
+    /// The keyword in the <c>referrerpolicy</c> attribute: <c>no-referrer</c>,
+    /// <c>no-referrer-when-downgrade</c>, <c>same-origin</c>, <c>origin</c>, <c>strict-origin</c>,
+    /// <c>origin-when-cross-origin</c>, <c>strict-origin-when-cross-origin</c> or
+    /// <c>unsafe-url</c>. This is an empty string if the attribute is missing or has another value.
     /// </summary>
     public string ReferrerPolicy
     {

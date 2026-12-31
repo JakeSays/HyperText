@@ -3,7 +3,8 @@ using HyperText.Dom;
 
 namespace HyperText.Editing.Formats;
 
-// The formats that the next typed text gets. They are only valid at one place, so moving the caret removes them.
+// The formats that the next typed text gets. They are only valid at one place, so moving the caret
+// removes them.
 internal sealed class PendingFormats
 {
     private readonly Dictionary<CharacterFormat, string?> _values = [];

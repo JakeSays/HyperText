@@ -6,7 +6,8 @@ namespace HyperText.Controls.Editor;
 public sealed class TextTypedEventArgs : EventArgs
 {
     /// <summary>
-    /// The new text. It usually is a single character, but input methods and emoji pickers can add several of them at once.
+    /// The new text. It usually is a single character, but input methods and emoji pickers can add
+    /// several of them at once.
     /// </summary>
     public string Text { get; }
 

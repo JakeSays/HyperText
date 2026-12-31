@@ -10,8 +10,9 @@ using HyperText.Style.Values;
 
 namespace HyperText.Style.Animations;
 
-// Finds the computed values of a property between two others, and combines values of several animations. Many properties have rules of their own for this.
-// Those for lists are in the other file.
+// Finds the computed values of a property between two others, and combines values of several
+// animations. Many properties have rules of their own for this. Those for lists are in the other
+// file.
 internal sealed partial class PropertyInterpolator
 {
     private const double Middle = 0.5;
@@ -80,7 +81,8 @@ internal sealed partial class PropertyInterpolator
         return _kind is not (InterpolationKind.Discrete or InterpolationKind.Display) && FindBetween(first, second, Middle) is not null;
     }
 
-    // The progress is 0 at the first value and 1 at the second one. It can also be outside of them for a moment.
+    // The progress is 0 at the first value and 1 at the second one. It can also be outside of them
+    // for a moment.
     public CssValue Interpolate(CssValue first, CssValue second, double progress)
     {
         var closest = progress < Middle
@@ -89,8 +91,8 @@ internal sealed partial class PropertyInterpolator
         return FindBetween(first, second, progress) ?? closest;
     }
 
-    // Adds a value of an animation to the usual value of the property. The composition is "add" or "accumulate". If both do not fit
-    // together, the value replaces the other one.
+    // Adds a value of an animation to the usual value of the property. The composition is "add" or
+    // "accumulate". If both do not fit together, the value replaces the other one.
     public CssValue Combine(CssValue underlying, CssValue value, CssValueKeyword composition)
     {
         var isAddition = composition is CssValueKeyword.Add;
@@ -222,8 +224,8 @@ internal sealed partial class PropertyInterpolator
         };
     }
 
-    // Changes the form of a value so that it fits to that of the other one. A word can stand for a number, for example, and a size such as "auto"
-    // becomes a calculation.
+    // Changes the form of a value so that it fits to that of the other one. A word can stand for a
+    // number, for example, and a size such as "auto" becomes a calculation.
     private CssValue Adapt(CssValue value, CssValue otherValue)
     {
         if (value is CssPathValue path && otherValue is CssShapeValue)
@@ -253,7 +255,8 @@ internal sealed partial class PropertyInterpolator
             return ZeroLength;
         }
 
-        // The size in "calc-size(auto, size / 2)" is the same as the word "auto", so this does not need any permission.
+        // The size in "calc-size(auto, size / 2)" is the same as the word "auto", so this does not
+        // need any permission.
         var isPossible = otherValue is CssMathValue { Node: CssMathOperation { Operator: CssMathOperator.CalculatedSize } }
             || (_allowsKeywordSizes && otherValue is CssNumericValue or CssMathValue);
         if (!isPossible)
@@ -453,7 +456,8 @@ internal sealed partial class PropertyInterpolator
         }
     }
 
-    // How much of the brightness of a screen an image can use. The words have a weight in the result.
+    // How much of the brightness of a screen an image can use. The words have a weight in the
+    // result.
     private static CssValue MixDynamicRanges(CssValue first, CssValue second, double progress)
     {
         if (progress <= 0 || CssValue.AreEqual(first, second))

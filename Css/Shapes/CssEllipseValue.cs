@@ -8,7 +8,8 @@ internal sealed class CssEllipseValue : CssValue
 {
     private static readonly CssKeywordValue ClosestSide = CssKeywordValue.Create(CssValueKeyword.ClosestSide);
 
-    // The radius of the circle, or the horizontal one of the ellipse. It can be a word such as "closest-side".
+    // The radius of the circle, or the horizontal one of the ellipse. It can be a word such as
+    // "closest-side".
     public CssValue RadiusX { get; }
 
     // The vertical radius, or null for a circle

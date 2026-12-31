@@ -9,7 +9,8 @@ using HyperText.Style.Values;
 
 namespace HyperText.Style.Cascade;
 
-// The effects of animations and transitions. They come after all declarations, but important ones win over animations.
+// The effects of animations and transitions. They come after all declarations, but important ones
+// win over animations.
 internal sealed partial class StyleCascade
 {
     // The effects for the current element, or null if there are none.

@@ -11,7 +11,8 @@ namespace HyperText.Css.Properties;
 // The lines in the gaps between columns and rows
 internal sealed partial class CssShorthandBuilder
 {
-    // The parts are the widths, the styles and the colors. The shorthand can only contain them if the lists have the same structure.
+    // The parts are the widths, the styles and the colors. The shorthand can only contain them if
+    // the lists have the same structure.
     private CssListValue? BuildGapRules(ImmutableArray<CssValue> parts)
     {
         const int ColorIndex = 2;
@@ -83,7 +84,8 @@ internal sealed partial class CssShorthandBuilder
         return JoinWithSpaces(values.DrainToImmutable());
     }
 
-    // The parts are the start and the end at the outer edges, and then both at the crossings with other gaps.
+    // The parts are the start and the end at the outer edges, and then both at the crossings with
+    // other gaps.
     private static CssValue BuildGapRuleInset(ImmutableArray<CssValue> parts)
     {
         const int EdgeCount = 2;

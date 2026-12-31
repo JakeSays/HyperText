@@ -6,7 +6,8 @@ namespace HyperText.Dom.Svg;
 // A cubic Bézier curve. A line is one too, with the control points at its ends.
 internal readonly struct CubicCurve
 {
-    // The length of a part is accurate enough if the way around the control points is not much longer than the direct one.
+    // The length of a part is accurate enough if the way around the control points is not much
+    // longer than the direct one.
     private const double Tolerance = 1e-6;
     private const int MaximumDepth = 20;
 

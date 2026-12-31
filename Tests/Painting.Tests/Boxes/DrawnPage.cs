@@ -87,9 +87,9 @@ internal sealed class DrawnPage : IDisposable
     }
 
     // Delivers a file with this text in place of the host, and draws the page again.
-    public void AddFile(string address, string file)
+    public void AddFile(string uri, string file)
     {
-        Images.Add(address, Encoding.UTF8.GetBytes(file));
+        Images.Add(uri, Encoding.UTF8.GetBytes(file));
         UpdateFiles();
     }
 
@@ -117,7 +117,8 @@ internal sealed class DrawnPage : IDisposable
         SkiaPainter.Draw(canvas, MarkPainter.Paint(Page, marks, colors) ?? throw new ArgumentException("Nothing is marked.", nameof(marks)));
     }
 
-    // Draws the page again with images that move or stand still. The time of the page itself always stands still.
+    // Draws the page again with images that move or stand still. The time of the page itself always
+    // stands still.
     public void ChangeAnimations(bool isPlaying, int? loopCount = null)
     {
         Func<double>? clock = isPlaying
@@ -127,7 +128,8 @@ internal sealed class DrawnPage : IDisposable
         Draw();
     }
 
-    // Draws the page again while the mouse points at something or presses it. The user can fill out forms from now on.
+    // Draws the page again while the mouse points at something or presses it. The user can fill out
+    // forms from now on.
     public void ChangePointer(PointerTarget? hovered, PointerTarget? active)
     {
         _renderer.Styles.InputEnabled = true;
@@ -147,8 +149,8 @@ internal sealed class DrawnPage : IDisposable
         return _document.FindElementById(id) ?? throw new ArgumentException($"The page does not contain an element \"{id}\".", nameof(id));
     }
 
-    // The colors in the middle of the squares from the left to the right, each as one letter. A square has 10 pixels, and the row is that of this
-    // number of squares from the top.
+    // The colors in the middle of the squares from the left to the right, each as one letter. A
+    // square has 10 pixels, and the row is that of this number of squares from the top.
     public string DescribeRow(int row, int count)
     {
         const int SquareSize = 10;

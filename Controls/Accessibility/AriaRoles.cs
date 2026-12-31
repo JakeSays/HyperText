@@ -117,7 +117,8 @@ internal static class AriaRoles
         ["search"] = AutomationLandmarkType.Search,
     }.ToFrozenDictionary(StringComparer.OrdinalIgnoreCase);
 
-    // The first word in the attribute that is a valid role, or null if the element has its native role.
+    // The first word in the attribute that is a valid role, or null if the element has its native
+    // role.
     public static string? FindName(Element element)
     {
         if (element.Role is not { Length: > 0 } text)
@@ -169,7 +170,8 @@ internal static class AriaRoles
         return name.Equals("form", StringComparison.OrdinalIgnoreCase) || name.Equals("region", StringComparison.OrdinalIgnoreCase);
     }
 
-    // An item only makes sense inside of a list. Elements that lack a meaning can be between the two.
+    // An item only makes sense inside of a list. Elements that lack a meaning can be between the
+    // two.
     private static bool HasValidContainer(Element element, string name)
     {
         switch (name.ToLowerInvariant())

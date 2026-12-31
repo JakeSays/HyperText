@@ -13,13 +13,13 @@ using HyperText.Style.Environment;
 
 namespace HyperText.Style.Images;
 
-// Reads the attribute "sizes", which tells the width of an image before the layout knows it.
+// Reads the attribute "sizes", which contains the width of an image for the time before the layout.
 internal static class SourceSizes
 {
     private const string Automatic = "auto";
 
-    // The result is in CSS pixels. If a valid size is missing, it is the width of the window. The word "auto" stands for the width in the layout, if
-    // that is known.
+    // The result is in CSS pixels. If a valid size is missing, it is the width of the window. The
+    // word "auto" stands for the width in the layout, if that is known.
     public static float FindWidth(string? text, StyleEnvironment environment, CssParserContext context, float? layoutWidth = null)
     {
         return text is null
@@ -42,7 +42,8 @@ internal static class SourceSizes
                     return layoutWidth;
                 }
 
-                // Only an image that is loaded later can have the size of the layout. The next size is for all others.
+                // Only an image that is loaded later can have the size of the layout. The next size
+                // is for all others.
                 stream.ReadAndSkipWhiteSpace();
             }
             else

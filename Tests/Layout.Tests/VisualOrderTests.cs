@@ -10,7 +10,8 @@ using Xunit;
 
 namespace HyperText.Layout.Tests;
 
-// Hebrew text in the order of the screen, as in very old messages. The first letter is on the left then.
+// Hebrew text in the order of the screen, as in very old messages. The first letter is on the left
+// then.
 public sealed class VisualOrderTests
 {
     private const string Text = "\u05D0\u05D1 \u05D2\u05D3";
@@ -29,7 +30,7 @@ public sealed class VisualOrderTests
         Assert.All(items, item => Assert.Equal(isRightToLeft, item.IsRightToLeft));
     }
 
-    // Both encodings have the same letters, and their names tell the order.
+    // Both encodings have the same letters, and the order follows from their names.
     [Theory]
     [InlineData("iso-8859-8", CssValueKeyword.Visual)]
     [InlineData("visual", CssValueKeyword.Visual)]

@@ -17,13 +17,14 @@ public static class StyleSheetExtensions
     extension(Element element)
     {
         /// <summary>
-        /// The style sheet in a <c>&lt;style&gt;</c> element. It is null for all other elements, and if the attribute <c>type</c>
-        /// contains something other than <c>text/css</c>.
+        /// The style sheet in a <c>&lt;style&gt;</c> element. It is null for all other elements,
+        /// and if the attribute <c>type</c> contains something other than <c>text/css</c>.
         /// </summary>
         public StyleSheet? StyleSheet => FindStyleSheet(element, null);
 
         /// <summary>
-        /// The declarations in the <c>style</c> attribute. A change creates, changes or removes the attribute.
+        /// The declarations in the <c>style</c> attribute. A change creates, changes or removes the
+        /// attribute.
         /// </summary>
         public DeclarationBlock InlineStyle => new(new AttributeBlock(element, CreateContext(element.Document, null)));
     }

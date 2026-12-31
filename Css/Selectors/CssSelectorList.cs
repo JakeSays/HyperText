@@ -3,7 +3,8 @@ using System.Text;
 
 namespace HyperText.Css.Selectors;
 
-// Selectors that are separated by commas. The list can be empty in ":is()", which does not match anything then.
+// Selectors that are separated by commas. The list can be empty in ":is()", which does not match
+// anything then.
 internal sealed class CssSelectorList
 {
     public ImmutableArray<CssSelector> Selectors { get; }
@@ -42,7 +43,8 @@ internal sealed class CssSelectorList
         return maximum;
     }
 
-    // The weight of "&" in the rules inside of one with these selectors. It cannot stand for a part of an element such as "::before".
+    // The weight of "&" in the rules inside of one with these selectors. It cannot stand for a part
+    // of an element such as "::before".
     public CssSpecificity GetParentSpecificity(CssSpecificity outerSpecificity)
     {
         var maximum = CssSpecificity.Zero;

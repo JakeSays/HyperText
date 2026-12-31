@@ -14,8 +14,8 @@ public sealed class HitTests
 {
     private const int StepSize = 10;
 
-    // Each line contains a document, and the identifiers of the elements at 20 x 10 points in Chrome. The points are 10 pixels apart, and all identifiers are
-    // single letters.
+    // Each line contains a document, and the identifiers of the elements at 20 x 10 points in
+    // Chrome. The points are 10 pixels apart, and all identifiers are single letters.
     [Fact]
     public void ElementsAreThoseOfChrome()
     {

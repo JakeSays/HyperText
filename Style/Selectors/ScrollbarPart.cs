@@ -1,6 +1,7 @@
 namespace HyperText.Style.Selectors;
 
-// The parts of a scroll bar. Besides the usual two buttons, a style sheet can display two more, so that both are at the same end.
+// The parts of a scroll bar. Besides the usual two buttons, a style sheet can display two more, so
+// that both are at the same end.
 internal enum ScrollbarPart
 {
     None,

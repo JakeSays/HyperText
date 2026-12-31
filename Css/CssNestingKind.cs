@@ -5,8 +5,8 @@
 
 namespace HyperText.Css;
 
-// The kind of rule that contains a rule or a selector. The order matters: a selector for a nested rule is also one for a
-// scope.
+// The kind of rule that contains a rule or a selector. The order matters: a selector for a nested
+// rule is also one for a scope.
 internal enum CssNestingKind : byte
 {
     None,

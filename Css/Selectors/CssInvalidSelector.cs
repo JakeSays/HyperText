@@ -2,8 +2,8 @@ using System.Text;
 
 namespace HyperText.Css.Selectors;
 
-// An argument of ":is()" or ":where()" that is not valid but contains "&" or ":scope". It never matches, but the selector
-// still counts as one that refers to its parent.
+// An argument of ":is()" or ":where()" that is not valid but contains "&" or ":scope". It never
+// matches, but the selector still counts as one that refers to its parent.
 internal sealed class CssInvalidSelector : CssSimpleSelector
 {
     public string Text { get; }

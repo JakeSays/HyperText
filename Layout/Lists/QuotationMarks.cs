@@ -21,7 +21,8 @@ internal static class QuotationMarks
 
     private static readonly Lazy<FrozenDictionary<string, ImmutableArray<string>>> Languages = new(LoadLanguages);
 
-    // The depth is the number of quotes around this one. Deeper quotes than the style describes use the last marks.
+    // The depth is the number of quotes around this one. Deeper quotes than the style describes use
+    // the last marks.
     public static string GetMark(ComputedStyle style, int depth, bool isOpening)
     {
         var marks = GetMarks(style);

@@ -53,8 +53,8 @@ public abstract partial class HtmlControl
     private DisplayList? _markList;
 
     /// <summary>
-    /// The color of selected text. It is drawn on top of the message, so it has to be partly transparent. If another
-    /// control has the focus, the selection is gray.
+    /// The color of selected text. It is drawn on top of the message, so it has to be partly
+    /// transparent. If another control has the focus, the selection is gray.
     /// </summary>
     public Color SelectionColor
     {
@@ -70,17 +70,19 @@ public abstract partial class HtmlControl
     }
 
     /// <summary>
-    /// The selected text, with a line break between blocks and a tab between the cells of a table. It is empty if nothing is
-    /// selected, or only a part of a password.
+    /// The selected text, with a line break between blocks and a tab between the cells of a table.
+    /// It is empty if nothing is selected, or only a part of a password.
     /// </summary>
     public string SelectedText => FindSelection() is { } selection
         ? GetPlainText(selection)
         : SelectedFieldText ?? "";
 
-    // Whether a double click selects the spaces after a word as well. This is usual on Windows, also in Chrome.
+    // Whether a double click selects the spaces after a word as well. This is usual on Windows,
+    // also in Chrome.
     internal bool SelectSpacesAfterWords { get; set; } = OperatingSystem.IsWindows();
 
-    // The selected text of the form field that the user works with, or null if nothing is selected in it
+    // The selected text of the form field that the user works with, or null if nothing is selected
+    // in it
     private protected virtual string? SelectedFieldText => null;
 
     /// <summary>The user or the host selected something else.</summary>
@@ -107,8 +109,8 @@ public abstract partial class HtmlControl
     }
 
     /// <summary>
-    /// Copies the selected part of the message to the clipboard, as plain text and as HTML with its look. If nothing is selected,
-    /// the clipboard stays as it is.
+    /// Copies the selected part of the message to the clipboard, as plain text and as HTML with its
+    /// look. If nothing is selected, the clipboard stays as it is.
     /// </summary>
     /// <returns>The end of the operation.</returns>
     public async Task Copy()
@@ -128,11 +130,11 @@ public abstract partial class HtmlControl
             return;
         }
 
-        var item = CreateTransferItem(_loadedDocument, selection, out var pictureAddress);
-        if (pictureAddress is not null)
+        var item = CreateTransferItem(_loadedDocument, selection, out var pictureUri);
+        if (pictureUri is not null)
         {
             var images = _loadedDocument.Images;
-            item.SetBitmap(await Task.Run(() => ImageClipboard.CreateBitmap(images, pictureAddress)));
+            item.SetBitmap(await Task.Run(() => ImageClipboard.CreateBitmap(images, pictureUri)));
         }
 
         var data = new DataTransfer();
@@ -168,16 +170,16 @@ public abstract partial class HtmlControl
         EndDrag();
     }
 
-    // The selected content as text and as HTML. If it only consists of a picture, the caller has to add a bitmap, because programs for
-    // pictures do not understand HTML.
-    private DataTransferItem CreateTransferItem(LoadedDocument loadedDocument, PageSelection selection, out string? pictureAddress)
+    // The selected content as text and as HTML. If it only consists of a picture, the caller has to
+    // add a bitmap, because programs for pictures do not understand HTML.
+    private DataTransferItem CreateTransferItem(LoadedDocument loadedDocument, PageSelection selection, out string? pictureUri)
     {
-        pictureAddress = null;
+        pictureUri = null;
         var item = new DataTransferItem();
         item.SetText(GetPlainText(selection));
         if (SelectedContentBuilder.Build(selection, loadedDocument.Styles) is { } content)
         {
-            pictureAddress = ImageClipboard.FindSingleAddress(content);
+            pictureUri = ImageClipboard.FindSingleUri(content);
             var size = ClipboardMarkup.Encode(content.OuterHtml).Length;
             new ImageUnpacker(loadedDocument.Images, Limits.MaximumPasteSize - size).Unpack(content);
             item.Set(ClipboardMarkup.Format, ClipboardMarkup.Encode(content.OuterHtml));
@@ -243,7 +245,8 @@ public abstract partial class HtmlControl
             return null;
         }
 
-        // At the end of a wrapped line, the keyboard has to know which of the two lines the user clicked.
+        // At the end of a wrapped line, the keyboard has to know which of the two lines the user
+        // clicked.
         var isLineEnd = CreateMover()?.CreatePosition(position, FindPlace(point)).IsLineEnd is true;
         RememberCaret(new CaretPosition(position, isLineEnd));
         return position;
@@ -256,7 +259,8 @@ public abstract partial class HtmlControl
         return new PhysicalOffset(LayoutUnit.FromPixels(point.X * scaling), LayoutUnit.FromPixels(point.Y * scaling));
     }
 
-    // Starts a selection where the user presses the mouse. If the mouse does not move, this only removes the old selection.
+    // Starts a selection where the user presses the mouse. If the mouse does not move, this only
+    // removes the old selection.
     private void StartDrag(PointerPressedEventArgs e)
     {
         if (CurrentPage is not { } page || FindSelectablePosition(e.GetPosition(this), true) is not { } position)
@@ -264,7 +268,8 @@ public abstract partial class HtmlControl
             return;
         }
 
-        // Several clicks on an animated image stop it and play it again, so they do not select it like a word.
+        // Several clicks on an animated image stop it and play it again, so they do not select it
+        // like a word.
         var clickCount = _pressedAnimation is null
             ? e.ClickCount
             : 1;

@@ -45,8 +45,8 @@ public sealed class PeerFieldTests
         const string Markup = "<form action='https://a.example/'><input type=checkbox name=c title=a><input type=radio name=r value=1 title=b><input type=submit></form>";
         return Run(Markup, static window =>
         {
-            var addresses = new List<string>();
-            window.Viewer.FormSubmitted += (_, e) => addresses.Add(e.Submission.Address.Href);
+            var uris = new List<string>();
+            window.Viewer.FormSubmitted += (_, e) => uris.Add(e.Submission.Uri.Href);
             var children = FindChildren(window);
             var toggle = children[0].GetProvider<IToggleProvider>()!;
             toggle.Toggle();
@@ -54,7 +54,7 @@ public sealed class PeerFieldTests
             children[1].GetProvider<ISelectionItemProvider>()!.Select();
             Assert.True(children[1].GetProvider<ISelectionItemProvider>()!.IsSelected);
             children[2].GetProvider<IInvokeProvider>()!.Invoke();
-            Assert.Equal(["https://a.example/?c=on&r=1"], addresses);
+            Assert.Equal(["https://a.example/?c=on&r=1"], uris);
         });
     }
 

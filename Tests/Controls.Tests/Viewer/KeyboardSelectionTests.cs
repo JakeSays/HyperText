@@ -93,7 +93,8 @@ public sealed class KeyboardSelectionTests
         });
     }
 
-    // The second line is the last one, so nothing is after its last word. A selection with the mouse then leaves out the spaces.
+    // The second line is the last one, so nothing is after its last word. A selection with the
+    // mouse then leaves out the spaces.
     [Theory]
     [InlineData(false, "four", "six")]
     [InlineData(true, "four ", "six")]

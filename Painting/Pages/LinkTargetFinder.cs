@@ -6,6 +6,7 @@ using System.Runtime.CompilerServices;
 using HyperText.Dom;
 using HyperText.Layout.Fragments;
 using HyperText.Layout.Geometry;
+using HyperText.Layout.Links;
 using HyperText.Layout.Pagination;
 using HyperText.Painting.Display;
 
@@ -62,7 +63,7 @@ internal sealed class LinkTargetFinder
         {
             foreach (var step in content.Steps)
             {
-                if (step is LinkStep { IsInner: true, Address: var name } && !nodes.ContainsKey(name) && InnerLinks.FindTarget(document, name) is { } node)
+                if (step is LinkStep { IsInner: true, Uri: var name } && !nodes.ContainsKey(name) && InnerLinks.FindTarget(document, name) is { } node)
                 {
                     nodes.Add(name, node);
                 }

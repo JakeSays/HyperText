@@ -30,11 +30,13 @@ using HyperText.Dom;
 
 namespace HyperText.Parsing;
 
-// The repair of misnested formatting. For "<b>one<p>two</b>three</p>", the result is a <b> around "one" and another
-// one around "two" inside of the paragraph. The HTML Standard calls this the adoption agency algorithm.
+// The repair of misnested formatting. For "<b>one<p>two</b>three</p>", the result is a <b> around
+// "one" and another one around "two" inside of the paragraph. The HTML Standard calls this the
+// adoption agency algorithm.
 internal sealed partial class HtmlTreeBuilder
 {
-    // The standard sets both limits, because the work could otherwise grow with the square of the input.
+    // The standard sets both limits, because the work could otherwise grow with the square of the
+    // input.
     private const int MaximumRepairCount = 8;
     private const int MaximumRepeatedElementCount = 3;
 
@@ -61,8 +63,8 @@ internal sealed partial class HtmlTreeBuilder
         }
     }
 
-    // The result is true if a block was open inside of the element. The element then continues inside of the block,
-    // and the next repair handles that part.
+    // The result is true if a block was open inside of the element. The element then continues
+    // inside of the block, and the next repair handles that part.
     private bool RepairFormattingElement(Element formattingElement)
     {
         var formattingIndex = _openElements.IndexOf(formattingElement);
@@ -77,8 +79,8 @@ internal sealed partial class HtmlTreeBuilder
             return false;
         }
 
-        // The outermost block inside of the formatting element. The standard calls it the furthest block, seen from
-        // the current element.
+        // The outermost block inside of the formatting element. The standard calls it the furthest
+        // block, seen from the current element.
         var blockIndex = _openElements.IndexOfNextSpecial(formattingIndex);
         if (blockIndex < 0)
         {
@@ -112,8 +114,8 @@ internal sealed partial class HtmlTreeBuilder
         Debug.Assert(newBlockIndex > 0, "The block stays open.");
         _openElements.InsertAt(newBlockIndex + 1, copy);
 
-        // If the sanitizer replaces the formatting element, the content simply stays in the block. If the sanitizer drops
-        // the element, the content disappears with it.
+        // If the sanitizer replaces the formatting element, the content simply stays in the block.
+        // If the sanitizer drops the element, the content disappears with it.
         if (action is not SanitizerAction.Replace)
         {
             _site.MoveContent(block, copy);
@@ -127,9 +129,10 @@ internal sealed partial class HtmlTreeBuilder
         return true;
     }
 
-    // Repeats the elements between the formatting element and the block, so that they continue around the block.
-    // Returns the outermost of them, or the block if there are none. The result is null if the sanitizer removes that
-    // element. The predecessor is the innermost repeated element, or null.
+    // Repeats the elements between the formatting element and the block, so that they continue
+    // around the block. Returns the outermost of them, or the block if there are none. The result
+    // is null if the sanitizer removes that element. The predecessor is the innermost repeated
+    // element, or null.
     private Element? RepeatInnerElements(int formattingIndex, int blockIndex, out Element? predecessor)
     {
         predecessor = null;

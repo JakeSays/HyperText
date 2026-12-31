@@ -13,8 +13,9 @@ using HyperText.Style.Values;
 
 namespace HyperText.Style.Animations;
 
-// Adds two computed values with a weight for each of them. For a value between two others, the sum of both weights is 1. The results are null if
-// the values do not have the same structure. The other file contains shapes.
+// Adds two computed values with a weight for each of them. For a value between two others, the sum
+// of both weights is 1. The results are null if the values do not have the same structure. The
+// other file contains shapes.
 internal sealed partial class ValueMixer
 {
     private const double FullPercentage = 100;
@@ -99,7 +100,8 @@ internal sealed partial class ValueMixer
         }
     }
 
-    // The relation between width and height. Its logarithm changes evenly, so that both sides have the same importance.
+    // The relation between width and height. Its logarithm changes evenly, so that both sides have
+    // the same importance.
     public CssValue? MixRatios(CssRatioValue first, CssRatioValue second)
     {
         var isKnown = first is { Width: CssNumericValue { Number: > 0 }, Height: CssNumericValue { Number: > 0 } }
@@ -115,7 +117,8 @@ internal sealed partial class ValueMixer
         return new CssRatioValue(CssNumericValue.Create(ratio, CssUnit.Number), CssNumericValue.Create(1, CssUnit.Number));
     }
 
-    // Old colors are mixed as red, green and blue. If one of them has another color space, the change looks even to the eye.
+    // Old colors are mixed as red, green and blue. If one of them has another color space, the
+    // change looks even to the eye.
     public CssValue? MixColors(CssValue first, CssValue second)
     {
         var firstValue = Resolve(first);
@@ -131,7 +134,8 @@ internal sealed partial class ValueMixer
                 : new CssColorValue(CssColor.Interpolate(new CssColorInterpolation(space, CssHueInterpolation.Shorter), firstColor.Color, secondColor.Color, (float)_secondWeight));
         }
 
-        // If the color of the text is not known yet, the function for mixtures stands for the result.
+        // If the color of the text is not known yet, the function for mixtures stands for the
+        // result.
         var isMixture = !IsSum && CssColorComputer.IsColor(firstValue) && CssColorComputer.IsColor(secondValue);
         if (!isMixture)
         {
@@ -208,7 +212,8 @@ internal sealed partial class ValueMixer
             : unit;
     }
 
-    // Calculations can only add numbers with a type. The fractions of a grid, for example, do not have one.
+    // Calculations can only add numbers with a type. The fractions of a grid, for example, do not
+    // have one.
     private static CssMathNode? FindNode(CssValue value)
     {
         var node = value switch
@@ -283,7 +288,8 @@ internal sealed partial class ValueMixer
             : null;
     }
 
-    // At least one of the two is a function of this kind. A length on the other side does not depend on the size.
+    // At least one of the two is a function of this kind. A length on the other side does not
+    // depend on the size.
     private CssMathNode? MixCalculatedSizes(CssMathNode first, CssMathNode second)
     {
         if (CssCalculatedSize.IsCalculatedSize(first) && CssCalculatedSize.IsCalculatedSize(second))
@@ -327,7 +333,8 @@ internal sealed partial class ValueMixer
         return new ValueMixer(_firstWeight, _secondWeight, _maximumLength, CssNumberRange.NonNegative, _textColor, IsSum);
     }
 
-    // A shadow inside of a box never becomes one outside of it. Only the shadow of a box has a spread.
+    // A shadow inside of a box never becomes one outside of it. Only the shadow of a box has a
+    // spread.
     private CssShadowValue? MixShadows(CssShadowValue first, CssShadowValue second)
     {
         if (first.IsInset != second.IsInset)

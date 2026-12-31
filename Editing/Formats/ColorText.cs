@@ -12,7 +12,8 @@ internal static class ColorText
 {
     private const float ByteMaximum = 255;
 
-    // Mail programs understand the form with six digits everywhere. Only a translucent color needs the other one.
+    // Mail programs understand the form with six digits everywhere. Only a translucent color needs
+    // the other one.
     public static string Format(Color color)
     {
         const int AlphaDigits = 3;

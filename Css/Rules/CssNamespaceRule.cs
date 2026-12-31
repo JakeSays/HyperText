@@ -8,12 +8,12 @@ internal sealed class CssNamespaceRule : CssRule
     // The prefix is null for the default namespace.
     public string? Prefix { get; }
 
-    public string Address { get; }
+    public string Uri { get; }
 
-    public CssNamespaceRule(CssSourceRange range, string? prefix, string address)
+    public CssNamespaceRule(CssSourceRange range, string? prefix, string uri)
         : base(range)
     {
         Prefix = prefix;
-        Address = address;
+        Uri = uri;
     }
 }

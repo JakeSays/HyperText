@@ -31,7 +31,8 @@ internal sealed partial class CssValueReader
         };
     }
 
-    // Reads the two points between the start and the end of the curve. Only the horizontal places are limited.
+    // Reads the two points between the start and the end of the curve. Only the horizontal places
+    // are limited.
     private CssFunctionValue? ReadCurvePoints()
     {
         const int CoordinateCount = 4;
@@ -88,8 +89,8 @@ internal sealed partial class CssValueReader
             : new CssFunctionValue(CssValueKeyword.Steps, [count, position]);
     }
 
-    // Reads "linear(0, 0.5 20% 40%, 1)". A point consists of its height and up to two places in the time. All places are filled in,
-    // and none of them is before an earlier one.
+    // Reads "linear(0, 0.5 20% 40%, 1)". A point consists of its height and up to two places in the
+    // time. All places are filled in, and none of them is before an earlier one.
     private CssFunctionValue? ReadLinearPoints()
     {
         var heights = new List<double>();
@@ -149,7 +150,8 @@ internal sealed partial class CssValueReader
         }
     }
 
-    // The number and the percentages can be in any order. All of them have to be known, because the places are compared.
+    // The number and the percentages can be in any order. All of them have to be known, because the
+    // places are compared.
     private bool ReadLinearStop(out double height, out double? start, out double? end)
     {
         double? foundHeight = null;

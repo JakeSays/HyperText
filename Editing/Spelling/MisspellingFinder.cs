@@ -6,8 +6,9 @@ using HyperText.Editing.Content;
 
 namespace HyperText.Editing.Spelling;
 
-// Finds the misspelled words in the part of a message that the user has written. The object remembers the results of all paragraphs, so
-// a key press only leads to work for a single one of them.
+// Finds the misspelled words in the part of a message that the user has written. The object
+// remembers the results of all paragraphs, so a key press only leads to work for a single one of
+// them.
 internal sealed class MisspellingFinder
 {
     private readonly EditSession _session;
@@ -69,7 +70,8 @@ internal sealed class MisspellingFinder
         return misspellings;
     }
 
-    // Whether the user did not write a part of the document, or whether it does not consist of normal words.
+    // Whether the user did not write a part of the document, or whether it does not consist of
+    // normal words.
     private bool IsExcluded(Element element)
     {
         const string Off = "false";

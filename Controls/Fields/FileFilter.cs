@@ -3,11 +3,12 @@ using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Linq;
 using Avalonia.Platform.Storage;
-using HyperText.Dom.Addresses;
+using HyperText.Dom.Uris;
 
 namespace HyperText.Controls.Fields;
 
-// Which files the dialog box displays, from the attribute "accept". The user can always switch to all files, as in Chrome.
+// Which files the dialog box displays, from the attribute "accept". The user can always switch to
+// all files, as in Chrome.
 internal static class FileFilter
 {
     private const string AllImages = "image/*";
@@ -43,7 +44,8 @@ internal static class FileFilter
             }
         }
 
-        // Most systems only filter by extensions, so a filter that lacks them would hide everything.
+        // Most systems only filter by extensions, so a filter that lacks them would hide
+        // everything.
         if (extensions.Count == 0)
         {
             return [];

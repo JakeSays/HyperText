@@ -5,8 +5,8 @@ using HyperText.Dom;
 
 namespace HyperText.Parsing;
 
-// Reads XML by the rules of XML 1.0 (Fifth Edition). The methods that return a bool return false after an error or at a limit,
-// and nothing more is read then.
+// Reads XML by the rules of XML 1.0 (Fifth Edition). The methods that return a bool return false
+// after an error or at a limit, and nothing more is read then.
 internal sealed partial class XmlMarkupReader
 {
     private const int TokensPerCancellationCheck = 256;
@@ -279,7 +279,8 @@ internal sealed partial class XmlMarkupReader
         return false;
     }
 
-    // For something that is missing at the end. That can be the place of a character that is not valid.
+    // For something that is missing at the end. That can be the place of a character that is not
+    // valid.
     private bool FailAtEnd(string message)
     {
         _input.SkipToEnd();

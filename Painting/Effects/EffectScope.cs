@@ -1,10 +1,11 @@
 using System.Collections.Generic;
 using HyperText.Dom.Svg;
-using HyperText.Painting.Svg;
+using HyperText.Layout.Svg;
 
 namespace HyperText.Painting.Effects;
 
-// The effects of an element between the start and the end of its drawing. The parts at the end depend on this.
+// The effects of an element between the start and the end of its drawing. The parts at the end
+// depend on this.
 internal sealed class EffectScope
 {
     public EffectTarget Target { get; }

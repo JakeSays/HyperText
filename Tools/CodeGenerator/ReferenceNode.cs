@@ -2,7 +2,8 @@ using System.Collections.Generic;
 
 namespace HyperText.CodeGenerator;
 
-// A node of the tree of character references. The characters on the path from the root are the beginning of one.
+// A node of the tree of character references. The characters on the path from the root are the
+// beginning of one.
 internal sealed class ReferenceNode
 {
     public char Character { get; }

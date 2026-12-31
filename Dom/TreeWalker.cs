@@ -2,11 +2,19 @@ using System;
 
 namespace HyperText.Dom;
 
-/// <summary>Moves through a subtree in all directions, as if the nodes that its filter leaves out did not exist.</summary>
-/// <remarks>Each method returns null if there is nothing in its direction. The current node stays the same then.</remarks>
+/// <summary>
+/// Moves through a subtree in all directions, as if the nodes that its filter leaves out did not
+/// exist.
+/// </summary>
+/// <remarks>
+/// Each method returns null if there is nothing in its direction. The current node stays the same
+/// then.
+/// </remarks>
 public sealed class TreeWalker : FilteredTraversal
 {
-    /// <summary>The node where the walker is. Setting it can also move the walker out of its root.</summary>
+    /// <summary>
+    /// The node where the walker is. Setting it can also move the walker out of its root.
+    /// </summary>
     public Node Current { get; set; }
 
     internal TreeWalker(Node root, NodeKinds shown, Func<Node, NodeFilterResult>? filter)

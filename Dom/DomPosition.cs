@@ -2,13 +2,17 @@ using System;
 
 namespace HyperText.Dom;
 
-/// <summary>A place in a tree: between two characters of a text, or between two children of another node.</summary>
+/// <summary>
+/// A place in a tree: between two characters of a text, or between two children of another node.
+/// </summary>
 public readonly struct DomPosition : IEquatable<DomPosition>, IComparable<DomPosition>
 {
     /// <summary>The node that contains the place.</summary>
     public Node Node { get; }
 
-    /// <summary>The number of characters or children before the place. Characters are UTF-16 code units.</summary>
+    /// <summary>
+    /// The number of characters or children before the place. Characters are UTF-16 code units.
+    /// </summary>
     public int Offset { get; }
 
     // For a place that is known to exist. Counting the children of a node can be slow.
@@ -22,7 +26,9 @@ public readonly struct DomPosition : IEquatable<DomPosition>, IComparable<DomPos
     /// <param name="node">The node that contains the place.</param>
     /// <param name="offset">The number of characters or children before the place.</param>
     /// <returns>The position.</returns>
-    /// <exception cref="DomException">The node is a doctype, or the offset is outside of the node.</exception>
+    /// <exception cref="DomException">
+    /// The node is a doctype, or the offset is outside of the node.
+    /// </exception>
     public static DomPosition Create(Node node, int offset)
     {
         if (node is DocumentType)
@@ -60,7 +66,10 @@ public readonly struct DomPosition : IEquatable<DomPosition>, IComparable<DomPos
 
     /// <summary>Compares two positions of the same tree in document order.</summary>
     /// <param name="other">The other position.</param>
-    /// <returns>A negative number if this position is earlier, zero if both are equal, and otherwise a positive number.</returns>
+    /// <returns>
+    /// A negative number if this position is earlier, zero if both are equal, and otherwise a
+    /// positive number.
+    /// </returns>
     /// <exception cref="DomException">The positions are in different trees.</exception>
     public int CompareTo(DomPosition other)
     {

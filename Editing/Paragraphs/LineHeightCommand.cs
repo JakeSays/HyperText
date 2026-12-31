@@ -70,7 +70,8 @@ internal sealed class LineHeightCommand : ContentCommand
         });
     }
 
-    // Text from some mail programs also has a height for each part of a line, and the largest one counts.
+    // Text from some mail programs also has a height for each part of a line, and the largest one
+    // counts.
     private static void RemoveInnerHeights(EditSession session, Paragraph paragraph)
     {
         foreach (var leaf in paragraph.Leaves)

@@ -12,7 +12,8 @@ public sealed class AllElementCollection : ElementCollection
 
     /// <summary>Finds all elements with an id or a name.</summary>
     /// <param name="name">
-    /// The value of the <c>id</c> attribute, or of the <c>name</c> attribute of the elements that old browsers looked at.
+    /// The value of the <c>id</c> attribute, or of the <c>name</c> attribute of the elements that
+    /// old browsers looked at.
     /// </param>
     /// <returns>The elements at this moment, in document order.</returns>
     public ImmutableArray<Element> FindAllByName(string name)

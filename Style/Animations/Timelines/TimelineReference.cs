@@ -5,13 +5,15 @@ using HyperText.Style.Values;
 
 namespace HyperText.Style.Animations.Timelines;
 
-// An item of the property "animation-timeline" or "timeline-trigger-source": a name, or one of the functions "scroll()" and "view()"
+// An item of the property "animation-timeline" or "timeline-trigger-source": a name, or one of the
+// functions "scroll()" and "view()"
 internal sealed class TimelineReference : IEquatable<TimelineReference>
 {
     // The name that an element around the animated one defines, or null
     public string? Name { get; }
 
-    // The meaning of the function, or that of the word "none". It does not matter if there is a name.
+    // The meaning of the function, or that of the word "none". It does not matter if there is a
+    // name.
     public TimelineKind Kind { get; }
 
     public CssValueKeyword Axis { get; }

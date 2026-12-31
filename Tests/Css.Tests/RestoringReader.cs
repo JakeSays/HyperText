@@ -8,7 +8,8 @@ using HyperText.Css.Syntax;
 
 namespace HyperText.Css.Tests;
 
-// Reads all tokens of a stream. At one place, the reader goes back to an earlier one, but only the first time.
+// Reads all tokens of a stream. At one place, the reader goes back to an earlier one, but only the
+// first time.
 internal sealed class RestoringReader
 {
     private readonly CssTokenStream _stream;

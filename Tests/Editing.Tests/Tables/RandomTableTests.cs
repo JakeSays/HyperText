@@ -9,7 +9,8 @@ using Xunit;
 
 namespace HyperText.Editing.Tests.Tables;
 
-// Changes tables with random cells across several rows and columns, and compares the places of all cells before and after.
+// Changes tables with random cells across several rows and columns, and compares the places of all
+// cells before and after.
 public sealed class RandomTableTests
 {
     private const int MaximumSize = 5;
@@ -109,7 +110,8 @@ public sealed class RandomTableTests
         }
     }
 
-    // These tables do not have empty places. If all cells of a row start above it, the row has the same letters as the one above.
+    // These tables do not have empty places. If all cells of a row start above it, the row has the
+    // same letters as the one above.
     private static void RemoveRepeatedRows(List<char[]> rows, int start, int end)
     {
         for (var row = end - 1; row > start; row--)

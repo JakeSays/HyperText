@@ -4,8 +4,8 @@ using HyperText.Dom;
 
 namespace HyperText.Editing.Content;
 
-// A line as the user sees it before it wraps: everything between two line breaks or the edges of blocks. It describes the
-// document at one time, so a change makes it invalid.
+// A line as the user sees it before it wraps: everything between two line breaks or the edges of
+// blocks. It describes the document at one time, so a change makes it invalid.
 internal sealed class Paragraph
 {
     // The character that stands for an image and the like
@@ -20,7 +20,8 @@ internal sealed class Paragraph
     // The line break at the end, or null if the paragraph ends together with its block
     public Node? Break { get; }
 
-    // Whether the user sees a line here. Spaces between two blocks also form a paragraph, but an invisible one.
+    // Whether the user sees a line here. Spaces between two blocks also form a paragraph, but an
+    // invisible one.
     public bool IsVisible { get; }
 
     // Whether the line does not contain anything.
@@ -134,8 +135,8 @@ internal sealed class Paragraph
         return index;
     }
 
-    // The position after some characters. Between two texts, this is the end of the first one, because new text usually continues
-    // the text before it.
+    // The position after some characters. Between two texts, this is the end of the first one,
+    // because new text usually continues the text before it.
     public DomPosition FindPosition(int index)
     {
         var start = 0;

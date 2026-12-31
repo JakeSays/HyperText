@@ -2,7 +2,7 @@ using System.Text;
 
 namespace HyperText.Css.Values;
 
-// Two colors or images. The color scheme of the element tells which one applies.
+// Two colors or images. The color scheme of the element determines which one applies.
 internal sealed class CssLightDarkValue : CssValue
 {
     public CssValue Light { get; }

@@ -3,7 +3,8 @@ using Xunit;
 
 namespace HyperText.Painting.Tests.Layers;
 
-// Which colors "mix-blend-mode" mixes. An element only sees what is behind it in the same stacking context.
+// Which colors "mix-blend-mode" mixes. An element only sees what is behind it in the same stacking
+// context.
 public sealed class BlendingTests
 {
     // On its own, the inner box is green. Mixed with the red one behind it, it would be yellow.
@@ -79,7 +80,8 @@ public sealed class BlendingTests
         Assert.Equal("#00ff00", page.FindColor(5, 5));
     }
 
-    // The background of the root element belongs to the whole page, and still changes together with the element.
+    // The background of the root element belongs to the whole page, and still changes together with
+    // the element.
     [Fact]
     public void EffectOfRootAppliesToBackgroundOfPage()
     {

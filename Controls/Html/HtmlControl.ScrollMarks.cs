@@ -3,10 +3,10 @@ using Avalonia.Layout;
 using HyperText.Css;
 using HyperText.Layout.Boxes;
 using HyperText.Layout.Geometry;
+using HyperText.Layout.ScrollMarks;
 using HyperText.Layout.Scrolling;
 using HyperText.Layout.Snapping;
 using HyperText.Painting.Pages;
-using HyperText.Painting.Scrolling;
 using HyperText.Painting.ScrollMarks;
 using HyperText.Style;
 using HyperText.Style.Selectors;
@@ -14,10 +14,12 @@ using Vector = Avalonia.Vector;
 
 namespace HyperText.Controls.Html;
 
-// The scroll buttons and scroll marks that a style sheet defines for boxes in the message, or for the message itself
+// The scroll buttons and scroll marks that a style sheet defines for boxes in the message, or for
+// the message itself
 public abstract partial class HtmlControl
 {
-    // The button or mark that the user presses. Moving away before the release cancels the activation.
+    // The button or mark that the user presses. Moving away before the release cancels the
+    // activation.
     private StyleTarget? _pressedPart;
 
     private protected ScrollMarkStore? ScrollMarks => _loadedDocument?.ScrollMarks;
@@ -41,7 +43,7 @@ public abstract partial class HtmlControl
         ShowStates(loadedDocument, loadedDocument.Styles.ChangePointerParts(part, group, _pressedPart));
     }
 
-    // The result tells whether a button or mark is at this place.
+    // The result is true if a button or mark is at this place.
     private bool PressPart(PageHit hit)
     {
         if (ScrollMarkTargets.FindPart(hit.Node) is not { } part)
@@ -59,7 +61,8 @@ public abstract partial class HtmlControl
         return true;
     }
 
-    // The user has let go of the mouse button. The hit is null if this happened outside of the message, or with another button.
+    // The user has let go of the mouse button. The hit is null if this happened outside of the
+    // message, or with another button.
     private void ReleasePart(PageHit? hit)
     {
         var part = _pressedPart;
@@ -95,12 +98,14 @@ public abstract partial class HtmlControl
         }
         else if (marks.FindList(part) is { } list && list.Find(part) is { } mark)
         {
-            // As in Chrome, a click only makes the mark itself visible, and the keyboard also respects the places at which the group stops.
+            // As in Chrome, a click only makes the mark itself visible, and the keyboard also
+            // respects the places at which the group stops.
             ActivateMark(list, mark, isKeyboard);
         }
     }
 
-    // Activates the mark before or after the current one of a group. The arrow shows the direction on the screen. The result is false for a scroll button.
+    // Activates the mark before or after the current one of a group. The arrow shows the direction
+    // on the screen. The result is false for a scroll button.
     private protected bool ActivateNeighbor(StyleTarget part, Key arrow)
     {
         if (ScrollMarks is not { } marks || marks.FindList(part) is not { Owner: { } owner } list)
@@ -213,7 +218,8 @@ public abstract partial class HtmlControl
         UpdateScrolledPage();
     }
 
-    // Something in the message becomes visible, for example the target of a link. The marks of the boxes around it show this.
+    // Something in the message becomes visible, for example the target of a link. The marks of the
+    // boxes around it show this.
     private void PinMarks(LayoutNode target)
     {
         if (CurrentPage is not { } page || _loadedDocument is not { ScrollMarks: { Lists.Count: > 0 } marks } loadedDocument)
@@ -277,7 +283,8 @@ public abstract partial class HtmlControl
         }
     }
 
-    // The user has pressed or activated a button or mark, which gets the focus if the control supports this.
+    // The user has pressed or activated a button or mark, which gets the focus if the control
+    // supports this.
     private protected virtual void FocusPart(StyleTarget part, bool isVisible)
     {
     }

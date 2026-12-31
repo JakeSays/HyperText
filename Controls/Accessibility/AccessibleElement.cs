@@ -21,7 +21,8 @@ internal sealed class AccessibleElement
         ? null
         : Node as Element;
 
-    // The scroll button, the scroll mark or the group of marks, or null for everything that is in the document
+    // The scroll button, the scroll mark or the group of marks, or null for everything that is in
+    // the document
     public StyleTarget? Part { get; }
 
     // The states of the part at the time of the last layout

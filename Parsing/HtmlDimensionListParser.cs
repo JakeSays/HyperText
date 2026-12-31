@@ -102,7 +102,8 @@ internal static class HtmlDimensionListParser
         return new HtmlDimension(value, unit);
     }
 
-    // Spaces between the digits do not count. The result is false if there are more digits than Chromium supports.
+    // Spaces between the digits do not count. The result is false if there are more digits than
+    // Chromium supports.
     private static bool ReadFraction(ref ReadOnlySpan<char> text, out double fraction)
     {
         var digits = 0L;

@@ -5,9 +5,11 @@
 
 namespace HyperText.Layout.Fragmentation;
 
-// Where the layout of a box or of its lines continues after a break. CSS and Chromium use the same word.
+// Where the layout of a box or of its lines continues after a break. CSS and Chromium use the same
+// word.
 internal abstract class BreakToken
 {
-    // Whether the content only hangs over the end of its container, or floats. The content after it does not wait for it then.
+    // Whether the content only hangs over the end of its container, or floats. The content after it
+    // does not wait for it then.
     public abstract bool IsInParallelFlow { get; }
 }

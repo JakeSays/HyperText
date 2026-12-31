@@ -3,10 +3,12 @@ using Avalonia;
 
 namespace HyperText.Controls.Html;
 
-// Input methods, for example for Japanese. They replace the text at the caret until the user confirms it. The editor uses this for the message, and the viewer for text fields.
+// Input methods, for example for Japanese. They replace the text at the caret until the user
+// confirms it. The editor uses this for the message, and the viewer for text fields.
 public abstract partial class HtmlControl
 {
-    // The last place of the caret. The window of an input method stays there if the caret is not visible.
+    // The last place of the caret. The window of an input method stays there if the caret is not
+    // visible.
     internal virtual Rect LastCaretBounds => default;
 
     // The text around the caret, and the part of it that is selected

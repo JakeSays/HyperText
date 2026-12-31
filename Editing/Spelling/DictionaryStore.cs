@@ -5,7 +5,8 @@ using System.Threading;
 
 namespace HyperText.Editing.Spelling;
 
-// Shares dictionaries between all editors of an application, because each of them needs several megabytes.
+// Shares dictionaries between all editors of an application, because each of them needs several
+// megabytes.
 internal static class DictionaryStore
 {
     private static readonly Lock Guard = new();

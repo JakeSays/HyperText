@@ -40,7 +40,8 @@ internal sealed class Gb18030Decoder : MultiByteDecoder
         return AppendPair(EncodingIndex.Gb18030, position, second, output);
     }
 
-    // The second and the fourth byte are ASCII digits, so in an invalid sequence they stand for themselves.
+    // The second and the fourth byte are ASCII digits, so in an invalid sequence they stand for
+    // themselves.
     private static int DecodeLongSequence(ReadOnlySpan<byte> bytes, CharacterBuffer output)
     {
         var hasThird = bytes.Length > 2;

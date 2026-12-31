@@ -1,5 +1,5 @@
 using System.Collections.Immutable;
-using HyperText.Painting.Geometry;
+using HyperText.Layout.Geometry;
 
 namespace HyperText.Painting.Filters;
 
@@ -9,7 +9,8 @@ internal sealed class ColorMatrixFilter : PaintFilter
     // The index of the number that is added to the opacity
     private const int OpacityOffset = 19;
 
-    // Four rows for the results red, green, blue and opacity. Each row has four factors, and a number that is added.
+    // Four rows for the results red, green, blue and opacity. Each row has four factors, and a
+    // number that is added.
     public ImmutableArray<float> Matrix { get; }
 
     public ColorMatrixFilter(PaintFilter? input, ImmutableArray<float> matrix, PaintRect? area = null)

@@ -3,9 +3,9 @@ using System.Linq;
 
 namespace HyperText.CodeGenerator;
 
-// Generates the method that finds the entry for a name from its characters. The method is a state machine: a switch
-// on the length, then switches on single characters until one candidate is left, then a comparison of the remaining
-// characters.
+// Generates the method that finds the entry for a name from its characters. The method is a state
+// machine: a switch on the length, then switches on single characters until one candidate is left,
+// then a comparison of the remaining characters.
 internal sealed class RecognizerGenerator
 {
     private readonly SourceBuilder _source;
@@ -21,7 +21,7 @@ internal sealed class RecognizerGenerator
     {
         var groups = entries.GroupBy(entry => entry.Text.Length).OrderBy(group => group.Key).ToList();
 
-        _source.AppendLine("// The comparison is exact, so HTML text has to be in lower case already.");
+        _source.AppendComment("The comparison is exact, so HTML text has to be in lower case already.");
         _source.AppendLine($"public static {_resultType}? Find(ReadOnlySpan<char> name)");
         _source.OpenBlock();
         _source.AppendLine("switch (name.Length)");
@@ -94,7 +94,8 @@ internal sealed class RecognizerGenerator
         isChecked[position] = false;
     }
 
-    // The position with the most different characters leaves the fewest candidates for the next step.
+    // The position with the most different characters leaves the fewest candidates for the next
+    // step.
     private static int FindBestPosition(List<RecognizerEntry> candidates)
     {
         var bestPosition = 0;

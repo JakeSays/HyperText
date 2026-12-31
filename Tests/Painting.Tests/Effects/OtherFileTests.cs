@@ -6,7 +6,7 @@ namespace HyperText.Painting.Tests.Effects;
 // Styles that refer to elements of another SVG file
 public sealed class OtherFileTests
 {
-    private const string Address = "https://example.com/shapes.svg";
+    private const string Uri = "https://example.com/shapes.svg";
 
     private const string File = """
         <svg xmlns="http://www.w3.org/2000/svg">
@@ -33,7 +33,7 @@ public sealed class OtherFileTests
     public void EffectOfBoxIsInOtherFile(string style, string expected)
     {
         const string Markup = "<div style='background: #f00; width: 40px; height: 10px; {0}'></div>";
-        using var page = CreatePage(Markup.Replace("{0}", style.Replace("{0}", Address)));
+        using var page = CreatePage(Markup.Replace("{0}", style.Replace("{0}", Uri)));
 
         Assert.Equal(expected, page.DescribeRow(0, 4));
     }
@@ -50,7 +50,7 @@ public sealed class OtherFileTests
     [InlineData("<use href='{0}#missing' x=10 />", "----")]
     public void ShapeUsesOtherFile(string shape, string expected)
     {
-        using var page = CreatePage($"<svg width=100 height=20 style='display: block'>{shape.Replace("{0}", Address)}</svg>");
+        using var page = CreatePage($"<svg width=100 height=20 style='display: block'>{shape.Replace("{0}", Uri)}</svg>");
 
         Assert.Equal(expected, page.DescribeRow(0, 4));
     }
@@ -59,7 +59,7 @@ public sealed class OtherFileTests
     [Fact]
     public void MarkerIsInOtherFile()
     {
-        using var page = CreatePage($"<svg width=100 height=20 style='display: block'><path d='M0 0H10' marker-end='url({Address}#marker)' /></svg>");
+        using var page = CreatePage($"<svg width=100 height=20 style='display: block'><path d='M0 0H10' marker-end='url({Uri}#marker)' /></svg>");
 
         Assert.Equal("-g-", page.DescribeRow(0, 3));
     }
@@ -68,7 +68,7 @@ public sealed class OtherFileTests
     [Fact]
     public void TextInOtherFileClips()
     {
-        using var page = CreatePage($"<div style='background: #f00; width: 40px; height: 10px; clip-path: url({Address}#letters)'></div>");
+        using var page = CreatePage($"<div style='background: #f00; width: 40px; height: 10px; clip-path: url({Uri}#letters)'></div>");
 
         Assert.Equal("---", page.DescribeRow(0, 4)[1..]);
         Assert.NotEqual("#ffffff", page.FindColor(2, 7));
@@ -90,35 +90,36 @@ public sealed class OtherFileTests
     public void HostDeliversFile()
     {
         using var page = new DrawnPage($"""
-            <div style='background: #f00; width: 40px; height: 10px; clip-path: url({Address}#clip); mask-image: url({Address}#mask)'></div>
+            <div style='background: #f00; width: 40px; height: 10px; clip-path: url({Uri}#clip); mask-image: url({Uri}#mask)'></div>
             """);
 
         var request = Assert.Single(page.Images.DequeueRequests());
-        Assert.Equal(Address, request.Address);
-        page.AddFile(Address, File);
+        Assert.Equal(Uri, request.ResolvedUri);
+        page.AddFile(Uri, File);
         Assert.Equal("-r--", page.DescribeRow(0, 4));
         Assert.Empty(page.Images.DequeueRequests());
     }
 
-    // An address with the name of an element can also stand for the whole file, as for any other image.
+    // A URI with the name of an element can also stand for the whole file, as for any other image.
     [Fact]
     public void MaskCanBeWholeFile()
     {
         const string Image = "<svg xmlns='http://www.w3.org/2000/svg' width='40' height='10'><rect id='a' width='20' height='10' /></svg>";
-        using var page = new DrawnPage($"<div style='background: #f00; width: 40px; height: 10px; mask-image: url({Address}#a)'></div>");
-        page.AddFile(Address, Image);
+        using var page = new DrawnPage($"<div style='background: #f00; width: 40px; height: 10px; mask-image: url({Uri}#a)'></div>");
+        page.AddFile(Uri, Image);
 
         Assert.Equal("rr--", page.DescribeRow(0, 4));
     }
 
-    // The host delivers the files one after the other, because only the first one contains the address of the next.
+    // The host delivers the files one after the other, because only the first one contains the URI
+    // of the next.
     [Theory]
     [InlineData("nested.svg#shape", "-gg-")]
     [InlineData("nested.svg#picture", "gg--")]
     [InlineData("nested.svg#circle", "----")]
     [InlineData("whole.svg", "ggg-")]
     [InlineData("whole.svg#target", "ggg-")]
-    public void CopyLoadsFurtherFiles(string address, string expected)
+    public void CopyLoadsFurtherFiles(string uri, string expected)
     {
         const string Nested = """
             <svg xmlns="http://www.w3.org/2000/svg">
@@ -130,12 +131,12 @@ public sealed class OtherFileTests
         const string Picture = "<svg xmlns='http://www.w3.org/2000/svg' width='20' height='10'><rect width='20' height='10' fill='#0f0' /></svg>";
         const string Whole = "<svg xmlns='http://www.w3.org/2000/svg'><style>:target { fill: #0f0 }</style><rect id='target' width='30' height='10' /></svg>";
         const int MaximumFileCount = 5;
-        using var page = new DrawnPage($"<svg width=100 height=20 style='display: block'><use href='https://example.com/{address}' fill=#0f0 /></svg>");
+        using var page = new DrawnPage($"<svg width=100 height=20 style='display: block'><use href='https://example.com/{uri}' fill=#0f0 /></svg>");
         for (var i = 0; i < MaximumFileCount; i++)
         {
             foreach (var request in page.Images.DequeueRequests())
             {
-                var file = request.Address[(request.Address.LastIndexOf('/') + 1)..] switch
+                var file = request.ResolvedUri[(request.ResolvedUri.LastIndexOf('/') + 1)..] switch
                 {
                     "nested.svg" => Nested,
                     "picture.svg" => Picture,
@@ -144,7 +145,7 @@ public sealed class OtherFileTests
                     _ => null,
                 };
                 Assert.NotNull(file);
-                page.AddFile(request.Address, file);
+                page.AddFile(request.ResolvedUri, file);
             }
         }
 
@@ -156,10 +157,10 @@ public sealed class OtherFileTests
     public void ClipPathDoesNotLoadFiles()
     {
         const string Markup = "<svg xmlns='http://www.w3.org/2000/svg'><clipPath id='a'><use href='shapes.svg#copy' /></clipPath></svg>";
-        const string OtherAddress = "https://example.com/other.svg";
-        using var page = new DrawnPage($"<div style='background: #f00; width: 40px; height: 10px; clip-path: url({OtherAddress}#a)'></div>");
+        const string OtherUri = "https://example.com/other.svg";
+        using var page = new DrawnPage($"<div style='background: #f00; width: 40px; height: 10px; clip-path: url({OtherUri}#a)'></div>");
         page.Images.DequeueRequests();
-        page.AddFile(OtherAddress, Markup);
+        page.AddFile(OtherUri, Markup);
 
         Assert.Equal("----", page.DescribeRow(0, 4));
         Assert.Empty(page.Images.DequeueRequests());
@@ -186,7 +187,7 @@ public sealed class OtherFileTests
     private static DrawnPage CreatePage(string markup)
     {
         var page = new DrawnPage(markup);
-        page.AddFile(Address, File);
+        page.AddFile(Uri, File);
         return page;
     }
 }

@@ -133,7 +133,8 @@ internal sealed class EncodingCandidateInfo
         return GetInfo(first).Base == GetInfo(second).Base;
     }
 
-    // Whether both can be the right result for a text. Null stands for an unknown encoding, which excludes nothing.
+    // Whether both can be the right result for a text. Null stands for an unknown encoding, which
+    // excludes nothing.
     public static bool AreCompatible(EncodingCandidate? first, EncodingCandidate? second)
     {
         if (first is null or EncodingCandidate.Ascii || second is null or EncodingCandidate.Ascii)

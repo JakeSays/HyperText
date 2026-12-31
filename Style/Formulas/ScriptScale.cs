@@ -7,7 +7,8 @@ using System;
 
 namespace HyperText.Style.Formulas;
 
-// How much smaller the font of an index or exponent is than that of the formula. Fonts for formulas tell this for the first two levels.
+// How much smaller the font of an index or exponent is than that of the formula. Fonts for formulas
+// contain this for the first two levels.
 internal readonly struct ScriptScale
 {
     private const float UsualScale = 0.71f;
@@ -27,7 +28,8 @@ internal readonly struct ScriptScale
             : secondLevel;
     }
 
-    // The factor between two levels, which are values of the property "math-depth". The scale is null if the font does not define one.
+    // The factor between two levels, which are values of the property "math-depth". The scale is
+    // null if the font does not define one.
     public static float FindFactor(ScriptScale? scale, int parentDepth, int depth)
     {
         if (depth == parentDepth)

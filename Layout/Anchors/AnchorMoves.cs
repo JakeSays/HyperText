@@ -6,8 +6,9 @@ using HyperText.Layout.Styles;
 
 namespace HyperText.Layout.Anchors;
 
-// How far scrolling moves the anchors on a page. The place of a box beside an anchor depends on this, but the distances are only known after a layout. So the layout uses
-// those of the last one, and it is repeated if they were wrong.
+// How far scrolling moves the anchors on a page. The place of a box beside an anchor depends on
+// this, but the distances are only known after a layout. So the layout uses those of the last one,
+// and it is repeated if they were wrong.
 internal sealed class AnchorMoves
 {
     // The distances of sticky boxes and elements
@@ -33,7 +34,7 @@ internal sealed class AnchorMoves
             : default;
     }
 
-    // The result tells whether the distance is another one.
+    // The result is true if the distance is another one.
     public bool ChangeStickyDistance(LayoutNode node, PhysicalOffset distance)
     {
         return Change(_stickyDistances, node, distance);
@@ -44,7 +45,8 @@ internal sealed class AnchorMoves
         return Change(_contentDistances, node, distance);
     }
 
-    // How far an anchor has moved away from the place that the layout defines, seen from an absolute box. As in Chrome, transforms do not count here.
+    // How far an anchor has moved away from the place that the layout defines, seen from an
+    // absolute box. As in Chrome, transforms do not count here.
     public PhysicalOffset FindDistance(LayoutBox box, LayoutNode anchor)
     {
         if (IsEmpty)
@@ -59,12 +61,14 @@ internal sealed class AnchorMoves
             return distance;
         }
 
-        // An inline element can contain the box, but not the anchor. Everything around both of them moves them together. Chrome overlooks this, so there the box leaves its
-        // anchor when the window scrolls.
+        // An inline element can contain the box, but not the anchor. Everything around both of them
+        // moves them together. Chrome overlooks this, so there the box leaves its anchor when the
+        // window scrolls.
         return distance - FindContentDistance(end) - FindDistance(end, null, out _);
     }
 
-    // Whether two anchors move together in one direction, because the closest box around them that can scroll is the same.
+    // Whether two anchors move together in one direction, because the closest box around them that
+    // can scroll is the same.
     public static bool AreMovedTogether(LayoutNode anchor, LayoutNode other, bool isHorizontal)
     {
         return anchor == other || FindScroller(anchor, isHorizontal) == FindScroller(other, isHorizontal);
@@ -88,7 +92,8 @@ internal sealed class AnchorMoves
         return true;
     }
 
-    // The closest box around an anchor that scrolls in a direction, or null for a fixed box in the window
+    // The closest box around an anchor that scrolls in a direction, or null for a fixed box in the
+    // window
     private static LayoutNode? FindScroller(LayoutNode anchor, bool isHorizontal)
     {
         for (var node = FindContainer(anchor); node is not null; node = FindContainer(node))

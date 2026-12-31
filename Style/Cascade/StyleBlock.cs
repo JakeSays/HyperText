@@ -4,8 +4,9 @@ using HyperText.Style.Formulas;
 
 namespace HyperText.Style.Cascade;
 
-// The declarations of one rule, of one "style" attribute or of the old attributes of an element. Everything with the same
-// declarations shares one object, so that the cascade can compare references.
+// The declarations of one rule, of one "style" attribute or of the old attributes of an element.
+// Everything with the same declarations shares one object, so that the cascade can compare
+// references.
 internal sealed class StyleBlock
 {
     public ImmutableArray<CssDeclaration> Declarations { get; }

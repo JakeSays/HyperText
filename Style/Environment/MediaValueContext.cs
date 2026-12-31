@@ -6,7 +6,8 @@ using HyperText.Css.Values;
 
 namespace HyperText.Style.Environment;
 
-// The values in media queries. They do not belong to an element, so units such as "em" relate to the settings of the user.
+// The values in media queries. They do not belong to an element, so units such as "em" relate to
+// the settings of the user.
 internal sealed class MediaValueContext : CssValueContext
 {
     private const float HalfSize = 0.5f;
@@ -37,7 +38,7 @@ internal sealed class MediaValueContext : CssValueContext
         return 0;
     }
 
-    public override string? FindAddress(CssUrlValue url)
+    public override string? FindUri(CssUrlValue url)
     {
         return null;
     }

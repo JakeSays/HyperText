@@ -77,7 +77,8 @@ public partial class HtmlEditor
         }
     }
 
-    // A message can cut off long lines and display an ellipsis, but not in the block that the user works in.
+    // A message can cut off long lines and display an ellipsis, but not in the block that the user
+    // works in.
     private void ShowCompleteLines()
     {
         var focus = Document?.Selection.Focus?.Node;

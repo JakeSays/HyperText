@@ -5,7 +5,8 @@ namespace HyperText.Layout.Tests;
 // Texts for the numbers of lists with the rule "@counter-style"
 public sealed class CounterStyleTests
 {
-    // Sizes of a calculation relate to the usual font of the user, because the rule does not belong to an element.
+    // Sizes of a calculation relate to the usual font of the user, because the rule does not belong
+    // to an element.
     [Theory]
     [InlineData("system: extends upper-roman; range: calc(2 - sign(1em - 1px)) calc(5 + sign(1em - 1px))", "I", "VI", "7")]
     [InlineData("system: extends decimal; pad: calc(1 + sign(1em - 1px)) '0'", "01", "06", "07")]

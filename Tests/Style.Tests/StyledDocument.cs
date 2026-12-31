@@ -14,7 +14,7 @@ namespace HyperText.Style.Tests;
 // A document with its style engine.
 internal sealed class StyledDocument : IDisposable
 {
-    private const string Address = "https://example.com/page.html";
+    private const string Uri = "https://example.com/page.html";
 
     public Document Document { get; }
 
@@ -26,7 +26,7 @@ internal sealed class StyledDocument : IDisposable
     public StyledDocument(string html, StyleOptions? options = null, StyleEnvironment? environment = null, bool playsAnimations = false)
     {
         Document = new HtmlParser(new HtmlParserOptions()).ParseDocument(html, default).Document;
-        Document.Address = Address;
+        Document.Uri = Uri;
         Engine = new StyleEngine(Document, environment ?? new StyleEnvironment(), options);
         if (playsAnimations)
         {

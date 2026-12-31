@@ -2,7 +2,8 @@ using System.Text;
 
 namespace HyperText.Layout.Lists;
 
-// Writes numbers in scripts with rules of their own, as the standard "CSS Counter Styles" describes them.
+// Writes numbers in scripts with rules of their own, as the standard "CSS Counter Styles" describes
+// them.
 internal static class ScriptNumbers
 {
     private const int Ten = 10;
@@ -173,7 +174,8 @@ internal static class ScriptNumbers
         return power;
     }
 
-    // Informal Chinese has "ten" instead of "one ten" at the start of a group. Informal Korean only has a "one" at the very end.
+    // Informal Chinese has "ten" instead of "one ten" at the start of a group. Informal Korean only
+    // has a "one" at the very end.
     private static bool IsOneOmitted(IdeographicDigits digits, uint groupNumber, int group, int position)
     {
         const int Twenty = 20;

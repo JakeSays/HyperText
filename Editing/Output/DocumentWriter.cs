@@ -13,23 +13,24 @@ namespace HyperText.Editing.Output;
 // Creates the HTML text of a finished document.
 internal static class DocumentWriter
 {
-    // The pictures are all that the editor has ever added. The text contains their files, so the document does not need any others.
+    // The pictures are all that the editor has ever added. The text contains their files, so the
+    // document does not need any others.
     public static string Write(EditSession session, ReadOnlySpan<EmbeddedImage> images)
     {
         var markup = Write(session.Document, FindUnusedSheets(session));
         foreach (var image in images)
         {
             // Many of them can be gone from the text.
-            if (markup.Contains(image.Address, StringComparison.Ordinal))
+            if (markup.Contains(image.Uri, StringComparison.Ordinal))
             {
-                markup = markup.Replace(image.Address, image.CreateDataAddress(), StringComparison.Ordinal);
+                markup = markup.Replace(image.Uri, image.CreateDataUri(), StringComparison.Ordinal);
             }
         }
 
         return markup;
     }
 
-    // The addresses of the pictures stay as they are here.
+    // The URIs of the pictures stay as they are here.
     public static string Write(Document document, List<Element> unusedSheets)
     {
         var output = new StringBuilder();

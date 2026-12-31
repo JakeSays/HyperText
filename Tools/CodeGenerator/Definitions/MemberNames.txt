@@ -1,5 +1,6 @@
-# C# names for members of the published interfaces, where a capital letter at the start is not enough. A name with an
-# interface in front of it only counts there. The generator uses this file, and the test that looks for missing members.
+# C# names for members of the published interfaces, where a capital letter at the start is not
+# enough. A name with an interface in front of it only counts there. The generator uses this file,
+# and the test that looks for missing members.
 # The list is sorted by the name of the member.
 HTMLBodyElement.aLink ActiveLinkColor
 abbr Abbreviation
@@ -26,7 +27,7 @@ autocapitalize Capitalization
 autocorrect IsAutocorrected
 autofocus HasAutofocus
 autoplay StartsAutomatically
-baseURI BaseAddress
+baseURI BaseUri
 bgColor BackgroundColor
 cancelable IsCancelable
 capture IsCapture
@@ -86,7 +87,7 @@ dir TextDirection
 dirName DirectionName
 disabled IsDisabled
 doctype DocumentType
-documentURI Address
+documentURI Uri
 draggable IsDraggable
 dx OffsetX
 dy OffsetY
@@ -262,7 +263,7 @@ trueSpeed UsesTrueSpeed
 DataTransferItem.type MediaType
 MutationRecord.type Kind
 Selection.type Kind
-URL Address
+URL Uri
 useMap MapReference
 username UserName
 vAlign VerticalAlign

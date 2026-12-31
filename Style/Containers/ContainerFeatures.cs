@@ -2,7 +2,8 @@ using System;
 
 namespace HyperText.Style.Containers;
 
-// What the conditions of an "@container" rule depend on. This decides which elements can be the container.
+// What the conditions of an "@container" rule depend on. This decides which elements can be the
+// container.
 [Flags]
 internal enum ContainerFeatures
 {

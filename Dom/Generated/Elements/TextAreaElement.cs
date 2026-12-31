@@ -1,11 +1,14 @@
-// CodeGenerator produced this file from html.idl and ElementClasses.txt. Change them and run the tool again.
+// CodeGenerator produced this file from html.idl and ElementClasses.txt. Change them and run the
+// tool again.
 
 namespace HyperText.Dom.Elements;
 
 /// <summary>A form field for text with several lines.</summary>
 public sealed partial class TextAreaElement : TextFieldElement
 {
-    /// <summary>The number in the <c>cols</c> attribute. If this is missing or not valid, the value is 20.</summary>
+    /// <summary>
+    /// The number in the <c>cols</c> attribute. If this is missing or not valid, the value is 20.
+    /// </summary>
     public int Columns
     {
         get => GetPositiveInteger(HtmlAttribute.Cols, 20);
@@ -27,7 +30,8 @@ public sealed partial class TextAreaElement : TextFieldElement
     }
 
     /// <summary>
-    /// The number in the <c>maxlength</c> attribute. If this is missing or not valid, the value is -1.
+    /// The number in the <c>maxlength</c> attribute. If this is missing or not valid, the value is
+    /// -1.
     /// </summary>
     public int MaximumLength
     {
@@ -36,7 +40,8 @@ public sealed partial class TextAreaElement : TextFieldElement
     }
 
     /// <summary>
-    /// The number in the <c>minlength</c> attribute. If this is missing or not valid, the value is -1.
+    /// The number in the <c>minlength</c> attribute. If this is missing or not valid, the value is
+    /// -1.
     /// </summary>
     public int MinimumLength
     {
@@ -72,7 +77,9 @@ public sealed partial class TextAreaElement : TextFieldElement
         set => SetFlag(HtmlAttribute.Required, value);
     }
 
-    /// <summary>The number in the <c>rows</c> attribute. If this is missing or not valid, the value is 2.</summary>
+    /// <summary>
+    /// The number in the <c>rows</c> attribute. If this is missing or not valid, the value is 2.
+    /// </summary>
     public int Rows
     {
         get => GetPositiveInteger(HtmlAttribute.Rows, 2);

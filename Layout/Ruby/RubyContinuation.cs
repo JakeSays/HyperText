@@ -2,7 +2,8 @@ using HyperText.Layout.Inline;
 
 namespace HyperText.Layout.Ruby;
 
-// Where the rest of a ruby column starts if a line ends within the column. The base text continues at the start of the next line.
+// Where the rest of a ruby column starts if a line ends within the column. The base text continues
+// at the start of the next line.
 internal sealed class RubyContinuation
 {
     // The number of the item that starts the column

@@ -29,7 +29,8 @@ internal abstract class ContentCommand : EditCommand
         });
     }
 
-    // How many elements the command can add around the selected content at most, for example a list and its item.
+    // How many elements the command can add around the selected content at most, for example a list
+    // and its item.
     internal virtual int CountAddedLevels(EditSession session)
     {
         return 0;
@@ -47,7 +48,8 @@ internal abstract class ContentCommand : EditCommand
 
     protected abstract void Change(EditSession session);
 
-    // Whether the parser would keep the structure of the result. Usually, not even the deepest place of the message is close to the limit.
+    // Whether the parser would keep the structure of the result. Usually, not even the deepest
+    // place of the message is close to the limit.
     private bool HasRoom(EditSession session)
     {
         var maximum = session.Options.MaximumTreeDepth - CountAddedLevels(session);

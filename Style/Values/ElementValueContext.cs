@@ -12,8 +12,9 @@ using HyperText.Style.Environment;
 
 namespace HyperText.Style.Values;
 
-// What the values of one element depend on. The font and the line height change while the style is created: the size of the
-// font relates to the parent, and all other properties relate to the element itself.
+// What the values of one element depend on. The font and the line height change while the style is
+// created: the size of the font relates to the parent, and all other properties relate to the
+// element itself.
 internal sealed class ElementValueContext : CssValueContext
 {
     private const float PercentagesPerSize = 100;
@@ -28,11 +29,13 @@ internal sealed class ElementValueContext : CssValueContext
     private ContainerStates? _containers;
     private bool _isPart;
 
-    // The places of anchors, and the builder with the properties that they depend on, or null outside of the layout
+    // The places of anchors, and the builder with the properties that they depend on, or null
+    // outside of the layout
     private AnchorSource? _anchors;
     private StyleBuilder? _builder;
 
-    // The current property, the shadow root with its style sheet, and the change of its value for another position
+    // The current property, the shadow root with its style sheet, and the change of its value for
+    // another position
     private CssPropertyId _property;
     private ShadowRoot? _tree;
     private AnchorFlip? _flip;
@@ -44,7 +47,8 @@ internal sealed class ElementValueContext : CssValueContext
     // The zoom that the size of the font contains. That of the parent can be another one.
     private float _fontZoom;
 
-    // The height of a line, and the font that it relates to. The size of the font and the line height itself refer to those of the parent.
+    // The height of a line, and the font that it relates to. The size of the font and the line
+    // height itself refer to those of the parent.
     public StyleLength LineHeight { get; private set; }
 
     private FontStyleGroup _lineHeightFont;
@@ -55,16 +59,19 @@ internal sealed class ElementValueContext : CssValueContext
     // Whether the lines of the element are vertical, which matters for units such as "vb".
     public bool IsVertical { get; set; }
 
-    // Whether all letters are upright in vertical lines. This belongs to the font, because the units of both depend on it.
+    // Whether all letters are upright in vertical lines. This belongs to the font, because the
+    // units of both depend on it.
     public bool HasUprightLetters { get; set; }
 
-    // The size of the font relates to the size that the style sheet defines for the parent. The zoom applies later.
+    // The size of the font relates to the size that the style sheet defines for the parent. The
+    // zoom applies later.
     public bool IsReadingFontSize { get; set; }
 
     // Whether a value depends on the element itself. Other elements cannot use the same style then.
     public bool DependsOnElement { get; private set; }
 
-    // Whether a value depends on the size of the font. The caller resets this before it computes a value.
+    // Whether a value depends on the size of the font. The caller resets this before it computes a
+    // value.
     public bool DependsOnFont { get; set; }
 
     // Whether a value depends on the size of the window.
@@ -131,7 +138,8 @@ internal sealed class ElementValueContext : CssValueContext
         return _environment.Colors.GetColor(keyword, _isDark);
     }
 
-    // From now on, units such as "em" relate to the font of the element itself. Its size already contains the zoom.
+    // From now on, units such as "em" relate to the font of the element itself. Its size already
+    // contains the zoom.
     public void SetFont(FontStyleGroup font)
     {
         Font = font;
@@ -158,7 +166,8 @@ internal sealed class ElementValueContext : CssValueContext
         DependsOnViewport = true;
     }
 
-    // Units such as "cqw" relate to the containers around the element. For a part such as "::before", the element itself can be one of them.
+    // Units such as "cqw" relate to the containers around the element. For a part such as
+    // "::before", the element itself can be one of them.
     public void UseContainers(ContainerStates containers, bool isPart)
     {
         _containers = containers;
@@ -172,7 +181,8 @@ internal sealed class ElementValueContext : CssValueContext
         _builder = builder;
     }
 
-    // Everything that the functions for anchors in the next value depend on. The names belong to the tree with the style sheet.
+    // Everything that the functions for anchors in the next value depend on. The names belong to
+    // the tree with the style sheet.
     public void StartProperty(CssPropertyId property, ShadowRoot? tree, AnchorFlip? flip)
     {
         _property = property;
@@ -267,7 +277,8 @@ internal sealed class ElementValueContext : CssValueContext
 
     public override double GetRandomNumber(CssRandomKey key)
     {
-        // The number has to stay the same when the style is created again, so it comes from the name.
+        // The number has to stay the same when the style is created again, so it comes from the
+        // name.
         var hash = new HashCode();
         hash.Add(key.Name, StringComparer.Ordinal);
         hash.Add(key.GeneratedName, StringComparer.Ordinal);
@@ -280,11 +291,11 @@ internal sealed class ElementValueContext : CssValueContext
         return (uint)hash.ToHashCode() / (uint.MaxValue + 1.0);
     }
 
-    public override string? FindAddress(CssUrlValue url)
+    public override string? FindUri(CssUrlValue url)
     {
         return _element is null
             ? null
-            : StyleAddresses.Resolve(_element.Document, url);
+            : StyleUris.Resolve(_element.Document, url);
     }
 
     // The sizes of letters contain the zoom of the element that they come from.

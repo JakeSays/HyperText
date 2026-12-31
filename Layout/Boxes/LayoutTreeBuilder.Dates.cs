@@ -47,7 +47,8 @@ internal sealed partial class LayoutTreeBuilder
         }
     }
 
-    // Each part needs room for its widest text, so that the field does not change when the user edits it.
+    // Each part needs room for its widest text, so that the field does not change when the user
+    // edits it.
     private float MeasureDate(ImmutableArray<DateFieldPart> parts, ComputedStyle style)
     {
         var width = 0f;

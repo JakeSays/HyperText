@@ -21,7 +21,8 @@ internal sealed class ContentRemover
         _session = session;
     }
 
-    // Deletes everything that is selected. The caret is at this place at the end. Selected cells only lose their content.
+    // Deletes everything that is selected. The caret is at this place at the end. Selected cells
+    // only lose their content.
     public void RemoveSelection()
     {
         if (_session.FindCells() is { } range)
@@ -143,8 +144,8 @@ internal sealed class ContentRemover
         KeepFormats(formats);
     }
 
-    // At the start of a line, the user sees the bullet or the border of the quote before the caret. The result tells whether the line had
-    // one.
+    // At the start of a line, the user sees the bullet or the border of the quote before the caret.
+    // The result is true if the line had one.
     private bool LeaveContainer(Paragraph paragraph)
     {
         var lists = new ListEditor(_session);
@@ -200,7 +201,8 @@ internal sealed class ContentRemover
         return formats;
     }
 
-    // Text that the user types instead of the deleted one gets the same look. If a whole link is gone, its color and line do not belong to that.
+    // Text that the user types instead of the deleted one gets the same look. If a whole link is
+    // gone, its color and line do not belong to that.
     private void KeepFormats(List<RemovedFormat> formats)
     {
         if (!_session.IsCollapsed)
@@ -215,7 +217,8 @@ internal sealed class ContentRemover
             return;
         }
 
-        // Some formats also change others: small raised letters can have a size of their own. So the new text needs all of them.
+        // Some formats also change others: small raised letters can have a size of their own. So
+        // the new text needs all of them.
         foreach (var format in formats)
         {
             _session.Pending.Set(_session.Start, format.Format, format.FindValue(isInLink));
@@ -286,8 +289,8 @@ internal sealed class ContentRemover
             return;
         }
 
-        // The content of a cell never moves out of it. After a table, the first press selects the table, and the second one deletes
-        // it.
+        // The content of a cell never moves out of it. After a table, the first press selects the
+        // table, and the second one deletes it.
         if (FindTableWithout(previous.Block, paragraph.Block) is not { } table)
         {
             return;
@@ -333,7 +336,8 @@ internal sealed class ContentRemover
         _session.Structure.RemoveEmptyBlocks(_session.Structure.RemoveEmptyInlines(parent));
     }
 
-    // The outermost table around the first block that does not contain the second one. An element with columns, such as a flexbox, is the same for the user.
+    // The outermost table around the first block that does not contain the second one. An element
+    // with columns, such as a flexbox, is the same for the user.
     private Element? FindTableWithout(Element inner, Element other)
     {
         Element? result = null;
@@ -404,7 +408,8 @@ internal sealed class ContentRemover
         Complete(range);
     }
 
-    // A block between two lines of text ends the first line. If the block is gone, a line break has to do the same.
+    // A block between two lines of text ends the first line. If the block is gone, a line break has
+    // to do the same.
     private void KeepNeighborsApart(Paragraph? previous, Paragraph last, Paragraph? next, DomRange range)
     {
         if (previous is not null && _session.KeepApart(previous, last) is { } lineBreak && range.Start == DomPosition.GetBefore(lineBreak))
@@ -419,7 +424,8 @@ internal sealed class ContentRemover
         }
     }
 
-    // Deletes the content between two paragraphs. The parts of a table only lose their content, unless the whole table is between.
+    // Deletes the content between two paragraphs. The parts of a table only lose their content,
+    // unless the whole table is between.
     private void RemoveNodesBetween(Paragraph first, Paragraph last, bool includesBreak)
     {
         var root = _session.Root;
@@ -487,7 +493,8 @@ internal sealed class ContentRemover
         var last = Paragraphs.Find(range.End);
         if (first.IsSame(last) || Paragraphs.IsBlockSymbol(last))
         {
-            // The whole second line was selected, and there is only a horizontal line or the like at its place now.
+            // The whole second line was selected, and there is only a horizontal line or the like
+            // at its place now.
             return;
         }
 

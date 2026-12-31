@@ -6,8 +6,8 @@ using Text = HyperText.Dom.Text;
 
 namespace HyperText.Editing.Content;
 
-// The characters of a paragraph that the user sees. Spaces that disappear in the layout are left out. In contrast to the editor of
-// spaces, this does not change the document.
+// The characters of a paragraph that the user sees. Spaces that disappear in the layout are left
+// out. In contrast to the editor of spaces, this does not change the document.
 internal sealed class VisibleText
 {
     private const char Space = ' ';
@@ -93,7 +93,8 @@ internal sealed class VisibleText
         return low;
     }
 
-    // The position after some characters. As usual, it is in the text before the place, if there is one.
+    // The position after some characters. As usual, it is in the text before the place, if there is
+    // one.
     public DomPosition FindPosition(int index)
     {
         if (_origins.Count == 0)

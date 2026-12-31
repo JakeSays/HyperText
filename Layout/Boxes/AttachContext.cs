@@ -2,7 +2,8 @@ using HyperText.Layout.Styles;
 
 namespace HyperText.Layout.Boxes;
 
-// The place where the tree builder currently adds boxes. An element with "display: contents" shares it with its parent.
+// The place where the tree builder currently adds boxes. An element with "display: contents" shares
+// it with its parent.
 internal sealed class AttachContext
 {
     // The box around combined characters if it is the last part of the container, or null
@@ -18,7 +19,8 @@ internal sealed class AttachContext
         Container = container;
     }
 
-    // The text is that in an anonymous element for the style of "display: contents". The spaces after it only depend on the text.
+    // The text is that in an anonymous element for the style of "display: contents". The spaces
+    // after it only depend on the text.
     public void Add(LayoutNode node, LayoutText? innerText = null)
     {
         if (Container is LayoutFormula formula && !formula.Accepts(node))

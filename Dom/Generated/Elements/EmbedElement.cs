@@ -1,14 +1,17 @@
-// CodeGenerator produced this file from html.idl and ElementClasses.txt. Change them and run the tool again.
+// CodeGenerator produced this file from html.idl and ElementClasses.txt. Change them and run the
+// tool again.
 
 namespace HyperText.Dom.Elements;
 
 /// <summary>Content for a plug-in.</summary>
 public sealed partial class EmbedElement : HtmlElement
 {
-    /// <summary>The absolute address from the <c>src</c> attribute, or its text if that is not an address.</summary>
+    /// <summary>
+    /// The absolute URI from the <c>src</c> attribute, or its text if that is not a URI.
+    /// </summary>
     public string Source
     {
-        get => GetAddress(HtmlAttribute.Src);
+        get => GetUri(HtmlAttribute.Src);
         set => SetAttribute(HtmlAttribute.Src, value);
     }
 

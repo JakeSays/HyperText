@@ -13,6 +13,8 @@
     </ItemGroup>
 
     <ItemGroup>
+        <Compile Include="../Layout.Tests/AhemFont.cs" Link="AhemFont.cs" />
+        <Compile Include="../Layout.Tests/AhemGlyphFont.cs" Link="AhemGlyphFont.cs" />
         <Compile Include="../Layout.Tests/AhemFontProvider.cs" Link="AhemFontProvider.cs" />
         <Compile Include="../Layout.Tests/AhemFormulaFont.cs" Link="AhemFormulaFont.cs" />
     </ItemGroup>

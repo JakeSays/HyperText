@@ -18,7 +18,8 @@ internal readonly struct AnchorQuery
     // The shadow root with the style sheet, or null for the document
     public ShadowRoot? Tree { get; }
 
-    // The word for the side or for the size. It is null for a percentage, and for the size that belongs to the property.
+    // The word for the side or for the size. It is null for a percentage, and for the size that
+    // belongs to the property.
     public CssValueKeyword? Side { get; }
 
     // The place between the start and the end. It only counts if the word is missing.

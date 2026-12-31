@@ -7,8 +7,9 @@ using System.Text;
 
 namespace HyperText.Dom;
 
-// Reads the data of a processing instruction as XML attributes, such as name="a" in <?marker name="a">. The rules are
-// those of XML, which are strict: a single mistake makes all attributes of the instruction invalid.
+// Reads the data of a processing instruction as XML attributes, such as name="a" in <?marker
+// name="a">. The rules are those of XML, which are strict: a single mistake makes all attributes of
+// the instruction invalid.
 internal ref struct InstructionAttributeReader
 {
     private const string Declaration = "xmlns";

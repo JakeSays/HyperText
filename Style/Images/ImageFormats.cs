@@ -2,12 +2,14 @@ using System;
 
 namespace HyperText.Style.Images;
 
-// The formats that the painter can display. Authors list several files with their formats, and the first suitable one counts.
-internal sealed class ImageFormats
+// The formats that the painter can display. Authors list several files with their formats, and the
+// first suitable one counts.
+internal class ImageFormats
 {
     private const string AvifType = "image/avif";
 
-    // The decoder for this format is a separate library, and only some messages need it. So the search for it starts with the first question.
+    // The decoder for this format is a separate library, and only some messages need it. So the
+    // search for it starts with the first question.
     private readonly Func<bool> _supportsAvif;
 
     public ImageFormats(Func<bool> supportsAvif)
@@ -16,7 +18,7 @@ internal sealed class ImageFormats
     }
 
     // If the type is missing, the image could have any format, so a browser tries to display it.
-    public bool Supports(string? mediaType)
+    public virtual bool Supports(string? mediaType)
     {
         if (mediaType is null)
         {

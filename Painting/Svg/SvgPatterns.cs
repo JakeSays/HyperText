@@ -7,34 +7,30 @@
 using System.Collections.Generic;
 using System.Numerics;
 using HyperText.Dom.Svg;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Svg;
 using HyperText.Painting.Display;
-using HyperText.Painting.Geometry;
 
 namespace HyperText.Painting.Svg;
 
-// Creates the drawings of the element "pattern". Each one is only created once, because a pattern can contain other patterns.
+// Creates the drawings of the element "pattern". Each one is only created once, because a pattern
+// can contain other patterns.
 internal sealed class SvgPatterns
 {
     private const string UnitsAttribute = "patternUnits";
     private const string ContentUnitsAttribute = "patternContentUnits";
     private const string AspectRatioAttribute = "preserveAspectRatio";
 
-    private readonly SvgScene _scene;
+    private readonly SvgPaintScene _scene;
     private readonly Dictionary<(SvgPatternElement Pattern, PaintRect Bounds, bool IsMask), PaintFill?> _fills = [];
 
-    public SvgPatterns(SvgScene scene)
+    public SvgPatterns(SvgPaintScene scene)
     {
         _scene = scene;
     }
 
-    // The element whose children the pattern displays, or null if there is none. Patterns that refer to each other can share
-    // them.
-    public static SvgPatternElement? FindContentElement(SvgPatternElement pattern)
-    {
-        return SvgScene.FindChain(pattern).Find(static element => element.FirstElementChild is not null);
-    }
-
-    // The rectangle is that of the shape. The result is null if the pattern does not have an effect, so that another color applies.
+    // The rectangle is that of the shape. The result is null if the pattern does not have an
+    // effect, so that another color applies.
     public PaintFill? GetFill(SvgPatternElement pattern, PaintRect bounds, bool isMask)
     {
         var key = (pattern, bounds, isMask);
@@ -61,7 +57,7 @@ internal sealed class SvgPatterns
     {
         var chain = SvgScene.FindChain(pattern);
         var units = chain.Find(static element => HasAttribute(element, UnitsAttribute))?.PatternUnits ?? SvgUnits.ObjectBoundingBox;
-        if (FindContentElement(pattern) is null || (units is SvgUnits.ObjectBoundingBox && bounds.IsEmpty))
+        if (SvgScene.FindContentElement(pattern) is null || (units is SvgUnits.ObjectBoundingBox && bounds.IsEmpty))
         {
             return null;
         }

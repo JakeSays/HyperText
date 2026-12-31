@@ -26,7 +26,8 @@ internal sealed class XmlInput
 
     public ReadOnlySpan<char> TextBefore => _text.AsSpan(..Position);
 
-    // The character that ends the text early, or null. For a pair of surrogates that is not complete, this is its half.
+    // The character that ends the text early, or null. For a pair of surrogates that is not
+    // complete, this is its half.
     public char? InvalidCharacter => _end < _text.Length
         ? _text[_end]
         : null;
@@ -40,7 +41,8 @@ internal sealed class XmlInput
             : invalidPosition;
     }
 
-    // The text of an entity comes from the markup or from character references, which are both valid.
+    // The text of an entity comes from the markup or from character references, which are both
+    // valid.
     public XmlInput(XmlEntity entity, int openElementCount)
     {
         _text = entity.Text!;
@@ -64,7 +66,7 @@ internal sealed class XmlInput
         return Rest.StartsWith(text, StringComparison.Ordinal);
     }
 
-    // The result tells whether the text was there.
+    // The result is true if the text was there.
     public bool SkipText(string text)
     {
         if (!StartsWith(text))
@@ -76,7 +78,7 @@ internal sealed class XmlInput
         return true;
     }
 
-    // The result tells whether there was any.
+    // The result is true if there was any.
     public bool SkipWhiteSpace()
     {
         var length = Rest.IndexOfAnyExcept(XmlCharacters.WhiteSpace);

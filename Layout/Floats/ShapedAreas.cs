@@ -8,7 +8,8 @@ using HyperText.Layout.Geometry;
 
 namespace HyperText.Layout.Floats;
 
-// The floating boxes on both sides of a free area, if at least one of them has a shape. Each line then has another width.
+// The floating boxes on both sides of a free area, if at least one of them has a shape. Each line
+// then has another width.
 internal sealed class ShapedAreas
 {
     private readonly List<ExclusionArea> _left;
@@ -44,7 +45,8 @@ internal sealed class ShapedAreas
         return IsBelowAll(_left, offset) && IsBelowAll(_right, offset);
     }
 
-    // The left end of a line. The block starts at the first position, and the free area is the usual one for boxes that do not have a shape.
+    // The left end of a line. The block starts at the first position, and the free area is the
+    // usual one for boxes that do not have a shape.
     public LayoutUnit FindLeft(FlowRect freeArea, LayoutUnit blockLeft, LayoutUnit lineOffset, LayoutUnit lineHeight)
     {
         if (_left.Count == 0)

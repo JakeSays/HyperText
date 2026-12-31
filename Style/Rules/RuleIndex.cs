@@ -7,8 +7,8 @@ using HyperText.Style.Selectors;
 
 namespace HyperText.Style.Rules;
 
-// All style rules of a tree, sorted by the most selective part of their last compound. Most rules are never looked at for an
-// element then.
+// All style rules of a tree, sorted by the most selective part of their last compound. Most rules
+// are never looked at for an element then.
 internal sealed class RuleIndex
 {
     private readonly Dictionary<string, List<StyleRule>> _rulesById;
@@ -21,7 +21,8 @@ internal sealed class RuleIndex
     private readonly List<StyleRule> _slottedRules = [];
     private readonly List<StyleRule> _partRules = [];
 
-    // The candidates depend on nothing but the name and the attributes, and many elements have the same.
+    // The candidates depend on nothing but the name and the attributes, and many elements have the
+    // same.
     private readonly Dictionary<(ElementName Name, AttributeSet Attributes), RuleCandidates> _candidates = [];
 
     // The rules of the element that the index currently looks at
@@ -30,7 +31,8 @@ internal sealed class RuleIndex
 
     private readonly bool _isEmpty;
 
-    // The rules for elements outside of the tree: the host of a shadow tree, and the elements that its slots display.
+    // The rules for elements outside of the tree: the host of a shadow tree, and the elements that
+    // its slots display.
     public ImmutableArray<StyleRule> HostRules { get; }
 
     public ImmutableArray<StyleRule> SlottedRules { get; }
@@ -63,7 +65,8 @@ internal sealed class RuleIndex
         PartRules = [.. _partRules];
     }
 
-    // The same rules for another document. The rules themselves never change, so several threads can use them.
+    // The same rules for another document. The rules themselves never change, so several threads
+    // can use them.
     public RuleIndex(RuleIndex other)
     {
         _rulesById = other._rulesById;

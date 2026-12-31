@@ -11,7 +11,8 @@ internal sealed class MenuBuilder
 {
     private readonly ItemCollection _items;
 
-    // Whether the next entry belongs to another group. The menu neither starts nor ends with a line.
+    // Whether the next entry belongs to another group. The menu neither starts nor ends with a
+    // line.
     private bool _startsGroup;
 
     public MenuBuilder(ItemCollection items)

@@ -3,7 +3,10 @@ namespace HyperText.Dom.Events;
 /// <summary>An event that comes from the user interface.</summary>
 public class UiEvent : Event
 {
-    /// <summary>A number whose meaning depends on the type. For a click, it counts the clicks at the same place.</summary>
+    /// <summary>
+    /// A number whose meaning depends on the type. For a click, it counts the clicks at the same
+    /// place.
+    /// </summary>
     public int Detail { get; private set; }
 
     /// <summary>The number of the key or button, for old code.</summary>

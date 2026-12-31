@@ -2,10 +2,10 @@ using System;
 using System.Collections.Generic;
 using System.Security.Cryptography;
 using System.Text;
-using HyperText.Dom.Addresses;
 using HyperText.Dom.CustomElements;
 using HyperText.Dom.Events;
 using HyperText.Dom.Forms;
+using HyperText.Dom.Uris;
 // The form itself has a property with the name "Encoding".
 using TextEncoding = System.Text.Encoding;
 
@@ -24,16 +24,18 @@ public sealed partial class FormElement
     private bool _isResetting;
 
     /// <summary>
-    /// The address that receives the data, from the <c>action</c> attribute. If this is missing, the value is the address of
-    /// the document.
+    /// The URI that receives the data, from the <c>action</c> attribute. If this is missing, the
+    /// value is the URI of the document.
     /// </summary>
     public string Action
     {
-        get => GetSubmissionAddress(HtmlAttribute.Action);
+        get => GetSubmissionUri(HtmlAttribute.Action);
         set => SetAttribute(HtmlAttribute.Action, value);
     }
 
-    /// <summary>A live collection of the fields that belong to the form. Image buttons are not included.</summary>
+    /// <summary>
+    /// A live collection of the fields that belong to the form. Image buttons are not included.
+    /// </summary>
     public FormControlsCollection Elements => CollectionCache.GetCollection(this, new CollectionKey(CollectionKind.Fields), () => new FormControlsCollection(this));
 
     /// <summary>The number of <see cref="Elements" />.</summary>
@@ -86,8 +88,8 @@ public sealed partial class FormElement
     }
 
     /// <summary>
-    /// Submits the form at once. This skips the check of the values and the event <c>submit</c>. The host decides whether
-    /// the data goes anywhere.
+    /// Submits the form at once. This skips the check of the values and the event <c>submit</c>.
+    /// The host decides whether the data goes anywhere.
     /// </summary>
     public void Submit()
     {
@@ -96,7 +98,9 @@ public sealed partial class FormElement
 
     /// <summary>Submits the form as if the user had clicked a button.</summary>
     /// <param name="submitter">The button, or null.</param>
-    /// <exception cref="ArgumentException">The element is not a button that submits a form.</exception>
+    /// <exception cref="ArgumentException">
+    /// The element is not a button that submits a form.
+    /// </exception>
     /// <exception cref="DomException">The button does not belong to this form.</exception>
     public void RequestSubmit(HtmlElement? submitter = null)
     {
@@ -108,7 +112,10 @@ public sealed partial class FormElement
         Submit(submitter);
     }
 
-    /// <summary>Returns all fields to their first state, unless a listener of the event <c>reset</c> prevents it.</summary>
+    /// <summary>
+    /// Returns all fields to their first state, unless a listener of the event <c>reset</c>
+    /// prevents it.
+    /// </summary>
     public void Reset()
     {
         using var operation = ChangeOperation.Begin();
@@ -152,7 +159,9 @@ public sealed partial class FormElement
         }
     }
 
-    /// <summary>Checks the values of all fields. The event <c>invalid</c> reports each wrong one.</summary>
+    /// <summary>
+    /// Checks the values of all fields. The event <c>invalid</c> reports each wrong one.
+    /// </summary>
     /// <returns>True if all values are valid.</returns>
     public bool CheckValidity()
     {
@@ -160,8 +169,8 @@ public sealed partial class FormElement
     }
 
     /// <summary>
-    /// Checks the values of all fields. If some are wrong, the host displays the first one to the user, unless a listener
-    /// prevents it.
+    /// Checks the values of all fields. If some are wrong, the host displays the first one to the
+    /// user, unless a listener prevents it.
     /// </summary>
     /// <returns>True if all values are valid.</returns>
     public bool ReportValidity()
@@ -169,8 +178,9 @@ public sealed partial class FormElement
         return CheckFields(true);
     }
 
-    // The user has pressed the Enter key in a field. This activates the default button. A form that lacks one only reacts if it consists of a single line of text, because
-    // otherwise the user is probably not finished yet.
+    // The user has pressed the Enter key in a field. This activates the default button. A form that
+    // lacks one only reacts if it consists of a single line of text, because otherwise the user is
+    // probably not finished yet.
     internal void SubmitByEnter(HtmlElement field)
     {
         var button = DefaultButton;
@@ -321,12 +331,12 @@ public sealed partial class FormElement
         var action = submitter?.HasAttribute(HtmlAttribute.Formaction) is true
             ? submitter.GetAttribute(HtmlAttribute.Formaction)
             : GetAttribute(HtmlAttribute.Action);
-        var address = string.IsNullOrEmpty(action)
-            ? WebAddress.Parse(Document.Address)
-            : Document.ResolveAddress(action);
+        var uri = string.IsNullOrEmpty(action)
+            ? WebUri.Parse(Document.Uri)
+            : Document.ResolveUri(action);
 
         // A script never runs.
-        if (address?.Scheme is null or "javascript")
+        if (uri?.Scheme is null or "javascript")
         {
             return;
         }
@@ -335,68 +345,68 @@ public sealed partial class FormElement
         var target = GetTarget(submitter?.GetAttribute(HtmlAttribute.Formtarget) ?? GetAttribute(HtmlAttribute.Target));
         var encoder = new FormEncoder(encoding);
         var submission = method is PostMethod
-            ? CreatePostSubmission(submitter, address, target, data, encoder, type)
-            : CreateGetSubmission(submitter, address, target, data, encoder);
+            ? CreatePostSubmission(submitter, uri, target, data, encoder, type)
+            : CreateGetSubmission(submitter, uri, target, data, encoder);
         Document.Host?.SubmitForm(submission);
     }
 
-    private FormSubmission CreateGetSubmission(HtmlElement? submitter, WebAddress address, string target, FormData data, FormEncoder encoder)
+    private FormSubmission CreateGetSubmission(HtmlElement? submitter, WebUri uri, string target, FormData data, FormEncoder encoder)
     {
-        var query = encoder.EncodeForAddress(data);
-        switch (address.Scheme)
+        var query = encoder.EncodeForUri(data);
+        switch (uri.Scheme)
         {
             case "mailto":
                 // Mail programs do not know the plus sign.
-                address.Query = query.Replace("+", "%20", StringComparison.Ordinal);
+                uri.Query = query.Replace("+", "%20", StringComparison.Ordinal);
                 break;
             case "http" or "https" or "ws" or "wss" or "data":
-                address.Query = query;
+                uri.Query = query;
                 break;
         }
 
-        return new FormSubmission(this, submitter, address, target, data, null, default);
+        return new FormSubmission(this, submitter, uri, target, data, null, default);
     }
 
-    private FormSubmission CreatePostSubmission(HtmlElement? submitter, WebAddress address, string target, FormData data, FormEncoder encoder, string type)
+    private FormSubmission CreatePostSubmission(HtmlElement? submitter, WebUri uri, string target, FormData data, FormEncoder encoder, string type)
     {
-        if (address.Scheme is "mailto")
+        if (uri.Scheme is "mailto")
         {
-            AddMailBody(address, data, encoder, type);
-            return new FormSubmission(this, submitter, address, target, data, null, default);
+            AddMailBody(uri, data, encoder, type);
+            return new FormSubmission(this, submitter, uri, target, data, null, default);
         }
 
-        if (address.Scheme is not ("http" or "https"))
+        if (uri.Scheme is not ("http" or "https"))
         {
-            return new FormSubmission(this, submitter, address, target, data, null, default);
+            return new FormSubmission(this, submitter, uri, target, data, null, default);
         }
 
         switch (type)
         {
-            case FormEncoder.AddressType:
-                var pairs = TextEncoding.ASCII.GetBytes(encoder.EncodeForAddress(data));
-                return new FormSubmission(this, submitter, address, target, data, type, pairs);
+            case FormEncoder.UrlEncodedType:
+                var pairs = TextEncoding.ASCII.GetBytes(encoder.EncodeForUri(data));
+                return new FormSubmission(this, submitter, uri, target, data, type, pairs);
             case FormEncoder.PlainTextType:
                 var text = encoder.GetBytes(encoder.EncodeAsText(data));
-                return new FormSubmission(this, submitter, address, target, data, type, text);
+                return new FormSubmission(this, submitter, uri, target, data, type, text);
             case FormEncoder.MultipartType:
                 var boundary = BoundaryPrefix + Convert.ToHexString(RandomNumberGenerator.GetBytes(BoundaryByteCount));
                 var parts = encoder.EncodeAsMultipart(data, boundary);
-                return new FormSubmission(this, submitter, address, target, data, $"{type}; boundary={boundary}", parts);
+                return new FormSubmission(this, submitter, uri, target, data, $"{type}; boundary={boundary}", parts);
             default:
                 throw new ArgumentOutOfRangeException(nameof(type), type, "The type of the body is not defined.");
         }
     }
 
     // The data becomes the text of a new message.
-    private static void AddMailBody(WebAddress address, FormData data, FormEncoder encoder, string type)
+    private static void AddMailBody(WebUri uri, FormData data, FormEncoder encoder, string type)
     {
         var body = type is FormEncoder.PlainTextType
             ? PercentEncoder.Path.Encode(encoder.EncodeAsText(data))
-            : encoder.EncodeForAddress(data);
-        var prefix = string.IsNullOrEmpty(address.Query)
+            : encoder.EncodeForUri(data);
+        var prefix = string.IsNullOrEmpty(uri.Query)
             ? ""
-            : $"{address.Query}&";
-        address.Query = $"{prefix}body={body}";
+            : $"{uri.Query}&";
+        uri.Query = $"{prefix}body={body}";
     }
 
     // The "accept-charset" attribute can list several encodings, and the first known one counts.

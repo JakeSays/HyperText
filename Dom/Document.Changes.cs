@@ -7,15 +7,18 @@ using HyperText.Dom.Selection;
 
 namespace HyperText.Dom;
 
-// What a document does when any of its nodes changes: it updates ranges, tells its observers and creates the records of
-// mutation observers.
+// What a document does when any of its nodes changes: it updates ranges, notifies its observers and
+// creates the records of mutation observers.
 public sealed partial class Document
 {
     private ImmutableArray<DocumentObserver> _observers = [];
     private bool _isNotifying;
 
     /// <summary>Counts the changes of all nodes that belong to this document.</summary>
-    /// <remarks>Code that keeps a result can compare this number to find out whether the result is out of date.</remarks>
+    /// <remarks>
+    /// Code that keeps a result can compare this number to find out whether the result is out of
+    /// date.
+    /// </remarks>
     public long ChangeCount { get; private set; }
 
     /// <summary>What the user has selected.</summary>
@@ -69,7 +72,9 @@ public sealed partial class Document
     /// <summary>Creates an iterator over a subtree.</summary>
     /// <param name="root">The node that contains all results.</param>
     /// <param name="shown">The kinds of nodes to include.</param>
-    /// <param name="filter">Decides about each node of these kinds, or null to include all of them.</param>
+    /// <param name="filter">
+    /// Decides about each node of these kinds, or null to include all of them.
+    /// </param>
     /// <returns>The iterator, whose first result can be the root.</returns>
     public NodeIterator CreateNodeIterator(Node root, NodeKinds shown = NodeKinds.All, Func<Node, NodeFilterResult>? filter = null)
     {
@@ -79,14 +84,19 @@ public sealed partial class Document
     /// <summary>Creates a walker for a subtree.</summary>
     /// <param name="root">The node that the walker does not leave.</param>
     /// <param name="shown">The kinds of nodes to include.</param>
-    /// <param name="filter">Decides about each node of these kinds, or null to include all of them.</param>
+    /// <param name="filter">
+    /// Decides about each node of these kinds, or null to include all of them.
+    /// </param>
     /// <returns>The walker, which starts at the root.</returns>
     public TreeWalker CreateTreeWalker(Node root, NodeKinds shown = NodeKinds.All, Func<Node, NodeFilterResult>? filter = null)
     {
         return new TreeWalker(root, shown, filter);
     }
 
-    /// <summary>Copies a node from any document. The copy belongs to this one, but is not inside of its tree.</summary>
+    /// <summary>
+    /// Copies a node from any document. The copy belongs to this one, but is not inside of its
+    /// tree.
+    /// </summary>
     /// <param name="node">The node, which stays as it is.</param>
     /// <param name="includesDescendants">Whether everything below the node is copied too.</param>
     /// <returns>The copy.</returns>
@@ -98,12 +108,15 @@ public sealed partial class Document
             throw new DomException(DomErrorKind.NotSupported, "A document or a shadow root cannot be imported.");
         }
 
-        // An element that lacks a registry, for example from a template, gets the one of this document.
+        // An element that lacks a registry, for example from a template, gets the one of this
+        // document.
         using var operation = ChangeOperation.Begin();
         return node.CloneInto(this, includesDescendants, default(RegistryAssignment));
     }
 
-    /// <summary>Removes a node and everything below it from its document, so that it belongs to this one.</summary>
+    /// <summary>
+    /// Removes a node and everything below it from its document, so that it belongs to this one.
+    /// </summary>
     /// <typeparam name="TNode">The type of the node.</typeparam>
     /// <param name="node">The node, which loses its parent.</param>
     /// <returns>The same node.</returns>
@@ -135,7 +148,8 @@ public sealed partial class Document
         return node;
     }
 
-    // After a change inside of a notice, the other observers would see the events in the wrong order.
+    // After a change inside of a notice, the other observers would see the events in the wrong
+    // order.
     internal void RequireChangeable()
     {
         if (_isNotifying)

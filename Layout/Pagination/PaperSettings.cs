@@ -18,7 +18,8 @@ internal sealed class PaperSettings
     // The edge of the paper that the printer cannot print on
     public LayoutUnit UnprintableMargin { get; }
 
-    // Whether a page has the size from the "@page" rules. Otherwise, it shrinks until it fits on the paper.
+    // Whether a page has the size from the "@page" rules. Otherwise, it shrinks until it fits on
+    // the paper.
     public bool UsesCssPageSize { get; }
 
     // Makes the content larger or smaller, but not the margins.

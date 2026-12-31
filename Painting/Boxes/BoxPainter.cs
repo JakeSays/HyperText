@@ -4,14 +4,16 @@
 // Modifications Copyright (c) Jake Helfert.
 
 using System;
+using HyperText.Layout.Backgrounds;
+using HyperText.Layout.Borders;
 using HyperText.Layout.Boxes;
+using HyperText.Layout.Forms;
 using HyperText.Layout.Fragments;
 using HyperText.Layout.Geometry;
 using HyperText.Layout.Styles;
 using HyperText.Painting.Backgrounds;
 using HyperText.Painting.Display;
 using HyperText.Painting.Forms;
-using HyperText.Painting.Geometry;
 using HyperText.Style;
 
 namespace HyperText.Painting.Boxes;
@@ -32,8 +34,8 @@ internal sealed class BoxPainter
         _images = images;
     }
 
-    // The border can be missing, because a table with shared borders draws them itself. The symbol is directly above the
-    // background. The gap is the place where the border is not visible.
+    // The border can be missing, because a table with shared borders draws them itself. The symbol
+    // is directly above the background. The gap is the place where the border is not visible.
     public void Draw(
         ComputedStyle style,
         BackgroundArea area,
@@ -51,7 +53,8 @@ internal sealed class BoxPainter
             ? BorderImage.Find(style, _images)
             : null;
 
-        // Round corners do not have an effect on the image, so it must not be cut together with the background.
+        // Round corners do not have an effect on the image, so it must not be cut together with the
+        // background.
         var bleedAvoidance = hasBackground && borderImage is null
             ? FindBleedAvoidance(style, sides, hasBorder)
             : BleedAvoidance.None;
@@ -104,8 +107,8 @@ internal sealed class BoxPainter
     public void DrawControl(BoxFragment box, BackgroundArea area)
     {
         var style = box.Style;
-        var rect = ControlPainter.Snap(area.PaintRect, style.Rare.ControlAppearance);
-        if (ControlPainter.IsDrawnByTheme(style))
+        var rect = ControlRules.Snap(area.PaintRect, style.Rare.ControlAppearance);
+        if (ControlRules.IsDrawnByTheme(style))
         {
             ShadowPainter.DrawOuter(_list, style, area.PaintRect, area.Sides);
             _controls.Draw(box, rect, area.PaintRect.Offset);
@@ -113,7 +116,7 @@ internal sealed class BoxPainter
             return;
         }
 
-        Draw(style, area, true, ControlPainter.HasStyledBorder(style.Rare.ControlAppearance), null, () => _controls.DrawSymbol(box, rect));
+        Draw(style, area, true, ControlRules.HasStyledBorder(style.Rare.ControlAppearance), null, () => _controls.DrawSymbol(box, rect));
     }
 
     private static BleedAvoidance FindBleedAvoidance(ComputedStyle style, BoxSides sides, bool hasBorder)
@@ -124,7 +127,7 @@ internal sealed class BoxPainter
         }
 
         var hasColor = style.Resolve(style.Background.BackgroundColor).Alpha > 0;
-        var imageCount = BackgroundLayer.CountImages(style.Background.BackgroundImage);
+        var imageCount = BackgroundImages.Count(style.Background.BackgroundImage);
         var hasImage = imageCount > 0;
         if (!hasColor && !hasImage)
         {

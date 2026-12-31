@@ -11,7 +11,9 @@ public sealed class MutationObserverOptions
     /// <summary>Whether to observe the attributes.</summary>
     public bool ObservesAttributes { get; }
 
-    /// <summary>Whether to observe the text of text nodes, comments and processing instructions.</summary>
+    /// <summary>
+    /// Whether to observe the text of text nodes, comments and processing instructions.
+    /// </summary>
     public bool ObservesText { get; }
 
     /// <summary>Whether to observe everything below the node too.</summary>
@@ -23,22 +25,32 @@ public sealed class MutationObserverOptions
     /// <summary>Whether the records contain the former text.</summary>
     public bool KeepsText { get; }
 
-    /// <summary>The attributes to observe, by their unprefixed name, or null for all of them.</summary>
+    /// <summary>
+    /// The attributes to observe, by their unprefixed name, or null for all of them.
+    /// </summary>
     public ImmutableArray<string>? AttributeFilter { get; }
 
     /// <summary>Creates the options.</summary>
     /// <param name="observesChildren">Whether to observe the children.</param>
     /// <param name="observesAttributes">
-    /// Whether to observe the attributes. If this is null, the values of the two arguments for attributes decide.
+    /// Whether to observe the attributes. If this is null, the values of the two arguments for
+    /// attributes decide.
     /// </param>
     /// <param name="observesText">
-    /// Whether to observe text. If this is null, the value of <paramref name="keepsText" /> decides.
+    /// Whether to observe text. If this is null, the value of <paramref name="keepsText" />
+    /// decides.
     /// </param>
     /// <param name="observesSubtree">Whether to observe everything below the node too.</param>
-    /// <param name="keepsAttributeValues">Whether the records contain the former values of attributes.</param>
+    /// <param name="keepsAttributeValues">
+    /// Whether the records contain the former values of attributes.
+    /// </param>
     /// <param name="keepsText">Whether the records contain the former text.</param>
-    /// <param name="attributeFilter">The attributes to observe, by their unprefixed name, or null for all of them.</param>
-    /// <exception cref="DomException">Nothing would be observed, or two arguments contradict each other.</exception>
+    /// <param name="attributeFilter">
+    /// The attributes to observe, by their unprefixed name, or null for all of them.
+    /// </param>
+    /// <exception cref="DomException">
+    /// Nothing would be observed, or two arguments contradict each other.
+    /// </exception>
     public MutationObserverOptions(
         bool observesChildren = false,
         bool? observesAttributes = null,

@@ -6,7 +6,8 @@ using HyperText.Editing.Formats;
 namespace HyperText.Editing.State;
 
 /// <summary>
-/// The look of the selected text. If nothing is selected, this is the look of what the user types next.
+/// The look of the selected text. If nothing is selected, this is the look of what the user types
+/// next.
 /// </summary>
 public sealed class TextState
 {
@@ -31,8 +32,8 @@ public sealed class TextState
     public FormatState Subscript { get; }
 
     /// <summary>
-    /// The font, or several of them, separated by commas. It is null if the text does not define a font, so that the reader's own one applies,
-    /// or if <see cref="HasSeveralFonts" /> is true.
+    /// The font, or several of them, separated by commas. It is null if the text does not define a
+    /// font, so that the reader's own one applies, or if <see cref="HasSeveralFonts" /> is true.
     /// </summary>
     public string? Font { get; }
 
@@ -45,15 +46,20 @@ public sealed class TextState
     /// <summary>The color of the text, or null if it has several colors.</summary>
     public Color? Color { get; }
 
-    /// <summary>The color behind the text, or null if the text does not have one or has several of them.</summary>
+    /// <summary>
+    /// The color behind the text, or null if the text does not have one or has several of them.
+    /// </summary>
     public Color? Highlight { get; }
 
-    /// <summary>The address of the link around the text, or null if the text does not belong to a single link.</summary>
+    /// <summary>
+    /// The URI of the link around the text, or null if the text does not belong to a single link.
+    /// </summary>
     public string? Link { get; }
 
     /// <summary>
-    /// The text of the link with the caret, for example for a dialog that changes it. It is null outside of links, and if something is
-    /// selected, because <see cref="EditCommands.SetLink" /> changes the selected text then.
+    /// The text of the link with the caret, for example for a dialog that changes it. It is null
+    /// outside of links, and if something is selected, because <see cref="EditCommands.SetLink" />
+    /// changes the selected text then.
     /// </summary>
     public string? LinkText { get; }
 

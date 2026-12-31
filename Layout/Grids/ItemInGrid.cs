@@ -3,7 +3,8 @@ using HyperText.Layout.Geometry;
 
 namespace HyperText.Layout.Grids;
 
-// An item together with the tracks of the grid that contains it. A subgrid and the grid around it can have lines in different directions.
+// An item together with the tracks of the grid that contains it. A subgrid and the grid around it
+// can have lines in different directions.
 internal readonly struct ItemInGrid
 {
     private readonly GridTrackData _tracks;

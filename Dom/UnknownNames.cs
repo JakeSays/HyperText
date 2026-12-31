@@ -11,7 +11,7 @@ internal sealed class UnknownNames
     private readonly Dictionary<string, ElementName> _mathMlElements = new(StringComparer.Ordinal);
     private readonly Dictionary<string, AttributeName> _attributes = new(StringComparer.Ordinal);
 
-    // The keys of these two consist of the namespace address and the qualified name.
+    // The keys of these two consist of the namespace URI and the qualified name.
     private readonly Dictionary<string, ElementName> _otherElements = new(StringComparer.Ordinal);
     private readonly Dictionary<string, AttributeName> _otherAttributes = new(StringComparer.Ordinal);
 
@@ -73,7 +73,7 @@ internal sealed class UnknownNames
     // A valid name does not contain a line feed.
     private static string GetKey(QualifiedName name)
     {
-        return $"{name.NamespaceAddress}\n{name.Prefix}:{name.LocalName}";
+        return $"{name.NamespaceUri}\n{name.Prefix}:{name.LocalName}";
     }
 
     private Dictionary<string, ElementName> GetElements(MarkupNamespace markupNamespace)

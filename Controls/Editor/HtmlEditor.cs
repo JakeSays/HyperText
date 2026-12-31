@@ -18,16 +18,17 @@ using HyperText.Painting.Loading;
 namespace HyperText.Controls.Editor;
 
 /// <summary>
-/// Lets the user write an HTML document. The control displays it like <see cref="HtmlViewer" />, so the control usually is inside of a
-/// <see cref="ScrollViewer" />, too.
+/// Lets the user write an HTML document. The control displays it like <see cref="HtmlViewer" />, so
+/// the control usually is inside of a <see cref="ScrollViewer" />, too.
 /// </summary>
 /// <remarks>
-/// The toolbar belongs to the host. It runs commands with <see cref="Execute" />, and displays the <see cref="State" />. For email messages, use
-/// <see cref="EmailEditor" />.
+/// The toolbar belongs to the host. It runs commands with <see cref="Execute" />, and displays the
+/// <see cref="State" />. For email messages, use <see cref="EmailEditor" />.
 /// </remarks>
 public partial class HtmlEditor : HtmlControl
 {
-    // A document that does not contain anything. The doctype makes all programs use the current rules.
+    // A document that does not contain anything. The doctype makes all programs use the current
+    // rules.
     private const string EmptyDocument = "<!DOCTYPE html><html><head><meta charset=\"utf-8\"></head><body></body></html>";
 
     /// <summary>Defines the property <see cref="UseCiteQuotes" />.</summary>
@@ -47,8 +48,9 @@ public partial class HtmlEditor : HtmlControl
     private EditorState? _state;
 
     /// <summary>
-    /// Whether <see cref="EditCommands.ToggleQuote" /> creates quotes as in email: <c>blockquote</c> elements with the attribute
-    /// <c>type="cite"</c> and a line on the left. The default is false, which means plain <c>blockquote</c> elements. In an
+    /// Whether <see cref="EditCommands.ToggleQuote" /> creates quotes as in email:
+    /// <c>blockquote</c> elements with the attribute <c>type="cite"</c> and a line on the left. The
+    /// default is false, which means plain <c>blockquote</c> elements. In an
     /// <see cref="EmailEditor" />, it is true. Quotes that already exist do not change.
     /// </summary>
     public bool UseCiteQuotes
@@ -58,7 +60,8 @@ public partial class HtmlEditor : HtmlControl
     }
 
     /// <summary>
-    /// The font of new text, or null if the program of the reader decides about it. This is the default.
+    /// The font of new text, or null if the program of the reader decides about it. This is the
+    /// default.
     /// </summary>
     public TextFormat? DefaultTextFormat
     {
@@ -66,23 +69,30 @@ public partial class HtmlEditor : HtmlControl
         set => SetValue(DefaultTextFormatProperty, value);
     }
 
-    /// <summary>The formats at the caret and the state of the history, or null while the control does not have a message.</summary>
+    /// <summary>
+    /// The formats at the caret and the state of the history, or null while the control does not
+    /// have a message.
+    /// </summary>
     public EditorState? State
     {
         get => _state;
         private set => SetAndRaise(StateProperty, ref _state, value);
     }
 
-    // The user writes a light document, which only looks dark on this screen. A quote in it can have rules for dark colors, but the
-    // surrounding text does not follow them.
+    // The user writes a light document, which only looks dark on this screen. A quote in it can
+    // have rules for dark colors, but the surrounding text does not follow them.
     private protected override bool SupportsDarkDesigns => false;
 
-    // The object that changes the current document, or null while the control does not have a document
+    // The object that changes the current document, or null while the control does not have a
+    // document
     private protected DocumentEditor? DocumentEditor => _editor;
 
     private protected EditOptions Options => _options;
 
-    /// <summary>The formats at the caret, the history or the document itself changed. This happens once for each action.</summary>
+    /// <summary>
+    /// The formats at the caret, the history or the document itself changed. This happens once for
+    /// each action.
+    /// </summary>
     public event EventHandler? StateChanged;
 
     static HtmlEditor()
@@ -99,19 +109,20 @@ public partial class HtmlEditor : HtmlControl
     }
 
     /// <summary>
-    /// Loads a document, so that the user can change it. The work happens in the background, and the previous document stays until the new one
-    /// is ready.
+    /// Loads a document, so that the user can change it. The work happens in the background, and
+    /// the previous document stays until the new one is ready.
     /// </summary>
     /// <remarks>
-    /// The control works with a copy that has the same look. A document from this control stays as it is. In any other one, style sheets become
-    /// <c>style</c> attributes, and scripts, hidden elements and the content of the <c>head</c> element are missing.
+    /// The control works with a copy that has the same look. A document from this control stays as
+    /// it is. In any other one, style sheets become <c>style</c> attributes, and scripts, hidden
+    /// elements and the content of the <c>head</c> element are missing.
     /// </remarks>
     /// <param name="markup">The HTML text.</param>
-    /// <param name="address">The address of the document for relative links, or null.</param>
+    /// <param name="uri">The URI of the document for relative links, or null.</param>
     /// <returns>Whether the control displays all of the document.</returns>
-    public Task<LoadOutcome> Load(string markup, string? address = null)
+    public Task<LoadOutcome> Load(string markup, string? uri = null)
     {
-        return LoadCopy(markup, address, true, DocumentMarkup.Create);
+        return LoadCopy(markup, uri, true, DocumentMarkup.Create);
     }
 
     /// <summary>Whether a command can run now.</summary>
@@ -140,10 +151,13 @@ public partial class HtmlEditor : HtmlControl
     }
 
     /// <summary>
-    /// Creates the HTML text of the current document, for example to save it. The files of the pictures that the user has added are in the text as
-    /// <c>data:</c> addresses, so the document does not need any other files for them. The document in the control stays as it is.
+    /// Creates the HTML text of the current document, for example to save it. The files of the
+    /// pictures that the user has added are in the text as <c>data:</c> URIs, so the document does
+    /// not need any other files for them. The document in the control stays as it is.
     /// </summary>
-    /// <returns>The complete document, or an empty text while the control does not have one.</returns>
+    /// <returns>
+    /// The complete document, or an empty text while the control does not have one.
+    /// </returns>
     public string GetHtml()
     {
         return _editor is { } editor && LoadedDocument is { } loadedDocument
@@ -151,7 +165,10 @@ public partial class HtmlEditor : HtmlControl
             : "";
     }
 
-    /// <summary>Tells the control that the host has saved the document.</summary>
+    /// <summary>
+    /// Marks the current state of the document as saved. The host calls this after it has saved the
+    /// document.
+    /// </summary>
     public void MarkSaved()
     {
         if (_editor is not null)
@@ -226,7 +243,8 @@ public partial class HtmlEditor : HtmlControl
             _editor = new DocumentEditor(loadedDocument.Styles, body, _options, new EditHistory(document, Limits.MaximumHistorySize));
             var session = _editor.Session;
 
-            // If the message begins with a table, the caret has to be in a cell. A selection of cells could not start in front of the table.
+            // If the message begins with a table, the caret has to be in a cell. A selection of
+            // cells could not start in front of the table.
             session.SetCaret(session.Paragraphs.FindFirst()?.FindPosition(0) ?? new DomPosition(body, 0));
             ApplyFormatting();
         }

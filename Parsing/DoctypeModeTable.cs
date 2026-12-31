@@ -108,7 +108,8 @@ internal static class DoctypeModeTable
         "-//W3C//DTD XHTML 1.0 Transitional//",
     ];
 
-    // These lead to quirks mode if the doctype lacks a system identifier, and to limited quirks mode otherwise.
+    // These lead to quirks mode if the doctype lacks a system identifier, and to limited quirks
+    // mode otherwise.
     private static readonly string[] Html401Prefixes =
     [
         "-//W3C//DTD HTML 4.01 Frameset//",

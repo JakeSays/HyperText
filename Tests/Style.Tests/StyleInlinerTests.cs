@@ -25,12 +25,13 @@ public sealed class StyleInlinerTests
     [InlineData("<style>:root{--a:5px}p{width:var(--a);height:calc(var(--a) * 2)}</style><p id=t>", "height: 10px; width: 5px")]
     [InlineData("<style>:root{--a:5px}</style><p id=t style='width:var(--a)'>", "width: 5px")]
     [InlineData("<style>:root{--a:5px}</style><p id=t style='width:var(--b);height:1px'>", "height: 1px")]
-    // Not all programs understand calculations, so only those that need the layout or the font remain.
+    // Not all programs understand calculations, so only those that need the layout or the font
+    // remain.
     [InlineData("<p id=t style='width:calc(1in + 4px);height:calc(1em + 2px);margin-left:calc(5% + 1px)'>", "height: calc(1em + 2px); margin-left: calc(5% + 1px); width: 100px")]
     // Units that relate to the document or to the window
     [InlineData("<style>html{font-size:20px}p{width:2rem}</style><p id=t>", "width: 40px")]
     [InlineData("<style>html{font-size:20px}p{font-size:2rem;width:2em}</style><p id=t>", "font-size: 40px; width: 2em")]
-    // Addresses are complete, except those of this document.
+    // URIs are complete, except those of this document.
     [InlineData("<style>p{background-image:url(a.png)}</style><p id=t>", "background-image: url(\"https://example.com/a.png\")")]
     [InlineData("<p id=t style='background-image:url(a.png)'>", "background-image: url(\"https://example.com/a.png\")")]
     [InlineData("<p id=t style='background-image:url(https://a.example/a.png)'>", "background-image:url(https://a.example/a.png)")]

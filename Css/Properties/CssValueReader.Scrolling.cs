@@ -90,7 +90,8 @@ internal sealed partial class CssValueReader
             : CreateSpaceList(stable, edges);
     }
 
-    // What the browser does with the movement of a finger. The words can be in any order in the source, but not in the value.
+    // What the browser does with the movement of a finger. The words can be in any order in the
+    // source, but not in the value.
     private CssValue? ReadTouchAction()
     {
         if (ReadKeyword(CssValueKeyword.Auto, CssValueKeyword.None, CssValueKeyword.Manipulation) is { } keyword)

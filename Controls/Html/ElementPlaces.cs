@@ -4,7 +4,6 @@ using HyperText.Layout.Boxes;
 using HyperText.Layout.Geometry;
 using HyperText.Layout.Positions;
 using HyperText.Layout.Scrolling;
-using HyperText.Painting.Geometry;
 using HyperText.Painting.Pages;
 using HyperText.Painting.ScrollMarks;
 
@@ -43,7 +42,8 @@ internal sealed class ElementPlaces
             && (container.AllowsUser(true) || container.AllowsUser(false));
     }
 
-    // The area of a box, or that of the text and the images in an inline element. The result is null if the user cannot see anything.
+    // The area of a box, or that of the text and the images in an inline element. The result is
+    // null if the user cannot see anything.
     public PhysicalRect? Find(Element element)
     {
         var node = _page.Text.FindBox(element);

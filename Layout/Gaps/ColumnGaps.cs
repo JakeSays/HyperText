@@ -11,7 +11,8 @@ using HyperText.Layout.Grids;
 
 namespace HyperText.Layout.Gaps;
 
-// The gaps of an element with columns. Every gap between two columns goes through all rows, and the elements with "column-span: all" interrupt it.
+// The gaps of an element with columns. Every gap between two columns goes through all rows, and the
+// elements with "column-span: all" interrupt it.
 internal sealed class ColumnGaps : GapGeometry
 {
     // Stands for the number of columns where such an element is.
@@ -163,7 +164,8 @@ internal sealed class ColumnGaps : GapGeometry
             crossings.Add(GapCrossing.CreateEdge(Content.Offset.Inline, GetState(axis, gap, 0)));
             for (var i = 0; i < _columnCenters.Length; i++)
             {
-                // As in Chromium, "overlap-join" does not consider the width of the rules between the columns.
+                // As in Chromium, "overlap-join" does not consider the width of the rules between
+                // the columns.
                 crossings.Add(GapCrossing.Create(_columnCenters[i], _columnGap, null, GetState(axis, gap, i + 1)));
             }
 

@@ -47,7 +47,8 @@ internal sealed class MailboxReader
 
     private async Task<List<string>> FindFolders()
     {
-        // Gmail has every message in this folder once, and again in the folder of each of its labels.
+        // Gmail has every message in this folder once, and again in the folder of each of its
+        // labels.
         if (IsGmail && _connection.Client.GetFolder(SpecialFolder.All) is { } allMail)
         {
             return [allMail.FullName];

@@ -10,6 +10,7 @@ using HyperText.Editing.Cleaning;
 using HyperText.Editing.Content;
 using HyperText.Editing.Formats;
 using HyperText.Editing.Images;
+using HyperText.Layout.Loading;
 using HyperText.Painting.Images;
 using HyperText.Painting.Loading;
 using HyperText.Painting.Pages;
@@ -21,10 +22,12 @@ namespace HyperText.Controls.Editor;
 // Copies of other documents, which the user can change
 public partial class HtmlEditor
 {
-    // Whether a copy keeps the style sheets and hidden elements of the original. Otherwise, the style sheets become "style" attributes.
+    // Whether a copy keeps the style sheets and hidden elements of the original. Otherwise, the
+    // style sheets become "style" attributes.
     private protected virtual bool KeepsOriginalCss => false;
 
-    // The texts and pictures that the user cannot see. Only a copy with its original CSS can contain them.
+    // The texts and pictures that the user cannot see. Only a copy with its original CSS can
+    // contain them.
     private protected HashSet<Node> FindHiddenNodes(LoadedDocument loadedDocument)
     {
         var hiddenNodes = new HashSet<Node>();
@@ -60,36 +63,37 @@ public partial class HtmlEditor
         return ancestor is not null;
     }
 
-    // Displays a document with a clean copy of another one. A draft can be from this control, so the parts that the control has created stay.
-    private protected Task<LoadOutcome> LoadCopy(string original, string? address, bool isDraft, Func<DocumentFragment, string> createMarkup)
+    // Displays a document with a clean copy of another one. A draft can be from this control, so
+    // the parts that the control has created stay.
+    private protected Task<LoadOutcome> LoadCopy(string original, string? uri, bool isDraft, Func<DocumentFragment, string> createMarkup)
     {
         ArgumentNullException.ThrowIfNull(original);
-        var baseAddress = DocumentAddress.Normalize(address);
+        var baseUri = DocumentUri.Normalize(uri);
 
         // A plain text does not have any CSS.
         var isPlainText = !AllowFormatting;
         var keepsCss = !isPlainText && KeepsOriginalCss;
         var defaultFormats = new Dictionary<InheritedFormat, string>(_options.DefaultFormats);
 
-        // The addresses in the copy are complete, so the new document does not need one.
+        // The URIs in the copy are complete, so the new document does not need one.
         return LoadDocument(CreateCopy, null);
 
         async Task<DocumentSource> CreateCopy(CancellationToken cancellationToken)
         {
             var limits = Limits;
             var settings = CreateOriginalSettings();
-            var source = await CreateSource(original, baseAddress, keepsCss, isDraft, null, null, createMarkup, cancellationToken);
+            var source = await CreateSource(original, baseUri, keepsCss, isDraft, null, null, createMarkup, cancellationToken);
             return isPlainText
                 ? await Task.Run(() => ConvertToPlainText(source, defaultFormats, settings, limits, cancellationToken), cancellationToken)
                 : source;
         }
     }
 
-    // Cleans content for the editor. The filter can remove more of it. The existing images are those of the document that the content
-    // becomes a part of, or null for a new document.
+    // Cleans content for the editor. The filter can remove more of it. The existing images are
+    // those of the document that the content becomes a part of, or null for a new document.
     private async Task<DocumentSource> CreateSource(
         string original,
-        string? baseAddress,
+        string? baseUri,
         bool keepsCss,
         bool isDraft,
         Action<DocumentFragment>? filter,
@@ -100,7 +104,7 @@ public partial class HtmlEditor
         var limits = Limits;
         var settings = CreateOriginalSettings();
         var source = new DocumentSource(original);
-        using var loadedDocument = await Task.Run(() => Prepare(source, baseAddress, settings, limits, true, cancellationToken), cancellationToken);
+        using var loadedDocument = await Task.Run(() => Prepare(source, baseUri, settings, limits, true, cancellationToken), cancellationToken);
         await AddStyleSheets(loadedDocument, settings, cancellationToken);
         return await Task.Run(CopyOriginal, cancellationToken);
 
@@ -117,8 +121,9 @@ public partial class HtmlEditor
         }
     }
 
-    // The original looks as it does for the user, but always in its light version, and with finished animations. The size of the text is the usual
-    // one, and the style sheet of the host does not apply, because the reader of the new document has other settings.
+    // The original looks as it does for the user, but always in its light version, and with
+    // finished animations. The size of the text is the usual one, and the style sheet of the host
+    // does not apply, because the reader of the new document has other settings.
     private PageSettings CreateOriginalSettings()
     {
         const double UsualScaling = 1;
@@ -139,10 +144,12 @@ public partial class HtmlEditor
             current.ScrollbarKind,
             false,
             current.FieldTexts,
-            current.HasImagePlaceholders);
+            current.HasImagePlaceholders,
+            false);
     }
 
-    // Loads the style sheets that the original refers to with the help of the host. Each of them can refer to others.
+    // Loads the style sheets that the original refers to with the help of the host. Each of them
+    // can refer to others.
     private async Task AddStyleSheets(LoadedDocument loadedDocument, PageSettings settings, CancellationToken cancellationToken)
     {
         if (ResourceProvider is not { } provider)
@@ -150,32 +157,31 @@ public partial class HtmlEditor
             return;
         }
 
-        var knownAddresses = new HashSet<string>(StringComparer.Ordinal);
+        var knownUris = new HashSet<string>(StringComparer.Ordinal);
         while (true)
         {
-            var addresses = new List<string>();
-            foreach (var address in loadedDocument.Styles.ExternalSheets.MissingAddresses)
+            var requests = new List<ResourceRequest>();
+            foreach (var sheet in loadedDocument.Styles.ExternalSheets.MissingSheets.Values)
             {
-                if (knownAddresses.Add(address))
+                if (knownUris.Add(sheet.ResolvedUri))
                 {
-                    addresses.Add(address);
+                    requests.Add(new ResourceRequest(ResourceKind.StyleSheet, sheet.Uri, sheet.ResolvedUri, null, null));
                 }
             }
 
-            if (addresses.Count == 0)
+            if (requests.Count == 0)
             {
                 return;
             }
 
-            var requests = addresses.ConvertAll(address => new ResourceRequest(ResourceKind.StyleSheet, address, address, null, null));
             var contents = await Task.WhenAll(requests.ConvertAll(request => provider.LoadSafely(request, cancellationToken)));
             cancellationToken.ThrowIfCancellationRequested();
-            for (var i = 0; i < addresses.Count; i++)
+            for (var i = 0; i < requests.Count; i++)
             {
                 var text = contents[i] is { } content
-                    ? StyleSheetDecoder.Decode(content.Data.Span, content.Charset)
+                    ? StyleSheetDecoder.Decode(content.Data.Span, content.Encoding)
                     : null;
-                loadedDocument.Styles.AddExternalSheet(addresses[i], text);
+                loadedDocument.Styles.AddExternalSheet(requests[i].ResolvedUri, text);
             }
 
             loadedDocument.Invalidate();

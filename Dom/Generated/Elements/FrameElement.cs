@@ -1,4 +1,5 @@
-// CodeGenerator produced this file from html.idl and ElementClasses.txt. Change them and run the tool again.
+// CodeGenerator produced this file from html.idl and ElementClasses.txt. Change them and run the
+// tool again.
 
 namespace HyperText.Dom.Elements;
 
@@ -19,10 +20,12 @@ public sealed partial class FrameElement : HtmlElement
         set => SetAttribute(HtmlAttribute.Scrolling, value);
     }
 
-    /// <summary>The absolute address from the <c>src</c> attribute, or its text if that is not an address.</summary>
+    /// <summary>
+    /// The absolute URI from the <c>src</c> attribute, or its text if that is not a URI.
+    /// </summary>
     public string Source
     {
-        get => GetAddress(HtmlAttribute.Src);
+        get => GetUri(HtmlAttribute.Src);
         set => SetAttribute(HtmlAttribute.Src, value);
     }
 
@@ -34,11 +37,11 @@ public sealed partial class FrameElement : HtmlElement
     }
 
     /// <summary>
-    /// The absolute address from the <c>longdesc</c> attribute, or its text if that is not an address.
+    /// The absolute URI from the <c>longdesc</c> attribute, or its text if that is not a URI.
     /// </summary>
     public string LongDescription
     {
-        get => GetAddress(HtmlAttribute.Longdesc);
+        get => GetUri(HtmlAttribute.Longdesc);
         set => SetAttribute(HtmlAttribute.Longdesc, value);
     }
 

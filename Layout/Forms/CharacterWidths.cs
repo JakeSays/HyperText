@@ -81,7 +81,8 @@ internal static class CharacterWidths
             : 0;
     }
 
-    // The width of a text in one line. Each word counts alone, so the smaller distance that some letters have to a space is not included.
+    // The width of a text in one line. Each word counts alone, so the smaller distance that some
+    // letters have to a space is not included.
     public static float Measure(FontProvider fonts, ComputedStyle style, string text)
     {
         var width = 0f;

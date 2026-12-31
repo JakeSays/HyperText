@@ -30,7 +30,8 @@ internal static class BlendModes
         };
     }
 
-    // The operation between two layers of a mask. The old property has more of them, with other names.
+    // The operation between two layers of a mask. The old property has more of them, with other
+    // names.
     public static PaintBlendMode CreateComposite(CssValueKeyword keyword)
     {
         return keyword switch
@@ -51,7 +52,8 @@ internal static class BlendModes
         };
     }
 
-    // Whether the layer also changes places where it is transparent, so that even an empty one has an effect.
+    // Whether the layer also changes places where it is transparent, so that even an empty one has
+    // an effect.
     public static bool ChangesEmptyPlaces(PaintBlendMode mode)
     {
         return mode is PaintBlendMode.Mask

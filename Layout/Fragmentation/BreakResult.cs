@@ -9,7 +9,8 @@ using HyperText.Layout.Geometry;
 
 namespace HyperText.Layout.Fragmentation;
 
-// What the container of a box needs to know to choose the best place for a break. Boxes that cannot break do not have this information.
+// What the container of a box needs to know to choose the best place for a break. Boxes that cannot
+// break do not have this information.
 internal sealed class BreakResult
 {
     // The appeal of the break in the box. If the box is complete, this is the best value.
@@ -20,14 +21,16 @@ internal sealed class BreakResult
 
     public bool HasForcedBreak { get; }
 
-    // The values from the first and the last child. They count for the box, because nothing is between the edges.
+    // The values from the first and the last child. They count for the box, because nothing is
+    // between the edges.
     public CssValueKeyword BreakBefore { get; }
 
     public CssValueKeyword BreakAfter { get; }
 
     public string? PageName { get; }
 
-    // The height with everything that hangs over the end of the box. It is indefinite if the box must not break.
+    // The height with everything that hangs over the end of the box. It is indefinite if the box
+    // must not break.
     public LayoutUnit BlockSize { get; }
 
     // Whether the content did not have a choice and stays on the page although it does not fit.
@@ -42,7 +45,8 @@ internal sealed class BreakResult
     // Whether nothing is between this element and the one before it.
     public bool IsEmptyBeforeSpanner { get; }
 
-    // Whether the content after the box cannot be beside the part of the box that hangs over its end.
+    // Whether the content after the box cannot be beside the part of the box that hangs over its
+    // end.
     public bool StaysInFlow { get; }
 
     public BreakResult(BreakBuilder builder, bool canBreak, bool hasBreak)

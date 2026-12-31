@@ -5,7 +5,8 @@ using Xunit;
 
 namespace HyperText.Painting.Tests.Pages;
 
-// Points beside the text of a block. The expected elements are those of "elementFromPoint" in Chrome.
+// Points beside the text of a block. The expected elements are those of "elementFromPoint" in
+// Chrome.
 public sealed class EmptyAreaHitTests
 {
     [Theory]

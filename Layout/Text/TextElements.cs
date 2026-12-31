@@ -5,8 +5,9 @@ using System.Text;
 
 namespace HyperText.Layout.Text;
 
-// Finds the characters as a user counts them. .NET lacks the rule GB9c of https://unicode.org/reports/tr29/, which keeps the consonants of an
-// Indic script together if a sign connects them.
+// Finds the characters as a user counts them. .NET lacks the rule GB9c of
+// https://unicode.org/reports/tr29/, which keeps the consonants of an Indic script together if a
+// sign connects them.
 internal static class TextElements
 {
     private const int FirstConsonant = 0x915;
@@ -46,7 +47,8 @@ internal static class TextElements
         return Rune.DecodeFromUtf16(text, out var character, out _) is OperationStatus.Done && Consonants.Value.Contains(character.Value);
     }
 
-    // Whether a consonant is before the end, with at least one connecting sign and nothing else but marks after it
+    // Whether a consonant is before the end, with at least one connecting sign and nothing else but
+    // marks after it
     private static bool EndsWithLinker(ReadOnlySpan<char> text)
     {
         var hasLinker = false;

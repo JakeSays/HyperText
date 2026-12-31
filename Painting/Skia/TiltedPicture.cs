@@ -1,14 +1,15 @@
 using System;
 using System.Collections.Immutable;
 using System.Numerics;
+using HyperText.Layout.Geometry;
 using HyperText.Painting.Display;
-using HyperText.Painting.Geometry;
 using SkiaSharp;
 
 namespace HyperText.Painting.Skia;
 
-// Draws the steps that Skia cannot draw with perspective, such as blurred shadows and filters. As in Chrome, the steps first become a picture of their
-// plane as seen from the front, and only the finished picture is tilted.
+// Draws the steps that Skia cannot draw with perspective, such as blurred shadows and filters. As
+// in Chrome, the steps first become a picture of their plane as seen from the front, and only the
+// finished picture is tilted.
 internal static class TiltedPicture
 {
     // Whether Skia can only draw this step on a plane that is parallel to the screen.
@@ -88,8 +89,8 @@ internal static class TiltedPicture
         canvas.DrawImage(picture, SKRect.Create(info.Width, info.Height), destination.ToSkia(), SkiaConversions.GetSampling(false), paint);
     }
 
-    // How many pixels of the picture are necessary for a unit of the plane, so that the closest part is still sharp. A huge plane is less sharp instead
-    // of needing much memory.
+    // How many pixels of the picture are necessary for a unit of the plane, so that the closest
+    // part is still sharp. A huge plane is less sharp instead of needing much memory.
     private static float FindScale(SKMatrix matrix, PaintRect area)
     {
         const float MaximumScale = 4;
@@ -110,7 +111,8 @@ internal static class TiltedPicture
             scale = float.Max(scale, float.Max(horizontal.Length(), vertical.Length()));
         }
 
-        // Skia draws the blurred shadows of rectangles too weakly if the scale is not a whole number.
+        // Skia draws the blurred shadows of rectangles too weakly if the scale is not a whole
+        // number.
         scale = float.Min(MathF.Round(scale), MaximumScale);
         var pixelCount = area.Width * area.Height * scale * scale;
         return pixelCount > MaximumPixelCount

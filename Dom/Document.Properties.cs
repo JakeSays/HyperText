@@ -10,8 +10,9 @@ public sealed partial class Document
     public SvgRootElement? RootSvg => DocumentElement as SvgRootElement;
 
     /// <summary>
-    /// The title from the first <c>title</c> element. Unnecessary white space is removed. For an SVG image, the title of its
-    /// outermost element counts. If the document lacks a place for a title, setting it does nothing.
+    /// The title from the first <c>title</c> element. Unnecessary white space is removed. For an
+    /// SVG image, the title of its outermost element counts. If the document lacks a place for a
+    /// title, setting it does nothing.
     /// </summary>
     public string Title
     {
@@ -34,7 +35,9 @@ public sealed partial class Document
         }
     }
 
-    /// <summary>The <see cref="HtmlElement.TextDirection" /> of the <c>html</c> element, or an empty string.</summary>
+    /// <summary>
+    /// The <see cref="HtmlElement.TextDirection" /> of the <c>html</c> element, or an empty string.
+    /// </summary>
     public string TextDirection
     {
         get => (DocumentElement as RootElement)?.TextDirection ?? "";
@@ -48,7 +51,8 @@ public sealed partial class Document
     }
 
     /// <summary>
-    /// Whether the user can edit the whole document. The host decides what an editor does with this property.
+    /// Whether the user can edit the whole document. The host decides what an editor does with this
+    /// property.
     /// </summary>
     public bool IsDesignMode { get; set; }
 

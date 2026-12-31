@@ -17,8 +17,8 @@ using System;
 
 namespace HyperText.Parsing;
 
-// The scores of all candidates during one search. A score is the logarithm of a probability, so evidence is added or
-// subtracted. Candidates that fall too far behind leave the competition.
+// The scores of all candidates during one search. A score is the logarithm of a probability, so
+// evidence is added or subtracted. Candidates that fall too far behind leave the competition.
 internal sealed class EncodingScores
 {
     // The points for twice the probability. All other amounts are multiples or fractions of it.
@@ -52,7 +52,8 @@ internal sealed class EncodingScores
     // The best candidate of another family.
     public EncodingCandidate SecondBest { get; private set; } = EncodingCandidate.Ascii;
 
-    // What the candidates in the competition have in common, for a quick decision about special treatment.
+    // What the candidates in the competition have in common, for a quick decision about special
+    // treatment.
     public CandidateTraits ActiveTraits { get; private set; } = ~CandidateTraits.None;
 
     public ReadOnlySpan<EncodingCandidate> Active => _active.AsSpan(0, _activeCount);
@@ -170,11 +171,12 @@ internal sealed class EncodingScores
         }
     }
 
-    // Returns the distance for the next removal, and makes that for the following one smaller. If the text did not
-    // contain anything new except ASCII pairs, the step is small.
+    // Returns the distance for the next removal, and makes that for the following one smaller. If
+    // the text did not contain anything new except ASCII pairs, the step is small.
     public int ReduceDistance(bool hasOtherPairs)
     {
-        // Bytes that are not text can have too much weight at first, and would remove the right encoding.
+        // Bytes that are not text can have too much weight at first, and would remove the right
+        // encoding.
         var distance = Best is EncodingCandidate.Binary
             ? 2 * _distance
             : _distance;
@@ -188,8 +190,8 @@ internal sealed class EncodingScores
         return distance;
     }
 
-    // Removes the candidates that are too far behind the best one. At the end of the first part of a text, that includes
-    // seven-bit encodings whose typical bytes are missing.
+    // Removes the candidates that are too far behind the best one. At the end of the first part of
+    // a text, that includes seven-bit encodings whose typical bytes are missing.
     public void RemoveDistant(int distance, bool removesUnseenSevenBit)
     {
         var minimumScore = _bestScore - distance;

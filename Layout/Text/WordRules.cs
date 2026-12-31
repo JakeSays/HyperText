@@ -13,7 +13,8 @@ internal static class WordRules
     [ThreadStatic]
     private static BreakRules? _rules;
 
-    // The end of the word that starts at the index. Spaces and punctuation count as words of their own.
+    // The end of the word that starts at the index. Spaces and punctuation count as words of their
+    // own.
     public static int FindEnd(ReadOnlySpan<char> text, int start)
     {
         var end = FindRuleEnd(text, start);
@@ -30,7 +31,8 @@ internal static class WordRules
             : end;
     }
 
-    // The same, but a whole sentence is one word if the language does not have spaces between its words.
+    // The same, but a whole sentence is one word if the language does not have spaces between its
+    // words.
     public static int FindRuleEnd(ReadOnlySpan<char> text, int start)
     {
         _rules ??= BreakRules.Load(ResourceName);

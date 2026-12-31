@@ -8,12 +8,13 @@ using HyperText.Dom.Forms;
 namespace HyperText.Dom.CustomElements;
 
 /// <summary>
-/// What only a custom element itself decides: its value in a form, its validity, its states and its default role for screen
-/// readers. <see cref="HtmlElement.AttachInternals" /> creates this object.
+/// What only a custom element itself decides: its value in a form, its validity, its states and its
+/// default role for screen readers. <see cref="HtmlElement.AttachInternals" /> creates this object.
 /// </summary>
 /// <remarks>
-/// The members for forms are only for elements whose definition says <see cref="ElementDefinitionOptions.IsFormAssociated" />.
-/// An <c>aria-</c> attribute or <c>role</c> attribute in the markup wins over the property here.
+/// The members for forms are only for elements whose definition says
+/// <see cref="ElementDefinitionOptions.IsFormAssociated" />. An <c>aria-</c> attribute or
+/// <c>role</c> attribute in the markup wins over the property here.
 /// </remarks>
 public sealed partial class ElementInternals
 {
@@ -42,7 +43,10 @@ public sealed partial class ElementInternals
         }
     }
 
-    /// <summary>Whether the value is checked before the form is submitted. This is false for a disabled field.</summary>
+    /// <summary>
+    /// Whether the value is checked before the form is submitted. This is false for a disabled
+    /// field.
+    /// </summary>
     /// <exception cref="DomException">The element is not a form field.</exception>
     public bool WillValidate
     {
@@ -64,7 +68,7 @@ public sealed partial class ElementInternals
         }
     }
 
-    /// <summary>What to tell the user about the value, or an empty string.</summary>
+    /// <summary>The message for the user about the value, or an empty string.</summary>
     /// <exception cref="DomException">The element is not a form field.</exception>
     public string ValidationMessage
     {
@@ -108,11 +112,13 @@ public sealed partial class ElementInternals
         SetFormValue(value, value);
     }
 
-    /// <summary>Sets what the form submits, and the state of the field if that is something else.</summary>
+    /// <summary>
+    /// Sets what the form submits, and the state of the field if that is something else.
+    /// </summary>
     /// <param name="value">The value, or null to submit nothing.</param>
     /// <param name="state">
-    /// What <see cref="CustomElement.OnFormStateRestored" /> gets later. For example, a field for colors can submit a number and
-    /// keep the text of the user.
+    /// What <see cref="CustomElement.OnFormStateRestored" /> gets later. For example, a field for
+    /// colors can submit a number and keep the text of the user.
     /// </param>
     /// <exception cref="DomException">The element is not a form field.</exception>
     public void SetFormValue(FormFieldValue? value, FormFieldValue? state)
@@ -124,11 +130,21 @@ public sealed partial class ElementInternals
     }
 
     /// <summary>Declares what is wrong with the value.</summary>
-    /// <param name="problems">The problems, or <see cref="ValidityProblems.None" /> if the value is valid.</param>
-    /// <param name="message">What to tell the user. This is necessary if there is a problem.</param>
-    /// <param name="anchor">The element inside of the shadow tree to display the message at, or null.</param>
-    /// <exception cref="DomException">The element is not a form field, or the anchor is not inside of it.</exception>
-    /// <exception cref="ArgumentException">There is a problem, but the message is empty.</exception>
+    /// <param name="problems">
+    /// The problems, or <see cref="ValidityProblems.None" /> if the value is valid.
+    /// </param>
+    /// <param name="message">
+    /// The message for the user. This is necessary if there is a problem.
+    /// </param>
+    /// <param name="anchor">
+    /// The element inside of the shadow tree to display the message at, or null.
+    /// </param>
+    /// <exception cref="DomException">
+    /// The element is not a form field, or the anchor is not inside of it.
+    /// </exception>
+    /// <exception cref="ArgumentException">
+    /// There is a problem, but the message is empty.
+    /// </exception>
     public void SetValidity(ValidityProblems problems, string message = "", HtmlElement? anchor = null)
     {
         RequireField();
@@ -160,8 +176,8 @@ public sealed partial class ElementInternals
     }
 
     /// <summary>
-    /// Checks the value as <see cref="CheckValidity()" /> does. If it is wrong, the host displays that to the user, unless a
-    /// listener prevents it.
+    /// Checks the value as <see cref="CheckValidity()" /> does. If it is wrong, the host displays
+    /// that to the user, unless a listener prevents it.
     /// </summary>
     /// <returns>True if the value is valid or is not checked.</returns>
     /// <exception cref="DomException">The element is not a form field.</exception>
@@ -181,7 +197,8 @@ public sealed partial class ElementInternals
         return false;
     }
 
-    // The value is wrong if this returns false. In this case, a listener can have handled the problem already.
+    // The value is wrong if this returns false. In this case, a listener can have handled the
+    // problem already.
     internal bool CheckValidity(out bool isHandled)
     {
         isHandled = false;
@@ -222,8 +239,8 @@ public sealed partial class ElementInternals
         }
     }
 
-    // The generated properties for screen readers use the next methods. Their names are those of the same methods of an
-    // element, which use attributes.
+    // The generated properties for screen readers use the next methods. Their names are those of
+    // the same methods of an element, which use attributes.
 
     private string? GetAttribute(HtmlAttribute attribute)
     {

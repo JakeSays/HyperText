@@ -15,10 +15,12 @@ using HyperText.Style.Selectors;
 
 namespace HyperText.Painting.Forms;
 
-// Finds the colors of a form field or of a part of it, which depend on its state and on the accent color of the document.
+// Finds the colors of a form field or of a part of it, which depend on its state and on the accent
+// color of the document.
 internal static class ControlColorFinder
 {
-    // Below this difference between the accent color and the color around it, the other design has better colors.
+    // Below this difference between the accent color and the color around it, the other design has
+    // better colors.
     private const float SmallestContrast = 3;
 
     public static ControlState FindState(BoxFragment box)
@@ -61,7 +63,8 @@ internal static class ControlColorFinder
         return ControlColors.Find(box.Style.IsDark, FindState(box));
     }
 
-    // The colors for the neighborhood of the accent color. If the difference is too small, those of the other design are better.
+    // The colors for the neighborhood of the accent color. If the difference is too small, those of
+    // the other design are better.
     public static ControlColors FindForAccent(BoxFragment box, bool isOnFill)
     {
         var isDark = box.Style.IsDark;
@@ -86,7 +89,8 @@ internal static class ControlColorFinder
             : colors;
     }
 
-    // The accent color of the document in the current state, or the usual color if the document does not define any. A disabled field always has the usual one.
+    // The accent color of the document in the current state, or the usual color if the document
+    // does not define any. A disabled field always has the usual one.
     public static PaintColor FindAccent(BoxFragment box, ControlColors colors, PaintColor usualColor)
     {
         return FindState(box) is not ControlState.Disabled && FindDefinedAccent(box) is { } accent

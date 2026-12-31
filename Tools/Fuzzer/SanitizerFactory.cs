@@ -71,7 +71,7 @@ internal static class SanitizerFactory
             () => sanitizer.RemoveInstruction(target),
             () => sanitizer.SetKeepsComments(flag),
             () => sanitizer.SetKeepsDataAttributes(flag),
-            () => sanitizer.SetKeepsJavaScriptAddresses(flag),
+            () => sanitizer.SetKeepsJavaScriptUris(flag),
             () => sanitizer.RemoveUnsafe(),
         ];
         changes[random.Next(changes.Length)]();

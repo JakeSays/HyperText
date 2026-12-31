@@ -3,7 +3,8 @@ using System.Buffers;
 
 namespace HyperText.Dom;
 
-// What the DOM Standard allows in a name. Most rules only exclude what the HTML parser could not read back.
+// What the DOM Standard allows in a name. Most rules only exclude what the HTML parser could not
+// read back.
 internal static class NameRules
 {
     private static readonly SearchValues<char> InvalidAttributeCharacters = SearchValues.Create("\0\t\n\f\r /=>");

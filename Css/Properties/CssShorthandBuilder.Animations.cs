@@ -81,7 +81,8 @@ internal sealed partial class CssShorthandBuilder
         return JoinWithCommas(transitions.MoveToImmutable());
     }
 
-    // The first time is the duration, and the second one the delay. A delay therefore needs a duration before it.
+    // The first time is the duration, and the second one the delay. A delay therefore needs a
+    // duration before it.
     private void AddTimes(
         ImmutableArray<CssValue>.Builder values,
         CssPropertyId duration,
@@ -104,7 +105,8 @@ internal sealed partial class CssShorthandBuilder
         }
     }
 
-    // If the name of the animation is also a word of the property, the text has to contain both. The first one then belongs to the property.
+    // If the name of the animation is also a word of the property, the text has to contain both.
+    // The first one then belongs to the property.
     private void AddUnlessInitial(ImmutableArray<CssValue>.Builder values, CssPropertyId property, int index, string? animationName = null)
     {
         var value = GetRepeated(ReadItems(property), index);
@@ -161,7 +163,8 @@ internal sealed partial class CssShorthandBuilder
         return CssValue.AreEqual(item, FindItems(_values.GetInitialValue(property))[0]);
     }
 
-    // The parts are the starts and the ends. The keyword is the end of a range that only has a start.
+    // The parts are the starts and the ends. The keyword is the end of a range that only has a
+    // start.
     private static CssListValue? BuildRanges(ImmutableArray<CssValue> parts, CssValueKeyword usualEnd)
     {
         var starts = FindItems(parts[0]);
@@ -191,7 +194,8 @@ internal sealed partial class CssShorthandBuilder
             return start;
         }
 
-        // A start such as "entry" would use the number of the end, so it needs a percentage. Chrome returns such an ambiguous text.
+        // A start such as "entry" would use the number of the end, so it needs a percentage. Chrome
+        // returns such an ambiguous text.
         var needsPercentage = start is CssKeywordValue && FindRangeName(start) is not null && end is not (CssKeywordValue or CssListValue);
         return needsPercentage
             ? JoinWithSpaces([start, CssNumericValue.Create(0, CssUnit.Percentage), end])

@@ -57,8 +57,8 @@ public sealed class XmlSerializerTests
         Assert.Equal("<root xmlns:p1=\"u1\"><child xmlns:p2=\"u1\"><p2:child2><p2:grandchild/></p2:child2></child></root>", XmlSerializer.Serialize(root));
 
         root = Parse("<root/>").DocumentElement!;
-        var xmlElement = root.Document.CreateElementWithNamespace(NamespaceAddresses.Xml, "foo");
-        xmlElement.AppendChild(root.Document.CreateElementWithNamespace(NamespaceAddresses.Xml, "bar"));
+        var xmlElement = root.Document.CreateElementWithNamespace(NamespaceUris.Xml, "foo");
+        xmlElement.AppendChild(root.Document.CreateElementWithNamespace(NamespaceUris.Xml, "bar"));
         root.AppendChild(xmlElement);
         Assert.Equal("<root><xml:foo><xml:bar/></xml:foo></root>", XmlSerializer.Serialize(root));
     }
@@ -88,8 +88,9 @@ public sealed class XmlSerializerTests
         Assert.Equal("<package xmlns=\"http://www.idpf.org/2007/opf\"><manifest xmlns=\"\"/></package>", XmlSerializer.Serialize(package));
     }
 
-    // The standard would use the prefix of the second and the last case for two namespaces. The published tests that expect
-    // this, or a generated prefix instead of the own one of the sixth case, also fail in Chromium.
+    // The standard would use the prefix of the second and the last case for two namespaces. The
+    // published tests that expect this, or a generated prefix instead of the own one of the sixth
+    // case, also fail in Chromium.
     [Theory]
     [InlineData("<r xmlns:xx=\"uri\"/>", "uri", "name", "<r xmlns:xx=\"uri\" xx:name=\"v\"/>")]
     [InlineData("<r xmlns:p=\"u1\" xmlns:q=\"u1\"><b xmlns:q=\"u2\"/></r>", "u1", "name", "<r xmlns:p=\"u1\" xmlns:q=\"u1\"><b xmlns:q=\"u2\" p:name=\"v\"/></r>")]
@@ -100,14 +101,14 @@ public sealed class XmlSerializerTests
     [InlineData("<r xmlns:xx=\"uri\"/>", "uri2", "xx:name", "<r xmlns:xx=\"uri\" xmlns:ns1=\"uri2\" ns1:name=\"v\"/>")]
     [InlineData("<r xmlns:p=\"uri1\"><b/></r>", "uri2", "p:name", "<r xmlns:p=\"uri1\"><b xmlns:ns1=\"uri2\" ns1:name=\"v\"/></r>")]
     [InlineData("<r xmlns=\"uri\"/>", "uri", "name", "<r xmlns=\"uri\" xmlns:ns1=\"uri\" ns1:name=\"v\"/>")]
-    [InlineData("<r/>", NamespaceAddresses.XLink, "href", "<r xmlns:ns1=\"http://www.w3.org/1999/xlink\" ns1:href=\"v\"/>")]
-    [InlineData("<r/>", NamespaceAddresses.XLink, "xl:type", "<r xmlns:xl=\"http://www.w3.org/1999/xlink\" xl:type=\"v\"/>")]
+    [InlineData("<r/>", NamespaceUris.XLink, "href", "<r xmlns:ns1=\"http://www.w3.org/1999/xlink\" ns1:href=\"v\"/>")]
+    [InlineData("<r/>", NamespaceUris.XLink, "xl:type", "<r xmlns:xl=\"http://www.w3.org/1999/xlink\" xl:type=\"v\"/>")]
     [InlineData("<r xmlns:ns2=\"uri2\"><b xmlns:ns1=\"uri1\"/></r>", "uri3", "name", "<r xmlns:ns2=\"uri2\"><b xmlns:ns1=\"uri1\" xmlns:ns3=\"uri3\" ns3:name=\"v\"/></r>")]
-    public void AttributesGetAPrefix(string markup, string address, string name, string expectedMarkup)
+    public void AttributesGetAPrefix(string markup, string uri, string name, string expectedMarkup)
     {
         var root = Parse(markup).DocumentElement!;
         var element = root.FirstElementChild ?? root;
-        element.SetAttributeWithNamespace(address, name, "v");
+        element.SetAttributeWithNamespace(uri, name, "v");
         Assert.Equal(expectedMarkup, XmlSerializer.Serialize(root));
     }
 
@@ -127,20 +128,20 @@ public sealed class XmlSerializerTests
     {
         var root = Parse("<root/>").DocumentElement!;
         root.SetAttributeWithNamespace("uri1", "p:foobar", "value1");
-        root.SetAttributeWithNamespace(NamespaceAddresses.Xmlns, "xmlns:p", "uri2");
+        root.SetAttributeWithNamespace(NamespaceUris.Xmlns, "xmlns:p", "uri2");
         Assert.Equal("<root xmlns:ns1=\"uri1\" ns1:foobar=\"value1\" xmlns:p=\"uri2\"/>", XmlSerializer.Serialize(root));
 
         root = root.Document.CreateElementWithNamespace("uri1", "p:root");
-        root.SetAttributeWithNamespace(NamespaceAddresses.Xmlns, "xmlns:p", "uri2");
+        root.SetAttributeWithNamespace(NamespaceUris.Xmlns, "xmlns:p", "uri2");
         Assert.Equal("<ns1:root xmlns:ns1=\"uri1\" xmlns:p=\"uri2\"/>", XmlSerializer.Serialize(root));
 
         root = root.Document.CreateElement("root");
-        root.SetAttributeWithNamespace(NamespaceAddresses.Xmlns, "xmlns:p", "uri2");
+        root.SetAttributeWithNamespace(NamespaceUris.Xmlns, "xmlns:p", "uri2");
         root.AppendChild(root.Document.CreateElementWithNamespace("uri1", "p:child"));
         Assert.Equal("<root xmlns:p=\"uri2\"><p:child xmlns:p=\"uri1\"/></root>", XmlSerializer.Serialize(root));
 
         root = Parse("<root xmlns=\"\" xmlns:foo=\"urn:bar\"/>").DocumentElement!;
-        root.SetAttributeWithNamespace(NamespaceAddresses.Xmlns, "xmlns:foo", "");
+        root.SetAttributeWithNamespace(NamespaceUris.Xmlns, "xmlns:foo", "");
         Assert.Equal("<root xmlns:foo=\"\"/>", XmlSerializer.Serialize(root));
     }
 
@@ -226,7 +227,7 @@ public sealed class XmlSerializerTests
         CheckImpossible(CreateElement("xmlns", "http://www.w3.org/1999/xhtml"));
         CheckImpossible(CreateElement("a", "\u0000"));
         var element = _page.CreateElement("a");
-        element.SetAttributeWithNamespace(NamespaceAddresses.Xmlns, "xmlns:b", "");
+        element.SetAttributeWithNamespace(NamespaceUris.Xmlns, "xmlns:b", "");
         CheckImpossible(element);
     }
 
@@ -246,10 +247,10 @@ public sealed class XmlSerializerTests
         Assert.NotNull(XmlSerializer.Serialize(node));
     }
 
-    private static void AddChild(Element parent, string? address, string name, string declaration)
+    private static void AddChild(Element parent, string? uri, string name, string declaration)
     {
-        var child = parent.Document.CreateElementWithNamespace(address, name);
-        child.SetAttributeWithNamespace(NamespaceAddresses.Xmlns, "xmlns", declaration);
+        var child = parent.Document.CreateElementWithNamespace(uri, name);
+        child.SetAttributeWithNamespace(NamespaceUris.Xmlns, "xmlns", declaration);
         parent.AppendChild(child);
     }
 

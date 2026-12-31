@@ -22,9 +22,10 @@ namespace HyperText.Layout.Blocks;
 
 // Lays out a block with other blocks or lines, from the top to the bottom.
 //
-// The position of a block in its formatting context is not known at first, because its margin can collapse with those of its
-// first child, and so on. Floating boxes need the position, however. The layout therefore assumes one. When the position
-// turns out to be different, the layout stops and starts again with the right one.
+// The position of a block in its formatting context is not known at first, because its margin can
+// collapse with those of its first child, and so on. Floating boxes need the position, however. The
+// layout therefore assumes one. When the position turns out to be different, the layout stops and
+// starts again with the right one.
 internal sealed partial class BlockLayoutAlgorithm
 {
     private readonly LayoutBlock _box;
@@ -59,7 +60,8 @@ internal sealed partial class BlockLayoutAlgorithm
     // Whether the block started on an earlier page.
     private readonly bool _isResuming;
 
-    // Whether something separates the start of the block from the next child, so the page can end between them.
+    // Whether something separates the start of the block from the next child, so the page can end
+    // between them.
     private bool _canBreakBeforeNext;
 
     // The number of lines before the first one that does not fit, or zero
@@ -75,7 +77,8 @@ internal sealed partial class BlockLayoutAlgorithm
     private TextBoxTrimState _textTrims;
     private MarginTrimState _marginTrims;
 
-    // The position of the block in its formatting context, or that of its container as long as the own one is not known.
+    // The position of the block in its formatting context, or that of its container as long as the
+    // own one is not known.
     private LayoutUnit FlowBlockOffset => _builder.BlockOffset ?? _space.FlowOffset.Block;
 
     public BlockLayoutAlgorithm(LayoutBlock box, ConstraintSpace space, BoxGeometry geometry, BreakInput input = default)
@@ -132,7 +135,8 @@ internal sealed partial class BlockLayoutAlgorithm
             }
             else if (result.Status is LayoutStatus.DisablesLineClamp)
             {
-                // As in Chrome, a line at the limit that already lost the space below its letters gets it back.
+                // As in Chrome, a line at the limit that already lost the space below its letters
+                // gets it back.
                 var hasEndTrim = algorithm._textTrims.HasEnd;
                 algorithm = new BlockLayoutAlgorithm(box, space, geometry, input, null, algorithm._lastLine);
                 if (!hasEndTrim)
@@ -157,7 +161,8 @@ internal sealed partial class BlockLayoutAlgorithm
         _builder.LineOffset = _space.FlowOffset.Line;
         if (_space.AdjoiningObjects is not AdjoiningObjects.None)
         {
-            // Boxes before this one rely on the assumed position. If it is wrong, they have to move too.
+            // Boxes before this one rely on the assumed position. If it is wrong, they have to move
+            // too.
             _abortsOnNewOffset = true;
             _builder.AddAdjoiningObjects(_space.AdjoiningObjects);
         }
@@ -175,7 +180,8 @@ internal sealed partial class BlockLayoutAlgorithm
         // Content that hangs over from the page before is like a sibling before the first child.
         _canBreakBeforeNext = _token is { MonolithicOverflow.IsZero: false };
 
-        // A border or padding separates the margins of the block from those of its content, so its position is known now.
+        // A border or padding separates the margins of the block from those of its content, so its
+        // position is known now.
         if (!contentStart.IsZero || _space.IsNewFormattingContext || _isResuming)
         {
             if (!ResolveBlockOffset(ref position))
@@ -333,7 +339,8 @@ internal sealed partial class BlockLayoutAlgorithm
                 continue;
             }
 
-            // If the block does not have lines, spaces between floating boxes do not have any effect.
+            // If the block does not have lines, spaces between floating boxes do not have any
+            // effect.
             if (node is not LayoutBox child || child.Kind is LayoutBoxKind.ListMarker)
             {
                 AddBoxesInside(node, position);
@@ -452,13 +459,15 @@ internal sealed partial class BlockLayoutAlgorithm
 
         if (_lineClamp.EndPosition is { } endPosition)
         {
-            // Everything after the last line stays visible, unless the property "overflow" hides it.
+            // Everything after the last line stays visible, unless the property "overflow" hides
+            // it.
             _intrinsicBlockSize = endPosition.BlockOffset + _builder.ContentEdges.BlockEnd;
             endMargins = default;
         }
         else if (!_builder.ContentEdges.BlockEnd.IsZero || position.HadSelfCollapsingClearance || _space.IsNewFormattingContext)
         {
-            // A formatting context contains its floating boxes. A limit for the number of lines prevents this in Chrome.
+            // A formatting context contains its floating boxes. A limit for the number of lines
+            // prevents this in Chrome.
             if (_space.IsNewFormattingContext && !_style.HasLineClamp)
             {
                 _intrinsicBlockSize = LayoutUnit.Max(_intrinsicBlockSize, _builder.ExclusionSpace.GetFullClearance());
@@ -499,7 +508,8 @@ internal sealed partial class BlockLayoutAlgorithm
             _intrinsicBlockSize = LayoutUnit.Max(_intrinsicBlockSize, position.BlockOffset);
             if (_space.TrimsEndMargins && _marginTrims.HasUnexpectedMargins(endMargins))
             {
-                // It is not enough that the margins stay in this block, because they have already moved empty children after the last one with content.
+                // It is not enough that the margins stay in this block, because they have already
+                // moved empty children after the last one with content.
                 return _builder.Abort(LayoutStatus.MissesMarginTrim);
             }
         }
@@ -522,8 +532,8 @@ internal sealed partial class BlockLayoutAlgorithm
         _builder.Size = new LogicalSize(inlineSize, blockSize);
         _builder.AnnotationSpace = FindEndAnnotationSpace(position, blockSize);
 
-        // An empty block with a height is not empty for its margins. Neither is one that waited for this page, or that ends before an
-        // element with "column-span: all".
+        // An empty block with a height is not empty for its margins. Neither is one that waited for
+        // this page, or that ends before an element with "column-span: all".
         var isEmptyWithHeight = _builder.BlockOffset is null
             && (!blockSize.IsZero || _token is not null || _builder.Breaks is { HasSpanner: true });
         if (isEmptyWithHeight && !ResolveBlockOffset(ref position))
@@ -533,7 +543,8 @@ internal sealed partial class BlockLayoutAlgorithm
 
         if (_builder.BlockOffset is not null)
         {
-            // The margins at the end only leave the block if nothing but the content defines the height.
+            // The margins at the end only leave the block if nothing but the content defines the
+            // height.
             var isFixed = blockSize != totalSize
                 || !BoxSizes.ComputeInitialBlockSize(_space, _box, totalBorderPadding, LayoutUnit.Indefinite, inlineSize).IsIndefinite;
             if (isFixed)
@@ -542,7 +553,8 @@ internal sealed partial class BlockLayoutAlgorithm
             }
             else if (isEmptyWithHeight)
             {
-                // The margins before an empty editor count again after it, as in Chrome. With other ones, the cached result is wrong.
+                // The margins before an empty editor count again after it, as in Chrome. With other
+                // ones, the cached result is wrong.
                 _builder.HasModifiedMarginStrut = true;
             }
         }
@@ -620,8 +632,8 @@ internal sealed partial class BlockLayoutAlgorithm
         return ResolveBlockOffset(ref position, GetNextBorderEdge(position), _space.ForcedBlockOffset);
     }
 
-    // Defines the position of the block in its formatting context. Returns false if the block has to start over, because
-    // something relied on another position.
+    // Defines the position of the block in its formatting context. Returns false if the block has
+    // to start over, because something relied on another position.
     private bool ResolveBlockOffset(ref InflowPosition position, LayoutUnit offset, LayoutUnit? forcedOffset)
     {
         _builder.IsPushedByFloats |= _space.IsPushedByFloats;
@@ -642,7 +654,8 @@ internal sealed partial class BlockLayoutAlgorithm
             return false;
         }
 
-        // The margins so far are before the block now. At the start of a page, they still collapse with the next ones and disappear.
+        // The margins so far are before the block now. At the start of a page, they still collapse
+        // with the next ones and disappear.
         var margins = _isResuming
             ? position.MarginStrut
             : default;
@@ -650,7 +663,8 @@ internal sealed partial class BlockLayoutAlgorithm
         return true;
     }
 
-    // The space above the first line for its annotations: the padding, and also the margins if nothing separates them from the content.
+    // The space above the first line for its annotations: the padding, and also the margins if
+    // nothing separates them from the content.
     private LayoutUnit FindAnnotationSpace()
     {
         if (_isResuming)
@@ -712,7 +726,8 @@ internal sealed partial class BlockLayoutAlgorithm
         }
     }
 
-    // In old documents, the body fills the window together with its margins, which can collapse with those of its content.
+    // In old documents, the body fills the window together with its margins, which can collapse
+    // with those of its content.
     private LayoutUnit? FindQuirkyBodyMarginSum(MarginStrut endMargins)
     {
         if (!_box.FillsWindow || !_style.LogicalHeight.IsAuto || _space.IsNewFormattingContext)

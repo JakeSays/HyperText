@@ -12,15 +12,15 @@ namespace HyperText.Editing.Formats;
 // Turns the selected text into a link, changes the link with the caret, or removes links.
 internal sealed class LinkCommand : ContentCommand
 {
-    // The new address, or null to remove the links
-    private readonly string? _address;
+    // The new URI, or null to remove the links
+    private readonly string? _uri;
 
     // The new text, or null to keep the old one
     private readonly string? _text;
 
-    public LinkCommand(string? address, string? text)
+    public LinkCommand(string? uri, string? text)
     {
-        _address = address;
+        _uri = uri;
         _text = string.IsNullOrEmpty(text)
             ? null
             : text;
@@ -28,22 +28,23 @@ internal sealed class LinkCommand : ContentCommand
 
     internal override int CountAddedLevels(EditSession session)
     {
-        // A new text has the font, the size and the weight of the old one, and each of them can need an element.
+        // A new text has the font, the size and the weight of the old one, and each of them can
+        // need an element.
         const int LevelsForText = 4;
-        const int LevelsForAddress = 1;
-        if (_address is null)
+        const int LevelsForUri = 1;
+        if (_uri is null)
         {
             return 0;
         }
 
         return _text is null
-            ? LevelsForAddress
+            ? LevelsForUri
             : LevelsForText;
     }
 
     protected override bool CanChange(EditSession session)
     {
-        return _address is not null
+        return _uri is not null
             || FindLinkAtCaret(session) is not null
             || new FormatReader(session).FindState(LinkFormat.Instance) is not FormatState.Off;
     }
@@ -51,7 +52,7 @@ internal sealed class LinkCommand : ContentCommand
     protected override void Change(EditSession session)
     {
         var link = FindLinkAtCaret(session);
-        if (_address is null)
+        if (_uri is null)
         {
             if (link is null)
             {
@@ -64,7 +65,7 @@ internal sealed class LinkCommand : ContentCommand
         }
         else if (link is not null)
         {
-            link.SetAttribute(HtmlAttribute.Href, _address);
+            link.SetAttribute(HtmlAttribute.Href, _uri);
             if (_text is not null && _text != link.TextContent)
             {
                 ReplaceText(session, link, _text);
@@ -72,11 +73,11 @@ internal sealed class LinkCommand : ContentCommand
         }
         else if (session.IsCollapsed || (_text is not null && _text != FindSelectedText(session)))
         {
-            Insert(session, _text ?? _address, _address);
+            Insert(session, _text ?? _uri, _uri);
         }
         else
         {
-            new FormatEditor(session).Apply(LinkFormat.Instance, _address);
+            new FormatEditor(session).Apply(LinkFormat.Instance, _uri);
         }
     }
 
@@ -169,15 +170,16 @@ internal sealed class LinkCommand : ContentCommand
         Complete(session, new DomPosition(first, text.Length), text.Length);
     }
 
-    // Replaces the selection by a new link. The other formats are those of the text at the same place.
-    private static void Insert(EditSession session, string text, string address)
+    // Replaces the selection by a new link. The other formats are those of the text at the same
+    // place.
+    private static void Insert(EditSession session, string text, string uri)
     {
         new ContentRemover(session).RemoveSelection();
         new TextInserter(session).Insert(text);
         var end = session.Start;
         var paragraph = session.Paragraphs.FindVisible(end)!;
         session.Select(paragraph.FindPosition(paragraph.FindIndex(end) - text.Length), end);
-        new FormatEditor(session).Apply(LinkFormat.Instance, address);
+        new FormatEditor(session).Apply(LinkFormat.Instance, uri);
         session.SetCaret(session.End);
     }
 

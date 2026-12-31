@@ -11,8 +11,9 @@ using HyperText.Style.Attributes;
 
 namespace HyperText.Style.Scoping;
 
-// Writes the style sheets of a document for another one, in which they only apply inside of a certain element. The output contains
-// nothing but valid rules, because a text that only another program understands could affect the rest of the other document.
+// Writes the style sheets of a document for another one, in which they only apply inside of a
+// certain element. The output contains nothing but valid rules, because a text that only another
+// program understands could affect the rest of the other document.
 internal sealed class StyleScoper
 {
     private const char BlockStart = '{';
@@ -53,7 +54,8 @@ internal sealed class StyleScoper
         return FinishText().Trim();
     }
 
-    // The effect of old attributes of the body, such as "bgcolor", which other elements do not have. The rule has to come first.
+    // The effect of old attributes of the body, such as "bgcolor", which other elements do not
+    // have. The rule has to come first.
     public string WriteBodyAttributes(Element body)
     {
         const string BodySelector = "body";
@@ -121,7 +123,8 @@ internal sealed class StyleScoper
                 Copy(new CssSourceRange(FindBlock(sheet.Text, rule.Range.Start), rule.Range.End), sheet, true);
                 break;
             case CssScopeRule:
-                // The scope would be the element around the style sheet, which is another one in the other document.
+                // The scope would be the element around the style sheet, which is another one in
+                // the other document.
                 return;
             case CssGroupRule group:
                 var blockStart = FindBlock(sheet.Text, rule.Range.Start);
@@ -136,7 +139,8 @@ internal sealed class StyleScoper
             case CssNamespaceRule when _importDepth > 0:
             case CssPageRule:
             case CssDescriptorRule { Kind: CssRuleKind.ViewTransition }:
-                // These would affect the whole other document, or are only possible at the start of a style sheet.
+                // These would affect the whole other document, or are only possible at the start of
+                // a style sheet.
                 return;
             default:
                 Copy(rule.Range, sheet, rule is not CssNamespaceRule);
@@ -160,7 +164,7 @@ internal sealed class StyleScoper
 
     private void Copy(CssSourceRange range, CssStyleSheet sheet, bool hasDeclarations)
     {
-        _copier.Copy(sheet.Text, range, sheet.BaseAddress, hasDeclarations);
+        _copier.Copy(sheet.Text, range, sheet.BaseUri, hasDeclarations);
     }
 
     // The place of the bracket that starts the block of a rule
@@ -180,8 +184,8 @@ internal sealed class StyleScoper
     private void WriteImport(CssImportRule import)
     {
         if (_importDepth >= _engine.Options.MaximumImportDepth
-            || StyleAddresses.Resolve(_engine.Document, import.Address) is not { } address
-            || _engine.ExternalSheets.Find(address) is not { } sheet)
+            || StyleUris.Resolve(_engine.Document, import.Url) is not { } uri
+            || _engine.ExternalSheets.Find(import.Url.Uri, uri) is not { } sheet)
         {
             return;
         }

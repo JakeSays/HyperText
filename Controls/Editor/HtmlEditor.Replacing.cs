@@ -7,9 +7,12 @@ namespace HyperText.Controls.Editor;
 public partial class HtmlEditor
 {
     /// <summary>
-    /// Exchanges the current match of the last search, and goes on to the next one. The new text looks like the start of the old one.
+    /// Exchanges the current match of the last search, and goes on to the next one. The new text
+    /// looks like the start of the old one.
     /// </summary>
-    /// <param name="text">The new text. An empty one deletes the match. Line breaks become spaces.</param>
+    /// <param name="text">
+    /// The new text. An empty one deletes the match. Line breaks become spaces.
+    /// </param>
     /// <returns>False if the search does not have a match.</returns>
     public bool ReplaceMatch(string text)
     {
@@ -23,8 +26,12 @@ public partial class HtmlEditor
         return true;
     }
 
-    /// <summary>Exchanges all matches of the last search in one step. The selection stays.</summary>
-    /// <param name="text">The new text. An empty one deletes the matches. Line breaks become spaces.</param>
+    /// <summary>
+    /// Exchanges all matches of the last search in one step. The selection stays.
+    /// </summary>
+    /// <param name="text">
+    /// The new text. An empty one deletes the matches. Line breaks become spaces.
+    /// </param>
     /// <returns>The number of the exchanged matches.</returns>
     public int ReplaceAllMatches(string text)
     {

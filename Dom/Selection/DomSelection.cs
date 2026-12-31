@@ -6,12 +6,13 @@ using HyperText.Dom.Forms;
 namespace HyperText.Dom.Selection;
 
 /// <summary>
-/// The part of a document that the user has selected. The event <c>selectionchange</c> of the document reports each change.
+/// The part of a document that the user has selected. The event <c>selectionchange</c> of the
+/// document reports each change.
 /// </summary>
 /// <remarks>
-/// The selection consists of at most one live range. The anchor is the end where the user started, and the focus is the end
-/// that moves. Both can be inside of shadow trees. The selected text of a form field is separate, and only
-/// <see cref="TextFieldElement" /> knows it.
+/// The selection consists of at most one live range. The anchor is the end where the user started,
+/// and the focus is the end that moves. Both can be inside of shadow trees. The selected text of a
+/// form field is separate, and only <see cref="TextFieldElement" /> knows it.
 /// </remarks>
 public sealed class DomSelection
 {
@@ -19,10 +20,12 @@ public sealed class DomSelection
 
     private DomRange? _range;
 
-    // Whether other code can have the range. Otherwise, its updates end together with the selection.
+    // Whether other code can have the range. Otherwise, its updates end together with the
+    // selection.
     private bool _isRangeShared;
 
-    // The two ends if they are in different trees, which a single range cannot express. Each of these is a single place.
+    // The two ends if they are in different trees, which a single range cannot express. Each of
+    // these is a single place.
     private DomRange? _separateStart;
     private DomRange? _separateEnd;
 
@@ -34,7 +37,9 @@ public sealed class DomSelection
         ? End
         : Start;
 
-    /// <summary>The end that moves when the user extends the selection, or null if there is none.</summary>
+    /// <summary>
+    /// The end that moves when the user extends the selection, or null if there is none.
+    /// </summary>
     public DomPosition? Focus => _isBackward
         ? Start
         : End;
@@ -94,8 +99,8 @@ public sealed class DomSelection
     }
 
     /// <summary>
-    /// Returns the range itself. Moving its ends changes the selection. If the ends of the selection are in different
-    /// trees, the range only contains the place of the later one.
+    /// Returns the range itself. Moving its ends changes the selection. If the ends of the
+    /// selection are in different trees, the range only contains the place of the later one.
     /// </summary>
     /// <param name="index">The number of the range, which can only be 0.</param>
     /// <returns>The live range.</returns>
@@ -112,9 +117,12 @@ public sealed class DomSelection
     }
 
     /// <summary>
-    /// Selects a range. If something is selected already, or if the range is in another tree, nothing happens.
+    /// Selects a range. If something is selected already, or if the range is in another tree,
+    /// nothing happens.
     /// </summary>
-    /// <param name="range">The range, which becomes a part of the selection. Moving its ends changes the selection.</param>
+    /// <param name="range">
+    /// The range, which becomes a part of the selection. Moving its ends changes the selection.
+    /// </param>
     public void AddRange(DomRange range)
     {
         if (range.Start.Node.GetRoot() == _document && CurrentRange is null)
@@ -152,7 +160,10 @@ public sealed class DomSelection
         RemoveAllRanges();
     }
 
-    /// <summary>Returns the selected range with its ends inside of shadow trees, as far as the caller knows these.</summary>
+    /// <summary>
+    /// Returns the selected range with its ends inside of shadow trees, as far as the caller knows
+    /// these.
+    /// </summary>
     /// <param name="options">The known shadow trees, or null for none.</param>
     /// <returns>One range that does not follow changes, or nothing.</returns>
     public ImmutableArray<StaticDomRange> GetComposedRanges(GetComposedRangesOptions? options = null)
@@ -176,10 +187,16 @@ public sealed class DomSelection
         return [new StaticDomRange(start, end)];
     }
 
-    /// <summary>Moves the cursor to a place, so that nothing is selected. Null removes the cursor.</summary>
-    /// <param name="node">The node that contains the place, or null. For a node of another document, nothing happens.</param>
+    /// <summary>
+    /// Moves the cursor to a place, so that nothing is selected. Null removes the cursor.
+    /// </summary>
+    /// <param name="node">
+    /// The node that contains the place, or null. For a node of another document, nothing happens.
+    /// </param>
     /// <param name="offset">The number of characters or children before the place.</param>
-    /// <exception cref="DomException">The node is a doctype, or the offset is outside of the node.</exception>
+    /// <exception cref="DomException">
+    /// The node is a doctype, or the offset is outside of the node.
+    /// </exception>
     public void Collapse(Node? node, int offset = 0)
     {
         if (node is null)
@@ -196,15 +213,21 @@ public sealed class DomSelection
     }
 
     /// <summary>Does the same as <see cref="Collapse" />.</summary>
-    /// <param name="node">The node that contains the place, or null. For a node of another document, nothing happens.</param>
+    /// <param name="node">
+    /// The node that contains the place, or null. For a node of another document, nothing happens.
+    /// </param>
     /// <param name="offset">The number of characters or children before the place.</param>
-    /// <exception cref="DomException">The node is a doctype, or the offset is outside of the node.</exception>
+    /// <exception cref="DomException">
+    /// The node is a doctype, or the offset is outside of the node.
+    /// </exception>
     public void SetPosition(Node? node, int offset = 0)
     {
         Collapse(node, offset);
     }
 
-    /// <summary>Moves the cursor to the start of the selection, so that nothing is selected.</summary>
+    /// <summary>
+    /// Moves the cursor to the start of the selection, so that nothing is selected.
+    /// </summary>
     /// <exception cref="DomException">The selection is missing.</exception>
     public void CollapseToStart()
     {
@@ -212,7 +235,9 @@ public sealed class DomSelection
         SetEnds(start, start);
     }
 
-    /// <summary>Moves the cursor to the end of the selection, so that nothing is selected.</summary>
+    /// <summary>
+    /// Moves the cursor to the end of the selection, so that nothing is selected.
+    /// </summary>
     /// <exception cref="DomException">The selection is missing.</exception>
     public void CollapseToEnd()
     {
@@ -221,9 +246,13 @@ public sealed class DomSelection
     }
 
     /// <summary>Moves the focus and keeps the anchor.</summary>
-    /// <param name="node">The node that contains the new place. For a node of another document, nothing happens.</param>
+    /// <param name="node">
+    /// The node that contains the new place. For a node of another document, nothing happens.
+    /// </param>
     /// <param name="offset">The number of characters or children before the place.</param>
-    /// <exception cref="DomException">The selection is missing, or the place does not exist.</exception>
+    /// <exception cref="DomException">
+    /// The selection is missing, or the place does not exist.
+    /// </exception>
     public void Extend(Node node, int offset = 0)
     {
         if (!IsInDocument(node))
@@ -238,7 +267,9 @@ public sealed class DomSelection
     /// <summary>Selects everything between two places.</summary>
     /// <param name="anchorNode">The node that contains the anchor.</param>
     /// <param name="anchorOffset">The number of characters or children before the anchor.</param>
-    /// <param name="focusNode">The node that contains the focus, which can be before the anchor.</param>
+    /// <param name="focusNode">
+    /// The node that contains the focus, which can be before the anchor.
+    /// </param>
     /// <param name="focusOffset">The number of characters or children before the focus.</param>
     /// <exception cref="DomException">One of the places does not exist.</exception>
     public void SetBaseAndExtent(Node anchorNode, int anchorOffset, Node focusNode, int focusOffset)
@@ -267,7 +298,9 @@ public sealed class DomSelection
         }
     }
 
-    /// <summary>Deletes the selected part of the document. If this is empty, nothing happens.</summary>
+    /// <summary>
+    /// Deletes the selected part of the document. If this is empty, nothing happens.
+    /// </summary>
     public void DeleteFromDocument()
     {
         CurrentRange?.DeleteContents();
@@ -275,7 +308,9 @@ public sealed class DomSelection
 
     /// <summary>Checks whether a node is selected.</summary>
     /// <param name="node">The node.</param>
-    /// <param name="allowsPartialContainment">Whether it is enough that a part of the node is selected.</param>
+    /// <param name="allowsPartialContainment">
+    /// Whether it is enough that a part of the node is selected.
+    /// </param>
     /// <returns>True if the node is selected.</returns>
     public bool ContainsNode(Node node, bool allowsPartialContainment = false)
     {
@@ -292,7 +327,9 @@ public sealed class DomSelection
     }
 
     /// <summary>Returns the selected text, as it is in the tree.</summary>
-    /// <returns>The text, which includes hidden parts such as the content of a style sheet.</returns>
+    /// <returns>
+    /// The text, which includes hidden parts such as the content of a style sheet.
+    /// </returns>
     public override string ToString()
     {
         return CurrentRange?.ToString() ?? "";
@@ -340,13 +377,14 @@ public sealed class DomSelection
             index++;
         }
 
-        // For a place inside of a shadow tree, the host has a position next to it in the outer tree. If the other place
-        // is directly there, it is outside of the host.
+        // For a place inside of a shadow tree, the host has a position next to it in the outer
+        // tree. If the other place is directly there, it is outside of the host.
         var result = firstTrees[index].CompareTo(secondTrees[index]);
         return result < 0 || (result == 0 && firstTrees.Count == index + 1 && secondTrees.Count > index + 1);
     }
 
-    // The place itself, and in front of it the places of the hosts around it, beginning in the document.
+    // The place itself, and in front of it the places of the hosts around it, beginning in the
+    // document.
     private static ImmutableList<DomPosition> GetPositionsInTrees(DomPosition position)
     {
         var positions = ImmutableList.Create(position);

@@ -10,8 +10,8 @@ using HyperText.Style.Rules;
 
 namespace HyperText.Style.Selectors;
 
-// Decides whether a selector matches an element. One object serves one document, and remembers positions of siblings until
-// the document changes.
+// Decides whether a selector matches an element. One object serves one document, and remembers
+// positions of siblings until the document changes.
 internal sealed partial class SelectorMatcher
 {
     // How many elements ":has()" can visit for one document before it stops matching.
@@ -31,7 +31,8 @@ internal sealed partial class SelectorMatcher
     private string? _documentLanguage;
     private long _languageChangeCount = -1;
 
-    // The part of a scroll bar that the matcher currently checks, or null. In that case, a selector such as "::-webkit-scrollbar" also matches.
+    // The part of a scroll bar that the matcher currently checks, or null. In that case, a selector
+    // such as "::-webkit-scrollbar" also matches.
     private ScrollbarState? _scrollbar;
     private ScrollbarPart _scrollbarPart;
 
@@ -57,7 +58,8 @@ internal sealed partial class SelectorMatcher
         _scrollbarPart = part;
     }
 
-    // Decides which scroll button or mark the next selectors relate to, or removes it again. Selectors for them only match while there is one.
+    // Decides which scroll button or mark the next selectors relate to, or removes it again.
+    // Selectors for them only match while there is one.
     public void ChangeControl(ScrollControl? control)
     {
         _control = control;
@@ -87,7 +89,8 @@ internal sealed partial class SelectorMatcher
         return Matches(selector, element, context, true, null);
     }
 
-    // Checks the parts of a compound that depend only on the name and the attributes of the element.
+    // Checks the parts of a compound that depend only on the name and the attributes of the
+    // element.
     public bool MatchesFixedParts(CssCompoundSelector compound, Element element)
     {
         foreach (var selector in compound.Selectors)
@@ -125,8 +128,9 @@ internal sealed partial class SelectorMatcher
         return false;
     }
 
-    // The number of steps from the element to the root of the closest scope in which the rule applies. A rule outside of scopes
-    // is infinitely far away. The result is null if the rule does not apply.
+    // The number of steps from the element to the root of the closest scope in which the rule
+    // applies. A rule outside of scopes is infinitely far away. The result is null if the rule does
+    // not apply.
     public int? FindScopeDistance(StyleRule rule, Element element)
     {
         if (rule.Scope is null)
@@ -206,9 +210,10 @@ internal sealed partial class SelectorMatcher
         return false;
     }
 
-    // The compounds are checked from right to left. A descendant or sibling combinator can fit several elements, so the search
-    // continues with the next one if the rest does not match. Only the latest of each kind matters: an ancestor that is
-    // further away cannot have more ancestors itself.
+    // The compounds are checked from right to left. A descendant or sibling combinator can fit
+    // several elements, so the search continues with the next one if the rest does not match. Only
+    // the latest of each kind matters: an ancestor that is further away cannot have more ancestors
+    // itself.
     //
     // The anchor is the element with ":has()", which the leftmost compound relates to.
     private bool Matches(CssSelector selector, Element element, SelectorContext context, bool allowsPseudoElement, Element? anchor)
@@ -353,7 +358,8 @@ internal sealed partial class SelectorMatcher
         }
     }
 
-    // In a shadow tree, the host is above the top elements. The elements around the host are not visible there.
+    // In a shadow tree, the host is above the top elements. The elements around the host are not
+    // visible there.
     private static Element? FindParent(Element element, SelectorContext context)
     {
         if (IsHost(element, context))
@@ -376,7 +382,8 @@ internal sealed partial class SelectorMatcher
             : element.PreviousElementSibling;
     }
 
-    // The slot of a certain tree that displays the element. A slot can be inside of another host and be displayed there again.
+    // The slot of a certain tree that displays the element. A slot can be inside of another host
+    // and be displayed there again.
     private static SlotElement? FindSlot(Element element, ContainerNode? tree)
     {
         var slot = element.AssignedSlot;
@@ -388,7 +395,8 @@ internal sealed partial class SelectorMatcher
         return slot;
     }
 
-    // The element of a certain tree that the other one is inside of, through one or more shadow trees.
+    // The element of a certain tree that the other one is inside of, through one or more shadow
+    // trees.
     private static Element? FindHost(Element element, ContainerNode? tree)
     {
         var host = (element.GetRoot() as ShadowRoot)?.Host;
@@ -446,7 +454,8 @@ internal sealed partial class SelectorMatcher
         return true;
     }
 
-    // Whether the pseudo-classes after a pseudo-element are about a scroll bar, and not about the element.
+    // Whether the pseudo-classes after a pseudo-element are about a scroll bar, and not about the
+    // element.
     private bool IsScrollbar(CssPseudoElement pseudoElement)
     {
         return pseudoElement switch
@@ -514,7 +523,8 @@ internal sealed partial class SelectorMatcher
         return selector.PseudoClass is CssPseudoClass.Not or CssPseudoClass.Is or CssPseudoClass.Where;
     }
 
-    // Behind a pseudo-element, only other pseudo-classes are possible in the arguments of ":not()" and similar ones.
+    // Behind a pseudo-element, only other pseudo-classes are possible in the arguments of ":not()"
+    // and similar ones.
     private static bool MatchesArguments(CssPseudoClassSelector selector, Func<CssPseudoClassSelector, bool> matchesState)
     {
         var matchesAny = false;
@@ -529,12 +539,13 @@ internal sealed partial class SelectorMatcher
 
     private bool MatchesType(CssTypeSelector selector, Element element)
     {
-        if (selector.Namespace is not null && selector.Namespace != (element.Name.NamespaceAddress ?? ""))
+        if (selector.Namespace is not null && selector.Namespace != (element.Name.NamespaceUri ?? ""))
         {
             return false;
         }
 
-        // The parser turns the name into lower case for an HTML document, but elements such as "foreignObject" exist there too.
+        // The parser turns the name into lower case for an HTML document, but elements such as
+        // "foreignObject" exist there too.
         return selector.LocalName is null
             || selector.LocalName == element.Name.LocalName
             || (IsHtmlDocument && element is not HtmlElement && AsciiLetters.AreEqualIgnoringCase(selector.LocalName, element.Name.LocalName));
@@ -567,12 +578,12 @@ internal sealed partial class SelectorMatcher
 
     private bool MatchesAttribute(CssAttributeSelector selector, Element element)
     {
-        // The parser turned the selector into lower case. In HTML documents, SVG elements still have attributes such as
-        // "viewBox".
+        // The parser turned the selector into lower case. In HTML documents, SVG elements still
+        // have attributes such as "viewBox".
         var ignoresNameCase = IsHtmlDocument && element is not HtmlElement;
         foreach (var attribute in element.Attributes.Entries)
         {
-            var isAttribute = (selector.Namespace is null || selector.Namespace == (attribute.Name.NamespaceAddress ?? ""))
+            var isAttribute = (selector.Namespace is null || selector.Namespace == (attribute.Name.NamespaceUri ?? ""))
                 && AreEqual(attribute.Name.LocalName, selector.LocalName, ignoresNameCase);
             if (isAttribute && MatchesValue(selector, attribute, element))
             {
@@ -635,7 +646,8 @@ internal sealed partial class SelectorMatcher
         };
     }
 
-    // The attribute "exportparts" makes a part visible in the next outer tree, optionally with another name.
+    // The attribute "exportparts" makes a part visible in the next outer tree, optionally with
+    // another name.
     private static bool HasParts(Element element, ImmutableArray<string> names, ContainerNode? tree)
     {
         var parts = new HashSet<string>(StringComparer.Ordinal);

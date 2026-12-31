@@ -43,7 +43,8 @@ internal sealed class MessageStore
         File.Move(partialPath, path, true);
     }
 
-    // Part of the name comes from the server. The escaped form cannot lead to a path outside the directory.
+    // Part of the name comes from the server. The escaped form cannot lead to a path outside the
+    // directory.
     private string GetPath(string name)
     {
         return Path.Combine(_directory, $"{Uri.EscapeDataString(name)}.eml");

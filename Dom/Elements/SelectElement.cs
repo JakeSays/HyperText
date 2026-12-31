@@ -6,8 +6,9 @@ namespace HyperText.Dom.Elements;
 
 // The options and the choice of the user.
 //
-// In a list that allows one choice, "_selected" is that option, and all others are off. The first use finds it, because the
-// parser does not report the options that it adds. In a list with several choices, only the options themselves have a state.
+// In a list that allows one choice, "_selected" is that option, and all others are off. The first
+// use finds it, because the parser does not report the options that it adds. In a list with several
+// choices, only the options themselves have a state.
 public sealed partial class SelectElement
 {
     private const int DefaultListSize = 4;
@@ -20,8 +21,8 @@ public sealed partial class SelectElement
     private bool _isContentUpdateQueued;
 
     /// <summary>
-    /// What a program can choose for the user, such as <c>country</c>. This is an empty string if the
-    /// <c>autocomplete</c> attribute is missing or not valid.
+    /// What a program can choose for the user, such as <c>country</c>. This is an empty string if
+    /// the <c>autocomplete</c> attribute is missing or not valid.
     /// </summary>
     public string Autocomplete
     {
@@ -44,7 +45,8 @@ public sealed partial class SelectElement
         () => new ElementCollection(new OptionSequence(this, option => option.IsSelected)));
 
     /// <summary>
-    /// The number of options. A larger number adds empty options at the end, and a smaller one removes the last options.
+    /// The number of options. A larger number adds empty options at the end, and a smaller one
+    /// removes the last options.
     /// </summary>
     public int Count
     {
@@ -71,8 +73,8 @@ public sealed partial class SelectElement
     }
 
     /// <summary>
-    /// The position of the first option that is chosen, or -1. A new value chooses this option alone, or none if there is
-    /// no option at this position.
+    /// The position of the first option that is chosen, or -1. A new value chooses this option
+    /// alone, or none if there is no option at this position.
     /// </summary>
     public int SelectedIndex
     {
@@ -83,8 +85,8 @@ public sealed partial class SelectElement
     }
 
     /// <summary>
-    /// The value of the first option that is chosen, or an empty string. A new value chooses the first option that has it,
-    /// or none.
+    /// The value of the first option that is chosen, or an empty string. A new value chooses the
+    /// first option that has it, or none.
     /// </summary>
     public string Value
     {
@@ -104,7 +106,8 @@ public sealed partial class SelectElement
     /// <summary>A live list of the labels.</summary>
     public NodeList Labels => GetLabels();
 
-    // How many options are visible at once. One means that the list only opens when the user clicks it.
+    // How many options are visible at once. One means that the list only opens when the user clicks
+    // it.
     internal int DisplaySize
     {
         get
@@ -130,10 +133,15 @@ public sealed partial class SelectElement
 
     /// <summary>Returns an option by its position, or replaces it.</summary>
     /// <param name="index">
-    /// The position, starting at 0. Setting an option behind the end adds empty ones in front of it.
+    /// The position, starting at 0. Setting an option behind the end adds empty ones in front of
+    /// it.
     /// </param>
-    /// <returns>The option, or null if the position is outside of the list. Setting null removes the option.</returns>
-    /// <exception cref="ArgumentOutOfRangeException">The new option would be at a negative position.</exception>
+    /// <returns>
+    /// The option, or null if the position is outside of the list. Setting null removes the option.
+    /// </returns>
+    /// <exception cref="ArgumentOutOfRangeException">
+    /// The new option would be at a negative position.
+    /// </exception>
     public OptionElement? this[int index]
     {
         get => Options[index];
@@ -170,7 +178,9 @@ public sealed partial class SelectElement
     /// <param name="item">The <c>option</c> or <c>optgroup</c> element.</param>
     /// <param name="before">The option or group after the new one, or null for the end.</param>
     /// <exception cref="ArgumentException">The item is another element.</exception>
-    /// <exception cref="DomException">The item cannot be there, or the other one is not in the list.</exception>
+    /// <exception cref="DomException">
+    /// The item cannot be there, or the other one is not in the list.
+    /// </exception>
     public void Add(HtmlElement item, HtmlElement? before = null)
     {
         if (item is not (OptionElement or OptionGroupElement))
@@ -194,7 +204,9 @@ public sealed partial class SelectElement
 
     /// <summary>Adds an option or a group of options.</summary>
     /// <param name="item">The <c>option</c> or <c>optgroup</c> element.</param>
-    /// <param name="index">The position of the option after the new item. If there is none, the item goes to the end.</param>
+    /// <param name="index">
+    /// The position of the option after the new item. If there is none, the item goes to the end.
+    /// </param>
     /// <exception cref="ArgumentException">The item is another element.</exception>
     /// <exception cref="DomException">The item cannot be there.</exception>
     public void Add(HtmlElement item, int index)
@@ -234,7 +246,8 @@ public sealed partial class SelectElement
         return null;
     }
 
-    // The options inside of these elements do not belong to the list. A group inside of a group is one of them.
+    // The options inside of these elements do not belong to the list. A group inside of a group is
+    // one of them.
     internal static bool IsOptionBoundary(Node node, Node root)
     {
         if (node is not OptionGroupElement)
@@ -260,7 +273,8 @@ public sealed partial class SelectElement
         }
     }
 
-    // The parser does not report the options that it adds. After it has finished, the next use looks at all of them.
+    // The parser does not report the options that it adds. After it has finished, the next use
+    // looks at all of them.
     internal void ForgetSelection()
     {
         _isSelectionKnown = false;

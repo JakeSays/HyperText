@@ -12,7 +12,8 @@ using InputElement = HyperText.Dom.Elements.InputElement;
 
 namespace HyperText.Controls.Tests.Viewer;
 
-// Typing into text fields. Each letter is about 12 pixels wide, and the text starts at the edge of the control.
+// Typing into text fields. Each letter is about 12 pixels wide, and the text starts at the edge of
+// the control.
 public sealed class TextFieldTests
 {
     private const string Style = "<style>form { margin: 0 } p { margin: 0; height: 30px }"
@@ -276,18 +277,18 @@ public sealed class TextFieldTests
             + "<form action='https://b.example/'><input name=c></form>";
         return Run(Markup, static window =>
         {
-            var addresses = new List<string>();
-            window.Viewer.FormSubmitted += (_, e) => addresses.Add(e.Submission.Address.Href);
+            var uris = new List<string>();
+            window.Viewer.FormSubmitted += (_, e) => uris.Add(e.Submission.Uri.Href);
 
             // The other field is still empty, and the form does not have a button.
             window.Click(5, 10);
             window.Type("x");
             window.Press(Key.Enter);
-            Assert.Empty(addresses);
+            Assert.Empty(uris);
             window.Click(5, 70);
             window.Type("y");
             window.Press(Key.Enter);
-            Assert.Equal(["https://b.example/?c=y"], addresses);
+            Assert.Equal(["https://b.example/?c=y"], uris);
         });
     }
 

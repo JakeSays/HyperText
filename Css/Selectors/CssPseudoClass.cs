@@ -15,7 +15,8 @@ internal enum CssPseudoClass : byte
     Checked,
     Current,
 
-    // ":-internal-multi-select-focus", for the option that the arrow keys have gone to in a list with several choices. Only the default style sheet can use it.
+    // ":-internal-multi-select-focus", for the option that the arrow keys have gone to in a list
+    // with several choices. Only the default style sheet can use it.
     CurrentOption,
     Default,
     Defined,
@@ -41,7 +42,8 @@ internal enum CssPseudoClass : byte
     Future,
     Has,
 
-    // ":-internal-has-datalist", for a field with suggestions. Only the default style sheet can use it.
+    // ":-internal-has-datalist", for a field with suggestions. Only the default style sheet can use
+    // it.
     HasDataList,
     Host,
     HostContext,
@@ -51,10 +53,12 @@ internal enum CssPseudoClass : byte
     InterestSource,
     InterestTarget,
 
-    // States such as ":-internal-autofill-selected". They are valid in a page but only occur inside of a browser.
+    // States such as ":-internal-autofill-selected". They are valid in a page but only occur inside
+    // of a browser.
     Internal,
 
-    // ":-internal-shadow-host-has-non-auto-appearance", for a part of a field that the theme draws. Only the default style sheet can use it.
+    // ":-internal-shadow-host-has-non-auto-appearance", for a part of a field that the theme draws.
+    // Only the default style sheet can use it.
     InThemedField,
     Invalid,
     Is,

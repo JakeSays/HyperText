@@ -62,7 +62,8 @@ public sealed class PopoverTests
         Assert.Equal("closed>closed closed>open ", states);
     }
 
-    // Each step is the ID of a popover to open. The expected text contains the ones that are open at the end.
+    // Each step is the ID of a popover to open. The expected text contains the ones that are open
+    // at the end.
     [Theory]
     [InlineData("<p id=a popover></p><p id=b popover></p>", "a b", "b")]
     [InlineData("<p id=a popover=manual></p><p id=b popover></p>", "a b", "a b")]

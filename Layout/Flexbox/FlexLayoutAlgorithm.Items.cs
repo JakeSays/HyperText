@@ -133,7 +133,8 @@ internal sealed partial class FlexLayoutAlgorithm
             && minimum.HasAuto;
     }
 
-    // The measurement of the content is slow, and only counts if the item becomes smaller than its base size.
+    // The measurement of the content is slow, and only counts if the item becomes smaller than its
+    // base size.
     private bool CanShrink(LayoutBox box, FlexItemMeasurer measurer, LayoutUnit baseSize, bool isAlone)
     {
         var minimum = _flex.IsHorizontal

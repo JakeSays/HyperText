@@ -1,8 +1,10 @@
 using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Numerics;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Layers;
+using HyperText.Layout.Paths;
 using HyperText.Painting.Filters;
-using HyperText.Painting.Geometry;
 using HyperText.Painting.Skia;
 
 namespace HyperText.Painting.Display;
@@ -39,7 +41,8 @@ internal sealed class DisplayListBuilder
         return new DisplayListMark(_steps.Count, _shapeCount, _drawingCount);
     }
 
-    // Removes everything after a mark and returns it as a list of its own. All layers and saved states since the mark must be complete.
+    // Removes everything after a mark and returns it as a list of its own. All layers and saved
+    // states since the mark must be complete.
     public DisplayList Cut(DisplayListMark start)
     {
         var content = _drawingCount == start.DrawingCount
@@ -204,7 +207,8 @@ internal sealed class DisplayListBuilder
         Open(new LayerStep(opacity, blendMode, isLuminance));
     }
 
-    // The filter changes the next steps after they are complete. It counts like the shapes of an image.
+    // The filter changes the next steps after they are complete. It counts like the shapes of an
+    // image.
     public void BeginFilter(PaintFilter filter)
     {
         if (_innerShapeCount + filter.Weight > _limits.MaximumSvgShapeCount)
@@ -231,7 +235,8 @@ internal sealed class DisplayListBuilder
         Open(new LayerStep(opacity, blendMode, backdrop: new Backdrop(backdrop.Filter, backdrop.Shape.FixPath())));
     }
 
-    // If a layer since the last save step has a backdrop, the save step becomes a layer. The backdrop then only contains what was drawn since that step.
+    // If a layer since the last save step has a backdrop, the save step becomes a layer. The
+    // backdrop then only contains what was drawn since that step.
     public void LimitBackdrops()
     {
         if (!_hasBackdrop)
@@ -246,7 +251,8 @@ internal sealed class DisplayListBuilder
         }
     }
 
-    // If something since the last save step mixes its colors with those behind it, the save step becomes a layer. The colors from before that step do not count then.
+    // If something since the last save step mixes its colors with those behind it, the save step
+    // becomes a layer. The colors from before that step do not count then.
     public void IsolateBlending()
     {
         var openStep = _openSteps.Peek();
@@ -264,8 +270,8 @@ internal sealed class DisplayListBuilder
         BeginLayer(1, PaintBlendMode.Mask);
     }
 
-    // Ends the last layer, or goes back to the last save step. If nothing was drawn since then, its steps are not necessary.
-    // An empty mask still matters, because it hides everything.
+    // Ends the last layer, or goes back to the last save step. If nothing was drawn since then, its
+    // steps are not necessary. An empty mask still matters, because it hides everything.
     public void Restore()
     {
         var openStep = _openSteps.Pop();
@@ -297,7 +303,13 @@ internal sealed class DisplayListBuilder
         _steps.Add(new ClipStep(shape.FixPath(), false, true));
     }
 
-    // The edges of a rectangle are usually on whole pixels. The gaps in an underline are not, but their edges are not soft in Chrome.
+    public void Clip(BoxClip clip)
+    {
+        Clip(clip.GetArea());
+    }
+
+    // The edges of a rectangle are usually on whole pixels. The gaps in an underline are not, but
+    // their edges are not soft in Chrome.
     public void ClipOut(RoundedRect shape)
     {
         if (!shape.IsEmpty)

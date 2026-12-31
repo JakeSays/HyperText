@@ -8,10 +8,12 @@ using HyperText.Css.Values;
 
 namespace HyperText.Css.Properties;
 
-// Writes declarations as the text of a "style" attribute. It uses shorthands such as "margin" and "border", because the result
-// is shorter, and because some mail programs do not know the properties for single parts.
+// Writes declarations as the text of a "style" attribute. It uses shorthands such as "margin" and
+// "border", because the result is shorter, and because some mail programs do not know the
+// properties for single parts.
 //
-// An implicit declaration only completes a shorthand. It tells that the property has its initial value although the declaration is missing.
+// An implicit declaration only completes a shorthand. The property has its initial value then,
+// although the declaration is missing.
 internal sealed class CssDeclarationWriter
 {
     // An implicit declaration of these properties helps to write a shorthand.
@@ -153,7 +155,8 @@ internal sealed class CssDeclarationWriter
             Write(CssProperties.GetName(CssPropertyId.Border), texts[0]);
             foreach (var property in CssProperties.GetLonghands(CssPropertyId.Border))
             {
-                // The shorthand also resets the images of the border, which can have a declaration of their own.
+                // The shorthand also resets the images of the border, which can have a declaration
+                // of their own.
                 if (CssProperties.GetLonghands(CssPropertyId.BorderImage).IndexOf(property) < 0)
                 {
                     _parts.Remove(property);
@@ -201,7 +204,8 @@ internal sealed class CssDeclarationWriter
         }
     }
 
-    // A single word would stand for another position. Several layers need commas between them, so the parts stay separate.
+    // A single word would stand for another position. Several layers need commas between them, so
+    // the parts stay separate.
     private void WriteBackgroundPosition()
     {
         if (FindParts(CssPropertyId.BackgroundPosition) is [{ HasLayers: false } x, { HasLayers: false } y])

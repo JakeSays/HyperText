@@ -4,7 +4,8 @@ using HyperText.Css.Values;
 
 namespace HyperText.Css.Math;
 
-// A number in a calculation, which can have a unit. Units with a fixed size are converted to the canonical one.
+// A number in a calculation, which can have a unit. Units with a fixed size are converted to the
+// canonical one.
 internal sealed class CssMathNumber : CssMathNode
 {
     public double Number { get; }

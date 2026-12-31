@@ -37,7 +37,8 @@ internal static class AnchorNames
             || Contains(style.Rare.PositionVisibility, CssValueKeyword.AnchorValid);
     }
 
-    // How the default anchor of a box is found. Only parts such as "::before" have an anchor that does not need a name.
+    // How the default anchor of a box is found. Only parts such as "::before" have an anchor that
+    // does not need a name.
     public static DefaultAnchorKind FindDefaultAnchor(RareStyleGroup style, CssPseudoElement? part)
     {
         switch (style.PositionAnchor)

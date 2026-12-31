@@ -6,8 +6,8 @@ using System.Threading;
 namespace HyperText.Dom;
 
 /// <summary>
-/// Collects changes below chosen nodes, and reports them together from the <see cref="MicrotaskQueue" /> of the document.
-/// The callback can change the tree.
+/// Collects changes below chosen nodes, and reports them together from the
+/// <see cref="MicrotaskQueue" /> of the document. The callback can change the tree.
 /// </summary>
 public sealed class MutationObserver
 {
@@ -22,17 +22,25 @@ public sealed class MutationObserver
     private readonly ImmutableArray<MutationRecord>.Builder _records = ImmutableArray.CreateBuilder<MutationRecord>();
     private bool _isQueued;
 
-    // Older observers have smaller numbers. Threads that parse different messages can create observers at the same time.
+    // Older observers have smaller numbers. Threads that parse different messages can create
+    // observers at the same time.
     internal long CreationNumber { get; } = Interlocked.Increment(ref _lastCreationNumber);
 
-    /// <summary>Creates an observer. It learns about nothing until <see cref="Observe" /> is called.</summary>
-    /// <param name="callback">What to call with the records of all changes since the last call.</param>
+    /// <summary>
+    /// Creates an observer. It learns about nothing until <see cref="Observe" /> is called.
+    /// </summary>
+    /// <param name="callback">
+    /// What to call with the records of all changes since the last call.
+    /// </param>
     public MutationObserver(Action<ImmutableArray<MutationRecord>, MutationObserver> callback)
     {
         _callback = callback;
     }
 
-    /// <summary>Starts to observe a node. If the node is observed already, the options replace the former ones.</summary>
+    /// <summary>
+    /// Starts to observe a node. If the node is observed already, the options replace the former
+    /// ones.
+    /// </summary>
     /// <param name="target">The node.</param>
     /// <param name="options">Which changes to observe.</param>
     public void Observe(Node target, MutationObserverOptions options)
@@ -57,7 +65,9 @@ public sealed class MutationObserver
         _records.Clear();
     }
 
-    /// <summary>Returns the changes that were not reported yet. The callback does not get them anymore.</summary>
+    /// <summary>
+    /// Returns the changes that were not reported yet. The callback does not get them anymore.
+    /// </summary>
     /// <returns>The records in the order of the changes.</returns>
     public ImmutableArray<MutationRecord> TakeRecords()
     {

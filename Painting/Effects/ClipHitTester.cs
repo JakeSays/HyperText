@@ -9,12 +9,13 @@ using HyperText.Css;
 using HyperText.Css.Values;
 using HyperText.Dom;
 using HyperText.Dom.Svg;
+using HyperText.Layout.Svg;
 using HyperText.Painting.Skia;
-using HyperText.Painting.Svg;
 
 namespace HyperText.Painting.Effects;
 
-// Tells whether the property "clip-path" hides a point, so that the mouse does not hit anything there.
+// Checks whether the property "clip-path" hides a point, so that the mouse does not hit anything
+// there.
 internal sealed class ClipHitTester
 {
     private readonly SvgScene _scene;
@@ -37,7 +38,7 @@ internal sealed class ClipHitTester
             return _scene.References.FindResource<SvgClipPathElement>(context, url) is not { } clipPath || IsInside(target, clipPath, point);
         }
 
-        return EffectPainter.FindClipShape(target, value) is not { } path || SkiaPaths.Contains(path, point);
+        return target.ClipPath.Find(value) is not { } path || SkiaPaths.Contains(path, point);
     }
 
     private bool IsInside(EffectTarget target, SvgReference<SvgClipPathElement> clipPath, Vector2 point)

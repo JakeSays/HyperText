@@ -4,7 +4,7 @@ Parts of this repository are derived from the projects below. Each derived sourc
 
 ## Blink (Chromium), code with the license of Apple
 
-Used in all files of `Css/`, `Style/`, `Layout/` and `Painting/` whose header has the line `Copyright (C) … Apple Inc.` or `Copyright … Apple Computer, Inc.`
+Used in all files of `Css/`, `Style/`, `Layout/`, `Fonts/` and `Painting/` whose header has the line `Copyright (C) … Apple Inc.` or `Copyright … Apple Computer, Inc.`
 
 Also used in these files of `Parsing/`: `HtmlTokenizer*.cs`, `HtmlToken.cs`, `CharacterReferenceReader.cs`, `HtmlTagTokenFactory.cs`, `HtmlTreeBuilder*.cs`, `HtmlConstructionSite.cs`, `OpenElementStack.cs`, `ActiveFormattingElements.cs`, `ElementTraitTable.cs`, `DoctypeModeTable.cs`, `MetaCharsetScanner.cs`, `MetaCharsetAttributes.cs`, `HtmlIntegerParser.cs`, `HtmlNumberParser.cs`, `SourceViewBuilder.cs`
 
@@ -40,7 +40,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ## Blink (Chromium), code with the license of Adobe
 
-Used in: `Layout/Floats/FloatShape.cs`, `Painting/Effects/BasicShapes.cs`, and the files of `Painting/Floats/`
+Used in: `Layout/Shapes/BasicShapes.cs`, and these files of `Layout/Floats/`: `BoxShape.cs`, `EllipseShape.cs`, `FloatShape.cs`, `FloatShapeCreator.cs`, `PixelInterval.cs`, `PixelRows.cs`, `PixelShape.cs` and `PolygonShape.cs`
 
 ```
 Copyright (C) 2012 Adobe Systems Incorporated. All rights reserved.
@@ -72,11 +72,11 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ## Chromium
 
-Used in: all files of `Css/`, `Style/`, `Layout/`, `Painting/`, `Editing/` and `Controls/` whose header has the line `Copyright … The Chromium Authors`, the tests of `Tests/` that mention Chromium's unit tests, and the pictures `BrokenImage.png` and `BrokenImageLarge.png` in `Painting/Resources/`
+Used in: all files of `Css/`, `Style/`, `Layout/`, `Fonts/`, `Painting/`, `Editing/` and `Controls/` whose header has the line `Copyright … The Chromium Authors`, the tests of `Tests/` that mention Chromium's unit tests, and the pictures `BrokenImage.png` and `BrokenImageLarge.png` in `Painting/Resources/`
 
-Some of the files for SVG in `Painting/` also have the copyright lines of other authors: Alexander Kellett, Antti Koivisto, Dirk Schulze, Eric Seidel, Nikolas Zimmermann, Research In Motion Limited, Rob Buis, and the University of Szeged.
+Some of the files for SVG in `Layout/` and `Painting/` also have the copyright lines of other authors: Alexander Kellett, Antti Koivisto, Dirk Schulze, Eric Seidel, Nikolas Zimmermann, Research In Motion Limited, Rob Buis, and the University of Szeged.
 
-Also used in the files of `Painting/Fonts/Windows/` and in the list `Painting/Resources/WindowsFonts.txt`, with the line `Copyright (c) 2006, 2007, 2008, 2009, 2010, 2012 Google Inc. All rights reserved.` and with Google Inc. in place of Google LLC. Two of the files also have the line `Copyright (C) 2006, 2007 Apple Computer, Inc.` The rest of the text is the same.
+Also used in the files of `Fonts/Windows/` and in the list `Fonts/Resources/WindowsFonts.txt`, with the line `Copyright (c) 2006, 2007, 2008, 2009, 2010, 2012 Google Inc. All rights reserved.` and with Google Inc. in place of Google LLC. Two of the files also have the line `Copyright (C) 2006, 2007 Apple Computer, Inc.` The rest of the text is the same.
 
 Also used in: the lists of tags, attributes, character references and color keywords in `Tools/CodeGenerator/Definitions/`, and Blink's own test cases in `Tests/Parsing.Tests/`
 
@@ -116,9 +116,13 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ## Skia
 
-Used in: `Css/Colors/CssColorMatrix.cs`, and these files of `Painting/`: `Fonts/EqualFamilies.cs`, `Fonts/FontConfigFonts.cs`, `Geometry/PathBounds.cs`, `Images/PngColors.cs` and `Pages/HitPoint.cs`. The file `PathBounds.cs` has the line `Copyright 2006 The Android Open Source Project`.
+Used in: `Css/Colors/CssColorMatrix.cs`, `Fonts/EqualFamilies.cs`, `Fonts/FontConfigFonts.cs`, `Painting/Images/PngColors.cs` and `Painting/Pages/HitPoint.cs`
 
-Also used in: `Painting/Fonts/Colors/ColorLine.cs`, with the line `Copyright 2023 Google LLC`, and `Tests/Painting.Tests/TestData/Fonts/gradients.ttf`, which is a copy of a font from the tests of Skia
+Also used in: `Layout/Geometry/PathBounds.cs` and these files of `Layout/Paths/`: `ConicCurve.cs`, `CubicCurve.cs`, `CurvePath.cs`, `CurvePathReader.cs`, `PathStroker.Joins.cs`, `PolynomialSolver.cs`, `QuadraticCurve.cs` and `StrokeMeasurer.cs`, with the line `Copyright 2006 The Android Open Source Project`
+
+Also used in these files of `Layout/Paths/`: `PathStroker.cs`, `PathStroker.Curves.cs`, `StrokePiece.cs` and `VectorMath.cs`, with the line `Copyright 2008 The Android Open Source Project`, and `ContourMeasure.cs` and `ContourMeasurer.cs`, with the line `Copyright 2018 Google LLC`
+
+Also used in: `Fonts/Colors/ColorLine.cs`, with the line `Copyright 2023 Google LLC`, and `Tests/Fonts.Tests/TestData/Fonts/gradients.ttf`, which is a copy of a font from the tests of Skia
 
 The license is the one of Chromium above, with these lines in place of its first and of its name:
 
@@ -136,7 +140,7 @@ Used in: the native libraries in `Painting/Native/`, which are builds of its sou
 
 ## Fontations
 
-Used in: `Painting/Fonts/Colors/ColorLine.cs`
+Used in: `Fonts/Colors/ColorLine.cs`
 
 ```
 Copyright (c) 2019 Fontations Developers
@@ -168,13 +172,13 @@ DEALINGS IN THE SOFTWARE.
 
 ## OpenType Sanitizer
 
-Used in: `Painting/Fonts/Files/FontChecker.cs`, which follows its most important rules
+Used in: `Fonts/Files/FontChecker.cs`, which follows its most important rules
 
 The license is the one of Chromium above, with the line `Copyright (c) 2009-2017 The OTS Authors. All rights reserved.` and with Google Inc. in place of Google LLC.
 
 ## WOFF2
 
-Used in: `Painting/Fonts/Files/PackedFontReader.cs` and `Painting/Fonts/Files/PackedOutlineReader.cs`
+Used in: `Fonts/Files/PackedFontReader.cs` and `Fonts/Files/PackedOutlineReader.cs`
 
 ```
 Copyright (c) 2013-2017 by the WOFF2 Authors.
@@ -246,9 +250,9 @@ limitations under the License.
 
 ## Unicode data
 
-Used in: `Dom/Addresses/DomainCharacters.txt`, which was converted from the Unicode Character Database and from the table for Unicode Technical Standard 46
+Used in: `Dom/Uris/DomainCharacters.txt`, which was converted from the Unicode Character Database and from the table for Unicode Technical Standard 46
 
-Also used in these lists of characters, which were converted from the Unicode Character Database: `Ideographs.txt`, `IndicConsonants.txt`, `IndicLinkers.txt`, `LineBreakClasses.txt`, `SpacedIdeographs.txt`, `SpecialCases.txt` and `UnspacedLetters.txt` in `Layout/Resources/`, and `Emoji.txt`, `EmojiPeople.txt`, `EmojiSymbols.txt`, `ScriptExtensions.txt` and `UprightCharacters.txt` in `Painting/Resources/`
+Also used in these lists of characters, which were converted from the Unicode Character Database: `Ideographs.txt`, `IndicConsonants.txt`, `IndicLinkers.txt`, `LineBreakClasses.txt`, `SpacedIdeographs.txt`, `SpecialCases.txt` and `UnspacedLetters.txt` in `Layout/Resources/`, and `Emoji.txt`, `EmojiPeople.txt`, `EmojiSymbols.txt`, `ScriptExtensions.txt` and `UprightCharacters.txt` in `Fonts/Resources/`
 
 ```
 UNICODE LICENSE V3
@@ -313,17 +317,17 @@ Used in: `Tests/Parsing.Tests/TestData/Html5Lib/TreeConstruction/`. That directo
 
 Also used in: `Parsing/EncodingIndexes/`, `EncodingLabels.txt` and `SingleByteIndexes.txt` in `Tools/CodeGenerator/Definitions/`, and the cases in `CharacterEncodingDecoderTests.cs` and `HtmlDecoderTests.cs`. The Web Platform Tests contain the tables of the Encoding Standard, and these files were converted from them.
 
-Also used in: `Tests/Parsing.Tests/TestData/Sanitizer/`, `Tests/Parsing.Tests/TestData/XPath/` and `Tests/Dom.Tests/TestData/Addresses/`, which contain copies of the test cases for the sanitizer, for XPath and for web addresses, and the cases in the files of `Tests/` whose comments mention the Web Platform Tests
+Also used in: `Tests/Parsing.Tests/TestData/Sanitizer/`, `Tests/Parsing.Tests/TestData/XPath/` and `Tests/Dom.Tests/TestData/Uris/`, which contain copies of the test cases for the sanitizer, for XPath and for URIs, and the cases in the files of `Tests/` whose comments mention the Web Platform Tests
 
 Also used in: `Tests/Editing.Tests/TestData/StandardEditing.txt`, which was converted from the test cases for editing commands
 
 Also used in: `Tools/CodeGenerator/Definitions/Interfaces/`, which contains copies of the interface definitions of the web standards
 
-Also used in: the fonts in `Tests/Painting.Tests/TestData/Fonts/`. These have licenses of their own:
+Also used in: the fonts in `Tests/Fonts.Tests/TestData/Fonts/`. These have licenses of their own:
 
 1. `japanese.otf` and `korean.otf` are parts of Noto Sans CJK JP (© 2014-2021 Adobe), and `simple-emoji.ttf` a part of Noto Emoji (Copyright 2013, 2022 Google Inc.). They are under the SIL Open Font License, Version 1.1 (<https://openfontlicense.org>).
 2. `axes.ttf` is a part of Roboto Extremo (Copyright 2011, 2017 Google Inc.), a variant of Roboto, which was under the Apache License, Version 2.0, at that time.
-3. `colors.ttf` is a variant of Ahem, which belongs to the public domain.
+3. `colors.ttf` is a variant of Ahem, which belongs to the public domain. `Tests/Layout.Tests/TestData/Fonts/ahem.ttf` is Ahem itself.
 4. `gradients.ttf` is under the license of Skia above.
 5. All others were made for the Web Platform Tests, and have the license below. `mark-a.ttf` and `mark-b.ttf` have the line `Copyright (c) 2008-2020 Mozilla Corporation`.
 

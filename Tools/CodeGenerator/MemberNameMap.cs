@@ -2,7 +2,8 @@ using System.Collections.Generic;
 
 namespace HyperText.CodeGenerator;
 
-// Finds the C# name for a member of an interface. If the definition file lacks an entry, only the first letter changes.
+// Finds the C# name for a member of an interface. If the definition file lacks an entry, only the
+// first letter changes.
 internal sealed class MemberNameMap
 {
     private readonly Dictionary<string, string> _names = [];

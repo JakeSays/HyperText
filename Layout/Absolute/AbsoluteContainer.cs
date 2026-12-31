@@ -19,7 +19,8 @@ using HyperText.Layout.Styles;
 
 namespace HyperText.Layout.Absolute;
 
-// The box that the size and the position of an absolute box relate to. On paper, it can have several fragments.
+// The box that the size and the position of an absolute box relate to. On paper, it can have
+// several fragments.
 internal sealed class AbsoluteContainer
 {
     private readonly BoxFragmentBuilder? _builder;
@@ -30,7 +31,8 @@ internal sealed class AbsoluteContainer
     // The areas in a grid, or null if everything relates to the whole box
     private readonly AbsoluteAreas? _areas;
 
-    // The anchors on all pages together, or null if they come from the builder or from the parts of the box
+    // The anchors on all pages together, or null if they come from the builder or from the parts of
+    // the box
     private readonly Func<AnchorCollector, ImmutableArray<AnchorPlace>>? _findAnchors;
 
     // The sides where the box has content outside of its area that the user can scroll to
@@ -43,7 +45,8 @@ internal sealed class AbsoluteContainer
     // The size with the border, of all fragments together
     public LogicalSize Size { get; }
 
-    // The column around the container while its height is not known, or null. The absolute boxes also count for this height.
+    // The column around the container while its height is not known, or null. The absolute boxes
+    // also count for this height.
     public FragmentainerSpace? Column { get; }
 
     // See ConstraintSpace.
@@ -67,7 +70,8 @@ internal sealed class AbsoluteContainer
         _scrollableSides = Box.ScrollableSides;
     }
 
-    // This is for a box on paper, after the layout of all of its fragments. One of them contains the absolute box.
+    // This is for a box on paper, after the layout of all of its fragments. One of them contains
+    // the absolute box.
     public AbsoluteContainer(LayoutBox box, BoxFragment part)
     {
         Box = box;
@@ -75,14 +79,16 @@ internal sealed class AbsoluteContainer
         Direction = box.Style.Direction;
         Size = new LogicalSize(part.GetSize(Direction).Inline, box.GetTotalBlockSize(Direction));
 
-        // The border at the start is only on the first page, and that at the end only on the last one.
+        // The border at the start is only on the first page, and that at the end only on the last
+        // one.
         var parts = box.GetParts();
         _border = Direction.ToLogical(parts[0].Box.Borders);
         _border.BlockEnd = Direction.ToLogical(box.GetEndPart().Borders).BlockEnd;
         _areas = part.AbsoluteAreas;
     }
 
-    // This is for boxes that relate to the paper itself. The size is that of the first page. The function adds the anchors on all pages.
+    // This is for boxes that relate to the paper itself. The size is that of the first page. The
+    // function adds the anchors on all pages.
     public AbsoluteContainer(LayoutTree tree, Func<AnchorCollector, ImmutableArray<AnchorPlace>> findAnchors)
     {
         _findAnchors = findAnchors;
@@ -138,8 +144,9 @@ internal sealed class AbsoluteContainer
         }
     }
 
-    // How far a box that is too large can go beyond its area. A side that the user can scroll to does not have a limit. The other argument
-    // contains the changes because of the anchor, or null.
+    // How far a box that is too large can go beyond its area. A side that the user can scroll to
+    // does not have a limit. The other argument contains the changes because of the anchor, or
+    // null.
     public BoxStrut FindOverflowLimits(OutOfFlowBox candidate, AnchoredPosition? position)
     {
         BoxStrut limits;
@@ -255,7 +262,8 @@ internal sealed class AbsoluteContainer
         return collector.Finish();
     }
 
-    // An inline element contains absolute boxes from its start in the first line to its end in the last one.
+    // An inline element contains absolute boxes from its start in the first line to its end in the
+    // last one.
     private LogicalRect FindInlineRect(OutOfFlowBox candidate, LayoutInline inline)
     {
         LogicalRect? first = null;

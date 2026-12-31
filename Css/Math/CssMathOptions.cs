@@ -19,6 +19,7 @@ internal enum CssMathOptions : byte
     AutoSize = 1 << 4,
     FlexBasisSize = 1 << 5,
 
-    // Percentages relate to the free space beside an image. It is negative if the image is larger than its area.
+    // Percentages relate to the free space beside an image. It is negative if the image is larger
+    // than its area.
     FreeSpace = 1 << 6,
 }

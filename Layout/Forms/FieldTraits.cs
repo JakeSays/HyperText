@@ -4,8 +4,8 @@ using HyperText.Layout.Geometry;
 
 namespace HyperText.Layout.Forms;
 
-// What a block does differently because it is a form field or a part of one. The derived classes know the size of a field
-// that does not depend on its content.
+// What a block does differently because it is a form field or a part of one. The derived classes
+// know the size of a field that does not depend on its content.
 internal class FieldTraits
 {
     // Whether an empty block is as high as one with a text.
@@ -23,7 +23,8 @@ internal class FieldTraits
     // Whether the block does not have a baseline, even if something inside has one.
     public bool HidesBaseline { get; set; }
 
-    // Whether the text in the block still defines the baseline if the block can scroll. In all other blocks, it does not.
+    // Whether the text in the block still defines the baseline if the block can scroll. In all
+    // other blocks, it does not.
     public bool KeepsBaseline { get; set; }
 
     // What stands on the baseline of the line if nothing in the field has a baseline

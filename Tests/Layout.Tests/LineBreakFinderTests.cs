@@ -37,7 +37,8 @@ public sealed class LineBreakFinderTests
         Assert.Equal(expected, FindParts(text, language, WordBreakMode.Phrase));
     }
 
-    // For "white-space: break-spaces". The space with the width of a digit keeps the characters beside it together.
+    // For "white-space: break-spaces". The space with the width of a digit keeps the characters
+    // beside it together.
     [Theory]
     [InlineData("a  b", "a | |b")]
     [InlineData("\u3042\u3000\u3000\u3042", "\u3042\u3000|\u3000|\u3042")]

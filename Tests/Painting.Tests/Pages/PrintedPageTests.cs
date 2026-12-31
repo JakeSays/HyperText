@@ -72,7 +72,8 @@ public sealed class PrintedPageTests
     }
 
     [Theory]
-    // The rule between two rows disappears if the page ends there, and the one between two columns continues.
+    // The rule between two rows disappears if the page ends there, and the one between two columns
+    // continues.
     [InlineData("display: grid; grid-template-columns: 40px 40px; gap: 20px; column-rule: 10px solid red", "<p style='height: 150px'></p>", 50, "red | red white")]
     [InlineData("display: grid; gap: 20px; row-rule: 10px solid red", "<p style='height: 30px'></p><p style='height: 60px'></p><p style='height: 30px'></p>", 50, "white red white | white red white")]
     [InlineData("display: grid; gap: 20px; row-rule: 10px solid red", "<p style='height: 30px'></p><p style='height: 30px'></p><p style='height: 30px'></p>", 50, "white red white | white")]
@@ -140,18 +141,21 @@ public sealed class PrintedPageTests
         Assert.Equal(lastColor, GetColor(page, width - 5, height - 5));
     }
 
-    // Half of a turn must not make the page wider by a rounding error, because everything would shrink then.
+    // Half of a turn must not make the page wider by a rounding error, because everything would
+    // shrink then.
     [Fact]
     public void TurnedBoxKeepsItsWidth()
     {
         Assert.Equal(2, Print("<p style='height: 200px; transform: rotate(180deg)'></p>", true).Length);
     }
 
-    // A clip would only hide the text of the other pages, and somebody could still copy it from a PDF file.
+    // A clip would only hide the text of the other pages, and somebody could still copy it from a
+    // PDF file.
     [Fact]
     public void PagesOnlyContainTheirOwnText()
     {
-        // The box hangs over the end of the first page, so the second one contains a part of the first.
+        // The box hangs over the end of the first page, so the second one contains a part of the
+        // first.
         const string Html = "<p style='font: 20px/50px sans-serif; position: relative'>aaa<br>bbb<br>cccc<br>dddd"
             + "<b style='position: absolute; top: 60px; left: 90px; width: 5px; height: 60px; background: red'></b></p>";
         var pages = Print(Html, true);

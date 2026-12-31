@@ -3,7 +3,9 @@ using System.Globalization;
 
 namespace HyperText.Painting.Printing;
 
-/// <summary>The size of a sheet of paper that stands upright. The unit is 1/96 inch, which is a CSS pixel.</summary>
+/// <summary>
+/// The size of a sheet of paper that stands upright. The unit is 1/96 inch, which is a CSS pixel.
+/// </summary>
 public sealed class PaperSize
 {
     private const double UnitsPerInch = 96;

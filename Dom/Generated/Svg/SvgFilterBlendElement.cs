@@ -1,4 +1,5 @@
-// CodeGenerator produced this file from filter-effects.idl and ElementClasses.txt. Change them and run the tool again.
+// CodeGenerator produced this file from filter-effects.idl and ElementClasses.txt. Change them and
+// run the tool again.
 
 namespace HyperText.Dom.Svg;
 
@@ -20,7 +21,8 @@ public sealed partial class SvgFilterBlendElement : SvgFilterPrimitiveElement
     }
 
     /// <summary>
-    /// The keyword in the <c>mode</c> attribute. If this is missing or not valid, the value is <c>normal</c>.
+    /// The keyword in the <c>mode</c> attribute. If this is missing or not valid, the value is
+    /// <c>normal</c>.
     /// </summary>
     public SvgBlendMode Mode
     {

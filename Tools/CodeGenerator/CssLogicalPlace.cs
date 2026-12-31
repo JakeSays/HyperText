@@ -1,7 +1,7 @@
 namespace HyperText.CodeGenerator;
 
-// The place of a property within a group whose sides depend on the direction of the text. In "margin/block-start", the group
-// is "margin" and the side is "block-start".
+// The place of a property within a group whose sides depend on the direction of the text. In
+// "margin/block-start", the group is "margin" and the side is "block-start".
 internal sealed class CssLogicalPlace
 {
     public string Group { get; }
@@ -14,7 +14,8 @@ internal sealed class CssLogicalPlace
         Side = side;
     }
 
-    // The argument contains both names with a slash between them. The result consists of C# identifiers.
+    // The argument contains both names with a slash between them. The result consists of C#
+    // identifiers.
     public static CssLogicalPlace Parse(string text)
     {
         var index = text.IndexOf('/');

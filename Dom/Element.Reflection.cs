@@ -3,10 +3,12 @@ using System.Collections.Immutable;
 
 namespace HyperText.Dom;
 
-// The rules of the HTML Standard for properties that show an attribute. The generated classes call these methods.
+// The rules of the HTML Standard for properties that show an attribute. The generated classes call
+// these methods.
 public partial class Element
 {
-    // Keywords are the same in upper and lower case. The result is in lower case, or null if the attribute is missing.
+    // Keywords are the same in upper and lower case. The result is in lower case, or null if the
+    // attribute is missing.
     internal string? GetKeyword(HtmlAttribute attribute)
     {
         return GetAttribute(attribute) is { } text
@@ -34,11 +36,11 @@ public partial class Element
         SetOptionalAttribute(attribute, value);
     }
 
-    // A text that is not an address stays as it is.
-    private protected string GetAddress(HtmlAttribute attribute)
+    // A text that is not a URI stays as it is.
+    private protected string GetUri(HtmlAttribute attribute)
     {
         return GetAttribute(attribute) is { } text
-            ? Document.ResolveAddress(text)?.Href ?? text
+            ? Document.ResolveUri(text)?.Href ?? text
             : "";
     }
 
@@ -215,7 +217,8 @@ public partial class Element
         _extras.References.Set(attribute, targets);
     }
 
-    // Finds an element with this ID in the same tree. An element of a shadow tree does not see those outside of it.
+    // Finds an element with this ID in the same tree. An element of a shadow tree does not see
+    // those outside of it.
     internal Element? FindReferencedElement(string id)
     {
         if (id is "" || GetRoot() is not ContainerNode root)

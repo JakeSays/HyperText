@@ -13,14 +13,15 @@ internal sealed class OpenedMessage
 
     public string Description { get; }
 
-    // The HTML text. A message that only has plain text becomes a simple page, and so does an SVG file.
+    // The HTML text. A message that only has plain text becomes a simple page, and so does an SVG
+    // file.
     public string Markup { get; }
 
     // The text for the user, which is only different from the markup for an SVG file
     public string Source { get; }
 
-    // The address for relative links, or null. Only files on the disk have one.
-    public string? Address { get; }
+    // The URI for relative links, or null. Only files on the disk have one.
+    public string? Uri { get; }
 
     // The message with its pictures, or null for a file from the disk
     public MimeMessage? Mail { get; }
@@ -28,12 +29,12 @@ internal sealed class OpenedMessage
     // The content of an SVG file, or null for everything else
     public SvgPicture? Picture { get; }
 
-    private OpenedMessage(string title, string description, string markup, string? address, MimeMessage? mail, string? source = null, SvgPicture? picture = null)
+    private OpenedMessage(string title, string description, string markup, string? uri, MimeMessage? mail, string? source = null, SvgPicture? picture = null)
     {
         Title = title;
         Description = description;
         Markup = markup;
-        Address = address;
+        Uri = uri;
         Mail = mail;
         Source = source ?? markup;
         Picture = picture;
@@ -55,22 +56,22 @@ internal sealed class OpenedMessage
     private static OpenedMessage ReadPage(string path)
     {
         var markup = HtmlDecoder.Decode(File.ReadAllBytes(path), null).Text;
-        return new OpenedMessage(Path.GetFileName(path), path, markup, CreateAddress(path), null);
+        return new OpenedMessage(Path.GetFileName(path), path, markup, CreateUri(path), null);
     }
 
     private static OpenedMessage ReadPicture(string path, XmlParserOptions limits)
     {
         var name = Path.GetFileName(path);
-        var address = CreateAddress(path);
+        var uri = CreateUri(path);
         var source = XmlDecoder.Decode(File.ReadAllBytes(path), null).Text;
         var picture = SvgPicture.Read(source, limits);
         var description = picture.Error is null
             ? path
             : $"{path}: {picture.Error}";
-        return new OpenedMessage(name, description, picture.CreatePage(address, name), address, null, source, picture);
+        return new OpenedMessage(name, description, picture.CreatePage(uri, name), uri, null, source, picture);
     }
 
-    private static string CreateAddress(string path)
+    private static string CreateUri(string path)
     {
         return new Uri(Path.GetFullPath(path)).AbsoluteUri;
     }

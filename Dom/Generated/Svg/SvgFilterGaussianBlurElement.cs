@@ -1,4 +1,5 @@
-// CodeGenerator produced this file from filter-effects.idl and ElementClasses.txt. Change them and run the tool again.
+// CodeGenerator produced this file from filter-effects.idl and ElementClasses.txt. Change them and
+// run the tool again.
 
 namespace HyperText.Dom.Svg;
 
@@ -13,7 +14,8 @@ public sealed partial class SvgFilterGaussianBlurElement : SvgFilterPrimitiveEle
     }
 
     /// <summary>
-    /// The first number in the <c>stdDeviation</c> attribute. If this is missing or not valid, the value is <c>0</c>.
+    /// The first number in the <c>stdDeviation</c> attribute. If this is missing or not valid, the
+    /// value is <c>0</c>.
     /// </summary>
     public double StandardDeviationX
     {
@@ -22,7 +24,8 @@ public sealed partial class SvgFilterGaussianBlurElement : SvgFilterPrimitiveEle
     }
 
     /// <summary>
-    /// The second number in the <c>stdDeviation</c> attribute. If this is missing or not valid, the value is <c>0</c>.
+    /// The second number in the <c>stdDeviation</c> attribute. If this is missing or not valid, the
+    /// value is <c>0</c>.
     /// </summary>
     public double StandardDeviationY
     {
@@ -31,7 +34,8 @@ public sealed partial class SvgFilterGaussianBlurElement : SvgFilterPrimitiveEle
     }
 
     /// <summary>
-    /// The keyword in the <c>edgeMode</c> attribute. If this is missing or not valid, the value is <c>none</c>.
+    /// The keyword in the <c>edgeMode</c> attribute. If this is missing or not valid, the value is
+    /// <c>none</c>.
     /// </summary>
     public SvgEdgeMode EdgeMode
     {

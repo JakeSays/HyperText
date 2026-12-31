@@ -9,7 +9,8 @@ using HyperText.Style.Containers;
 
 namespace HyperText.Layout.Sizing;
 
-// Finds the sizes and the scroll positions of the elements that conditions of "@container" relate to.
+// Finds the sizes and the scroll positions of the elements that conditions of "@container" relate
+// to.
 internal sealed class ContainerMeasurer
 {
     private readonly LayoutTree _tree;
@@ -26,7 +27,8 @@ internal sealed class ContainerMeasurer
         _tree = tree;
     }
 
-    // Tells the style engine about the sizes after a layout. The result tells whether styles change because of them, and another layout is necessary.
+    // Passes the sizes to the style engine after a layout. The result is true if styles change
+    // because of them, and another layout is necessary.
     public static bool Update(LayoutTree tree)
     {
         return !tree.Engine.Containers.IsEmpty && tree.Engine.UpdateContainers(new ContainerMeasurer(tree).MeasureAll());

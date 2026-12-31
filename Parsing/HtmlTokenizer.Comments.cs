@@ -32,7 +32,8 @@ using System.Text;
 
 namespace HyperText.Parsing;
 
-// The states for comments, processing instructions, and the markup that turns into comments because it is broken.
+// The states for comments, processing instructions, and the markup that turns into comments because
+// it is broken.
 internal sealed partial class HtmlTokenizer
 {
     private const string CommentStartMarker = "--";
@@ -209,7 +210,8 @@ internal sealed partial class HtmlTokenizer
             : TurnIntoComment();
     }
 
-    // XML declarations and targets such as "xml:namespace", which old messages contain, are comments.
+    // XML declarations and targets such as "xml:namespace", which old messages contain, are
+    // comments.
     private bool TurnIntoComment()
     {
         // The target is still in the input, directly before the current character.

@@ -17,8 +17,8 @@ internal sealed class CssFunctionConditionParser : CssConditionParser
         _scope = scope;
     }
 
-    // Reads the whole function. A single test does not need parentheses of its own. Also reports whether something follows a
-    // valid condition.
+    // Reads the whole function. A single test does not need parentheses of its own. Also reports
+    // whether something follows a valid condition.
     public CssCondition? ReadContent(string name, out bool hasRest)
     {
         using var block = Stream.EnterBlock();

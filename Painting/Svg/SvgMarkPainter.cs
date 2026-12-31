@@ -3,10 +3,11 @@ using System.Collections.Generic;
 using System.Numerics;
 using System.Runtime.CompilerServices;
 using HyperText.Dom.Svg;
+using HyperText.Layout.Geometry;
 using HyperText.Layout.Positions;
 using HyperText.Layout.Styles;
+using HyperText.Layout.Svg;
 using HyperText.Painting.Display;
-using HyperText.Painting.Geometry;
 using HyperText.Painting.Pages;
 using HyperText.Style;
 
@@ -169,7 +170,8 @@ internal sealed class SvgMarkPainter
         }
     }
 
-    // The colors of the document for selected content, or null for the usual ones. After a change of all colors for a dark window, they do not fit.
+    // The colors of the document for selected content, or null for the usual ones. After a change
+    // of all colors for a dark window, they do not fit.
     private SelectionStyle? FindSelectionStyle(SvgTextSpan span)
     {
         return _page.IsRecolored

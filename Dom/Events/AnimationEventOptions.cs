@@ -9,7 +9,9 @@ public sealed class AnimationEventOptions : EventOptions
     /// <summary>How long the animation has been running, in seconds.</summary>
     public double ElapsedTime { get; set; }
 
-    /// <summary>The pseudo-element that is animated, such as <c>::before</c>, or an empty string.</summary>
+    /// <summary>
+    /// The pseudo-element that is animated, such as <c>::before</c>, or an empty string.
+    /// </summary>
     public string PseudoElement { get; set; } = "";
 
     /// <summary>Creates options with the default values.</summary>

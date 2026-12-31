@@ -1,6 +1,7 @@
 namespace HyperText.Css.Rules;
 
-// The parts of rules that do not apply to elements. Some have the name of a property, but support other values.
+// The parts of rules that do not apply to elements. Some have the name of a property, but support
+// other values.
 internal enum CssDescriptor : byte
 {
     // A name that starts with "--".

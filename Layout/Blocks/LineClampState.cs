@@ -9,12 +9,13 @@ using HyperText.Style;
 
 namespace HyperText.Layout.Blocks;
 
-// Counts the lines of a block with "-webkit-line-clamp" and of the blocks inside. The last line within the limit ends with an ellipsis, and
-// everything after this line does not count for the height of the block.
+// Counts the lines of a block with "-webkit-line-clamp" and of the blocks inside. The last line
+// within the limit ends with an ellipsis, and everything after this line does not count for the
+// height of the block.
 internal struct LineClampState
 {
-    // The number of lines up to the last one within the limit. The number is zero after this line, and negative if more content follows. It is
-    // null if the number of lines is unlimited.
+    // The number of lines up to the last one within the limit. The number is zero after this line,
+    // and negative if more content follows. It is null if the number of lines is unlimited.
     public int? RemainingLines { get; private set; }
 
     // Where the last line within the limit ended

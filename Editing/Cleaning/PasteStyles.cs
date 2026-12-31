@@ -12,7 +12,8 @@ using HyperText.Editing.Paragraphs;
 
 namespace HyperText.Editing.Cleaning;
 
-// Reduces the attributes of pasted content. Browsers copy text with all of its properties, most of which only have their usual values.
+// Reduces the attributes of pasted content. Browsers copy text with all of its properties, most of
+// which only have their usual values.
 internal sealed class PasteStyles
 {
     private static readonly CssParserContext Context = new(true, false, CssParserOptions.Default);
@@ -115,7 +116,8 @@ internal sealed class PasteStyles
 
     private readonly PasteMode _mode;
 
-    // The inherited properties that an element or one around it sets. Even a usual value matters there.
+    // The inherited properties that an element or one around it sets. Even a usual value matters
+    // there.
     private readonly Dictionary<ContainerNode, ImmutableHashSet<CssPropertyId>> _properties = [];
 
     public bool KeepsFonts => _mode is PasteMode.KeepFormatting;
@@ -252,7 +254,7 @@ internal sealed class PasteStyles
             return false;
         }
 
-        // A file on the disk only exists there, and its name would tell something about the user.
+        // A file on the disk only exists there, and its name would reveal something about the user.
         const string FileProtocol = "file:";
         var property = declaration.Property;
         if (property is CssPropertyId.BackgroundImage && declaration.Value.ToString()!.Contains(FileProtocol, StringComparison.OrdinalIgnoreCase))
@@ -286,7 +288,8 @@ internal sealed class PasteStyles
         };
     }
 
-    // Whether the style works against the only purpose of an element, for example with "font-weight: normal" on "b".
+    // Whether the style works against the only purpose of an element, for example with
+    // "font-weight: normal" on "b".
     private static bool SwitchesOff(Element element, List<CssDeclaration> declarations)
     {
         CssPropertyId? purpose = element.Tag switch

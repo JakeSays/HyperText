@@ -3,8 +3,8 @@ using HyperText.Dom.Elements;
 
 namespace HyperText.Dom.Forms;
 
-// The options that belong to a "select" element. They can be inside of groups and of elements for the layout, but not
-// inside of another control.
+// The options that belong to a "select" element. They can be inside of groups and of elements for
+// the layout, but not inside of another control.
 internal sealed class OptionSequence : LiveSequence
 {
     private readonly Func<OptionElement, bool> _isIncluded;
@@ -51,7 +51,8 @@ internal sealed class OptionSequence : LiveSequence
             : node.GetNext(Root);
     }
 
-    // The previous node can be deep inside of an element whose content does not count. Then that element comes next.
+    // The previous node can be deep inside of an element whose content does not count. Then that
+    // element comes next.
     private Node? GetPreceding(Node node)
     {
         var previous = node.GetPrevious(Root);

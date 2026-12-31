@@ -17,7 +17,7 @@ public sealed partial class Document
     /// <summary>All <c>embed</c> elements.</summary>
     public ElementCollection Embeds => GetCollection(CollectionKind.Embeds, element => element.Tag is HtmlTag.Embed);
 
-    /// <summary>All links: the elements <c>a</c> and <c>area</c> that have an address.</summary>
+    /// <summary>All links: the elements <c>a</c> and <c>area</c> that have a URI.</summary>
     public ElementCollection Links => GetCollection(
         CollectionKind.Links,
         element => element.Tag is HtmlTag.A or HtmlTag.Area && element.HasAttribute(HtmlAttribute.Href));
@@ -42,7 +42,9 @@ public sealed partial class Document
     internal bool HasIdIndexes { get; set; }
 
     /// <summary>Finds the HTML elements with a certain name.</summary>
-    /// <param name="name">The value of the <c>name</c> attribute. Upper and lower case are different.</param>
+    /// <param name="name">
+    /// The value of the <c>name</c> attribute. Upper and lower case are different.
+    /// </param>
     /// <returns>A live list in document order.</returns>
     public NodeList FindElementsByName(string name)
     {

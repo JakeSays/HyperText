@@ -40,6 +40,61 @@ internal static class CssPseudoElements
             : FindWithoutArguments(name);
     }
 
+    // The name in a style sheet, but not its colons. An inner element has a name of its own
+    // instead.
+    public static string GetName(CssPseudoElement pseudoElement)
+    {
+        return pseudoElement switch
+        {
+            CssPseudoElement.After => "after",
+            CssPseudoElement.Backdrop => "backdrop",
+            CssPseudoElement.Before => "before",
+            CssPseudoElement.Checkmark => "checkmark",
+            CssPseudoElement.Column => "column",
+            CssPseudoElement.Cue => "cue",
+            CssPseudoElement.DetailsContent => "details-content",
+            CssPseudoElement.FileSelectorButton => "file-selector-button",
+            CssPseudoElement.FirstLetter => "first-letter",
+            CssPseudoElement.FirstLine => "first-line",
+            CssPseudoElement.GrammarError => "grammar-error",
+            CssPseudoElement.Highlight => "highlight",
+            CssPseudoElement.InterestButton => "interest-button",
+            CssPseudoElement.Marker => "marker",
+            CssPseudoElement.Part => "part",
+            CssPseudoElement.PermissionIcon => "permission-icon",
+            CssPseudoElement.Picker => "picker",
+            CssPseudoElement.PickerIcon => "picker-icon",
+            CssPseudoElement.Placeholder => "placeholder",
+            CssPseudoElement.ScrollButton => "scroll-button",
+            CssPseudoElement.ScrollButtonBlockStart => "scroll-button(block-start)",
+            CssPseudoElement.ScrollButtonInlineStart => "scroll-button(inline-start)",
+            CssPseudoElement.ScrollButtonInlineEnd => "scroll-button(inline-end)",
+            CssPseudoElement.ScrollButtonBlockEnd => "scroll-button(block-end)",
+            CssPseudoElement.ScrollMarker => "scroll-marker",
+            CssPseudoElement.ScrollMarkerGroup => "scroll-marker-group",
+            CssPseudoElement.SearchText => "search-text",
+            CssPseudoElement.Selection => "selection",
+            CssPseudoElement.SelectListbox => "select-listbox",
+            CssPseudoElement.Slotted => "slotted",
+            CssPseudoElement.SpellingError => "spelling-error",
+            CssPseudoElement.TargetText => "target-text",
+            CssPseudoElement.ViewTransition => "view-transition",
+            CssPseudoElement.ViewTransitionGroup => "view-transition-group",
+            CssPseudoElement.ViewTransitionGroupChildren => "view-transition-group-children",
+            CssPseudoElement.ViewTransitionImagePair => "view-transition-image-pair",
+            CssPseudoElement.ViewTransitionNew => "view-transition-new",
+            CssPseudoElement.ViewTransitionOld => "view-transition-old",
+            CssPseudoElement.Resizer => "-webkit-resizer",
+            CssPseudoElement.Scrollbar => "-webkit-scrollbar",
+            CssPseudoElement.ScrollbarButton => "-webkit-scrollbar-button",
+            CssPseudoElement.ScrollbarCorner => "-webkit-scrollbar-corner",
+            CssPseudoElement.ScrollbarThumb => "-webkit-scrollbar-thumb",
+            CssPseudoElement.ScrollbarTrack => "-webkit-scrollbar-track",
+            CssPseudoElement.ScrollbarTrackPiece => "-webkit-scrollbar-track-piece",
+            _ => throw new ArgumentOutOfRangeException(nameof(pseudoElement), pseudoElement, "The pseudo-element does not have a fixed name."),
+        };
+    }
+
     // Style sheets of the first CSS versions use these with a single colon.
     public static bool AllowsSingleColon(CssPseudoElement pseudoElement)
     {
@@ -51,7 +106,8 @@ internal static class CssPseudoElements
         return KnownInnerElements.Contains(name);
     }
 
-    // Most pseudo-elements belong to the element of their compound. The others stand for a different element.
+    // Most pseudo-elements belong to the element of their compound. The others stand for a
+    // different element.
     public static CssCombinator GetImpliedCombinator(CssPseudoElement pseudoElement)
     {
         if (pseudoElement is CssPseudoElement.Slotted)
@@ -160,7 +216,8 @@ internal static class CssPseudoElements
             : null;
     }
 
-    // Whether the pseudo-element has a place in the tree of boxes, unlike a highlight or a part of a scroll bar.
+    // Whether the pseudo-element has a place in the tree of boxes, unlike a highlight or a part of
+    // a scroll bar.
     private static bool IsInTree(CssPseudoElement pseudoElement)
     {
         var isBox = pseudoElement is CssPseudoElement.After or CssPseudoElement.Backdrop or CssPseudoElement.Before or CssPseudoElement.Checkmark

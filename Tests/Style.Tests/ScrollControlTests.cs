@@ -38,7 +38,8 @@ public sealed class ScrollControlTests
         Assert.Null(document.FindPartValue("s", CssPseudoElement.ScrollButtonBlockEnd, "content"));
     }
 
-    // The mark inherits from its own element, but the group decides about its layout. By default, marks look like links.
+    // The mark inherits from its own element, but the group decides about its layout. By default,
+    // marks look like links.
     [Theory]
     [InlineData("block", "inline")]
     [InlineData("flex", "block")]
@@ -83,7 +84,8 @@ public sealed class ScrollControlTests
         Assert.Equal("3", document.FindPartValue("s", CssPseudoElement.ScrollButtonBlockStart, "order"));
     }
 
-    // The focus of a mark also counts for its group and for the box that scrolls, but not for the element that the mark stands for.
+    // The focus of a mark also counts for its group and for the box that scrolls, but not for the
+    // element that the mark stands for.
     [Fact]
     public void FocusOfMarkIsInScroller()
     {

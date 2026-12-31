@@ -6,37 +6,39 @@ internal readonly struct QualifiedName
     private const string XmlPrefix = "xml";
     private const string XmlnsPrefix = "xmlns";
 
-    public string? NamespaceAddress { get; }
+    public string? NamespaceUri { get; }
 
     public string? Prefix { get; }
 
     public string LocalName { get; }
 
-    private QualifiedName(string? namespaceAddress, string? prefix, string localName)
+    private QualifiedName(string? namespaceUri, string? prefix, string localName)
     {
-        NamespaceAddress = namespaceAddress;
+        NamespaceUri = namespaceUri;
         Prefix = prefix;
         LocalName = localName;
     }
 
-    // For the parser. A colon does not mean a prefix there, and code cannot use some of the characters.
-    public static QualifiedName CreateUnchecked(string? namespaceAddress, string localName)
+    // For the parser. A colon does not mean a prefix there, and code cannot use some of the
+    // characters.
+    public static QualifiedName CreateUnchecked(string? namespaceUri, string localName)
     {
-        return new QualifiedName(namespaceAddress, null, localName);
+        return new QualifiedName(namespaceUri, null, localName);
     }
 
     // For the XML parser, which has checked the name already.
-    public static QualifiedName CreateUnchecked(string? namespaceAddress, string? prefix, string localName)
+    public static QualifiedName CreateUnchecked(string? namespaceUri, string? prefix, string localName)
     {
-        return new QualifiedName(namespaceAddress, prefix, localName);
+        return new QualifiedName(namespaceUri, prefix, localName);
     }
 
-    // The standard calls this "validate and extract". It throws if the name and the address do not fit together.
-    public static QualifiedName Parse(string? namespaceAddress, string name, bool isElement)
+    // The standard calls this "validate and extract". It throws if the name and the URI do not fit
+    // together.
+    public static QualifiedName Parse(string? namespaceUri, string name, bool isElement)
     {
-        var address = namespaceAddress is ""
+        var uri = namespaceUri is ""
             ? null
-            : namespaceAddress;
+            : namespaceUri;
         var colon = name.IndexOf(':');
         var prefix = colon < 0
             ? null
@@ -51,14 +53,14 @@ internal readonly struct QualifiedName
         }
 
         var isDeclaration = name is XmlnsPrefix || prefix is XmlnsPrefix;
-        var fits = (prefix is null || address is not null)
-            && (prefix is not XmlPrefix || address is NamespaceAddresses.Xml)
-            && isDeclaration == (address is NamespaceAddresses.Xmlns);
+        var fits = (prefix is null || uri is not null)
+            && (prefix is not XmlPrefix || uri is NamespaceUris.Xml)
+            && isDeclaration == (uri is NamespaceUris.Xmlns);
         if (!fits)
         {
-            throw new DomException(DomErrorKind.Namespace, $"The name '{name}' does not fit the namespace '{address}'.");
+            throw new DomException(DomErrorKind.Namespace, $"The name '{name}' does not fit the namespace '{uri}'.");
         }
 
-        return new QualifiedName(address, prefix, localName);
+        return new QualifiedName(uri, prefix, localName);
     }
 }

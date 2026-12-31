@@ -18,7 +18,8 @@ internal abstract class CssGradientValue : CssValue
     // Whether the colors start again after the last one.
     public bool IsRepeating { get; }
 
-    // If this is null, the kind of the colors tells how the colors between them are calculated.
+    // If this is null, the calculation of the colors in between depends on the kind of the colors
+    // in the list.
     public CssColorInterpolation? Interpolation { get; }
 
     protected CssGradientValue(ImmutableArray<CssColorStop> stops, bool isRepeating, CssColorInterpolation? interpolation)
@@ -42,8 +43,8 @@ internal abstract class CssGradientValue : CssValue
         return stops.MoveToImmutable();
     }
 
-    // Appends the color space if it is not the usual one. The start of the arguments is necessary to find out if there are
-    // others already.
+    // Appends the color space if it is not the usual one. The start of the arguments is necessary
+    // to find out if there are others already.
     protected void AppendInterpolation(StringBuilder output, int argumentStart)
     {
         if (Interpolation is not { } interpolation || IsDefault(interpolation))

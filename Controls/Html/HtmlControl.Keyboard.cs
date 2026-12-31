@@ -9,7 +9,9 @@ namespace HyperText.Controls.Html;
 // The shortcuts for the selection
 public abstract partial class HtmlControl
 {
-    /// <summary>Runs the shortcuts of the platform and all other keys that the control knows.</summary>
+    /// <summary>
+    /// Runs the shortcuts of the platform and all other keys that the control knows.
+    /// </summary>
     /// <param name="e">The key.</param>
     protected override void OnKeyDown(KeyEventArgs e)
     {
@@ -34,7 +36,8 @@ public abstract partial class HtmlControl
         return false;
     }
 
-    // Whether the Backspace and the Delete key relate to the rest of the line. On macOS, this is the command key alone.
+    // Whether the Backspace and the Delete key relate to the rest of the line. On macOS, this is
+    // the command key alone.
     private protected static bool DeletesLine(PlatformHotkeyConfiguration shortcuts, KeyModifiers modifiers)
     {
         return OperatingSystem.IsMacOS()
@@ -42,7 +45,7 @@ public abstract partial class HtmlControl
             : modifiers == (shortcuts.CommandModifiers | KeyModifiers.Shift);
     }
 
-    // The result tells whether the control uses the key.
+    // The result is true if the control uses the key.
     private protected virtual bool ProcessKey(KeyEventArgs e)
     {
         if (this.GetPlatformSettings()?.HotkeyConfiguration is not { } shortcuts)

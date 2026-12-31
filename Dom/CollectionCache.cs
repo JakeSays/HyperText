@@ -4,8 +4,8 @@ using System.Runtime.CompilerServices;
 
 namespace HyperText.Dom;
 
-// Returns the same live collection for each request, so that its last position is still known in a loop such as
-// "for (…) { element.ChildNodes[i] }". A collection lives as long as its node.
+// Returns the same live collection for each request, so that its last position is still known in a
+// loop such as "for (…) { element.ChildNodes[i] }". A collection lives as long as its node.
 internal static class CollectionCache
 {
     // A program that always searches for something new must not fill the memory.

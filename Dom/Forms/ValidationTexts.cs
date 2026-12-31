@@ -15,7 +15,7 @@ internal sealed class ValidationTexts
 
     public string MissingFile { get; set; } = "Choose a file.";
 
-    public string WrongWebAddress { get; set; } = "Enter a web address.";
+    public string WrongUri { get; set; } = "Enter a web address.";
 
     public string WrongMailAddress { get; set; } = "Enter an email address.";
 

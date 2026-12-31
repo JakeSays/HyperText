@@ -5,7 +5,9 @@ using System.Collections.Immutable;
 
 namespace HyperText.Dom;
 
-/// <summary>A live view of an attribute that contains words, such as <c>class</c>. Each word occurs once.</summary>
+/// <summary>
+/// A live view of an attribute that contains words, such as <c>class</c>. Each word occurs once.
+/// </summary>
 public sealed class TokenList : IEnumerable<string>
 {
     private readonly Element _element;
@@ -64,7 +66,9 @@ public sealed class TokenList : IEnumerable<string>
 
     /// <summary>Adds words that are not in the list yet.</summary>
     /// <param name="tokens">The words.</param>
-    /// <exception cref="DomException">One of the words is empty or contains white space.</exception>
+    /// <exception cref="DomException">
+    /// One of the words is empty or contains white space.
+    /// </exception>
     public void Add(params ReadOnlySpan<string> tokens)
     {
         RequireValid(tokens);
@@ -81,7 +85,9 @@ public sealed class TokenList : IEnumerable<string>
 
     /// <summary>Removes words.</summary>
     /// <param name="tokens">The words.</param>
-    /// <exception cref="DomException">One of the words is empty or contains white space.</exception>
+    /// <exception cref="DomException">
+    /// One of the words is empty or contains white space.
+    /// </exception>
     public void Remove(params ReadOnlySpan<string> tokens)
     {
         RequireValid(tokens);
@@ -96,7 +102,9 @@ public sealed class TokenList : IEnumerable<string>
 
     /// <summary>Adds a word, or removes it if it is there.</summary>
     /// <param name="token">The word.</param>
-    /// <param name="isPresent">Whether the word is there at the end, or null for the opposite of now.</param>
+    /// <param name="isPresent">
+    /// Whether the word is there at the end, or null for the opposite of now.
+    /// </param>
     /// <returns>True if the word is there now.</returns>
     /// <exception cref="DomException">The word is empty or contains white space.</exception>
     public bool Toggle(string token, bool? isPresent = null)
@@ -121,7 +129,9 @@ public sealed class TokenList : IEnumerable<string>
     /// <param name="token">The word to replace.</param>
     /// <param name="newToken">The new word.</param>
     /// <returns>False if the first word is not in the list. Nothing changes then.</returns>
-    /// <exception cref="DomException">One of the words is empty or contains white space.</exception>
+    /// <exception cref="DomException">
+    /// One of the words is empty or contains white space.
+    /// </exception>
     public bool Replace(string token, string newToken)
     {
         // The standard checks both words for the first error before it looks for the second one.
@@ -150,7 +160,9 @@ public sealed class TokenList : IEnumerable<string>
     /// <summary>Checks whether a word has a meaning in this attribute.</summary>
     /// <param name="token">The word. Upper and lower case are equal here.</param>
     /// <returns>True if the HTML Standard defines the word.</returns>
-    /// <exception cref="NotSupportedException">The attribute allows any word, as <c>class</c> does.</exception>
+    /// <exception cref="NotSupportedException">
+    /// The attribute allows any word, as <c>class</c> does.
+    /// </exception>
     public bool Supports(string token)
     {
         if (_supportedTokens.IsDefault)
@@ -221,7 +233,8 @@ public sealed class TokenList : IEnumerable<string>
         }
     }
 
-    // As in the standard, the attribute gets its new value even if the words are the same as before.
+    // As in the standard, the attribute gets its new value even if the words are the same as
+    // before.
     private void Change(ImmutableArray<string> tokens)
     {
         if (!tokens.IsEmpty || _element.HasAttribute(_attribute))

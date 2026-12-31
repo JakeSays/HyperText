@@ -2,23 +2,23 @@ using System;
 
 namespace HyperText.Dom;
 
-// What tells the live collections of a node apart.
+// The key of a live collection among all those of a node
 internal readonly struct CollectionKey : IEquatable<CollectionKey>
 {
     private readonly CollectionKind _kind;
     private readonly string? _name;
-    private readonly string? _namespaceAddress;
+    private readonly string? _namespaceUri;
 
-    public CollectionKey(CollectionKind kind, string? name = null, string? namespaceAddress = null)
+    public CollectionKey(CollectionKind kind, string? name = null, string? namespaceUri = null)
     {
         _kind = kind;
         _name = name;
-        _namespaceAddress = namespaceAddress;
+        _namespaceUri = namespaceUri;
     }
 
     public bool Equals(CollectionKey other)
     {
-        return _kind == other._kind && _name == other._name && _namespaceAddress == other._namespaceAddress;
+        return _kind == other._kind && _name == other._name && _namespaceUri == other._namespaceUri;
     }
 
     public override bool Equals(object? other)
@@ -28,6 +28,6 @@ internal readonly struct CollectionKey : IEquatable<CollectionKey>
 
     public override int GetHashCode()
     {
-        return HashCode.Combine(_kind, _name, _namespaceAddress);
+        return HashCode.Combine(_kind, _name, _namespaceUri);
     }
 }

@@ -8,8 +8,9 @@ using System.Numerics;
 
 namespace HyperText.Css.Colors;
 
-// Converts the channels of colors. Most conversions go through the space XYZ with the white "D50". The precision and the order
-// of the operations are those of Chromium, so that the rounded results are the same.
+// Converts the channels of colors. Most conversions go through the space XYZ with the white "D50".
+// The precision and the order of the operations are those of Chromium, so that the rounded results
+// are the same.
 internal static class CssColorConversion
 {
     private const float FullTurn = 360;
@@ -294,7 +295,8 @@ internal static class CssColorConversion
             : (maximum - lightness) / float.Min(lightness, 1 - lightness);
         var hue = FindHue(rgb, minimum, maximum);
 
-        // Colors beyond the range of every screen can have a negative saturation. The opposite hue makes it positive.
+        // Colors beyond the range of every screen can have a negative saturation. The opposite hue
+        // makes it positive.
         if (saturation < 0)
         {
             hue += HalfTurn;

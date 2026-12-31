@@ -4,7 +4,8 @@ using System.Text;
 
 namespace HyperText.Layout.Text;
 
-// Differences between Japanese syllables that the comparison of texts treats like accents, although they make other words.
+// Differences between Japanese syllables that the comparison of texts treats like accents, although
+// they make other words.
 internal static class KanaSounds
 {
     // The marks after a letter that change its sound, for example from "ka" to "ga"
@@ -54,7 +55,8 @@ internal static class KanaSounds
             return "";
         }
 
-        // The normalization fails for texts with incomplete characters, so it only gets the Japanese ones.
+        // The normalization fails for texts with incomplete characters, so it only gets the
+        // Japanese ones.
         var characters = new StringBuilder();
         foreach (var character in text)
         {

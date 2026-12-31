@@ -15,10 +15,12 @@ using HyperText.Style.Formulas;
 
 namespace HyperText.Layout.Formulas;
 
-// Puts the parts of a formula beside each other on the same baseline, with space around the operators.
+// Puts the parts of a formula beside each other on the same baseline, with space around the
+// operators.
 internal sealed class RowLayout : FormulaLayoutAlgorithm
 {
-    // Whether the operators get their space here. If the whole row counts as an operator, the row around it adds the space.
+    // Whether the operators get their space here. If the whole row counts as an operator, the row
+    // around it adds the space.
     private readonly bool _addsSpace;
 
     public RowLayout(LayoutFormula box, ConstraintSpace space, BoxGeometry geometry)
@@ -48,7 +50,8 @@ internal sealed class RowLayout : FormulaLayoutAlgorithm
             width = LayoutUnit.Max(width, offset);
             baseline = LayoutUnit.Max(baseline, item.Ascent);
 
-            // As in Chrome, the margin above a part counts twice for the upper half of the row, and the lower half lacks it.
+            // As in Chrome, the margin above a part counts twice for the upper half of the row, and
+            // the lower half lacks it.
             ascent = LayoutUnit.Max(ascent, item.Ascent + item.Margins.BlockStart);
             descent = LayoutUnit.Max(descent, item.Descent - item.Margins.BlockStart);
         }
@@ -105,7 +108,8 @@ internal sealed class RowLayout : FormulaLayoutAlgorithm
         return size.ClampNegativeToZero();
     }
 
-    // The height that vertical operators in the row grow to, or null if something around the row defines the size of its operators.
+    // The height that vertical operators in the row grow to, or null if something around the row
+    // defines the size of its operators.
     private LineMetrics? FindHeightForOperators()
     {
         if (Space.StretchedHeight is not null || Space.StretchedWidth is not null)

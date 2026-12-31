@@ -2,7 +2,8 @@ using System;
 
 namespace HyperText.Css.Syntax;
 
-// A part of a string. In most cases that is the style sheet itself, so that a token does not need a string of its own.
+// A part of a string. In most cases that is the style sheet itself, so that a token does not need a
+// string of its own.
 internal readonly struct CssText : IEquatable<CssText>
 {
     private readonly string? _source;

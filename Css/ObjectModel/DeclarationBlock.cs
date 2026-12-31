@@ -11,12 +11,14 @@ namespace HyperText.Css.ObjectModel;
 /// <summary>The declarations of a rule or of a <c>style</c> attribute.</summary>
 /// <remarks>
 /// <para>
-/// All values have the form that browsers use: <c>RED</c> becomes <c>red</c>, and <c>margin: 0 0</c> becomes <c>0px</c>. The text in the
-/// document stays as it is until the application changes the value.
+/// All values have the form that browsers use: <c>RED</c> becomes <c>red</c>, and
+/// <c>margin: 0 0</c> becomes <c>0px</c>. The text in the document stays as it is until the
+/// application changes the value.
 /// </para>
 /// <para>
-/// The names can be those of properties such as <c>margin-left</c>, of shorthands such as <c>margin</c>, or of variables such as
-/// <c>--accent</c>. In rules such as <c>@font-face</c>, they are the names of descriptors such as <c>src</c>.
+/// The names can be those of properties such as <c>margin-left</c>, of shorthands such as
+/// <c>margin</c>, or of variables such as <c>--accent</c>. In rules such as <c>@font-face</c>, they
+/// are the names of descriptors such as <c>src</c>.
 /// </para>
 /// </remarks>
 public sealed class DeclarationBlock
@@ -24,8 +26,8 @@ public sealed class DeclarationBlock
     private readonly BlockPlace _place;
 
     /// <summary>
-    /// The valid declarations in the order of the text. If there are several for the same property, the last one counts, unless
-    /// only an earlier one is important.
+    /// The valid declarations in the order of the text. If there are several for the same property,
+    /// the last one counts, unless only an earlier one is important.
     /// </summary>
     public ImmutableArray<Declaration> Declarations
     {
@@ -50,13 +52,14 @@ public sealed class DeclarationBlock
 
     /// <summary>Finds a value.</summary>
     /// <remarks>
-    /// The method also finds <c>margin-left</c> if the block only contains <c>margin</c>, and <c>margin</c> if the block contains all
-    /// four sides.
+    /// The method also finds <c>margin-left</c> if the block only contains <c>margin</c>, and
+    /// <c>margin</c> if the block contains all four sides.
     /// </remarks>
     /// <param name="name">The name of a property, a shorthand, a variable or a descriptor.</param>
     /// <returns>
-    /// The value, or null if the block does not define it. The result is also null for a shorthand that cannot express the values of
-    /// its parts, and for a part of a shorthand that contains <c>var()</c>.
+    /// The value, or null if the block does not define it. The result is also null for a shorthand
+    /// that cannot express the values of its parts, and for a part of a shorthand that contains
+    /// <c>var()</c>.
     /// </returns>
     public string? FindValue(string name)
     {
@@ -66,20 +69,27 @@ public sealed class DeclarationBlock
 
     /// <summary>Finds out whether a value is important.</summary>
     /// <param name="name">The name of a property, a shorthand or a variable.</param>
-    /// <returns>True if the block defines the value with <c>!important</c>. For a shorthand, this must be the case for all parts.</returns>
+    /// <returns>
+    /// True if the block defines the value with <c>!important</c>. For a shorthand, this must be
+    /// the case for all parts.
+    /// </returns>
     public bool IsImportant(string name)
     {
         ArgumentNullException.ThrowIfNull(name);
         return new DeclaredValues(_place.FindDeclarations()).IsImportant(name);
     }
 
-    /// <summary>Sets a value. It replaces all other declarations of the block for the same property.</summary>
+    /// <summary>
+    /// Sets a value. It replaces all other declarations of the block for the same property.
+    /// </summary>
     /// <param name="name">The name of a property, a shorthand, a variable or a descriptor.</param>
     /// <param name="value">The value, for example <c>1px solid red</c>.</param>
-    /// <param name="isImportant">Whether the value has priority over normal ones, as with <c>!important</c>.</param>
+    /// <param name="isImportant">
+    /// Whether the value has priority over normal ones, as with <c>!important</c>.
+    /// </param>
     /// <returns>
-    /// False if the property does not exist, if the value is not valid for it, or if the rule is not in a style sheet anymore. The
-    /// block then stays as it is.
+    /// False if the property does not exist, if the value is not valid for it, or if the rule is
+    /// not in a style sheet anymore. The block then stays as it is.
     /// </returns>
     public bool SetValue(string name, string value, bool isImportant = false)
     {
@@ -90,7 +100,8 @@ public sealed class DeclarationBlock
             return false;
         }
 
-        // The word "!important" in the value itself is not possible, because the parameter would contradict it.
+        // The word "!important" in the value itself is not possible, because the parameter would
+        // contradict it.
         var usedName = CreateName(name);
         if (Parse($"{usedName}: {usedValue}") is not { IsImportant: false } || InsertedText.Contains(usedValue, CssTokenKind.Semicolon))
         {
@@ -109,13 +120,14 @@ public sealed class DeclarationBlock
 
     /// <summary>Removes a value.</summary>
     /// <remarks>
-    /// The other parts of a shorthand stay: after the removal of <c>margin-left</c> from <c>margin: 5px</c>, there are declarations
-    /// for the other three sides.
+    /// The other parts of a shorthand stay: after the removal of <c>margin-left</c> from
+    /// <c>margin: 5px</c>, there are declarations for the other three sides.
     /// </remarks>
     /// <param name="name">The name of a property, a shorthand, a variable or a descriptor.</param>
     /// <returns>
-    /// False if the block does not define the value, if it is a part of a shorthand with <c>var()</c>, or if the rule is not in a style
-    /// sheet anymore. A rule such as <c>@property</c> also needs some of its descriptors.
+    /// False if the block does not define the value, if it is a part of a shorthand with
+    /// <c>var()</c>, or if the rule is not in a style sheet anymore. A rule such as
+    /// <c>@property</c> also needs some of its descriptors.
     /// </returns>
     public bool RemoveValue(string name)
     {

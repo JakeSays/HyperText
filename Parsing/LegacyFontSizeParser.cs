@@ -4,7 +4,8 @@ using HyperText.Dom;
 
 namespace HyperText.Parsing;
 
-// Parses the size attribute of <font> by the rules of the HTML Standard. The result is a step from 1 to 7.
+// Parses the size attribute of <font> by the rules of the HTML Standard. The result is a step from
+// 1 to 7.
 internal static class LegacyFontSizeParser
 {
     private const int MinimumSize = 1;

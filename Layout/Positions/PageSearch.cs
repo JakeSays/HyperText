@@ -9,7 +9,8 @@ using HyperText.Layout.Text;
 
 namespace HyperText.Layout.Positions;
 
-// Searches the visible text of a page. A match can go through several elements, but never from one block to the next.
+// Searches the visible text of a page. A match can go through several elements, but never from one
+// block to the next.
 internal static class PageSearch
 {
     private const char NoBreakSpace = '\u00A0';
@@ -45,8 +46,9 @@ internal static class PageSearch
         return matches;
     }
 
-    // Replaces characters that the keyboard does not have, even if the case matters. The length stays the same. The rules of the system for equal
-    // letters differ here, for example between versions of Windows.
+    // Replaces characters that the keyboard does not have, even if the case matters. The length
+    // stays the same. The rules of the system for equal letters differ here, for example between
+    // versions of Windows.
     private static string Simplify(string text)
     {
         const char LeftSingleQuote = '\u2018';
@@ -65,7 +67,8 @@ internal static class PageSearch
             .Replace(HebrewDoubleQuote, '"');
     }
 
-    // Whether a box around the text cuts it off completely. Many newsletters contain a preview of the message in such a box.
+    // Whether a box around the text cuts it off completely. Many newsletters contain a preview of
+    // the message in such a box.
     private static bool IsClipped(PageText text, LayoutBlock block)
     {
         for (LayoutNode? box = block; box is not null; box = box.Parent ?? text.FindDrawing(box))
@@ -132,7 +135,8 @@ internal static class PageSearch
         return KanaSounds.AreEqual(text.AsSpan(start..last), words);
     }
 
-    // The visible parts of the text. If some are hidden, the list contains the place of each remaining character in the whole text.
+    // The visible parts of the text. If some are hidden, the list contains the place of each
+    // remaining character in the whole text.
     private static string FindVisibleText(InlineContent content, List<int> origins)
     {
         if (!content.Items.Exists(IsHidden))

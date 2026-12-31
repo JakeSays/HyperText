@@ -15,7 +15,8 @@ internal sealed class CssKeywordValue : CssValue
         Keyword = keyword;
     }
 
-    // Two threads can create the same value at the same time, so the keywords have to be compared and not the objects.
+    // Two threads can create the same value at the same time, so the keywords have to be compared
+    // and not the objects.
     public static CssKeywordValue Create(CssValueKeyword keyword)
     {
         return Values[(int)keyword] ??= new CssKeywordValue(keyword);

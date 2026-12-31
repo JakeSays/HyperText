@@ -12,34 +12,39 @@ using HyperText.Parsing;
 namespace HyperText.Controls.Viewer;
 
 /// <summary>
-/// Displays an HTML message. The control uses the width of its container and reports the height that it needs, so it usually is
-/// inside of a <see cref="ScrollViewer" />.
+/// Displays an HTML message. The control uses the width of its container and reports the height
+/// that it needs, so it usually is inside of a <see cref="ScrollViewer" />.
 /// </summary>
 public sealed partial class HtmlViewer : HtmlControl
 {
     /// <summary>
-    /// Displays a message. The work happens in the background, and the previous message stays visible until the new one is ready.
+    /// Displays a message. The work happens in the background, and the previous message stays
+    /// visible until the new one is ready.
     /// </summary>
     /// <param name="markup">The HTML text.</param>
-    /// <param name="address">The address of the message for relative links, or null.</param>
+    /// <param name="uri">The URI of the message for relative links, or null.</param>
     /// <returns>Whether the control displays all of the message.</returns>
-    public Task<LoadOutcome> Load(string markup, string? address = null)
+    public Task<LoadOutcome> Load(string markup, string? uri = null)
     {
-        return LoadDocument(_ => Task.FromResult(new DocumentSource(markup)), address);
+        return LoadDocument(_ => Task.FromResult(new DocumentSource(markup)), uri);
     }
 
     /// <summary>
-    /// Displays a message. The work happens in the background, and the previous message stays visible until the new one is ready.
+    /// Displays a message. The work happens in the background, and the previous message stays
+    /// visible until the new one is ready.
     /// </summary>
-    /// <param name="content">The bytes of the HTML text. They must not change before the control has finished.</param>
-    /// <param name="charset">
-    /// The encoding from the header of the message, or null. If it is missing, the text itself decides.
+    /// <param name="content">
+    /// The bytes of the HTML text. They must not change before the control has finished.
     /// </param>
-    /// <param name="address">The address of the message for relative links, or null.</param>
+    /// <param name="encoding">
+    /// The encoding from the header of the message, or null. If it is missing, the text itself
+    /// decides.
+    /// </param>
+    /// <param name="uri">The URI of the message for relative links, or null.</param>
     /// <returns>Whether the control displays all of the message.</returns>
-    public Task<LoadOutcome> Load(ReadOnlyMemory<byte> content, string? charset, string? address = null)
+    public Task<LoadOutcome> Load(ReadOnlyMemory<byte> content, string? encoding, string? uri = null)
     {
-        return LoadDocument(_ => Task.Run(() => new DocumentSource(HtmlDecoder.Decode(content.Span, charset))), address);
+        return LoadDocument(_ => Task.Run(() => new DocumentSource(HtmlDecoder.Decode(content.Span, encoding))), uri);
     }
 
     /// <summary>Removes the current message, and stops the preparation of another one.</summary>
@@ -87,7 +92,8 @@ public sealed partial class HtmlViewer : HtmlControl
 
             if (e.Key is Key.Space)
             {
-                // Within a word, the space arrives later as text. In all other cases, it must not scroll the message.
+                // Within a word, the space arrives later as text. In all other cases, it must not
+                // scroll the message.
                 return !_typeAhead.IsActive;
             }
         }

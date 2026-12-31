@@ -6,7 +6,8 @@ using System.Linq;
 
 namespace HyperText.Benchmarks;
 
-// The times of the same stages for many messages. A few messages are much slower than all others, so the average alone would not tell much.
+// The times of the same stages for many messages. A few messages are much slower than all others,
+// so the average alone would not be enough.
 internal sealed class TimeTable
 {
     private readonly Dictionary<string, List<double>> _times = [];

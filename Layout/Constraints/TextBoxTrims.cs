@@ -12,7 +12,8 @@ internal enum TextBoxTrims : byte
     Start = 1,
     End = 1 << 1,
 
-    // The start of the first line after a break between columns, and the end of the last one before it
+    // The start of the first line after a break between columns, and the end of the last one before
+    // it
     ColumnStart = 1 << 2,
     ColumnEnd = 1 << 3,
 

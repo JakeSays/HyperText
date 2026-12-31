@@ -149,6 +149,9 @@ internal sealed class MainWindow : Window
         var placeholderBox = new CheckBox { Content = "Placeholders", IsChecked = true };
         ToolTip.SetTip(placeholderBox, "Show a frame in place of images that are not downloaded");
         placeholderBox.IsCheckedChanged += (_, _) => _viewer.ShowImagePlaceholders = placeholderBox.IsChecked is true;
+        var cursorBox = new CheckBox { Content = "Cursors", IsChecked = true };
+        ToolTip.SetTip(cursorBox, "Let messages replace the mouse pointer by an image, or hide it");
+        cursorBox.IsCheckedChanged += (_, _) => _viewer.UseCustomCursors = cursorBox.IsChecked is true;
         var formBox = new CheckBox { Content = "Forms" };
         ToolTip.SetTip(formBox, "Fill out the forms in messages");
         formBox.IsCheckedChanged += (_, _) => _viewer.InputEnabled = formBox.IsChecked is true;
@@ -177,6 +180,7 @@ internal sealed class MainWindow : Window
                 animationBox,
                 loopBox,
                 placeholderBox,
+                cursorBox,
                 formBox,
                 settingsButton,
                 _chromeButton,
@@ -383,7 +387,7 @@ internal sealed class MainWindow : Window
         _editButton.IsEnabled = true;
         _printButton.IsEnabled = true;
         var start = TimeProvider.System.GetTimestamp();
-        var outcome = await _viewer.Load(message.Markup, message.Address);
+        var outcome = await _viewer.Load(message.Markup, message.Uri);
         if (outcome is LoadOutcome.Canceled || _message != message)
         {
             return;
@@ -467,7 +471,8 @@ internal sealed class MainWindow : Window
         }
     }
 
-    // Opens the current message in the editor, with the same permission for files from the internet.
+    // Opens the current message in the editor, with the same permission for files from the
+    // internet.
     private async Task OpenEditor(EditorPurpose purpose)
     {
         if (_message is not null && _resources is not null)
@@ -512,15 +517,16 @@ internal sealed class MainWindow : Window
         }
     }
 
-    // The application only displays the address. A mail program would display a question, or open the address in the browser.
+    // The application only displays the URI. A mail program would display a question, or open the
+    // URI in the browser.
     private void OnLinkActivated(object? sender, LinkEventArgs e)
     {
-        _status.Text = $"Link: {e.Address}";
+        _status.Text = $"Link: {e.Uri}";
     }
 
     // The data does not go anywhere.
     private void OnFormSubmitted(object? sender, FormSubmittedEventArgs e)
     {
-        _status.Text = $"Form: {e.Submission.Address.Href}";
+        _status.Text = $"Form: {e.Submission.Uri.Href}";
     }
 }

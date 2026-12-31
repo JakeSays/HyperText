@@ -6,8 +6,9 @@ using HyperText.Layout.Geometry;
 
 namespace HyperText.Layout.Inline;
 
-// The lines of a block in columns. Each attempt to find the right height of the columns needs another layout of the block, and nested columns multiply these
-// attempts. A line of text stays the same in all of them.
+// The lines of a block in columns. Each attempt to find the right height of the columns needs
+// another layout of the block, and nested columns multiply these attempts. A line of text stays the
+// same in all of them.
 internal sealed class LineCache
 {
     private readonly Dictionary<InlinePosition, KnownLine> _lines = [];

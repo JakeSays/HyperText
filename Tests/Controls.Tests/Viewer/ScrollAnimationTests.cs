@@ -68,7 +68,8 @@ public sealed class ScrollAnimationTests
         });
     }
 
-    // The height above the visible part changes, but a correction of the scroll position would move the animation again.
+    // The height above the visible part changes, but a correction of the scroll position would move
+    // the animation again.
     [Fact]
     public Task AnimationDoesNotChangeScrollPosition()
     {

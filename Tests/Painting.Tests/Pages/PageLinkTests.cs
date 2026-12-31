@@ -3,9 +3,10 @@ using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Text;
+using HyperText.Fonts;
+using HyperText.Fonts.Glyphs;
 using HyperText.Layout.Pagination;
 using HyperText.Painting.Display;
-using HyperText.Painting.Fonts;
 using HyperText.Painting.Pages;
 using HyperText.Painting.Skia;
 using HyperText.Parsing;
@@ -72,7 +73,8 @@ public sealed class PageLinkTests
         Assert.Contains("/Dests", text);
     }
 
-    // The characters that lack a glyph of their own belong to the one before them, but those that nobody can see are missing.
+    // The characters that lack a glyph of their own belong to the one before them, but those that
+    // nobody can see are missing.
     [Theory]
     [InlineData("abc", false, "abc")]
     [InlineData("añ😀b", false, "añ😀b")]
@@ -113,7 +115,7 @@ public sealed class PageLinkTests
         var mark = link.IsInner
             ? "#"
             : "";
-        return string.Create(CultureInfo.InvariantCulture, $"{mark}{link.Address} {area.Left},{area.Top} {area.Right},{area.Bottom}");
+        return string.Create(CultureInfo.InvariantCulture, $"{mark}{link.Uri} {area.Left},{area.Top} {area.Right},{area.Bottom}");
     }
 
     private static ImmutableArray<PrintedPage> Print(string html)
@@ -123,7 +125,7 @@ public sealed class PageLinkTests
         var document = new HtmlParser(new HtmlParserOptions())
             .ParseDocument("<!DOCTYPE html>" + StyleSheet + html, cancellationToken)
             .Document;
-        document.Address = "about:blank";
+        document.Uri = "about:blank";
         var settings = new PaperSettings(new PageDefaults(PageSize, PageSize, 0, 0, 0, 0, false));
         var environment = new StyleEnvironment(DocumentPaginator.CreateMedia(settings), fonts: PageRenderer.CreateMeasurer());
         using var renderer = new PageRenderer(document, environment);

@@ -2,8 +2,9 @@ using HyperText.Dom.Elements;
 
 namespace HyperText.Dom;
 
-// The creation of copies and parsed markup is not reported, because nobody can observe them yet. But a slot also reports the
-// nodes that it had from the start, in the order in which a browser inserts the nodes one after another.
+// The creation of copies and parsed markup is not reported, because nobody can observe them yet.
+// But a slot also reports the nodes that it had from the start, in the order in which a browser
+// inserts the nodes one after another.
 internal static class NewSlots
 {
     // A copy gets its children first and its shadow tree after that.

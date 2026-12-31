@@ -3,8 +3,9 @@ using System.Collections.Generic;
 
 namespace HyperText.Layout.Text;
 
-// Finds the direction of each character in a text with several directions, after the Unicode Standard Annex #9. The result is a
-// level for each character: even levels are from left to right, and odd ones from right to left.
+// Finds the direction of each character in a text with several directions, after the Unicode
+// Standard Annex #9. The result is a level for each character: even levels are from left to right,
+// and odd ones from right to left.
 internal sealed class BidiAlgorithm
 {
     private const int MaximumDepth = 125;
@@ -15,13 +16,14 @@ internal sealed class BidiAlgorithm
 
     private readonly string _text;
 
-    // The classes of the characters, and the same after the rules changed them. The second half of a pair has the class of the
-    // first one, but the rules skip it.
+    // The classes of the characters, and the same after the rules changed them. The second half of
+    // a pair has the class of the first one, but the rules skip it.
     private readonly BidiClass[] _originalClasses;
     private readonly BidiClass[] _classes;
     private readonly byte[] _levels;
 
-    // The levels before the letters changed them. The start and the end of a sequence depend on these.
+    // The levels before the letters changed them. The start and the end of a sequence depend on
+    // these.
     private readonly byte[] _explicitLevels;
 
     private BidiAlgorithm(string text)
@@ -67,7 +69,8 @@ internal sealed class BidiAlgorithm
         return algorithm._levels;
     }
 
-    // Whether nothing in the text is from right to left. Marks for embedded text from left to right do not count.
+    // Whether nothing in the text is from right to left. Marks for embedded text from left to right
+    // do not count.
     public static bool IsLeftToRight(string text)
     {
         var hasArabicNumber = false;
@@ -100,7 +103,8 @@ internal sealed class BidiAlgorithm
         return new BidiAlgorithm(text[start..end]).IsFirstLetterRightToLeft(0, end - start);
     }
 
-    // Finds the order from the left to the right for parts of a line with the given levels. This is the rule L2 of the annex.
+    // Finds the order from the left to the right for parts of a line with the given levels. This is
+    // the rule L2 of the annex.
     public static int[] FindVisualOrder(ReadOnlySpan<byte> levels)
     {
         var order = new int[levels.Length];
@@ -208,8 +212,8 @@ internal sealed class BidiAlgorithm
 
         ResetSpaces(start, end, baseLevel);
 
-        // Characters that the rules skipped have the level of the one after them. The standard leaves this open, and browsers
-        // do the same.
+        // Characters that the rules skipped have the level of the one after them. The standard
+        // leaves this open, and browsers do the same.
         var level = baseLevel;
         for (var i = end - 1; i >= start; i--)
         {
@@ -365,7 +369,8 @@ internal sealed class BidiAlgorithm
         }
     }
 
-    // The rule X10: Characters of the same level form a sequence, even if an isolate interrupts them.
+    // The rule X10: Characters of the same level form a sequence, even if an isolate interrupts
+    // them.
     private List<List<int>> FindSequences(int start, int end)
     {
         var sequences = new List<List<int>>();
@@ -595,7 +600,8 @@ internal sealed class BidiAlgorithm
                 continue;
             }
 
-            // Only text in the other direction is between the brackets, so the text before them decides.
+            // Only text in the other direction is between the brackets, so the text before them
+            // decides.
             var context = startClass;
             for (var i = pair.Start - 1; i >= 0; i--)
             {
@@ -681,7 +687,8 @@ internal sealed class BidiAlgorithm
         };
     }
 
-    // The rules N1 and N2: Neutral characters have the direction of their neighbors, or that of the embedding.
+    // The rules N1 and N2: Neutral characters have the direction of their neighbors, or that of the
+    // embedding.
     private void ResolveNeutralClasses(List<int> sequence, BidiClass startClass, BidiClass endClass, BidiClass direction)
     {
         var i = 0;
@@ -715,7 +722,8 @@ internal sealed class BidiAlgorithm
         }
     }
 
-    // The rule L1: Spaces before a tab and at the end of the paragraph have the direction of the paragraph.
+    // The rule L1: Spaces before a tab and at the end of the paragraph have the direction of the
+    // paragraph.
     private void ResetSpaces(int start, int end, byte baseLevel)
     {
         var isAtEnd = true;

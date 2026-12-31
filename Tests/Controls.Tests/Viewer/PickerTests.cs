@@ -14,7 +14,8 @@ using InputElement = HyperText.Dom.Elements.InputElement;
 
 namespace HyperText.Controls.Tests.Viewer;
 
-// Choosing files and colors. The dialog box for files belongs to the system, so the tests start with its result.
+// Choosing files and colors. The dialog box for files belongs to the system, so the tests start
+// with its result.
 public sealed class PickerTests
 {
     [Fact]

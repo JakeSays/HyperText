@@ -42,7 +42,8 @@ public partial class HtmlEditor
     // The dictionaries, or null if they are not loaded yet or if the user has turned this off
     private SpellChecker? _checker;
 
-    // Counts the changes of the settings, because the dictionaries for the last one can arrive before those of an earlier one.
+    // Counts the changes of the settings, because the dictionaries for the last one can arrive
+    // before those of an earlier one.
     private int _checkerNumber;
 
     // The words for a certain state of the message and of the dictionaries
@@ -51,13 +52,14 @@ public partial class HtmlEditor
     private long _misspellingChangeCount = -1;
     private int _misspellingVersion;
 
-    // Whether the user is typing the word with the caret. It would be annoying to see it marked before it is complete.
+    // Whether the user is typing the word with the caret. It would be annoying to see it marked
+    // before it is complete.
     private bool _isTypingWord;
     private DispatcherTimer? _typingTimer;
 
     /// <summary>
-    /// Whether the control marks misspelled words. This is the default. Preformatted text is not checked, and neither are quotes and the signature
-    /// in an <see cref="EmailEditor" />.
+    /// Whether the control marks misspelled words. This is the default. Preformatted text is not
+    /// checked, and neither are quotes and the signature in an <see cref="EmailEditor" />.
     /// </summary>
     public bool CheckSpelling
     {
@@ -66,8 +68,9 @@ public partial class HtmlEditor
     }
 
     /// <summary>
-    /// The languages of the user, for example <c>en-US</c>. A word is correct if any of them contains it. If the list is empty, the
-    /// language of the system applies. If all of the languages lack a dictionary, the control does not mark anything.
+    /// The languages of the user, for example <c>en-US</c>. A word is correct if any of them
+    /// contains it. If the list is empty, the language of the system applies. If all of the
+    /// languages lack a dictionary, the control does not mark anything.
     /// </summary>
     public ImmutableArray<string> SpellingLanguages
     {
@@ -76,8 +79,9 @@ public partial class HtmlEditor
     }
 
     /// <summary>
-    /// The folders with dictionaries in the format of Hunspell, whose files end with <c>.aff</c> and <c>.dic</c>. The control itself only
-    /// contains the one for US English. On Linux and macOS, it also finds those of the system.
+    /// The folders with dictionaries in the format of Hunspell, whose files end with <c>.aff</c>
+    /// and <c>.dic</c>. The control itself only contains the one for US English. On Linux and
+    /// macOS, it also finds those of the system.
     /// </summary>
     public ImmutableArray<string> DictionaryFolders
     {
@@ -86,8 +90,8 @@ public partial class HtmlEditor
     }
 
     /// <summary>
-    /// The text file with the words that the user has added, or null to keep such words only until the message is closed. Usually, this is
-    /// a file in the folder for application data.
+    /// The text file with the words that the user has added, or null to keep such words only until
+    /// the message is closed. Usually, this is a file in the folder for application data.
     /// </summary>
     public string? PersonalDictionaryPath
     {
@@ -95,7 +99,9 @@ public partial class HtmlEditor
         set => SetValue(PersonalDictionaryPathProperty, value);
     }
 
-    /// <summary>Finds the languages with a dictionary, for example for a menu of the host.</summary>
+    /// <summary>
+    /// Finds the languages with a dictionary, for example for a menu of the host.
+    /// </summary>
     /// <returns>The languages, such as <c>en-US</c>.</returns>
     public ImmutableArray<string> FindSpellingLanguages()
     {
@@ -203,7 +209,8 @@ public partial class HtmlEditor
         }
     }
 
-    // Adds better words for the one with the caret. The result is this word, or null if it is right.
+    // Adds better words for the one with the caret. The result is this word, or null if it is
+    // right.
     private async Task<string?> AddSpellingEntries(MenuBuilder menu)
     {
         if (_editor is not { Session: { HasSelection: true } session } editor || _checker is not { } checker)

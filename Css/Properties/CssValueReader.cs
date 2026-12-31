@@ -11,8 +11,9 @@ namespace HyperText.Css.Properties;
 
 // Reads the values of properties. One object reads all values of a style sheet.
 //
-// Each method starts at the next token. It returns null if the value does not start there, and then the stream is at the
-// same place as before, unless a comment says otherwise. After a value, the stream is behind the white space.
+// Each method starts at the next token. It returns null if the value does not start there, and then
+// the stream is at the same place as before, unless a comment says otherwise. After a value, the
+// stream is behind the white space.
 internal sealed partial class CssValueReader
 {
     private readonly CssTokenStream _stream;
@@ -22,7 +23,8 @@ internal sealed partial class CssValueReader
     // The property that stands for the current one, if there is one.
     private CssPropertyId? _shorthand;
 
-    // Whether the source has an old name of the property, such as "-webkit-transform". Some also support old values.
+    // Whether the source has an old name of the property, such as "-webkit-transform". Some also
+    // support old values.
     private bool _isAlias;
 
     // The name for values of "random()" that belong to the property.
@@ -52,7 +54,8 @@ internal sealed partial class CssValueReader
         RandomCount = 0;
     }
 
-    // Reads the value of a property that is not a shorthand, or of one part of the current shorthand.
+    // Reads the value of a property that is not a shorthand, or of one part of the current
+    // shorthand.
     public CssValue? ReadLonghand(CssPropertyId property)
     {
         if (PeekKeyword() is { } keyword && CssPropertyKeywords.IsValid(property, keyword))
@@ -120,7 +123,8 @@ internal sealed partial class CssValueReader
         return true;
     }
 
-    // A name that the author chose. It can be any word except the few with a meaning in every property.
+    // A name that the author chose. It can be any word except the few with a meaning in every
+    // property.
     public CssIdentifierValue? ReadIdentifier()
     {
         return CssIdentifierRules.IsCustom(_stream.Peek())
@@ -144,7 +148,8 @@ internal sealed partial class CssValueReader
             : null;
     }
 
-    // Reads the arguments of the function that starts with the next token. Nothing else can follow them.
+    // Reads the arguments of the function that starts with the next token. Nothing else can follow
+    // them.
     private TResult? ReadFunction<TResult>(Func<TResult?> readArguments)
         where TResult : class
     {

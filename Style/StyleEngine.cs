@@ -26,7 +26,8 @@ using HyperText.Style.Values;
 
 namespace HyperText.Style;
 
-// Computes the style of every element of a document, and does it again for the elements that a change can affect.
+// Computes the style of every element of a document, and does it again for the elements that a
+// change can affect.
 internal sealed class StyleEngine : IDisposable
 {
     // A check for each element would cost more time than it saves.
@@ -64,7 +65,8 @@ internal sealed class StyleEngine : IDisposable
     // The animations and transitions of the document
     private readonly AnimationStore _animations;
 
-    // The styles at the start of the current frame, for elements that can get several styles in it. The reason are styles that depend on the layout.
+    // The styles at the start of the current frame, for elements that can get several styles in it.
+    // The reason are styles that depend on the layout.
     private readonly Dictionary<Element, ElementStyle?> _earlierStyles = [];
     private bool _isInFrame;
 
@@ -114,7 +116,8 @@ internal sealed class StyleEngine : IDisposable
     // Whether an update would compute new styles because of a change of the document or of a state.
     public bool HasPendingChanges => _invalidator.HasMarks;
 
-    // Whether the mouse presses the arrow that increases a number, or else whether it points at this arrow.
+    // Whether the mouse presses the arrow that increases a number, or else whether it points at
+    // this arrow.
     public bool IsAtIncrease => (_states.Active ?? _states.Hovered) is { IsAtIncrease: true };
 
     // What the selectors of the document depend on
@@ -152,7 +155,8 @@ internal sealed class StyleEngine : IDisposable
         _document.RemoveObserver(_invalidator);
     }
 
-    // All style sheets of the document that are available, whether they apply on the current device or not
+    // All style sheets of the document that are available, whether they apply on the current device
+    // or not
     public List<DocumentSheet> FindSheets()
     {
         EnsureRules();
@@ -167,7 +171,8 @@ internal sealed class StyleEngine : IDisposable
         return _rules!.HasOtherResult(new MediaEvaluator(_environment.WithMedia(media, _environment.Zoom)));
     }
 
-    // Replaces the style sheet of the host, or removes it if the text is null. The document has more weight, except for important rules.
+    // Replaces the style sheet of the host, or removes it if the text is null. The document has
+    // more weight, except for important rules.
     public void ChangeUserSheet(string? text)
     {
         _userSheet = text is null
@@ -176,14 +181,25 @@ internal sealed class StyleEngine : IDisposable
         InvalidateSheets();
     }
 
-    // Adds the content of a style sheet that the document refers to. The text is null if the host could not load it.
-    public void AddExternalSheet(string address, string? text)
+    // Adds the content of a style sheet that the document refers to. The text is null if the host
+    // could not load it.
+    public void AddExternalSheet(string uri, string? text)
     {
-        ExternalSheets.Add(address, text);
+        ExternalSheets.Add(uri, text);
         InvalidateSheets();
     }
 
-    // Changes the size of the window or a setting of the user. Most changes of the size do not affect any style.
+    // Requests all style sheets again that the host could not load.
+    public void ForgetFailedSheets()
+    {
+        if (ExternalSheets.ForgetFailures())
+        {
+            InvalidateSheets();
+        }
+    }
+
+    // Changes the size of the window or a setting of the user. Most changes of the size do not
+    // affect any style.
     public void ChangeEnvironment(StyleEnvironment environment)
     {
         var hasOtherSize = environment.Media.ViewportWidth != _environment.Media.ViewportWidth
@@ -217,7 +233,8 @@ internal sealed class StyleEngine : IDisposable
         }
     }
 
-    // Changes what the mouse points at, and what it presses. The result tells whether the theme draws a form field in another way now.
+    // Changes what the mouse points at, and what it presses. The result is true if the theme draws
+    // a form field in another way now.
     public bool ChangePointerTargets(PointerTarget? hovered, PointerTarget? active)
     {
         var hasNewLook = false;
@@ -270,7 +287,8 @@ internal sealed class StyleEngine : IDisposable
         return hasNewLook;
     }
 
-    // Whether the mouse points at an element, at its label, or at a part of a form field if there is a name.
+    // Whether the mouse points at an element, at its label, or at a part of a form field if there
+    // is a name.
     public bool IsHovered(Element element, string? part = null)
     {
         return _states.IsHovered(element, part);
@@ -281,7 +299,8 @@ internal sealed class StyleEngine : IDisposable
         return _states.IsActive(element, part);
     }
 
-    // Changes the option that the arrow keys have gone to in a list with several choices. It is null while the keys choose options as usual.
+    // Changes the option that the arrow keys have gone to in a list with several choices. It is
+    // null while the keys choose options as usual.
     public void ChangeCurrentOption(Element? option)
     {
         if (option == _states.CurrentOption)
@@ -302,7 +321,8 @@ internal sealed class StyleEngine : IDisposable
         _states.CurrentOption = option;
     }
 
-    // Changes the part of a field that has the focus, for example the month of a date. Both arguments are null if the focus is somewhere else.
+    // Changes the part of a field that has the focus, for example the month of a date. Both
+    // arguments are null if the focus is somewhere else.
     public void ChangeFocusedPart(Element? field, string? name)
     {
         StyleTarget? part = field is null || name is null
@@ -326,7 +346,8 @@ internal sealed class StyleEngine : IDisposable
         _states.FocusedFieldPart = part;
     }
 
-    // Changes the element that ":target" matches. The last link to a place in the document has led to this element. It is null if there is none.
+    // Changes the element that ":target" matches. The last link to a place in the document has led
+    // to this element. It is null if there is none.
     public void ChangeTarget(Element? target)
     {
         var isUnchanged = target is null
@@ -363,7 +384,8 @@ internal sealed class StyleEngine : IDisposable
         return _states.FindPart(target);
     }
 
-    // Changes the states of a scroll button or mark that are in the mask. For a link that is a mark, the target is an element. The result tells whether other styles are necessary.
+    // Changes the states of a scroll button or mark that are in the mask. For a link that is a
+    // mark, the target is an element. The result is true if other styles are necessary.
     public bool ChangePartState(StyleTarget target, PartState mask, PartState state)
     {
         if (!_states.ChangePart(target, mask, state) || !HasSelectorFor(mask))
@@ -375,8 +397,9 @@ internal sealed class StyleEngine : IDisposable
         return true;
     }
 
-    // Changes the scroll button or mark that the mouse points at, the group around the mouse, and the button or mark that the mouse presses.
-    // The result tells whether the theme can draw a button in another way now.
+    // Changes the scroll button or mark that the mouse points at, the group around the mouse, and
+    // the button or mark that the mouse presses. The result is true if the theme can draw a button
+    // in another way now.
     public bool ChangePointerParts(StyleTarget? hoveredPart, StyleTarget? hoveredGroup, StyleTarget? activePart)
     {
         var hasNewLook = (hoveredPart != _states.HoveredPart && (IsButton(hoveredPart) || IsButton(_states.HoveredPart)))
@@ -395,7 +418,8 @@ internal sealed class StyleEngine : IDisposable
         }
     }
 
-    // Changes the scroll button or mark with the focus, or removes the focus from it. The result tells whether this is another one than before.
+    // Changes the scroll button or mark with the focus, or removes the focus from it. The result is
+    // true if this is another one than before.
     public bool ChangePartFocus(PartFocus? focus)
     {
         const PartState Mask = PartState.Focused | PartState.FocusVisible;
@@ -437,7 +461,8 @@ internal sealed class StyleEngine : IDisposable
         return true;
     }
 
-    // Tells the engine how many columns an element has. The result tells whether other styles are necessary.
+    // Changes the number of columns of an element. The result is true if other styles are
+    // necessary.
     public bool ChangeColumnCount(Element element, int count)
     {
         if (!_states.ChangeColumnCount(element, count))
@@ -459,12 +484,14 @@ internal sealed class StyleEngine : IDisposable
         _dependsOnViewport = false;
         _invalidator.MarkAll();
 
-        // A browser waits for style sheets before it displays a page, so they do not change anything step by step.
+        // A browser waits for style sheets before it displays a page, so they do not change
+        // anything step by step.
         _animations.AllowsTransitions = false;
     }
 
-    // Changes the clock of the animations, which returns the seconds since the start of the page. If the clock is null, all of them are finished from
-    // the start. The number is the largest one of repetitions, or null if the style sheet decides.
+    // Changes the clock of the animations, which returns the seconds since the start of the page.
+    // If the clock is null, all of them are finished from the start. The number is the largest one
+    // of repetitions, or null if the style sheet decides.
     public void ChangeClock(Func<double>? clock, int? maximumIterationCount)
     {
         var isUnchanged = (clock is null) == (_animations.Clock is null) && maximumIterationCount == _animations.MaximumIterationCount;
@@ -476,14 +503,16 @@ internal sealed class StyleEngine : IDisposable
         }
     }
 
-    // Starts all animations from the beginning. The caller has to reset the clock before the next update.
+    // Starts all animations from the beginning. The caller has to reset the clock before the next
+    // update.
     public void RestartAnimations()
     {
         _animations.Clear();
         _invalidator.MarkAll();
     }
 
-    // All updates until the end of the frame belong to the same picture of the page. There are several of them if styles depend on the layout.
+    // All updates until the end of the frame belong to the same picture of the page. There are
+    // several of them if styles depend on the layout.
     public void StartFrame()
     {
         _isInFrame = true;
@@ -498,7 +527,8 @@ internal sealed class StyleEngine : IDisposable
         _animations.AllowsTransitions = true;
     }
 
-    // Stores the sizes of the containers after a layout. The result tells whether other styles are necessary because of them.
+    // Stores the sizes of the containers after a layout. The result is true if other styles are
+    // necessary because of them.
     public bool UpdateContainers(Dictionary<Element, ContainerSize> sizes)
     {
         var elements = _containers.Update(sizes);
@@ -510,8 +540,8 @@ internal sealed class StyleEngine : IDisposable
         return elements.Count > 0;
     }
 
-    // Tells the engine about the place that the layout found for an absolute box. The result tells whether styles of children depend on it, so that another layout is
-    // necessary.
+    // Stores the place that the layout found for an absolute box. The result is true if styles of
+    // children depend on it, so that another layout is necessary.
     public bool ChangePosition(Element element, ComputedStyle style)
     {
         if (element.RenderingData is not ElementStyle elementStyle)
@@ -544,7 +574,8 @@ internal sealed class StyleEngine : IDisposable
         _collector?.ReadLinkColors(_document.Body);
     }
 
-    // Styles everything that is new or that a change can affect. The result is the strongest effect of all changes.
+    // Styles everything that is new or that a change can affect. The result is the strongest effect
+    // of all changes.
     public StyleChange Update(CancellationToken cancellationToken = default)
     {
         UpdateStyles(cancellationToken);
@@ -587,8 +618,9 @@ internal sealed class StyleEngine : IDisposable
         return (ElementStyle)element.RenderingData!;
     }
 
-    // The style of an element that inherits from another style than that of its parent. SVG displays copies of elements in other places for
-    // the element "use", and the first line of a block can have a style of its own. The selectors still relate to the original place.
+    // The style of an element that inherits from another style than that of its parent. SVG
+    // displays copies of elements in other places for the element "use", and the first line of a
+    // block can have a style of its own. The selectors still relate to the original place.
     public ComputedStyle GetCopyStyle(Element element, ComputedStyle parent)
     {
         GetStyle(element);
@@ -596,8 +628,8 @@ internal sealed class StyleEngine : IDisposable
         return ComputeStyle(element, parent, parent, FindRootStyle(), _animations.FindEffects(new StyleTarget(element)));
     }
 
-    // The same for a part such as "::before". The owner is the part around it, or null. The result is null if the style sheets do not contain anything for this
-    // part.
+    // The same for a part such as "::before". The owner is the part around it, or null. The result
+    // is null if the style sheets do not contain anything for this part.
     public ComputedStyle? FindPartStyle(Element element, CssPseudoElement pseudoElement, ComputedStyle parent, CssPseudoElement? owner = null)
     {
         GetStyle(element);
@@ -611,8 +643,8 @@ internal sealed class StyleEngine : IDisposable
         return ComputePartStyle(element, part, parent, parent, FindRootStyle() ?? parent, effects).Style;
     }
 
-    // The style for a part of a scroll bar in the current state, or for the corner between two scroll bars. The result is null if the style sheets do not contain
-    // anything for it.
+    // The style for a part of a scroll bar in the current state, or for the corner between two
+    // scroll bars. The result is null if the style sheets do not contain anything for it.
     public ComputedStyle? FindScrollbarStyle(
         Element element,
         CssPseudoElement pseudoElement,
@@ -628,8 +660,9 @@ internal sealed class StyleEngine : IDisposable
             : null;
     }
 
-    // The style of an absolute box with the lengths that depend on the places of anchors. The part is null for the element itself, and the fallback is null for the
-    // first position. The result is null if the rule for another position is missing.
+    // The style of an absolute box with the lengths that depend on the places of anchors. The part
+    // is null for the element itself, and the fallback is null for the first position. The result
+    // is null if the rule for another position is missing.
     public ComputedStyle? FindPositionStyle(Element element, CssPseudoElement? part, AnchorSource anchors, PositionFallback? fallback)
     {
         var elementStyle = GetStyle(element);
@@ -684,8 +717,8 @@ internal sealed class StyleEngine : IDisposable
         return new ComputedStyle(builder);
     }
 
-    // Uses the properties of another style that belong to a position, as far as they differ from those of the element. The first style is a copy of that of the element
-    // with some changes.
+    // Uses the properties of another style that belong to a position, as far as they differ from
+    // those of the element. The first style is a copy of that of the element with some changes.
     public ComputedStyle ReplacePosition(ComputedStyle style, ComputedStyle elementStyle, ComputedStyle position)
     {
         var builder = new StyleBuilder(_environment, null, style, style, null, _parserContext.IsQuirksMode);
@@ -701,7 +734,8 @@ internal sealed class StyleEngine : IDisposable
         return new ComputedStyle(builder);
     }
 
-    // How an element looks if the user selects it, or null if the document does not define anything. The parent is the same for the element around it.
+    // How an element looks if the user selects it, or null if the document does not define
+    // anything. The parent is the same for the element around it.
     public SelectionStyle? FindSelectionStyle(Element element, SelectionStyle? parent)
     {
         if (GetStyle(element).FindPseudoElement(CssPseudoElement.Selection) is not { } style)
@@ -738,8 +772,9 @@ internal sealed class StyleEngine : IDisposable
         return new ComputedStyle(builder);
     }
 
-    // Reads the length of an attribute that is not a property as well, such as "x1" of a line. The result is null if the text is
-    // not valid. As in the style itself, one CSS pixel can have several pixels.
+    // Reads the length of an attribute that is not a property as well, such as "x1" of a line. The
+    // result is null if the text is not valid. As in the style itself, one CSS pixel can have
+    // several pixels.
     public StyleLength? ReadSvgLength(Element element, ComputedStyle style, string text)
     {
         var declarations = new DeclarationBuilder();
@@ -756,7 +791,8 @@ internal sealed class StyleEngine : IDisposable
             : StyleLength.Create(value);
     }
 
-    // The styles of printed pages. The document has a root element. Units such as "vw" relate to the paper there.
+    // The styles of printed pages. The document has a root element. Units such as "vw" relate to
+    // the paper there.
     public PageStyles CreatePageStyles(PageDefaults defaults)
     {
         var root = _document.DocumentElement!;
@@ -774,15 +810,16 @@ internal sealed class StyleEngine : IDisposable
         return new PageStyles(defaults, rules, documentRules, cascade, root, rootStyle);
     }
 
-    // The declarations from the style sheets and the "style" attribute that decide about the look of an element, one for each
-    // property. Attributes such as "bgcolor" only count on request.
+    // The declarations from the style sheets and the "style" attribute that decide about the look
+    // of an element, one for each property. Attributes such as "bgcolor" only count on request.
     public List<CssDeclaration> FindDeclarations(Element element, bool includesAttributes = false)
     {
         RunCascade(element);
         return _cascade!.FindDocumentDeclarations(includesAttributes);
     }
 
-    // Whether a style sheet or the "style" attribute defines a property of an element. The value can still be the usual one.
+    // Whether a style sheet or the "style" attribute defines a property of an element. The value
+    // can still be the usual one.
     public bool HasDeclaration(Element element, CssPropertyId property)
     {
         RunCascade(element);
@@ -797,7 +834,8 @@ internal sealed class StyleEngine : IDisposable
         return _collector.ElementBlocks.Exists(static block => block.Origin is StyleOrigin.Author && block.Layer != MatchedBlock.InlineLayer);
     }
 
-    // The same for a part such as "::before". The list is empty if the style sheets do not contain anything for this part.
+    // The same for a part such as "::before". The list is empty if the style sheets do not contain
+    // anything for this part.
     public List<CssDeclaration> FindDeclarations(Element element, CssPseudoElement pseudoElement)
     {
         var style = GetStyle(element).Style;
@@ -811,8 +849,9 @@ internal sealed class StyleEngine : IDisposable
         return _cascade.FindDocumentDeclarations(false);
     }
 
-    // Replaces a value that has another meaning in another document, for example because it contains the unit "rem" or "vw". The result
-    // is the same value if this is not necessary. The style is that of the element or of the part with the value.
+    // Replaces a value that has another meaning in another document, for example because it
+    // contains the unit "rem" or "vw". The result is the same value if this is not necessary. The
+    // style is that of the element or of the part with the value.
     public CssValue RemoveDocumentUnits(Element element, ComputedStyle style, CssValue value)
     {
         var context = new DocumentValueContext(new ElementValueContext(_environment, element, FindRootStyle(), style));
@@ -822,7 +861,8 @@ internal sealed class StyleEngine : IDisposable
             : value;
     }
 
-    // Removes what an earlier engine has left behind. The results are on the nodes of the document, so two engines would replace those of each other.
+    // Removes what an earlier engine has left behind. The results are on the nodes of the document,
+    // so two engines would replace those of each other.
     public static void PrepareDocument(Document document)
     {
         if (document.HasObserver<StyleInvalidator>())
@@ -871,7 +911,8 @@ internal sealed class StyleEngine : IDisposable
         }
     }
 
-    // Whether the mouse is at a field that the theme can draw. Fields that do not react always look the same.
+    // Whether the mouse is at a field that the theme can draw. Fields that do not react always look
+    // the same.
     private bool IsDrawnByTheme(PointerTarget? target, Element? labeledField)
     {
         if (!_inputEnabled)
@@ -908,7 +949,8 @@ internal sealed class StyleEngine : IDisposable
         }
     }
 
-    // A change of a state only has an effect if a selector depends on it. The default style sheet also has rules for the other states.
+    // A change of a state only has an effect if a selector depends on it. The default style sheet
+    // also has rules for the other states.
     private bool HasSelectorFor(PartState states)
     {
         var features = SelectorFeatures.None;
@@ -1016,7 +1058,8 @@ internal sealed class StyleEngine : IDisposable
             _collector = new BlockCollector(_rules, _matcher, _containers, _pictures, _parserContext);
             _collector.ReadLinkColors(_document.Body);
 
-            // This also finds out what the selectors depend on, which decides about the effect of changes.
+            // This also finds out what the selectors depend on, which decides about the effect of
+            // changes.
             _rules.GetIndex(_document);
 
             // The language can be another one.
@@ -1038,7 +1081,8 @@ internal sealed class StyleEngine : IDisposable
         }
     }
 
-    // If only the time of an animation is another one, most elements inside of the root keep their style.
+    // If only the time of an animation is another one, most elements inside of the root keep their
+    // style.
     private void UpdateSubtree(Element root, bool isAnimation, CancellationToken cancellationToken)
     {
         var steps = new Stack<UpdateStep>();
@@ -1064,8 +1108,8 @@ internal sealed class StyleEngine : IDisposable
             _unreportedChange = StyleChanges.Max(_unreportedChange, elementChange);
             var keepsChildren = isAnimation && element == root && previousStyle is not null && CanKeepChildren(element, previousStyle, style);
 
-            // The old object can still have a finished layout, so an equal style does not replace it. The kind of box also depends on the
-            // parent.
+            // The old object can still have a finished layout, so an equal style does not replace
+            // it. The kind of box also depends on the parent.
             var isUnchanged = step.IsParentUnchanged && elementChange is StyleChange.None;
             if (isUnchanged)
             {
@@ -1098,7 +1142,8 @@ internal sealed class StyleEngine : IDisposable
         }
     }
 
-    // Whether the children would get an equal style again, because nothing that they inherit is different.
+    // Whether the children would get an equal style again, because nothing that they inherit is
+    // different.
     private static bool CanKeepChildren(Element element, ElementStyle previousStyle, ElementStyle style)
     {
         if (!previousStyle.Style.HasSameInheritance(style.Style) || !previousStyle.FinalStyle.HasSameInheritance(style.FinalStyle))
@@ -1163,8 +1208,8 @@ internal sealed class StyleEngine : IDisposable
         _collector!.Collect(element);
         var style = ComputeStyle(element, parentStyle, layoutParent, root);
 
-        // If a color of the parent changes step by step, a transition of the same color here would never catch up with it. So transitions only look at
-        // the end of all others.
+        // If a color of the parent changes step by step, a transition of the same color here would
+        // never catch up with it. So transitions only look at the end of all others.
         var finalStyle = parentStyle == finalParent
             ? style
             : ComputeStyle(element, finalParent, layoutParent, root);
@@ -1255,7 +1300,8 @@ internal sealed class StyleEngine : IDisposable
             : finalStyle;
         return new ElementStyle(style, layoutStyle, parts.DrainToImmutable(), usedFinalStyle, hasColumnMarks);
 
-        // Scroll buttons and the group of the marks are beside the element, except for those of the page. The marks are in the group of an element around this one.
+        // Scroll buttons and the group of the marks are beside the element, except for those of the
+        // page. The marks are in the group of an element around this one.
         ComputedStyle FindPartParent(CssPseudoElement part)
         {
             if (part is CssPseudoElement.ScrollMarker)
@@ -1268,7 +1314,8 @@ internal sealed class StyleEngine : IDisposable
                 return layoutStyle;
             }
 
-            // As in Chrome, the buttons of an element that lacks a box do not become items of a flexbox around it.
+            // As in Chrome, the buttons of an element that lacks a box do not become items of a
+            // flexbox around it.
             return style.Box.Display.IsContents
                 ? style
                 : layoutParent;
@@ -1286,7 +1333,8 @@ internal sealed class StyleEngine : IDisposable
         }
     }
 
-    // Everything in a "details" element except for its summary is in the part "::details-content", and inherits from it. The style is that of the parent.
+    // Everything in a "details" element except for its summary is in the part "::details-content",
+    // and inherits from it. The style is that of the parent.
     private static PseudoElementStyle? FindOuterPart(Element element, ElementStyle? parentStyle)
     {
         return parentStyle is not null && FindParent(element) is DetailsElement && element is not HtmlElement { IsDetailsSummary: true }

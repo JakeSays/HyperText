@@ -16,8 +16,9 @@ using HyperText.Style;
 
 namespace HyperText.Layout.Columns;
 
-// Distributes the content of an element over columns. All of it is in an anonymous box, and each column is one fragment of this box. Elements
-// with "column-span: all" are between the columns. See https://drafts.csswg.org/css-multicol-2/.
+// Distributes the content of an element over columns. All of it is in an anonymous box, and each
+// column is one fragment of this box. Elements with "column-span: all" are between the columns. See
+// https://drafts.csswg.org/css-multicol-2/.
 internal sealed partial class ColumnLayoutAlgorithm
 {
     private readonly LayoutBlock _box;
@@ -44,7 +45,8 @@ internal sealed partial class ColumnLayoutAlgorithm
     // The height of the highest piece of content in the current columns that must not break
     private LayoutUnit _unbreakableSize;
 
-    // The way to the next element with "column-span: all", if the first layout of the current columns found one.
+    // The way to the next element with "column-span: all", if the first layout of the current
+    // columns found one.
     private SpannerPath? _spannerPath;
 
     // Whether content precedes, so the page can end here.
@@ -53,14 +55,15 @@ internal sealed partial class ColumnLayoutAlgorithm
     // How much of the last row with a fixed height is on this page if it continues on the next one
     private LayoutUnit _consumedRowSize;
 
-    // The absolute boxes in the columns, or null if the element is on a page or in another column. Then, they wait for the end of the outermost
-    // element or of the last page.
+    // The absolute boxes in the columns, or null if the element is on a page or in another column.
+    // Then, they wait for the end of the outermost element or of the last page.
     private readonly ColumnBoxPaginator? _absoluteBoxes;
 
     // The gaps, or null if the style does not contain rules for them
     private readonly ColumnGapCollector? _gaps;
 
-    // The number of the first gap between two rows on this page, and how many at the end of the page are missing
+    // The number of the first gap between two rows on this page, and how many at the end of the
+    // page are missing
     private readonly int _firstRowGap;
     private int _suppressedRowGapCount;
 
@@ -116,8 +119,9 @@ internal sealed partial class ColumnLayoutAlgorithm
         return new ColumnLayoutAlgorithm(box, space, geometry, input).Layout();
     }
 
-    // Measures the smallest and the largest useful width. The width of the columns in the style also counts, and has priority over that of the
-    // content for the smallest one, as in an old version of the standard.
+    // Measures the smallest and the largest useful width. The width of the columns in the style
+    // also counts, and has priority over that of the content for the smallest one, as in an old
+    // version of the standard.
     public MinMaxSizesResult ComputeMinMaxSizes()
     {
         if (BoxSizes.FindContentIndependentSizes(_box, _builder.Edges) is { } independentSizes)
@@ -157,7 +161,8 @@ internal sealed partial class ColumnLayoutAlgorithm
         return new MinMaxSizesResult(sizes, result.DependsOnBlockConstraints);
     }
 
-    // The elements with "column-span: all" are as wide as all columns together, so they do not count for a single one.
+    // The elements with "column-span: all" are as wide as all columns together, so they do not
+    // count for a single one.
     private MinMaxSizes MeasureSpanners(LayoutContainer container)
     {
         var sizes = default(MinMaxSizes);
@@ -248,7 +253,8 @@ internal sealed partial class ColumnLayoutAlgorithm
     // With the property "column-height", the last row is as high as all others.
     private void FillLastRow()
     {
-        // Chromium does not know this, and creates an endless number of columns for an element inside of others.
+        // Chromium does not know this, and creates an endless number of columns for an element
+        // inside of others.
         var isRowOpen = _token?.Data is ColumnContinuation previous && previous.ConsumedRowSize > LayoutUnit.Zero;
         if (_token is { HasSeenAllChildren: true, ChildTokens.IsEmpty: true } && !isRowOpen)
         {

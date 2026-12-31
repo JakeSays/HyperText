@@ -30,7 +30,8 @@ using HyperText.Dom;
 
 namespace HyperText.Parsing;
 
-// The end tags of the mode InBody. Captions, table cells and misplaced table content follow these rules too.
+// The end tags of the mode InBody. Captions, table cells and misplaced table content follow these
+// rules too.
 internal sealed partial class HtmlTreeBuilder
 {
     private static readonly TagActions<BodyEndTagAction> BodyEndTagActions = new TagActions<BodyEndTagAction>()
@@ -196,8 +197,8 @@ internal sealed partial class HtmlTreeBuilder
         return true;
     }
 
-    // Elements that were opened inside of the form stay open. After the form is closed, the rules for any other end
-    // tag run too, as in Blink.
+    // Elements that were opened inside of the form stay open. After the form is closed, the rules
+    // for any other end tag run too, as in Blink.
     private void CloseForm(ElementName name)
     {
         if (!_openElements.HasTemplate())
@@ -222,7 +223,8 @@ internal sealed partial class HtmlTreeBuilder
         _openElements.Pop();
     }
 
-    // Closes the nearest open element with this name, unless a special element is open inside of it.
+    // Closes the nearest open element with this name, unless a special element is open inside of
+    // it.
     private void CloseOther(ElementName name)
     {
         var index = _openElements.LastIndexInSpecial(name);

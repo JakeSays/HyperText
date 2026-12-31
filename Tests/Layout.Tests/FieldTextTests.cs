@@ -36,7 +36,8 @@ public sealed class FieldTextTests
         Assert.Equal(isInline, image is LayoutInline);
     }
 
-    // Chrome has different separators on Windows and elsewhere, and an application can have one of its own.
+    // Chrome has different separators on Windows and elsewhere, and an application can have one of
+    // its own.
     [Theory]
     [InlineData(" ", "12/28/2026 08:30 AM")]
     [InlineData(", ", "12/28/2026, 08:30 AM")]

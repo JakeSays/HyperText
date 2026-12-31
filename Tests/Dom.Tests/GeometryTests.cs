@@ -5,7 +5,8 @@ using Xunit;
 
 namespace HyperText.Dom.Tests;
 
-// Points, rectangles and matrices. Many of the values come from the Web Platform Tests, css/geometry.
+// Points, rectangles and matrices. Many of the values come from the Web Platform Tests,
+// css/geometry.
 public sealed class GeometryTests
 {
     private const int Precision = 9;

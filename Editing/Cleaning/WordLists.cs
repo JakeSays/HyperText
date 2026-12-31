@@ -8,8 +8,9 @@ using HyperText.Editing.Paragraphs;
 
 namespace HyperText.Editing.Cleaning;
 
-// Creates lists from the paragraphs of Word and Outlook. These programs only move such paragraphs to the right, put the bullet into the
-// text, and store the list in a property of their own, for example "mso-list: l0 level2 lfo1".
+// Creates lists from the paragraphs of Word and Outlook. These programs only move such paragraphs
+// to the right, put the bullet into the text, and store the list in a property of their own, for
+// example "mso-list: l0 level2 lfo1".
 internal sealed class WordLists
 {
     private const string ListProperty = "mso-list";

@@ -10,8 +10,8 @@ using HyperText.Css.Properties;
 
 namespace HyperText.Style.Anchors;
 
-// Another version of a position: mirrored across the lines, along them, or with both directions exchanged. Every series of these changes has the same effect as
-// some of them in this order.
+// Another version of a position: mirrored across the lines, along them, or with both directions
+// exchanged. Every series of these changes has the same effect as some of them in this order.
 internal readonly struct PositionFlip : IEquatable<PositionFlip>
 {
     private static readonly ImmutableArray<CssLogicalSide> Sides =
@@ -66,7 +66,8 @@ internal readonly struct PositionFlip : IEquatable<PositionFlip>
         IsTurned = isTurned;
     }
 
-    // Adds a change after all others. The words "flip-x" and "flip-y" depend on the direction of the lines.
+    // Adds a change after all others. The words "flip-x" and "flip-y" depend on the direction of
+    // the lines.
     public PositionFlip Add(CssValueKeyword change, bool isHorizontal)
     {
         return change switch
@@ -103,7 +104,8 @@ internal readonly struct PositionFlip : IEquatable<PositionFlip>
         return Sides[index];
     }
 
-    // Declarations that get their values from other properties. The first position still contains the values.
+    // Declarations that get their values from other properties. The first position still contains
+    // the values.
     public ImmutableArray<CssDeclaration> CreateDeclarations()
     {
         var declarations = ImmutableArray.CreateBuilder<CssDeclaration>();

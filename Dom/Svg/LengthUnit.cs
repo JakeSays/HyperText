@@ -39,25 +39,33 @@ public enum LengthUnit
     /// <summary><c>ex</c>, the height of the letter "x".</summary>
     Ex,
 
-    /// <summary><c>rex</c>, the height of the letter "x" in the font of the outermost element.</summary>
+    /// <summary>
+    /// <c>rex</c>, the height of the letter "x" in the font of the outermost element.
+    /// </summary>
     RootEx,
 
     /// <summary><c>cap</c>, the height of the capital letters.</summary>
     CapitalHeight,
 
-    /// <summary><c>rcap</c>, the height of the capital letters in the font of the outermost element.</summary>
+    /// <summary>
+    /// <c>rcap</c>, the height of the capital letters in the font of the outermost element.
+    /// </summary>
     RootCapitalHeight,
 
     /// <summary><c>ch</c>, the width of the digit "0".</summary>
     CharacterWidth,
 
-    /// <summary><c>rch</c>, the width of the digit "0" in the font of the outermost element.</summary>
+    /// <summary>
+    /// <c>rch</c>, the width of the digit "0" in the font of the outermost element.
+    /// </summary>
     RootCharacterWidth,
 
     /// <summary><c>ic</c>, the width of a Chinese character.</summary>
     IdeographWidth,
 
-    /// <summary><c>ric</c>, the width of a Chinese character in the font of the outermost element.</summary>
+    /// <summary>
+    /// <c>ric</c>, the width of a Chinese character in the font of the outermost element.
+    /// </summary>
     RootIdeographWidth,
 
     /// <summary><c>lh</c>, the height of a line.</summary>
@@ -90,16 +98,24 @@ public enum LengthUnit
     /// <summary><c>svh</c>, one percent of the smallest possible height of the window.</summary>
     SmallViewportHeight,
 
-    /// <summary><c>svi</c>, one percent of the smallest possible window in the direction of a line.</summary>
+    /// <summary>
+    /// <c>svi</c>, one percent of the smallest possible window in the direction of a line.
+    /// </summary>
     SmallViewportInlineSize,
 
-    /// <summary><c>svb</c>, one percent of the smallest possible window in the direction of the blocks.</summary>
+    /// <summary>
+    /// <c>svb</c>, one percent of the smallest possible window in the direction of the blocks.
+    /// </summary>
     SmallViewportBlockSize,
 
-    /// <summary><c>svmin</c>, one percent of the shorter side of the smallest possible window.</summary>
+    /// <summary>
+    /// <c>svmin</c>, one percent of the shorter side of the smallest possible window.
+    /// </summary>
     SmallViewportMinimum,
 
-    /// <summary><c>svmax</c>, one percent of the longer side of the smallest possible window.</summary>
+    /// <summary>
+    /// <c>svmax</c>, one percent of the longer side of the smallest possible window.
+    /// </summary>
     SmallViewportMaximum,
 
     /// <summary><c>lvw</c>, one percent of the largest possible width of the window.</summary>
@@ -108,16 +124,24 @@ public enum LengthUnit
     /// <summary><c>lvh</c>, one percent of the largest possible height of the window.</summary>
     LargeViewportHeight,
 
-    /// <summary><c>lvi</c>, one percent of the largest possible window in the direction of a line.</summary>
+    /// <summary>
+    /// <c>lvi</c>, one percent of the largest possible window in the direction of a line.
+    /// </summary>
     LargeViewportInlineSize,
 
-    /// <summary><c>lvb</c>, one percent of the largest possible window in the direction of the blocks.</summary>
+    /// <summary>
+    /// <c>lvb</c>, one percent of the largest possible window in the direction of the blocks.
+    /// </summary>
     LargeViewportBlockSize,
 
-    /// <summary><c>lvmin</c>, one percent of the shorter side of the largest possible window.</summary>
+    /// <summary>
+    /// <c>lvmin</c>, one percent of the shorter side of the largest possible window.
+    /// </summary>
     LargeViewportMinimum,
 
-    /// <summary><c>lvmax</c>, one percent of the longer side of the largest possible window.</summary>
+    /// <summary>
+    /// <c>lvmax</c>, one percent of the longer side of the largest possible window.
+    /// </summary>
     LargeViewportMaximum,
 
     /// <summary><c>dvw</c>, one percent of the current width of the window.</summary>
@@ -129,7 +153,9 @@ public enum LengthUnit
     /// <summary><c>dvi</c>, one percent of the current window in the direction of a line.</summary>
     DynamicViewportInlineSize,
 
-    /// <summary><c>dvb</c>, one percent of the current window in the direction of the blocks.</summary>
+    /// <summary>
+    /// <c>dvb</c>, one percent of the current window in the direction of the blocks.
+    /// </summary>
     DynamicViewportBlockSize,
 
     /// <summary><c>dvmin</c>, one percent of the shorter side of the current window.</summary>

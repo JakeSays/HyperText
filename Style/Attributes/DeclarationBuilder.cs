@@ -17,7 +17,8 @@ internal sealed class DeclarationBuilder
 {
     private const string None = "none";
 
-    // Attributes tolerate the same things as old style sheets, for example lengths that lack a unit.
+    // Attributes tolerate the same things as old style sheets, for example lengths that lack a
+    // unit.
     private static readonly CssParserContext QuirksContext = new(true, true, CssParserOptions.Default);
 
     private static readonly ImmutableArray<CssPropertyId> BorderWidths =
@@ -55,7 +56,8 @@ internal sealed class DeclarationBuilder
             : new StyleBlock([.. _declarations], [.. _formulaLengths]);
     }
 
-    // Reads a length with the syntax of a style sheet. Calculations are not valid in the attributes of formulas.
+    // Reads a length with the syntax of a style sheet. Calculations are not valid in the attributes
+    // of formulas.
     public static CssNumericValue? ReadLength(string text, bool allowsPercentage, bool allowsNegative)
     {
         var property = allowsNegative
@@ -145,10 +147,10 @@ internal sealed class DeclarationBuilder
 
     public void AddBackgroundImage(string text)
     {
-        var address = AsciiWhiteSpace.Trim(text);
-        if (address.Length > 0)
+        var uri = AsciiWhiteSpace.Trim(text);
+        if (uri.Length > 0)
         {
-            Add(CssPropertyId.BackgroundImage, new CssListValue(CssListSeparator.Comma, [new CssUrlValue(address)]));
+            Add(CssPropertyId.BackgroundImage, new CssListValue(CssListSeparator.Comma, [new CssUrlValue(uri)]));
         }
     }
 

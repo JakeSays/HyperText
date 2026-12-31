@@ -36,7 +36,7 @@ internal sealed partial class CssValueReader
         return (CssValue?)ReadKeyword(CssValueKeyword.Auto, CssValueKeyword.Normal) ?? ReadPosition();
     }
 
-    // A ray, a shape, or an address of a shape, together with the box that it belongs to.
+    // A ray, a shape, or a URI of a shape, together with the box that it belongs to.
     private CssValue? ReadOffsetPath()
     {
         if (ReadKeyword(CssValueKeyword.None) is { } none)
@@ -210,8 +210,9 @@ internal sealed partial class CssValueReader
         return CreateList([.. axis, angle]);
     }
 
-    // Reads a word such as "x", or three numbers. The axis is empty for the usual one, and reversed if it points in the opposite
-    // direction of a word. The result is false if the axis is incomplete.
+    // Reads a word such as "x", or three numbers. The axis is empty for the usual one, and reversed
+    // if it points in the opposite direction of a word. The result is false if the axis is
+    // incomplete.
     private bool ReadAxis(out ImmutableArray<CssValue> axis, out bool isReversed)
     {
         const int CoordinateCount = 3;

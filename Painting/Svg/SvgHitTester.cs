@@ -11,8 +11,9 @@ using HyperText.Css;
 using HyperText.Css.Values;
 using HyperText.Dom;
 using HyperText.Dom.Svg;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Svg;
 using HyperText.Painting.Effects;
-using HyperText.Painting.Geometry;
 using HyperText.Painting.Pages;
 using HyperText.Painting.Skia;
 
@@ -28,8 +29,9 @@ internal sealed class SvgHitTester
         _scene = scene;
     }
 
-    // The point is relative to the content of the box, in pixels of the screen. The hit is that of the box, and the result
-    // contains the shape instead. The result is null if the point is beside all shapes.
+    // The point is relative to the content of the box, in pixels of the screen. The hit is that of
+    // the box, and the result contains the shape instead. The result is null if the point is beside
+    // all shapes.
     public PageHit? Find(SvgRootElement element, HitPoint point, PageHit boxHit)
     {
         var root = _scene.GetRoot(element);
@@ -96,7 +98,8 @@ internal sealed class SvgHitTester
         }
     }
 
-    // A page only sees the element "use" and not the copy, except for a link that is a part of the copy.
+    // A page only sees the element "use" and not the copy, except for a link that is a part of the
+    // copy.
     private static PageHit FindCopiedElement(SvgUseElement copy, PageHit hit)
     {
         var node = hit.Element;
@@ -160,7 +163,8 @@ internal sealed class SvgHitTester
             : null;
     }
 
-    // As in Chromium, only rotated letters have an exact edge. The others have at least the size of the mouse pointer.
+    // As in Chromium, only rotated letters have an exact edge. The others have at least the size of
+    // the mouse pointer.
     private static bool IsInFragment(SvgTextFragment fragment, HitPoint point)
     {
         var scale = Matrix3x2.CreateScale(1 / fragment.Span.Scale);

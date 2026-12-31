@@ -8,25 +8,30 @@ using HyperText.Painting.Pages;
 
 namespace HyperText.Controls.Html;
 
-// Chooses the shape of the mouse pointer, with the property "cursor" of the message or from what is under the mouse. All of this
-// happens on the thread of the user interface.
+// Chooses one of the usual shapes of the mouse pointer, with the property "cursor" of the message
+// or from what is under the mouse. All of this happens on the thread of the user interface.
 internal static class PageCursors
 {
     private static readonly Dictionary<StandardCursorType, Cursor> Cursors = [];
 
-    public static Cursor Find(PageHit hit)
+    // The message can only hide the pointer if the host allows this.
+    public static Cursor Find(PageHit hit, bool canHide)
     {
         var keyword = hit.Style.User.Cursor switch
         {
             CssKeywordValue value => value.Keyword,
 
-            // The last value of the list is always a word. Pictures from a message could confuse the user.
+            // The last value of the list is always a word. It applies if none of the images before
+            // it is available.
             CssListValue { Values: [.., CssKeywordValue value] } => value.Keyword,
             _ => CssValueKeyword.Auto,
         };
-        var type = keyword is CssValueKeyword.Auto or CssValueKeyword.Initial
-            ? FindUsualType(hit)
-            : GetType(keyword);
+        var type = keyword switch
+        {
+            CssValueKeyword.Auto or CssValueKeyword.Initial => FindUsualType(hit),
+            CssValueKeyword.None when !canHide => StandardCursorType.Arrow,
+            _ => GetType(keyword),
+        };
         return Create(type);
     }
 
@@ -54,9 +59,9 @@ internal static class PageCursors
         {
             case CssValueKeyword.Default:
             case CssValueKeyword.ContextMenu:
-            case CssValueKeyword.None:
-                // The mouse pointer always stays visible.
                 return StandardCursorType.Arrow;
+            case CssValueKeyword.None:
+                return StandardCursorType.None;
             case CssValueKeyword.Pointer:
                 return StandardCursorType.Hand;
             case CssValueKeyword.Text:

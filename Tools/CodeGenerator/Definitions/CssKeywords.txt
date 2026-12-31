@@ -1,5 +1,6 @@
-# The keywords in the values of CSS properties, and the names of functions, one per line in ordinal order. A keyword can
-# have another name in C#, which follows after "|". The few upper-case letters only matter for the text of a value.
+# The keywords in the values of CSS properties, and the names of functions, one per line in ordinal
+# order. A keyword can have another name in C#, which follows after "|". The few upper-case letters
+# only matter for the text of a value.
 # The list is css_value_keywords.json5 of Chromium 159, without the internal keywords.
 -infinity | NegativeInfinity
 -webkit-activelink

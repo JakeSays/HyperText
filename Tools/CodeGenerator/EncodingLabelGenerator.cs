@@ -25,7 +25,7 @@ internal sealed class EncodingLabelGenerator
         AppendOrigin(source);
         source.AppendLine("namespace HyperText.Parsing;");
         source.AppendEmptyLine();
-        source.AppendLine("// The character encodings that browsers support.");
+        source.AppendComment("The character encodings that browsers support.");
         source.AppendLine($"internal enum {EnumType}");
         source.OpenBlock();
         foreach (var definition in _definitions)
@@ -60,7 +60,7 @@ internal sealed class EncodingLabelGenerator
 
     private void AppendOrigin(SourceBuilder source)
     {
-        source.AppendLine($"// CodeGenerator produced this file from {_definitionFile}. Change that file and run the tool again.");
+        source.AppendComment($"CodeGenerator produced this file from {_definitionFile}. Change that file and run the tool again.");
         source.AppendEmptyLine();
     }
 

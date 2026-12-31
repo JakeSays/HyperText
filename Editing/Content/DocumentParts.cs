@@ -10,8 +10,8 @@ internal static class DocumentParts
     public const string SignatureClass = "htmlcontrol-signature";
     public const string QuoteClass = "htmlcontrol-quote";
 
-    // The style sheets of a quote that keeps its original CSS are in the head of the message. Their rules apply inside of an element with
-    // a class that starts like this, and ends with a number.
+    // The style sheets of a quote that keeps its original CSS are in the head of the message. Their
+    // rules apply inside of an element with a class that starts like this, and ends with a number.
     public const string SheetClass = "htmlcontrol-sheet";
     public const string ScopeClassPrefix = "htmlcontrol-original-";
 
@@ -64,7 +64,8 @@ internal static class DocumentParts
         return classes;
     }
 
-    // Whether a style sheet contains a class of a quote. Its number must not be only the start of another one.
+    // Whether a style sheet contains a class of a quote. Its number must not be only the start of
+    // another one.
     public static bool HasScopeClass(string text, string name)
     {
         for (var i = text.IndexOf(name, StringComparison.Ordinal); i >= 0; i = text.IndexOf(name, i + 1, StringComparison.Ordinal))
@@ -108,8 +109,8 @@ internal static class DocumentParts
         return result;
     }
 
-    // Whether the element contains the original of a reply. Other applications also use "blockquote" to move text to the right,
-    // and then remove its border.
+    // Whether the element contains the original of a reply. Other applications also use
+    // "blockquote" to move text to the right, and then remove its border.
     public static bool IsQuote(Element element)
     {
         const string Citation = "cite";

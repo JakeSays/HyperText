@@ -5,7 +5,8 @@ using HyperText.Css.Syntax;
 
 namespace HyperText.Css.Tests;
 
-// Describes tokens as text, for example "ident(margin) : integer(0)px", so that a test can compare a whole list at once.
+// Describes tokens as text, for example "ident(margin) : integer(0)px", so that a test can compare
+// a whole list at once.
 internal static class TokenLog
 {
     public static string Read(string source, bool allowsUnicodeRanges = false)

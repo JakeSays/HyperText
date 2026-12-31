@@ -14,7 +14,8 @@ internal abstract class CssMathNode
 {
     public CssMathCategory Category { get; }
 
-    // The type of the result. It is more precise than the category, because it contains the powers of all base types.
+    // The type of the result. It is more precise than the category, because it contains the powers
+    // of all base types.
     public virtual CssMathType Type => CssMathType.Create(Category);
 
     // The unit of the result, or "Unknown" if the parts have different units.
@@ -31,7 +32,8 @@ internal abstract class CssMathNode
 
     public virtual bool HasRandom => false;
 
-    // Whether the result is the same everywhere in a document. The size of the window does not matter here.
+    // Whether the result is the same everywhere in a document. The size of the window does not
+    // matter here.
     public virtual bool IsIndependent => true;
 
     protected CssMathNode(CssMathCategory category)
@@ -39,7 +41,8 @@ internal abstract class CssMathNode
         Category = category;
     }
 
-    // The result in the canonical unit, or null if it depends on something that the parser does not know.
+    // The result in the canonical unit, or null if it depends on something that the parser does not
+    // know.
     public abstract double? FindKnownNumber();
 
     // Replaces everything that depends on the element, except percentages.
@@ -53,7 +56,8 @@ internal abstract class CssMathNode
 
     public abstract void AppendTo(StringBuilder output);
 
-    // Appends the text for an argument of a function, which does not need parentheses around all of it.
+    // Appends the text for an argument of a function, which does not need parentheses around all of
+    // it.
     public void AppendArgumentTo(StringBuilder output)
     {
         var start = output.Length;

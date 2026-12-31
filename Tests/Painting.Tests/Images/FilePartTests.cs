@@ -3,12 +3,13 @@ using Xunit;
 
 namespace HyperText.Painting.Tests.Images;
 
-// Addresses that select a part of an SVG file
+// URIs that select a part of an SVG file
 public sealed class FilePartTests
 {
-    private const string Address = "https://example.com/parts.svg";
+    private const string Uri = "https://example.com/parts.svg";
 
-    // The quarters are red, green, blue and empty. The view box of the whole file has twice the size of a quarter.
+    // The quarters are red, green, blue and empty. The view box of the whole file has twice the
+    // size of a quarter.
     private const string Squares = """
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
             <view id="green" viewBox="10 0 10 10" />
@@ -28,7 +29,8 @@ public sealed class FilePartTests
         </svg>
         """;
 
-    // The image has 20 × 20 pixels, and each character stands for 10 of them. The first two are at the top, the others at the bottom.
+    // The image has 20 × 20 pixels, and each character stands for 10 of them. The first two are at
+    // the top, the others at the bottom.
     [Theory]
     [InlineData("", "rgb-")]
     [InlineData("#missing", "rgb-")]
@@ -46,9 +48,9 @@ public sealed class FilePartTests
     [InlineData("#svgView(viewBox(0,0,0,0))", "----")]
     [InlineData("#svgView(viewBox(0,0,10))", "rgb-")]
     [InlineData("#svgView(viewBox(10,0,10,10)", "rgb-")]
-    public void AddressSelectsPart(string fragment, string expected)
+    public void UriSelectsPart(string fragment, string expected)
     {
-        using var page = CreatePage($"<img src='{Address}{fragment}' style='display: block; width: 20px; height: 20px'>", Squares);
+        using var page = CreatePage($"<img src='{Uri}{fragment}' style='display: block; width: 20px; height: 20px'>", Squares);
 
         Assert.Equal(expected, page.DescribeRow(0, 2) + page.DescribeRow(1, 2));
     }
@@ -59,7 +61,7 @@ public sealed class FilePartTests
     {
         const string Style = "<style>img, object { float: left; width: 10px; height: 10px }</style>";
         using var page = CreatePage(
-            $"{Style}<img src='{Address}#a'><img src='{Address}#b'><img src='{Address}'><img src='{Address}#a'><object data='{Address}#b'></object>",
+            $"{Style}<img src='{Uri}#a'><img src='{Uri}#b'><img src='{Uri}'><img src='{Uri}#a'><object data='{Uri}#b'></object>",
             Icons);
 
         Assert.Equal("rg-rg", page.DescribeRow(0, 5));
@@ -72,7 +74,7 @@ public sealed class FilePartTests
     [InlineData("<svg width=20 height=10 style='display: block'><image href='{0}#b' width=10 height=10 /></svg>", "g-")]
     public void StylesAndShapesCanUseParts(string markup, string expected)
     {
-        using var page = CreatePage(markup.Replace("{0}", Address), Icons);
+        using var page = CreatePage(markup.Replace("{0}", Uri), Icons);
 
         Assert.Equal(expected, page.DescribeRow(0, 2));
     }
@@ -84,7 +86,7 @@ public sealed class FilePartTests
     [InlineData("#green", "gggg", "gggg")]
     public void PartHasRatioOfItsOwn(string fragment, string firstRow, string lastRow)
     {
-        using var page = CreatePage($"<img src='{Address}{fragment}' style='display: block; width: 40px'>", Squares);
+        using var page = CreatePage($"<img src='{Uri}{fragment}' style='display: block; width: 40px'>", Squares);
 
         Assert.Equal(firstRow, page.DescribeRow(0, 4));
         Assert.Equal(lastRow, page.DescribeRow(3, 4));
@@ -93,7 +95,7 @@ public sealed class FilePartTests
     private static DrawnPage CreatePage(string markup, string file)
     {
         var page = new DrawnPage(markup);
-        page.AddFile(Address, file);
+        page.AddFile(Uri, file);
         return page;
     }
 }

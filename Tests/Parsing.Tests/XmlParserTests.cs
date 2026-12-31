@@ -77,7 +77,7 @@ public sealed class XmlParserTests
         Assert.Equal(HtmlTag.P, paragraph.Tag);
         Assert.Equal(HtmlTag.Unknown, paragraph.ChildElements[1]!.Tag);
         Assert.Equal(HtmlTag.Unknown, paragraph.ChildElements[2]!.Tag);
-        Assert.Null(paragraph.ChildElements[2]!.Name.NamespaceAddress);
+        Assert.Null(paragraph.ChildElements[2]!.Name.NamespaceUri);
     }
 
     [Theory]
@@ -245,13 +245,13 @@ public sealed class XmlParserTests
     [InlineData("<b xmlns='http://www.w3.org/2000/xmlns/'/>", "b", null)]
     [InlineData("<c:b xmlns:c='urn:c' xmlns:d='urn:c' c:e='1' d:e='2'/>", "b", "urn:c")]
     [InlineData("<b><?x:y z?></b>", "b", null)]
-    public void ANamespaceErrorDoesNotStopTheParser(string markup, string expectedName, string? expectedAddress)
+    public void ANamespaceErrorDoesNotStopTheParser(string markup, string expectedName, string? expectedUri)
     {
         var result = Parse(markup);
         Assert.Equal(XmlParseOutcome.Complete, result.Outcome);
         Assert.NotNull(result.Error);
         var name = result.Document.DocumentElement!.Name;
-        Assert.Equal((expectedName, expectedAddress), (name.LocalName, name.NamespaceAddress));
+        Assert.Equal((expectedName, expectedUri), (name.LocalName, name.NamespaceUri));
         TreeCheck.Run(result.Document);
     }
 
@@ -259,16 +259,17 @@ public sealed class XmlParserTests
     public void ADeclarationOnlyCountsInsideOfItsElement()
     {
         var document = ParseValid("<a xmlns='urn:1' xmlns:p='urn:1'><b xmlns='urn:2' xmlns:p='urn:3'><c/><p:c/></b><c/><p:c/><c xmlns=''><c/></c><xml:c xml:d='1' xmlns:xml='http://www.w3.org/XML/1998/namespace'/></a>");
-        var addresses = new StringBuilder();
+        var uris = new StringBuilder();
         foreach (var element in TreeSearch.FindAll(document, HtmlTag.Unknown))
         {
-            addresses.Append(element.Name.LocalName).Append('=').Append(element.Name.NamespaceAddress).Append(' ');
+            uris.Append(element.Name.LocalName).Append('=').Append(element.Name.NamespaceUri).Append(' ');
         }
 
-        Assert.Equal("a=urn:1 b=urn:2 c=urn:2 c=urn:3 c=urn:1 c=urn:1 c= c= c=http://www.w3.org/XML/1998/namespace ", addresses.ToString());
+        Assert.Equal("a=urn:1 b=urn:2 c=urn:2 c=urn:3 c=urn:1 c=urn:1 c= c= c=http://www.w3.org/XML/1998/namespace ", uris.ToString());
     }
 
-    // From the Web Platform Tests, xml/retain_redundant_xmlns.html and xml/retain_undeclared_xmlns.html.
+    // From the Web Platform Tests, xml/retain_redundant_xmlns.html and
+    // xml/retain_undeclared_xmlns.html.
     [Theory]
     [InlineData("<root xmlns=\"http://example.com\"><child xmlns=\"http://example.com\"/></root>", "xmlns", "http://example.com")]
     [InlineData("<root xmlns:p=\"http://example.com\"><child xmlns:p=\"http://example.com\"/></root>", "xmlns:p", "http://example.com")]

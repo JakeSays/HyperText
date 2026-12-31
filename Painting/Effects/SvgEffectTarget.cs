@@ -1,12 +1,11 @@
 using System.Numerics;
 using HyperText.Css;
-using HyperText.Css.Values;
+using HyperText.Layout.Backgrounds;
 using HyperText.Layout.Geometry;
+using HyperText.Layout.Pages;
+using HyperText.Layout.Shapes;
+using HyperText.Layout.Svg;
 using HyperText.Painting.Backgrounds;
-using HyperText.Painting.Boxes;
-using HyperText.Painting.Geometry;
-using HyperText.Painting.Pages;
-using HyperText.Painting.Svg;
 
 namespace HyperText.Painting.Effects;
 
@@ -40,24 +39,12 @@ internal sealed class SvgEffectTarget : EffectTarget
         }
     }
 
+    public override ClipPathFinder ClipPath => new SvgClipPathFinder(_node);
+
     public SvgEffectTarget(SvgNode node)
         : base(node.Element, node.Style)
     {
         _node = node;
-    }
-
-    public override PaintPath FindBoxPath(CssValueKeyword box)
-    {
-        return PaintPath.CreateRectangle(_node.FindReferenceBox(box));
-    }
-
-    // The lengths of the style contain the zoom, so the box needs it as well.
-    public override PaintPath FindShapePath(CssValue shape, CssValueKeyword box)
-    {
-        var zoom = Style.EffectiveZoom;
-        var rect = _node.FindReferenceBox(box);
-        var zoomedRect = new PaintRect(rect.Left * zoom, rect.Top * zoom, rect.Right * zoom, rect.Bottom * zoom);
-        return BasicShapes.Create(shape, zoomedRect, zoom).Transform(Matrix3x2.CreateScale(1 / zoom));
     }
 
     public override BackgroundArea FindMaskArea(BackgroundLayer layer)

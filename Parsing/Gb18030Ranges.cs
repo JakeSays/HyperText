@@ -5,8 +5,8 @@ using System.Text;
 
 namespace HyperText.Parsing;
 
-// Finds the character for a sequence of four bytes in GB 18030. Neighboring positions mostly have neighboring
-// characters, so the table only has the start of each range.
+// Finds the character for a sequence of four bytes in GB 18030. Neighboring positions mostly have
+// neighboring characters, so the table only has the start of each range.
 internal static class Gb18030Ranges
 {
     private const string ResourceName = "Gb18030Ranges.txt";
@@ -44,7 +44,8 @@ internal static class Gb18030Ranges
         return true;
     }
 
-    // The opposite direction, for a character that the large table lacks. Every such character has a position.
+    // The opposite direction, for a character that the large table lacks. Every such character has
+    // a position.
     public static int FindPosition(Rune character)
     {
         if (character.Value is ExceptionalCharacter)

@@ -15,14 +15,16 @@ using HyperText.Style;
 
 namespace HyperText.Layout.Snapping;
 
-// Finds the elements in a box at which its content can stop, and the element that is visible at first. Other boxes with scroll bars inside of the box keep theirs.
+// Finds the elements in a box at which its content can stop, and the element that is visible at
+// first. Other boxes with scroll bars inside of the box keep theirs.
 internal sealed class SnapAreaCollector
 {
     private readonly BoxFragment _container;
     private readonly LayoutTree _tree;
     private readonly bool _includesAreas;
 
-    // The areas of the elements, together with those that contain them. An element in several columns has the common area of all parts.
+    // The areas of the elements, together with those that contain them. An element in several
+    // columns has the common area of all parts.
     private readonly Dictionary<LayoutNode, PhysicalRect> _rects = [];
     private readonly Dictionary<LayoutNode, LayoutNode?> _parents = [];
     private readonly List<LayoutNode> _nodes = [];
@@ -192,7 +194,8 @@ internal sealed class SnapAreaCollector
             parent);
     }
 
-    // The container decides about the direction, but a large area decides itself, so that the user always sees its start.
+    // The container decides about the direction, but a large area decides itself, so that the user
+    // always sees its start.
     private SnapAlignment FindAlignment(ComputedStyle style, PhysicalRect rect, bool isHorizontal)
     {
         var align = (CssPairValue)style.Scroll.ScrollSnapAlign;

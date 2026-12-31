@@ -1454,9 +1454,9 @@ internal sealed class Parser
     }
 
     /// <summary>
-    /// One of the ten named forms. The grammar's own <c>ExtendedAttribute</c> production accepts any
-    /// balanced run of tokens; the ten are what the spec asks implementations to accept, so anything
-    /// else is reported rather than carried forward as token soup.
+    /// One of the ten named forms. The grammar's own <c>ExtendedAttribute</c> production accepts
+    /// any balanced run of tokens; the ten are what the spec asks implementations to accept, so
+    /// anything else is reported rather than carried forward as token soup.
     /// </summary>
     private ExtendedAttributeSyntax? ParseExtendedAttribute()
     {
@@ -1549,8 +1549,8 @@ internal sealed class Parser
             namedArguments.Value);
     }
 
-    /// <summary><c>ExtendedAttributeIdentList</c> or <c>ExtendedAttributeIntegerList</c>, told apart
-    /// by the first element.</summary>
+    /// <summary><c>ExtendedAttributeIdentList</c> or <c>ExtendedAttributeIntegerList</c>,
+    /// distinguished by the first element.</summary>
     private ExtendedAttributeSyntax? ParseExtendedAttributeParenthesizedList(Token start,
         Identifier name)
     {

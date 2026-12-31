@@ -7,22 +7,25 @@ using System;
 using System.Collections.Generic;
 using System.Numerics;
 using HyperText.Css.Colors;
+using HyperText.Layout.Borders;
 using HyperText.Layout.Geometry;
+using HyperText.Layout.Paths;
 using HyperText.Layout.Styles;
 using HyperText.Painting.Boxes;
 using HyperText.Painting.Display;
-using HyperText.Painting.Geometry;
 using HyperText.Style;
 using HyperText.Style.Values;
 
 namespace HyperText.Painting.Outlines;
 
-// Draws the outline "auto", which shows the element with the focus. It consists of two lines, so that it is visible on every background.
+// Draws the outline "auto", which shows the element with the focus. It consists of two lines, so
+// that it is visible on every background.
 internal static class FocusRingPainter
 {
     private const float StrokeWidth = 3;
 
-    // The rectangles are on whole pixels and not empty. The box is the first of them in its exact place.
+    // The rectangles are on whole pixels and not empty. The box is the first of them in its exact
+    // place.
     public static void Draw(DisplayListBuilder list, ComputedStyle style, List<PaintRect> rects, PhysicalRect box, int distance)
     {
         const uint DarkColor = 0xFF101010;
@@ -33,7 +36,7 @@ internal static class FocusRingPainter
         var outerColor = style.IsDark
             ? PaintColor.Create(CssColor.CreateFromBytes(DarkColor))
             : PaintColor.White;
-        if (BorderPath.Find(style, box) is { } path)
+        if (BorderPathPainter.Find(style, box) is { } path)
         {
             list.DrawOutline(path.Expand(ringDistance + innerWidth), width, null, outerColor);
             list.DrawOutline(path.Expand(ringDistance), width, null, FindColor(style));
@@ -48,7 +51,8 @@ internal static class FocusRingPainter
         DrawLine(list, rects, width, ringDistance, radii, curves, FindColor(style));
     }
 
-    // The form of the corners, or null if they are round. The result starts with the radii at the edge of the box.
+    // The form of the corners, or null if they are round. The result starts with the radii at the
+    // edge of the box.
     private static CornerCurves? FindCurves(ComputedStyle style, PhysicalRect box)
     {
         var border = BorderShapes.GetBorder(style, box, BoxSides.All);
@@ -57,7 +61,8 @@ internal static class FocusRingPainter
             : border.Curves?.WithOrigin(border.Rect, FindRadii(style, box, 0));
     }
 
-    // The ring around a part of an image map can have any shape, and only consists of a single line.
+    // The ring around a part of an image map can have any shape, and only consists of a single
+    // line.
     public static void Draw(DisplayListBuilder list, ComputedStyle style, PaintPath path)
     {
         var width = FindStrokeWidth(style);

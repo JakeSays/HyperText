@@ -1,6 +1,7 @@
 using System;
 using System.Numerics;
 using System.Runtime.InteropServices;
+using HyperText.Layout.Images.Avif;
 using SkiaSharp;
 
 namespace HyperText.Painting.Images.Avif;
@@ -10,8 +11,9 @@ internal static class PictureConverter
 {
     private const int ByteBits = 8;
 
-    // The colors of the result are premultiplied, and have the color space from the parameter. The converter is null for pictures that are not
-    // brighter than white. The result is null if browsers do not support the colors of the picture.
+    // The colors of the result are premultiplied, and have the color space from the parameter. The
+    // converter is null for pictures that are not brighter than white. The result is null if
+    // browsers do not support the colors of the picture.
     public static SKBitmap? Convert(
         YuvPicture picture,
         YuvPicture? alpha,

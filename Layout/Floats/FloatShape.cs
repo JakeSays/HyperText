@@ -30,8 +30,9 @@ using HyperText.Layout.Geometry;
 
 namespace HyperText.Layout.Floats;
 
-// The shape of a floating box from the property "shape-outside", including the distance of "shape-margin". The coordinates are those of the lines
-// around the box, and they start at the corner of the box that the shape relates to.
+// The shape of a floating box from the property "shape-outside", including the distance of
+// "shape-margin". The coordinates are those of the lines around the box, and they start at the
+// corner of the box that the shape relates to.
 internal abstract class FloatShape
 {
     // The area of the whole shape, or an empty one if it does not limit any line

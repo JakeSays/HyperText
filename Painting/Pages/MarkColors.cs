@@ -5,7 +5,8 @@ using HyperText.Painting.Display;
 
 namespace HyperText.Painting.Pages;
 
-// The colors of marked texts. They are drawn on top of the page, so they have to be partly transparent.
+// The colors of marked texts. They are drawn on top of the page, so they have to be partly
+// transparent.
 internal sealed class MarkColors
 {
     // The usual red in all applications. It is visible on light and on dark backgrounds.

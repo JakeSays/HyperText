@@ -23,11 +23,13 @@ internal sealed class LineBreakFinder
     private WordBreakMode _mode;
     private int _start;
 
-    // Two neighboring breaks of the Unicode rules. The second is negative until the next break is known.
+    // Two neighboring breaks of the Unicode rules. The second is negative until the next break is
+    // known.
     private int _ruleBreak;
     private int _nextRuleBreak = -1;
 
-    // The words between these two breaks if the language does not have spaces there, or else null. The list has the breaks between them so far.
+    // The words between these two breaks if the language does not have spaces there, or else null.
+    // The list has the breaks between them so far.
     private IWordFinder? _words;
     private readonly List<int> _wordBreaks = [];
 
@@ -45,7 +47,8 @@ internal sealed class LineBreakFinder
             _start = value;
             if (_words is not null && value > _ruleBreak && value < _nextRuleBreak)
             {
-                // The next break of the rules stays the same. Another search for it would be too slow in a long text that lacks spaces.
+                // The next break of the rules stays the same. Another search for it would be too
+                // slow in a long text that lacks spaces.
                 _ruleBreak = value;
                 FindWords();
             }
@@ -130,7 +133,8 @@ internal sealed class LineBreakFinder
         return Math.Max(index, minimum);
     }
 
-    // The rules of Unicode already allow a break after most of the other spaces, and forbid it at those of a fixed width between digits.
+    // The rules of Unicode already allow a break after most of the other spaces, and forbid it at
+    // those of a fixed width between digits.
     private static bool IsOtherSpace(char character)
     {
         return character == IdeographicSpace;
@@ -168,7 +172,8 @@ internal sealed class LineBreakFinder
             && LineBreakClasses.Find(character) is not LineBreakClass.ComplexContext;
     }
 
-    // Finds the end of the visible character at the position, or the position itself if one starts there.
+    // Finds the end of the visible character at the position, or the position itself if one starts
+    // there.
     private int FindNextCharacter(int position)
     {
         if (position >= _text.Length)
@@ -325,7 +330,8 @@ internal sealed class LineBreakFinder
         return _wordBreaks.BinarySearch(position) >= 0;
     }
 
-    // Goes back to a place that is a break in all contexts: a space between western letters, or between two ideographs.
+    // Goes back to a place that is a break in all contexts: a space between western letters, or
+    // between two ideographs.
     private int FindCertainBreak(int position)
     {
         var index = position - 1;

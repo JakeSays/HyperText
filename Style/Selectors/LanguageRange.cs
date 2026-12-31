@@ -2,7 +2,8 @@ using System;
 
 namespace HyperText.Style.Selectors;
 
-// Compares languages as RFC 4647 defines it for extended filtering: "de-DE" also matches "de-Latn-DE".
+// Compares languages as RFC 4647 defines it for extended filtering: "de-DE" also matches
+// "de-Latn-DE".
 internal static class LanguageRange
 {
     private const char Separator = '-';
@@ -43,8 +44,8 @@ internal static class LanguageRange
                 continue;
             }
 
-            // The language can have more parts between those of the range. A single letter starts an extension, which the range
-            // would have to contain.
+            // The language can have more parts between those of the range. A single letter starts
+            // an extension, which the range would have to contain.
             while (languageIndex < languageParts.Length && !AreEqual(part, languageParts[languageIndex]))
             {
                 if (languageParts[languageIndex].Length == 1)
@@ -66,7 +67,8 @@ internal static class LanguageRange
         return true;
     }
 
-    // The first part consists of letters, and the others can also contain digits. Something else is not a language.
+    // The first part consists of letters, and the others can also contain digits. Something else is
+    // not a language.
     private static bool AreValid(string[] parts, bool allowsAny)
     {
         const int MaximumLength = 8;

@@ -10,8 +10,9 @@ using HyperText.Css.Values;
 
 namespace HyperText.Css.Properties;
 
-// Values that stay as text, because they belong to a custom property or contain a function such as "var()". Their real value
-// is different for each element. Only the arguments of these functions have to be valid here.
+// Values that stay as text, because they belong to a custom property or contain a function such as
+// "var()". Their real value is different for each element. Only the arguments of these functions
+// have to be valid here.
 internal sealed partial class CssValueReader
 {
     // The number of characters is limited because a value can refer to others, and grows each time.
@@ -20,7 +21,8 @@ internal sealed partial class CssValueReader
     // Whether the current value contains such a function.
     private bool _hasReference;
 
-    // Reads "inherit" and similar words, or any text. The value is behind the colon of the declaration.
+    // Reads "inherit" and similar words, or any text. The value is behind the colon of the
+    // declaration.
     public CssValue? ReadCustomProperty(bool allowsImportant, out bool isImportant)
     {
         if (ReadUniversalKeyword(allowsImportant, out isImportant) is { } keyword)
@@ -79,7 +81,8 @@ internal sealed partial class CssValueReader
         return false;
     }
 
-    // Reads everything up to the end of the declaration. If the result is null, the stream can be anywhere.
+    // Reads everything up to the end of the declaration. If the result is null, the stream can be
+    // anywhere.
     public CssUnparsedValue? ReadUnparsed(CssUnparsedOptions options, out bool isImportant)
     {
         isImportant = false;
@@ -107,7 +110,7 @@ internal sealed partial class CssValueReader
         var text = TrimUnfinishedToken(_stream.GetText(start, int.Max(end - start, 0)));
         return text.Length > MaximumUnparsedLength
             ? null
-            : new CssUnparsedValue(_stream.GetCompleteText(text), _hasReference, _context.BaseAddress);
+            : new CssUnparsedValue(_stream.GetCompleteText(text), _hasReference, _context.BaseUri);
     }
 
     // Checks a text that consists only of a value.
@@ -117,8 +120,8 @@ internal sealed partial class CssValueReader
         return new CssValueReader(stream, _context, _mode).ReadUnparsed(CssUnparsedOptions.None, out _);
     }
 
-    // If the end of a string or an address is missing, white space at the end of the text belongs to it. An escaped space is a
-    // character of a name, so that it stays.
+    // If the end of a string or a URI is missing, white space at the end of the text belongs to it.
+    // An escaped space is a character of a name, so that it stays.
     private static ReadOnlySpan<char> TrimUnfinishedToken(ReadOnlySpan<char> text)
     {
         var length = text.Length;
@@ -136,11 +139,12 @@ internal sealed partial class CssValueReader
         return text[..length];
     }
 
-    // Stops at "!", at a semicolon, at a boundary of the caller and at the other kind of token, unless they are in a block. The
-    // end is the place after the last token that is not white space.
+    // Stops at "!", at a semicolon, at a boundary of the caller and at the other kind of token,
+    // unless they are in a block. The end is the place after the last token that is not white
+    // space.
     //
-    // A block with braces that is next to something else is "positioned". Only custom properties can contain such a block,
-    // because a declaration would look like a nested rule otherwise.
+    // A block with braces that is next to something else is "positioned". Only custom properties
+    // can contain such a block, because a declaration would look like a nested rule otherwise.
     private bool SkipUnparsed(bool isRestricted, CssTokenKind stop, out int end)
     {
         end = _stream.Position;
@@ -217,7 +221,8 @@ internal sealed partial class CssValueReader
             CssTokenKind.BadUrl;
     }
 
-    // Skips the function if its value depends on the element. The result is false for all other functions.
+    // Skips the function if its value depends on the element. The result is false for all other
+    // functions.
     private bool SkipReference(out bool isValid)
     {
         switch (PeekFunction())

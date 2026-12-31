@@ -115,8 +115,8 @@ internal static partial class TokenizerTestFile
         return log.ToString();
     }
 
-    // The standard passes NULs in body text and CDATA sections on to the tree builder, which drops or replaces them.
-    // In Blink the tokenizer already does that, with the same result.
+    // The standard passes NULs in body text and CDATA sections on to the tree builder, which drops
+    // or replaces them. In Blink the tokenizer already does that, with the same result.
     private static string ApplyNullHandling(string text, string state)
     {
         switch (state)

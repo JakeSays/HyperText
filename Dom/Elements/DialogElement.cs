@@ -19,13 +19,16 @@ public sealed partial class DialogElement
     // Gets the focus back after the dialog box closed.
     private Element? _previousFocus;
 
-    /// <summary>What the dialog box returned when it closed, usually the value of the button that the user clicked.</summary>
+    /// <summary>
+    /// What the dialog box returned when it closed, usually the value of the button that the user
+    /// clicked.
+    /// </summary>
     public string ReturnValue { get; set; } = "";
 
     /// <summary>
-    /// What the user can do to close the dialog box: click anywhere else (<c>any</c>), only press a key such as Escape
-    /// (<c>closerequest</c>), or neither (<c>none</c>). If the <c>closedby</c> attribute is missing, this depends on whether
-    /// the dialog box is modal.
+    /// What the user can do to close the dialog box: click anywhere else (<c>any</c>), only press a
+    /// key such as Escape (<c>closerequest</c>), or neither (<c>none</c>). If the <c>closedby</c>
+    /// attribute is missing, this depends on whether the dialog box is modal.
     /// </summary>
     public string ClosedBy
     {
@@ -54,7 +57,9 @@ public sealed partial class DialogElement
         _reporter = new ToggleReporter(this);
     }
 
-    /// <summary>Opens the dialog box. The user can still work with the rest of the document.</summary>
+    /// <summary>
+    /// Opens the dialog box. The user can still work with the rest of the document.
+    /// </summary>
     /// <exception cref="DomException">The dialog box is open already, and it is modal.</exception>
     public void Show()
     {
@@ -75,10 +80,12 @@ public sealed partial class DialogElement
     }
 
     /// <summary>
-    /// Opens the dialog box in front of the document. The user cannot work with anything else until it is closed.
+    /// Opens the dialog box in front of the document. The user cannot work with anything else until
+    /// it is closed.
     /// </summary>
     /// <exception cref="DomException">
-    /// The dialog box is open already and not modal, or it is a popover that is open, or it is not in a document.
+    /// The dialog box is open already and not modal, or it is a popover that is open, or it is not
+    /// in a document.
     /// </exception>
     public void ShowModal()
     {
@@ -86,17 +93,21 @@ public sealed partial class DialogElement
     }
 
     /// <summary>Closes the dialog box. If it is closed already, nothing happens.</summary>
-    /// <param name="returnValue">The new <see cref="ReturnValue" />, or null to keep the old one.</param>
+    /// <param name="returnValue">
+    /// The new <see cref="ReturnValue" />, or null to keep the old one.
+    /// </param>
     public void Close(string? returnValue = null)
     {
         Close(returnValue, null);
     }
 
     /// <summary>
-    /// Closes the dialog box as if the user had pressed the Escape key. A listener of the event <c>cancel</c> can prevent
-    /// this.
+    /// Closes the dialog box as if the user had pressed the Escape key. A listener of the event
+    /// <c>cancel</c> can prevent this.
     /// </summary>
-    /// <param name="returnValue">The new <see cref="ReturnValue" />, or null to keep the old one.</param>
+    /// <param name="returnValue">
+    /// The new <see cref="ReturnValue" />, or null to keep the old one.
+    /// </param>
     public void RequestClose(string? returnValue = null)
     {
         RequestClose(returnValue, null);

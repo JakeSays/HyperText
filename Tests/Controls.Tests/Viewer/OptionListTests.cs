@@ -7,7 +7,8 @@ using Xunit;
 
 namespace HyperText.Controls.Tests.Viewer;
 
-// Choosing options in lists. Each visible option is 20 pixels high, and the first one is at the top of the control.
+// Choosing options in lists. Each visible option is 20 pixels high, and the first one is at the top
+// of the control.
 public sealed class OptionListTests
 {
     private const string Style = "<style>form { margin: 0 } select { margin: 0; border: 0; padding: 0; vertical-align: top; width: 100px }"
@@ -150,7 +151,8 @@ public sealed class OptionListTests
             window.Press(Key.A, KeyModifiers.Control);
             Assert.Equal("one two four", FindChoice(window));
 
-            // With the Control key, the arrow keys only move, and the Space key changes a single option.
+            // With the Control key, the arrow keys only move, and the Space key changes a single
+            // option.
             window.Press(Key.End, KeyModifiers.Control);
             window.Press(Key.Up, KeyModifiers.Control);
             Assert.Equal("one two four", FindChoice(window));

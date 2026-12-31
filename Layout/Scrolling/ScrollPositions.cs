@@ -7,12 +7,14 @@ using HyperText.Style.Containers;
 
 namespace HyperText.Layout.Scrolling;
 
-// Remembers how far the user has scrolled each box, also if all boxes are created again. The numbers are CSS pixels, so another zoom does not matter.
+// Remembers how far the user has scrolled each box, also if all boxes are created again. The
+// numbers are CSS pixels, so another zoom does not matter.
 internal sealed class ScrollPositions
 {
     private readonly Dictionary<ScrollTarget, Vector2> _positions = [];
 
-    // The positions within the limits of the last layout. During a frame, a box can be too small for a moment, so the original ones only change at its end.
+    // The positions within the limits of the last layout. During a frame, a box can be too small
+    // for a moment, so the original ones only change at its end.
     private readonly Dictionary<ScrollTarget, Vector2> _usedPositions = [];
 
     // The places at which the content of the boxes stops, from the last frame
@@ -21,7 +23,8 @@ internal sealed class ScrollPositions
     // The results of the last layout
     private readonly Dictionary<ScrollTarget, ScrollState> _states = [];
 
-    // The boxes that the user has scrolled at least once, so that they do not return to their first position anymore
+    // The boxes that the user has scrolled at least once, so that they do not return to their first
+    // position anymore
     private readonly HashSet<ScrollTarget> _scrolledBoxes = [];
 
     // The sides toward which the user has moved the content of a box the last time
@@ -61,7 +64,8 @@ internal sealed class ScrollPositions
         }
     }
 
-    // Remembers in which direction the content of a box has moved. This is only for movements such as those of the wheel, and not for a jump to a certain place.
+    // Remembers in which direction the content of a box has moved. This is only for movements such
+    // as those of the wheel, and not for a jump to a certain place.
     public void RememberDirection(LayoutBox box, PhysicalOffset distance)
     {
         const ContainerSides Horizontal = ContainerSides.Left | ContainerSides.Right;

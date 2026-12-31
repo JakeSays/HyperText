@@ -5,22 +5,25 @@
 
 using System;
 using System.Numerics;
+using HyperText.Layout.Geometry;
 using HyperText.Painting.Display;
-using HyperText.Painting.Geometry;
 
 namespace HyperText.Painting.Scrolling;
 
-// Draws the two short lines in the corner of a box that the user can make larger, for example of a text area.
+// Draws the two short lines in the corner of a box that the user can make larger, for example of a
+// text area.
 internal static class ResizerPainter
 {
     private const float LineDistance = 2;
     private const float LineSize = 7;
 
-    // The colors of the lines and of their shadows. The shadows make the lines visible on a dark background.
+    // The colors of the lines and of their shadows. The shadows make the lines visible on a dark
+    // background.
     private static readonly PaintColor Dark = PaintColor.Black.WithAlpha(0.6f);
     private static readonly PaintColor Bright = PaintColor.White.WithAlpha(0.6f);
 
-    // The rectangle is the corner. The scale is only that of the screen, and the zoom does not count.
+    // The rectangle is the corner. The scale is only that of the screen, and the zoom does not
+    // count.
     public static void Draw(DisplayListBuilder list, PaintRect corner, float scale, bool isOnLeft)
     {
         const float SmallestPart = 4;

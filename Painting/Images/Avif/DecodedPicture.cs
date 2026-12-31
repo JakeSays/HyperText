@@ -1,4 +1,5 @@
 using System;
+using HyperText.Layout.Images.Avif;
 
 namespace HyperText.Painting.Images.Avif;
 
@@ -9,7 +10,8 @@ internal sealed unsafe class DecodedPicture : YuvPicture
 
     private readonly PictureHandle _handle;
 
-    // The size of the coded picture. The file can contain a smaller size, and then only this part is visible.
+    // The size of the coded picture. The file can contain a smaller size, and then only this part
+    // is visible.
     private readonly int _codedWidth;
     private readonly int _codedHeight;
 
@@ -21,7 +23,8 @@ internal sealed unsafe class DecodedPicture : YuvPicture
         _codedHeight = handle.Picture->Height;
     }
 
-    // The result is null if the picture is smaller than the size in the file. This object is the owner of the handle from now on.
+    // The result is null if the picture is smaller than the size in the file. This object is the
+    // owner of the handle from now on.
     public static DecodedPicture? Create(PictureHandle handle, int width, int height)
     {
         if (handle.Picture->Width < width || handle.Picture->Height < height)

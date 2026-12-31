@@ -1,5 +1,6 @@
 # HTML tags that get an HtmlTag value, one per line in ordinal order.
-# The list is html_tag_names.json5 of Chromium 159, complete. It includes tags that Chromium has not switched on yet.
+# The list is html_tag_names.json5 of Chromium 159, complete. It includes tags that Chromium has not
+# switched on yet.
 a
 abbr
 acronym

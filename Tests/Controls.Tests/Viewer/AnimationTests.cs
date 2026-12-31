@@ -22,8 +22,8 @@ public sealed class AnimationTests
 
     private static readonly Color Red = Color.FromRgb(0xFF, 0, 0);
     private static readonly Color Blue = Color.FromRgb(0, 0, 0xFF);
-    private static readonly string Address = CreateAddress(0);
-    private static readonly string Image = $"<img src='{Address}' style='display: block'>";
+    private static readonly string Uri = CreateUri(0);
+    private static readonly string Image = $"<img src='{Uri}' style='display: block'>";
 
     [Fact]
     public Task ImagePlays()
@@ -41,7 +41,7 @@ public sealed class AnimationTests
     [Fact]
     public Task BackgroundPlays()
     {
-        return ViewerWindow.Run($"<div style='height: 200px; background: url({Address})'>text</div>", static async window =>
+        return ViewerWindow.Run($"<div style='height: 200px; background: url({Uri})'>text</div>", static async window =>
         {
             await WaitFor(window, Blue);
             await WaitFor(window, Red);
@@ -68,11 +68,11 @@ public sealed class AnimationTests
     {
         return ViewerWindow.Run($"<a href='https://a.example/'>{Image}</a>", static async window =>
         {
-            var addresses = new List<string>();
-            window.Viewer.LinkActivated += (_, e) => addresses.Add(e.Address);
+            var uris = new List<string>();
+            window.Viewer.LinkActivated += (_, e) => uris.Add(e.Uri);
             await WaitFor(window, Blue);
             window.Click(X, Y);
-            Assert.Equal(["https://a.example/"], addresses);
+            Assert.Equal(["https://a.example/"], uris);
             await WaitFor(window, Red);
             await WaitFor(window, Blue);
         });
@@ -84,8 +84,8 @@ public sealed class AnimationTests
     {
         return ViewerWindow.Run($"<a href='https://a.example/'>{Image}</a><p>text</p>", static async window =>
         {
-            var addresses = new List<string>();
-            window.Viewer.LinkActivated += (_, e) => addresses.Add(e.Address);
+            var uris = new List<string>();
+            window.Viewer.LinkActivated += (_, e) => uris.Add(e.Uri);
             await WaitFor(window, Blue);
             window.Click(X, Y, 1, KeyModifiers.Shift);
             Assert.Single(await CollectColors(window));
@@ -99,7 +99,7 @@ public sealed class AnimationTests
             window.Click(X, Y, 1, KeyModifiers.Shift);
             Assert.Single(await CollectColors(window));
             Assert.Equal("text", window.Viewer.SelectedText);
-            Assert.Empty(addresses);
+            Assert.Empty(uris);
         });
     }
 
@@ -134,7 +134,8 @@ public sealed class AnimationTests
             await WaitFor(window, Blue);
             Assert.Equal([Blue], await CollectColors(window));
 
-            // The number in the file applies again if the setting is null, and this file never ends.
+            // The number in the file applies again if the setting is null, and this file never
+            // ends.
             window.Viewer.AnimationLoopCount = null;
             await WaitFor(window, Red);
             Assert.Throws<ArgumentException>(() => window.Viewer.AnimationLoopCount = 0);
@@ -144,7 +145,7 @@ public sealed class AnimationTests
     [Fact]
     public Task FileDecidesAboutLoops()
     {
-        return ViewerWindow.Run($"<img src='{CreateAddress(null)}' style='display: block'>", static async window =>
+        return ViewerWindow.Run($"<img src='{CreateUri(null)}' style='display: block'>", static async window =>
         {
             await WaitFor(window, Blue);
             Assert.Equal([Blue], await CollectColors(window));
@@ -157,7 +158,7 @@ public sealed class AnimationTests
     [InlineData("<image href='{0}' width='40' height='40'/>")]
     public Task ClickStopsDrawing(string content)
     {
-        var file = $"<svg xmlns='http://www.w3.org/2000/svg' width='{Size}' height='{Size}'>{content.Replace("{0}", Address, StringComparison.Ordinal)}</svg>";
+        var file = $"<svg xmlns='http://www.w3.org/2000/svg' width='{Size}' height='{Size}'>{content.Replace("{0}", Uri, StringComparison.Ordinal)}</svg>";
         var image = $"<img src='data:image/svg+xml;base64,{Convert.ToBase64String(Encoding.UTF8.GetBytes(file))}' style='display: block'>";
         return ViewerWindow.Run(image, static async window =>
         {
@@ -190,7 +191,7 @@ public sealed class AnimationTests
         });
     }
 
-    private static string CreateAddress(int? repetitions)
+    private static string CreateUri(int? repetitions)
     {
         var file = new GifBuilder(Size, Size, repetitions).Add(1, FrameTime).Add(3, FrameTime).Build();
         return $"data:image/gif;base64,{Convert.ToBase64String(file)}";

@@ -1,4 +1,5 @@
-// CodeGenerator produced this file from SVG.idl and ElementClasses.txt. Change them and run the tool again.
+// CodeGenerator produced this file from SVG.idl and ElementClasses.txt. Change them and run the
+// tool again.
 
 using HyperText.Dom.Geometry;
 
@@ -8,7 +9,8 @@ namespace HyperText.Dom.Svg;
 public sealed partial class SvgMarkerElement : SvgElement
 {
     /// <summary>
-    /// The length in the <c>refX</c> attribute. If this is missing or not valid, the value is <c>0</c>.
+    /// The length in the <c>refX</c> attribute. If this is missing or not valid, the value is
+    /// <c>0</c>.
     /// </summary>
     public SvgLength ReferenceX
     {
@@ -17,7 +19,8 @@ public sealed partial class SvgMarkerElement : SvgElement
     }
 
     /// <summary>
-    /// The length in the <c>refY</c> attribute. If this is missing or not valid, the value is <c>0</c>.
+    /// The length in the <c>refY</c> attribute. If this is missing or not valid, the value is
+    /// <c>0</c>.
     /// </summary>
     public SvgLength ReferenceY
     {
@@ -26,8 +29,8 @@ public sealed partial class SvgMarkerElement : SvgElement
     }
 
     /// <summary>
-    /// The keyword in the <c>markerUnits</c> attribute. If this is missing or not valid, the value is
-    /// <c>strokeWidth</c>.
+    /// The keyword in the <c>markerUnits</c> attribute. If this is missing or not valid, the value
+    /// is <c>strokeWidth</c>.
     /// </summary>
     public SvgMarkerUnits MarkerUnits
     {
@@ -36,7 +39,8 @@ public sealed partial class SvgMarkerElement : SvgElement
     }
 
     /// <summary>
-    /// The length in the <c>markerWidth</c> attribute. If this is missing or not valid, the value is <c>3</c>.
+    /// The length in the <c>markerWidth</c> attribute. If this is missing or not valid, the value
+    /// is <c>3</c>.
     /// </summary>
     public SvgLength MarkerWidth
     {
@@ -45,7 +49,8 @@ public sealed partial class SvgMarkerElement : SvgElement
     }
 
     /// <summary>
-    /// The length in the <c>markerHeight</c> attribute. If this is missing or not valid, the value is <c>3</c>.
+    /// The length in the <c>markerHeight</c> attribute. If this is missing or not valid, the value
+    /// is <c>3</c>.
     /// </summary>
     public SvgLength MarkerHeight
     {
@@ -53,14 +58,18 @@ public sealed partial class SvgMarkerElement : SvgElement
         set => SetText("markerHeight", value.ToString());
     }
 
-    /// <summary>The rectangle in the <c>viewBox</c> attribute, or null if this is missing or not valid.</summary>
+    /// <summary>
+    /// The rectangle in the <c>viewBox</c> attribute, or null if this is missing or not valid.
+    /// </summary>
     public DomRectangle? ViewBox
     {
         get => GetRectangle("viewBox");
         set => SetOptionalText("viewBox", value?.ToString());
     }
 
-    /// <summary>The size and the place of the image, from the <c>preserveAspectRatio</c> attribute.</summary>
+    /// <summary>
+    /// The size and the place of the image, from the <c>preserveAspectRatio</c> attribute.
+    /// </summary>
     public SvgAspectRatio AspectRatio
     {
         get => GetAspectRatio("preserveAspectRatio");

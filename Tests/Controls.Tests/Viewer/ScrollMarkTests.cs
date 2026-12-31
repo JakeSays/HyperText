@@ -8,8 +8,9 @@ using Xunit;
 
 namespace HyperText.Controls.Tests.Viewer;
 
-// Scroll buttons and scroll marks. The box is 200 pixels wide and 100 high, and contains four areas with this height in different colors. The marks are below it, and the buttons
-// beside it. All of them are 20 pixels wide and high.
+// Scroll buttons and scroll marks. The box is 200 pixels wide and 100 high, and contains four areas
+// with this height in different colors. The marks are below it, and the buttons beside it. All of
+// them are 20 pixels wide and high.
 public sealed class ScrollMarkTests
 {
     private const double MarkTop = 110;
@@ -81,7 +82,8 @@ public sealed class ScrollMarkTests
         }
     }
 
-    // Goes through the message with the Tab key. The result contains the name of each part and the address of each link.
+    // Goes through the message with the Tab key. The result contains the name of each part and the
+    // URI of each link.
     private static List<string> FindStops(ViewerWindow window, KeyModifiers modifiers = KeyModifiers.None, double markTop = MarkTop)
     {
         const int MaximumCount = 30;
@@ -194,7 +196,8 @@ public sealed class ScrollMarkTests
         });
     }
 
-    // The current mark, the buttons that have an effect, and the content. With tabs, the content of the current one follows its mark directly.
+    // The current mark, the buttons that have an effect, and the content. With tabs, the content of
+    // the current one follows its mark directly.
     [Theory]
     [InlineData("scroll-marker-group: after tabs", MarkTop, "mark 1, #1, down, #last")]
     [InlineData("scroll-marker-group: before tabs", 10, "mark 1, #1, down, #last")]
@@ -272,7 +275,8 @@ public sealed class ScrollMarkTests
         });
     }
 
-    // At the end, the button does not have an effect anymore and loses the focus, but the Tab key still continues there.
+    // At the end, the button does not have an effect anymore and loses the focus, but the Tab key
+    // still continues there.
     [Fact]
     public Task DisabledButtonLosesFocus()
     {
@@ -297,7 +301,8 @@ public sealed class ScrollMarkTests
         });
     }
 
-    // A mark stays the current one until the user scrolls, even if its content cannot move to the start of the box.
+    // A mark stays the current one until the user scrolls, even if its content cannot move to the
+    // start of the box.
     [Fact]
     public Task ActivatedMarkStaysUntilUserScrolls()
     {

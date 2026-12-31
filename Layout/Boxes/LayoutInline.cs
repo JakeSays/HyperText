@@ -19,20 +19,22 @@ internal sealed class LayoutInline : LayoutContainer
 
     public override bool ContainsAbsoluteBoxes => Style.IsPositioned || ContainsFixedBoxes;
 
-    // Whether the element contains text with annotations above or below it, like the element "ruby".
+    // Whether the element contains text with annotations above or below it, like the element
+    // "ruby".
     public bool IsRuby => Style.Box.Display is { IsInline: true, Inside: CssValueKeyword.Ruby };
 
     // Whether the element is such an annotation, like the element "rt".
     public bool IsRubyAnnotation => Style.Box.Display.Outside is CssValueKeyword.RubyText;
 
-    // Whether the element needs a fragment of its own in each line. If it does not have borders and the like, its content is enough.
+    // Whether the element needs a fragment of its own in each line. If it does not have borders and
+    // the like, its content is enough.
     public bool NeedsFragment => NeedsFragmentFor(Style);
 
     // A PDF file needs the areas of links.
     private bool IsPrintedLink => Tree.IsPrint && Source is AnchorElement && PseudoElement is null;
 
-    // Whether this is generated content in a ruby annotation. In Chrome, such content always has a fragment, and the padding of the annotation then does
-    // not count.
+    // Whether this is generated content in a ruby annotation. In Chrome, such content always has a
+    // fragment, and the padding of the annotation then does not count.
     private bool IsAnnotationPart
     {
         get
@@ -90,7 +92,8 @@ internal sealed class LayoutInline : LayoutContainer
 
         if (LastChild is not LayoutBlock { IsBlockInInline: true } wrapper)
         {
-            // The direction is that of the block around the element, because the wrapper stands for a part of it.
+            // The direction is that of the block around the element, because the wrapper stands for
+            // a part of it.
             var direction = FindContainingBox()?.Style.Text.Direction ?? Style.Text.Direction;
             wrapper = new LayoutBlock(Tree, null, Tree.CreateAnonymousStyle(Style, StyleDisplay.Block, direction), LayoutBoxKind.Block, null, true);
             Append(wrapper);

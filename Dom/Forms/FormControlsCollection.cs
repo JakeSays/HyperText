@@ -2,7 +2,9 @@ using HyperText.Dom.Elements;
 
 namespace HyperText.Dom.Forms;
 
-/// <summary>A live collection of the fields that belong to a form, wherever they are in the document.</summary>
+/// <summary>
+/// A live collection of the fields that belong to a form, wherever they are in the document.
+/// </summary>
 public sealed class FormControlsCollection : ElementCollection
 {
     private readonly FormElement _form;
@@ -13,7 +15,9 @@ public sealed class FormControlsCollection : ElementCollection
         _form = form;
     }
 
-    /// <summary>Finds all fields with an id or a name, such as the radio buttons of a group.</summary>
+    /// <summary>
+    /// Finds all fields with an id or a name, such as the radio buttons of a group.
+    /// </summary>
     /// <param name="name">The id or name.</param>
     /// <returns>A live list, which can be empty.</returns>
     public RadioNodeList FindGroupByName(string name)

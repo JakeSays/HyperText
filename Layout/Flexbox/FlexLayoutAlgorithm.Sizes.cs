@@ -50,7 +50,8 @@ internal sealed partial class FlexLayoutAlgorithm
         return Finish(sizes, dependsOnBlockConstraints);
     }
 
-    // The number of columns depends on the height, so this needs a layout. Each item is as wide as its content.
+    // The number of columns depends on the height, so this needs a layout. Each item is as wide as
+    // its content.
     private MinMaxSizesResult MeasureColumns()
     {
         var lines = CreateLines(CreateItems(FlexPhase.MeasureColumns), FlexPhase.MeasureColumns);
@@ -114,7 +115,8 @@ internal sealed partial class FlexLayoutAlgorithm
         return Finish(sizes, dependsOnBlockConstraints);
     }
 
-    // An item that can neither grow nor shrink always has its own size, however large its content is.
+    // An item that can neither grow nor shrink always has its own size, however large its content
+    // is.
     private static LayoutUnit FindFinalContribution(FlexItem item, LayoutUnit contribution)
     {
         var baseSize = item.BaseBorderBoxSize;

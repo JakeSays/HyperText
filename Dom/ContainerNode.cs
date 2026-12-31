@@ -30,8 +30,9 @@ public abstract partial class ContainerNode : Node
     public Element? LastElementChild => LastChild as Element ?? LastChild?.PreviousElementSibling;
 
     /// <summary>
-    /// All text inside of the node. Comments and processing instructions do not count. Setting the value replaces the
-    /// children with one text node, or with nothing if the value is empty. For a document, the value is null.
+    /// All text inside of the node. Comments and processing instructions do not count. Setting the
+    /// value replaces the children with one text node, or with nothing if the value is empty. For a
+    /// document, the value is null.
     /// </summary>
     public override string? TextContent
     {
@@ -69,8 +70,9 @@ public abstract partial class ContainerNode : Node
     // Where the markup inside of this node finds the definitions of custom elements.
     internal virtual RegistryAssignment ChildRegistry => default;
 
-    // Whether the node belongs to the contents of a template, or left them and does not have another place yet. In browsers,
-    // such nodes belong to a separate document that lacks a registry.
+    // Whether the node belongs to the contents of a template, or left them and does not have
+    // another place yet. In browsers, such nodes belong to a separate document that lacks a
+    // registry.
     internal bool BelongsToTemplate { get; set; }
 
     // Documents and shadow roots. An ID refers to an element in the tree below the same scope.
@@ -148,7 +150,8 @@ public abstract partial class ContainerNode : Node
         return null;
     }
 
-    // The unchecked methods are for the parser, which only builds valid trees while nothing observes them.
+    // The unchecked methods are for the parser, which only builds valid trees while nothing
+    // observes them.
     internal void AppendChildUnchecked(Node child)
     {
         InsertBeforeUnchecked(child, null);

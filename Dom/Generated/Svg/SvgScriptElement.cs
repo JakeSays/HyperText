@@ -1,4 +1,5 @@
-// CodeGenerator produced this file from SVG.idl and ElementClasses.txt. Change them and run the tool again.
+// CodeGenerator produced this file from SVG.idl and ElementClasses.txt. Change them and run the
+// tool again.
 
 namespace HyperText.Dom.Svg;
 
@@ -13,8 +14,8 @@ public sealed partial class SvgScriptElement : SvgElement
     }
 
     /// <summary>
-    /// The keyword in the <c>crossorigin</c> attribute: <c>anonymous</c> or <c>use-credentials</c>. This is null if the
-    /// attribute is missing, and <c>anonymous</c> if it has another value.
+    /// The keyword in the <c>crossorigin</c> attribute: <c>anonymous</c> or <c>use-credentials</c>.
+    /// This is null if the attribute is missing, and <c>anonymous</c> if it has another value.
     /// </summary>
     public string? CrossOrigin
     {
@@ -23,10 +24,10 @@ public sealed partial class SvgScriptElement : SvgElement
     }
 
     /// <summary>
-    /// The keyword in the <c>referrerpolicy</c> attribute: <c>no-referrer</c>, <c>no-referrer-when-downgrade</c>,
-    /// <c>same-origin</c>, <c>origin</c>, <c>strict-origin</c>, <c>origin-when-cross-origin</c>,
-    /// <c>strict-origin-when-cross-origin</c> or <c>unsafe-url</c>. This is an empty string if the attribute is missing
-    /// or has another value.
+    /// The keyword in the <c>referrerpolicy</c> attribute: <c>no-referrer</c>,
+    /// <c>no-referrer-when-downgrade</c>, <c>same-origin</c>, <c>origin</c>, <c>strict-origin</c>,
+    /// <c>origin-when-cross-origin</c>, <c>strict-origin-when-cross-origin</c> or
+    /// <c>unsafe-url</c>. This is an empty string if the attribute is missing or has another value.
     /// </summary>
     public string ReferrerPolicy
     {
@@ -34,7 +35,9 @@ public sealed partial class SvgScriptElement : SvgElement
         set => SetAttribute(HtmlAttribute.Referrerpolicy, value);
     }
 
-    /// <summary>The text of the <c>href</c> or <c>xlink:href</c> attribute, or an empty string.</summary>
+    /// <summary>
+    /// The text of the <c>href</c> or <c>xlink:href</c> attribute, or an empty string.
+    /// </summary>
     public string Href
     {
         get => LinkText ?? "";

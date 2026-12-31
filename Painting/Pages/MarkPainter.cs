@@ -12,19 +12,20 @@ using HyperText.Layout.Boxes;
 using HyperText.Layout.Fragments;
 using HyperText.Layout.Geometry;
 using HyperText.Layout.Inline;
+using HyperText.Layout.Layers;
+using HyperText.Layout.Planes;
 using HyperText.Layout.Positions;
 using HyperText.Layout.Styles;
+using HyperText.Layout.Svg;
 using HyperText.Painting.Display;
-using HyperText.Painting.Geometry;
 using HyperText.Painting.Layers;
-using HyperText.Painting.Planes;
 using HyperText.Painting.Svg;
 using HyperText.Style;
 
 namespace HyperText.Painting.Pages;
 
-// Draws the marked parts of a page, such as the selection. The result belongs on top of the page, so that a new selection does
-// not change the display list of the page itself.
+// Draws the marked parts of a page, such as the selection. The result belongs on top of the page,
+// so that a new selection does not change the display list of the page itself.
 internal sealed class MarkPainter
 {
     private readonly DisplayListBuilder _list = new(RenderingLimits.Default);
@@ -173,7 +174,8 @@ internal sealed class MarkPainter
         _list.Restore();
     }
 
-    // The colors of the document for selected content, or null for the usual ones. After a change of all colors for a dark window, they do not fit.
+    // The colors of the document for selected content, or null for the usual ones. After a change
+    // of all colors for a dark window, they do not fit.
     private SelectionStyle? FindSelectionStyle(LayoutNode node)
     {
         return _page.IsRecolored || _rects is not null
@@ -255,7 +257,8 @@ internal sealed class MarkPainter
         }
     }
 
-    // Whether this is the last text of the line in the order of reading. An annotation does not end a line.
+    // Whether this is the last text of the line in the order of reading. An annotation does not end
+    // a line.
     private static bool IsLastText(BoxFragment box, int index, int lineEnd)
     {
         var end = box.Lines[index].Characters.End;
@@ -324,7 +327,8 @@ internal sealed class MarkPainter
         }
     }
 
-    // The line below a misspelled word. The bottom is that of the letters, because the line of the paragraph can be much higher.
+    // The line below a misspelled word. The bottom is that of the letters, because the line of the
+    // paragraph can be much higher.
     private void DrawWave(PhysicalRect rect, LayoutUnit bottom, LineItem item)
     {
         const float WaveLength = 4;
@@ -335,7 +339,8 @@ internal sealed class MarkPainter
         var area = new PaintRect(rect.Left.ToSingle(), end - (Height * scale), rect.Right.ToSingle(), end);
         var middle = end - (Height * scale / 2);
 
-        // The waves of neighbors continue each other, because all of them start at a multiple of their length.
+        // The waves of neighbors continue each other, because all of them start at a multiple of
+        // their length.
         var start = MathF.Floor(area.Left / (WaveLength * scale)) * WaveLength * scale;
         _list.Add(new WaveStep(area, start, middle, WaveLength * scale, ControlDistance * scale, scale, _colors.GetColor(MarkKind.Misspelling)));
     }
@@ -355,7 +360,8 @@ internal sealed class MarkPainter
         var left = LayoutUnit.Min(first, last);
         var right = LayoutUnit.Max(first, last);
 
-        // The end of a line is visible as a space, so that the user can see whether the line break is selected.
+        // The end of a line is visible as a space, so that the user can see whether the line break
+        // is selected.
         var isLineEnd = isLast && mark.Range.End > item.Characters.End && !block.Style.HasClippedOverflow;
         if (mark.Kind is MarkKind.Selection && (item.IsLineBreak || isLineEnd))
         {

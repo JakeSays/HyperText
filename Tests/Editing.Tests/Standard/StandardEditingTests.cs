@@ -6,11 +6,12 @@ using Xunit;
 
 namespace HyperText.Editing.Tests.Standard;
 
-// The standard tests for editing, as far as our editor intentionally has the same results. The names of the commands are those of
-// "document.execCommand".
+// The standard tests for editing, as far as our editor intentionally has the same results. The
+// names of the commands are those of "document.execCommand".
 public sealed class StandardEditingTests
 {
-    // Each line of the file consists of the message, the expected message, and pairs of a command and its value. Symbols stand for line breaks and tabs.
+    // Each line of the file consists of the message, the expected message, and pairs of a command
+    // and its value. Symbols stand for line breaks and tabs.
     private const int FirstCommandIndex = 2;
 
     private const char LineBreakSymbol = '\u240A';

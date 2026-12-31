@@ -21,7 +21,8 @@ public sealed class CssColorTests
         Assert.Equal(expected, CssColor.FindHexadecimal(digits)?.ToString());
     }
 
-    // The reference values are those of the color conversions in CSS Color 4 for the color "rebeccapurple" and others.
+    // The reference values are those of the color conversions in CSS Color 4 for the color
+    // "rebeccapurple" and others.
     [Theory]
     [InlineData((int)CssColorSpace.SrgbLinear, 0.13287, 0.0331, 0.31855)]
     [InlineData((int)CssColorSpace.Lab, 32.393, 38.429, -47.691)]

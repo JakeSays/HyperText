@@ -8,7 +8,8 @@ using Xunit.Sdk;
 
 namespace HyperText.Layout.Tests;
 
-// Changes random pages step by step. After each step, the updated layout has to be equal to a completely new one.
+// Changes random pages step by step. After each step, the updated layout has to be equal to a
+// completely new one.
 public sealed class RandomUpdateTests
 {
     // Content whose layout depends on more than the element itself

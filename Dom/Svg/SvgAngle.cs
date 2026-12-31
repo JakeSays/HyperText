@@ -2,7 +2,9 @@ using System;
 
 namespace HyperText.Dom.Svg;
 
-/// <summary>An angle in an attribute of SVG, for example <c>45deg</c>. The default value is 0.</summary>
+/// <summary>
+/// An angle in an attribute of SVG, for example <c>45deg</c>. The default value is 0.
+/// </summary>
 public readonly struct SvgAngle : IEquatable<SvgAngle>
 {
     private const double DegreesPerTurn = 360;
@@ -55,7 +57,9 @@ public readonly struct SvgAngle : IEquatable<SvgAngle>
     }
 
     /// <summary>Reads an angle from its text.</summary>
-    /// <param name="text">The text, such as <c>90</c> or <c>0.25turn</c>. White space around it does not matter.</param>
+    /// <param name="text">
+    /// The text, such as <c>90</c> or <c>0.25turn</c>. White space around it does not matter.
+    /// </param>
     /// <returns>The angle, or null if the text is something else.</returns>
     public static SvgAngle? Parse(string text)
     {

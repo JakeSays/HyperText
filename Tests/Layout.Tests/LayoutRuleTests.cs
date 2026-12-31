@@ -2,7 +2,8 @@ using Xunit;
 
 namespace HyperText.Layout.Tests;
 
-// The areas of the layout. Each file contains chosen documents for the rules of one area, and random ones for their combinations.
+// The areas of the layout. Each file contains chosen documents for the rules of one area, and
+// random ones for their combinations.
 public sealed class LayoutRuleTests
 {
     [Theory]

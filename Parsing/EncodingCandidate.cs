@@ -15,9 +15,9 @@
 
 namespace HyperText.Parsing;
 
-// The encodings that the detector compares, from the most to the least frequent. The order is that of the files in
-// EncodingStatistics, and decides between two encodings with the same score. The encodings that also exist in
-// CharacterEncoding have the same identifiers.
+// The encodings that the detector compares, from the most to the least frequent. The order is that
+// of the files in EncodingStatistics, and decides between two encodings with the same score. The
+// encodings that also exist in CharacterEncoding have the same identifiers.
 internal enum EncodingCandidate
 {
     Ascii,

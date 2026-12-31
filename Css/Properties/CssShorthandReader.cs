@@ -11,8 +11,9 @@ using HyperText.Css.Values;
 
 namespace HyperText.Css.Properties;
 
-// Reads a value that stands for several properties, and creates a declaration for each of them. Text can be left over after
-// the value, and then the caller treats the whole declaration as an error.
+// Reads a value that stands for several properties, and creates a declaration for each of them.
+// Text can be left over after the value, and then the caller treats the whole declaration as an
+// error.
 internal sealed partial class CssShorthandReader
 {
     // The values for the properties that the source does not mention.
@@ -72,7 +73,8 @@ internal sealed partial class CssShorthandReader
         return true;
     }
 
-    // Up to four values for the top, the right, the bottom and the left side. A missing side is the same as the opposite one.
+    // Up to four values for the top, the right, the bottom and the left side. A missing side is the
+    // same as the opposite one.
     private bool ReadSides()
     {
         var properties = CssProperties.GetLonghands(_shorthand);
@@ -96,7 +98,8 @@ internal sealed partial class CssShorthandReader
         return true;
     }
 
-    // The values can be in any order, because each of them only fits one property. All others get the word "initial".
+    // The values can be in any order, because each of them only fits one property. All others get
+    // the word "initial".
     private bool ReadAnyOrder()
     {
         return ReadAnyOrder(_ => Initial);
@@ -147,7 +150,8 @@ internal sealed partial class CssShorthandReader
         }
     }
 
-    // The width, the style and the color of a border in any order. Chromium skips commas between them.
+    // The width, the style and the color of a border in any order. Chromium skips commas between
+    // them.
     private bool ReadBorderParts(out CssValue width, out CssValue style, out CssValue color)
     {
         CssValue? foundWidth = null;
@@ -393,7 +397,8 @@ internal sealed partial class CssShorthandReader
         Add(CssPropertyId.FlexBasis, basis);
     }
 
-    // The word "none" applies to the type or to the image, depending on which one has another value.
+    // The word "none" applies to the type or to the image, depending on which one has another
+    // value.
     private bool ReadListStyle()
     {
         CssKeywordValue? none = null;
@@ -537,7 +542,8 @@ internal sealed partial class CssShorthandReader
         return true;
     }
 
-    // The old words stand for two properties. "pre" keeps all white space and line breaks, for example.
+    // The old words stand for two properties. "pre" keeps all white space and line breaks, for
+    // example.
     private bool ReadWhiteSpace()
     {
         var start = _stream.Position;
@@ -665,7 +671,8 @@ internal sealed partial class CssShorthandReader
         return true;
     }
 
-    // Reads "200px 3 / 100px" with the width and the number of the columns in any order, followed by their height.
+    // Reads "200px 3 / 100px" with the width and the number of the columns in any order, followed
+    // by their height.
     private bool ReadColumns()
     {
         const int MaximumPartCount = 2;
@@ -724,7 +731,8 @@ internal sealed partial class CssShorthandReader
         }
     }
 
-    // Reads "10px 20px path('…') 30% auto / center". The distance and the angle are only possible after a path.
+    // Reads "10px 20px path('…') 30% auto / center". The distance and the angle are only possible
+    // after a path.
     private bool ReadOffset()
     {
         var position = _values.ReadLonghand(CssPropertyId.OffsetPosition);

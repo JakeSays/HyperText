@@ -2,7 +2,8 @@ using HyperText.Css;
 
 namespace HyperText.Style.Values;
 
-// Old words that mean the same as a word of today's standards. Computed values only contain the new ones.
+// Old words that mean the same as a word of today's standards. Computed values only contain the new
+// ones.
 internal static class KeywordAliases
 {
     public static CssValueKeyword Normalize(CssValueKeyword keyword)
@@ -24,7 +25,8 @@ internal static class KeywordAliases
             CssValueKeyword.InlineAxis => CssValueKeyword.Horizontal,
             CssValueKeyword.BlockAxis => CssValueKeyword.Vertical,
 
-            // Outlook still uses these writing modes. The direction of the lines comes from another property.
+            // Outlook still uses these writing modes. The direction of the lines comes from another
+            // property.
             CssValueKeyword.LrTb or CssValueKeyword.RlTb or CssValueKeyword.Lr or CssValueKeyword.Rl => CssValueKeyword.HorizontalTb,
             CssValueKeyword.TbRl or CssValueKeyword.Tb => CssValueKeyword.VerticalRl,
             _ => keyword,

@@ -6,7 +6,8 @@ using HyperText.Css.Syntax;
 
 namespace HyperText.Css.ObjectModel;
 
-// The text of a style sheet or of a single rule with everything that the parser found in it. It never changes, and each change of the text results in a new object.
+// The text of a style sheet or of a single rule with everything that the parser found in it. It
+// never changes, and each change of the text results in a new object.
 internal sealed class ParsedText
 {
     // In the order of the text
@@ -26,7 +27,8 @@ internal sealed class ParsedText
         _declarations = declarations;
     }
 
-    // All blocks in the text have an end. The namespaces are those of the rules in front of the text.
+    // All blocks in the text have an end. The namespaces are those of the rules in front of the
+    // text.
     public static ParsedText Parse(string text, CssParserContext context, CssNamespaces? namespaces = null)
     {
         var declarations = new List<CssDeclarationSource>();
@@ -34,7 +36,8 @@ internal sealed class ParsedText
         return new ParsedText(text, sheet, declarations);
     }
 
-    // The place of a rule from its first to its last token. For a group of declarations behind a nested rule, the parser also includes the white space around them.
+    // The place of a rule from its first to its last token. For a group of declarations behind a
+    // nested rule, the parser also includes the white space around them.
     public CssSourceRange FindRange(CssRule rule)
     {
         if (!RuleStructure.IsDeclarations(rule))

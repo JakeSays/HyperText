@@ -13,20 +13,25 @@ internal sealed class LayoutText : LayoutNode
 
     public LayoutTextKind Kind { get; }
 
-    // The number of characters of the document before this text. It is zero, except after the first letter of a block.
+    // The number of characters of the document before this text. It is zero, except after the first
+    // letter of a block.
     public int SourceStart { get; private set; }
 
-    // The text of the document, before "text-transform" and before the removal of spaces. It only changes together with the tree.
+    // The text of the document, before "text-transform" and before the removal of spaces. It only
+    // changes together with the tree.
     public string Text { get; set; }
 
-    // The characters that have a place of their own in an SVG image. The text before them does not influence their direction.
+    // The characters that have a place of their own in an SVG image. The text before them does not
+    // influence their direction.
     public ImmutableArray<int> ChunkStarts { get; set; } = [];
 
-    // The text of the block that contained this one in the last layout. The lines of that layout are useful for the next one.
+    // The text of the block that contained this one in the last layout. The lines of that layout
+    // are useful for the next one.
     public InlineContent? Content { get; set; }
 
-    // Whether the letters never influence those of another element, for example by moving closer to them. In Chromium, this is so
-    // for text in an SVG image if the font has another size than in the style.
+    // Whether the letters never influence those of another element, for example by moving closer to
+    // them. In Chromium, this is so for text in an SVG image if the font has another size than in
+    // the style.
     public bool HasOwnFont { get; set; }
 
     // Whether the painter draws a shape instead of the text.
@@ -49,7 +54,8 @@ internal sealed class LayoutText : LayoutNode
         Kind = kind;
     }
 
-    // Everything after the first characters. The result stays the same object, so that the next layout still finds its lines.
+    // Everything after the first characters. The result stays the same object, so that the next
+    // layout still finds its lines.
     public LayoutText FindRest(int start)
     {
         _rest ??= new LayoutText(Tree, Source, Style, "", Kind, PseudoElement);

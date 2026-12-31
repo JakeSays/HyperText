@@ -1,14 +1,17 @@
-// CodeGenerator produced this file from html.idl and ElementClasses.txt. Change them and run the tool again.
+// CodeGenerator produced this file from html.idl and ElementClasses.txt. Change them and run the
+// tool again.
 
 namespace HyperText.Dom.Elements;
 
 /// <summary>One of the sources of a picture, a video or a sound.</summary>
 public sealed partial class SourceElement : HtmlElement
 {
-    /// <summary>The absolute address from the <c>src</c> attribute, or its text if that is not an address.</summary>
+    /// <summary>
+    /// The absolute URI from the <c>src</c> attribute, or its text if that is not a URI.
+    /// </summary>
     public string Source
     {
-        get => GetAddress(HtmlAttribute.Src);
+        get => GetUri(HtmlAttribute.Src);
         set => SetAttribute(HtmlAttribute.Src, value);
     }
 
@@ -40,14 +43,18 @@ public sealed partial class SourceElement : HtmlElement
         set => SetAttribute(HtmlAttribute.Media, value);
     }
 
-    /// <summary>The number in the <c>width</c> attribute. If this is missing or not valid, the value is 0.</summary>
+    /// <summary>
+    /// The number in the <c>width</c> attribute. If this is missing or not valid, the value is 0.
+    /// </summary>
     public int Width
     {
         get => GetNonNegativeInteger(HtmlAttribute.Width, 0);
         set => SetNonNegativeInteger(HtmlAttribute.Width, value, 0);
     }
 
-    /// <summary>The number in the <c>height</c> attribute. If this is missing or not valid, the value is 0.</summary>
+    /// <summary>
+    /// The number in the <c>height</c> attribute. If this is missing or not valid, the value is 0.
+    /// </summary>
     public int Height
     {
         get => GetNonNegativeInteger(HtmlAttribute.Height, 0);

@@ -12,22 +12,29 @@ public partial class Element : ContainerNode
     /// <summary>The name and namespace.</summary>
     public ElementName Name { get; }
 
-    /// <summary>The name with its prefix. For an HTML element in an HTML document, it has uppercase letters.</summary>
+    /// <summary>
+    /// The name with its prefix. For an HTML element in an HTML document, it has uppercase letters.
+    /// </summary>
     public sealed override string NodeName => IgnoresCase
         ? AsciiLetters.ToUpper(Name.QualifiedName)
         : Name.QualifiedName;
 
-    /// <summary>The HTML tag, or <see cref="HtmlTag.Unknown" /> for an element that HTML does not define.</summary>
+    /// <summary>
+    /// The HTML tag, or <see cref="HtmlTag.Unknown" /> for an element that HTML does not define.
+    /// </summary>
     public HtmlTag Tag => Name.Tag;
 
     /// <summary>The attributes. Elements with equal attributes share one immutable set.</summary>
     public AttributeSet Attributes { get; internal set; }
 
-    /// <summary>The nodes that are displayed in place of the children, or null for an ordinary element.</summary>
+    /// <summary>
+    /// The nodes that are displayed in place of the children, or null for an ordinary element.
+    /// </summary>
     /// <remarks>The value includes closed shadow roots, which browsers hide from scripts.</remarks>
     public ShadowRoot? ShadowRoot => _extras?.ShadowRoot;
 
-    // The form that a form field or an image belongs to. In broken markup, the form that was open at its place counts.
+    // The form that a form field or an image belongs to. In broken markup, the form that was open
+    // at its place counts.
     internal FormElement? FormOwner
     {
         get
@@ -43,8 +50,8 @@ public partial class Element : ContainerNode
                 return parserForm;
             }
 
-            // In a document, the attribute counts even if it refers to something else than a form. The field then belongs to
-            // none.
+            // In a document, the attribute counts even if it refers to something else than a form.
+            // The field then belongs to none.
             if (IsFormField && GetAttribute(HtmlAttribute.Form) is { } id && root is ContainerNode { IsTreeScope: true, IsConnected: true } tree)
             {
                 return tree.FindById(id)?.ResolveReferenceTarget() as FormElement;
@@ -86,7 +93,9 @@ public partial class Element : ContainerNode
     /// <summary>Inserts a node or text at the edge of the element.</summary>
     /// <param name="position">Where to insert.</param>
     /// <param name="item">What to insert.</param>
-    /// <returns>False if the place is outside of an element that lacks a parent. Nothing happens then.</returns>
+    /// <returns>
+    /// False if the place is outside of an element that lacks a parent. Nothing happens then.
+    /// </returns>
     /// <exception cref="DomException">The node cannot be there.</exception>
     public bool InsertAdjacent(AdjacentPosition position, NodeOrText item)
     {
@@ -111,13 +120,14 @@ public partial class Element : ContainerNode
     }
 
     /// <summary>
-    /// Creates a shadow root, whose nodes are displayed in place of the children. If the markup created one already, the
-    /// result is that one, and its content is removed.
+    /// Creates a shadow root, whose nodes are displayed in place of the children. If the markup
+    /// created one already, the result is that one, and its content is removed.
     /// </summary>
     /// <param name="options">The properties of the shadow root.</param>
     /// <returns>The empty shadow root.</returns>
     /// <exception cref="DomException">
-    /// The element cannot have a shadow root, or code has created one already, or the markup created one with another mode.
+    /// The element cannot have a shadow root, or code has created one already, or the markup
+    /// created one with another mode.
     /// </exception>
     public ShadowRoot AttachShadow(ShadowRootOptions options)
     {
@@ -149,7 +159,8 @@ public partial class Element : ContainerNode
         return shadowRoot;
     }
 
-    // After a node was removed, the connection of a field with a form in another tree ends for good.
+    // After a node was removed, the connection of a field with a form in another tree ends for
+    // good.
     internal static void EndParserForms(Node removedRoot)
     {
         foreach (var node in new NodesWithShadows(removedRoot))

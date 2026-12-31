@@ -15,10 +15,12 @@ using HyperText.Style.Selectors;
 
 namespace HyperText.Controls.Accessibility;
 
-// Supplies the document to a screen reader. Avalonia creates this object as soon as such a program requires the content of the window.
+// Supplies the document to a screen reader. Avalonia creates this object as soon as such a program
+// requires the content of the window.
 internal sealed class HtmlControlPeer : ControlAutomationPeer, IValueProvider
 {
-    // Avalonia keeps an element in memory as long as its owner exists, so each owner only gets a limited number of them.
+    // Avalonia keeps an element in memory as long as its owner exists, so each owner only gets a
+    // limited number of them.
     private const int MaximumPeerCount = 256;
 
     private readonly HtmlControl _control;
@@ -47,7 +49,8 @@ internal sealed class HtmlControlPeer : ControlAutomationPeer, IValueProvider
 
     private AccessibleTree? Tree => _tree ??= _control.CreateAccessibleTree();
 
-    // The layer is already a part of the control, because Avalonia reports each change of the inner controls.
+    // The layer is already a part of the control, because Avalonia reports each change of the inner
+    // controls.
     public HtmlControlPeer(HtmlControl control, PeerLayer layer)
         : base(control)
     {
@@ -89,9 +92,9 @@ internal sealed class HtmlControlPeer : ControlAutomationPeer, IValueProvider
             return Labels.GetScrollName(ScrollControl.FindSide(part));
         }
 
-        // A user can at least guess the meaning of a link from its address.
+        // A user can at least guess the meaning of a link from its URI.
         return item is { Role: ElementRole.Link, Element: { } link }
-            ? GetAddress(link)
+            ? GetUri(link)
             : "";
     }
 
@@ -102,9 +105,9 @@ internal sealed class HtmlControlPeer : ControlAutomationPeer, IValueProvider
             : null;
     }
 
-    public string GetAddress(Element link)
+    public string GetUri(Element link)
     {
-        return HtmlControl.GetLinkAddress(link);
+        return HtmlControl.GetLinkUri(link);
     }
 
     public void Activate(StyleTarget target)
@@ -196,7 +199,8 @@ internal sealed class HtmlControlPeer : ControlAutomationPeer, IValueProvider
         _control.ToggleList(list);
     }
 
-    // Moves the focus of Avalonia to an element or a scroll control, so that screen readers announce it. The area is its place in the control.
+    // Moves the focus of Avalonia to an element or a scroll control, so that screen readers
+    // announce it. The area is its place in the control.
     public void MoveFocus(StyleTarget target, Rect area)
     {
         if (FindPeer(target) is not { } peer)
@@ -243,7 +247,8 @@ internal sealed class HtmlControlPeer : ControlAutomationPeer, IValueProvider
         return peers;
     }
 
-    // Finds the elements that were there before. The result is null if all of them are still in the same order.
+    // Finds the elements that were there before. The result is null if all of them are still in the
+    // same order.
     public List<ElementPeer>? UpdateChildren(AutomationPeer parent, List<ElementPeer> peers, List<AccessibleElement> items)
     {
         var previousPeers = new Dictionary<ElementKey, Queue<ElementPeer>>();
@@ -307,7 +312,8 @@ internal sealed class HtmlControlPeer : ControlAutomationPeer, IValueProvider
     {
         _children ??= CreateChildren(this, Tree?.Root.Children ?? []);
 
-        // Avalonia does not support messages on Linux, and the element would look like a text there.
+        // Avalonia does not support messages on Linux, and the element would look like a text
+        // there.
         return Announcer is null || OperatingSystem.IsLinux()
             ? _children
             : [.. _children, Announcer];

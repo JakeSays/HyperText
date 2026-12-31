@@ -7,12 +7,13 @@ namespace HyperText.Style;
 // The style of a part of an element that is not an element itself.
 internal sealed class PseudoElementStyle
 {
-    // The part around this one, for example in "::before::marker", or null for a part of the element itself
+    // The part around this one, for example in "::before::marker", or null for a part of the
+    // element itself
     public CssPseudoElement? Owner { get; }
 
     public CssPseudoElement PseudoElement { get; }
 
-    // The name in lower case. Only this tells the parts of form fields apart.
+    // The name in lower case. The parts of form fields only differ in this.
     public string Name { get; }
 
     public ComputedStyle Style { get; }

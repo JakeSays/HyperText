@@ -3,8 +3,9 @@ using HyperText.Dom;
 
 namespace HyperText.Parsing;
 
-// Finds the places of the attributes in the source of a complete tag. The tokenizer does not record them, because only
-// the source view needs them. The rules are those of the tokenizer states for tags.
+// Finds the places of the attributes in the source of a complete tag. The tokenizer does not record
+// them, because only the source view needs them. The rules are those of the tokenizer states for
+// tags.
 internal ref struct TagSourceScanner
 {
     private const string EmptyEndTag = "</>";
@@ -13,7 +14,8 @@ internal ref struct TagSourceScanner
 
     private int _position;
 
-    // The places of the current attribute. If the value is missing, its place is empty and directly after the name.
+    // The places of the current attribute. If the value is missing, its place is empty and directly
+    // after the name.
     public Range Name { get; private set; }
 
     public Range Value { get; private set; }

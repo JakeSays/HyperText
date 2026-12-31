@@ -24,7 +24,8 @@ internal static class CssPseudoClasses
             return false;
         }
 
-        // These are always valid themselves. The selectors in their arguments are checked one by one.
+        // These are always valid themselves. The selectors in their arguments are checked one by
+        // one.
         if (pseudoClass is CssPseudoClass.Is or CssPseudoClass.Where or CssPseudoClass.Not)
         {
             return true;
@@ -194,8 +195,8 @@ internal static class CssPseudoClasses
             || pseudoClass is >= CssPseudoClass.CornerPresent and <= CssPseudoClass.WindowInactive;
     }
 
-    // Whether the pseudo-class depends only on the element itself, and not on its place in the tree. The tree of a shadow
-    // root stays hidden, so only these are valid after "::part()".
+    // Whether the pseudo-class depends only on the element itself, and not on its place in the
+    // tree. The tree of a shadow root stays hidden, so only these are valid after "::part()".
     private static bool IsLocal(CssPseudoClass pseudoClass)
     {
         var isPosition = pseudoClass is CssPseudoClass.Empty or CssPseudoClass.FirstChild or CssPseudoClass.FirstOfType or CssPseudoClass.LastChild

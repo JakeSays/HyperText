@@ -6,9 +6,10 @@
 using System;
 using System.Collections.Immutable;
 using System.Linq;
+using HyperText.Layout.Borders;
 using HyperText.Layout.Geometry;
+using HyperText.Layout.Styles;
 using HyperText.Painting.Display;
-using HyperText.Painting.Geometry;
 using HyperText.Style;
 
 namespace HyperText.Painting.Boxes;
@@ -16,8 +17,8 @@ namespace HyperText.Painting.Boxes;
 // Draws the shadows of boxes.
 internal static class ShadowPainter
 {
-    // Draws the shadows outside of the box. They are never visible behind the box, even if it is transparent. The background of the body can fill the page
-    // instead of the box.
+    // Draws the shadows outside of the box. They are never visible behind the box, even if it is
+    // transparent. The background of the body can fill the page instead of the box.
     public static void DrawOuter(
         DisplayListBuilder list,
         ComputedStyle style,
@@ -31,7 +32,7 @@ internal static class ShadowPainter
             return;
         }
 
-        if (BorderPath.Find(style, rect) is { } path)
+        if (BorderPathPainter.Find(style, rect) is { } path)
         {
             DrawOuter(list, path, shadows);
             return;
@@ -41,8 +42,8 @@ internal static class ShadowPainter
         var hasOpaqueBackground = hasBackground && style.Resolve(style.Background.BackgroundColor).IsOpaque;
         list.Save();
 
-        // Behind an opaque background, the shadow can be a little larger. This avoids gaps at the soft edges. The exact form of round corners does not
-        // matter there.
+        // Behind an opaque background, the shadow can be a little larger. This avoids gaps at the
+        // soft edges. The exact form of round corners does not matter there.
         var innerBorder = border.HasRoundCurves
             ? new RoundedRect(border.Rect, border.Radii)
             : border;
@@ -52,7 +53,7 @@ internal static class ShadowPainter
         list.ClipOut(hiddenShape);
         foreach (var shadow in shadows)
         {
-            if (shadow.IsInset || shadow.Color.IsTransparent || border.Rect.Expand(shadow.Spread).IsEmpty)
+            if (shadow.IsInset || shadow.PaintColor.IsTransparent || border.Rect.Expand(shadow.Spread).IsEmpty)
             {
                 continue;
             }
@@ -62,30 +63,31 @@ internal static class ShadowPainter
             var shadowShape = shadow.Spread == 0
                 ? shape
                 : shape.ExpandForShadow(new EdgeWidths(shadow.Spread));
-            list.Fill(shadowShape.Move(shadow.Offset.X, shadow.Offset.Y), shadow.Color, shadow.Deviation);
+            list.Fill(shadowShape.Move(shadow.Offset.X, shadow.Offset.Y), shadow.PaintColor, shadow.Deviation);
             list.Restore();
         }
 
         list.Restore();
     }
 
-    private static void DrawOuter(DisplayListBuilder list, BorderPath border, ImmutableArray<Shadow> shadows)
+    private static void DrawOuter(DisplayListBuilder list, BorderPathPainter border, ImmutableArray<Shadow> shadows)
     {
         list.Save();
         list.ClipOut(border.Outer);
         foreach (var shadow in shadows)
         {
-            if (!shadow.IsInset && !shadow.Color.IsTransparent)
+            if (!shadow.IsInset && !shadow.PaintColor.IsTransparent)
             {
-                list.Fill(border.Expand(shadow.Spread).Move(shadow.Offset.X, shadow.Offset.Y), shadow.Color, shadow.Deviation);
+                list.Fill(border.Expand(shadow.Spread).Move(shadow.Offset.X, shadow.Offset.Y), shadow.PaintColor, shadow.Deviation);
             }
         }
 
         list.Restore();
     }
 
-    // Draws the shadows inside of the border. In a table with shared borders, the width of the border is another one than that of the style, and rows and
-    // sections do not have borders at all.
+    // Draws the shadows inside of the border. In a table with shared borders, the width of the
+    // border is another one than that of the style, and rows and sections do not have borders at
+    // all.
     public static void DrawInner(
         DisplayListBuilder list,
         ComputedStyle style,
@@ -93,13 +95,13 @@ internal static class ShadowPainter
         BoxSides sides = BoxSides.All,
         PhysicalStrut? sharedBorders = null)
     {
-        var path = BorderPath.Find(style, rect);
+        var path = BorderPathPainter.Find(style, rect);
         var inner = sharedBorders is { } borders
             ? new RoundedRect(PaintRect.Snap(rect.Shrink(borders)))
             : BorderShapes.GetInnerBorder(style, rect, sides);
         foreach (var shadow in Shadow.Create(style.Effect.BoxShadow, style))
         {
-            if (!shadow.IsInset || shadow.Color.IsTransparent)
+            if (!shadow.IsInset || shadow.PaintColor.IsTransparent)
             {
                 continue;
             }
@@ -113,7 +115,7 @@ internal static class ShadowPainter
 
             if (hole.IsEmpty)
             {
-                list.Fill(bounds, shadow.Color);
+                list.Fill(bounds, shadow.PaintColor);
                 continue;
             }
 
@@ -126,14 +128,14 @@ internal static class ShadowPainter
             list.FillRing(
                 new RoundedRect(outside.Move(shadow.Offset.X, shadow.Offset.Y)),
                 hole.Move(shadow.Offset.X, shadow.Offset.Y),
-                shadow.Color,
+                shadow.PaintColor,
                 shadow.Deviation);
             list.Restore();
         }
     }
 
-    // An inline element in several lines does not have a shadow where a line cuts it. The box becomes longer there, and the
-    // clipping hides this part.
+    // An inline element in several lines does not have a shadow where a line cuts it. The box
+    // becomes longer there, and the clipping hides this part.
     private static PaintRect HideMissingSides(DisplayListBuilder list, PaintRect border, Shadow shadow, BoxSides sides)
     {
         if (sides is BoxSides.All)

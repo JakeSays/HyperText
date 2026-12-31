@@ -3,8 +3,9 @@ using Xunit;
 
 namespace HyperText.Dom.Tests;
 
-// Every operation on a subtree has to be a loop, and its time has to grow with the number of nodes only. A recursive
-// operation would end the whole process here, and a slow one would last for hours.
+// Every operation on a subtree has to be a loop, and its time has to grow with the number of nodes
+// only. A recursive operation would end the whole process here, and a slow one would last for
+// hours.
 public sealed class LargeTreeTests
 {
     private const int NodeCount = 500_000;

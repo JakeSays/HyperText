@@ -11,7 +11,8 @@ using HyperText.Style.Rules;
 
 namespace HyperText.Style.Pagination;
 
-// Computes the styles of printed pages, and of the boxes in their margins. A page inherits from the root element of the document.
+// Computes the styles of printed pages, and of the boxes in their margins. A page inherits from the
+// root element of the document.
 internal sealed class PageStyles
 {
     private const int PagesPerSheet = 2;
@@ -58,8 +59,8 @@ internal sealed class PageStyles
         _rootStyle = rootStyle;
     }
 
-    // The index of the first page is 0. The name is that of the property "page", or null. The zoom changes all lengths of the page, but not
-    // those of its content.
+    // The index of the first page is 0. The name is that of the property "page", or null. The zoom
+    // changes all lengths of the page, but not those of its content.
     public ComputedStyle GetPageStyle(int index, string? name, float zoom = 1, bool ignoresDocument = false)
     {
         var isFirst = index == 0;
@@ -84,7 +85,8 @@ internal sealed class PageStyles
         return style;
     }
 
-    // The style of a box in the margin, or null if the style sheets do not mention it. The box inherits from the page.
+    // The style of a box in the margin, or null if the style sheets do not mention it. The box
+    // inherits from the page.
     public ComputedStyle? FindMarginStyle(PageMarginSlot slot, int index, string? name, ComputedStyle pageStyle)
     {
         var isFirst = index == 0;

@@ -8,8 +8,9 @@ using HyperText.Dom;
 
 namespace HyperText.Style.Scoping;
 
-// Copies parts of a style sheet as text for another document. Declarations for other programs stay as they are, although the parser does
-// not understand them. Comments are left out, addresses become absolute, and every bracket gets its counterpart.
+// Copies parts of a style sheet as text for another document. Declarations for other programs stay
+// as they are, although the parser does not understand them. Comments are left out, URIs become
+// absolute, and every bracket gets its counterpart.
 internal sealed class StyleTextCopier
 {
     // Stands for a declaration that is not "position: fixed", up to its end
@@ -34,9 +35,10 @@ internal sealed class StyleTextCopier
         _rootFontSize = rootFontSize;
     }
 
-    // Copies a part of a style sheet. The base address is that of its file. A condition such as "(min-width: 40rem)" does not depend on the
-    // font of the document, in contrast to declarations.
-    public void Copy(string source, CssSourceRange range, string? baseAddress, bool hasDeclarations)
+    // Copies a part of a style sheet. The base URI is that of its file. A condition such as
+    // "(min-width: 40rem)" does not depend on the font of the document, in contrast to
+    // declarations.
+    public void Copy(string source, CssSourceRange range, string? baseUri, bool hasDeclarations)
     {
         _brackets.Clear();
         _positionPartCount = 0;
@@ -51,7 +53,7 @@ internal sealed class StyleTextCopier
 
             var text = source.AsSpan(tokenizer.TokenStart, tokenizer.Position - tokenizer.TokenStart);
             var isLast = tokenizer.Position == source.Length;
-            Copy(token, text, isLast, baseAddress, hasDeclarations);
+            Copy(token, text, isLast, baseUri, hasDeclarations);
         }
 
         while (_brackets.TryPop(out var bracket))
@@ -60,7 +62,7 @@ internal sealed class StyleTextCopier
         }
     }
 
-    private void Copy(CssToken token, ReadOnlySpan<char> text, bool isLast, string? baseAddress, bool hasDeclarations)
+    private void Copy(CssToken token, ReadOnlySpan<char> text, bool isLast, string? baseUri, bool hasDeclarations)
     {
         var isFixed = hasDeclarations && IsFixedPosition(token);
         switch (token.Kind)
@@ -71,11 +73,11 @@ internal sealed class StyleTextCopier
                 break;
             case CssTokenKind.Url:
                 _output.Append("url(");
-                CssTextFormat.AppendString(_output, CompleteAddress(token.Text.ToString(), baseAddress));
+                CssTextFormat.AppendString(_output, CompleteUri(token.Text.ToString(), baseUri));
                 _output.Append(')');
                 break;
-            case CssTokenKind.String when IsInAddress():
-                CssTextFormat.AppendString(_output, CompleteAddress(token.Text.ToString(), baseAddress));
+            case CssTokenKind.String when IsInUri():
+                CssTextFormat.AppendString(_output, CompleteUri(token.Text.ToString(), baseUri));
                 break;
             case CssTokenKind.String when isLast:
                 // The end can be missing.
@@ -93,7 +95,8 @@ internal sealed class StyleTextCopier
                 _output.Append(CultureInfo.InvariantCulture, $"{token.Number * size:0.####}px");
                 break;
             case CssTokenKind.Identifier when isFixed:
-                // The place would not depend on the original anymore, but on the window with the other document.
+                // The place would not depend on the original anymore, but on the window with the
+                // other document.
                 _output.Append("absolute");
                 break;
             case CssTokenKind.Function:
@@ -185,8 +188,8 @@ internal sealed class StyleTextCopier
         return Ascii.EqualsIgnoreCase(token.Text.Span, text);
     }
 
-    // Whether a string at this place is an address.
-    private bool IsInAddress()
+    // Whether a string at this place is a URI.
+    private bool IsInUri()
     {
         if (!_brackets.TryPeek(out var bracket))
         {
@@ -204,19 +207,19 @@ internal sealed class StyleTextCopier
         return false;
     }
 
-    // An address that does not need the original, or an empty one if it is a script
-    private string CompleteAddress(string address, string? baseAddress)
+    // A URI that does not need the original, or an empty one if it is a script
+    private string CompleteUri(string uri, string? baseUri)
     {
         const string ScriptProtocol = "javascript:";
-        var url = new CssUrlValue(address, baseAddress);
-        if (address.Length == 0 || url.IsLocal || StyleAddresses.Resolve(_document, url) is not { } absoluteAddress)
+        var url = new CssUrlValue(uri, baseUri);
+        if (uri.Length == 0 || url.IsLocal || StyleUris.Resolve(_document, url) is not { } absoluteUri)
         {
-            return address;
+            return uri;
         }
 
-        return absoluteAddress.StartsWith(ScriptProtocol, StringComparison.Ordinal)
+        return absoluteUri.StartsWith(ScriptProtocol, StringComparison.Ordinal)
             ? ""
-            : absoluteAddress;
+            : absoluteUri;
     }
 
     private readonly struct Bracket

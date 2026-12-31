@@ -4,7 +4,8 @@ using System.IO;
 
 namespace HyperText.Css.Tests;
 
-// Reads files with one test case in each line. Tabs separate the fields, and "#" starts a comment at the top of the file.
+// Reads files with one test case in each line. Tabs separate the fields, and "#" starts a comment
+// at the top of the file.
 internal static class CaseFile
 {
     public static List<string[]> Read(string name)

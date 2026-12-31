@@ -5,8 +5,8 @@ using HyperText.Style;
 
 namespace HyperText.Layout.Boxes;
 
-// The number or bullet beside a list item. It does not belong to the layout of the content, and the first line of the item
-// defines its height.
+// The number or bullet beside a list item. It does not belong to the layout of the content, and the
+// first line of the item defines its height.
 internal sealed class LayoutListMarker : LayoutBlock
 {
     public ListMarkerKind MarkerKind { get; }

@@ -5,7 +5,8 @@ using System.Threading;
 
 namespace HyperText.Editing.Spelling;
 
-// The words that the user has added. They are in a text file with one word in each line, and all editors with the same file share them.
+// The words that the user has added. They are in a text file with one word in each line, and all
+// editors with the same file share them.
 internal sealed class PersonalDictionary
 {
     private static readonly Lock StoreGuard = new();
@@ -57,7 +58,8 @@ internal sealed class PersonalDictionary
         }
     }
 
-    // Adds a word and saves the file. If this is not possible, the word is only valid until the application ends.
+    // Adds a word and saves the file. If this is not possible, the word is only valid until the
+    // application ends.
     public void Add(string word)
     {
         lock (_guard)

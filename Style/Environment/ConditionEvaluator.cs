@@ -3,7 +3,8 @@ using HyperText.Css.Conditions;
 
 namespace HyperText.Style.Environment;
 
-// Combines the results of several tests with "and", "or" and "not". The result is null if it depends on something unknown.
+// Combines the results of several tests with "and", "or" and "not". The result is null if it
+// depends on something unknown.
 internal static class ConditionEvaluator
 {
     // The function decides about a single test.
@@ -19,7 +20,8 @@ internal static class ConditionEvaluator
         };
     }
 
-    // One false operand decides "and", even if another one is unknown. For "or", one true operand does.
+    // One false operand decides "and", even if another one is unknown. For "or", one true operand
+    // does.
     private static bool? EvaluateAll(CssCombinedCondition condition, Func<CssCondition, bool?> evaluateTest)
     {
         bool? result = condition.RequiresAll;

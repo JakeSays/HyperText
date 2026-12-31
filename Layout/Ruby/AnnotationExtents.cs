@@ -13,8 +13,9 @@ using HyperText.Style;
 
 namespace HyperText.Layout.Ruby;
 
-// Measures the height of texts for annotations and emphasis marks. Most fonts are higher than their characters, so a square with the size of the font
-// counts instead. Otherwise, the annotations would be too far away.
+// Measures the height of texts for annotations and emphasis marks. Most fonts are higher than their
+// characters, so a square with the size of the font counts instead. Otherwise, the annotations
+// would be too far away.
 internal sealed class AnnotationExtents
 {
     private readonly FontProvider _fonts;
@@ -92,7 +93,8 @@ internal sealed class AnnotationExtents
         return metrics;
     }
 
-    // Finds out how much of the line its annotations and marks need. The annotations relate to the baseline, and are null if there are not any.
+    // Finds out how much of the line its annotations and marks need. The annotations relate to the
+    // baseline, and are null if there are not any.
     public AnnotationRoom FindRoom(List<LineChild> children, LineMetrics lineMetrics, ComputedStyle lineStyle, LineMetrics? annotations)
     {
         var top = lineMetrics.Ascent;
@@ -178,7 +180,8 @@ internal sealed class AnnotationExtents
         return new AnnotationRoom(top, bottom, lineHeight);
     }
 
-    // Finds the distance between each text and its emphasis marks, which are outside of the annotations on the same side.
+    // Finds the distance between each text and its emphasis marks, which are outside of the
+    // annotations on the same side.
     public void PlaceMarks(List<LineChild> children, List<PlacedRubyColumn> columns)
     {
         var owners = columns.Count > 0
@@ -258,7 +261,8 @@ internal sealed class AnnotationExtents
             return metrics;
         }
 
-        // As in Chrome, a large first letter does not have its final place at this time. All of it is below the baseline.
+        // As in Chrome, a large first letter does not have its final place at this time. All of it
+        // is below the baseline.
         if (child is not { Item: { Kind: InlineItemKind.Atomic or InlineItemKind.InitialLetter } item, Result.Box: { } box }
             || box.GetSize(item.Style.Direction).Inline.IsZero)
         {

@@ -6,8 +6,8 @@ using HyperText.Layout.Positions;
 
 namespace HyperText.Editing.Spelling;
 
-// Finds the words in a text that a dictionary should know. Addresses, the paths of files, abbreviations and words with
-// digits are left out.
+// Finds the words in a text that a dictionary should know. Addresses, the paths of files,
+// abbreviations and words with digits are left out.
 internal static class WordScanner
 {
     private const char Apostrophe = '\'';
@@ -174,7 +174,8 @@ internal static class WordScanner
             return true;
         }
 
-        // For example "example.com" or "notes.txt". A capital letter after the period is the start of a sentence that lacks a space.
+        // For example "example.com" or "notes.txt". A capital letter after the period is the start
+        // of a sentence that lacks a space.
         var end = part[(part.LastIndexOf('.') + 1)..];
         return hasPeriod && end.Length > 0 && !part.Contains(',') && char.IsLower(end[0]);
     }

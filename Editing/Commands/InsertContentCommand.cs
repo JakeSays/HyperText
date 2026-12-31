@@ -20,8 +20,8 @@ internal sealed class InsertContentCommand : ContentCommand
         _markup = markup;
     }
 
-    // The number of levels in the content, and one more for a paragraph around it. If the message has enough room anyway, this is only an upper
-    // limit, because it is much faster.
+    // The number of levels in the content, and one more for a paragraph around it. If the message
+    // has enough room anyway, this is only an upper limit, because it is much faster.
     public static int CountLevels(EditSession session, string markup)
     {
         const char TagStart = '<';
@@ -72,7 +72,8 @@ internal sealed class InsertContentCommand : ContentCommand
     // Adds the text and the images, with a line for each paragraph.
     private static void InsertLines(EditSession session, DocumentFragment content)
     {
-        // The number of line breaks before the next text. At the end of the content, they do not matter.
+        // The number of line breaks before the next text. At the end of the content, they do not
+        // matter.
         var breakCount = 0;
         var isStart = true;
         foreach (var node in content.Descendants)
@@ -112,7 +113,8 @@ internal sealed class InsertContentCommand : ContentCommand
         }
     }
 
-    // The text as it looks outside of preformatted text. At the start of a line, spaces are not visible.
+    // The text as it looks outside of preformatted text. At the start of a line, spaces are not
+    // visible.
     private static string CollapseSpaces(string text, bool isLineStart)
     {
         const char Space = ' ';

@@ -1,6 +1,9 @@
 namespace HyperText.Dom.Events;
 
-/// <summary>New text arrived. This is the old event <c>textInput</c>, which <see cref="InputEvent" /> has replaced.</summary>
+/// <summary>
+/// New text arrived. This is the old event <c>textInput</c>, which <see cref="InputEvent" /> has
+/// replaced.
+/// </summary>
 public class TextEvent : UiEvent
 {
     /// <summary>The new text.</summary>

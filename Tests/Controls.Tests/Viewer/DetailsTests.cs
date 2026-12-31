@@ -12,7 +12,8 @@ using Xunit;
 
 namespace HyperText.Controls.Tests.Viewer;
 
-// Opening and closing the elements "details". The title is in the first line, which is 20 pixels high.
+// Opening and closing the elements "details". The title is in the first line, which is 20 pixels
+// high.
 public sealed class DetailsTests
 {
     private const string Details = "<details id=d><summary>title</summary><p style='height: 100px; margin: 0'>text</p></details>";
@@ -118,11 +119,11 @@ public sealed class DetailsTests
         const string Markup = "<details id=d><summary><a href='https://a.example/'>link</a> title</summary>text</details>";
         return ViewerWindow.Run(Markup, static window =>
         {
-            var addresses = new List<string>();
-            window.Viewer.LinkActivated += (_, e) => addresses.Add(e.Address);
+            var uris = new List<string>();
+            window.Viewer.LinkActivated += (_, e) => uris.Add(e.Uri);
             window.Click(30, 10);
             Assert.False(IsOpen(window));
-            Assert.Equal(["https://a.example/"], addresses);
+            Assert.Equal(["https://a.example/"], uris);
         });
     }
 

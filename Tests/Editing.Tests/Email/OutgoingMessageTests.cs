@@ -62,7 +62,7 @@ public sealed class OutgoingMessageTests
     [InlineData("<a href=\"#b\">c</a>", "c\n")]
     [InlineData("<a href=\"https://a.example/b\"><img src=\"c.png\" alt=\"d\"></a>", "[d] <https://a.example/b>\n")]
     [InlineData("a <img src=\"c.png\" alt=\"\"> b", "a  b\n")]
-    public void LinksHaveTheirAddress(string markup, string expected)
+    public void LinksHaveTheirUri(string markup, string expected)
     {
         Assert.Equal(expected, CreateMessage(markup).PlainText);
     }

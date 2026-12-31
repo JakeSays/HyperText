@@ -23,7 +23,8 @@ internal sealed class SnapSelection
 
     public SnapCandidate? Closest { get; private set; }
 
-    // The last argument is the result for the other direction. The user has to see both areas at the same time.
+    // The last argument is the result for the other direction. The user has to see both areas at
+    // the same time.
     public SnapSelection(SnapContainer container, SnapStrategy strategy, bool isHorizontal, SnapCandidate other)
     {
         _container = container;

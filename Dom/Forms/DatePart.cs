@@ -1,6 +1,7 @@
 namespace HyperText.Dom.Forms;
 
-// The parts of a date or a time that the user changes one by one, from the largest unit to the smallest one
+// The parts of a date or a time that the user changes one by one, from the largest unit to the
+// smallest one
 internal enum DatePart
 {
     Year,

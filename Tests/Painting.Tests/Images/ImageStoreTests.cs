@@ -2,7 +2,7 @@ using System;
 using System.Linq;
 using System.Text;
 using HyperText.Layout.Boxes;
-using HyperText.Painting.Images;
+using HyperText.Layout.Images;
 using HyperText.Painting.Tests.Boxes;
 using Xunit;
 
@@ -13,14 +13,14 @@ public sealed class ImageStoreTests
 {
     private const string Drawing = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"20\" height=\"10\"><rect width=\"20\" height=\"10\" fill=\"red\"/></svg>";
 
-    // The host gets each address once, together with the size in the markup.
+    // The host gets each URI once, together with the size in the markup.
     [Fact]
     public void PageRequestsEachFileOnce()
     {
         using var page = new DrawnPage("<img src=\"cid:a\" width=30 height=40><img src=\"cid:a\"><img src=\" cid:b#x \"><img src=\"data:image/gif;base64,\"><img src=\"\"><img>");
         var requests = page.Images.DequeueRequests();
-        Assert.Equal(["cid:a", "cid:b"], requests.Select(static request => request.Address));
-        Assert.Equal(["cid:a", "cid:b#x"], requests.Select(static request => request.Text));
+        Assert.Equal(["cid:a", "cid:b"], requests.Select(static request => request.ResolvedUri));
+        Assert.Equal(["cid:a", "cid:b#x"], requests.Select(static request => request.Uri));
         Assert.Equal(30, requests[0].Width);
         Assert.Equal(40, requests[0].Height);
         Assert.Null(requests[1].Width);
@@ -37,7 +37,8 @@ public sealed class ImageStoreTests
         Assert.Empty(page.Images.DequeueRequests());
     }
 
-    // The place of an image is empty until its file arrives. If the host cannot deliver it, the description is visible.
+    // The place of an image is empty until its file arrives. If the host cannot deliver it, the
+    // description is visible.
     [Fact]
     public void MissingFileCanBeRequestedAgain()
     {
@@ -51,7 +52,7 @@ public sealed class ImageStoreTests
         page.Images.ForgetFailures();
         page.Images.DequeueRequests();
         Assert.Null(page.Images.FindContent(image));
-        Assert.Equal("cid:a", Assert.Single(page.Images.DequeueRequests()).Address);
+        Assert.Equal("cid:a", Assert.Single(page.Images.DequeueRequests()).ResolvedUri);
     }
 
     // The host already loads the image, so another layout does not request it again.
@@ -82,7 +83,7 @@ public sealed class ImageStoreTests
 
         page.Images.ForgetFailures();
         Assert.True(page.Images.FindContent(image)!.IsPostponed);
-        Assert.Equal("cid:a", Assert.Single(page.Images.DequeueRequests()).Address);
+        Assert.Equal("cid:a", Assert.Single(page.Images.DequeueRequests()).ResolvedUri);
 
         page.Images.AddFailure("cid:a");
         Assert.Same(ReplacedContent.Unavailable, page.Images.FindContent(image));
@@ -127,9 +128,9 @@ public sealed class ImageStoreTests
         Assert.Equal(file, page.Images.FindFile("cid:a")!.Value.ToArray());
         Assert.Equal(file, page.Images.FindFile("cid:a#x")!.Value.ToArray());
         Assert.Null(page.Images.FindFile("https://a.example/b.gif"));
-        Assert.Equal("cid:a", page.Images.FindAddress(file));
-        Assert.Null(page.Images.FindAddress(new GifBuilder(3, 1, null).Add(1, 0).Build()));
-        Assert.True(page.Images.EncodePixels("https://a.example/b.gif")!.AsSpan().StartsWith(PngFileBuilder.Signature));
+        Assert.Equal("cid:a", page.Images.FindUri(file));
+        Assert.Null(page.Images.FindUri(new GifBuilder(3, 1, null).Add(1, 0).Build()));
+        Assert.True(page.Images.EncodePixels("https://a.example/b.gif")!.AsSpan().StartsWith(PngFormat.Signature));
         Assert.Null(page.Images.EncodePixels("cid:x"));
     }
 
@@ -150,6 +151,6 @@ public sealed class ImageStoreTests
         Assert.Equal(2, paper.Images.FindContent(paper.GetElement("a"))!.Width);
         Assert.Equal(20, paper.Images.FindContent(paper.GetElement("b"))!.Width);
         Assert.Null(paper.Images.FindContent(paper.GetElement("c")));
-        Assert.Equal("cid:c", Assert.Single(paper.Images.DequeueRequests()).Address);
+        Assert.Equal("cid:c", Assert.Single(paper.Images.DequeueRequests()).ResolvedUri);
     }
 }

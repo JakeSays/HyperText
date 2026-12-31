@@ -3,7 +3,8 @@ using HyperText.Dom.Events;
 
 namespace HyperText.Dom.Popovers;
 
-// Sends the event "toggle" after an element opened or closed. Several changes in a row cause one event.
+// Sends the event "toggle" after an element opened or closed. Several changes in a row cause one
+// event.
 internal sealed class ToggleReporter
 {
     private const string OpenState = "open";

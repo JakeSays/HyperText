@@ -1,10 +1,11 @@
 using System.Text;
-using HyperText.Dom.Addresses;
 using HyperText.Dom.Geometry;
+using HyperText.Dom.Uris;
 
 namespace HyperText.Dom.Svg;
 
-// The part of an SVG file that an address selects, for example "shapes.svg#part" or "shapes.svg#svgView(viewBox(0 0 10 10))".
+// The part of an SVG file that a URI selects, for example "shapes.svg#part" or
+// "shapes.svg#svgView(viewBox(0 0 10 10))".
 internal sealed class SvgView
 {
     private const string FunctionName = "svgView";
@@ -12,7 +13,8 @@ internal sealed class SvgView
     // The element that matches ":target", or null
     public Element? Target { get; }
 
-    // The next three replace the attributes of the root element. A value is null if the attribute stays in effect.
+    // The next three replace the attributes of the root element. A value is null if the attribute
+    // stays in effect.
     public DomRectangle? ViewBox { get; }
 
     public SvgAspectRatio? AspectRatio { get; }
@@ -27,7 +29,8 @@ internal sealed class SvgView
         Transform = transform;
     }
 
-    // The fragment is the text after the number sign. The result is null if it does not select anything.
+    // The fragment is the text after the number sign. The result is null if it does not select
+    // anything.
     public static SvgView? Find(SvgRootElement root, string fragment)
     {
         const string AspectRatioAttribute = "preserveAspectRatio";
@@ -51,7 +54,8 @@ internal sealed class SvgView
         return new SvgView(target, element.ViewBox, aspectRatio);
     }
 
-    // Reads a view that the address itself defines. As in Chrome, the text after the last parenthesis does not matter.
+    // Reads a view that the URI itself defines. As in Chrome, the text after the last parenthesis
+    // does not matter.
     private static SvgView? Parse(string text, Element? target)
     {
         var reader = new SvgReader(text);

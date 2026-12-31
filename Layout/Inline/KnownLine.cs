@@ -10,7 +10,8 @@ internal sealed class KnownLine
 
     public LineFragment Fragment { get; }
 
-    // The distance of the text from the edge of the formatting context, which depends on "text-align"
+    // The distance of the text from the edge of the formatting context, which depends on
+    // "text-align"
     public LayoutUnit LineOffset { get; }
 
     public KnownLine(LineStart start, LineFragment fragment, LayoutUnit lineOffset)

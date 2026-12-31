@@ -5,7 +5,8 @@ namespace HyperText.Dom;
 
 /// <summary>A live collection of elements: it always shows the current state of the tree.</summary>
 /// <remarks>
-/// A loop that adds or removes elements changes the collection at the same time. Copy it first if this is not intended.
+/// A loop that adds or removes elements changes the collection at the same time. Copy it first if
+/// this is not intended.
 /// </remarks>
 public class ElementCollection : IEnumerable<Element>
 {
@@ -25,7 +26,9 @@ public class ElementCollection : IEnumerable<Element>
     }
 
     /// <summary>Finds the first element with an id or a name.</summary>
-    /// <param name="name">The value of the <c>id</c> attribute, or of the <c>name</c> attribute of an HTML element.</param>
+    /// <param name="name">
+    /// The value of the <c>id</c> attribute, or of the <c>name</c> attribute of an HTML element.
+    /// </param>
     /// <returns>The element, or null if the name does not occur.</returns>
     public Element? FindByName(string name)
     {

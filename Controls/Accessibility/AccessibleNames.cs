@@ -41,7 +41,8 @@ using HyperText.Style;
 
 namespace HyperText.Controls.Accessibility;
 
-// Finds the names and descriptions of elements, as the standard "Accessible Name and Description Computation" describes it.
+// Finds the names and descriptions of elements, as the standard "Accessible Name and Description
+// Computation" describes it.
 internal static class AccessibleNames
 {
     // Whether the author gave the element a name with one of the attributes for this purpose.
@@ -115,7 +116,8 @@ internal static class AccessibleNames
             : null;
     }
 
-    // The name from an attribute or from another element, or null if only the content can supply it.
+    // The name from an attribute or from another element, or null if only the content can supply
+    // it.
     public static string? FindOwnName(AccessibleTree tree, Element element)
     {
         if (element.AriaLabelledByElements is { IsDefaultOrEmpty: false } references
@@ -127,7 +129,8 @@ internal static class AccessibleNames
         return FindLabel(element) ?? FindNativeName(tree, element);
     }
 
-    // The alternative text of an image. It is empty if the author marked the image as a decoration, and null if the author forgot it.
+    // The alternative text of an image. It is empty if the author marked the image as a decoration,
+    // and null if the author forgot it.
     public static string? FindAlternativeText(Element image)
     {
         return FindLabel(image)
@@ -268,7 +271,7 @@ internal static class AccessibleNames
             case FieldKind.Text:
             case FieldKind.Search:
             case FieldKind.Telephone:
-            case FieldKind.WebAddress:
+            case FieldKind.Uri:
             case FieldKind.MailAddress:
             case FieldKind.Password:
             case FieldKind.Date:

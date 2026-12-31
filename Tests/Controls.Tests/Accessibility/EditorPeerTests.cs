@@ -63,7 +63,8 @@ public sealed class EditorPeerTests
         });
     }
 
-    // On Windows and macOS, the editor also has an invisible element for the messages of the screen reader.
+    // On Windows and macOS, the editor also has an invisible element for the messages of the screen
+    // reader.
     private static AutomationPeer[] FindParagraphs(AutomationPeer editor)
     {
         return [.. editor.GetChildren().Where(static child => child is not AnnouncementPeer)];

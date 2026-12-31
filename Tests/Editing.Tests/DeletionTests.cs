@@ -95,7 +95,8 @@ public sealed class DeletionTests
         EditedMessage.Check(markup, expected, EditCommands.DeleteBackward);
     }
 
-    // The new text has the look of the old one, but not the color and the line of a link that is gone.
+    // The new text has the look of the old one, but not the color and the line of a link that is
+    // gone.
     [Theory]
     [InlineData("<div>a<b>[b]</b>c</div>", "<div>a<b>x[]</b>c</div>")]
     [InlineData("<div>a<a href=\"y\">[b]</a>c</div>", "<div>ax[]c</div>")]

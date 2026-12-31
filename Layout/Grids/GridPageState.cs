@@ -9,10 +9,12 @@ using HyperText.Layout.Geometry;
 
 namespace HyperText.Layout.Grids;
 
-// How far the layout of a grid on paper is. Each page changes a copy, because its layout can run several times.
+// How far the layout of a grid on paper is. Each page changes a copy, because its layout can run
+// several times.
 internal sealed class GridPageState
 {
-    // The place of each item in a layout that ignores pages, together with everything that breaks have added so far
+    // The place of each item in a layout that ignores pages, together with everything that breaks
+    // have added so far
     public LogicalOffset[] Offsets { get; }
 
     // How far breaks have moved each set of rows

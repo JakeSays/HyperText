@@ -8,11 +8,12 @@ using System.Globalization;
 
 namespace HyperText.Layout.Text;
 
-// Finds the punctuation marks of Chinese and Japanese. Most of them are only visible in one half of a square, and two of them in a row or one at
-// the edge of a line do not need the other half.
+// Finds the punctuation marks of Chinese and Japanese. Most of them are only visible in one half of
+// a square, and two of them in a row or one at the edge of a line do not need the other half.
 internal static class AsianPunctuation
 {
-    // Whether the text contains characters that are possibly narrower beside others. Most texts do not, so this check has to be fast.
+    // Whether the text contains characters that are possibly narrower beside others. Most texts do
+    // not, so this check has to be fast.
     public static bool CanChange(ReadOnlySpan<char> text)
     {
         const char FirstMark = '\u2018';
@@ -91,7 +92,8 @@ internal static class AsianPunctuation
         return GetKind(character) is PunctuationKind.Open or PunctuationKind.OpenQuote;
     }
 
-    // Whether the right half of the character is empty, in some fonts at least. Chrome does not check full stops and commas.
+    // Whether the right half of the character is empty, in some fonts at least. Chrome does not
+    // check full stops and commas.
     public static bool IsClose(char character)
     {
         return GetKind(character) is PunctuationKind.Close or PunctuationKind.CloseQuote;

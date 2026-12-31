@@ -10,12 +10,14 @@ namespace HyperText.Controls.Editor;
 // Selecting cells of a table, and changing the widths of its columns with the mouse
 public partial class HtmlEditor
 {
-    // The line after a column that the user drags, the start of the movement, and the distance so far
+    // The line after a column that the user drags, the start of the movement, and the distance so
+    // far
     private ColumnLine? _columnLine;
     private Point _columnStart;
     private double _columnDistance;
 
-    // If the user has selected something from one cell to another, all cells between them are selected as a whole.
+    // If the user has selected something from one cell to another, all cells between them are
+    // selected as a whole.
     private protected override PageSelection? CreateSelection(PageText text, DomPosition anchor, DomPosition focus)
     {
         if (_editor?.Session.FindCells() is not { } range)
@@ -62,7 +64,8 @@ public partial class HtmlEditor
         InvalidateVisual();
     }
 
-    // The message only changes at the end of the movement, so that this is a single step for the user.
+    // The message only changes at the end of the movement, so that this is a single step for the
+    // user.
     private void CompleteColumnResizing(ColumnLine line)
     {
         const double MinimumDistance = 1;

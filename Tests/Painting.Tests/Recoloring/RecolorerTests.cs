@@ -29,7 +29,8 @@ public sealed class RecolorerTests
         Assert.Equal(LightText, FindTexts(steps)[0]);
     }
 
-    // The colors have to be as readable as in the message, but at most as much as a standard demands.
+    // The colors have to be as readable as in the message, but at most as much as a standard
+    // demands.
     [Theory]
     [InlineData("color: #0000ee")]
     [InlineData("color: red")]
@@ -52,7 +53,7 @@ public sealed class RecolorerTests
         Assert.True(FindContrast(steps) >= expected * 0.99f, $"The contrast is {FindContrast(steps)} and not {expected}.");
     }
 
-    // The hue tells what a color means.
+    // The meaning of a color depends on its hue.
     [Theory]
     [InlineData(0xFFFF0000)]
     [InlineData(0xFF008000)]
@@ -115,8 +116,8 @@ public sealed class RecolorerTests
     [InlineData("none", false)]
     public void TextOnImageKeepsColor(string fill, bool isUnchanged)
     {
-        var address = CreateAddress($"<rect width='40' height='40' fill='{fill}'/>");
-        var steps = Render($"<div style='background: url({address})'>a</div>");
+        var uri = CreateUri($"<rect width='40' height='40' fill='{fill}'/>");
+        var steps = Render($"<div style='background: url({uri})'>a</div>");
         var expected = isUnchanged
             ? PaintColor.Black
             : LightText;
@@ -131,7 +132,7 @@ public sealed class RecolorerTests
     [InlineData("#112233", "<circle cx='20' cy='20' r='10'/>", false)]
     public void DarkLogoGetsLightBackground(string background, string shapes, bool hasBackground)
     {
-        var steps = Render($"<div style='background: {background}'><img src=\"{CreateAddress(shapes)}\"></div>");
+        var steps = Render($"<div style='background: {background}'><img src=\"{CreateUri(shapes)}\"></div>");
         var index = steps.FindIndex(static step => step is ImageStep);
         Assert.Equal(hasBackground, steps[index - 1] is FillStep { Fill: SolidFill { Color: var color } } && color == PaintColor.White);
     }
@@ -218,7 +219,7 @@ public sealed class RecolorerTests
         return PaintColor.Create(CssColor.CreateFromBytes(color));
     }
 
-    private static string CreateAddress(string shapes)
+    private static string CreateUri(string shapes)
     {
         var file = $"<svg xmlns='http://www.w3.org/2000/svg' width='40' height='40'>{shapes}</svg>";
         return "data:image/svg+xml;base64," + Convert.ToBase64String(Encoding.UTF8.GetBytes(file));

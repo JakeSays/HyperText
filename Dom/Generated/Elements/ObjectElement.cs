@@ -1,14 +1,17 @@
-// CodeGenerator produced this file from html.idl and ElementClasses.txt. Change them and run the tool again.
+// CodeGenerator produced this file from html.idl and ElementClasses.txt. Change them and run the
+// tool again.
 
 namespace HyperText.Dom.Elements;
 
 /// <summary>An external resource, such as an image, a document or content for a plug-in.</summary>
 public sealed partial class ObjectElement : FormFieldElement
 {
-    /// <summary>The absolute address from the <c>data</c> attribute, or its text if that is not an address.</summary>
+    /// <summary>
+    /// The absolute URI from the <c>data</c> attribute, or its text if that is not a URI.
+    /// </summary>
     public string Data
     {
-        get => GetAddress(HtmlAttribute.Data);
+        get => GetUri(HtmlAttribute.Data);
         set => SetAttribute(HtmlAttribute.Data, value);
     }
 
@@ -68,7 +71,9 @@ public sealed partial class ObjectElement : FormFieldElement
         set => SetFlag(HtmlAttribute.Declare, value);
     }
 
-    /// <summary>The number in the <c>hspace</c> attribute. If this is missing or not valid, the value is 0.</summary>
+    /// <summary>
+    /// The number in the <c>hspace</c> attribute. If this is missing or not valid, the value is 0.
+    /// </summary>
     public int HorizontalSpace
     {
         get => GetNonNegativeInteger(HtmlAttribute.Hspace, 0);
@@ -82,7 +87,9 @@ public sealed partial class ObjectElement : FormFieldElement
         set => SetAttribute(HtmlAttribute.Standby, value);
     }
 
-    /// <summary>The number in the <c>vspace</c> attribute. If this is missing or not valid, the value is 0.</summary>
+    /// <summary>
+    /// The number in the <c>vspace</c> attribute. If this is missing or not valid, the value is 0.
+    /// </summary>
     public int VerticalSpace
     {
         get => GetNonNegativeInteger(HtmlAttribute.Vspace, 0);
@@ -90,11 +97,11 @@ public sealed partial class ObjectElement : FormFieldElement
     }
 
     /// <summary>
-    /// The absolute address from the <c>codebase</c> attribute, or its text if that is not an address.
+    /// The absolute URI from the <c>codebase</c> attribute, or its text if that is not a URI.
     /// </summary>
     public string CodeBase
     {
-        get => GetAddress(HtmlAttribute.Codebase);
+        get => GetUri(HtmlAttribute.Codebase);
         set => SetAttribute(HtmlAttribute.Codebase, value);
     }
 

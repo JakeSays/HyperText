@@ -3,8 +3,8 @@ using HyperText.Dom;
 
 namespace HyperText.Style.Selectors;
 
-// The positions of all elements with the same parent, for ":nth-child()" and its relatives. Counting them again for each
-// element would be very slow for a parent with many children.
+// The positions of all elements with the same parent, for ":nth-child()" and its relatives.
+// Counting them again for each element would be very slow for a parent with many children.
 internal sealed class SiblingPositions
 {
     private readonly Dictionary<Element, int> _positions = [];

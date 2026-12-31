@@ -3,7 +3,8 @@ using Xunit;
 
 namespace HyperText.Painting.Tests.Fonts;
 
-// Korean text with a font of 20 pixels, whose feature "calt" makes the spaces between Korean words wider.
+// Korean text with a font of 20 pixels, whose feature "calt" makes the spaces between Korean words
+// wider.
 public sealed class KoreanTextTests
 {
     private const string StyleSheet = "<style>@font-face { font-family: web; src: url(korean.otf) } p { font-family: web }</style>";

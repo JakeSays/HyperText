@@ -5,7 +5,8 @@ using HyperText.Dom;
 
 namespace HyperText.Style.Images;
 
-// Reads the attribute "srcset": addresses with a width or a density after them. The rules are those of the HTML standard.
+// Reads the attribute "srcset": URIs with a width or a density after them. The rules are those of
+// the HTML standard.
 internal sealed class SourceSetParser
 {
     private const string Spaces = " \t\n\f\r";
@@ -51,15 +52,15 @@ internal sealed class SourceSetParser
         var end = length < 0
             ? _text.Length
             : _position + length;
-        var address = _text[_position..end];
+        var uri = _text[_position..end];
         _position = end;
-        if (address.EndsWith(','))
+        if (uri.EndsWith(','))
         {
             // The comma belongs to the list, so nothing describes this image.
-            return new ImageCandidate(address.TrimEnd(','));
+            return new ImageCandidate(uri.TrimEnd(','));
         }
 
-        return CreateCandidate(address, ReadDescriptors());
+        return CreateCandidate(uri, ReadDescriptors());
     }
 
     // Reads the words up to the next comma. A comma in parentheses does not count.
@@ -106,8 +107,8 @@ internal sealed class SourceSetParser
         }
     }
 
-    // Returns null if the words after the address are not valid.
-    private static ImageCandidate? CreateCandidate(string address, List<string> descriptors)
+    // Returns null if the words after the URI are not valid.
+    private static ImageCandidate? CreateCandidate(string uri, List<string> descriptors)
     {
         int? width = null;
         int? height = null;
@@ -134,7 +135,7 @@ internal sealed class SourceSetParser
         // A height alone does not have a meaning.
         return height is not null && width is null
             ? null
-            : new ImageCandidate(address, width, density);
+            : new ImageCandidate(uri, width, density);
     }
 
     private static int? FindSize(string text)

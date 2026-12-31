@@ -3,8 +3,8 @@ using System.Collections.Generic;
 
 namespace HyperText.Dom;
 
-// Finds elements by their id faster than a search through the tree. The first search in a document or a shadow tree creates
-// the index, and every later change updates it.
+// Finds elements by their id faster than a search through the tree. The first search in a document
+// or a shadow tree creates the index, and every later change updates it.
 internal sealed class ElementIdIndex
 {
     private readonly ContainerNode _scope;
@@ -90,8 +90,8 @@ internal sealed class ElementIdIndex
         }
     }
 
-    // Several elements can have the same id, although this is an error. The first one in the tree counts. It is null if
-    // the next search has to find out which one that is.
+    // Several elements can have the same id, although this is an error. The first one in the tree
+    // counts. It is null if the next search has to find out which one that is.
     private sealed class Entry
     {
         public int Count { get; set; }

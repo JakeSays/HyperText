@@ -1,4 +1,4 @@
-using HyperText.Painting.Geometry;
+using HyperText.Layout.Geometry;
 
 namespace HyperText.Painting.Filters;
 
@@ -18,8 +18,8 @@ internal sealed class FilterResult
     // Whether these are the pixels of the element itself, maybe only with their opacity.
     public bool IsSource { get; }
 
-    // Whether a sender could read colors of the reader from the result, such as that of a visited link. A displacement never
-    // uses such a result.
+    // Whether a sender could read colors of the reader from the result, such as that of a visited
+    // link. A displacement never uses such a result.
     public bool IsPrivate { get; }
 
     // The second filter can contain colors that are not valid, which only matters to calculations.

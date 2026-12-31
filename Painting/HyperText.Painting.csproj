@@ -1,12 +1,11 @@
 <Project Sdk="Microsoft.NET.Sdk">
     <PropertyGroup>
-        <!-- The compiler creates the code for calls into fontconfig, which needs pointers. -->
+        <!-- The compiler creates the code for calls into the AVIF decoder, which needs
+             pointers. -->
         <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     </PropertyGroup>
 
     <ItemGroup>
-        <PackageReference Include="HarfBuzzSharp" />
-        <PackageReference Include="HarfBuzzSharp.NativeAssets.Linux" />
         <PackageReference Include="SkiaSharp" />
         <PackageReference Include="SkiaSharp.NativeAssets.Linux" />
     </ItemGroup>
@@ -14,6 +13,7 @@
     <ItemGroup>
         <ProjectReference Include="../Css/HyperText.Css.csproj" />
         <ProjectReference Include="../Dom/HyperText.Dom.csproj" />
+        <ProjectReference Include="../Fonts/HyperText.Fonts.csproj" />
         <ProjectReference Include="../Layout/HyperText.Layout.csproj" />
         <ProjectReference Include="../Parsing/HyperText.Parsing.csproj" />
         <ProjectReference Include="../Style/HyperText.Style.csproj" />

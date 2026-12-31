@@ -11,7 +11,8 @@ using HyperText.Css.Values;
 
 namespace HyperText.Css.Math;
 
-// An operator or a function with its operands. A sum of three values is an operation that has another one as its operand.
+// An operator or a function with its operands. A sum of three values is an operation that has
+// another one as its operand.
 internal sealed class CssMathOperation : CssMathNode
 {
     public CssMathOperator Operator { get; }
@@ -45,7 +46,8 @@ internal sealed class CssMathOperation : CssMathNode
         CssMathOperator.Logarithm or
         CssMathOperator.Exponential);
 
-    // Whether a function such as "min()" or "round()" has percentages as arguments. The result is another one if they relate to a negative length.
+    // Whether a function such as "min()" or "round()" has percentages as arguments. The result is
+    // another one if they relate to a negative length.
     public bool ComparesPercentages => IsArithmetic(Operator)
         ? Contains(static operand => operand is CssMathOperation { ComparesPercentages: true })
         : Contains(static operand => operand.InvolvesLayout);
@@ -69,8 +71,8 @@ internal sealed class CssMathOperation : CssMathNode
         HasIntermediate = IsArithmetic(mathOperator) && (type.IsIntermediate || Contains(HasNestedIntermediate));
     }
 
-    // A function has the type of its result. A number keeps the hint of the arguments: "round(100% / 10px)" still depends
-    // on a percentage.
+    // A function has the type of its result. A number keeps the hint of the arguments: "round(100%
+    // / 10px)" still depends on a percentage.
     public static CssMathOperation CreateFunction(
         CssMathOperator mathOperator,
         CssMathCategory category,
@@ -95,7 +97,8 @@ internal sealed class CssMathOperation : CssMathNode
             CssMathOperator.Invert;
     }
 
-    // The type that all of them have when percentages count as something else. It is invalid if they do not fit together.
+    // The type that all of them have when percentages count as something else. It is invalid if
+    // they do not fit together.
     public static CssMathType FindCommonType(ReadOnlySpan<CssMathNode> nodes)
     {
         var type = nodes[0].Type;

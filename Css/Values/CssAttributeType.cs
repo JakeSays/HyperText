@@ -64,7 +64,8 @@ internal sealed class CssAttributeType
         }
     }
 
-    // An address must not come from an attribute, because it would send the content of the page to a server.
+    // A URI must not come from an attribute, because it would send the content of the page to a
+    // server.
     private static CssAttributeType? ReadSyntax(CssTokenStream stream)
     {
         CssSyntax? syntax;

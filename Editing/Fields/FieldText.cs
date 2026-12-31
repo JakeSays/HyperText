@@ -15,7 +15,8 @@ using HyperText.Layout.Text;
 
 namespace HyperText.Editing.Fields;
 
-// The text of a text field on a finished page. The text is not in the document, so its positions are the numbers of characters before them.
+// The text of a text field on a finished page. The text is not in the document, so its positions
+// are the numbers of characters before them.
 internal sealed class FieldText
 {
     private readonly FragmentLink _box;
@@ -65,14 +66,15 @@ internal sealed class FieldText
             FieldKind: FieldKind.Text
                 or FieldKind.Search
                 or FieldKind.Telephone
-                or FieldKind.WebAddress
+                or FieldKind.Uri
                 or FieldKind.MailAddress
                 or FieldKind.Password
                 or FieldKind.Number,
         };
     }
 
-    // The characters in the block for a part of the text. Capital letters of a style sheet can have another length than the letters that the user has typed.
+    // The characters in the block for a part of the text. Capital letters of a style sheet can have
+    // another length than the letters that the user has typed.
     public TextRange FindCharacters(int start, int end)
     {
         return new TextRange(FindCharacter(start), FindCharacter(end));
@@ -130,8 +132,9 @@ internal sealed class FieldText
             : new FieldPosition(FindOffset(characters.Start));
     }
 
-    // Moves a position up or down by some lines. The place is that in the direction of the line where the movement started, or null at first. The result is null if the text
-    // does not have so many lines.
+    // Moves a position up or down by some lines. The place is that in the direction of the line
+    // where the movement started, or null at first. The result is null if the text does not have so
+    // many lines.
     public FieldPosition? MoveLines(FieldPosition position, int distance, ref LayoutUnit? place)
     {
         var caret = FindCaret(position);
@@ -320,7 +323,8 @@ internal sealed class FieldText
 
         public TextRange Characters { get; }
 
-        // For each character in the block the one that the user has typed, or null if both have the same number
+        // For each character in the block the one that the user has typed, or null if both have the
+        // same number
         public int[]? Origins { get; }
 
         public Part(int offset, int length, TextRange characters, int[]? origins)

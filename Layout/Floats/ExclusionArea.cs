@@ -10,10 +10,12 @@ internal sealed class ExclusionArea : IEquatable<ExclusionArea>
 
     public FloatSide Side { get; }
 
-    // Whether this is the area of a first letter with the property "initial-letter". The property "clear" ignores such an area.
+    // Whether this is the area of a first letter with the property "initial-letter". The property
+    // "clear" ignores such an area.
     public bool IsInitialLetter { get; }
 
-    // The part of the area that lines cannot use, or null for all of it. Other boxes always stay outside of the whole area.
+    // The part of the area that lines cannot use, or null for all of it. Other boxes always stay
+    // outside of the whole area.
     public ExclusionShape? Shape { get; }
 
     // Whether all areas before this one end above it. The exclusion space sets this.

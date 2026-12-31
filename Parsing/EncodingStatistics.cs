@@ -20,8 +20,8 @@ using System.Linq;
 
 namespace HyperText.Parsing;
 
-// The statistics of the detector, which come from millions of pages. They are a text resource that is loaded when the
-// first message needs them.
+// The statistics of the detector, which come from millions of pages. They are a text resource that
+// is loaded when the first message needs them.
 internal sealed class EncodingStatistics
 {
     private const string ResourceName = "PairScores.txt";

@@ -1,6 +1,7 @@
 namespace HyperText.Layout.Geometry;
 
-// The part of an area in one direction. The end can be before the start if a box is too small for its edges.
+// The part of an area in one direction. The end can be before the start if a box is too small for
+// its edges.
 internal readonly struct AxisRange
 {
     public LayoutUnit Start { get; }

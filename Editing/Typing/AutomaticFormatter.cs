@@ -47,7 +47,8 @@ internal sealed class AutomaticFormatter
         };
     }
 
-    // The change of the word directly before the caret, or null. The user has pressed the Enter key.
+    // The change of the word directly before the caret, or null. The user has pressed the Enter
+    // key.
     public EditCommand? FindWordChange()
     {
         return FindText() is { IsAtWordEnd: true } text
@@ -55,7 +56,8 @@ internal sealed class AutomaticFormatter
             : null;
     }
 
-    // The horizontal line for the paragraph with the caret, or null. The user has pressed the Enter key.
+    // The horizontal line for the paragraph with the caret, or null. The user has pressed the Enter
+    // key.
     public EditCommand? FindHorizontalLine()
     {
         const string Hyphens = "---";
@@ -173,10 +175,10 @@ internal sealed class AutomaticFormatter
         }
 
         var place = text.FindPlace(start, end);
-        return LinkAddress.Complete(text.Characters[start..end]) is { } address
+        return LinkUri.Complete(text.Characters[start..end]) is { } uri
             && _session.FindLink(place.Start.Node) is null
             && _session.FindLink(place.End.Node) is null
-            ? new FormatPlaceCommand(place, LinkFormat.Instance, address)
+            ? new FormatPlaceCommand(place, LinkFormat.Instance, uri)
             : null;
     }
 

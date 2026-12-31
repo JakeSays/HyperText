@@ -3,8 +3,9 @@ using Xunit;
 
 namespace HyperText.Painting.Tests.Layers;
 
-// Boxes that cut off their content at some distance, with the property "overflow-clip-margin". The area inside of the padding starts at number 3 and has a
-// width of 40 pixels, and its content is a wide blue box. Its border is not visible, and the padding has a width of 10 pixels.
+// Boxes that cut off their content at some distance, with the property "overflow-clip-margin". The
+// area inside of the padding starts at number 3 and has a width of 40 pixels, and its content is a
+// wide blue box. Its border is not visible, and the padding has a width of 10 pixels.
 public sealed class ClipMarginTests
 {
     [Theory]

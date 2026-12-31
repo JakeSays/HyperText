@@ -6,8 +6,9 @@ using Xunit;
 
 namespace HyperText.Dom.Tests;
 
-// Runs long random sequences of changes. After each step the links and the live ranges must be valid. At the end, the
-// notices must lead back to the first tree. The order and the content of the results are compared with Chrome elsewhere.
+// Runs long random sequences of changes. After each step the links and the live ranges must be
+// valid. At the end, the notices must lead back to the first tree. The order and the content of the
+// results are compared with Chrome elsewhere.
 public sealed class RandomChangeTests
 {
     private const int SeedCount = 200;
@@ -133,7 +134,8 @@ public sealed class RandomChangeTests
         return candidates[random.Next(candidates.Count)];
     }
 
-    // Many random changes are not possible. They must not have any effect then, except that a list loses its old places.
+    // Many random changes are not possible. They must not have any effect then, except that a list
+    // loses its old places.
     private static void Attempt(Action action)
     {
         try

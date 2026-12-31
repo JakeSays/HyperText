@@ -220,7 +220,8 @@ public sealed class StyleUpdateTests
         Assert.Equal(StyleChange.None, document.Update());
     }
 
-    // The part of a field under the mouse has a state of its own, and the parts around it have the same state.
+    // The part of a field under the mouse has a state of its own, and the parts around it have the
+    // same state.
     [Fact]
     public void PointerChangesPartOfField()
     {
@@ -279,7 +280,8 @@ public sealed class StyleUpdateTests
         Assert.Equal("rgb(0, 0, 0)", document.GetValue("t", "color"));
     }
 
-    // If the document switches the theme off, the bar has gradients. The document can always define other colors.
+    // If the document switches the theme off, the bar has gradients. The document can always define
+    // other colors.
     [Theory]
     [InlineData("", "none", "20px")]
     [InlineData("appearance: none", "linear-gradient", "0px")]

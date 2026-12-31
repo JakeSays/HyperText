@@ -33,7 +33,8 @@ internal sealed partial class CssShorthandReader
         return true;
     }
 
-    // Reads "italic small-caps bold condensed 12px/1.5 serif". Only the size and the family are necessary.
+    // Reads "italic small-caps bold condensed 12px/1.5 serif". Only the size and the family are
+    // necessary.
     private bool ReadCustomFont()
     {
         // Up to four words in any order can precede the size. Each of them can be "normal".
@@ -151,7 +152,7 @@ internal sealed partial class CssShorthandReader
         return true;
     }
 
-    // The words tell which styles a browser can imitate if the font does not have them.
+    // The words stand for the styles that a browser can imitate if the font does not have them.
     private bool ReadFontSynthesis()
     {
         if (_values.SkipKeyword(CssValueKeyword.None))

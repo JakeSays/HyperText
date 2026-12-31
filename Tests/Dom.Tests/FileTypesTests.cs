@@ -1,4 +1,4 @@
-using HyperText.Dom.Addresses;
+using HyperText.Dom.Uris;
 using Xunit;
 
 namespace HyperText.Dom.Tests;
@@ -25,8 +25,8 @@ public sealed class FileTypesTests
     [InlineData("data:image/svg+xml;base64,PHN2Zy8+", "image/svg+xml")]
     [InlineData("data:,a.png", "")]
     [InlineData("a/b.png?c.gif", "image/png")]
-    public void AddressesHaveMediaTypes(string address, string type)
+    public void UrisHaveMediaTypes(string uri, string type)
     {
-        Assert.Equal(type, FileTypes.FindAddressType(address));
+        Assert.Equal(type, FileTypes.FindUriType(uri));
     }
 }

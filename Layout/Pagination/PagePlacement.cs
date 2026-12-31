@@ -11,7 +11,8 @@ using HyperText.Style;
 
 namespace HyperText.Layout.Pagination;
 
-// Where a page is on the paper. A page that is larger than the paper shrinks, and one that is smaller is in the middle.
+// Where a page is on the paper. A page that is larger than the paper shrinks, and one that is
+// smaller is in the middle.
 internal sealed class PagePlacement
 {
     public PhysicalSize PaperSize { get; }
@@ -33,7 +34,8 @@ internal sealed class PagePlacement
         var direction = style.Direction;
         var size = direction.ToLogical(PageSizes.FindSize(style, settings));
 
-        // The edge that the printer cannot print on is a part of the margins, so it does not matter for the size of the paper.
+        // The edge that the printer cannot print on is a part of the margins, so it does not matter
+        // for the size of the paper.
         var outerSize = new PageBox(tree, style, size, LayoutUnit.Zero).OuterSize;
         var paperSize = settings.UsesCssPageSize
             ? outerSize

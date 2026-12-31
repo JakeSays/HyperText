@@ -15,8 +15,8 @@ using HyperText.Layout.Sizing;
 
 namespace HyperText.Layout.Boxes;
 
-// Keeps the results of a box. Otherwise, nested tables and flexboxes would need a time that grows exponentially, because
-// each of them lays out its content more than once.
+// Keeps the results of a box. Otherwise, nested tables and flexboxes would need a time that grows
+// exponentially, because each of them lays out its content more than once.
 internal sealed class LayoutCache
 {
     private const int MaximumResultCount = 8;
@@ -56,7 +56,8 @@ internal sealed class LayoutCache
         _constantSizes = null;
     }
 
-    // Looks for a result that is also valid for this space. The geometry remains for the layout if there is none.
+    // Looks for a result that is also valid for this space. The geometry remains for the layout if
+    // there is none.
     public LayoutResult? Find(LayoutBox box, ConstraintSpace space, ref BoxGeometry? geometry)
     {
         var result = !space.IsMeasuring && _result is not null
@@ -84,7 +85,8 @@ internal sealed class LayoutCache
         _measuredResults.Add(result);
     }
 
-    // The same for one fragment of a box that can break. After a repeated layout, many fragments are still on the same page.
+    // The same for one fragment of a box that can break. After a repeated layout, many fragments
+    // are still on the same page.
     public LayoutResult? FindPart(LayoutBox box, ConstraintSpace space, BreakInput input, ref BoxGeometry? geometry)
     {
         var isSpecial = input.EarlyBreak is not null || input.SpannerPath is not null || input.Token is { IsRepeated: true };
@@ -122,7 +124,8 @@ internal sealed class LayoutCache
         var index = token?.NextFragmentIndex ?? 0;
         if (index > _parts.Count)
         {
-            // The first fragments belong to a layout that ignored the pages, so this one is not necessary.
+            // The first fragments belong to a layout that ignored the pages, so this one is not
+            // necessary.
             return;
         }
 
@@ -144,7 +147,8 @@ internal sealed class LayoutCache
         return CollectionsMarshal.AsSpan(_parts);
     }
 
-    // The last fragment that contains something of the box itself. Only content that hangs over its end can be in further ones.
+    // The last fragment that contains something of the box itself. Only content that hangs over its
+    // end can be in further ones.
     public BoxFragment GetEndPart()
     {
         var index = _parts!.Count - 1;

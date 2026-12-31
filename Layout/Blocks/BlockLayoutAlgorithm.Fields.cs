@@ -14,7 +14,8 @@ namespace HyperText.Layout.Blocks;
 // Places the hint of a text field over its empty text.
 internal sealed partial class BlockLayoutAlgorithm
 {
-    // Returns the position after the hint. The hint only makes the field higher if the field depends on its content.
+    // Returns the position after the hint. The hint only makes the field higher if the field
+    // depends on its content.
     private InflowPosition PlacePlaceholder(LayoutBlock placeholder, InflowPosition position)
     {
         var isFixed = _style.Rare.FieldSizing is CssValueKeyword.Fixed;

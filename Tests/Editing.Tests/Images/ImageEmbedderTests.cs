@@ -40,14 +40,14 @@ public sealed class ImageEmbedderTests
         Assert.Single(embedder.Images);
     }
 
-    // The type in the address can be wrong.
+    // The type in the URI can be wrong.
     [Theory]
     [InlineData("data:image/jpeg;base64," + Gif, "image/gif")]
     [InlineData("data:,GIF89a", "image/gif")]
     [InlineData("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E", "image/svg+xml")]
-    public void ContentDecidesAboutType(string address, string expected)
+    public void ContentDecidesAboutType(string uri, string expected)
     {
-        var content = Parse($"<img src=\"{address}\">");
+        var content = Parse($"<img src=\"{uri}\">");
         var embedder = new ImageEmbedder();
         embedder.Embed(content);
         Assert.Equal(expected, Assert.Single(embedder.Images).MediaType);
@@ -58,51 +58,51 @@ public sealed class ImageEmbedderTests
     [InlineData("cid:a@b")]
     [InlineData("data:text/html,<p>a")]
     [InlineData("data:image/png;base64,%%%")]
-    public void OtherAddressesStay(string address)
+    public void OtherUrisStay(string uri)
     {
-        var content = Parse($"<img src=\"{address}\">");
+        var content = Parse($"<img src=\"{uri}\">");
         var embedder = new ImageEmbedder();
         embedder.Embed(content);
         Assert.Empty(embedder.Images);
-        Assert.Equal(address, ((Element)content.FirstChild!).GetAttribute(HtmlAttribute.Src));
+        Assert.Equal(uri, ((Element)content.FirstChild!).GetAttribute(HtmlAttribute.Src));
     }
 
     // Copying within a message must not add the same file again.
     [Fact]
-    public void KnownPictureKeepsItsAddress()
+    public void KnownPictureKeepsItsUri()
     {
-        const string Address = "cid:logo@a.example";
+        const string Uri = "cid:logo@a.example";
         var images = CreateStore();
-        images.Add(Address, Convert.FromBase64String(Png));
-        var content = Parse($"<img src=\"{Address}\"><img src=\"https://a.example/b.png\">");
+        images.Add(Uri, Convert.FromBase64String(Png));
+        var content = Parse($"<img src=\"{Uri}\"><img src=\"https://a.example/b.png\">");
         new ImageUnpacker(images, 1000).Unpack(content);
         Assert.Equal($"<img src=\"data:image/png;base64,{Png}\"><img src=\"https://a.example/b.png\">", content.InnerHtml);
 
         var embedder = new ImageEmbedder(images);
         embedder.Embed(content);
         Assert.Empty(embedder.Images);
-        Assert.Equal($"<img src=\"{Address}\"><img src=\"https://a.example/b.png\">", content.InnerHtml);
+        Assert.Equal($"<img src=\"{Uri}\"><img src=\"https://a.example/b.png\">", content.InnerHtml);
     }
 
     [Fact]
     public void LargePicturesAreLeftOutOfCopy()
     {
-        const string Address = "cid:logo@a.example";
+        const string Uri = "cid:logo@a.example";
         var images = CreateStore();
-        images.Add(Address, Convert.FromBase64String(Png));
-        var content = Parse($"<img src=\"{Address}\"><img src=\"{Address}\">");
+        images.Add(Uri, Convert.FromBase64String(Png));
+        var content = Parse($"<img src=\"{Uri}\"><img src=\"{Uri}\">");
         new ImageUnpacker(images, Png.Length + 50).Unpack(content);
-        Assert.Equal($"<img src=\"data:image/png;base64,{Png}\"><img src=\"{Address}\">", content.InnerHtml);
+        Assert.Equal($"<img src=\"data:image/png;base64,{Png}\"><img src=\"{Uri}\">", content.InnerHtml);
     }
 
-    // The address of a picture from the internet works everywhere.
+    // The URI of a picture from the internet works everywhere.
     [Fact]
     public void RemotePictureIsNotKept()
     {
-        const string Address = "https://a.example/b.png";
+        const string Uri = "https://a.example/b.png";
         var images = CreateStore();
-        Assert.NotNull(images.Add(Address, Convert.FromBase64String(Png)));
-        Assert.Null(images.FindFile(Address));
+        Assert.NotNull(images.Add(Uri, Convert.FromBase64String(Png)));
+        Assert.Null(images.FindFile(Uri));
         Assert.Null(images.Add("cid:a", Encoding.UTF8.GetBytes("no picture")));
         Assert.Null(images.FindFile("cid:a"));
     }

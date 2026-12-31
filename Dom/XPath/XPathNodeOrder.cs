@@ -5,8 +5,8 @@ namespace HyperText.Dom.XPath;
 // Sorts nodes of the same tree.
 internal static class XPathNodeOrder
 {
-    // Comparing two nodes can depend on the number of siblings. For more nodes than this, one pass over the tree is better,
-    // because its duration is always proportional to the size of the tree.
+    // Comparing two nodes can depend on the number of siblings. For more nodes than this, one pass
+    // over the tree is better, because its duration is always proportional to the size of the tree.
     private const int MaximumComparedCount = 16;
 
     public static void Sort(List<Node> nodes)

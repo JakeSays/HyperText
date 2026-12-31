@@ -14,9 +14,11 @@ internal enum BreakStatus : byte
     // The child moves to the next page, and the layout of the container ends.
     BrokeBefore,
 
-    // The child does not fit, but an earlier place is a better one for the break. The layout starts again and ends there.
+    // The child does not fit, but an earlier place is a better one for the break. The layout starts
+    // again and ends there.
     NeedsEarlierBreak,
 
-    // The box hides everything below its end, so its content must not lead to another page. The layout starts again and ignores the end of the page.
+    // The box hides everything below its end, so its content must not lead to another page. The
+    // layout starts again and ignores the end of the page.
     DisablesFragmentation,
 }

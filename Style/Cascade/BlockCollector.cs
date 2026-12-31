@@ -17,15 +17,16 @@ using HyperText.Style.Selectors;
 
 namespace HyperText.Style.Cascade;
 
-// Finds all declarations that apply to an element: those of matching rules, of its old attributes and of its "style"
-// attribute. The blocks are in the order of the cascade.
+// Finds all declarations that apply to an element: those of matching rules, of its old attributes
+// and of its "style" attribute. The blocks are in the order of the cascade.
 internal sealed class BlockCollector
 {
     private static readonly StyleBlock LeftToRightBlock = CreateBlock(CssPropertyId.Direction, CssValueKeyword.Ltr);
     private static readonly StyleBlock RightToLeftBlock = CreateBlock(CssPropertyId.Direction, CssValueKeyword.Rtl);
     private const string MarkerName = "marker";
 
-    // The default style of the marker of a list item. All digits have the same width, so that numbers form a column.
+    // The default style of the marker of a list item. All digits have the same width, so that
+    // numbers form a column.
     private static readonly StyleBlock MarkerBlock = new(
     [
         new CssDeclaration(CssPropertyId.UnicodeBidi, CssKeywordValue.Create(CssValueKeyword.Isolate), false),
@@ -52,7 +53,8 @@ internal sealed class BlockCollector
     private StyleBlock? _linkBlock;
     private StyleBlock? _activeLinkBlock;
 
-    // The rules for scroll buttons, scroll marks and their group, with the number of hosts around the tree of each. Whether they match depends on the style of the element.
+    // The rules for scroll buttons, scroll marks and their group, with the number of hosts around
+    // the tree of each. Whether they match depends on the style of the element.
     private readonly List<(StyleRule Rule, int Depth)> _controlRules = [];
 
     // The rules of the default style sheet for a field that the theme draws
@@ -88,7 +90,8 @@ internal sealed class BlockCollector
         _activeLinkBlock = CreateLinkBlock(body?.GetAttribute(HtmlAttribute.Alink));
     }
 
-    // The results stay valid until the next call. The rules in "@starting-style" only count on request.
+    // The results stay valid until the next call. The rules in "@starting-style" only count on
+    // request.
     public void Collect(Element element, bool includesStartingStyles = false)
     {
         _includesStartingStyles = includesStartingStyles;
@@ -149,8 +152,8 @@ internal sealed class BlockCollector
         }
     }
 
-    // Adds the scroll buttons, the scroll marks and their group to the parts of the last element. The direction is that of its style. The number of columns comes from the last
-    // layout.
+    // Adds the scroll buttons, the scroll marks and their group to the parts of the last element.
+    // The direction is that of its style. The number of columns comes from the last layout.
     public void AddControls(Element element, ElementStates states, CssWritingDirection direction)
     {
         if (_controlRules.Count == 0)
@@ -238,7 +241,8 @@ internal sealed class BlockCollector
         }
     }
 
-    // Collects the blocks for a scroll button, a mark or a group. The part only exists if the document contains a rule for it.
+    // Collects the blocks for a scroll button, a mark or a group. The part only exists if the
+    // document contains a rule for it.
     private void AddControl(StyleTarget target, ElementStates states, CssWritingDirection direction)
     {
         var element = target.Element;
@@ -336,8 +340,8 @@ internal sealed class BlockCollector
         return new MatchedBlock(rule.Block, rule.Origin, depth, layer, rule.Specificity, distance, rule.Position, rule.Context.Tree);
     }
 
-    // Every list item has a marker, even if the document does not define a style for it. The owner is a part such as "::before", or null for the
-    // element itself.
+    // Every list item has a marker, even if the document does not define a style for it. The owner
+    // is a part such as "::before", or null for the element itself.
     public static PartBlocks CreateMarker(CssPseudoElement? owner)
     {
         // A rule in the default style sheet would create a marker for all elements.

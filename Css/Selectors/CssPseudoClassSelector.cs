@@ -4,7 +4,8 @@ using HyperText.Css.Syntax;
 
 namespace HyperText.Css.Selectors;
 
-// A selector for a state or the place of an element, such as ":hover", ":nth-child(2n)" or ":not(.a)".
+// A selector for a state or the place of an element, such as ":hover", ":nth-child(2n)" or
+// ":not(.a)".
 internal sealed class CssPseudoClassSelector : CssSimpleSelector
 {
     public CssPseudoClass PseudoClass { get; }
@@ -12,8 +13,8 @@ internal sealed class CssPseudoClassSelector : CssSimpleSelector
     // The name in lowercase. It can differ from the usual name, for example ":-webkit-any-link".
     public string Name { get; }
 
-    // The selectors in the argument, or null if the pseudo-class does not have any. For ":nth-child(2n of .a)", these are the
-    // ones after "of".
+    // The selectors in the argument, or null if the pseudo-class does not have any. For
+    // ":nth-child(2n of .a)", these are the ones after "of".
     public CssSelectorList? Selectors { get; }
 
     // The argument of ":nth-child()" and its relatives.

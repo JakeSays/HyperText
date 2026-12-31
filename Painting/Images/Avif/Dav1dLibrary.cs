@@ -3,8 +3,9 @@ using System.Runtime.InteropServices;
 
 namespace HyperText.Painting.Images.Avif;
 
-// The native library "dav1d", which decodes the pictures in AVIF files. It is not a part of any package that we use. An application can
-// deliver it, and many Linux systems contain it. Only this format needs it.
+// The native library "dav1d", which decodes the pictures in AVIF files. It is not a part of any
+// package that we use. An application can deliver it, and many Linux systems contain it. Only this
+// format needs it.
 internal sealed unsafe class Dav1dLibrary
 {
     // The structures have a fixed layout for all versions with this number.
@@ -107,7 +108,8 @@ internal sealed unsafe class Dav1dLibrary
 
     private static Dav1dLibrary? Load()
     {
-        // Windows would otherwise also look in the current directory, where somebody could put another library with this name.
+        // Windows would otherwise also look in the current directory, where somebody could put
+        // another library with this name.
         const DllImportSearchPath Places = DllImportSearchPath.AssemblyDirectory | DllImportSearchPath.System32;
         foreach (var name in Names)
         {

@@ -14,14 +14,16 @@ public sealed class Html5LibTreeTests
     // The cases for a parser whose scripting flag is on.
     private const int ScriptingCaseCount = 14;
 
-    // The scripts in these files change the tree. JavaScript is not supported, so the results cannot be the same.
+    // The scripts in these files change the tree. JavaScript is not supported, so the results
+    // cannot be the same.
     private const string ScriptFilePattern = "scripted_";
 
     private static readonly string DataDirectory = Path.Combine(AppContext.BaseDirectory, "TestData");
 
     private static readonly string TreeDirectory = Path.Combine(DataDirectory, "Html5Lib", "TreeConstruction");
 
-    // The cases where shipping Chromium does something else. The descriptions in the file state the reasons.
+    // The cases where shipping Chromium does something else. The descriptions in the file state the
+    // reasons.
     private static readonly Dictionary<string, string> Differences = TreeTestFile
         .Read(Path.Combine(DataDirectory, "ChromiumTreeDifferences.dat"))
         .ToDictionary(testCase => testCase.Key, testCase => testCase.Expected);

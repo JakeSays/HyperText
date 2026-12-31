@@ -10,10 +10,10 @@ internal sealed class XPathNodeTest
     // Null for any name. For a processing instruction, this is its target.
     private readonly string? _localName;
 
-    // The address is null outside of every namespace. If the prefix is missing, the kind of document determines which elements
-    // fit.
+    // The URI is null outside of every namespace. If the prefix is missing, the kind of document
+    // determines which elements fit.
     private readonly bool _hasPrefix;
-    private readonly string? _namespaceAddress;
+    private readonly string? _namespaceUri;
 
     // The shared object for the name in HTML, or null if HTML does not define it.
     private readonly ElementName? _htmlName;
@@ -31,12 +31,12 @@ internal sealed class XPathNodeTest
         _localName = target;
     }
 
-    public XPathNodeTest(string? localName, bool hasPrefix, string? namespaceAddress)
+    public XPathNodeTest(string? localName, bool hasPrefix, string? namespaceUri)
     {
         _kind = XPathNodeTestKind.Name;
         _localName = localName;
         _hasPrefix = hasPrefix;
-        _namespaceAddress = namespaceAddress;
+        _namespaceUri = namespaceUri;
         _htmlName = localName is null
             ? null
             : HtmlElementNames.Find(AsciiLetters.ToLower(localName));
@@ -73,10 +73,10 @@ internal sealed class XPathNodeTest
 
         if (_localName is null)
         {
-            return !_hasPrefix || name.NamespaceAddress == _namespaceAddress;
+            return !_hasPrefix || name.NamespaceUri == _namespaceUri;
         }
 
-        if (name.NamespaceAddress != _namespaceAddress)
+        if (name.NamespaceUri != _namespaceUri)
         {
             return false;
         }
@@ -93,20 +93,20 @@ internal sealed class XPathNodeTest
         var name = element.Name;
         if (_localName is null)
         {
-            return !_hasPrefix || name.NamespaceAddress == _namespaceAddress;
+            return !_hasPrefix || name.NamespaceUri == _namespaceUri;
         }
 
         if (element.Document.IsXml)
         {
-            return name.LocalName == _localName && name.NamespaceAddress == _namespaceAddress;
+            return name.LocalName == _localName && name.NamespaceUri == _namespaceUri;
         }
 
         if (name.Namespace is not MarkupNamespace.Html)
         {
-            return _hasPrefix && name.LocalName == _localName && name.NamespaceAddress == _namespaceAddress;
+            return _hasPrefix && name.LocalName == _localName && name.NamespaceUri == _namespaceUri;
         }
 
-        if (_hasPrefix && _namespaceAddress is not NamespaceAddresses.Html)
+        if (_hasPrefix && _namespaceUri is not NamespaceUris.Html)
         {
             return false;
         }

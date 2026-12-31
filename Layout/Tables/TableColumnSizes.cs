@@ -12,7 +12,8 @@ namespace HyperText.Layout.Tables;
 // Distributes the width of a table to its columns.
 internal static class TableColumnSizes
 {
-    // The algorithm of CSS Tables: the columns are wider in each guess than in the one before. The result is between two guesses.
+    // The algorithm of CSS Tables: the columns are wider in each guess than in the one before. The
+    // result is between two guesses.
     public static LayoutUnit[] Distribute(LayoutUnit size, ReadOnlySpan<TableColumn> columns, bool canStretchConstrained)
     {
         var percentageColumns = default(ColumnGroup);
@@ -177,7 +178,8 @@ internal static class TableColumnSizes
             }
         }
 
-        // All other columns are equally wide. Columns with a width of zero stay empty, unless all of them are like this.
+        // All other columns are equally wide. Columns with a width of zero stay empty, unless all
+        // of them are like this.
         var rest = size - assignedSize;
         var usesEmptyColumns = emptyCount == columns.Count;
         var shareCount = usesEmptyColumns
@@ -258,7 +260,8 @@ internal static class TableColumnSizes
         }
     }
 
-    // Adds an amount to the columns of a kind: relative to the distance between their limits, or to their larger limit.
+    // Adds an amount to the columns of a kind: relative to the distance between their limits, or to
+    // their larger limit.
     private static void Share(
         LayoutUnit[] sizes,
         ReadOnlySpan<TableColumn> columns,
@@ -326,7 +329,8 @@ internal static class TableColumnSizes
             sizes[i] += share;
         }
 
-        // Chromium does not correct the rounding error of a single column, so neither does this method.
+        // Chromium does not correct the rounding error of a single column, so neither does this
+        // method.
         if (last > 0)
         {
             sizes[last] += rest;

@@ -7,7 +7,8 @@ using HyperText.Css.Values;
 
 namespace HyperText.Style.Rules;
 
-// The rules of a document that do not apply to elements directly, such as fonts and the types of custom properties.
+// The rules of a document that do not apply to elements directly, such as fonts and the types of
+// custom properties.
 internal sealed class StyleDefinitions
 {
     public static readonly StyleDefinitions Empty = new([], [], [], [], [], [], [], [], []);
@@ -56,7 +57,8 @@ internal sealed class StyleDefinitions
 
         foreach (var rule in animations)
         {
-            // A rule with the old name never replaces one with the usual name, even if it is a later one.
+            // A rule with the old name never replaces one with the usual name, even if it is a
+            // later one.
             var isReplaced = rule.HasOldName && _animations.TryGetValue(rule.Name, out var otherRule) && !otherRule.HasOldName;
             if (!isReplaced)
             {
@@ -157,7 +159,8 @@ internal sealed class StyleDefinitions
         return _positions.GetValueOrDefault(name);
     }
 
-    // A counter style needs enough symbols for its system. If it extends another one, it must not have any.
+    // A counter style needs enough symbols for its system. If it extends another one, it must not
+    // have any.
     private static bool HasValidSymbols(CssDescriptorRule rule)
     {
         const int MinimumDigitCount = 2;

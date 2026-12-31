@@ -12,8 +12,8 @@ using HyperText.Css.Values;
 
 namespace HyperText.Css.Rules;
 
-// Reads the parts of rules such as "@font-face". They look like declarations, but are neither important nor replaced by an
-// inherited value.
+// Reads the parts of rules such as "@font-face". They look like declarations, but are neither
+// important nor replaced by an inherited value.
 internal sealed class CssDescriptorParser
 {
     private const int MaximumNameLength = 23;
@@ -30,7 +30,8 @@ internal sealed class CssDescriptorParser
         _values = new CssValueReader(stream, context, CssValueMode.Descriptor);
     }
 
-    // The next token is the name. If the result is false, the stream can be anywhere in the declaration.
+    // The next token is the name. If the result is false, the stream can be anywhere in the
+    // declaration.
     public bool Read(CssRuleKind rule, List<CssDescriptorValue> output)
     {
         var name = _stream.ReadAndSkipWhiteSpace().Text;
@@ -120,7 +121,8 @@ internal sealed class CssDescriptorParser
         };
     }
 
-    // A descriptor of another rule does not have a value here. The same is true for the other methods.
+    // A descriptor of another rule does not have a value here. The same is true for the other
+    // methods.
     private CssValue? ReadFontFace(CssDescriptor descriptor)
     {
         switch (descriptor)
@@ -167,7 +169,8 @@ internal sealed class CssDescriptorParser
         }
     }
 
-    // An entry with an error only disables itself, so that old browsers can have an entry of their own.
+    // An entry with an error only disables itself, so that old browsers can have an entry of their
+    // own.
     private CssListValue? ReadFontSources()
     {
         var sources = ImmutableArray.CreateBuilder<CssValue>();
@@ -175,7 +178,7 @@ internal sealed class CssDescriptorParser
         {
             var source = _fontValues.PeekFunction() is CssValueKeyword.Local
                 ? ReadLocalFont()
-                : ReadFontAddress();
+                : ReadFontUrl();
             _stream.SkipWhiteSpace();
             if (source is not null && (_stream.IsAtEnd || _stream.Peek().Kind is CssTokenKind.Comma))
             {
@@ -201,9 +204,9 @@ internal sealed class CssDescriptorParser
             : null;
     }
 
-    private CssFontSourceValue? ReadFontAddress()
+    private CssFontSourceValue? ReadFontUrl()
     {
-        if (_fontValues.ReadUrl() is not { } address)
+        if (_fontValues.ReadUrl() is not { } url)
         {
             return null;
         }
@@ -238,7 +241,7 @@ internal sealed class CssDescriptorParser
             _stream.SkipWhiteSpace();
         }
 
-        return new CssFontSourceValue(address, format, technologies);
+        return new CssFontSourceValue(url, format, technologies);
     }
 
     private string? ReadFontFormat()
@@ -266,7 +269,8 @@ internal sealed class CssDescriptorParser
             "woff2-variations";
     }
 
-    // The result is empty if there is an error, or if browsers do not support one of the technologies.
+    // The result is empty if there is an error, or if browsers do not support one of the
+    // technologies.
     private ImmutableArray<CssValueKeyword> ReadFontTechnologies()
     {
         using var block = _stream.EnterBlock();

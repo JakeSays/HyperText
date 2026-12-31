@@ -10,8 +10,8 @@ using HyperText.Css.Values;
 
 namespace HyperText.Css.Math;
 
-// Reads the mathematical functions, such as "calc()". A result of null means that the calculation is not valid. The stream
-// can be anywhere then, so the caller goes back to the start.
+// Reads the mathematical functions, such as "calc()". A result of null means that the calculation
+// is not valid. The stream can be anywhere then, so the caller goes back to the start.
 internal sealed partial class CssMathParser
 {
     private readonly CssValueReader _reader;

@@ -19,14 +19,16 @@ using HyperText.Style.Values;
 
 namespace HyperText.Layout.Pagination;
 
-// Lays out a document in pages. The style engine needs an environment for paper, and the tree must not be in use for a window.
+// Lays out a document in pages. The style engine needs an environment for paper, and the tree must
+// not be in use for a window.
 internal sealed class DocumentPaginator
 {
     private readonly LayoutTree _tree;
     private readonly PaperSettings _settings;
     private PageStyles _styles;
 
-    // How many pixels of the document are beside each other where the style of the page defines one.
+    // How many pixels of the document are beside each other where the style of the page defines
+    // one.
     private float _density;
 
     // The state of the layout between two pages
@@ -41,7 +43,8 @@ internal sealed class DocumentPaginator
         _styles = tree.Engine.CreatePageStyles(settings.Defaults);
     }
 
-    // The environment for a document on this paper. Conditions about the width relate to the paper with its margins as the host defines them.
+    // The environment for a document on this paper. Conditions about the width relate to the paper
+    // with its margins as the host defines them.
     public static MediaEnvironment CreateMedia(PaperSettings settings)
     {
         var defaults = settings.Defaults;
@@ -62,7 +65,8 @@ internal sealed class DocumentPaginator
             sequence = LayoutPages(viewport, cancellationToken);
         }
 
-        // If the content is too wide, all pages shrink. If it does not even fit then, the paper cuts it off.
+        // If the content is too wide, all pages shrink. If it does not even fit then, the paper
+        // cuts it off.
         var shrinkFactor = MathF.Min(FindOverflow(sequence), _settings.MaximumShrinkFactor);
         if (shrinkFactor > 1)
         {
@@ -154,7 +158,7 @@ internal sealed class DocumentPaginator
         }
     }
 
-    // The result tells whether there are new styles.
+    // The result is true if there are new styles.
     private static bool ChangeViewport(LayoutTree tree, Vector2 viewport, CancellationToken cancellationToken)
     {
         var engine = tree.Engine;
@@ -180,7 +184,8 @@ internal sealed class DocumentPaginator
         var page = LayoutPage(index, _pageName, token, out var name);
         if (name != _pageName)
         {
-            // Only the content tells the name of the page, and with the name, the size can be another one.
+            // The name of the page comes from the content, and with the name, the size can be
+            // another one.
             _pageName = name;
             page = LayoutPage(index, name, token, out _);
         }

@@ -88,7 +88,8 @@ internal sealed class GridGapLines
         return _centers[gap];
     }
 
-    // The start of each track, and the end of the last one. If a set does not divide equally, the remainder gets lost.
+    // The start of each track, and the end of the last one. If a set does not divide equally, the
+    // remainder gets lost.
     private static List<LayoutUnit> FindPositions(GridTracks tracks)
     {
         var position = tracks.StartOffset;

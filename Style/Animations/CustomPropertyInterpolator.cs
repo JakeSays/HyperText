@@ -9,7 +9,8 @@ using HyperText.Style.CustomProperties;
 
 namespace HyperText.Style.Animations;
 
-// Finds the values between two texts of a custom property. The type of the property comes from its "@property" rule.
+// Finds the values between two texts of a custom property. The type of the property comes from its
+// "@property" rule.
 internal sealed class CustomPropertyInterpolator
 {
     private const double Middle = 0.5;

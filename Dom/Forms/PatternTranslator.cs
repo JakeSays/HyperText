@@ -5,8 +5,9 @@ using System.Text;
 
 namespace HyperText.Dom.Forms;
 
-// Translates a regular expression of JavaScript, with the flag "v" that HTML uses, into one of .NET. The two languages look
-// alike, but many details differ. Each method returns false if the pattern is not valid.
+// Translates a regular expression of JavaScript, with the flag "v" that HTML uses, into one of
+// .NET. The two languages look alike, but many details differ. Each method returns false if the
+// pattern is not valid.
 internal sealed class PatternTranslator
 {
     private const int LastCodePoint = 0x10FFFF;
@@ -49,7 +50,8 @@ internal sealed class PatternTranslator
         _groupCount = FindGroups();
     }
 
-    // The result matches a whole text. It is null if the pattern is not valid, or if .NET lacks a property that it uses.
+    // The result matches a whole text. It is null if the pattern is not valid, or if .NET lacks a
+    // property that it uses.
     public static string? Translate(string pattern, int maximumDepth)
     {
         var translator = new PatternTranslator(pattern, maximumDepth);
@@ -329,7 +331,8 @@ internal sealed class PatternTranslator
             return ReadModifiers();
         }
 
-        // .NET would count the groups with a name after all others, so every group gets a name here.
+        // .NET would count the groups with a name after all others, so every group gets a name
+        // here.
         _openedGroupCount++;
         _output.Append(CultureInfo.InvariantCulture, $"(?<g{_openedGroupCount}>");
         return true;
@@ -488,7 +491,8 @@ internal sealed class PatternTranslator
             : ReadCharacterEscape(out var character) && Append(character);
     }
 
-    // A group that has not matched anything counts as an empty text in JavaScript. In .NET, it would never match.
+    // A group that has not matched anything counts as an empty text in JavaScript. In .NET, it
+    // would never match.
     private bool AppendReferences(List<int> numbers)
     {
         foreach (var number in numbers)
@@ -499,7 +503,8 @@ internal sealed class PatternTranslator
         return true;
     }
 
-    // The part after the backslash. The result is false if it is something else, and the set is null if it is not valid.
+    // The part after the backslash. The result is false if it is something else, and the set is
+    // null if it is not valid.
     private bool ReadCharacterClass(out PatternSet? set)
     {
         var characters = Next switch

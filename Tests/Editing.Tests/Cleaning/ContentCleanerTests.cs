@@ -21,8 +21,9 @@ public sealed class ContentCleanerTests
         Assert.Equal(expected, CleanedMessage.Clean(Doctype + markup));
     }
 
-    // A picture becomes a usual image, and its text stays available for programs that do not display it. Everything else that a browser could display there
-    // is gone, and the content of the tag stays.
+    // A picture becomes a usual image, and its text stays available for programs that do not
+    // display it. Everything else that a browser could display there is gone, and the content of
+    // the tag stays.
     [Theory]
     [InlineData("<object data=\"b.png\" type=\"image/png\" width=\"9\" title=\"t\">a <b>b</b></object>", "<img width=\"9\" title=\"t\" alt=\"a b\" src=\"https://a.example/b.png\">")]
     [InlineData("<object data=\"b.svg\"><img src=\"c.png\" alt=\"a\"></object>", "<img alt=\"a\" src=\"https://a.example/b.svg\">")]
@@ -34,7 +35,7 @@ public sealed class ContentCleanerTests
     [InlineData("<style>embed { width: 40px; height: 20px }</style><embed src=\"b\" type=\"image/gif\">", "<img style=\"height: 20px; width: 40px\" src=\"https://a.example/b\">")]
     public void PicturesOfObjectsBecomeImages(string markup, string expected)
     {
-        Assert.Equal(expected, CleanedMessage.Clean(Doctype + markup, address: "https://a.example/"));
+        Assert.Equal(expected, CleanedMessage.Clean(Doctype + markup, uri: "https://a.example/"));
     }
 
     // In another message, the root element and the window have other sizes.
@@ -211,9 +212,9 @@ public sealed class ContentCleanerTests
     [InlineData("<a href=\"b.html\">a</a>", "<a href=\"https://a.example/b.html\">a</a>")]
     [InlineData("<a href=\"#b\">a</a>", "<a href=\"#b\">a</a>")]
     [InlineData("<img src=\"cid:1@a.example\">", "<img src=\"cid:1@a.example\">")]
-    public void CompletesAddresses(string markup, string expected)
+    public void CompletesUris(string markup, string expected)
     {
-        Assert.Equal(expected, CleanedMessage.Clean(Doctype + markup, address: "https://a.example/a.html"));
+        Assert.Equal(expected, CleanedMessage.Clean(Doctype + markup, uri: "https://a.example/a.html"));
     }
 
     // Hidden text can keep other text apart, so an empty box replaces it.

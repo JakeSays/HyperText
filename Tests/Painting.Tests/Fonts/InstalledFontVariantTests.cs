@@ -1,17 +1,18 @@
 using System;
 using System.Collections.Immutable;
 using HyperText.Dom;
-using HyperText.Painting.Fonts;
-using HyperText.Painting.Fonts.Files;
-using HyperText.Painting.Fonts.Web;
+using HyperText.Fonts;
+using HyperText.Fonts.Files;
+using HyperText.Fonts.Tests;
+using HyperText.Fonts.Web;
 using HyperText.Style.Environment;
 using SkiaSharp;
 using Xunit;
 
 namespace HyperText.Painting.Tests.Fonts;
 
-// The properties "font-variation-settings" and "font-palette" for installed fonts. The computers that run the tests have different fonts, so files
-// from the test data stand for them.
+// The properties "font-variation-settings" and "font-palette" for installed fonts. The computers
+// that run the tests have different fonts, so files from the test data stand for them.
 public sealed class InstalledFontVariantTests
 {
     private const int VariantCount = 2;
@@ -92,7 +93,8 @@ public sealed class InstalledFontVariantTests
     {
         byte[] table =
         [
-            // The version, the place of the axes, a reserved number, the number and the size of the axes, the number and the size of the instances
+            // The version, the place of the axes, a reserved number, the number and the size of the
+            // axes, the number and the size of the instances
             0, 1, 0, 0, 0, 16, 0, 2, 0, 2, 0, 20, 0, 2, 0, 12,
             // The weight from 100 to 900
             (byte)'w', (byte)'g', (byte)'h', (byte)'t', 0, 100, 0, 0, 1, 144, 0, 0, 3, 132, 0, 0, 0, 0, 0, 0,

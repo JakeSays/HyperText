@@ -5,8 +5,8 @@
 
 namespace HyperText.Css.Syntax;
 
-// The content of a block that possibly has another meaning than the caller expects. Unless "Complete" was successful, the
-// stream goes back to the start of the block when the scope ends.
+// The content of a block that possibly has another meaning than the caller expects. Unless
+// "Complete" was successful, the stream goes back to the start of the block when the scope ends.
 internal readonly ref struct CssTentativeBlockScope
 {
     private readonly CssTokenStream _stream;
@@ -23,7 +23,8 @@ internal readonly ref struct CssTentativeBlockScope
         _index = index;
     }
 
-    // Leaves the block if the stream is at its end. The result is false if there are other tokens left.
+    // Leaves the block if the stream is at its end. The result is false if there are other tokens
+    // left.
     public bool Complete()
     {
         return _stream.CompleteBlock(_outerBoundaries, _index);

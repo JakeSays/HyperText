@@ -10,8 +10,8 @@ using System.Text;
 
 namespace HyperText.Layout.Text;
 
-// Finds the places in a text where a line or word can end. The rules are state machines that ICU compiled from the Unicode
-// standard, so the results are the same as in browsers.
+// Finds the places in a text where a line or word can end. The rules are state machines that ICU
+// compiled from the Unicode standard, so the results are the same as in browsers.
 internal sealed class BreakRules
 {
     // The header of a file is an array of these 32-bit numbers.
@@ -129,7 +129,8 @@ internal sealed class BreakRules
         return new BreakRules(file);
     }
 
-    // Finds the first break after the start, which has to be a break itself. The tag tells which kind of rule matched.
+    // Finds the first break after the start, which has to be a break itself. The tag stands for the
+    // kind of rule that matched.
     public int FindNext(ReadOnlySpan<char> text, int start, out int tag)
     {
         tag = 0;

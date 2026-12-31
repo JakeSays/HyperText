@@ -3,8 +3,8 @@ using HyperText.Editing.Commands;
 
 namespace HyperText.Editing.Content;
 
-// Remembers the selection of the user while a command selects and changes other parts of the message. If the selected content disappears,
-// the selection is at its place.
+// Remembers the selection of the user while a command selects and changes other parts of the
+// message. If the selected content disappears, the selection is at its place.
 internal sealed class SelectionHolder
 {
     private readonly EditSession _session;

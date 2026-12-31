@@ -5,7 +5,8 @@ using HyperText.Editing.Formats;
 
 namespace HyperText.Editing.Tables;
 
-// The width of a table, a column or a cell, such as "50%" or "100px". Other values such as "auto" do not have a number.
+// The width of a table, a column or a cell, such as "50%" or "100px". Other values such as "auto"
+// do not have a number.
 internal readonly struct TableLength
 {
     public const string WidthProperty = "width";

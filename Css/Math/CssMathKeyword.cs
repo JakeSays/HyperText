@@ -4,7 +4,8 @@ using HyperText.Css.Syntax;
 
 namespace HyperText.Css.Math;
 
-// A keyword in a calculation. Its value is not known before the layout, or before the other color is known.
+// A keyword in a calculation. Its value is not known before the layout, or before the other color
+// is known.
 internal sealed class CssMathKeyword : CssMathNode
 {
     public CssValueKeyword Keyword { get; }

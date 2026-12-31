@@ -4,8 +4,8 @@ using HyperText.Dom.Geometry;
 
 namespace HyperText.Dom.Svg;
 
-// The rules of the SVG standard for properties that show an attribute. The generated classes call these methods. Attributes
-// are strings here, because the enum of HTML only contains a few of them.
+// The rules of the SVG standard for properties that show an attribute. The generated classes call
+// these methods. Attributes are strings here, because the enum of HTML only contains a few of them.
 public partial class SvgElement
 {
     private const string TrueKeyword = "true";

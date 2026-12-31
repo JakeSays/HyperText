@@ -1,14 +1,17 @@
-# The CSS properties with a value of their own, one per line in ordinal order. The fields are separated by "|":
+# The CSS properties with a value of their own, one per line in ordinal order. The fields are
+# separated by "|":
 # name | traits | initial value | grammar | group type effect
-# The traits "inherited" to "page" tell where a property applies. Other traits have a value: "priority" is the order in
-# which properties are computed, "logical" is a group of properties with the place in it, and "same-as" is a property
-# that has the same effect.
-# The grammar is a list of keywords, or the name of a method of CssValueReader. The keywords that every property has, such
-# as "inherit", are not listed.
-# The last field is for the computed style: the class that stores the property, the kind of its value, and what a change
-# makes necessary. The effects are "layout", "paint" and "none". The field is "-" for a property that the style engine
-# replaces by another one, such as "margin-inline-start" by "margin-left".
-# The list is css_properties.json5 of Chromium 159, without the properties that are switched off or internal there.
+# The traits "inherited" to "page" tell where a property applies. Other traits have a value:
+# "priority" is the order in which properties are computed, "logical" is a group of properties with
+# the place in it, and "same-as" is a property that has the same effect.
+# The grammar is a list of keywords, or the name of a method of CssValueReader. The keywords that
+# every property has, such as "inherit", are not listed.
+# The last field is for the computed style: the class that stores the property, the kind of its
+# value, and what a change makes necessary. The effects are "layout", "paint" and "none". The field
+# is "-" for a property that the style engine replaces by another one, such as "margin-inline-start"
+# by "margin-left".
+# The list is css_properties.json5 of Chromium 159, without the properties that are switched off or
+# internal there.
 -webkit-border-horizontal-spacing | inherited first-letter | 0px | NonNegativeLength | list Pixels layout
 -webkit-border-image | not-in-all first-letter | none | OldBorderImage | border Value layout
 -webkit-border-vertical-spacing | inherited first-letter | 0px | NonNegativeLength | list Pixels layout

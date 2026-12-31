@@ -28,7 +28,8 @@ internal readonly struct OutOfFlowLayout
         _container = builder.Box!;
     }
 
-    // Whether the position of an absolute box relates to this container, and not to an ancestor of it.
+    // Whether the position of an absolute box relates to this container, and not to an ancestor of
+    // it.
     public static bool IsContainer(LayoutBox container, LayoutBox box)
     {
         var containsBox = box.Style.IsFixed
@@ -43,7 +44,8 @@ internal readonly struct OutOfFlowLayout
         return container == container.Tree.Root || container.ContainsAbsoluteBoxes;
     }
 
-    // Adds all absolute boxes that relate to the box of the builder. The others remain for its ancestors.
+    // Adds all absolute boxes that relate to the box of the builder. The others remain for its
+    // ancestors.
     public static void Run(BoxFragmentBuilder builder)
     {
         if (!builder.HasOutOfFlowCandidates)
@@ -65,7 +67,8 @@ internal readonly struct OutOfFlowLayout
         builder.OutOfFlowCandidates.AddRange(layout._remaining);
     }
 
-    // Boxes that relate to the innermost inline elements are first, because they can be anchors for the others. The rest has the order of the document.
+    // Boxes that relate to the innermost inline elements are first, because they can be anchors for
+    // the others. The rest has the order of the document.
     private static int Compare(OutOfFlowBox first, OutOfFlowBox second)
     {
         if (first.InlineContainer != second.InlineContainer)
@@ -87,8 +90,9 @@ internal readonly struct OutOfFlowLayout
             : 1;
     }
 
-    // If the container can continue on the next page or in the next column, its size is only known after the layout of all of them. The first
-    // layout of columns does not do this, because the boxes also count for their height.
+    // If the container can continue on the next page or in the next column, its size is only known
+    // after the layout of all of them. The first layout of columns does not do this, because the
+    // boxes also count for their height.
     private void Postpone()
     {
         foreach (var candidate in _builder.OutOfFlowCandidates)
@@ -122,8 +126,9 @@ internal readonly struct OutOfFlowLayout
 
             foreach (var candidate in candidates)
             {
-                // If the box relates to an ancestor, it does not get its inline element here, because the lines around this container still add
-                // the relative position of this element.
+                // If the box relates to an ancestor, it does not get its inline element here,
+                // because the lines around this container still add the relative position of this
+                // element.
                 var box = candidate.FindContainer();
                 if (IsContainer(box))
                 {

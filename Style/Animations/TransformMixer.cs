@@ -8,7 +8,8 @@ using HyperText.Style.Values;
 
 namespace HyperText.Style.Animations;
 
-// Mixes transformations. Functions of the same kind are mixed one after the other, and everything after them as matrices.
+// Mixes transformations. Functions of the same kind are mixed one after the other, and everything
+// after them as matrices.
 internal static class TransformMixer
 {
     private const double DegreeTolerance = 1e-4;
@@ -17,8 +18,8 @@ internal static class TransformMixer
     private static readonly CssNumericValue ZeroAngle = CssNumericValue.Create(0, CssUnit.Degree);
     private static readonly CssNumericValue One = CssNumericValue.Create(1, CssUnit.Number);
 
-    // The value between two of the property "transform". The result is null if one of the matrices makes everything flat. The lengths contain the
-    // zoom, but the numbers of a matrix do not.
+    // The value between two of the property "transform". The result is null if one of the matrices
+    // makes everything flat. The lengths contain the zoom, but the numbers of a matrix do not.
     public static CssValue? Mix(CssValue first, CssValue second, ValueMixer mixer, float zoom)
     {
         var progress = mixer.Progress;
@@ -60,7 +61,8 @@ internal static class TransformMixer
             : new CssListValue(CssListSeparator.Space, output.DrainToImmutable());
     }
 
-    // The sum of two values of the property "transform". The result is null if one of the matrices makes everything flat.
+    // The sum of two values of the property "transform". The result is null if one of the matrices
+    // makes everything flat.
     public static CssValue? Accumulate(CssValue first, CssValue second, ValueMixer sum, float zoom)
     {
         var firstItems = TransformFunctions.FindItems(first);
@@ -124,7 +126,8 @@ internal static class TransformMixer
         return Pad(TransformFunctions.FindItems(value), ZeroLength);
     }
 
-    // The values of the property "scale" with all three directions. A single number is for both the width and the height.
+    // The values of the property "scale" with all three directions. A single number is for both the
+    // width and the height.
     public static ImmutableArray<CssValue> GetScale(CssValue value)
     {
         var items = TransformFunctions.FindItems(value);
@@ -140,7 +143,8 @@ internal static class TransformMixer
             : null;
     }
 
-    // How many functions at the start are of the same kind. If one list only contains the start of the other one, all of them are.
+    // How many functions at the start are of the same kind. If one list only contains the start of
+    // the other one, all of them are.
     private static int CountMatches(ImmutableArray<CssValue> first, ImmutableArray<CssValue> second)
     {
         var length = int.Min(first.Length, second.Length);
@@ -220,7 +224,8 @@ internal static class TransformMixer
             case CssValueKeyword.Perspective:
                 return new CssFunctionValue(function.Name, [CssKeywordValue.Create(CssValueKeyword.None)]);
             default:
-                // The axis or the center stays the same, and only the last or the first argument is an angle. The arguments of a skew are only angles.
+                // The axis or the center stays the same, and only the last or the first argument is
+                // an angle. The arguments of a skew are only angles.
                 var arguments = function.Name is CssValueKeyword.Rotate3d
                     ? function.Arguments.SetItem(function.Arguments.Length - 1, ZeroAngle)
                     : function.Name is CssValueKeyword.Skew
@@ -291,7 +296,8 @@ internal static class TransformMixer
         }
     }
 
-    // The distance is in the denominator of the matrix, so its inverse changes evenly. An infinite distance does not have an effect.
+    // The distance is in the denominator of the matrix, so its inverse changes evenly. An infinite
+    // distance does not have an effect.
     private static CssFunctionValue MixPerspectives(CssFunctionValue first, CssFunctionValue second, ValueMixer mixer)
     {
         var inverse = mixer.Mix(FindInverse(first), FindInverse(second));
@@ -430,7 +436,8 @@ internal static class TransformMixer
             : new Rotation(TransformFunctions.FindAxis(name, arguments), TransformFunctions.ToDegrees(arguments[^1]));
     }
 
-    // A single angle stands for a rotation in the plane of the element, and the other two directions have a letter.
+    // A single angle stands for a rotation in the plane of the element, and the other two
+    // directions have a letter.
     private static CssValue CreateRotationList(Rotation rotation)
     {
         var angle = CssNumericValue.Create(rotation.Angle, CssUnit.Degree);
@@ -460,7 +467,8 @@ internal static class TransformMixer
         ];
     }
 
-    // Around the same axis, more than one full turn is possible. Otherwise, the rotation follows the shortest way.
+    // Around the same axis, more than one full turn is possible. Otherwise, the rotation follows
+    // the shortest way.
     private static Rotation MixRotations(Rotation first, Rotation second, double progress)
     {
         return FindCommonAxis(first, second) is { } axis

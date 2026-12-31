@@ -21,7 +21,7 @@ internal sealed class Compilation
 
     /// <summary>
     /// Names nothing in the set declared, sorted and without repeats. Empty unless the compiler was
-    /// told to allow them, since otherwise a set with a missing name produces no compilation at all.
+    /// set to allow them, since otherwise a set with a missing name produces no compilation at all.
     /// </summary>
     /// <remarks>
     /// Every reference to one of these reads <see cref="Unresolved"/> — never a substitute that

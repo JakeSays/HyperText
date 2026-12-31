@@ -1,6 +1,7 @@
 namespace HyperText.Layout.Text;
 
-// Where a line can end within a text. This results from the properties "word-break", "line-break" and "overflow-wrap".
+// Where a line can end within a text. This results from the properties "word-break", "line-break"
+// and "overflow-wrap".
 internal enum WordBreakMode : byte
 {
     // After spaces, hyphens and the like, and between ideographs

@@ -10,7 +10,7 @@ using HyperText.Css.Values;
 
 namespace HyperText.Css.Properties;
 
-// Images: addresses, gradients and functions that combine other images.
+// Images: URIs, gradients and functions that combine other images.
 internal sealed partial class CssValueReader
 {
     public CssValue? ReadImage(CssImageOptions options = CssImageOptions.Usual)
@@ -20,9 +20,9 @@ internal sealed partial class CssValueReader
             return url;
         }
 
-        if ((options & CssImageOptions.String) != 0 && ReadString() is { } address)
+        if ((options & CssImageOptions.String) != 0 && ReadString() is { } uri)
         {
-            return new CssUrlValue(address.Text, _context.BaseAddress);
+            return new CssUrlValue(uri.Text, _context.BaseUri);
         }
 
         switch (PeekFunction())
@@ -70,7 +70,8 @@ internal sealed partial class CssValueReader
         }
     }
 
-    // The format can be on both sides of the resolution. Chromium needs a resolution with a known number.
+    // The format can be on both sides of the resolution. Chromium needs a resolution with a known
+    // number.
     private CssImageChoice? ReadImageChoice(CssImageOptions options)
     {
         if (ReadImage(options) is not { } image)

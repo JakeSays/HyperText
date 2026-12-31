@@ -3,15 +3,16 @@ using System.Collections.Generic;
 using System.Text;
 using HyperText.Dom;
 using HyperText.Layout.Forms;
+using HyperText.Layout.Geometry;
 using HyperText.Layout.Positions;
-using HyperText.Painting.Geometry;
 
 namespace HyperText.Controls.Accessibility;
 
 // Everything that a screen reader can find on a page.
 internal sealed class AccessibleTree
 {
-    // A word can end here with a hyphen, but usually nobody sees it. The builder also uses it for elements that only have a label.
+    // A word can end here with a hyphen, but usually nobody sees it. The builder also uses it for
+    // elements that only have a label.
     public const char SoftHyphen = '\u00AD';
 
     private const char LineBreak = '\n';
@@ -61,7 +62,8 @@ internal sealed class AccessibleTree
         return Clean(_text.AsSpan(range.Start..range.End), true);
     }
 
-    // The name that an element gets from its content. Labels in it replace the text of their elements.
+    // The name that an element gets from its content. Labels in it replace the text of their
+    // elements.
     public string GetName(ContentRange content)
     {
         var range = content.Characters;
@@ -86,7 +88,8 @@ internal sealed class AccessibleTree
         return Clean(name.ToString(), false);
     }
 
-    // The name that an element supplies for another one that refers to it. This also works for hidden elements.
+    // The name that an element supplies for another one that refers to it. This also works for
+    // hidden elements.
     public string GetReferencedName(Element element)
     {
         return _contents.TryGetValue(element, out var content)
@@ -94,7 +97,8 @@ internal sealed class AccessibleTree
             : Clean(element.TextContent, false);
     }
 
-    // The text of a label. The label can be around its field, but the value of the field does not belong to the name.
+    // The text of a label. The label can be around its field, but the value of the field does not
+    // belong to the name.
     public string GetLabelText(Element label, Element field)
     {
         if (!_contents.TryGetValue(label, out var content)
@@ -135,7 +139,8 @@ internal sealed class AccessibleTree
         return area;
     }
 
-    // Whether a text only consists of characters that nobody can see or hear. Many messages contain long rows of them.
+    // Whether a text only consists of characters that nobody can see or hear. Many messages contain
+    // long rows of them.
     public static bool IsBlank(ReadOnlySpan<char> text)
     {
         foreach (var character in text)
@@ -193,7 +198,8 @@ internal sealed class AccessibleTree
             }
         }
 
-        // Some of the invisible characters connect letters, so only those at the end are superfluous.
+        // Some of the invisible characters connect letters, so only those at the end are
+        // superfluous.
         var length = result.Length;
         while (length > 0 && (IsInvisible(result[length - 1]) || char.IsWhiteSpace(result[length - 1])))
         {
@@ -203,7 +209,8 @@ internal sealed class AccessibleTree
         return result.ToString(0, length);
     }
 
-    // Hyphens inside of words, and characters that change the direction. The layout adds many of the latter.
+    // Hyphens inside of words, and characters that change the direction. The layout adds many of
+    // the latter.
     private static bool IsSuperfluous(char character)
     {
         return character is SoftHyphen or (>= '\u202A' and <= '\u202E') or (>= '\u2066' and <= '\u2069');

@@ -18,7 +18,8 @@ using System.Text;
 
 namespace HyperText.Parsing;
 
-// Finds out whether a byte is part of a tag, a title or a script. Those often have another encoding than the text.
+// Finds out whether a byte is part of a tag, a title or a script. Those often have another encoding
+// than the text.
 internal static class TagTextScanner
 {
     private const int MaximumDistance = 192;
@@ -55,7 +56,8 @@ internal static class TagTextScanner
         }
     }
 
-    // Returns the position after the next tag delimiter. If the rest lacks one, the result is the position after the pair.
+    // Returns the position after the next tag delimiter. If the rest lacks one, the result is the
+    // position after the pair.
     public static int FindTagEnd(ReadOnlySpan<byte> text, int position, int limit)
     {
         var rest = text[(position + 1)..(limit + 1)];
@@ -65,8 +67,8 @@ internal static class TagTextScanner
             : position + 1 + index + 1;
     }
 
-    // The text ends before the ">" of the start tag. The end of a script tag is usually the type "javascript". As in
-    // Chromium, a capital "S" does not count there.
+    // The text ends before the ">" of the start tag. The end of a script tag is usually the type
+    // "javascript". As in Chromium, a capital "S" does not count there.
     private static bool IsStartOfTitleOrScript(ReadOnlySpan<byte> text)
     {
         return EndsWithIgnoreCase(text, "<title"u8)

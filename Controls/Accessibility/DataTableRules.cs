@@ -40,7 +40,8 @@ using HyperText.Style;
 
 namespace HyperText.Controls.Accessibility;
 
-// Decides whether a table contains data. Many messages use tables only to place their content, and a listener should not hear about them.
+// Decides whether a table contains data. Many messages use tables only to place their content, and
+// a listener should not hear about them.
 internal sealed class DataTableRules
 {
     private const int MinimumRowCount = 20;
@@ -67,7 +68,8 @@ internal sealed class DataTableRules
         _areas = areas;
     }
 
-    // The box is that of the table. In an editable document, every table counts, because the user has to know where the caret is.
+    // The box is that of the table. In an editable document, every table counts, because the user
+    // has to know where the caret is.
     public static bool IsDataTable(TableElement table, LayoutNode box, PageText page, PageAreas areas, bool isEditable)
     {
         return table.HasAttribute(HtmlAttribute.Role)

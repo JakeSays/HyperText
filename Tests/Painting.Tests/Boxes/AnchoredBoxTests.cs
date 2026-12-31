@@ -33,7 +33,8 @@ public sealed class AnchoredBoxTests
     {
         using var page = new DrawnPage(StyleSheet + "<div id=anchor style='top: 10px; transform: rotate(90deg)'></div><div id=box></div>");
 
-        // The anchor is 10 pixels wide and 20 pixels high now, so its middle is in the same place as before.
+        // The anchor is 10 pixels wide and 20 pixels high now, so its middle is in the same place
+        // as before.
         Assert.Equal(3, page.DescribeRow(1, 8).IndexOf('r'));
     }
 

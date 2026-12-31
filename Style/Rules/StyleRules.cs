@@ -38,7 +38,8 @@ internal sealed class StyleRules
     // The fonts, animations and similar rules of the document and of the host
     public StyleDefinitions Definitions => field ??= GetIndex(_document).Definitions.AddUserRules(User.Definitions);
 
-    // Everything that a style sheet of the document or of the host depends on. The default ones are not included.
+    // Everything that a style sheet of the document or of the host depends on. The default ones are
+    // not included.
     public SelectorFeatures Features { get; private set; }
 
     public StyleRules(
@@ -77,8 +78,8 @@ internal sealed class StyleRules
         return index;
     }
 
-    // Finds the "@keyframes" rule for a name in a style sheet of a tree, which becomes the tree of the rule. The trees around it count as well, and
-    // finally the style sheet of the host.
+    // Finds the "@keyframes" rule for a name in a style sheet of a tree, which becomes the tree of
+    // the rule. The trees around it count as well, and finally the style sheet of the host.
     public CssKeyframesRule? FindAnimation(string name, ref ContainerNode? tree)
     {
         while (tree is not null)
@@ -94,7 +95,8 @@ internal sealed class StyleRules
         return User.Definitions.FindAnimation(name);
     }
 
-    // Finds a function for a style sheet of a tree. The trees around it count as well, and finally the style sheet of the host.
+    // Finds a function for a style sheet of a tree. The trees around it count as well, and finally
+    // the style sheet of the host.
     public ScopedFunction? FindFunction(string name, ContainerNode? tree)
     {
         while (tree is not null)
@@ -112,8 +114,9 @@ internal sealed class StyleRules
             : null;
     }
 
-    // Finds the "@position-try" rule for a name in a style sheet of a tree, which becomes the tree of the rule. The document has the tree null here. The trees
-    // around it count as well, and finally the style sheet of the host.
+    // Finds the "@position-try" rule for a name in a style sheet of a tree, which becomes the tree
+    // of the rule. The document has the tree null here. The trees around it count as well, and
+    // finally the style sheet of the host.
     public CssPositionTryRule? FindPosition(string name, ref ShadowRoot? tree)
     {
         while (tree is not null)
@@ -155,7 +158,8 @@ internal sealed class StyleRules
         return IsStyleSheet(element) || element.Tag is HtmlTag.Meta;
     }
 
-    // All style sheets of the document that are available, whether they apply on the current device or not
+    // All style sheets of the document that are available, whether they apply on the current device
+    // or not
     public List<DocumentSheet> FindSheets()
     {
         var sheets = new List<DocumentSheet>();
@@ -254,8 +258,8 @@ internal sealed class StyleRules
             return null;
         }
 
-        return link.GetAttribute(HtmlAttribute.Href) is { Length: > 0 } text && _document.ResolveAddress(text) is { } address
-            ? _store.Find(address.Href)
+        return link.GetAttribute(HtmlAttribute.Href) is { Length: > 0 } text && _document.ResolveUri(text) is { } uri
+            ? _store.Find(text.Trim(), uri.Href)
             : null;
     }
 

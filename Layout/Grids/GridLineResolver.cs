@@ -9,7 +9,8 @@ using HyperText.Style;
 
 namespace HyperText.Layout.Grids;
 
-// Finds the lines that the style of an item refers to. A subgrid also knows the names of the lines in the grid around it.
+// Finds the lines that the style of an item refers to. A subgrid also knows the names of the lines
+// in the grid around it.
 internal sealed class GridLineResolver
 {
     private readonly GridStyle _style;
@@ -37,7 +38,8 @@ internal sealed class GridLineResolver
             : RowRepetitions;
     }
 
-    // The number of tracks that the grid inherits from the grid around it, or null if it has its own ones
+    // The number of tracks that the grid inherits from the grid around it, or null if it has its
+    // own ones
     public int? FindSubgridSize(GridAxis axis)
     {
         return _parent?.FindSpan(axis)?.Size;
@@ -78,7 +80,8 @@ internal sealed class GridLineResolver
             end = GridLine.Automatic;
         }
 
-        // If the opposite side lacks a line, the search for the name in a span does not have a start.
+        // If the opposite side lacks a line, the search for the name in a span does not have a
+        // start.
         if (start.IsAutomatic && end is { IsSpan: true, Name: not null })
         {
             end = GridLine.SingleTrack;
@@ -122,7 +125,8 @@ internal sealed class GridLineResolver
             : GridSpan.CreateRelative(startLine, lastLine);
     }
 
-    // Finds the nth line that is not before another one. All lines after the last one of the grid count as if they had the name.
+    // Finds the nth line that is not before another one. All lines after the last one of the grid
+    // count as if they had the name.
     private static int FindNext(LineSet lines, int start, int count, int lastLine)
     {
         var line = int.Max(start, 0);
@@ -232,7 +236,8 @@ internal sealed class GridLineResolver
         return lines;
     }
 
-    // The lines with a name in "grid-template-columns" or "grid-template-rows". A subgrid also has the names of the grid around it.
+    // The lines with a name in "grid-template-columns" or "grid-template-rows". A subgrid also has
+    // the names of the grid around it.
     private LineSet FindTrackLines(string name, GridAxis axis)
     {
         var lines = new LineSet();
@@ -273,7 +278,8 @@ internal sealed class GridLineResolver
             return;
         }
 
-        // The names count the automatic part as a single track, but it can have more of them, or none in a subgrid.
+        // The names count the automatic part as a single track, but it can have more of them, or
+        // none in a subgrid.
         var start = tracks.AutomaticStart;
         var repetitions = GetRepetitions(axis);
         if (names is not null)
@@ -315,7 +321,8 @@ internal sealed class GridLineResolver
         }
     }
 
-    // Finds the rows or columns of an area. An area of the grid around a subgrid ends at the edge of the subgrid.
+    // Finds the rows or columns of an area. An area of the grid around a subgrid ends at the edge
+    // of the subgrid.
     private void CollectAreaSpans(List<GridSpan> spans, string name, GridAxis axis)
     {
         if (_style.Areas?.Areas.TryGetValue(name, out var area) is true)

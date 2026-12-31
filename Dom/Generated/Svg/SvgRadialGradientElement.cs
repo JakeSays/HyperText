@@ -1,4 +1,5 @@
-// CodeGenerator produced this file from SVG.idl and ElementClasses.txt. Change them and run the tool again.
+// CodeGenerator produced this file from SVG.idl and ElementClasses.txt. Change them and run the
+// tool again.
 
 namespace HyperText.Dom.Svg;
 
@@ -6,7 +7,8 @@ namespace HyperText.Dom.Svg;
 public sealed partial class SvgRadialGradientElement : SvgGradientElement
 {
     /// <summary>
-    /// The length in the <c>cx</c> attribute. If this is missing or not valid, the value is <c>50%</c>.
+    /// The length in the <c>cx</c> attribute. If this is missing or not valid, the value is
+    /// <c>50%</c>.
     /// </summary>
     public SvgLength CenterX
     {
@@ -15,7 +17,8 @@ public sealed partial class SvgRadialGradientElement : SvgGradientElement
     }
 
     /// <summary>
-    /// The length in the <c>cy</c> attribute. If this is missing or not valid, the value is <c>50%</c>.
+    /// The length in the <c>cy</c> attribute. If this is missing or not valid, the value is
+    /// <c>50%</c>.
     /// </summary>
     public SvgLength CenterY
     {
@@ -24,7 +27,8 @@ public sealed partial class SvgRadialGradientElement : SvgGradientElement
     }
 
     /// <summary>
-    /// The length in the <c>r</c> attribute. If this is missing or not valid, the value is <c>50%</c>.
+    /// The length in the <c>r</c> attribute. If this is missing or not valid, the value is
+    /// <c>50%</c>.
     /// </summary>
     public SvgLength Radius
     {
@@ -33,7 +37,8 @@ public sealed partial class SvgRadialGradientElement : SvgGradientElement
     }
 
     /// <summary>
-    /// The length in the <c>fx</c> attribute. If this is missing or not valid, the value is <c>50%</c>.
+    /// The length in the <c>fx</c> attribute. If this is missing or not valid, the value is
+    /// <c>50%</c>.
     /// </summary>
     public SvgLength FocusX
     {
@@ -42,7 +47,8 @@ public sealed partial class SvgRadialGradientElement : SvgGradientElement
     }
 
     /// <summary>
-    /// The length in the <c>fy</c> attribute. If this is missing or not valid, the value is <c>50%</c>.
+    /// The length in the <c>fy</c> attribute. If this is missing or not valid, the value is
+    /// <c>50%</c>.
     /// </summary>
     public SvgLength FocusY
     {
@@ -51,7 +57,8 @@ public sealed partial class SvgRadialGradientElement : SvgGradientElement
     }
 
     /// <summary>
-    /// The length in the <c>fr</c> attribute. If this is missing or not valid, the value is <c>0%</c>.
+    /// The length in the <c>fr</c> attribute. If this is missing or not valid, the value is
+    /// <c>0%</c>.
     /// </summary>
     public SvgLength FocusRadius
     {

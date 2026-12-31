@@ -10,10 +10,12 @@ internal sealed class DocumentSource
 {
     public string Markup { get; }
 
-    // The pictures that the text refers to by their content ID, and that the host does not know about
+    // The pictures that the text refers to by their content ID, and that the host does not know
+    // about
     public List<EmbeddedImage> Images { get; }
 
-    // Whether the text contains everything. The original of a reply can be longer than the limits allow.
+    // Whether the text contains everything. The original of a reply can be longer than the limits
+    // allow.
     public bool IsComplete { get; }
 
     // The encoding of the text before it became a string, or null if it is not known

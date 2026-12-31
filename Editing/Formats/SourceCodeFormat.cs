@@ -4,7 +4,8 @@ using HyperText.Editing.Content;
 
 namespace HyperText.Editing.Formats;
 
-// The elements for source code and the like, which have a font of their own. There is only a command to remove them. The value is the name of the element.
+// The elements for source code and the like, which have a font of their own. There is only a
+// command to remove them. The value is the name of the element.
 internal sealed class SourceCodeFormat : CharacterFormat
 {
     public static readonly SourceCodeFormat Instance = new();

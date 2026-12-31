@@ -16,7 +16,8 @@ internal sealed class FieldPopup
     // The user or the program has closed the popup.
     public event EventHandler? Closed;
 
-    // The control displays the message, and the area is that of the field in it. A click outside of the popup closes it if this is allowed.
+    // The control displays the message, and the area is that of the field in it. A click outside of
+    // the popup closes it if this is allowed.
     public FieldPopup(Control control, Rect area, Control content, bool closesOnClick)
     {
         _popup = new Popup

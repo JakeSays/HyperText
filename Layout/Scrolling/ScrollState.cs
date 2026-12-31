@@ -3,22 +3,27 @@ using HyperText.Layout.Snapping;
 
 namespace HyperText.Layout.Scrolling;
 
-// Where the user is in the content of a box that can scroll. All coordinates start at the corner of the box.
+// Where the user is in the content of a box that can scroll. All coordinates start at the corner of
+// the box.
 internal sealed class ScrollState
 {
-    // The part of the box that displays the content, inside of the border and beside the scroll bars
+    // The part of the box that displays the content, inside of the border and beside the scroll
+    // bars
     public PhysicalRect VisibleArea { get; }
 
-    // The part of the visible area inside of the property "scroll-padding". Something that the user looks for should appear there.
+    // The part of the visible area inside of the property "scroll-padding". Something that the user
+    // looks for should appear there.
     public PhysicalRect PreferredArea { get; }
 
-    // Everything that the user can scroll to, at its place before scrolling. It contains the visible area.
+    // Everything that the user can scroll to, at its place before scrolling. It contains the
+    // visible area.
     public PhysicalRect ContentArea { get; }
 
     // How far the content has moved to the left and up. The numbers are whole pixels of the screen.
     public PhysicalOffset Position { get; }
 
-    // The limits of the position. The smallest one is negative if the content starts at the right side or at the bottom.
+    // The limits of the position. The smallest one is negative if the content starts at the right
+    // side or at the bottom.
     public PhysicalOffset Minimum { get; }
 
     public PhysicalOffset Maximum { get; }

@@ -12,7 +12,8 @@ internal static partial class LegacyAttributes
 {
     private const int MaximumPadding = ushort.MaxValue;
 
-    // What the attributes of a table mean for the cells inside. The result depends only on these attributes.
+    // What the attributes of a table mean for the cells inside. The result depends only on these
+    // attributes.
     public static StyleBlock? CreateCellBlock(TableElement table)
     {
         var output = new DeclarationBuilder();

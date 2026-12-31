@@ -3,8 +3,9 @@ using System.Buffers;
 
 namespace HyperText.Editing.Typing;
 
-// Finds the address in the last word of a text, for example "www.a.example" in "see (www.a.example)". A word can have any length, so this
-// only goes through it a fixed number of times.
+// Finds the address in the last word of a text, for example "www.a.example" in "see
+// (www.a.example)". A word can have any length, so this only goes through it a fixed number of
+// times.
 internal static class AddressFinder
 {
     private const char MailMark = '@';
@@ -82,7 +83,8 @@ internal static class AddressFinder
             : null;
     }
 
-    // Finds the punctuation at the end, which is not a part of the length. A bracket belongs to the address if its other half does.
+    // Finds the punctuation at the end, which is not a part of the length. A bracket belongs to the
+    // address if its other half does.
     private static int FindLength(ReadOnlySpan<char> address)
     {
         Span<int> surplus = stackalloc int[ClosingBrackets.Length];

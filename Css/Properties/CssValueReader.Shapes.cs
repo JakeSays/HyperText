@@ -48,9 +48,9 @@ internal sealed partial class CssValueReader
             return none;
         }
 
-        if (ReadUrl() is { } address)
+        if (ReadUrl() is { } url)
         {
-            return address;
+            return url;
         }
 
         var box = ReadGeometryBox();

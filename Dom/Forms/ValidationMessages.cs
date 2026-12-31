@@ -4,7 +4,7 @@ using HyperText.Dom.Elements;
 
 namespace HyperText.Dom.Forms;
 
-// Tells the user what is wrong with a value. The host can replace the texts.
+// The messages for the user about what is wrong with a value. The host can replace the texts.
 internal static class ValidationMessages
 {
     // Several things can be wrong, and the first one in this order counts.
@@ -17,8 +17,8 @@ internal static class ValidationMessages
 
         if (problems.HasFlag(ValidityProblems.TypeMismatch))
         {
-            return field is InputElement { FieldKind: FieldKind.WebAddress }
-                ? texts.WrongWebAddress
+            return field is InputElement { FieldKind: FieldKind.Uri }
+                ? texts.WrongUri
                 : texts.WrongMailAddress;
         }
 

@@ -6,7 +6,8 @@ namespace HyperText.Dom;
 
 /// <summary>A live range: when the tree changes, its ends move along with the content.</summary>
 /// <remarks>
-/// Every change of a document has to update its ranges. Dispose a range as soon as it is no longer needed.
+/// Every change of a document has to update its ranges. Dispose a range as soon as it is no longer
+/// needed.
 /// </remarks>
 public sealed partial class DomRange : AbstractDomRange, IDisposable
 {
@@ -48,20 +49,28 @@ public sealed partial class DomRange : AbstractDomRange, IDisposable
         _document = null;
     }
 
-    /// <summary>Moves the start. If the end is earlier or in another tree, it moves to the same place.</summary>
+    /// <summary>
+    /// Moves the start. If the end is earlier or in another tree, it moves to the same place.
+    /// </summary>
     /// <param name="node">The node that contains the place.</param>
     /// <param name="offset">The number of characters or children before the place.</param>
-    /// <exception cref="DomException">The node is a doctype, or the offset is outside of the node.</exception>
+    /// <exception cref="DomException">
+    /// The node is a doctype, or the offset is outside of the node.
+    /// </exception>
     public void SetStart(Node node, int offset)
     {
         var position = DomPosition.Create(node, offset);
         SetStart(position);
     }
 
-    /// <summary>Moves the end. If the start is later or in another tree, it moves to the same place.</summary>
+    /// <summary>
+    /// Moves the end. If the start is later or in another tree, it moves to the same place.
+    /// </summary>
     /// <param name="node">The node that contains the place.</param>
     /// <param name="offset">The number of characters or children before the place.</param>
-    /// <exception cref="DomException">The node is a doctype, or the offset is outside of the node.</exception>
+    /// <exception cref="DomException">
+    /// The node is a doctype, or the offset is outside of the node.
+    /// </exception>
     public void SetEnd(Node node, int offset)
     {
         var position = DomPosition.Create(node, offset);
@@ -138,7 +147,10 @@ public sealed partial class DomRange : AbstractDomRange, IDisposable
     /// <summary>Compares one end of this range with one end of another.</summary>
     /// <param name="comparison">Which ends to compare.</param>
     /// <param name="other">The other range.</param>
-    /// <returns>A negative number if the end of this range is earlier, zero if both are equal, and otherwise a positive number.</returns>
+    /// <returns>
+    /// A negative number if the end of this range is earlier, zero if both are equal, and otherwise
+    /// a positive number.
+    /// </returns>
     /// <exception cref="DomException">The ranges are in different trees.</exception>
     public int CompareEnds(RangeComparison comparison, DomRange other)
     {
@@ -155,8 +167,13 @@ public sealed partial class DomRange : AbstractDomRange, IDisposable
     /// <summary>Finds out where a place is.</summary>
     /// <param name="node">The node that contains the place.</param>
     /// <param name="offset">The number of characters or children before the place.</param>
-    /// <returns>-1 if the place is before the range, 0 if it is inside or at one of its ends, and 1 if it is after the range.</returns>
-    /// <exception cref="DomException">The place is in another tree, or it does not exist.</exception>
+    /// <returns>
+    /// -1 if the place is before the range, 0 if it is inside or at one of its ends, and 1 if it is
+    /// after the range.
+    /// </returns>
+    /// <exception cref="DomException">
+    /// The place is in another tree, or it does not exist.
+    /// </exception>
     public int ComparePosition(Node node, int offset)
     {
         if (node.GetRoot() != _start.Node.GetRoot())
@@ -206,7 +223,9 @@ public sealed partial class DomRange : AbstractDomRange, IDisposable
     }
 
     /// <summary>Returns the text inside of the range, as it is in the tree.</summary>
-    /// <returns>The text, which includes hidden parts such as the content of a style sheet.</returns>
+    /// <returns>
+    /// The text, which includes hidden parts such as the content of a style sheet.
+    /// </returns>
     public override string ToString()
     {
         if (_start.Node == _end.Node && _start.Node is Text single)
@@ -270,7 +289,8 @@ public sealed partial class DomRange : AbstractDomRange, IDisposable
         SetEndsInAnyDocument(start, end);
     }
 
-    // Call this after the nodes at the ends moved to another document. A disposed range does not get one again.
+    // Call this after the nodes at the ends moved to another document. A disposed range does not
+    // get one again.
     internal void FollowDocument()
     {
         if (_document is not null && _document != _start.Node.Document)
@@ -287,7 +307,8 @@ public sealed partial class DomRange : AbstractDomRange, IDisposable
         FollowDocument();
     }
 
-    // The first node in document order that starts at or after the start. Its ancestors can start earlier.
+    // The first node in document order that starts at or after the start. Its ancestors can start
+    // earlier.
     private Node? GetFirstNodeInside()
     {
         return GetNodeAt(_start);

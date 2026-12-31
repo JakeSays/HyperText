@@ -10,7 +10,8 @@ using HyperText.Layout.Geometry;
 
 namespace HyperText.Layout.Styles;
 
-// The ratio between the width and the height of a box, as two sizes. A ratio with a zero does not count.
+// The ratio between the width and the height of a box, as two sizes. A ratio with a zero does not
+// count.
 internal static class AspectRatio
 {
     public static LogicalSize? Find(CssValue value, CssWritingDirection direction)
@@ -32,7 +33,8 @@ internal static class AspectRatio
             : direction.ToLogical(size);
     }
 
-    // Finds two sizes with this ratio. The continued fraction of the ratio leads to the best approximation.
+    // Finds two sizes with this ratio. The continued fraction of the ratio leads to the best
+    // approximation.
     public static PhysicalSize Approximate(float width, float height)
     {
         // The golden ratio is the worst case.

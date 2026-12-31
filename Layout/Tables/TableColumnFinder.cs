@@ -37,7 +37,8 @@ internal sealed class TableColumnFinder
         return finder._columns;
     }
 
-    // The number of columns that the elements for columns define. Empty ones at the end do not count.
+    // The number of columns that the elements for columns define. Empty ones at the end do not
+    // count.
     public static int CountColumnElements(TableGrid grid, bool isFixedLayout)
     {
         var columns = FindColumnElements(grid, isFixedLayout);
@@ -50,7 +51,8 @@ internal sealed class TableColumnFinder
         return count;
     }
 
-    // A cell over several columns does not create all of them, unless the table has "table-layout: fixed".
+    // A cell over several columns does not create all of them, unless the table has "table-layout:
+    // fixed".
     public static int FindColumnEnd(int column, int span, bool isFixedLayout)
     {
         return isFixedLayout
@@ -168,7 +170,8 @@ internal sealed class TableColumnFinder
             }
         }
 
-        // Cells over fewer columns come first. The order of cells with the same place does not change.
+        // Cells over fewer columns come first. The order of cells with the same place does not
+        // change.
         var order = 0;
         var sortedCells = new List<OrderedCell>(_spanningCells.Count);
         foreach (var cell in _spanningCells)

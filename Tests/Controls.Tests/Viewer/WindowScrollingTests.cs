@@ -6,7 +6,8 @@ using Xunit;
 
 namespace HyperText.Controls.Tests.Viewer;
 
-// Boxes that stay at their place in the window while the container around the viewer scrolls the message
+// Boxes that stay at their place in the window while the container around the viewer scrolls the
+// message
 public sealed class WindowScrollingTests
 {
     private const string Rest = "<div style='height: 1000px'></div>";

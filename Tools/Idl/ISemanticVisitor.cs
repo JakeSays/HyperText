@@ -6,13 +6,13 @@ using HyperText.Idl.Semantics;
 namespace HyperText.Idl;
 
 /// <summary>
-/// One method per concrete node in the semantic model. Implement this to be told about everything;
+/// One method per concrete node in the semantic model. Implement this to handle everything;
 /// derive from <see cref="SemanticVisitor"/> instead to override only what you care about.
 /// </summary>
 /// <remarks>
 /// The type leaves are listed individually rather than by family because that is how the model
 /// holds them — <c>long</c> and <c>unsigned long long</c> are different classes, and a generator
-/// emitting C++ needs to tell them apart. A visitor that does not care can derive from
+/// emitting C++ needs to distinguish them. A visitor that does not care can derive from
 /// <see cref="SemanticVisitor"/> and override the family it wants by hand.
 /// </remarks>
 internal interface ISemanticVisitor

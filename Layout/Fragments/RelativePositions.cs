@@ -22,7 +22,8 @@ internal static class RelativePositions
             : default;
     }
 
-    // How far a finished box moved in its container. A percentage relates to the content of the container on all pages.
+    // How far a finished box moved in its container. A percentage relates to the content of the
+    // container on all pages.
     public static PhysicalOffset FindPhysicalOffset(BoxFragment box, BoxFragment container)
     {
         if (!box.Style.IsRelative || container.Node is not LayoutBox containerBox)
@@ -45,7 +46,8 @@ internal static class RelativePositions
         return new PhysicalOffset(insets.Left, insets.Top);
     }
 
-    // How far an inline element and those around it moved in their block. Percentages do not count, because the size of the block is not known here.
+    // How far an inline element and those around it moved in their block. Percentages do not count,
+    // because the size of the block is not known here.
     public static LogicalOffset FindInlineOffset(LayoutInline inline, CssWritingDirection direction)
     {
         var availableSize = new LogicalSize(LayoutUnit.Zero, LayoutUnit.Indefinite);

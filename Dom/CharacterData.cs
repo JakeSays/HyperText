@@ -2,7 +2,9 @@ using System;
 
 namespace HyperText.Dom;
 
-/// <summary>A node whose content is a string: text, a comment or a processing instruction.</summary>
+/// <summary>
+/// A node whose content is a string: text, a comment or a processing instruction.
+/// </summary>
 public abstract class CharacterData : Node
 {
     private string _data;
@@ -39,7 +41,9 @@ public abstract class CharacterData : Node
 
     /// <summary>Returns a part of the text.</summary>
     /// <param name="offset">Where the part starts.</param>
-    /// <param name="count">The length of the part. A larger number stands for the rest of the text.</param>
+    /// <param name="count">
+    /// The length of the part. A larger number stands for the rest of the text.
+    /// </param>
     /// <returns>The part.</returns>
     /// <exception cref="DomException">The offset is after the end of the text.</exception>
     public string GetText(int offset, int count)
@@ -66,16 +70,22 @@ public abstract class CharacterData : Node
 
     /// <summary>Removes a part of the text.</summary>
     /// <param name="offset">Where the part starts.</param>
-    /// <param name="count">The length of the part. A larger number stands for the rest of the text.</param>
+    /// <param name="count">
+    /// The length of the part. A larger number stands for the rest of the text.
+    /// </param>
     /// <exception cref="DomException">The offset is after the end of the text.</exception>
     public void DeleteText(int offset, int count)
     {
         ReplaceText(offset, count, "");
     }
 
-    /// <summary>Puts text in place of a part of the text. Live ranges after this part move along.</summary>
+    /// <summary>
+    /// Puts text in place of a part of the text. Live ranges after this part move along.
+    /// </summary>
     /// <param name="offset">Where the part starts.</param>
-    /// <param name="count">The length of the part. A larger number stands for the rest of the text.</param>
+    /// <param name="count">
+    /// The length of the part. A larger number stands for the rest of the text.
+    /// </param>
     /// <param name="text">The new text.</param>
     /// <exception cref="DomException">The offset is after the end of the text.</exception>
     public void ReplaceText(int offset, int count, string text)

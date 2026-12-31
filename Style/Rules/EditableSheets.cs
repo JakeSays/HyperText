@@ -12,7 +12,8 @@ internal sealed class EditableSheets
 {
     private readonly StyleEngine _engine;
 
-    // The files that the application already used, by address. An object stays the same as long as the engine exists.
+    // The files that the application already used, by URI. An object stays the same as long as the
+    // engine exists.
     private readonly Dictionary<string, ExternalSheet> _externalSheets = new(StringComparer.Ordinal);
 
     public EditableSheets(StyleEngine engine)
@@ -20,16 +21,17 @@ internal sealed class EditableSheets
         _engine = engine;
     }
 
-    // An imported style sheet is in front of the one that imports it, because its rules have less weight.
+    // An imported style sheet is in front of the one that imports it, because its rules have less
+    // weight.
     public ImmutableArray<StyleSheet> FindAll()
     {
         var styleSheets = ImmutableArray.CreateBuilder<StyleSheet>();
-        var addresses = new HashSet<string>(StringComparer.Ordinal);
+        var uris = new HashSet<string>(StringComparer.Ordinal);
         foreach (var documentSheet in _engine.FindSheets())
         {
-            if (documentSheet.Sheet.BaseAddress is { } address)
+            if (documentSheet.Sheet.BaseUri is { } uri)
             {
-                AddExternal(address, documentSheet.Sheet, documentSheet.Owner, 0);
+                AddExternal(uri, documentSheet.Sheet, documentSheet.Owner, 0);
             }
             else if (StyleSheetExtensions.FindStyleSheet(documentSheet.Owner, _engine.ParserContext.Options) is { } styleSheet)
             {
@@ -40,19 +42,20 @@ internal sealed class EditableSheets
 
         return styleSheets.DrainToImmutable();
 
-        void AddExternal(string address, CssStyleSheet sheet, Element? element, int importDepth)
+        void AddExternal(string uri, CssStyleSheet sheet, Element? element, int importDepth)
         {
-            // Several elements can refer to the same file, and style sheets can import each other in a circle.
-            if (!addresses.Add(address))
+            // Several elements can refer to the same file, and style sheets can import each other
+            // in a circle.
+            if (!uris.Add(uri))
             {
                 return;
             }
 
             AddImports(sheet, importDepth);
-            if (!_externalSheets.TryGetValue(address, out var externalSheet))
+            if (!_externalSheets.TryGetValue(uri, out var externalSheet))
             {
-                externalSheet = CreateExternal(address, sheet.Text);
-                _externalSheets.Add(address, externalSheet);
+                externalSheet = CreateExternal(uri, sheet.Text);
+                _externalSheets.Add(uri, externalSheet);
             }
 
             externalSheet.Source.ChangeElement(element);
@@ -69,19 +72,19 @@ internal sealed class EditableSheets
             foreach (var rule in sheet.Rules)
             {
                 if (rule is CssImportRule { IsSupported: true } import
-                    && StyleAddresses.Resolve(_engine.Document, import.Address) is { } address
-                    && _engine.ExternalSheets.Find(address) is { } importedSheet)
+                    && StyleUris.Resolve(_engine.Document, import.Url) is { } uri
+                    && _engine.ExternalSheets.Find(import.Url.Uri, uri) is { } importedSheet)
                 {
-                    AddExternal(address, importedSheet, null, importDepth + 1);
+                    AddExternal(uri, importedSheet, null, importDepth + 1);
                 }
             }
         }
     }
 
-    private ExternalSheet CreateExternal(string address, string text)
+    private ExternalSheet CreateExternal(string uri, string text)
     {
-        var source = new ExternalSheetSource(_engine, address);
-        return new ExternalSheet(source, new StyleSheet(text, _engine.ParserContext.WithBaseAddress(address), source));
+        var source = new ExternalSheetSource(_engine, uri);
+        return new ExternalSheet(source, new StyleSheet(text, _engine.ParserContext.WithBaseUri(uri), source));
     }
 
     private sealed class ExternalSheet

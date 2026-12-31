@@ -13,7 +13,8 @@ namespace HyperText.Painting.Forms;
 // The colors of the theme for form fields, for a light and for a dark design and for each state
 internal sealed class ControlColors
 {
-    // How much the lightness of an accent color changes while the mouse is at the field, about as much as that of the usual accent color
+    // How much the lightness of an accent color changes while the mouse is at the field, about as
+    // much as that of the usual accent color
     private const float LightnessStep = 0.11f;
 
     // The colors of the image that Chrome uses. They have to be above the fields that contain them.
@@ -154,7 +155,8 @@ internal sealed class ControlColors
     // Something that is only below disabled fields, because their other colors are transparent
     public PaintColor? LowestLayer { get; private set; }
 
-    // The colors that an accent color of the document has to differ from. They are the same in all states, or else the colors would jump under the mouse.
+    // The colors that an accent color of the document has to differ from. They are the same in all
+    // states, or else the colors would jump under the mouse.
     public PaintColor UsualBackground { get; private set; }
 
     public PaintColor UsualFill { get; private set; }
@@ -214,7 +216,8 @@ internal sealed class ControlColors
         }
     }
 
-    // Makes the accent color of a document lighter or darker, if the state does the same with the usual one.
+    // Makes the accent color of a document lighter or darker, if the state does the same with the
+    // usual one.
     public PaintColor AdjustAccent(PaintColor accent)
     {
         if (LightnessChange == 0)

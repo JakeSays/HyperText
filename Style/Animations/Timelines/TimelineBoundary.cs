@@ -20,8 +20,8 @@ internal readonly struct TimelineBoundary : IEquatable<TimelineBoundary>
         Offset = offset;
     }
 
-    // Reads an item of a property such as "animation-range-start". The percentage is that of a name that stands alone. The result is null for the
-    // words "normal" and "auto".
+    // Reads an item of a property such as "animation-range-start". The percentage is that of a name
+    // that stands alone. The result is null for the words "normal" and "auto".
     public static TimelineBoundary? Create(CssValue? value, float usualPercentage)
     {
         switch (value)

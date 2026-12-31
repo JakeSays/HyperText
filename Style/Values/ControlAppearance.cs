@@ -20,7 +20,8 @@ internal enum ControlAppearance : byte
     ListBox,
     MenuList,
 
-    // A list whose border or background the document defines, so that the theme only draws the arrow.
+    // A list whose border or background the document defines, so that the theme only draws the
+    // arrow.
     MenuListButton,
 
     Meter,

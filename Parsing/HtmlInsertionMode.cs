@@ -17,7 +17,8 @@ internal enum HtmlInsertionMode
 
     InTable,
 
-    // Text directly inside of a table. It is collected first, because white space stays there and other text does not.
+    // Text directly inside of a table. It is collected first, because white space stays there and
+    // other text does not.
     InTableText,
 
     InCaption,

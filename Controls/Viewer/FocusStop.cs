@@ -1,10 +1,11 @@
 using HyperText.Dom;
-using HyperText.Painting.ScrollMarks;
+using HyperText.Layout.ScrollMarks;
 using HyperText.Style;
 
 namespace HyperText.Controls.Viewer;
 
-// A place that the Tab key goes to: an element, or one of the scroll buttons and marks that belong to it
+// A place that the Tab key goes to: an element, or one of the scroll buttons and marks that belong
+// to it
 internal sealed class FocusStop
 {
     public StyleTarget Target { get; }
@@ -12,7 +13,8 @@ internal sealed class FocusStop
     // The group of a scroll mark, or null
     public ScrollMarkList? Group { get; }
 
-    // The element that decides about the place in the document. Scroll buttons and marks are directly before the element that scrolls.
+    // The element that decides about the place in the document. Scroll buttons and marks are
+    // directly before the element that scrolls.
     public Element Place => Group?.Key.Element ?? Target.Element;
 
     // Elements with a number above zero come first.

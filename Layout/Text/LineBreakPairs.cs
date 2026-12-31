@@ -2,8 +2,9 @@ using System.Threading;
 
 namespace HyperText.Layout.Text;
 
-// Finds out whether a line can end between two characters, as far as the other characters do not matter. For western letters
-// and signs, browsers follow their own tradition instead of the Unicode standard.
+// Finds out whether a line can end between two characters, as far as the other characters do not
+// matter. For western letters and signs, browsers follow their own tradition instead of the Unicode
+// standard.
 internal static class LineBreakPairs
 {
     private const char FirstVisibleCharacter = '!';
@@ -19,12 +20,13 @@ internal static class LineBreakPairs
 
     private static readonly ThreadLocal<LineBreakRuleSets> SharedRules = new(() => new LineBreakRuleSets());
 
-    // The results for characters below U+0100. Zero stands for a pair whose result is not known yet.
+    // The results for characters below U+0100. Zero stands for a pair whose result is not known
+    // yet.
     private static readonly byte[] Table = new byte[TableSize * TableSize];
 
     public static LineBreakRuleSets RuleSets => SharedRules.Value!;
 
-    // The result is null if the pair alone does not tell.
+    // The result is null if the pair alone is not enough.
     public static bool? IsBreakable(char beforePrevious, char previous, char current, bool ignoresSoftHyphens)
     {
         if (previous < FirstVisibleCharacter || current < FirstVisibleCharacter)

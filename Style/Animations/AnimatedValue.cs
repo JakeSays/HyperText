@@ -4,7 +4,8 @@ using HyperText.Style.Values;
 
 namespace HyperText.Style.Animations;
 
-// A computed value together with the zoom that its lengths contain. The zoom of an element can change while a transition is running.
+// A computed value together with the zoom that its lengths contain. The zoom of an element can
+// change while a transition is running.
 internal sealed class AnimatedValue
 {
     private const float NoZoom = 1;

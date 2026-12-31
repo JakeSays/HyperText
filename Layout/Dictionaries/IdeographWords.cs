@@ -8,7 +8,8 @@ using System.Text;
 
 namespace HyperText.Layout.Dictionaries;
 
-// Finds the words in Chinese and Japanese text. Of all ways to divide a text into words of the dictionary, the one with the lowest cost wins.
+// Finds the words in Chinese and Japanese text. Of all ways to divide a text into words of the
+// dictionary, the one with the lowest cost wins.
 internal sealed class IdeographWords : IWordFinder
 {
     private const int MaximumWordLength = 20;
@@ -16,7 +17,8 @@ internal sealed class IdeographWords : IWordFinder
     // The cost of a single character that is not in the dictionary
     private const int UnknownCost = 255;
 
-    // The usual cost of a word in the syllabary for foreign words, for each length up to 8 characters
+    // The usual cost of a word in the syllabary for foreign words, for each length up to 8
+    // characters
     private const int MaximumKatakanaLength = 20;
     private static readonly int[] KatakanaCosts = [8192, 984, 408, 240, 204, 252, 300, 372, 480];
 
@@ -69,7 +71,8 @@ internal sealed class IdeographWords : IWordFinder
         return _breaks[_next - 1];
     }
 
-    // The length of an ideograph, or of a letter of the two Japanese syllabaries. The result is zero for all other characters.
+    // The length of an ideograph, or of a letter of the two Japanese syllabaries. The result is
+    // zero for all other characters.
     private static int GetCharacterLength(ReadOnlySpan<char> text, int index, int end)
     {
         if (index >= end)
@@ -146,7 +149,8 @@ internal sealed class IdeographWords : IWordFinder
             && IsKatakana(last);
     }
 
-    // The dictionary only contains the usual forms of characters. The places are those of the characters in the original text.
+    // The dictionary only contains the usual forms of characters. The places are those of the
+    // characters in the original text.
     private static string Normalize(ReadOnlySpan<char> text, int start, int end, List<int> places)
     {
         var result = new StringBuilder(end - start);
@@ -203,8 +207,9 @@ internal sealed class IdeographWords : IWordFinder
         _breaks.Reverse(firstBreak, _breaks.Count - firstBreak);
     }
 
-    // For each place in the text, finds the start of the last word before it in the best division of the text up to there. The second argument tells
-    // whether a letter for foreign words precedes the text.
+    // For each place in the text, finds the start of the last word before it in the best division
+    // of the text up to there. The second argument is true if a letter for foreign words precedes
+    // the text.
     private static int[] FindBestWords(string text, bool isAfterKatakana)
     {
         var dictionary = IdeographDictionary.Instance;
@@ -239,7 +244,8 @@ internal sealed class IdeographWords : IWordFinder
                 AddWord(i, lengths[j], wordCosts[j]);
             }
 
-            // Words in this syllabary are often missing in the dictionary, so all neighboring letters together can also be a word.
+            // Words in this syllabary are often missing in the dictionary, so all neighboring
+            // letters together can also be a word.
             var isKatakana = IsKatakana(text[i]);
             if (isKatakana && !isAfterKatakana)
             {

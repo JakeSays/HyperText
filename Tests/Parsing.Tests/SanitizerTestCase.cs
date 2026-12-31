@@ -8,8 +8,8 @@ using HyperText.Dom;
 
 namespace HyperText.Parsing.Tests;
 
-// One case of the Web Platform Tests for the sanitizer. A case consists of sections that start with a line such as
-// "#data", and an empty line ends it.
+// One case of the Web Platform Tests for the sanitizer. A case consists of sections that start with
+// a line such as "#data", and an empty line ends it.
 internal sealed partial class SanitizerTestCase
 {
     // The result for a configuration that contradicts itself.
@@ -57,14 +57,16 @@ internal sealed partial class SanitizerTestCase
         return $"{TokenLog.Escape(Input)} with {Configuration ?? "no configuration"} for {method}";
     }
 
-    // The method is one of the four that browsers have, such as "setHTML". The names with "Unsafe" keep scripts.
+    // The method is one of the four that browsers have, such as "setHTML". The names with "Unsafe"
+    // keep scripts.
     public string Run(string method, string? configuration)
     {
         var isSafe = method is "setHTML" or "parseHTML";
         var isDocument = method is "parseHTML" or "parseHTMLUnsafe";
         if (isSafe && !isDocument && Context is "script")
         {
-            // Browsers do not change a script. Our parser does not change the element, so this is up to its caller.
+            // Browsers do not change a script. Our parser does not change the element, so this is
+            // up to its caller.
             return "";
         }
 
@@ -79,7 +81,8 @@ internal sealed partial class SanitizerTestCase
             sanitizer!.RemoveUnsafe();
         }
 
-        // Browsers parse a fragment as if scripts could run, and a separate document as if they could not.
+        // Browsers parse a fragment as if scripts could run, and a separate document as if they
+        // could not.
         var options = new HtmlParserOptions(MaximumNodeCount, MaximumOpenElementCount, isScriptingEnabled: !isDocument, sanitizer: sanitizer);
         var parser = new HtmlParser(options);
         if (isDocument)
@@ -100,7 +103,8 @@ internal sealed partial class SanitizerTestCase
         return TreeLog.Describe(root);
     }
 
-    // The result is null for an invalid configuration, and also if an unsafe method lacks a configuration.
+    // The result is null for an invalid configuration, and also if an unsafe method lacks a
+    // configuration.
     private static HtmlSanitizer? CreateSanitizer(string? configuration, bool isSafe)
     {
         switch (configuration)
@@ -138,8 +142,8 @@ internal sealed partial class SanitizerTestCase
         return sections;
     }
 
-    // Changes the tree to the exact format of TreeLog. In the files, attributes can have any order, some lines lack a space,
-    // and comments contain only the spaces that are in the markup.
+    // Changes the tree to the exact format of TreeLog. In the files, attributes can have any order,
+    // some lines lack a space, and comments contain only the spaces that are in the markup.
     private static string Normalize(string tree)
     {
         var lines = new List<string>();

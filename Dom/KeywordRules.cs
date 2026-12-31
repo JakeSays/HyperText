@@ -1,6 +1,7 @@
 namespace HyperText.Dom;
 
-// The keywords of an attribute that only allows certain ones, and what counts in all other cases. Null means nothing.
+// The keywords of an attribute that only allows certain ones, and what counts in all other cases.
+// Null means nothing.
 internal sealed class KeywordRules
 {
     private readonly string? _missing;
@@ -16,7 +17,8 @@ internal sealed class KeywordRules
         _keywords = keywords;
     }
 
-    // The value null stands for an attribute that is missing. The case of the letters does not matter.
+    // The value null stands for an attribute that is missing. The case of the letters does not
+    // matter.
     public string? Find(string? value)
     {
         if (value is null or "")

@@ -4,6 +4,7 @@
 // Modifications Copyright (c) Jake Helfert.
 
 using System;
+using System.Numerics;
 using HyperText.Css.Properties;
 using HyperText.Layout.Boxes;
 using HyperText.Layout.Constraints;
@@ -54,7 +55,32 @@ internal static class ListMarkers
         return new LogicalRect(new LogicalOffset(LayoutUnit.FromPixels(1), top), new LogicalSize(width, width));
     }
 
-    // The baseline of the content that the marker stands beside, or null if the content does not have one.
+    // The corners of the triangle beside a summary. It points to the content if this is visible,
+    // and else to the end of the line.
+    public static Vector2[] FindTriangle(LayoutText symbol, PaintRect rect)
+    {
+        var side = symbol.Style.Direction.Resolve(symbol.Kind is LayoutTextKind.OpenTriangle
+            ? CssLogicalSide.BlockEnd
+            : CssLogicalSide.InlineEnd);
+        Vector2[] points = side switch
+        {
+            CssLogicalSide.Left => [new(1, 0), new(0.14f, 0.5f), new(1, 1)],
+            CssLogicalSide.Right => [new(0, 0), new(0.86f, 0.5f), new(0, 1)],
+            CssLogicalSide.Top => [new(0, 0.93f), new(0.5f, 0.07f), new(1, 0.93f)],
+            CssLogicalSide.Bottom => [new(0, 0.07f), new(0.5f, 0.93f), new(1, 0.07f)],
+            _ => throw new ArgumentOutOfRangeException(nameof(symbol), side, "The side is not one of the screen."),
+        };
+        var size = new Vector2(rect.Width, rect.Height);
+        for (var i = 0; i < points.Length; i++)
+        {
+            points[i] = rect.TopLeft + (points[i] * size);
+        }
+
+        return points;
+    }
+
+    // The baseline of the content that the marker stands beside, or null if the content does not
+    // have one.
     public static LayoutUnit? FindBaseline(Fragment content, CssWritingDirection direction)
     {
         if (content is LineFragment line)
@@ -96,7 +122,8 @@ internal static class ListMarkers
         }
     }
 
-    // Adds the marker, with its baseline on that of the content. If the marker is higher, the content moves down, unless its place is fixed.
+    // Adds the marker, with its baseline on that of the content. If the marker is higher, the
+    // content moves down, unless its place is fixed.
     public static void Add(
         LayoutListMarker marker,
         LayoutResult result,

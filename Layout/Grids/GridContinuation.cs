@@ -19,7 +19,8 @@ internal sealed class GridContinuation
 
     public ImmutableArray<GridPartItem> Parts { get; }
 
-    // The values of "break-before" and "break-after" between the rows, starting before the first one
+    // The values of "break-before" and "break-after" between the rows, starting before the first
+    // one
     public ImmutableArray<CssValueKeyword> BreakValues { get; }
 
     // The gaps as if pages did not exist, or null if they do not matter

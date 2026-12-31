@@ -100,8 +100,8 @@ internal sealed class InheritedFormat : CharacterFormat
         _findValue = findValue;
     }
 
-    // Prepares an element for a move into another one, so that its text looks the same there. This only changes the element if the new
-    // place has other formats.
+    // Prepares an element for a move into another one, so that its text looks the same there. This
+    // only changes the element if the new place has other formats.
     public static void KeepAll(ContentTree tree, Element element, Element newParent)
     {
         if (element.ParentElement is not { } parent)
@@ -121,9 +121,10 @@ internal sealed class InheritedFormat : CharacterFormat
         }
     }
 
-    // Prepares an element for text that moves from one block to another, so that it looks the same there. This only includes the formats that
-    // the style of its old block defines, or also those of the new one. The name of a block is not a format of its text, so the text of a
-    // heading becomes normal text in a paragraph.
+    // Prepares an element for text that moves from one block to another, so that it looks the same
+    // there. This only includes the formats that the style of its old block defines, or also those
+    // of the new one. The name of a block is not a format of its text, so the text of a heading
+    // becomes normal text in a paragraph.
     public static void KeepDefined(ContentTree tree, Element block, Element newBlock, Element element, bool includesNewBlock)
     {
         foreach (var format in (InheritedFormat[])[Bold, Italic, Font, Size, Color])
@@ -186,7 +187,8 @@ internal sealed class InheritedFormat : CharacterFormat
             return value;
         }
 
-        // Only the size depends on anything else, and absolute units have a fixed relation to each other.
+        // Only the size depends on anything else, and absolute units have a fixed relation to each
+        // other.
         return CssValueText.Parse(_property, value) switch
         {
             CssColorValue color => color.Color.ToString(),
@@ -235,11 +237,12 @@ internal sealed class InheritedFormat : CharacterFormat
         return wrapper;
     }
 
-    // In a light font, the element "b" only selects the next weight, which is the normal one. A style sheet can also change the look of
-    // each element.
+    // In a light font, the element "b" only selects the next weight, which is the normal one. A
+    // style sheet can also change the look of each element.
     public override void Complete(ContentTree tree, Element wrapper, string? value)
     {
-        // If the text does not define a font, it has the one around it, which can be that of the reader.
+        // If the text does not define a font, it has the one around it, which can be that of the
+        // reader.
         const string Inherited = "inherit";
         var normalValue = Normalize(value);
         if (!HasValue())
@@ -253,8 +256,8 @@ internal sealed class InheritedFormat : CharacterFormat
         }
     }
 
-    // A style sheet or a shorthand can also set the property, for example for the color of links. The shorthand "font" even does so with
-    // the usual value.
+    // A style sheet or a shorthand can also set the property, for example for the color of links.
+    // The shorthand "font" even does so with the usual value.
     public override bool CanBeInside(ContentTree tree, Element element)
     {
         return base.CanBeInside(tree, element)
@@ -269,7 +272,8 @@ internal sealed class InheritedFormat : CharacterFormat
         return MathF.Round(pixels, Digits).ToString(CultureInfo.InvariantCulture) + "px";
     }
 
-    // Whether the style of a block sets the format, or that of an element around it which does not contain the other block.
+    // Whether the style of a block sets the format, or that of an element around it which does not
+    // contain the other block.
     private bool IsDefinedOutside(Element block, Element otherBlock)
     {
         for (var element = block; element is not null && !element.Contains(otherBlock); element = element.ParentElement)

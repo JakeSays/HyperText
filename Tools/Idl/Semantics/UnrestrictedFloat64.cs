@@ -3,7 +3,9 @@
 
 namespace HyperText.Idl.Semantics;
 
-/// <summary><c>unrestricted double</c>: double precision including the infinities and NaN.</summary>
+/// <summary>
+/// <c>unrestricted double</c>: double precision including the infinities and NaN.
+/// </summary>
 internal sealed class UnrestrictedFloat64 : FloatType
 {
     public static UnrestrictedFloat64 Instance { get; } = new();

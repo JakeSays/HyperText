@@ -6,17 +6,18 @@ using SkiaSharp;
 
 namespace HyperText.Painting.Skia;
 
-// Changes the strength of letters to that in Chrome. Skia makes the soft edges of letters stronger or weaker, depending on the
-// brightness of the text. Chrome on Linux uses settings that nearly leave the edges as they are, and Chrome on Windows twice the
-// contrast, but SkiaSharp does not have access to these settings. With SkiaSharp alone, dark text would be much thinner.
+// Changes the strength of letters to that in Chrome. Skia makes the soft edges of letters stronger
+// or weaker, depending on the brightness of the text. Chrome on Linux uses settings that nearly
+// leave the edges as they are, and Chrome on Windows twice the contrast, but SkiaSharp does not
+// have access to these settings. With SkiaSharp alone, dark text would be much thinner.
 //
-// Skia finds the brightness of a gradient from the average of its colors, even if some of them are never visible. So the text
-// gets a gradient that only shows the color of the text, with a second color far outside. The average is always one for which
-// the edges hardly change.
+// Skia finds the brightness of a gradient from the average of its colors, even if some of them are
+// never visible. So the text gets a gradient that only shows the color of the text, with a second
+// color far outside. The average is always one for which the edges hardly change.
 internal sealed class TextContrast : IDisposable
 {
-    // The averages for dark and for light channels of a color. Skia distinguishes eight levels, and these are in the middle of
-    // two of them. Their curves are the closest ones to those of Chrome.
+    // The averages for dark and for light channels of a color. Skia distinguishes eight levels, and
+    // these are in the middle of two of them. Their curves are the closest ones to those of Chrome.
     private const float DarkAverage = 0.44f;
     private const float LightAverage = 0.5647f;
     private const float LightChannel = 0.75f;
@@ -38,7 +39,8 @@ internal sealed class TextContrast : IDisposable
         _colorSpace = colorSpace;
     }
 
-    // The transparency comes from the color of the paint, so the shader does not have any. The result is null if the color does not need a correction.
+    // The transparency comes from the color of the paint, so the shader does not have any. The
+    // result is null if the color does not need a correction.
     public SKShader? GetShader(PaintColor textColor)
     {
         var color = textColor.WithAlpha(1);

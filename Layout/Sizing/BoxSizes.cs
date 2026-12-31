@@ -19,8 +19,9 @@ namespace HyperText.Layout.Sizing;
 // Computes the size of a box from its style, its content and the space for it.
 internal static class BoxSizes
 {
-    // The size as far as it does not depend on the layout of the content. The width is not known if it is just about the
-    // minimum and the maximum width of the content. A resumed box started on an earlier page.
+    // The size as far as it does not depend on the layout of the content. The width is not known if
+    // it is just about the minimum and the maximum width of the content. A resumed box started on
+    // an earlier page.
     public static BoxGeometry ComputeInitialGeometry(ConstraintSpace space, LayoutBox box, bool isIntrinsic = false, bool isResumed = false)
     {
         var border = BoxEdges.ComputeBorders(space, box);
@@ -189,7 +190,8 @@ internal static class BoxSizes
         return sizes;
     }
 
-    // The height for the content while it is laid out. An unknown one stays so until all content has its place.
+    // The height for the content while it is laid out. An unknown one stays so until all content
+    // has its place.
     public static LayoutUnit ComputeInitialBlockSize(
         ConstraintSpace space,
         LayoutBox box,
@@ -395,7 +397,8 @@ internal static class BoxSizes
         return intrinsicSize;
     }
 
-    // The height of a box such as a text field, which does not depend on its content. For all others, it is indefinite.
+    // The height of a box such as a text field, which does not depend on its content. For all
+    // others, it is indefinite.
     public static LayoutUnit FindContentIndependentBlockSize(LayoutBox box, BoxStrut edges, bool hasChildSizes)
     {
         var size = box.FindStyledContentBlockSize();
@@ -415,7 +418,8 @@ internal static class BoxSizes
             : size + edges.BlockSum - FindIncludedScrollbars(box).BlockSum;
     }
 
-    // The default size of a text area already contains the room for its scroll bars, whether they are there or not. A list has less room for its lines instead.
+    // The default size of a text area already contains the room for its scroll bars, whether they
+    // are there or not. A list has less room for its lines instead.
     private static BoxStrut FindIncludedScrollbars(LayoutBox box)
     {
         return box is LayoutBlock { Traits: TextAreaTraits or ListBoxTraits }
@@ -423,7 +427,8 @@ internal static class BoxSizes
             : default;
     }
 
-    // The minimum and maximum width of a box such as a text field or an empty box. For all others, the result is null.
+    // The minimum and maximum width of a box such as a text field or an empty box. For all others,
+    // the result is null.
     public static MinMaxSizesResult? FindContentIndependentSizes(LayoutBox box, BoxStrut edges)
     {
         var size = box.FindStyledContentInlineSize();
@@ -437,7 +442,8 @@ internal static class BoxSizes
             return new MinMaxSizesResult(new MinMaxSizes(size + edges.InlineSum - FindIncludedScrollbars(box).InlineSum));
         }
 
-        // The columns of a grid and the gaps between other columns count even if all of them are empty.
+        // The columns of a grid and the gaps between other columns count even if all of them are
+        // empty.
         var ignoresContent = box.Containment.HasFlag(Containment.InlineSize) && box is not LayoutBlock { Kind: LayoutBoxKind.Grid } and not LayoutBlock { ColumnContent: not null };
         return ignoresContent || box.Children.Count == 0
             ? new MinMaxSizesResult(new MinMaxSizes(edges.InlineSum))
@@ -562,7 +568,8 @@ internal static class BoxSizes
         };
     }
 
-    // The room for the current scroll bars. In a narrow box, they are as wide as the content at most.
+    // The room for the current scroll bars. In a narrow box, they are as wide as the content at
+    // most.
     public static BoxStrut FindScrollbarRoom(ConstraintSpace space, LayoutBox box, BoxStrut borderPadding, LayoutUnit inlineSize)
     {
         if (space.IsAnonymous || !box.IsScrollContainer)
@@ -599,7 +606,8 @@ internal static class BoxSizes
         return room;
     }
 
-    // In old documents, percentages in the page relate to the window although the height of the page depends on its content.
+    // In old documents, percentages in the page relate to the window although the height of the
+    // page depends on its content.
     private static LayoutUnit FindDefaultBlockSize(ConstraintSpace space, LayoutBox box, BoxStrut edges)
     {
         if (!box.FillsWindow)

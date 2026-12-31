@@ -3,7 +3,9 @@ using HyperText.Dom.Elements;
 
 namespace HyperText.Dom;
 
-/// <summary>Goes over the nodes that are displayed inside of a node, for use with foreach.</summary>
+/// <summary>
+/// Goes over the nodes that are displayed inside of a node, for use with foreach.
+/// </summary>
 public struct ComposedChildEnumerator
 {
     // The nodes of a slot. In all other cases, the nodes are siblings.

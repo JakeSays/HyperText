@@ -2,8 +2,8 @@ using HyperText.Dom;
 
 namespace HyperText.Parsing;
 
-// A start tag as the tree builder needs it, with name objects instead of text. The tree builder also creates start
-// tags itself, where the markup lacks a required one.
+// A start tag as the tree builder needs it, with name objects instead of text. The tree builder
+// also creates start tags itself, where the markup lacks a required one.
 internal readonly struct HtmlTagToken
 {
     public ElementName Name { get; }

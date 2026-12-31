@@ -14,7 +14,8 @@ using HyperText.Style.CustomProperties;
 
 namespace HyperText.Style.Cascade;
 
-// Custom properties. Each is computed when another value refers to it for the first time, and all others at the end.
+// Custom properties. Each is computed when another value refers to it for the first time, and all
+// others at the end.
 internal sealed partial class StyleCascade
 {
     private readonly int[] _winnerLevels = new int[(int)CssProperties.FirstShorthand];
@@ -23,8 +24,8 @@ internal sealed partial class StyleCascade
     // The results for this element. The value is null if the property does not have a valid value.
     private readonly Dictionary<string, SubstitutedText?> _customValues = [];
 
-    // The custom properties and attributes that are being computed right now. If one of them occurs again, everything from
-    // there on is a circle, and none of these properties is valid.
+    // The custom properties and attributes that are being computed right now. If one of them occurs
+    // again, everything from there on is a circle, and none of these properties is valid.
     private readonly List<(string Name, ContainerNode? Tree)> _openReferences = [];
     private int _circleStart = int.MaxValue;
 
@@ -71,7 +72,8 @@ internal sealed partial class StyleCascade
         _builder.CustomProperties = new CustomPropertyValues(inheritedValues.ToImmutable(), ownValues.ToImmutable());
     }
 
-    // The value of a custom property for this element, or of a variable in the current function. The name starts with "--".
+    // The value of a custom property for this element, or of a variable in the current function.
+    // The name starts with "--".
     private SubstitutedText? FindVariable(string name)
     {
         if (FindFunctionVariable(name, out var value) || _customValues.TryGetValue(name, out value))
@@ -114,7 +116,8 @@ internal sealed partial class StyleCascade
         return value;
     }
 
-    // The result is false if the reference is a part of itself. Functions of different trees can have the same name.
+    // The result is false if the reference is a part of itself. Functions of different trees can
+    // have the same name.
     private bool OpenReference(string name, ContainerNode? tree = null)
     {
         var index = _openReferences.IndexOf((name, tree));
@@ -164,8 +167,8 @@ internal sealed partial class StyleCascade
         return FindDefault(name);
     }
 
-    // The keyword is one of those that every property has, or null for all other values. The result is null if the value is not
-    // valid.
+    // The keyword is one of those that every property has, or null for all other values. The result
+    // is null if the value is not valid.
     private SubstitutedText? SubstituteVariable(CssValue value, out CssValueKeyword? keyword)
     {
         if (value is not CssUnparsedValue unparsed)
@@ -183,7 +186,8 @@ internal sealed partial class StyleCascade
             return null;
         }
 
-        // A single word such as "inherit" has its usual meaning, even if it comes from another variable.
+        // A single word such as "inherit" has its usual meaning, even if it comes from another
+        // variable.
         if (CssIdentifierRules.IsUniversalKeyword(text.Text))
         {
             keyword = CssValueReader.FindKeyword(text.Text);
@@ -221,7 +225,8 @@ internal sealed partial class StyleCascade
             : new SubstitutedText(computed.ToString(), hasAttributeText);
     }
 
-    // The property that contains the text applies the zoom. Besides, elements with another zoom can inherit the text.
+    // The property that contains the text applies the zoom. Besides, elements with another zoom can
+    // inherit the text.
     private CssValue ComputeWithoutZoom(CssValue value)
     {
         const float NoZoom = 1;

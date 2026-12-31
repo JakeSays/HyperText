@@ -10,14 +10,16 @@ using HyperText.Layout.Inline;
 
 namespace HyperText.Layout.Balancing;
 
-// Collects all possible ends of lines in a paragraph. Its lines were already created once, each one as full as possible.
+// Collects all possible ends of lines in a paragraph. Its lines were already created once, each one
+// as full as possible.
 internal sealed class LineEndCandidates
 {
     private readonly List<LineEndCandidate> _candidates = [];
 
     public float HyphenPenalty { get; }
 
-    // The number of the candidates. The first one is the start of the paragraph, and the last one is its end.
+    // The number of the candidates. The first one is the start of the paragraph, and the last one
+    // is its end.
     public int Count => _candidates.Count;
 
     public LineEndCandidate this[int index] => _candidates[index];
@@ -25,7 +27,8 @@ internal sealed class LineEndCandidates
     // The distance of the current place from the start of the paragraph
     public float Position { get; private set; }
 
-    // Whether the last candidate is only the end of an item within a word. The next one replaces it.
+    // Whether the last candidate is only the end of an item within a word. The next one replaces
+    // it.
     public bool IsWithinWord { get; private set; }
 
     // The last item with text or a box, and the end of its text so far

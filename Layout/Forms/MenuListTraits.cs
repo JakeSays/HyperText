@@ -41,8 +41,8 @@ internal sealed class MenuListTraits : FieldTraits
             : 0;
     }
 
-    // The part of the right side that contains the arrow. It never becomes smaller than its usual size on the screen, because the
-    // user has to hit it.
+    // The part of the right side that contains the arrow. It never becomes smaller than its usual
+    // size on the screen, because the user has to hit it.
     public static float GetArrowSpace(ComputedStyle style, float screenScale)
     {
         return style.EffectiveZoom < screenScale

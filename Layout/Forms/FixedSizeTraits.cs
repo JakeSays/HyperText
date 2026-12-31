@@ -4,7 +4,8 @@ using HyperText.Layout.Geometry;
 
 namespace HyperText.Layout.Forms;
 
-// The size of a field that always is the same, for example of a check box. An indefinite size depends on the content.
+// The size of a field that always is the same, for example of a check box. An indefinite size
+// depends on the content.
 internal sealed class FixedSizeTraits : FieldTraits
 {
     private readonly LayoutUnit _width;

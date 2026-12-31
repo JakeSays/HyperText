@@ -49,7 +49,8 @@ internal sealed class JapanesePhrases : IWordFinder
     // The next character of the text that is not in the list yet
     private int _position;
 
-    // The characters of the current part, and where each one is in the text. Some characters stand for others, for example half-width letters.
+    // The characters of the current part, and where each one is in the text. Some characters stand
+    // for others, for example half-width letters.
     private readonly List<Rune> _characters = [];
     private readonly List<int> _positions = [];
     private bool _isInPart;
@@ -212,7 +213,8 @@ internal sealed class JapanesePhrases : IWordFinder
         }
     }
 
-    // Adds the next letter with its marks to the list, in the form that the model knows. Returns false at the end of the part.
+    // Adds the next letter with its marks to the list, in the form that the model knows. Returns
+    // false at the end of the part.
     private bool ReadCharacter(ReadOnlySpan<char> text)
     {
         if (_position >= _end)

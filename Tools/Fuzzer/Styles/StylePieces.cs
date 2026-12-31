@@ -2,7 +2,8 @@ using System.Collections.Immutable;
 
 namespace HyperText.Fuzzer.Styles;
 
-// Texts that have special rules in the tokenizer or the parsers of CSS. Each character stands for one byte.
+// Texts that have special rules in the tokenizer or the parsers of CSS. Each character stands for
+// one byte.
 internal static class StylePieces
 {
     public static readonly ImmutableArray<string> All =
@@ -15,7 +16,7 @@ internal static class StylePieces
         "\"", "'", "\"a\"", "'a\\'b'", "\"\\\n\"", "\\", "\\0", "\\26 ", "\\110000", "\\D800", "\\\n", "\\}", "--", "--a", "--\\0", "-", "-\\-", "_", "a\\.b", "\\31 a", "\0", "\n", "\r\n", "\f", "\t", " ",
         "\u00C3\u00A9", "\u00F0\u009F\u0098\u0080", "\u00EF\u00BB\u00BF", "\u00ED\u00A0\u0080", "\u00FF",
 
-        // Addresses.
+        // URIs.
         "url(", "url(a)", "url(a b)", "url('a')", "url(\"a\" b)", "url(\\))", "src('a')", "url(a crossorigin(anonymous))", "url('a' integrity('b'))",
 
         // Numbers.

@@ -6,10 +6,12 @@ using SkiaSharp;
 
 namespace HyperText.Painting.Recoloring;
 
-// Which parts of an image are transparent, and which are dark. A small copy of the image is enough to find this out.
+// Which parts of an image are transparent, and which are dark. A small copy of the image is enough
+// to find this out.
 internal sealed class ImageOverview
 {
-    // The images stay the same while the user reads or writes, so this only happens once for each of them.
+    // The images stay the same while the user reads or writes, so this only happens once for each
+    // of them.
     private static readonly ConditionalWeakTable<object, ImageOverview> Overviews = [];
 
     // The share of the area that covers what is behind it, from 0 to 1
@@ -21,7 +23,8 @@ internal sealed class ImageOverview
     // Whether the image hides what is behind it, so that text in front of it depends on the image.
     public bool IsBackground => Coverage > 0.5f;
 
-    // Whether the image relies on a light background. Photos with round corners also have some transparent parts.
+    // Whether the image relies on a light background. Photos with round corners also have some
+    // transparent parts.
     public bool NeedsLightBackground => Coverage is > 0 and < 0.9f && DarkShare > 0.5f;
 
     private ImageOverview(float coverage, float darkShare)

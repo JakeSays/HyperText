@@ -13,10 +13,12 @@ using HyperText.Style.Values;
 
 namespace HyperText.Layout.Sizing;
 
-// The part of an image that the property "object-view-box" chooses. The box displays this part instead of the whole image. The part can also be larger than the image.
+// The part of an image that the property "object-view-box" chooses. The box displays this part
+// instead of the whole image. The part can also be larger than the image.
 internal static class ObjectViewBox
 {
-    // The result is relative to the image with this natural size, and null if the whole image counts.
+    // The result is relative to the image with this natural size, and null if the whole image
+    // counts.
     public static PhysicalRect? Find(ComputedStyle style, PhysicalSize naturalSize)
     {
         if (style.Effect.ObjectViewBox is not CssInsetValue inset || naturalSize.Width <= LayoutUnit.Zero || naturalSize.Height <= LayoutUnit.Zero)

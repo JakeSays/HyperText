@@ -1,6 +1,6 @@
 namespace HyperText.Style.Anchors;
 
-// How the words of a group tell the direction that they belong to.
+// How the direction follows from the words of a group
 internal enum AreaWordKind : byte
 {
     // Horizontal and vertical, such as "left" or "y-start"

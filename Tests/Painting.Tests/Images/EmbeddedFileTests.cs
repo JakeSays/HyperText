@@ -12,7 +12,8 @@ public sealed class EmbeddedFileTests
     private const string File = "data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2240%22 height=%2210%22%3E"
         + "%3Crect width=%2240%22 height=%2210%22 fill=%22blue%22/%3E%3C/svg%3E";
 
-    // The usual size for a file of an unknown size is 300 x 150 pixels. The size is missing if the element displays the content of its tag.
+    // The usual size for a file of an unknown size is 300 x 150 pixels. The size is missing if the
+    // element displays the content of its tag.
     [Theory]
     [InlineData("<object id=x data='{0}'>text</object>", "40 x 10")]
     [InlineData("<object id=x data='{0}' type='IMAGE/SVG+XML; charset=utf-8'>text</object>", "40 x 10")]
@@ -95,7 +96,7 @@ public sealed class EmbeddedFileTests
 
     // The same element can display a picture and the content of its tag one after the other.
     [Fact]
-    public void ChangedAddressReplacesContent()
+    public void ChangedUriReplacesContent()
     {
         using var page = new DrawnPage("a<object id=x data=y.html><i>text</i></object>b");
         Assert.Null(FindSize(page));

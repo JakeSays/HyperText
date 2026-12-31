@@ -3,7 +3,8 @@ using System.Text;
 
 namespace HyperText.Dom;
 
-// The three ways to end a line: LF, CR and CR LF. In contrast to string.ReplaceLineEndings, no other characters count.
+// The three ways to end a line: LF, CR and CR LF. In contrast to string.ReplaceLineEndings, no
+// other characters count.
 internal static class LineBreaks
 {
     public static string Normalize(string text, string lineBreak)

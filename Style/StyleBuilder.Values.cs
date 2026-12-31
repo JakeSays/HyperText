@@ -12,7 +12,8 @@ namespace HyperText.Style;
 // Conversions for a few properties whose computed value differs from the specified one.
 internal sealed partial class StyleBuilder
 {
-    // The width of a line around letters relates to the size of the font: one unit is this part of it.
+    // The width of a line around letters relates to the size of the font: one unit is this part of
+    // it.
     private const float StrokePartsPerSize = 48;
 
     private const double HalfPercentage = 50;
@@ -71,7 +72,8 @@ internal sealed partial class StyleBuilder
             : StyleLength.CreateNumber(ToInteger(value));
     }
 
-    // The words with "flow" replace those with "flex" and have the same meaning, so the layout only has to know one of them.
+    // The words with "flow" replace those with "flex" and have the same meaning, so the layout only
+    // has to know one of them.
     private static CssValue ToAlignment(CssValue value)
     {
         switch (value)
@@ -185,7 +187,8 @@ internal sealed partial class StyleBuilder
         return FontValues.SortVariants(value);
     }
 
-    // Copies the value of an old property for a single direction, such as "-webkit-transform-origin-x", into the new one.
+    // Copies the value of an old property for a single direction, such as
+    // "-webkit-transform-origin-x", into the new one.
     public void ReplaceOriginPart(CssPropertyId part)
     {
         switch (part)
@@ -303,7 +306,8 @@ internal sealed partial class StyleBuilder
             : rotation;
     }
 
-    // The factors for both directions and for the depth. Those that follow from the others are left out.
+    // The factors for both directions and for the depth. Those that follow from the others are left
+    // out.
     private CssValue ToScale(CssValue value)
     {
         if (value is not CssListValue { Values: [var first, .. var others] })

@@ -5,12 +5,14 @@ using HyperText.Css.Syntax;
 
 namespace HyperText.Css.ObjectModel;
 
-// The text that an application adds to a style sheet. It must not have an influence on anything around it.
+// The text that an application adds to a style sheet. It must not have an influence on anything
+// around it.
 internal static class InsertedText
 {
     private const string StyleEndTag = "</style";
 
-    // Ends everything that is still open, and removes white space and comments around the text. The result is null if the text would also end a block around it.
+    // Ends everything that is still open, and removes white space and comments around the text. The
+    // result is null if the text would also end a block around it.
     public static string? Complete(string text)
     {
         var tokenizer = new CssTokenizer(text);
@@ -40,7 +42,8 @@ internal static class InsertedText
             : "";
     }
 
-    // The text of a single rule, with a semicolon if it does not have a block. The result is null if something follows the rule.
+    // The text of a single rule, with a semicolon if it does not have a block. The result is null
+    // if something follows the rule.
     public static string? CompleteRule(string text)
     {
         if (Complete(text) is not { Length: > 0 } rule)

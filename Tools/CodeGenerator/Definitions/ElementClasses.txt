@@ -1,11 +1,13 @@
 # The C# class for each interface of an element. The fields are separated by "|":
 # interface | class | tags | options | summary
-# The option "members" means that the main part of the class is not generated, only the properties for its attributes.
-# The option "constructor" means that the class has its own constructor. An "abstract" class cannot be created, and an
-# "open" one can be the base of others. The option "base=…" chooses a class with members that several interfaces share.
+# The option "members" means that the main part of the class is not generated, only the properties
+# for its attributes.
+# The option "constructor" means that the class has its own constructor. An "abstract" class cannot
+# be created, and an "open" one can be the base of others. The option "base=…" chooses a class with
+# members that several interfaces share.
 # If such a class has a line of its own, the interface in it is a mixin.
-# Each tag of HtmlElements.txt, SvgElements.txt and MathMlElements.txt belongs to one class. Those of SVG start with "svg:",
-# and those of MathML with "math:".
+# Each tag of HtmlElements.txt, SvgElements.txt and MathMlElements.txt belongs to one class. Those
+# of SVG start with "svg:", and those of MathML with "math:".
 Element | Element | | members |
 ElementInternals | ElementInternals | | members |
 HTMLElement | HtmlElement | abbr acronym address article aside b basefont bdi bdo big center cite code dd dfn dt em figcaption figure footer header hgroup i kbd main mark nav nobr noembed noframes noscript plaintext rb rp rt rtc ruby s samp search section small strike strong sub summary sup tt u var wbr | open | An element of HTML. Most elements belong to a class of their own with further properties.
@@ -13,7 +15,7 @@ HTMLUnknownElement | UnknownElement | applet bgsound camera command credential f
 HTMLHtmlElement | RootElement | html | | The outermost element of an HTML document.
 HTMLHeadElement | HeadElement | head | | The part of a document that describes it, such as its title and style sheets.
 HTMLTitleElement | TitleElement | title | | The title of a document.
-HTMLBaseElement | BaseElement | base | | The address that relative addresses refer to, and the usual target of links.
+HTMLBaseElement | BaseElement | base | | The URI that relative URIs refer to, and the usual target of links.
 HTMLLinkElement | LinkElement | link | | A connection with another resource, such as a style sheet.
 HTMLMetaElement | MetaElement | meta | | A property of a document, such as its author or its encoding.
 HTMLStyleElement | StyleElement | style | | A style sheet inside of a document.
@@ -29,7 +31,7 @@ HTMLMenuElement | MenuElement | menu | | A list of commands.
 HTMLLIElement | ListItemElement | li | | An item of a list.
 HTMLDListElement | DescriptionListElement | dl | | A list of terms with descriptions.
 HTMLDivElement | DivElement | div | | A part of a document without a special meaning.
-HyperlinkElementUtils | HyperlinkElement | | abstract base=HtmlElement | The base of the elements <c>a</c> and <c>area</c>, which are links if they have an address.
+HyperlinkElementUtils | HyperlinkElement | | abstract base=HtmlElement | The base of the elements <c>a</c> and <c>area</c>, which are links if they have a URI.
 HTMLAnchorElement | AnchorElement | a | base=HyperlinkElement | A link, or the target of an old one.
 HTMLDataElement | DataElement | data | | Content with a form for programs.
 HTMLTimeElement | TimeElement | time | | A date or time with a form for programs.
@@ -120,7 +122,7 @@ SVGPatternElement | SvgPatternElement | svg:pattern | | An image that fills a sh
 SVGClipPathElement | SvgClipPathElement | svg:clipPath | | A shape that cuts off the parts of other elements outside of it.
 SVGMaskElement | SvgMaskElement | svg:mask | | An image that decides how transparent another element is.
 SVGAElement | SvgAnchorElement | svg:a | | A link in an SVG image.
-SVGViewElement | SvgViewElement | svg:view | | A section of an SVG image that an address can refer to.
+SVGViewElement | SvgViewElement | svg:view | | A section of an SVG image that a URI can refer to.
 SVGAnimateElement | SvgAnimateElement | svg:animate | | An animation of an attribute.
 SVGSetElement | SvgSetElement | svg:set | | An animation that changes an attribute for a certain time.
 SVGAnimateMotionElement | SvgAnimateMotionElement | svg:animateMotion | | An animation that moves an element along a path.

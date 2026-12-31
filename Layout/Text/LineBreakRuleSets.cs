@@ -2,8 +2,8 @@ using System;
 
 namespace HyperText.Layout.Text;
 
-// The rules for line breaks in all languages. Each file is only loaded if a text needs it. The rules are not thread-safe, so
-// each thread has its own object.
+// The rules for line breaks in all languages. Each file is only loaded if a text needs it. The
+// rules are not thread-safe, so each thread has its own object.
 internal sealed class LineBreakRuleSets
 {
     private const int NormalIndex = 0;
@@ -29,7 +29,8 @@ internal sealed class LineBreakRuleSets
 
     private readonly BreakRules?[] _rules = new BreakRules?[FileNames.Length];
 
-    // Whether lines can end between phrases in this language. In all others, "word-break: auto-phrase" only has the usual rules.
+    // Whether lines can end between phrases in this language. In all others, "word-break:
+    // auto-phrase" only has the usual rules.
     public static bool HasPhrases(string language)
     {
         return IsLanguage(language, "ja") || IsLanguage(language, "ko");

@@ -3,15 +3,15 @@ using HyperText.Layout.Boxes;
 using HyperText.Layout.Fragments;
 using HyperText.Layout.Geometry;
 using HyperText.Layout.Positions;
+using HyperText.Layout.Scrolling;
 using HyperText.Painting.Display;
 using HyperText.Painting.Recoloring;
-using HyperText.Painting.Scrolling;
 using HyperText.Painting.Svg;
 
 namespace HyperText.Painting.Pages;
 
-// The result of the layout for a certain width. Another thread can draw the display list, because that never changes. All other
-// parts belong to the thread of the document.
+// The result of the layout for a certain width. Another thread can draw the display list, because
+// that never changes. All other parts belong to the thread of the document.
 internal sealed class RenderedPage
 {
     // The areas of a page whose light colors became dark, or null
@@ -29,7 +29,7 @@ internal sealed class RenderedPage
     public DisplayList DisplayList { get; }
 
     // The shapes of the SVG images
-    public SvgScene Shapes { get; }
+    public SvgPaintScene Shapes { get; }
 
     // Whether the colors on the screen are not those of the document.
     public bool IsRecolored => _backdrops is not null;
@@ -40,7 +40,7 @@ internal sealed class RenderedPage
     // The boxes that can scroll
     public PageScrollers Scrollers => field ??= new PageScrollers(Root);
 
-    public RenderedPage(LayoutTree tree, BoxFragment root, PhysicalSize size, DisplayList displayList, SvgScene shapes, BackdropMap? backdrops)
+    public RenderedPage(LayoutTree tree, BoxFragment root, PhysicalSize size, DisplayList displayList, SvgPaintScene shapes, BackdropMap? backdrops)
     {
         _backdrops = backdrops;
         Shapes = shapes;

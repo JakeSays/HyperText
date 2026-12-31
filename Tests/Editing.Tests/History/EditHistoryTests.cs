@@ -115,7 +115,8 @@ public sealed class EditHistoryTests
         history.Run(EditStepKind.Command, static () => { });
         Assert.False(history.CanUndo);
 
-        // The host prepares the message before the user starts, for example with a signature. The user cannot reverse that.
+        // The host prepares the message before the user starts, for example with a signature. The
+        // user cannot reverse that.
         Append(history, text, "a", EditStepKind.Preparation);
         Assert.False(history.CanUndo);
         Assert.False(history.IsModified);

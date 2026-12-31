@@ -6,21 +6,21 @@
 using System;
 using System.Numerics;
 using HyperText.Dom.Elements;
+using HyperText.Layout.Borders;
 using HyperText.Layout.Forms;
 using HyperText.Layout.Fragments;
 using HyperText.Layout.Geometry;
+using HyperText.Layout.Gradients;
 using HyperText.Layout.Styles;
-using HyperText.Painting.Backgrounds;
-using HyperText.Painting.Boxes;
 using HyperText.Painting.Display;
-using HyperText.Painting.Geometry;
 using HyperText.Painting.Scrolling;
 using HyperText.Style;
 using HyperText.Style.Values;
 
 namespace HyperText.Painting.Forms;
 
-// Draws form fields as the theme of Chromium for Linux and Windows does, unless the document defines their look.
+// Draws form fields as the theme of Chromium for Linux and Windows does, unless the document
+// defines their look.
 internal sealed class ControlPainter
 {
     private const float CheckMarkSize = 13;
@@ -35,62 +35,6 @@ internal sealed class ControlPainter
         _tracks = new TrackPainter(list);
     }
 
-    // Whether the border of the style is also visible. For most fields, the theme draws another one.
-    public static bool HasStyledBorder(ControlAppearance appearance)
-    {
-        return appearance is
-            ControlAppearance.MenuListButton or
-            ControlAppearance.SearchField or
-            ControlAppearance.ListBox or
-            ControlAppearance.CalendarButton or
-            ControlAppearance.ClockButton;
-    }
-
-    // Whether the theme defines the background and the border of a field. Otherwise, the style does.
-    public static bool IsDrawnByTheme(ComputedStyle style)
-    {
-        switch (style.Rare.ControlAppearance)
-        {
-            case ControlAppearance.CheckBox:
-            case ControlAppearance.RadioButton:
-            case ControlAppearance.Button:
-            case ControlAppearance.PushButton:
-            case ControlAppearance.ColorButton:
-            case ControlAppearance.MenuList:
-            case ControlAppearance.ProgressBar:
-            case ControlAppearance.Slider:
-            case ControlAppearance.SliderThumb:
-            case ControlAppearance.SearchCancelButton:
-            case ControlAppearance.SpinButton:
-                return true;
-            case ControlAppearance.TextField:
-            case ControlAppearance.TextArea:
-            case ControlAppearance.SearchField:
-                return !BorderShapes.HasRadius(style) && BackgroundLayer.CountImages(style.Background.BackgroundImage) == 0;
-            case ControlAppearance.None:
-            case ControlAppearance.ListBox:
-            case ControlAppearance.MenuListButton:
-            case ControlAppearance.Meter:
-            case ControlAppearance.CalendarButton:
-            case ControlAppearance.ClockButton:
-                return false;
-            default:
-                throw new ArgumentException("The appearance is not defined.", nameof(style));
-        }
-    }
-
-    // The whole pixels for a field. A check box always has the same size, even if its place is between two pixels.
-    public static PaintRect Snap(PhysicalRect rect, ControlAppearance appearance)
-    {
-        return appearance is ControlAppearance.CheckBox or ControlAppearance.RadioButton
-            ? PaintRect.FromSize(
-                rect.Left.ToNearestInteger(),
-                rect.Top.ToNearestInteger(),
-                rect.Size.Width.ToNearestInteger(),
-                rect.Size.Height.ToNearestInteger())
-            : PaintRect.Snap(rect);
-    }
-
     // The width of a line of the theme in whole pixels
     public static float GetLineWidth(float width, float zoom)
     {
@@ -102,8 +46,9 @@ internal sealed class ControlPainter
         return new RoundedRect(rect, new CornerRadii(radius)).ConstrainRadii();
     }
 
-    // Draws the background and the border of a field if the theme defines them. The rectangle consists of whole pixels, in contrast to the offset, which is the
-    // place of the field on the page.
+    // Draws the background and the border of a field if the theme defines them. The rectangle
+    // consists of whole pixels, in contrast to the offset, which is the place of the field on the
+    // page.
     public void Draw(BoxFragment box, PaintRect rect, PhysicalOffset offset)
     {
         var style = box.Style;
@@ -215,7 +160,8 @@ internal sealed class ControlPainter
 
     private void DrawTextField(PaintRect rect, ComputedStyle style, ControlColors colors, bool hasBorder)
     {
-        // As in Chromium, the background color of the style only decides whether there is a background.
+        // As in Chromium, the background color of the style only decides whether there is a
+        // background.
         PaintColor? fill = style.Resolve(style.Background.BackgroundColor).Alpha > 0
             ? colors.Background
             : null;
@@ -325,7 +271,8 @@ internal sealed class ControlPainter
         _list.Restore();
     }
 
-    // Draws the background and the border of a check box or radio button. Returns false if nothing else has room in it.
+    // Draws the background and the border of a check box or radio button. Returns false if nothing
+    // else has room in it.
     private bool DrawMarkBase(PaintRect mark, float radius, ControlColors colors, PaintColor borderColor, bool hasBorder)
     {
         const float SmallestSize = 2;
@@ -337,7 +284,8 @@ internal sealed class ControlPainter
             return false;
         }
 
-        // The background is a bit smaller than the border, or else it would be visible around the border.
+        // The background is a bit smaller than the border, or else it would be visible around the
+        // border.
         var background = Round(mark.Expand(-BackgroundInset), radius);
         if (colors.LowestLayer is { } layer)
         {
@@ -353,7 +301,8 @@ internal sealed class ControlPainter
         return true;
     }
 
-    // The cross that clears a search field. It is a bit smaller than the box, and its lines end with right angles.
+    // The cross that clears a search field. It is a bit smaller than the box, and its lines end
+    // with right angles.
     private void DrawCancelMark(PaintRect rect, ControlColors colors)
     {
         const float LineEnd = 0.39f;
@@ -379,7 +328,8 @@ internal sealed class ControlPainter
         _list.Restore();
     }
 
-    // The two arrows of a field for numbers. The upper one increases the number, or the right one in vertical text.
+    // The two arrows of a field for numbers. The upper one increases the number, or the right one
+    // in vertical text.
     private void DrawSpinButton(BoxFragment box, PaintRect rect)
     {
         var state = ControlColorFinder.FindState(box);
@@ -459,7 +409,8 @@ internal sealed class ControlPainter
         _list.DrawPath(path, PaintColor.Create(style.Resolve(style.Text.Color)), LineWidth);
     }
 
-    // The same arrow in a list whose lines run down. It points to the side on which the next line is.
+    // The same arrow in a list whose lines run down. It points to the side on which the next line
+    // is.
     private void DrawSideArrow(PaintRect rect, ComputedStyle style, float spaceSize, float size)
     {
         const float LineWidth = 2;

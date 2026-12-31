@@ -1,6 +1,7 @@
 namespace HyperText.Css.Values;
 
-// A color of a gradient and its place. If the color is missing, the place is the middle between the colors next to it.
+// A color of a gradient and its place. If the color is missing, the place is the middle between the
+// colors next to it.
 internal readonly struct CssColorStop
 {
     public CssValue? Color { get; }

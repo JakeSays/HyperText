@@ -18,7 +18,8 @@ using HyperText.Style.Containers;
 
 namespace HyperText.Layout.Anchors;
 
-// Finds the position of an absolute box that depends on anchors. If the box does not fit there, it can have other positions.
+// Finds the position of an absolute box that depends on anchors. If the box does not fit there, it
+// can have other positions.
 internal sealed class AnchoredLayout
 {
     // Stands for the original position.
@@ -47,7 +48,8 @@ internal sealed class AnchoredLayout
         _fallbacks = PositionFallback.Create(_box.OriginalStyle);
     }
 
-    // Finds the size and the place of any absolute box. If the layout only measures the box, it still has to become a part of its page.
+    // Finds the size and the place of any absolute box. If the layout only measures the box, it
+    // still has to become a part of its page.
     public static AbsoluteBoxLayout Create(AbsoluteContainer container, OutOfFlowBox candidate, bool isMeasuring = false)
     {
         var box = candidate.Box;
@@ -94,7 +96,8 @@ internal sealed class AnchoredLayout
             : _fallbacks[position];
     }
 
-    // Finds the first position where the box does not overflow, or the one with the most space. If the position from the last frame still fits, the box stays there.
+    // Finds the first position where the box does not overflow, or the one with the most space. If
+    // the position from the last frame still fits, the box stays there.
     private int FindPosition(out bool isTooLarge)
     {
         var value = _box.OriginalStyle.Rare.PositionTryFallbacks;
@@ -144,8 +147,10 @@ internal sealed class AnchoredLayout
         return result;
     }
 
-    // Conditions of "@container" can change the content for a position, and with it the size of the box. A layout only has the styles for one of the positions, so the
-    // tests of the others are uncertain. If the box gets one of these, there is another layout with other styles. The results of certain tests remain valid until then.
+    // Conditions of "@container" can change the content for a position, and with it the size of the
+    // box. A layout only has the styles for one of the positions, so the tests of the others are
+    // uncertain. If the box gets one of these, there is another layout with other styles. The
+    // results of certain tests remain valid until then.
     private bool Fits(AbsoluteBoxLayout layout, int position, PositionMemory memory)
     {
         var containers = _box.Tree.Engine.Containers;
@@ -166,7 +171,8 @@ internal sealed class AnchoredLayout
         return memory.FindTest(position, layout.AreaSize) ?? layout.Fits;
     }
 
-    // Finds the position with the largest area in one direction. The first one wins if several of them are equal, or if the order is that of the list.
+    // Finds the position with the largest area in one direction. The first one wins if several of
+    // them are equal, or if the order is that of the list.
     private int FindLargest(List<FittingPosition> positions, CssValueKeyword order)
     {
         var isHorizontal = _resolver.ContainerDirection.IsHorizontal;
@@ -206,7 +212,8 @@ internal sealed class AnchoredLayout
         return result.Index;
     }
 
-    // Finds the place of the box with one of its positions. The result is null if the rule for the position is missing.
+    // Finds the place of the box with one of its positions. The result is null if the rule for the
+    // position is missing.
     private AbsoluteBoxLayout? LayoutAt(int position)
     {
         if (_layout is not null && _position == position)

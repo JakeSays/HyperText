@@ -16,7 +16,8 @@ internal sealed class SvgPathNormalizer
     private DomPoint _current;
     private DomPoint _start;
 
-    // The last control point of the previous curve. The next smooth curve continues in the same direction.
+    // The last control point of the previous curve. The next smooth curve continues in the same
+    // direction.
     private DomPoint _control;
     private char _previousKind;
 

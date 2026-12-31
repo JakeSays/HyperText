@@ -7,7 +7,8 @@ public sealed partial class OptionElement
     // Null as long as the attribute decides.
     private bool? _isSelected;
 
-    // Whether code or the user changed the state. Then the attribute does not have an effect anymore.
+    // Whether code or the user changed the state. Then the attribute does not have an effect
+    // anymore.
     private bool _isStateDirty;
 
     /// <summary>The form that the list belongs to, or null.</summary>
@@ -20,7 +21,10 @@ public sealed partial class OptionElement
         set => SetAttribute(HtmlAttribute.Label, value);
     }
 
-    /// <summary>What a form submits for this option: the <c>value</c> attribute or, if this is missing, the text.</summary>
+    /// <summary>
+    /// What a form submits for this option: the <c>value</c> attribute or, if this is missing, the
+    /// text.
+    /// </summary>
     public string Value
     {
         get => GetAttribute(HtmlAttribute.Value) ?? Text;
@@ -73,7 +77,8 @@ public sealed partial class OptionElement
     }
 
     /// <summary>
-    /// Whether the option is chosen. In a list that allows one choice, choosing an option ends the choice of the others.
+    /// Whether the option is chosen. In a list that allows one choice, choosing an option ends the
+    /// choice of the others.
     /// </summary>
     public bool IsSelected
     {
@@ -119,7 +124,7 @@ public sealed partial class OptionElement
         return null;
     }
 
-    // The next methods are for the list, which tells the observers about the change itself.
+    // The next methods are for the list, which notifies the observers of the change itself.
 
     internal void Deselect()
     {

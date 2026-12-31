@@ -40,7 +40,7 @@ public sealed class SourceViewTests
     [InlineData("<a href=\"a&amp;b\">", "html-external-link", "a&b")]
     [InlineData("<a href=\" java\nScript:x\">", "html-external-link", "about:blank|about:blank")]
     [InlineData("<img srcset=\"a 1x, b 2x\">", "html-resource-link", "a|b")]
-    public void AddressesAreLinks(string source, string className, string expected)
+    public void UrisAreLinks(string source, string className, string expected)
     {
         var document = Parse(source, true).Document;
         var links = FindElements(document).Where(element => element.Tag is HtmlTag.A).ToList();

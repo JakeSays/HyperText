@@ -3,8 +3,8 @@ using System.Globalization;
 
 namespace HyperText.Fuzzer.Styles;
 
-// Compares the text of a style sheet with the text of the style sheet that the parser creates from it. Both have to be equal, with a few
-// exceptions that browsers have as well.
+// Compares the text of a style sheet with the text of the style sheet that the parser creates from
+// it. Both have to be equal, with a few exceptions that browsers have as well.
 internal sealed class StyleTextComparer
 {
     // How much of two different texts appears in the description of a problem.
@@ -80,7 +80,8 @@ internal sealed class StyleTextComparer
         return maximumDepth;
     }
 
-    // The text of a calculation lacks some parentheses, so the parser can combine more of its numbers the second time.
+    // The text of a calculation lacks some parentheses, so the parser can combine more of its
+    // numbers the second time.
     private static bool HasOnlyOtherCalculations(string first, string second)
     {
         var firstParts = first.Split(';');

@@ -40,15 +40,18 @@ internal abstract class LayoutBox : LayoutContainer
     // The number of the layout that the scroll bars belong to
     private int _scrollbarLayoutNumber;
 
-    // The number of the layout that needed the smallest or the largest width. The value is zero if another scroll bar has made the widths outdated.
+    // The number of the layout that needed the smallest or the largest width. The value is zero if
+    // another scroll bar has made the widths outdated.
     private int _measuredLayoutNumber;
 
     public LayoutBoxKind Kind { get; }
 
-    // The current scroll bars. With "overflow: auto", only the layout of the content shows whether they are necessary.
+    // The current scroll bars. With "overflow: auto", only the layout of the content shows whether
+    // they are necessary.
     public Scrollbars Scrollbars => _scrollbars ??= ScrollbarRules.FindUsual(this);
 
-    // How often scroll bars in the box have appeared or disappeared. Each time, the smallest and the largest width of the box can be another one.
+    // How often scroll bars in the box have appeared or disappeared. Each time, the smallest and
+    // the largest width of the box can be another one.
     public int ScrollbarChangeCount { get; private set; }
 
     // The style before the layout replaced the lengths that depend on anchors
@@ -57,7 +60,8 @@ internal abstract class LayoutBox : LayoutContainer
     // What the last search for a position beside an anchor found out, or null for all other boxes
     public AnchoredState? Anchored { get; set; }
 
-    // How independent the content of the box is. The style can contain more than this kind of box supports.
+    // How independent the content of the box is. The style can contain more than this kind of box
+    // supports.
     public Containment Containment { get; }
 
     // Whether nothing in the box can be mixed with something outside.
@@ -69,7 +73,8 @@ internal abstract class LayoutBox : LayoutContainer
         || IsForeignObject
         || WillChange.ContainsContainment(Style);
 
-    // Whether the box contains the HTML in an SVG image. Nothing in it relates to the page around the image.
+    // Whether the box contains the HTML in an SVG image. Nothing in it relates to the page around
+    // the image.
     public bool IsForeignObject => Source is SvgForeignObjectElement && PseudoElement is null;
 
     public override bool ContainsAbsoluteBoxes => Style.IsPositioned || ContainsFixedBoxes;
@@ -79,8 +84,8 @@ internal abstract class LayoutBox : LayoutContainer
 
     public override bool IsAbsolute => Style.IsAbsolute;
 
-    // Everything in a ruby element is a part of the line, for example an image with "display: table-cell". Parts of a table get a table around them
-    // there.
+    // Everything in a ruby element is a part of the line, for example an image with "display:
+    // table-cell". Parts of a table get a table around them there.
     public override bool IsInlineLevel => !IsFloatingOrAbsolute && (Style.Box.Display.IsInline || (Style.IsInRuby && !IsTablePart));
 
     public bool IsTablePart => Kind is LayoutBoxKind.TableCaption
@@ -92,7 +97,8 @@ internal abstract class LayoutBox : LayoutContainer
 
     public bool IsFlexOrGridItem => Parent is LayoutBox { Kind: LayoutBoxKind.Flex or LayoutBoxKind.Grid };
 
-    // Whether a formula arranges the box beside its other parts. In a text element of a formula, there are usual lines instead.
+    // Whether a formula arranges the box beside its other parts. In a text element of a formula,
+    // there are usual lines instead.
     public bool IsFormulaPart => Parent is LayoutFormula { IsTextual: false };
 
     // Whether the box is just there to separate lines from blocks.
@@ -102,16 +108,16 @@ internal abstract class LayoutBox : LayoutContainer
 
     public bool IsBody => Source is not null && Source == Tree.Document.Body && PseudoElement is null;
 
-    // Whether the content can be larger than the box and moves within it. If the element stands for the whole page, the window
-    // does this instead.
+    // Whether the content can be larger than the box and moves within it. If the element stands for
+    // the whole page, the window does this instead.
     public bool IsScrollContainer => Style.IsScrollContainer
         && !IsWindowScroller
         && Kind is not (LayoutBoxKind.TableSection or LayoutBoxKind.TableRow);
 
     public bool IsWindowScroller => Source is not null && Source == Tree.WindowScroller && PseudoElement is null;
 
-    // The sides that the user can scroll to, if the box is the window or a scroll container. The ends of the content are there, except for flexboxes
-    // in reverse order.
+    // The sides that the user can scroll to, if the box is the window or a scroll container. The
+    // ends of the content are there, except for flexboxes in reverse order.
     public LogicalSides ScrollableSides
     {
         get
@@ -171,7 +177,8 @@ internal abstract class LayoutBox : LayoutContainer
     // Whether something in the same formatting context inside of the box has the property "clear".
     public bool ContainsClearance => _containsClearance ??= FindClearance(this);
 
-    // Whether this is an image or a form field, whose size does not depend on the document around it.
+    // Whether this is an image or a form field, whose size does not depend on the document around
+    // it.
     public bool IsSemiReplaced => Kind is LayoutBoxKind.Replaced || IsFormField || (PseudoElement is null && Source is ImageElement);
 
     public bool IsFormField => PseudoElement is null && Source is ButtonElement or InputElement or SelectElement or TextAreaElement;
@@ -179,8 +186,9 @@ internal abstract class LayoutBox : LayoutContainer
     // Whether the box is as wide as its container if the style does not define a width.
     public bool StretchesAutoSize => Kind is not (LayoutBoxKind.Table or LayoutBoxKind.Replaced) && !IsFormField;
 
-    // Whether the box cannot break. It moves to the next page as a whole then, or hangs over the end of its page. On the screen, a box that can
-    // scroll must not break either, because each part would need its own scroll bar.
+    // Whether the box cannot break. It moves to the next page as a whole then, or hangs over the
+    // end of its page. On the screen, a box that can scroll must not break either, because each
+    // part would need its own scroll bar.
     public bool IsMonolithic => !CanBreak
         || IsSemiReplaced
         || (IsScrollContainer && !Tree.IsPrint)
@@ -195,7 +203,8 @@ internal abstract class LayoutBox : LayoutContainer
         ? Style.ClipsVertically && !IsWindowScroller
         : Style.ClipsHorizontally && !IsWindowScroller;
 
-    // Whether the size of the box matters for content that hangs over its end, because of a clip or a transform.
+    // Whether the size of the box matters for content that hangs over its end, because of a clip or
+    // a transform.
     public bool ShapesOverflow => !IsWindowScroller
         && Kind is LayoutBoxKind.Block or LayoutBoxKind.Flex or LayoutBoxKind.Grid
         && (Style.HasTransform || Style.HasClippedOverflow || Style.HasGroupEffect);
@@ -215,7 +224,8 @@ internal abstract class LayoutBox : LayoutContainer
     // In old documents, the page is at least as high as the window.
     public bool FillsWindow => Tree.IsQuirksMode && !IsFloatingOrAbsolute && !IsInlineLevel && (IsDocumentElement || IsBody);
 
-    // Whether percentages in the box relate to the height of its container, because the box itself does not have a height.
+    // Whether percentages in the box relate to the height of its container, because the box itself
+    // does not have a height.
     public bool UsesParentPercentageBlockSize
     {
         get
@@ -249,7 +259,8 @@ internal abstract class LayoutBox : LayoutContainer
         Containment = FindContainment(style, kind);
         if (pseudoElement is CssPseudoElement.ScrollMarkerGroup)
         {
-            // The size does not depend on the scroll marks, because these come from content that the layout can still change.
+            // The size does not depend on the scroll marks, because these come from content that
+            // the layout can still change.
             Containment |= style.IsAbsolute
                 ? Containment.Layout
                 : Containment.Layout | Containment.Size;
@@ -271,7 +282,8 @@ internal abstract class LayoutBox : LayoutContainer
         };
     }
 
-    // Uses the style for a position that depends on anchors. Only sizes, distances, margins and alignments can be different, so the content stays the same.
+    // Uses the style for a position that depends on anchors. Only sizes, distances, margins and
+    // alignments can be different, so the content stays the same.
     public void ChangePosition(ComputedStyle style)
     {
         if (Style.HasSameValues(style))
@@ -324,7 +336,8 @@ internal abstract class LayoutBox : LayoutContainer
 
         if (_scrollbarLayoutNumber != Tree.LayoutNumber && IsScrollContainer)
         {
-            // An updated page has to look like a new one, so the scroll bars of the last page must not have an influence.
+            // An updated page has to look like a new one, so the scroll bars of the last page must
+            // not have an influence.
             _scrollbarLayoutNumber = Tree.LayoutNumber;
             var usualScrollbars = ScrollbarRules.FindUsual(this);
             geometry = usualScrollbars == Scrollbars
@@ -348,7 +361,8 @@ internal abstract class LayoutBox : LayoutContainer
             return result;
         }
 
-        // The width can depend on the scroll bars in the box. As in Chrome, tables only know this if something has measured them before.
+        // The width can depend on the scroll bars in the box. As in Chrome, tables only know this
+        // if something has measured them before.
         var hasNewScrollbars = Scrollbars != scrollbars;
         var isWidthOutdated = isMeasured && ScrollbarChangeCount != scrollbarChangeCount;
         if (!hasNewScrollbars && isWidthOutdated)
@@ -384,7 +398,8 @@ internal abstract class LayoutBox : LayoutContainer
         return result;
     }
 
-    // Repeats the layout, because there is less or more room for the content. Each scroll bar can only appear once, so the repetitions always end.
+    // Repeats the layout, because there is less or more room for the content. Each scroll bar can
+    // only appear once, so the repetitions always end.
     private LayoutResult LayoutWithNewScrollbars(ConstraintSpace space, BreakInput input, bool isInvolved, Scrollbars previousScrollbars)
     {
         // Deeply nested boxes would need too much time if a measurement tried everything.
@@ -433,7 +448,8 @@ internal abstract class LayoutBox : LayoutContainer
         }
     }
 
-    // The earlier results of the box had another room for the content, and the widths of all boxes around it can depend on the scroll bars.
+    // The earlier results of the box had another room for the content, and the widths of all boxes
+    // around it can depend on the scroll bars.
     private void ChangeScrollbars(Scrollbars scrollbars)
     {
         if (scrollbars == Scrollbars)
@@ -471,8 +487,8 @@ internal abstract class LayoutBox : LayoutContainer
         }
     }
 
-    // Lays out a page or column. The box is that of the window or that around the content of all columns, and its content continues where the
-    // last page or column ended.
+    // Lays out a page or column. The box is that of the window or that around the content of all
+    // columns, and its content continues where the last page or column ended.
     public LayoutResult LayoutPage(ConstraintSpace space, BlockBreakToken? token, SpannerPath? spannerPath = null)
     {
         return LayoutPart(space, BoxSizes.ComputeInitialGeometry(space, this), new BreakInput(token, null, null, spannerPath));
@@ -490,7 +506,8 @@ internal abstract class LayoutBox : LayoutContainer
         return _cache.GetParts();
     }
 
-    // The fragment with the end of the box, after the layout of the last one. Its content can continue on further pages.
+    // The fragment with the end of the box, after the layout of the last one. Its content can
+    // continue on further pages.
     public BoxFragment GetEndPart()
     {
         return _cache.GetEndPart();
@@ -570,14 +587,15 @@ internal abstract class LayoutBox : LayoutContainer
             result = new MinMaxSizesResult(new MinMaxSizes(limits.Clamp(sizes.Minimum), limits.Clamp(sizes.Maximum)), result.Value.DependsOnBlockConstraints);
         }
 
-        // The height of the container only matters if that of the box depends on it, and also has an effect on the content or the width.
+        // The height of the container only matters if that of the box depends on it, and also has
+        // an effect on the content or the width.
         var dependsOnConstraints = (dependsOnBlockSize || UsesParentPercentageBlockSize)
             && (result.Value.DependsOnBlockConstraints || ratio is not null);
         return new MinMaxSizesResult(result.Value.Sizes, dependsOnConstraints);
     }
 
-    // The width that the properties "contain-intrinsic-width" and "contain-intrinsic-height" define for the content. The result is indefinite if
-    // they do not matter.
+    // The width that the properties "contain-intrinsic-width" and "contain-intrinsic-height" define
+    // for the content. The result is indefinite if they do not matter.
     public LayoutUnit FindStyledContentInlineSize()
     {
         return Containment.HasFlag(Containment.InlineSize)
@@ -612,7 +630,8 @@ internal abstract class LayoutBox : LayoutContainer
         LayoutUnit floatLeftSize,
         LayoutUnit floatRightSize);
 
-    // Whether the width of the content always is the same. Percentages can lead to another one each time.
+    // Whether the width of the content always is the same. Percentages can lead to another one each
+    // time.
     protected virtual bool CanCacheSizes()
     {
         return !Style.Edge.PaddingTop.HasPercentage
@@ -633,7 +652,8 @@ internal abstract class LayoutBox : LayoutContainer
         _containsClearance = null;
     }
 
-    // Lays out the part of the box that fits on the page. If the page ends at a bad place, the layout starts again and ends earlier.
+    // Lays out the part of the box that fits on the page. If the page ends at a bad place, the
+    // layout starts again and ends earlier.
     private LayoutResult LayoutPart(ConstraintSpace space, BoxGeometry geometry, BreakInput input)
     {
         while (true)
@@ -642,12 +662,14 @@ internal abstract class LayoutBox : LayoutContainer
             switch (result.Status)
             {
                 case LayoutStatus.NeedsEarlierBreak when input.EarlyBreak is null:
-                    // The repetition breaks before the end of the column, so it does not find out how much space is missing.
+                    // The repetition breaks before the end of the column, so it does not find out
+                    // how much space is missing.
                     input = new BreakInput(input.Token, result.Breaks!.EarlyBreak, input.PageName, input.SpannerPath, result.SpaceShortage);
                     break;
                 case LayoutStatus.NeedsEarlierBreak:
                 case LayoutStatus.DisablesFragmentation:
-                    // The earlier place should always be good enough. Otherwise, the box hangs over the end of the page.
+                    // The earlier place should always be good enough. Otherwise, the box hangs over
+                    // the end of the page.
                     space = space.CloneWithoutFragmentation();
                     input = new BreakInput(input.Token, null, result.Breaks!.PageName);
                     break;
@@ -688,7 +710,8 @@ internal abstract class LayoutBox : LayoutContainer
             : null;
     }
 
-    // The word "auto" before the size stands for the last size of the content, but the content never is missing here.
+    // The word "auto" before the size stands for the last size of the content, but the content
+    // never is missing here.
     private LayoutUnit FindContentSize(bool isWidth)
     {
         var value = isWidth

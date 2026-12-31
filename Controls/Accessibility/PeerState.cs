@@ -3,7 +3,8 @@ using Avalonia.Automation.Provider;
 
 namespace HyperText.Controls.Accessibility;
 
-// The state of an element at the time of the last update, which programs know about. The document only contains the current state.
+// The state of an element at the time of the last update, which programs know about. The document
+// only contains the current state.
 internal sealed class PeerState
 {
     public bool IsSelected { get; }

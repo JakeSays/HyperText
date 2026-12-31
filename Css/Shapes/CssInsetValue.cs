@@ -3,7 +3,8 @@ using HyperText.Css.Values;
 
 namespace HyperText.Css.Shapes;
 
-// A rectangle whose edges have a distance from those of a box, such as "inset(10px 20px round 5px)".
+// A rectangle whose edges have a distance from those of a box, such as "inset(10px 20px round
+// 5px)".
 internal sealed class CssInsetValue : CssValue
 {
     public CssSidesValue Distances { get; }

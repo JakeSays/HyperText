@@ -9,8 +9,9 @@ using HyperText.Dom.Elements;
 
 namespace HyperText.Parsing;
 
-// The effect of a template with a "for" attribute. Its content does not stay in the template. It goes to the marker
-// that has the same name, such as <?marker name="a">, or replaces everything between <?start name="a"> and <?end>.
+// The effect of a template with a "for" attribute. Its content does not stay in the template. It
+// goes to the marker that has the same name, such as <?marker name="a">, or replaces everything
+// between <?start name="a"> and <?end>.
 internal sealed class TemplatePatch
 {
     private const string MarkerTarget = "marker";
@@ -39,12 +40,12 @@ internal sealed class TemplatePatch
             : null;
     }
 
-    // Looks for the marker and removes the old content. The result is null if the marker is missing, and the template is
-    // an ordinary one then.
+    // Looks for the marker and removes the old content. The result is null if the marker is
+    // missing, and the template is an ordinary one then.
     public static TemplatePatch? Create(TemplateElement template, string name, ContainerNode parent)
     {
-        // Only markers near the template count: those inside of its parent, or anywhere in the document for a template
-        // directly in the body.
+        // Only markers near the template count: those inside of its parent, or anywhere in the
+        // document for a template directly in the body.
         var scope = parent == parent.Document.Body
             ? parent.Document.DocumentElement!
             : parent;
@@ -83,7 +84,8 @@ internal sealed class TemplatePatch
         return null;
     }
 
-    // Returns the matching end marker. If it is missing, all siblings after the start are old content.
+    // Returns the matching end marker. If it is missing, all siblings after the start are old
+    // content.
     private static ProcessingInstruction? RemoveOldContent(ProcessingInstruction start)
     {
         var oldNodes = new List<Node>();

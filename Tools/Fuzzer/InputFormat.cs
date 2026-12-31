@@ -9,8 +9,8 @@ internal sealed class InputFormat
     // Texts with special rules in the language. Each character stands for one byte.
     public ImmutableArray<string> Pieces { get; }
 
-    // The characters at both ends of a part, such as "<" and ">" for a tag. A character in the first text belongs to the one at the
-    // same place in the second text.
+    // The characters at both ends of a part, such as "<" and ">" for a tag. A character in the
+    // first text belongs to the one at the same place in the second text.
     public string PartStarts { get; }
 
     public string PartEnds { get; }

@@ -8,7 +8,8 @@ using Xunit;
 
 namespace HyperText.Controls.Tests.Viewer;
 
-// Boxes whose content stops at certain areas. The box is 200 pixels wide and 100 high, and contains four areas with this height in different colors.
+// Boxes whose content stops at certain areas. The box is 200 pixels wide and 100 high, and contains
+// four areas with this height in different colors.
 public sealed class SnappingTests
 {
     private const string Areas = "<div class=a style='background: red'></div><div class=a style='background: lime'></div><div class=a style='background: blue'></div>"
@@ -82,7 +83,8 @@ public sealed class SnappingTests
         });
     }
 
-    // One step of the wheel moves the content by 50 pixels, and afterward it moves on in the same direction.
+    // One step of the wheel moves the content by 50 pixels, and afterward it moves on in the same
+    // direction.
     [Fact]
     public Task WheelEndsAtArea()
     {
@@ -191,7 +193,8 @@ public sealed class SnappingTests
         });
     }
 
-    // A style can depend on the direction of the wheel and of most keys, but not on that of a jump to the end.
+    // A style can depend on the direction of the wheel and of most keys, but not on that of a jump
+    // to the end.
     [Fact]
     public Task StyleDependsOnDirection()
     {

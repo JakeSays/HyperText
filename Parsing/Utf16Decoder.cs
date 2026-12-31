@@ -32,7 +32,8 @@ internal static class Utf16Decoder
             output.Append(character);
         }
 
-        // A single byte at the end is an error, but only one together with half of a pair in front of it.
+        // A single byte at the end is an error, but only one together with half of a pair in front
+        // of it.
         var hasSingleByte = bytes.Length % BytesPerUnit != 0;
         var isPairCutOff = unitCount > 0 && char.IsHighSurrogate(ReadUnit(bytes, unitCount - 1, isBigEndian));
         if (hasSingleByte && !isPairCutOff)

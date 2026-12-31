@@ -2,8 +2,8 @@ using System;
 
 namespace HyperText.Parsing;
 
-// What the parsing rules need to know about an open element. The rules search the open elements for almost every
-// tag, so each of these questions has to be a single bit test.
+// What the parsing rules need to know about an open element. The rules search the open elements for
+// almost every tag, so each of these questions has to be a single bit test.
 [Flags]
 internal enum ElementTraits
 {
@@ -12,7 +12,8 @@ internal enum ElementTraits
     // The element is an HTML one. The root of a fragment counts as one too.
     Html = 1,
 
-    // The "special" category of the HTML Standard. An end tag for an unknown or inline element stops here.
+    // The "special" category of the HTML Standard. An end tag for an unknown or inline element
+    // stops here.
     Special = 1 << 1,
 
     // A search for an open element ends at the boundary of its scope. There are six kinds of scope.

@@ -1,8 +1,8 @@
 using System;
+using HyperText.Fonts;
 using HyperText.Layout.Forms;
 using HyperText.Layout.Geometry;
 using HyperText.Layout.Scrolling;
-using HyperText.Painting.Fonts;
 using HyperText.Painting.Recoloring;
 using HyperText.Style.Environment;
 
@@ -43,7 +43,8 @@ internal sealed class PageSettings : IEquatable<PageSettings>
     // The background of a short message fills all of the visible part.
     public PhysicalSize PaintSize => new(LayoutSize.Width, LayoutUnit.FromPixels((float)Math.Ceiling(WindowHeight * Scaling)));
 
-    // Whether the animations of style sheets play. Otherwise, the message looks as if they were finished.
+    // Whether the animations of style sheets play. Otherwise, the message looks as if they were
+    // finished.
     public bool PlaysAnimations { get; }
 
     // How often they repeat at most, or null if the style sheet decides
@@ -61,6 +62,9 @@ internal sealed class PageSettings : IEquatable<PageSettings>
     // Whether images that the host has not downloaded have a placeholder.
     public bool HasImagePlaceholders { get; }
 
+    // Whether the message can replace the mouse pointer by an image.
+    public bool UsesCustomCursors { get; }
+
     public PageSettings(
         double width,
         double windowHeight,
@@ -76,9 +80,11 @@ internal sealed class PageSettings : IEquatable<PageSettings>
         ScrollbarKind scrollbarKind,
         bool inputEnabled,
         FieldTexts fieldTexts,
-        bool hasImagePlaceholders)
+        bool hasImagePlaceholders,
+        bool usesCustomCursors)
     {
         HasImagePlaceholders = hasImagePlaceholders;
+        UsesCustomCursors = usesCustomCursors;
         ScrollbarKind = scrollbarKind;
         InputEnabled = inputEnabled;
         FieldTexts = fieldTexts;
@@ -126,7 +132,8 @@ internal sealed class PageSettings : IEquatable<PageSettings>
             && ScrollbarKind == other.ScrollbarKind
             && InputEnabled == other.InputEnabled
             && FieldTexts == other.FieldTexts
-            && HasImagePlaceholders == other.HasImagePlaceholders;
+            && HasImagePlaceholders == other.HasImagePlaceholders
+            && UsesCustomCursors == other.UsesCustomCursors;
     }
 
     public override bool Equals(object? obj)
@@ -144,6 +151,6 @@ internal sealed class PageSettings : IEquatable<PageSettings>
             IsDark,
             HashCode.Combine(DarkPalette, Fonts, StyleSheet),
             FontSize,
-            HashCode.Combine(PlaysAnimations, AnimationLoopCount, ScrollbarKind, InputEnabled, FieldTexts, HasImagePlaceholders));
+            HashCode.Combine(PlaysAnimations, AnimationLoopCount, ScrollbarKind, InputEnabled, FieldTexts, HasImagePlaceholders, UsesCustomCursors));
     }
 }

@@ -1,5 +1,6 @@
 using System;
 using System.Numerics;
+using HyperText.Layout.Images.Avif;
 using SkiaSharp;
 
 namespace HyperText.Painting.Images.Avif;
@@ -12,7 +13,8 @@ internal static class PictureColorSpace
         return SKColorSpace.CreateRgb(FindTransfer(colors.Transfer), FindPrimaries(colors.Primaries)) ?? SKColorSpace.CreateSrgb();
     }
 
-    // The result is null if the profile is damaged, or if it is for another kind of colors, for example those of a printer.
+    // The result is null if the profile is damaged, or if it is for another kind of colors, for
+    // example those of a printer.
     public static SKColorSpace? ReadProfile(ReadOnlySpan<byte> file)
     {
         // SkiaSharp reports a damaged profile with an exception if this step is missing.
@@ -44,7 +46,8 @@ internal static class PictureColorSpace
         };
     }
 
-    // The matrix multiplies a row with three colors, and turns those with some primary colors into others.
+    // The matrix multiplies a row with three colors, and turns those with some primary colors into
+    // others.
     public static Matrix4x4 CreateMatrix(SKColorSpaceXyz source, SKColorSpaceXyz target)
     {
         const int Size = 3;
@@ -66,7 +69,8 @@ internal static class PictureColorSpace
         const float Gamma28 = 2.8f;
         return transfer switch
         {
-            // Screens display television pictures like all others, so all browsers treat them the same.
+            // Screens display television pictures like all others, so all browsers treat them the
+            // same.
             TransferCharacteristics.Bt709
                 or TransferCharacteristics.Unspecified
                 or TransferCharacteristics.Bt601

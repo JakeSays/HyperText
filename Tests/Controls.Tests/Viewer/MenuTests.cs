@@ -31,14 +31,14 @@ public sealed class MenuTests
     {
         return ViewerWindow.Run("<p><a href=\"https://a.example/\">text</a></p>", static async window =>
         {
-            var address = "";
-            window.Viewer.LinkActivated += (_, e) => address = e.Address;
+            var uri = "";
+            window.Viewer.LinkActivated += (_, e) => uri = e.Uri;
             window.Viewer.Focus();
             window.Press(Key.Tab);
             var menu = await OpenMenu(window);
             Assert.Equal("a", menu.Element!.Name.LocalName);
             Click(menu, "Open link");
-            Assert.Equal("https://a.example/", address);
+            Assert.Equal("https://a.example/", uri);
         });
     }
 

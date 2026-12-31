@@ -17,7 +17,8 @@ internal sealed class TableContinuation
     // The height of the table so far. Its captions do not count.
     public LayoutUnit ConsumedGridSize { get; }
 
-    // Whether the border and the sections of the table have started, so that not only captions are on the pages so far.
+    // Whether the border and the sections of the table have started, so that not only captions are
+    // on the pages so far.
     public bool HasEnteredGrid { get; }
 
     // Whether only captions are left.

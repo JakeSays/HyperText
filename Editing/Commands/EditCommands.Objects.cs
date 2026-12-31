@@ -17,37 +17,53 @@ public static partial class EditCommands
     /// <summary>Adds an empty row below the selected cells.</summary>
     public static EditCommand InsertRowBelow { get; } = new TableCommand(static table => table.InsertRow(true));
 
-    /// <summary>Adds an empty column before the selected cells. This is on the left, except in tables from right to left.</summary>
+    /// <summary>
+    /// Adds an empty column before the selected cells. This is on the left, except in tables from
+    /// right to left.
+    /// </summary>
     public static EditCommand InsertColumnBefore { get; } = new TableCommand(static table => table.InsertColumn(false));
 
-    /// <summary>Adds an empty column after the selected cells. This is on the right, except in tables from right to left.</summary>
+    /// <summary>
+    /// Adds an empty column after the selected cells. This is on the right, except in tables from
+    /// right to left.
+    /// </summary>
     public static EditCommand InsertColumnAfter { get; } = new TableCommand(static table => table.InsertColumn(true));
 
-    /// <summary>Deletes all rows with selected cells. If these are all rows, the table disappears.</summary>
+    /// <summary>
+    /// Deletes all rows with selected cells. If these are all rows, the table disappears.
+    /// </summary>
     public static EditCommand DeleteRows { get; } = new TableCommand(static table => table.DeleteRows());
 
-    /// <summary>Deletes all columns with selected cells. If these are all columns, the table disappears.</summary>
+    /// <summary>
+    /// Deletes all columns with selected cells. If these are all columns, the table disappears.
+    /// </summary>
     public static EditCommand DeleteColumns { get; } = new TableCommand(static table => table.DeleteColumns());
 
     /// <summary>
-    /// Makes one cell of the selected ones, which always are a rectangle. The new cell has the content of all of them. This is not possible for
-    /// cells of different parts of the table, for example the head and the body.
+    /// Makes one cell of the selected ones, which always are a rectangle. The new cell has the
+    /// content of all of them. This is not possible for cells of different parts of the table, for
+    /// example the head and the body.
     /// </summary>
     public static EditCommand MergeCells { get; } = new MergeCellsCommand();
 
     /// <summary>
-    /// Divides the selected merged cells, so that each row and column at their place has a cell of its own again. The content stays in the first
-    /// one.
+    /// Divides the selected merged cells, so that each row and column at their place has a cell of
+    /// its own again. The content stays in the first one.
     /// </summary>
     public static EditCommand UnmergeCells { get; } = new SplitCellsCommand(null, null);
 
     /// <summary>Deletes the table with the caret.</summary>
     public static EditCommand DeleteTable { get; } = new TableCommand(static table => table.DeleteTable());
 
-    /// <summary>Selects the content of the next cell, as the Tab key does. After the last cell, the table gets another row.</summary>
+    /// <summary>
+    /// Selects the content of the next cell, as the Tab key does. After the last cell, the table
+    /// gets another row.
+    /// </summary>
     public static EditCommand SelectNextCell { get; } = new TableCommand(static table => table.SelectNeighbor(true));
 
-    /// <summary>Selects the content of the previous cell. In the first cell, nothing happens.</summary>
+    /// <summary>
+    /// Selects the content of the previous cell. In the first cell, nothing happens.
+    /// </summary>
     public static EditCommand SelectPreviousCell { get; } = new TableCommand(static table => table.SelectNeighbor(false));
 
     /// <summary>Replaces the selection by a table with empty cells.</summary>
@@ -62,8 +78,9 @@ public static partial class EditCommands
     }
 
     /// <summary>
-    /// Divides each selected cell into several ones. The content stays in the first one. If necessary, the table gets more rows or columns at this
-    /// place, and the other cells there become merged ones, so that they still have the same place.
+    /// Divides each selected cell into several ones. The content stays in the first one. If
+    /// necessary, the table gets more rows or columns at this place, and the other cells there
+    /// become merged ones, so that they still have the same place.
     /// </summary>
     /// <param name="rowCount">The number of new cells below each other.</param>
     /// <param name="columnCount">The number of new cells beside each other.</param>
@@ -107,8 +124,12 @@ public static partial class EditCommands
     }
 
     /// <summary>Changes the size of the selected picture. The file stays the same.</summary>
-    /// <param name="width">The width in pixels, or null if it follows from the height and the proportions of the file.</param>
-    /// <param name="height">The height in pixels, or null if it follows from the width and the proportions of the file.</param>
+    /// <param name="width">
+    /// The width in pixels, or null if it follows from the height and the proportions of the file.
+    /// </param>
+    /// <param name="height">
+    /// The height in pixels, or null if it follows from the width and the proportions of the file.
+    /// </param>
     /// <returns>The command.</returns>
     public static EditCommand SetImageSize(double? width, double? height)
     {
@@ -118,7 +139,9 @@ public static partial class EditCommands
     }
 
     /// <summary>Describes the selected picture for readers who cannot see it.</summary>
-    /// <param name="text">The description. If it is empty, the picture is only a decoration.</param>
+    /// <param name="text">
+    /// The description. If it is empty, the picture is only a decoration.
+    /// </param>
     /// <returns>The command.</returns>
     public static EditCommand SetAlternativeText(string text)
     {

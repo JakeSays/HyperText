@@ -5,7 +5,8 @@ using HyperText.Parsing;
 
 namespace HyperText.Fuzzer;
 
-// Parses XML as a document and as a fragment, and checks the trees. Most input is not valid, but always has a result.
+// Parses XML as a document and as a fragment, and checks the trees. Most input is not valid, but
+// always has a result.
 internal sealed class XmlValidator
 {
     // The document itself, and the elements of the box that describes an error.
@@ -53,8 +54,8 @@ internal sealed class XmlValidator
             return "Parsing was not finished at the time limit.";
         }
 
-        // If there are only fixed entities, a node consists of at least one character. The last tag can come after text, which is
-        // one node more.
+        // If there are only fixed entities, a node consists of at least one character. The last tag
+        // can come after text, which is one node more.
         var maximumNodeCount = Math.Min(_options.MaximumNodeCount + 1, markup.Length + _options.MaximumExpandedLength) + AdditionalNodeCount;
         var validator = new TreeValidator(null);
         if (validator.FindProblem(root) is { } problem)

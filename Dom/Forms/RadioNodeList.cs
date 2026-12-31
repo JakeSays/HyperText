@@ -2,11 +2,14 @@ using HyperText.Dom.Elements;
 
 namespace HyperText.Dom.Forms;
 
-/// <summary>A live list of form fields with the same name, usually a group of radio buttons.</summary>
+/// <summary>
+/// A live list of form fields with the same name, usually a group of radio buttons.
+/// </summary>
 public sealed class RadioNodeList : NodeList
 {
     /// <summary>
-    /// The value of the radio button that is on, or an empty string. A new value turns on the first button that has it.
+    /// The value of the radio button that is on, or an empty string. A new value turns on the first
+    /// button that has it.
     /// </summary>
     public string Value
     {

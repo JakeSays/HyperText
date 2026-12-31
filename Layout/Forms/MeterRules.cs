@@ -13,7 +13,8 @@ internal static class MeterRules
             : 0;
     }
 
-    // The low and the high values are the ends of three ranges. The one with the best value is good.
+    // The low and the high values are the ends of three ranges. The one with the best value is
+    // good.
     public static MeterRegion FindRegion(MeterElement meter)
     {
         var value = meter.Value;

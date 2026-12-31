@@ -28,7 +28,7 @@ public sealed class DataTransferTests
     }
 
     [Fact]
-    public void AnAddressComesFromAList()
+    public void AUriComesFromAList()
     {
         _transfer.SetData("text/uri-list", "# comment\r\n\r\n https://a.example/ \r\nhttps://b.example/");
         Assert.Equal("https://a.example/", _transfer.GetData("URL"));

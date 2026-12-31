@@ -36,7 +36,8 @@ internal sealed class AbsoluteBoxLayout
     // What an anchor changes, or null if the box does not have one
     private readonly AnchoredPosition? _position;
 
-    // Whether the box still needs a layout on its page, so that everything here only serves to find its size.
+    // Whether the box still needs a layout on its page, so that everything here only serves to find
+    // its size.
     private readonly bool _isMeasuring;
 
     // The area in the direction of the box
@@ -47,7 +48,8 @@ internal sealed class AbsoluteBoxLayout
     private readonly LogicalSize _size;
     private LayoutResult? _result;
 
-    // The number of changes before the last measurement of the content, or null if the width does not depend on the content.
+    // The number of changes before the last measurement of the content, or null if the width does
+    // not depend on the content.
     private int? _measuredScrollbarChangeCount;
 
     // The place in the container, including its border
@@ -65,7 +67,8 @@ internal sealed class AbsoluteBoxLayout
     // The size of the area that the box can use
     public PhysicalSize AreaSize { get; }
 
-    // Whether the width is wrong now, because scroll bars in the box have appeared or disappeared after its measurement.
+    // Whether the width is wrong now, because scroll bars in the box have appeared or disappeared
+    // after its measurement.
     private bool HasWrongWidth => _measuredScrollbarChangeCount is { } count && count != _box.ScrollbarChangeCount;
 
     private AbsoluteBoxLayout(AbsoluteContainer container, OutOfFlowBox candidate, AnchoredPosition? position, bool isMeasuring)
@@ -129,7 +132,8 @@ internal sealed class AbsoluteBoxLayout
             : layout.Repeat(scrollbars, false, out _);
     }
 
-    // Lays out the box. The width is fixed then, so the box cannot start again with another one if scroll bars appear.
+    // Lays out the box. The width is fixed then, so the box cannot start again with another one if
+    // scroll bars appear.
     public LayoutResult Layout(out LogicalOffset offset)
     {
         var scrollbars = _box.Scrollbars;
@@ -145,7 +149,8 @@ internal sealed class AbsoluteBoxLayout
         return result;
     }
 
-    // Starts over until all scroll bars that are necessary have appeared. The result is only there if the box also needs its final layout.
+    // Starts over until all scroll bars that are necessary have appeared. The result is only there
+    // if the box also needs its final layout.
     private AbsoluteBoxLayout Repeat(Scrollbars previousScrollbars, bool isFinal, out LayoutResult? result)
     {
         var freezer = _box.Tree.ScrollbarFreezer;
@@ -156,7 +161,8 @@ internal sealed class AbsoluteBoxLayout
         var ignoredScrollbar = Scrollbars.None;
         if (isFinal && !_container.IsOwnMeasurement && _box.Scrollbars is Scrollbars.Both)
         {
-            // The width that was too small can be the only reason for the scroll bar along the lines.
+            // The width that was too small can be the only reason for the scroll bar along the
+            // lines.
             ignoredScrollbar = _direction.IsHorizontal
                 ? Scrollbars.Horizontal
                 : Scrollbars.Vertical;
@@ -266,7 +272,8 @@ internal sealed class AbsoluteBoxLayout
         var isContainerInline = isInline == _isParallel;
         alignment = FindAlignment(isContainerInline);
 
-        // At the static position in a flexbox with a column, the property for the other direction counts.
+        // At the static position in a flexbox with a column, the property for the other direction
+        // counts.
         var isStaticInline = isContainerInline != staticPosition.IsAlignedInline;
         var staticSafeBias = OutOfFlowAxis.FindSafeBias(FindAlignment(isStaticInline), isStaticInline, _direction, _containerDirection);
         var isTable = _box.Kind is LayoutBoxKind.Table;

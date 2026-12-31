@@ -8,7 +8,8 @@ internal sealed class CssKeyframesRule : CssRule
 {
     public string Name { get; }
 
-    // Whether the rule has the old name "@-webkit-keyframes". A rule with the usual name has priority over it.
+    // Whether the rule has the old name "@-webkit-keyframes". A rule with the usual name has
+    // priority over it.
     public bool HasOldName { get; }
 
     public ImmutableArray<CssKeyframeRule> Keyframes { get; }

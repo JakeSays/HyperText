@@ -22,14 +22,14 @@ public class MouseEvent : InputDeviceEvent
     public double MovementY { get; private set; }
 
     /// <summary>
-    /// The horizontal distance from the edge of the target. Only the control knows it, so it is 0 for an event that code
-    /// created.
+    /// The horizontal distance from the edge of the target. Only the control knows it, so it is 0
+    /// for an event that code created.
     /// </summary>
     public double OffsetX { get; internal set; }
 
     /// <summary>
-    /// The vertical distance from the edge of the target. Only the control knows it, so it is 0 for an event that code
-    /// created.
+    /// The vertical distance from the edge of the target. Only the control knows it, so it is 0 for
+    /// an event that code created.
     /// </summary>
     public double OffsetY { get; internal set; }
 

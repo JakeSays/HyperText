@@ -167,7 +167,8 @@ public sealed class SelectionTests
         Assert.Equal(new DomPosition(before, 2), selection.Focus);
         Assert.False(selection.IsCollapsed);
 
-        // If the caller does not pass the shadow root, the result only shows that the end is somewhere in the host.
+        // If the caller does not pass the shadow root, the result only shows that the end is
+        // somewhere in the host.
         var hidden = Assert.Single(selection.GetComposedRanges());
         Assert.Equal(new DomPosition(before, 2), hidden.Start);
         Assert.Equal(new DomPosition(page.Document.Body!, 2), hidden.End);

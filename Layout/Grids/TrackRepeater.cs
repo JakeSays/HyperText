@@ -7,7 +7,8 @@ internal sealed class TrackRepeater
 {
     private readonly int _count;
 
-    // The sizes in one repetition. A subgrid does not have any, because it uses the tracks of the grid around it.
+    // The sizes in one repetition. A subgrid does not have any, because it uses the tracks of the
+    // grid around it.
     public ImmutableArray<TrackSize> Sizes { get; }
 
     // The number of tracks in one repetition, or that of lines in a subgrid

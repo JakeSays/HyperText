@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 using Avalonia;
 using Avalonia.Media;
 using Avalonia.Threading;
+using HyperText.Layout.Loading;
 using HyperText.Painting.Loading;
 using SkiaSharp;
 using Xunit;
@@ -30,7 +31,7 @@ public sealed class ScrollAnchorTests
         public override Task<ResourceContent?> Load(ResourceRequest request, CancellationToken cancellationToken)
         {
             var source = new TaskCompletionSource<ResourceContent?>();
-            _requests.Add(request.Text, source);
+            _requests.Add(request.Uri, source);
             return source.Task;
         }
 
@@ -142,7 +143,8 @@ public sealed class ScrollAnchorTests
         });
     }
 
-    // The new end of the message is above the old place of the text, so the container moves as well.
+    // The new end of the message is above the old place of the text, so the container moves as
+    // well.
     [Fact]
     public Task TextStaysWhenTheMessageBecomesShorter()
     {
@@ -156,7 +158,8 @@ public sealed class ScrollAnchorTests
         });
     }
 
-    // The letters start two pixels below the upper edge of their line, and stay two pixels below the edge of the window.
+    // The letters start two pixels below the upper edge of their line, and stay two pixels below
+    // the edge of the window.
     [Fact]
     public Task ZoomKeepsTheText()
     {
@@ -216,10 +219,10 @@ public sealed class ScrollAnchorTests
     }
 
     // Returns when the message has another height, or when this was its last file.
-    private static async Task Deliver(ViewerWindow window, PictureProvider provider, string address)
+    private static async Task Deliver(ViewerWindow window, PictureProvider provider, string uri)
     {
         var height = window.Viewer.Bounds.Height;
-        provider.Deliver(address);
+        provider.Deliver(uri);
         for (var i = 0; i < 100 && window.Viewer.Bounds.Height == height && window.Viewer.IsLoadingResources; i++)
         {
             await Task.Delay(10, TestContext.Current.CancellationToken);

@@ -4,7 +4,8 @@ namespace HyperText.Style.Tests.Formulas;
 
 public sealed class FormulaStyleTests
 {
-    // Each level of scripts has 71 percent of the size around it, unless the font defines other sizes.
+    // Each level of scripts has 71 percent of the size around it, unless the font defines other
+    // sizes.
     [Theory]
     [InlineData("<msup><mi>x</mi><mi id=\"a\">y</mi></msup>", "14.2px")]
     [InlineData("<msup><mi>x</mi><msup><mi>y</mi><mi id=\"a\">z</mi></msup></msup>", "10.082px")]

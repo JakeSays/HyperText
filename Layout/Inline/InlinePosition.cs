@@ -2,7 +2,8 @@ using System;
 
 namespace HyperText.Layout.Inline;
 
-// A place in the content of a block. The number of the item is necessary because several items can be at the same character.
+// A place in the content of a block. The number of the item is necessary because several items can
+// be at the same character.
 internal readonly struct InlinePosition : IEquatable<InlinePosition>
 {
     public int Item { get; }

@@ -6,8 +6,8 @@ using System.Text;
 
 namespace HyperText.CodeGenerator;
 
-// Reads the tables of the encodings that have one byte per character. Each table consists of eight lines such as
-// "Koi8R 80 2500 2502 ...", with the enum value, the first byte and 16 characters.
+// Reads the tables of the encodings that have one byte per character. Each table consists of eight
+// lines such as "Koi8R 80 2500 2502 ...", with the enum value, the first byte and 16 characters.
 internal static class SingleByteIndexReader
 {
     private const int FirstByte = 0x80;

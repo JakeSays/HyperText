@@ -12,7 +12,7 @@ internal sealed class CssMathAnchor : CssMathNode
     // The name of the other element, or null for the default anchor.
     public string? Name { get; }
 
-    // A keyword or a percentage. Only a size can lack it, and then the property tells which one it is.
+    // A keyword or a percentage. Only a size can lack it, and then it depends on the property.
     public CssValue? Side { get; }
 
     // The value if the other element does not exist.

@@ -8,7 +8,8 @@ using HyperText.Layout.Positions;
 
 namespace HyperText.Layout.Tests;
 
-// Describes everything in a finished layout, one line for each part. Two equal layouts have equal descriptions.
+// Describes everything in a finished layout, one line for each part. Two equal layouts have equal
+// descriptions.
 internal sealed class PageDescription
 {
     private readonly Dictionary<Node, int> _numbers = [];
@@ -77,7 +78,8 @@ internal sealed class PageDescription
 
         foreach (var item in box.Lines)
         {
-            // The place of an empty line depends on the floating boxes beside it, and nobody needs it.
+            // The place of an empty line depends on the floating boxes beside it, and nobody needs
+            // it.
             var rect = item.IsEmptyLine
                 ? default
                 : item.Rect;

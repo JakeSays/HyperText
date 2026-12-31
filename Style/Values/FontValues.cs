@@ -6,10 +6,12 @@ using HyperText.Css.Values;
 
 namespace HyperText.Style.Values;
 
-// Brings the parts of font properties into their usual order, so that equal fonts have equal values.
+// Brings the parts of font properties into their usual order, so that equal fonts have equal
+// values.
 internal static class FontValues
 {
-    // The settings of a font, such as "'kern' 1, 'liga' 0". If a tag occurs twice, the last one counts.
+    // The settings of a font, such as "'kern' 1, 'liga' 0". If a tag occurs twice, the last one
+    // counts.
     public static CssValue SortSettings(CssValue value)
     {
         if (value is not CssListValue list)

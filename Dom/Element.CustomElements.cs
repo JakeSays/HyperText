@@ -7,12 +7,15 @@ namespace HyperText.Dom;
 // How an element becomes a custom one, and which registry it uses.
 public partial class Element
 {
-    /// <summary>What a program added to this element with a <see cref="CustomElementRegistry" />, or null.</summary>
+    /// <summary>
+    /// What a program added to this element with a <see cref="CustomElementRegistry" />, or null.
+    /// </summary>
     public CustomElement? CustomElement => _extras?.Custom?.Behavior;
 
     /// <summary>
-    /// The registry that this element uses, or null. An element keeps the registry that it got at first when it moves inside
-    /// of its document. In the contents of a template, elements do not have one.
+    /// The registry that this element uses, or null. An element keeps the registry that it got at
+    /// first when it moves inside of its document. In the contents of a template, elements do not
+    /// have one.
     /// </summary>
     public CustomElementRegistry? CustomElementRegistry => Registry.FindRegistry(this);
 
@@ -35,7 +38,8 @@ public partial class Element
 
     internal override RegistryAssignment ChildRegistry => Registry;
 
-    // The definition that the element extends its tag with. The "is" attribute only counts at the beginning.
+    // The definition that the element extends its tag with. The "is" attribute only counts at the
+    // beginning.
     internal string? IsValue
     {
         get => _extras is { HasOwnIsValue: true }
@@ -65,9 +69,9 @@ public partial class Element
     // The factory of the definition can use the element already.
     private protected bool IsCustomOrPrecustomized => _extras?.Custom is { State: CustomElementState.Custom or CustomElementState.Precustomized };
 
-    // What counts after the element gets another document, or gets into a template or out of it. The parent, if there is one,
-    // has its new registry already. An element that lacks a registry stays that way if the parent does not use the one of the
-    // document.
+    // What counts after the element gets another document, or gets into a template or out of it.
+    // The parent, if there is one, has its new registry already. An element that lacks a registry
+    // stays that way if the parent does not use the one of the document.
     internal RegistryAssignment ChooseNextRegistry()
     {
         if (CustomElementRegistry is not null)
@@ -100,7 +104,8 @@ public partial class Element
         CustomElementReactions.Current.Enqueue(this, () => reaction(behavior));
     }
 
-    // At the end of the current operation, the element gets its behavior if there is a definition for it.
+    // At the end of the current operation, the element gets its behavior if there is a definition
+    // for it.
     internal void EnqueueUpgrade()
     {
         var state = _extras?.Custom?.State ?? CustomElementState.Undefined;
@@ -110,8 +115,9 @@ public partial class Element
         }
     }
 
-    // For an element that code creates. It gets its behavior before the caller sees it. After an error, the caller gets an
-    // empty element that lacks a behavior, and everything that the factory added is gone.
+    // For an element that code creates. It gets its behavior before the caller sees it. After an
+    // error, the caller gets an empty element that lacks a behavior, and everything that the
+    // factory added is gone.
     internal Element CustomizeAtOnce()
     {
         if (!CanBeCustom || FindDefinition() is not { } definition)
@@ -201,7 +207,8 @@ public partial class Element
             : throw new InvalidOperationException($"The factory for '{definition.Name}' returned the object of another element.");
     }
 
-    // The caller of CreateElement expects an empty element. The class that extends a tag can add something to it.
+    // The caller of CreateElement expects an empty element. The class that extends a tag can add
+    // something to it.
     private void RequireNew(CustomElementDefinition definition)
     {
         if (definition.Name == Name.LocalName && (HasAttributes || FirstChild is not null || Parent is not null))

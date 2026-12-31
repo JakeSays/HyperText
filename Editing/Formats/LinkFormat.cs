@@ -4,7 +4,7 @@ using HyperText.Editing.Content;
 
 namespace HyperText.Editing.Formats;
 
-// A link, whose value is its address. A link cannot be inside of another one.
+// A link, whose value is its URI. A link cannot be inside of another one.
 internal sealed class LinkFormat : CharacterFormat
 {
     public static readonly LinkFormat Instance = new();
@@ -21,9 +21,9 @@ internal sealed class LinkFormat : CharacterFormat
     {
         for (var element = container; element is not null && element != tree.Root; element = element.ParentElement)
         {
-            if (element is AnchorElement && element.GetAttribute(HtmlAttribute.Href) is { } address)
+            if (element is AnchorElement && element.GetAttribute(HtmlAttribute.Href) is { } uri)
             {
-                return address;
+                return uri;
             }
         }
 
@@ -48,7 +48,8 @@ internal sealed class LinkFormat : CharacterFormat
             element.RemoveAttribute(attribute);
         }
 
-        // Another element replaces this one, and it can only be the target of a link with an identifier.
+        // Another element replaces this one, and it can only be the target of a link with an
+        // identifier.
         if (element.GetAttribute(HtmlAttribute.Name) is { Length: > 0 } name)
         {
             element.RemoveAttribute(HtmlAttribute.Name);

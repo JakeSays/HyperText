@@ -13,7 +13,8 @@ public sealed class SignatureTests
     private const string Line = "<div><br></div>";
 
     [Theory]
-    // The text and the signature have an empty line between them, and so do the signature and the original.
+    // The text and the signature have an empty line between them, and so do the signature and the
+    // original.
     [InlineData("<div>a[]</div>", "<b>s</b>", "<div>a[]</div>" + Line + Start + "<b>s</b></div>")]
     [InlineData("<div>a[]</div>" + Line, "s", "<div>a[]</div>" + Line + Start + "s</div>")]
     [InlineData("<div>[]<br></div>", "s", "<div>[]<br></div>" + Line + Start + "s</div>")]
@@ -46,7 +47,8 @@ public sealed class SignatureTests
             message.GetMarkup());
     }
 
-    // The host adds the signature before the user starts to type, so it is not a change by the user.
+    // The host adds the signature before the user starts to type, so it is not a change by the
+    // user.
     [Fact]
     public void SignatureIsPartOfTheOriginalState()
     {

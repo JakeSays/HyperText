@@ -1,4 +1,5 @@
-// CodeGenerator produced this file from filter-effects.idl and ElementClasses.txt. Change them and run the tool again.
+// CodeGenerator produced this file from filter-effects.idl and ElementClasses.txt. Change them and
+// run the tool again.
 
 namespace HyperText.Dom.Svg;
 
@@ -6,8 +7,8 @@ namespace HyperText.Dom.Svg;
 public sealed partial class SvgFilterElement : SvgElement
 {
     /// <summary>
-    /// The keyword in the <c>filterUnits</c> attribute. If this is missing or not valid, the value is
-    /// <c>objectBoundingBox</c>.
+    /// The keyword in the <c>filterUnits</c> attribute. If this is missing or not valid, the value
+    /// is <c>objectBoundingBox</c>.
     /// </summary>
     public SvgUnits FilterUnits
     {
@@ -16,8 +17,8 @@ public sealed partial class SvgFilterElement : SvgElement
     }
 
     /// <summary>
-    /// The keyword in the <c>primitiveUnits</c> attribute. If this is missing or not valid, the value is
-    /// <c>userSpaceOnUse</c>.
+    /// The keyword in the <c>primitiveUnits</c> attribute. If this is missing or not valid, the
+    /// value is <c>userSpaceOnUse</c>.
     /// </summary>
     public SvgUnits PrimitiveUnits
     {
@@ -26,7 +27,8 @@ public sealed partial class SvgFilterElement : SvgElement
     }
 
     /// <summary>
-    /// The length in the <c>x</c> attribute. If this is missing or not valid, the value is <c>-10%</c>.
+    /// The length in the <c>x</c> attribute. If this is missing or not valid, the value is
+    /// <c>-10%</c>.
     /// </summary>
     public SvgLength X
     {
@@ -35,7 +37,8 @@ public sealed partial class SvgFilterElement : SvgElement
     }
 
     /// <summary>
-    /// The length in the <c>y</c> attribute. If this is missing or not valid, the value is <c>-10%</c>.
+    /// The length in the <c>y</c> attribute. If this is missing or not valid, the value is
+    /// <c>-10%</c>.
     /// </summary>
     public SvgLength Y
     {
@@ -44,7 +47,8 @@ public sealed partial class SvgFilterElement : SvgElement
     }
 
     /// <summary>
-    /// The length in the <c>width</c> attribute. If this is missing or not valid, the value is <c>120%</c>.
+    /// The length in the <c>width</c> attribute. If this is missing or not valid, the value is
+    /// <c>120%</c>.
     /// </summary>
     public SvgLength Width
     {
@@ -53,7 +57,8 @@ public sealed partial class SvgFilterElement : SvgElement
     }
 
     /// <summary>
-    /// The length in the <c>height</c> attribute. If this is missing or not valid, the value is <c>120%</c>.
+    /// The length in the <c>height</c> attribute. If this is missing or not valid, the value is
+    /// <c>120%</c>.
     /// </summary>
     public SvgLength Height
     {

@@ -32,8 +32,8 @@ using HyperText.Dom;
 
 namespace HyperText.Parsing;
 
-// Builds a document that shows the source of another one: a table with one row for each line, and a class for each
-// kind of markup, so that a style sheet can color it.
+// Builds a document that shows the source of another one: a table with one row for each line, and a
+// class for each kind of markup, so that a style sheet can color it.
 internal sealed class SourceViewBuilder
 {
     private const string ClassAttribute = "class";
@@ -51,7 +51,7 @@ internal sealed class SourceViewBuilder
     private const string ProcessingInstructionClass = "html-processing-instruction";
     private const string ExternalLinkClass = "html-attribute-value html-external-link";
     private const string ResourceLinkClass = "html-attribute-value html-resource-link";
-    private const string BlankAddress = "about:blank";
+    private const string BlankUri = "about:blank";
     private const string JavaScriptScheme = "javascript:";
 
     private readonly Document _document;
@@ -80,7 +80,8 @@ internal sealed class SourceViewBuilder
         Append(head, HtmlTag.Meta, [new("name", "color-scheme"), new("content", "light dark")]);
         var body = Append(html, HtmlTag.Body, []);
 
-        // The style sheet extends the column with the line numbers to the end of the window with this one.
+        // The style sheet extends the column with the line numbers to the end of the window with
+        // this one.
         Append(body, HtmlTag.Div, [new(ClassAttribute, "line-gutter-backdrop")]);
         AppendLineWrapControl(body, wrapsLines);
         var container = Append(body, HtmlTag.Div, [new(ClassAttribute, "source-container")]);
@@ -328,13 +329,13 @@ internal sealed class SourceViewBuilder
         var className = link.IsAnchor
             ? ExternalLinkClass
             : ResourceLinkClass;
-        var address = IsJavaScript(link.Address)
-            ? BlankAddress
-            : link.Address;
+        var uri = IsJavaScript(link.Uri)
+            ? BlankUri
+            : link.Uri;
         return Append(
             _current,
             HtmlTag.A,
-            [new(ClassAttribute, className), new("target", "_blank"), new(HrefAttribute, address), new("rel", "noreferrer noopener")]);
+            [new(ClassAttribute, className), new("target", "_blank"), new(HrefAttribute, uri), new("rel", "noreferrer noopener")]);
     }
 
     private Element Append(ContainerNode parent, HtmlTag tag, ReadOnlySpan<KeyValuePair<string, string>> attributes)
@@ -364,10 +365,10 @@ internal sealed class SourceViewBuilder
     }
 
     // URLs ignore control characters and spaces at the start, and tabs and line breaks everywhere.
-    private static bool IsJavaScript(string address)
+    private static bool IsJavaScript(string uri)
     {
         var matchedLength = 0;
-        foreach (var character in address)
+        foreach (var character in uri)
         {
             if (character is '\t' or '\n' or '\r' || (matchedLength == 0 && character <= ' '))
             {

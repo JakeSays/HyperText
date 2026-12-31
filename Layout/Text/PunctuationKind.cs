@@ -5,7 +5,8 @@
 
 namespace HyperText.Layout.Text;
 
-// The classes of characters for the space beside punctuation marks. See https://drafts.csswg.org/css-text-4/#text-spacing-classes.
+// The classes of characters for the space beside punctuation marks. See
+// https://drafts.csswg.org/css-text-4/#text-spacing-classes.
 internal enum PunctuationKind : byte
 {
     Other,
@@ -23,7 +24,8 @@ internal enum PunctuationKind : byte
     NarrowOpen,
     NarrowClose,
 
-    // The font decides about the class of all others: full stops and commas, colons, semicolons and quotation marks.
+    // The font decides about the class of all others: full stops and commas, colons, semicolons and
+    // quotation marks.
     Dot,
     Colon,
     Semicolon,

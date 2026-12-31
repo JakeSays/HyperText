@@ -1,8 +1,9 @@
-// CodeGenerator produced this file from html.idl and ElementClasses.txt. Change them and run the tool again.
+// CodeGenerator produced this file from html.idl and ElementClasses.txt. Change them and run the
+// tool again.
 
 namespace HyperText.Dom.Elements;
 
-/// <summary>The address that relative addresses refer to, and the usual target of links.</summary>
+/// <summary>The URI that relative URIs refer to, and the usual target of links.</summary>
 public sealed partial class BaseElement : HtmlElement
 {
     /// <summary>The <c>target</c> attribute, or an empty string.</summary>

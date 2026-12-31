@@ -9,8 +9,9 @@ using Text = HyperText.Dom.Text;
 
 namespace HyperText.Editing.Commands;
 
-// Adds formatted content at the caret, for example from the clipboard. The first and the last paragraph become parts of the line with the
-// caret, and all others go between them. The caret is after the new content at the end.
+// Adds formatted content at the caret, for example from the clipboard. The first and the last
+// paragraph become parts of the line with the caret, and all others go between them. The caret is
+// after the new content at the end.
 internal sealed class ContentInserter
 {
     private readonly EditSession _session;
@@ -136,8 +137,8 @@ internal sealed class ContentInserter
         return null;
     }
 
-    // A link around whole paragraphs has to end where another link starts, and this would divide the line with the caret. So the content of each
-    // line gets a link of its own before.
+    // A link around whole paragraphs has to end where another link starts, and this would divide
+    // the line with the caret. So the content of each line gets a link of its own before.
     private void MoveLinkIntoLines()
     {
         if (FindAnchor(_session.Start.Node) is not { } link || !ContainsBlock(link))
@@ -181,7 +182,8 @@ internal sealed class ContentInserter
         AddLink(nodes, link, newLinks);
     }
 
-    // Puts a copy of the link around a part of a line. The spaces between two paragraphs do not need one. The list is empty after this.
+    // Puts a copy of the link around a part of a line. The spaces between two paragraphs do not
+    // need one. The list is empty after this.
     private void AddLink(List<Node> nodes, AnchorElement link, List<Element> newLinks)
     {
         if (nodes.Exists(HasContent))
@@ -241,7 +243,8 @@ internal sealed class ContentInserter
         return false;
     }
 
-    // A link cannot contain another one. The result is the place between both parts of the old link.
+    // A link cannot contain another one. The result is the place between both parts of the old
+    // link.
     private DomPosition SplitLink(AnchorElement link, DomPosition position)
     {
         var marker = _session.Document.CreateElement(HtmlTag.Br);
@@ -304,7 +307,8 @@ internal sealed class ContentInserter
         next = Paragraphs.FindVisible(_session.Start)!;
         if (isInLine && blocks is [var line] && IsLine(line) && IsLine(next.Block))
         {
-            // The new text only becomes a part of the line, so the line stays what it is, for example a heading.
+            // The new text only becomes a part of the line, so the line stays what it is, for
+            // example a heading.
             blocks = [ExchangeBlock(line, next.Block)];
         }
 
@@ -348,7 +352,8 @@ internal sealed class ContentInserter
         return formats;
     }
 
-    // Prepares a paragraph for a move into another block. The line break at its end does not need any formats.
+    // Prepares a paragraph for a move into another block. The line break at its end does not need
+    // any formats.
     private void KeepFormats(Paragraph paragraph, Element newBlock, bool includesNewBlock)
     {
         var formats = CreateFormats(paragraph.Block, newBlock, includesNewBlock);

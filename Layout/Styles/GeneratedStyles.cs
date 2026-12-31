@@ -18,7 +18,8 @@ internal sealed partial class GeneratedStyles
     private readonly StyleEnvironment _environment;
     private readonly bool _isQuirksMode;
 
-    // The styles of anonymous blocks by those of their parents. A block keeps its style this way when its tree is updated.
+    // The styles of anonymous blocks by those of their parents. A block keeps its style this way
+    // when its tree is updated.
     private readonly ConditionalWeakTable<ComputedStyle, ComputedStyle> _anonymousBlocks = [];
 
     public GeneratedStyles(StyleEnvironment environment, bool isQuirksMode)
@@ -99,7 +100,8 @@ internal sealed partial class GeneratedStyles
         return new ComputedStyle(builder);
     }
 
-    // The style of an image that displays its alternative text. The size is that of the text unless the image has a frame.
+    // The style of an image that displays its alternative text. The size is that of the text unless
+    // the image has a frame.
     public ComputedStyle CreateMissingImage(ComputedStyle style, StyleLength width, StyleLength height, bool hasFrame)
     {
         var builder = Copy(style);
@@ -151,7 +153,8 @@ internal sealed partial class GeneratedStyles
         return new ComputedStyle(builder);
     }
 
-    // The style of a text in an SVG image. Its font has the size on the screen, while the coordinates of the image are different.
+    // The style of a text in an SVG image. Its font has the size on the screen, while the
+    // coordinates of the image are different.
     public ComputedStyle CreateSvgText(ComputedStyle style, float scale, StyleDisplay display)
     {
         const float MaximumFontSize = 10_000;
@@ -169,7 +172,8 @@ internal sealed partial class GeneratedStyles
         return new ComputedStyle(builder);
     }
 
-    // The style of the box around a letter with the property "initial-letter". The box is a block within the line.
+    // The style of the box around a letter with the property "initial-letter". The box is a block
+    // within the line.
     public ComputedStyle CreateInitialLetterBox(ComputedStyle style)
     {
         if (!style.Box.Display.IsInline)
@@ -182,8 +186,9 @@ internal sealed partial class GeneratedStyles
         return new ComputedStyle(builder);
     }
 
-    // The style of the letter in this box. Its size follows from the lines of the paragraph: the letter starts at the top of the capital letters
-    // in the first line and ends at the baseline of the last one.
+    // The style of the letter in this box. Its size follows from the lines of the paragraph: the
+    // letter starts at the top of the capital letters in the first line and ends at the baseline of
+    // the last one.
     public ComputedStyle CreateInitialLetterText(ComputedStyle box, InitialLetter letter, ComputedStyle paragraph, FontProvider fonts)
     {
         const float MaximumFontSize = 10_000;
@@ -195,8 +200,9 @@ internal sealed partial class GeneratedStyles
             var height = (paragraph.GetLineHeight(paragraphMetrics).ToSingle() * (letter.Size - 1)) + paragraphMetrics.CapHeight;
             for (var fontSize = MathF.Min(height * box.Font.FontSize / capHeight, MaximumFontSize); fontSize > 1; fontSize--)
             {
-                // The height of the letters is not always proportional to the size of the font. Every attempt needs its own builder, because a
-                // font belongs to the properties of a finished style.
+                // The height of the letters is not always proportional to the size of the font.
+                // Every attempt needs its own builder, because a font belongs to the properties of
+                // a finished style.
                 var attempt = CreateWithFontSize(style, fontSize);
                 if (fonts.GetMetrics(attempt).CapHeight <= height)
                 {
@@ -212,8 +218,9 @@ internal sealed partial class GeneratedStyles
         return new ComputedStyle(builder);
     }
 
-    // The style of several characters that share the place of a single one in a vertical line, and of the box around them. The box is as high as
-    // a character and as wide as the line. The lines inside of it are horizontal.
+    // The style of several characters that share the place of a single one in a vertical line, and
+    // of the box around them. The box is as high as a character and as wide as the line. The lines
+    // inside of it are horizontal.
     public ComputedStyle CreateCombinedText(ComputedStyle style, FontMetrics metrics)
     {
         var builder = CreateChild(style, StyleDisplay.InlineBlock);

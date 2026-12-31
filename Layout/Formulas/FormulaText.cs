@@ -7,8 +7,8 @@ using HyperText.Dom.MathMl;
 
 namespace HyperText.Layout.Formulas;
 
-// Writes a formula in a single line, for example "(a+b)/2" or "x^2", for plain text and for screen readers. The characters alone would be wrong,
-// because one half would become "12".
+// Writes a formula in a single line, for example "(a+b)/2" or "x^2", for plain text and for screen
+// readers. The characters alone would be wrong, because one half would become "12".
 internal sealed class FormulaText
 {
     private const char SubscriptSign = '_';
@@ -71,7 +71,7 @@ internal sealed class FormulaText
         return element is MathMlElement && element.Name.LocalName == name;
     }
 
-    // Signs that only tell a program how neighbors belong together
+    // Signs that only show a program how neighbors belong together
     private static bool IsInvisible(char character)
     {
         const char FirstSign = '\u2061';
@@ -168,7 +168,8 @@ internal sealed class FormulaText
         }
     }
 
-    // A part of a fraction, or something with an exponent. It needs parentheses if it consists of several signs.
+    // A part of a fraction, or something with an exponent. It needs parentheses if it consists of
+    // several signs.
     private void AddGroup(Element element)
     {
         if (IsSingle(element))

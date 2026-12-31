@@ -19,17 +19,20 @@ using HyperText.Style.Environment;
 
 namespace HyperText.Style.Cascade;
 
-// Replaces functions such as "var()" by their values, and then reads the resulting text as the value of the property.
+// Replaces functions such as "var()" by their values, and then reads the resulting text as the
+// value of the property.
 internal sealed partial class StyleCascade
 {
     private static readonly CssSyntax NumericSyntax = CssSyntax.Parse("<number> | <percentage> | <length> | <angle> | <time> | <resolution>")!;
 
-    // The last shorthand that was read again, because all of its properties need the result one after the other.
+    // The last shorthand that was read again, because all of its properties need the result one
+    // after the other.
     private CssPendingValue? _pendingValue;
     private ContainerNode? _pendingTree;
     private readonly List<CssDeclaration> _pendingDeclarations = [];
 
-    // The value of a declaration after all references were replaced. A value that is not valid has the same effect as "unset".
+    // The value of a declaration after all references were replaced. A value that is not valid has
+    // the same effect as "unset".
     private CssValue Substitute(CssDeclaration declaration, CssPropertyId property)
     {
         // Like Chromium, this reads the value of "all" as that of each property.
@@ -68,7 +71,8 @@ internal sealed partial class StyleCascade
         return null;
     }
 
-    // Adds the declarations to the output. The result is the value of the last one, or null if the text is not valid.
+    // Adds the declarations to the output. The result is the value of the last one, or null if the
+    // text is not valid.
     private CssValue? ReadSubstituted(CssPropertyId property, CssUnparsedValue value, List<CssDeclaration> output)
     {
         if (SubstituteText(value.Text) is not { } text)
@@ -76,9 +80,9 @@ internal sealed partial class StyleCascade
             return null;
         }
 
-        var context = value.BaseAddress is null
+        var context = value.BaseUri is null
             ? _parserContext
-            : _parserContext.WithBaseAddress(value.BaseAddress);
+            : _parserContext.WithBaseUri(value.BaseUri);
         var stream = new CssTokenStream(text.ToString(), 0, _parserContext.Options, text.AttributeRanges);
         stream.SkipWhiteSpace();
         var parser = new CssDeclarationParser(stream, context);
@@ -96,8 +100,8 @@ internal sealed partial class StyleCascade
             : null;
     }
 
-    // Copies all tokens up to the end of the block or up to a certain kind. All references are visited even after an error,
-    // because each of them can be a part of a circle.
+    // Copies all tokens up to the end of the block or up to a certain kind. All references are
+    // visited even after an error, because each of them can be a part of a circle.
     private bool SubstituteTokens(CssTokenStream stream, CssTokenKind stop, SubstitutionBuffer output)
     {
         if (!RuntimeHelpers.TryEnsureSufficientExecutionStack())
@@ -292,7 +296,8 @@ internal sealed partial class StyleCascade
         }
     }
 
-    // The value of an attribute as text of CSS, or null if the attribute is missing or does not fit to the type.
+    // The value of an attribute as text of CSS, or null if the attribute is missing or does not fit
+    // to the type.
     private string? ReadAttribute(string name, CssAttributeType type)
     {
         if (_element!.GetAttribute(name) is not { } text)
@@ -383,8 +388,8 @@ internal sealed partial class StyleCascade
         }
     }
 
-    // Whether a condition of "@container" is true for an element whose style is finished. The size comes from the last layout. The tree is that of
-    // the style sheet with the condition.
+    // Whether a condition of "@container" is true for an element whose style is finished. The size
+    // comes from the last layout. The tree is that of the style sheet with the condition.
     public bool EvaluateContainer(
         CssCondition condition,
         ContainerNode? tree,

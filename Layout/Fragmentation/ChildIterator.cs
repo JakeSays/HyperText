@@ -9,7 +9,8 @@ using HyperText.Layout.Boxes;
 
 namespace HyperText.Layout.Fragmentation;
 
-// Goes over the children of a block. After a break, those that continue come first, and then those that did not start yet.
+// Goes over the children of a block. After a break, those that continue come first, and then those
+// that did not start yet.
 internal struct ChildIterator
 {
     private readonly List<LayoutNode> _children;

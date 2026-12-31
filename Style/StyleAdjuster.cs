@@ -12,8 +12,9 @@ using HyperText.Style.Values;
 
 namespace HyperText.Style;
 
-// Changes the values that a certain element or its surroundings do not support. For example, a floating box is always a block.
-// Most of these rules are in CSS Display and CSS Overflow, and the others exist because documents depend on them.
+// Changes the values that a certain element or its surroundings do not support. For example, a
+// floating box is always a block. Most of these rules are in CSS Display and CSS Overflow, and the
+// others exist because documents depend on them.
 internal sealed class StyleAdjuster
 {
     // The space and the border around the content
@@ -96,7 +97,8 @@ internal sealed class StyleAdjuster
             _builder.ChangeRare().Overlay = overlay;
         }
 
-        // A value such as "legacy center" is for elements like "center", which also align the blocks in all of their descendants.
+        // A value such as "legacy center" is for elements like "center", which also align the
+        // blocks in all of their descendants.
         if (_builder.Flex.JustifyItems is CssKeywordValue { Keyword: CssValueKeyword.Legacy }
             && _layoutParent.Flex.JustifyItems is CssPairValue { First: CssKeywordValue { Keyword: CssValueKeyword.Legacy } } alignment)
         {
@@ -113,7 +115,8 @@ internal sealed class StyleAdjuster
         {
             AdjustDisplay(isRoot, element is not MathMlElement);
 
-            // A cell in a formula contains an anonymous row, so its children are blocks like those of every row.
+            // A cell in a formula contains an anonymous row, so its children are blocks like those
+            // of every row.
             var isInFormulaCell = _layoutParent.Box.Display.Outside is CssValueKeyword.TableCell
                 && element.GetComposedParent() is MathMlElement { Name.LocalName: "mtd" };
             if (isInFormulaCell && !_builder.Box.Display.IsContents)
@@ -301,7 +304,8 @@ internal sealed class StyleAdjuster
         box.Height = length;
     }
 
-    // A marker is either a part of the text, or a box beside it. The spaces at its end always count in the box.
+    // A marker is either a part of the text, or a box beside it. The spaces at its end always count
+    // in the box.
     private void AdjustMarker()
     {
         var isInText = _layoutParent.Box.Display is { IsInline: true, IsListItem: true, Inside: CssValueKeyword.Flow };
@@ -427,8 +431,9 @@ internal sealed class StyleAdjuster
             SetDisplay(usualDisplay);
         }
 
-        // The children of a flexible box or of a grid are blocks. The old flexible box puts its inline children into one block.
-        // The type of a form field does not have any influence on its parts.
+        // The children of a flexible box or of a grid are blocks. The old flexible box puts its
+        // inline children into one block. The type of a form field does not have any influence on
+        // its parts.
         var parentInside = _layoutParent.Box.Display.Inside;
         if (parentInside is CssValueKeyword.Flex or CssValueKeyword.Grid or CssValueKeyword.Math
             && !isFieldPart
@@ -453,7 +458,8 @@ internal sealed class StyleAdjuster
         AdjustLineClamp();
     }
 
-    // Text with another direction of the lines needs a box of its own. Rows and columns always have the direction of the table.
+    // Text with another direction of the lines needs a box of its own. Rows and columns always have
+    // the direction of the table.
     private void AdjustWritingMode()
     {
         var parent = _layoutParent.Text;
@@ -474,7 +480,8 @@ internal sealed class StyleAdjuster
         }
     }
 
-    // The old way to limit the number of lines needs an old flexible box, which becomes a usual block then.
+    // The old way to limit the number of lines needs an old flexible box, which becomes a usual
+    // block then.
     private void AdjustLineClamp()
     {
         var display = _builder.Box.Display;
@@ -578,13 +585,15 @@ internal sealed class StyleAdjuster
         }
     }
 
-    // An "<svg>" element in HTML is a box like an image. All other SVG elements are only shapes in it.
+    // An "<svg>" element in HTML is a box like an image. All other SVG elements are only shapes in
+    // it.
     public static bool IsOutermostSvg(Element element)
     {
         return element is SvgRootElement && element.GetComposedParent() is not SvgElement { Name.LocalName: not "foreignObject" };
     }
 
-    // The lines of an ancestor also run through this element, except if it is separate from the text around it.
+    // The lines of an ancestor also run through this element, except if it is separate from the
+    // text around it.
     private void AddDecorations(bool isReplacedLine)
     {
         var display = _builder.Box.Display;
@@ -597,7 +606,8 @@ internal sealed class StyleAdjuster
             ? []
             : _layoutParent.Text.Decorations;
 
-        // Only an element with a box can have lines of its own. See https://drafts.csswg.org/css-text-decor/#line-decoration.
+        // Only an element with a box can have lines of its own. See
+        // https://drafts.csswg.org/css-text-decor/#line-decoration.
         if (_builder.Decoration.TextDecorationLine is not StyleTextLines.None && !display.IsContents)
         {
             decorations = decorations.Add(CreateDecoration());

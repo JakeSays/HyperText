@@ -4,7 +4,8 @@ using HyperText.Style;
 
 namespace HyperText.Layout.Inline;
 
-// Where the next line starts, and what it needs to know about the lines before. The next line can also be on another page.
+// Where the next line starts, and what it needs to know about the lines before. The next line can
+// also be on another page.
 internal sealed class LineContinuation : BreakToken
 {
     public InlinePosition Position { get; }

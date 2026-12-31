@@ -3,8 +3,8 @@ using System.Text;
 
 namespace HyperText.Editing.Spelling;
 
-// Measures how unlikely it is that somebody types one word in place of another one. This is the smallest total cost of all mistakes that
-// lead from one to the other.
+// Measures how unlikely it is that somebody types one word in place of another one. This is the
+// smallest total cost of all mistakes that lead from one to the other.
 internal sealed class MistakeMeter
 {
     public const double Impossible = double.PositiveInfinity;
@@ -14,7 +14,8 @@ internal sealed class MistakeMeter
     private const char Space = ' ';
     private const string Vowels = "aeiouy";
 
-    // The rows of the most common keyboard. Each one starts half a key further on the right than the one above.
+    // The rows of the most common keyboard. Each one starts half a key further on the right than
+    // the one above.
     private static readonly string[] KeyRows = ["qwertyuiop", "asdfghjkl", "zxcvbnm"];
 
     private static readonly char[] BaseLetters = CreateBaseLetters();

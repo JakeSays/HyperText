@@ -25,16 +25,16 @@ public sealed class DomImplementationTests
     [InlineData("http://www.w3.org/2000/svg", "image/svg+xml", null)]
     [InlineData("urn:x", "application/xml", null)]
     [InlineData(null, "application/xml", null)]
-    public void TheNamespaceDecidesTheContentType(string? address, string contentType, string? elementAddress)
+    public void TheNamespaceDecidesTheContentType(string? uri, string contentType, string? elementUri)
     {
-        var created = _document.Implementation.CreateDocument(address, "Root");
+        var created = _document.Implementation.CreateDocument(uri, "Root");
         Assert.Equal(DocumentFormat.Xml, created.Format);
         Assert.Equal(contentType, created.ContentType);
         Assert.Equal("Root", created.DocumentElement!.Name.LocalName);
-        Assert.Equal(address, created.DocumentElement.Name.NamespaceAddress);
+        Assert.Equal(uri, created.DocumentElement.Name.NamespaceUri);
 
         var element = created.CreateElement("Div");
-        Assert.Equal(elementAddress, element.Name.NamespaceAddress);
+        Assert.Equal(elementUri, element.Name.NamespaceUri);
         Assert.Equal("Div", element.NodeName);
         Assert.Equal(contentType, ((Document)created.Clone(false)).ContentType);
     }

@@ -4,7 +4,8 @@ using HyperText.Dom.CustomElements;
 namespace HyperText.Dom;
 
 /// <summary>
-/// The root of a shadow tree: nodes that are displayed in place of an element's children, but are not among them.
+/// The root of a shadow tree: nodes that are displayed in place of an element's children, but are
+/// not among them.
 /// </summary>
 public sealed class ShadowRoot : DocumentFragment
 {
@@ -14,14 +15,14 @@ public sealed class ShadowRoot : DocumentFragment
     public ShadowRootOptions Options { get; }
 
     /// <summary>
-    /// Whether the markup created it, with a template that has a <c>shadowrootmode</c> attribute, and code has not
-    /// claimed it with <see cref="Element.AttachShadow" /> yet.
+    /// Whether the markup created it, with a template that has a <c>shadowrootmode</c> attribute,
+    /// and code has not claimed it with <see cref="Element.AttachShadow" /> yet.
     /// </summary>
     public bool IsDeclarative { get; internal set; }
 
     /// <summary>
-    /// The element of this tree that has the focus, or null. For an element inside of a deeper shadow tree, this is the host
-    /// of that tree.
+    /// The element of this tree that has the focus, or null. For an element inside of a deeper
+    /// shadow tree, this is the host of that tree.
     /// </summary>
     public Element? FocusedElement
     {
@@ -38,12 +39,13 @@ public sealed class ShadowRoot : DocumentFragment
     }
 
     /// <summary>
-    /// The definitions of custom elements for new elements in this tree, or null. Usually this is the registry of the
-    /// document.
+    /// The definitions of custom elements for new elements in this tree, or null. Usually this is
+    /// the registry of the document.
     /// </summary>
     public CustomElementRegistry? CustomElementRegistry => Registry.FindRegistry(this);
 
-    // Whether the definitions are not those of the document. The contents of a template do not have any.
+    // Whether the definitions are not those of the document. The contents of a template do not have
+    // any.
     internal bool HasDifferentRegistry => CustomElementRegistry != default(RegistryAssignment).FindRegistry(this);
 
     internal RegistryAssignment Registry
@@ -64,7 +66,8 @@ public sealed class ShadowRoot : DocumentFragment
         ? RegistryAssignment.Missing
         : Registry;
 
-    // The first use creates the assignment, because most documents are only displayed once and never change.
+    // The first use creates the assignment, because most documents are only displayed once and
+    // never change.
     internal SlotAssignment Slots => _slots ??= Options.SlotAssignment switch
     {
         SlotAssignmentMode.ByName => new NamedSlotAssignment(this),
@@ -85,8 +88,8 @@ public sealed class ShadowRoot : DocumentFragment
         Registry = options.Registry;
     }
 
-    // What counts after the host gets another document, or gets into a template or out of it. A registry that belongs only to
-    // this tree stays.
+    // What counts after the host gets another document, or gets into a template or out of it. A
+    // registry that belongs only to this tree stays.
     internal RegistryAssignment ChooseNextRegistry()
     {
         var isKept = Registry.Source is RegistrySource.Waiting

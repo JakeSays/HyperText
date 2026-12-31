@@ -1,4 +1,5 @@
-using HyperText.Painting.Geometry;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Paths;
 
 namespace HyperText.Painting.Display;
 

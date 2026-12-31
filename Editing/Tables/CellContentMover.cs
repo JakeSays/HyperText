@@ -7,7 +7,8 @@ using HyperText.Editing.Paragraphs;
 
 namespace HyperText.Editing.Tables;
 
-// Moves the content of several cells into one. The content of each cell starts on a new line and keeps its look.
+// Moves the content of several cells into one. The content of each cell starts on a new line and
+// keeps its look.
 internal sealed class CellContentMover
 {
     private const string LeftToRight = "ltr";
@@ -62,7 +63,8 @@ internal sealed class CellContentMover
         }
     }
 
-    // The first line of a cell does not need a block of its own, unless this has attributes for the look of the text.
+    // The first line of a cell does not need a block of its own, unless this has attributes for the
+    // look of the text.
     public void Complete()
     {
         if (_lines.Find(line => !line.HasAttributes && line.Parent == _target && line.PreviousSibling is null) is { } first)

@@ -1,22 +1,23 @@
 using System.Numerics;
 using HyperText.Layout.Boxes;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Images;
 using HyperText.Painting.Display;
-using HyperText.Painting.Geometry;
-using SkiaSharp;
 
 namespace HyperText.Painting.Images;
 
-// The pixels of an image as they are in the file, for the property "image-orientation". Otherwise a picture always is upright.
+// The pixels of an image as they are in the file, for the property "image-orientation". Otherwise a
+// picture always is upright.
 internal sealed class UnturnedFile : ImageFile
 {
     private readonly BitmapImage _image;
-    private readonly SKEncodedOrigin _origin;
+    private readonly PixelOrigin _origin;
     private readonly Vector2 _size;
 
     public override FrameAnimation? Animation => _image.Animation;
 
     // The image is the upright one.
-    public UnturnedFile(BitmapImage image, SKEncodedOrigin origin)
+    public UnturnedFile(BitmapImage image, PixelOrigin origin)
     {
         _image = image;
         _origin = origin;

@@ -11,8 +11,8 @@ using HyperText.Style.Values;
 
 namespace HyperText.Style;
 
-// The value of every property for an element. Elements with equal styles share one object, and related styles share groups.
-// A style never changes after the builder created it.
+// The value of every property for an element. Elements with equal styles share one object, and
+// related styles share groups. A style never changes after the builder created it.
 internal sealed partial class ComputedStyle
 {
     // The values that properties have if nothing sets them
@@ -33,7 +33,8 @@ internal sealed partial class ComputedStyle
     public bool HasOnlyInlineChildren => Box.Display is { Inside: CssValueKeyword.Ruby } or { Outside: CssValueKeyword.RubyText }
         || (IsInRuby && (Box.Display.IsContents || Box.Display.IsInlineFlow));
 
-    // The color of the text is always known, because "currentcolor" stands for the color of the parent there.
+    // The color of the text is always known, because "currentcolor" stands for the color of the
+    // parent there.
     public CssColor TextColor => Text.Color.Resolve(default);
 
     public CssWritingDirection Direction => new(Text.WritingMode, Text.Direction is CssValueKeyword.Rtl);
@@ -41,10 +42,12 @@ internal sealed partial class ComputedStyle
     // Whether there are sizes between a word such as "auto" and a length for animations.
     public bool AllowsKeywordSizes => User.InterpolateSize is CssValueKeyword.AllowKeywords;
 
-    // Whether a declaration uses the value of the parent for a property that children do not inherit otherwise, as in "border: inherit".
+    // Whether a declaration uses the value of the parent for a property that children do not
+    // inherit otherwise, as in "border: inherit".
     public bool UsesParentValues { get; }
 
-    // The document or shadow root whose style sheets contain the animations, or null for the style sheet of the host
+    // The document or shadow root whose style sheets contain the animations, or null for the style
+    // sheet of the host
     public ContainerNode? AnimationTree { get; }
 
     // Where the names of anchors come from
@@ -53,7 +56,8 @@ internal sealed partial class ComputedStyle
     // The lengths from the attributes of an element in a formula, or null if it does not have any
     public FormulaSizes? FormulaSizes { get; }
 
-    // Whether a value contains the place or the size of an anchor. The layout creates another style with the actual lengths then.
+    // Whether a value contains the place or the size of an anchor. The layout creates another style
+    // with the actual lengths then.
     public bool UsesAnchors { get; }
 
     // Whether an effect makes the element the container of all absolute and fixed boxes in it.
@@ -94,8 +98,8 @@ internal sealed partial class ComputedStyle
         return new ComputedStyle();
     }
 
-    // The value that a browser reports: sizes do not contain the factor of "zoom", and all colors are known. The layout uses
-    // the groups instead.
+    // The value that a browser reports: sizes do not contain the factor of "zoom", and all colors
+    // are known. The layout uses the groups instead.
     public CssValue GetResolvedValue(CssPropertyId property)
     {
         var value = GetValue(property);
@@ -133,7 +137,8 @@ internal sealed partial class ComputedStyle
         return color.Resolve(TextColor);
     }
 
-    // The computed value that animations start from. The size of the font is that before the zoom and all limits.
+    // The computed value that animations start from. The size of the font is that before the zoom
+    // and all limits.
     public CssValue GetAnimatedValue(CssPropertyId property)
     {
         return property is CssPropertyId.FontSize
@@ -141,7 +146,8 @@ internal sealed partial class ComputedStyle
             : GetValue(property);
     }
 
-    // Whether children have the same style with both, unless a declaration mentions a value of the parent.
+    // Whether children have the same style with both, unless a declaration mentions a value of the
+    // parent.
     public bool HasSameInheritance(ComputedStyle other)
     {
         return this == other
@@ -159,7 +165,8 @@ internal sealed partial class ComputedStyle
                 && CustomPropertyValues.AreEqual(CustomProperties, other.CustomProperties));
     }
 
-    // Whether all properties of an element with several positions have the same values. Everything else is equal then in any case.
+    // Whether all properties of an element with several positions have the same values. Everything
+    // else is equal then in any case.
     public bool HasSameValues(ComputedStyle other)
     {
         return this == other || CompareGroups(other) is StyleChange.None;
@@ -172,7 +179,8 @@ internal sealed partial class ComputedStyle
             return StyleChange.None;
         }
 
-        // The values do not contain the functions for anchors and the rules for other positions, so nobody knows whether these are still the same.
+        // The values do not contain the functions for anchors and the rules for other positions, so
+        // nobody knows whether these are still the same.
         var hasUnknownPosition = UsesAnchors || other.UsesAnchors || !IsNone(Rare.PositionTryFallbacks);
         if (hasUnknownPosition || EffectiveZoom != other.EffectiveZoom || IsInRuby != other.IsInRuby || !AnchorTrees.HasSameTrees(other.AnchorTrees))
         {
@@ -182,7 +190,8 @@ internal sealed partial class ComputedStyle
         var change = CompareGroups(other);
         if (change is StyleChange.Layout || HasContainerEffect != other.HasContainerEffect || !Equals(FormulaSizes, other.FormulaSizes))
         {
-            // The value of an effect only matters for drawing, but its start and its end can move other boxes.
+            // The value of an effect only matters for drawing, but its start and its end can move
+            // other boxes.
             return StyleChange.Layout;
         }
 
@@ -194,7 +203,8 @@ internal sealed partial class ComputedStyle
             return StyleChanges.Max(change, StyleChange.Paint);
         }
 
-        // The children read these values from the style of their parent, so it must not keep old ones.
+        // The children read these values from the style of their parent, so it must not keep old
+        // ones.
         return CustomPropertyValues.AreEqual(CustomProperties, other.CustomProperties)
             ? change
             : StyleChanges.Max(change, StyleChange.Invisible);

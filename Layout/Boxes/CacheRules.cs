@@ -54,7 +54,8 @@ internal static class CacheRules
         return HasSameSize(box, result, space, geometry.Value);
     }
 
-    // Whether nothing but the place of the box is different. The size of a box that can break is that of one page, so it does not tell more.
+    // Whether nothing but the place of the box is different. The size of a box that can break is
+    // that of one page, so a comparison of it does not show more.
     public static bool HasSameSpace(LayoutBox box, LayoutResult result, ConstraintSpace space, ref BoxGeometry? geometry)
     {
         var oldSpace = result.Space;
@@ -65,8 +66,9 @@ internal static class CacheRules
             && HasSameSize(box, result, space, ref geometry);
     }
 
-    // Whether the last part of a box is as high as before. Such a box can be in a row that grows with it: the container finds out how high the
-    // box is, and then assigns exactly this height. If the box started again for that, each level of nested grids would double the time.
+    // Whether the last part of a box is as high as before. Such a box can be in a row that grows
+    // with it: the container finds out how high the box is, and then assigns exactly this height.
+    // If the box started again for that, each level of nested grids would double the time.
     public static bool HasSameLastPart(LayoutBox box, LayoutResult result, ConstraintSpace space, BlockBreakToken? token, ref BoxGeometry? geometry)
     {
         var oldSpace = result.Space;
@@ -84,7 +86,8 @@ internal static class CacheRules
             return false;
         }
 
-        // The rows and lines of the content are the same since the first part, so only the end of the box could be at another place.
+        // The rows and lines of the content are the same since the first part, so only the end of
+        // the box could be at another place.
         geometry ??= BoxSizes.ComputeInitialGeometry(space, box, false, true);
         var borderPadding = geometry.Value.BorderPadding;
         var size = result.Box.GetSize(space.Direction);
@@ -94,7 +97,8 @@ internal static class CacheRules
         return geometry.Value.BorderBoxSize.Inline == size.Inline && oldMinimum < totalBlockSize && newMinimum <= totalBlockSize;
     }
 
-    // Whether the fragment of a box can appear on the same page again, or on another one with the same rest.
+    // Whether the fragment of a box can appear on the same page again, or on another one with the
+    // same rest.
     public static bool IsPartValid(LayoutBox box, LayoutResult result, ConstraintSpace space, BlockBreakToken? token, bool isBroken)
     {
         if (result.LayoutNumber != box.Tree.LayoutNumber || result.Breaks is not { SpannerPath: null, StaysInFlow: false } breaks)
@@ -132,14 +136,16 @@ internal static class CacheRules
 
         if (!page.HasKnownSize && oldPage!.HasKnownSize)
         {
-            // Only the first layout of columns collects the height of everything that must not break.
+            // Only the first layout of columns collects the height of everything that must not
+            // break.
             return false;
         }
 
         var isEmpty = result.BlockOffset is null && result.IsSelfCollapsing;
         if (page.HasKnownSize && !oldPage!.HasKnownSize && (isEmpty || result.Box.HasPostponedBoxes))
         {
-            // That layout does not break absolute boxes, and it does not tell where an empty block starts.
+            // That layout does not break absolute boxes, and its result lacks the start of an empty
+            // block.
             return false;
         }
 
@@ -177,8 +183,9 @@ internal static class CacheRules
         return isEmpty || contextOffset + (result.BlockOffset ?? LayoutUnit.Zero) + result.Breaks!.BlockSize <= page.BlockSize;
     }
 
-    // Whether the result can depend on the order of the measurements before it. The rules of Chromium overlook some dependencies, and Chrome
-    // displays the results of this. A single layout has to do the same. But a page after a change must look like a new one, so a later layout
+    // Whether the result can depend on the order of the measurements before it. The rules of
+    // Chromium overlook some dependencies, and Chrome displays the results of this. A single layout
+    // has to do the same. But a page after a change must look like a new one, so a later layout
     // cannot use such a result again.
     public static bool DependsOnOrder(LayoutBox box, LayoutResult result)
     {
@@ -190,23 +197,27 @@ internal static class CacheRules
         var space = result.Space;
         if (result.IsSelfCollapsing && space.RemainingLines <= 0)
         {
-            // After the last line that "-webkit-line-clamp" permits, an empty block loses its margins, but a block that moves has them again.
+            // After the last line that "-webkit-line-clamp" permits, an empty block loses its
+            // margins, but a block that moves has them again.
             return true;
         }
 
         if (box is LayoutBlock { ColumnContent: not null } && (space.IsFixedBlockSize || space.IsBlockStretched))
         {
-            // Columns can fill the height that the container has chosen, and then the height of the content is not their own one.
+            // Columns can fill the height that the container has chosen, and then the height of the
+            // content is not their own one.
             return true;
         }
 
         if (box.Kind is LayoutBoxKind.Replaced && box.Tree.IsQuirksMode && (box.Style.LogicalMinHeight.HasPercentage || box.Style.LogicalMaxHeight.HasPercentage))
         {
-            // The available height counts for these limits, and it is not known in the first layout of columns.
+            // The available height counts for these limits, and it is not known in the first layout
+            // of columns.
             return true;
         }
 
-        // These percentages relate to the width of the container, also if the lines of the box are vertical.
+        // These percentages relate to the width of the container, also if the lines of the box are
+        // vertical.
         return (space.IsOrthogonalRoot || space.IsBlockStretched) && (HasPercentageMargin(box.Style) || HasPercentagePadding(box.Style));
     }
 
@@ -269,7 +280,8 @@ internal static class CacheRules
                 return false;
             }
 
-            // Margins inside of the box gave each floating box a height of its own, but the final position is the same for all.
+            // Margins inside of the box gave each floating box a height of its own, but the final
+            // position is the same for all.
             var isNewlyForced = space.ForcedBlockOffset is not null && oldSpace is { ForcedBlockOffset: null, ExpectsNoMargins: false };
             if (isNewlyForced && result.HasModifiedMarginStrut && result.Fragment.HasAdjoiningDescendants)
             {
@@ -305,7 +317,8 @@ internal static class CacheRules
         }
         else if (space.ForcedBlockOffset is not null)
         {
-            // An earlier layout found the position, so the place of the container does not matter. Chromium moves the box in this case.
+            // An earlier layout found the position, so the place of the container does not matter.
+            // Chromium moves the box in this case.
             distance = LayoutUnit.Zero;
         }
         else if (hasSameMargins)
@@ -335,7 +348,8 @@ internal static class CacheRules
 
         if (box is LayoutTable table)
         {
-            // Hidden columns do not count for the width of the table, but their cells count for the height of the rows. So these heights can be different.
+            // Hidden columns do not count for the width of the table, but their cells count for the
+            // height of the rows. So these heights can be different.
             var hasSameHiddenCells = space.AvailableSize.Inline == oldSpace.AvailableSize.Inline
                 || !table.Columns.Exists(static column => column.IsCollapsed);
             return hasSameHiddenCells
@@ -379,8 +393,9 @@ internal static class CacheRules
             || HasSameBaseline(cell.AlignmentBaseline, oldSpace.TableCell!.AlignmentBaseline, fragment);
     }
 
-    // The height of the content, if the box would use it again. A flexbox or a "fieldset" can distribute a fixed height to its content,
-    // and then its intrinsic size is not the right one for another space.
+    // The height of the content, if the box would use it again. A flexbox or a "fieldset" can
+    // distribute a fixed height to its content, and then its intrinsic size is not the right one
+    // for another space.
     private static LayoutUnit GetIntrinsicBlockSize(LayoutBox box, LayoutResult result, ConstraintSpace space, ConstraintSpace oldSpace)
     {
         var isFlexOrGrid = box.Kind is LayoutBoxKind.Flex or LayoutBoxKind.Grid;

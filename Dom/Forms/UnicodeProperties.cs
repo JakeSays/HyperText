@@ -4,8 +4,8 @@ using System.Globalization;
 
 namespace HyperText.Dom.Forms;
 
-// The properties that a pattern can use, such as "\p{Lu}". .NET only has the general categories of the characters, so the
-// result is null for the others, such as the script.
+// The properties that a pattern can use, such as "\p{Lu}". .NET only has the general categories of
+// the characters, so the result is null for the others, such as the script.
 internal static class UnicodeProperties
 {
     private const int LastAscii = 0x7F;

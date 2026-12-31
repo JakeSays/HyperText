@@ -6,7 +6,8 @@ using HyperText.Layout.Geometry;
 
 namespace HyperText.Layout.Columns;
 
-// Finds out whether balanced columns are high enough for their absolute boxes. The boxes do not become a part of the columns.
+// Finds out whether balanced columns are high enough for their absolute boxes. The boxes do not
+// become a part of the columns.
 internal sealed class ColumnBoxMeasurement : AbsoluteBoxPaginator
 {
     private readonly ColumnLine _line;
@@ -47,7 +48,7 @@ internal sealed class ColumnBoxMeasurement : AbsoluteBoxPaginator
         var shortage = ChildBreaks.FindShortage(result, Direction, blockSize, offset);
         _line.ReportShortage(shortage);
 
-        // The box stays where it is, so nothing else tells that it does not fit.
+        // The box stays where it is, so nothing else shows that it does not fit.
         _line.HasBadBreak |= shortage > LayoutUnit.Zero && result.FindBlockToken() is null;
     }
 }

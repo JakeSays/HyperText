@@ -6,8 +6,9 @@ using HyperText.Painting.Display;
 
 namespace HyperText.Painting.Recoloring;
 
-// Calculates the dark version of colors. Only the lightness changes, so a red warning stays red. The calculations use the color space Oklab,
-// in which the same distance between two colors looks the same everywhere.
+// Calculates the dark version of colors. Only the lightness changes, so a red warning stays red.
+// The calculations use the color space Oklab, in which the same distance between two colors looks
+// the same everywhere.
 internal sealed class DarkColors
 {
     // Darker backgrounds stay as they are.
@@ -40,7 +41,8 @@ internal sealed class DarkColors
         return new PaintColor(Vector3.Lerp(bottom.Channels, top.Channels, float.Clamp(top.Alpha, 0, 1)), 1);
     }
 
-    // White becomes the background of the palette, and all other light colors become a bit lighter than that.
+    // White becomes the background of the palette, and all other light colors become a bit lighter
+    // than that.
     public PaintColor DarkenBackground(PaintColor color)
     {
         if (!_backgrounds.TryGetValue(color, out var result))
@@ -77,7 +79,8 @@ internal sealed class DarkColors
         return FromLab(new Vector3(lightness, lab.Y, lab.Z) + tint, color.Alpha);
     }
 
-    // Changes the lightness until the contrast with a background is large enough, or as large as possible.
+    // Changes the lightness until the contrast with a background is large enough, or as large as
+    // possible.
     public static PaintColor EnsureContrast(PaintColor color, PaintColor background, float contrast)
     {
         const int StepCount = 8;

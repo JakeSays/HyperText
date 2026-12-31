@@ -6,7 +6,8 @@ using HyperText.Dom;
 
 namespace HyperText.Parsing.Tests;
 
-// Reads a configuration in the form that JavaScript uses, such as { "elements": ["div", { "name": "a" }] }.
+// Reads a configuration in the form that JavaScript uses, such as { "elements": ["div", { "name":
+// "a" }] }.
 internal static class SanitizerConfigurationReader
 {
     private const string NamespaceProperty = "namespace";
@@ -69,12 +70,12 @@ internal static class SanitizerConfigurationReader
 
     private static MarkupNamespace ReadNamespace(JsonElement item, MarkupNamespace defaultNamespace)
     {
-        if (item.ValueKind is not JsonValueKind.Object || !item.TryGetProperty(NamespaceProperty, out var address))
+        if (item.ValueKind is not JsonValueKind.Object || !item.TryGetProperty(NamespaceProperty, out var uri))
         {
             return defaultNamespace;
         }
 
-        return address.GetString() switch
+        return uri.GetString() switch
         {
             null => MarkupNamespace.None,
             "http://www.w3.org/1999/xhtml" => MarkupNamespace.Html,

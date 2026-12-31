@@ -1,4 +1,5 @@
-// CodeGenerator produced this file from CharacterReferences.txt. Change that file and run the tool again.
+// CodeGenerator produced this file from CharacterReferences.txt. Change that file and run the tool
+// again.
 
 using System;
 

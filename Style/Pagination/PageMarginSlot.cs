@@ -1,6 +1,7 @@
 namespace HyperText.Style.Pagination;
 
-// The 16 boxes around the content of a printed page. They are painted in this order, clockwise from the corner at the top left.
+// The 16 boxes around the content of a printed page. They are painted in this order, clockwise from
+// the corner at the top left.
 internal enum PageMarginSlot : byte
 {
     TopLeftCorner,

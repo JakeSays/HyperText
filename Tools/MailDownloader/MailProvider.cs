@@ -5,7 +5,8 @@ namespace HyperText.MailDownloader;
 
 internal sealed class MailProvider
 {
-    // Google allows 2,500 MB per day over IMAP. The rest is left for other mail programs on the account.
+    // Google allows 2,500 MB per day over IMAP. The rest is left for other mail programs on the
+    // account.
     private const int GmailMegabytesPerRun = 2000;
 
     public static MailProvider Gmail { get; } = new(
@@ -15,7 +16,8 @@ internal sealed class MailProvider
         SecureSocketOptions.SslOnConnect,
         "https://mail.google.com/",
         "127.0.0.1",
-        // Google sends a refresh token only for offline access, and may leave it out unless the user consents again.
+        // Google sends a refresh token only for offline access, and may leave it out unless the
+        // user consents again.
         ImmutableDictionary<string, string>.Empty.Add("access_type", "offline").Add("prompt", "consent"),
         GmailMegabytesPerRun,
         6,

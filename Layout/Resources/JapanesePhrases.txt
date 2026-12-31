@@ -1,4 +1,5 @@
-# The model of ICU for the ends of Japanese phrases. Each line is a kind of feature, its characters, and its weight.
+# The model of ICU for the ends of Japanese phrases. Each line is a kind of feature, its characters,
+# and its weight.
 UW1 は -273
 UW1 う 275
 UW1 ま 128

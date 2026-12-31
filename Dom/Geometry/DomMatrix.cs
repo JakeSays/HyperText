@@ -5,10 +5,12 @@ using System.Linq;
 
 namespace HyperText.Dom.Geometry;
 
-/// <summary>A transformation in a plane or in space, as a matrix with four rows and columns.</summary>
+/// <summary>
+/// A transformation in a plane or in space, as a matrix with four rows and columns.
+/// </summary>
 /// <remarks>
-/// An instance never changes. Every method returns a new matrix that first does the additional transformation, and then the
-/// one of the original matrix. All angles are in degrees.
+/// An instance never changes. Every method returns a new matrix that first does the additional
+/// transformation, and then the one of the original matrix. All angles are in degrees.
 /// </remarks>
 public sealed class DomMatrix : IEquatable<DomMatrix>
 {
@@ -22,10 +24,14 @@ public sealed class DomMatrix : IEquatable<DomMatrix>
     /// <summary>The matrix that does not change anything.</summary>
     public static DomMatrix Identity { get; } = new(1, 0, 0, 1, 0, 0);
 
-    /// <summary>The first value of the first column. In a plane, this is the horizontal size.</summary>
+    /// <summary>
+    /// The first value of the first column. In a plane, this is the horizontal size.
+    /// </summary>
     public double M11 => _values[0];
 
-    /// <summary>The second value of the first column. In a plane, this is the vertical skew.</summary>
+    /// <summary>
+    /// The second value of the first column. In a plane, this is the vertical skew.
+    /// </summary>
     public double M12 => _values[1];
 
     /// <summary>The third value of the first column.</summary>
@@ -34,10 +40,14 @@ public sealed class DomMatrix : IEquatable<DomMatrix>
     /// <summary>The fourth value of the first column.</summary>
     public double M14 => _values[3];
 
-    /// <summary>The first value of the second column. In a plane, this is the horizontal skew.</summary>
+    /// <summary>
+    /// The first value of the second column. In a plane, this is the horizontal skew.
+    /// </summary>
     public double M21 => _values[4];
 
-    /// <summary>The second value of the second column. In a plane, this is the vertical size.</summary>
+    /// <summary>
+    /// The second value of the second column. In a plane, this is the vertical size.
+    /// </summary>
     public double M22 => _values[5];
 
     /// <summary>The third value of the second column.</summary>
@@ -58,10 +68,14 @@ public sealed class DomMatrix : IEquatable<DomMatrix>
     /// <summary>The fourth value of the third column.</summary>
     public double M34 => _values[11];
 
-    /// <summary>The first value of the fourth column. In a plane, this is the horizontal movement.</summary>
+    /// <summary>
+    /// The first value of the fourth column. In a plane, this is the horizontal movement.
+    /// </summary>
     public double M41 => _values[12];
 
-    /// <summary>The second value of the fourth column. In a plane, this is the vertical movement.</summary>
+    /// <summary>
+    /// The second value of the fourth column. In a plane, this is the vertical movement.
+    /// </summary>
     public double M42 => _values[13];
 
     /// <summary>The third value of the fourth column.</summary>
@@ -70,13 +84,19 @@ public sealed class DomMatrix : IEquatable<DomMatrix>
     /// <summary>The fourth value of the fourth column.</summary>
     public double M44 => _values[15];
 
-    /// <summary>Whether the transformation stays in the plane. A matrix from 16 values always counts as one in space.</summary>
+    /// <summary>
+    /// Whether the transformation stays in the plane. A matrix from 16 values always counts as one
+    /// in space.
+    /// </summary>
     public bool Is2D { get; }
 
     /// <summary>Whether the matrix does not change anything.</summary>
     public bool IsIdentity => HasSameValues(Identity);
 
-    /// <summary>Creates a transformation in the plane from the values of <c>matrix()</c> in style sheets and in SVG.</summary>
+    /// <summary>
+    /// Creates a transformation in the plane from the values of <c>matrix()</c> in style sheets and
+    /// in SVG.
+    /// </summary>
     /// <param name="m11">The horizontal size.</param>
     /// <param name="m12">The vertical skew.</param>
     /// <param name="m21">The horizontal skew.</param>
@@ -91,7 +111,8 @@ public sealed class DomMatrix : IEquatable<DomMatrix>
 
     /// <summary>Creates a matrix from a list of values.</summary>
     /// <param name="values">
-    /// The 6 values of a transformation in the plane, or all 16 values with the first column at the start.
+    /// The 6 values of a transformation in the plane, or all 16 values with the first column at the
+    /// start.
     /// </param>
     /// <exception cref="ArgumentException">The list has another length.</exception>
     public DomMatrix(ReadOnlySpan<double> values)
@@ -213,7 +234,9 @@ public sealed class DomMatrix : IEquatable<DomMatrix>
         return Multiply(new(cosine, sine, -sine, cosine, 0, 0));
     }
 
-    /// <summary>Adds rotations around all axes. The one around the horizontal axis happens first.</summary>
+    /// <summary>
+    /// Adds rotations around all axes. The one around the horizontal axis happens first.
+    /// </summary>
     /// <param name="angleX">The angle around the horizontal axis.</param>
     /// <param name="angleY">The angle around the vertical axis.</param>
     /// <param name="angleZ">The angle in the plane.</param>
@@ -240,7 +263,10 @@ public sealed class DomMatrix : IEquatable<DomMatrix>
         return Rotate(Angles.ConvertToDegrees(Math.Atan2(y, x)));
     }
 
-    /// <summary>Adds a rotation around any axis through the origin. If all three values are 0, nothing changes.</summary>
+    /// <summary>
+    /// Adds a rotation around any axis through the origin. If all three values are 0, nothing
+    /// changes.
+    /// </summary>
     /// <param name="x">The horizontal part of the axis.</param>
     /// <param name="y">The vertical part of the axis.</param>
     /// <param name="z">The part of the axis from back to front.</param>
@@ -301,7 +327,9 @@ public sealed class DomMatrix : IEquatable<DomMatrix>
     }
 
     /// <summary>Calculates the opposite transformation.</summary>
-    /// <returns>The new matrix. If the opposite does not exist, all of its values are NaN.</returns>
+    /// <returns>
+    /// The new matrix. If the opposite does not exist, all of its values are NaN.
+    /// </returns>
     public DomMatrix Invert()
     {
         return Is2D
@@ -330,7 +358,9 @@ public sealed class DomMatrix : IEquatable<DomMatrix>
 
     /// <summary>Compares all values.</summary>
     /// <param name="other">The matrix to compare with.</param>
-    /// <returns>True if they are equal, and if both or none of the matrices are for the plane.</returns>
+    /// <returns>
+    /// True if they are equal, and if both or none of the matrices are for the plane.
+    /// </returns>
     public bool Equals(DomMatrix? other)
     {
         return other is not null && Is2D == other.Is2D && HasSameValues(other);
@@ -357,7 +387,9 @@ public sealed class DomMatrix : IEquatable<DomMatrix>
         return code.ToHashCode();
     }
 
-    /// <summary>Returns the form that style sheets use, for example <c>matrix(1, 0, 0, 1, 10, 20)</c>.</summary>
+    /// <summary>
+    /// Returns the form that style sheets use, for example <c>matrix(1, 0, 0, 1, 10, 20)</c>.
+    /// </summary>
     /// <returns>The text.</returns>
     public override string ToString()
     {

@@ -5,7 +5,8 @@
 
 namespace HyperText.Css.Syntax;
 
-// The stream keeps sets of kinds in the bits of a number, so there cannot be more than 64. The small type keeps tokens small.
+// The stream keeps sets of kinds in the bits of a number, so there cannot be more than 64. The
+// small type keeps tokens small.
 internal enum CssTokenKind : byte
 {
     Identifier,

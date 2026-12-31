@@ -40,7 +40,8 @@ public sealed class UserStyleSheetTests
         });
     }
 
-    // The quote contains the computed styles of the original, and the reader of the reply does not have this style sheet.
+    // The quote contains the computed styles of the original, and the reader of the reply does not
+    // have this style sheet.
     [Fact]
     public Task QuoteLacksRulesOfSheet()
     {

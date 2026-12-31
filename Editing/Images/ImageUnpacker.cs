@@ -4,7 +4,8 @@ using HyperText.Painting.Images;
 
 namespace HyperText.Editing.Images;
 
-// Puts the files of a message into a copy of its content. Outside of the message, their addresses do not lead anywhere.
+// Puts the files of a message into a copy of its content. Outside of the message, their URIs do not
+// lead anywhere.
 internal sealed class ImageUnpacker
 {
     private readonly ImageStore _images;
@@ -20,13 +21,13 @@ internal sealed class ImageUnpacker
 
     public void Unpack(ContainerNode content)
     {
-        ImageAddresses.Replace(content, FindAddress);
+        ImageUris.Replace(content, FindUri);
     }
 
     // The result is null for a picture from the internet, and for one that is too large.
-    private string? FindAddress(string address)
+    private string? FindUri(string uri)
     {
-        if (_images.FindFile(address) is not { } file || ImageFileType.Find(file.Span) is not { } type)
+        if (_images.FindFile(uri) is not { } file || ImageFileType.Find(file.Span) is not { } type)
         {
             return null;
         }

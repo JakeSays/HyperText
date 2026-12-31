@@ -4,7 +4,8 @@ using Avalonia.Controls;
 
 namespace HyperText.Controls.Accessibility;
 
-// The container for the invisible controls inside of the message. It only exists while a screen reader or a similar program is active.
+// The container for the invisible controls inside of the message. It only exists while a screen
+// reader or a similar program is active.
 internal sealed class PeerLayer : Control
 {
     public PeerLayer()

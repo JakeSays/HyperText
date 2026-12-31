@@ -4,7 +4,8 @@ using HyperText.Style;
 
 namespace HyperText.Layout.Lists;
 
-// Everything that an element does to one counter: the properties "counter-reset", "counter-increment" and "counter-set".
+// Everything that an element does to one counter: the properties "counter-reset",
+// "counter-increment" and "counter-set".
 internal sealed class CounterChange
 {
     // The name of the counter that all list items have by default
@@ -67,7 +68,8 @@ internal sealed class CounterChange
         return (int)long.Clamp((long)first + second, int.MinValue, int.MaxValue);
     }
 
-    // Changes the number of a counter. As the standard demands, a step that leaves the range of integers does not have any effect.
+    // Changes the number of a counter. As the standard demands, a step that leaves the range of
+    // integers does not have any effect.
     public static int Step(int number, int increment)
     {
         var result = (long)number + increment;
@@ -76,7 +78,8 @@ internal sealed class CounterChange
             : (int)result;
     }
 
-    // The result of a calculation can have decimal places, but a counter only has whole numbers. A half becomes the next larger number.
+    // The result of a calculation can have decimal places, but a counter only has whole numbers. A
+    // half becomes the next larger number.
     public static int Round(double number)
     {
         const double Half = 0.5;

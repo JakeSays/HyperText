@@ -2,7 +2,8 @@ using System.Collections.Generic;
 
 namespace HyperText.CodeGenerator;
 
-// Reads the keywords of SVG. A line looks like "SvgEdgeMode | SVGFEGaussianBlurElement.edgeMode=none | … | duplicate wrap none".
+// Reads the keywords of SVG. A line looks like "SvgEdgeMode |
+// SVGFEGaussianBlurElement.edgeMode=none | … | duplicate wrap none".
 internal static class SvgKeywordReader
 {
     private const int FieldCount = 4;

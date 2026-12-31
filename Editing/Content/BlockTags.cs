@@ -2,7 +2,8 @@ using HyperText.Dom;
 
 namespace HyperText.Editing.Content;
 
-// Tells blocks and parts of a line apart by their names. This is for content that does not have styles yet.
+// Distinguishes blocks from parts of a line by their names. This is for content that does not have
+// styles yet.
 internal static class BlockTags
 {
     public static bool IsBlock(Element element)

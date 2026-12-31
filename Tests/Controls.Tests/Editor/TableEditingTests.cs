@@ -6,7 +6,8 @@ using Xunit;
 
 namespace HyperText.Controls.Tests.Editor;
 
-// Changing the widths of columns and selecting cells with the mouse. In most tests, each cell is 100 px wide and 40 px high.
+// Changing the widths of columns and selecting cells with the mouse. In most tests, each cell is
+// 100 px wide and 40 px high.
 public sealed class TableEditingTests
 {
     // The margin of the message around the table
@@ -167,7 +168,8 @@ public sealed class TableEditingTests
         });
     }
 
-    // The selection starts at the caret of a new message, which begins with the table. The last cell is selected as a whole.
+    // The selection starts at the caret of a new message, which begins with the table. The last
+    // cell is selected as a whole.
     [Fact]
     public Task MergesCellsSelectedWithKeys()
     {

@@ -1,5 +1,6 @@
-# The C# class for interfaces and dictionaries whose name differs. The classes of the elements are in the file
-# ElementClasses.txt. The prefix "HTML" disappears without an entry here, and "Init" at the end becomes "Options".
+# The C# class for interfaces and dictionaries whose name differs. The classes of the elements are
+# in the file ElementClasses.txt. The prefix "HTML" disappears without an entry here, and "Init" at
+# the end becomes "Options".
 AbstractRange AbstractDomRange
 AddEventListenerOptions EventListenerOptions
 Attr AttributeNode

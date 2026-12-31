@@ -25,8 +25,9 @@ internal sealed class CaretMover
         _finder = finder;
     }
 
-    // The new place of the caret. If the user moves up and down several times, the horizontal place stays the same, also after a short
-    // line. It is null at the beginning. The height is that of the visible part.
+    // The new place of the caret. If the user moves up and down several times, the horizontal place
+    // stays the same, also after a short line. It is null at the beginning. The height is that of
+    // the visible part.
     public CaretPosition Move(CaretPosition caret, CaretMovement movement, LayoutUnit visibleHeight, ref LayoutUnit? horizontalPlace)
     {
         if (movement is CaretMovement.LineUp or CaretMovement.LineDown or CaretMovement.PageUp or CaretMovement.PageDown)
@@ -179,8 +180,8 @@ internal sealed class CaretMover
             : new CaretPosition(FindEnd(neighbor, !isForward));
     }
 
-    // Looks at the middle of each line below or above, because the closest one can be beside the current line, for example in another
-    // cell of a table.
+    // Looks at the middle of each line below or above, because the closest one can be beside the
+    // current line, for example in another cell of a table.
     private CaretPosition MoveLine(CaretPosition caret, CaretPlace place, LayoutUnit horizontalPlace, bool isDown)
     {
         var current = GetMiddle(place.LineRect);

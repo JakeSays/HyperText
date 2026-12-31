@@ -154,7 +154,8 @@ public sealed class DateFieldTests
         });
     }
 
-    // The field displays the seconds because of its value, so they must stay when the user changes them to zero.
+    // The field displays the seconds because of its value, so they must stay when the user changes
+    // them to zero.
     [Fact]
     public Task SecondsStay()
     {

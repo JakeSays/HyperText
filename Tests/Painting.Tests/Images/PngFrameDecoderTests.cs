@@ -1,4 +1,5 @@
 using System.Linq;
+using HyperText.Layout.Images;
 using HyperText.Painting.Images;
 using SkiaSharp;
 using Xunit;
@@ -155,7 +156,7 @@ public sealed class PngFrameDecoderTests
 
     private static PngFrameDecoder? Read(byte[] file)
     {
-        return PngAnimationReader.Read(file, SKEncodedOrigin.TopLeft);
+        return PngAnimationReader.Read(file, PixelOrigin.TopLeft);
     }
 
     private static void Play(byte[] file)

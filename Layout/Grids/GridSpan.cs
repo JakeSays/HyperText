@@ -7,8 +7,8 @@ using System;
 
 namespace HyperText.Layout.Grids;
 
-// The rows or the columns that something in a grid covers. The numbers are those of lines and start at zero, in contrast to the numbers
-// in a style sheet.
+// The rows or the columns that something in a grid covers. The numbers are those of lines and start
+// at zero, in contrast to the numbers in a style sheet.
 internal readonly struct GridSpan : IEquatable<GridSpan>
 {
     // The largest number of rows and of columns. It is that of Chromium.
@@ -68,7 +68,8 @@ internal readonly struct GridSpan : IEquatable<GridSpan>
         return CreateFinal(int.Max(Start, start), int.Min(End, end));
     }
 
-    // The same place if the lines count from the other end. The argument is the number of the last line.
+    // The same place if the lines count from the other end. The argument is the number of the last
+    // line.
     public GridSpan Reverse(int lastLine)
     {
         return CreateFinal(lastLine - End, lastLine - Start);

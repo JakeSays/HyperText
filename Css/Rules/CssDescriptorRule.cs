@@ -4,8 +4,8 @@ using HyperText.Css.Values;
 
 namespace HyperText.Css.Rules;
 
-// A rule that describes something other than elements: "@font-face", "@font-palette-values", "@counter-style" or
-// "@view-transition".
+// A rule that describes something other than elements: "@font-face", "@font-palette-values",
+// "@counter-style" or "@view-transition".
 internal sealed class CssDescriptorRule : CssRule
 {
     public CssRuleKind Kind { get; }

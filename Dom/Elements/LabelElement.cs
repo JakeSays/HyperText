@@ -8,8 +8,8 @@ public sealed partial class LabelElement
     public FormElement? Form => (Control as FormFieldElement)?.Form;
 
     /// <summary>
-    /// The element that the label belongs to, or null. If the <c>for</c> attribute is missing, this is the first form field
-    /// inside of the label.
+    /// The element that the label belongs to, or null. If the <c>for</c> attribute is missing, this
+    /// is the first form field inside of the label.
     /// </summary>
     public HtmlElement? Control
     {

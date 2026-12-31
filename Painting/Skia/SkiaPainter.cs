@@ -1,10 +1,12 @@
 using System;
 using System.Collections.Generic;
 using System.Numerics;
+using HyperText.Fonts;
+using HyperText.Fonts.Glyphs;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Paths;
 using HyperText.Layout.Text;
 using HyperText.Painting.Display;
-using HyperText.Painting.Fonts;
-using HyperText.Painting.Geometry;
 using SkiaSharp;
 
 namespace HyperText.Painting.Skia;
@@ -25,7 +27,8 @@ internal sealed class SkiaPainter : IDisposable
     // Whether the canvas has the pixels of a screen. Skia can still enlarge everything else.
     private readonly bool _hasPixels;
 
-    // Whether the soft edges of letters need a correction, as on a screen. A PDF file has their outlines instead of their pixels.
+    // Whether the soft edges of letters need a correction, as on a screen. A PDF file has their
+    // outlines instead of their pixels.
     private readonly bool _adjustsText;
 
     // For each open save step, whether it is a layer
@@ -42,7 +45,8 @@ internal sealed class SkiaPainter : IDisposable
         _textContrast = new TextContrast(_colorSpace);
     }
 
-    // Draws the visible steps for the screen. After this, the state of the canvas is the same as before.
+    // Draws the visible steps for the screen. After this, the state of the canvas is the same as
+    // before.
     public static void Draw(SKCanvas canvas, DisplayList list)
     {
         using var painter = new SkiaPainter(canvas, null, true, true);
@@ -56,7 +60,8 @@ internal sealed class SkiaPainter : IDisposable
         painter.Draw(list);
     }
 
-    // The same for paper. The fonts are those of a PDF file, or null if the canvas has the pixels for a printer.
+    // The same for paper. The fonts are those of a PDF file, or null if the canvas has the pixels
+    // for a printer.
     public static void DrawForPaper(SKCanvas canvas, DisplayList list, PdfFonts? pdfFonts = null)
     {
         using var painter = new SkiaPainter(canvas, pdfFonts, false, false);
@@ -165,9 +170,9 @@ internal sealed class SkiaPainter : IDisposable
         }
 
         var area = link.Area.ToSkia();
-        using var address = link.IsInner
-            ? _canvas.DrawLinkDestinationAnnotation(area, link.Address)
-            : _canvas.DrawUrlAnnotation(area, link.Address);
+        using var uri = link.IsInner
+            ? _canvas.DrawLinkDestinationAnnotation(area, link.Uri)
+            : _canvas.DrawUrlAnnotation(area, link.Uri);
     }
 
     private void DrawShape(DrawingStep step)
@@ -242,7 +247,8 @@ internal sealed class SkiaPainter : IDisposable
         _canvas.DrawRoundRect(roundRect, _paint);
     }
 
-    // With dashes, the start of the line matters. It is at the left end of the upper edge, as in Chromium.
+    // With dashes, the start of the line matters. It is at the left end of the upper edge, as in
+    // Chromium.
     private void DrawOutline(RoundedRect shape)
     {
         const uint StartOfUpperEdge = 0;
@@ -292,9 +298,9 @@ internal sealed class SkiaPainter : IDisposable
             PrepareFill(step.Fill, default, step.Opacity);
             if (_adjustsText && OperatingSystem.IsLinux() && _openLayerCount == 0 && !IsLarge(step.Glyphs.Font))
             {
-                // The line with a width of zero does not change the letters, but Skia then creates their pictures itself instead of
-                // leaving it to FreeType. Chrome has the same filter for the colored edges. Layers and large letters do not have such
-                // edges.
+                // The line with a width of zero does not change the letters, but Skia then creates
+                // their pictures itself instead of leaving it to FreeType. Chrome has the same
+                // filter for the colored edges. Layers and large letters do not have such edges.
                 _paint.Style = SKPaintStyle.StrokeAndFill;
                 _paint.StrokeWidth = 0;
             }

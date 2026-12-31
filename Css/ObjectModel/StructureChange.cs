@@ -2,7 +2,8 @@ using HyperText.Css.Rules;
 
 namespace HyperText.Css.ObjectModel;
 
-// Rules of one container that disappear, and new ones at the same place. All other rules of the style sheet stay.
+// Rules of one container that disappear, and new ones at the same place. All other rules of the
+// style sheet stay.
 internal readonly struct StructureChange
 {
     // The rule around the changed ones before the change, or null for the style sheet itself

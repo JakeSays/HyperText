@@ -10,7 +10,8 @@ using HyperText.Css.Syntax;
 
 namespace HyperText.Css.Conditions;
 
-// Media queries with commas between them. One of them has to be true, and an empty list is always true.
+// Media queries with commas between them. One of them has to be true, and an empty list is always
+// true.
 internal sealed class CssMediaQueryList
 {
     public static readonly CssMediaQueryList Empty = new([]);

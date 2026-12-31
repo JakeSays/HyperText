@@ -4,8 +4,8 @@ using HyperText.Dom;
 
 namespace HyperText.Editing.History;
 
-// Runs changes of a document, and can reverse and repeat them. The steps keep the nodes themselves, so a document has only one
-// history.
+// Runs changes of a document, and can reverse and repeat them. The steps keep the nodes themselves,
+// so a document has only one history.
 internal sealed class EditHistory : IDisposable
 {
     // Usual for a long message with a lot of typing. Images stay outside of the document.
@@ -23,10 +23,12 @@ internal sealed class EditHistory : IDisposable
     private readonly List<EditStep> _steps = [];
     private int _position;
 
-    // The position at which the host saved the message, or -1 if the user cannot go back there anymore.
+    // The position at which the host saved the message, or -1 if the user cannot go back there
+    // anymore.
     private int _savedPosition;
 
-    // Changes that never become a part of the history, for example a text that the user has not confirmed yet
+    // Changes that never become a part of the history, for example a text that the user has not
+    // confirmed yet
     private EditStep? _provisionalStep;
 
     private long _size;
@@ -60,7 +62,8 @@ internal sealed class EditHistory : IDisposable
         _document.RemoveObserver(_recorder);
     }
 
-    // Runs an action as one step. If it fails, the document is the same as before. An action inside of another one belongs to it.
+    // Runs an action as one step. If it fails, the document is the same as before. An action inside
+    // of another one belongs to it.
     public void Run(EditStepKind kind, Action action)
     {
         if (_depth > 0)
@@ -77,7 +80,8 @@ internal sealed class EditHistory : IDisposable
         }
     }
 
-    // Runs an action whose changes stay until the next action or the next step. They replace the previous ones of this kind.
+    // Runs an action whose changes stay until the next action or the next step. They replace the
+    // previous ones of this kind.
     public void RunProvisionally(Action action)
     {
         RemoveProvisionalChanges();

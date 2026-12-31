@@ -2,7 +2,8 @@ using HyperText.Layout.Geometry;
 
 namespace HyperText.Layout.Fragmentation;
 
-// Which part of a box a fragment is. Boxes that cannot break are always complete and do not have this information.
+// Which part of a box a fragment is. Boxes that cannot break are always complete and do not have
+// this information.
 internal sealed class FragmentPart
 {
     // Where the part before this one ended, or null if this is the first part

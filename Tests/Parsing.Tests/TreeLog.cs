@@ -55,9 +55,9 @@ internal sealed class TreeLog
 
     private void AddElement(Element element, int depth)
     {
-        AddLine(depth, $"<{GetPrefix(element.Name.Namespace, element.Name.NamespaceAddress)}{element.Name.LocalName}>");
+        AddLine(depth, $"<{GetPrefix(element.Name.Namespace, element.Name.NamespaceUri)}{element.Name.LocalName}>");
         var attributes = element.Attributes.Entries
-            .Select(entry => $"{GetPrefix(entry.Name.Namespace, entry.Name.NamespaceAddress)}{entry.Name.LocalName}=\"{entry.Value}\"")
+            .Select(entry => $"{GetPrefix(entry.Name.Namespace, entry.Name.NamespaceUri)}{entry.Name.LocalName}=\"{entry.Value}\"")
             .Order(StringComparer.Ordinal);
         foreach (var attribute in attributes)
         {
@@ -92,7 +92,7 @@ internal sealed class TreeLog
             : $"<!DOCTYPE {doctype.Name}>";
     }
 
-    private static string GetPrefix(MarkupNamespace markupNamespace, string? address)
+    private static string GetPrefix(MarkupNamespace markupNamespace, string? uri)
     {
         switch (markupNamespace)
         {
@@ -110,7 +110,7 @@ internal sealed class TreeLog
             case MarkupNamespace.Xmlns:
                 return "xmlns ";
             case MarkupNamespace.Other:
-                return $"{{{address}}} ";
+                return $"{{{uri}}} ";
             default:
                 throw new ArgumentOutOfRangeException(nameof(markupNamespace), markupNamespace, "The namespace is unknown.");
         }

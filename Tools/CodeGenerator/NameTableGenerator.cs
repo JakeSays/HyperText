@@ -2,7 +2,8 @@ using System.Collections.Generic;
 
 namespace HyperText.CodeGenerator;
 
-// Generates the C# files for one table: the enum, if the table has one, and the class with the name objects.
+// Generates the C# files for one table: the enum, if the table has one, and the class with the name
+// objects.
 internal sealed class NameTableGenerator
 {
     private const string OutputDirectory = "Dom/Generated";
@@ -22,15 +23,15 @@ internal sealed class NameTableGenerator
         AppendOrigin(source);
         source.AppendLine("namespace HyperText.Dom;");
         source.AppendEmptyLine();
-        source.AppendLine($"/// <summary>The {_table.EnumParameter}s that HTML defines, for code that switches on them.</summary>");
+        source.AppendSummary($"The {_table.EnumParameter}s that HTML defines, for code that switches on them.");
         source.AppendLine($"public enum {enumType}");
         source.OpenBlock();
-        source.AppendLine($"/// <summary>Any other {_table.EnumParameter}.</summary>");
+        source.AppendSummary($"Any other {_table.EnumParameter}.");
         source.AppendLine("Unknown,");
         foreach (var definition in _definitions)
         {
             source.AppendEmptyLine();
-            source.AppendLine($"/// <summary>The <c>{definition.Name}</c> {_table.EnumParameter}.</summary>");
+            source.AppendSummary($"The <c>{definition.Name}</c> {_table.EnumParameter}.");
             source.AppendLine($"{definition.Identifier},");
         }
 
@@ -70,7 +71,7 @@ internal sealed class NameTableGenerator
 
     private void AppendOrigin(SourceBuilder source)
     {
-        source.AppendLine($"// CodeGenerator produced this file from {_table.DefinitionFile}. Change that file and run the tool again.");
+        source.AppendComment($"CodeGenerator produced this file from {_table.DefinitionFile}. Change that file and run the tool again.");
         source.AppendEmptyLine();
     }
 

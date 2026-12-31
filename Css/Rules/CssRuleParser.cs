@@ -11,10 +11,11 @@ using HyperText.Css.Syntax;
 
 namespace HyperText.Css.Rules;
 
-// Reads style sheets. An error only affects the rule or the declaration that contains it, and the parser continues after that.
+// Reads style sheets. An error only affects the rule or the declaration that contains it, and the
+// parser continues after that.
 //
-// The other files contain the content of blocks ("Blocks"), rules that contain other rules ("Groups") and all other rules
-// ("Definitions").
+// The other files contain the content of blocks ("Blocks"), rules that contain other rules
+// ("Groups") and all other rules ("Definitions").
 internal sealed partial class CssRuleParser
 {
     // The rules that are possible at certain places. Each kind has one bit.
@@ -45,10 +46,12 @@ internal sealed partial class CssRuleParser
     private readonly CssDescriptorParser _descriptors;
     private readonly CssValueReader _values;
 
-    // Receives all declarations with their places, in the order of the text, or null if nobody needs them
+    // Receives all declarations with their places, in the order of the text, or null if nobody
+    // needs them
     private readonly List<CssDeclarationSource>? _sources;
 
-    // The namespaces are those that the text can already use. A rule "@namespace" in the text adds another one to them.
+    // The namespaces are those that the text can already use. A rule "@namespace" in the text adds
+    // another one to them.
     public CssRuleParser(string text, CssParserContext context, List<CssDeclarationSource>? sources = null, CssNamespaces? namespaces = null)
     {
         _sources = sources;
@@ -65,7 +68,7 @@ internal sealed partial class CssRuleParser
     {
         // Old pages have "<!--" and "-->" around the text of a "<style>" element.
         var rules = ReadRules(TopLevelRules, CssNestingKind.None, true);
-        return new CssStyleSheet(rules, _namespaces, _text, _context.BaseAddress);
+        return new CssStyleSheet(rules, _namespaces, _text, _context.BaseUri);
     }
 
     // Reads the text of the attribute "style".
@@ -121,8 +124,8 @@ internal sealed partial class CssRuleParser
         return rules.DrainToImmutable();
     }
 
-    // The rule "@import" must be at the start, then "@namespace", and then all others. Only the order of layers can be defined
-    // before that.
+    // The rule "@import" must be at the start, then "@namespace", and then all others. Only the
+    // order of layers can be defined before that.
     private static ulong RestrictOrder(ulong allowedRules, CssRule rule, ref bool hasSeenImport)
     {
         switch (rule)
@@ -257,7 +260,8 @@ internal sealed partial class CssRuleParser
         return false;
     }
 
-    // Skips the semicolon after a rule that does not have a block. If something else is there, the whole rule is skipped.
+    // Skips the semicolon after a rule that does not have a block. If something else is there, the
+    // whole rule is skipped.
     private bool SkipEndOfRule()
     {
         _stream.SkipWhiteSpace();

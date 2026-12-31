@@ -13,19 +13,19 @@ internal static class CleanedMessage
 {
     public const float UsualWidth = 800;
 
-    public static string Clean(string markup, float width = UsualWidth, string? address = null)
+    public static string Clean(string markup, float width = UsualWidth, string? uri = null)
     {
-        return Create(markup, width, address).InnerHtml;
+        return Create(markup, width, uri).InnerHtml;
     }
 
-    public static DocumentFragment Create(string markup, float width = UsualWidth, string? address = null, bool isDraft = false)
+    public static DocumentFragment Create(string markup, float width = UsualWidth, string? uri = null, bool isDraft = false)
     {
         const float WindowHeight = 600;
         var cancellationToken = TestContext.Current.CancellationToken;
         var document = new HtmlParser(new HtmlParserOptions()).ParseDocument(markup, cancellationToken).Document;
-        if (address is not null)
+        if (uri is not null)
         {
-            document.Address = address;
+            document.Uri = uri;
         }
 
         var media = new MediaEnvironment(width, WindowHeight);

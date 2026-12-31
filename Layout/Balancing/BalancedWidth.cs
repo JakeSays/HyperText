@@ -11,8 +11,9 @@ using HyperText.Layout.Inline;
 
 namespace HyperText.Layout.Balancing;
 
-// Finds the smallest width with which a paragraph still has the same number of lines. The lines then have about the same length. This is the way for
-// content that the other algorithm does not support, such as a line that is too long for the available width.
+// Finds the smallest width with which a paragraph still has the same number of lines. The lines
+// then have about the same length. This is the way for content that the other algorithm does not
+// support, such as a line that is too long for the available width.
 internal sealed class BalancedWidth
 {
     private readonly InlineContent _content;
@@ -29,7 +30,8 @@ internal sealed class BalancedWidth
         _space = space;
     }
 
-    // Returns null if the paragraph has a single line or too many of them, or if this is not possible.
+    // Returns null if the paragraph has a single line or too many of them, or if this is not
+    // possible.
     public static LayoutUnit? Find(InlineContent content, ConstraintSpace space, LayoutUnit availableWidth)
     {
         return new BalancedWidth(content, space).Find(availableWidth);
@@ -93,7 +95,8 @@ internal sealed class BalancedWidth
             : (int)Math.Min(((long)_content.Text.Length + characterCount - 1) / characterCount, int.MaxValue);
     }
 
-    // Returns true if the text up to the given end has at most this number of lines, or null if the content is not suitable.
+    // Returns true if the text up to the given end has at most this number of lines, or null if the
+    // content is not suitable.
     private bool? CreateLines(LayoutUnit width, int maximumCount, LineContinuation? end)
     {
         _lineCount = 0;

@@ -12,7 +12,8 @@ using HyperText.Style;
 
 namespace HyperText.Layout.Grids;
 
-// A child of a grid during the layout. The items of a subgrid can also belong to the layout of the grid around it.
+// A child of a grid during the layout. The items of a subgrid can also belong to the layout of the
+// grid around it.
 internal sealed class GridItem
 {
     private readonly ItemAxis _columns;
@@ -123,7 +124,8 @@ internal sealed class GridItem
         }
     }
 
-    // The tracks that the subgrid uses, in its own direction. The span is automatic for tracks of its own.
+    // The tracks that the subgrid uses, in its own direction. The span is automatic for tracks of
+    // its own.
     public GridArea GetSubgridArea()
     {
         var columns = _columns.IsSubgridded

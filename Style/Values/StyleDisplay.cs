@@ -4,7 +4,8 @@ using HyperText.Css.Values;
 
 namespace HyperText.Style.Values;
 
-// The property "display" with its two sides: the role of the box in the layout around it, and the arrangement of its content.
+// The property "display" with its two sides: the role of the box in the layout around it, and the
+// arrangement of its content.
 internal readonly struct StyleDisplay : IEquatable<StyleDisplay>
 {
     public static readonly StyleDisplay None = new(CssValueKeyword.None, CssValueKeyword.None);
@@ -14,10 +15,12 @@ internal readonly struct StyleDisplay : IEquatable<StyleDisplay>
     public static readonly StyleDisplay Inline = new(CssValueKeyword.Inline, CssValueKeyword.Flow);
     public static readonly StyleDisplay InlineBlock = new(CssValueKeyword.Inline, CssValueKeyword.FlowRoot);
 
-    // The words "block" and "inline", "none", "contents", or the name of a part of a table or of ruby text.
+    // The words "block" and "inline", "none", "contents", or the name of a part of a table or of
+    // ruby text.
     public CssValueKeyword Outside { get; }
 
-    // "flow", "flow-root", "table", "flex", "grid", "math", "ruby" or "-webkit-box". For the parts of a table, this is "flow".
+    // "flow", "flow-root", "table", "flex", "grid", "math", "ruby" or "-webkit-box". For the parts
+    // of a table, this is "flow".
     public CssValueKeyword Inside { get; }
 
     // Whether the box has a marker.

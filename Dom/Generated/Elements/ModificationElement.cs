@@ -1,14 +1,17 @@
-// CodeGenerator produced this file from html.idl and ElementClasses.txt. Change them and run the tool again.
+// CodeGenerator produced this file from html.idl and ElementClasses.txt. Change them and run the
+// tool again.
 
 namespace HyperText.Dom.Elements;
 
 /// <summary>Text that was inserted or deleted.</summary>
 public sealed partial class ModificationElement : HtmlElement
 {
-    /// <summary>The absolute address from the <c>cite</c> attribute, or its text if that is not an address.</summary>
+    /// <summary>
+    /// The absolute URI from the <c>cite</c> attribute, or its text if that is not a URI.
+    /// </summary>
     public string Cite
     {
-        get => GetAddress(HtmlAttribute.Cite);
+        get => GetUri(HtmlAttribute.Cite);
         set => SetAttribute(HtmlAttribute.Cite, value);
     }
 

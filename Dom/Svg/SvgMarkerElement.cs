@@ -8,7 +8,9 @@ public sealed partial class SvgMarkerElement
     private const string AutoKeyword = "auto";
     private const string AutoStartReverseKeyword = "auto-start-reverse";
 
-    /// <summary>The <c>orient</c> attribute, which is a keyword or an angle, or an empty string.</summary>
+    /// <summary>
+    /// The <c>orient</c> attribute, which is a keyword or an angle, or an empty string.
+    /// </summary>
     public string Orientation
     {
         get => GetText(OrientationAttribute);
@@ -16,7 +18,8 @@ public sealed partial class SvgMarkerElement
     }
 
     /// <summary>
-    /// The direction from the <c>orient</c> attribute. If this is missing or not valid, the marker has a fixed angle of 0.
+    /// The direction from the <c>orient</c> attribute. If this is missing or not valid, the marker
+    /// has a fixed angle of 0.
     /// </summary>
     public SvgMarkerOrientation OrientationKind
     {
@@ -35,7 +38,9 @@ public sealed partial class SvgMarkerElement
         };
     }
 
-    /// <summary>The angle from the <c>orient</c> attribute. If this is something else, the value is 0.</summary>
+    /// <summary>
+    /// The angle from the <c>orient</c> attribute. If this is something else, the value is 0.
+    /// </summary>
     public SvgAngle OrientationAngle
     {
         get => SvgAngle.Parse(Orientation) ?? default;

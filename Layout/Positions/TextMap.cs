@@ -19,8 +19,9 @@ internal sealed class TextMap
         Units = units;
     }
 
-    // The origin of a place between two characters. If something else is between them in the document, the preference decides. The
-    // result is null if the characters beside the place are not in the document.
+    // The origin of a place between two characters. If something else is between them in the
+    // document, the preference decides. The result is null if the characters beside the place are
+    // not in the document.
     public DomPosition? FindPosition(int textOffset, bool prefersPrevious)
     {
         TextMapUnit? found = null;
@@ -44,8 +45,8 @@ internal sealed class TextMap
         return CreatePosition(unit.Node, offset);
     }
 
-    // The place of a position in the layout. The units are those of the node with the position. The offset in an element is that
-    // of an imaginary character.
+    // The place of a position in the layout. The units are those of the node with the position. The
+    // offset in an element is that of an imaginary character.
     public int FindTextOffset(int firstUnit, int unitCount, int nodeOffset)
     {
         for (var i = firstUnit; i < firstUnit + unitCount; i++)

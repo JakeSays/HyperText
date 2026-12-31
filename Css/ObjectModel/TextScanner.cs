@@ -39,7 +39,8 @@ internal static class TextScanner
         return FindSpaceEnd(text, range.Start) >= range.End;
     }
 
-    // The start of the first token in the range. White space and comments do not count. If there is nothing else, the result is the end of the last comment.
+    // The start of the first token in the range. White space and comments do not count. If there is
+    // nothing else, the result is the end of the last comment.
     public static int FindContentStart(string text, CssSourceRange range, out bool hasContent)
     {
         var tokenizer = new CssTokenizer(text, range.Start);

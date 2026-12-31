@@ -13,7 +13,8 @@ namespace HyperText.Css.Tests;
 
 public sealed class CssTokenStreamTests
 {
-    // Each case is the text, the marks and the expected tokens. When the stream is at "<", it goes back to "^" once.
+    // Each case is the text, the marks and the expected tokens. When the stream is at "<", it goes
+    // back to "^" once.
     public static readonly TheoryData<string, string, string> RestoreCases = new()
     {
         { "x y z", "^ <  ", "x x y z" },

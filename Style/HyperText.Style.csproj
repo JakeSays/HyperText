@@ -5,7 +5,8 @@
         <ProjectReference Include="../Parsing/HyperText.Parsing.csproj" />
     </ItemGroup>
 
-    <!-- The default style sheets. A resource works with Native AOT, and needs no file beside the application. -->
+    <!-- The default style sheets. A resource works with Native AOT, and needs no file beside the
+         application. -->
     <ItemGroup>
         <EmbeddedResource Include="Resources/*.css" LogicalName="%(Filename)%(Extension)" />
     </ItemGroup>
@@ -14,6 +15,8 @@
         <InternalsVisibleTo Include="HyperText.Style.Tests" />
         <InternalsVisibleTo Include="HyperText.Layout" />
         <InternalsVisibleTo Include="HyperText.Layout.Tests" />
+        <InternalsVisibleTo Include="HyperText.Fonts" />
+        <InternalsVisibleTo Include="HyperText.Fonts.Tests" />
         <InternalsVisibleTo Include="HyperText.Painting" />
         <InternalsVisibleTo Include="HyperText.Painting.Tests" />
         <InternalsVisibleTo Include="HyperText.Controls" />

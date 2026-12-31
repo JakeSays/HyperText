@@ -1,6 +1,7 @@
 namespace HyperText.Layout.Text;
 
-// The classes of characters for the property "text-autospace". See https://unicode.org/reports/tr59/.
+// The classes of characters for the property "text-autospace". See
+// https://unicode.org/reports/tr59/.
 internal enum SpacingKind : byte
 {
     // The character never gets a space.

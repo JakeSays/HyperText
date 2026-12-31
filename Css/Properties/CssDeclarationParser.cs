@@ -11,7 +11,8 @@ using HyperText.Css.Values;
 
 namespace HyperText.Css.Properties;
 
-// Reads declarations of properties. The descriptors of rules such as "@font-face" have a parser of their own.
+// Reads declarations of properties. The descriptors of rules such as "@font-face" have a parser of
+// their own.
 internal sealed class CssDeclarationParser
 {
     private readonly CssTokenStream _stream;
@@ -25,8 +26,8 @@ internal sealed class CssDeclarationParser
         _shorthands = new CssShorthandReader(stream, _values);
     }
 
-    // The next token is the name of the property. If the result is false, the output is the same as before, and the stream can
-    // be anywhere in the declaration.
+    // The next token is the name of the property. If the result is false, the output is the same as
+    // before, and the stream can be anywhere in the declaration.
     public bool Read(CssRuleKind rule, List<CssDeclaration> output)
     {
         var name = _stream.ReadAndSkipWhiteSpace().Text;
@@ -220,7 +221,8 @@ internal sealed class CssDeclarationParser
         }
     }
 
-    // Reads a value with "var()" or a similar function. Whether the rest of it is valid is only known for a certain element.
+    // Reads a value with "var()" or a similar function. Whether the rest of it is valid is only
+    // known for a certain element.
     private bool ReadReference(CssPropertyId property, List<CssDeclaration> output)
     {
         const CssUnparsedOptions Options = CssUnparsedOptions.RequiresReference

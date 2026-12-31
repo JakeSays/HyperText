@@ -1,5 +1,5 @@
 using System.Numerics;
-using HyperText.Painting.Geometry;
+using HyperText.Layout.Geometry;
 
 namespace HyperText.Painting.Display;
 

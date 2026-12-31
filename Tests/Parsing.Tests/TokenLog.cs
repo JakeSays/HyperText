@@ -6,13 +6,15 @@ using HyperText.Dom;
 
 namespace HyperText.Parsing.Tests;
 
-// Describes tokens as text, one line for each, so that expected and actual tokens can be compared and read.
+// Describes tokens as text, one line for each, so that expected and actual tokens can be compared
+// and read.
 internal sealed class TokenLog
 {
     private readonly List<string> _lines = [];
     private readonly StringBuilder _text = new();
 
-    // Reads tokens the way the tree builder would for simple markup, where the start tag alone decides the state.
+    // Reads tokens the way the tree builder would for simple markup, where the start tag alone
+    // decides the state.
     public static string Read(string markup)
     {
         var tokenizer = new HtmlTokenizer(markup);

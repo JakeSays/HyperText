@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Collections.Immutable;
+using HyperText.Layout.Decorations;
 using HyperText.Layout.Formulas;
 using HyperText.Layout.Geometry;
 using HyperText.Layout.Text;
@@ -8,8 +9,8 @@ using HyperText.Style;
 
 namespace HyperText.Layout.Tests;
 
-// The sizes of the font Ahem, which the tests of browsers use: each character is a square with the height of the font. The
-// results are the same as those of Chrome with this font.
+// The sizes of the font Ahem, which the tests of browsers use: each character is a square with the
+// height of the font. The results are the same as those of Chrome with this font.
 internal sealed class AhemFontProvider : FontProvider
 {
     private const float AscentRatio = 0.8f;
@@ -63,7 +64,7 @@ internal sealed class AhemFontProvider : FontProvider
     }
 
     // Each letter fills its square. The letter "p" only has the part below the baseline.
-    public override LogicalRect FindInk(ShapedText text)
+    public override PaintRect FindInkBounds(ShapedText text)
     {
         var left = float.MaxValue;
         var right = float.MinValue;
@@ -78,7 +79,8 @@ internal sealed class AhemFontProvider : FontProvider
                 var advance = glyph.Advance / (float)ShapedText.AdvancePartsPerPixel;
                 if (advance > 0 && glyph.Index is not ' ' and not '\u00A0')
                 {
-                    // The font library measures whole pixels, and moves the horizontal edges to the nearest pixel.
+                    // The font library measures whole pixels, and moves the horizontal edges to the
+                    // nearest pixel.
                     left = MathF.Min(left, position);
                     right = MathF.Max(right, position + MathF.Ceiling(size));
                     bottom = MathF.Max(bottom, MathF.Round(size * DescentRatio));
@@ -91,13 +93,9 @@ internal sealed class AhemFontProvider : FontProvider
             }
         }
 
-        if (left > right)
-        {
-            return default;
-        }
-
-        var start = new LogicalOffset(LayoutUnit.Floor(left), LayoutUnit.Floor(top));
-        return new LogicalRect(start, new LogicalSize(LayoutUnit.Ceiling(right) - start.Inline, LayoutUnit.Ceiling(bottom) - start.Block));
+        return left > right
+            ? default
+            : new PaintRect(left, top, right, bottom);
     }
 
     public override float GetAutomaticSpacing(ComputedStyle style)
@@ -106,10 +104,9 @@ internal sealed class AhemFontProvider : FontProvider
         return GetFontSize(style) / Part;
     }
 
-    // The tests do not have annotations at decorated text.
-    public override LineMetrics MeasureDecorations(ComputedStyle style)
+    public override DecorationMetrics GetDecorationMetrics(ComputedStyle style)
     {
-        return default;
+        return new DecorationMetrics(GetMetrics(style), GetFontSize(style), null, null);
     }
 
     public override PunctuationKind GetPunctuationKind(ComputedStyle style, char character)
@@ -130,7 +127,7 @@ internal sealed class AhemFontProvider : FontProvider
     public override EmphasisMark GetEmphasisMark(ComputedStyle style, string sign)
     {
         var size = MathF.Round(GetFontSize(style) / 2, MidpointRounding.AwayFromZero);
-        return new EmphasisMark(sign, GetSquareMetrics(size), null, 0, GlyphPose.Turned);
+        return new EmphasisMark(sign, GetSquareMetrics(size));
     }
 
     public override FormulaFont GetFormulaFont(ComputedStyle style)
@@ -144,7 +141,8 @@ internal sealed class AhemFontProvider : FontProvider
         return new LineMetrics(ascent, LayoutUnit.Round(size) - ascent);
     }
 
-    // The width of a character. The font library works with 64ths of a pixel, and with a scale that it rounds.
+    // The width of a character. The font library works with 64ths of a pixel, and with a scale that
+    // it rounds.
     private static int GetAdvance(ComputedStyle style)
     {
         const int SizePartsPerPixel = 64;
@@ -164,15 +162,5 @@ internal sealed class AhemFontProvider : FontProvider
     private static bool IsInvisible(char character)
     {
         return character is '\u00AD' or (>= '\u200B' and <= '\u200F') or (>= '\u202A' and <= '\u202E') or (>= '\u2060' and <= '\u2069');
-    }
-
-    private sealed class AhemFont
-    {
-        public float Size { get; }
-
-        public AhemFont(float size)
-        {
-            Size = size;
-        }
     }
 }

@@ -1,7 +1,7 @@
 # The attributes of SVG that only allow certain keywords. The fields are separated by "|":
 # enum | members | summary | keywords
-# A member is an interface and an attribute of it. The keyword after "=" counts if the attribute is missing or has another
-# value. A keyword can have another name in C#, which follows after ":".
+# A member is an interface and an attribute of it. The keyword after "=" counts if the attribute is
+# missing or has another value. A keyword can have another name in C#, which follows after ":".
 SvgUnits | SVGClipPathElement.clipPathUnits=userSpaceOnUse SVGFilterElement.filterUnits=objectBoundingBox SVGFilterElement.primitiveUnits=userSpaceOnUse SVGGradientElement.gradientUnits=objectBoundingBox SVGMaskElement.maskUnits=objectBoundingBox SVGMaskElement.maskContentUnits=userSpaceOnUse SVGPatternElement.patternUnits=objectBoundingBox SVGPatternElement.patternContentUnits=userSpaceOnUse | What the coordinates of an effect refer to. | userSpaceOnUse objectBoundingBox
 SvgSpreadMethod | SVGGradientElement.spreadMethod=pad | What a gradient displays outside of its ends. | pad reflect repeat
 SvgMarkerUnits | SVGMarkerElement.markerUnits=strokeWidth | What the size of a marker refers to. | userSpaceOnUse strokeWidth

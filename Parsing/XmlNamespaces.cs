@@ -4,7 +4,8 @@ using HyperText.Dom;
 
 namespace HyperText.Parsing;
 
-// The prefixes that are declared at one place of an XML document. The empty prefix stands for the default namespace.
+// The prefixes that are declared at one place of an XML document. The empty prefix stands for the
+// default namespace.
 internal sealed class XmlNamespaces
 {
     private const string XmlPrefix = "xml";
@@ -12,16 +13,16 @@ internal sealed class XmlNamespaces
 
     private readonly List<Binding> _bindings = [];
 
-    // The number of the last binding for each prefix and for each address.
+    // The number of the last binding for each prefix and for each URI.
     private readonly Dictionary<string, int> _prefixes = new(StringComparer.Ordinal);
-    private readonly Dictionary<string, int> _addresses = new(StringComparer.Ordinal);
+    private readonly Dictionary<string, int> _uris = new(StringComparer.Ordinal);
 
     // How many bindings there were in front of each open element.
     private readonly Stack<int> _elementStarts = new();
 
     public XmlNamespaces()
     {
-        Bind(XmlPrefix, NamespaceAddresses.Xml);
+        Bind(XmlPrefix, NamespaceUris.Xml);
     }
 
     public void BeginElement()
@@ -37,43 +38,44 @@ internal sealed class XmlNamespaces
         {
             var binding = _bindings[i - 1];
             Restore(_prefixes, binding.Prefix, binding.PreviousForPrefix);
-            Restore(_addresses, binding.Address, binding.PreviousForAddress);
+            Restore(_uris, binding.Uri, binding.PreviousForUri);
         }
 
         _bindings.RemoveRange(start, _bindings.Count - start);
     }
 
-    public void Bind(string prefix, string address)
+    public void Bind(string prefix, string uri)
     {
         var previousForPrefix = _prefixes.GetValueOrDefault(prefix, Missing);
-        var previousForAddress = _addresses.GetValueOrDefault(address, Missing);
+        var previousForUri = _uris.GetValueOrDefault(uri, Missing);
         _prefixes[prefix] = _bindings.Count;
-        _addresses[address] = _bindings.Count;
-        _bindings.Add(new Binding(prefix, address, previousForPrefix, previousForAddress));
+        _uris[uri] = _bindings.Count;
+        _bindings.Add(new Binding(prefix, uri, previousForPrefix, previousForUri));
     }
 
-    // The result is null if the prefix is not declared, and empty if the declaration ends the default namespace.
-    public string? FindAddress(string prefix)
+    // The result is null if the prefix is not declared, and empty if the declaration ends the
+    // default namespace.
+    public string? FindUri(string prefix)
     {
         return _prefixes.TryGetValue(prefix, out var index)
-            ? _bindings[index].Address
+            ? _bindings[index].Uri
             : null;
     }
 
-    // Finds the prefix that was declared last for a namespace, but prefers a certain one. The empty prefix does not count. The
-    // result is null if there is none.
-    public string? FindPrefix(string address, string? preferredPrefix)
+    // Finds the prefix that was declared last for a namespace, but prefers a certain one. The empty
+    // prefix does not count. The result is null if there is none.
+    public string? FindPrefix(string uri, string? preferredPrefix)
     {
-        if (!string.IsNullOrEmpty(preferredPrefix) && FindAddress(preferredPrefix) == address)
+        if (!string.IsNullOrEmpty(preferredPrefix) && FindUri(preferredPrefix) == uri)
         {
             return preferredPrefix;
         }
 
-        for (var i = _addresses.GetValueOrDefault(address, Missing); i != Missing; i = _bindings[i].PreviousForAddress)
+        for (var i = _uris.GetValueOrDefault(uri, Missing); i != Missing; i = _bindings[i].PreviousForUri)
         {
             // An element in between can use the same prefix for something else.
             var prefix = _bindings[i].Prefix;
-            if (prefix is not "" && FindAddress(prefix) == address)
+            if (prefix is not "" && FindUri(prefix) == uri)
             {
                 return prefix;
             }
@@ -98,19 +100,19 @@ internal sealed class XmlNamespaces
     {
         public string Prefix { get; }
 
-        public string Address { get; }
+        public string Uri { get; }
 
         // The numbers of the bindings that this one hides.
         public int PreviousForPrefix { get; }
 
-        public int PreviousForAddress { get; }
+        public int PreviousForUri { get; }
 
-        public Binding(string prefix, string address, int previousForPrefix, int previousForAddress)
+        public Binding(string prefix, string uri, int previousForPrefix, int previousForUri)
         {
             Prefix = prefix;
-            Address = address;
+            Uri = uri;
             PreviousForPrefix = previousForPrefix;
-            PreviousForAddress = previousForAddress;
+            PreviousForUri = previousForUri;
         }
     }
 }

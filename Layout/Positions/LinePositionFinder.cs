@@ -68,7 +68,8 @@ internal sealed class LinePositionFinder
         }
     }
 
-    // The position that is closest to the point in the direction of the line. The point starts at the corner of the block.
+    // The position that is closest to the point in the direction of the line. The point starts at
+    // the corner of the block.
     public DomPosition? FindClosest(PhysicalOffset point)
     {
         var place = GetInlineRect(new PhysicalRect(point, PositionFinder.Pixel)).Offset.Inline;
@@ -121,7 +122,8 @@ internal sealed class LinePositionFinder
             : null;
     }
 
-    // The position at the point in one of the texts of the line, or null if none of them contains the point.
+    // The position at the point in one of the texts of the line, or null if none of them contains
+    // the point.
     public DomPosition? FindInText(LayoutText node, PhysicalOffset point)
     {
         for (var i = 0; i < _leaves.Count; i++)
@@ -284,8 +286,9 @@ internal sealed class LinePositionFinder
             : FindOutsideOfBox(box, localPoint, leaf.IsRightToLeft) ?? PositionFinder.Find(box, localPoint);
     }
 
-    // A point outside of a box in a line is at one of its ends. The direction is that of the text around the box, which can differ from the one in the box.
-    // The result is null for a point inside of the box.
+    // A point outside of a box in a line is at one of its ends. The direction is that of the text
+    // around the box, which can differ from the one in the box. The result is null for a point
+    // inside of the box.
     private static DomPosition? FindOutsideOfBox(BoxFragment box, PhysicalOffset point, bool isRightToLeft)
     {
         var direction = new CssWritingDirection(box.Style.Direction.WritingMode, isRightToLeft);
@@ -311,8 +314,8 @@ internal sealed class LinePositionFinder
             : null;
     }
 
-    // Between two texts with different directions, the same place on the screen stands for two positions. The one that continues
-    // the direction of the paragraph counts.
+    // Between two texts with different directions, the same place on the screen stands for two
+    // positions. The one that continues the direction of the paragraph counts.
     private DomPosition? FindInText(int index, int character)
     {
         var leaf = _leaves[index];

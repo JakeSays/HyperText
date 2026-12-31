@@ -17,8 +17,8 @@ using HyperText.Style.Values;
 
 namespace HyperText.Layout.Forms;
 
-// A group of form fields. The box itself only consists of the border and the title in it. Everything else, even the padding,
-// belongs to an anonymous box inside.
+// A group of form fields. The box itself only consists of the border and the title in it.
+// Everything else, even the padding, belongs to an anonymous box inside.
 internal sealed class LayoutFieldset : LayoutBlock
 {
     // The title in the upper border, which is a "legend" element
@@ -46,7 +46,8 @@ internal sealed class LayoutFieldset : LayoutBlock
             : LayoutBoxKind.Block;
     }
 
-    // The box that scrolls or has columns if an element has such a style. The result is null if the node is not a box.
+    // The box that scrolls or has columns if an element has such a style. The result is null if the
+    // node is not a box.
     public static LayoutBox? FindContentBox(LayoutNode node)
     {
         return node is LayoutFieldset fieldset

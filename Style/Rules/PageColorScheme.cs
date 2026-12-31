@@ -8,8 +8,8 @@ using HyperText.Dom;
 
 namespace HyperText.Style.Rules;
 
-// Finds out whether a document announces a dark design with the element "meta". Many messages do so, because some mail programs only support
-// this and not the property "color-scheme".
+// Finds out whether a document announces a dark design with the element "meta". Many messages do
+// so, because some mail programs only support this and not the property "color-scheme".
 internal static class PageColorScheme
 {
     private const string SchemeName = "color-scheme";

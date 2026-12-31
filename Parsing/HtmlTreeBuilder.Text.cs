@@ -183,8 +183,8 @@ internal sealed partial class HtmlTreeBuilder
         return [];
     }
 
-    // White space between the parts of a table stays there. If the text has anything else in it, all of it moves in
-    // front of the table.
+    // White space between the parts of a table stays there. If the text has anything else in it,
+    // all of it moves in front of the table.
     private void FinishTableText()
     {
         var text = _pendingTableText.Text;

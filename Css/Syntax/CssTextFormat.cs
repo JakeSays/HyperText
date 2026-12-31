@@ -9,7 +9,8 @@ internal static class CssTextFormat
 {
     private const char ReplacementCharacter = '\uFFFD';
 
-    // An identifier must not start with a digit. The characters after "#" do not have this restriction.
+    // An identifier must not start with a digit. The characters after "#" do not have this
+    // restriction.
     public static void AppendIdentifier(StringBuilder output, ReadOnlySpan<char> text, bool canStartWithDigit = false)
     {
         for (var i = 0; i < text.Length; i++)

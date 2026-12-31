@@ -14,7 +14,8 @@ public sealed class VerticalLineTests
         ElementPlaces.CheckFile("VerticalLines.txt", includesTexts: true);
     }
 
-    // An element with "display: contents" does not have lines of its own, so its text stands like the text around it.
+    // An element with "display: contents" does not have lines of its own, so its text stands like
+    // the text around it.
     [Theory]
     [InlineData("horizontal-tb", "vertical-rl")]
     [InlineData("vertical-rl", "horizontal-tb")]

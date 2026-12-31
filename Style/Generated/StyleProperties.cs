@@ -6,7 +6,8 @@ namespace HyperText.Style;
 
 internal static class StyleProperties
 {
-    // Whether the style stores the property. It replaces the others by another property first. The argument is not a shorthand.
+    // Whether the style stores the property. It replaces the others by another property first. The
+    // argument is not a shorthand.
     public static bool HasField(CssPropertyId property)
     {
         switch (property)

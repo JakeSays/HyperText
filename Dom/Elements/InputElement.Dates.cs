@@ -11,7 +11,8 @@ namespace HyperText.Dom.Elements;
 // Dates and times that the user fills out part by part
 public sealed partial class InputElement
 {
-    // What the user has entered since the last change by the document, or null. The value is empty as long as something is missing.
+    // What the user has entered since the last change by the document, or null. The value is empty
+    // as long as something is missing.
     private DateParts? _dateParts;
 
     internal DateParts DateParts => _dateParts ?? DateParts.Parse(FieldKind, Value, CountsSeconds, CountsMilliseconds);
@@ -31,8 +32,8 @@ public sealed partial class InputElement
         return Value != previousValue;
     }
 
-    // Reduces the range of a part if the attributes "min" and "max" only allow some of its numbers. For example, this happens to the month if both are
-    // in the same year.
+    // Reduces the range of a part if the attributes "min" and "max" only allow some of its numbers.
+    // For example, this happens to the month if both are in the same year.
     internal void LimitPart(DatePart part, ref int minimum, ref int maximum)
     {
         if (part is DatePart.DayHalf or DatePart.HourOfHalf)
@@ -61,7 +62,8 @@ public sealed partial class InputElement
         }
     }
 
-    // How far the arrow keys change a part of a time. A field with steps of 15 minutes only offers four different minutes. The steps start at the base.
+    // How far the arrow keys change a part of a time. A field with steps of 15 minutes only offers
+    // four different minutes. The steps start at the base.
     internal int FindPartStep(DatePart part, out int stepBase)
     {
         const int HoursPerHalf = 12;
@@ -124,7 +126,8 @@ public sealed partial class InputElement
         return FieldRules.ConvertToText(FieldKind, number);
     }
 
-    // The moment that a value stands for. The result is null for an empty value, and for years that .NET does not know.
+    // The moment that a value stands for. The result is null for an empty value, and for years that
+    // .NET does not know.
     internal DateTime? FindMoment(string value)
     {
         if (FieldRules.ConvertToNumber(FieldKind, value) is not { } number)
@@ -140,7 +143,8 @@ public sealed partial class InputElement
             : null;
     }
 
-    // Whether the user can choose this day, or the week or month that contains it. A day is possible if the field allows at least one of its times.
+    // Whether the user can choose this day, or the week or month that contains it. A day is
+    // possible if the field allows at least one of its times.
     internal bool AllowsDay(DateTime day)
     {
         var start = FindNumber(day, true);
@@ -148,7 +152,8 @@ public sealed partial class InputElement
         return CreateStepRange().FindAllowed(start, true) <= end;
     }
 
-    // The closest day that the user can choose, beginning with the given one. The result is null if all other days are excluded.
+    // The closest day that the user can choose, beginning with the given one. The result is null if
+    // all other days are excluded.
     internal DateTime? FindAllowedDay(DateTime day, bool isForward)
     {
         if (AllowsDay(day))
@@ -161,7 +166,8 @@ public sealed partial class InputElement
             : null;
     }
 
-    // The number that stands for a day in fields of this type. In a field with a time, a day has several of them.
+    // The number that stands for a day in fields of this type. In a field with a time, a day has
+    // several of them.
     private double FindNumber(DateTime day, bool isStart)
     {
         if (FieldKind is not FieldKind.LocalDateTime)
@@ -196,7 +202,7 @@ public sealed partial class InputElement
             FieldKind.Text or
             FieldKind.Search or
             FieldKind.Telephone or
-            FieldKind.WebAddress or
+            FieldKind.Uri or
             FieldKind.MailAddress or
             FieldKind.Password or
             FieldKind.Number or

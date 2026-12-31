@@ -6,7 +6,8 @@ using HyperText.Style;
 
 namespace HyperText.Layout.Pagination;
 
-// A printed page. The document and the border of the page have a scale of their own, and everything else is in CSS pixels of the paper.
+// A printed page. The document and the border of the page have a scale of their own, and everything
+// else is in CSS pixels of the paper.
 internal sealed class PageFragment
 {
     private readonly PhysicalRect _rect;
@@ -25,7 +26,8 @@ internal sealed class PageFragment
 
     public PhysicalStrut Margins { get; }
 
-    // The boxes in the margins, in the order of drawing. They can contain the number of pages, so they come after the layout of all pages.
+    // The boxes in the margins, in the order of drawing. They can contain the number of pages, so
+    // they come after the layout of all pages.
     public ImmutableArray<FragmentLink> MarginBoxes { get; set; } = [];
 
     // The empty box with the border of the page
@@ -34,7 +36,8 @@ internal sealed class PageFragment
     // The part of the document that is on the page. The fragment is that of the window.
     public BoxFragment Content { get; }
 
-    // How much of the document is on earlier pages, in its own scale. Boxes that hang over the end of a page can appear on this one.
+    // How much of the document is on earlier pages, in its own scale. Boxes that hang over the end
+    // of a page can appear on this one.
     public LayoutUnit PreviousBlockSize { get; }
 
     // How many pixels of the paper a pixel of the document has.
@@ -68,7 +71,8 @@ internal sealed class PageFragment
         new PhysicalOffset(-_rect.Left.Scale(1 / Scale), -_rect.Top.Scale(1 / Scale)),
         new PhysicalSize(PaperSize.Width.Scale(1 / Scale), PaperSize.Height.Scale(1 / Scale)));
 
-    // The room for the document in the coordinates of the paper. Nothing of the document is visible outside.
+    // The room for the document in the coordinates of the paper. Nothing of the document is visible
+    // outside.
     public PhysicalRect ContentRect
     {
         get

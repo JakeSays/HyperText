@@ -8,8 +8,8 @@ using HyperText.Dom;
 
 namespace HyperText.Style.Selectors;
 
-// The host of a shadow tree, as the style sheets inside of the tree see it. Its name, its attributes and its place are hidden, and only selectors such as
-// ":host" match it.
+// The host of a shadow tree, as the style sheets inside of the tree see it. Its name, its
+// attributes and its place are hidden, and only selectors such as ":host" match it.
 internal sealed partial class SelectorMatcher
 {
     // Whether a compound can match the host of the shadow tree that the style sheet is in.
@@ -46,7 +46,8 @@ internal sealed partial class SelectorMatcher
         return false;
     }
 
-    // The result is null for a selector that is about something else than the host. Then ":not()" with this selector does not match either.
+    // The result is null for a selector that is about something else than the host. Then ":not()"
+    // with this selector does not match either.
     private bool? MatchesHost(CssCompoundSelector compound, Element host, SelectorContext context, bool allowsPseudoElement)
     {
         var isMatch = true;

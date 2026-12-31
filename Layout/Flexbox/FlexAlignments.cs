@@ -14,7 +14,8 @@ namespace HyperText.Layout.Flexbox;
 // Finds the places of items in a line, and of lines in a flexbox.
 internal static class FlexAlignments
 {
-    // The distance of the first item from the start. The free space is negative if the items do not fit.
+    // The distance of the first item from the start. The free space is negative if the items do not
+    // fit.
     public static LayoutUnit GetStartOffset(BoxAlignment alignment, LayoutUnit freeSpace, int count, bool isReversed)
     {
         var reversedStart = isReversed

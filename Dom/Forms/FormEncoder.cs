@@ -8,7 +8,7 @@ namespace HyperText.Dom.Forms;
 // Converts the entries of a form into the three forms that a server can expect.
 internal sealed class FormEncoder
 {
-    public const string AddressType = "application/x-www-form-urlencoded";
+    public const string UrlEncodedType = "application/x-www-form-urlencoded";
     public const string MultipartType = "multipart/form-data";
     public const string PlainTextType = "text/plain";
     private const string LineBreak = "\r\n";
@@ -21,7 +21,7 @@ internal sealed class FormEncoder
         _encoding = encoding;
     }
 
-    public string EncodeForAddress(FormData data)
+    public string EncodeForUri(FormData data)
     {
         var output = new StringBuilder();
         foreach (var entry in data)
@@ -31,13 +31,14 @@ internal sealed class FormEncoder
                 output.Append('&');
             }
 
-            output.Append(EncodeForAddress(entry.Name)).Append('=').Append(EncodeForAddress(entry.Value));
+            output.Append(EncodeForUri(entry.Name)).Append('=').Append(EncodeForUri(entry.Value));
         }
 
         return output.ToString();
     }
 
-    // For a message to a human. The result is not reliable for a program, because values can contain line breaks.
+    // For a message to a human. The result is not reliable for a program, because values can
+    // contain line breaks.
     public string EncodeAsText(FormData data)
     {
         var output = new StringBuilder();
@@ -99,7 +100,7 @@ internal sealed class FormEncoder
             .Replace("\"", "%22", StringComparison.Ordinal);
     }
 
-    private string EncodeForAddress(string text)
+    private string EncodeForUri(string text)
     {
         var output = new StringBuilder(text.Length);
         foreach (var value in GetBytes(NormalizeLineBreaks(text)))

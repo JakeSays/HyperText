@@ -9,7 +9,8 @@ using HyperText.Painting.Loading;
 
 namespace HyperText.TestApp.Source;
 
-// Displays the source of a document with colors and an optional formatting, as a page in a viewer of its own.
+// Displays the source of a document with colors and an optional formatting, as a page in a viewer
+// of its own.
 internal sealed class SourceView : DockPanel
 {
     private const double SpaceSize = 8;
@@ -21,7 +22,8 @@ internal sealed class SourceView : DockPanel
     private string _source = "";
     private SourceLanguage _language;
 
-    // Whether the viewer still displays something else. A large source needs some time, so this waits until the user can see it.
+    // Whether the viewer still displays something else. A large source needs some time, so this
+    // waits until the user can see it.
     private bool _isOutdated;
 
     // Counts the changes, because only the last one matters.

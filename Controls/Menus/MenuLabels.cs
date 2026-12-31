@@ -1,6 +1,8 @@
 namespace HyperText.Controls.Menus;
 
-/// <summary>The words in the context menus. They are in English unless the host changes them.</summary>
+/// <summary>
+/// The words in the context menus. They are in English unless the host changes them.
+/// </summary>
 public sealed class MenuLabels
 {
     /// <summary>Moves the selected part of the message to the clipboard.</summary>
@@ -21,7 +23,7 @@ public sealed class MenuLabels
     /// <summary>Opens the link under the mouse.</summary>
     public string OpenLink { get; set; } = "Open link";
 
-    /// <summary>Copies the address of the link under the mouse.</summary>
+    /// <summary>Copies the URI of the link under the mouse.</summary>
     public string CopyLinkAddress { get; set; } = "Copy link address";
 
     /// <summary>Turns the link under the mouse into normal text.</summary>

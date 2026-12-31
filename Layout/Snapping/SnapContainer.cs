@@ -9,10 +9,12 @@ using HyperText.Layout.Geometry;
 
 namespace HyperText.Layout.Snapping;
 
-// A box with the property "scroll-snap-type", together with all areas at which its content can stop. All coordinates start at the corner of the box.
+// A box with the property "scroll-snap-type", together with all areas at which its content can
+// stop. All coordinates start at the corner of the box.
 internal sealed class SnapContainer
 {
-    // As in Chrome, an area is close with "scroll-snap-type: proximity" if it is less than this part of the visible one away.
+    // As in Chrome, an area is close with "scroll-snap-type: proximity" if it is less than this
+    // part of the visible one away.
     private const double ProximityPart = 1.0 / 3;
 
     private readonly PhysicalRect _port;
@@ -29,7 +31,8 @@ internal sealed class SnapContainer
     // The areas at which the content has stopped
     public SnapTargets Targets { get; }
 
-    // The port is the visible part of the box between the "scroll-padding", and the other two are the limits of the scroll position.
+    // The port is the visible part of the box between the "scroll-padding", and the other two are
+    // the limits of the scroll position.
     public SnapContainer(
         SnapType type,
         PhysicalRect port,

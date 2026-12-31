@@ -14,8 +14,9 @@ using Text = HyperText.Dom.Text;
 
 namespace HyperText.Editing.Tests.Standard;
 
-// A message of the standard tests. The marks "[" and "]" are the ends of the selection in a text, "{" and "}" those beside a text, and the attributes
-// "data-start" and "data-end" contain the index of a child.
+// A message of the standard tests. The marks "[" and "]" are the ends of the selection in a text,
+// "{" and "}" those beside a text, and the attributes "data-start" and "data-end" contain the index
+// of a child.
 internal sealed class MarkedMessage : IDisposable
 {
     private const string StartAttribute = "data-start";
@@ -29,7 +30,7 @@ internal sealed class MarkedMessage : IDisposable
 
     public DocumentEditor Editor { get; }
 
-    // The expected results of some tests do not tell where the selection is.
+    // The expected results of some tests do not contain the place of the selection.
     public bool HasSelection => _start is not null && _end is not null;
 
     public MarkedMessage(string markup)
@@ -99,7 +100,8 @@ internal sealed class MarkedMessage : IDisposable
         return MessageDifference.None;
     }
 
-    // The message has to survive being turned into markup and parsed again. The result is null if everything is right.
+    // The message has to survive being turned into markup and parsed again. The result is null if
+    // everything is right.
     public string? FindProblem()
     {
         var markup = Body.InnerHtml;

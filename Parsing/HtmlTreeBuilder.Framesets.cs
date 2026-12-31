@@ -30,8 +30,8 @@ using HyperText.Dom;
 
 namespace HyperText.Parsing;
 
-// The modes after the body, and those of the <frameset> that old documents can have instead: AfterBody,
-// AfterAfterBody, InFrameset, AfterFrameset and AfterAfterFrameset.
+// The modes after the body, and those of the <frameset> that old documents can have instead:
+// AfterBody, AfterAfterBody, InFrameset, AfterFrameset and AfterAfterFrameset.
 internal sealed partial class HtmlTreeBuilder
 {
     private static readonly TagActions<FramesetStartTagAction> FramesetStartTagActions = new TagActions<FramesetStartTagAction>()

@@ -11,10 +11,11 @@ using Xunit;
 
 namespace HyperText.Dom.Tests;
 
-// The classes for the elements of SVG. The initial values come from the Web Platform Tests, svg/types/scripted.
+// The classes for the elements of SVG. The initial values come from the Web Platform Tests,
+// svg/types/scripted.
 public sealed class SvgElementTests
 {
-    private const string SvgAddress = "http://www.w3.org/2000/svg";
+    private const string SvgUri = "http://www.w3.org/2000/svg";
 
     private readonly Page _page = new("");
 
@@ -29,7 +30,7 @@ public sealed class SvgElementTests
     [InlineData("other", typeof(SvgElement))]
     public void EachTagHasAClass(string tag, Type expected)
     {
-        var element = _page.Document.CreateElementWithNamespace(SvgAddress, tag);
+        var element = _page.Document.CreateElementWithNamespace(SvgUri, tag);
         Assert.Equal(expected, element.GetType());
         Assert.Equal(expected, element.Clone(true).GetType());
     }
@@ -107,7 +108,8 @@ public sealed class SvgElementTests
         }
     }
 
-    // Each entry contains the property, the attribute, the initial value, and a keyword with its value.
+    // Each entry contains the property, the attribute, the initial value, and a keyword with its
+    // value.
     [Theory]
     [InlineData("clipPath", "ClipPathUnits clipPathUnits UserSpaceOnUse objectBoundingBox ObjectBoundingBox")]
     [InlineData("filter", "FilterUnits filterUnits ObjectBoundingBox userSpaceOnUse UserSpaceOnUse")]
@@ -428,6 +430,6 @@ public sealed class SvgElementTests
     private TElement Create<TElement>(string tag)
         where TElement : SvgElement
     {
-        return Assert.IsType<TElement>(_page.Document.CreateElementWithNamespace(SvgAddress, tag), false);
+        return Assert.IsType<TElement>(_page.Document.CreateElementWithNamespace(SvgUri, tag), false);
     }
 }

@@ -7,10 +7,12 @@ using HyperText.Css.Values;
 
 namespace HyperText.Css.ObjectModel;
 
-// Finds the smallest change of the text that sets or removes a value. Comments, the format and everything that the parser does not understand stay.
+// Finds the smallest change of the text that sets or removes a value. Comments, the format and
+// everything that the parser does not understand stay.
 internal sealed class DeclarationEditor
 {
-    // The shorthands that can replace parts of others, those with the most parts first. A shorthand with a single part is only another name for it.
+    // The shorthands that can replace parts of others, those with the most parts first. A shorthand
+    // with a single part is only another name for it.
     private static readonly ImmutableArray<CssPropertyId> PartialShorthands = FindPartialShorthands();
 
     private readonly BlockPlace _place;
@@ -33,10 +35,12 @@ internal sealed class DeclarationEditor
         _declarations = place.FindDeclarations();
     }
 
-    // Sets the properties with a new declaration. The result is null if an important declaration has priority and cannot be divided.
+    // Sets the properties with a new declaration. The result is null if an important declaration
+    // has priority and cannot be divided.
     public TextEdits? CreateReplacement(PropertySet properties, string declaration, bool isImportant)
     {
-        // The new declaration replaces the last one that sets the same properties, unless a later one would have priority over it.
+        // The new declaration replaces the last one that sets the same properties, unless a later
+        // one would have priority over it.
         CssDeclarationSource? replaced = null;
         foreach (var source in _declarations)
         {
@@ -81,7 +85,8 @@ internal sealed class DeclarationEditor
         return _edits;
     }
 
-    // The result is null if the block does not contain the properties, or if a declaration cannot be divided.
+    // The result is null if the block does not contain the properties, or if a declaration cannot
+    // be divided.
     public TextEdits? CreateRemoval(PropertySet properties)
     {
         var removedCount = 0;
@@ -125,7 +130,8 @@ internal sealed class DeclarationEditor
         return [.. shorthands.OrderByDescending(static shorthand => CssProperties.GetLonghands(shorthand).Length)];
     }
 
-    // From the name to the end of the value. White space, comments and the semicolon after it do not count.
+    // From the name to the end of the value. White space, comments and the semicolon after it do
+    // not count.
     private CssSourceRange FindContent(CssDeclarationSource source)
     {
         return new CssSourceRange(source.Range.Start, TextScanner.FindContentEnd(_text, source.Range));
@@ -138,7 +144,8 @@ internal sealed class DeclarationEditor
         var start = int.Max(_range.Start, TextScanner.FindSpaceStart(_text, content.Start));
         if (start == content.Start || content.Start == _removedStartEnd)
         {
-            // The next declaration then is the first one in the block, where the author does not use any space.
+            // The next declaration then is the first one in the block, where the author does not
+            // use any space.
             start = content.Start;
             end = TextScanner.FindSpaceEnd(_text, end);
             _removedStartEnd = end;
@@ -154,7 +161,8 @@ internal sealed class DeclarationEditor
         var properties = new List<CssPropertyId>();
         foreach (var declaration in source.Properties)
         {
-            // A value with "var()" only fits the complete shorthand, and "all" would need several hundred declarations.
+            // A value with "var()" only fits the complete shorthand, and "all" would need several
+            // hundred declarations.
             if (declaration.Property is CssPropertyId.All || declaration.Value is CssPendingValue or CssSystemFontValue)
             {
                 return false;

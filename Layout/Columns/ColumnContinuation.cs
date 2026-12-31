@@ -10,7 +10,8 @@ namespace HyperText.Layout.Columns;
 // How far the rows of an element with columns are at the end of a page.
 internal sealed class ColumnContinuation
 {
-    // How much of the last row is already on earlier pages. This only matters for rows with a fixed height.
+    // How much of the last row is already on earlier pages. This only matters for rows with a fixed
+    // height.
     public LayoutUnit ConsumedRowSize { get; }
 
     // The number of the first gap between two rows that is not on an earlier page

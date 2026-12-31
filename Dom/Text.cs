@@ -8,7 +8,9 @@ public class Text : CharacterData
     /// <summary>Always <c>#text</c>, except for a <see cref="CDataSection" />.</summary>
     public override string NodeName => "#text";
 
-    /// <summary>The text of this node together with that of all text nodes directly next to it.</summary>
+    /// <summary>
+    /// The text of this node together with that of all text nodes directly next to it.
+    /// </summary>
     public string WholeText
     {
         get
@@ -41,7 +43,9 @@ public class Text : CharacterData
 
     /// <summary>Splits the node in two. The second part becomes the next sibling.</summary>
     /// <param name="offset">Where the second part starts.</param>
-    /// <returns>The second part. If this node lacks a parent, the second part lacks one too.</returns>
+    /// <returns>
+    /// The second part. If this node lacks a parent, the second part lacks one too.
+    /// </returns>
     /// <exception cref="DomException">The offset is after the end of the text.</exception>
     public Text SplitText(int offset)
     {

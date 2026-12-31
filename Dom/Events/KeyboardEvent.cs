@@ -6,7 +6,9 @@ public class KeyboardEvent : InputDeviceEvent
     /// <summary>What the key means, such as <c>a</c>, <c>A</c> or <c>Enter</c>.</summary>
     public string Key { get; private set; } = "";
 
-    /// <summary>The place of the key on the keyboard, such as <c>KeyA</c>, whatever its meaning is.</summary>
+    /// <summary>
+    /// The place of the key on the keyboard, such as <c>KeyA</c>, whatever its meaning is.
+    /// </summary>
     public string Code { get; private set; } = "";
 
     /// <summary>Which one of several keys with the same meaning it is.</summary>

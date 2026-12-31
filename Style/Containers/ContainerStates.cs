@@ -12,18 +12,22 @@ using HyperText.Style.Cascade;
 
 namespace HyperText.Style.Containers;
 
-// The elements that conditions of "@container" and units such as "cqw" relate to. Their sizes come from the last layout. If one of them has another size
-// after the next layout, the styles that depend on it are computed again. The size of a container never depends on its content, so this always ends.
+// The elements that conditions of "@container" and units such as "cqw" relate to. Their sizes come
+// from the last layout. If one of them has another size after the next layout, the styles that
+// depend on it are computed again. The size of a container never depends on its content, so this
+// always ends.
 internal sealed class ContainerStates
 {
     private readonly Dictionary<Element, ContainerState> _states = [];
 
-    // Creates the object that tests the conditions. The one for the current element cannot do this at the same time.
+    // Creates the object that tests the conditions. The one for the current element cannot do this
+    // at the same time.
     private Func<StyleCascade>? _createCascade;
     private StyleCascade? _freeCascade;
 
-    // Whether styles have already changed in this frame because of the function "scroll-state()". Such a style can change the state again, for example if a sticky box becomes
-    // smaller at the edge. So the next change has to wait for the next frame, as in Chrome.
+    // Whether styles have already changed in this frame because of the function "scroll-state()".
+    // Such a style can change the state again, for example if a sticky box becomes smaller at the
+    // edge. So the next change has to wait for the next frame, as in Chrome.
     private bool _hasChangedScrolling;
 
     public bool IsEmpty => _states.Count == 0;
@@ -31,7 +35,8 @@ internal sealed class ContainerStates
     // Whether a condition contains a length that depends on the window.
     public bool DependsOnViewport { get; private set; }
 
-    // Prepares everything for new rules or another window. The sizes stay, because most of them will be the same.
+    // Prepares everything for new rules or another window. The sizes stay, because most of them
+    // will be the same.
     public void Start(Func<StyleCascade> createCascade)
     {
         _createCascade = createCascade;
@@ -44,7 +49,8 @@ internal sealed class ContainerStates
         return _states.ContainsKey(element);
     }
 
-    // The results of the last layout for an element. The styles of its descendants are based on them.
+    // The results of the last layout for an element. The styles of its descendants are based on
+    // them.
     public ContainerSize FindSize(Element element)
     {
         return _states.TryGetValue(element, out var state)
@@ -52,7 +58,8 @@ internal sealed class ContainerStates
             : default;
     }
 
-    // Removes the results for an element that gets a new style. Its descendants get new ones after it, and test the conditions again.
+    // Removes the results for an element that gets a new style. Its descendants get new ones after
+    // it, and test the conditions again.
     public void Forget(Element element)
     {
         if (_states.TryGetValue(element, out var state))
@@ -76,7 +83,8 @@ internal sealed class ContainerStates
         return true;
     }
 
-    // The width or the height of the closest container in CSS pixels. The result is null if there is none, and the window has to replace it.
+    // The width or the height of the closest container in CSS pixels. The result is null if there
+    // is none, and the window has to replace it.
     public float? FindLength(Element element, bool isPart, bool isWidth)
     {
         for (var node = FindStart(element, isPart); node is not null; node = node.GetComposedParent())
@@ -105,7 +113,8 @@ internal sealed class ContainerStates
         _hasChangedScrolling = false;
     }
 
-    // Stores the sizes after a layout. The result contains the elements whose descendants need another style now.
+    // Stores the sizes after a layout. The result contains the elements whose descendants need
+    // another style now.
     public List<Element> Update(Dictionary<Element, ContainerSize> sizes)
     {
         foreach (var (element, state) in _states.ToArray())
@@ -175,7 +184,8 @@ internal sealed class ContainerStates
 
     private List<Element> Update(Dictionary<Element, ContainerSize> sizes, bool includesScrolling)
     {
-        // A condition can depend on the size of another container, so all sizes are necessary before the first test.
+        // A condition can depend on the size of another container, so all sizes are necessary
+        // before the first test.
         var resizedElements = new List<Element>();
         foreach (var (element, state) in _states)
         {

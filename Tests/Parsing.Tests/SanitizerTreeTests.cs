@@ -15,7 +15,8 @@ public sealed class SanitizerTreeTests
 
     private static readonly string CaseDirectory = Path.Combine(DataDirectory, "Sanitizer");
 
-    // The cases where shipping Chromium does something else. The descriptions in the file state the reasons.
+    // The cases where shipping Chromium does something else. The descriptions in the file state the
+    // reasons.
     private static readonly List<SanitizerTestCase> Differences = SanitizerTestCase
         .ReadAll(Path.Combine(DataDirectory, "ChromiumSanitizerDifferences.dat"));
 
@@ -60,9 +61,9 @@ public sealed class SanitizerTreeTests
     [InlineData("setHTML", "{ \"javascriptURLs\": false }")]
     [InlineData("setHTML", "{ \"javascriptURLs\": true }")]
     [InlineData("setHTMLUnsafe", "{ \"javascriptURLs\": false }")]
-    public void ScriptAddressesDisappear(string method, string configuration)
+    public void ScriptUrisDisappear(string method, string configuration)
     {
-        Check("JavaScriptAddresses.dat", method, testCase => testCase.Run(method, configuration));
+        Check("JavaScriptUris.dat", method, testCase => testCase.Run(method, configuration));
     }
 
     [Fact]

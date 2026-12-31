@@ -1,5 +1,5 @@
 using HyperText.Layout.Geometry;
-using HyperText.Painting.Pages;
+using HyperText.Layout.Pages;
 using HyperText.Painting.Tests.Boxes;
 using Xunit;
 

@@ -34,7 +34,8 @@ public sealed class TimelineTests
         @keyframes k5 { cover 20% { margin-left: 50px } contain 50% { margin-left: 90px } 80% { opacity: 0.1 } }
         """;
 
-    // Each line contains a document, and for several scroll positions the opacity, the left margin and the height of all elements in Chrome 159.
+    // Each line contains a document, and for several scroll positions the opacity, the left margin
+    // and the height of all elements in Chrome 159.
     [Fact]
     public void ValuesAreThoseOfChrome()
     {
@@ -65,7 +66,8 @@ public sealed class TimelineTests
         Assert.True(DependsOnVisibleArea("<p id=t style='animation: fade 1s; animation-trigger: --t play'></p>"));
     }
 
-    // On paper, everything that appears during scrolling has to be visible, and nothing may be gone already.
+    // On paper, everything that appears during scrolling has to be visible, and nothing may be gone
+    // already.
     [Theory]
     [InlineData("animation: fade linear both; animation-timeline: view(); animation-range: entry", "1")]
     [InlineData("animation: fade linear both reverse; animation-timeline: view(); animation-range: exit", "1")]
@@ -88,7 +90,8 @@ public sealed class TimelineTests
         Assert.Equal(expected, FindOpacity(renderer, document));
     }
 
-    // The window has 300 pixels. The place of an element in an image also depends on the transforms around it.
+    // The window has 300 pixels. The place of an element in an image also depends on the transforms
+    // around it.
     [Theory]
     [InlineData("<rect id=t y=400 width=50 height=100 {0}/>", 100, "0")]
     [InlineData("<rect id=t y=400 width=50 height=100 {0}/>", 300, "0.5")]
@@ -113,7 +116,8 @@ public sealed class TimelineTests
         Assert.Equal(expected, FindOpacity(renderer, document));
     }
 
-    // The height of the element depends on its position, and the position depends on the height. The page needs several frames for that.
+    // The height of the element depends on its position, and the position depends on the height.
+    // The page needs several frames for that.
     [Fact]
     public void AnimationCanChangeLengthOfItsTimeline()
     {
@@ -166,7 +170,8 @@ public sealed class TimelineTests
         return renderer.Styles.GetStyle(document.FindElementById("t")!).Style.GetResolvedValue(CssPropertyId.Opacity).ToString();
     }
 
-    // The test data contains the scroll positions in texts such as "at 0 150". The clock moves on after each of them.
+    // The test data contains the scroll positions in texts such as "at 0 150". The clock moves on
+    // after each of them.
     private static List<string> Describe(string markup, string[] expected)
     {
         const string PositionStart = "at ";
@@ -225,7 +230,8 @@ public sealed class TimelineTests
         return $"{FindNumber(style, CssPropertyId.Opacity)} {FindNumber(style, CssPropertyId.MarginLeft)} {FindNumber(style, CssPropertyId.Height)}";
     }
 
-    // Chrome computes the height after the layout, so a word such as "auto" only stands for a missing number here.
+    // Chrome computes the height after the layout, so a word such as "auto" only stands for a
+    // missing number here.
     private static string FindNumber(ComputedStyle style, CssPropertyId property)
     {
         var text = style.GetResolvedValue(property).ToString().Replace("px", "", StringComparison.Ordinal);

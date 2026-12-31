@@ -9,15 +9,16 @@ namespace HyperText.Parsing;
 /// <summary>Turns XML, for example XHTML or an SVG image, into a tree.</summary>
 /// <remarks>
 /// <para>
-/// Unlike HTML, XML has errors. The first one ends the document, as in all browsers. Only an error in a namespace does not
-/// stop the parser.
+/// Unlike HTML, XML has errors. The first one ends the document, as in all browsers. Only an error
+/// in a namespace does not stop the parser.
 /// </para>
 /// <para>
-/// The parser never loads other files. Entities from such files are left out, except for those of the XHTML doctypes, which
-/// every browser knows.
+/// The parser never loads other files. Entities from such files are left out, except for those of
+/// the XHTML doctypes, which every browser knows.
 /// </para>
 /// <para>
-/// An instance can be used by several threads at the same time, except for fragments of the same document.
+/// An instance can be used by several threads at the same time, except for fragments of the same
+/// document.
 /// </para>
 /// </remarks>
 public sealed class XmlParser
@@ -34,15 +35,20 @@ public sealed class XmlParser
     }
 
     /// <summary>Parses a whole document.</summary>
-    /// <param name="markup">The markup. Its XML declaration can contain any encoding, which does not matter here.</param>
-    /// <param name="contentType">The media type, such as <c>application/xml</c> or <c>image/svg+xml</c>.</param>
+    /// <param name="markup">
+    /// The markup. Its XML declaration can contain any encoding, which does not matter here.
+    /// </param>
+    /// <param name="contentType">
+    /// The media type, such as <c>application/xml</c> or <c>image/svg+xml</c>.
+    /// </param>
     /// <param name="cancellationToken">
     /// Stops the operation early. The result then has the nodes that were created so far.
     /// </param>
     /// <returns>The document, the outcome and the error.</returns>
     public XmlDocumentParseResult ParseDocument(string markup, string contentType, CancellationToken cancellationToken)
     {
-        // Half of a surrogate pair is an error in XML, but browsers replace it before they parse a document.
+        // Half of a surrogate pair is an error in XML, but browsers replace it before they parse a
+        // document.
         var text = XmlCharacters.FindInvalidCharacter(markup) < 0
             ? markup
             : ReplaceSurrogates(markup);
@@ -64,7 +70,8 @@ public sealed class XmlParser
     /// <summary>Parses markup that will be the content of an element.</summary>
     /// <param name="markup">The markup, which can start with text.</param>
     /// <param name="contextElement">
-    /// The element whose namespaces and prefixes also count for the markup. The element itself does not change.
+    /// The element whose namespaces and prefixes also count for the markup. The element itself does
+    /// not change.
     /// </param>
     /// <param name="cancellationToken">
     /// Stops the operation early. The result then has the nodes that were created so far.

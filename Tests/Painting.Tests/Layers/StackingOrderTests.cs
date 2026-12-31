@@ -62,7 +62,8 @@ public sealed class StackingOrderTests
         Assert.Equal(expected, page.DescribeRow(0, 2));
     }
 
-    // The background of the first line covers the red block after it, and another moved element is above all lines.
+    // The background of the first line covers the red block after it, and another moved element is
+    // above all lines.
     [Theory]
     [InlineData("position: relative", "gr-")]
     [InlineData("position: relative; z-index: 1", "gr-")]

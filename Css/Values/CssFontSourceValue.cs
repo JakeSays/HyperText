@@ -7,10 +7,10 @@ namespace HyperText.Css.Values;
 // Where the data of a font is: "url(font.woff2) format('woff2')" or "local('Arial')".
 internal sealed class CssFontSourceValue : CssValue
 {
-    // The name of an installed font, or null if there is an address.
+    // The name of an installed font, or null if there is a URI.
     public string? LocalName { get; }
 
-    public CssUrlValue? Address { get; }
+    public CssUrlValue? Url { get; }
 
     // The empty string if the format is not known.
     public string Format { get; }
@@ -25,9 +25,9 @@ internal sealed class CssFontSourceValue : CssValue
         Technologies = [];
     }
 
-    public CssFontSourceValue(CssUrlValue address, string format, ImmutableArray<CssValueKeyword> technologies)
+    public CssFontSourceValue(CssUrlValue url, string format, ImmutableArray<CssValueKeyword> technologies)
     {
-        Address = address;
+        Url = url;
         Format = format;
         Technologies = technologies;
     }
@@ -41,7 +41,7 @@ internal sealed class CssFontSourceValue : CssValue
             output.Append(')');
         }
 
-        Address?.AppendTo(output);
+        Url?.AppendTo(output);
         if (Format.Length > 0)
         {
             output.Append(" format(");

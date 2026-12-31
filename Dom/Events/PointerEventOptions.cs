@@ -5,7 +5,9 @@ namespace HyperText.Dom.Events;
 /// <summary>The properties of a new <see cref="PointerEvent" />.</summary>
 public sealed class PointerEventOptions : MouseEventOptions
 {
-    /// <summary>The number of the pointer, which stays the same while the pointer is active.</summary>
+    /// <summary>
+    /// The number of the pointer, which stays the same while the pointer is active.
+    /// </summary>
     public int PointerId { get; set; }
 
     /// <summary>The width of the contact area.</summary>
@@ -21,14 +23,14 @@ public sealed class PointerEventOptions : MouseEventOptions
     public double TangentialPressure { get; set; }
 
     /// <summary>
-    /// The angle in degrees to the left or right, from -90 to 90. If this is null, it is computed from the altitude and
-    /// the azimuth.
+    /// The angle in degrees to the left or right, from -90 to 90. If this is null, it is computed
+    /// from the altitude and the azimuth.
     /// </summary>
     public int? TiltX { get; set; }
 
     /// <summary>
-    /// The angle in degrees toward the user or away, from -90 to 90. If this is null, it is computed from the altitude
-    /// and the azimuth.
+    /// The angle in degrees toward the user or away, from -90 to 90. If this is null, it is
+    /// computed from the altitude and the azimuth.
     /// </summary>
     public int? TiltY { get; set; }
 
@@ -36,16 +38,21 @@ public sealed class PointerEventOptions : MouseEventOptions
     public int Twist { get; set; }
 
     /// <summary>
-    /// The angle between the pen and the screen in radians. If this is null, it is computed from the two tilt angles.
+    /// The angle between the pen and the screen in radians. If this is null, it is computed from
+    /// the two tilt angles.
     /// </summary>
     public double? AltitudeAngle { get; set; }
 
     /// <summary>
-    /// The direction of the pen seen from above in radians. If this is null, it is computed from the two tilt angles.
+    /// The direction of the pen seen from above in radians. If this is null, it is computed from
+    /// the two tilt angles.
     /// </summary>
     public double? AzimuthAngle { get; set; }
 
-    /// <summary>The kind of pointer: <c>mouse</c>, <c>pen</c>, <c>touch</c>, or an empty string if it is unknown.</summary>
+    /// <summary>
+    /// The kind of pointer: <c>mouse</c>, <c>pen</c>, <c>touch</c>, or an empty string if it is
+    /// unknown.
+    /// </summary>
     public string PointerType { get; set; } = "";
 
     /// <summary>Whether this is the first of several pointers of the same kind.</summary>

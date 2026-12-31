@@ -2,7 +2,8 @@ using System;
 
 namespace HyperText.Css.Selectors;
 
-// The weight of a selector: the number of IDs, then of classes and similar parts, then of types. A larger weight wins.
+// The weight of a selector: the number of IDs, then of classes and similar parts, then of types. A
+// larger weight wins.
 internal readonly struct CssSpecificity : IComparable<CssSpecificity>, IEquatable<CssSpecificity>
 {
     private const int CountBits = 20;

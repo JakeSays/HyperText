@@ -3,7 +3,8 @@ using HyperText.Dom.Elements;
 
 namespace HyperText.Dom.Popovers;
 
-// The popovers and modal dialog boxes of a document that are open. The newest one is at the end of each list.
+// The popovers and modal dialog boxes of a document that are open. The newest one is at the end of
+// each list.
 internal sealed class OpenElements
 {
     // Everything that is displayed in front of the rest of the document.

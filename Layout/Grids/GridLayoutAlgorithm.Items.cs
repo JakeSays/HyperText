@@ -19,8 +19,8 @@ namespace HyperText.Layout.Grids;
 // Lays out the items in their areas.
 internal sealed partial class GridLayoutAlgorithm
 {
-    // The space for the size of an item in one direction, while only the tracks in the other one are known. The last argument is the length
-    // of the lines, if the item cannot find it alone.
+    // The space for the size of an item in one direction, while only the tracks in the other one
+    // are known. The last argument is the length of the lines, if the item cannot find it alone.
     public ConstraintSpace CreateMeasureSpace(ItemInGrid itemInGrid, GridAxis axis, LayoutUnit? inlineSize = null)
     {
         var item = itemInGrid.Item;
@@ -52,7 +52,8 @@ internal sealed partial class GridLayoutAlgorithm
         return CreateSpace(item, size, fixedSize, null, true);
     }
 
-    // The space for the final layout of an item. The last argument is a part of the height that the item cannot use on paper.
+    // The space for the final layout of an item. The last argument is a part of the height that the
+    // item cannot use on paper.
     public ConstraintSpace CreateLayoutSpace(ItemInGrid itemInGrid, GridSubtree? subtree, out LogicalRect area, LayoutUnit missingSize = default)
     {
         var item = itemInGrid.Item;
@@ -87,7 +88,8 @@ internal sealed partial class GridLayoutAlgorithm
         return CreateSpace(item, size, fixedSize, subtree, false);
     }
 
-    // Where an item is in its area. In a subgrid, it can happen that an item does not find others to line up with.
+    // Where an item is in its area. In a subgrid, it can happen that an item does not find others
+    // to line up with.
     private static LayoutUnit GetAlignmentOffset(ItemAxis itemAxis, LayoutUnit areaSize, LayoutUnit itemSize, LayoutUnit marginStart, LayoutUnit marginEnd)
     {
         var freeSpace = areaSize - itemSize - marginStart - marginEnd;
@@ -130,7 +132,8 @@ internal sealed partial class GridLayoutAlgorithm
         };
     }
 
-    // The first size contains the tracks of the item, or is indefinite. The second one is that of the item itself, as far as it is fixed.
+    // The first size contains the tracks of the item, or is indefinite. The second one is that of
+    // the item itself, as far as it is fixed.
     private ConstraintSpace CreateSpace(GridItem item, LogicalSize areaSize, LogicalSize fixedSize, GridSubtree? subtree, bool isMeasuring)
     {
         var builder = ConstraintSpaceBuilder.CreateForGridItem(Direction, item.Box.Style.Direction, isMeasuring);
@@ -158,7 +161,8 @@ internal sealed partial class GridLayoutAlgorithm
         return space;
     }
 
-    // Lays out all items, and ignores breaks. The last argument gets the number, the result and the place of each item, and the size of its area.
+    // Lays out all items, and ignores breaks. The last argument gets the number, the result and the
+    // place of each item, and the size of its area.
     private GridBaselines PlaceItems(List<GridItem> items, GridSubtree subtree, Action<int, LayoutResult, LogicalOffset, LogicalSize> add)
     {
         var baselines = new GridBaselines(Style, Direction);
@@ -217,8 +221,8 @@ internal sealed partial class GridLayoutAlgorithm
         _breakValues[sets.End] = BreakValues.Join(_breakValues[sets.End], after);
     }
 
-    // The place of an absolute box whose style lacks an offset. If the box relates to the grid, this is in its area. The height is that of the
-    // whole grid.
+    // The place of an absolute box whose style lacks an offset. If the box relates to the grid,
+    // this is in its area. The height is that of the whole grid.
     public StaticPosition FindStaticPosition(LayoutBox box, AbsoluteAreas areas, LayoutUnit blockSize)
     {
         var item = new GridItem(box, Style, Style);

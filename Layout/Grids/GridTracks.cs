@@ -11,7 +11,8 @@ using HyperText.Layout.Geometry;
 
 namespace HyperText.Layout.Grids;
 
-// The places of all rows or of all columns. In a subgrid, they are a part of the tracks of the grid around it.
+// The places of all rows or of all columns. In a subgrid, they are a part of the tracks of the grid
+// around it.
 internal class GridTracks : IEquatable<GridTracks>
 {
     // Stands for a set before the first one.
@@ -20,10 +21,12 @@ internal class GridTracks : IEquatable<GridTracks>
     private readonly List<LayoutUnit> _offsets = [];
     private readonly List<int> _trackCounts = [];
 
-    // The number of the last set before each offset whose size is not known yet. The list is empty after all sizes are known.
+    // The number of the last set before each offset whose size is not known yet. The list is empty
+    // after all sizes are known.
     private readonly List<int> _lastIndefiniteSets = [];
 
-    // What the subgrids up to this one need at their edges: margins, borders, paddings and larger gaps
+    // What the subgrids up to this one need at their edges: margins, borders, paddings and larger
+    // gaps
     private LayoutUnit _startMargin;
     private LayoutUnit _endMargin;
     private LayoutUnit _gapDifference;
@@ -58,7 +61,8 @@ internal class GridTracks : IEquatable<GridTracks>
         Ranges = ranges;
     }
 
-    // Copies the current places, because those of a grid that is still looking for its sizes change.
+    // Copies the current places, because those of a grid that is still looking for its sizes
+    // change.
     public GridTracks Copy()
     {
         if (this is not GridSizingTracks)
@@ -69,8 +73,8 @@ internal class GridTracks : IEquatable<GridTracks>
         return Clone();
     }
 
-    // The same tracks after a break on paper changed the size of a set. Everything from this set moves, or only the set itself, which becomes
-    // larger or smaller then.
+    // The same tracks after a break on paper changed the size of a set. Everything from this set
+    // moves, or only the set itself, which becomes larger or smaller then.
     public GridTracks Move(int firstSet, LayoutUnit distance, bool isSingleSet)
     {
         var copy = Clone();
@@ -137,7 +141,8 @@ internal class GridTracks : IEquatable<GridTracks>
         return _endMargin;
     }
 
-    // The size of all tracks together with the gaps between them. It is indefinite if one of them is not known.
+    // The size of all tracks together with the gaps between them. It is indefinite if one of them
+    // is not known.
     public LayoutUnit GetSize()
     {
         return GetSize(new SetSpan(0, SetCount));
@@ -199,7 +204,8 @@ internal class GridTracks : IEquatable<GridTracks>
             : GetTrackStart(line);
     }
 
-    // The same for the place where such a box ends. The gap before the line does not belong to the box.
+    // The same for the place where such a box ends. The gap before the line does not belong to the
+    // box.
     public LayoutUnit GetLineEnd(int line)
     {
         if (Ranges.IsEmpty)
@@ -212,7 +218,8 @@ internal class GridTracks : IEquatable<GridTracks>
             : GetTrackEnd(line);
     }
 
-    // Creates the tracks for a subgrid. The margin, border and padding are those of the subgrid, in the direction of its own axis.
+    // Creates the tracks for a subgrid. The margin, border and padding are those of the subgrid, in
+    // the direction of its own axis.
     public GridTracks CreateSubgridTracks(
         int firstRange,
         int lastRange,
@@ -248,7 +255,8 @@ internal class GridTracks : IEquatable<GridTracks>
         return result;
     }
 
-    // The baselines in the tracks of the grid around a subgrid, as they are in the subgrid. The arguments are those of the method above.
+    // The baselines in the tracks of the grid around a subgrid, as they are in the subgrid. The
+    // arguments are those of the method above.
     public TrackBaselines CreateSubgridBaselines(
         TrackBaselines baselines,
         int firstRange,
@@ -337,7 +345,8 @@ internal class GridTracks : IEquatable<GridTracks>
         }
     }
 
-    // The size contains the gaps after all tracks of the set. It is null if it is not known, although other sets can have one.
+    // The size contains the gaps after all tracks of the set. It is null if it is not known,
+    // although other sets can have one.
     protected void AddSet(int trackCount, LayoutUnit? size)
     {
         if (_lastIndefiniteSets.Count > 0)
@@ -397,7 +406,8 @@ internal class GridTracks : IEquatable<GridTracks>
             : parent._offsets[sets.Start] + startMargin;
         for (var i = 1; i <= count; i++)
         {
-            // In the opposite direction, each offset belongs to the set after it, but the number of its tracks is that of the one before.
+            // In the opposite direction, each offset belongs to the set after it, but the number of
+            // its tracks is that of the one before.
             var index = isReversed
                 ? sets.End - i
                 : sets.Start + i;
@@ -458,7 +468,8 @@ internal class GridTracks : IEquatable<GridTracks>
             : offset;
     }
 
-    // The size of the first tracks of a range. The parts of a pixel that remain after the division of a set go to its first tracks.
+    // The size of the first tracks of a range. The parts of a pixel that remain after the division
+    // of a set go to its first tracks.
     private LayoutUnit GetOffsetInRange(TrackRange range, int trackCount)
     {
         if (range.IsCollapsed || trackCount == 0)

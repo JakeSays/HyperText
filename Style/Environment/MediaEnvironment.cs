@@ -1,6 +1,7 @@
 namespace HyperText.Style.Environment;
 
-// The device that shows the document, for media queries and units such as "vw". All sizes are in CSS pixels.
+// The device that shows the document, for media queries and units such as "vw". All sizes are in
+// CSS pixels.
 internal sealed class MediaEnvironment
 {
     private const float DefaultWidth = 800;
@@ -11,8 +12,8 @@ internal sealed class MediaEnvironment
 
     public float Height { get; }
 
-    // The size that units such as "vw" relate to. On paper, this is the area for the content on the first page. Everywhere else, it is that
-    // of the control.
+    // The size that units such as "vw" relate to. On paper, this is the area for the content on the
+    // first page. Everywhere else, it is that of the control.
     public float ViewportWidth { get; private set; }
 
     public float ViewportHeight { get; private set; }

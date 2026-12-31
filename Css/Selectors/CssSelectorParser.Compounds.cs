@@ -20,8 +20,9 @@ internal sealed partial class CssSelectorParser
         ? null
         : _namespaces.Default;
 
-    // Appends the compound, which consists of several parts if it contains a pseudo-element for another element. The result is
-    // false if the compound is missing. That is not always an error, for example at the end of the text.
+    // Appends the compound, which consists of several parts if it contains a pseudo-element for
+    // another element. The result is false if the compound is missing. That is not always an error,
+    // for example at the end of the text.
     private bool ReadCompound(CssCombinator combinator, ImmutableArray<CssCompoundSelector>.Builder compounds)
     {
         var outerState = _state;
@@ -66,43 +67,44 @@ internal sealed partial class CssSelectorParser
             _state.IgnoresDefaultNamespace = true;
         }
 
-        if (!FindNamespace(prefix, out var namespaceAddress))
+        if (!FindNamespace(prefix, out var namespaceUri))
         {
             _hasFailed = true;
             return selectors.Count > 0;
         }
 
         // A prefix for the default namespace is not needed.
-        if (namespaceAddress == DefaultNamespace)
+        if (namespaceUri == DefaultNamespace)
         {
             prefix = null;
         }
 
-        AddTypeSelector(selectors, hasType, prefix, namespaceAddress, localName);
+        AddTypeSelector(selectors, hasType, prefix, namespaceUri, localName);
         return true;
     }
 
     // Adds the type selector at the start. "*" is left out if it does not change anything.
-    private static void AddTypeSelector(List<CssSimpleSelector> selectors, bool hasType, string? prefix, string? namespaceAddress, string? localName)
+    private static void AddTypeSelector(List<CssSimpleSelector> selectors, bool hasType, string? prefix, string? namespaceUri, string? localName)
     {
         if (selectors.Count == 0)
         {
-            selectors.Add(new CssTypeSelector(prefix, namespaceAddress, localName, false));
+            selectors.Add(new CssTypeSelector(prefix, namespaceUri, localName, false));
             return;
         }
 
-        // The host of a shadow tree does not have a name inside of that tree, so "*:host" never matches, but ":host" does.
+        // The host of a shadow tree does not have a name inside of that tree, so "*:host" never
+        // matches, but ":host" does.
         var isHost = selectors[0] is CssPseudoClassSelector { PseudoClass: CssPseudoClass.Host or CssPseudoClass.HostContext };
         if (isHost && !hasType)
         {
             return;
         }
 
-        var isUniversal = prefix is null && namespaceAddress is null && localName is null;
+        var isUniversal = prefix is null && namespaceUri is null && localName is null;
         if (!isUniversal || isHost || GetImpliedCombinator(selectors[0]) is not CssCombinator.None)
         {
             var isImplicit = prefix is null && localName is null && !isHost;
-            selectors.Insert(0, new CssTypeSelector(prefix, namespaceAddress, localName, isImplicit));
+            selectors.Insert(0, new CssTypeSelector(prefix, namespaceUri, localName, isImplicit));
         }
     }
 
@@ -113,7 +115,8 @@ internal sealed partial class CssSelectorParser
             : CssCombinator.None;
     }
 
-    // A pseudo-element such as "::part()" starts a compound of its own, because it stands for a different element.
+    // A pseudo-element such as "::part()" starts a compound of its own, because it stands for a
+    // different element.
     private static void AddCompounds(List<CssSimpleSelector> selectors, CssCombinator combinator, ImmutableArray<CssCompoundSelector>.Builder compounds)
     {
         var start = 0;
@@ -189,7 +192,8 @@ internal sealed partial class CssSelectorParser
         };
     }
 
-    // Reads a name with an optional prefix, such as "a", "*", "svg|a", "*|a" or "|a". The local name is null for "*".
+    // Reads a name with an optional prefix, such as "a", "*", "svg|a", "*|a" or "|a". The local
+    // name is null for "*".
     private bool ReadQualifiedName(out string? prefix, out string? localName)
     {
         prefix = null;
@@ -247,23 +251,24 @@ internal sealed partial class CssSelectorParser
         return true;
     }
 
-    // The address is null if the prefix stands for all namespaces. The result is false for an unknown prefix.
-    private bool FindNamespace(string? prefix, out string? address)
+    // The URI is null if the prefix stands for all namespaces. The result is false for an unknown
+    // prefix.
+    private bool FindNamespace(string? prefix, out string? uri)
     {
         switch (prefix)
         {
             case null:
-                address = DefaultNamespace;
+                uri = DefaultNamespace;
                 return true;
             case "":
-                address = "";
+                uri = "";
                 return true;
             case CssNamespacePrefix.Any:
-                address = null;
+                uri = null;
                 return true;
             default:
-                address = _namespaces.Find(prefix);
-                return address is not null;
+                uri = _namespaces.Find(prefix);
+                return uri is not null;
         }
     }
 
@@ -293,14 +298,14 @@ internal sealed partial class CssSelectorParser
 
         // The default namespace does not apply to attributes.
         _stream.SkipWhiteSpace();
-        if (!FindNamespace(prefix ?? "", out var namespaceAddress))
+        if (!FindNamespace(prefix ?? "", out var namespaceUri))
         {
             return null;
         }
 
         if (_stream.IsAtEnd)
         {
-            return new CssAttributeSelector(prefix, namespaceAddress, localName, CssAttributeMatch.Exists, "", false);
+            return new CssAttributeSelector(prefix, namespaceUri, localName, CssAttributeMatch.Exists, "", false);
         }
 
         if (!ReadAttributeMatch(out var match))
@@ -317,7 +322,7 @@ internal sealed partial class CssSelectorParser
         _stream.ReadAndSkipWhiteSpace();
         var ignoresCase = ReadAttributeFlag();
         return _stream.IsAtEnd
-            ? new CssAttributeSelector(prefix, namespaceAddress, localName, match, value.Text.ToString(), ignoresCase)
+            ? new CssAttributeSelector(prefix, namespaceUri, localName, match, value.Text.ToString(), ignoresCase)
             : null;
     }
 

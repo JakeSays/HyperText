@@ -88,10 +88,10 @@ public sealed class HtmlSerializerTests
     [InlineData("http://www.w3.org/2000/xmlns/", "xmlns", "xmlns")]
     [InlineData("http://www.w3.org/1999/xlink", "x:href", "xlink:href")]
     [InlineData("fake", "abc:def", "abc:def")]
-    public void NamespacesDecideTheNamesOfAttributes(string address, string name, string expected)
+    public void NamespacesDecideTheNamesOfAttributes(string uri, string name, string expected)
     {
         var element = _document.CreateElement("p");
-        element.SetAttributeWithNamespace(address, name, "test");
+        element.SetAttributeWithNamespace(uri, name, "test");
         Assert.Equal($"<p {expected}=\"test\"></p>", element.OuterHtml);
     }
 

@@ -6,12 +6,13 @@
 using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Numerics;
-using HyperText.Painting.Geometry;
+using HyperText.Layout.Geometry;
 
 namespace HyperText.Painting.Outlines;
 
-// A closed line that only consists of horizontal and vertical parts. It goes clockwise around an area, and in the other direction
-// around a hole. Each part has the index of the corner where it starts.
+// A closed line that only consists of horizontal and vertical parts. It goes clockwise around an
+// area, and in the other direction around a hole. Each part has the index of the corner where it
+// starts.
 internal sealed class RightAngleContour
 {
     // Fewer corners do not surround anything.
@@ -24,7 +25,8 @@ internal sealed class RightAngleContour
         Corners = corners;
     }
 
-    // Leaves out all points where the line does not turn. The result is null if nothing is inside of the line.
+    // Leaves out all points where the line does not turn. The result is null if nothing is inside
+    // of the line.
     public static RightAngleContour? Create(List<Vector2> points)
     {
         var corners = new List<Vector2>();
@@ -78,8 +80,8 @@ internal sealed class RightAngleContour
         return new RightAngleContour(corners.MoveToImmutable());
     }
 
-    // Finds the radius for a corner. The corners of a rectangle use the first radii. All others, for example where a short line of text
-    // meets a longer one, use the second radii.
+    // Finds the radius for a corner. The corners of a rectangle use the first radii. All others,
+    // for example where a short line of text meets a longer one, use the second radii.
     public Vector2 FindRadius(int index, CornerRadii convexRadii, CornerRadii concaveRadii)
     {
         var previous = GetPrevious(index);

@@ -12,7 +12,8 @@ internal static class FieldUse
         return element is InputElement { FieldKind: not FieldKind.Hidden } or ButtonElement or SelectElement or TextAreaElement;
     }
 
-    // Whether a click or the Space key does something at once. All other fields have parts of their own for the mouse and the keyboard.
+    // Whether a click or the Space key does something at once. All other fields have parts of their
+    // own for the mouse and the keyboard.
     public static bool ReactsToClick(HtmlElement field)
     {
         return ReactsToEnter(field) || field is InputElement { FieldKind: FieldKind.CheckBox or FieldKind.RadioButton };
@@ -32,7 +33,8 @@ internal static class FieldUse
         };
     }
 
-    // Whether the field displays the ring even if the user has clicked it, because the next keys go into it.
+    // Whether the field displays the ring even if the user has clicked it, because the next keys go
+    // into it.
     public static bool ShowsFocusAfterClick(HtmlElement field)
     {
         return field is TextAreaElement || (field is InputElement && !ReactsToClick(field) && field is not InputElement { FieldKind: FieldKind.Range });

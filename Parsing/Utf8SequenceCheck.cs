@@ -38,7 +38,8 @@ internal sealed class Utf8SequenceCheck
     // 1: last byte of two
     // 2, 3: second and last byte of three
     // 4, 5, 6: second, third and last byte of four
-    // 7: after an error. Only an ASCII character ends it, because the middle of GB text can look like valid UTF-8.
+    // 7: after an error. Only an ASCII character ends it, because the middle of GB text can look
+    // like valid UTF-8.
     private static ReadOnlySpan<byte> States =>
     [
         0, 0, 0, 0, 0, 0, 0, 0, 7, 7, 7, 7, 1, 1, 2, 4,
@@ -51,7 +52,8 @@ internal sealed class Utf8SequenceCheck
         0, 7, 0, 0, 0, 0, 0, 0, 7, 7, 7, 7, 7, 7, 7, 7,
     ];
 
-    // What happens at the same time: 0 for nothing, 1 for an error, and the length of a complete character.
+    // What happens at the same time: 0 for nothing, 1 for an error, and the length of a complete
+    // character.
     private static ReadOnlySpan<byte> Events =>
     [
         0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0,
@@ -106,8 +108,8 @@ internal sealed class Utf8SequenceCheck
         _eventCounts.AsSpan().Clear();
     }
 
-    // These are valid characters, but in fact they are the ends of windows-1252 words, such as a sharp s with a quotation
-    // mark.
+    // These are valid characters, but in fact they are the ends of windows-1252 words, such as a
+    // sharp s with a quotation mark.
     private static bool IsMisleading(BytePair pair)
     {
         return pair.First switch

@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <PropertyGroup>
+        <OutputType>Exe</OutputType>
+        <IsPackable>false</IsPackable>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="xunit.v3" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="../../Fonts/HyperText.Fonts.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <None Include="TestData/**" CopyToOutputDirectory="PreserveNewest" />
+    </ItemGroup>
+</Project>

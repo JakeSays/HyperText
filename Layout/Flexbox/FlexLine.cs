@@ -20,7 +20,8 @@ internal sealed class FlexLine
 
     public LayoutUnit CrossSize { get; set; }
 
-    // The largest distance of a baseline from the start of the line, or null if none of the items aligns with it
+    // The largest distance of a baseline from the start of the line, or null if none of the items
+    // aligns with it
     public LayoutUnit? MajorBaseline { get; set; }
 
     // The same for the items that count from the end of the line

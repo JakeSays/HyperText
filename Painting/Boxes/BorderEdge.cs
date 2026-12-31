@@ -6,6 +6,7 @@
 using System;
 using HyperText.Css;
 using HyperText.Css.Colors;
+using HyperText.Layout.Geometry;
 using HyperText.Painting.Display;
 using HyperText.Style;
 using HyperText.Style.Values;
@@ -80,7 +81,8 @@ internal readonly struct BorderEdge
             : lineStyle;
     }
 
-    // Borders with light and dark sides do not follow the color of the text, except in tables. Every "hr" depends on this.
+    // Borders with light and dark sides do not follow the color of the text, except in tables.
+    // Every "hr" depends on this.
     public static PaintColor FindColor(ComputedStyle style, StyleColor color, CssValueKeyword lineStyle)
     {
         const uint LightGray = 0xFFEEEEEE;
@@ -91,7 +93,8 @@ internal readonly struct BorderEdge
             : PaintColor.Create(style.Resolve(color));
     }
 
-    // The distance of the inner side of the outer line from the edge, or that of the outer side of the inner line
+    // The distance of the inner side of the outer line from the edge, or that of the outer side of
+    // the inner line
     public int GetDoubleLineWidth(bool isOuter)
     {
         var width = isOuter
@@ -100,7 +103,8 @@ internal readonly struct BorderEdge
         return (int)MathF.Round(width, MidpointRounding.AwayFromZero);
     }
 
-    // The same side in black, even if the border is transparent. This is a mask for a background that is only visible in the place of the border.
+    // The same side in black, even if the border is transparent. This is a mask for a background
+    // that is only visible in the place of the border.
     public BorderEdge ToMask()
     {
         return new BorderEdge(Width, PaintColor.Black, LineStyle, UsedWidth > 0);

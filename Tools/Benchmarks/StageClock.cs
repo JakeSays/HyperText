@@ -4,7 +4,8 @@ using System.Diagnostics;
 
 namespace HyperText.Benchmarks;
 
-// The time and the memory of several stages for a single message. Each stage can happen several times, and starts when the one before it ends.
+// The time and the memory of several stages for a single message. Each stage can happen several
+// times, and starts when the one before it ends.
 internal sealed class StageClock
 {
     private readonly Dictionary<string, List<double>> _times = [];

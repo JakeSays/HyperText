@@ -13,7 +13,8 @@ internal readonly struct XPathValue
 
     public XPathResultKind Kind { get; }
 
-    // In document order, with each node once. Each value has a list of its own, which the receiver can change.
+    // In document order, with each node once. Each value has a list of its own, which the receiver
+    // can change.
     public List<Node> Nodes => _nodes ?? throw new InvalidOperationException("The value is not a list of nodes.");
 
     public XPathValue(bool value)

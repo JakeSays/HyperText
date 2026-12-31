@@ -1,8 +1,11 @@
-// CodeGenerator produced this file from filter-effects.idl and ElementClasses.txt. Change them and run the tool again.
+// CodeGenerator produced this file from filter-effects.idl and ElementClasses.txt. Change them and
+// run the tool again.
 
 namespace HyperText.Dom.Svg;
 
-/// <summary>A step of a filter that moves the pixels of an image by the colors of another one.</summary>
+/// <summary>
+/// A step of a filter that moves the pixels of an image by the colors of another one.
+/// </summary>
 public sealed partial class SvgFilterDisplacementMapElement : SvgFilterPrimitiveElement
 {
     /// <summary>The <c>in</c> attribute, or an empty string.</summary>
@@ -20,7 +23,8 @@ public sealed partial class SvgFilterDisplacementMapElement : SvgFilterPrimitive
     }
 
     /// <summary>
-    /// The number in the <c>scale</c> attribute. If this is missing or not valid, the value is <c>0</c>.
+    /// The number in the <c>scale</c> attribute. If this is missing or not valid, the value is
+    /// <c>0</c>.
     /// </summary>
     public double Scale
     {
@@ -29,7 +33,8 @@ public sealed partial class SvgFilterDisplacementMapElement : SvgFilterPrimitive
     }
 
     /// <summary>
-    /// The keyword in the <c>xChannelSelector</c> attribute. If this is missing or not valid, the value is <c>A</c>.
+    /// The keyword in the <c>xChannelSelector</c> attribute. If this is missing or not valid, the
+    /// value is <c>A</c>.
     /// </summary>
     public SvgColorChannel HorizontalChannel
     {
@@ -38,7 +43,8 @@ public sealed partial class SvgFilterDisplacementMapElement : SvgFilterPrimitive
     }
 
     /// <summary>
-    /// The keyword in the <c>yChannelSelector</c> attribute. If this is missing or not valid, the value is <c>A</c>.
+    /// The keyword in the <c>yChannelSelector</c> attribute. If this is missing or not valid, the
+    /// value is <c>A</c>.
     /// </summary>
     public SvgColorChannel VerticalChannel
     {

@@ -12,14 +12,15 @@ using HyperText.Style.Values;
 
 namespace HyperText.Layout.Constraints;
 
-// Creates the space for a child. All sizes are in the direction of the container. If the lines of the child run across those
-// of the container, the builder exchanges them.
+// Creates the space for a child. All sizes are in the direction of the container. If the lines of
+// the child run across those of the container, the builder exchanges them.
 internal sealed class ConstraintSpaceBuilder
 {
     private readonly ConstraintSpace _space;
     private readonly bool _isParallel;
 
-    // The length of a line in a child with orthogonal lines, if the container does not have a height.
+    // The length of a line in a child with orthogonal lines, if the container does not have a
+    // height.
     private readonly LayoutUnit _orthogonalFallbackSize;
 
     public LogicalSize AvailableSize

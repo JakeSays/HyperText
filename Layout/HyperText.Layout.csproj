@@ -11,6 +11,8 @@
 
     <ItemGroup>
         <InternalsVisibleTo Include="HyperText.Layout.Tests" />
+        <InternalsVisibleTo Include="HyperText.Fonts" />
+        <InternalsVisibleTo Include="HyperText.Fonts.Tests" />
         <InternalsVisibleTo Include="HyperText.Painting" />
         <InternalsVisibleTo Include="HyperText.Painting.Tests" />
         <InternalsVisibleTo Include="HyperText.Controls" />

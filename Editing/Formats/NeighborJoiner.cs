@@ -5,7 +5,8 @@ using HyperText.Editing.Content;
 
 namespace HyperText.Editing.Formats;
 
-// Joins equal elements and texts that are beside each other, so that repeated commands do not pile up elements.
+// Joins equal elements and texts that are beside each other, so that repeated commands do not pile
+// up elements.
 internal sealed class NeighborJoiner
 {
     private readonly ContentTree _tree;

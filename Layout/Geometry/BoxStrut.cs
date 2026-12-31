@@ -2,8 +2,8 @@ using System;
 
 namespace HyperText.Layout.Geometry;
 
-// The width of something on the four sides of a box, such as its margins, borders or paddings, relative to the direction of
-// the text.
+// The width of something on the four sides of a box, such as its margins, borders or paddings,
+// relative to the direction of the text.
 internal struct BoxStrut : IEquatable<BoxStrut>
 {
     public LayoutUnit InlineStart { get; set; }
@@ -30,7 +30,8 @@ internal struct BoxStrut : IEquatable<BoxStrut>
         BlockEnd = blockEnd;
     }
 
-    // The side where the coordinates of a line start: the left one in horizontal text, whatever its direction.
+    // The side where the coordinates of a line start: the left one in horizontal text, whatever its
+    // direction.
     public readonly LayoutUnit GetLineLeft(bool isRightToLeft)
     {
         return isRightToLeft

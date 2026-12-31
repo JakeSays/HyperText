@@ -4,6 +4,7 @@ using System.IO;
 using System.IO.Compression;
 using System.Linq;
 using System.Text;
+using HyperText.Layout.Images.Avif;
 using HyperText.Painting.Images;
 using HyperText.Painting.Images.Avif;
 using SkiaSharp;
@@ -11,7 +12,8 @@ using Xunit;
 
 namespace HyperText.Painting.Tests.Images;
 
-// The sample "quarters" has 32 pixels on each side: red and green above blue and white. All others have 16 pixels on each side.
+// The sample "quarters" has 32 pixels on each side: red and green above blue and white. All others
+// have 16 pixels on each side.
 public sealed class AvifFrameDecoderTests
 {
     private const long MaximumPixelCount = 100_000;
@@ -55,7 +57,8 @@ public sealed class AvifFrameDecoderTests
         Assert.Equal(expected, Describe(new AvifBuilder().AddPicture("quarters.obu", 32, 32, properties).Build()));
     }
 
-    // Only a part that starts at the upper left corner is visible alone. Everything else could hide something from the author.
+    // Only a part that starts at the upper left corner is visible alone. Everything else could hide
+    // something from the author.
     [Theory]
     [InlineData(16, 32, -16, 0, "rr rr bb bb")]
     [InlineData(16, 32, 16, 0, Quarters)]
@@ -121,7 +124,8 @@ public sealed class AvifFrameDecoderTests
         Assert.Null(Decode(file));
     }
 
-    // The background is green, and the second picture covers the first one. A part of it is outside.
+    // The background is green, and the second picture covers the first one. A part of it is
+    // outside.
     [Fact]
     public void PicturesCoverEachOther()
     {
@@ -136,7 +140,8 @@ public sealed class AvifFrameDecoderTests
         Assert.Equal("rgg bbg bbg", Describe(file));
     }
 
-    // The file contains the background as red, green and blue. A damaged file can have any number for the matrix.
+    // The file contains the background as red, green and blue. A damaged file can have any number
+    // for the matrix.
     [Theory]
     [InlineData(6, true)]
     [InlineData(8, true)]
@@ -236,7 +241,8 @@ public sealed class AvifFrameDecoderTests
         Assert.Null(Decode(new AvifBuilder().AddPicture("red.obu", width, height).Build()));
     }
 
-    // The numbers of the file are more important than those in the coded picture, which contains blue, green and red here.
+    // The numbers of the file are more important than those in the coded picture, which contains
+    // blue, green and red here.
     [Fact]
     public void FileDescribesColors()
     {
@@ -270,7 +276,8 @@ public sealed class AvifFrameDecoderTests
         AssertColor(SKColors.White, new AvifBuilder().AddPicture("bright.obu", 16, 16, limit).Build());
     }
 
-    // The main picture is white paper, and the gain map contains the number 0.5 everywhere. The channels are those of the builder.
+    // The main picture is white paper, and the gain map contains the number 0.5 everywhere. The
+    // channels are those of the builder.
     [Theory]
     [InlineData("0 4 1 0 0", 0xFF898989)]
     [InlineData("0 4 1 0 0 0 0 1 0 0 0 2 1 0 0", 0xFF89FFBB)]
@@ -398,7 +405,8 @@ public sealed class AvifFrameDecoderTests
         AssertColor(SKColors.White, CreateMinimizedFile(bits, [0x81, 0, 0x1C, 0], picture));
     }
 
-    // The first five bits of the third line belong to the gain map, and the variant has the usual colors.
+    // The first five bits of the third line belong to the gain map, and the variant has the usual
+    // colors.
     [Fact]
     public void MinimizedFileContainsGainMap()
     {
@@ -416,7 +424,8 @@ public sealed class AvifFrameDecoderTests
         AssertColor(new SKColor(0x89, 0xFF, 0xFF), CreateMinimizedFile(bits, [0x81, 0, 0x1C, 0], gainMap, gainPicture, picture));
     }
 
-    // Neither a missing end nor wrong numbers may lead to an exception, and the decoder has to stop in all cases.
+    // Neither a missing end nor wrong numbers may lead to an exception, and the decoder has to stop
+    // in all cases.
     [Fact]
     public void DamagedFilesAreHarmless()
     {
@@ -495,7 +504,8 @@ public sealed class AvifFrameDecoderTests
         var file = data.ToArray();
         var start = file.AsSpan().IndexOf(Encoding.ASCII.GetBytes(Name)) + Name.Length;
 
-        // The name of the profile ends with a zero, and the next byte is the method of the compression.
+        // The name of the profile ends with a zero, and the next byte is the method of the
+        // compression.
         start += file.AsSpan(start).IndexOf((byte)0) + 2;
         using var compressedProfile = new ZLibStream(new MemoryStream(file[start..]), CompressionMode.Decompress);
         using var profile = new MemoryStream();

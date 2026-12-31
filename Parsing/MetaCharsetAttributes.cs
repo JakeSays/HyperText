@@ -27,8 +27,8 @@ using System;
 
 namespace HyperText.Parsing;
 
-// Finds the encoding in the attributes of a <meta> tag. There are two forms, <meta charset="utf-8"> and
-// <meta http-equiv="Content-Type" content="text/html; charset=utf-8">.
+// Finds the encoding in the attributes of a <meta> tag. There are two forms, <meta charset="utf-8">
+// and <meta http-equiv="Content-Type" content="text/html; charset=utf-8">.
 internal static class MetaCharsetAttributes
 {
     private const string Charset = "charset";

@@ -27,7 +27,8 @@ internal sealed class WordDictionary
     private const int NonJoinerByte = 0xFE;
     private const int LastByte = 0xFD;
 
-    // A node below the first limit is a branch, one below the second is a sequence of bytes, and all others are values.
+    // A node below the first limit is a branch, one below the second is a sequence of bytes, and
+    // all others are values.
     private const int FirstSequence = 0x10;
     private const int FirstValue = 0x20;
     private const int FinalValueFlag = 1;
@@ -70,8 +71,9 @@ internal sealed class WordDictionary
         return new WordDictionary(file);
     }
 
-    // Finds the words at the start of the text, from the shortest to the longest. The result is their number. The last argument gets the number of
-    // characters up to the first one that does not fit any word.
+    // Finds the words at the start of the text, from the shortest to the longest. The result is
+    // their number. The last argument gets the number of characters up to the first one that does
+    // not fit any word.
     public int FindWords(ReadOnlySpan<char> text, Span<int> lengths, out int prefixLength)
     {
         var count = 0;

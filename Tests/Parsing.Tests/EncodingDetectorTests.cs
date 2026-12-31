@@ -48,7 +48,8 @@ public sealed class EncodingDetectorTests
         Assert.Equal(CharacterEncoding.Windows1252, EncodingDetector.Detect([], null));
     }
 
-    // From the unit tests as well. In browsers, damaged text that was converted to UTF-8 twice counts as UTF-8.
+    // From the unit tests as well. In browsers, damaged text that was converted to UTF-8 twice
+    // counts as UTF-8.
     [Theory]
     [InlineData("C3A2E2809AC2AC")]
     [InlineData("C382C281")]
@@ -65,8 +66,8 @@ public sealed class EncodingDetectorTests
         Assert.Equal(CharacterEncoding.Utf8, EncodingDetector.Detect(Convert.FromHexString(bytes), null));
     }
 
-    // One letter is not enough for the statistics, so everything depends on the origin. The last two cases are the most
-    // frequent Korean name, which is something else in Japanese.
+    // One letter is not enough for the statistics, so everything depends on the origin. The last
+    // two cases are the most frequent Korean name, which is something else in Japanese.
     [Theory]
     [InlineData("\u00E9", null, null, null, "windows-1252")]
     [InlineData("\u00E9", "example.pl", null, null, "ISO-8859-2")]
@@ -147,7 +148,8 @@ public sealed class EncodingDetectorTests
         Assert.Equal("UTF-8", HtmlDecoder.Decode("a\u001B[0mb"u8, null).EncodingName);
     }
 
-    // Encodings that also exist as candidates must have the same identifier, or a hint would do nothing.
+    // Encodings that also exist as candidates must have the same identifier, or a hint would do
+    // nothing.
     [Fact]
     public void AlmostEveryEncodingIsACandidate()
     {

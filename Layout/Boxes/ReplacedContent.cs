@@ -1,5 +1,6 @@
 using System.Numerics;
 using HyperText.Layout.Geometry;
+using HyperText.Layout.Images;
 using HyperText.Layout.Styles;
 
 namespace HyperText.Layout.Boxes;
@@ -22,7 +23,8 @@ internal sealed class ReplacedContent
     private readonly float? _ratioWidth;
     private readonly float? _ratioHeight;
 
-    // The two images of a mixture, which can depend on the box in different ways, and how much the second one counts
+    // The two images of a mixture, which can depend on the box in different ways, and how much the
+    // second one counts
     private readonly ReplacedContent? _firstPart;
     private readonly ReplacedContent? _secondPart;
     private readonly float _secondWeight;
@@ -32,7 +34,7 @@ internal sealed class ReplacedContent
     public float? Height { get; }
 
     // The object that the painter draws
-    public object? Image { get; }
+    public ContentImage? Image { get; }
 
     // Whether a placeholder fills the box until the host downloads the image.
     public bool IsPostponed { get; }
@@ -42,7 +44,7 @@ internal sealed class ReplacedContent
     // Whether nothing is known about the size.
     public bool IsUndefined => Width is null && Height is null && !HasRatio;
 
-    public ReplacedContent(float? width, float? height, float? ratioWidth = null, float? ratioHeight = null, object? image = null)
+    public ReplacedContent(float? width, float? height, float? ratioWidth = null, float? ratioHeight = null, ContentImage? image = null)
     {
         Width = width;
         Height = height;
@@ -51,7 +53,7 @@ internal sealed class ReplacedContent
         Image = image;
     }
 
-    private ReplacedContent(object? image, ReplacedContent first, ReplacedContent second, float secondWeight)
+    private ReplacedContent(ContentImage? image, ReplacedContent first, ReplacedContent second, float secondWeight)
         : this(Mix(first.Width, second.Width, secondWeight), Mix(first.Height, second.Height, secondWeight), null, null, image)
     {
         _firstPart = first;
@@ -65,14 +67,15 @@ internal sealed class ReplacedContent
         IsPostponed = isPostponed;
     }
 
-    // An image whose file is missing. The size comes from the markup, and is zero if that does not define it.
+    // An image whose file is missing. The size comes from the markup, and is zero if that does not
+    // define it.
     public static ReplacedContent CreatePostponed(float width, float height)
     {
         return new ReplacedContent(width, height, true);
     }
 
     // The size of a mixture of two images is between those of both.
-    public static ReplacedContent Mix(ReplacedContent first, ReplacedContent second, float secondWeight, object? image)
+    public static ReplacedContent Mix(ReplacedContent first, ReplacedContent second, float secondWeight, ContentImage? image)
     {
         return new ReplacedContent(image, first, second, secondWeight);
     }
@@ -90,7 +93,7 @@ internal sealed class ReplacedContent
     }
 
     // The same image with another size. The ratio does not change.
-    public ReplacedContent Scale(float factor, object? image = null)
+    public ReplacedContent Scale(float factor, ContentImage? image = null)
     {
         if (_firstPart is not null && _secondPart is not null)
         {
@@ -100,7 +103,8 @@ internal sealed class ReplacedContent
         return new ReplacedContent(Width * factor, Height * factor, _ratioWidth, _ratioHeight, image ?? Image);
     }
 
-    // The size of the image if nothing else defines it. A missing length follows from the ratio, or else it is that of the box.
+    // The size of the image if nothing else defines it. A missing length follows from the ratio, or
+    // else it is that of the box.
     public Vector2 FindSize(Vector2 box)
     {
         if (_firstPart is not null && _secondPart is not null)

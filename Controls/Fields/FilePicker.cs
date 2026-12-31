@@ -5,12 +5,13 @@ using System.Threading;
 using System.Threading.Tasks;
 using Avalonia.Platform.Storage;
 using HyperText.Dom;
-using HyperText.Dom.Addresses;
 using HyperText.Dom.Elements;
+using HyperText.Dom.Uris;
 
 namespace HyperText.Controls.Fields;
 
-// Lets the user choose the files for a form in a dialog box of the system. Nobody reads their content before the host sends the form.
+// Lets the user choose the files for a form in a dialog box of the system. Nobody reads their
+// content before the host sends the form.
 internal static class FilePicker
 {
     // The result is empty if the user has only closed the dialog box.
@@ -46,7 +47,8 @@ internal static class FilePicker
         return files.MoveToImmutable();
     }
 
-    // The result contains all files below the directory. It is empty if the user has only closed the dialog box.
+    // The result contains all files below the directory. It is empty if the user has only closed
+    // the dialog box.
     public static async Task<ImmutableArray<HostFile>> ChooseFolder(IStorageProvider storage, FieldLabels labels, CancellationToken cancellationToken)
     {
         if (!storage.CanPickFolder)
@@ -113,7 +115,8 @@ internal static class FilePicker
 
     private static Stream Open(IStorageFile file)
     {
-        // On phones, a file does not have a path. The other thread avoids that this one waits for itself.
+        // On phones, a file does not have a path. The other thread avoids that this one waits for
+        // itself.
         return file.TryGetLocalPath() is { } path
             ? File.OpenRead(path)
             : Task.Run(file.OpenReadAsync).GetAwaiter().GetResult();

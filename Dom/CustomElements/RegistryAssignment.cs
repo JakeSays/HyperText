@@ -39,7 +39,8 @@ internal readonly struct RegistryAssignment
         };
     }
 
-    // Whether this is the registry that the whole document uses. In another document, such a node uses the one there.
+    // Whether this is the registry that the whole document uses. In another document, such a node
+    // uses the one there.
     public bool BelongsTo(Document document)
     {
         return Registry is not null && Registry == document.CustomElementRegistry;

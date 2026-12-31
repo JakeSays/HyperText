@@ -19,7 +19,8 @@ internal sealed class FrameAnimation : ImageAnimation
     private readonly Lock _lock = new();
     private SKImage _currentFrame;
 
-    // Whether the current frame was drawn at least once. Otherwise, the image is not in the visible part of the window.
+    // Whether the current frame was drawn at least once. Otherwise, the image is not in the visible
+    // part of the window.
     private bool _wasDrawn;
 
     // Whether the animation continues after the next drawing of the image.
@@ -43,7 +44,8 @@ internal sealed class FrameAnimation : ImageAnimation
         _currentFrame = firstFrame;
     }
 
-    // The frame for drawing. The caller has to dispose it soon, because the animation waits for this.
+    // The frame for drawing. The caller has to dispose it soon, because the animation waits for
+    // this.
     public ImageFrame GetCurrentFrame()
     {
         _lock.Enter();
@@ -177,7 +179,8 @@ internal sealed class FrameAnimation : ImageAnimation
         }
     }
 
-    // Whether the current frame is visible. If it is not, the event follows as soon as this changes.
+    // Whether the current frame is visible. If it is not, the event follows as soon as this
+    // changes.
     private bool CheckVisibility()
     {
         lock (_lock)

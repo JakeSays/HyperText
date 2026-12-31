@@ -4,7 +4,8 @@ using Xunit;
 
 namespace HyperText.Painting.Tests.Layers;
 
-// Boxes on a path with the property "offset-path". The box is a blue square of 10 pixels, whose center is on the path.
+// Boxes on a path with the property "offset-path". The box is a blue square of 10 pixels, whose
+// center is on the path.
 public sealed class MotionPathTests
 {
     private const int RowCount = 6;
@@ -47,7 +48,8 @@ public sealed class MotionPathTests
         Assert.Equal("7,2", FindSquare("<i style='offset-path: path(\"M 55 25 V 95\"); offset-rotate: 0deg; transform: translateX(20px)'></i>"));
     }
 
-    // The path starts after the corner at the top left, whatever form the corners have. The distance ends in the middle of the next corner.
+    // The path starts after the corner at the top left, whatever form the corners have. The
+    // distance ends in the middle of the next corner.
     [Fact]
     public void PathFollowsCornerShape()
     {

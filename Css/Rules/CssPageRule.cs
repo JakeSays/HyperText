@@ -7,7 +7,8 @@ namespace HyperText.Css.Rules;
 // The style of printed pages: "@page chapter:first { margin: 2cm }".
 internal sealed class CssPageRule : CssRule
 {
-    // The value of the property "page" for the content. The rule applies to all pages if it is null.
+    // The value of the property "page" for the content. The rule applies to all pages if it is
+    // null.
     public string? Name { get; }
 
     public CssPagePosition Position { get; }

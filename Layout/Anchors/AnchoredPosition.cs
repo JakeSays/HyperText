@@ -18,13 +18,15 @@ internal sealed class AnchoredPosition
 {
     private readonly PositionArea? _positionArea;
 
-    // The part of the container that the box can use. If the container can scroll, that is all of its content.
+    // The part of the container that the box can use. If the container can scroll, that is all of
+    // its content.
     public PhysicalRect Area { get; }
 
     // The area that a box can overlap if its own one is too small
     public PhysicalRect LimitArea { get; }
 
-    // The middle of the default anchor, from the corner of the area. The value is null if the anchor is missing.
+    // The middle of the default anchor, from the corner of the area. The value is null if the
+    // anchor is missing.
     public PhysicalOffset? Center { get; }
 
     // Whether the area is a part of the grid around the anchor.

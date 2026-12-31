@@ -166,7 +166,8 @@ internal sealed class ItemMeasurer
             : _item.Box.ComputeMinMaxSizes(_style.Direction, kind, _space);
     }
 
-    // The same for the property "min-width". The columns of a subgrid can be those of the grid around it.
+    // The same for the property "min-width". The columns of a subgrid can be those of the grid
+    // around it.
     private MinMaxSizesResult MeasureForMinimum(ContentSizeKind kind)
     {
         return _item.IsSubgrid && !_node.Tree.GetNode(_item).Tracks.HasOwnTracksOnlyIn(GridAxis.Columns)
@@ -188,7 +189,8 @@ internal sealed class ItemMeasurer
             MarkAsDependentOnBlockSize();
         }
 
-        // The lines of the item can run along the columns although their height is not known. They are as long as necessary then.
+        // The lines of the item can run along the columns although their height is not known. They
+        // are as long as necessary then.
         var space = _space.AvailableSize.Inline.IsIndefinite
             ? _algorithm.CreateMeasureSpace(_itemInGrid, _axis, MeasureContent().Maximum)
             : _space;

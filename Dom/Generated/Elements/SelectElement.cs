@@ -1,4 +1,5 @@
-// CodeGenerator produced this file from html.idl and ElementClasses.txt. Change them and run the tool again.
+// CodeGenerator produced this file from html.idl and ElementClasses.txt. Change them and run the
+// tool again.
 
 namespace HyperText.Dom.Elements;
 
@@ -33,7 +34,9 @@ public sealed partial class SelectElement : FormFieldElement
         set => SetFlag(HtmlAttribute.Required, value);
     }
 
-    /// <summary>The number in the <c>size</c> attribute. If this is missing or not valid, the value is 0.</summary>
+    /// <summary>
+    /// The number in the <c>size</c> attribute. If this is missing or not valid, the value is 0.
+    /// </summary>
     public int Size
     {
         get => GetNonNegativeInteger(HtmlAttribute.Size, 0);

@@ -10,7 +10,8 @@ using HyperText.Layout.Boxes;
 
 namespace HyperText.Layout.Tables;
 
-// The children of a table in the order of the layout: the first header is at the top, and the first footer at the bottom.
+// The children of a table in the order of the layout: the first header is at the top, and the first
+// footer at the bottom.
 internal sealed class TableGrid
 {
     public LayoutTableSection? Header { get; }
@@ -73,8 +74,8 @@ internal sealed class TableGrid
         return section != Header && section != Footer;
     }
 
-    // Goes over the elements for columns. The visitor gets the first column and the number of columns of each. A group is visited
-    // after the columns in it.
+    // Goes over the elements for columns. The visitor gets the first column and the number of
+    // columns of each. A group is visited after the columns in it.
     public void VisitColumns(int columnCount, Action<LayoutTableColumn, int, int> visit)
     {
         var index = 0;

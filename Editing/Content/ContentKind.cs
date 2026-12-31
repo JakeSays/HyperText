@@ -3,7 +3,8 @@ namespace HyperText.Editing.Content;
 // What a node means for editing
 internal enum ContentKind
 {
-    // Nothing that the user sees, for example a comment, a style sheet, or an element with "display: none"
+    // Nothing that the user sees, for example a comment, a style sheet, or an element with
+    // "display: none"
     Hidden,
 
     Text,

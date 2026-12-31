@@ -3,24 +3,27 @@ using HyperText.Css;
 
 namespace HyperText.Style.Animations;
 
-// When an animation starts, how long it lasts, and how often it repeats. The rules are those of Web Animations.
+// When an animation starts, how long it lasts, and how often it repeats. The rules are those of Web
+// Animations.
 internal sealed class AnimationTiming : IEquatable<AnimationTiming>
 {
-    // Two times with a smaller difference are equal. The unit is a second, or the length of a timeline that depends on the scroll position.
+    // Two times with a smaller difference are equal. The unit is a second, or the length of a
+    // timeline that depends on the scroll position.
     private const double Tolerance = 1e-6;
 
-    // The seconds before the start. A negative number means that the animation starts in the middle.
+    // The seconds before the start. A negative number means that the animation starts in the
+    // middle.
     public double Delay { get; }
 
     // The seconds for one repetition
     public double Duration { get; }
 
-    // The time after the last repetition. There is only one if an animation cannot fill its timeline, because it does not have any repetitions, for
-    // example.
+    // The time after the last repetition. There is only one if an animation cannot fill its
+    // timeline, because it does not have any repetitions, for example.
     public double EndDelay { get; }
 
-    // Whether the duration is the word "auto". The animation then fills a timeline that depends on the scroll position. The clock does not have an
-    // end, so the duration is zero there.
+    // Whether the duration is the word "auto". The animation then fills a timeline that depends on
+    // the scroll position. The clock does not have an end, so the duration is zero there.
     public bool HasAutoDuration { get; }
 
     // How often the animation runs, which can be infinite and does not have to be a whole number.
@@ -29,7 +32,8 @@ internal sealed class AnimationTiming : IEquatable<AnimationTiming>
     // One of the words of the property "animation-direction"
     public CssValueKeyword Direction { get; }
 
-    // One of the words of the property "animation-fill-mode", which tells whether there is an effect before the start and after the end.
+    // One of the words of the property "animation-fill-mode", which determines whether there is an
+    // effect before the start and after the end.
     public CssValueKeyword FillMode { get; }
 
     public bool IsInfinite => double.IsPositiveInfinity(IterationCount);
@@ -68,8 +72,9 @@ internal sealed class AnimationTiming : IEquatable<AnimationTiming>
         HasAutoDuration = hasAutoDuration;
     }
 
-    // The time is the number of seconds since the animation was created. The delay is a part of it. An animation that runs forward does not have an
-    // effect at its end anymore, and one that runs backward does not have one at its start.
+    // The time is the number of seconds since the animation was created. The delay is a part of it.
+    // An animation that runs forward does not have an effect at its end anymore, and one that runs
+    // backward does not have one at its start.
     public AnimationMoment FindMoment(double time, PhaseEdges excludedEdges = PhaseEdges.End)
     {
         var start = ActiveStart;
@@ -103,7 +108,8 @@ internal sealed class AnimationTiming : IEquatable<AnimationTiming>
         return new AnimationMoment(FindProgress(time - Delay, false), false, 0);
     }
 
-    // How many seconds remain until the effect of an animation that runs backward can change again. The result is null if it stays forever.
+    // How many seconds remain until the effect of an animation that runs backward can change again.
+    // The result is null if it stays forever.
     public double? FindReversedWait(double time)
     {
         if (time > ActiveEnd)
@@ -116,8 +122,8 @@ internal sealed class AnimationTiming : IEquatable<AnimationTiming>
             : null;
     }
 
-    // The same timing for a timeline that depends on the scroll position. The unit is the length of the whole timeline, and the animation fills the
-    // part of it that has the given length.
+    // The same timing for a timeline that depends on the scroll position. The unit is the length of
+    // the whole timeline, and the animation fills the part of it that has the given length.
     public AnimationTiming CreateProportional(double length)
     {
         var end = EndTime;

@@ -6,14 +6,14 @@ namespace HyperText.Editing.Tests.Images;
 
 public sealed class ImageCommandTests
 {
-    private const string Address = "cid:a";
+    private const string Uri = "cid:a";
 
     [Theory]
     [InlineData("<p>a[]b</p>", "<p>a<img src=\"cid:a\" alt=\"c\" width=\"100\" height=\"50\" style=\"width: 100px; height: 50px\">[]b</p>")]
     [InlineData("<p>[a]</p>", "<p><img src=\"cid:a\" alt=\"c\" width=\"100\" height=\"50\" style=\"width: 100px; height: 50px\">[]</p>")]
     public void InsertsPicture(string markup, string expected)
     {
-        EditedMessage.Check(markup, expected, new InsertImageCommand(Address, 100, 50, 300, "c"));
+        EditedMessage.Check(markup, expected, new InsertImageCommand(Uri, 100, 50, 300, "c"));
     }
 
     [Fact]
@@ -22,7 +22,7 @@ public sealed class ImageCommandTests
         EditedMessage.Check(
             "<p>[]<br></p>",
             "<p><img src=\"cid:a\" alt=\"\" width=\"300\" height=\"150\" style=\"width: 300px; height: 150px\">[]</p>",
-            new InsertImageCommand(Address, 1000, 500, 300, null));
+            new InsertImageCommand(Uri, 1000, 500, 300, null));
     }
 
     [Fact]
@@ -53,7 +53,7 @@ public sealed class ImageCommandTests
     {
         using var message = new EditedMessage("<p>a[<img src=\"b\" alt=\"c\" width=\"20\">]d</p>");
         var state = new EditorState(message.Editor).Image!;
-        Assert.Equal("b", state.Address);
+        Assert.Equal("b", state.Uri);
         Assert.Equal("c", state.AlternativeText);
         Assert.Equal(20, state.Width);
         Assert.Null(state.Height);

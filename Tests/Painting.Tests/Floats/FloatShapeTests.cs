@@ -4,13 +4,15 @@ using Xunit;
 
 namespace HyperText.Painting.Tests.Floats;
 
-// Lines beside floating boxes with the property "shape-outside". Each line has a height of 10 pixels and consists of a blue square.
+// Lines beside floating boxes with the property "shape-outside". Each line has a height of 10
+// pixels and consists of a blue square.
 public sealed class FloatShapeTests
 {
     private const int RowCount = 7;
     private const string Square = "<i></i><br>";
 
-    // The float is a square of 60 pixels, so all lines beside it would start at number 6 if it did not have a shape.
+    // The float is a square of 60 pixels, so all lines beside it would start at number 6 if it did
+    // not have a shape.
     [Theory]
     [InlineData("none", "6666660")]
     [InlineData("polygon(0 0, 60px 0, 0 60px)", "6543210")]

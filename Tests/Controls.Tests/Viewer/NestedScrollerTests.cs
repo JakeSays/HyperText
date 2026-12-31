@@ -13,7 +13,8 @@ using Xunit;
 
 namespace HyperText.Controls.Tests.Viewer;
 
-// Several messages in one long list. The list only moves up and down, and each message has a container that only moves to the side.
+// Several messages in one long list. The list only moves up and down, and each message has a
+// container that only moves to the side.
 public sealed class NestedScrollerTests
 {
     private const double WindowWidth = 400;
@@ -56,7 +57,8 @@ public sealed class NestedScrollerTests
         });
     }
 
-    // The unit "vh" and the rules for the height of a window refer to the whole list, whatever part of the message is visible.
+    // The unit "vh" and the rules for the height of a window refer to the whole list, whatever part
+    // of the message is visible.
     [Fact]
     public Task WindowHeightIsThatOfTheList()
     {

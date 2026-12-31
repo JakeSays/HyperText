@@ -4,14 +4,17 @@ using System.Globalization;
 namespace HyperText.Editing.Images;
 
 /// <summary>
-/// A picture that is a part of a message. The HTML refers to it with the address <c>cid:</c> and the content ID, so the host has to send
-/// the file along with the HTML.
+/// A picture that is a part of a message. The HTML refers to it with the URI <c>cid:</c> and the
+/// content ID, so the host has to send the file along with the HTML.
 /// </summary>
 public sealed class EmbeddedImage
 {
     internal const string Scheme = "cid:";
 
-    /// <summary>The name for the header <c>Content-ID</c>. It is unique, and does not contain the brackets around it.</summary>
+    /// <summary>
+    /// The name for the header <c>Content-ID</c>. It is unique, and does not contain the brackets
+    /// around it.
+    /// </summary>
     public string ContentId { get; }
 
     /// <summary>The kind of the file, for example <c>image/png</c>.</summary>
@@ -23,8 +26,8 @@ public sealed class EmbeddedImage
     /// <summary>The bytes of the file.</summary>
     public ReadOnlyMemory<byte> Data { get; }
 
-    // The address in the HTML. The content ID only consists of characters that are allowed there.
-    internal string Address => Scheme + ContentId;
+    // The URI in the HTML. The content ID only consists of characters that are allowed there.
+    internal string Uri => Scheme + ContentId;
 
     private EmbeddedImage(string contentId, string mediaType, string fileName, ReadOnlyMemory<byte> data)
     {
@@ -34,8 +37,8 @@ public sealed class EmbeddedImage
         Data = data;
     }
 
-    // An address that contains the whole file
-    internal string CreateDataAddress()
+    // A URI that contains the whole file
+    internal string CreateDataUri()
     {
         return $"data:{MediaType};base64,{Convert.ToBase64String(Data.Span)}";
     }

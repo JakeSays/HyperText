@@ -10,7 +10,8 @@ internal sealed class SignatureEditor
 {
     private readonly DocumentEditor _editor;
 
-    // The signatures from the host, and whether the last one of them was not empty. The user can bring an earlier one back.
+    // The signatures from the host, and whether the last one of them was not empty. The user can
+    // bring an earlier one back.
     private readonly HashSet<string> _signatures = new(StringComparer.Ordinal);
     private bool _hasSignature;
 
@@ -24,7 +25,8 @@ internal sealed class SignatureEditor
         _editor = editor;
     }
 
-    // An empty text removes the signature. If the user can have changed it, this does not always apply.
+    // An empty text removes the signature. If the user can have changed it, this does not always
+    // apply.
     public bool SetSignature(string markup, bool keepsChanges)
     {
         if ((keepsChanges && HasChangedSignature) || !_editor.Execute(new SetSignatureCommand(markup)))

@@ -29,7 +29,8 @@ internal static class ContentAlignments
             : ContentAlignment.Start;
     }
 
-    // Moves the content after the height of the box became known. The size is that of the content with borders and paddings.
+    // Moves the content after the height of the box became known. The size is that of the content
+    // with borders and paddings.
     public static void Align(BoxFragmentBuilder builder, LayoutUnit contentSize)
     {
         var alignment = FindForBlock((LayoutBlock)builder.Box!);

@@ -17,7 +17,8 @@ internal sealed class CssGridAreaBuilder
     private int _rowCount;
     private int _columnCount;
 
-    // Adds a row such as "head head ." with one name for each column. The result is false if the row does not fit the others.
+    // Adds a row such as "head head ." with one name for each column. The result is false if the
+    // row does not fit the others.
     public bool AddRow(ReadOnlySpan<char> text)
     {
         var names = ReadNames(text);
@@ -72,7 +73,8 @@ internal sealed class CssGridAreaBuilder
         return true;
     }
 
-    // Several points in a row are a single empty cell. The result is empty if a character is not possible in a name.
+    // Several points in a row are a single empty cell. The result is empty if a character is not
+    // possible in a name.
     private static List<string> ReadNames(ReadOnlySpan<char> text)
     {
         var names = new List<string>();

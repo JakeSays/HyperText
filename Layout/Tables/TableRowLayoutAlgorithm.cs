@@ -22,7 +22,8 @@ internal static class TableRowLayoutAlgorithm
         var baseline = plan.Baseline;
         if (baseline is null)
         {
-            // The height of the row has an influence on the baseline, so the first layout only serves to find it.
+            // The height of the row has an influence on the baseline, so the first layout only
+            // serves to find it.
             baseline = LayoutCells(row, space, geometry, null, null).GetBaseline(plan.BlockSize);
         }
 

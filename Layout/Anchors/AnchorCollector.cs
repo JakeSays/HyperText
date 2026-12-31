@@ -77,7 +77,8 @@ internal sealed class AnchorCollector
         var stickyDistance = moves.FindStickyDistance(child.Node);
         foreach (var place in anchors)
         {
-            // The area is that of the layout, and only the visible part depends on the scroll position.
+            // The area is that of the layout, and only the visible part depends on the scroll
+            // position.
             var visibleArea = place.VisibleArea?.Move(contentDistance);
             if (clip is not null)
             {
@@ -127,7 +128,8 @@ internal sealed class AnchorCollector
         _places.Add(place);
     }
 
-    // Whether the child is an absolute box that relates to the container, and not to an element inside of it.
+    // Whether the child is an absolute box that relates to the container, and not to an element
+    // inside of it.
     private bool IsAbsoluteChild(BoxFragment child)
     {
         if (child.Node is not LayoutBox { IsAbsolute: true } box)
@@ -155,7 +157,8 @@ internal sealed class AnchorCollector
         return _container.Tree.Transforms.FindInnerMatrix(_container.Style, _size, box, offset);
     }
 
-    // The area that a box limits its content to, or null. A direction that lacks a limit has the size of the whole content.
+    // The area that a box limits its content to, or null. A direction that lacks a limit has the
+    // size of the whole content.
     private static PhysicalRect? FindClip(BoxFragment box)
     {
         if (box.Node is not LayoutBox { IsWindowScroller: false } || !box.Style.HasClippedOverflow)

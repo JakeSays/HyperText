@@ -17,7 +17,8 @@ using System;
 
 namespace HyperText.Parsing;
 
-// Scores byte order marks, ASCII characters in UTF-16 or UTF-32, and the signatures of binary formats.
+// Scores byte order marks, ASCII characters in UTF-16 or UTF-32, and the signatures of binary
+// formats.
 internal static class FirstBytesCheck
 {
     private const int MinimumLength = 4;
@@ -123,7 +124,8 @@ internal static class FirstBytesCheck
             // PDF
             case [(byte)'%', (byte)'P', (byte)'D', (byte)'F', ..]:
 
-            // Flash. The correct signatures start with a capital letter, but Chromium looks for these.
+            // Flash. The correct signatures start with a capital letter, but Chromium looks for
+            // these.
             case [(byte)'f' or (byte)'c', (byte)'S', (byte)'W', var version, ..] when (version & 0x1F) == 0:
 
             // ELF, TIFF and Final Cut Pro
@@ -147,7 +149,8 @@ internal static class FirstBytesCheck
         }
     }
 
-    // This prevents that UTF-16 and UTF-32 win for ASCII text that has a control character somewhere.
+    // This prevents that UTF-16 and UTF-32 win for ASCII text that has a control character
+    // somewhere.
     private static void LowerUnlikely(EncodingScores scores)
     {
         if (scores.GetScore(EncodingCandidate.Utf16BigEndian) <= 0 && scores.GetScore(EncodingCandidate.Utf16LittleEndian) <= 0)

@@ -10,7 +10,8 @@ using HyperText.Layout.Boxes;
 
 namespace HyperText.Layout.Grids;
 
-// Finds the places of all items in a grid. See https://drafts.csswg.org/css-grid/#auto-placement-algo.
+// Finds the places of all items in a grid. See
+// https://drafts.csswg.org/css-grid/#auto-placement-algo.
 internal sealed class ItemPlacer
 {
     private const int CancellationInterval = 256;
@@ -123,7 +124,8 @@ internal sealed class ItemPlacer
     // Finds the column of each item whose row is in the style.
     private void PlaceItemsInRows(List<int> items, CancellationToken cancellationToken)
     {
-        // The end of the last item in each row. Only with the word "dense", an item can precede an earlier one.
+        // The end of the last item in each row. Only with the word "dense", an item can precede an
+        // earlier one.
         var ends = new Dictionary<int, int>();
         for (var i = 0; i < items.Count; i++)
         {

@@ -11,7 +11,8 @@ using HyperText.Layout.Sizing;
 
 namespace HyperText.Layout.Formulas;
 
-// Puts the sign for a root before a part and a line above it. An index can be above the start of the sign.
+// Puts the sign for a root before a part and a line above it. An index can be above the start of
+// the sign.
 internal sealed class RootLayout : FormulaLayoutAlgorithm
 {
     private const int RootSign = 0x221A;
@@ -103,7 +104,8 @@ internal sealed class RootLayout : FormulaLayoutAlgorithm
         return Build();
     }
 
-    // The sign and the line above the content. As in Chrome, the height of the sign relates to the baseline of the content.
+    // The sign and the line above the content. As in Chrome, the height of the sign relates to the
+    // baseline of the content.
     private FormulaParts CreateDrawing(StretchedSymbol sign, FormulaItem? content, LayoutUnit signOffset, LayoutUnit raisedBaseline, LayoutUnit ruleThickness)
     {
         var signWidth = LayoutUnit.FromPixels(sign.Width);
@@ -112,7 +114,8 @@ internal sealed class RootLayout : FormulaLayoutAlgorithm
         var margins = content?.Margins ?? default;
         var inlineOffset = Builder.BorderPadding.InlineStart + signOffset;
 
-        // As in Chrome, the margin at the side of the content counts here, and not the one above it.
+        // As in Chrome, the margin at the side of the content counts here, and not the one above
+        // it.
         var blockOffset = raisedBaseline - (content?.Baseline ?? LayoutUnit.Zero) - margins.InlineStart;
         var outerSize = Direction.ToPhysical(Builder.Size);
         var drawing = new FormulaParts

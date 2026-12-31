@@ -29,7 +29,9 @@ public abstract partial class HtmlControl
     public static readonly StyledProperty<Color> DarkTextProperty =
         AvaloniaProperty.Register<HtmlControl, Color>(nameof(DarkText), DefaultDarkText);
 
-    /// <summary>The colors that the user prefers. The default is <see cref="ColorScheme.Light" />.</summary>
+    /// <summary>
+    /// The colors that the user prefers. The default is <see cref="ColorScheme.Light" />.
+    /// </summary>
     public ColorScheme ColorScheme
     {
         get => GetValue(ColorSchemeProperty);
@@ -37,8 +39,9 @@ public abstract partial class HtmlControl
     }
 
     /// <summary>
-    /// What happens with a message that does not have a design for dark colors if <see cref="ColorScheme" /> is
-    /// <see cref="ColorScheme.Dark" />. The default is <see cref="UnsupportedDarkMode.ShowAsDesigned" />.
+    /// What happens with a message that does not have a design for dark colors if
+    /// <see cref="ColorScheme" /> is <see cref="ColorScheme.Dark" />. The default is
+    /// <see cref="UnsupportedDarkMode.ShowAsDesigned" />.
     /// </summary>
     public UnsupportedDarkMode UnsupportedDarkMode
     {
@@ -47,8 +50,8 @@ public abstract partial class HtmlControl
     }
 
     /// <summary>
-    /// The color that replaces white with <see cref="UnsupportedDarkMode.Recolor" />, for example the background of the application. The
-    /// message then looks like a part of the window.
+    /// The color that replaces white with <see cref="UnsupportedDarkMode.Recolor" />, for example
+    /// the background of the application. The message then looks like a part of the window.
     /// </summary>
     public Color DarkBackground
     {
@@ -56,7 +59,9 @@ public abstract partial class HtmlControl
         set => SetValue(DarkBackgroundProperty, value);
     }
 
-    /// <summary>The color that replaces black with <see cref="UnsupportedDarkMode.Recolor" />.</summary>
+    /// <summary>
+    /// The color that replaces black with <see cref="UnsupportedDarkMode.Recolor" />.
+    /// </summary>
     public Color DarkText
     {
         get => GetValue(DarkTextProperty);

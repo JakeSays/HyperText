@@ -53,7 +53,8 @@ public sealed class AsianTextTests
         Assert.Equal(expected, AsianPunctuation.GetKind(character).ToString());
     }
 
-    // An opening mark loses its empty half after another mark, and a closing one before another mark.
+    // An opening mark loses its empty half after another mark, and a closing one before another
+    // mark.
     [Fact]
     public void NeighborsMakePunctuationNarrow()
     {

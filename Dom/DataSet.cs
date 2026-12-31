@@ -6,8 +6,8 @@ using System.Text;
 namespace HyperText.Dom;
 
 /// <summary>
-/// A live view of all attributes whose name starts with <c>data-</c>. The name <c>data-item-count</c> is
-/// <c>itemCount</c> here.
+/// A live view of all attributes whose name starts with <c>data-</c>. The name
+/// <c>data-item-count</c> is <c>itemCount</c> here.
 /// </summary>
 public sealed class DataSet : IEnumerable<KeyValuePair<string, string>>
 {
@@ -15,9 +15,13 @@ public sealed class DataSet : IEnumerable<KeyValuePair<string, string>>
 
     private readonly Element _element;
 
-    /// <summary>The value of an attribute, or null if it is missing. Setting null removes the attribute.</summary>
+    /// <summary>
+    /// The value of an attribute, or null if it is missing. Setting null removes the attribute.
+    /// </summary>
     /// <param name="name">The name in the form of this class, such as <c>itemCount</c>.</param>
-    /// <exception cref="DomException">The name has a hyphen in front of a small letter, or it is not valid.</exception>
+    /// <exception cref="DomException">
+    /// The name has a hyphen in front of a small letter, or it is not valid.
+    /// </exception>
     public string? this[string name]
     {
         get => HasHyphenedLetter(name)

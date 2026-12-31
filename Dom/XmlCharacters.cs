@@ -4,13 +4,14 @@ using System.Text;
 
 namespace HyperText.Dom;
 
-// The character classes of XML 1.0, in its fifth edition. In a name, that one allows many more characters than the first four.
+// The character classes of XML 1.0, in its fifth edition. In a name, that one allows many more
+// characters than the first four.
 internal static class XmlCharacters
 {
     private const string WhiteSpaceCharacters = " \t\n\r";
 
-    // The control characters that XML does not allow, the surrogates, and the two last characters of the first plane. Only a
-    // surrogate can still be valid, as a half of a pair.
+    // The control characters that XML does not allow, the surrogates, and the two last characters
+    // of the first plane. Only a surrogate can still be valid, as a half of a pair.
     private static readonly SearchValues<char> DoubtfulCharacters = CreateDoubtfulCharacters();
 
     public static SearchValues<char> WhiteSpace { get; } = SearchValues.Create(WhiteSpaceCharacters);
@@ -84,8 +85,8 @@ internal static class XmlCharacters
         return !text.IsEmpty && GetNameLength(text) == text.Length;
     }
 
-    // Finds the first character that XML does not allow, or a single half of a surrogate pair. The result is -1 if everything is
-    // valid.
+    // Finds the first character that XML does not allow, or a single half of a surrogate pair. The
+    // result is -1 if everything is valid.
     public static int FindInvalidCharacter(ReadOnlySpan<char> text)
     {
         var position = 0;

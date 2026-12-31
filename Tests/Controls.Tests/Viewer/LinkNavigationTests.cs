@@ -51,14 +51,14 @@ public sealed class LinkNavigationTests
     {
         return ViewerWindow.Run(TwoLinks, window =>
         {
-            var addresses = new List<string>();
-            window.Viewer.LinkActivated += (_, e) => addresses.Add(e.Address);
+            var uris = new List<string>();
+            window.Viewer.LinkActivated += (_, e) => uris.Add(e.Uri);
             window.Viewer.Focus();
             window.Press(Key.Enter);
-            Assert.Empty(addresses);
+            Assert.Empty(uris);
             window.Press(Key.Tab);
             window.Press(Key.Enter);
-            Assert.Equal(["https://a.example/1"], addresses);
+            Assert.Equal(["https://a.example/1"], uris);
         });
     }
 
@@ -136,7 +136,7 @@ public sealed class LinkNavigationTests
         const double Y = 10;
         return ViewerWindow.Run($"<style>p {{ margin: 0 }}</style>{markup}<a href='#2'>two</a>", window =>
         {
-            window.Viewer.LinkActivated += static (_, e) => Assert.Fail(e.Address);
+            window.Viewer.LinkActivated += static (_, e) => Assert.Fail(e.Uri);
             window.Click(X, Y);
             window.Viewer.SelectAll();
             Assert.Equal("two", window.Viewer.SelectedText);
@@ -185,15 +185,15 @@ public sealed class LinkNavigationTests
     [InlineData("#news", "<a name='news'></a><div>news</div>")]
     [InlineData("#a%20b", "<div id='a b'>news</div>")]
     [InlineData("#a%20b", "<div id='a%20b'>news</div>")]
-    public Task LinkLeadsToPlaceInMessage(string address, string target)
+    public Task LinkLeadsToPlaceInMessage(string uri, string target)
     {
-        var markup = $"<a href='{address}'>link</a><div style='height: 1000px'></div>{target}<a href='#'>top</a><div style='height: 2000px'></div>";
+        var markup = $"<a href='{uri}'>link</a><div style='height: 1000px'></div>{target}<a href='#'>top</a><div style='height: 2000px'></div>";
         return ViewerWindow.Run(markup, window =>
         {
-            window.Viewer.LinkActivated += (_, e) => Assert.Fail(e.Address);
+            window.Viewer.LinkActivated += (_, e) => Assert.Fail(e.Uri);
             window.Viewer.Focus();
             window.Press(Key.Tab);
-            Assert.Equal(address, window.Viewer.FocusedLink);
+            Assert.Equal(uri, window.Viewer.FocusedLink);
             window.Press(Key.Enter);
             Assert.InRange(window.Scroller.Offset.Y, 1000, 1100);
             Assert.Null(window.Viewer.FocusedLink);
@@ -211,7 +211,7 @@ public sealed class LinkNavigationTests
     {
         return ViewerWindow.Run("<a href='#x'>link</a><div style='height: 1000px'></div>", window =>
         {
-            window.Viewer.LinkActivated += (_, e) => Assert.Fail(e.Address);
+            window.Viewer.LinkActivated += (_, e) => Assert.Fail(e.Uri);
             window.Click(5, 10);
             Assert.Equal(0, window.Scroller.Offset.Y);
         });
@@ -234,7 +234,8 @@ public sealed class LinkNavigationTests
         });
     }
 
-    // Presses the Tab key until the focus leaves the message. The result only contains the last part of each address.
+    // Presses the Tab key until the focus leaves the message. The result only contains the last
+    // part of each URI.
     private static List<string> FindLinks(ViewerWindow window)
     {
         const int MaximumCount = 20;

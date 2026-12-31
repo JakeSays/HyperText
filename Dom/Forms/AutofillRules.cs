@@ -3,8 +3,8 @@ using System.Collections.Generic;
 
 namespace HyperText.Dom.Forms;
 
-// Reads the "autocomplete" attribute of a form field. Its last word is the kind of data, and the words in front of it
-// tell apart several sets of data, such as two addresses.
+// Reads the "autocomplete" attribute of a form field. Its last word is the kind of data, and the
+// words in front of it distinguish several sets of data, such as two addresses.
 internal static class AutofillRules
 {
     private const string OnKeyword = "on";

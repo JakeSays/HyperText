@@ -9,7 +9,8 @@ using HyperText.Style.Environment;
 
 namespace HyperText.TestApp.Messages;
 
-// An SVG file from the disk. The viewer only displays HTML, so the file becomes an image in an empty page.
+// An SVG file from the disk. The viewer only displays HTML, so the file becomes an image in an
+// empty page.
 internal sealed class SvgPicture
 {
     private const string ContentType = "image/svg+xml";
@@ -40,10 +41,11 @@ internal sealed class SvgPicture
         return new XmlParser(limits).ParseDocument(source, ContentType, cancellationToken);
     }
 
-    // As in Chrome, the image is in the upper left corner, and fits into the window if its own height is not fixed.
-    public string CreatePage(string address, string fileName)
+    // As in Chrome, the image is in the upper left corner, and fits into the window if its own
+    // height is not fixed.
+    public string CreatePage(string uri, string fileName)
     {
-        var source = WebUtility.HtmlEncode(address);
+        var source = WebUtility.HtmlEncode(uri);
         var text = WebUtility.HtmlEncode(fileName);
         var style = HasFixedHeight()
             ? "display: block"

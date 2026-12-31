@@ -37,7 +37,8 @@ using HyperText.Dom;
 
 namespace HyperText.Parsing;
 
-// Parses the "srcset" attribute of images: URLs with a width such as "480w" or a density such as "2x".
+// Parses the "srcset" attribute of images: URLs with a width such as "480w" or a density such as
+// "2x".
 internal ref struct SourceSetParser
 {
     private readonly ReadOnlySpan<char> _text;
@@ -91,7 +92,8 @@ internal ref struct SourceSetParser
             _position++;
         }
 
-        // A comma can be a part of the URL, but at the end it separates two candidates. This one lacks descriptors then.
+        // A comma can be a part of the URL, but at the end it separates two candidates. This one
+        // lacks descriptors then.
         var url = _text[start.._position];
         var isValid = url is [.., ','] || ReadDescriptors();
         return isValid

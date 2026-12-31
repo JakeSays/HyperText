@@ -6,7 +6,8 @@ namespace HyperText.Dom;
 // The rules of the DOM Standard for which node may be at which place.
 internal static class InsertionRules
 {
-    // Either the reference or the replaced node is null. The new node goes in front of the first or in place of the second.
+    // Either the reference or the replaced node is null. The new node goes in front of the first or
+    // in place of the second.
     public static InsertionError? FindError(ContainerNode parent, Node node, Node? reference, Node? replaced)
     {
         if (ContainsWithHosts(node, parent))

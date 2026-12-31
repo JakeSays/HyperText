@@ -24,7 +24,8 @@ internal sealed class SnapArea : IEquatable<SnapArea>
 
     public bool HasBothAlignments => _horizontalAlignment is not SnapAlignment.None && _verticalAlignment is not SnapAlignment.None;
 
-    // The rectangle contains the "scroll-margin". It starts at the corner of the box that scrolls, before any scrolling.
+    // The rectangle contains the "scroll-margin". It starts at the corner of the box that scrolls,
+    // before any scrolling.
     public SnapArea(
         ScrollTarget target,
         PhysicalRect rect,

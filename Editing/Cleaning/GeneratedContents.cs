@@ -6,8 +6,8 @@ using HyperText.Layout.Boxes;
 
 namespace HyperText.Editing.Cleaning;
 
-// The texts and images of "::before" and "::after" on a page. The boxes already contain the numbers of counters and the right quotation
-// marks, which depend on everything before them.
+// The texts and images of "::before" and "::after" on a page. The boxes already contain the numbers
+// of counters and the right quotation marks, which depend on everything before them.
 internal sealed class GeneratedContents
 {
     private readonly Dictionary<Element, List<LayoutNode>> _contentsBefore = [];
@@ -34,8 +34,8 @@ internal sealed class GeneratedContents
         }
     }
 
-    // The texts and images, or null if the element does not have such a part. The list is empty for a part that only has a background,
-    // for example.
+    // The texts and images, or null if the element does not have such a part. The list is empty for
+    // a part that only has a background, for example.
     public List<LayoutNode>? Find(Element element, CssPseudoElement part)
     {
         return GetContents(part).GetValueOrDefault(element);

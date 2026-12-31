@@ -1,6 +1,6 @@
 using System;
 using System.Numerics;
-using HyperText.Painting.Geometry;
+using HyperText.Layout.Geometry;
 
 namespace HyperText.Painting.Display;
 
@@ -21,7 +21,8 @@ internal sealed class PatternFill : PaintFill
     // Whether enlarged pixels keep their sharp edges.
     public bool IsPixelated { get; }
 
-    // The part of the image or gradient that repeats, in its own pixels, or null for all of it. In that case, a gradient has the size of a tile.
+    // The part of the image or gradient that repeats, in its own pixels, or null for all of it. In
+    // that case, a gradient has the size of a tile.
     public PaintRect? Source { get; }
 
     public override DisplayList? Drawing => Image?.Drawing;

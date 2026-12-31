@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Immutable;
+using HyperText.Layout.Images.Avif;
 using Microsoft.Win32.SafeHandles;
 
 namespace HyperText.Painting.Images.Avif;
@@ -7,7 +8,8 @@ namespace HyperText.Painting.Images.Avif;
 // Decodes the pictures of a tile one after the other.
 internal sealed unsafe class Dav1dDecoder : SafeHandleZeroOrMinusOneIsInvalid
 {
-    // The decoder needs more data, or it has to deliver a picture first. The systems have different numbers for this.
+    // The decoder needs more data, or it has to deliver a picture first. The systems have different
+    // numbers for this.
     private static readonly int TryAgain = OperatingSystem.IsMacOS() || OperatingSystem.IsIOS()
         ? -35
         : -11;
@@ -139,7 +141,8 @@ internal sealed unsafe class Dav1dDecoder : SafeHandleZeroOrMinusOneIsInvalid
         return _tile.Layer is not { } layer || ((byte*)picture.Picture->FrameHeader)[LayerOffset] == layer;
     }
 
-    // Other layers can still be in the decoder. They would otherwise appear in place of the next picture.
+    // Other layers can still be in the decoder. They would otherwise appear in place of the next
+    // picture.
     private void ReceiveRest()
     {
         var result = 0;

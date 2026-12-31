@@ -1,4 +1,5 @@
-// CodeGenerator produced this file from filter-effects.idl and ElementClasses.txt. Change them and run the tool again.
+// CodeGenerator produced this file from filter-effects.idl and ElementClasses.txt. Change them and
+// run the tool again.
 
 namespace HyperText.Dom.Svg;
 
@@ -13,7 +14,8 @@ public sealed partial class SvgFilterDropShadowElement : SvgFilterPrimitiveEleme
     }
 
     /// <summary>
-    /// The number in the <c>dx</c> attribute. If this is missing or not valid, the value is <c>2</c>.
+    /// The number in the <c>dx</c> attribute. If this is missing or not valid, the value is
+    /// <c>2</c>.
     /// </summary>
     public double OffsetX
     {
@@ -22,7 +24,8 @@ public sealed partial class SvgFilterDropShadowElement : SvgFilterPrimitiveEleme
     }
 
     /// <summary>
-    /// The number in the <c>dy</c> attribute. If this is missing or not valid, the value is <c>2</c>.
+    /// The number in the <c>dy</c> attribute. If this is missing or not valid, the value is
+    /// <c>2</c>.
     /// </summary>
     public double OffsetY
     {
@@ -31,7 +34,8 @@ public sealed partial class SvgFilterDropShadowElement : SvgFilterPrimitiveEleme
     }
 
     /// <summary>
-    /// The first number in the <c>stdDeviation</c> attribute. If this is missing or not valid, the value is <c>2</c>.
+    /// The first number in the <c>stdDeviation</c> attribute. If this is missing or not valid, the
+    /// value is <c>2</c>.
     /// </summary>
     public double StandardDeviationX
     {
@@ -40,7 +44,8 @@ public sealed partial class SvgFilterDropShadowElement : SvgFilterPrimitiveEleme
     }
 
     /// <summary>
-    /// The second number in the <c>stdDeviation</c> attribute. If this is missing or not valid, the value is <c>2</c>.
+    /// The second number in the <c>stdDeviation</c> attribute. If this is missing or not valid, the
+    /// value is <c>2</c>.
     /// </summary>
     public double StandardDeviationY
     {

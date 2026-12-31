@@ -1,4 +1,5 @@
-// CodeGenerator produced this file from html.idl and ElementClasses.txt. Change them and run the tool again.
+// CodeGenerator produced this file from html.idl and ElementClasses.txt. Change them and run the
+// tool again.
 
 namespace HyperText.Dom.Elements;
 
@@ -34,8 +35,8 @@ public sealed partial class InputElement : TextFieldElement
     }
 
     /// <summary>
-    /// The keyword in the <c>colorspace</c> attribute: <c>limited-srgb</c> or <c>display-p3</c>. This is
-    /// <c>limited-srgb</c> if the attribute is missing or has another value.
+    /// The keyword in the <c>colorspace</c> attribute: <c>limited-srgb</c> or <c>display-p3</c>.
+    /// This is <c>limited-srgb</c> if the attribute is missing or has another value.
     /// </summary>
     public string ColorSpace
     {
@@ -59,8 +60,8 @@ public sealed partial class InputElement : TextFieldElement
 
     /// <summary>
     /// The keyword in the <c>formenctype</c> attribute: <c>application/x-www-form-urlencoded</c>,
-    /// <c>multipart/form-data</c> or <c>text/plain</c>. This is an empty string if the attribute is missing, and
-    /// <c>application/x-www-form-urlencoded</c> if it has another value.
+    /// <c>multipart/form-data</c> or <c>text/plain</c>. This is an empty string if the attribute is
+    /// missing, and <c>application/x-www-form-urlencoded</c> if it has another value.
     /// </summary>
     public string FormEnctype
     {
@@ -69,8 +70,8 @@ public sealed partial class InputElement : TextFieldElement
     }
 
     /// <summary>
-    /// The keyword in the <c>formmethod</c> attribute: <c>get</c>, <c>post</c> or <c>dialog</c>. This is an empty
-    /// string if the attribute is missing, and <c>get</c> if it has another value.
+    /// The keyword in the <c>formmethod</c> attribute: <c>get</c>, <c>post</c> or <c>dialog</c>.
+    /// This is an empty string if the attribute is missing, and <c>get</c> if it has another value.
     /// </summary>
     public string FormMethod
     {
@@ -100,7 +101,8 @@ public sealed partial class InputElement : TextFieldElement
     }
 
     /// <summary>
-    /// The number in the <c>maxlength</c> attribute. If this is missing or not valid, the value is -1.
+    /// The number in the <c>maxlength</c> attribute. If this is missing or not valid, the value is
+    /// -1.
     /// </summary>
     public int MaximumLength
     {
@@ -116,7 +118,8 @@ public sealed partial class InputElement : TextFieldElement
     }
 
     /// <summary>
-    /// The number in the <c>minlength</c> attribute. If this is missing or not valid, the value is -1.
+    /// The number in the <c>minlength</c> attribute. If this is missing or not valid, the value is
+    /// -1.
     /// </summary>
     public int MinimumLength
     {
@@ -166,17 +169,21 @@ public sealed partial class InputElement : TextFieldElement
         set => SetFlag(HtmlAttribute.Required, value);
     }
 
-    /// <summary>The number in the <c>size</c> attribute. If this is missing or not valid, the value is 20.</summary>
+    /// <summary>
+    /// The number in the <c>size</c> attribute. If this is missing or not valid, the value is 20.
+    /// </summary>
     public int Size
     {
         get => GetPositiveInteger(HtmlAttribute.Size, 20);
         set => SetSize(HtmlAttribute.Size, value);
     }
 
-    /// <summary>The absolute address from the <c>src</c> attribute, or its text if that is not an address.</summary>
+    /// <summary>
+    /// The absolute URI from the <c>src</c> attribute, or its text if that is not a URI.
+    /// </summary>
     public string Source
     {
-        get => GetAddress(HtmlAttribute.Src);
+        get => GetUri(HtmlAttribute.Src);
         set => SetAttribute(HtmlAttribute.Src, value);
     }
 
@@ -188,11 +195,11 @@ public sealed partial class InputElement : TextFieldElement
     }
 
     /// <summary>
-    /// The keyword in the <c>type</c> attribute: <c>hidden</c>, <c>text</c>, <c>search</c>, <c>tel</c>, <c>url</c>,
-    /// <c>email</c>, <c>password</c>, <c>date</c>, <c>month</c>, <c>week</c>, <c>time</c>, <c>datetime-local</c>,
-    /// <c>number</c>, <c>range</c>, <c>color</c>, <c>checkbox</c>, <c>radio</c>, <c>file</c>, <c>submit</c>,
-    /// <c>image</c>, <c>reset</c> or <c>button</c>. This is <c>text</c> if the attribute is missing or has another
-    /// value.
+    /// The keyword in the <c>type</c> attribute: <c>hidden</c>, <c>text</c>, <c>search</c>,
+    /// <c>tel</c>, <c>url</c>, <c>email</c>, <c>password</c>, <c>date</c>, <c>month</c>,
+    /// <c>week</c>, <c>time</c>, <c>datetime-local</c>, <c>number</c>, <c>range</c>, <c>color</c>,
+    /// <c>checkbox</c>, <c>radio</c>, <c>file</c>, <c>submit</c>, <c>image</c>, <c>reset</c> or
+    /// <c>button</c>. This is <c>text</c> if the attribute is missing or has another value.
     /// </summary>
     public string Type
     {
@@ -221,14 +228,18 @@ public sealed partial class InputElement : TextFieldElement
         set => SetAttribute(HtmlAttribute.Usemap, value);
     }
 
-    /// <summary>The number in the <c>hspace</c> attribute. If this is missing or not valid, the value is 0.</summary>
+    /// <summary>
+    /// The number in the <c>hspace</c> attribute. If this is missing or not valid, the value is 0.
+    /// </summary>
     public int HorizontalSpace
     {
         get => GetNonNegativeInteger(HtmlAttribute.Hspace, 0);
         set => SetNonNegativeInteger(HtmlAttribute.Hspace, value, 0);
     }
 
-    /// <summary>The number in the <c>vspace</c> attribute. If this is missing or not valid, the value is 0.</summary>
+    /// <summary>
+    /// The number in the <c>vspace</c> attribute. If this is missing or not valid, the value is 0.
+    /// </summary>
     public int VerticalSpace
     {
         get => GetNonNegativeInteger(HtmlAttribute.Vspace, 0);
@@ -243,8 +254,8 @@ public sealed partial class InputElement : TextFieldElement
     }
 
     /// <summary>
-    /// The keyword in the <c>popovertargetaction</c> attribute: <c>toggle</c>, <c>show</c> or <c>hide</c>. This is
-    /// <c>toggle</c> if the attribute is missing or has another value.
+    /// The keyword in the <c>popovertargetaction</c> attribute: <c>toggle</c>, <c>show</c> or
+    /// <c>hide</c>. This is <c>toggle</c> if the attribute is missing or has another value.
     /// </summary>
     public string PopoverTargetAction
     {

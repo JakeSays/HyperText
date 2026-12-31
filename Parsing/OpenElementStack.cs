@@ -32,14 +32,14 @@ using HyperText.Dom.Elements;
 
 namespace HyperText.Parsing;
 
-// The elements whose end tag is still to come, with the root at index 0 and the current element at the end. Blink
-// uses a linked list here.
+// The elements whose end tag is still to come, with the root at index 0 and the current element at
+// the end. Blink uses a linked list here.
 internal sealed class OpenElementStack
 {
     private const int InitialCapacity = 64;
 
-    // The number of open elements for each tag. An end tag for an element that is not open is a common mistake, and the
-    // count shows it immediately.
+    // The number of open elements for each tag. An end tag for an element that is not open is a
+    // common mistake, and the count shows it immediately.
     private readonly int[] _tagCounts = new int[Enum.GetValues<HtmlTag>().Length];
 
     private readonly HtmlSanitizer? _sanitizer;
@@ -253,7 +253,8 @@ internal sealed class OpenElementStack
         return -1;
     }
 
-    // Searches back to the last special element, which is included. The result is -1 if the name is not there.
+    // Searches back to the last special element, which is included. The result is -1 if the name is
+    // not there.
     public int LastIndexInSpecial(ElementName name)
     {
         if (!IsOpen(name.Tag))
@@ -278,13 +279,15 @@ internal sealed class OpenElementStack
         return -1;
     }
 
-    // Searches the SVG and MathML elements after the last HTML element. The result is -1 if the name is not there.
+    // Searches the SVG and MathML elements after the last HTML element. The result is -1 if the
+    // name is not there.
     public int LastIndexInForeignContent(string localName)
     {
         ElementName? lastName = null;
         for (var i = Count - 1; !_entries[i].Has(ElementTraits.Html); i--)
         {
-            // Neighbors often have the same name, and comparing references is much faster than comparing text.
+            // Neighbors often have the same name, and comparing references is much faster than
+            // comparing text.
             var name = _entries[i].Name;
             if (ReferenceEquals(name, lastName))
             {
@@ -357,8 +360,8 @@ internal sealed class OpenElementStack
         return FindFirst(ElementTraits.TableBodyScopeBoundary | ElementTraits.TableScopeBoundary).Tag is HtmlTag.Tbody or HtmlTag.Thead or HtmlTag.Tfoot;
     }
 
-    // Finds the special element that comes directly after an entry, not counting others. The result is -1 if every
-    // later entry is an ordinary element.
+    // Finds the special element that comes directly after an entry, not counting others. The result
+    // is -1 if every later entry is an ordinary element.
     public int IndexOfNextSpecial(int index)
     {
         for (var i = index + 1; i < Count; i++)
@@ -423,8 +426,8 @@ internal sealed class OpenElementStack
         return ref _entries[index];
     }
 
-    // The content of a template is outside of the tree. It disappears with a replaced template, so the element does not
-    // count as replaced here.
+    // The content of a template is outside of the tree. It disappears with a replaced template, so
+    // the element does not count as replaced here.
     private OpenElement CreateEntry(Element element)
     {
         var isReplaced = _sanitizer is { ReplacesElements: true } && element is not TemplateElement && _sanitizer.GetAction(element) is SanitizerAction.Replace;

@@ -8,11 +8,11 @@ using HyperText.Style.Cascade;
 
 namespace HyperText.Style.Attributes;
 
-// Translates old attributes such as "bgcolor" and "cellpadding" into declarations. The rules are in the section "Rendering" of
-// the HTML Standard. Mail uses these attributes very often.
+// Translates old attributes such as "bgcolor" and "cellpadding" into declarations. The rules are in
+// the section "Rendering" of the HTML Standard. Mail uses these attributes very often.
 //
-// The other files contain tables ("Tables"), elements that have attributes of their own ("Elements"), and the attributes of
-// SVG and MathML ("Foreign").
+// The other files contain tables ("Tables"), elements that have attributes of their own
+// ("Elements"), and the attributes of SVG and MathML ("Foreign").
 internal static partial class LegacyAttributes
 {
     private const string Middle = "middle";
@@ -20,8 +20,8 @@ internal static partial class LegacyAttributes
     private const string Left = "left";
     private const string Right = "right";
 
-    // The result is null if none of the attributes has an effect. It depends only on the name and the attributes, so that all
-    // elements with the same ones can share it.
+    // The result is null if none of the attributes has an effect. It depends only on the name and
+    // the attributes, so that all elements with the same ones can share it.
     public static StyleBlock? CreateBlock(Element element)
     {
         var output = new DeclarationBuilder();
@@ -89,7 +89,7 @@ internal static partial class LegacyAttributes
                 AddDragging(value, output);
                 break;
             default:
-                if (attribute.Name is { LocalName: "lang", NamespaceAddress: NamespaceAddresses.Xml })
+                if (attribute.Name is { LocalName: "lang", NamespaceUri: NamespaceUris.Xml })
                 {
                     AddLanguage(value, output);
                 }

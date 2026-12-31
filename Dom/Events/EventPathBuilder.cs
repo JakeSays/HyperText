@@ -3,8 +3,8 @@ using System.Collections.Immutable;
 
 namespace HyperText.Dom.Events;
 
-// Finds all places that an event visits, before the first listener is called. Later changes of the tree do not affect
-// the path.
+// Finds all places that an event visits, before the first listener is called. Later changes of the
+// tree do not affect the path.
 internal sealed class EventPathBuilder
 {
     private const string ClickType = "click";
@@ -16,16 +16,19 @@ internal sealed class EventPathBuilder
     private readonly ImmutableArray<Retargeter> _touchTargets;
     private readonly bool _isActivation;
 
-    // The root of the tree that the event started in. An event that is not composed does not leave it.
+    // The root of the tree that the event started in. An event that is not composed does not leave
+    // it.
     private readonly Node? _firstRoot;
 
-    // How many shadow trees the path has entered through slots, and has not left yet. The target is outside of them.
+    // How many shadow trees the path has entered through slots, and has not left yet. The target is
+    // outside of them.
     private int _slotTreeCount;
 
     // What the listeners at the current place see as the target.
     private EventTarget _visibleTarget;
 
-    // The element whose default action a click runs: the target or the closest one around it that has such an action.
+    // The element whose default action a click runs: the target or the closest one around it that
+    // has such an action.
     public EventTarget? ActivationTarget { get; private set; }
 
     public EventPathBuilder(Event dispatchedEvent, EventTarget target)
@@ -49,8 +52,9 @@ internal sealed class EventPathBuilder
         }
     }
 
-    // The result is empty if the event does not concern this target. An example is a pointer that moves between two
-    // nodes of the same shadow tree: from the outside, it does not leave the host.
+    // The result is empty if the event does not concern this target. An example is a pointer that
+    // moves between two nodes of the same shadow tree: from the outside, it does not leave the
+    // host.
     public ImmutableArray<EventPathItem> Build()
     {
         if (_otherTarget.Target == _target && _event.OtherTarget != _target)

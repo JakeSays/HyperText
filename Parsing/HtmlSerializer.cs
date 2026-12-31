@@ -8,15 +8,17 @@ namespace HyperText.Parsing;
 
 /// <summary>Turns a tree into HTML, by the rules of the HTML Standard.</summary>
 /// <remarks>
-/// The parser usually creates the same tree from the result. This is not possible for a tree that HTML cannot express,
-/// such as a link inside of another link.
+/// The parser usually creates the same tree from the result. This is not possible for a tree that
+/// HTML cannot express, such as a link inside of another link.
 /// </remarks>
 public static class HtmlSerializer
 {
     private static readonly HtmlSerializerOptions DefaultOptions = new();
 
     /// <summary>Creates the markup of a node with everything in it.</summary>
-    /// <param name="node">The node. For a document or a fragment, this is the markup of its children.</param>
+    /// <param name="node">
+    /// The node. For a document or a fragment, this is the markup of its children.
+    /// </param>
     /// <param name="options">What to include, or null for the ordinary nodes only.</param>
     /// <returns>The markup.</returns>
     public static string Serialize(Node node, HtmlSerializerOptions? options = null)
@@ -26,7 +28,9 @@ public static class HtmlSerializer
         return output.ToString();
     }
 
-    /// <summary>Creates the markup of everything inside of a node, but not of the node itself.</summary>
+    /// <summary>
+    /// Creates the markup of everything inside of a node, but not of the node itself.
+    /// </summary>
     /// <param name="node">The node. For a template, this is the markup of its contents.</param>
     /// <param name="options">What to include, or null for the ordinary nodes only.</param>
     /// <returns>The markup.</returns>
@@ -39,7 +43,9 @@ public static class HtmlSerializer
 
     /// <summary>Adds the markup of a node with everything in it to other text.</summary>
     /// <param name="output">Receives the markup.</param>
-    /// <param name="node">The node. For a document or a fragment, this is the markup of its children.</param>
+    /// <param name="node">
+    /// The node. For a document or a fragment, this is the markup of its children.
+    /// </param>
     /// <param name="options">What to include, or null for the ordinary nodes only.</param>
     public static void Append(StringBuilder output, Node node, HtmlSerializerOptions? options = null)
     {
@@ -64,7 +70,8 @@ public static class HtmlSerializer
         AppendFrames(output, frames, options ?? DefaultOptions);
     }
 
-    // Each frame contains the nodes that are left at one level of the tree, so a deep tree does not need recursion.
+    // Each frame contains the nodes that are left at one level of the tree, so a deep tree does not
+    // need recursion.
     private static void AppendFrames(StringBuilder output, Stack<SiblingList> frames, HtmlSerializerOptions options)
     {
         while (frames.TryPop(out var frame))
@@ -124,7 +131,8 @@ public static class HtmlSerializer
         }
     }
 
-    // The first list on the stack comes first in the markup, so the shadow tree is added after the children.
+    // The first list on the stack comes first in the markup, so the shadow tree is added after the
+    // children.
     private static void BeginContent(StringBuilder output, Stack<SiblingList> frames, ContainerNode node, string? endTagName, HtmlSerializerOptions options)
     {
         var content = node is TemplateElement template
@@ -205,7 +213,8 @@ public static class HtmlSerializer
         output.Append('>');
     }
 
-    // The parser does not know prefixes, so for an element of a known namespace, only the local name appears.
+    // The parser does not know prefixes, so for an element of a known namespace, only the local
+    // name appears.
     private static string GetTagName(Element element)
     {
         return element.Name.Namespace is MarkupNamespace.Html or MarkupNamespace.Svg or MarkupNamespace.MathMl
@@ -243,8 +252,8 @@ public static class HtmlSerializer
         }
     }
 
-    // The standard only includes the name. The identifiers decide the document mode, so they are needed for a document
-    // that is parsed again. Chromium includes them too.
+    // The standard only includes the name. The identifiers decide the document mode, so they are
+    // needed for a document that is parsed again. Chromium includes them too.
     private static void AppendDoctype(StringBuilder output, DocumentType doctype)
     {
         output.Append("<!DOCTYPE ").Append(doctype.Name);
@@ -266,7 +275,8 @@ public static class HtmlSerializer
         output.Append('>');
     }
 
-    // Markup cannot escape anything here, but an identifier from markup never contains both kinds of quotation marks.
+    // Markup cannot escape anything here, but an identifier from markup never contains both kinds
+    // of quotation marks.
     private static void AppendIdentifier(StringBuilder output, string identifier)
     {
         var mark = identifier.Contains('"')

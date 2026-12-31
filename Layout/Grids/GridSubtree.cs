@@ -4,8 +4,8 @@ using HyperText.Layout.Geometry;
 
 namespace HyperText.Layout.Grids;
 
-// The finished sizes of a grid and of all subgrids in it. A subgrid gets its part together with the space for it, because only the outermost
-// grid can find the sizes.
+// The finished sizes of a grid and of all subgrids in it. A subgrid gets its part together with the
+// space for it, because only the outermost grid can find the sizes.
 internal sealed class GridSubtree : IEquatable<GridSubtree>
 {
     public GridTrackData Tracks { get; }
@@ -30,7 +30,8 @@ internal sealed class GridSubtree : IEquatable<GridSubtree>
         }
     }
 
-    // The same grid after a break on paper changed the size of a row. As in Chromium, the subgrids do not notice this.
+    // The same grid after a break on paper changed the size of a row. As in Chromium, the subgrids
+    // do not notice this.
     public GridSubtree MoveRows(int firstSet, LayoutUnit distance, bool isSingleSet = false)
     {
         var tracks = Tracks.Copy();

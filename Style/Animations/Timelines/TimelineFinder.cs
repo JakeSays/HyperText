@@ -11,7 +11,8 @@ using HyperText.Style.Values;
 
 namespace HyperText.Style.Animations.Timelines;
 
-// Finds the scroll container or the element for the name of a timeline. The object is only valid until the next change of a style.
+// Finds the scroll container or the element for the name of a timeline. The object is only valid
+// until the next change of a style.
 internal sealed class TimelineFinder
 {
     // The results for the names of "timeline-scope", which need a search through all descendants
@@ -107,8 +108,9 @@ internal sealed class TimelineFinder
         return null;
     }
 
-    // Finds the timeline that an element defines itself. The number tells how many of them have the name, because an element can be both a scroll container
-    // and on its way through another one.
+    // Finds the timeline that an element defines itself. The count is the number of all those with
+    // the name, because an element can be both a scroll container and on its way through another
+    // one.
     private static ScrollTimeline? FindOwn(StyleTarget target, string name, out int count)
     {
         count = 0;

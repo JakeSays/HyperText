@@ -3,6 +3,7 @@ using System.Collections.Immutable;
 using System.Numerics;
 using System.Runtime.InteropServices;
 using System.Runtime.Intrinsics;
+using HyperText.Layout.Images.Avif;
 
 namespace HyperText.Painting.Images.Avif;
 
@@ -14,12 +15,14 @@ internal sealed class ColorMatrix
     private const float LargestByte = 255;
     private const int SmallDepth = 8;
 
-    // How much the samples of each plane add to red, green and blue. The fourth number is the opacity.
+    // How much the samples of each plane add to red, green and blue. The fourth number is the
+    // opacity.
     private readonly Vector128<int>[] _brightness;
     private readonly Vector128<int>[] _firstColor;
     private readonly Vector128<int>[] _secondColor;
 
-    // Whether the samples are results of a calculation with whole numbers, which other methods cannot undo
+    // Whether the samples are results of a calculation with whole numbers, which other methods
+    // cannot undo
     private readonly bool _isLossless;
 
     private ColorMatrix(Vector128<int>[] brightness, Vector128<int>[] firstColor, Vector128<int>[] secondColor, bool isLossless)
@@ -71,7 +74,8 @@ internal sealed class ColorMatrix
                 secondColor = new Vector3(2 * (1 - weights.X), -2 * weights.X * (1 - weights.X) / weights.Y, 0);
                 break;
             default:
-                // Smaller unknown numbers are reserved, and programs treat them like an unspecified one.
+                // Smaller unknown numbers are reserved, and programs treat them like an unspecified
+                // one.
                 return (int)matrix < FirstUnsupported
                     ? Create(new ColorDescription(colors.Primaries, colors.Transfer, MatrixCoefficients.Unspecified, colors.IsFullRange), depth, isGray)
                     : null;
@@ -194,7 +198,8 @@ internal sealed class ColorMatrix
             MatrixCoefficients.Bt2020 => CreateWeights(0.2627f, 0.0593f),
             MatrixCoefficients.ChromaDerived => FindWeights(primaries),
 
-            // The file contains a number that is not defined, or one for which a calculation with whole numbers replaces the weights.
+            // The file contains a number that is not defined, or one for which a calculation with
+            // whole numbers replaces the weights.
             _ => CreateWeights(0.299f, 0.114f),
         };
     }
@@ -230,7 +235,8 @@ internal sealed class ColorMatrix
         const float Scale = 1 << FractionBits;
         var table = new Vector128<int>[1 << depth];
 
-        // The numbers are never enough for a larger picture, but a damaged one must not lead to a place outside of the table.
+        // The numbers are never enough for a larger picture, but a damaged one must not lead to a
+        // place outside of the table.
         for (var i = 0; i < table.Length; i++)
         {
             var value = isSigned

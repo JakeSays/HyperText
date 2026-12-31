@@ -12,23 +12,30 @@ namespace HyperText.Editing.State;
 public sealed class ImageState
 {
     /// <summary>
-    /// The address. It starts with <c>cid:</c> if the file is a part of the message.
+    /// The URI. It starts with <c>cid:</c> if the file is a part of the message.
     /// </summary>
-    public string Address { get; }
+    public string Uri { get; }
 
-    /// <summary>What the picture shows, for readers who cannot see it. It is empty if the message does not tell this.</summary>
+    /// <summary>
+    /// What the picture shows, for readers who cannot see it. It is empty if the message does not
+    /// contain a description.
+    /// </summary>
     public string AlternativeText { get; }
 
-    /// <summary>The width in pixels, or null if it depends on the file or on the space for it.</summary>
+    /// <summary>
+    /// The width in pixels, or null if it depends on the file or on the space for it.
+    /// </summary>
     public double? Width { get; }
 
-    /// <summary>The height in pixels, or null if it depends on the file or on the space for it.</summary>
+    /// <summary>
+    /// The height in pixels, or null if it depends on the file or on the space for it.
+    /// </summary>
     public double? Height { get; }
 
     private ImageState(ContentTree tree, ImageElement image)
     {
         var style = tree.GetStyle(image);
-        Address = image.GetAttribute(HtmlAttribute.Src) ?? "";
+        Uri = image.GetAttribute(HtmlAttribute.Src) ?? "";
         AlternativeText = image.GetAttribute(HtmlAttribute.Alt) ?? "";
         Width = FindSize(style.Box.Width, style);
         Height = FindSize(style.Box.Height, style);

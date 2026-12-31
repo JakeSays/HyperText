@@ -287,10 +287,12 @@ internal sealed partial class SelectorMatcher
         return positions;
     }
 
-    // Searches for an element that matches a selector such as "> img", which relates to this element.
+    // Searches for an element that matches a selector such as "> img", which relates to this
+    // element.
     private bool HasRelative(CssSelectorList selectors, Element element, SelectorContext context)
     {
-        // The parser does not allow ":has()" inside of another one, but "&" can still stand for one.
+        // The parser does not allow ":has()" inside of another one, but "&" can still stand for
+        // one.
         if (_isInRelative)
         {
             return false;
@@ -371,7 +373,8 @@ internal sealed partial class SelectorMatcher
         return false;
     }
 
-    // The result is false after too many visits. A page could use ":has()" to keep the computer busy.
+    // The result is false after too many visits. A page could use ":has()" to keep the computer
+    // busy.
     private bool CountVisit()
     {
         if (_visitCount >= _maximumVisitCount)
@@ -401,7 +404,8 @@ internal sealed partial class SelectorMatcher
         return false;
     }
 
-    // The language of the closest ancestor that has one, or else that of the document. The result is null if nothing defines a language.
+    // The language of the closest ancestor that has one, or else that of the document. The result
+    // is null if nothing defines a language.
     private string? FindLanguage(Element element)
     {
         for (Node? node = element; node is not null; node = node.ParentOrHost)
@@ -421,13 +425,14 @@ internal sealed partial class SelectorMatcher
         return _documentLanguage;
     }
 
-    // The attribute of XML is more important than that of HTML, which only counts for HTML and SVG elements.
+    // The attribute of XML is more important than that of HTML, which only counts for HTML and SVG
+    // elements.
     private static string? FindOwnLanguage(Element element)
     {
         string? language = null;
         foreach (var attribute in element.Attributes.Entries)
         {
-            if (attribute.Name is { LocalName: "lang", NamespaceAddress: NamespaceAddresses.Xml })
+            if (attribute.Name is { LocalName: "lang", NamespaceUri: NamespaceUris.Xml })
             {
                 return attribute.Value;
             }
@@ -505,7 +510,8 @@ internal sealed partial class SelectorMatcher
         };
     }
 
-    // A form is valid if all of its fields are. The result is null for an element that is never checked.
+    // A form is valid if all of its fields are. The result is null for an element that is never
+    // checked.
     private static bool? FindValidity(HtmlElement element)
     {
         switch (element)

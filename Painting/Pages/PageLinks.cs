@@ -5,10 +5,10 @@ using HyperText.Dom.Elements;
 using HyperText.Dom.Svg;
 using HyperText.Layout.Fragments;
 using HyperText.Layout.Geometry;
+using HyperText.Layout.Links;
+using HyperText.Layout.Outlines;
+using HyperText.Layout.Svg;
 using HyperText.Painting.Display;
-using HyperText.Painting.Geometry;
-using HyperText.Painting.Outlines;
-using HyperText.Painting.Svg;
 
 namespace HyperText.Painting.Pages;
 
@@ -70,7 +70,8 @@ internal static class PageLinks
         var mergedAreas = new List<PhysicalRect>();
         foreach (var area in areas)
         {
-            // The box of a line already includes its text, and an image can be higher than this box.
+            // The box of a line already includes its text, and an image can be higher than this
+            // box.
             var index = mergedAreas.FindIndex(other => IsOnePlace(other, area));
             if (index < 0)
             {
@@ -88,8 +89,8 @@ internal static class PageLinks
         }
     }
 
-    // Whether an area includes the other one, or both have the same sides and touch each other. A common rectangle does not contain anything else
-    // then.
+    // Whether an area includes the other one, or both have the same sides and touch each other. A
+    // common rectangle does not contain anything else then.
     private static bool IsOnePlace(PhysicalRect first, PhysicalRect second)
     {
         var union = first.UniteEvenIfEmpty(second);
@@ -99,7 +100,7 @@ internal static class PageLinks
 
     private static void Add(DisplayListBuilder list, Element link, PaintRect area)
     {
-        if (InnerLinks.FindAddressText(link) is not { } text)
+        if (InnerLinks.FindUriText(link) is not { } text)
         {
             return;
         }
@@ -108,9 +109,9 @@ internal static class PageLinks
         {
             list.Add(new LinkStep(area, fragment, true));
         }
-        else if (link.Document.ResolveAddress(text) is { } address && !address.Href.StartsWith(ScriptScheme, StringComparison.Ordinal))
+        else if (link.Document.ResolveUri(text) is { } uri && !uri.Href.StartsWith(ScriptScheme, StringComparison.Ordinal))
         {
-            list.Add(new LinkStep(area, address.Href, false));
+            list.Add(new LinkStep(area, uri.Href, false));
         }
     }
 }

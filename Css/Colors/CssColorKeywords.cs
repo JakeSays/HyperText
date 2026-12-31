@@ -15,7 +15,8 @@ internal static class CssColorKeywords
                 CssValueKeyword.WebkitFocusRingColor;
     }
 
-    // Whether the color comes from the theme of the host. Some of these names are old, but pages can still use them.
+    // Whether the color comes from the theme of the host. Some of these names are old, but pages
+    // can still use them.
     public static bool IsSystemColor(CssValueKeyword keyword)
     {
         return keyword is

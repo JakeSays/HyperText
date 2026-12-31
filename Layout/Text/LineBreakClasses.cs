@@ -5,7 +5,8 @@ using System.IO;
 
 namespace HyperText.Layout.Text;
 
-// Finds the line breaking class of a character. The table is only read when the first text needs it.
+// Finds the line breaking class of a character. The table is only read when the first text needs
+// it.
 internal sealed class LineBreakClasses
 {
     private const string ResourceName = "LineBreakClasses.txt";

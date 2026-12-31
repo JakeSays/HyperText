@@ -13,6 +13,7 @@
     </ItemGroup>
 
     <ItemGroup>
+        <ProjectReference Include="../../Fonts/HyperText.Fonts.csproj" />
         <ProjectReference Include="../../Layout/HyperText.Layout.csproj" />
         <ProjectReference Include="../../Parsing/HyperText.Parsing.csproj" />
     </ItemGroup>

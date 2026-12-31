@@ -2,7 +2,8 @@ using System.Text;
 
 namespace HyperText.Css.Conditions;
 
-// Something in parentheses that a later version of CSS can define. Until then it is neither true nor false.
+// Something in parentheses that a later version of CSS can define. Until then it is neither true
+// nor false.
 internal sealed class CssUnknownCondition : CssCondition
 {
     // The text in the source, with the parentheses.

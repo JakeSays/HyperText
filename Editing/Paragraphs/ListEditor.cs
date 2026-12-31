@@ -20,7 +20,8 @@ internal sealed class ListEditor
         _blocks = new BlockEditor(session);
     }
 
-    // The closest item around a paragraph, or null. An item outside of the cell of a table does not count.
+    // The closest item around a paragraph, or null. An item outside of the cell of a table does not
+    // count.
     public ListItemElement? FindItem(Paragraph paragraph)
     {
         for (var element = paragraph.Block; element is not null && element != _session.Root; element = element.ParentElement)
@@ -68,7 +69,8 @@ internal sealed class ListEditor
         JoinNeighbors(CreateList(paragraph, listTag), null);
     }
 
-    // The same, but only joins lists with the same bullets or numbers. The result is the list with the new item.
+    // The same, but only joins lists with the same bullets or numbers. The result is the list with
+    // the new item.
     public Element Create(Paragraph paragraph, ListMarkerStyle style)
     {
         var list = CreateList(paragraph, ListMarkers.FindTag(style));
@@ -99,7 +101,8 @@ internal sealed class ListEditor
         new ListItemRemover(_session, this).Remove(item);
     }
 
-    // Moves an item one level up, together with those inside of it. On the first level, it becomes a normal paragraph.
+    // Moves an item one level up, together with those inside of it. On the first level, it becomes
+    // a normal paragraph.
     public void Lift(ListItemElement item)
     {
         var list = item.ParentElement!;
@@ -119,7 +122,7 @@ internal sealed class ListEditor
         }
     }
 
-    // Moves an item into the one before it. The result tells whether this was possible.
+    // Moves an item into the one before it. The result is true if this was possible.
     public bool Nest(ListItemElement item)
     {
         var list = item.ParentElement!;
@@ -371,7 +374,8 @@ internal sealed class ListEditor
 
         if (FindLastChild(item) is Element innerList && innerList.Tag == list.Tag)
         {
-            // The items below this one move to its level, so they are in the same list as the ones after it.
+            // The items below this one move to its level, so they are in the same list as the ones
+            // after it.
             if (nextList is null)
             {
                 nextList = innerList;
@@ -392,8 +396,8 @@ internal sealed class ListEditor
         StructureEditor.Unwrap(list);
     }
 
-    // Joins a list with ones of the same kind directly beside it. If there is a style, they also need the same one. The result is the
-    // remaining list.
+    // Joins a list with ones of the same kind directly beside it. If there is a style, they also
+    // need the same one. The result is the remaining list.
     private Element JoinNeighbors(Element list, ListMarkerStyle? style)
     {
         var current = list;
@@ -424,7 +428,8 @@ internal sealed class ListEditor
         }
     }
 
-    // Moves all items to a place in another list. The lists can have different fonts and colors, but the items keep theirs.
+    // Moves all items to a place in another list. The lists can have different fonts and colors,
+    // but the items keep theirs.
     private void Move(Element source, Element target, Node? reference)
     {
         foreach (var child in source.Children)

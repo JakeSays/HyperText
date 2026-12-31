@@ -7,7 +7,8 @@ internal readonly struct ContentRange
 {
     public TextRange Characters { get; }
 
-    // How many labels the page had at the end of the element. All others belong to elements after or around this one.
+    // How many labels the page had at the end of the element. All others belong to elements after
+    // or around this one.
     public int LabelCount { get; }
 
     public ContentRange(TextRange characters, int labelCount)

@@ -4,8 +4,8 @@ using System.Text;
 
 namespace HyperText.Parsing;
 
-// Turns text into the bytes of an old encoding, for the addresses and forms of old pages. The rules are those of the
-// Encoding Standard, which are not always the opposite of decoding.
+// Turns text into the bytes of an old encoding, for the URIs and forms of old pages. The rules are
+// those of the Encoding Standard, which are not always the opposite of decoding.
 internal abstract class CharacterEncoder
 {
     public static CharacterEncoder Create(CharacterEncoding encoding)
@@ -73,7 +73,8 @@ internal abstract class CharacterEncoder
         return (CharacterEncoder)MemberwiseClone();
     }
 
-    // The result is false if the encoding lacks the character. Then the output is ready for an ASCII text in its place.
+    // The result is false if the encoding lacks the character. Then the output is ready for an
+    // ASCII text in its place.
     public virtual bool Encode(Rune character, IBufferWriter<byte> output)
     {
         if (character.IsAscii)

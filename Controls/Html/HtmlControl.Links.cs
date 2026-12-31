@@ -3,6 +3,7 @@ using HyperText.Dom;
 using HyperText.Dom.Elements;
 using HyperText.Dom.Svg;
 using HyperText.Layout.Boxes;
+using HyperText.Layout.Links;
 using HyperText.Layout.Scrolling;
 using HyperText.Painting.Pages;
 
@@ -14,10 +15,11 @@ public abstract partial class HtmlControl
     // The element that the user pressed. Moving away before the release cancels the activation.
     private Element? _pressedElement;
 
-    // The innermost element that the user pressed the last time, even if a click on it does not have an effect. The keys for scrolling relate to it.
+    // The innermost element that the user pressed the last time, even if a click on it does not
+    // have an effect. The keys for scrolling relate to it.
     private protected Element? LastPressedElement { get; private set; }
 
-    /// <summary>Displays the address of the link under the mouse, or continues a selection.</summary>
+    /// <summary>Displays the URI of the link under the mouse, or continues a selection.</summary>
     /// <param name="e">The place of the mouse.</param>
     protected override void OnPointerMoved(PointerEventArgs e)
     {
@@ -101,7 +103,8 @@ public abstract partial class HtmlControl
         var animation = FindAnimation(hit);
         if (animation is not null && e.KeyModifiers is KeyModifiers.Shift)
         {
-            // Many animated images are links, so a normal click cannot stop them. This click neither opens the link nor selects anything.
+            // Many animated images are links, so a normal click cannot stop them. This click
+            // neither opens the link nor selects anything.
             _pressedAnimation = animation;
             _isAnimationClick = true;
             e.Handled = true;
@@ -128,7 +131,10 @@ public abstract partial class HtmlControl
         e.Handled = true;
     }
 
-    /// <summary>Activates the link that the user pressed, stops or plays an animated image, or ends a selection.</summary>
+    /// <summary>
+    /// Activates the link that the user pressed, stops or plays an animated image, or ends a
+    /// selection.
+    /// </summary>
     /// <param name="e">The place of the mouse and the button.</param>
     protected override void OnPointerReleased(PointerReleasedEventArgs e)
     {
@@ -154,7 +160,8 @@ public abstract partial class HtmlControl
 
         if (ReleaseField(e))
         {
-            // The mouse can be at another place now, but nothing followed it while the user pressed the field.
+            // The mouse can be at another place now, but nothing followed it while the user pressed
+            // the field.
             Hover(e);
             e.Handled = true;
             return;
@@ -192,19 +199,20 @@ public abstract partial class HtmlControl
         }
     }
 
-    // The user pressed the mouse button. The result tells whether this was on a form field that reacts to it.
+    // The user pressed the mouse button. The result is true if this was on a form field that reacts
+    // to it.
     private protected virtual bool PressField(PageHit hit, PointerPressedEventArgs e)
     {
         return false;
     }
 
-    // The result tells whether the user still presses a form field.
+    // The result is true if the user still presses a form field.
     private protected virtual bool ContinueFieldPress(PointerEventArgs e)
     {
         return false;
     }
 
-    // The result tells whether the user has pressed a form field before.
+    // The result is true if the user has pressed a form field before.
     private protected virtual bool ReleaseField(PointerReleasedEventArgs e)
     {
         return false;
@@ -215,7 +223,8 @@ public abstract partial class HtmlControl
     {
     }
 
-    // The user pressed the mouse button on a link or a similar element, or on something else if the element is null.
+    // The user pressed the mouse button on a link or a similar element, or on something else if the
+    // element is null.
     private protected virtual void OnElementPressed(Element? element, DomPosition? position)
     {
     }
@@ -238,19 +247,14 @@ public abstract partial class HtmlControl
         return true;
     }
 
-    private protected virtual Cursor? FindCursor(PageHit hit, KeyModifiers modifiers)
+    // The absolute URI, or something such as "#news" for a place in the message. If the URI is not
+    // valid, the user should still see what the message contains.
+    private protected static string GetUri(Element link)
     {
-        return PageCursors.Find(hit);
-    }
-
-    // The absolute address, or something such as "#news" for a place in the message. If the address is not valid, the user should still see
-    // what the message contains.
-    private protected static string GetAddress(Element link)
-    {
-        var text = InnerLinks.FindAddressText(link) ?? "";
+        var text = InnerLinks.FindUriText(link) ?? "";
         return InnerLinks.FindFragment(link, text) is { } fragment
             ? $"#{fragment}"
-            : link.Document.ResolveAddress(text)?.Href ?? text;
+            : link.Document.ResolveUri(text)?.Href ?? text;
     }
 
     private static Element? FindLink(PageHit hit)
@@ -278,12 +282,13 @@ public abstract partial class HtmlControl
             : node is SvgAnchorElement { Href: not "" };
     }
 
-    // Does what the user expects of a click on the element. The host opens all links, except for those to another place in the message.
+    // Does what the user expects of a click on the element. The host opens all links, except for
+    // those to another place in the message.
     private protected virtual void Activate(Element element)
     {
-        if (InnerLinks.FindFragment(element, InnerLinks.FindAddressText(element) ?? "") is not { } fragment)
+        if (InnerLinks.FindFragment(element, InnerLinks.FindUriText(element) ?? "") is not { } fragment)
         {
-            LinkActivated?.Invoke(this, new LinkEventArgs(element, GetAddress(element), element.TextContent?.Trim() ?? ""));
+            LinkActivated?.Invoke(this, new LinkEventArgs(element, GetUri(element), element.TextContent?.Trim() ?? ""));
             return;
         }
 

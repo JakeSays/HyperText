@@ -10,7 +10,8 @@ using Xunit;
 
 namespace HyperText.Layout.Tests;
 
-// A page that keeps its boxes when the document changes, as in an editor. Each letter of the font is a square of 10 pixels.
+// A page that keeps its boxes when the document changes, as in an editor. Each letter of the font
+// is a square of 10 pixels.
 internal sealed class UpdatedPage : IDisposable
 {
     private readonly StyleEngine _styles;

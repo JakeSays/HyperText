@@ -2,7 +2,9 @@ using HyperText.Dom.Forms;
 
 namespace HyperText.Dom.Events;
 
-/// <summary>The entries of a form were collected. A listener can change them before the form is submitted.</summary>
+/// <summary>
+/// The entries of a form were collected. A listener can change them before the form is submitted.
+/// </summary>
 public class FormDataEvent : Event
 {
     /// <summary>The entries.</summary>

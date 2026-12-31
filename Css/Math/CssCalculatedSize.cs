@@ -10,7 +10,8 @@ using HyperText.Css.Syntax;
 
 namespace HyperText.Css.Math;
 
-// The two arguments of "calc-size()" in a form that allows to add two of them. The first one is a word such as "auto" or "any", or it is "100%".
+// The two arguments of "calc-size()" in a form that allows to add two of them. The first one is a
+// word such as "auto" or "any", or it is "100%".
 internal sealed class CssCalculatedSize
 {
     private const double FullPercentage = 100;
@@ -34,8 +35,9 @@ internal sealed class CssCalculatedSize
         return node is CssMathOperation { Operator: CssMathOperator.CalculatedSize };
     }
 
-    // Moves everything from the first argument to the second one. The result is null if the calculation would have more parts than the maximum. This
-    // can only happen if the word "size" is in it very often.
+    // Moves everything from the first argument to the second one. The result is null if the
+    // calculation would have more parts than the maximum. This can only happen if the word "size"
+    // is in it very often.
     public static CssCalculatedSize? Create(CssMathOperation operation, int maximumCount)
     {
         // The first argument can be another function of the same kind.

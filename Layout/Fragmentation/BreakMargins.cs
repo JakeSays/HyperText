@@ -11,8 +11,8 @@ namespace HyperText.Layout.Fragmentation;
 // Margins at the start and at the end of a page
 internal static class BreakMargins
 {
-    // The margin before a box only belongs to its first fragment, and disappears at the start of a page. The latter is not the case
-    // for floating boxes and after a break that the style demands.
+    // The margin before a box only belongs to its first fragment, and disappears at the start of a
+    // page. The latter is not the case for floating boxes and after a break that the style demands.
     public static BoxStrut Adjust(BoxStrut margins, BlockBreakToken? token)
     {
         if (token is null)

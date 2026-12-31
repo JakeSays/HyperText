@@ -47,7 +47,8 @@ public sealed class FieldTests
             window.Click(10, 30);
             Assert.False(field.IsChecked);
 
-            // A click on a disabled field does not have any effect, except that the other one loses the focus.
+            // A click on a disabled field does not have any effect, except that the other one loses
+            // the focus.
             window.Click(5, 45);
             Assert.False(FindInput(window, "b").IsChecked);
             Assert.NotSame(field, window.Viewer.Document.FocusedElement);
@@ -116,7 +117,7 @@ public sealed class FieldTests
         {
             var submissions = Collect(window);
             window.Click(10, 30);
-            Assert.Equal("https://a.example/send?a=1&b=2", Assert.Single(submissions).Address.Href);
+            Assert.Equal("https://a.example/send?a=1&b=2", Assert.Single(submissions).Uri.Href);
 
             // The Space key and the Enter key work like a click.
             window.Press(Key.Space);
@@ -133,7 +134,7 @@ public sealed class FieldTests
         {
             var submissions = Collect(window);
             window.Click(25, 15);
-            Assert.Equal("https://a.example/?i.x=20&i.y=10", Assert.Single(submissions).Address.Href);
+            Assert.Equal("https://a.example/?i.x=20&i.y=10", Assert.Single(submissions).Uri.Href);
         });
     }
 
@@ -150,7 +151,8 @@ public sealed class FieldTests
         });
     }
 
-    // The host only gets a form with valid values. Otherwise, the first field with a problem gets the focus.
+    // The host only gets a form with valid values. Otherwise, the first field with a problem gets
+    // the focus.
     [Fact]
     public Task WrongValueStopsForm()
     {

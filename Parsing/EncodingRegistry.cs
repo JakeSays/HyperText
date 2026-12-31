@@ -29,8 +29,8 @@ internal static class EncodingRegistry
         return EncodingLabels.Find(lowercase[..trimmed.Length]);
     }
 
-    // For a label in the markup itself. The markup was readable as single bytes, so a declaration of UTF-16 is wrong,
-    // and UTF-8 is the likely meaning.
+    // For a label in the markup itself. The markup was readable as single bytes, so a declaration
+    // of UTF-16 is wrong, and UTF-8 is the likely meaning.
     public static CharacterEncoding? FindMarkupEncoding(ReadOnlySpan<char> label)
     {
         var encoding = FindEncoding(label);

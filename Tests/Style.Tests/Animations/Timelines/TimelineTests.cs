@@ -25,7 +25,8 @@ public sealed class TimelineTests
         Assert.Equal(["Nearest t Block"], document.Requests);
     }
 
-    // The user cannot scroll any further than to the end, so the last value has to be visible there.
+    // The user cannot scroll any further than to the end, so the last value has to be visible
+    // there.
     [Fact]
     public void LastPositionBelongsToAnimation()
     {

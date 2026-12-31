@@ -8,8 +8,8 @@ using HyperText.Style.Values;
 
 namespace HyperText.Style.Animations;
 
-// Mixes lists of filters. If one list is shorter, the missing filters at its end do not have any effect. The result is null if the lists do not
-// consist of the same functions.
+// Mixes lists of filters. If one list is shorter, the missing filters at its end do not have any
+// effect. The result is null if the lists do not consist of the same functions.
 internal static class FilterMixer
 {
     public static CssValue? Mix(CssValue first, CssValue second, ValueMixer mixer)
@@ -93,7 +93,8 @@ internal static class FilterMixer
             return argument;
         }
 
-        // For four of the functions, the number 1 does not have an effect, so a sum counts from there.
+        // For four of the functions, the number 1 does not have an effect, so a sum counts from
+        // there.
         var relativeNumber = mixer.IsSum
             ? number.Number - 1
             : number.Number;

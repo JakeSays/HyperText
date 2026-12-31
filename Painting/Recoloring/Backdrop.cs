@@ -6,7 +6,8 @@ namespace HyperText.Painting.Recoloring;
 // The color or the image behind some content. The new color of this content depends on it.
 internal sealed class Backdrop
 {
-    // Below this contrast, people hardly see a difference. Some messages hide text this way, and it must not appear.
+    // Below this contrast, people hardly see a difference. Some messages hide text this way, and it
+    // must not appear.
     private const float SubtleContrast = 1.5f;
 
     // The minimum for normal text in the standard WCAG
@@ -83,7 +84,8 @@ internal sealed class Backdrop
         return result;
     }
 
-    // A shadow stays dark. Only a light one that the user did not see before has to follow the background.
+    // A shadow stays dark. Only a light one that the user did not see before has to follow the
+    // background.
     public PaintColor FindShadowColor(PaintColor color)
     {
         return IsUnchanged || !IsSubtle(color)

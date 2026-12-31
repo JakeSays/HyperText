@@ -6,7 +6,7 @@ namespace HyperText.Editing.Commands;
 // Replaces the selection by a picture. It becomes smaller if there is not enough room for it.
 internal sealed class InsertImageCommand : ContentCommand
 {
-    private readonly string _address;
+    private readonly string _uri;
 
     // The size of the file in pixels, or null for a drawing that lacks one
     private readonly float? _width;
@@ -14,9 +14,9 @@ internal sealed class InsertImageCommand : ContentCommand
     private readonly double _maximumWidth;
     private readonly string? _alternativeText;
 
-    public InsertImageCommand(string address, float? width, float? height, double maximumWidth, string? alternativeText)
+    public InsertImageCommand(string uri, float? width, float? height, double maximumWidth, string? alternativeText)
     {
-        _address = address;
+        _uri = uri;
         _width = width;
         _height = height;
         _maximumWidth = maximumWidth;
@@ -32,7 +32,7 @@ internal sealed class InsertImageCommand : ContentCommand
     {
         new ContentRemover(session).RemoveSelection();
         var image = session.Document.CreateElement(HtmlTag.Img);
-        image.SetAttribute(HtmlAttribute.Src, _address);
+        image.SetAttribute(HtmlAttribute.Src, _uri);
         image.SetAttribute(HtmlAttribute.Alt, _alternativeText ?? "");
         if (_width is > 0 and var width && _height is > 0 and var height)
         {

@@ -6,7 +6,8 @@ using Xunit;
 
 namespace HyperText.Painting.Tests.Forms;
 
-// The colors of form fields while the mouse points at them or presses them, and the marks of sliders
+// The colors of form fields while the mouse points at them or presses them, and the marks of
+// sliders
 public sealed class ControlStateTests
 {
     private const string Thumb = "-webkit-slider-thumb";
@@ -39,7 +40,8 @@ public sealed class ControlStateTests
         Assert.Equal(normal, page.FindColor(x, y));
     }
 
-    // The button of a slider has a state of its own, but the rest of the slider also reacts if the mouse is at the button.
+    // The button of a slider has a state of its own, but the rest of the slider also reacts if the
+    // mouse is at the button.
     [Fact]
     public void ButtonOfSliderHasOwnState()
     {

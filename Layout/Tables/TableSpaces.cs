@@ -24,7 +24,8 @@ internal static class TableSpaces
         return builder.Build();
     }
 
-    // The height only matters for an empty section, which can still share in the height of the table.
+    // The height only matters for an empty section, which can still share in the height of the
+    // table.
     public static ConstraintSpace CreateForSection(BoxFragmentBuilder table, TableConstraints plan, int index, LayoutUnit blockSize)
     {
         var hasRows = plan.Sections[index].RowCount > 0;

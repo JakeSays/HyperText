@@ -24,13 +24,15 @@ internal sealed class FlexPartItem
 
     public bool HasPercentageDescendant { get; }
 
-    // The size along the line. With "box-decoration-break: clone", an item in a column grows with each page.
+    // The size along the line. With "box-decoration-break: clone", an item in a column grows with
+    // each page.
     public LayoutUnit MainSize { get; set; }
 
     // The margin after the item, or zero after the end of the item
     public LayoutUnit MarginBlockEnd { get; set; }
 
-    // The height that is left for the next pages. It is negative if the item became higher because of a break.
+    // The height that is left for the next pages. It is negative if the item became higher because
+    // of a break.
     public LayoutUnit RemainingBlockSize { get; set; }
 
     public FlexPartItem(FlexItem item, LogicalOffset offset, LayoutUnit marginBlockEnd, LayoutUnit blockSize, bool hasPercentageDescendant)

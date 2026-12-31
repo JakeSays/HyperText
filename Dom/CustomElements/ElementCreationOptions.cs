@@ -4,14 +4,15 @@ namespace HyperText.Dom.CustomElements;
 public sealed class ElementCreationOptions
 {
     /// <summary>
-    /// The name of a definition that extends the tag, or null. The element does not get an <c>is</c> attribute, but its
-    /// markup has one.
+    /// The name of a definition that extends the tag, or null. The element does not get an
+    /// <c>is</c> attribute, but its markup has one.
     /// </summary>
     public string? Is { get; set; }
 
     /// <summary>
-    /// The registry of the element. After a program sets this to null, the element does not have one until
-    /// <see cref="CustomElementRegistry.Initialize" />. If nothing sets it, the element uses the registry of its document.
+    /// The registry of the element. After a program sets this to null, the element does not have
+    /// one until <see cref="CustomElementRegistry.Initialize" />. If nothing sets it, the element
+    /// uses the registry of its document.
     /// </summary>
     public CustomElementRegistry? CustomElementRegistry
     {

@@ -3,17 +3,17 @@ using HyperText.Dom.Elements;
 namespace HyperText.Dom.CustomElements;
 
 /// <summary>
-/// What a program adds to an element with a certain name, such as <c>my-button</c>. A derived class overrides the methods
-/// that are useful for it.
+/// What a program adds to an element with a certain name, such as <c>my-button</c>. A derived class
+/// overrides the methods that are useful for it.
 /// </summary>
 /// <remarks>
 /// <para>
-/// A <see cref="CustomElementRegistry" /> connects the name with the class. An element can be older than its definition, so
-/// this object is separate from the <see cref="Element" />.
+/// A <see cref="CustomElementRegistry" /> connects the name with the class. An element can be older
+/// than its definition, so this object is separate from the <see cref="Element" />.
 /// </para>
 /// <para>
-/// The methods run at the end of the operation that caused them, in the order that the HTML Standard defines. They can change
-/// the document.
+/// The methods run at the end of the operation that caused them, in the order that the HTML
+/// Standard defines. They can change the document.
 /// </para>
 /// </remarks>
 public abstract class CustomElement
@@ -39,8 +39,9 @@ public abstract class CustomElement
     }
 
     /// <summary>
-    /// The element has another place in the same document, because of <see cref="ContainerNode.MoveBefore" />. If a class
-    /// does not override this method, the move counts as leaving the document and coming back.
+    /// The element has another place in the same document, because of
+    /// <see cref="ContainerNode.MoveBefore" />. If a class does not override this method, the move
+    /// counts as leaving the document and coming back.
     /// </summary>
     protected internal virtual void OnMoved()
     {
@@ -55,8 +56,9 @@ public abstract class CustomElement
     }
 
     /// <summary>
-    /// One of the attributes in <see cref="ElementDefinitionOptions.ObservedAttributes" /> has a new value. For each one that
-    /// exists already, this is also called after the object was created.
+    /// One of the attributes in <see cref="ElementDefinitionOptions.ObservedAttributes" /> has a
+    /// new value. For each one that exists already, this is also called after the object was
+    /// created.
     /// </summary>
     /// <param name="name">The name.</param>
     /// <param name="oldValue">The former value, or null if the attribute is new.</param>
@@ -72,8 +74,8 @@ public abstract class CustomElement
     }
 
     /// <summary>
-    /// The element became disabled or enabled, because of its own attribute or a <c>fieldset</c> around it. Only form fields
-    /// get this call.
+    /// The element became disabled or enabled, because of its own attribute or a <c>fieldset</c>
+    /// around it. Only form fields get this call.
     /// </summary>
     /// <param name="isDisabled">Whether the element is disabled now.</param>
     protected internal virtual void OnDisabledChanged(bool isDisabled)
@@ -87,7 +89,8 @@ public abstract class CustomElement
 
     /// <summary>
     /// The host restores a former state of the field, which
-    /// <see cref="ElementInternals.SetFormValue(FormFieldValue, FormFieldValue)" /> defined. Only form fields get this call.
+    /// <see cref="ElementInternals.SetFormValue(FormFieldValue, FormFieldValue)" /> defined. Only
+    /// form fields get this call.
     /// </summary>
     /// <param name="state">The state.</param>
     /// <param name="reason">Why the host does this.</param>

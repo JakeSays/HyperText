@@ -20,8 +20,8 @@ internal sealed partial class ShapedText
     private const int LayoutUnitBits = 6;
     private const int ExtraBits = AdvanceBits - LayoutUnitBits;
 
-    // For each character from the left to the right: the position of the left edge, whether a glyph starts there, and whether the
-    // glyphs stay the same if the line breaks there.
+    // For each character from the left to the right: the position of the left edge, whether a glyph
+    // starts there, and whether the glyphs stay the same if the line breaks there.
     private LayoutUnit[]? _positions;
     private bool[]? _starts;
     private bool[]? _safeStarts;
@@ -45,7 +45,8 @@ internal sealed partial class ShapedText
 
     public LayoutUnit SnappedWidth => LayoutUnit.Ceiling(Width);
 
-    // What the painter has created for the glyphs, so that it can use this again. The layout does not look at it.
+    // What the painter has created for the glyphs, so that it can use this again. The layout does
+    // not look at it.
     public object? Drawing { get; set; }
 
     // Whether the glyphs stay the same if the text begins a line.
@@ -139,8 +140,8 @@ internal sealed partial class ShapedText
         };
     }
 
-    // The same glyphs for the text before "text-transform" changed the number of its characters. The array contains the place of each character
-    // in that text.
+    // The same glyphs for the text before "text-transform" changed the number of its characters.
+    // The array contains the place of each character in that text.
     public ShapedText RestoreCharacters(string text, int start, int end, int[] origins)
     {
         var parts = ImmutableArray.CreateBuilder<GlyphPart>(Parts.Length);
@@ -188,7 +189,8 @@ internal sealed partial class ShapedText
         return new ShapedText(start, end, IsRightToLeft, parts.DrainToImmutable());
     }
 
-    // The distance of a character from the left edge. For text from right to left, this is the right side of the character.
+    // The distance of a character from the left edge. For text from right to left, this is the
+    // right side of the character.
     public LayoutUnit GetPosition(int character)
     {
         EnsurePositions();
@@ -290,7 +292,8 @@ internal sealed partial class ShapedText
             : Start + length - low - 1;
     }
 
-    // The left or right edge of the letter at a distance from the left side, as a position between two characters.
+    // The left or right edge of the letter at a distance from the left side, as a position between
+    // two characters.
     public int FindEdge(float position, bool isLeft)
     {
         var target = (long)(position * AdvancePartsPerPixel);
@@ -372,7 +375,8 @@ internal sealed partial class ShapedText
         return Start;
     }
 
-    // Adds distances after the characters, which the function computes. The positions of the glyphs do not change otherwise.
+    // Adds distances after the characters, which the function computes. The positions of the glyphs
+    // do not change otherwise.
     public ShapedText AddSpacing(Func<int, bool, GlyphSpacing> getSpacing)
     {
         var parts = ImmutableArray.CreateBuilder<GlyphPart>(Parts.Length);

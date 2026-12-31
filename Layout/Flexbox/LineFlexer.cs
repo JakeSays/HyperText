@@ -9,8 +9,8 @@ using HyperText.Layout.Geometry;
 
 namespace HyperText.Layout.Flexbox;
 
-// Distributes the free space of a line to its items, or removes the missing space from them. The size of each item has
-// limits, so this can need several rounds.
+// Distributes the free space of a line to its items, or removes the missing space from them. The
+// size of each item has limits, so this can need several rounds.
 internal sealed class LineFlexer
 {
     private readonly List<FlexItem> _items;
@@ -119,7 +119,8 @@ internal sealed class LineFlexer
             return false;
         }
 
-        // Each item gets its share of the space that is still left, so nothing gets lost by rounding.
+        // Each item gets its share of the space that is still left, so nothing gets lost by
+        // rounding.
         var violationSum = LayoutUnit.Zero;
         for (var i = _items.Count; i >= 1; i--)
         {

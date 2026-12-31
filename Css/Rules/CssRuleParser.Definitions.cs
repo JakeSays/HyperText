@@ -18,7 +18,7 @@ internal sealed partial class CssRuleParser
 
     private CssImportRule? ReadImport(int start)
     {
-        if (_values.ReadUrlOrString() is not { } address)
+        if (_values.ReadUrlOrString() is not { } url)
         {
             SkipRule();
             return null;
@@ -47,7 +47,7 @@ internal sealed partial class CssRuleParser
         }
 
         return SkipEndOfRule()
-            ? new CssImportRule(GetRange(start), address, layer, condition, isSupported, media)
+            ? new CssImportRule(GetRange(start), url, layer, condition, isSupported, media)
             : null;
     }
 
@@ -108,7 +108,7 @@ internal sealed partial class CssRuleParser
         }
 
         // Options for a request do not have a meaning here.
-        if (_values.ReadUrlOrString() is not { Options: null } address)
+        if (_values.ReadUrlOrString() is not { Options: null } url)
         {
             SkipRule();
             return null;
@@ -121,14 +121,14 @@ internal sealed partial class CssRuleParser
 
         if (prefix is null)
         {
-            _namespaces.Default = address.Address;
+            _namespaces.Default = url.Uri;
         }
         else
         {
-            _namespaces.Add(prefix, address.Address);
+            _namespaces.Add(prefix, url.Uri);
         }
 
-        return new CssNamespaceRule(GetRange(start), prefix, address.Address);
+        return new CssNamespaceRule(GetRange(start), prefix, url.Uri);
     }
 
     private CssKeyframesRule? ReadKeyframes(int start, bool hasOldName)
@@ -461,7 +461,8 @@ internal sealed partial class CssRuleParser
         return new CssFunctionRule(GetRange(start), name, parameters.Value, returnType, content.Rules.DrainToImmutable());
     }
 
-    // Reads "--name type: default" with commas between the parameters. The result is null if there is an error.
+    // Reads "--name type: default" with commas between the parameters. The result is null if there
+    // is an error.
     private ImmutableArray<CssFunctionParameter>? ReadFunctionParameters()
     {
         _stream.SkipWhiteSpace();

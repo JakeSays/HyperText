@@ -23,7 +23,8 @@ internal readonly struct CssColor : IEquatable<CssColor>
     private const int BitsPerByte = 8;
     private const int BitsPerDigit = 4;
 
-    // Below this chroma, a color is gray and does not have a hue. The chroma of white can be 0.0188 because of rounding.
+    // Below this chroma, a color is gray and does not have a hue. The chroma of white can be 0.0188
+    // because of rounding.
     private const float MaximumGrayChroma = 0.02f;
 
     // Prevents that a channel of exactly 127.5 is rounded down.
@@ -43,7 +44,8 @@ internal readonly struct CssColor : IEquatable<CssColor>
 
     public bool IsOpaque => Alpha >= 1;
 
-    // Whether the text of the color looks like "rgb(255, 0, 0)", as it did before there were other color spaces.
+    // Whether the text of the color looks like "rgb(255, 0, 0)", as it did before there were other
+    // color spaces.
     public bool IsLegacy => CssColorSpaces.IsLegacy(Space) && MissingParts is CssColorParts.None;
 
     private CssColor(CssColorSpace space, CssColorParts missingParts, Vector3 channels, float alpha)
@@ -121,7 +123,8 @@ internal readonly struct CssColor : IEquatable<CssColor>
         return CreateFromBytes(color);
     }
 
-    // Converts the color. Missing parts count as zero, except for the case that a gray color does not have a hue.
+    // Converts the color. Missing parts count as zero, except for the case that a gray color does
+    // not have a hue.
     public CssColor ConvertTo(CssColorSpace space)
     {
         if (space == Space)
@@ -151,7 +154,8 @@ internal readonly struct CssColor : IEquatable<CssColor>
         return new CssColor(space, missingParts, channels, Alpha);
     }
 
-    // The channels for a screen, usually from 0 to 1. Other numbers stand for colors that this space does not contain.
+    // The channels for a screen, usually from 0 to 1. Other numbers stand for colors that this
+    // space does not contain.
     public Vector3 ToSrgb()
     {
         return CssColorConversion.Convert(Space, CssColorSpace.Srgb, Channels);
@@ -177,7 +181,8 @@ internal readonly struct CssColor : IEquatable<CssColor>
             _ => channels,
         };
 
-        // The interpolation of two equal numbers can be a little smaller than both, and the color would not be opaque anymore.
+        // The interpolation of two equal numbers can be a little smaller than both, and the color
+        // would not be opaque anymore.
         var alpha = completeStart.Alpha == completeEnd.Alpha
             ? completeStart.Alpha
             : float.Lerp(completeStart.Alpha, completeEnd.Alpha, position);
@@ -197,7 +202,8 @@ internal readonly struct CssColor : IEquatable<CssColor>
         }
     }
 
-    // The color beside another one in a gradient, which replaces the missing parts. The result is null if nothing is missing.
+    // The color beside another one in a gradient, which replaces the missing parts. The result is
+    // null if nothing is missing.
     public CssColor? Complete(CssColor neighbor, CssColorSpace space)
     {
         var converted = ConvertForInterpolation(space);
@@ -487,7 +493,8 @@ internal readonly struct CssColor : IEquatable<CssColor>
         return new CssColor(Space, MissingParts & ~parts, channels, alpha);
     }
 
-    // Multiplies everything except the hue with alpha, so that a transparent color has less weight than an opaque one.
+    // Multiplies everything except the hue with alpha, so that a transparent color has less weight
+    // than an opaque one.
     private Vector3 Premultiply()
     {
         return MissingParts.HasFlag(CssColorParts.Alpha)
@@ -546,7 +553,7 @@ internal readonly struct CssColor : IEquatable<CssColor>
         output.Append(CultureInfo.InvariantCulture, $"{number}");
     }
 
-    // The text has two digits if they are enough to tell all 256 values apart, or three.
+    // The text has two digits if they are enough for 256 different values, or three.
     private void AppendLegacyAlpha(StringBuilder output)
     {
         var alphaByte = double.Clamp(RoundAwayFromZero((Alpha + RoundingTolerance) * ByteMaximum), 0, ByteMaximum);

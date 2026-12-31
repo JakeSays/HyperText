@@ -23,7 +23,8 @@ internal sealed partial class StyleCascade
     // The function whose body is the current text, or null outside of all functions
     private FunctionCall? _call;
 
-    // The number of calls for the current element. A few functions that call each other twice would otherwise need years.
+    // The number of calls for the current element. A few functions that call each other twice would
+    // otherwise need years.
     private int _callCount;
 
     // The stream is at the name of the function.
@@ -43,7 +44,8 @@ internal sealed partial class StyleCascade
             return false;
         }
 
-        // These belong to the caller, so a call of the same function in them does not lead to a circle.
+        // These belong to the caller, so a call of the same function in them does not lead to a
+        // circle.
         var arguments = new SubstitutedText?[parameters.Length];
         for (var i = 0; i < texts.Count; i++)
         {
@@ -68,7 +70,8 @@ internal sealed partial class StyleCascade
         return result is not null && output.Append(result.Text, result.HasAttributeText);
     }
 
-    // Functions and their variables can be a part of a circle, too. The names of custom properties do not contain these characters.
+    // Functions and their variables can be a part of a circle, too. The names of custom properties
+    // do not contain these characters.
     private static string GetReference(ScopedFunction function, string variable = "")
     {
         return $"{function.Rule.Name}() {variable}";
@@ -93,7 +96,8 @@ internal sealed partial class StyleCascade
         var function = call.Function.Rule;
         for (var i = 0; i < arguments.Length; i++)
         {
-            // An argument that is not valid counts like a missing one, and does not make the whole value invalid.
+            // An argument that is not valid counts like a missing one, and does not make the whole
+            // value invalid.
             var parameter = function.Parameters[i];
             call.Arguments[parameter.Name] = arguments[i] is null && parameter.DefaultValue is { } defaultValue
                 ? ComputeVariable(call, parameter.Name, defaultValue)
@@ -164,7 +168,8 @@ internal sealed partial class StyleCascade
         return stream.GetText(start, stream.Position - start).ToString();
     }
 
-    // Collects the variables and the result of a function. A later declaration replaces an earlier one, and conditions can leave some of them out.
+    // Collects the variables and the result of a function. A later declaration replaces an earlier
+    // one, and conditions can leave some of them out.
     private void ReadBody(ImmutableArray<CssRule> rules, FunctionCall call, ref CssValue? result)
     {
         foreach (var rule in rules)
@@ -211,7 +216,8 @@ internal sealed partial class StyleCascade
         }
     }
 
-    // Computes a variable in the body of a function, if this has not happened yet. The current function can be another one that uses it.
+    // Computes a variable in the body of a function, if this has not happened yet. The current
+    // function can be another one that uses it.
     private void ComputeVariable(FunctionCall call, string name)
     {
         if (call.Variables.ContainsKey(name) || !call.Declarations.TryGetValue(name, out var declaration))
@@ -232,7 +238,8 @@ internal sealed partial class StyleCascade
             CloseReference();
         }
 
-        // If the variable refers to itself, the inner attempt has already stored that it is not valid.
+        // If the variable refers to itself, the inner attempt has already stored that it is not
+        // valid.
         call.Variables.TryAdd(name, value);
     }
 
@@ -250,7 +257,8 @@ internal sealed partial class StyleCascade
             type);
     }
 
-    // The word "initial" stands for the argument with this name, and "inherit" for the variable outside of the function.
+    // The word "initial" stands for the argument with this name, and "inherit" for the variable
+    // outside of the function.
     private SubstitutedText? FindKeywordValue(FunctionCall call, string name, CssValueKeyword keyword)
     {
         switch (keyword)
@@ -268,7 +276,8 @@ internal sealed partial class StyleCascade
         }
     }
 
-    // Finds a variable or an argument of the current function, or of those that call it. The result is false if only the element can have it.
+    // Finds a variable or an argument of the current function, or of those that call it. The result
+    // is false if only the element can have it.
     private bool FindFunctionVariable(string name, out SubstitutedText? value)
     {
         for (var call = _call; call is not null; call = call.Outer)
@@ -298,7 +307,8 @@ internal sealed partial class StyleCascade
         return null;
     }
 
-    // A value with a type is computed, for example to a length in pixels. The result is null if the text does not fit to the type.
+    // A value with a type is computed, for example to a length in pixels. The result is null if the
+    // text does not fit to the type.
     private SubstitutedText? Convert(SubstitutedText? text, CssSyntax type)
     {
         if (text is null || type.IsUniversal)

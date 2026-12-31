@@ -8,7 +8,8 @@ namespace HyperText.Controls.Tests.Editor;
 // Text that does not define a font gets the one of the host.
 public sealed class DefaultFontTests
 {
-    // The width of these letters is different in every font. Both fonts are available on all systems, or have a replacement with the same widths.
+    // The width of these letters is different in every font. Both fonts are available on all
+    // systems, or have a replacement with the same widths.
     private const string Text = "The quick brown fox";
     private const string Sans = "Arial";
     private const string Serif = "Times New Roman";

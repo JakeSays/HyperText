@@ -12,6 +12,7 @@ internal sealed class ContainerState
     // Whether a length of another element has a unit such as "cqw", which relates to this size.
     public bool IsUsedByUnits { get; set; }
 
-    // The tested conditions with their results. The tree is that of the style sheet with the condition.
+    // The tested conditions with their results. The tree is that of the style sheet with the
+    // condition.
     public Dictionary<(CssCondition Condition, ContainerNode? Tree), bool> Results { get; } = [];
 }

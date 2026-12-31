@@ -7,7 +7,7 @@ using Avalonia.Threading;
 
 namespace HyperText.Controls.Fields;
 
-// Tells the user beside a field what is wrong with its value. The message disappears after some time.
+// Displays beside a field what is wrong with its value. The message disappears after some time.
 internal sealed class ProblemMessage
 {
     private readonly DispatcherTimer _timer = new();

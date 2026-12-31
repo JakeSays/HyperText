@@ -7,7 +7,8 @@ using Xunit;
 
 namespace HyperText.Editing.Tests.Tables;
 
-// The selected cells are a rectangle, as in word processors. The cells between them in the markup do not matter.
+// The selected cells are a rectangle, as in word processors. The cells between them in the markup
+// do not matter.
 public sealed class CellRangeTests
 {
     private const string Red = "<td style=\"background-color: #ff0000\">";

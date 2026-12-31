@@ -3,7 +3,9 @@ namespace HyperText.Dom.Events;
 /// <summary>The button of a pointer that an event is about.</summary>
 public enum EventButton
 {
-    /// <summary>The event is not about a button, for example because the pointer only moved.</summary>
+    /// <summary>
+    /// The event is not about a button, for example because the pointer only moved.
+    /// </summary>
     None = -1,
 
     /// <summary>The main button, which is usually the left one.</summary>

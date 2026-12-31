@@ -33,7 +33,8 @@ internal sealed class StyleRule
     // The place among all rules of the tree
     public int Position { get; }
 
-    // The part of the element that the rule is for, such as "::before". It is null for the element itself.
+    // The part of the element that the rule is for, such as "::before". It is null for the element
+    // itself.
     public CssPseudoElementSelector? PseudoElement { get; }
 
     // The part around this one, for example in "::before::marker", or null
@@ -42,12 +43,14 @@ internal sealed class StyleRule
     // Whether the name and the attributes of an element are enough to know that the rule applies.
     public bool IsSimple { get; }
 
-    // Whether the rule is only for a field that the theme draws. This depends on the style of the field.
+    // Whether the rule is only for a field that the theme draws. This depends on the style of the
+    // field.
     public bool IsForTheme { get; }
 
     public CssCompoundSelector Subject => Selector.Compounds[0];
 
-    // The compound for the element itself if the last one is only for a part of it, or null. In "input::placeholder", this is "input".
+    // The compound for the element itself if the last one is only for a part of it, or null. In
+    // "input::placeholder", this is "input".
     public CssCompoundSelector? PartOwner => Subject.Combinator is CssCombinator.InnerElement
         ? Selector.Compounds[1]
         : null;

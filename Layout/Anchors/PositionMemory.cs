@@ -4,14 +4,16 @@ using HyperText.Layout.Geometry;
 
 namespace HyperText.Layout.Anchors;
 
-// Remembers which position of a box did fit in the last frame. A box that changes its size or scrolls would jump back and forth between two positions otherwise.
+// Remembers which position of a box did fit in the last frame. A box that changes its size or
+// scrolls would jump back and forth between two positions otherwise.
 internal sealed class PositionMemory
 {
     private readonly PositionStore _store;
     private Entry _current;
     private Entry _previous;
 
-    // Whether the box did fit into the areas of some positions in the current frame, when its content had the styles for exactly these positions.
+    // Whether the box did fit into the areas of some positions in the current frame, when its
+    // content had the styles for exactly these positions.
     private readonly Dictionary<int, FitTest> _tests = [];
     private int _testFrame;
 
@@ -20,7 +22,8 @@ internal sealed class PositionMemory
         _store = store;
     }
 
-    // The number of the position from an earlier frame, or null if there is none. It belongs to one value of the property with all positions.
+    // The number of the position from an earlier frame, or null if there is none. It belongs to one
+    // value of the property with all positions.
     public int? Find(CssValue positions)
     {
         var entry = _current.Frame < _store.Frame
@@ -31,7 +34,8 @@ internal sealed class PositionMemory
             : null;
     }
 
-    // There can be several layouts for the same frame. All of them see the entry of the frame before.
+    // There can be several layouts for the same frame. All of them see the entry of the frame
+    // before.
     public void Add(CssValue positions, int index)
     {
         if (_current.Frame != _store.Frame)

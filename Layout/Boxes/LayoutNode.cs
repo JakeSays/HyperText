@@ -9,15 +9,16 @@ using HyperText.Style.Anchors;
 
 namespace HyperText.Layout.Boxes;
 
-// A part of the box tree: a box, an inline element, or text. The tree differs from the document, because hidden elements do not
-// have boxes, and because some boxes do not have an element.
+// A part of the box tree: a box, an inline element, or text. The tree differs from the document,
+// because hidden elements do not have boxes, and because some boxes do not have an element.
 internal abstract class LayoutNode
 {
     private bool _hasNumberedDescendants;
 
     public LayoutTree Tree { get; }
 
-    // The element or text in the document. Anonymous boxes lack it. Generated content has the element that it belongs to.
+    // The element or text in the document. Anonymous boxes lack it. Generated content has the
+    // element that it belongs to.
     public Node? Source { get; }
 
     // The part of the element, if this is generated content such as "::before".
@@ -61,13 +62,14 @@ internal abstract class LayoutNode
         PseudoElement = pseudoElement;
     }
 
-    // Whether the property "visibility" shows the node. A box around it can also be hidden because its anchor is missing. This is only known after the layout.
+    // Whether the property "visibility" shows the node. A box around it can also be hidden because
+    // its anchor is missing. This is only known after the layout.
     public bool IsVisible => Style.Text.Visibility is CssValueKeyword.Visible && !IsInHiddenBox;
 
     public bool IsInHiddenBox => Tree.HasAnchoredBoxes && AnchoredState.IsInHiddenBox(this);
 
-    // Numbers all descendants. In a flexbox or grid, the property "order" also counts. The root of the tree is a new object after each
-    // change of the boxes, so once is enough for it.
+    // Numbers all descendants. In a flexbox or grid, the property "order" also counts. The root of
+    // the tree is a new object after each change of the boxes, so once is enough for it.
     public void NumberDescendants()
     {
         if (_hasNumberedDescendants)
@@ -100,7 +102,8 @@ internal abstract class LayoutNode
         }
     }
 
-    // Whether the node is before another one in the order of the tree. An ancestor is before its descendants.
+    // Whether the node is before another one in the order of the tree. An ancestor is before its
+    // descendants.
     public bool IsBefore(LayoutNode other)
     {
         return Tree.GetPlaceInOrder(this) < Tree.GetPlaceInOrder(other);

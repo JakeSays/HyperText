@@ -22,7 +22,8 @@ internal readonly struct TabStops
         _spaceWidth = spaceWidth;
     }
 
-    // The font is that of the block, so that the text in all lines has the same places. The box of a first letter has those of the text around it.
+    // The font is that of the block, so that the text in all lines has the same places. The box of
+    // a first letter has those of the text around it.
     public static TabStops Create(LayoutBlock block, ComputedStyle style)
     {
         var blockStyle = block is { PseudoElement: CssPseudoElement.FirstLetter, Parent: { } parent }

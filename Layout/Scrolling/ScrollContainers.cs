@@ -6,7 +6,8 @@ namespace HyperText.Layout.Scrolling;
 // Which boxes move together when the user scrolls
 internal static class ScrollContainers
 {
-    // The box or element that a node moves with. The scroll containers between an absolute box and the box that it relates to do not move it.
+    // The box or element that a node moves with. The scroll containers between an absolute box and
+    // the box that it relates to do not move it.
     public static LayoutContainer? FindContainingNode(LayoutNode node)
     {
         var container = node.Parent;

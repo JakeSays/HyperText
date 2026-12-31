@@ -1,4 +1,5 @@
-// CodeGenerator produced this file from filter-effects.idl and ElementClasses.txt. Change them and run the tool again.
+// CodeGenerator produced this file from filter-effects.idl and ElementClasses.txt. Change them and
+// run the tool again.
 
 namespace HyperText.Dom.Svg;
 
@@ -13,7 +14,8 @@ public sealed partial class SvgFilterMorphologyElement : SvgFilterPrimitiveEleme
     }
 
     /// <summary>
-    /// The keyword in the <c>operator</c> attribute. If this is missing or not valid, the value is <c>erode</c>.
+    /// The keyword in the <c>operator</c> attribute. If this is missing or not valid, the value is
+    /// <c>erode</c>.
     /// </summary>
     public SvgMorphologyOperator Operator
     {
@@ -22,7 +24,8 @@ public sealed partial class SvgFilterMorphologyElement : SvgFilterPrimitiveEleme
     }
 
     /// <summary>
-    /// The first number in the <c>radius</c> attribute. If this is missing or not valid, the value is <c>0</c>.
+    /// The first number in the <c>radius</c> attribute. If this is missing or not valid, the value
+    /// is <c>0</c>.
     /// </summary>
     public double RadiusX
     {
@@ -31,7 +34,8 @@ public sealed partial class SvgFilterMorphologyElement : SvgFilterPrimitiveEleme
     }
 
     /// <summary>
-    /// The second number in the <c>radius</c> attribute. If this is missing or not valid, the value is <c>0</c>.
+    /// The second number in the <c>radius</c> attribute. If this is missing or not valid, the value
+    /// is <c>0</c>.
     /// </summary>
     public double RadiusY
     {

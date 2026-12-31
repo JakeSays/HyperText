@@ -6,7 +6,8 @@ internal enum TimelineKind
     // Nothing, because of the word "none" or an unknown name. The animation stays at its start.
     Missing,
 
-    // A name of "timeline-scope" that does not belong to exactly one element. The animation does not have any effect.
+    // A name of "timeline-scope" that does not belong to exactly one element. The animation does
+    // not have any effect.
     Unresolved,
 
     // The closest scroll container around the element

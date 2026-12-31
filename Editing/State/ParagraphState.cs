@@ -17,12 +17,14 @@ public sealed class ParagraphState
     /// <summary>The place of the lines, or null if it is not the same for all paragraphs.</summary>
     public ParagraphAlignment? Alignment { get; }
 
-    /// <summary>The side where the lines start, or null if it is not the same for all paragraphs.</summary>
+    /// <summary>
+    /// The side where the lines start, or null if it is not the same for all paragraphs.
+    /// </summary>
     public WritingDirection? Direction { get; }
 
     /// <summary>
-    /// The distance of the lines as a multiple of the font size. It is null if the font decides about it, or if it is not the same for all
-    /// paragraphs.
+    /// The distance of the lines as a multiple of the font size. It is null if the font decides
+    /// about it, or if it is not the same for all paragraphs.
     /// </summary>
     public double? LineHeight { get; }
 
@@ -33,12 +35,16 @@ public sealed class ParagraphState
     public FormatState NumberedList { get; }
 
     /// <summary>
-    /// The bullets or numbers of the list with the start of the selection. It is null outside of lists, and if a message from somewhere
-    /// else uses a style that is not in <see cref="ListMarkerStyle" />.
+    /// The bullets or numbers of the list with the start of the selection. It is null outside of
+    /// lists, and if a message from somewhere else uses a style that is not in
+    /// <see cref="ListMarkerStyle" />.
     /// </summary>
     public ListMarkerStyle? ListMarkers { get; }
 
-    /// <summary>The first number of the list with the start of the selection, or null if it is not in a list with numbers.</summary>
+    /// <summary>
+    /// The first number of the list with the start of the selection, or null if it is not in a list
+    /// with numbers.
+    /// </summary>
     public int? ListStart { get; }
 
     /// <summary>Whether the paragraphs are in a quote.</summary>

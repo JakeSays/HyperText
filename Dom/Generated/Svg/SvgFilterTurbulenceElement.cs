@@ -1,4 +1,5 @@
-// CodeGenerator produced this file from filter-effects.idl and ElementClasses.txt. Change them and run the tool again.
+// CodeGenerator produced this file from filter-effects.idl and ElementClasses.txt. Change them and
+// run the tool again.
 
 namespace HyperText.Dom.Svg;
 
@@ -6,7 +7,8 @@ namespace HyperText.Dom.Svg;
 public sealed partial class SvgFilterTurbulenceElement : SvgFilterPrimitiveElement
 {
     /// <summary>
-    /// The first number in the <c>baseFrequency</c> attribute. If this is missing or not valid, the value is <c>0</c>.
+    /// The first number in the <c>baseFrequency</c> attribute. If this is missing or not valid, the
+    /// value is <c>0</c>.
     /// </summary>
     public double BaseFrequencyX
     {
@@ -15,7 +17,8 @@ public sealed partial class SvgFilterTurbulenceElement : SvgFilterPrimitiveEleme
     }
 
     /// <summary>
-    /// The second number in the <c>baseFrequency</c> attribute. If this is missing or not valid, the value is <c>0</c>.
+    /// The second number in the <c>baseFrequency</c> attribute. If this is missing or not valid,
+    /// the value is <c>0</c>.
     /// </summary>
     public double BaseFrequencyY
     {
@@ -24,7 +27,8 @@ public sealed partial class SvgFilterTurbulenceElement : SvgFilterPrimitiveEleme
     }
 
     /// <summary>
-    /// The number in the <c>numOctaves</c> attribute. If this is missing or not valid, the value is <c>1</c>.
+    /// The number in the <c>numOctaves</c> attribute. If this is missing or not valid, the value is
+    /// <c>1</c>.
     /// </summary>
     public int OctaveCount
     {
@@ -33,7 +37,8 @@ public sealed partial class SvgFilterTurbulenceElement : SvgFilterPrimitiveEleme
     }
 
     /// <summary>
-    /// The number in the <c>seed</c> attribute. If this is missing or not valid, the value is <c>0</c>.
+    /// The number in the <c>seed</c> attribute. If this is missing or not valid, the value is
+    /// <c>0</c>.
     /// </summary>
     public double Seed
     {
@@ -42,7 +47,8 @@ public sealed partial class SvgFilterTurbulenceElement : SvgFilterPrimitiveEleme
     }
 
     /// <summary>
-    /// The keyword in the <c>stitchTiles</c> attribute. If this is missing or not valid, the value is <c>noStitch</c>.
+    /// The keyword in the <c>stitchTiles</c> attribute. If this is missing or not valid, the value
+    /// is <c>noStitch</c>.
     /// </summary>
     public SvgStitching Stitching
     {
@@ -51,7 +57,8 @@ public sealed partial class SvgFilterTurbulenceElement : SvgFilterPrimitiveEleme
     }
 
     /// <summary>
-    /// The keyword in the <c>type</c> attribute. If this is missing or not valid, the value is <c>turbulence</c>.
+    /// The keyword in the <c>type</c> attribute. If this is missing or not valid, the value is
+    /// <c>turbulence</c>.
     /// </summary>
     public SvgTurbulenceKind Type
     {

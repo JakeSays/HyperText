@@ -76,7 +76,8 @@ internal sealed class GridSizingTracks : GridTracks
         SetTraits(ranges.MoveToImmutable());
     }
 
-    // Defines the places of the tracks whose size is known before that of the content. A subgrid needs them.
+    // Defines the places of the tracks whose size is known before that of the content. A subgrid
+    // needs them.
     public void PlaceDefiniteSets()
     {
         StartSets(LayoutUnit.Zero, true);
@@ -102,7 +103,8 @@ internal sealed class GridSizingTracks : GridTracks
         }
     }
 
-    // Defines the final places. If the container is larger than its tracks, the alignment decides about the free space.
+    // Defines the final places. If the container is larger than its tracks, the alignment decides
+    // about the free space.
     public void PlaceSets(GridStyle style, LogicalSize availableSize, BoxStrut borderPadding)
     {
         var offset = Axis.GetStart(borderPadding);
@@ -192,7 +194,8 @@ internal sealed class GridSizingTracks : GridTracks
         return traits;
     }
 
-    // Distributes the free space, which can also make the gaps larger. The result is the distance of the first track.
+    // Distributes the free space, which can also make the gaps larger. The result is the distance
+    // of the first track.
     private LayoutUnit Align(BoxAlignment alignment, LayoutUnit availableSize, bool isRightToLeft)
     {
         var freeSpace = availableSize - GetTotalSize();

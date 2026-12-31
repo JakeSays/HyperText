@@ -13,8 +13,8 @@ using HyperText.Dom.Forms;
 
 namespace HyperText.Layout.Forms;
 
-// Divides the text of a field for a date or a time into its parts, in the order that is usual in the language of the user. An
-// empty part displays a hint such as "mm".
+// Divides the text of a field for a date or a time into its parts, in the order that is usual in
+// the language of the user. An empty part displays a hint such as "mm".
 internal sealed class DateFieldFormat
 {
     private const string LiteralName = "-webkit-datetime-edit-text";

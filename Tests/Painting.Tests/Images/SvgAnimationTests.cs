@@ -172,7 +172,8 @@ public sealed class SvgAnimationTests
         Assert.Equal("b", page.DescribeRow(0, 1));
     }
 
-    // Paper has files of its own, which show the first frame of images, and the end of the animations in style sheets.
+    // Paper has files of its own, which show the first frame of images, and the end of the
+    // animations in style sheets.
     [Fact]
     public void PaperShowsStillFiles()
     {
@@ -204,8 +205,8 @@ public sealed class SvgAnimationTests
     private static DrawnPage CreatePage(string markup, string styleSheet, string content = Drawing)
     {
         var file = $"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"40\" height=\"10\"><style>{styleSheet}</style>{content}</svg>";
-        var address = $"data:image/svg+xml;base64,{Convert.ToBase64String(Encoding.UTF8.GetBytes(file))}";
-        var page = new DrawnPage(markup.Replace("{0}", address, StringComparison.Ordinal));
+        var uri = $"data:image/svg+xml;base64,{Convert.ToBase64String(Encoding.UTF8.GetBytes(file))}";
+        var page = new DrawnPage(markup.Replace("{0}", uri, StringComparison.Ordinal));
         page.ChangeAnimations(true);
         return page;
     }

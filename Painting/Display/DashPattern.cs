@@ -4,10 +4,12 @@
 // Modifications Copyright (c) Jake Helfert.
 
 using System;
+using HyperText.Layout.Paths;
 
 namespace HyperText.Painting.Display;
 
-// The dashes or dots of a line. The gaps get a size that lets the line start and end with a whole dash.
+// The dashes or dots of a line. The gaps get a size that lets the line start and end with a whole
+// dash.
 internal readonly struct DashPattern
 {
     // From this width on, dots are round.
@@ -20,7 +22,8 @@ internal readonly struct DashPattern
 
     public float Gap { get; }
 
-    // Whether the pattern consists of circles. Their length is zero, and the ends of the line make them round.
+    // Whether the pattern consists of circles. Their length is zero, and the ends of the line make
+    // them round.
     public bool IsRound { get; }
 
     private DashPattern(float length, float gap, bool isRound)
@@ -28,6 +31,20 @@ internal readonly struct DashPattern
         Length = length;
         Gap = gap;
         IsRound = isRound;
+    }
+
+    // The line is continuous if it is too short for a pattern.
+    public static StrokeStyle CreateStroke(float width, DashPattern? dashes)
+    {
+        if (dashes is not { } pattern)
+        {
+            return new StrokeStyle(width);
+        }
+
+        var cap = pattern.IsRound
+            ? LineCap.Round
+            : LineCap.Butt;
+        return new StrokeStyle(width, cap, LineJoin.Miter, StrokeStyle.DefaultMiterLimit, [pattern.Length, pattern.Gap], 0);
     }
 
     // Whether the dots of such a line are circles.

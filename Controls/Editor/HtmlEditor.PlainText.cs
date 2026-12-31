@@ -21,9 +21,10 @@ public partial class HtmlEditor
         AvaloniaProperty.Register<HtmlEditor, bool>(nameof(AllowFormatting), true);
 
     /// <summary>
-    /// Whether the document can contain more than plain text. The default is true. If this is false, the document only consists of lines
-    /// and quotes, and commands for anything else cannot run. Setting this to false also converts the current document, and the user can
-    /// undo this. <see cref="GetPlainText" /> then returns everything that the user sees.
+    /// Whether the document can contain more than plain text. The default is true. If this is
+    /// false, the document only consists of lines and quotes, and commands for anything else cannot
+    /// run. Setting this to false also converts the current document, and the user can undo this.
+    /// <see cref="GetPlainText" /> then returns everything that the user sees.
     /// </summary>
     public bool AllowFormatting
     {
@@ -43,7 +44,8 @@ public partial class HtmlEditor
         }
     }
 
-    // The setting could have changed during the preparation of the message. Usually, this does not have anything left to do.
+    // The setting could have changed during the preparation of the message. Usually, this does not
+    // have anything left to do.
     private void ApplyFormatting()
     {
         if (!AllowFormatting
@@ -54,7 +56,8 @@ public partial class HtmlEditor
         }
     }
 
-    // The text of clean content for a message with formats. It gets its look from the place where the user inserts it.
+    // The text of clean content for a message with formats. It gets its look from the place where
+    // the user inserts it.
     private static string FindText(DocumentSource source, PageSettings settings, HtmlLimits limits)
     {
         const char LineBreak = '\n';
@@ -64,8 +67,8 @@ public partial class HtmlEditor
             : "";
     }
 
-    // Removes the formatting of clean content in the background. It is a whole message, or something that becomes a part of one and gets
-    // its font from there.
+    // Removes the formatting of clean content in the background. It is a whole message, or
+    // something that becomes a part of one and gets its font from there.
     private static DocumentSource ConvertToPlainText(
         DocumentSource source,
         Dictionary<InheritedFormat, string>? defaultFormats,

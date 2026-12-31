@@ -1,4 +1,5 @@
-# The characters that get a space beside Latin letters with "text-autospace", from the data of Unicode 17.0.0 and the rules of UTR #59.
+# The characters that get a space beside Latin letters with "text-autospace", from the data of
+# Unicode 17.0.0 and the rules of UTR #59.
 # Each line is the first and the last character. All numbers are hexadecimal.
 2C7 2C7
 2C9 2CB

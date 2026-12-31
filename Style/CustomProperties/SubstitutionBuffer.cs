@@ -10,8 +10,8 @@ using HyperText.Css.Syntax;
 
 namespace HyperText.Style.CustomProperties;
 
-// Collects the parts of a value while functions such as "var()" are replaced. Two parts never become one token together: a
-// comment separates them if necessary.
+// Collects the parts of a value while functions such as "var()" are replaced. Two parts never
+// become one token together: a comment separates them if necessary.
 internal sealed class SubstitutionBuffer
 {
     private readonly StringBuilder _text = new();
@@ -34,7 +34,8 @@ internal sealed class SubstitutionBuffer
         _maximumLength = maximumLength;
     }
 
-    // The text belongs to the token, and can also contain comments in front of it. The result is false if it is too long.
+    // The text belongs to the token, and can also contain comments in front of it. The result is
+    // false if it is too long.
     public bool Append(CssToken token, ReadOnlySpan<char> text, bool isAttributeText)
     {
         if (_text.Length + text.Length > _maximumLength)

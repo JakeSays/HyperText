@@ -26,7 +26,8 @@ internal sealed class LinePart
     // The width on the line with everything beside it, such as margins.
     public LayoutUnit InlineSize { get; set; }
 
-    // The glyphs. They are missing for a text that is too long, as long as the place for the break is not known.
+    // The glyphs. They are missing for a text that is too long, as long as the place for the break
+    // is not known.
     public ShapedText? Shape { get; set; }
 
     public Hyphen? Hyphen { get; set; }
@@ -45,10 +46,12 @@ internal sealed class LinePart
 
     public PlacedFloat? Float { get; set; }
 
-    // The floating boxes before this one. The line needs them if it turns out that the box belongs to the next line.
+    // The floating boxes before this one. The line needs them if it turns out that the box belongs
+    // to the next line.
     public ExclusionSpace? ExclusionSpaceBeforeFloat { get; set; }
 
-    // Whether a floating box up to here has to wait until the line is complete, because it is too wide.
+    // Whether a floating box up to here has to wait until the line is complete, because it is too
+    // wide.
     public bool HasWaitingFloats { get; set; }
 
     // The distance to the content before, which results from "text-align: justify".
@@ -73,7 +76,8 @@ internal sealed class LinePart
     // Whether the part consists of spaces that hang over the end of the line.
     public bool HasOnlyHangingSpaces { get; set; }
 
-    // Whether the part consists of spaces that have the direction of the line instead of that of the text.
+    // Whether the part consists of spaces that have the direction of the line instead of that of
+    // the text.
     public bool HasOnlyDirectionlessSpaces { get; set; }
 
     public InlinePosition StartPosition => new(Item.Index, Start);

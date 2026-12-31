@@ -1,4 +1,4 @@
-using HyperText.Painting.Geometry;
+using HyperText.Layout.Geometry;
 
 namespace HyperText.Painting.Display;
 
@@ -7,15 +7,15 @@ internal sealed class LinkStep : PaintStep
 {
     public PaintRect Area { get; }
 
-    // The complete address, or the name of a place in the same document
-    public string Address { get; }
+    // The complete URI, or the name of a place in the same document
+    public string Uri { get; }
 
     public bool IsInner { get; }
 
-    public LinkStep(PaintRect area, string address, bool isInner)
+    public LinkStep(PaintRect area, string uri, bool isInner)
     {
         Area = area;
-        Address = address;
+        Uri = uri;
         IsInner = isInner;
     }
 }

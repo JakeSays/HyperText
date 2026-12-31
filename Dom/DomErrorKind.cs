@@ -1,6 +1,9 @@
 namespace HyperText.Dom;
 
-/// <summary>The kinds of errors that the DOM Standard defines. Browsers call the first one "HierarchyRequestError".</summary>
+/// <summary>
+/// The kinds of errors that the DOM Standard defines. Browsers call the first one
+/// "HierarchyRequestError".
+/// </summary>
 public enum DomErrorKind
 {
     /// <summary>The tree would break a rule, for example with a node inside itself.</summary>
@@ -18,7 +21,9 @@ public enum DomErrorKind
     /// <summary>The operation does not exist for this kind of object.</summary>
     NotSupported,
 
-    /// <summary>The object must not change, such as a document that an element is replaced in with markup.</summary>
+    /// <summary>
+    /// The object must not change, such as a document that an element is replaced in with markup.
+    /// </summary>
     NoModificationAllowed,
 
     /// <summary>The attribute already belongs to another element.</summary>

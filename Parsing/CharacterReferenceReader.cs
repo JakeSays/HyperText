@@ -40,7 +40,8 @@ internal static class CharacterReferenceReader
     private const int MaximumCodePoint = 0x10FFFF;
     private const int FirstWindowsCodePoint = 0x80;
 
-    // The code points 80 to 9F are control characters, but pages use them with their windows-1252 meaning.
+    // The code points 80 to 9F are control characters, but pages use them with their windows-1252
+    // meaning.
     private static ReadOnlySpan<char> WindowsCharacters =>
     [
         '\u20AC', '\u0081', '\u201A', '\u0192', '\u201E', '\u2026', '\u2020', '\u2021',
@@ -64,7 +65,8 @@ internal static class CharacterReferenceReader
         var match = node;
         var matchLength = 0;
 
-        // The longest reference wins: "&notin;" is a reference of its own, and "&notit;" is "&not" followed by text.
+        // The longest reference wins: "&notin;" is a reference of its own, and "&notit;" is "&not"
+        // followed by text.
         for (var index = 0; index < text.Length; index++)
         {
             if (!node.FindChild(text[index], out var child))
@@ -85,7 +87,8 @@ internal static class CharacterReferenceReader
             return false;
         }
 
-        // Addresses such as "?a=1&copy=2" are common in attributes, and nobody means the copyright sign there.
+        // URIs such as "?a=1&copy=2" are common in attributes, and nobody means the copyright sign
+        // there.
         if (isInAttribute && text[matchLength - 1] is not Terminator && ContinuesParameter(text[matchLength..]))
         {
             return false;

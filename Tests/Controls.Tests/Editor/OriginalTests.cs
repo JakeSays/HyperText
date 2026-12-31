@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 using Avalonia.Input;
 using HyperText.Editing.Commands;
 using HyperText.Editing.Email;
+using HyperText.Layout.Loading;
 using HyperText.Painting.Loading;
 using HyperText.Parsing;
 using HyperText.Style.Selectors;
@@ -82,10 +83,10 @@ public sealed class OriginalTests
     {
         return EditorWindow.Run("", static async window =>
         {
-            var addresses = new List<string>();
-            window.Editor.ResourceProvider = new FileProvider(addresses);
+            var uris = new List<string>();
+            window.Editor.ResourceProvider = new FileProvider(uris);
             await window.Editor.StartReply("<link rel=stylesheet href=\"a.css\"><p>text</p><img src=\"cid:b\">", "", "https://a.example/");
-            Assert.Contains("https://a.example/a.css", addresses);
+            Assert.Contains("a.css https://a.example/a.css", uris);
             Assert.Contains("color: blue", window.Markup, StringComparison.Ordinal);
             Assert.Contains("src=\"cid:b\"", window.Markup, StringComparison.Ordinal);
             Assert.Equal(["b"], window.Editor.CreateMessage()!.ReferencedContentIds);
@@ -117,7 +118,7 @@ public sealed class OriginalTests
         });
     }
 
-    // The state tells whether the user has changed something since the message was saved.
+    // The state shows whether the user has changed something since the message was saved.
     [Fact]
     public Task SavedMessageCountsAsUnchanged()
     {
@@ -152,16 +153,16 @@ public sealed class OriginalTests
     // Only delivers style sheets.
     private sealed class FileProvider : ResourceProvider
     {
-        private readonly List<string> _addresses;
+        private readonly List<string> _uris;
 
-        public FileProvider(List<string> addresses)
+        public FileProvider(List<string> uris)
         {
-            _addresses = addresses;
+            _uris = uris;
         }
 
         public override Task<ResourceContent?> Load(ResourceRequest request, CancellationToken cancellationToken)
         {
-            _addresses.Add(request.Address);
+            _uris.Add($"{request.Uri} {request.ResolvedUri}");
             var content = request.Kind is ResourceKind.StyleSheet
                 ? new ResourceContent(Encoding.UTF8.GetBytes("p { color: blue }"))
                 : null;

@@ -7,7 +7,8 @@ namespace HyperText.Style.Containers;
 // What the last layout found out about a container
 internal readonly struct ContainerSize : IEquatable<ContainerSize>
 {
-    // The size of the content in pixels of the screen. A length is null if it is not known, or if the container does not allow others to test it.
+    // The size of the content in pixels of the screen. A length is null if it is not known, or if
+    // the container does not allow others to test it.
     public float? Width { get; }
 
     public float? Height { get; }

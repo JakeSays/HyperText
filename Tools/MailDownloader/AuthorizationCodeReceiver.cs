@@ -28,7 +28,8 @@ internal sealed class AuthorizationCodeReceiver : IDisposable
             var context = await _listener.GetContextAsync();
             var query = context.Request.QueryString;
 
-            // Browsers also request an icon, and any web page or local program can send a request here.
+            // Browsers also request an icon, and any web page or local program can send a request
+            // here.
             if (query["state"] != state)
             {
                 await Respond(context, HttpStatusCode.NotFound, "Not found.");

@@ -4,7 +4,8 @@ using System.IO;
 
 namespace HyperText.CodeGenerator;
 
-// Reads the list of element classes. A line looks like "HTMLImageElement | ImageElement | img | | An image."
+// Reads the list of element classes. A line looks like "HTMLImageElement | ImageElement | img | |
+// An image."
 internal static class ElementClassReader
 {
     private const string ClassFile = "ElementClasses.txt";

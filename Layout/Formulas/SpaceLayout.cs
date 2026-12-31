@@ -12,7 +12,8 @@ using HyperText.Style.Formulas;
 
 namespace HyperText.Layout.Formulas;
 
-// An empty area. Its width and its height are properties of the style, and only its baseline is special.
+// An empty area. Its width and its height are properties of the style, and only its baseline is
+// special.
 internal sealed class SpaceLayout : FormulaLayoutAlgorithm
 {
     public SpaceLayout(LayoutFormula box, ConstraintSpace space, BoxGeometry geometry)

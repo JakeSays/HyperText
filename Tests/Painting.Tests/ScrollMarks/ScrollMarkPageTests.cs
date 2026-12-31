@@ -31,7 +31,8 @@ public sealed class ScrollMarkPageTests
     private const string WindowStart = "at ";
     private const string BoxStart = "scroll ";
 
-    // The rules of all documents in the test data. The property "order" shows the states of marks and links, and "opacity" those of buttons.
+    // The rules of all documents in the test data. The property "order" shows the states of marks
+    // and links, and "opacity" those of buttons.
     private const string SharedRules = """
         body { margin: 0 }
         .m::scroll-marker { content: ""; display: inline-block; width: 10px; height: 10px; order: 5 }
@@ -57,7 +58,8 @@ public sealed class ScrollMarkPageTests
     // The order of the buttons in the test data
     private static readonly CssLogicalSide[] Sides = [CssLogicalSide.Top, CssLogicalSide.Right, CssLogicalSide.Bottom, CssLogicalSide.Left];
 
-    // Each line contains a document, and for several scroll positions the states of all marks, buttons and links in Chrome 159.
+    // Each line contains a document, and for several scroll positions the states of all marks,
+    // buttons and links in Chrome 159.
     [Fact]
     public void StatesAreThoseOfChrome()
     {
@@ -192,7 +194,8 @@ public sealed class ScrollMarkPageTests
         renderer.ScrollPositions.Change(box, new PhysicalOffset(LayoutUnit.FromPixels(left), LayoutUnit.FromPixels(top)));
     }
 
-    // A digit for each mark of the first group: 1 for the current one, 2 for those before it, and 3 for those after it
+    // A digit for each mark of the first group: 1 for the current one, 2 for those before it, and 3
+    // for those after it
     private static string FindStates(PageRenderer renderer)
     {
         return string.Concat(renderer.ScrollMarks.Lists[0].Marks.Select(mark => renderer.Styles.FindPartState(mark.Target) switch
@@ -204,7 +207,8 @@ public sealed class ScrollMarkPageTests
         }));
     }
 
-    // The test data contains scroll positions such as "at 0 150" for the window and "scroll e1 0 20" for a box.
+    // The test data contains scroll positions such as "at 0 150" for the window and "scroll e1 0
+    // 20" for a box.
     private static string Describe(string markup, string[] expected)
     {
         var document = Parse($"<!DOCTYPE html><style>{SharedRules}</style>{markup}");
@@ -287,7 +291,8 @@ public sealed class ScrollMarkPageTests
             : element.Id + description;
     }
 
-    // The opacity of the button for a direction. Chrome reports the usual value if this button is missing.
+    // The opacity of the button for a direction. Chrome reports the usual value if this button is
+    // missing.
     private static string FindOpacity(ElementStyle style, CssLogicalSide side)
     {
         var button = ScrollControl.Buttons.First(button => ScrollControl.FindSide(button, style.Style.Direction) == side);

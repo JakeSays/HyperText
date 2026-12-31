@@ -4,7 +4,8 @@ using HyperText.Css.Values;
 
 namespace HyperText.Css.Math;
 
-// Which uses of "random()" have the same result: those with the same name, and possibly only within one element.
+// Which uses of "random()" have the same result: those with the same name, and possibly only within
+// one element.
 internal sealed class CssRandomKey
 {
     // The number from 0 to 1 if the author fixed the result.

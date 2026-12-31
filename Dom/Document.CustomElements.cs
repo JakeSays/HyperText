@@ -8,12 +8,13 @@ namespace HyperText.Dom;
 // The custom elements of a document. While it does not use a registry, none of this costs any time.
 public sealed partial class Document
 {
-    // The registries that know about this document, so that their new definitions also count for its elements.
+    // The registries that know about this document, so that their new definitions also count for
+    // its elements.
     private HashSet<CustomElementRegistry>? _registries;
 
     /// <summary>
-    /// The definitions of custom elements, or null. Setting a registry adds the behaviors to the elements that are already
-    /// there.
+    /// The definitions of custom elements, or null. Setting a registry adds the behaviors to the
+    /// elements that are already there.
     /// </summary>
     public CustomElementRegistry? CustomElementRegistry
     {
@@ -49,17 +50,22 @@ public sealed partial class Document
     }
 
     /// <summary>Creates an element in any namespace that is not in the tree yet.</summary>
-    /// <param name="namespaceAddress">The address of the namespace, or null.</param>
+    /// <param name="namespaceUri">The URI of the namespace, or null.</param>
     /// <param name="qualifiedName">The name with its prefix, if it has one.</param>
     /// <param name="options">What decides about the custom definition of the element.</param>
     /// <returns>An element that lacks attributes and children.</returns>
-    /// <exception cref="DomException">The name is not valid or does not fit the namespace.</exception>
-    public Element CreateElementWithNamespace(string? namespaceAddress, string qualifiedName, ElementCreationOptions options)
+    /// <exception cref="DomException">
+    /// The name is not valid or does not fit the namespace.
+    /// </exception>
+    public Element CreateElementWithNamespace(string? namespaceUri, string qualifiedName, ElementCreationOptions options)
     {
-        return CreateElement(GetElementName(namespaceAddress, qualifiedName), options);
+        return CreateElement(GetElementName(namespaceUri, qualifiedName), options);
     }
 
-    /// <summary>Copies a node from any document. The copy belongs to this one, but is not inside of its tree.</summary>
+    /// <summary>
+    /// Copies a node from any document. The copy belongs to this one, but is not inside of its
+    /// tree.
+    /// </summary>
     /// <param name="node">The node, which stays as it is.</param>
     /// <param name="options">What to copy, and the registry for copies from a template.</param>
     /// <returns>The copy.</returns>
@@ -82,7 +88,8 @@ public sealed partial class Document
         return node.CloneInto(this, !options.ExcludesDescendants, registry);
     }
 
-    // Connects a registry with this document. Null means that code said that a node does not have one.
+    // Connects a registry with this document. Null means that code said that a node does not have
+    // one.
     internal void UseRegistry(CustomElementRegistry? registry)
     {
         UsesRegistries = true;
@@ -98,7 +105,8 @@ public sealed partial class Document
         }
     }
 
-    // For a new definition. The elements get their behaviors at the end of the operation of the caller.
+    // For a new definition. The elements get their behaviors at the end of the operation of the
+    // caller.
     internal void UpgradeElements(CustomElementRegistry registry, CustomElementDefinition definition)
     {
         foreach (var node in new NodesWithShadows(this))
@@ -126,7 +134,8 @@ public sealed partial class Document
         }
     }
 
-    // After a change anywhere in the tree, a field can belong to another form. Pages have only a few such fields.
+    // After a change anywhere in the tree, a field can belong to another form. Pages have only a
+    // few such fields.
     internal void ReportFormStates()
     {
         if (CustomFields.IsEmpty)

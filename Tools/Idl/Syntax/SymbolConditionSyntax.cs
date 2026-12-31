@@ -8,8 +8,9 @@ namespace HyperText.Idl.Syntax;
 
 /// <summary>
 /// A bare symbol, as in <c>#if WEB_ENABLE_WORKERS</c>. True when the symbol is defined and its
-/// value is not <c>"0"</c> — which is what makes it differ from <see cref="DefinedConditionSyntax"/>
-/// and what lets <c>WEB_ENABLE_MEDIA=0</c> read as false, matching the C++ side.
+/// value is not <c>"0"</c> — which is what makes it differ from
+/// <see cref="DefinedConditionSyntax"/> and what lets <c>WEB_ENABLE_MEDIA=0</c> read as false,
+/// matching the C++ side.
 /// </summary>
 internal sealed class SymbolConditionSyntax : ConditionSyntax
 {

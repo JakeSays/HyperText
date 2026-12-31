@@ -10,7 +10,8 @@ using HyperText.Style;
 
 namespace HyperText.Layout.Styles;
 
-// Finds out which marks and annotations a style puts beside the characters of a text, and on which side of them.
+// Finds out which marks and annotations a style puts beside the characters of a text, and on which
+// side of them.
 internal static class EmphasisMarks
 {
     extension(ComputedStyle style)
@@ -28,7 +29,8 @@ internal static class EmphasisMarks
             ? FindSign(style)
             : null;
 
-        // Whether the marks are below the characters. In vertical lines, this is the side where the lower parts of turned letters are.
+        // Whether the marks are below the characters. In vertical lines, this is the side where the
+        // lower parts of turned letters are.
         public bool HasEmphasisBelow
         {
             get
@@ -51,7 +53,8 @@ internal static class EmphasisMarks
         }
     }
 
-    // The value consists of the word "open" and the name of a shape, and one of them can be missing.
+    // The value consists of the word "open" and the name of a shape, and one of them can be
+    // missing.
     private static string FindSign(ComputedStyle style)
     {
         var value = style.Text.TextEmphasisStyle;

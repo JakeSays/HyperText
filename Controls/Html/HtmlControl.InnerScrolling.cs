@@ -21,12 +21,14 @@ public abstract partial class HtmlControl
     // The wheel moves everything at the same speed as the container around the message.
     private const double WheelStep = 50;
 
-    // As in Chrome, the arrow keys and the buttons of a scroll bar move the content by this distance, and the page keys by this share of the visible part.
+    // As in Chrome, the arrow keys and the buttons of a scroll bar move the content by this
+    // distance, and the page keys by this share of the visible part.
     private const double LineStep = 40;
     private const double PageShare = 0.875;
 
-    // During this time, the wheel moves the same box as before, unless the mouse moves further than this. Otherwise, the message around a box would start to move at the end
-    // of the content of the box.
+    // During this time, the wheel moves the same box as before, unless the mouse moves further than
+    // this. Otherwise, the message around a box would start to move at the end of the content of
+    // the box.
     private static readonly TimeSpan WheelPause = TimeSpan.FromMilliseconds(500);
     private const double WheelTolerance = 10;
 
@@ -50,7 +52,8 @@ public abstract partial class HtmlControl
     private ScrollbarPress? _scrollbarPress;
     private DispatcherTimer? _repetitionTimer;
 
-    // Whether something else can be under the mouse after the next layout, because the content of a box moves.
+    // Whether something else can be under the mouse after the next layout, because the content of a
+    // box moves.
     private bool _hasScrolledBox;
 
     // The movement of a finger only belongs to the control if the finger is on a box that can move.
@@ -60,8 +63,9 @@ public abstract partial class HtmlControl
     private ScrollTarget? _touchTarget;
 
     /// <summary>
-    /// Whether the scroll bars of boxes in the message are on top of the content. They are thin lines then, until the mouse points at them. Otherwise, they have a place of
-    /// their own beside the content, as in Chrome. This is the default.
+    /// Whether the scroll bars of boxes in the message are on top of the content. They are thin
+    /// lines then, until the mouse points at them. Otherwise, they have a place of their own beside
+    /// the content, as in Chrome. This is the default.
     /// </summary>
     public bool OverlayScrollBars
     {
@@ -69,7 +73,9 @@ public abstract partial class HtmlControl
         set => SetValue(OverlayScrollBarsProperty, value);
     }
 
-    /// <summary>Scrolls the box under the mouse, unless the message around it has to move.</summary>
+    /// <summary>
+    /// Scrolls the box under the mouse, unless the message around it has to move.
+    /// </summary>
     /// <param name="e">The movement of the wheel.</param>
     protected override void OnPointerWheelChanged(PointerWheelEventArgs e)
     {
@@ -116,7 +122,8 @@ public abstract partial class HtmlControl
         ScrollGestureEnded += OnTouchEnded;
     }
 
-    // The recognizer starts before the first movement, so it has to know whether there is anything to scroll.
+    // The recognizer starts before the first movement, so it has to know whether there is anything
+    // to scroll.
     private void PrepareTouch(PointerPressedEventArgs e)
     {
         _touchPlace = e.GetPosition(this);
@@ -181,7 +188,8 @@ public abstract partial class HtmlControl
             : null;
     }
 
-    // The innermost box around a node that the user can still move in a direction. The result is null if this is the container around the message.
+    // The innermost box around a node that the user can still move in a direction. The result is
+    // null if this is the container around the message.
     private ScrollContainer? FindMovableContainer(LayoutNode? node, Vector distance)
     {
         if (CurrentPage is not { } page || _loadedDocument is not { } loadedDocument)
@@ -203,7 +211,8 @@ public abstract partial class HtmlControl
         return null;
     }
 
-    // The styles of the message can depend on the direction, but not on that of a jump to a certain place.
+    // The styles of the message can depend on the direction, but not on that of a jump to a certain
+    // place.
     private void ScrollByUser(ScrollContainer container, Vector distance, bool isJump = false)
     {
         if (_loadedDocument is null)
@@ -243,7 +252,8 @@ public abstract partial class HtmlControl
         UpdatePage();
     }
 
-    // Scrolls the boxes around something in the message until the user can see it there. The node is the innermost box around it. The result is its new place in the control.
+    // Scrolls the boxes around something in the message until the user can see it there. The node
+    // is the innermost box around it. The result is its new place in the control.
     private Rect ShowInBoxes(LayoutNode? node, Rect area, double margin)
     {
         if (CurrentPage is not { } page)
@@ -283,7 +293,8 @@ public abstract partial class HtmlControl
         return new PhysicalRect(start, new PhysicalSize(end.Left - start.Left, end.Top - start.Top));
     }
 
-    // Scrolls the box with the focus, or the one where the user has clicked. The result is false if the container around the message has to do this.
+    // Scrolls the box with the focus, or the one where the user has clicked. The result is false if
+    // the container around the message has to do this.
     private protected bool ScrollBoxWithKey(LayoutNode? node, Key key, bool isBackward)
     {
         const double Everything = 1e7;
@@ -458,7 +469,8 @@ public abstract partial class HtmlControl
         ScrollByUser(container, movement);
     }
 
-    // Scrolls the box in which the user has started a selection if the mouse is outside of it. The result is false if this is not possible.
+    // Scrolls the box in which the user has started a selection if the mouse is outside of it. The
+    // result is false if this is not possible.
     private bool ScrollSelectedBox(Point point)
     {
         if (FindSelectedContainer(point, out var excess) is not { } container)

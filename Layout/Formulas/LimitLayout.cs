@@ -19,7 +19,8 @@ internal sealed class LimitLayout : FormulaLayoutAlgorithm
     private readonly LayoutBox? _under;
     private readonly LayoutBox? _over;
 
-    // Whether the parts are like lines below and above the base. Otherwise, they are the limits of a large operator, or belong to a wide one.
+    // Whether the parts are like lines below and above the base. Otherwise, they are the limits of
+    // a large operator, or belong to a wide one.
     private readonly bool _hasLines;
 
     // The smallest distances between the boxes, and those between the baselines

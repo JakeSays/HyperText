@@ -4,7 +4,8 @@ using HyperText.Css.Values;
 
 namespace HyperText.Style.Animations.Timelines;
 
-// An item of the property "animation-trigger": the name of a trigger, and what it does with the animation
+// An item of the property "animation-trigger": the name of a trigger, and what it does with the
+// animation
 internal sealed class TriggerReference : IEquatable<TriggerReference>
 {
     public string Name { get; }

@@ -14,7 +14,8 @@ using HyperText.Editing.Fields;
 
 namespace HyperText.Controls.Fields;
 
-// The options of a list or the suggestions for a text field. The field keeps the focus, so the control passes the keys on to this popup.
+// The options of a list or the suggestions for a text field. The field keeps the focus, so the
+// control passes the keys on to this popup.
 internal sealed class ListPopup
 {
     // What a key moves by if the user presses "Page up" or "Page down"

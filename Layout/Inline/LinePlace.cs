@@ -11,14 +11,15 @@ using HyperText.Layout.Geometry;
 
 namespace HyperText.Layout.Inline;
 
-// Searches a place for a line beside or below floating boxes. Beside a shape, the width depends on the height of the line, which is only known after
-// the line has been filled.
+// Searches a place for a line beside or below floating boxes. Beside a shape, the width depends on
+// the height of the line, which is only known after the line has been filled.
 internal sealed class LinePlace
 {
     private readonly ConstraintSpace _space;
     private readonly List<FreeArea> _areas;
 
-    // The distance from the start of the area. The line only moves down inside of an area if the area has shapes.
+    // The distance from the start of the area. The line only moves down inside of an area if the
+    // area has shapes.
     private LayoutUnit _distance;
 
     private LayoutUnit _lineHeight;
@@ -43,7 +44,8 @@ internal sealed class LinePlace
         return CreateOpportunity(_lineHeight);
     }
 
-    // Moves on because the content was wider than the line. Beside shapes, the next attempt is one pixel below, or at the next wider place.
+    // Moves on because the content was wider than the line. Beside shapes, the next attempt is one
+    // pixel below, or at the next wider place.
     public void MoveDown(LineOpportunity opportunity, CancellationToken cancellationToken)
     {
         const int CancellationInterval = 256;
@@ -69,7 +71,8 @@ internal sealed class LinePlace
         MoveToNextArea();
     }
 
-    // Reports the height of a finished line. Returns true if the line has to be filled again, because this height leaves another width.
+    // Reports the height of a finished line. Returns true if the line has to be filled again,
+    // because this height leaves another width.
     public bool ChangeLineHeight(LineOpportunity opportunity, LayoutUnit height)
     {
         if (_areas[Index].Shapes is null)
@@ -77,7 +80,8 @@ internal sealed class LinePlace
             return false;
         }
 
-        // The height can alternate between two numbers. The width only gets smaller then, so that this ends.
+        // The height can alternate between two numbers. The width only gets smaller then, so that
+        // this ends.
         var newSize = CreateOpportunity(height).AvailableSize;
         var usesNewSize = _previousLineHeight == height
             ? newSize < opportunity.AvailableSize
@@ -91,7 +95,8 @@ internal sealed class LinePlace
         return usesNewSize;
     }
 
-    // Moves on to the next area if the line does not fit into this one. The result tells whether this happened.
+    // Moves on to the next area if the line does not fit into this one. The result is true if this
+    // happened.
     public bool LeaveIfTooHigh(LayoutUnit height)
     {
         if (height + _distance <= _areas[Index].Rect.BlockSize)

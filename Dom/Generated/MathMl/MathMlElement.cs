@@ -1,4 +1,5 @@
-// CodeGenerator produced this file from mathml-core.idl and ElementClasses.txt. Change them and run the tool again.
+// CodeGenerator produced this file from mathml-core.idl and ElementClasses.txt. Change them and run
+// the tool again.
 
 namespace HyperText.Dom.MathMl;
 

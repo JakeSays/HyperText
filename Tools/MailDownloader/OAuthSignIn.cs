@@ -12,8 +12,9 @@ using MailKit.Security;
 
 namespace HyperText.MailDownloader;
 
-// Signs in through the browser and keeps the tokens in memory only. The tokens are never revoked: Google
-// revokes access for a whole app registration, which would sign out other programs that share it.
+// Signs in through the browser and keeps the tokens in memory only. The tokens are never revoked:
+// Google revokes access for a whole app registration, which would sign out other programs that
+// share it.
 internal sealed class OAuthSignIn : IDisposable
 {
     private const int RandomTextByteCount = 32;
@@ -46,7 +47,7 @@ internal sealed class OAuthSignIn : IDisposable
         var state = CreateRandomText();
         var codeVerifier = CreateRandomText();
 
-        openBrowser(CreateAuthorizationAddress(emailAddress, receiver.RedirectUri, state, codeVerifier));
+        openBrowser(CreateAuthorizationUri(emailAddress, receiver.RedirectUri, state, codeVerifier));
         var code = await receiver.WaitForCode(state);
 
         await RequestAccessToken(new Dictionary<string, string>
@@ -58,7 +59,8 @@ internal sealed class OAuthSignIn : IDisposable
         });
     }
 
-    // An access token lasts about an hour. Several connections may need a new one at once, and only one of them may renew it.
+    // An access token lasts about an hour. Several connections may need a new one at once, and only
+    // one of them may renew it.
     public async Task<string> GetAccessToken()
     {
         await _tokenLock.WaitAsync();
@@ -87,7 +89,7 @@ internal sealed class OAuthSignIn : IDisposable
         _tokenLock.Dispose();
     }
 
-    private string CreateAuthorizationAddress(string emailAddress, string redirectUri, string state, string codeVerifier)
+    private string CreateAuthorizationUri(string emailAddress, string redirectUri, string state, string codeVerifier)
     {
         var codeChallenge = Base64Url.EncodeToString(SHA256.HashData(Encoding.ASCII.GetBytes(codeVerifier)));
         var parameters = new Dictionary<string, string>(_provider.SignInParameters)

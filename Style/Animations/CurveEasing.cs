@@ -5,7 +5,8 @@
 
 namespace HyperText.Style.Animations;
 
-// A Bézier curve from (0, 0) to (1, 1) with two other points between them: "cubic-bezier(0.25, 0.1, 0.25, 1)".
+// A Bézier curve from (0, 0) to (1, 1) with two other points between them: "cubic-bezier(0.25, 0.1,
+// 0.25, 1)".
 internal sealed class CurveEasing : EasingFunction
 {
     private const int SampleCount = 11;
@@ -53,7 +54,8 @@ internal sealed class CurveEasing : EasingFunction
         };
     }
 
-    // If the first point is at the start, the direction of the curve is that to the second one. A vertical curve does not have a usable slope.
+    // If the first point is at the start, the direction of the curve is that to the second one. A
+    // vertical curve does not have a usable slope.
     private static double FindStartSlope(double x1, double y1, double x2, double y2)
     {
         if (x1 > 0)

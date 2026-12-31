@@ -48,7 +48,8 @@ internal sealed class ScrollAnchorLocator
 
     private LayoutUnit? FindInLines(BoxFragment box, PhysicalOffset offset)
     {
-        // A text can have several lines. The last one that does not start after the position contains it.
+        // A text can have several lines. The last one that does not start after the position
+        // contains it.
         LayoutUnit? textTop = null;
         foreach (var item in box.Lines)
         {

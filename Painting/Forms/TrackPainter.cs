@@ -12,7 +12,6 @@ using HyperText.Layout.Forms;
 using HyperText.Layout.Fragments;
 using HyperText.Layout.Geometry;
 using HyperText.Painting.Display;
-using HyperText.Painting.Geometry;
 using HyperText.Style;
 
 namespace HyperText.Painting.Forms;
@@ -31,7 +30,8 @@ internal sealed class TrackPainter
         _list = list;
     }
 
-    // The rectangle consists of whole pixels, in contrast to the offset, which is the place of the field on the page.
+    // The rectangle consists of whole pixels, in contrast to the offset, which is the place of the
+    // field on the page.
     public void DrawSlider(BoxFragment box, PaintRect rect, PhysicalOffset offset)
     {
         DrawMarks(box, rect, offset);
@@ -135,7 +135,8 @@ internal sealed class TrackPainter
         _list.Restore();
     }
 
-    // The part of a slider or bar around its center line. The end is the place of the value, or null for the whole bar.
+    // The part of a slider or bar around its center line. The end is the place of the value, or
+    // null for the whole bar.
     private static PaintRect AlignTrack(PaintRect rect, bool isHorizontal, bool isReversed, float thickness, float? end = null)
     {
         var half = thickness / 2;

@@ -11,7 +11,8 @@ using HyperText.Style;
 
 namespace HyperText.Layout.Styles;
 
-// The property "will-change". An element already has the side effects of the properties in its list, even before they get another value.
+// The property "will-change". An element already has the side effects of the properties in its
+// list, even before they get another value.
 internal static class WillChange
 {
     public static bool ContainsTransform(ComputedStyle style)
@@ -32,13 +33,15 @@ internal static class WillChange
         return Contains(style, static property => property is CssPropertyId.Filter or CssPropertyId.BackdropFilter);
     }
 
-    // Whether the element is a group for the colors behind it, which is also possible for an inline element.
+    // Whether the element is a group for the colors behind it, which is also possible for an inline
+    // element.
     public static bool CreatesGroup(ComputedStyle style)
     {
         return Contains(style, static property => property is CssPropertyId.Opacity or CssPropertyId.Filter or CssPropertyId.BackdropFilter);
     }
 
-    // Whether the property "backdrop-filter" of a descendant only relates to what is in this element.
+    // Whether the property "backdrop-filter" of a descendant only relates to what is in this
+    // element.
     public static bool LimitsBackdrops(ComputedStyle style)
     {
         return Contains(style, static property => property is

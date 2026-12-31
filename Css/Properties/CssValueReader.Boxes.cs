@@ -11,8 +11,9 @@ using HyperText.Css.Values;
 
 namespace HyperText.Css.Properties;
 
-// The size of boxes, the space around them and their borders. In quirks mode, the unit is optional for the old properties of
-// the four sides, but not for those of the start and the end of a line or a block.
+// The size of boxes, the space around them and their borders. In quirks mode, the unit is optional
+// for the old properties of the four sides, but not for those of the start and the end of a line or
+// a block.
 internal sealed partial class CssValueReader
 {
     private const CssMathOptions SizeOptions = CssMathOptions.AnchorSize | CssMathOptions.ContentSize;
@@ -181,7 +182,8 @@ internal sealed partial class CssValueReader
         return new CssPairValue(horizontal, vertical);
     }
 
-    // The words after "display". Two or three of them describe the outside and the inside of the box separately.
+    // The words after "display". Two or three of them describe the outside and the inside of the
+    // box separately.
     private CssValue? ReadDisplay()
     {
         if (PeekKeyword() is not { } first)
@@ -252,7 +254,8 @@ internal sealed partial class CssValueReader
             CssValueKeyword.Ruby;
     }
 
-    // Each word has to be of another kind. The result is as short as possible: "inline flow-root" is "inline-block".
+    // Each word has to be of another kind. The result is as short as possible: "inline flow-root"
+    // is "inline-block".
     private static CssValue? CombineDisplay(params ReadOnlySpan<CssValueKeyword?> keywords)
     {
         CssValueKeyword? outside = null;
@@ -511,7 +514,8 @@ internal sealed partial class CssValueReader
         return ReadKeyword(CssValueKeyword.Auto) ?? ReadPositiveInteger();
     }
 
-    // The size of a box whose content is not loaded yet. With "auto", the last known size has priority.
+    // The size of a box whose content is not loaded yet. With "auto", the last known size has
+    // priority.
     private CssValue? ReadIntrinsicSize()
     {
         var automatic = ReadKeyword(CssValueKeyword.Auto);

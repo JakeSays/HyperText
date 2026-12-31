@@ -33,7 +33,8 @@ namespace HyperText.Parsing;
 // Turns the text of a start tag into name objects and a shared set of attributes.
 internal sealed class HtmlTagTokenFactory
 {
-    // From this number on, duplicates are found with a hash set. A tag can have any number of attributes.
+    // From this number on, duplicates are found with a hash set. A tag can have any number of
+    // attributes.
     private const int HashedAttributeCount = 10;
 
     private readonly Document _document;

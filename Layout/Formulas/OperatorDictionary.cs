@@ -15,7 +15,8 @@ internal static class OperatorDictionary
     private const char LongSlash = '\u0338';
     private const char LongLine = '\u20D2';
 
-    // Operators with two characters have the numbers from here on. The dictionary does not contain anything else in this range.
+    // Operators with two characters have the numbers from here on. The dictionary does not contain
+    // anything else in this range.
     private const char FirstPair = '\u0320';
     private const char LastOfFirstRange = '\u03FF';
     private const char FirstOfSecondRange = '\u2000';
@@ -37,8 +38,9 @@ internal static class OperatorDictionary
         "!!", "!=", "&&", "**", "*=", "++", "+=", "--", "-=", "->", "//", "/=", ":=", "<=", "<>", "==", ">=", "||",
     ];
 
-    // The upper bits of each number contain the category, and the others the key of the first character in a range. The next number is the distance to the
-    // last one. The table is the compact form of the dictionary in the standard.
+    // The upper bits of each number contain the category, and the others the key of the first
+    // character in a range. The next number is the distance to the last one. The table is the
+    // compact form of the dictionary in the standard.
     private static readonly ushort[] Ranges =
     [
         0x8025, 0, 0x802A, 0, 0x402B, 0, 0x402D, 0, 0x802E, 0, 0x402F, 0, 0x803F, 1, 0xC05C, 0, 0x805E, 0, 0xC05F, 0,
@@ -82,7 +84,8 @@ internal static class OperatorDictionary
             return OperatorCategory.None;
         }
 
-        // The table does not contain the operators with these properties, because there are only a few of them.
+        // The table does not contain the operators with these properties, because there are only a
+        // few of them.
         if (form is OperatorForm.Infix && character is '|' or '\u223C')
         {
             return OperatorCategory.Usual;
@@ -165,7 +168,8 @@ internal static class OperatorDictionary
             : OperatorCategory.None;
     }
 
-    // The number also contains the form, so categories with the same properties can have several ones.
+    // The number also contains the form, so categories with the same properties can have several
+    // ones.
     private static OperatorCategory GetCategory(int number)
     {
         return number switch

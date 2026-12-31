@@ -7,12 +7,14 @@ using Xunit;
 
 namespace HyperText.Painting.Tests.Printing;
 
-// Messages that could keep the application busy. All of them have to end soon, even if a part of the message is missing.
+// Messages that could keep the application busy. All of them have to end soon, even if a part of
+// the message is missing.
 public sealed class HostilePageTests
 {
     private const int Depth = 400;
 
-    // All boxes of a nested message are on every page, so a Debug build would need too much time for the usual number of pages.
+    // All boxes of a nested message are on every page, so a Debug build would need too much time
+    // for the usual number of pages.
     private const int NestedPageCount = 250;
     private const int FlatPageCount = 1000;
     private static readonly TimeSpan Limit = TimeSpan.FromSeconds(20);

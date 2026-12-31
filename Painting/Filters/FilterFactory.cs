@@ -10,8 +10,8 @@ using System.Numerics;
 using HyperText.Css;
 using HyperText.Css.Syntax;
 using HyperText.Css.Values;
+using HyperText.Layout.Borders;
 using HyperText.Layout.Styles;
-using HyperText.Painting.Boxes;
 using HyperText.Painting.Display;
 using HyperText.Painting.Effects;
 using HyperText.Painting.Svg;
@@ -22,8 +22,9 @@ namespace HyperText.Painting.Filters;
 // Creates the calculations for the property "filter".
 internal static class FilterFactory
 {
-    // The result is null if the property does not have an effect. A reflection of the box counts as another filter after those of the property.
-    public static PaintFilter? Create(SvgScene scene, EffectTarget target)
+    // The result is null if the property does not have an effect. A reflection of the box counts as
+    // another filter after those of the property.
+    public static PaintFilter? Create(SvgPaintScene scene, EffectTarget target)
     {
         var filter = target.Style.Effect.Filter is CssListValue { Values: var values }
             ? Create(scene, target, values, new FilterResult(null, false, null, true))
@@ -33,8 +34,9 @@ internal static class FilterFactory
             : filter;
     }
 
-    // The same for the property "backdrop-filter", which changes everything behind the box. Printers and PDF files cannot do that.
-    public static Backdrop? CreateBackdrop(SvgScene scene, EffectTarget target)
+    // The same for the property "backdrop-filter", which changes everything behind the box.
+    // Printers and PDF files cannot do that.
+    public static Backdrop? CreateBackdrop(SvgPaintScene scene, EffectTarget target)
     {
         var effect = target.Style.Effect;
         if (effect.BackdropFilter is not CssListValue { Values: var values }
@@ -69,7 +71,7 @@ internal static class FilterFactory
         return new Backdrop(new OffsetFilter(mirroredFilter, default, shape.Rect), shape);
     }
 
-    private static PaintFilter? Create(SvgScene scene, EffectTarget target, ImmutableArray<CssValue> values, FilterResult source)
+    private static PaintFilter? Create(SvgPaintScene scene, EffectTarget target, ImmutableArray<CssValue> values, FilterResult source)
     {
         var result = source;
         foreach (var value in values)
@@ -77,13 +79,13 @@ internal static class FilterFactory
             switch (value)
             {
                 case CssUrlValue url:
-                    if (scene.References.FindFilter(target.Element, url) is not { } reference || !reference.Scene.ActiveFilters.Add(reference.Element))
+                    if (scene.References.FindFilter(target.Element, url) is not { Scene: SvgPaintScene otherScene } reference || !otherScene.ActiveFilters.Add(reference.Element))
                     {
                         break;
                     }
 
-                    var referenceResult = SvgFilterBuilder.Build(reference.Scene, target, reference.Element, result);
-                    reference.Scene.ActiveFilters.Remove(reference.Element);
+                    var referenceResult = SvgFilterBuilder.Build(otherScene, target, reference.Element, result);
+                    otherScene.ActiveFilters.Remove(reference.Element);
                     if (referenceResult is not null)
                     {
                         result = referenceResult;
@@ -96,7 +98,8 @@ internal static class FilterFactory
 
                     break;
                 case CssFunctionValue function:
-                    // Chromium does not convert the colors for a function after a filter that calculates with light.
+                    // Chromium does not convert the colors for a function after a filter that
+                    // calculates with light.
                     result = new FilterResult(
                         Create(function, result.GetFilter(result.IsLinear), target),
                         result.IsLinear,
@@ -145,14 +148,15 @@ internal static class FilterFactory
                     : StyleLength.Create(argument).ToSingle(0);
                 return new BlurFilter(input, new Vector2(deviation * target.FunctionScale));
             case CssValueKeyword.DropShadow:
-                // In contrast to other shadows, the blur is the standard deviation. The place of the shadow is a whole number.
+                // In contrast to other shadows, the blur is the standard deviation. The place of
+                // the shadow is a whole number.
                 var shadow = Shadow.Create(argument!, target.Style)[0];
                 var offset = shadow.Offset * target.FunctionScale;
                 return new ShadowFilter(
                     input,
                     new Vector2(MathF.Floor(offset.X), MathF.Floor(offset.Y)),
                     new Vector2(shadow.Blur * target.FunctionScale),
-                    shadow.Color);
+                    shadow.PaintColor);
             default:
                 throw new ArgumentException($"The function '{function.Name}' is not a filter.", nameof(function));
         }

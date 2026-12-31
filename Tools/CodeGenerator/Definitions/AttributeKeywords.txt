@@ -1,8 +1,9 @@
 # The attributes that only allow certain keywords. The fields are separated by "|":
 # set | members | missing | invalid | empty | keywords
-# A member is an interface and an attribute of it, and "*" stands for any interface. If the attribute in the markup has
-# another name, that follows after "=". The next fields are the keywords that count if the attribute is missing, has an
-# unknown value or is empty. A field without a keyword means that the property is empty in this case.
+# A member is an interface and an attribute of it, and "*" stands for any interface. If the
+# attribute in the markup has another name, that follows after "=". The next fields are the keywords
+# that count if the attribute is missing, has an unknown value or is empty. A field without a
+# keyword means that the property is empty in this case.
 CrossOrigin | *.crossOrigin | | anonymous | anonymous | anonymous use-credentials
 ReferrerPolicy | *.referrerPolicy | | | | no-referrer no-referrer-when-downgrade same-origin origin strict-origin origin-when-cross-origin strict-origin-when-cross-origin unsafe-url
 FetchPriority | *.fetchPriority | auto | auto | auto | high low auto

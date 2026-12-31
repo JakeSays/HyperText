@@ -1,7 +1,7 @@
 using System.Linq;
 using System.Text;
+using HyperText.Layout.Decorations;
 using HyperText.Layout.Text;
-using HyperText.Painting.Text;
 using Xunit;
 
 namespace HyperText.Painting.Tests.Fonts;
@@ -82,10 +82,11 @@ public sealed class AsianFontTests
     [InlineData("\u200B", false)]
     public void MostCharactersCanHaveMark(string character, bool expected)
     {
-        Assert.Equal(expected, EmphasisGlyphs.CanHaveMark(Rune.GetRuneAt(character, 0)));
+        Assert.Equal(expected, EmphasisPlacer.CanHaveMark(Rune.GetRuneAt(character, 0)));
     }
 
-    // The kind of a mark depends on the font. In Japanese ones, full stops are in a corner and colons in the middle.
+    // The kind of a mark depends on the font. In Japanese ones, full stops are in a corner and
+    // colons in the middle.
     [Fact]
     public void FontKnowsPlacesOfPunctuation()
     {

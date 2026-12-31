@@ -11,16 +11,16 @@ public sealed partial class SvgAnchorElement
 
     internal override void Activate(Event activatingEvent)
     {
-        if (FindLinkAddress() is not { } address)
+        if (FindLinkUri() is not { } uri)
         {
             return;
         }
 
         // Old images choose a new window with an attribute of the XLink standard.
-        var opensNewWindow = Target is "" && GetAttributeWithNamespace(NamespaceAddresses.XLink, ShowAttribute) is NewWindowKeyword;
+        var opensNewWindow = Target is "" && GetAttributeWithNamespace(NamespaceUris.XLink, ShowAttribute) is NewWindowKeyword;
         var windowName = opensNewWindow
             ? Element.NewWindowName
             : GetAttribute(HtmlAttribute.Target);
-        OpenLink(address, windowName);
+        OpenLink(uri, windowName);
     }
 }

@@ -10,8 +10,8 @@ using HyperText.Style;
 
 namespace HyperText.Layout.Grids;
 
-// Finds the baselines of a grid itself, which a line around it needs. The items that line up in the first row come first, and after them the
-// first item in the order of the grid.
+// Finds the baselines of a grid itself, which a line around it needs. The items that line up in the
+// first row come first, and after them the first item in the order of the grid.
 internal sealed class GridBaselines
 {
     private readonly ComputedStyle _style;

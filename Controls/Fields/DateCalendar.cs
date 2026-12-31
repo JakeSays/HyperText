@@ -12,7 +12,8 @@ using InputElement = HyperText.Dom.Elements.InputElement;
 
 namespace HyperText.Controls.Fields;
 
-// The calendar for a date field. The user cannot choose the days, weeks and months that the attributes of the field exclude.
+// The calendar for a date field. The user cannot choose the days, weeks and months that the
+// attributes of the field exclude.
 internal sealed class DateCalendar
 {
     private const int DaysPerWeek = 7;
@@ -21,7 +22,8 @@ internal sealed class DateCalendar
 
     public Calendar Control { get; }
 
-    // The day that the user has chosen, or null. In a field for months, it is the first one of the month.
+    // The day that the user has chosen, or null. In a field for months, it is the first one of the
+    // month.
     public DateTime? Day { get; private set; }
 
     // The user has chosen another day with the mouse or the keyboard.
@@ -72,7 +74,8 @@ internal sealed class DateCalendar
         Control.AddHandler(Avalonia.Input.InputElement.PointerReleasedEvent, (_, e) => CompleteClick(e), RoutingStrategies.Bubble, true);
     }
 
-    // Goes to the next possible day. The calendar itself would stop at the first one that is excluded. The result tells whether the calendar uses the key.
+    // Goes to the next possible day. The calendar itself would stop at the first one that is
+    // excluded. The result is true if the calendar uses the key.
     public bool ProcessKey(KeyEventArgs e)
     {
         if (_field.FieldKind is FieldKind.Month || Control.DisplayMode is not CalendarMode.Month || e.KeyModifiers is not KeyModifiers.None)
@@ -118,7 +121,8 @@ internal sealed class DateCalendar
             : null;
     }
 
-    // Excludes days of the visible month, and of the weeks around it. The current value stays possible, because the calendar cannot display it otherwise.
+    // Excludes days of the visible month, and of the weeks around it. The current value stays
+    // possible, because the calendar cannot display it otherwise.
     private void ExcludeDays()
     {
         const int VisibleDayCount = 8 * DaysPerWeek;

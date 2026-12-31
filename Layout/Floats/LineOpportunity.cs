@@ -16,7 +16,8 @@ internal readonly struct LineOpportunity
 
     public LayoutUnit BlockOffset { get; }
 
-    // The height that the shapes of floating boxes have to leave free. It is zero until the line has content.
+    // The height that the shapes of floating boxes have to leave free. It is zero until the line
+    // has content.
     public LayoutUnit LineHeight { get; }
 
     public LayoutUnit AvailableSize => Right - Left;

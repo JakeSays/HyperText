@@ -23,7 +23,8 @@ public sealed class TypingTests
         });
     }
 
-    // After choosing a font in the toolbar, many people click into the message before they go on writing.
+    // After choosing a font in the toolbar, many people click into the message before they go on
+    // writing.
     [Theory]
     [InlineData("")]
     [InlineData("a")]
@@ -64,7 +65,8 @@ public sealed class TypingTests
         });
     }
 
-    // A click on a button of the toolbar can move the focus there, and the link must not come back then.
+    // A click on a button of the toolbar can move the focus there, and the link must not come back
+    // then.
     [Fact]
     public Task UndoneLinkStaysAway()
     {

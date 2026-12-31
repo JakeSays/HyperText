@@ -8,7 +8,8 @@ using HyperText.Css.Values;
 
 namespace HyperText.Css.Properties;
 
-// The properties of SVG shapes. Their lengths do not need a unit, as in the attributes with the same names.
+// The properties of SVG shapes. Their lengths do not need a unit, as in the attributes with the
+// same names.
 internal sealed partial class CssValueReader
 {
     private CssValue? ReadSvgLength()
@@ -40,7 +41,7 @@ internal sealed partial class CssValueReader
         return length;
     }
 
-    // An address can have a color for the case that the element does not exist.
+    // A URI can have a color for the case that the element does not exist.
     private CssValue? ReadSvgPaint()
     {
         if (ReadKeyword(CssValueKeyword.None, CssValueKeyword.ContextFill, CssValueKeyword.ContextStroke) is { } keyword)
@@ -48,8 +49,8 @@ internal sealed partial class CssValueReader
             return keyword;
         }
 
-        return ReadUrl() is { } address
-            ? CreateSpaceList(address, ReadKeyword(CssValueKeyword.None) ?? ReadColor())
+        return ReadUrl() is { } url
+            ? CreateSpaceList(url, ReadKeyword(CssValueKeyword.None) ?? ReadColor())
             : ReadColor();
     }
 

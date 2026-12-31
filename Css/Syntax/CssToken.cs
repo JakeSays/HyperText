@@ -35,7 +35,7 @@ internal readonly struct CssToken : IEquatable<CssToken>
     // Whether the text after "#" is a valid identifier, and not only the digits of a color.
     public bool IsId { get; }
 
-    // A name, a string, an address or the unit of a dimension. Escape sequences are already replaced.
+    // A name, a string, a URI or the unit of a dimension. Escape sequences are already replaced.
     public CssText Text { get; }
 
     public double Number => BitConverter.Int64BitsToDouble(_value);
@@ -178,7 +178,8 @@ internal readonly struct CssToken : IEquatable<CssToken>
         return output.ToString();
     }
 
-    // Appends the token in its shortest form. The result can differ from the source, for example in escape sequences.
+    // Appends the token in its shortest form. The result can differ from the source, for example in
+    // escape sequences.
     public void AppendTo(StringBuilder output)
     {
         switch (Kind)
@@ -252,7 +253,8 @@ internal readonly struct CssToken : IEquatable<CssToken>
         }
     }
 
-    // Whether these two tokens would become others if they followed each other directly. A comment between them helps.
+    // Whether these two tokens would become others if they followed each other directly. A comment
+    // between them helps.
     public bool NeedsSeparator(CssToken next)
     {
         if (Kind is CssTokenKind.Identifier)
@@ -356,7 +358,8 @@ internal readonly struct CssToken : IEquatable<CssToken>
             return;
         }
 
-        // The result must not be an integer, because the number could be valid at a different place then.
+        // The result must not be an integer, because the number could be valid at a different place
+        // then.
         var start = output.Length;
         CssNumberFormat.AppendShortest(output, Number);
         for (var i = start; i < output.Length; i++)

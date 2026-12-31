@@ -4,8 +4,8 @@ using System.Text;
 
 namespace HyperText.Parsing;
 
-// The opposite direction of an EncodingIndex: from a character to its position. A character can have several positions,
-// and usually the first one counts.
+// The opposite direction of an EncodingIndex: from a character to its position. A character can
+// have several positions, and usually the first one counts.
 internal sealed class EncodingPositions
 {
     private readonly Dictionary<Rune, int> _positions = [];

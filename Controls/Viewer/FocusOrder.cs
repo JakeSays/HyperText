@@ -12,13 +12,15 @@ using HyperText.Css;
 using HyperText.Dom;
 using HyperText.Dom.Elements;
 using HyperText.Layout.Boxes;
-using HyperText.Painting.ScrollMarks;
+using HyperText.Layout.ScrollMarks;
 using HyperText.Style;
 
 namespace HyperText.Controls.Viewer;
 
-// Finds all links and similar elements of a document in the order of the Tab key. This is the order of the document, except for elements with a number, for the items of boxes
-// with the property "reading-flow", and for scroll buttons and marks, which are before the element that scrolls: https://drafts.csswg.org/css-overflow-5/#focus-order
+// Finds all links and similar elements of a document in the order of the Tab key. This is the order
+// of the document, except for elements with a number, for the items of boxes with the property
+// "reading-flow", and for scroll buttons and marks, which are before the element that scrolls:
+// https://drafts.csswg.org/css-overflow-5/#focus-order
 internal sealed class FocusOrder
 {
     private readonly ElementPlaces _places;
@@ -29,7 +31,8 @@ internal sealed class FocusOrder
     // The groups of scroll marks, for each element that scrolls
     private readonly Dictionary<Element, ScrollMarkList> _groups = [];
 
-    // The elements that work like the content of a tab. The key only goes to the content of the current one, directly after its mark.
+    // The elements that work like the content of a tab. The key only goes to the content of the
+    // current one, directly after its mark.
     private readonly HashSet<Element> _tabs = [];
     private readonly InactiveTabs _inactiveTabs;
 
@@ -65,7 +68,8 @@ internal sealed class FocusOrder
         return _stops;
     }
 
-    // Whether the Tab key goes to an element. If a box that can scroll lacks a link, this is the only way to scroll the box with the keyboard.
+    // Whether the Tab key goes to an element. If a box that can scroll lacks a link, this is the
+    // only way to scroll the box with the keyboard.
     private bool IsStop(Element element)
     {
         return (_rules.IsStop(element) || (CanScroll(element) && !HasInnerStop(element)))
@@ -93,7 +97,8 @@ internal sealed class FocusOrder
         return false;
     }
 
-    // Finds the stops that share their numbers with the ones around a container. The numbers in a box with an order of its own do not have an effect outside of it.
+    // Finds the stops that share their numbers with the ones around a container. The numbers in a
+    // box with an order of its own do not have an effect outside of it.
     private void CollectContent(ContainerNode container, List<FocusStop> stops)
     {
         var node = container.FirstChild;
@@ -208,7 +213,8 @@ internal sealed class FocusOrder
         Add(stops);
     }
 
-    // Adds the content of a box with an order of its own. Boxes that are not items, such as absolute ones, follow at the end.
+    // Adds the content of a box with an order of its own. Boxes that are not items, such as
+    // absolute ones, follow at the end.
     private void AddItems(Element container, List<LayoutBox>? items)
     {
         if (!RuntimeHelpers.TryEnsureSufficientExecutionStack())
@@ -274,7 +280,8 @@ internal sealed class FocusOrder
         return (element.RenderingData as ElementStyle)?.Style;
     }
 
-    // Whether the property "reading-flow" has an effect. Each of its values only fits to some kinds of boxes.
+    // Whether the property "reading-flow" has an effect. Each of its values only fits to some kinds
+    // of boxes.
     private static bool HasOwnOrder(Element element)
     {
         if (FindStyle(element) is not { Rare.ReadingFlow: not CssValueKeyword.Normal and var flow } style)

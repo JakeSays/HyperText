@@ -16,7 +16,8 @@ using HyperText.Style.Pagination;
 
 namespace HyperText.Layout.Pagination;
 
-// Lays out the boxes in the margins of a page, for example with the number of the page. Everything here is in CSS pixels of the paper.
+// Lays out the boxes in the margins of a page, for example with the number of the page. Everything
+// here is in CSS pixels of the paper.
 internal sealed class PageMarginLayout
 {
     private const int BoxesPerEdge = 3;
@@ -87,7 +88,8 @@ internal sealed class PageMarginLayout
         return new PhysicalRect(new PhysicalOffset(left, top), new PhysicalSize(width, height));
     }
 
-    // Automatic margins share the free space. If there is none, the margin beside the edge of the paper changes.
+    // Automatic margins share the free space. If there is none, the margin beside the edge of the
+    // paper changes.
     private static void ResolveMargins(
         bool isStartAuto,
         bool isEndAuto,
@@ -294,7 +296,8 @@ internal sealed class PageMarginLayout
         var builder = new ConstraintSpaceBuilder(_page.Style, style, _tree, true) { AvailableSize = _direction.ToLogical(availableSize) };
         var space = builder.Build();
 
-        // Percentages of the margins relate to both sizes, but the box does not have to stay away from the edge of the paper here.
+        // Percentages of the margins relate to both sizes, but the box does not have to stay away
+        // from the edge of the paper here.
         space.PaperEdges = new PaperEdges(LogicalSides.None, LayoutUnit.Zero);
         var margins = BoxEdges.ComputeOwnMargins(space, style);
         if (isHorizontal == style.Direction.IsHorizontal)

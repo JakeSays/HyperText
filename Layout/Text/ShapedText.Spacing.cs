@@ -10,7 +10,8 @@ using HyperText.Layout.Geometry;
 
 namespace HyperText.Layout.Text;
 
-// The automatic space between ideographs and other letters. In contrast to the property "letter-spacing", it disappears at the end of a line.
+// The automatic space between ideographs and other letters. In contrast to the property
+// "letter-spacing", it disappears at the end of a line.
 internal sealed partial class ShapedText
 {
     // The characters with such a space before them, relative to the start
@@ -22,7 +23,8 @@ internal sealed partial class ShapedText
         return _spacedCharacters?.Contains(character - Start) is true;
     }
 
-    // Adds a space before each of the characters, which are in ascending order. The last one can be the end of the text.
+    // Adds a space before each of the characters, which are in ascending order. The last one can be
+    // the end of the text.
     public ShapedText AddAutomaticSpacing(List<int> characters, float spacing)
     {
         var size = (int)(spacing * AdvancePartsPerPixel);
@@ -32,7 +34,8 @@ internal sealed partial class ShapedText
         {
             if (character == Start)
             {
-                // The text before this one has the other direction. Behind it, the space would be at the wrong place.
+                // The text before this one has the other direction. Behind it, the space would be
+                // at the wrong place.
                 AddSpacingAtStart(runs, size);
                 continue;
             }
@@ -70,7 +73,8 @@ internal sealed partial class ShapedText
         return new ShapedText(start, end, IsRightToLeft, slice.Parts.SetItem(slice.Parts.Length - 1, part));
     }
 
-    // Goes to the next character if only the space of the given one does not fit before the position.
+    // Goes to the next character if only the space of the given one does not fit before the
+    // position.
     public int FindCharacterWithoutSpacing(int character, LayoutUnit position)
     {
         var spacing = _automaticSpacing / (float)AdvancePartsPerPixel;
@@ -105,7 +109,8 @@ internal sealed partial class ShapedText
         runs[0].Widen(last, spacing);
     }
 
-    // The glyph on the left side of the border before a character. In text from right to left, this is a glyph of the character itself.
+    // The glyph on the left side of the border before a character. In text from right to left, this
+    // is a glyph of the character itself.
     private GlyphPlace? FindGlyphBefore(int character)
     {
         GlyphPlace? previous = null;

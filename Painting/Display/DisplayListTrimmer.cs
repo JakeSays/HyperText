@@ -1,12 +1,12 @@
 using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Numerics;
-using HyperText.Painting.Geometry;
+using HyperText.Layout.Geometry;
 
 namespace HyperText.Painting.Display;
 
-// Leaves out everything that is completely outside of an area. A clip alone would only hide it: in a PDF file, somebody could still find and
-// copy the text of another page.
+// Leaves out everything that is completely outside of an area. A clip alone would only hide it: in
+// a PDF file, somebody could still find and copy the text of another page.
 internal static class DisplayListTrimmer
 {
     public static DisplayList Trim(DisplayList list, PaintRect area)

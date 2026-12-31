@@ -5,7 +5,8 @@ namespace HyperText.Controls.Tests.Viewer;
 
 public sealed class FormulaTests
 {
-    // A single letter looks like a slanted one of the alphabet for formulas, and the search still finds it.
+    // A single letter looks like a slanted one of the alphabet for formulas, and the search still
+    // finds it.
     [Theory]
     [InlineData("<math><mi>x</mi></math> x", "x", 2)]
     [InlineData("<math><mi>ab</mi></math>", "ab", 1)]

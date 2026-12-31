@@ -7,8 +7,9 @@ using HyperText.Layout.Boxes;
 
 namespace HyperText.Layout.Scrolling;
 
-// Prevents that scroll bars appear and disappear forever. After a new scroll bar has changed the room for the content of a box, the scroll bars of all boxes in it
-// stay the same during the next layout.
+// Prevents that scroll bars appear and disappear forever. After a new scroll bar has changed the
+// room for the content of a box, the scroll bars of all boxes in it stay the same during the next
+// layout.
 internal sealed class ScrollbarFreezer
 {
     private int _count;
@@ -17,7 +18,8 @@ internal sealed class ScrollbarFreezer
     private LayoutBox? _root;
     private Scrollbars _rootScrollbars;
 
-    // Starts the next layout of a box that already has some of its final scroll bars. The result tells whether the caller has to end it again.
+    // Starts the next layout of a box that already has some of its final scroll bars. The result is
+    // true if the caller has to end it again.
     public bool Start(LayoutBox root, Scrollbars finalScrollbars)
     {
         if (_count > 0 || finalScrollbars is Scrollbars.None)

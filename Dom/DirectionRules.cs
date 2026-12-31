@@ -1,11 +1,12 @@
 using System.Text;
-using HyperText.Dom.Addresses;
 using HyperText.Dom.Elements;
 using HyperText.Dom.Forms;
+using HyperText.Dom.Uris;
 
 namespace HyperText.Dom;
 
-// Finds the direction of a text from the "dir" attributes and, where they say "auto", from the text itself.
+// Finds the direction of a text from the "dir" attributes and, where they say "auto", from the text
+// itself.
 internal static class DirectionRules
 {
     private const string LeftToRight = "ltr";
@@ -81,7 +82,8 @@ internal static class DirectionRules
     {
         if (GetFieldText(element) is { } text)
         {
-            // An empty text does not have a direction, and other neutral ones are from left to right.
+            // An empty text does not have a direction, and other neutral ones are from left to
+            // right.
             return text is ""
                 ? null
                 : FindDirection(text) ?? false;
@@ -120,7 +122,8 @@ internal static class DirectionRules
         }
     }
 
-    // Looks at the text in the document order. Some elements have a direction of their own, so their text does not count.
+    // Looks at the text in the document order. Some elements have a direction of their own, so
+    // their text does not count.
     private static bool? FindContainedDirection(Node root, bool includesRoot)
     {
         var node = root;

@@ -15,11 +15,11 @@ public sealed class EditorStateTests
     [InlineData("<div>a<a href=\"x\">b<b>c[]</b>d</a></div>", "x", "bcd")]
     [InlineData("<div>a<a href=\"x\">b[c]</a></div>", "x", null)]
     [InlineData("<div>a[]<a href=\"x\">b</a></div>", null, null)]
-    public void ContainsLinkWithCaret(string markup, string? address, string? text)
+    public void ContainsLinkWithCaret(string markup, string? uri, string? text)
     {
         using var message = new EditedMessage(markup);
         var state = new EditorState(message.Editor).Text;
-        Assert.Equal(address, state.Link);
+        Assert.Equal(uri, state.Link);
         Assert.Equal(text, state.LinkText);
     }
 
@@ -132,12 +132,12 @@ public sealed class EditorStateTests
     [Theory]
     [InlineData("<div>[<img src=\"cid:x\" alt=\"y\" width=\"10\">]</div>", "cid:x", "y", 10.0, null)]
     [InlineData("<div>[<img src=\"z.png\" style=\"width: 50%; height: 3pt\">]</div>", "z.png", "", null, 4.0)]
-    public void ShowsImage(string markup, string address, string text, double? width, double? height)
+    public void ShowsImage(string markup, string uri, string text, double? width, double? height)
     {
         using var message = new EditedMessage(markup);
         var state = new EditorState(message.Editor).Image;
         Assert.NotNull(state);
-        Assert.Equal(address, state.Address);
+        Assert.Equal(uri, state.Uri);
         Assert.Equal(text, state.AlternativeText);
         Assert.Equal(width, state.Width);
         Assert.Equal(height, state.Height);
@@ -154,7 +154,8 @@ public sealed class EditorStateTests
         Assert.Null(state.Table);
     }
 
-    // The button of a toolbar is pressed right after the click, although a text with the format does not exist yet.
+    // The button of a toolbar is pressed right after the click, although a text with the format
+    // does not exist yet.
     [Fact]
     public void ShowsChosenFormat()
     {

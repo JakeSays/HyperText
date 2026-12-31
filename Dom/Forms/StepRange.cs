@@ -2,8 +2,9 @@ using System.Globalization;
 
 namespace HyperText.Dom.Forms;
 
-// The values that a field for numbers or dates allows: from a minimum to a maximum in steps of the same size. The class
-// calculates with decimal numbers, because a step such as 0.1 is not exact in binary form.
+// The values that a field for numbers or dates allows: from a minimum to a maximum in steps of the
+// same size. The class calculates with decimal numbers, because a step such as 0.1 is not exact in
+// binary form.
 internal sealed class StepRange
 {
     // A larger number is not converted, because a decimal cannot contain it.
@@ -44,7 +45,8 @@ internal sealed class StepRange
         return !(value < Minimum) && !(value > Maximum) && !IsStepMismatch(value);
     }
 
-    // The closest allowed value that is not below the number, or not above it if the search goes back. The result is null if there is none.
+    // The closest allowed value that is not below the number, or not above it if the search goes
+    // back. The result is null if there is none.
     public double? FindAllowed(double number, bool isForward)
     {
         var start = isForward
@@ -64,7 +66,8 @@ internal sealed class StepRange
             : result;
     }
 
-    // Moves a value by some steps, as the buttons of a number field do. The result is null if nothing changes.
+    // Moves a value by some steps, as the buttons of a number field do. The result is null if
+    // nothing changes.
     public double? Move(double value, int stepCount)
     {
         if (_step is not { } step || Convert(value) is not { } number || stepCount == 0)
@@ -117,8 +120,8 @@ internal sealed class StepRange
             : (double)result;
     }
 
-    // Finds the closest allowed value, for fields that never contain another one. Of two equally close values, the larger
-    // one counts.
+    // Finds the closest allowed value, for fields that never contain another one. Of two equally
+    // close values, the larger one counts.
     public double Snap(double value)
     {
         if (Minimum is { } low && Maximum is { } high && high < low)

@@ -4,15 +4,16 @@ using System.Text;
 
 namespace HyperText.Dom;
 
-// How HTML reads and writes the numbers in attributes. White space in front of a number and any text behind it do not
-// matter.
+// How HTML reads and writes the numbers in attributes. White space in front of a number and any
+// text behind it do not matter.
 internal static class NumberRules
 {
     // JavaScript uses an exponent for numbers outside of these limits.
     private const int MaximumPlainDigitCount = 21;
     private const int MinimumPlainPosition = -6;
 
-    // The result is null if the text does not start with a number. A number that is too large becomes the largest one.
+    // The result is null if the text does not start with a number. A number that is too large
+    // becomes the largest one.
     public static long? ParseInteger(string? text)
     {
         if (text is null)
@@ -93,8 +94,8 @@ internal static class NumberRules
             : null;
     }
 
-    // Whether the text is a number and nothing else. In contrast to the method above, a plus sign or a point at the end
-    // is not valid.
+    // Whether the text is a number and nothing else. In contrast to the method above, a plus sign
+    // or a point at the end is not valid.
     public static bool IsNumber(string text)
     {
         if (ParseNumber(text) is null || AsciiWhiteSpace.Contains(text[0]) || text[0] is '+')
@@ -182,7 +183,8 @@ internal static class NumberRules
         output.Append(CultureInfo.InvariantCulture, $"{exponent}");
     }
 
-    // Separates the shortest exact form of a number into its digits and the position of the decimal point among them.
+    // Separates the shortest exact form of a number into its digits and the position of the decimal
+    // point among them.
     private static void GetDigits(double number, out string digits, out int pointPosition)
     {
         var text = number.ToString("R", CultureInfo.InvariantCulture);

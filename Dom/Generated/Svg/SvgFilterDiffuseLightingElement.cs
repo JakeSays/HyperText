@@ -1,4 +1,5 @@
-// CodeGenerator produced this file from filter-effects.idl and ElementClasses.txt. Change them and run the tool again.
+// CodeGenerator produced this file from filter-effects.idl and ElementClasses.txt. Change them and
+// run the tool again.
 
 namespace HyperText.Dom.Svg;
 
@@ -13,7 +14,8 @@ public sealed partial class SvgFilterDiffuseLightingElement : SvgFilterPrimitive
     }
 
     /// <summary>
-    /// The number in the <c>surfaceScale</c> attribute. If this is missing or not valid, the value is <c>1</c>.
+    /// The number in the <c>surfaceScale</c> attribute. If this is missing or not valid, the value
+    /// is <c>1</c>.
     /// </summary>
     public double SurfaceScale
     {
@@ -22,7 +24,8 @@ public sealed partial class SvgFilterDiffuseLightingElement : SvgFilterPrimitive
     }
 
     /// <summary>
-    /// The number in the <c>diffuseConstant</c> attribute. If this is missing or not valid, the value is <c>1</c>.
+    /// The number in the <c>diffuseConstant</c> attribute. If this is missing or not valid, the
+    /// value is <c>1</c>.
     /// </summary>
     public double DiffuseConstant
     {
@@ -31,8 +34,8 @@ public sealed partial class SvgFilterDiffuseLightingElement : SvgFilterPrimitive
     }
 
     /// <summary>
-    /// The first number in the <c>kernelUnitLength</c> attribute. If this is missing or not valid, the value is
-    /// <c>0</c>.
+    /// The first number in the <c>kernelUnitLength</c> attribute. If this is missing or not valid,
+    /// the value is <c>0</c>.
     /// </summary>
     public double KernelUnitLengthX
     {
@@ -41,8 +44,8 @@ public sealed partial class SvgFilterDiffuseLightingElement : SvgFilterPrimitive
     }
 
     /// <summary>
-    /// The second number in the <c>kernelUnitLength</c> attribute. If this is missing or not valid, the value is
-    /// <c>0</c>.
+    /// The second number in the <c>kernelUnitLength</c> attribute. If this is missing or not valid,
+    /// the value is <c>0</c>.
     /// </summary>
     public double KernelUnitLengthY
     {

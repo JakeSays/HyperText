@@ -28,13 +28,15 @@ internal sealed class LineFragment : Fragment
     // Where the next line starts, or null if this is the last one.
     public LineContinuation? Next { get; }
 
-    // Whether the line only contains a box that continues from the page before. The text goes on in another line.
+    // Whether the line only contains a box that continues from the page before. The text goes on in
+    // another line.
     public bool IsInParallelFlow { get; }
 
     // The block that fills the whole line, if there is one.
     public LayoutResult? BlockInInline { get; }
 
-    // Whether the line only depends on its content and on the width of the block. A later layout can use it again then.
+    // Whether the line only depends on its content and on the width of the block. A later layout
+    // can use it again then.
     public bool IsIndependent { get; }
 
     // The largest possible number of items in the list of the block, including the line itself.

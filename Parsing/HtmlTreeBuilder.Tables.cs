@@ -31,8 +31,8 @@ using HyperText.Dom;
 
 namespace HyperText.Parsing;
 
-// The table modes: InTable, InCaption, InColumnGroup, InTableBody, InRow and InCell. They insert missing <tbody> and
-// <tr> elements, and move content that is not in a cell in front of the table.
+// The table modes: InTable, InCaption, InColumnGroup, InTableBody, InRow and InCell. They insert
+// missing <tbody> and <tr> elements, and move content that is not in a cell in front of the table.
 internal sealed partial class HtmlTreeBuilder
 {
     private static readonly TagActions<TableStartTagAction> TableStartTagActions = new TagActions<TableStartTagAction>()
@@ -248,8 +248,8 @@ internal sealed partial class HtmlTreeBuilder
         return type is not null && Ascii.EqualsIgnoreCase(type, "hidden");
     }
 
-    // The methods that close a part of the table return false if that part is not open. This only happens in fragments
-    // and templates.
+    // The methods that close a part of the table return false if that part is not open. This only
+    // happens in fragments and templates.
     private bool CloseTable()
     {
         if (!_openElements.IsInTableScope(HtmlTag.Table))

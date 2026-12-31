@@ -2,7 +2,9 @@ using System;
 
 namespace HyperText.Dom.Svg;
 
-/// <summary>A length in an attribute of SVG, for example <c>50%</c>. The default value is 0.</summary>
+/// <summary>
+/// A length in an attribute of SVG, for example <c>50%</c>. The default value is 0.
+/// </summary>
 public readonly struct SvgLength : IEquatable<SvgLength>
 {
     /// <summary>The number in front of the unit.</summary>
@@ -11,7 +13,9 @@ public readonly struct SvgLength : IEquatable<SvgLength>
     /// <summary>The unit.</summary>
     public LengthUnit Unit { get; }
 
-    /// <summary>The length in pixels, or null if it depends on the font or on the size of something else.</summary>
+    /// <summary>
+    /// The length in pixels, or null if it depends on the font or on the size of something else.
+    /// </summary>
     public double? Pixels => Number * LengthUnits.GetPixelCount(Unit);
 
     /// <summary>Creates a length.</summary>
@@ -59,7 +63,9 @@ public readonly struct SvgLength : IEquatable<SvgLength>
     }
 
     /// <summary>Reads a length from its text.</summary>
-    /// <param name="text">The text, such as <c>50%</c> or <c>1.5cm</c>. White space around it does not matter.</param>
+    /// <param name="text">
+    /// The text, such as <c>50%</c> or <c>1.5cm</c>. White space around it does not matter.
+    /// </param>
     /// <returns>The length, or null if the text is something else.</returns>
     public static SvgLength? Parse(string text)
     {
@@ -79,7 +85,8 @@ public readonly struct SvgLength : IEquatable<SvgLength>
     /// <summary>Calculates the same length in another unit.</summary>
     /// <param name="unit">The unit.</param>
     /// <returns>
-    /// The length, or null if any of the two units depends on the font or on the size of something else.
+    /// The length, or null if any of the two units depends on the font or on the size of something
+    /// else.
     /// </returns>
     public SvgLength? ConvertTo(LengthUnit unit)
     {

@@ -7,7 +7,8 @@ using System;
 
 namespace HyperText.Layout.Snapping;
 
-// Finds a position in an area that is larger than the visible part. The user can scroll freely inside of it, but smaller areas in it can be in the way.
+// Finds a position in an area that is larger than the visible part. The user can scroll freely
+// inside of it, but smaller areas in it can be in the way.
 internal sealed class CoveringSnapFinder
 {
     private readonly SnapCandidate _candidate;
@@ -25,7 +26,8 @@ internal sealed class CoveringSnapFinder
         _intendedPosition = intendedPosition;
     }
 
-    // The candidate is the usual position of the area. The result is null if the visible part does not fit anywhere.
+    // The candidate is the usual position of the area. The result is null if the visible part does
+    // not fit anywhere.
     public static SnapCandidate? Find(SnapContainer container, SnapCandidate candidate, bool isHorizontal, double intendedPosition)
     {
         var area = candidate.Area!;
@@ -79,7 +81,8 @@ internal sealed class CoveringSnapFinder
             : candidateAfter;
     }
 
-    // Removes another area from the free part, which becomes null if the other one is in the middle of the visible part.
+    // Removes another area from the free part, which becomes null if the other one is in the middle
+    // of the visible part.
     private static SnapRange? LimitBetween(SnapRange? between, SnapRange other, SnapRange visiblePart)
     {
         if (between is not { } range || other.Contains(visiblePart) || visiblePart.Contains(other))
@@ -106,7 +109,8 @@ internal sealed class CoveringSnapFinder
             return new SnapCandidate(_candidate, positions.Limit(_intendedPosition));
         }
 
-        // The visible part is too large. The user still has to be able to see the free part, so its edge counts.
+        // The visible part is too large. The user still has to be able to see the free part, so its
+        // edge counts.
         var areaPositions = new SnapRange(_area.Start - _port.Start, _area.End - _port.End);
         if (areaPositions.Length < 0)
         {

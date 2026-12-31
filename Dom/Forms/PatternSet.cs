@@ -5,7 +5,8 @@ using System.Text.RegularExpressions;
 
 namespace HyperText.Dom.Forms;
 
-// What the square brackets of a JavaScript pattern contain: characters and, in a few cases, whole words.
+// What the square brackets of a JavaScript pattern contain: characters and, in a few cases, whole
+// words.
 internal sealed class PatternSet
 {
     private readonly HashSet<string> _words = [];

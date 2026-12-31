@@ -3,8 +3,8 @@ using HyperText.Layout.Text;
 
 namespace HyperText.Layout.Inline;
 
-// The part of a text that differs from the text of an earlier layout. Everything before and after it has the same glyphs, elements and
-// boxes.
+// The part of a text that differs from the text of an earlier layout. Everything before and after
+// it has the same glyphs, elements and boxes.
 internal readonly struct ContentChange
 {
     // The first character that can be different

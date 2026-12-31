@@ -7,27 +7,33 @@ using System;
 
 namespace HyperText.Layout.Geometry;
 
-// Margins that touch each other and therefore become one: the largest positive one plus the smallest negative one.
+// Margins that touch each other and therefore become one: the largest positive one plus the
+// smallest negative one.
 internal struct MarginStrut : IEquatable<MarginStrut>
 {
     private LayoutUnit _positiveMargin;
     private LayoutUnit _negativeMargin;
 
-    // Margins of the default style sheet, which old documents ignore at the end of some boxes. These are always positive.
+    // Margins of the default style sheet, which old documents ignore at the end of some boxes.
+    // These are always positive.
     private LayoutUnit _quirkyMargin;
 
-    // Whether margins of the default style sheet do not count, because this is the start of such a box.
+    // Whether margins of the default style sheet do not count, because this is the start of such a
+    // box.
     public bool IsQuirkyContainerStart { get; set; }
 
-    // Whether all margins disappear, because this is the start of a page that the content did not demand.
+    // Whether all margins disappear, because this is the start of a page that the content did not
+    // demand.
     public bool DiscardsMargins { get; set; }
 
-    // Whether further margins do not count, because this is the start of a box with the property "margin-trim".
+    // Whether further margins do not count, because this is the start of a box with the property
+    // "margin-trim".
     public bool TrimsMargins { get; set; }
 
     public readonly LayoutUnit Sum => LayoutUnit.Max(_quirkyMargin, _positiveMargin) + _negativeMargin;
 
-    // The sum for the end of a box in an old document, where margins of the default style sheet do not count.
+    // The sum for the end of a box in an old document, where margins of the default style sheet do
+    // not count.
     public readonly LayoutUnit QuirkyContainerSum => _positiveMargin + _negativeMargin;
 
     public readonly bool IsEmpty => _positiveMargin.IsZero && _negativeMargin.IsZero && _quirkyMargin.IsZero;

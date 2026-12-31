@@ -26,7 +26,8 @@ internal sealed class InterfaceSet
         Dictionaries = dictionaries;
     }
 
-    // The files refer to some interfaces of other standards, which are not needed here. Those names stay unknown.
+    // The files refer to some interfaces of other standards, which are not needed here. Those names
+    // stay unknown.
     public static InterfaceSet Read(string directory)
     {
         var diagnostics = new DiagnosticBag();

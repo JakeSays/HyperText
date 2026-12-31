@@ -5,7 +5,8 @@ namespace HyperText.Dom;
 
 /// <summary>A live list of nodes: it always shows the current state of the tree.</summary>
 /// <remarks>
-/// A loop that adds or removes nodes changes the list at the same time. Copy the list first if this is not intended.
+/// A loop that adds or removes nodes changes the list at the same time. Copy the list first if this
+/// is not intended.
 /// </remarks>
 public class NodeList : IEnumerable<Node>
 {

@@ -1,11 +1,11 @@
 using System.Collections.Immutable;
 using System.Numerics;
-using HyperText.Painting.Geometry;
+using HyperText.Layout.Geometry;
 
 namespace HyperText.Painting.Filters;
 
-// A calculation with the pixels of a layer. The inputs are the results of other filters. All lengths are in the coordinates in
-// which the layer starts.
+// A calculation with the pixels of a layer. The inputs are the results of other filters. All
+// lengths are in the coordinates in which the layer starts.
 internal abstract class PaintFilter
 {
     // Far beyond every limit, but small enough that the sum of two weights still fits into its type
@@ -17,7 +17,8 @@ internal abstract class PaintFilter
     // The area of the result, or null if it does not have a limit.
     public PaintRect? Area { get; }
 
-    // How often filters are used in total. A short chain is enough for billions, if each filter uses the one before it twice.
+    // How often filters are used in total. A short chain is enough for billions, if each filter
+    // uses the one before it twice.
     public long Weight { get; }
 
     // The longest way from this filter to the layer
@@ -26,7 +27,8 @@ internal abstract class PaintFilter
     // Whether the result can be visible even if the layer is empty.
     public bool HasOwnContent { get; }
 
-    // The result can be limited to the places where the layer has pixels, even if one of the inputs is a drawing.
+    // The result can be limited to the places where the layer has pixels, even if one of the inputs
+    // is a drawing.
     protected PaintFilter(
         ImmutableArray<PaintFilter?> inputs,
         PaintRect? area,
@@ -49,7 +51,8 @@ internal abstract class PaintFilter
         }
     }
 
-    // The area where the result can be visible, if the pixels of the layer are only in the given one.
+    // The area where the result can be visible, if the pixels of the layer are only in the given
+    // one.
     public PaintRect FindBounds(PaintRect source)
     {
         const long MaximumMeasuredWeight = 100;

@@ -13,13 +13,15 @@ using HyperText.Layout.Geometry;
 
 namespace HyperText.Layout.Positions;
 
-// Finds the position in the document that is closest to a point, for example when the user selects text with the mouse.
+// Finds the position in the document that is closest to a point, for example when the user selects
+// text with the mouse.
 internal static class PositionFinder
 {
     // A point is a rectangle with the size of one pixel.
     public static readonly PhysicalSize Pixel = new(LayoutUnit.FromPixels(1), LayoutUnit.FromPixels(1));
 
-    // The point starts at the corner of the box. The result is null if the box does not contain any content of the document.
+    // The point starts at the corner of the box. The result is null if the box does not contain any
+    // content of the document.
     public static DomPosition? Find(BoxFragment box, PhysicalOffset point)
     {
         if (!RuntimeHelpers.TryEnsureSufficientExecutionStack())
@@ -132,7 +134,8 @@ internal static class PositionFinder
             && node.Source is not HorizontalRuleElement { FirstChild: null };
     }
 
-    // A box that is not in the document uses the content after it, or else before it, or else the element around it.
+    // A box that is not in the document uses the content after it, or else before it, or else the
+    // element around it.
     private static DomPosition? FindNearby(LayoutNode node)
     {
         var child = node;
@@ -171,7 +174,8 @@ internal static class PositionFinder
         return null;
     }
 
-    // Whether the content of a box consists of lines, or of blocks below each other. The items of a flexbox and the parts of a formula can be anywhere.
+    // Whether the content of a box consists of lines, or of blocks below each other. The items of a
+    // flexbox and the parts of a formula can be anywhere.
     private static bool HasStackedBlocks(LayoutNode node)
     {
         return node is LayoutBlock { Kind: not (LayoutBoxKind.Flex or LayoutBoxKind.Grid) } and not LayoutFormula { IsTextual: false };
@@ -241,7 +245,8 @@ internal static class PositionFinder
             : FindEnd(table.Node);
     }
 
-    // Blocks are below each other, so the first one that ends below the point counts, or else the last one.
+    // Blocks are below each other, so the first one that ends below the point counts, or else the
+    // last one.
     private static DomPosition? FindInBlocks(BoxFragment box, PhysicalOffset point)
     {
         var direction = box.Style.Direction;

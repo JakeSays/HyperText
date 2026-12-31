@@ -4,7 +4,8 @@ using HyperText.Css.Colors;
 
 namespace HyperText.Style.Environment;
 
-// The colors of the host for words such as "canvas". The defaults are those of Chromium, for a light and a dark page.
+// The colors of the host for words such as "canvas". The defaults are those of Chromium, for a
+// light and a dark page.
 internal sealed class SystemColors
 {
     public static readonly SystemColors Default = new();

@@ -9,11 +9,12 @@ using HyperText.Css.Syntax;
 
 namespace HyperText.Css.Math;
 
-// Creates the parts of a calculation in their simplest form. A result of null means that the types of the operands do not
-// fit together.
+// Creates the parts of a calculation in their simplest form. A result of null means that the types
+// of the operands do not fit together.
 internal static class CssMathBuilder
 {
-    // The argument of a trigonometric function is an angle or a number in radians. The functions compute with degrees.
+    // The argument of a trigonometric function is an angle or a number in radians. The functions
+    // compute with degrees.
     public static double ToDegrees(CssMathOperator mathOperator, CssMathNode operand, double number)
     {
         return mathOperator is CssMathOperator.Sine or CssMathOperator.Cosine or CssMathOperator.Tangent
@@ -226,7 +227,8 @@ internal static class CssMathBuilder
         return CssMathOperation.CreateFunction(CssMathOperator.Progress, CssMathCategory.Number, value, start, end);
     }
 
-    // The basis is the size of the content or a length. The calculation can contain the word "size" for it.
+    // The basis is the size of the content or a length. The calculation can contain the word "size"
+    // for it.
     public static CssMathNode? CreateCalculatedSize(CssMathNode basis, CssMathNode calculation)
     {
         return IsSize(basis.Category) && IsSize(calculation.Category) && !IsCalculatedSize(calculation)
@@ -239,7 +241,8 @@ internal static class CssMathBuilder
         return node is CssMathKeyword { Kind: CssMathKeywordKind.NoLimit };
     }
 
-    // Only a value itself can be a calculation with the size of the content, not a part of another calculation.
+    // Only a value itself can be a calculation with the size of the content, not a part of another
+    // calculation.
     public static bool IsCalculatedSize(CssMathNode node)
     {
         return node is CssMathOperation { Operator: CssMathOperator.CalculatedSize };
@@ -332,7 +335,8 @@ internal static class CssMathBuilder
             : CssMathOperation.CreateFunction(mathOperator, category, operands);
     }
 
-    // Turns "2 * (1em + 1px)" into "2em + 2px". This is only possible if the sum consists of two plain numbers.
+    // Turns "2 * (1em + 1px)" into "2em + 2px". This is only possible if the sum consists of two
+    // plain numbers.
     private static CssMathNode? Distribute(CssMathNode left, CssMathNode right, CssMathOperator mathOperator)
     {
         if (mathOperator is not (CssMathOperator.Multiply or CssMathOperator.Divide)

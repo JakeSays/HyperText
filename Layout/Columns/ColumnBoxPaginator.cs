@@ -37,8 +37,8 @@ internal sealed class ColumnBoxPaginator : AbsoluteBoxPaginator
         _hasPostponedBoxes |= column.HasPostponedBoxes;
     }
 
-    // Lays out the boxes before an element with "column-span: all", except for those whose container continues after it. The result is the place
-    // where the content continues.
+    // Lays out the boxes before an element with "column-span: all", except for those whose
+    // container continues after it. The result is the place where the content continues.
     public BlockBreakToken? FinishBeforeSpanner(BlockBreakToken? nextToken)
     {
         _nextToken = nextToken;
@@ -49,7 +49,8 @@ internal sealed class ColumnBoxPaginator : AbsoluteBoxPaginator
     // Lays out all boxes that are left.
     public void Finish(bool isComplete = true)
     {
-        // Looking for the containers of absolute boxes is only worth its time if there are such boxes.
+        // Looking for the containers of absolute boxes is only worth its time if there are such
+        // boxes.
         if (_hasPostponedBoxes)
         {
             for (var i = PageCount; i < _columns.Count; i++)
@@ -93,7 +94,8 @@ internal sealed class ColumnBoxPaginator : AbsoluteBoxPaginator
         _builder.OutOfFlowCandidates.Add(box.Convert(Direction, place.Fragment.Size).Propagate(offset, default));
     }
 
-    // The offset of a column. Only the distances between the columns count, so the size of the element does not matter.
+    // The offset of a column. Only the distances between the columns count, so the size of the
+    // element does not matter.
     private PhysicalOffset GetOffset(int page)
     {
         var column = _columns[page];

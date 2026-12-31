@@ -13,7 +13,8 @@ namespace HyperText.Controls.Tests.Accessibility;
 // Messages that try to block a screen reader
 public sealed class HostileTreeTests
 {
-    // Far more than the elements need, but far less than an algorithm that visits everything again on each level
+    // Far more than the elements need, but far less than an algorithm that visits everything again
+    // on each level
     private static readonly TimeSpan MaximumTime = TimeSpan.FromSeconds(10);
 
     [Theory]

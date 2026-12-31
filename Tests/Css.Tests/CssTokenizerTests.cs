@@ -187,7 +187,8 @@ public sealed class CssTokenizerTests
         Assert.Equal(expected, TokenLog.Read(source));
     }
 
-    // An attribute cannot contain half of a surrogate pair, so these cases are not in the list above.
+    // An attribute cannot contain half of a surrogate pair, so these cases are not in the list
+    // above.
     [Fact]
     public void ALoneSurrogateIsReplacedInANameButNotAlwaysInAString()
     {
@@ -234,7 +235,7 @@ public sealed class CssTokenizerTests
     [InlineData("url(\"foo.gif\"", "function(url) string(foo.gif)")]
     [InlineData("url(  'bar.gif'", "function(url) string(bar.gif)")]
     [InlineData("src(a)", "function(src) ident(a) )")]
-    public void AnUnquotedAddressIsOneToken(string source, string expected)
+    public void AnUnquotedUriIsOneToken(string source, string expected)
     {
         Assert.Equal(expected, TokenLog.Read(source));
     }

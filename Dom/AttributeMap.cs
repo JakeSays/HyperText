@@ -29,15 +29,17 @@ public sealed class AttributeMap : IEnumerable<AttributeNode>
     }
 
     /// <summary>Finds an attribute.</summary>
-    /// <param name="namespaceAddress">The address of the namespace, or null.</param>
+    /// <param name="namespaceUri">The URI of the namespace, or null.</param>
     /// <param name="localName">The unprefixed name.</param>
     /// <returns>The attribute, or null if the element lacks it.</returns>
-    public AttributeNode? FindWithNamespace(string? namespaceAddress, string localName)
+    public AttributeNode? FindWithNamespace(string? namespaceUri, string localName)
     {
-        return _element.GetAttributeNodeWithNamespace(namespaceAddress, localName);
+        return _element.GetAttributeNodeWithNamespace(namespaceUri, localName);
     }
 
-    /// <summary>Adds an attribute, in place of the one with the same name if there is one.</summary>
+    /// <summary>
+    /// Adds an attribute, in place of the one with the same name if there is one.
+    /// </summary>
     /// <param name="attribute">The attribute, which must not belong to another element.</param>
     /// <returns>The former attribute, or null.</returns>
     /// <exception cref="DomException">The attribute belongs to another element.</exception>
@@ -56,13 +58,13 @@ public sealed class AttributeMap : IEnumerable<AttributeNode>
     }
 
     /// <summary>Removes an attribute.</summary>
-    /// <param name="namespaceAddress">The address of the namespace, or null.</param>
+    /// <param name="namespaceUri">The URI of the namespace, or null.</param>
     /// <param name="localName">The unprefixed name.</param>
     /// <returns>The attribute.</returns>
     /// <exception cref="DomException">The element lacks the attribute.</exception>
-    public AttributeNode RemoveWithNamespace(string? namespaceAddress, string localName)
+    public AttributeNode RemoveWithNamespace(string? namespaceUri, string localName)
     {
-        return Remove(_element.GetAttributeNodeWithNamespace(namespaceAddress, localName));
+        return Remove(_element.GetAttributeNodeWithNamespace(namespaceUri, localName));
     }
 
     /// <summary>Lists the attributes. The element can change in the meantime.</summary>

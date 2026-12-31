@@ -7,7 +7,8 @@ using HyperText.Editing.Formats;
 
 namespace HyperText.Editing.Paragraphs;
 
-// Changes the side where the lines of the selected paragraphs start. An indented paragraph is indented on the other side after this.
+// Changes the side where the lines of the selected paragraphs start. An indented paragraph is
+// indented on the other side after this.
 internal sealed class DirectionCommand : ContentCommand
 {
     private const string PropertyName = "direction";
@@ -50,7 +51,8 @@ internal sealed class DirectionCommand : ContentCommand
         });
     }
 
-    // The outermost list with the paragraph, or null. A list around the table with the paragraph does not count.
+    // The outermost list with the paragraph, or null. A list around the table with the paragraph
+    // does not count.
     private static Element? FindOuterList(EditSession session, Paragraph paragraph)
     {
         Element? list = null;
@@ -109,7 +111,8 @@ internal sealed class DirectionCommand : ContentCommand
         }
     }
 
-    // An item or an inner list can have a direction of its own. The outer elements come first, because the inner ones inherit from them.
+    // An item or an inner list can have a direction of its own. The outer elements come first,
+    // because the inner ones inherit from them.
     private void ResetInnerElements(EditSession session, Paragraph paragraph, Element list)
     {
         var elements = new Stack<Element>();

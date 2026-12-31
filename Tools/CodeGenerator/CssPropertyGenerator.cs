@@ -4,7 +4,8 @@ using System.Linq;
 
 namespace HyperText.CodeGenerator;
 
-// Generates the enums and tables of the CSS keywords and properties, and the methods that choose how a value is read.
+// Generates the enums and tables of the CSS keywords and properties, and the methods that choose
+// how a value is read.
 internal sealed class CssPropertyGenerator
 {
     private const string OutputDirectory = "Css/Generated";
@@ -70,7 +71,7 @@ internal sealed class CssPropertyGenerator
         source.AppendLine($"public const int Count = {_table.Keywords.Count};");
         source.AppendLine($"public const int MaximumLength = {_table.Keywords.Keys.Max(name => name.Length)};");
         source.AppendEmptyLine();
-        source.AppendLine("// In the order of the enum.");
+        source.AppendComment("In the order of the enum.");
         source.AppendLine("private static readonly ImmutableArray<string> Texts =");
         source.AppendLine("[");
         source.Indent();
@@ -94,7 +95,7 @@ internal sealed class CssPropertyGenerator
         var source = CreateSource(_colorFile);
         source.AppendLine($"internal static class {ClassName}");
         source.OpenBlock();
-        source.AppendLine("// The bytes of the number are alpha, red, green and blue.");
+        source.AppendComment("The bytes of the number are alpha, red, green and blue.");
         source.AppendLine($"public static uint? Find({KeywordType} keyword)");
         source.OpenBlock();
         source.AppendLine("return keyword switch");
@@ -119,13 +120,13 @@ internal sealed class CssPropertyGenerator
     private GeneratedFile CreatePropertyEnum()
     {
         var source = CreateSource(CssPropertyTable.LonghandFile);
-        source.AppendLine("// The properties with a value of their own come first. The shorthands follow.");
+        source.AppendComment("The properties with a value of their own come first. The shorthands follow.");
         source.AppendLine($"internal enum {PropertyType} : ushort");
         source.OpenBlock();
-        source.AppendLine("// Every property whose name starts with \"--\".");
+        source.AppendComment("Every property whose name starts with \"--\".");
         source.AppendLine($"{CustomProperty},");
         source.AppendEmptyLine();
-        source.AppendLine("// Stands for almost all other properties, but only has the keywords that every property has.");
+        source.AppendComment("Stands for almost all other properties, but only has the keywords that every property has.");
         source.AppendLine($"{AllProperty},");
         source.AppendEmptyLine();
         foreach (var longhand in _table.Longhands)
@@ -163,7 +164,7 @@ internal sealed class CssPropertyGenerator
         AppendTable(source, TraitType, "Traits", [.. _table.Longhands.Select(CreateTraits)]);
         AppendTable(source, "string", "InitialTexts", [.. _table.Longhands.Select(longhand => $"\"{longhand.InitialText}\"")]);
         AppendTable(source, $"ImmutableArray<{PropertyType}>", "Longhands", [.. _table.Shorthands.Select(CreateLonghandList)]);
-        source.AppendLine("// A custom property does not have a name here.");
+        source.AppendComment("A custom property does not have a name here.");
         AppendGetter(source, "string GetName", "Names[(int)property]");
         source.AppendLine($"public static bool IsShorthand({PropertyType} {PropertyParameter})");
         source.OpenBlock();
@@ -181,7 +182,7 @@ internal sealed class CssPropertyGenerator
     {
         const string ClassName = "CssPropertyKeywords";
         var source = CreateSource(CssPropertyTable.LonghandFile, "System");
-        source.AppendLine("// The properties whose value is a single keyword.");
+        source.AppendComment("The properties whose value is a single keyword.");
         source.AppendLine($"internal static class {ClassName}");
         source.OpenBlock();
         source.AppendLine($"public static bool IsValid({PropertyType} {PropertyParameter}, {KeywordType} keyword)");
@@ -213,10 +214,10 @@ internal sealed class CssPropertyGenerator
         const string ClassName = "CssLogicalProperties";
         var longhands = _table.Longhands.Where(longhand => longhand.Place is not null).ToList();
         var source = CreateSource(CssPropertyTable.LonghandFile, "System", PropertyNamespace);
-        source.AppendLine("// Groups of properties for the sides of a box, such as \"margin-left\" and \"margin-inline-start\".");
+        source.AppendComment("Groups of properties for the sides of a box, such as \"margin-left\" and \"margin-inline-start\".");
         source.AppendLine($"internal static class {ClassName}");
         source.OpenBlock();
-        source.AppendLine("// The result is null if the property does not belong to such a group.");
+        source.AppendComment("The result is null if the property does not belong to such a group.");
         source.AppendLine($"public static {SideType}? FindSide({PropertyType} {PropertyParameter})");
         source.OpenBlock();
         source.AppendLine($"switch ({PropertyParameter})");
@@ -236,7 +237,7 @@ internal sealed class CssPropertyGenerator
         source.CloseBlock();
         source.CloseBlock();
         source.AppendEmptyLine();
-        source.AppendLine("// The property for another side of the same group.");
+        source.AppendComment("The property for another side of the same group.");
         source.AppendLine($"public static {PropertyType} GetProperty({PropertyType} {PropertyParameter}, {SideType} side)");
         source.OpenBlock();
         OpenPropertySwitch(source);
@@ -263,7 +264,8 @@ internal sealed class CssPropertyGenerator
         return CloseFile(source, ClassName);
     }
 
-    // The other part of the class contains the methods. A property that only has keywords does not need one.
+    // The other part of the class contains the methods. A property that only has keywords does not
+    // need one.
     private static GeneratedFile CreateReader(string className, string resultType, ILookup<string?, string> properties)
     {
         var source = resultType is ParsedValueType
@@ -303,7 +305,7 @@ internal sealed class CssPropertyGenerator
     private static SourceBuilder CreateSourceIn(string ownNamespace, string definitionFile, params string[] usedNamespaces)
     {
         var source = new SourceBuilder();
-        source.AppendLine($"// CodeGenerator produced this file from {definitionFile}. Change that file and run the tool again.");
+        source.AppendComment($"CodeGenerator produced this file from {definitionFile}. Change that file and run the tool again.");
         source.AppendEmptyLine();
         foreach (var name in usedNamespaces)
         {

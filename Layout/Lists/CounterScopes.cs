@@ -11,14 +11,16 @@ using HyperText.Style;
 
 namespace HyperText.Layout.Lists;
 
-// The numbers of all counters at the current place, while the tree builder goes through the document.
+// The numbers of all counters at the current place, while the tree builder goes through the
+// document.
 internal sealed class CounterScopes
 {
-    // The counters with the same name, from the outside to the inside. Null is the edge of an element with "contain: style".
+    // The counters with the same name, from the outside to the inside. Null is the edge of an
+    // element with "contain: style".
     private readonly Dictionary<string, List<ScopedCounter?>> _counters = new(StringComparer.Ordinal);
 
-    // Every element with a box calls this before its content. The step is the difference between items of the list, or null if
-    // the element does not have a marker.
+    // Every element with a box calls this before its content. The step is the difference between
+    // items of the list, or null if the element does not have a marker.
     public void Enter(CounterOrigin origin, ComputedStyle style, int? itemStep = null)
     {
         var changes = CounterChange.FindAll(style);
@@ -74,7 +76,8 @@ internal sealed class CounterScopes
         }
     }
 
-    // The numbers of all counters with the name, from the inside to the outside. There is always at least one.
+    // The numbers of all counters with the name, from the inside to the outside. There is always at
+    // least one.
     public List<int> FindNumbers(CounterOrigin origin, string name)
     {
         RemoveOld(origin, name);
@@ -144,7 +147,8 @@ internal sealed class CounterScopes
         RemoveOld(origin, CounterChange.ListItemName);
         if (itemStep is { } step)
         {
-            // Unlike the marker, the counter does not follow the attribute "value". Chrome has the same difference.
+            // Unlike the marker, the counter does not follow the attribute "value". Chrome has the
+            // same difference.
             Change(origin, CounterChange.ListItemName, step, false);
             return;
         }
@@ -211,7 +215,8 @@ internal sealed class CounterScopes
         }
     }
 
-    // At the end of an element, removes its counter if the following elements use the one of an element further outside.
+    // At the end of an element, removes its counter if the following elements use the one of an
+    // element further outside.
     private void RemoveIfHidden(CounterOrigin origin, string name)
     {
         if (!_counters.TryGetValue(name, out var counters) || counters is not [.., { } previous, { } last] || last.Origin != origin)

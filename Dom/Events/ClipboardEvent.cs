@@ -4,8 +4,8 @@ namespace HyperText.Dom.Events;
 public class ClipboardEvent : Event
 {
     /// <summary>
-    /// The content of the clipboard, or null. A listener of <c>copy</c> or <c>cut</c> that prevents the default action
-    /// can fill it with other content.
+    /// The content of the clipboard, or null. A listener of <c>copy</c> or <c>cut</c> that prevents
+    /// the default action can fill it with other content.
     /// </summary>
     public DataTransfer? ClipboardData { get; private set; }
 

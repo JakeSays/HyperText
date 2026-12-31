@@ -5,14 +5,16 @@
 
 using System.Numerics;
 using HyperText.Layout.Boxes;
+using HyperText.Layout.Geometry;
+using HyperText.Layout.Images;
 using HyperText.Painting.Backgrounds;
 using HyperText.Painting.Display;
-using HyperText.Painting.Geometry;
 using HyperText.Style;
 
 namespace HyperText.Painting.Images;
 
-// Two images on top of each other, both partly transparent. The amount is that of the second one, from 0 to 1.
+// Two images on top of each other, both partly transparent. The amount is that of the second one,
+// from 0 to 1.
 internal sealed class MixedImageFile : ImageFile
 {
     private readonly StyleImage _first;
@@ -33,23 +35,9 @@ internal sealed class MixedImageFile : ImageFile
         _limits = limits;
     }
 
-    // The size is between those of both images. A single color does not have any influence on it.
     public override ReplacedContent CreateContent(float density)
     {
-        if (_first.IsColor || _second.IsColor)
-        {
-            var other = _first.IsColor
-                ? _second
-                : _first;
-            return other.NaturalSize.Scale(1 / density, this);
-        }
-
-        var first = _first.NaturalSize;
-        var second = _second.NaturalSize;
-        var size = first.HasSameSize(second)
-            ? first
-            : ReplacedContent.Mix(first, second, _amount, this);
-        return size.Scale(1 / density, this);
+        return StyleImageRules.FindMixedSize(_first.NaturalSize, _first.IsColor, _second.NaturalSize, _second.IsColor, _amount, this).Scale(1 / density, this);
     }
 
     public override PaintImage? GetImage(Vector2 size, float zoom, bool isDark)

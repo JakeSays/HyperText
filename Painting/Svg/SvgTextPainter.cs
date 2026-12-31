@@ -8,7 +8,11 @@ using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Numerics;
 using HyperText.Css;
-using HyperText.Painting.Boxes;
+using HyperText.Fonts.Glyphs;
+using HyperText.Layout.Decorations;
+using HyperText.Layout.Styles;
+using HyperText.Layout.Svg;
+using HyperText.Layout.Text;
 using HyperText.Painting.Display;
 using HyperText.Painting.Effects;
 using HyperText.Painting.Text;
@@ -20,7 +24,7 @@ namespace HyperText.Painting.Svg;
 internal sealed class SvgTextPainter
 {
     private readonly DisplayListBuilder _list;
-    private readonly SvgScene _scene;
+    private readonly SvgPaintScene _scene;
     private readonly SvgFillFactory _fills;
     private readonly EffectPainter _effects;
 
@@ -34,7 +38,7 @@ internal sealed class SvgTextPainter
     // The colors for the current letters if they are selected, or null
     private SelectionStyle? _selection;
 
-    public SvgTextPainter(DisplayListBuilder list, SvgScene scene, SvgFillFactory fills, EffectPainter effects)
+    public SvgTextPainter(DisplayListBuilder list, SvgPaintScene scene, SvgFillFactory fills, EffectPainter effects)
     {
         _list = list;
         _scene = scene;
@@ -57,7 +61,8 @@ internal sealed class SvgTextPainter
         CloseSpans(0);
     }
 
-    // Draws the letters of a fragment with the colors for selected text. The current coordinates are those of their line.
+    // Draws the letters of a fragment with the colors for selected text. The current coordinates
+    // are those of their line.
     public void DrawSelected(SvgTextFragment fragment, SelectionStyle style)
     {
         if (Matrix3x2.Invert(fragment.FindLineTransform(out var origin), out var inverse))
@@ -68,7 +73,8 @@ internal sealed class SvgTextPainter
         }
     }
 
-    // Ends the effects of the elements that do not contain the next letters, and starts those that do.
+    // Ends the effects of the elements that do not contain the next letters, and starts those that
+    // do.
     private void OpenSpans(SvgTextSpan span, SvgPaintContext context)
     {
         var spans = new List<SvgTextSpan>();
@@ -130,11 +136,27 @@ internal sealed class SvgTextPainter
         }
         else
         {
-            var decorations = CreateDecorations(fragment, context, inverse, origin, fragment.DrawnLength, glyphs, baseline);
-            decorations?.DrawBehindText();
+            if (fragment.Span.ScaledStyle.Text.Decorations.IsEmpty)
+            {
+                DrawGlyphs(fragment, context, inverse, glyphs, baseline);
+                return;
+            }
+
+            var decorations = CreateDecorations(fragment, origin);
+            var painter = CreateDecorationPainter(fragment, decorations, context, inverse, baseline);
+            painter.DrawBehindText(decorations.Decorations, decorations.Boxes);
             DrawGlyphs(fragment, context, inverse, glyphs, baseline);
-            decorations?.DrawThroughText();
+            painter.DrawThroughText(decorations.Decorations, decorations.Boxes);
         }
+    }
+
+    private SvgTextDecorations CreateDecorations(SvgTextFragment fragment, Vector2 origin)
+    {
+        var span = fragment.Span;
+        var series = DecorationSeries.IsNecessary(span.ScaledStyle.Text.Decorations)
+            ? _series ??= DecorationSeries.Create(span.Text)
+            : null;
+        return new SvgTextDecorations(fragment, origin, series, _scene.Fonts);
     }
 
     private void DrawGlyphs(SvgTextFragment fragment, SvgPaintContext context, Matrix3x2 inverse, ImmutableArray<GlyphBlock> glyphs, Vector2 baseline)
@@ -153,7 +175,7 @@ internal sealed class SvgTextPainter
                     foreach (var block in glyphs)
                     {
                         var place = baseline + UprightGlyphs.FindShadowOffset(block.Pose, shadow.Offset);
-                        _list.Add(new GlyphStep(block, place, new SolidFill(shadow.Color), 1, paints[i].Stroke, shadow.Deviation, true));
+                        _list.Add(new GlyphStep(block, place, new SolidFill(shadow.PaintColor), 1, paints[i].Stroke, shadow.Deviation, true));
                     }
                 }
             }
@@ -166,30 +188,19 @@ internal sealed class SvgTextPainter
     }
 
     // The lines have the colors of the element that contains the property "text-decoration".
-    private SvgDecorationPainter? CreateDecorations(
+    private DecorationPainter CreateDecorationPainter(
         SvgTextFragment fragment,
+        SvgTextDecorations decorations,
         SvgPaintContext context,
         Matrix3x2 inverse,
-        Vector2 origin,
-        float width,
-        ImmutableArray<GlyphBlock> glyphs,
         Vector2 baseline)
     {
-        var span = fragment.Span;
-        if (span.ScaledStyle.Text.Decorations.IsEmpty)
-        {
-            return null;
-        }
-
-        var paints = FindPaints(span.FindDecorationNode(), span, context, inverse);
-        var series = DecorationSeries.IsNecessary(span.ScaledStyle.Text.Decorations)
-            ? _series ??= DecorationSeries.Create(span.Text)
-            : null;
-        return new SvgDecorationPainter(_list, series, fragment, _scene.Fonts, paints, origin, width, glyphs, baseline);
+        var paints = FindPaints(fragment.Span.FindDecorationNode(), fragment.Span, context, inverse);
+        return new DecorationPainter(_list, decorations.Placer, _scene.Fonts, [], fragment.Shape, baseline, decorations.Ascent, paints);
     }
 
-    // The colors for the letters and for the lines around them, in the order of drawing. The node can be another one than that of
-    // the text, but the order is always that of the text.
+    // The colors for the letters and for the lines around them, in the order of drawing. The node
+    // can be another one than that of the text, but the order is always that of the text.
     private List<SvgTextPaint> FindPaints(SvgNode node, SvgTextSpan span, SvgPaintContext context, Matrix3x2 inverse)
     {
         var paints = new List<SvgTextPaint>();

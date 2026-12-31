@@ -8,8 +8,8 @@ namespace HyperText.Layout.Boxes;
 // The pseudo-element "::first-letter"
 internal sealed partial class LayoutTreeBuilder
 {
-    // Puts the first letter of a block into an element of its own, after all other content of the block is complete. The text with the letter is
-    // cut into two objects.
+    // Puts the first letter of a block into an element of its own, after all other content of the
+    // block is complete. The text with the letter is cut into two objects.
     private void AddFirstLetter(Element element, ElementStyle elementStyle, LayoutBlock block)
     {
         var owner = block.PseudoElement;
@@ -31,7 +31,8 @@ internal sealed partial class LayoutTreeBuilder
         LayoutContainer letter;
         if (InitialLetter.Find(style) is { } initialLetter)
         {
-            // As in Chrome, the style of "::first-line" does not have an influence on the size in an inline block.
+            // As in Chrome, the style of "::first-line" does not have an influence on the size in
+            // an inline block.
             var paragraph = FindBlock(container);
             var paragraphStyle = paragraph.Style.Box.Display.IsInline
                 ? paragraph.Style
@@ -54,7 +55,8 @@ internal sealed partial class LayoutTreeBuilder
         container.Children.Insert(index, letter);
         block.HasFirstLetter = true;
 
-        // The elements around the letter depend on everything before them, so they must not be a part of the next tree.
+        // The elements around the letter depend on everything before them, so they must not be a
+        // part of the next tree.
         for (var node = container; node is not null && node != block; node = node.Parent)
         {
             if (node is { PseudoElement: null, Source.RenderingData: ElementStyle { LayoutData: { } data } })

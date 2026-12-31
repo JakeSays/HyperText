@@ -45,7 +45,8 @@ internal sealed partial class XmlMarkupReader
 
             if (_input.IsAtEnd)
             {
-                // Everything before the error stays, which includes the attributes that are complete.
+                // Everything before the error stays, which includes the attributes that are
+                // complete.
                 AddElement(name, false);
                 return FailAtEnd($"The tag '{name}' does not end.");
             }
@@ -157,8 +158,8 @@ internal sealed partial class XmlMarkupReader
         return true;
     }
 
-    // For example <?xml version="1.0" encoding="utf-8" standalone="yes"?>. The text is decoded already, so its encoding does
-    // not matter here.
+    // For example <?xml version="1.0" encoding="utf-8" standalone="yes"?>. The text is decoded
+    // already, so its encoding does not matter here.
     private bool ReadXmlDeclaration()
     {
         if (_input.Rest is not ['<', '?', 'x', 'm', 'l', ' ' or '\t' or '\n', ..])

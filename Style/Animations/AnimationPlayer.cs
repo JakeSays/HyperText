@@ -5,10 +5,12 @@
 
 namespace HyperText.Style.Animations;
 
-// Plays, pauses and reverses an animation. The rules are those of Web Animations. All times are in seconds.
+// Plays, pauses and reverses an animation. The rules are those of Web Animations. All times are in
+// seconds.
 internal sealed class AnimationPlayer
 {
-    // The time of the clock at which the animation was at its start, or will be there if it runs backward
+    // The time of the clock at which the animation was at its start, or will be there if it runs
+    // backward
     private double _startTime;
 
     // How far the animation was when it was paused, or null if it is running

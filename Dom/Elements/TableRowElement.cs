@@ -2,7 +2,9 @@ namespace HyperText.Dom.Elements;
 
 public sealed partial class TableRowElement
 {
-    /// <summary>The position among the rows of the table, or -1 for a row outside of a table.</summary>
+    /// <summary>
+    /// The position among the rows of the table, or -1 for a row outside of a table.
+    /// </summary>
     public int RowIndex
     {
         get
@@ -14,7 +16,9 @@ public sealed partial class TableRowElement
         }
     }
 
-    /// <summary>The position among the rows of the same section, or -1 for a row outside of a table.</summary>
+    /// <summary>
+    /// The position among the rows of the same section, or -1 for a row outside of a table.
+    /// </summary>
     public int SectionRowIndex => Parent switch
     {
         TableSectionElement section => FindIndex(section.Rows),
@@ -35,7 +39,9 @@ public sealed partial class TableRowElement
     }
 
     /// <summary>Removes a cell.</summary>
-    /// <param name="index">The position among the <see cref="Cells" />, or -1 for the last one, if there is any.</param>
+    /// <param name="index">
+    /// The position among the <see cref="Cells" />, or -1 for the last one, if there is any.
+    /// </param>
     /// <exception cref="DomException">The position is outside of the row.</exception>
     public void DeleteCell(int index)
     {

@@ -6,8 +6,8 @@ using System;
 
 namespace HyperText.Layout.Dictionaries;
 
-// Finds the words in a text that lacks spaces, one after the other. ICU divides the whole text at once, but this class only handles the part that a
-// caller needs.
+// Finds the words in a text that lacks spaces, one after the other. ICU divides the whole text at
+// once, but this class only handles the part that a caller needs.
 internal sealed class DictionaryWords : IWordFinder
 {
     // A word is good enough if two others can follow it.
@@ -18,11 +18,13 @@ internal sealed class DictionaryWords : IWordFinder
     private int _wordCount;
     private int _position;
 
-    // The script of the text at the position, and the end of the part with this script. It is null between such parts.
+    // The script of the text at the position, and the end of the part with this script. It is null
+    // between such parts.
     private DictionaryScript? _script;
     private int _scriptEnd;
 
-    // Whether the first part of the text can consist of a single short word, because another one precedes it.
+    // Whether the first part of the text can consist of a single short word, because another one
+    // precedes it.
     private bool _canStartShort;
 
     private DictionaryWords(int start, int end, bool canStartShort)
@@ -36,7 +38,8 @@ internal sealed class DictionaryWords : IWordFinder
         }
     }
 
-    // Returns null if the part of the text does not have characters of such a script. The start can be between two words of a longer part.
+    // Returns null if the part of the text does not have characters of such a script. The start can
+    // be between two words of a longer part.
     public static DictionaryWords? Create(ReadOnlySpan<char> text, int start, int end, bool canStartBetweenWords = false)
     {
         if (DictionaryScript.CanContainWords(text[start..end]))
@@ -100,7 +103,8 @@ internal sealed class DictionaryWords : IWordFinder
         return false;
     }
 
-    // The length of the word at the position. It can consist of a word of the dictionary and other characters.
+    // The length of the word at the position. It can consist of a word of the dictionary and other
+    // characters.
     private int FindWord(ReadOnlySpan<char> text, DictionaryScript script)
     {
         var word = GetCandidates(0);
@@ -167,7 +171,8 @@ internal sealed class DictionaryWords : IWordFinder
         while (word.MovePrevious());
     }
 
-    // If the dictionary does not contain a word at this place, the next characters belong to this word up to a place where another one probably starts.
+    // If the dictionary does not contain a word at this place, the next characters belong to this
+    // word up to a place where another one probably starts.
     private int AddUnknownCharacters(ReadOnlySpan<char> text, DictionaryScript script, int length)
     {
         var next = GetCandidates(0);

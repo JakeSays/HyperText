@@ -3,8 +3,8 @@ using System.Collections.Immutable;
 namespace HyperText.Dom.Events;
 
 /// <summary>
-/// The user changes a form field or an editable text. The event <c>beforeinput</c> comes before the change and can prevent
-/// it, and <c>input</c> comes after it.
+/// The user changes a form field or an editable text. The event <c>beforeinput</c> comes before the
+/// change and can prevent it, and <c>input</c> comes after it.
 /// </summary>
 public class InputEvent : UiEvent
 {
@@ -14,7 +14,9 @@ public class InputEvent : UiEvent
     /// <summary>Whether an input method is composing the text.</summary>
     public bool IsComposing { get; private set; }
 
-    /// <summary>The kind of change, such as <c>insertText</c> or <c>deleteContentBackward</c>.</summary>
+    /// <summary>
+    /// The kind of change, such as <c>insertText</c> or <c>deleteContentBackward</c>.
+    /// </summary>
     public string InputType { get; private set; } = "";
 
     /// <summary>The content that is pasted or dropped, or null.</summary>

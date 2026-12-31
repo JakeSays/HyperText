@@ -1,18 +1,25 @@
-// CodeGenerator produced this file from SVG.idl and ElementClasses.txt. Change them and run the tool again.
+// CodeGenerator produced this file from SVG.idl and ElementClasses.txt. Change them and run the
+// tool again.
 
 namespace HyperText.Dom.Svg;
 
 /// <summary>A rectangle, which can have round corners.</summary>
 public sealed partial class SvgRectangleElement : SvgGeometryElement
 {
-    /// <summary>The length in the <c>x</c> attribute. If this is missing or not valid, the value is <c>0</c>.</summary>
+    /// <summary>
+    /// The length in the <c>x</c> attribute. If this is missing or not valid, the value is
+    /// <c>0</c>.
+    /// </summary>
     public SvgLength X
     {
         get => GetLength("x", 0);
         set => SetText("x", value.ToString());
     }
 
-    /// <summary>The length in the <c>y</c> attribute. If this is missing or not valid, the value is <c>0</c>.</summary>
+    /// <summary>
+    /// The length in the <c>y</c> attribute. If this is missing or not valid, the value is
+    /// <c>0</c>.
+    /// </summary>
     public SvgLength Y
     {
         get => GetLength("y", 0);
@@ -20,7 +27,8 @@ public sealed partial class SvgRectangleElement : SvgGeometryElement
     }
 
     /// <summary>
-    /// The length in the <c>width</c> attribute. If this is missing or not valid, the value is <c>0</c>.
+    /// The length in the <c>width</c> attribute. If this is missing or not valid, the value is
+    /// <c>0</c>.
     /// </summary>
     public SvgLength Width
     {
@@ -29,7 +37,8 @@ public sealed partial class SvgRectangleElement : SvgGeometryElement
     }
 
     /// <summary>
-    /// The length in the <c>height</c> attribute. If this is missing or not valid, the value is <c>0</c>.
+    /// The length in the <c>height</c> attribute. If this is missing or not valid, the value is
+    /// <c>0</c>.
     /// </summary>
     public SvgLength Height
     {
@@ -38,7 +47,8 @@ public sealed partial class SvgRectangleElement : SvgGeometryElement
     }
 
     /// <summary>
-    /// The length in the <c>rx</c> attribute. If this is missing or not valid, the value is <c>0</c>.
+    /// The length in the <c>rx</c> attribute. If this is missing or not valid, the value is
+    /// <c>0</c>.
     /// </summary>
     public SvgLength RadiusX
     {
@@ -47,7 +57,8 @@ public sealed partial class SvgRectangleElement : SvgGeometryElement
     }
 
     /// <summary>
-    /// The length in the <c>ry</c> attribute. If this is missing or not valid, the value is <c>0</c>.
+    /// The length in the <c>ry</c> attribute. If this is missing or not valid, the value is
+    /// <c>0</c>.
     /// </summary>
     public SvgLength RadiusY
     {

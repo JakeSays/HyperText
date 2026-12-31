@@ -1,8 +1,10 @@
 using System;
+using HyperText.Layout.Images.Avif;
 
 namespace HyperText.Painting.Images.Avif;
 
-// Reads the color samples of a picture. If there are fewer of them than pixels, the results are mixtures of the closest ones.
+// Reads the color samples of a picture. If there are fewer of them than pixels, the results are
+// mixtures of the closest ones.
 internal sealed class ColorRows
 {
     // The number of bits in the samples of the most exact pictures
@@ -97,7 +99,8 @@ internal sealed class ColorRows
 
     private static void Mix(ushort[] near, ushort[] far, Span<ushort> target)
     {
-        // Like in Chrome, the last pixel of a row with an odd length only depends on its own sample.
+        // Like in Chrome, the last pixel of a row with an odd length only depends on its own
+        // sample.
         var last = target.Length - 1;
         for (var i = 0; i < target.Length; i++)
         {

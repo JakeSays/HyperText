@@ -1,4 +1,5 @@
-// CodeGenerator produced this file from SVG.idl and ElementClasses.txt. Change them and run the tool again.
+// CodeGenerator produced this file from SVG.idl and ElementClasses.txt. Change them and run the
+// tool again.
 
 using System.Collections.Immutable;
 
@@ -8,7 +9,8 @@ namespace HyperText.Dom.Svg;
 public abstract partial class SvgGraphicsElement : SvgElement
 {
     /// <summary>
-    /// The transformations in the <c>transform</c> attribute. If this is missing or not valid, the list is empty.
+    /// The transformations in the <c>transform</c> attribute. If this is missing or not valid, the
+    /// list is empty.
     /// </summary>
     public ImmutableArray<SvgTransform> Transforms
     {

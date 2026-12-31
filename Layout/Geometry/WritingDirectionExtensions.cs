@@ -8,12 +8,12 @@ internal static class WritingDirectionExtensions
 {
     extension(CssWritingDirection direction)
     {
-        // Whether the top of the letters is at the end of the block. This is the case if the lines run down, and the next line is
-        // on the right.
+        // Whether the top of the letters is at the end of the block. This is the case if the lines
+        // run down, and the next line is on the right.
         public bool HasFlippedLines => direction.WritingMode is CssValueKeyword.VerticalLr;
 
-        // The coordinates of a line. They start at the left end of the letters and at their top, whatever the direction of the
-        // text and of the block is.
+        // The coordinates of a line. They start at the left end of the letters and at their top,
+        // whatever the direction of the text and of the block is.
         public CssWritingDirection LineDirection => direction.HasFlippedLines
             ? new CssWritingDirection(CssValueKeyword.VerticalRl, false)
             : new CssWritingDirection(direction.WritingMode, false);

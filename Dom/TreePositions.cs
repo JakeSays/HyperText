@@ -9,7 +9,9 @@ public enum TreePositions
     /// <summary>Both are the same node.</summary>
     Same = 0,
 
-    /// <summary>The nodes are in different trees. Their order is arbitrary then, but stays the same.</summary>
+    /// <summary>
+    /// The nodes are in different trees. Their order is arbitrary then, but stays the same.
+    /// </summary>
     Disconnected = 1,
 
     /// <summary>The other node is earlier in document order.</summary>

@@ -4,8 +4,8 @@ using System.Collections.Generic;
 namespace HyperText.Dom.Svg;
 
 /// <summary>
-/// The value of a <c>preserveAspectRatio</c> attribute, for example <c>xMinYMin slice</c>. The default value places the whole
-/// image in the middle.
+/// The value of a <c>preserveAspectRatio</c> attribute, for example <c>xMinYMin slice</c>. The
+/// default value places the whole image in the middle.
 /// </summary>
 public readonly struct SvgAspectRatio : IEquatable<SvgAspectRatio>
 {
@@ -70,7 +70,9 @@ public readonly struct SvgAspectRatio : IEquatable<SvgAspectRatio>
     }
 
     /// <summary>Reads a value from its text.</summary>
-    /// <param name="text">The text, such as <c>xMinYMin slice</c>. Uppercase and lowercase letters are different.</param>
+    /// <param name="text">
+    /// The text, such as <c>xMinYMin slice</c>. Uppercase and lowercase letters are different.
+    /// </param>
     /// <returns>The value, or null if the text is something else.</returns>
     public static SvgAspectRatio? Parse(string text)
     {

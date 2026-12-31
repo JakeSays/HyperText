@@ -6,8 +6,8 @@ using Xunit;
 
 namespace HyperText.Editing.Tests.Commands;
 
-// The parser moves elements that are too deep, so commands must not create such ones. The selected place in each message has the level 5: the
-// root element, the body, the quotes, and the line.
+// The parser moves elements that are too deep, so commands must not create such ones. The selected
+// place in each message has the level 5: the root element, the body, the quotes, and the line.
 public sealed class NestingLimitTests
 {
     private const string Quotes = "<blockquote type=\"cite\"><blockquote type=\"cite\"><div>a[]</div></blockquote></blockquote>";

@@ -8,8 +8,9 @@ using HyperText.Layout.Inline;
 
 namespace HyperText.Layout.Ruby;
 
-// A piece of base text together with its annotation, as a part of a line. Both of them are lines of their own, and the wider one decides about
-// the width. See https://drafts.csswg.org/css-ruby/#ruby-layout.
+// A piece of base text together with its annotation, as a part of a line. Both of them are lines of
+// their own, and the wider one decides about the width. See
+// https://drafts.csswg.org/css-ruby/#ruby-layout.
 internal sealed class RubyColumn
 {
     public LineInfo BaseLine { get; }

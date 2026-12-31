@@ -8,10 +8,12 @@ namespace HyperText.Painting.Tests.Backgrounds;
 public sealed class GradientTests
 {
     [Theory]
-    // The missing part of a color comes from its neighbor, also if the space for the transition is another one.
+    // The missing part of a color comes from its neighbor, also if the space for the transition is
+    // another one.
     [InlineData("linear-gradient(90deg in srgb, rgb(none 255 none), yellow)", "linear-gradient(yellow, yellow)")]
     [InlineData("linear-gradient(90deg in oklch, oklch(0.8 0.1 none), oklch(0.8 0.1 90))", "linear-gradient(oklch(0.8 0.1 90), oklch(0.8 0.1 90))")]
-    // The word "none" is not possible in the old form of a color, so the usual space for the transition is that of the new forms.
+    // The word "none" is not possible in the old form of a color, so the usual space for the
+    // transition is that of the new forms.
     [InlineData("linear-gradient(90deg, rgb(none 255 0), red)", "linear-gradient(90deg in oklab, lime, red)")]
     // If the transition is outside of the circle, only one of its colors is visible.
     [InlineData("conic-gradient(blue 150%, red 150%)", "linear-gradient(blue, blue)")]
@@ -36,7 +38,8 @@ public sealed class GradientTests
         Assert.Equal("rrrrrbbbbb", page.DescribeRow(0, 10));
     }
 
-    // The part before the center of the circle still counts for the direction around the circle of hues.
+    // The part before the center of the circle still counts for the direction around the circle of
+    // hues.
     [Fact]
     public void GradientStartsBeforeCenter()
     {

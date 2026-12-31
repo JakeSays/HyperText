@@ -10,10 +10,11 @@ using Xunit;
 
 namespace HyperText.Painting.Tests.Images;
 
-// The frames for images that the host has not downloaded. The file of each image is 120 pixels wide and 60 pixels high.
+// The frames for images that the host has not downloaded. The file of each image is 120 pixels wide
+// and 60 pixels high.
 public sealed class ImagePlaceholderTests
 {
-    private const string Address = "https://a.example/b.svg";
+    private const string Uri = "https://a.example/b.svg";
     private const string Drawing =
         "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"120\" height=\"60\"><rect width=\"120\" height=\"60\" fill=\"red\"/></svg>";
 
@@ -38,10 +39,10 @@ public sealed class ImagePlaceholderTests
     [InlineData("<div style=\"position: relative\"><img id=a src=\"{0}\" width=120 height=60 style=\"position: absolute; right: 10px; bottom: 0\"></div>")]
     public void PlaceholderHasSizeOfImage(string markup)
     {
-        using var page = CreatePage("<p id=x>text</p>" + string.Format(null, markup, Address) + " and more <p id=y>text</p>");
+        using var page = CreatePage("<p id=x>text</p>" + string.Format(null, markup, Uri) + " and more <p id=y>text</p>");
         var before = DescribePlaces(page);
 
-        page.AddFile(Address, Drawing);
+        page.AddFile(Uri, Drawing);
         Assert.False(page.Images.FindContent(page.GetElement("a"))!.IsPostponed);
         Assert.Equal(before, DescribePlaces(page));
     }
@@ -64,7 +65,7 @@ public sealed class ImagePlaceholderTests
     [InlineData("width=1 height=1", false, false)]
     public void ContentFitsIntoTheFrame(string attributes, bool hasIcon, bool hasText)
     {
-        using var page = CreatePage($"<img id=a src=\"{Address}\" {attributes}>");
+        using var page = CreatePage($"<img id=a src=\"{Uri}\" {attributes}>");
         var image = Assert.IsType<LayoutReplaced>(page.Page.Text.FindBox(page.GetElement("a")));
         var children = image.LastResult!.Box.Children;
         var content = children.IsEmpty
@@ -89,14 +90,14 @@ public sealed class ImagePlaceholderTests
     [InlineData("width=20 height=20", true)]
     public void SmallImageNeedsName(string attributes, bool hasFrame)
     {
-        using var page = CreatePage($"<img src=\"{Address}\" {attributes} style=\"display: block\">");
+        using var page = CreatePage($"<img src=\"{Uri}\" {attributes} style=\"display: block\">");
         Assert.Equal(hasFrame, page.FindColor(2, 2) != "#ffffff");
     }
 
     [Fact]
     public void FrameIsVisibleOnEveryBackground()
     {
-        using var page = CreatePage($"<div style=\"background: black\"><img src=\"{Address}\" width=100 height=50></div><img src=\"{Address}\" width=100 height=50>");
+        using var page = CreatePage($"<div style=\"background: black\"><img src=\"{Uri}\" width=100 height=50></div><img src=\"{Uri}\" width=100 height=50>");
         Assert.Equal("#0d0d0d", page.FindColor(10, 10));
         Assert.Equal("#f2f2f2", page.FindColor(10, 60));
     }
@@ -105,21 +106,22 @@ public sealed class ImagePlaceholderTests
     [Fact]
     public void LongTextEndsBeforeTheFrame()
     {
-        using var page = CreatePage($"<img id=a src=\"{Address}\" width=100 height=40 alt=\"one two three four five six seven eight nine ten eleven twelve thirteen fourteen\">");
+        using var page = CreatePage($"<img id=a src=\"{Uri}\" width=100 height=40 alt=\"one two three four five six seven eight nine ten eleven twelve thirteen fourteen\">");
         var image = (LayoutReplaced)page.Page.Text.FindBox(page.GetElement("a"))!;
         var text = image.LastResult!.Box.Children[0].Fragment.Children.Single(static child => child.Fragment.Node is LayoutBlock);
         Assert.True(text.Fragment.Size.Height <= LayoutUnit.FromPixels(34));
         Assert.True(text.Offset.Left + text.Fragment.Size.Width <= LayoutUnit.FromPixels(97));
     }
 
-    // If the size is unknown, the frame is as large as its content, or the text is a part of the line.
+    // If the size is unknown, the frame is as large as its content, or the text is a part of the
+    // line.
     [Theory]
     [InlineData("width=200 alt=\"some words\"", 200)]
     [InlineData("alt=\"\"", 0)]
     [InlineData("style=\"display: block; width: 100%\"", 400)]
     public void UnknownSizeDependsOnText(string attributes, int width)
     {
-        using var page = CreatePage($"<img id=a src=\"{Address}\" {attributes}>");
+        using var page = CreatePage($"<img id=a src=\"{Uri}\" {attributes}>");
         var box = Assert.IsType<LayoutBlock>(page.Page.Text.FindBox(page.GetElement("a")));
         Assert.Equal(width, box.LastResult!.Box.Size.Width.ToInteger());
     }
@@ -128,7 +130,7 @@ public sealed class ImagePlaceholderTests
     [Fact]
     public void PlaceholderIsNoTargetOfItsOwn()
     {
-        using var page = CreatePage($"<img id=a src=\"{Address}\" width=120 height=60 alt=\"some words\">");
+        using var page = CreatePage($"<img id=a src=\"{Uri}\" width=120 height=60 alt=\"some words\">");
         Assert.IsType<LayoutReplaced>(PageHitTester.Find(page.Page, new Vector2(60, 30)).Node);
     }
 
@@ -136,7 +138,7 @@ public sealed class ImagePlaceholderTests
     [Fact]
     public void OnlyImagesHavePlaceholders()
     {
-        using var page = CreatePage($"<object id=a data=\"{Address}\" width=100 height=50><p id=b>text</p></object><div style=\"width: 20px; height: 20px; background: url({Address})\"></div>");
+        using var page = CreatePage($"<object id=a data=\"{Uri}\" width=100 height=50><p id=b>text</p></object><div style=\"width: 20px; height: 20px; background: url({Uri})\"></div>");
         Assert.NotNull(page.Page.Text.FindBox(page.GetElement("b")));
         Assert.Equal("#ffffff", page.FindColor(10, 40));
     }
@@ -146,7 +148,7 @@ public sealed class ImagePlaceholderTests
         var page = new DrawnPage(markup);
         page.Images.HasPlaceholders = true;
         page.Images.DequeueRequests();
-        page.Images.Postpone(Address);
+        page.Images.Postpone(Uri);
         page.UpdateFiles();
         return page;
     }

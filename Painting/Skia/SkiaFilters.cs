@@ -2,14 +2,15 @@ using System;
 using System.Collections.Generic;
 using System.Numerics;
 using HyperText.Dom.Svg;
+using HyperText.Layout.Geometry;
 using HyperText.Painting.Display;
 using HyperText.Painting.Filters;
-using HyperText.Painting.Geometry;
 using SkiaSharp;
 
 namespace HyperText.Painting.Skia;
 
-// Creates the filters of Skia. Filters that others share are only created once, so that Skia calculates them once.
+// Creates the filters of Skia. Filters that others share are only created once, so that Skia
+// calculates them once.
 internal sealed class SkiaFilters : IDisposable
 {
     private readonly Dictionary<PaintFilter, SKImageFilter?> _filters = [];

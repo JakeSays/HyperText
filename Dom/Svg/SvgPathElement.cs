@@ -8,13 +8,14 @@ public sealed partial class SvgPathElement
 {
     private const string PathAttribute = "d";
 
-    // Programs often look for many points of the same path. The measure belongs to the text next to it.
+    // Programs often look for many points of the same path. The measure belongs to the text next to
+    // it.
     private SvgPathMeasure? _measure;
     private string? _measuredText;
 
     /// <summary>
-    /// The commands in the <c>d</c> attribute up to the first error. A list that does not start with the command <c>M</c>
-    /// is not a path, and setting it removes the attribute.
+    /// The commands in the <c>d</c> attribute up to the first error. A list that does not start
+    /// with the command <c>M</c> is not a path, and setting it removes the attribute.
     /// </summary>
     public ImmutableArray<SvgPathSegment> PathData
     {
@@ -29,7 +30,9 @@ public sealed partial class SvgPathElement
     }
 
     /// <summary>Calculates a simple form of the same path.</summary>
-    /// <returns>A list that only contains the commands <c>M</c>, <c>L</c>, <c>C</c> and <c>Z</c>.</returns>
+    /// <returns>
+    /// A list that only contains the commands <c>M</c>, <c>L</c>, <c>C</c> and <c>Z</c>.
+    /// </returns>
     public ImmutableArray<SvgPathSegment> GetNormalizedPathData()
     {
         return SvgPathNormalizer.Normalize(PathData);
@@ -43,7 +46,9 @@ public sealed partial class SvgPathElement
     }
 
     /// <summary>Finds the point at a certain distance along the path.</summary>
-    /// <param name="distance">The distance from the start. A value outside of the path means one of its ends.</param>
+    /// <param name="distance">
+    /// The distance from the start. A value outside of the path means one of its ends.
+    /// </param>
     /// <returns>The point.</returns>
     /// <exception cref="DomException">The path is empty.</exception>
     public DomPoint GetPointAtLength(double distance)
@@ -56,8 +61,12 @@ public sealed partial class SvgPathElement
     }
 
     /// <summary>Finds the command at a certain distance along the path.</summary>
-    /// <param name="distance">The distance from the start. A value outside of the path means one of its ends.</param>
-    /// <returns>The command, or null if the path is empty. At the start, this is the first <c>M</c>.</returns>
+    /// <param name="distance">
+    /// The distance from the start. A value outside of the path means one of its ends.
+    /// </param>
+    /// <returns>
+    /// The command, or null if the path is empty. At the start, this is the first <c>M</c>.
+    /// </returns>
     public SvgPathSegment? GetPathSegmentAtLength(double distance)
     {
         RequireFinite(distance);

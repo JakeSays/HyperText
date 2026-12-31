@@ -17,7 +17,8 @@ internal sealed class TextMapBuilder
     // The current node, or null for characters that are not in the document
     private Node? _node;
 
-    // The start of each changed character in the node, or null if the text has the same length as the node
+    // The start of each changed character in the node, or null if the text has the same length as
+    // the node
     private int[]? _nodeOffsets;
 
     // The place in the node where the layout's part of it starts

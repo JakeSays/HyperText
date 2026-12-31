@@ -7,7 +7,8 @@ namespace HyperText.Layout.Positions;
 // Words and paragraphs
 internal sealed partial class PageText
 {
-    // Whether the first position is before the second one, or equal. Unknown positions count as equal.
+    // Whether the first position is before the second one, or equal. Unknown positions count as
+    // equal.
     public bool AreInOrder(DomPosition first, DomPosition second)
     {
         return FindPosition(first) is not { } start || FindPosition(second) is not { } end || start.CompareTo(end) <= 0;

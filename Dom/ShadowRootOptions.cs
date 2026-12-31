@@ -2,7 +2,9 @@ using HyperText.Dom.CustomElements;
 
 namespace HyperText.Dom;
 
-/// <summary>The properties of a <see cref="ShadowRoot" /> that are decided when it is created.</summary>
+/// <summary>
+/// The properties of a <see cref="ShadowRoot" /> that are decided when it is created.
+/// </summary>
 public sealed class ShadowRootOptions
 {
     /// <summary>Whether the page around the shadow tree is meant to have access to it.</summary>
@@ -11,7 +13,9 @@ public sealed class ShadowRootOptions
     /// <summary>How the children of the element find their slots.</summary>
     public SlotAssignmentMode SlotAssignment { get; }
 
-    /// <summary>Whether the first focusable part inside gets the focus when the element is clicked.</summary>
+    /// <summary>
+    /// Whether the first focusable part inside gets the focus when the element is clicked.
+    /// </summary>
     public bool DelegatesFocus { get; }
 
     /// <summary>Whether a copy of the element also gets a copy of the shadow tree.</summary>
@@ -21,25 +25,32 @@ public sealed class ShadowRootOptions
     public bool IsSerializable { get; }
 
     /// <summary>
-    /// The ID of the element inside that labels and other references to the shadow host mean, or null.
+    /// The ID of the element inside that labels and other references to the shadow host mean, or
+    /// null.
     /// </summary>
     public string? ReferenceTarget { get; }
 
     /// <summary>
-    /// The definitions of custom elements that belong only to this tree. Null means the ones of the document, or none at all
-    /// if a program chose that.
+    /// The definitions of custom elements that belong only to this tree. Null means the ones of the
+    /// document, or none at all if a program chose that.
     /// </summary>
     public CustomElementRegistry? CustomElementRegistry => Registry.Registry;
 
     internal RegistryAssignment Registry { get; }
 
     /// <summary>Creates the options.</summary>
-    /// <param name="mode">Whether the page around the shadow tree is meant to have access to it.</param>
+    /// <param name="mode">
+    /// Whether the page around the shadow tree is meant to have access to it.
+    /// </param>
     /// <param name="slotAssignment">How the children of the element find their slots.</param>
     /// <param name="delegatesFocus">Whether the first focusable part inside gets the focus.</param>
-    /// <param name="isClonable">Whether a copy of the element also gets a copy of the shadow tree.</param>
+    /// <param name="isClonable">
+    /// Whether a copy of the element also gets a copy of the shadow tree.
+    /// </param>
     /// <param name="isSerializable">Whether the shadow tree is part of the element's HTML.</param>
-    /// <param name="referenceTarget">The ID of the element inside that references to the host mean, or null.</param>
+    /// <param name="referenceTarget">
+    /// The ID of the element inside that references to the host mean, or null.
+    /// </param>
     public ShadowRootOptions(
         ShadowRootMode mode,
         SlotAssignmentMode slotAssignment = SlotAssignmentMode.ByName,
@@ -56,16 +67,25 @@ public sealed class ShadowRootOptions
         ReferenceTarget = referenceTarget;
     }
 
-    /// <summary>Creates the options for a shadow tree with its own definitions of custom elements.</summary>
-    /// <param name="mode">Whether the page around the shadow tree is meant to have access to it.</param>
+    /// <summary>
+    /// Creates the options for a shadow tree with its own definitions of custom elements.
+    /// </summary>
+    /// <param name="mode">
+    /// Whether the page around the shadow tree is meant to have access to it.
+    /// </param>
     /// <param name="customElementRegistry">
-    /// The definitions. Null means that the tree does not have any until <see cref="CustomElementRegistry.Initialize" />.
+    /// The definitions. Null means that the tree does not have any until
+    /// <see cref="CustomElementRegistry.Initialize" />.
     /// </param>
     /// <param name="slotAssignment">How the children of the element find their slots.</param>
     /// <param name="delegatesFocus">Whether the first focusable part inside gets the focus.</param>
-    /// <param name="isClonable">Whether a copy of the element also gets a copy of the shadow tree.</param>
+    /// <param name="isClonable">
+    /// Whether a copy of the element also gets a copy of the shadow tree.
+    /// </param>
     /// <param name="isSerializable">Whether the shadow tree is part of the element's HTML.</param>
-    /// <param name="referenceTarget">The ID of the element inside that references to the host mean, or null.</param>
+    /// <param name="referenceTarget">
+    /// The ID of the element inside that references to the host mean, or null.
+    /// </param>
     public ShadowRootOptions(
         ShadowRootMode mode,
         CustomElementRegistry? customElementRegistry,

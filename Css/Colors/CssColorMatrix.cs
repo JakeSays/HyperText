@@ -44,7 +44,8 @@ internal readonly struct CssColorMatrix
         return ConesToXyz.Multiply(CreateDiagonal(target / source).Multiply(XyzToCones));
     }
 
-    // Creates the matrix from a space with these primary colors. The coordinates are those of the CIE 1931 diagram.
+    // Creates the matrix from a space with these primary colors. The coordinates are those of the
+    // CIE 1931 diagram.
     public static CssColorMatrix CreateFromPrimaries(Vector2 red, Vector2 green, Vector2 blue, Vector2 white)
     {
         var primaries = new CssColorMatrix(

@@ -10,8 +10,9 @@ using HyperText.Style.Values;
 
 namespace HyperText.Layout.Boxes;
 
-// Stands for an image that the host has not downloaded: a frame with a small picture and the alternative text. If the message defines the size of the
-// image, the frame has the same size, so nothing moves when the image arrives.
+// Stands for an image that the host has not downloaded: a frame with a small picture and the
+// alternative text. If the message defines the size of the image, the frame has the same size, so
+// nothing moves when the image arrives.
 internal static class ImagePlaceholder
 {
     private const float IconSize = 16;
@@ -26,7 +27,8 @@ internal static class ImagePlaceholder
     // The same for an image with an alternative text, which is more than a decoration.
     private const float SmallestNamedSize = 8;
 
-    // Many programs send emoji as images, which are smaller than this and whose text is the character itself.
+    // Many programs send emoji as images, which are smaller than this and whose text is the
+    // character itself.
     private const float LargestEmojiSize = 48;
 
     // Creates the box for the image, whose tag contains the rest of the information.
@@ -47,7 +49,8 @@ internal static class ImagePlaceholder
             : MissingImage.Create(tree, image, style, tree.Images.PlaceholderIcon);
     }
 
-    // Creates the content for an image with this size. The result is null if the image is too small for it.
+    // Creates the content for an image with this size. The result is null if the image is too small
+    // for it.
     public static LayoutBlock? CreateContent(LayoutReplaced image, LogicalSize size)
     {
         var tree = image.Tree;
@@ -107,7 +110,8 @@ internal static class ImagePlaceholder
         return length.IsPixels || length.HasPercentage;
     }
 
-    // The box for an image with only a width or only a height. The rest of its size is that of the text until the file arrives.
+    // The box for an image with only a width or only a height. The rest of its size is that of the
+    // text until the file arrives.
     private static LayoutBlock CreateFrame(LayoutTree tree, Element image, ComputedStyle style, bool fillsWidth, bool fillsHeight)
     {
         var host = new LayoutBlock(tree, image, tree.Styles.CreateMissingImage(style, style.Box.Width, style.Box.Height, true));
@@ -129,7 +133,8 @@ internal static class ImagePlaceholder
         return !string.IsNullOrWhiteSpace(text) && StringInfo.GetNextTextElementLength(text) == text.Length;
     }
 
-    // Displays only a character. Its font becomes smaller if there is not enough place. The result is null if the text is not visible at all.
+    // Displays only a character. Its font becomes smaller if there is not enough place. The result
+    // is null if the text is not visible at all.
     private static LayoutBlock? CreateCharacter(LayoutReplaced image, string text, LogicalSize size)
     {
         var tree = image.Tree;
@@ -153,7 +158,8 @@ internal static class ImagePlaceholder
         return box;
     }
 
-    // The text with as many lines as there is place for. The result is null if a line or a word does not fit.
+    // The text with as many lines as there is place for. The result is null if a line or a word
+    // does not fit.
     private static LayoutBlock? CreateText(LayoutBlock box, string? text, LogicalSize size)
     {
         var lineHeight = box.Style.GetLineHeight(box.Tree.Fonts.GetMetrics(box.Style));

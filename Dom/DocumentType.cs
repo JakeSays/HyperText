@@ -1,9 +1,13 @@
 namespace HyperText.Dom;
 
-/// <summary>The doctype at the start of a document, which decides the <see cref="DocumentMode" />.</summary>
+/// <summary>
+/// The doctype at the start of a document, which decides the <see cref="DocumentMode" />.
+/// </summary>
 public sealed class DocumentType : Node
 {
-    /// <summary>The name after <c>&lt;!DOCTYPE</c>, which is "html" for every HTML document.</summary>
+    /// <summary>
+    /// The name after <c>&lt;!DOCTYPE</c>, which is "html" for every HTML document.
+    /// </summary>
     public string Name { get; }
 
     /// <summary>The public identifier, or an empty string if it is missing.</summary>

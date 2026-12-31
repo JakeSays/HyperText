@@ -18,7 +18,8 @@ using HyperText.Style.Values;
 
 namespace HyperText.Layout.Timelines;
 
-// Finds the current positions of the timelines that animations follow, such as "scroll()" and "view()".
+// Finds the current positions of the timelines that animations follow, such as "scroll()" and
+// "view()".
 internal sealed class TimelineMeasurer
 {
     private readonly LayoutTree _tree;
@@ -31,8 +32,8 @@ internal sealed class TimelineMeasurer
         _places = new NodePlaces(tree);
     }
 
-    // Tells the style engine about the positions after a layout. The result tells whether styles change because of them, and another layout is
-    // necessary.
+    // Passes the positions to the style engine after a layout. The result is true if styles change
+    // because of them, and another layout is necessary.
     public static bool Update(LayoutTree tree)
     {
         return tree.Engine.Animations.DependsOnLayout && tree.Engine.Animations.UpdateTimelines(new TimelineMeasurer(tree).Measure);
@@ -55,8 +56,8 @@ internal sealed class TimelineMeasurer
         return box.IsScrollContainer && box.Style.CanScroll(isHorizontal);
     }
 
-    // If nobody can scroll, the element is in the middle of the visible part. Animations at its entry are finished then, and those at its exit have not
-    // started.
+    // If nobody can scroll, the element is in the middle of the visible part. Animations at its
+    // entry are finished then, and those at its exit have not started.
     private static TimelineState CreateMiddleState(double size, double visibleSize)
     {
         // An empty element would not have an entry or an exit.
@@ -140,7 +141,8 @@ internal sealed class TimelineMeasurer
             : MeasureScroll(container, isHorizontal);
     }
 
-    // Whether the element stands for the window. In quirks mode, this is the body, unless it scrolls on its own.
+    // Whether the element stands for the window. In quirks mode, this is the body, unless it
+    // scrolls on its own.
     private bool IsWindow(StyleTarget target)
     {
         if (target.PseudoElement is not null)
@@ -154,7 +156,8 @@ internal sealed class TimelineMeasurer
             : target.Element == document.DocumentElement;
     }
 
-    // Finds the closest scroll container for a direction, or for any of the two. If there is none, the box of the window is the result.
+    // Finds the closest scroll container for a direction, or for any of the two. If there is none,
+    // the box of the window is the result.
     private LayoutBox FindContainer(LayoutNode start, bool? isHorizontal)
     {
         for (var node = ScrollContainers.FindContainingNode(start); node is not null; node = ScrollContainers.FindContainingNode(node))
@@ -265,13 +268,14 @@ internal sealed class TimelineMeasurer
             return state;
         }
 
-        // The place of the box contains the distances of the sticky boxes around it, but not its own one.
+        // The place of the box contains the distances of the sticky boxes around it, but not its
+        // own one.
         var placeBesideBox = FindStart(visiblePlace.Move(stickyDistance), isHorizontal) - axis.Distance;
         return StickyTimeline.Extend(state, axis, placeBesideBox.ToDouble(), size, visibleSize);
     }
 
-    // The closest sticky box around an element, which can be the element itself. The place becomes that from the layout, before any sticky or fixed box in the container
-    // has moved.
+    // The closest sticky box around an element, which can be the element itself. The place becomes
+    // that from the layout, before any sticky or fixed box in the container has moved.
     private StickyState? FindStickyBox(LayoutNode start, LayoutBox container, ref PhysicalRect place)
     {
         StickyState? result = null;
@@ -300,7 +304,8 @@ internal sealed class TimelineMeasurer
         return result;
     }
 
-    // The area inside of the borders and scroll bars of a scroll container, in the coordinates of the page. For the window, this is the visible part.
+    // The area inside of the borders and scroll bars of a scroll container, in the coordinates of
+    // the page. For the window, this is the visible part.
     private PhysicalRect FindVisibleArea(LayoutBox container)
     {
         if (container == _tree.Root)
@@ -333,7 +338,8 @@ internal sealed class TimelineMeasurer
             new PhysicalSize(LayoutUnit.Max(size.Width, visibleArea.Size.Width), LayoutUnit.Max(size.Height, visibleArea.Size.Height)));
     }
 
-    // Finds the scroll position, the last possible one, and the length of the visible part. Only the window can move so far.
+    // Finds the scroll position, the last possible one, and the length of the visible part. Only
+    // the window can move so far.
     private void MeasureContainer(LayoutBox container, bool isHorizontal, out double position, out double limit, out double visibleSize)
     {
         var visibleArea = FindVisibleArea(container);
@@ -361,7 +367,8 @@ internal sealed class TimelineMeasurer
             : distance;
     }
 
-    // The word "auto" stands for the padding that the author has chosen for scrolling to an element. The window has that of the root element.
+    // The word "auto" stands for the padding that the author has chosen for scrolling to an
+    // element. The window has that of the root element.
     private double FindInset(StyleLength inset, LayoutBox container, bool isHorizontal, bool isFarSide, double visibleSize)
     {
         if (inset.IsAuto)

@@ -6,14 +6,16 @@ using HyperText.Layout.Geometry;
 
 namespace HyperText.Layout.Scrolling;
 
-// The place of a box inside of a container, including the transforms between the two. The coordinates of the box start at the offset, and the matrix changes them into
-// those of the container afterward.
+// The place of a box inside of a container, including the transforms between the two. The
+// coordinates of the box start at the offset, and the matrix changes them into those of the
+// container afterward.
 internal readonly struct ContentPlace
 {
     private readonly PhysicalOffset _offset;
     private readonly Matrix4x4? _matrix;
 
-    // The place of the container itself in the coordinates of the result, which is zero for its own ones
+    // The place of the container itself in the coordinates of the result, which is zero for its own
+    // ones
     public ContentPlace(PhysicalOffset offset)
         : this(offset, null)
     {

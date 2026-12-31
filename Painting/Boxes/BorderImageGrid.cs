@@ -10,13 +10,13 @@ using HyperText.Css;
 using HyperText.Css.Values;
 using HyperText.Layout.Geometry;
 using HyperText.Layout.Styles;
-using HyperText.Painting.Geometry;
 using HyperText.Style;
 using HyperText.Style.Values;
 
 namespace HyperText.Painting.Boxes;
 
-// Cuts an image with two horizontal and two vertical lines, and finds the place of each of the nine parts: the corners, the sides and the middle.
+// Cuts an image with two horizontal and two vertical lines, and finds the place of each of the nine
+// parts: the corners, the sides and the middle.
 internal sealed class BorderImageGrid
 {
     private const int PieceCount = 9;
@@ -30,8 +30,8 @@ internal sealed class BorderImageGrid
     private readonly Edge _bottom;
     private readonly Edge _left;
 
-    // The size is that of the image in its own pixels, and the scale is the number of these for each CSS pixel. If a side is missing, the middle
-    // of the image is larger.
+    // The size is that of the image in its own pixels, and the scale is the number of these for
+    // each CSS pixel. If a side is missing, the middle of the image is larger.
     public BorderImageGrid(BorderImage image, Vector2 imageSize, Vector2 imageScale, ComputedStyle style, PaintRect area, BoxSides sides)
     {
         _image = image;
@@ -209,7 +209,8 @@ internal sealed class BorderImageGrid
             _image.RepeatY));
     }
 
-    // The middle has the same enlargement as the upper side and the left one, or as the opposite side if one of them is missing.
+    // The middle has the same enlargement as the upper side and the left one, or as the opposite
+    // side if one of them is missing.
     private Vector2 FindMiddleScale(PaintRect source, PaintRect area)
     {
         var horizontalEdge = _top.IsVisible

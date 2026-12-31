@@ -1,9 +1,10 @@
-using HyperText.Painting.Fonts;
+using HyperText.Fonts;
 using HyperText.Style.Environment;
 
 namespace HyperText.Painting.Images;
 
-// What the look of an SVG file depends on, besides its size. The page that contains the file has the same settings.
+// What the look of an SVG file depends on, besides its size. The page that contains the file has
+// the same settings.
 internal sealed class ImageFileSettings
 {
     public StyleEnvironment Environment { get; }

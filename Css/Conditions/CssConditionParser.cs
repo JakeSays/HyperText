@@ -9,16 +9,17 @@ using HyperText.Css.Syntax;
 
 namespace HyperText.Css.Conditions;
 
-// Reads the words "not", "and" and "or" with their parentheses. The derived classes read what is inside. A result of null
-// means that there is an error, and then the stream can be anywhere in the condition.
+// Reads the words "not", "and" and "or" with their parentheses. The derived classes read what is
+// inside. A result of null means that there is an error, and then the stream can be anywhere in the
+// condition.
 internal abstract class CssConditionParser
 {
     protected CssTokenStream Stream { get; }
 
     protected CssParserContext Context { get; }
 
-    // Set if something follows a valid test in the same function. Chromium does not treat that as an unknown condition, so the
-    // rule or the declaration is not valid.
+    // Set if something follows a valid test in the same function. Chromium does not treat that as
+    // an unknown condition, so the rule or the declaration is not valid.
     public bool HasFailed { get; protected set; }
 
     protected CssConditionParser(CssTokenStream stream, CssParserContext context)
@@ -52,14 +53,15 @@ internal abstract class CssConditionParser
             : first;
     }
 
-    // Reads the content of a pair of parentheses. If it is a larger condition again, the result is null.
+    // Reads the content of a pair of parentheses. If it is a larger condition again, the result is
+    // null.
     protected abstract CssCondition? ReadLeaf();
 
     // The next token is the start of a function.
     protected abstract CssCondition? ReadFunction();
 
-    // Skips everything up to the end of the block. The result is false if there is something that will never be valid in CSS,
-    // such as a broken string.
+    // Skips everything up to the end of the block. The result is false if there is something that
+    // will never be valid in CSS, such as a broken string.
     public static bool SkipAnyValue(CssTokenStream stream)
     {
         while (!stream.IsAtEnd)

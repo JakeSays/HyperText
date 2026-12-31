@@ -46,10 +46,12 @@ internal sealed partial class FlexLayoutAlgorithm
     // The gap between two lines together with the space that the alignment adds
     private LayoutUnit _usedLineGap;
 
-    // The lines with their items if the flexbox can break, or null. Then, the layout of each page follows after this one.
+    // The lines with their items if the flexbox can break, or null. Then, the layout of each page
+    // follows after this one.
     private List<FlexPartLine>? _partLines;
 
-    // The values of "break-before" and "break-after" between the lines, or null if the flexbox is not on paper
+    // The values of "break-before" and "break-after" between the lines, or null if the flexbox is
+    // not on paper
     private CssValueKeyword[]? _breakValues;
 
     // Whether the sizes of the items are wrong because of scroll bars that were not there before.
@@ -114,7 +116,8 @@ internal sealed partial class FlexLayoutAlgorithm
             : Layout();
     }
 
-    // Lays out the part of the flexbox on one page. If a break makes an item higher than its line, this starts again with a higher line.
+    // Lays out the part of the flexbox on one page. If a break makes an item higher than its line,
+    // this starts again with a higher line.
     private LayoutResult LayoutPart(BoxGeometry geometry, BreakInput input)
     {
         var previous = input.Token is { IsBreakInside: true, Data: FlexContinuation continuation }
@@ -172,7 +175,8 @@ internal sealed partial class FlexLayoutAlgorithm
         return blockSize;
     }
 
-    // The lines are in the order on the screen. The result is null if the document does not define an order for the reader.
+    // The lines are in the order on the screen. The result is null if the document does not define
+    // an order for the reader.
     private List<LayoutBox>? FindReadingItems(List<FlexLine> lines)
     {
         var flow = _style.Rare.ReadingFlow;
@@ -244,7 +248,8 @@ internal sealed partial class FlexLayoutAlgorithm
             : gap.ToLayoutUnit(percentageBase);
     }
 
-    // The room for the items along a line. For a column that lacks a height, this is the height of the content.
+    // The room for the items along a line. For a column that lacks a height, this is the height of
+    // the content.
     private LayoutUnit ComputeMainSize(LayoutUnit contentSize)
     {
         if (!_flex.IsColumn)
@@ -579,7 +584,8 @@ internal sealed partial class FlexLayoutAlgorithm
         }
     }
 
-    // The values of the items count for their whole line. In columns, only the first and the last items matter, for the flexbox itself.
+    // The values of the items count for their whole line. In columns, only the first and the last
+    // items matter, for the flexbox itself.
     private void AddBreakValues(LayoutResult result, int lineIndex, int itemIndex, int itemCount)
     {
         if (_breakValues is null)

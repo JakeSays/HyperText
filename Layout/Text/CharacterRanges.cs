@@ -6,7 +6,8 @@ using System.Reflection;
 
 namespace HyperText.Layout.Text;
 
-// A set of characters from a resource. Each line of the resource is the first and the last character of a range.
+// A set of characters from a resource. Each line of the resource is the first and the last
+// character of a range.
 internal sealed class CharacterRanges
 {
     private const char CommentMark = '#';

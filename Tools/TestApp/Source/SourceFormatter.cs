@@ -6,8 +6,8 @@ using HyperText.Parsing;
 
 namespace HyperText.TestApp.Source;
 
-// Puts each block of a source on a line of its own, with an indentation for its depth. Only white space changes, so mistakes in the markup
-// stay visible.
+// Puts each block of a source on a line of its own, with an indentation for its depth. Only white
+// space changes, so mistakes in the markup stay visible.
 internal sealed class SourceFormatter
 {
     private const string LineBreakName = "br";
@@ -39,11 +39,13 @@ internal sealed class SourceFormatter
     // The end tag that belongs to a start tag, and the other way around, or a negative number
     private readonly int[] _partners;
 
-    // The number of tokens before each one that are tags of blocks, and of those that lead to a new line
+    // The number of tokens before each one that are tags of blocks, and of those that lead to a new
+    // line
     private readonly int[] _blockCounts;
     private readonly int[] _lineCounts;
 
-    // The next token after the content of the current element with a style sheet, a script or preformatted text
+    // The next token after the content of the current element with a style sheet, a script or
+    // preformatted text
     private int _styleEnd;
     private int _scriptEnd;
     private int _unchangedEnd;
@@ -101,7 +103,8 @@ internal sealed class SourceFormatter
         }
     }
 
-    // Many end tags are missing in HTML, so a start tag only gets a partner if its end tag really follows.
+    // Many end tags are missing in HTML, so a start tag only gets a partner if its end tag really
+    // follows.
     private void FindPartners()
     {
         var openTags = new Stack<int>();
@@ -167,7 +170,8 @@ internal sealed class SourceFormatter
             : token.Name;
     }
 
-    // Whether the element of a start tag starts on a new line. A link around a table is a block, too.
+    // Whether the element of a start tag starts on a new line. A link around a table is a block,
+    // too.
     private bool IsBlock(int start)
     {
         var end = _partners[start];

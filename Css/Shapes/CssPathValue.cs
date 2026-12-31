@@ -43,8 +43,9 @@ internal sealed class CssPathValue : CssValue
         return this;
     }
 
-    // Creates the same shape in the form "shape()", which has the same commands. Its lengths contain the zoom, in contrast to the numbers of a path.
-    // The result is null if the path is empty.
+    // Creates the same shape in the form "shape()", which has the same commands. Its lengths
+    // contain the zoom, in contrast to the numbers of a path. The result is null if the path is
+    // empty.
     public CssShapeValue? ConvertToShape(double zoom)
     {
         if (_originalSegments.IsEmpty)

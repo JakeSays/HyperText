@@ -6,8 +6,8 @@ using HyperText.Dom.Geometry;
 
 namespace HyperText.Dom.Svg;
 
-// Reads and creates the values of attributes that do not have a type of their own. A single error makes the whole text
-// invalid, and the result is null then.
+// Reads and creates the values of attributes that do not have a type of their own. A single error
+// makes the whole text invalid, and the result is null then.
 internal static class SvgValues
 {
     private const int PercentsPerUnit = 100;
@@ -86,7 +86,8 @@ internal static class SvgValues
         return points.DrainToImmutable();
     }
 
-    // A space as the separator also stands for other white space. Between two commas, a word can be empty.
+    // A space as the separator also stands for other white space. Between two commas, a word can be
+    // empty.
     public static ImmutableArray<string> ParseWords(string text, char separator)
     {
         return separator is ' '
@@ -94,7 +95,8 @@ internal static class SvgValues
             : [.. text.Split(separator).Select(AsciiWhiteSpace.Trim)];
     }
 
-    // The width and the height of a view box must not be negative. In contrast to a list, it cannot end with a comma.
+    // The width and the height of a view box must not be negative. In contrast to a list, it cannot
+    // end with a comma.
     public static DomRectangle? ParseRectangle(string text)
     {
         return !AsciiWhiteSpace.Trim(text).EndsWith(',') && ParseNumbers(text) is [var x, var y, >= 0 and var width, >= 0 and var height]

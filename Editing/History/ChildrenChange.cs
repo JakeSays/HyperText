@@ -3,7 +3,8 @@ using HyperText.Dom;
 
 namespace HyperText.Editing.History;
 
-// New or removed children of a node. The change keeps the nodes themselves, so later changes of them stay possible.
+// New or removed children of a node. The change keeps the nodes themselves, so later changes of
+// them stay possible.
 internal sealed class ChildrenChange : EditChange
 {
     private const int OverheadSize = 120;

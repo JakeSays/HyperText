@@ -5,8 +5,8 @@ internal sealed class SubstitutedText
 {
     public string Text { get; }
 
-    // Whether a part of the text comes from an attribute. Such a text must not become a part of an address, because this would
-    // send the content of the document to a server.
+    // Whether a part of the text comes from an attribute. Such a text must not become a part of a
+    // URI, because this would send the content of the document to a server.
     public bool HasAttributeText { get; }
 
     public SubstitutedText(string text, bool hasAttributeText)

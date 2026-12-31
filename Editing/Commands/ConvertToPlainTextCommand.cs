@@ -11,7 +11,7 @@ internal sealed class ConvertToPlainTextCommand : ContentCommand
 {
     private readonly EditStepKind _kind;
 
-    // Texts and pictures that a person cannot see, although their style does not tell this
+    // Texts and pictures that a person cannot see, although their style does not show this
     private readonly HashSet<Node> _hiddenNodes;
 
     internal override bool IsAllowedInPlainText => true;

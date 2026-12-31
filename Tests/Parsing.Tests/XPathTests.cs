@@ -393,7 +393,8 @@ public sealed class XPathTests
         CheckError(DomErrorKind.Namespace, "//x:a");
         Assert.Throws<DomException>(() => XPathExpression.Parse("//x:a", _ => null));
 
-        // Each prefix is searched every time, and an empty address stands for elements outside of every namespace.
+        // Each prefix is searched every time, and an empty URI stands for elements outside of every
+        // namespace.
         var calls = new StringBuilder();
         var expression = XPathExpression.Parse("//x:a | //x:b | //y:*", prefix =>
         {
@@ -406,7 +407,8 @@ public sealed class XPathTests
         Assert.Equal("//x:a | //x:b | //y:*", expression.ToString());
     }
 
-    // From the Web Platform Tests, domxpath/text-html-attributes.html and domxpath/text-html-elements.html.
+    // From the Web Platform Tests, domxpath/text-html-attributes.html and
+    // domxpath/text-html-elements.html.
     [Theory]
     [InlineData("//div", "log b1")]
     [InlineData("//h:div", "log b1")]
@@ -532,7 +534,8 @@ public sealed class XPathTests
         Assert.Equal(3, XPathExpression.Parse("//c").FindNodes(document).Length);
     }
 
-    // A search with a condition on an attribute must not fill the memory with nodes for all attributes.
+    // A search with a condition on an attribute must not fill the memory with nodes for all
+    // attributes.
     [Fact]
     public void ConditionsDoNotCreateAttributeNodes()
     {
@@ -564,7 +567,8 @@ public sealed class XPathTests
         Assert.Equal(2 * Count, XPathExpression.Parse("//a[b]").FindNodes(document).Length);
         Assert.True(XPathExpression.Parse("//a = //b").Evaluate(document).ConvertToBoolean());
 
-        // The number of operators does not matter, but the number of parentheses inside of each other does.
+        // The number of operators does not matter, but the number of parentheses inside of each
+        // other does.
         var sum = string.Join('+', Enumerable.Repeat("1", Count));
         Assert.Equal(Count, XPathExpression.Parse(sum).Evaluate(document).ConvertToNumber());
         Assert.Equal(1, XPathExpression.Parse($"{new string('-', Count)}1").Evaluate(document).ConvertToNumber());
@@ -598,10 +602,10 @@ public sealed class XPathTests
             var document = test.Document.Implementation.CreateDocument(null, null);
             document.AppendChild(document.AdoptNode(tree));
             var node = Assert.Single(XPathExpression.Parse(expression, tree.LookupNamespace).FindNodes(tree));
-            var address = FindChild(expected, "namespace").TextContent is { Length: > 0 } text
+            var uri = FindChild(expected, "namespace").TextContent is { Length: > 0 } text
                 ? text
                 : null;
-            var elements = document.FindElementsByTagNameWithNamespace(address, FindChild(expected, "localname").TextContent!);
+            var elements = document.FindElementsByTagNameWithNamespace(uri, FindChild(expected, "localname").TextContent!);
             var index = int.Parse(FindChild(expected, "nth").TextContent!, CultureInfo.InvariantCulture);
             Assert.Same(elements[index], node);
             count++;
@@ -625,8 +629,8 @@ public sealed class XPathTests
         return prefix switch
         {
             "h" => Xhtml,
-            "s" => NamespaceAddresses.Svg,
-            "x" => NamespaceAddresses.XLink,
+            "s" => NamespaceUris.Svg,
+            "x" => NamespaceUris.XLink,
             _ => null,
         };
     }

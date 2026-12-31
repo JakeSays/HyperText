@@ -40,7 +40,8 @@ internal sealed class LineFragmentBuilder : FragmentBuilder
     // Whether the line only contains a box that continues from the page before.
     public bool IsInParallelFlow { get; set; }
 
-    // Whether the line has the full width of the block and only contains text and boxes that are a part of the text.
+    // Whether the line has the full width of the block and only contains text and boxes that are a
+    // part of the text.
     public bool IsIndependent { get; set; }
 
     public LayoutResult? BlockInInline { get; set; }

@@ -11,12 +11,14 @@ using HyperText.Layout.Geometry;
 
 namespace HyperText.Layout.Flexbox;
 
-// What a flexbox needs for its first page and to continue on the next one. The items keep the sizes from a layout that ignores pages.
+// What a flexbox needs for its first page and to continue on the next one. The items keep the sizes
+// from a layout that ignores pages.
 internal sealed class FlexContinuation
 {
     private readonly List<FlexPartLine> _lines;
 
-    // The values of "break-before" and "break-after" between the lines, starting before the first one. All columns together count as one line.
+    // The values of "break-before" and "break-after" between the lines, starting before the first
+    // one. All columns together count as one line.
     public ImmutableArray<CssValueKeyword> BreakValues { get; }
 
     // The absolute children whose place is not known yet

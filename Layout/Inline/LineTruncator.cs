@@ -28,7 +28,8 @@ internal sealed class LineTruncator
     private readonly LayoutUnit _availableWidth;
     private readonly LineMetrics _metrics;
 
-    // The text after the line, from the left to the right. A text with two directions consists of several parts.
+    // The text after the line, from the left to the right. A text with two directions consists of
+    // several parts.
     private readonly List<EllipsisPart> _parts = [];
 
     private readonly LayoutUnit _ellipsisWidth;
@@ -64,8 +65,9 @@ internal sealed class LineTruncator
         return GetScroller(block).HasClippedOverflow && style.HasEllipsis && !block.IsWindowScroller && !ContainsCaret(block);
     }
 
-    // The width is that of the line. The result can be larger, because the first letter always stays visible. The last argument is true for a line
-    // that the property "-webkit-line-clamp" limits, even if the line itself is not too long.
+    // The width is that of the line. The result can be larger, because the first letter always
+    // stays visible. The last argument is true for a line that the property "-webkit-line-clamp"
+    // limits, even if the line itself is not too long.
     public static LayoutUnit Truncate(
         LineInfo line,
         LayoutBlock block,
@@ -78,7 +80,8 @@ internal sealed class LineTruncator
         return new LineTruncator(line, block, fonts, children, boxes, isClamped).Truncate(width);
     }
 
-    // The content of a block with other blocks in it is in an anonymous one, which does not inherit this property.
+    // The content of a block with other blocks in it is in an anonymous one, which does not inherit
+    // this property.
     private static ComputedStyle GetStyle(LayoutBlock block)
     {
         if (block.IsAnonymousBlock && !block.IsColumnContent && block.Parent is LayoutBlock parent)
@@ -89,7 +92,8 @@ internal sealed class LineTruncator
         return block.ContentStyle;
     }
 
-    // The style of the box that cuts off the lines. The text of a "textarea" element is in a block of its own, but the element itself scrolls.
+    // The style of the box that cuts off the lines. The text of a "textarea" element is in a block
+    // of its own, but the element itself scrolls.
     private static ComputedStyle GetScroller(LayoutBlock block)
     {
         return block is { PseudoElement: CssPseudoElement.InnerElement, Source: TextAreaElement, Parent: LayoutBlock area }
@@ -187,7 +191,8 @@ internal sealed class LineTruncator
                 return AddEllipsis(child, width);
             }
 
-            // The complete text still counts for the size of the element, so it only becomes invisible.
+            // The complete text still counts for the size of the element, so it only becomes
+            // invisible.
             _children.Insert(index + 1, truncatedChild);
             _boxes.NotifyInserted(index + 1);
             child.IsHidden = true;
@@ -212,7 +217,8 @@ internal sealed class LineTruncator
     // Returns true if the ellipsis has to follow this child.
     private bool TruncateChild(LineChild child, bool isFirst, LayoutUnit width, out LineChild? truncatedChild)
     {
-        // The box of an empty element already exists now, but the ellipsis only follows text and images.
+        // The box of an empty element already exists now, but the ellipsis only follows text and
+        // images.
         truncatedChild = null;
         if (!child.HasInflowContent || child.Result?.Fragment is BoxFragment { IsInlineBox: true })
         {
@@ -226,7 +232,8 @@ internal sealed class LineTruncator
         var freeSpace = _availableWidth - offset;
         if (freeSpace <= LayoutUnit.Zero)
         {
-            // The padding of the block is visible too, so everything beyond the ellipsis has to disappear.
+            // The padding of the block is visible too, so everything beyond the ellipsis has to
+            // disappear.
             child.IsHidden = !isFirst;
             return false;
         }
@@ -247,7 +254,8 @@ internal sealed class LineTruncator
         return false;
     }
 
-    // The first letter of a line stays visible in every case. The result is null if nothing else fits.
+    // The first letter of a line stays visible in every case. The result is null if nothing else
+    // fits.
     private LineChild? FindVisiblePart(LineChild child, bool isFirst, LayoutUnit freeSpace)
     {
         if (child.Shape is not { } shape || (freeSpace <= LayoutUnit.Zero && !isFirst))

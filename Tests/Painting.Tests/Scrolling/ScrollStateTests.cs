@@ -6,14 +6,16 @@ using Xunit;
 
 namespace HyperText.Painting.Tests.Scrolling;
 
-// Conditions such as "@container scroll-state(stuck: top)". Most pages are those of the Web Platform Tests.
+// Conditions such as "@container scroll-state(stuck: top)". Most pages are those of the Web
+// Platform Tests.
 public sealed class ScrollStateTests
 {
     private static readonly string[] Edges = ["top", "right", "bottom", "left"];
     private static readonly string[] LogicalEdges = ["block-start", "block-end", "inline-start", "inline-end"];
     private static readonly string[] Axes = ["x", "y", "block", "inline"];
 
-    // Creates a page with an element "t" whose widths show which conditions are true. The style sheet of the page has to define the container around it.
+    // Creates a page with an element "t" whose widths show which conditions are true. The style
+    // sheet of the page has to define the container around it.
     private static DrawnPage CreatePage(string markup, string feature, string[] values)
     {
         var rules = string.Concat(values.Select((value, i) => $"@container scroll-state({feature}: {value}) {{ #t {{ --v{i}: 1px }} }}"));
@@ -90,7 +92,8 @@ public sealed class ScrollStateTests
         Assert.Equal(edges, FindMatches(page, Edges));
     }
 
-    // The root element stands for the window. The body does not scroll if its style applies to the window.
+    // The root element stands for the window. The body does not scroll if its style applies to the
+    // window.
     [Theory]
     [InlineData("html { container-type: scroll-state }", "bottom", "top bottom", "top")]
     [InlineData("body { container-type: scroll-state; overflow: scroll }", "", "", "")]
@@ -135,7 +138,8 @@ public sealed class ScrollStateTests
         Assert.Equal(axes, FindMatches(page, Axes));
     }
 
-    // The style makes the box at the edge so small that it is not there anymore. As in Chrome, each picture of the page only follows one change.
+    // The style makes the box at the edge so small that it is not there anymore. As in Chrome, each
+    // picture of the page only follows one change.
     [Fact]
     public void StyleOnlyChangesOncePerPicture()
     {

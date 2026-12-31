@@ -11,11 +11,12 @@ internal readonly struct InflowPosition
     // The margins after the last child. They can still collapse with those of the next one.
     public MarginStrut MarginStrut { get; }
 
-    // Whether the last child is empty, and the property "clear" moved the child or an empty one before it.
+    // Whether the last child is empty, and the property "clear" moved the child or an empty one
+    // before it.
     public bool HadSelfCollapsingClearance { get; }
 
-    // The free space at the end of the last line that annotations of the next line can use, or the height of the annotations below the last line
-    // as a negative number.
+    // The free space at the end of the last line that annotations of the next line can use, or the
+    // height of the annotations below the last line as a negative number.
     public LayoutUnit AnnotationSpace { get; }
 
     // The same space if the last child is a block, but never a negative number

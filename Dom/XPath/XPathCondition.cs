@@ -2,7 +2,8 @@ using System.Collections.Immutable;
 
 namespace HyperText.Dom.XPath;
 
-// Operands with "or" or "and" between them. The first one that decides the result ends the evaluation.
+// Operands with "or" or "and" between them. The first one that decides the result ends the
+// evaluation.
 internal sealed class XPathCondition : XPathOperation
 {
     public override XPathResultKind Kind => XPathResultKind.Boolean;

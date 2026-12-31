@@ -3,7 +3,8 @@ using HyperText.Dom;
 
 namespace HyperText.Style.Rules;
 
-// A function from an "@function" rule, and the tree of its style sheet. The names in the body of the function relate to this tree.
+// A function from an "@function" rule, and the tree of its style sheet. The names in the body of
+// the function relate to this tree.
 internal sealed class ScopedFunction
 {
     public CssFunctionRule Rule { get; }

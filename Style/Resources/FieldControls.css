@@ -6,8 +6,8 @@
  */
 
 /*
- * The small buttons in fields that the user works with. This style sheet only applies if the user can fill out forms, because the
- * buttons would not have any effect otherwise.
+ * The small buttons in fields that the user works with. This style sheet only applies if the user
+ * can fill out forms, because the buttons would not have any effect otherwise.
  */
 
 input[type=search i]:enabled:read-write:is(:focus, :hover)::-webkit-search-cancel-button {

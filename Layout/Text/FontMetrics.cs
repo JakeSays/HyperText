@@ -8,10 +8,12 @@ using HyperText.Style;
 
 namespace HyperText.Layout.Text;
 
-// The sizes of the first font of a style. The font provider rounds the ascent and the descent to whole pixels.
+// The sizes of the first font of a style. The font provider rounds the ascent and the descent to
+// whole pixels.
 internal sealed class FontMetrics
 {
-    // The upper and the lower part of a square with the size of the font. Most fonts are higher than this square.
+    // The upper and the lower part of a square with the size of the font. Most fonts are higher
+    // than this square.
     private readonly LineMetrics _square;
 
     public LayoutUnit Ascent { get; }
@@ -63,7 +65,7 @@ internal sealed class FontMetrics
         SpaceWidth = spaceWidth;
     }
 
-    // Whether both are for the same font in the same size, as far as the sizes can tell.
+    // Whether both are for the same font in the same size, as far as this is visible in the sizes.
     public bool IsEqual(FontMetrics other)
     {
         return this == other
@@ -75,8 +77,8 @@ internal sealed class FontMetrics
                 && AverageCharacterWidth == other.AverageCharacterWidth);
     }
 
-    // Replaces the upper or the lower limit by the one that the property "text-box-edge" selects. In lines that run down, the distances start in the
-    // middle of the font.
+    // Replaces the upper or the lower limit by the one that the property "text-box-edge" selects.
+    // In lines that run down, the distances start in the middle of the font.
     public LineMetrics TrimEdges(LineMetrics metrics, ComputedStyle style, bool trimsOver, bool trimsUnder)
     {
         var text = GetTextMetrics(style.HasCentralBaseline);
@@ -113,8 +115,9 @@ internal sealed class FontMetrics
         return metrics;
     }
 
-    // The distance that the upper left corner of an inline element moves because of the property "text-box-trim". It is at the upper or at the lower
-    // edge of the letters, depending on the direction of the lines.
+    // The distance that the upper left corner of an inline element moves because of the property
+    // "text-box-trim". It is at the upper or at the lower edge of the letters, depending on the
+    // direction of the lines.
     public LayoutUnit GetTrimmedDistance(ComputedStyle style)
     {
         var trims = style.TextBoxTrims;
@@ -139,7 +142,8 @@ internal sealed class FontMetrics
             : LayoutUnit.Zero;
     }
 
-    // The height of the characters alone. The space above and below them that most fonts contain does not count.
+    // The height of the characters alone. The space above and below them that most fonts contain
+    // does not count.
     public LineMetrics GetSquareMetrics(bool hasCentralBaseline)
     {
         return hasCentralBaseline
@@ -155,7 +159,8 @@ internal sealed class FontMetrics
             : new LineMetrics(Ascent, Descent);
     }
 
-    // The space above and below the baseline. A baseline in the middle, for vertical lines, is also on a whole pixel.
+    // The space above and below the baseline. A baseline in the middle, for vertical lines, is also
+    // on a whole pixel.
     public LineMetrics GetLineMetrics(bool hasCentralBaseline)
     {
         if (!hasCentralBaseline)

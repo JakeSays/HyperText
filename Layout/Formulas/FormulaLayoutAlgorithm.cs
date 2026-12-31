@@ -17,7 +17,8 @@ using HyperText.Style;
 
 namespace HyperText.Layout.Formulas;
 
-// The common steps for all arrangements in a formula. The rules are those of the standard "MathML Core". A formula always stays on one page.
+// The common steps for all arrangements in a formula. The rules are those of the standard "MathML
+// Core". A formula always stays on one page.
 internal abstract class FormulaLayoutAlgorithm
 {
     private readonly BoxStrut _borderPadding;
@@ -145,7 +146,8 @@ internal abstract class FormulaLayoutAlgorithm
         return part is LayoutFormula { CoreOperator.Operator: { IsStretchy: true, IsVertical: false } };
     }
 
-    // Lays out the text of the box as a single line. The result is null if the text needs several lines.
+    // Lays out the text of the box as a single line. The result is null if the text needs several
+    // lines.
     protected LayoutResult? LayoutSingleLine()
     {
         var builder = new ConstraintSpaceBuilder(Direction, false)
@@ -162,7 +164,8 @@ internal abstract class FormulaLayoutAlgorithm
             : null;
     }
 
-    // The absolute boxes in a formula start in its upper corner. This has to happen before the size is known.
+    // The absolute boxes in a formula start in its upper corner. This has to happen before the size
+    // is known.
     protected void AddAbsoluteBoxes()
     {
         foreach (var child in Box.Children)
@@ -180,7 +183,8 @@ internal abstract class FormulaLayoutAlgorithm
         return Edges.InlineStart + item.Margins.InlineStart + ((AvailableSize.Inline - item.OuterWidth) / 2);
     }
 
-    // The distances from the upper edge of the box are those of the baseline and of the lower edge, if the style does not define a height.
+    // The distances from the upper edge of the box are those of the baseline and of the lower edge,
+    // if the style does not define a height.
     protected void SetSize(LayoutUnit baseline, LayoutUnit intrinsicSize)
     {
         var inlineSize = Builder.InitialSize.Inline;

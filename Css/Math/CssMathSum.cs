@@ -2,7 +2,8 @@ using HyperText.Css.Syntax;
 
 namespace HyperText.Css.Math;
 
-// The result of a calculation that only adds and scales lengths and percentages. Most calculations in style sheets do that.
+// The result of a calculation that only adds and scales lengths and percentages. Most calculations
+// in style sheets do that.
 internal readonly struct CssMathSum
 {
     public double Pixels { get; }
@@ -15,7 +16,8 @@ internal readonly struct CssMathSum
         Percentage = percentage;
     }
 
-    // The result is null if the calculation contains something else. All relative units have to be computed before.
+    // The result is null if the calculation contains something else. All relative units have to be
+    // computed before.
     public static CssMathSum? Create(CssMathNode node)
     {
         switch (node)

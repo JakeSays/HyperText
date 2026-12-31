@@ -3,7 +3,8 @@ using System.Collections.Generic;
 
 namespace HyperText.CodeGenerator;
 
-// Reads the special properties of SVG. A line looks like "SVGFEConvolveMatrixElement.orderX | order first | 3".
+// Reads the special properties of SVG. A line looks like "SVGFEConvolveMatrixElement.orderX | order
+// first | 3".
 internal static class SvgMemberReader
 {
     private const int FieldCount = 3;

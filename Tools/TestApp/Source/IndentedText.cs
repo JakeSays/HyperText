@@ -114,7 +114,8 @@ internal sealed class IndentedText
         }
     }
 
-    // The white space that all lines have in common. The first one often starts in the middle of a line, so its own does not count.
+    // The white space that all lines have in common. The first one often starts in the middle of a
+    // line, so its own does not count.
     private static int FindIndentation(string[] lines)
     {
         var indentation = int.MaxValue;

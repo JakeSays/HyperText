@@ -4,7 +4,8 @@ using HyperText.Dom.Elements;
 
 namespace HyperText.Editing.Tables;
 
-// The places of all cells of a table according to the HTML Standard. A cell can cover several rows and columns.
+// The places of all cells of a table according to the HTML Standard. A cell can cover several rows
+// and columns.
 internal sealed class TableGrid
 {
     // The cell at each place. Some rows can be shorter than others.

@@ -8,7 +8,8 @@ using HyperText.Layout.Boxes;
 
 namespace HyperText.Layout.Fragmentation;
 
-// A good place for a break that the layout already went past. If the space ends at a worse one, the layout starts again and breaks here.
+// A good place for a break that the layout already went past. If the space ends at a worse one, the
+// layout starts again and breaks here.
 internal sealed class EarlyBreak
 {
     // The child that the break is before or in, or null for a break between lines
@@ -22,7 +23,8 @@ internal sealed class EarlyBreak
 
     public BreakAppeal Appeal { get; }
 
-    // The places in all columns of a flexbox, or null for everything else. Each column continues on its own.
+    // The places in all columns of a flexbox, or null for everything else. Each column continues on
+    // its own.
     public ImmutableArray<EarlyBreak?>? ColumnBreaks { get; }
 
     public bool IsLine => Box is null;

@@ -5,8 +5,8 @@ namespace HyperText.Parsing;
 
 /// <summary>Turns the bytes of an XML document into text.</summary>
 /// <remarks>
-/// Unlike for HTML, nothing is guessed: if every declaration is missing, the encoding is UTF-8. Invalid bytes become U+FFFD,
-/// as in browsers.
+/// Unlike for HTML, nothing is guessed: if every declaration is missing, the encoding is UTF-8.
+/// Invalid bytes become U+FFFD, as in browsers.
 /// </remarks>
 public static class XmlDecoder
 {
@@ -16,8 +16,9 @@ public static class XmlDecoder
     /// <summary>Finds the encoding of a document and decodes it.</summary>
     /// <param name="bytes">The content of the document.</param>
     /// <param name="charset">
-    /// The charset parameter of the content type, or null if it is missing. A byte order mark overrides it, and a label
-    /// that browsers do not know is ignored. Then the encoding comes from the XML declaration.
+    /// The charset parameter of the content type, or null if it is missing. A byte order mark
+    /// overrides it, and a label that browsers do not know is ignored. Then the encoding comes from
+    /// the XML declaration.
     /// </param>
     /// <returns>The text and the encoding.</returns>
     public static HtmlDecodeResult Decode(ReadOnlySpan<byte> bytes, string? charset)
@@ -34,7 +35,8 @@ public static class XmlDecoder
     {
         var length = Math.Min(bytes.Length, MaximumDeclarationLength);
 
-        // The declaration consists of ASCII characters, so any encoding that contains those is good enough to read it.
+        // The declaration consists of ASCII characters, so any encoding that contains those is good
+        // enough to read it.
         return XmlDeclarationReader.FindEncoding(Encoding.Latin1.GetString(bytes[..length]));
     }
 }

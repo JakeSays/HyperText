@@ -7,7 +7,8 @@ using HyperText.Style.Cascade;
 
 namespace HyperText.Style.Images;
 
-// The sizes of images that come from the "source" elements beside them. The first one that applies replaces both attributes of the image.
+// The sizes of images that come from the "source" elements beside them. The first one that applies
+// replaces both attributes of the image.
 internal sealed class PictureSizes
 {
     // The last choice for each image of a "picture"
@@ -51,7 +52,8 @@ internal sealed class PictureSizes
         return output.ToBlock();
     }
 
-    // Uses the settings of another window. The result consists of the images that change to another source.
+    // Uses the settings of another window. The result consists of the images that change to another
+    // source.
     public List<ImageElement> ChangeSelector(ImageSourceSelector selector)
     {
         _selector = selector;

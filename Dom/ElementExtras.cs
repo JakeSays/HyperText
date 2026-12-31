@@ -11,7 +11,8 @@ internal sealed class ElementExtras
 {
     public ShadowRoot? ShadowRoot { get; set; }
 
-    // The form that was open when the parser created this form field, if it is not the closest one around the field.
+    // The form that was open when the parser created this form field, if it is not the closest one
+    // around the field.
     public FormElement? ParserForm { get; set; }
 
     // The opposite direction: the fields that the parser connected with this form.

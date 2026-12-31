@@ -3,7 +3,7 @@ using HyperText.Css.Syntax;
 
 namespace HyperText.Css.Values;
 
-// How to request an address. The host decides whether it considers them.
+// How to request a URI. The host decides whether it considers them.
 internal sealed class CssUrlOptions
 {
     // The keyword "anonymous" or "use-credentials".

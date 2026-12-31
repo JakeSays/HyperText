@@ -5,7 +5,8 @@ using Xunit;
 
 namespace HyperText.Parsing.Tests;
 
-// The declarations inside of a doctype: entities, default values of attributes, and those that do not change the tree.
+// The declarations inside of a doctype: entities, default values of attributes, and those that do
+// not change the tree.
 public sealed class XmlDoctypeTests
 {
     private const string XhtmlDoctype = "<!DOCTYPE a PUBLIC \"-//W3C//DTD XHTML 1.0 Strict//EN\" \"\">";
@@ -163,12 +164,13 @@ public sealed class XmlDoctypeTests
         const string ExpectedTree = """
             | <{urn:2} b>
             """;
-        Assert.Equal("urn:1", root.Name.NamespaceAddress);
+        Assert.Equal("urn:1", root.Name.NamespaceUri);
         Assert.Equal("3", root.GetAttributeWithNamespace("urn:2", "q"));
         Assert.Equal(ExpectedTree, TreeLog.Describe(root));
     }
 
-    // Browsers know the entities of HTML for the doctypes of XHTML, because they do not load the files.
+    // Browsers know the entities of HTML for the doctypes of XHTML, because they do not load the
+    // files.
     [Theory]
     [InlineData(XhtmlDoctype, "&nbsp;&auml;&hearts;", "\u00A0\u00E4\u2665")]
     [InlineData(XhtmlDoctype, "&lt;&apos;", "<'")]

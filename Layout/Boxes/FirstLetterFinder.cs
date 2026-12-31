@@ -8,7 +8,8 @@ using HyperText.Layout.Text;
 
 namespace HyperText.Layout.Boxes;
 
-// Finds the text with the first letter of a block, for "::first-letter". See https://drafts.csswg.org/css-pseudo-4/#first-letter-pseudo.
+// Finds the text with the first letter of a block, for "::first-letter". See
+// https://drafts.csswg.org/css-pseudo-4/#first-letter-pseudo.
 internal struct FirstLetterFinder
 {
     private const char NoBreakSpace = '\u00A0';
@@ -16,7 +17,8 @@ internal struct FirstLetterFinder
 
     private LeadingPunctuation _state;
 
-    // The text with the letter. If the punctuation marks before the letter are in an earlier text, only that one counts, as in Chrome.
+    // The text with the letter. If the punctuation marks before the letter are in an earlier text,
+    // only that one counts, as in Chrome.
     private LayoutText? _text;
 
     // The number of characters that belong to the letter
@@ -39,8 +41,8 @@ internal struct FirstLetterFinder
             : null;
     }
 
-    // The block with the lines. The result is null if a table or the like is before them. An inner block can already have a first letter of its
-    // own. Then, the outer one does not get another.
+    // The block with the lines. The result is null if a table or the like is before them. An inner
+    // block can already have a first letter of its own. Then, the outer one does not get another.
     private static LayoutBlock? FindFirstLineBlock(LayoutBlock block)
     {
         var current = block;
@@ -62,7 +64,8 @@ internal struct FirstLetterFinder
             : current;
     }
 
-    // Whether the node is a line with nothing but the marker of a list item. The text of the item is in another block after it.
+    // Whether the node is a line with nothing but the marker of a list item. The text of the item
+    // is in another block after it.
     private static bool IsMarkerLine(LayoutNode node)
     {
         return node is LayoutBlock { IsAnonymousBlock: true, Children: [LayoutInline { PseudoElement: CssPseudoElement.Marker }] };

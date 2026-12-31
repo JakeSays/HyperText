@@ -10,7 +10,8 @@ using HyperText.Css.Values;
 
 namespace HyperText.Css.Tests;
 
-// Turns a style sheet into a compact text. A script can create the same text from the CSS Object Model of a browser.
+// Turns a style sheet into a compact text. A script can create the same text from the CSS Object
+// Model of a browser.
 internal sealed class StyleSheetText
 {
     private static readonly CssDescriptor[] CounterDescriptors =
@@ -107,10 +108,10 @@ internal sealed class StyleSheetText
             case CssImportRule import:
                 _output.Append(
                     CultureInfo.InvariantCulture,
-                    $"@import {import.Address.Address}|{import.Layer ?? "null"}|{import.Condition ?? "null"}|{import.Media};");
+                    $"@import {import.Url.Uri}|{import.Layer ?? "null"}|{import.Condition ?? "null"}|{import.Media};");
                 break;
             case CssNamespaceRule namespaceRule:
-                _output.Append(CultureInfo.InvariantCulture, $"@namespace {namespaceRule.Prefix}|{namespaceRule.Address};");
+                _output.Append(CultureInfo.InvariantCulture, $"@namespace {namespaceRule.Prefix}|{namespaceRule.Uri};");
                 break;
             case CssKeyframesRule keyframes:
                 AppendKeyframes(keyframes);

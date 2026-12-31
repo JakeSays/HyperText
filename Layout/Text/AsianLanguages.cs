@@ -22,7 +22,8 @@ internal static class AsianLanguages
             + "taml telu teng tfng tglg thaa thai tibt ugar vaii visp xpeo xsux yiii zxxx zyyy")
         .Split(' ')
         .ToFrozenSet(StringComparer.OrdinalIgnoreCase);
-    // The most specific part of the name decides, so parts are removed from the end until one of them is known.
+    // The most specific part of the name decides, so parts are removed from the end until one of
+    // them is known.
     public static AsianLanguage Find(string language)
     {
         var name = language.AsSpan();
@@ -57,7 +58,8 @@ internal static class AsianLanguages
         return AsianLanguage.None;
     }
 
-    // Whether a part of the name of a language is the code of a script with letters instead of ideographs.
+    // Whether a part of the name of a language is the code of a script with letters instead of
+    // ideographs.
     public static bool IsOtherScript(ReadOnlySpan<char> part)
     {
         return part.Length == ScriptLength && OtherScripts.GetAlternateLookup<ReadOnlySpan<char>>().Contains(part);

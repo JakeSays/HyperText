@@ -127,7 +127,8 @@ internal static class ReplacedSizes
 
         return new LogicalSize(inlineLimits.Clamp(naturalSize!.Value.Inline), blockLimits.Clamp(naturalSize.Value.Block));
 
-        // The height of the content. If there is a ratio, this is the height that fits to the width.
+        // The height of the content. If there is a ratio, this is the height that fits to the
+        // width.
         LayoutUnit MeasureBlockSize(ContentSizeKind kind)
         {
             if (ratio is null)
@@ -187,8 +188,8 @@ internal static class ReplacedSizes
         return box.Style.Direction.ToLogical(size);
     }
 
-    // The size of the content, including borders and paddings. A missing size results from the ratio. The result is null if
-    // there is only a ratio.
+    // The size of the content, including borders and paddings. A missing size results from the
+    // ratio. The result is null if there is only a ratio.
     private static LogicalSize? FindNaturalSize(LayoutReplaced box, BoxStrut borderPadding, bool isBorderBox, LogicalSize? ratio)
     {
         var inlineSize = box.NaturalInlineSize + borderPadding.InlineSum;
@@ -206,7 +207,8 @@ internal static class ReplacedSizes
             inlineSize = AspectRatioSizes.GetInlineSize(borderPadding, knownRatio, isBorderBox, knownBlockSize);
         }
 
-        // The ratio of the style can differ from that of the content, so the height always results from the width.
+        // The ratio of the style can differ from that of the content, so the height always results
+        // from the width.
         return inlineSize is { } knownInlineSize
             ? new LogicalSize(knownInlineSize, AspectRatioSizes.GetBlockSize(borderPadding, knownRatio, isBorderBox, knownInlineSize))
             : null;

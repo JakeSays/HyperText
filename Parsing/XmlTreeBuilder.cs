@@ -7,8 +7,8 @@ using HyperText.Dom.Elements;
 
 namespace HyperText.Parsing;
 
-// Creates the nodes of an XML document or fragment, and replaces prefixes by namespaces. The reader has checked everything
-// else already.
+// Creates the nodes of an XML document or fragment, and replaces prefixes by namespaces. The reader
+// has checked everything else already.
 internal sealed class XmlTreeBuilder
 {
     private const string DeclarationName = "xmlns";
@@ -37,7 +37,8 @@ internal sealed class XmlTreeBuilder
 
     public bool IsFragment => _root is DocumentFragment;
 
-    // The first problem with a namespace since the last call of the reader. It does not stop the parser.
+    // The first problem with a namespace since the last call of the reader. It does not stop the
+    // parser.
     public string? NamespaceError { get; private set; }
 
     // The tag that the next end tag has to match.
@@ -51,8 +52,8 @@ internal sealed class XmlTreeBuilder
         _parent = document;
     }
 
-    // The nodes will be inside of the context element, so its prefixes also count for them. The registry is for the outermost
-    // elements.
+    // The nodes will be inside of the context element, so its prefixes also count for them. The
+    // registry is for the outermost elements.
     public XmlTreeBuilder(DocumentFragment fragment, Element contextElement, RegistryAssignment registry)
     {
         _document = fragment.Document;
@@ -160,7 +161,8 @@ internal sealed class XmlTreeBuilder
         _parent.AppendChildUnchecked(node);
     }
 
-    // If the attribute is missing, the element uses the same definitions of custom elements as its parent.
+    // If the attribute is missing, the element uses the same definitions of custom elements as its
+    // parent.
     private void AssignRegistry(Element element)
     {
         if (element.HasAttribute(HtmlAttribute.Customelementregistry))
@@ -178,8 +180,8 @@ internal sealed class XmlTreeBuilder
         }
     }
 
-    // From the outermost element to the innermost one. The namespace of an element itself wins over an attribute that says
-    // something else.
+    // From the outermost element to the innermost one. The namespace of an element itself wins over
+    // an attribute that says something else.
     private void BindContext(Element contextElement)
     {
         var elements = new Stack<Element>();
@@ -201,14 +203,15 @@ internal sealed class XmlTreeBuilder
                 }
             }
 
-            if (element.Name.NamespaceAddress is { } address)
+            if (element.Name.NamespaceUri is { } uri)
             {
-                _namespaces.Bind(element.Name.Prefix ?? "", address);
+                _namespaces.Bind(element.Name.Prefix ?? "", uri);
             }
         }
     }
 
-    // A wrong declaration does not become an attribute, so that the tree can be expressed in XML again.
+    // A wrong declaration does not become an attribute, so that the tree can be expressed in XML
+    // again.
     private void BindDeclarations(List<XmlAttribute> attributes)
     {
         var hasErrors = false;
@@ -254,22 +257,22 @@ internal sealed class XmlTreeBuilder
             : null;
     }
 
-    private static string? FindDeclarationError(string prefix, string address)
+    private static string? FindDeclarationError(string prefix, string uri)
     {
         if (prefix is "")
         {
-            return address is NamespaceAddresses.Xml or NamespaceAddresses.Xmlns
-                ? $"The address '{address}' cannot be the default namespace."
+            return uri is NamespaceUris.Xml or NamespaceUris.Xmlns
+                ? $"The URI '{uri}' cannot be the default namespace."
                 : null;
         }
 
-        var isXml = address is NamespaceAddresses.Xml;
-        if (prefix is DeclarationName || address is NamespaceAddresses.Xmlns || isXml != prefix is XmlPrefix)
+        var isXml = uri is NamespaceUris.Xml;
+        if (prefix is DeclarationName || uri is NamespaceUris.Xmlns || isXml != prefix is XmlPrefix)
         {
-            return $"The prefix '{prefix}' cannot stand for the namespace '{address}'.";
+            return $"The prefix '{prefix}' cannot stand for the namespace '{uri}'.";
         }
 
-        return address is ""
+        return uri is ""
             ? $"The namespace of the prefix '{prefix}' is empty."
             : null;
     }
@@ -281,17 +284,17 @@ internal sealed class XmlTreeBuilder
             ReportNamespaceError($"The colon in the name '{tagName}' does not separate a prefix.");
         }
 
-        var address = _namespaces.FindAddress(prefix ?? "");
-        if (prefix is not null && string.IsNullOrEmpty(address))
+        var uri = _namespaces.FindUri(prefix ?? "");
+        if (prefix is not null && string.IsNullOrEmpty(uri))
         {
             ReportNamespaceError($"The prefix '{prefix}' of the element '{tagName}' does not have a namespace.");
             return QualifiedName.CreateUnchecked(null, tagName);
         }
 
-        var usedAddress = address is ""
+        var usedUri = uri is ""
             ? null
-            : address;
-        return QualifiedName.CreateUnchecked(usedAddress, prefix, localName);
+            : uri;
+        return QualifiedName.CreateUnchecked(usedUri, prefix, localName);
     }
 
     private AttributeSet CreateAttributes(List<XmlAttribute> attributes)
@@ -306,7 +309,7 @@ internal sealed class XmlTreeBuilder
         foreach (var attribute in attributes)
         {
             var name = GetAttributeName(attribute.Name);
-            if (name.NamespaceAddress is not null)
+            if (name.NamespaceUri is not null)
             {
                 // Two prefixes can stand for the same namespace.
                 knownNames ??= [];
@@ -328,7 +331,7 @@ internal sealed class XmlTreeBuilder
     {
         if (attributeName is DeclarationName)
         {
-            var declaration = QualifiedName.CreateUnchecked(NamespaceAddresses.Xmlns, DeclarationName);
+            var declaration = QualifiedName.CreateUnchecked(NamespaceUris.Xmlns, DeclarationName);
             return _document.GetAttributeName(declaration);
         }
 
@@ -342,20 +345,21 @@ internal sealed class XmlTreeBuilder
             return _document.GetAttributeName(attributeName);
         }
 
-        var address = prefix is DeclarationName
-            ? NamespaceAddresses.Xmlns
-            : _namespaces.FindAddress(prefix);
-        if (string.IsNullOrEmpty(address))
+        var uri = prefix is DeclarationName
+            ? NamespaceUris.Xmlns
+            : _namespaces.FindUri(prefix);
+        if (string.IsNullOrEmpty(uri))
         {
             ReportNamespaceError($"The prefix '{prefix}' of the attribute '{attributeName}' does not have a namespace.");
             return _document.GetAttributeName(attributeName);
         }
 
-        var name = QualifiedName.CreateUnchecked(address, prefix, localName);
+        var name = QualifiedName.CreateUnchecked(uri, prefix, localName);
         return _document.GetAttributeName(name);
     }
 
-    // The result is false if there is a colon that does not separate two names. The whole name is the local one then.
+    // The result is false if there is a colon that does not separate two names. The whole name is
+    // the local one then.
     private static bool SplitName(string name, out string? prefix, out string localName)
     {
         prefix = null;

@@ -3,7 +3,8 @@ using System.Collections.Generic;
 
 namespace HyperText.Dom;
 
-// Keeps one string for each different text in a document. Attribute values and white space repeat a lot in email.
+// Keeps one string for each different text in a document. Attribute values and white space repeat a
+// lot in email.
 internal sealed class SharedStrings
 {
     // A longer text is rarely repeated, and hashing it costs more than sharing saves.

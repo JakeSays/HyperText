@@ -8,8 +8,8 @@ using HyperText.Css.Values;
 
 namespace HyperText.Css.Colors;
 
-// Computes color functions for an element. Most colors are known then. The others contain the word "currentcolor", and depend
-// on the color of the text.
+// Computes color functions for an element. Most colors are known then. The others contain the word
+// "currentcolor", and depend on the color of the text.
 internal static class CssColorComputer
 {
     private const double FullPercentage = 100;
@@ -32,10 +32,12 @@ internal static class CssColorComputer
             : computed;
     }
 
-    // Finds the color of a computed value. The result is null if the value depends on the color of the text, and that is null.
+    // Finds the color of a computed value. The result is null if the value depends on the color of
+    // the text, and that is null.
     public static CssColor? FindColor(CssValue value, CssColor? textColor)
     {
-        // The result of a calculation can be more precise than the 256 steps of the old colors, and outside of their range.
+        // The result of a calculation can be more precise than the 256 steps of the old colors, and
+        // outside of their range.
         var isCalculated = value is CssColorFunctionValue { Origin: not null } or CssColorMixValue or CssAlphaColorValue;
         var color = FindUnconvertedColor(value, textColor);
         return isCalculated && color is { IsLegacy: true } legacyColor
@@ -165,7 +167,8 @@ internal static class CssColorComputer
             : null;
     }
 
-    // The result is null for the word "none". The scale is the number that a percentage of 100 stands for.
+    // The result is null for the word "none". The scale is the number that a percentage of 100
+    // stands for.
     private static double? FindNumber(CssValue value, CssMathInputs inputs, double scale)
     {
         switch (value)
