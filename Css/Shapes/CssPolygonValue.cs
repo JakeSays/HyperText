@@ -13,7 +13,7 @@ internal sealed class CssPolygonValue : CssValue
     // The radius of the corners, or null for sharp ones
     public CssValue? CornerRadius { get; }
 
-    // Whether an area inside of two parts of the line is outside of the shape.
+    // Whether an area inside two parts of the line is outside the shape.
     public bool IsEvenOdd { get; }
 
     public CssPolygonValue(ImmutableArray<CssValue> points, CssValue? cornerRadius, bool isEvenOdd)

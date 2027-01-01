@@ -72,7 +72,7 @@ public sealed class ShapeEffectTests
         Assert.Equal("#ffffff", page.FindColor(61, 30));
     }
 
-    // The mask covers the content outside of its box as well.
+    // The mask covers the content outside its box as well.
     [Theory]
     [InlineData("no-clip", "bbbbb---")]
     [InlineData("border-box", "bb------")]

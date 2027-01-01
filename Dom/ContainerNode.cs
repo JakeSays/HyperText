@@ -30,7 +30,7 @@ public abstract partial class ContainerNode : Node
     public Element? LastElementChild => LastChild as Element ?? LastChild?.PreviousElementSibling;
 
     /// <summary>
-    /// All text inside of the node. Comments and processing instructions do not count. Setting the
+    /// All text inside the node. Comments and processing instructions do not count. Setting the
     /// value replaces the children with one text node, or with nothing if the value is empty. For a
     /// document, the value is null.
     /// </summary>
@@ -67,7 +67,7 @@ public abstract partial class ContainerNode : Node
         }
     }
 
-    // Where the markup inside of this node finds the definitions of custom elements.
+    // Where the markup inside this node finds the definitions of custom elements.
     internal virtual RegistryAssignment ChildRegistry => default;
 
     // Whether the node belongs to the contents of a template, or left them and does not have
@@ -116,7 +116,7 @@ public abstract partial class ContainerNode : Node
         return child;
     }
 
-    // The text directly inside of the node. The text of the elements in it does not count.
+    // The text directly inside the node. The text of the elements in it does not count.
     internal string GetChildText()
     {
         if (_firstChild is Text single && _lastChild == single)

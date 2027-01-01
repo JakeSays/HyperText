@@ -55,7 +55,7 @@ public sealed partial class DomRange : AbstractDomRange, IDisposable
     /// <param name="node">The node that contains the place.</param>
     /// <param name="offset">The number of characters or children before the place.</param>
     /// <exception cref="DomException">
-    /// The node is a doctype, or the offset is outside of the node.
+    /// The node is a doctype, or the offset is outside the node.
     /// </exception>
     public void SetStart(Node node, int offset)
     {
@@ -69,7 +69,7 @@ public sealed partial class DomRange : AbstractDomRange, IDisposable
     /// <param name="node">The node that contains the place.</param>
     /// <param name="offset">The number of characters or children before the place.</param>
     /// <exception cref="DomException">
-    /// The node is a doctype, or the offset is outside of the node.
+    /// The node is a doctype, or the offset is outside the node.
     /// </exception>
     public void SetEnd(Node node, int offset)
     {
@@ -79,7 +79,7 @@ public sealed partial class DomRange : AbstractDomRange, IDisposable
 
     /// <summary>Moves the start to the place before a node.</summary>
     /// <param name="node">The node, which needs a parent.</param>
-    /// <exception cref="DomException">The node is not inside of another one.</exception>
+    /// <exception cref="DomException">The node is not inside another one.</exception>
     public void SetStartBefore(Node node)
     {
         SetStart(DomPosition.GetBefore(node));
@@ -87,7 +87,7 @@ public sealed partial class DomRange : AbstractDomRange, IDisposable
 
     /// <summary>Moves the start to the place after a node.</summary>
     /// <param name="node">The node, which needs a parent.</param>
-    /// <exception cref="DomException">The node is not inside of another one.</exception>
+    /// <exception cref="DomException">The node is not inside another one.</exception>
     public void SetStartAfter(Node node)
     {
         SetStart(DomPosition.GetAfter(node));
@@ -95,7 +95,7 @@ public sealed partial class DomRange : AbstractDomRange, IDisposable
 
     /// <summary>Moves the end to the place before a node.</summary>
     /// <param name="node">The node, which needs a parent.</param>
-    /// <exception cref="DomException">The node is not inside of another one.</exception>
+    /// <exception cref="DomException">The node is not inside another one.</exception>
     public void SetEndBefore(Node node)
     {
         SetEnd(DomPosition.GetBefore(node));
@@ -103,7 +103,7 @@ public sealed partial class DomRange : AbstractDomRange, IDisposable
 
     /// <summary>Moves the end to the place after a node.</summary>
     /// <param name="node">The node, which needs a parent.</param>
-    /// <exception cref="DomException">The node is not inside of another one.</exception>
+    /// <exception cref="DomException">The node is not inside another one.</exception>
     public void SetEndAfter(Node node)
     {
         SetEnd(DomPosition.GetAfter(node));
@@ -121,7 +121,7 @@ public sealed partial class DomRange : AbstractDomRange, IDisposable
 
     /// <summary>Puts the ends directly around a node.</summary>
     /// <param name="node">The node, which needs a parent.</param>
-    /// <exception cref="DomException">The node is not inside of another one.</exception>
+    /// <exception cref="DomException">The node is not inside another one.</exception>
     public void SelectNode(Node node)
     {
         var start = DomPosition.GetBefore(node);
@@ -192,7 +192,7 @@ public sealed partial class DomRange : AbstractDomRange, IDisposable
             : 0;
     }
 
-    /// <summary>Checks whether a place is inside of the range or at one of its ends.</summary>
+    /// <summary>Checks whether a place is inside the range or at one of its ends.</summary>
     /// <param name="node">The node that contains the place.</param>
     /// <param name="offset">The number of characters or children before the place.</param>
     /// <returns>True if the place is inside. False also if it is in another tree.</returns>
@@ -202,7 +202,7 @@ public sealed partial class DomRange : AbstractDomRange, IDisposable
         return node.GetRoot() == _start.Node.GetRoot() && ComparePosition(node, offset) == 0;
     }
 
-    /// <summary>Checks whether any part of a node is inside of the range.</summary>
+    /// <summary>Checks whether any part of a node is inside the range.</summary>
     /// <param name="node">The node.</param>
     /// <returns>True if the range contains the node or a part of it.</returns>
     public bool Intersects(Node node)
@@ -222,7 +222,7 @@ public sealed partial class DomRange : AbstractDomRange, IDisposable
             && new DomPosition(parent, index + 1).CompareTo(_start) > 0;
     }
 
-    /// <summary>Returns the text inside of the range, as it is in the tree.</summary>
+    /// <summary>Returns the text inside the range, as it is in the tree.</summary>
     /// <returns>
     /// The text, which includes hidden parts such as the content of a style sheet.
     /// </returns>

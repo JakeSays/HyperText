@@ -44,7 +44,7 @@ public enum DomErrorKind
     /// <summary>The operation is not possible for a node of this kind.</summary>
     InvalidNodeType,
 
-    /// <summary>An offset is outside of the node.</summary>
+    /// <summary>An offset is outside the node.</summary>
     IndexSize,
 
     /// <summary>The operation was canceled.</summary>

@@ -70,7 +70,7 @@ public sealed class ParagraphFormatTests
         EditedMessage.Check(markup, expected, EditCommands.ToggleQuote);
     }
 
-    // Outside of email, a quote is a plain element. In a plain text, its margins would become empty
+    // Outside email, a quote is a plain element. In a plain text, its margins would become empty
     // lines.
     [Theory]
     [InlineData(true, "<blockquote>")]

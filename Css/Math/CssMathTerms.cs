@@ -77,7 +77,7 @@ internal static class CssMathTerms
             : node;
     }
 
-    // An operation with "1px * 1px" inside of it stays together, because the order matters for its
+    // An operation with "1px * 1px" inside it stays together, because the order matters for its
     // type.
     private static bool CanEnter(CssMathOperation operation, CssMathOperator mathOperator)
     {

@@ -3,7 +3,7 @@ using HyperText.Dom;
 
 namespace HyperText.Parsing;
 
-// The text that the XML parser is in: the markup itself, or an entity inside of it.
+// The text that the XML parser is in: the markup itself, or an entity inside it.
 internal sealed class XmlInput
 {
     private readonly string _text;

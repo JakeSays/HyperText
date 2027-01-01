@@ -3,7 +3,7 @@ using HyperText.Layout.Geometry;
 
 namespace HyperText.Layout.Floats;
 
-// The shape of a floating box and its place inside of the area with the margins
+// The shape of a floating box and its place inside the area with the margins
 internal sealed class ExclusionShape : IEquatable<ExclusionShape>
 {
     private readonly FloatShape _shape;
@@ -48,7 +48,7 @@ internal sealed class ExclusionShape : IEquatable<ExclusionShape>
         return HashCode.Combine(_shape, _insets);
     }
 
-    // The shape always stays inside of the area.
+    // The shape always stays inside the area.
     private LayoutUnit Move(LayoutUnit position, FlowRect area)
     {
         var inside = LayoutUnit.Min(LayoutUnit.Max(position + _insets.InlineStart, LayoutUnit.Zero), area.InlineSize);

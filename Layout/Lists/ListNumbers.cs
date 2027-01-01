@@ -56,7 +56,7 @@ internal sealed class ListNumbers
         return AddItem(element, list, null, style);
     }
 
-    // Whether an element contains items of a list outside of it. Their numbers depend on the items
+    // Whether an element contains items of a list outside it. Their numbers depend on the items
     // before the element.
     public bool ContainsOuterItems(Element element)
     {
@@ -99,7 +99,7 @@ internal sealed class ListNumbers
         return node is OrderedListElement or UnorderedListElement or MenuElement || CounterScopes.HasStyleContainment(style);
     }
 
-    // The items of a list, but not those of the lists inside of it
+    // The items of a list, but not those of the lists inside it
     private static int CountItems(OrderedListElement list)
     {
         var count = CountParts(list);

@@ -131,7 +131,7 @@ public sealed class CustomElementRegistryTests
         Assert.Null(page.FindElement().CustomElementRegistry);
         Assert.Null(page.FindElement().CustomElement);
 
-        // This includes copies and later markup inside of the element.
+        // This includes copies and later markup inside the element.
         Assert.Null(((Element)page.FindElement().Clone(true)).CustomElement);
         page.FindElement().InnerHtml = "<a-b></a-b>";
         Assert.Null(page.FindElement().FirstElementChild!.CustomElement);
@@ -293,7 +293,7 @@ public sealed class CustomElementRegistryTests
         var adopted = page.Document.AdoptNode((Element)contents.FirstElementChild.Clone(true));
         Assert.Same(_global.Registry, adopted.CustomElementRegistry);
 
-        // The template inside of the copy is still one.
+        // The template inside the copy is still one.
         var inner = ((TemplateElement)copy.FirstElementChild!).Contents;
         Assert.Null(inner.FirstElementChild!.CustomElementRegistry);
 

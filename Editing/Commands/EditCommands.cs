@@ -229,7 +229,7 @@ public static partial class EditCommands
 
     /// <summary>
     /// Chooses the bullets or numbers of the lists that contain the selected paragraphs. Paragraphs
-    /// outside of a list become a new one.
+    /// outside a list become a new one.
     /// </summary>
     /// <param name="style">The bullets or numbers.</param>
     /// <returns>The command.</returns>

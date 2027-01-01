@@ -58,7 +58,7 @@ public sealed class TextState
 
     /// <summary>
     /// The text of the link with the caret, for example for a dialog that changes it. It is null
-    /// outside of links, and if something is selected, because <see cref="EditCommands.SetLink" />
+    /// outside links, and if something is selected, because <see cref="EditCommands.SetLink" />
     /// changes the selected text then.
     /// </summary>
     public string? LinkText { get; }

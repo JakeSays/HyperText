@@ -14,7 +14,7 @@ internal sealed class SvgPaintContext
     // For the content of the element "mask". Its colors can be proportional to the light.
     public static readonly SvgPaintContext Mask = new(null, false, true);
 
-    // The colors of the element that displays a symbol, or null outside of one
+    // The colors of the element that displays a symbol, or null outside one
     public SvgContextPaints? Paints { get; }
 
     public bool HasOnlyShapes { get; }

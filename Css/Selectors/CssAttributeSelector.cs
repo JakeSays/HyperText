@@ -10,7 +10,7 @@ internal sealed class CssAttributeSelector : CssSimpleSelector
     // Null if the selector does not have a prefix.
     public string? Prefix { get; }
 
-    // An empty string stands for attributes outside of all namespaces. Null matches every
+    // An empty string stands for attributes outside all namespaces. Null matches every
     // namespace.
     public string? Namespace { get; }
 
@@ -43,7 +43,7 @@ internal sealed class CssAttributeSelector : CssSimpleSelector
     {
         output.Append('[');
 
-        // If the prefix is missing, the attribute is outside of all namespaces. An empty prefix
+        // If the prefix is missing, the attribute is outside all namespaces. An empty prefix
         // means the same.
         if (Prefix is not "")
         {

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Collections.Immutable;
+using HyperText.Css;
 using HyperText.Css.ObjectModel;
 using HyperText.Css.Rules;
 using HyperText.Dom;
@@ -84,7 +85,8 @@ internal sealed class EditableSheets
     private ExternalSheet CreateExternal(string uri, string text)
     {
         var source = new ExternalSheetSource(_engine, uri);
-        return new ExternalSheet(source, new StyleSheet(text, _engine.ParserContext.WithBaseUri(uri), source));
+        var parser = new CssStyleSheetParser(_engine.ParserContext.WithBaseUri(uri));
+        return new ExternalSheet(source, parser.Parse(text, source));
     }
 
     private sealed class ExternalSheet

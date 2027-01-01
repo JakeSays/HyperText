@@ -17,7 +17,7 @@ namespace HyperText.Editing.Cleaning;
 
 // Copies a message for a quote with its original CSS, which includes the media queries and the
 // hidden elements. The "style" elements are at the start of the copy, and their rules only apply
-// inside of it.
+// inside it.
 internal sealed class OriginalCopier
 {
     private const int CancellationInterval = 256;

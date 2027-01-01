@@ -34,15 +34,33 @@ using HyperText.Dom;
 
 namespace HyperText.Parsing;
 
-// Splits markup into tokens. This file holds the input, the transitions between states and the
-// dispatch. The other parts of the class hold the states, one method for each.
+// This file holds the input, the transitions between states and the dispatch. The other parts of
+// the class hold the states, one method for each.
 //
 // The input is complete before the first token is read. Blink can stop at any character to wait for
 // more, and that machinery is left out. Blink does not report parse errors, and this port does not
 // either.
-internal sealed partial class HtmlTokenizer
+
+/// <summary>
+/// Splits HTML into its tags, texts and comments, for programs that do not need a document. The
+/// rules are those of browsers, so every text is valid.
+/// </summary>
+/// <remarks>
+/// <para>
+/// The content of some elements is text, for example that of <c>script</c>, <c>style</c> and
+/// <c>title</c>. The tokenizer recognizes these elements by the name of the start tag. In a
+/// document, the elements around a tag matter, too: a <c>title</c> in an SVG image contains markup.
+/// A program that knows more about the place of a tag can call <see cref="SetTextMode" />.
+/// </para>
+/// <para>
+/// End tags can be missing, and tags can be in places where a browser ignores or moves them.
+/// <see cref="HtmlParser" /> considers all of this and creates the same tree as a browser.
+/// </para>
+/// <para>Only one thread at a time can use an instance.</para>
+/// </remarks>
+public sealed partial class HtmlTokenizer
 {
-    public const char ReplacementCharacter = '\uFFFD';
+    internal const char ReplacementCharacter = '\uFFFD';
 
     // A NUL in the text is skipped or replaced when it is read, so this value can only mean the
     // end.
@@ -50,6 +68,9 @@ internal sealed partial class HtmlTokenizer
 
     private readonly string _text;
     private readonly HtmlToken _token = new();
+
+    // Whether the name of a start tag decides that text follows. The tree builder decides itself.
+    private readonly bool _findsTextElements;
 
     // The name of the last start tag. Only an end tag with this name ends the text of a title,
     // style or script.
@@ -70,37 +91,79 @@ internal sealed partial class HtmlTokenizer
     private HtmlTokenizerState _attributeValueState;
 
     // The tree builder changes the state after a start tag whose content is text.
-    public HtmlTokenizerState State { get; set; }
+    internal HtmlTokenizerState State { get; set; }
 
-    // Set by the tree builder inside SVG and MathML.
-    public bool AllowsCData { get; set; }
+    /// <summary>
+    /// Whether <c>&lt;![CDATA[…]]&gt;</c> contains text, as inside SVG and MathML. The default
+    /// is false, because elsewhere in HTML, this is a comment. The value can change after each
+    /// token.
+    /// </summary>
+    public bool AllowCData { get; set; }
 
-    // Set by the tree builder where a NUL has to stay visible in some form. Elsewhere, NULs in text
-    // are skipped.
-    public bool ReplacesNulls { get; set; }
+    /// <summary>
+    /// Whether the character U+0000 in the text between tags becomes U+FFFD, as inside SVG and
+    /// MathML. The default is false, and the character is then left out. In tags, comments and
+    /// elements such as <c>script</c>, it always becomes U+FFFD. The value can change after each
+    /// token.
+    /// </summary>
+    public bool ReplaceNulls { get; set; }
 
-    // The number of characters that were read so far.
-    public int Position => _position;
+    /// <summary>
+    /// Whether the content of <c>noscript</c> is text, as in a browser that runs scripts. The
+    /// default is false, and the content is then markup.
+    /// </summary>
+    public bool IsScriptingEnabled { get; set; }
 
-    // The end of the last token in the markup. An end tag can already be read while the text before
-    // it is reported.
+    /// <summary>
+    /// The place in the text where the last token starts. Each token starts where the previous one
+    /// ends, so together they cover the whole text. If something is not a token of its own, such as
+    /// <c>&lt;/&gt;</c>, it belongs to the token after it.
+    /// </summary>
+    public int TokenStart { get; private set; }
+
+    // An end tag can already be read while the text before it is reported.
+
+    /// <summary>The place in the text after the last character of the last token.</summary>
     public int TokenEnd => _pendingEndTagLength > 0
         ? _nameStart - EndTagStart.Length
         : _position;
 
+    // The number of characters that were read so far.
+    internal int Position => _position;
+
     private bool HasText => _token.Kind is HtmlTokenKind.Text;
 
-    private bool SkipsNulls => !ReplacesNulls && State is HtmlTokenizerState.Data or HtmlTokenizerState.RcData or HtmlTokenizerState.RawText;
+    // In a document, the text of an element such as "title" contains U+FFFD.
+    private bool SkipsNulls => !ReplaceNulls
+        && (State is HtmlTokenizerState.Data || (!_findsTextElements && State is HtmlTokenizerState.RcData or HtmlTokenizerState.RawText));
 
+    /// <summary>Creates a tokenizer for a text.</summary>
+    /// <param name="text">
+    /// The complete HTML text. <see cref="HtmlDecoder" /> creates it from the bytes of a file.
+    /// </param>
     public HtmlTokenizer(string text)
+        : this(text, true)
     {
-        _text = text;
     }
 
-    // Every call returns the same instance with new content. The end of the input is reported again
-    // if the caller continues after it.
+    internal HtmlTokenizer(string text, bool findsTextElements)
+    {
+        ArgumentNullException.ThrowIfNull(text);
+        _text = text;
+        _findsTextElements = findsTextElements;
+    }
+
+    /// <summary>
+    /// Reads the next token. At the end of the text, the kind is
+    /// <see cref="HtmlTokenKind.EndOfFile" />, also for every further call.
+    /// </summary>
+    /// <returns>
+    /// The token. Every call returns the same instance with new content, so copy what you need
+    /// before the next call.
+    /// </returns>
     public HtmlToken ReadToken()
     {
+        TokenStart = TokenEnd;
         _token.Clear();
         if (_pendingEndTagLength > 0)
         {
@@ -118,18 +181,55 @@ internal sealed partial class HtmlTokenizer
             isComplete = ProcessState();
         }
 
+        if (_findsTextElements && _token.Kind is HtmlTokenKind.StartTag)
+        {
+            SetStateAfterStartTag();
+        }
+
         return _token;
+    }
+
+    /// <summary>
+    /// Defines how to read the content of an element. This is only necessary if the name of the
+    /// start tag is not enough to know it, for example for <c>title</c> in SVG or for an empty
+    /// element such as <c>&lt;script/&gt;</c> in XML.
+    /// </summary>
+    /// <param name="mode">
+    /// The mode. Except for <see cref="HtmlTextMode.PlainText" />, it applies until the end tag
+    /// with the same name as the start tag.
+    /// </param>
+    /// <exception cref="InvalidOperationException">
+    /// The last token is not a start tag. The method can also be called before the first token, and
+    /// the mode then applies to the whole text.
+    /// </exception>
+    public void SetTextMode(HtmlTextMode mode)
+    {
+        if (_token.Kind is not (HtmlTokenKind.None or HtmlTokenKind.StartTag))
+        {
+            throw new InvalidOperationException("The mode can only change after a start tag or before the first token.");
+        }
+
+        State = mode switch
+        {
+            HtmlTextMode.Markup => HtmlTokenizerState.Data,
+            HtmlTextMode.EscapableText => HtmlTokenizerState.RcData,
+            HtmlTextMode.RawText => HtmlTokenizerState.RawText,
+            HtmlTextMode.Script => HtmlTokenizerState.ScriptData,
+            HtmlTextMode.PlainText => HtmlTokenizerState.PlainText,
+            _ => throw new ArgumentOutOfRangeException(nameof(mode), mode, "The mode is not defined."),
+        };
     }
 
     // An approximation of what the tree builder does after a start tag, for callers that only need
     // the tokens.
-    public void SetStateAfterStartTag(HtmlTag tag, bool isScriptingEnabled)
+    private void SetStateAfterStartTag()
     {
+        var tag = HtmlElementNames.Find(_token.Name)?.Tag;
         if (tag is HtmlTag.Title or HtmlTag.Textarea)
         {
             State = HtmlTokenizerState.RcData;
         }
-        else if (tag is HtmlTag.Style or HtmlTag.Iframe or HtmlTag.Xmp or HtmlTag.Noembed or HtmlTag.Noframes || (tag is HtmlTag.Noscript && isScriptingEnabled))
+        else if (tag is HtmlTag.Style or HtmlTag.Iframe or HtmlTag.Xmp or HtmlTag.Noembed or HtmlTag.Noframes || (tag is HtmlTag.Noscript && IsScriptingEnabled))
         {
             State = HtmlTokenizerState.RawText;
         }

@@ -81,7 +81,7 @@ internal sealed class LineBox
     }
 
     // Collects the ruby columns that are completely in the element. An annotation can also be
-    // outside of the element with its base text.
+    // outside the element with its base text.
     public void AddRubyColumns(List<PlacedRubyColumn> columns)
     {
         foreach (var column in columns)

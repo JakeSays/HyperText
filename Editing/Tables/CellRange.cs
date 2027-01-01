@@ -51,7 +51,7 @@ internal sealed class CellRange
     }
 
     // Finds the innermost table with both positions. The result is null if they are in the same
-    // cell, or if one of them is outside of all cells.
+    // cell, or if one of them is outside all cells.
     public static CellRange? Find(Element root, DomPosition start, DomPosition end)
     {
         var node = start.Node;

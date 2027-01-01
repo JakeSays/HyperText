@@ -17,7 +17,7 @@ using HyperText.Style.Values;
 
 namespace HyperText.Layout.Layers;
 
-// How far the content of a box is visible outside of it, from the property "overflow-clip-margin"
+// How far the content of a box is visible outside it, from the property "overflow-clip-margin"
 internal static class ClipMargin
 {
     // The distances from the inside of the border, or null if the property does not have an effect.

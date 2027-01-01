@@ -13,7 +13,7 @@ public sealed class ElementName : IEquatable<ElementName>
     /// </summary>
     public MarkupNamespace Namespace { get; }
 
-    /// <summary>The URI of the namespace, or null for an element outside of any.</summary>
+    /// <summary>The URI of the namespace, or null for an element outside any.</summary>
     public string? NamespaceUri { get; }
 
     /// <summary>
@@ -84,7 +84,7 @@ public sealed class ElementName : IEquatable<ElementName>
 
     /// <summary>Creates a name in any namespace that does not belong to a document.</summary>
     /// <param name="namespaceUri">
-    /// The URI of the namespace, or null for a name outside of any.
+    /// The URI of the namespace, or null for a name outside any.
     /// </param>
     /// <param name="qualifiedName">The name with its prefix, if it has one.</param>
     /// <returns>The name object, which is equal to the one of any document.</returns>

@@ -47,7 +47,7 @@ internal sealed class SvgReferenceFinder
             : null;
     }
 
-    // In contrast to other elements, a filter also has an effect inside of an element that is not
+    // In contrast to other elements, a filter also has an effect inside an element that is not
     // displayed.
     public SvgReference<SvgFilterElement>? FindFilter(Element context, CssUrlValue url)
     {

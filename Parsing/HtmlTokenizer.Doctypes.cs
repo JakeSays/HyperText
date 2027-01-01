@@ -34,7 +34,7 @@ namespace HyperText.Parsing;
 //
 // Four pairs of states differ only in the parse errors they report, so each pair shares a method
 // here.
-internal sealed partial class HtmlTokenizer
+public sealed partial class HtmlTokenizer
 {
     private const string PublicKeyword = "public";
     private const string SystemKeyword = "system";

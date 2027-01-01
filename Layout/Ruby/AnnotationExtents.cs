@@ -180,7 +180,7 @@ internal sealed class AnnotationExtents
         return new AnnotationRoom(top, bottom, lineHeight);
     }
 
-    // Finds the distance between each text and its emphasis marks, which are outside of the
+    // Finds the distance between each text and its emphasis marks, which are outside the
     // annotations on the same side.
     public void PlaceMarks(List<LineChild> children, List<PlacedRubyColumn> columns)
     {

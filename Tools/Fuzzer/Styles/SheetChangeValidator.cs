@@ -42,7 +42,7 @@ internal sealed class SheetChangeValidator
     ];
 
     private readonly Random _random;
-    private readonly CssParserContext _context;
+    private readonly CssStyleSheetParser _parser;
 
     // With a small limit, a value can be too deep for the parser at one place and valid at another.
     private readonly bool _checksValues;
@@ -50,14 +50,14 @@ internal sealed class SheetChangeValidator
     public SheetChangeValidator(int seed, CssParserContext context, bool checksValues)
     {
         _random = new Random(seed);
-        _context = context;
+        _parser = new CssStyleSheetParser(context);
         _checksValues = checksValues;
     }
 
     // Returns the first problem, or null if every change has the right result.
     public string? FindProblem(string text)
     {
-        var sheet = new StyleSheet(text, _context, null);
+        var sheet = _parser.Parse(text);
         for (var i = 0; i < ChangeCount; i++)
         {
             if (ApplyChange(sheet) is { } problem)
@@ -162,7 +162,7 @@ internal sealed class SheetChangeValidator
 
         // The value alone in a rule has the same text. This does not apply to descriptors, which
         // are not possible there. The value can end with a string that is still open.
-        var copy = new StyleSheet($"a {{ {name}: {value}", _context, null);
+        var copy = _parser.Parse($"a {{ {name}: {value}");
         var expected = copy.Rules is [{ Style: { } copiedStyle }]
             ? copiedStyle.FindValue(name)
             : null;
@@ -280,7 +280,7 @@ internal sealed class SheetChangeValidator
     private string? CompareWithCopy(StyleSheet sheet)
     {
         var actual = Describe(sheet);
-        var expected = Describe(new StyleSheet(sheet.ToString(), _context, null));
+        var expected = Describe(_parser.Parse(sheet.ToString()));
         return actual == expected
             ? null
             : $"The rules are\n{actual}\ninstead of\n{expected}";

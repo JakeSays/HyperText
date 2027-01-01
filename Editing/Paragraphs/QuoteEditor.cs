@@ -23,7 +23,7 @@ internal sealed class QuoteEditor
         _blocks = new BlockEditor(session);
     }
 
-    // The innermost quote around a paragraph, or null. The cell of a table inside of the quote
+    // The innermost quote around a paragraph, or null. The cell of a table inside the quote
     // cannot be split, so its content does not count.
     public Element? FindQuote(Paragraph paragraph)
     {

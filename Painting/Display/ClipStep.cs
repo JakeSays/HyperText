@@ -2,7 +2,7 @@ using HyperText.Layout.Geometry;
 
 namespace HyperText.Painting.Display;
 
-// Limits the next steps to a shape, or to everything outside of it.
+// Limits the next steps to a shape, or to everything outside it.
 internal sealed class ClipStep : PaintStep
 {
     public RoundedRect Shape { get; }

@@ -365,7 +365,7 @@ internal sealed class EditSession
     }
 
     // Starts a new line before a node. The line break goes as far outside as possible, but not
-    // outside of an element with the content before it.
+    // outside an element with the content before it.
     public Element StartLine(Node node, Node? previous)
     {
         var block = Tree.FindBlock(node.Parent!);
@@ -408,7 +408,7 @@ internal sealed class EditSession
         }
     }
 
-    // Commands never change anything outside of the message, for example in the head of the
+    // Commands never change anything outside the message, for example in the head of the
     // document.
     private DomPosition Limit(DomPosition position)
     {

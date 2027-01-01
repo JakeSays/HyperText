@@ -3,7 +3,7 @@
 
 namespace HyperText.Dom.Elements;
 
-/// <summary>A document inside of another one.</summary>
+/// <summary>A document inside another one.</summary>
 public sealed partial class InlineFrameElement : HtmlElement
 {
     /// <summary>

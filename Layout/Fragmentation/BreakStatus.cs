@@ -5,7 +5,7 @@
 
 namespace HyperText.Layout.Fragmentation;
 
-// The result of looking for a break before or inside of a child
+// The result of looking for a break before or inside a child
 internal enum BreakStatus : byte
 {
     // The child stays, and the layout goes on.

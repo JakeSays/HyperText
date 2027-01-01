@@ -12,7 +12,7 @@ public sealed partial class Document
 
     /// <summary>
     /// The element that has the focus. If there is none, this is the body or, if that is missing,
-    /// the outermost element. For an element inside of a shadow tree, this is the host of the tree.
+    /// the outermost element. For an element inside a shadow tree, this is the host of the tree.
     /// </summary>
     public Element? FocusedElement
     {
@@ -51,7 +51,7 @@ public sealed partial class Document
         }
     }
 
-    // The element itself, even inside of a shadow tree. Null if nothing has the focus.
+    // The element itself, even inside a shadow tree. Null if nothing has the focus.
     internal Element? FocusTarget { get; private set; }
 
     // What the last call of the method "Focus" said about it.

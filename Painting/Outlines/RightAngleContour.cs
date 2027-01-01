@@ -26,7 +26,7 @@ internal sealed class RightAngleContour
     }
 
     // Leaves out all points where the line does not turn. The result is null if nothing is inside
-    // of the line.
+    // the line.
     public static RightAngleContour? Create(List<Vector2> points)
     {
         var corners = new List<Vector2>();

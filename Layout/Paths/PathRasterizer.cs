@@ -4,7 +4,7 @@ using HyperText.Layout.Geometry;
 
 namespace HyperText.Layout.Paths;
 
-// Finds how much of each pixel is inside of a path.
+// Finds how much of each pixel is inside a path.
 internal static class PathRasterizer
 {
     // The result has one byte for each pixel of the area, whose edges are on whole pixels. The

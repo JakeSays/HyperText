@@ -67,7 +67,7 @@ public sealed class WebEncodingTests
         Assert.Equal("a?b"u8.ToArray(), WebEncoding.Find("windows-1252")!.GetBytes("a\u3042b"));
     }
 
-    // The parts can end inside of a character, and the state of the encoding stays from one part to
+    // The parts can end inside a character, and the state of the encoding stays from one part to
     // the next.
     [Fact]
     public void ATextCanArriveInParts()

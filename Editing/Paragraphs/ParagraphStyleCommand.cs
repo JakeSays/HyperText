@@ -147,7 +147,7 @@ internal sealed class ParagraphStyleCommand : ContentCommand
         };
     }
 
-    // The line breaks inside of the text only work in preformatted text, so they become elements
+    // The line breaks inside the text only work in preformatted text, so they become elements
     // before the change.
     private void SplitLines(EditSession session, BlockEditor blocks)
     {

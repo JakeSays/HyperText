@@ -174,7 +174,7 @@ internal sealed class TablePartLayout
             return _builder.Abort(status);
         }
 
-        // The captions are outside of the border, so the rules for other boxes do not apply.
+        // The captions are outside the border, so the rules for other boxes do not apply.
         _breaks.HasStartEdge = _hasStartEdge;
         _breaks.HasEndEdge = _hasEndEdge;
         var hasEnteredGrid = _previous is { HasEnteredGrid: true } || _gridStart is not null;

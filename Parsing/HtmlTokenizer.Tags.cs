@@ -31,7 +31,7 @@ using System.Buffers;
 namespace HyperText.Parsing;
 
 // The states for tags and their attributes.
-internal sealed partial class HtmlTokenizer
+public sealed partial class HtmlTokenizer
 {
     private static readonly SearchValues<char> TagNameStops = SearchValues.Create(" \n\t\f/>\r\0");
     private static readonly SearchValues<char> AttributeNameStops = SearchValues.Create(" \n\t\f/>=\r\0");

@@ -15,7 +15,7 @@
         <InternalsVisibleTo Include="HyperText.Fonts.Tests" />
         <InternalsVisibleTo Include="HyperText.Painting" />
         <InternalsVisibleTo Include="HyperText.Painting.Tests" />
-        <InternalsVisibleTo Include="HyperText.Controls" />
+        <InternalsVisibleTo Include="HyperText.Ui.Common" />
         <InternalsVisibleTo Include="HyperText.Editing" />
         <InternalsVisibleTo Include="HyperText.Editing.Tests" />
         <InternalsVisibleTo Include="html-benchmarks" />

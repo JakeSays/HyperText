@@ -18,7 +18,7 @@ namespace HyperText.Css.Syntax;
 // as before.
 //
 // A block starts with a bracket or a function. Only a scope can enter it, and the stream has an end
-// there. Outside of a scope, a block counts as one unit that the stream can only skip.
+// there. Outside a scope, a block counts as one unit that the stream can only skip.
 internal sealed class CssTokenStream
 {
     private readonly CssTokenizer _tokenizer;
@@ -175,7 +175,7 @@ internal sealed class CssTokenStream
         return true;
     }
 
-    // Stops at the end of the block or the text, or in front of one of these kinds. Those inside of
+    // Stops at the end of the block or the text, or in front of one of these kinds. Those inside
     // other blocks do not count.
     public void SkipUntil(params ReadOnlySpan<CssTokenKind> kinds)
     {
@@ -334,7 +334,7 @@ internal sealed class CssTokenStream
         }
     }
 
-    // The boundaries of the caller do not apply inside of the block. The result are those
+    // The boundaries of the caller do not apply inside the block. The result are those
     // boundaries.
     private ulong EnterNextBlock()
     {

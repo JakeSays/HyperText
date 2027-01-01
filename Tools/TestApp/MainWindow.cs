@@ -15,9 +15,6 @@ using Avalonia.Media;
 using Avalonia.Platform.Storage;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
-using HyperText.Controls.Fields;
-using HyperText.Controls.Html;
-using HyperText.Controls.Viewer;
 using HyperText.Editing.Email;
 using HyperText.Painting;
 using HyperText.Painting.Loading;
@@ -27,6 +24,10 @@ using HyperText.TestApp.Printing;
 using HyperText.TestApp.Settings;
 using HyperText.TestApp.Source;
 using HyperText.TestApp.Tree;
+using HyperText.Ui.Avalonia.Html;
+using HyperText.Ui.Avalonia.Viewer;
+using HyperText.Ui.Common.Fields;
+using HyperText.Ui.Common.Html;
 
 namespace HyperText.TestApp;
 

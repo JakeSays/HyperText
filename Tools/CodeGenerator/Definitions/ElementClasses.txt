@@ -18,7 +18,7 @@ HTMLTitleElement | TitleElement | title | | The title of a document.
 HTMLBaseElement | BaseElement | base | | The URI that relative URIs refer to, and the usual target of links.
 HTMLLinkElement | LinkElement | link | | A connection with another resource, such as a style sheet.
 HTMLMetaElement | MetaElement | meta | | A property of a document, such as its author or its encoding.
-HTMLStyleElement | StyleElement | style | | A style sheet inside of a document.
+HTMLStyleElement | StyleElement | style | | A style sheet inside a document.
 HTMLBodyElement | BodyElement | body | | The content of a document.
 HTMLHeadingElement | HeadingElement | h1 h2 h3 h4 h5 h6 | | The heading of a section.
 HTMLParagraphElement | ParagraphElement | p | | A paragraph.
@@ -41,7 +41,7 @@ HTMLModElement | ModificationElement | ins del | | Text that was inserted or del
 HTMLPictureElement | PictureElement | picture | | An image with several sources.
 HTMLSourceElement | SourceElement | source | | One of the sources of a picture, a video or a sound.
 HTMLImageElement | ImageElement | img | | An image.
-HTMLIFrameElement | InlineFrameElement | iframe | | A document inside of another one.
+HTMLIFrameElement | InlineFrameElement | iframe | | A document inside another one.
 HTMLEmbedElement | EmbedElement | embed | | Content for a plug-in.
 HTMLObjectElement | ObjectElement | object | base=FormFieldElement | An external resource, such as an image, a document or content for a plug-in.
 HTMLMediaElement | MediaElement | | abstract | A video or a sound.
@@ -74,12 +74,12 @@ HTMLSelectedContentElement | SelectedContentElement | selectedcontent | | A copy
 HTMLDetailsElement | DetailsElement | details | constructor | A part that opens when the user clicks its summary.
 HTMLDialogElement | DialogElement | dialog | constructor | A dialog box.
 HTMLScriptElement | ScriptElement | script | | A script, which never runs, or a block of data.
-HTMLTemplateElement | TemplateElement | template | constructor | An HTML template. Its contents are outside of the tree, so they are neither displayed nor found by a search.
+HTMLTemplateElement | TemplateElement | template | constructor | An HTML template. Its contents are outside the tree, so they are neither displayed nor found by a search.
 HTMLSlotElement | SlotElement | slot | | A place in a shadow tree that displays children of the host. The event <c>slotchange</c> reports that they changed.
 HTMLCanvasElement | CanvasElement | canvas | | An area for drawing by a program.
 HTMLMarqueeElement | MarqueeElement | marquee | | Text that moves.
 HTMLFrameSetElement | FrameSetElement | frameset | | An arrangement of frames, which old documents have in place of a body.
-HTMLFrameElement | FrameElement | frame | | A document inside of a frameset.
+HTMLFrameElement | FrameElement | frame | | A document inside a frameset.
 HTMLDirectoryElement | DirectoryElement | dir | | An old form of an unordered list.
 HTMLFontElement | FontElement | font | | Text with another font.
 HTMLParamElement | ParameterElement | param | | A parameter for the plug-in of an object.
@@ -100,8 +100,8 @@ SVGTitleElement | SvgTitleElement | svg:title | | The title of an SVG element.
 SVGSymbolElement | SvgSymbolElement | svg:symbol | | An SVG image to use at several places.
 SVGUseElement | SvgUseElement | svg:use | | A copy of another SVG element.
 SVGSwitchElement | SvgSwitchElement | svg:switch | | Several SVG elements, of which only the first suitable one is visible.
-SVGStyleElement | SvgStyleElement | svg:style | | A style sheet inside of an SVG image.
-SVGScriptElement | SvgScriptElement | svg:script | | A script inside of an SVG image. It never runs.
+SVGStyleElement | SvgStyleElement | svg:style | | A style sheet inside an SVG image.
+SVGScriptElement | SvgScriptElement | svg:script | | A script inside an SVG image. It never runs.
 SVGRectElement | SvgRectangleElement | svg:rect | | A rectangle, which can have round corners.
 SVGCircleElement | SvgCircleElement | svg:circle | | A circle.
 SVGEllipseElement | SvgEllipseElement | svg:ellipse | | An ellipse.
@@ -112,14 +112,14 @@ SVGPathElement | SvgPathElement | svg:path | | A shape of lines and curves.
 SVGTextElement | SvgTextElement | svg:text | | A text in an SVG image.
 SVGTSpanElement | SvgTextSpanElement | svg:tspan | | A part of a text in an SVG image.
 SVGTextPathElement | SvgTextPathElement | svg:textPath | | A text that follows a path.
-SVGImageElement | SvgImageElement | svg:image | | An image inside of an SVG image.
-SVGForeignObjectElement | SvgForeignObjectElement | svg:foreignObject | | Content of another language inside of an SVG image, usually HTML.
+SVGImageElement | SvgImageElement | svg:image | | An image inside an SVG image.
+SVGForeignObjectElement | SvgForeignObjectElement | svg:foreignObject | | Content of another language inside an SVG image, usually HTML.
 SVGMarkerElement | SvgMarkerElement | svg:marker | | A symbol for the ends and corners of lines, such as an arrowhead.
 SVGLinearGradientElement | SvgLinearGradientElement | svg:linearGradient | | A gradient along a line.
 SVGRadialGradientElement | SvgRadialGradientElement | svg:radialGradient | | A gradient between two circles.
 SVGStopElement | SvgStopElement | svg:stop | | A color of a gradient.
 SVGPatternElement | SvgPatternElement | svg:pattern | | An image that fills a shape by repetition.
-SVGClipPathElement | SvgClipPathElement | svg:clipPath | | A shape that cuts off the parts of other elements outside of it.
+SVGClipPathElement | SvgClipPathElement | svg:clipPath | | A shape that cuts off the parts of other elements outside it.
 SVGMaskElement | SvgMaskElement | svg:mask | | An image that decides how transparent another element is.
 SVGAElement | SvgAnchorElement | svg:a | | A link in an SVG image.
 SVGViewElement | SvgViewElement | svg:view | | A section of an SVG image that a URI can refer to.

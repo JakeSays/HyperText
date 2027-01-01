@@ -10,7 +10,7 @@ public abstract partial class Node : EventTarget
     public NodeKind Kind { get; }
 
     /// <summary>
-    /// The document that this node belongs to, even while the node is outside of its tree. A
+    /// The document that this node belongs to, even while the node is outside its tree. A
     /// document is its own document.
     /// </summary>
     public Document Document { get; internal set; }
@@ -21,7 +21,7 @@ public abstract partial class Node : EventTarget
     /// </summary>
     public string BaseUri => Document.GetBaseUri().Href;
 
-    /// <summary>The node that contains this one, or null for a node outside of any tree.</summary>
+    /// <summary>The node that contains this one, or null for a node outside any tree.</summary>
     public ContainerNode? Parent { get; internal set; }
 
     /// <summary>The node before this one in the same parent, or null for the first child.</summary>
@@ -110,7 +110,7 @@ public abstract partial class Node : EventTarget
     }
 
     /// <summary>
-    /// All text inside of the node, or null for a document and a doctype. Setting the value
+    /// All text inside the node, or null for a document and a doctype. Setting the value
     /// replaces the children with text.
     /// </summary>
     public virtual string? TextContent
@@ -130,7 +130,7 @@ public abstract partial class Node : EventTarget
 
     /// <summary>Finds the top of the tree that contains this node.</summary>
     /// <returns>
-    /// The document, the fragment, the shadow root or the topmost element. For a node outside of
+    /// The document, the fragment, the shadow root or the topmost element. For a node outside
     /// any tree, this is the node itself.
     /// </returns>
     public Node GetRoot()
@@ -175,7 +175,7 @@ public abstract partial class Node : EventTarget
     }
 
     /// <summary>
-    /// Counts the places inside of the node where a <see cref="DomPosition" /> can be.
+    /// Counts the places inside the node where a <see cref="DomPosition" /> can be.
     /// </summary>
     /// <returns>
     /// The number of children, or of characters. For a doctype and an attribute, this is 0.
@@ -185,7 +185,7 @@ public abstract partial class Node : EventTarget
         return 0;
     }
 
-    /// <summary>Checks whether another node is inside of this one.</summary>
+    /// <summary>Checks whether another node is inside this one.</summary>
     /// <param name="other">The other node, or null.</param>
     /// <returns>
     /// True for the node itself and everything below it. The contents of templates and shadow trees

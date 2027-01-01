@@ -248,7 +248,7 @@ public sealed partial class HtmlSanitizer
     /// <summary>Removes an element while its content stays.</summary>
     /// <param name="name">
     /// The name of the element. The rules do not change for <c>html</c>, <c>svg</c> and
-    /// <c>math</c>, because their content makes sense only inside of them.
+    /// <c>math</c>, because their content makes sense only inside them.
     /// </param>
     /// <returns>True if the rules changed.</returns>
     public bool ReplaceElement(ElementName name)

@@ -48,7 +48,7 @@ internal sealed class BackgroundPainter
 
     // The style of the box can differ from the one with the background, because cells draw the
     // background of their row. The action draws the text of the box, for a background that is only
-    // visible inside of the letters.
+    // visible inside the letters.
     public void Draw(
         ComputedStyle style,
         ComputedStyle boxStyle,
@@ -237,8 +237,8 @@ internal sealed class BackgroundPainter
         }
     }
 
-    // The background is only visible inside of a border with a form of its own, but never outside
-    // of the box. If it belongs to the border, it can also be outside, because the lines of the
+    // The background is only visible inside a border with a form of its own, but never outside
+    // the box. If it belongs to the border, it can also be outside, because the lines of the
     // border can be there.
     private static RoundedRect FindShape(BorderPathPainter border, BackgroundArea area, bool isBorderArea)
     {

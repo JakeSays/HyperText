@@ -28,7 +28,7 @@ internal abstract class Gradient
             return 0;
         }
 
-        // If the gradient does not repeat, a position outside of it stays as it is, because the
+        // If the gradient does not repeat, a position outside it stays as it is, because the
         // color can change exactly at its start or its end.
         var usedPosition = Spread switch
         {

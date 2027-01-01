@@ -55,7 +55,7 @@ internal sealed class RightAnglePath
         return new RightAnglePath(contours.DrainToImmutable());
     }
 
-    // An outline inside of a rectangle cannot go beyond its middle.
+    // An outline inside a rectangle cannot go beyond its middle.
     public static EdgeWidths LimitDistance(PaintRect rect, int distance)
     {
         var horizontal = Math.Max(distance, -(int)rect.Width / 2);

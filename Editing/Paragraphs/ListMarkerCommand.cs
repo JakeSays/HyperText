@@ -6,7 +6,7 @@ using HyperText.Editing.Content;
 namespace HyperText.Editing.Paragraphs;
 
 // Chooses the bullets or numbers of the whole lists that contain the selected paragraphs.
-// Paragraphs outside of lists become a new one.
+// Paragraphs outside lists become a new one.
 internal sealed class ListMarkerCommand : ContentCommand
 {
     private readonly ListMarkerStyle _style;
@@ -16,7 +16,7 @@ internal sealed class ListMarkerCommand : ContentCommand
         _style = style;
     }
 
-    // Paragraphs outside of a list become one.
+    // Paragraphs outside a list become one.
     internal override int CountAddedLevels(EditSession session)
     {
         return ListCommand.AddedLevelCount;

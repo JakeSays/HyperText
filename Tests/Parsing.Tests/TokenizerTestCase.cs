@@ -30,7 +30,7 @@ internal sealed class TokenizerTestCase
         var text = hasStartTag
             ? $"<{_lastStartTag}>{Input}"
             : Input;
-        var tokenizer = new HtmlTokenizer(text);
+        var tokenizer = new HtmlTokenizer(text, false);
         if (hasStartTag)
         {
             tokenizer.ReadToken();
@@ -39,7 +39,7 @@ internal sealed class TokenizerTestCase
         tokenizer.State = TokenizerTestFile.GetState(InitialState);
 
         // The tree builder sets this for the text of elements such as title or script.
-        tokenizer.ReplacesNulls = tokenizer.State is not HtmlTokenizerState.Data;
+        tokenizer.ReplaceNulls = tokenizer.State is not HtmlTokenizerState.Data;
         return TokenLog.Read(tokenizer);
     }
 }

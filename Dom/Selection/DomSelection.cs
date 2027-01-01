@@ -11,7 +11,7 @@ namespace HyperText.Dom.Selection;
 /// </summary>
 /// <remarks>
 /// The selection consists of at most one live range. The anchor is the end where the user started,
-/// and the focus is the end that moves. Both can be inside of shadow trees. The selected text of a
+/// and the focus is the end that moves. Both can be inside shadow trees. The selected text of a
 /// form field is separate, and only <see cref="TextFieldElement" /> knows it.
 /// </remarks>
 public sealed class DomSelection
@@ -161,7 +161,7 @@ public sealed class DomSelection
     }
 
     /// <summary>
-    /// Returns the selected range with its ends inside of shadow trees, as far as the caller knows
+    /// Returns the selected range with its ends inside shadow trees, as far as the caller knows
     /// these.
     /// </summary>
     /// <param name="options">The known shadow trees, or null for none.</param>
@@ -195,7 +195,7 @@ public sealed class DomSelection
     /// </param>
     /// <param name="offset">The number of characters or children before the place.</param>
     /// <exception cref="DomException">
-    /// The node is a doctype, or the offset is outside of the node.
+    /// The node is a doctype, or the offset is outside the node.
     /// </exception>
     public void Collapse(Node? node, int offset = 0)
     {
@@ -218,7 +218,7 @@ public sealed class DomSelection
     /// </param>
     /// <param name="offset">The number of characters or children before the place.</param>
     /// <exception cref="DomException">
-    /// The node is a doctype, or the offset is outside of the node.
+    /// The node is a doctype, or the offset is outside the node.
     /// </exception>
     public void SetPosition(Node? node, int offset = 0)
     {
@@ -350,7 +350,7 @@ public sealed class DomSelection
         return new DomException(DomErrorKind.InvalidState, "Nothing is selected, and the cursor is missing.");
     }
 
-    // An outer shadow tree is known as well if one inside of it is.
+    // An outer shadow tree is known as well if one inside it is.
     private static bool IsKnown(ShadowRoot root, ImmutableArray<ShadowRoot> knownRoots)
     {
         foreach (var known in knownRoots)
@@ -377,8 +377,8 @@ public sealed class DomSelection
             index++;
         }
 
-        // For a place inside of a shadow tree, the host has a position next to it in the outer
-        // tree. If the other place is directly there, it is outside of the host.
+        // For a place inside a shadow tree, the host has a position next to it in the outer
+        // tree. If the other place is directly there, it is outside the host.
         var result = firstTrees[index].CompareTo(secondTrees[index]);
         return result < 0 || (result == 0 && firstTrees.Count == index + 1 && secondTrees.Count > index + 1);
     }

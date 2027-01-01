@@ -45,7 +45,7 @@ internal sealed class GridLineResolver
         return _parent?.FindSpan(axis)?.Size;
     }
 
-    // The number of tracks in the style. Items outside of them create more.
+    // The number of tracks in the style. Items outside them create more.
     public int GetExplicitTrackCount(GridAxis axis)
     {
         if (FindSubgridSize(axis) is { } size)
@@ -263,7 +263,7 @@ internal sealed class GridLineResolver
         var tracks = _style.GetTracks(axis);
         if (tracks.IsSubgrid && FindSubgridSize(axis) is null)
         {
-            // The word "subgrid" only has an effect inside of another grid.
+            // The word "subgrid" only has an effect inside another grid.
             return;
         }
 

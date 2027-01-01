@@ -16,7 +16,7 @@ public partial class SvgElement
 
     /// <summary>
     /// The nearest <c>svg</c> element around this one. The value is null for the outermost one of
-    /// an image, and also for one directly inside of a <c>foreignObject</c> element.
+    /// an image, and also for one directly inside a <c>foreignObject</c> element.
     /// </summary>
     public SvgRootElement? OwnerSvg
     {
@@ -70,7 +70,7 @@ public partial class SvgElement
         }
     }
 
-    // The element that the link refers to, or null if that is outside of this document.
+    // The element that the link refers to, or null if that is outside this document.
     internal Element? FindLinkTarget()
     {
         if (FindFragment() is not { } fragment)

@@ -22,7 +22,7 @@ internal sealed partial class ColumnLayoutAlgorithm
     private bool LayoutChildren()
     {
         // Here, the property "margin-trim" is only for elements with "column-span: all". The
-        // columns do the same for the rest, because margins stay inside of them.
+        // columns do the same for the rest, because margins stay inside them.
         var margins = new MarginStrut { TrimsMargins = _style.TrimsStartMargins };
         var parts = new ColumnPartIterator(_content, _token);
         while (!parts.IsFinished)

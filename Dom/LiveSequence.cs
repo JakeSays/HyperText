@@ -35,7 +35,7 @@ internal abstract class LiveSequence
         Root = root;
     }
 
-    // The result is null if the index is outside of the collection.
+    // The result is null if the index is outside the collection.
     public Node? Find(int index)
     {
         Refresh();

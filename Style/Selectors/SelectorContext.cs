@@ -39,7 +39,7 @@ internal sealed class SelectorContext
         Scope = scope;
     }
 
-    // The context for the rules inside of a style rule.
+    // The context for the rules inside a style rule.
     public SelectorContext Nest(CssSelectorList parents)
     {
         return new SelectorContext(Tree, parents, this, parents.GetParentSpecificity(ParentSpecificity), Scope);

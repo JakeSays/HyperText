@@ -21,11 +21,11 @@ internal sealed partial class CssSelectorParser
     private readonly bool _isBuiltIn;
     private readonly CssNamespaces _namespaces;
 
-    // In a test of "@supports", an unknown part inside of ":is()" makes the whole selector
+    // In a test of "@supports", an unknown part inside ":is()" makes the whole selector
     // unsupported.
     private readonly bool _isSupportTest;
 
-    // Set by an error that cannot be a missing part. It applies to the whole list, except inside of
+    // Set by an error that cannot be a missing part. It applies to the whole list, except inside
     // ":is()" and ":where()".
     private bool _hasFailed;
 
@@ -58,8 +58,8 @@ internal sealed partial class CssSelectorParser
     // Reads the selectors in front of the block of a rule. After an error, the stream is at the
     // next comma or at the block. The caller skips the rest.
     //
-    // Inside of another rule, text such as "//color: red;" is not a declaration, so it becomes a
-    // selector. It then has to end at the semicolon. Outside of rules, a semicolon does not end it,
+    // Inside another rule, text such as "//color: red;" is not a declaration, so it becomes a
+    // selector. It then has to end at the semicolon. Outside rules, a semicolon does not end it,
     // because old pages depend on that.
     public static CssSelectorList? ReadPrelude(CssTokenStream stream, CssParserContext context, CssNamespaces namespaces, CssNestingKind nestingKind, bool endsAtSemicolon)
     {
@@ -167,7 +167,7 @@ internal sealed partial class CssSelectorParser
             : new CssSelectorList(selectors.DrainToImmutable());
     }
 
-    // For the arguments of pseudo-classes. Inside of ":host()" and a few others, there can be only
+    // For the arguments of pseudo-classes. Inside ":host()" and a few others, there can be only
     // compounds.
     private CssSelectorList? ReadArgumentList()
     {
@@ -373,7 +373,7 @@ internal sealed partial class CssSelectorParser
     }
 
     // A selector in a nested rule always relates to the parent. If it does not say so itself, the
-    // parser adds "&" at the start, or ":scope" inside of "@scope".
+    // parser adds "&" at the start, or ":scope" inside "@scope".
     private CssSelector? ReadSelector(CssNestingKind nestingKind)
     {
         if (nestingKind is not CssNestingKind.None)

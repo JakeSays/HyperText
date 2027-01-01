@@ -32,7 +32,7 @@ internal static class PageMeasurer
             LayoutUnit.Ceiling(float.Max(0, bounds.Bottom)));
     }
 
-    // The area inside of the borders and scroll bars of a box, together with everything in it that
+    // The area inside the borders and scroll bars of a box, together with everything in it that
     // the user can see or scroll to. The coordinates start at the corner of the box.
     public static PhysicalRect MeasureContentArea(BoxFragment box)
     {

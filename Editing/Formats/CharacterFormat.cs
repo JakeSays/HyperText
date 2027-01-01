@@ -20,7 +20,7 @@ internal abstract class CharacterFormat
         return FindValueIn(tree, leaf.ParentElement ?? tree.Root);
     }
 
-    // The value that a text directly inside of the element has
+    // The value that a text directly inside the element has
     public abstract string? FindValueIn(ContentTree tree, Element container);
 
     // The same with all details that matter for the look of the text. Commands do not make a
@@ -66,7 +66,7 @@ internal abstract class CharacterFormat
     {
     }
 
-    // Whether an element can be inside of the wrapper and does not influence the result.
+    // Whether an element can be inside the wrapper and does not influence the result.
     public virtual bool CanBeInside(ContentTree tree, Element element)
     {
         return !IsSetBy(tree, element);

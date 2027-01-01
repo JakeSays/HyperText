@@ -114,7 +114,7 @@ internal sealed class PagePlaces
     }
 
     // The places of all texts between two positions, and those of all elements that are completely
-    // between them. An element inside of such a one does not count, but its texts do.
+    // between them. An element inside such a one does not count, but its texts do.
     public List<PaintRect> Find(DomPosition start, DomPosition end)
     {
         var result = new List<PaintRect>();
@@ -234,7 +234,7 @@ internal sealed class PagePlaces
         return result;
     }
 
-    // Adds the places of everything inside of an inline element. The annotations of a ruby text do
+    // Adds the places of everything inside an inline element. The annotations of a ruby text do
     // not belong to its place.
     private void AddContent(LayoutInline element, LayoutInline start, List<PaintRect> rects)
     {

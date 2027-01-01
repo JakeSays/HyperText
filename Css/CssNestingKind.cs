@@ -11,12 +11,12 @@ internal enum CssNestingKind : byte
 {
     None,
 
-    // Inside of "@scope". A selector then relates to the element that starts the scope.
+    // Inside "@scope". A selector then relates to the element that starts the scope.
     Scope,
 
-    // Inside of another style rule. The selector "&" then stands for the elements of that rule.
+    // Inside another style rule. The selector "&" then stands for the elements of that rule.
     Rule,
 
-    // Inside of "@function", which can only contain declarations and conditions.
+    // Inside "@function", which can only contain declarations and conditions.
     Function,
 }

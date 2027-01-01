@@ -17,7 +17,7 @@ public abstract partial class Node
         ? shadowRoot.Slots.FindSlot(this)
         : null;
 
-    /// <summary>The nodes that are displayed inside of this one, for use with foreach.</summary>
+    /// <summary>The nodes that are displayed inside this one, for use with foreach.</summary>
     public ComposedChildEnumerator ComposedChildren => new(this);
 
     // The parent or, for a shadow root, its element.
@@ -26,7 +26,7 @@ public abstract partial class Node
     // Whether a slot can display the node.
     internal bool IsSlottable => Kind is NodeKind.Element or NodeKind.Text or NodeKind.CDataSection;
 
-    // Whether the other node is this one or below it, even inside of a shadow tree there.
+    // Whether the other node is this one or below it, even inside a shadow tree there.
     internal bool ContainsWithShadows(Node other)
     {
         for (var node = other; node is not null; node = node.ParentOrHost)

@@ -4,7 +4,7 @@ using HyperText.Css.Syntax;
 
 namespace HyperText.Css.Rules;
 
-// Declarations inside of another rule that do not have selectors of their own. They apply to the
+// Declarations inside another rule that do not have selectors of their own. They apply to the
 // elements of the rule around them, or to the root of the scope.
 internal sealed class CssNestedDeclarations : CssRule
 {

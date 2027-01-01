@@ -3,7 +3,7 @@
 
 namespace HyperText.Dom.Svg;
 
-/// <summary>A style sheet inside of an SVG image.</summary>
+/// <summary>A style sheet inside an SVG image.</summary>
 public sealed partial class SvgStyleElement : SvgElement
 {
     /// <summary>The <c>type</c> attribute, or an empty string.</summary>

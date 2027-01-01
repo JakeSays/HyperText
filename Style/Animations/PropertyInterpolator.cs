@@ -81,7 +81,7 @@ internal sealed partial class PropertyInterpolator
         return _kind is not (InterpolationKind.Discrete or InterpolationKind.Display) && FindBetween(first, second, Middle) is not null;
     }
 
-    // The progress is 0 at the first value and 1 at the second one. It can also be outside of them
+    // The progress is 0 at the first value and 1 at the second one. It can also be outside them
     // for a moment.
     public CssValue Interpolate(CssValue first, CssValue second, double progress)
     {

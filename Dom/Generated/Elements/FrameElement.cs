@@ -3,7 +3,7 @@
 
 namespace HyperText.Dom.Elements;
 
-/// <summary>A document inside of a frameset.</summary>
+/// <summary>A document inside a frameset.</summary>
 public sealed partial class FrameElement : HtmlElement
 {
     /// <summary>The <c>name</c> attribute, or an empty string.</summary>

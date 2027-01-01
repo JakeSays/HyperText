@@ -100,7 +100,7 @@ internal static partial class LegacyAttributes
         }
     }
 
-    // These words also move blocks inside of the element, and not only its text.
+    // These words also move blocks inside the element, and not only its text.
     private static void AddBlockAlignment(string value, DeclarationBuilder output)
     {
         if (IsWord(value, Middle) || IsWord(value, Center))

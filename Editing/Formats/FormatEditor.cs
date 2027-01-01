@@ -543,7 +543,7 @@ internal sealed class FormatEditor
         _session.Select(start, end);
         if (_session.FindCells() is { } cells)
         {
-            // One end was outside of the table, and has to stay there. Otherwise, more cells would
+            // One end was outside the table, and has to stay there. Otherwise, more cells would
             // be selected than before. The texts with the ends can be parts of others now.
             var outerStart = joiner.FindNewPosition(oldStart);
             var outerEnd = joiner.FindNewPosition(oldEnd);

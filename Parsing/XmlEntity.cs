@@ -12,7 +12,7 @@ internal sealed class XmlEntity
     // in an attribute.
     public bool IsUnparsed { get; }
 
-    // Whether the parser is inside of the text. An entity must not contain itself.
+    // Whether the parser is inside the text. An entity must not contain itself.
     public bool IsOpen { get; set; }
 
     public XmlEntity(string name, string? text, bool isUnparsed)

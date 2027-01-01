@@ -30,12 +30,28 @@ public static class XmlSerializer
     public static string Serialize(Node node, bool requiresValidXml = false)
     {
         var output = new StringBuilder();
-        Append(output, node, requiresValidXml);
+        Serialize(node, output, requiresValidXml);
         return output.ToString();
     }
 
+    /// <summary>Creates the markup of a node with everything in it.</summary>
+    /// <param name="node">
+    /// The node. For a document or a fragment, this is the markup of its children.
+    /// </param>
+    /// <param name="output">Receives the markup, after the text that it already contains.</param>
+    /// <param name="requiresValidXml">
+    /// Whether an error is better than a result that is not XML.
+    /// </param>
+    /// <exception cref="DomException">
+    /// The tree contains something that is not possible in XML.
+    /// </exception>
+    public static void Serialize(Node node, StringBuilder output, bool requiresValidXml = false)
+    {
+        Append(output, node, requiresValidXml);
+    }
+
     /// <summary>
-    /// Creates the markup of everything inside of a node, but not of the node itself.
+    /// Creates the markup of everything inside a node, but not of the node itself.
     /// </summary>
     /// <param name="node">The node. For a template, this is the markup of its contents.</param>
     /// <param name="requiresValidXml">
@@ -74,7 +90,7 @@ public static class XmlSerializer
         writer.Write(node);
     }
 
-    /// <summary>Adds the markup of everything inside of a node to other text.</summary>
+    /// <summary>Adds the markup of everything inside a node to other text.</summary>
     /// <param name="output">Receives the markup.</param>
     /// <param name="node">The node. For a template, this is the markup of its contents.</param>
     /// <param name="requiresValidXml">

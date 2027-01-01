@@ -27,7 +27,7 @@ internal sealed class ParagraphFinder
 
         if (FindClosedNode(position.Node) is { } closedNode)
         {
-            // The search for a neighbor starts outside of hidden content.
+            // The search for a neighbor starts outside hidden content.
             return FindVisible(DomPosition.GetBefore(closedNode));
         }
 

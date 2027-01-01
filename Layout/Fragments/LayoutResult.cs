@@ -46,7 +46,7 @@ internal sealed class LayoutResult
     // The margins at the end that still can collapse with those of the next box
     public MarginStrut EndMarginStrut { get; }
 
-    // The floating boxes before and inside of the box
+    // The floating boxes before and inside the box
     public ExclusionSpace ExclusionSpace { get; }
 
     public AdjoiningObjects AdjoiningObjects { get; }

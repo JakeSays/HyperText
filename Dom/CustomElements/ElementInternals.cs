@@ -137,10 +137,10 @@ public sealed partial class ElementInternals
     /// The message for the user. This is necessary if there is a problem.
     /// </param>
     /// <param name="anchor">
-    /// The element inside of the shadow tree to display the message at, or null.
+    /// The element inside the shadow tree to display the message at, or null.
     /// </param>
     /// <exception cref="DomException">
-    /// The element is not a form field, or the anchor is not inside of it.
+    /// The element is not a form field, or the anchor is not inside it.
     /// </exception>
     /// <exception cref="ArgumentException">
     /// There is a problem, but the message is empty.
@@ -155,7 +155,7 @@ public sealed partial class ElementInternals
 
         if (anchor is not null && (anchor == _element || !_element.ContainsWithShadows(anchor)))
         {
-            throw new DomException(DomErrorKind.NotFound, "The anchor is not inside of the element.");
+            throw new DomException(DomErrorKind.NotFound, "The anchor is not inside the element.");
         }
 
         _problems = problems;

@@ -33,7 +33,7 @@ internal sealed partial class StyleBuilder
     private const float BoldWeight = 700;
     private const float FullPercentage = 100;
 
-    // Larger or smaller factors would result in sizes outside of the range of numbers.
+    // Larger or smaller factors would result in sizes outside the range of numbers.
     private const float MinimumZoom = 1e-6f;
     private const float MaximumZoom = 1e6f;
 

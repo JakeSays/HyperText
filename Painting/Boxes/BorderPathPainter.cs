@@ -21,12 +21,12 @@ internal sealed class BorderPathPainter
     private readonly ComputedStyle _style;
     private readonly BorderPath _border;
 
-    // Everything inside of the outer edge of the border
+    // Everything inside the outer edge of the border
     public RoundedRect Outer => _border.LineWidth == 0
         ? CreateShape(_border.Outer)
         : CreateShape(SkiaPaths.Widen(_border.Outer, _border.CreateStroke(_border.LineWidth), true));
 
-    // Everything inside of the inner edge of the border
+    // Everything inside the inner edge of the border
     public RoundedRect Inner => FindInner(_border);
 
     // The background is also visible below the inner half of a line.

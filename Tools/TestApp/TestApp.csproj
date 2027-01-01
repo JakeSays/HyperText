@@ -13,7 +13,6 @@
     </ItemGroup>
 
     <ItemGroup>
-        <ProjectReference Include="../../Controls/HyperText.Controls.csproj" />
         <ProjectReference Include="../../Css/HyperText.Css.csproj" />
         <ProjectReference Include="../../Dom/HyperText.Dom.csproj" />
         <ProjectReference Include="../../Fonts/HyperText.Fonts.csproj" />
@@ -21,6 +20,9 @@
         <ProjectReference Include="../../Painting/HyperText.Painting.csproj" />
         <ProjectReference Include="../../Parsing/HyperText.Parsing.csproj" />
         <ProjectReference Include="../../Style/HyperText.Style.csproj" />
+        <ProjectReference Include="../../Ui/Avalonia/HyperText.Ui.Avalonia.csproj" />
+        <ProjectReference Include="../../Ui/Common/HyperText.Ui.Common.csproj" />
+        <ProjectReference Include="../../Utilities/HyperText.Utilities.csproj" />
     </ItemGroup>
 
     <ItemGroup>

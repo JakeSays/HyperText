@@ -43,7 +43,7 @@ public sealed partial class FormElement
 
     /// <summary>Returns a field by its position.</summary>
     /// <param name="index">The position, starting at 0.</param>
-    /// <returns>The field, or null if the position is outside of the form.</returns>
+    /// <returns>The field, or null if the position is outside the form.</returns>
     public Element? this[int index] => Elements[index];
 
     /// <summary>Finds the first field or image of the form with an id or a name.</summary>

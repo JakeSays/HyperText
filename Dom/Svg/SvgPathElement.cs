@@ -47,7 +47,7 @@ public sealed partial class SvgPathElement
 
     /// <summary>Finds the point at a certain distance along the path.</summary>
     /// <param name="distance">
-    /// The distance from the start. A value outside of the path means one of its ends.
+    /// The distance from the start. A value outside the path means one of its ends.
     /// </param>
     /// <returns>The point.</returns>
     /// <exception cref="DomException">The path is empty.</exception>
@@ -62,7 +62,7 @@ public sealed partial class SvgPathElement
 
     /// <summary>Finds the command at a certain distance along the path.</summary>
     /// <param name="distance">
-    /// The distance from the start. A value outside of the path means one of its ends.
+    /// The distance from the start. A value outside the path means one of its ends.
     /// </param>
     /// <returns>
     /// The command, or null if the path is empty. At the start, this is the first <c>M</c>.

@@ -92,7 +92,7 @@ internal sealed partial class CssSelectorParser
             return;
         }
 
-        // The host of a shadow tree does not have a name inside of that tree, so "*:host" never
+        // The host of a shadow tree does not have a name inside that tree, so "*:host" never
         // matches, but ":host" does.
         var isHost = selectors[0] is CssPseudoClassSelector { PseudoClass: CssPseudoClass.Host or CssPseudoClass.HostContext };
         if (isHost && !hasType)
@@ -210,7 +210,7 @@ internal sealed partial class CssSelectorParser
         }
         else if (first.IsDelimiter('|'))
         {
-            // An empty prefix stands for elements outside of all namespaces.
+            // An empty prefix stands for elements outside all namespaces.
             localName = "";
         }
         else

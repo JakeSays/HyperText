@@ -34,7 +34,7 @@ public sealed class OptionsCollection : ElementCollection
     /// it.
     /// </param>
     /// <returns>
-    /// The option, or null if the position is outside of the collection. Setting null removes the
+    /// The option, or null if the position is outside the collection. Setting null removes the
     /// option.
     /// </returns>
     public new OptionElement? this[int index]

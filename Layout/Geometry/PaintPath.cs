@@ -16,7 +16,7 @@ internal sealed class PaintPath
     // The points of all commands, one after the other
     public ImmutableArray<Vector2> Points { get; }
 
-    // Whether an area inside of two parts of the path is outside of the shape.
+    // Whether an area inside two parts of the path is outside the shape.
     public bool IsEvenOdd { get; }
 
     // For a simple shape, the bounds define everything.

@@ -248,7 +248,7 @@ internal sealed class SvgTextAttributes
         return result;
     }
 
-    // A place for the character starts a new chunk. On a path, only the places inside of the
+    // A place for the character starts a new chunk. On a path, only the places inside the
     // "textPath" element count.
     private bool StartsChunk()
     {

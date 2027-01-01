@@ -101,7 +101,7 @@ public sealed class StackingOrderTests
         Assert.Equal("---", page.DescribeRow(0, 3));
     }
 
-    // The table shares its borders, so half of each border is outside of the cell.
+    // The table shares its borders, so half of each border is outside the cell.
     [Fact]
     public void InnerShadowStartsAtSharedBorder()
     {

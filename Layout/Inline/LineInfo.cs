@@ -371,7 +371,7 @@ internal sealed class LineInfo
             }
             else if (style.HangsSpaces && !style.BreaksSpaces)
             {
-                // At the end of a paragraph, only spaces outside of the available area hang.
+                // At the end of a paragraph, only spaces outside the available area hang.
                 if (width.IsZero && (HasForcedBreak || IsLastLine))
                 {
                     var hangingWidth = LayoutUnit.Min(spaceWidth, Width - AvailableWidth).ClampNegativeToZero();

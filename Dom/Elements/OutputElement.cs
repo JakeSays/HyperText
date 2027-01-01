@@ -25,7 +25,7 @@ public sealed partial class OutputElement
         }
     }
 
-    /// <summary>The text inside of the element.</summary>
+    /// <summary>The text inside the element.</summary>
     public string Value
     {
         get => TextContent ?? "";

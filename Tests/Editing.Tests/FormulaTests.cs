@@ -26,7 +26,7 @@ public sealed class FormulaTests
     [InlineData(Formula, Formula)]
     [InlineData("<math class=\"a\" id=\"b\"><mi onclick=\"c()\" mathcolor=\"red\">x</mi></math>", "<math><mi mathcolor=\"red\">x</mi></math>")]
     [InlineData("<math><mtext><b class=\"a\">x</b></mtext></math>", "<math><mtext><b>x</b></mtext></math>")]
-    // Outside of a formula, the names of the elements do not have a meaning.
+    // Outside a formula, the names of the elements do not have a meaning.
     [InlineData("<p><mi>x</mi></p>", "<p>x</p>")]
     public void PastedFormulasStay(string markup, string expected)
     {

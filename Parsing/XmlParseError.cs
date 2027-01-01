@@ -12,7 +12,7 @@ public sealed class XmlParseError
     public int Line { get; }
 
     /// <summary>
-    /// The number of the UTF-16 unit in the line. The first one is 1. For an error inside of an
+    /// The number of the UTF-16 unit in the line. The first one is 1. For an error inside an
     /// entity, this is the end of its name in the text.
     /// </summary>
     public int Column { get; }

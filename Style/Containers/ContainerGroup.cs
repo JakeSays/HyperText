@@ -4,7 +4,7 @@ using HyperText.Dom;
 
 namespace HyperText.Style.Containers;
 
-// The conditions around the rules in "@container". Such rules can be inside of each other, and then
+// The conditions around the rules in "@container". Such rules can be inside each other, and then
 // all of them have to apply.
 internal sealed class ContainerGroup
 {

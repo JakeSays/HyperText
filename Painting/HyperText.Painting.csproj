@@ -24,10 +24,12 @@
     </ItemGroup>
 
     <ItemGroup>
-        <InternalsVisibleTo Include="HyperText.Controls" />
         <InternalsVisibleTo Include="HyperText.Editing" />
         <InternalsVisibleTo Include="HyperText.Editing.Tests" />
         <InternalsVisibleTo Include="HyperText.Painting.Tests" />
+        <InternalsVisibleTo Include="HyperText.Ui.Avalonia" />
+        <InternalsVisibleTo Include="HyperText.Ui.Common" />
+        <InternalsVisibleTo Include="HyperText.Ui.Common.Tests" />
         <InternalsVisibleTo Include="html-benchmarks" />
         <InternalsVisibleTo Include="test-app" />
     </ItemGroup>

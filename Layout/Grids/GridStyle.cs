@@ -50,7 +50,7 @@ internal sealed class GridStyle
             : _rows;
     }
 
-    // The tracks that the grid creates for content outside of the others
+    // The tracks that the grid creates for content outside the others
     public TrackRepeater GetAutomaticTracks(GridAxis axis)
     {
         return axis is GridAxis.Columns

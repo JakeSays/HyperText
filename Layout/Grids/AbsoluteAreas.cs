@@ -62,7 +62,7 @@ internal sealed class AbsoluteAreas
 
         return new LogicalRect(offset, size);
 
-        // The results are null for lines outside of the grid.
+        // The results are null for lines outside the grid.
         void FindLines(GridAxis axis, bool hasStart, bool hasEnd, out LayoutUnit? startOffset, out LayoutUnit? endOffset)
         {
             startOffset = null;

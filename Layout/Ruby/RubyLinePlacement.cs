@@ -178,7 +178,7 @@ internal sealed class RubyLinePlacement
     }
 
     // Places the annotations on one side, from the inside to the outside. All numbers are distances
-    // from the baseline. The emphasis marks of the text are outside of its annotations.
+    // from the baseline. The emphasis marks of the text are outside its annotations.
     private LayoutUnit PlaceSide(RubyLine line, List<RubyLine> annotations, bool isAbove, LayoutUnit size, LayoutUnit decorationSize, LayoutUnit markSize)
     {
         if (annotations.Count == 0)
@@ -242,7 +242,7 @@ internal sealed class RubyLinePlacement
         return metrics;
     }
 
-    // Finds the outer edges of the annotations of a column, for the emphasis marks outside of them.
+    // Finds the outer edges of the annotations of a column, for the emphasis marks outside them.
     private void MeasureExtent(PlacedRubyColumn column, LayoutUnit baseOffset)
     {
         foreach (var innerColumn in column.Boxes.RubyColumns)
@@ -303,7 +303,7 @@ internal sealed class RubyLinePlacement
             return _levelAbove;
         }
 
-        // An inner column is finished, so the annotation of this one has to be outside of its
+        // An inner column is finished, so the annotation of this one has to be outside its
         // annotation.
         public void Unite(OpenColumn inner)
         {

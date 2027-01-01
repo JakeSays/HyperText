@@ -174,7 +174,7 @@ internal abstract class LayoutBox : LayoutContainer
         }
     }
 
-    // Whether something in the same formatting context inside of the box has the property "clear".
+    // Whether something in the same formatting context inside the box has the property "clear".
     public bool ContainsClearance => _containsClearance ??= FindClearance(this);
 
     // Whether this is an image or a form field, whose size does not depend on the document around

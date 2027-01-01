@@ -35,7 +35,7 @@ internal sealed class AbsoluteContainer
     // the box
     private readonly Func<AnchorCollector, ImmutableArray<AnchorPlace>>? _findAnchors;
 
-    // The sides where the box has content outside of its area that the user can scroll to
+    // The sides where the box has content outside its area that the user can scroll to
     private readonly LogicalSides _scrollableSides;
 
     public LayoutBox Box { get; }

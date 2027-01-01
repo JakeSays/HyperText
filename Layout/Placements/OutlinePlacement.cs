@@ -26,7 +26,7 @@ public sealed class OutlinePlacement : Placement
 
     /// <summary>
     /// The distance between the rectangles and the inside of the line. It is negative if the
-    /// outline is inside of the element.
+    /// outline is inside the element.
     /// </summary>
     public float Distance { get; }
 

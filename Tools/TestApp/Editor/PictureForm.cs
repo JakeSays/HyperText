@@ -2,8 +2,8 @@ using System.IO;
 using System.Threading.Tasks;
 using Avalonia.Controls;
 using Avalonia.Platform.Storage;
-using HyperText.Controls.Editor;
 using HyperText.Editing.Commands;
+using HyperText.Ui.Avalonia.Editor;
 
 namespace HyperText.TestApp.Editor;
 

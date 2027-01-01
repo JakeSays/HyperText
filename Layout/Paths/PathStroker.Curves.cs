@@ -347,7 +347,7 @@ internal sealed partial class PathStroker
         var endNumerator = VectorMath.FindDeterminant(start, distance);
         if ((startNumerator >= 0) == (endNumerator >= 0))
         {
-            // The control point would be outside of the ends.
+            // The control point would be outside the ends.
             var startDistance = FindDistanceToTangent(piece.Start, piece.End, end);
             var endDistance = FindDistanceToTangent(piece.End, piece.Start, start);
             return MathF.Max(startDistance, endDistance) <= SquaredTolerance

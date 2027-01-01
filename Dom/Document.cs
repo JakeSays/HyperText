@@ -201,7 +201,7 @@ public sealed partial class Document : ContainerNode
             : _unknownNames.GetAttributeName(name);
     }
 
-    // For a tag inside of an element that code created in any namespace. The new element belongs to
+    // For a tag inside an element that code created in any namespace. The new element belongs to
     // the same one.
     internal ElementName GetElementNameInNamespace(ElementName other, string localName)
     {

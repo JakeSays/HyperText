@@ -6,14 +6,14 @@ using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Layout;
 using Avalonia.Media;
-using HyperText.Controls.Editor;
-using HyperText.Controls.Email;
-using HyperText.Controls.Html;
 using HyperText.Editing.Commands;
 using HyperText.Editing.Formats;
 using HyperText.Editing.Paragraphs;
 using HyperText.Editing.State;
 using HyperText.Editing.Typing;
+using HyperText.Ui.Avalonia.Editor;
+using HyperText.Ui.Avalonia.Email;
+using HyperText.Ui.Common.Html;
 using Color = System.Drawing.Color;
 using MediaColor = Avalonia.Media.Color;
 

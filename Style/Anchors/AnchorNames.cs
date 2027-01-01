@@ -20,7 +20,7 @@ internal static class AnchorNames
         return style.AnchorTrees.Names == tree && Contains(style.Rare.AnchorName, name);
     }
 
-    // Whether the property "anchor-scope" makes a name invisible outside of the element.
+    // Whether the property "anchor-scope" makes a name invisible outside the element.
     public static bool IsScope(ComputedStyle style, string name, ShadowRoot? tree)
     {
         var scope = style.Rare.AnchorScope;

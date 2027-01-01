@@ -1,5 +1,6 @@
 using System;
 using System.Runtime.CompilerServices;
+using HyperText.Css.Changes;
 using HyperText.Dom;
 using HyperText.Dom.Elements;
 using HyperText.Dom.Svg;
@@ -26,7 +27,7 @@ public static class StyleSheetExtensions
         /// The declarations in the <c>style</c> attribute. A change creates, changes or removes the
         /// attribute.
         /// </summary>
-        public DeclarationBlock InlineStyle => new(new AttributeBlock(element, CreateContext(element.Document, null)));
+        public DeclarationBlock InlineStyle => new(new AttributeBlock(element, CreateParser(element.Document, null)));
     }
 
     // The options only matter if the application did not use the style sheet yet.
@@ -44,18 +45,18 @@ public static class StyleSheetExtensions
 
         if (!StyleSheets.TryGetValue(element, out var styleSheet))
         {
-            styleSheet = new StyleSheet(element.GetChildText(), CreateContext(element.Document, options), new ElementSheetSource(element));
+            styleSheet = CreateParser(element.Document, options).Parse(element.GetChildText(), new ElementSheetSource(element));
             StyleSheets.Add(element, styleSheet);
         }
 
         return styleSheet;
     }
 
-    private static CssParserContext CreateContext(Document document, CssParserOptions? options)
+    private static CssStyleSheetParser CreateParser(Document document, CssParserOptions? options)
     {
-        return new CssParserContext(
+        return new CssStyleSheetParser(new CssParserContext(
             document.Format is DocumentFormat.Html,
             document.Mode is DocumentMode.Quirks,
-            options ?? CssParserOptions.Default);
+            options ?? CssParserOptions.Default));
     }
 }

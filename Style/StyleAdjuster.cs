@@ -644,7 +644,7 @@ internal sealed class StyleAdjuster
             _builder.Border.BoxDecorationBreak is CssValueKeyword.Clone);
     }
 
-    // The color of the line around letters, or else the color inside of them
+    // The color of the line around letters, or else the color inside them
     private StyleColor FindLetterColor()
     {
         var text = _builder.Text;

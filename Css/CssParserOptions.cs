@@ -11,7 +11,7 @@ public sealed class CssParserOptions
     internal static readonly CssParserOptions Default = new();
 
     /// <summary>
-    /// How many blocks and functions can be inside of each other. A block beyond that counts as
+    /// How many blocks and functions can be inside each other. A block beyond that counts as
     /// empty.
     /// </summary>
     /// <remarks>
@@ -21,7 +21,7 @@ public sealed class CssParserOptions
     public int MaximumBlockDepth { get; }
 
     /// <summary>
-    /// How many parentheses and functions can be inside of each other in a calculation such as
+    /// How many parentheses and functions can be inside each other in a calculation such as
     /// <c>calc()</c>. A calculation beyond that is not valid.
     /// </summary>
     /// <remarks>Browsers based on Chromium use 100.</remarks>
@@ -29,7 +29,7 @@ public sealed class CssParserOptions
 
     /// <summary>Creates options. Every value that is left out has its default.</summary>
     /// <param name="maximumBlockDepth">
-    /// The number of blocks inside of each other, which is at least 1.
+    /// The number of blocks inside each other, which is at least 1.
     /// </param>
     /// <param name="maximumMathDepth">
     /// The number of levels in a calculation, which is at least 1.

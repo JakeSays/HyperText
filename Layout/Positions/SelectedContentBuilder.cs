@@ -15,7 +15,7 @@ namespace HyperText.Layout.Positions;
 // need the style sheets of the page, and does not contain anything that is hidden.
 internal sealed class SelectedContentBuilder
 {
-    // The copy is not inside of the elements around the selection, so it needs what they pass on to
+    // The copy is not inside the elements around the selection, so it needs what they pass on to
     // their content.
     private static readonly ImmutableArray<CssPropertyId> TextProperties =
     [
@@ -291,7 +291,7 @@ internal sealed class SelectedContentBuilder
         }
     }
 
-    // The copy only keeps attributes that have a meaning outside of the page. In an SVG image,
+    // The copy only keeps attributes that have a meaning outside the page. In an SVG image,
     // other elements can refer to the name of an element.
     private Element CopyElement(Element element, bool isInDrawing = false)
     {

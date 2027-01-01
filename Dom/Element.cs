@@ -94,7 +94,7 @@ public partial class Element : ContainerNode
     /// <param name="position">Where to insert.</param>
     /// <param name="item">What to insert.</param>
     /// <returns>
-    /// False if the place is outside of an element that lacks a parent. Nothing happens then.
+    /// False if the place is outside an element that lacks a parent. Nothing happens then.
     /// </returns>
     /// <exception cref="DomException">The node cannot be there.</exception>
     public bool InsertAdjacent(AdjacentPosition position, NodeOrText item)

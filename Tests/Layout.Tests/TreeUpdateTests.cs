@@ -92,7 +92,7 @@ public sealed class TreeUpdateTests
     // Boxes with the height of their neighbors
     [InlineData("<div style=\"display: flex\"><fieldset>a</fieldset><div id=x>b</div></div>", "b<br>c<br>d<br>e")]
     [InlineData("<table><tr><td id=x>a<td style=\"vertical-align: middle\">b<tr><td>c<td>d</table>", "longer text<br>and more")]
-    // Absolute boxes that relate to a box outside of the element
+    // Absolute boxes that relate to a box outside the element
     [InlineData("<div style=\"position: relative\"><p id=x>a</p><p><b style=\"position: absolute; bottom: 0\">b</b></p></div>", "a<br>b")]
     [InlineData("<details open><summary>a</summary><p id=x>b</p></details>", "<i>c</i>")]
     // The first letter and the first line, which can go to another element

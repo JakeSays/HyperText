@@ -55,7 +55,7 @@ public sealed class StyleSheetTests
         message.Check("<p>a[]e</p><ul><li>f</li></ul>", EditCommands.DeleteBackward);
     }
 
-    // The rule applies to the element inside of the new one, too.
+    // The rule applies to the element inside the new one, too.
     [Theory]
     [InlineData("<p><span style=\"color: red\">[a]</span></p>", "<p><span style=\"color: red\"><span style=\"font-family: Arial !important\">[a]</span></span></p>")]
     [InlineData("<p><span style=\"color: red\">[a</span>b]</p>", "<p><span style=\"color: red\"><span style=\"font-family: Arial !important\">[a</span></span><span style=\"font-family: Arial !important\">b]</span></p>")]

@@ -35,7 +35,7 @@ public sealed partial class Document
     // as "#ff0000" are valid.
     internal Func<InputElement, string, string>? ColorFormatter { get; set; }
 
-    // A node that moves inside of its tree keeps the focus, and a popover or a dialog box stays
+    // A node that moves inside its tree keeps the focus, and a popover or a dialog box stays
     // open.
     internal void BeginMove()
     {

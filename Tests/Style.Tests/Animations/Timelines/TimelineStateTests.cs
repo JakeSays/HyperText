@@ -27,7 +27,7 @@ public sealed class TimelineStateTests
         CheckRange(SmallElement, name, start, end);
     }
 
-    // The window is inside of the element while the two edges of the element are outside.
+    // The window is inside the element while the two edges of the element are outside.
     [Theory]
     [InlineData("cover", 200, 1000)]
     [InlineData("contain", 500, 700)]

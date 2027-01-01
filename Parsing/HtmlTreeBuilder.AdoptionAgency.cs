@@ -31,7 +31,7 @@ using HyperText.Dom;
 namespace HyperText.Parsing;
 
 // The repair of misnested formatting. For "<b>one<p>two</b>three</p>", the result is a <b> around
-// "one" and another one around "two" inside of the paragraph. The HTML Standard calls this the
+// "one" and another one around "two" inside the paragraph. The HTML Standard calls this the
 // adoption agency algorithm.
 internal sealed partial class HtmlTreeBuilder
 {
@@ -63,8 +63,8 @@ internal sealed partial class HtmlTreeBuilder
         }
     }
 
-    // The result is true if a block was open inside of the element. The element then continues
-    // inside of the block, and the next repair handles that part.
+    // The result is true if a block was open inside the element. The element then continues
+    // inside the block, and the next repair handles that part.
     private bool RepairFormattingElement(Element formattingElement)
     {
         var formattingIndex = _openElements.IndexOf(formattingElement);
@@ -79,7 +79,7 @@ internal sealed partial class HtmlTreeBuilder
             return false;
         }
 
-        // The outermost block inside of the formatting element. The standard calls it the furthest
+        // The outermost block inside the formatting element. The standard calls it the furthest
         // block, seen from the current element.
         var blockIndex = _openElements.IndexOfNextSpecial(formattingIndex);
         if (blockIndex < 0)

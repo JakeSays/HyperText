@@ -483,7 +483,7 @@ internal sealed partial class HtmlTreeBuilder
         _allowsFrameset = false;
     }
 
-    // A <select> inside of another one only ends it.
+    // A <select> inside another one only ends it.
     private void InsertSelect(in HtmlTagToken token)
     {
         if (_contextElement?.Tag is HtmlTag.Select)

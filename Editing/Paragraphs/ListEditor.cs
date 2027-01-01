@@ -20,7 +20,7 @@ internal sealed class ListEditor
         _blocks = new BlockEditor(session);
     }
 
-    // The closest item around a paragraph, or null. An item outside of the cell of a table does not
+    // The closest item around a paragraph, or null. An item outside the cell of a table does not
     // count.
     public ListItemElement? FindItem(Paragraph paragraph)
     {
@@ -46,7 +46,7 @@ internal sealed class ListEditor
         return _session.Paragraphs.FindFirstIn(item)?.IsSame(paragraph) is true;
     }
 
-    // The items of some paragraphs. An item inside of another one of them is left out.
+    // The items of some paragraphs. An item inside another one of them is left out.
     public List<ListItemElement> FindOuterItems(List<Paragraph> paragraphs)
     {
         var items = new List<ListItemElement>();
@@ -101,7 +101,7 @@ internal sealed class ListEditor
         new ListItemRemover(_session, this).Remove(item);
     }
 
-    // Moves an item one level up, together with those inside of it. On the first level, it becomes
+    // Moves an item one level up, together with those inside it. On the first level, it becomes
     // a normal paragraph.
     public void Lift(ListItemElement item)
     {

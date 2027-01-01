@@ -12,7 +12,7 @@ using HyperText.Style.Values;
 
 namespace HyperText.Layout.Styles;
 
-// Creates the styles of boxes that are outside of every style sheet.
+// Creates the styles of boxes that are outside every style sheet.
 internal sealed partial class GeneratedStyles
 {
     private readonly StyleEnvironment _environment;
@@ -220,7 +220,7 @@ internal sealed partial class GeneratedStyles
 
     // The style of several characters that share the place of a single one in a vertical line, and
     // of the box around them. The box is as high as a character and as wide as the line. The lines
-    // inside of it are horizontal.
+    // inside it are horizontal.
     public ComputedStyle CreateCombinedText(ComputedStyle style, FontMetrics metrics)
     {
         var builder = CreateChild(style, StyleDisplay.InlineBlock);

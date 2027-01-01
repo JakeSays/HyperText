@@ -190,7 +190,7 @@ internal static class BasicShapes
         return path.WithRule(polygon.IsEvenOdd);
     }
 
-    // The path starts in the middle of an edge, which is always outside of the round corners.
+    // The path starts in the middle of an edge, which is always outside the round corners.
     private static PaintPath CreateRoundedPolygon(Vector2[] points, float radius)
     {
         var segments = ImmutableArray.CreateBuilder<SvgPathSegment>();

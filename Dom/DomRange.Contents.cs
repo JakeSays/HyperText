@@ -85,7 +85,7 @@ public sealed partial class DomRange
         var reference = startText ?? (_start.Node as ContainerNode)?.GetChild(_start.Offset);
         if ((reference?.Parent ?? _start.Node) is not ContainerNode parent)
         {
-            throw new DomException(DomErrorKind.HierarchyRequest, "The start of this range is not inside of a node with children.");
+            throw new DomException(DomErrorKind.HierarchyRequest, "The start of this range is not inside a node with children.");
         }
 
         using var operation = ChangeOperation.Begin();
@@ -117,14 +117,14 @@ public sealed partial class DomRange
     /// </summary>
     /// <param name="newParent">The node, which loses its own children.</param>
     /// <exception cref="DomException">
-    /// An element is only partly inside of the range, or the node cannot be a parent.
+    /// An element is only partly inside the range, or the node cannot be a parent.
     /// </exception>
     public void SurroundContents(Node newParent)
     {
         var ancestor = CommonAncestor;
         if (IsInsideOfElement(_start.Node, ancestor) || IsInsideOfElement(_end.Node, ancestor))
         {
-            throw new DomException(DomErrorKind.InvalidState, "An element is only partly inside of the range.");
+            throw new DomException(DomErrorKind.InvalidState, "An element is only partly inside the range.");
         }
 
         if (newParent is Document or DocumentType or DocumentFragment)
@@ -153,7 +153,7 @@ public sealed partial class DomRange
         return node != ancestor && (node is not Text || node.Parent != ancestor);
     }
 
-    // Where the range is after its content is gone: at the start, but outside of an element that is
+    // Where the range is after its content is gone: at the start, but outside an element that is
     // only partly inside.
     private static DomPosition FindPositionAfterRemoval(DomPosition start, DomPosition end)
     {

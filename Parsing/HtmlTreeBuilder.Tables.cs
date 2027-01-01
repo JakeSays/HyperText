@@ -406,7 +406,7 @@ internal sealed partial class HtmlTreeBuilder
         }
     }
 
-    // A <form> directly inside of a table stays there, but the rows after it are not its children.
+    // A <form> directly inside a table stays there, but the rows after it are not its children.
     private void InsertEmptyForm(in HtmlTagToken token)
     {
         var isInTemplate = _openElements.HasTemplate();

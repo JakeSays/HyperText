@@ -348,7 +348,7 @@ internal sealed partial class GridLayoutAlgorithm
             return true;
         }
 
-        // Inside of a flexbox, a height that is already known can count as unknown for the content.
+        // Inside a flexbox, a height that is already known can count as unknown for the content.
         return _space.IsInitialBlockSizeIndefinite
             && !BoxSizes.ComputeBlockSize(_space, _box, _borderPadding, LayoutUnit.Indefinite, _builder.InitialSize.Inline).IsIndefinite;
     }

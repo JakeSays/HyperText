@@ -80,7 +80,7 @@ public sealed class FloatShapeTests
         Assert.Equal("---bbbbbbb", page.DescribeRow(3, 10));
     }
 
-    // Other boxes stay outside of the whole box with its margins.
+    // Other boxes stay outside the whole box with its margins.
     [Fact]
     public void OtherFloatIgnoresShape()
     {

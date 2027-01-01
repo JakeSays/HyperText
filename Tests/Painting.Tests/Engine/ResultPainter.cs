@@ -421,7 +421,7 @@ internal sealed class ResultPainter : IDisposable
             && corners.TopRight.Height + corners.BottomRight.Height <= rect.Height + Tolerance;
     }
 
-    // Removes the area outside of each round corner from the rectangle. Skia makes the corners
+    // Removes the area outside each round corner from the rectangle. Skia makes the corners
     // smaller if they overlap, but in browsers, they keep their size.
     private static SKPath CutCorners(RectangleF rect, BoxCorners corners)
     {

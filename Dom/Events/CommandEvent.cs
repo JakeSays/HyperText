@@ -6,7 +6,7 @@ public class CommandEvent : Event
     private Element? _source;
 
     /// <summary>
-    /// The button with the command, or null. A listener outside of a shadow tree sees the host in
+    /// The button with the command, or null. A listener outside a shadow tree sees the host in
     /// place of a node inside.
     /// </summary>
     public Element? Source => EventRetargeting.GetVisibleElement(_source, CurrentTarget);

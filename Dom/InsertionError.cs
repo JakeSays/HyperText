@@ -6,7 +6,7 @@ internal enum InsertionError
     // The node is a document or an attribute.
     NotInsertable,
 
-    // The new parent is inside of the node.
+    // The new parent is inside the node.
     ContainsParent,
 
     // The node that marks the place has another parent.
@@ -24,7 +24,7 @@ internal enum InsertionError
 
     DoctypeAfterElement,
 
-    // Moving with the state is only possible inside of one tree.
+    // Moving with the state is only possible inside one tree.
     OtherTree,
 
     // Only elements, text and comments can move with their state.

@@ -208,7 +208,7 @@ internal sealed class InlineContent
         return FindOpenTags(0, endItem);
     }
 
-    // The same, but the tags before the start are not included. That has to be outside of all
+    // The same, but the tags before the start are not included. That has to be outside all
     // elements that end later.
     public List<InlineItem> FindOpenTags(int startItem, int endItem)
     {

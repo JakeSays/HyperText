@@ -986,7 +986,7 @@ internal sealed class StyleEngine : IDisposable
                 UpdateSubtree(root, false, cancellationToken);
             }
 
-            // The update of an element can include others inside of it.
+            // The update of an element can include others inside it.
             foreach (var target in _animations.FindOutdated())
             {
                 if (target.Element is { IsConnected: true, RenderingData: ElementStyle } && _animations.IsOutdated(target))
@@ -1081,7 +1081,7 @@ internal sealed class StyleEngine : IDisposable
         }
     }
 
-    // If only the time of an animation is another one, most elements inside of the root keep their
+    // If only the time of an animation is another one, most elements inside the root keep their
     // style.
     private void UpdateSubtree(Element root, bool isAnimation, CancellationToken cancellationToken)
     {

@@ -40,7 +40,7 @@ internal sealed class Utf7SequenceCheck
 
     public void CheckPair(ReadOnlySpan<byte> text, BytePair pair, EncodingScores scores)
     {
-        // A plus sign inside of a valid sequence is not a start.
+        // A plus sign inside a valid sequence is not a start.
         if (pair.Offset < _validEnd)
         {
             return;

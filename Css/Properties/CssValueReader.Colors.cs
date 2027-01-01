@@ -518,7 +518,7 @@ internal sealed partial class CssValueReader
     }
 
     // Creates a color from the numbers in the source. The style engine also calls this for the
-    // results of calculations. A relative color can be outside of the usual range, because other
+    // results of calculations. A relative color can be outside the usual range, because other
     // calculations can use it.
     public static CssColor CreateColor(CssColorSpace space, ReadOnlySpan<double?> numbers, double? alpha, bool isRelative, bool hasCommas)
     {

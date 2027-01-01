@@ -6,7 +6,7 @@ namespace HyperText.Parsing.Tests;
 
 public sealed class LegacyColorParserTests
 {
-    // A character outside of the basic plane counts as two zeros.
+    // A character outside the basic plane counts as two zeros.
     private const string WideCharacter = "\U000BFFFF";
 
     // The cases of Blink's test page for legacy colors.

@@ -199,7 +199,7 @@ internal static class LayoutStyleExtensions
         public bool CanClip => style.Box.Display.Outside
             is not (CssValueKeyword.TableRow or CssValueKeyword.TableRowGroup or CssValueKeyword.TableHeaderGroup or CssValueKeyword.TableFooterGroup);
 
-        // Whether content outside of the box is cut off.
+        // Whether content outside the box is cut off.
         public bool HasClippedOverflow => style.ClipsHorizontally || style.ClipsVertically;
 
         // Whether a line that is cut off ends with an ellipsis or with another text.

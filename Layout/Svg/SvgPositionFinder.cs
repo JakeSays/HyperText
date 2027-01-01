@@ -61,7 +61,7 @@ internal static class SvgPositionFinder
         return content.Map.FindPosition(character, character == closestFragment.Shape.End);
     }
 
-    // The square of the distance, which is zero inside of the rectangle
+    // The square of the distance, which is zero inside the rectangle
     private static float FindDistance(PaintRect rect, Vector2 point)
     {
         var closestPoint = Vector2.Clamp(point, rect.TopLeft, new Vector2(rect.Right, rect.Bottom));

@@ -64,7 +64,7 @@ internal sealed class BoxFragmentBuilder : FragmentBuilder
     public BoxStrut TotalBorderPadding { get; set; }
 
     // What the layout finds out about breaks, or null if the box cannot break. On the screen, this
-    // is the case outside of columns.
+    // is the case outside columns.
     public BreakBuilder? Breaks { get; }
 
     // Which part of the box the fragment is, after the end of the layout.

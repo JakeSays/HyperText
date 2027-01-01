@@ -23,7 +23,7 @@ public enum TreePositions
     /// <summary>The other node contains this one.</summary>
     Contains = 8,
 
-    /// <summary>The other node is inside of this one.</summary>
+    /// <summary>The other node is inside this one.</summary>
     ContainedBy = 16,
 
     /// <summary>The standard does not define the order of these two nodes.</summary>

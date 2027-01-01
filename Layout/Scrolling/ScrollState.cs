@@ -7,11 +7,11 @@ namespace HyperText.Layout.Scrolling;
 // the box.
 internal sealed class ScrollState
 {
-    // The part of the box that displays the content, inside of the border and beside the scroll
+    // The part of the box that displays the content, inside the border and beside the scroll
     // bars
     public PhysicalRect VisibleArea { get; }
 
-    // The part of the visible area inside of the property "scroll-padding". Something that the user
+    // The part of the visible area inside the property "scroll-padding". Something that the user
     // looks for should appear there.
     public PhysicalRect PreferredArea { get; }
 

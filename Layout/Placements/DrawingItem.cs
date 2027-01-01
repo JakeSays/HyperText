@@ -29,7 +29,7 @@ public readonly struct DrawingItem
     public DrawnParts Parts { get; }
 
     /// <summary>
-    /// The smallest rectangle around the place of the item. Shadows can be outside of it.
+    /// The smallest rectangle around the place of the item. Shadows can be outside it.
     /// </summary>
     public RectangleF Bounds => Placement.Bounds;
 

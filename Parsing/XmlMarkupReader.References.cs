@@ -22,7 +22,7 @@ internal sealed partial class XmlMarkupReader
     {
         if (IsOutside)
         {
-            return Fail("There is a reference outside of the root element.");
+            return Fail("There is a reference outside the root element.");
         }
 
         if (_input.StartsWith("&#"))
@@ -72,7 +72,7 @@ internal sealed partial class XmlMarkupReader
     {
         if (_builder.OpenElementCount > _input.OpenElementCount)
         {
-            return Fail($"The element '{_builder.OpenTagName}' does not end inside of the entity '{_input.Entity!.Name}'.");
+            return Fail($"The element '{_builder.OpenTagName}' does not end inside the entity '{_input.Entity!.Name}'.");
         }
 
         EndEntity();

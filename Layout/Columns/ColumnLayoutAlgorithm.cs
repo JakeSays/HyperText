@@ -254,7 +254,7 @@ internal sealed partial class ColumnLayoutAlgorithm
     private void FillLastRow()
     {
         // Chromium does not know this, and creates an endless number of columns for an element
-        // inside of others.
+        // inside others.
         var isRowOpen = _token?.Data is ColumnContinuation previous && previous.ConsumedRowSize > LayoutUnit.Zero;
         if (_token is { HasSeenAllChildren: true, ChildTokens.IsEmpty: true } && !isRowOpen)
         {

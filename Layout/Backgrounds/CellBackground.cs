@@ -13,7 +13,7 @@ internal readonly struct CellBackground
     // The cell, and the place of the whole column, section or row
     public BackgroundArea Area { get; }
 
-    // The area inside of the shared borders if they do not cover the background, or null
+    // The area inside the shared borders if they do not cover the background, or null
     public PaintRect? Clip { get; }
 
     public CellBackground(BoxFragment cell, PhysicalOffset cellOffset, BackgroundArea area, PaintRect? clip)

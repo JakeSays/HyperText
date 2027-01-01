@@ -30,7 +30,7 @@ internal sealed class SvgContextPaints
         return new SvgContextPaints(Fill, Stroke, transform * Transform);
     }
 
-    // Replaces the two words by the paints that they stand for. The result is null outside of a
+    // Replaces the two words by the paints that they stand for. The result is null outside a
     // symbol.
     public static SvgContextPaint? Resolve(SvgNode node, CssValue paint, SvgContextPaints? context)
     {

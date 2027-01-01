@@ -17,7 +17,7 @@ public sealed class TableElementTests
         Assert.Equal(1, page.FindElement<TableRowElement>("d").SectionRowIndex);
         Assert.Single(table.Bodies);
 
-        // A table inside of another one is separate.
+        // A table inside another one is separate.
         var inner = page.FindElement("c").AppendChild(page.Document.CreateElement(HtmlTag.Table));
         inner.AppendChild(page.FindElement("d"));
         Assert.Equal(4, table.Rows.Count);

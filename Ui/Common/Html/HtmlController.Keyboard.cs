@@ -1,0 +1,80 @@
+using System;
+using HyperText.Ui.Common.Input;
+
+namespace HyperText.Ui.Common.Html;
+
+// The keyboard, and the shortcuts for the selection
+internal abstract partial class HtmlController
+{
+    // Runs the shortcuts of the operating system and all other keys with a meaning. The result is
+    // true if the controller uses the key.
+    public bool PressKey(KeyInput keyInput)
+    {
+        if (_loadedDocument is null)
+        {
+            return false;
+        }
+
+        ShowChanges();
+        return ProcessKey(keyInput);
+    }
+
+    // The user has released a key. The result is true if the controller uses it.
+    public virtual bool ReleaseKey(KeyInput keyInput)
+    {
+        return false;
+    }
+
+    // The user has typed a text. The result is true if the controller uses it.
+    public virtual bool EnterText(string? typedText)
+    {
+        return false;
+    }
+
+    // The control has the keyboard focus, so the selection appears in the color of an active
+    // control.
+    public virtual void ReceiveFocus(FocusReason reason)
+    {
+        UpdateMarks();
+    }
+
+    // The control has lost the keyboard focus, so the selection becomes gray.
+    public virtual void LoseFocus(FocusDestination destination)
+    {
+        UpdateMarks();
+    }
+
+    // Whether the Backspace and the Delete key relate to the rest of the line. On macOS, this is
+    // the command key alone.
+    private protected static bool DeletesLine(KeyboardShortcuts shortcuts, InputModifiers modifiers)
+    {
+        return OperatingSystem.IsMacOS()
+            ? modifiers == shortcuts.CommandModifiers
+            : modifiers == (shortcuts.CommandModifiers | InputModifiers.Shift);
+    }
+
+    // The result is true if the control uses the key.
+    private protected virtual bool ProcessKey(KeyInput keyInput)
+    {
+        var shortcuts = Host.Shortcuts;
+        if (shortcuts.Matches(ShortcutKind.Copy, keyInput))
+        {
+            // An empty selection leaves the shortcut to other controls.
+            if (!HasSelection)
+            {
+                return false;
+            }
+
+            _ = Copy();
+            return true;
+        }
+
+        if (shortcuts.Matches(ShortcutKind.SelectAll, keyInput))
+        {
+            SelectAll();
+            return true;
+        }
+
+        return false;
+    }
+}

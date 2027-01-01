@@ -9,7 +9,7 @@ public sealed class Touch
     public int Identifier { get; }
 
     /// <summary>
-    /// Where the finger touched the screen first. A listener outside of a shadow tree sees the host
+    /// Where the finger touched the screen first. A listener outside a shadow tree sees the host
     /// in place of a node inside.
     /// </summary>
     public EventTarget Target { get; }

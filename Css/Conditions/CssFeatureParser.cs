@@ -292,7 +292,7 @@ internal sealed class CssFeatureParser
             _ => throw new ArgumentOutOfRangeException(nameof(definition), definition.Kind, "The kind is not defined."),
         };
 
-        // A condition outside of a container does not have an element.
+        // A condition outside a container does not have an element.
         return value is CssMathValue { Node: var node } && (node.HasRandom || (scope is CssFeatureScopes.Media && node.DependsOnElement))
             ? null
             : value;

@@ -10,8 +10,6 @@ using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Media;
 using Avalonia.Platform.Storage;
-using HyperText.Controls.Email;
-using HyperText.Controls.Viewer;
 using HyperText.Editing.Email;
 using HyperText.Editing.Formats;
 using HyperText.Painting;
@@ -19,6 +17,8 @@ using HyperText.Parsing;
 using HyperText.TestApp.Messages;
 using HyperText.TestApp.Printing;
 using HyperText.TestApp.Source;
+using HyperText.Ui.Avalonia.Email;
+using HyperText.Ui.Avalonia.Viewer;
 using MimeKit;
 
 namespace HyperText.TestApp.Editor;

@@ -70,7 +70,7 @@ public class RenderingLimits
     public int MaximumSvgShapeCount { get; }
 
     /// <summary>
-    /// How many SVG images and patterns can be inside of each other. The default is 50. Much larger
+    /// How many SVG images and patterns can be inside each other. The default is 50. Much larger
     /// values can need more stack than a thread has.
     /// </summary>
     public int MaximumSvgImageDepth { get; }
@@ -119,7 +119,7 @@ public class RenderingLimits
     /// <summary>
     /// How many columns a document can have in total, or a single page of it for printing. The
     /// default is 20,000. Columns that need a second layout with another height count again, and a
-    /// few lines with columns inside of others can cause billions of these. The last column
+    /// few lines with columns inside others can cause billions of these. The last column
     /// contains everything beyond the limit.
     /// </summary>
     public int MaximumColumnCount { get; }
@@ -134,7 +134,7 @@ public class RenderingLimits
     /// <summary>
     /// How many layouts a document can need for a single update. The default is 20. Styles in
     /// <c>@container</c> rules depend on the size of other elements, so they need a second layout,
-    /// or more if such elements are inside of each other. Beyond the limit, the innermost elements
+    /// or more if such elements are inside each other. Beyond the limit, the innermost elements
     /// have the wrong styles.
     /// </summary>
     public int MaximumLayoutPassCount { get; }
@@ -169,7 +169,7 @@ public class RenderingLimits
     /// The number of shapes that the SVG images of a document can have.
     /// </param>
     /// <param name="maximumSvgImageDepth">
-    /// How many SVG images and patterns can be inside of each other.
+    /// How many SVG images and patterns can be inside each other.
     /// </param>
     /// <param name="maximumFilterDepth">How many steps an SVG filter can have.</param>
     /// <param name="maximumRuledCellCount">

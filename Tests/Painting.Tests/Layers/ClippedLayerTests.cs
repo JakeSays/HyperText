@@ -5,7 +5,7 @@ using Xunit;
 
 namespace HyperText.Painting.Tests.Layers;
 
-// Boxes whose container is outside of the clips around the element that they belong to
+// Boxes whose container is outside the clips around the element that they belong to
 public sealed class ClippedLayerTests
 {
     private const string Group = """

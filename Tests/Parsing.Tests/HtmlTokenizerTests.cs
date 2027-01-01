@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Text;
 using Xunit;
 
@@ -84,10 +85,10 @@ public sealed class HtmlTokenizerTests
     [InlineData(HtmlTokenizerState.CDataSection, false, "\"a\\uFFFDb\"")]
     internal void TheStateDecidesWhatHappensToANull(HtmlTokenizerState state, bool replacesNulls, string expected)
     {
-        var tokenizer = new HtmlTokenizer("a\0b")
+        var tokenizer = new HtmlTokenizer("a\0b", false)
         {
             State = state,
-            ReplacesNulls = replacesNulls,
+            ReplaceNulls = replacesNulls,
         };
         Assert.Equal(expected, TokenLog.Read(tokenizer));
     }
@@ -109,7 +110,7 @@ public sealed class HtmlTokenizerTests
     {
         const string Markup = "<![CDATA[a]]]><b>]]>c";
         Assert.Equal("<!--[CDATA[a]]]-->\n<b>\n\"]]>c\"", TokenLog.Read(Markup));
-        var tokenizer = new HtmlTokenizer(Markup) { AllowsCData = true };
+        var tokenizer = new HtmlTokenizer(Markup) { AllowCData = true };
         Assert.Equal("\"a]\"\n<b>\n\"]]>c\"", TokenLog.Read(tokenizer));
     }
 
@@ -125,6 +126,111 @@ public sealed class HtmlTokenizerTests
         Assert.Equal("", token.GetAttributeValue(1));
         Assert.Equal("a", token.GetAttributeName(2));
         Assert.Equal("2", token.GetAttributeValue(2));
+    }
+
+    [Fact]
+    public void FirstOfRepeatedAttributesIsFound()
+    {
+        var token = new HtmlTokenizer("<p a=1 B A=2>").ReadToken();
+        Assert.Equal(0, token.FindAttribute("a"));
+        Assert.Equal(1, token.FindAttribute("b"));
+        Assert.Equal(-1, token.FindAttribute("c"));
+        Assert.Equal(-1, new HtmlTokenizer("text").ReadToken().FindAttribute("a"));
+    }
+
+    // The part of a name or a value that belongs to another kind of token is empty.
+    [Theory]
+    [InlineData("<P>", "p", "", "")]
+    [InlineData("</P>", "p", "", "")]
+    [InlineData("<!DOCTYPE HTML>", "html", "", "")]
+    [InlineData("x", "", "x", "")]
+    [InlineData("<!--x-->", "", "x", "")]
+    [InlineData("<?x y?>", "", "y", "x")]
+    [InlineData("", "", "", "")]
+    public void EachKindHasItsOwnTexts(string markup, string name, string data, string target)
+    {
+        var token = new HtmlTokenizer(markup).ReadToken();
+        Assert.Equal(name, token.Name);
+        Assert.Equal(data, token.Data);
+        Assert.Equal(target, token.Target);
+    }
+
+    [Fact]
+    public void TokensCoverWholeText()
+    {
+        const string Markup = "a&amp;b<title>c</title>\r\n</>d<!--e--><p";
+        var tokenizer = new HtmlTokenizer(Markup);
+        var parts = new List<string>();
+        HtmlTokenKind kind;
+        do
+        {
+            kind = tokenizer.ReadToken().Kind;
+            parts.Add($"{kind}: {Markup[tokenizer.TokenStart..tokenizer.TokenEnd]}");
+        }
+        while (kind is not HtmlTokenKind.EndOfFile);
+
+        Assert.Equal(
+            ["Text: a&amp;b", "StartTag: <title>", "Text: c", "EndTag: </title>", "Text: \r\n", "Text: </>d", "Comment: <!--e-->", "EndOfFile: <p"],
+            parts);
+    }
+
+    [Theory]
+    [InlineData(false, "<noscript>\n<b>\n</noscript>")]
+    [InlineData(true, "<noscript>\n\"<b>\"\n</noscript>")]
+    public void ContentOfNoscriptDependsOnScripting(bool isScriptingEnabled, string expected)
+    {
+        var tokenizer = new HtmlTokenizer("<noscript><b></noscript>") { IsScriptingEnabled = isScriptingEnabled };
+        Assert.Equal(expected, TokenLog.Read(tokenizer));
+    }
+
+    // In a document, the NUL would become U+FFFD here, too.
+    [Fact]
+    public void NullStaysVisibleInTextElements()
+    {
+        Assert.Equal("\"a\"\n<title>\n\"b\\uFFFD\"\n</title>", TokenLog.Read("a\0<title>b\0</title>"));
+    }
+
+    [Theory]
+    [InlineData(HtmlTextMode.Markup, "<b>\n\"&\"\n</b>\n</x>\n\"c\"")]
+    [InlineData(HtmlTextMode.EscapableText, "\"<b>&</b>\"\n</x>\n\"c\"")]
+    [InlineData(HtmlTextMode.RawText, "\"<b>&amp;</b>\"\n</x>\n\"c\"")]
+    [InlineData(HtmlTextMode.Script, "\"<b>&amp;</b>\"\n</x>\n\"c\"")]
+    [InlineData(HtmlTextMode.PlainText, "\"<b>&amp;</b></x>c\"")]
+    public void CallerCanChooseTextMode(HtmlTextMode mode, string expected)
+    {
+        var tokenizer = new HtmlTokenizer("<x><b>&amp;</b></x>c");
+        tokenizer.ReadToken();
+        tokenizer.SetTextMode(mode);
+        Assert.Equal(expected, TokenLog.Read(tokenizer));
+    }
+
+    // In SVG, a title contains markup.
+    [Fact]
+    public void CallerCanReplaceTextModeOfTag()
+    {
+        var tokenizer = new HtmlTokenizer("<title><b></title>");
+        tokenizer.ReadToken();
+        tokenizer.SetTextMode(HtmlTextMode.Markup);
+        Assert.Equal("<b>\n</title>", TokenLog.Read(tokenizer));
+    }
+
+    [Fact]
+    public void TextModeCanApplyToWholeText()
+    {
+        var tokenizer = new HtmlTokenizer("<b>&amp;</b>");
+        tokenizer.SetTextMode(HtmlTextMode.EscapableText);
+        Assert.Equal("\"<b>&</b>\"", TokenLog.Read(tokenizer));
+    }
+
+    // After the text, the tokenizer has already read a part of the end tag.
+    [Fact]
+    public void TextModeCannotChangeAfterText()
+    {
+        var tokenizer = new HtmlTokenizer("<title>a</title b>c");
+        tokenizer.ReadToken();
+        tokenizer.ReadToken();
+        Assert.Throws<InvalidOperationException>(() => tokenizer.SetTextMode(HtmlTextMode.Markup));
+        Assert.Equal("</title>\n\"c\"", TokenLog.Read(tokenizer));
     }
 
     [Theory]

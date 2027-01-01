@@ -22,7 +22,7 @@ internal sealed class LineFragment : Fragment
     // Whether nothing is in the line, so it does not need any room.
     public bool IsEmpty { get; }
 
-    // Whether spaces at the end of the text are outside of the line.
+    // Whether spaces at the end of the text are outside the line.
     public bool HasHangingSpaces { get; }
 
     // Where the next line starts, or null if this is the last one.

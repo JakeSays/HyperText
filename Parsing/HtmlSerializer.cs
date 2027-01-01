@@ -9,7 +9,7 @@ namespace HyperText.Parsing;
 /// <summary>Turns a tree into HTML, by the rules of the HTML Standard.</summary>
 /// <remarks>
 /// The parser usually creates the same tree from the result. This is not possible for a tree that
-/// HTML cannot express, such as a link inside of another link.
+/// HTML cannot express, such as a link inside another link.
 /// </remarks>
 public static class HtmlSerializer
 {
@@ -29,7 +29,7 @@ public static class HtmlSerializer
     }
 
     /// <summary>
-    /// Creates the markup of everything inside of a node, but not of the node itself.
+    /// Creates the markup of everything inside a node, but not of the node itself.
     /// </summary>
     /// <param name="node">The node. For a template, this is the markup of its contents.</param>
     /// <param name="options">What to include, or null for the ordinary nodes only.</param>
@@ -54,7 +54,7 @@ public static class HtmlSerializer
         AppendFrames(output, frames, options ?? DefaultOptions);
     }
 
-    /// <summary>Adds the markup of everything inside of a node to other text.</summary>
+    /// <summary>Adds the markup of everything inside a node to other text.</summary>
     /// <param name="output">Receives the markup.</param>
     /// <param name="node">The node. For a template, this is the markup of its contents.</param>
     /// <param name="options">What to include, or null for the ordinary nodes only.</param>

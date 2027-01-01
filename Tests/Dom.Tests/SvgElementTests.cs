@@ -364,7 +364,7 @@ public sealed class SvgElementTests
         var element = page.FindElement<SvgElement>(id);
         Assert.Equal(expected, element.OwnerSvg?.Id);
 
-        // The result is the same outside of a document.
+        // The result is the same outside a document.
         page.FindElement("top").Remove();
         Assert.Equal(expected, element.OwnerSvg?.Id);
     }

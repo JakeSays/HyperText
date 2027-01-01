@@ -14,7 +14,7 @@ public partial class Element
 
     /// <summary>
     /// The registry that this element uses, or null. An element keeps the registry that it got at
-    /// first when it moves inside of its document. In the contents of a template, elements do not
+    /// first when it moves inside its document. In the contents of a template, elements do not
     /// have one.
     /// </summary>
     public CustomElementRegistry? CustomElementRegistry => Registry.FindRegistry(this);

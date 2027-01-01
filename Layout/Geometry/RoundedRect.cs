@@ -43,7 +43,7 @@ internal readonly struct RoundedRect : IEquatable<RoundedRect>
     // a border overlap each other at its inside.
     public bool NeedsPath => !HasRoundCurves || (Curves is not null && !IsRenderable && IsAtDistance);
 
-    // Whether the area is inside or outside of the border whose corners it follows.
+    // Whether the area is inside or outside the border whose corners it follows.
     private bool IsAtDistance => Curves is not null && (Curves.OriginRect != Rect || !Curves.OriginRadii.Equals(Radii));
 
     public RoundedRect(PaintRect rect)

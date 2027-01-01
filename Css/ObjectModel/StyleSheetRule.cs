@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Immutable;
-using HyperText.Css.Rules;
-using HyperText.Css.Syntax;
+using HyperText.Css.Changes;
 
 namespace HyperText.Css.ObjectModel;
 
@@ -62,7 +61,8 @@ public sealed class StyleSheetRule : RuleContainer
     /// </summary>
     public DeclarationBlock? Style { get; }
 
-    internal CssParserContext Context { get; }
+    // The state after the last change that this object knows. The document can contain a newer one.
+    internal ParsedRule LastState => _current;
 
     internal ParsedRule Current
     {
@@ -79,7 +79,6 @@ public sealed class StyleSheetRule : RuleContainer
     {
         _parent = parent;
         _current = rule;
-        Context = parent.FindStyleSheet()!.Context;
         Style = RuleStructure.FindBlockKind(rule.Node) is { } blockKind
             ? new DeclarationBlock(new RuleBlock(this, blockKind))
             : null;
@@ -91,17 +90,7 @@ public sealed class StyleSheetRule : RuleContainer
     public bool SetPrelude(string text)
     {
         ArgumentNullException.ThrowIfNull(text);
-        if (RuleStructure.IsDeclarations(Current.Node) || InsertedText.Complete(text) is not { } prelude)
-        {
-            return false;
-        }
-
-        if (InsertedText.Contains(prelude, CssTokenKind.LeftBrace) || InsertedText.Contains(prelude, CssTokenKind.Semicolon))
-        {
-            return false;
-        }
-
-        return Change(PreludeText.CreateChange(Current, prelude), default);
+        return PreludeText.CreateChange(Current, text) is { } edits && Change(edits, default);
     }
 
     /// <summary>
@@ -125,9 +114,9 @@ public sealed class StyleSheetRule : RuleContainer
 
     internal void Update(ParsedRule rule, StructureChange? change)
     {
-        var oldRule = _current;
+        var oldNode = _current.Node;
         _current = rule;
-        UpdateRules(oldRule.FindChildren(), rule.FindChildren(), oldRule.Node, change);
+        UpdateRules(rule.FindChildren(), 0, oldNode, change);
     }
 
     // The rules in this one stay connected with it.
@@ -153,32 +142,21 @@ public sealed class StyleSheetRule : RuleContainer
         return _current.FindChildren();
     }
 
-    private protected override bool Insert(int index, string rule)
+    private protected override bool Insert(int index, string text)
     {
-        var insertion = CreateEditor().FindInsertion(index);
-        var edits = new TextEdits();
-        edits.Replace(insertion.Range, insertion.CreateText(rule));
-        return Change(edits, new StructureChange(_current.Node, index, 0, 1));
+        return new RuleEditor(_current).CreateInsertion(index, text) is { } edits
+            && Change(edits, new StructureChange(_current.Node, index, 0, 1));
     }
 
     private protected override bool Remove(int index)
     {
-        var removedCount = JoinsNext(index)
+        var removedCount = RuleStructure.JoinsNext(_current.Node, index)
             ? 2
             : 1;
-        var edits = new TextEdits();
-        edits.Remove(CreateEditor().FindRemoval(index));
-        return Change(edits, new StructureChange(_current.Node, index, removedCount, 0));
+        return Change(new RuleEditor(_current).CreateRemoval(index), new StructureChange(_current.Node, index, removedCount, 0));
     }
 
-    private RuleEditor CreateEditor()
-    {
-        var source = _current.Source;
-        var children = RuleStructure.FindChildren(_current.Node);
-        return new RuleEditor(source.Text, _current, children.Length, index => source.FindRange(children[index]));
-    }
-
-    // The style sheet reads the outermost rule around this one again.
+    // The edits are for the text of the outermost rule around this one.
     private bool Change(TextEdits edits, StructureChange change)
     {
         var outermost = this;
@@ -188,20 +166,5 @@ public sealed class StyleSheetRule : RuleContainer
         }
 
         return outermost._parent is StyleSheet styleSheet && styleSheet.ChangeRule(outermost, edits, change);
-    }
-
-    // Whether the rule behind the one with this index consists of declarations that belong to those
-    // in front of it after a removal.
-    private bool JoinsNext(int index)
-    {
-        var children = RuleStructure.FindChildren(_current.Node);
-        if (index + 1 >= children.Length || !RuleStructure.IsDeclarations(children[index + 1]))
-        {
-            return false;
-        }
-
-        return index > 0
-            ? RuleStructure.IsDeclarations(children[index - 1])
-            : _current.Node is CssStyleRule;
     }
 }

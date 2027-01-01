@@ -113,7 +113,7 @@ internal sealed class JoinedOutlinePainter
         }
     }
 
-    // The line inside of the outer edge at a distance, with round corners if the box has some
+    // The line inside the outer edge at a distance, with round corners if the box has some
     private PaintPath CreateEdge(int distance)
     {
         var edge = _outerEdge.Shrink(distance);
@@ -127,7 +127,7 @@ internal sealed class JoinedOutlinePainter
         return BorderShapes.GetExpandedBorder(_style, _box, new EdgeWidths(_distance + distanceFromInside), BoxSides.All).Radii;
     }
 
-    // The second rectangle goes in the other direction, so everything inside of the path
+    // The second rectangle goes in the other direction, so everything inside the path
     // disappears. This also works where the edges of a thick line cross each other.
     private void ClipOut(PaintPath path)
     {
@@ -291,7 +291,7 @@ internal sealed class JoinedOutlinePainter
             new(start.X - (startSlope * (_bounds.Bottom - start.Y)), _bounds.Bottom),
         ];
 
-        // If the slopes differ, a vertical side is outside of the area.
+        // If the slopes differ, a vertical side is outside the area.
         var isOutside = startSlope != endSlope && start.X == end.X;
         _list.ClipPolygon(points, false, isOutside);
     }

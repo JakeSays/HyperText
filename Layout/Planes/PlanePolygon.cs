@@ -60,7 +60,7 @@ internal sealed class PlanePolygon
             : new PlanePolygon(planeIndex, points, Enlarge(points, normal), normal, false);
     }
 
-    // The corners of the area in the plane of the container. The content of the plane outside of
+    // The corners of the area in the plane of the container. The content of the plane outside
     // them belongs to another polygon.
     public Vector2[] FindCorners()
     {

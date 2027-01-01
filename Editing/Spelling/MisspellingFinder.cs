@@ -96,7 +96,7 @@ internal sealed class MisspellingFinder
         return misspellings;
     }
 
-    // Whether an element inside of a paragraph does not consist of normal words.
+    // Whether an element inside a paragraph does not consist of normal words.
     private bool IsExcluded(Node node, Element block)
     {
         for (var current = node.ParentElement; current is not null && current != block; current = current.ParentElement)

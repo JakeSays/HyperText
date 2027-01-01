@@ -35,7 +35,7 @@ public partial class Element
     public TokenList ClassList => new(this, HtmlAttributeNames.Class);
 
     /// <summary>
-    /// A live view of the words in the <c>part</c> attribute, which styles outside of a shadow tree
+    /// A live view of the words in the <c>part</c> attribute, which styles outside a shadow tree
     /// can use.
     /// </summary>
     public TokenList PartList => new(this, HtmlAttributeNames.Part);

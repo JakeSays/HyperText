@@ -137,7 +137,7 @@ public sealed class CustomElementRegistry
     }
 
     /// <summary>
-    /// Adds the behaviors to a subtree outside of a document. Usually this happens when the
+    /// Adds the behaviors to a subtree outside a document. Usually this happens when the
     /// elements become a part of one.
     /// </summary>
     /// <param name="root">
@@ -157,7 +157,7 @@ public sealed class CustomElementRegistry
 
     /// <summary>Assigns this registry to everything in a subtree that does not have one.</summary>
     /// <param name="root">
-    /// The node. If it is a document or a shadow root, new elements inside of it use the registry
+    /// The node. If it is a document or a shadow root, new elements inside it use the registry
     /// too.
     /// </param>
     public void Initialize(Node root)

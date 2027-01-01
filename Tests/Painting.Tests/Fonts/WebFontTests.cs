@@ -118,7 +118,7 @@ public sealed class WebFontTests
 
     [Theory]
     [InlineData("", "", "mark-b.ttf")]
-    // Rules outside of layers are the strongest.
+    // Rules outside layers are the strongest.
     [InlineData("@layer one {", "}", "mark-a.ttf")]
     public void LastRuleWins(string start, string end, string expected)
     {

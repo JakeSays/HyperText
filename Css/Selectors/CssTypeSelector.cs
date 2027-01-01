@@ -10,7 +10,7 @@ internal sealed class CssTypeSelector : CssSimpleSelector
     // namespace.
     public string? Prefix { get; }
 
-    // An empty string stands for elements outside of all namespaces. Null matches every namespace.
+    // An empty string stands for elements outside all namespaces. Null matches every namespace.
     public string? Namespace { get; }
 
     // Null matches every name.

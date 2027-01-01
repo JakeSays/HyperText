@@ -55,7 +55,7 @@ internal sealed class SvgPathMeasure
         }
     }
 
-    // A distance outside of the path leads to one of its ends. The start is the first point even if
+    // A distance outside the path leads to one of its ends. The start is the first point even if
     // a jump follows it.
     public DomPoint GetPointAtLength(double distance)
     {

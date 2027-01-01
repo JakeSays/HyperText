@@ -181,7 +181,7 @@ internal sealed class ItemPlacer
         }
     }
 
-    // A subgrid cannot create tracks, so items outside of it move to its edge.
+    // A subgrid cannot create tracks, so items outside it move to its edge.
     private void FitIntoSubgrid(GridAxis axis)
     {
         if (_lines.FindSubgridSize(axis) is not { } size)

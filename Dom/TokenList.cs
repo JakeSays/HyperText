@@ -28,7 +28,7 @@ public sealed class TokenList : IEnumerable<string>
 
     /// <summary>Returns a word by its position.</summary>
     /// <param name="index">The position, starting at 0.</param>
-    /// <returns>The word, or null if the position is outside of the list.</returns>
+    /// <returns>The word, or null if the position is outside the list.</returns>
     public string? this[int index] => index >= 0 && index < Count
         ? Tokens[index]
         : null;

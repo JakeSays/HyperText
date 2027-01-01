@@ -15,13 +15,13 @@ public class Event
     public string Type { get; internal set; }
 
     /// <summary>
-    /// Where the event happened, or null before the first dispatch. A listener outside of a shadow
+    /// Where the event happened, or null before the first dispatch. A listener outside a shadow
     /// tree sees the host of the tree in place of a node inside.
     /// </summary>
     public EventTarget? Target { get; internal set; }
 
     /// <summary>
-    /// The target whose listeners are being called, or null outside of a listener.
+    /// The target whose listeners are being called, or null outside a listener.
     /// </summary>
     public EventTarget? CurrentTarget { get; internal set; }
 
@@ -68,11 +68,11 @@ public class Event
     // events, it is null.
     internal EventTarget? OtherTarget { get; set; }
 
-    // The target that the event was dispatched to, even inside of a shadow tree. Default actions
+    // The target that the event was dispatched to, even inside a shadow tree. Default actions
     // need it.
     internal EventTarget? OriginalTarget { get; set; }
 
-    // Every place that the event visits, or empty outside of a dispatch.
+    // Every place that the event visits, or empty outside a dispatch.
     internal ImmutableArray<EventPathItem> Path { get; private set; } = [];
 
     // The targets of the fingers of a touch event.
@@ -119,7 +119,7 @@ public class Event
     /// </summary>
     /// <returns>
     /// The targets from the innermost to the outermost one. The inside of a closed shadow tree is
-    /// left out for listeners outside of it. Outside of a dispatch, the result is empty.
+    /// left out for listeners outside it. Outside a dispatch, the result is empty.
     /// </returns>
     public ImmutableArray<EventTarget> GetComposedPath()
     {

@@ -1,10 +1,6 @@
 using System;
-using System.Collections.Generic;
 using System.Collections.Immutable;
-using System.Text;
-using HyperText.Css.Rules;
-using HyperText.Css.Syntax;
-using HyperText.Css.Values;
+using HyperText.Css.Changes;
 
 namespace HyperText.Css.ObjectModel;
 
@@ -95,27 +91,7 @@ public sealed class DeclarationBlock
     {
         ArgumentNullException.ThrowIfNull(name);
         ArgumentNullException.ThrowIfNull(value);
-        if (PropertySet.Find(name, _place.Kind) is not { } properties || InsertedText.Complete(value) is not { } usedValue)
-        {
-            return false;
-        }
-
-        // The word "!important" in the value itself is not possible, because the parameter would
-        // contradict it.
-        var usedName = CreateName(name);
-        if (Parse($"{usedName}: {usedValue}") is not { IsImportant: false } || InsertedText.Contains(usedValue, CssTokenKind.Semicolon))
-        {
-            return false;
-        }
-
-        var declaration = Declaration.Create(usedName, usedValue, isImportant);
-        if (isImportant && Parse(declaration) is not { IsImportant: true })
-        {
-            return false;
-        }
-
-        var editor = new DeclarationEditor(_place);
-        return editor.CreateReplacement(properties, declaration, isImportant) is { } edits && _place.Change(edits, false);
+        return new DeclarationEditor(_place).SetValue(name, value, isImportant);
     }
 
     /// <summary>Removes a value.</summary>
@@ -132,13 +108,7 @@ public sealed class DeclarationBlock
     public bool RemoveValue(string name)
     {
         ArgumentNullException.ThrowIfNull(name);
-        if (PropertySet.Find(name, _place.Kind) is not { } properties)
-        {
-            return false;
-        }
-
-        var editor = new DeclarationEditor(_place);
-        return editor.CreateRemoval(properties) is { } edits && _place.Change(edits, editor.IsEmpty);
+        return new DeclarationEditor(_place).RemoveValue(name);
     }
 
     /// <summary>Returns all declarations as text.</summary>
@@ -146,27 +116,5 @@ public sealed class DeclarationBlock
     public override string ToString()
     {
         return string.Join("; ", Declarations);
-    }
-
-    private static string CreateName(string name)
-    {
-        if (!CssIdentifierRules.IsCustomProperty(name))
-        {
-            return CssCharacters.ToLowercase(name);
-        }
-
-        var output = new StringBuilder();
-        CssTextFormat.AppendIdentifier(output, name);
-        return output.ToString();
-    }
-
-    // The result is null if the text is anything else than one valid declaration for this block.
-    private CssDeclarationSource? Parse(string declaration)
-    {
-        var sources = new List<CssDeclarationSource>();
-        new CssRuleParser(declaration, _place.Context, sources).ReadDeclarations(_place.Kind);
-        return sources is [{ Range.Start: 0 } source] && TextScanner.FindSpaceEnd(declaration, source.Range.End) == declaration.Length
-            ? source
-            : null;
     }
 }

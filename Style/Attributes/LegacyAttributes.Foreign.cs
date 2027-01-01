@@ -156,7 +156,7 @@ internal static partial class LegacyAttributes
     }
 
     // The attributes for sizes and places only have an effect on elements with a shape. The size of
-    // an image inside of another one does not count as a property.
+    // an image inside another one does not count as a property.
     private static CssPropertyId? FindSvgGeometry(Element element, string name)
     {
         var tag = element.Name.LocalName;

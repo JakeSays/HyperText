@@ -88,7 +88,7 @@ internal readonly struct OutOfFlowBox
     }
 
     // Adds the offset of the content that contains the box. The relative part only counts for a box
-    // inside of the moved content.
+    // inside the moved content.
     public OutOfFlowBox Propagate(LogicalOffset offset, LogicalOffset relativeOffset)
     {
         if (InlineContainer is not null)

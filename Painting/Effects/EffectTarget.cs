@@ -28,7 +28,7 @@ internal abstract class EffectTarget
     // The area that a size of 100 % stands for, in CSS pixels
     public abstract PaintRect ReferenceBox { get; }
 
-    // The same for filters, which also count everything that is visible outside of the box. It is
+    // The same for filters, which also count everything that is visible outside the box. It is
     // relative to the place where the filter starts.
     public abstract PaintRect FilterBox { get; }
 
@@ -63,7 +63,7 @@ internal abstract class EffectTarget
         Style = style;
     }
 
-    // The same element for the property "backdrop-filter", which does not count anything outside of
+    // The same element for the property "backdrop-filter", which does not count anything outside
     // the box. As in Chrome, the property does not have an effect in SVG, and the result is null.
     public virtual EffectTarget? FindBackdropTarget()
     {

@@ -20,7 +20,7 @@ internal sealed class RenderedPage
     // The boxes before the layout
     public LayoutTree Tree { get; }
 
-    // The box of the window, with all others inside of it
+    // The box of the window, with all others inside it
     public BoxFragment Root { get; }
 
     // The size of the whole page in pixels of the screen. It can be larger than the window.

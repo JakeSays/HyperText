@@ -42,7 +42,7 @@ internal sealed partial class LayoutTreeBuilder
     // marks
     private int _annotationCount;
 
-    // The last images for the mouse pointer. All elements inside of the one that defines them
+    // The last images for the mouse pointer. All elements inside the one that defines them
     // inherit the same object.
     private CssListValue? _cursors;
 
@@ -234,7 +234,7 @@ internal sealed partial class LayoutTreeBuilder
             AddScrollMark(element, elementStyle, node);
         }
 
-        // The buttons and the marks of the page are inside of the root element.
+        // The buttons and the marks of the page are inside the root element.
         var isRoot = node is LayoutBox { IsDocumentElement: true };
         if (hasContent)
         {
@@ -619,7 +619,7 @@ internal sealed partial class LayoutTreeBuilder
     }
 
     // The box for the file of an "object" or "embed", or for the poster of a video. The result is
-    // null if the element displays the content inside of its tag instead. We cannot show other
+    // null if the element displays the content inside its tag instead. We cannot show other
     // pages or programs, so their place is empty.
     private LayoutReplaced? CreateFile(Element element, ComputedStyle style)
     {

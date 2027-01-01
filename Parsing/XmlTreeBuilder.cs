@@ -52,7 +52,7 @@ internal sealed class XmlTreeBuilder
         _parent = document;
     }
 
-    // The nodes will be inside of the context element, so its prefixes also count for them. The
+    // The nodes will be inside the context element, so its prefixes also count for them. The
     // registry is for the outermost elements.
     public XmlTreeBuilder(DocumentFragment fragment, Element contextElement, RegistryAssignment registry)
     {

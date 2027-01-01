@@ -4,8 +4,8 @@
 namespace HyperText.Dom.Elements;
 
 /// <summary>
-/// An HTML template. Its contents are outside of the tree, so they are neither displayed nor found
-/// by a search.
+/// An HTML template. Its contents are outside the tree, so they are neither displayed nor found by
+/// a search.
 /// </summary>
 public sealed partial class TemplateElement : HtmlElement
 {

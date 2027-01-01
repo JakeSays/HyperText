@@ -11,7 +11,7 @@
         <InternalsVisibleTo Include="HyperText.Parsing.Tests" />
         <!-- The style engine reads the old attributes for colors and sizes. -->
         <InternalsVisibleTo Include="HyperText.Style" />
-        <!-- The test application formats the source of messages. -->
-        <InternalsVisibleTo Include="test-app" />
+        <!-- The formatter finds the attribute values in the source of a tag. -->
+        <InternalsVisibleTo Include="HyperText.Utilities" />
     </ItemGroup>
 </Project>

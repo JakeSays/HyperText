@@ -59,7 +59,7 @@ internal sealed partial class BlockLayoutAlgorithm
         }
     }
 
-    // Boxes outside of the normal flow also move to the next page if the block before them demands
+    // Boxes outside the normal flow also move to the next page if the block before them demands
     // it.
     private bool BreakBeforeLooseBox(LayoutBox child)
     {

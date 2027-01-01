@@ -83,7 +83,7 @@ internal struct TextBoxTrimState
         const TextBoxTrims ColumnTrims = TextBoxTrims.ColumnStart | TextBoxTrims.ColumnEnd;
         if (space.Fragmentainer is not { Kind: FragmentainerKind.Column })
         {
-            // The letters must not be outside of the page.
+            // The letters must not be outside the page.
             return trims & ~ColumnTrims;
         }
 

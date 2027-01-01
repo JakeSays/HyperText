@@ -271,7 +271,7 @@ internal sealed class AnchorResolver : AnchorSource
         return new PhysicalRect(new PhysicalOffset(left, top), new PhysicalSize(right - left, bottom - top));
     }
 
-    // Finds both ends of an area in one direction. If the anchor is outside of the container, the
+    // Finds both ends of an area in one direction. If the anchor is outside the container, the
     // area can also be there.
     private static void FindEdges(
         AreaSpan span,

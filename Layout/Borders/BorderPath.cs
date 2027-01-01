@@ -94,7 +94,7 @@ internal sealed class BorderPath
             : bounds.Unite(StrokeMeasurer.FindBounds(Outer, CreateStroke(LineWidth)));
     }
 
-    // Everything inside of the inner edge of the border. The painter has a function of its own for
+    // Everything inside the inner edge of the border. The painter has a function of its own for
     // this, which keeps the curves.
     public PaintPath FindInside()
     {

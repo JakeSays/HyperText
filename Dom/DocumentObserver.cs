@@ -3,7 +3,7 @@ using System;
 namespace HyperText.Dom;
 
 /// <summary>
-/// Learns about every change of the nodes of a document, also about those outside of its tree. Each
+/// Learns about every change of the nodes of a document, also about those outside its tree. Each
 /// notice contains enough to reverse the change.
 /// </summary>
 /// <remarks>

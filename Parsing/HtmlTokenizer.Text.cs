@@ -33,7 +33,7 @@ using System.Text;
 namespace HyperText.Parsing;
 
 // The states for text, for the end tags that finish it, and for CDATA sections.
-internal sealed partial class HtmlTokenizer
+public sealed partial class HtmlTokenizer
 {
     private const string EndTagStart = "</";
 

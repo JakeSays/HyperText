@@ -60,7 +60,7 @@ internal sealed partial class CssValueReader
             : null;
     }
 
-    // How far the content is visible outside of the box, starting at one of its edges.
+    // How far the content is visible outside the box, starting at one of its edges.
     private CssValue? ReadOverflowClipMargin()
     {
         if (_stream.Peek().Kind is not (CssTokenKind.Identifier or CssTokenKind.Dimension))

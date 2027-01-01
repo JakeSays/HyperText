@@ -393,7 +393,7 @@ public sealed class XPathTests
         CheckError(DomErrorKind.Namespace, "//x:a");
         Assert.Throws<DomException>(() => XPathExpression.Parse("//x:a", _ => null));
 
-        // Each prefix is searched every time, and an empty URI stands for elements outside of every
+        // Each prefix is searched every time, and an empty URI stands for elements outside every
         // namespace.
         var calls = new StringBuilder();
         var expression = XPathExpression.Parse("//x:a | //x:b | //y:*", prefix =>
@@ -462,7 +462,7 @@ public sealed class XPathTests
         Assert.Empty(expression.FindNodes(ParseXml($"<html xmlns='{Xhtml}'/>")));
         Assert.Single(expression.FindNodes(ParseXml("<html/>")));
 
-        // An element outside of every namespace is not a part of HTML.
+        // An element outside every namespace is not a part of HTML.
         page.DocumentElement!.AppendChild(page.CreateElementWithNamespace(null, "html"));
         Assert.Single(expression.FindNodes(page));
     }
@@ -567,7 +567,7 @@ public sealed class XPathTests
         Assert.Equal(2 * Count, XPathExpression.Parse("//a[b]").FindNodes(document).Length);
         Assert.True(XPathExpression.Parse("//a = //b").Evaluate(document).ConvertToBoolean());
 
-        // The number of operators does not matter, but the number of parentheses inside of each
+        // The number of operators does not matter, but the number of parentheses inside each
         // other does.
         var sum = string.Join('+', Enumerable.Repeat("1", Count));
         Assert.Equal(Count, XPathExpression.Parse(sum).Evaluate(document).ConvertToNumber());

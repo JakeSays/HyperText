@@ -4,7 +4,7 @@ using HyperText.Layout.Geometry;
 
 namespace HyperText.Painting.Filters;
 
-// Creates a calculation that replaces everything outside of an area by the mirrored inside.
+// Creates a calculation that replaces everything outside an area by the mirrored inside.
 // SkiaSharp does not have the function of Skia for this.
 internal static class MirrorFactory
 {

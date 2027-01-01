@@ -9,7 +9,7 @@ internal abstract class CssSimpleSelector
     // selectors in arguments.
     public virtual CssNestingKind NestingKind => CssNestingKind.None;
 
-    // The argument is the weight of "&", which depends on the rule outside of the one with this
+    // The argument is the weight of "&", which depends on the rule outside the one with this
     // selector.
     public abstract CssSpecificity GetSpecificity(CssSpecificity parentSpecificity);
 

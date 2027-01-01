@@ -9,7 +9,7 @@ internal readonly struct LineOpportunity
 
     public LayoutUnit Right { get; }
 
-    // The free space for floating boxes, which can be outside of the block. Text never is.
+    // The free space for floating boxes, which can be outside the block. Text never is.
     public LayoutUnit FloatLeft { get; }
 
     public LayoutUnit FloatRight { get; }

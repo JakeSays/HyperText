@@ -17,7 +17,7 @@ namespace HyperText.Style.Rules;
 // "@media" disappear here.
 internal sealed class RuleCollector
 {
-    // Stands for the declarations directly inside of "@scope". The weight of this selector is zero.
+    // Stands for the declarations directly inside "@scope". The weight of this selector is zero.
     private static readonly CssSelectorList ScopeSelector = CssSelectorParser.Parse(":where(:scope)", CssParserContext.Default, new CssNamespaces())!;
 
     // Style sheets can import each other in a circle.
@@ -37,7 +37,7 @@ internal sealed class RuleCollector
     private readonly List<LayeredRule<CssFontFeatureValuesRule>> _fontFeatures = [];
     private readonly List<LayeredRule<CssPageRule>> _pages = [];
 
-    // The outermost layer, which contains all others. All rules outside of layers count as the last
+    // The outermost layer, which contains all others. All rules outside layers count as the last
     // one of it.
     private readonly CascadeLayer _rootLayer = new();
     private int _position;

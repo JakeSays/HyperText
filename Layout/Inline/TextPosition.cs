@@ -6,7 +6,7 @@ using HyperText.Layout.Text;
 
 namespace HyperText.Layout.Inline;
 
-// Where a text is drawn. All places inside of a text are those of a horizontal line, and a vertical
+// Where a text is drawn. All places inside a text are those of a horizontal line, and a vertical
 // line is turned afterward. As in Chrome, both start at the same place, because dots and dashes
 // start at a whole number.
 internal readonly struct TextPosition

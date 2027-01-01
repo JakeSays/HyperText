@@ -19,7 +19,7 @@ internal enum Containment
     // element.
     Layout = 1 << 2,
 
-    // The content is not visible outside of the element.
+    // The content is not visible outside the element.
     Paint = 1 << 3,
 
     // Counters and quotation marks start again.

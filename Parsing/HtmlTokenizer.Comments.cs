@@ -34,7 +34,7 @@ namespace HyperText.Parsing;
 
 // The states for comments, processing instructions, and the markup that turns into comments because
 // it is broken.
-internal sealed partial class HtmlTokenizer
+public sealed partial class HtmlTokenizer
 {
     private const string CommentStartMarker = "--";
     private const string DoctypeKeyword = "doctype";
@@ -60,7 +60,7 @@ internal sealed partial class HtmlTokenizer
         }
 
         // This is the only marker whose letters have to be uppercase.
-        if (AllowsCData && _text.AsSpan(_position).StartsWith(CDataStartMarker))
+        if (AllowCData && _text.AsSpan(_position).StartsWith(CDataStartMarker))
         {
             _position += CDataStartMarker.Length;
             return SwitchTo(HtmlTokenizerState.CDataSection);

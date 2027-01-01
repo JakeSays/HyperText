@@ -94,7 +94,7 @@ public sealed partial class Document
     }
 
     /// <summary>
-    /// Copies a node from any document. The copy belongs to this one, but is not inside of its
+    /// Copies a node from any document. The copy belongs to this one, but is not inside its
     /// tree.
     /// </summary>
     /// <param name="node">The node, which stays as it is.</param>
@@ -148,7 +148,7 @@ public sealed partial class Document
         return node;
     }
 
-    // After a change inside of a notice, the other observers would see the events in the wrong
+    // After a change inside a notice, the other observers would see the events in the wrong
     // order.
     internal void RequireChangeable()
     {

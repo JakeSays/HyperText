@@ -16,7 +16,7 @@ using HyperText.Style;
 namespace HyperText.Layout.Snapping;
 
 // Finds the elements in a box at which its content can stop, and the element that is visible at
-// first. Other boxes with scroll bars inside of the box keep theirs.
+// first. Other boxes with scroll bars inside the box keep theirs.
 internal sealed class SnapAreaCollector
 {
     private readonly BoxFragment _container;

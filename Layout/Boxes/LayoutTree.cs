@@ -234,7 +234,7 @@ internal sealed class LayoutTree
     // so the painting code supplies it.
     public Func<BoxFragment, PhysicalSize> MeasureOverflow { get; set; } = static box => box.Size;
 
-    // Finds the area inside of the borders of a box, together with everything in it that the user
+    // Finds the area inside the borders of a box, together with everything in it that the user
     // can see or scroll to.
     public Func<BoxFragment, PhysicalRect> MeasureContentArea { get; set; } = ScrollUpdater.FindVisibleArea;
 

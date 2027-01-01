@@ -8,7 +8,7 @@ namespace HyperText.Dom;
 // text behind it do not matter.
 internal static class NumberRules
 {
-    // JavaScript uses an exponent for numbers outside of these limits.
+    // JavaScript uses an exponent for numbers outside these limits.
     private const int MaximumPlainDigitCount = 21;
     private const int MinimumPlainPosition = -6;
 

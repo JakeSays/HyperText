@@ -34,7 +34,7 @@ internal sealed class EditOptions
     // handle any number of them. The other signs remain a part of the text.
     public int MaximumQuoteLevel { get; set; } = DefaultMaximumQuoteLevel;
 
-    // How many elements can be inside of each other. This is the limit of the parser, so that a
+    // How many elements can be inside each other. This is the limit of the parser, so that a
     // saved draft has the same structure later.
     public int MaximumTreeDepth { get; set; } = DefaultMaximumTreeDepth;
 

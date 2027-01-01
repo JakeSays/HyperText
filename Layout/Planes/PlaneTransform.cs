@@ -55,7 +55,7 @@ internal sealed class PlaneTransform
         Matrix = matrix;
     }
 
-    // From the plane of a box to that of the box around it. Everything outside of them does not
+    // From the plane of a box to that of the box around it. Everything outside them does not
     // count. Both offsets start at the same place.
     public static Matrix4x4 FindMatrix(BoxFragment parent, PhysicalOffset parentOffset, BoxFragment box, PhysicalOffset offset)
     {
@@ -75,7 +75,7 @@ internal sealed class PlaneTransform
         return matrix;
     }
 
-    // The way for a box inside of this one. The offset starts at the same place as that of this
+    // The way for a box inside this one. The offset starts at the same place as that of this
     // one.
     public PlaneTransform Enter(BoxFragment box, PhysicalOffset offset)
     {

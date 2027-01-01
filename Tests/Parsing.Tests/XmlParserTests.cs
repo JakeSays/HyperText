@@ -72,7 +72,7 @@ public sealed class XmlParserTests
             """;
         Assert.Equal(ExpectedTree, TreeLog.Describe(document));
 
-        // XML is case-sensitive, and an element outside of every namespace is not a part of HTML.
+        // XML is case-sensitive, and an element outside every namespace is not a part of HTML.
         var paragraph = document.DocumentElement!;
         Assert.Equal(HtmlTag.P, paragraph.Tag);
         Assert.Equal(HtmlTag.Unknown, paragraph.ChildElements[1]!.Tag);

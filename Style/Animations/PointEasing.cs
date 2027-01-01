@@ -18,7 +18,7 @@ internal sealed class PointEasing : EasingFunction
         _places = places;
     }
 
-    // Outside of the points, the first or the last line continues.
+    // Outside the points, the first or the last line continues.
     public override double Evaluate(double progress, bool isBefore = false)
     {
         var place = progress * FullPercentage;

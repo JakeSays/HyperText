@@ -151,7 +151,7 @@ internal sealed class XPathStep
         }
     }
 
-    // Everything below a node inside of another one is in the result already.
+    // Everything below a node inside another one is in the result already.
     private void FindDescendants(List<Node> contextNodes, List<Node> result)
     {
         Node? previous = null;
@@ -311,7 +311,7 @@ internal sealed class XPathStep
         }
     }
 
-    // The children of an element come after its attributes, and are not inside of these.
+    // The children of an element come after its attributes, and are not inside these.
     private void SearchFollowing(Node contextNode, Element? element, List<Node> result, int maximumCount)
     {
         var root = XPathNodeOrder.GetRoot(contextNode);

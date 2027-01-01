@@ -24,7 +24,7 @@ internal static class TiltedPicture
         return matrix.Persp0 != 0 || matrix.Persp1 != 0;
     }
 
-    // The number of steps that belong together: a layer needs everything inside of it.
+    // The number of steps that belong together: a layer needs everything inside it.
     public static int CountSteps(ImmutableArray<PaintStep> steps, int start)
     {
         if (steps[start] is not LayerStep)

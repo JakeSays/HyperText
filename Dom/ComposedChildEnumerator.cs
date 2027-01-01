@@ -4,7 +4,7 @@ using HyperText.Dom.Elements;
 namespace HyperText.Dom;
 
 /// <summary>
-/// Goes over the nodes that are displayed inside of a node, for use with foreach.
+/// Goes over the nodes that are displayed inside a node, for use with foreach.
 /// </summary>
 public struct ComposedChildEnumerator
 {

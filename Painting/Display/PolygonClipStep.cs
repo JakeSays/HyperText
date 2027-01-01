@@ -10,7 +10,7 @@ internal sealed class PolygonClipStep : PaintStep
     // If the edges are not soft, the line between two areas with the same color is not visible.
     public bool HasSoftEdges { get; }
 
-    // Whether the next steps are only visible outside of the area.
+    // Whether the next steps are only visible outside the area.
     public bool IsInverted { get; }
 
     public PolygonClipStep(Vector2[] points, bool hasSoftEdges, bool isInverted)

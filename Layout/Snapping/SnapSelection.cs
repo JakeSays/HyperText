@@ -63,7 +63,7 @@ internal sealed class SnapSelection
             return;
         }
 
-        // The first area in the document wins, but not against another one inside of it.
+        // The first area in the document wins, but not against another one inside it.
         if (candidate.Position == Closest.Position && area.IsIn(closestArea))
         {
             Use(candidate, distance, isPreferred);

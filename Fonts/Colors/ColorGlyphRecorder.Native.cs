@@ -147,7 +147,7 @@ internal sealed unsafe partial class ColorGlyphRecorder
         public uint Color;
     }
 
-    // What follows outside of a gradient, with the numbers of "hb_paint_extend_t"
+    // What follows outside a gradient, with the numbers of "hb_paint_extend_t"
     private enum GradientExtend
     {
         Pad = 0,

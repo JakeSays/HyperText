@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Immutable;
 using System.Linq;
+using HyperText.Css.Changes;
 using HyperText.Css.Rules;
 
 namespace HyperText.Css.ObjectModel;
@@ -74,7 +75,7 @@ public abstract class RuleContainer
         ArgumentNullException.ThrowIfNull(text);
         ArgumentOutOfRangeException.ThrowIfNegative(index);
         ArgumentOutOfRangeException.ThrowIfGreaterThan(index, Rules.Length);
-        return CanContainRules && InsertedText.CompleteRule(text) is { } rule && Insert(index, rule)
+        return CanContainRules && Insert(index, text)
             ? Rules[index]
             : null;
     }
@@ -99,20 +100,21 @@ public abstract class RuleContainer
     // The style sheet that contains this now, or null after a removal
     internal abstract StyleSheet? FindStyleSheet();
 
-    // Reads the text again if somebody else changed it.
+    // Applies the changes that somebody else made in the document.
     internal abstract void Refresh();
 
     private protected abstract ImmutableArray<ParsedRule> FindChildren();
 
-    // The text is a single rule with all of its ends. The result is false if the rule is not
-    // possible at this place.
-    private protected abstract bool Insert(int index, string rule);
+    // The result is false if the text is not a single rule, or if it is not possible at this
+    // place.
+    private protected abstract bool Insert(int index, string text);
 
     private protected abstract bool Remove(int index);
 
-    // Connects the rules with a new text. The objects of all rules stay that the change does not
-    // affect. If the change is null, somebody else changed the text.
-    private protected void UpdateRules(ImmutableArray<ParsedRule> oldRules, ImmutableArray<ParsedRule> newRules, CssRule? oldNode, StructureChange? change)
+    // Connects the objects with the rules that were parsed for a change. The start is the place of
+    // the first of these rules after the change, and the node belongs to this container before the
+    // change. If the change is null, somebody else changed the text, and all rules are new.
+    private protected void UpdateRules(ImmutableArray<ParsedRule> parsedRules, int start, CssRule? oldNode, StructureChange? change)
     {
         if (_rules.IsDefault)
         {
@@ -121,36 +123,28 @@ public abstract class RuleContainer
 
         var part = change is { } knownChange
             ? knownChange.GetPart(oldNode)
-            : RuleStructure.FindChange(oldRules, newRules);
-        var rules = _rules;
-        ReplaceRules(part, newRules.Slice(part.Index, part.AddedCount));
-        for (var i = 0; i < rules.Length; i++)
+            : RuleStructure.FindChange([.. _rules.Select(static rule => rule.LastState)], parsedRules);
+        for (var i = 0; i < part.RemovedCount; i++)
         {
-            if (i < part.Index)
+            _rules[part.Index + i].Detach();
+        }
+
+        if (part.RemovedCount > 0 || part.AddedCount > 0)
+        {
+            var addedRules = parsedRules
+                .Slice(part.Index - start, part.AddedCount)
+                .Select(rule => new StyleSheetRule(this, rule));
+            _rules = _rules.RemoveRange(part.Index, part.RemovedCount).InsertRange(part.Index, addedRules);
+        }
+
+        for (var i = 0; i < parsedRules.Length; i++)
+        {
+            var index = start + i;
+            var isAdded = index >= part.Index && index < part.Index + part.AddedCount;
+            if (!isAdded)
             {
-                rules[i].Update(newRules[i], change);
-            }
-            else if (i >= part.Index + part.RemovedCount)
-            {
-                rules[i].Update(newRules[i - part.RemovedCount + part.AddedCount], change);
+                _rules[index].Update(parsedRules[i], change);
             }
         }
-    }
-
-    // Removes and creates objects. All others stay as they are.
-    private protected void ReplaceRules(StructureChange change, ImmutableArray<ParsedRule> addedRules)
-    {
-        if (_rules.IsDefault || (change.RemovedCount == 0 && change.AddedCount == 0))
-        {
-            return;
-        }
-
-        for (var i = 0; i < change.RemovedCount; i++)
-        {
-            _rules[change.Index + i].Detach();
-        }
-
-        var addedObjects = addedRules.Select(rule => new StyleSheetRule(this, rule));
-        _rules = _rules.RemoveRange(change.Index, change.RemovedCount).InsertRange(change.Index, addedObjects);
     }
 }

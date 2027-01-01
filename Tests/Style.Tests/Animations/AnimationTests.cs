@@ -273,7 +273,7 @@ public sealed class AnimationTests
         Assert.Equal(root, style.AnchorTrees.Fallbacks);
     }
 
-    // The name belongs to the style sheet around the shadow tree, and not to the one inside of it.
+    // The name belongs to the style sheet around the shadow tree, and not to the one inside it.
     [Fact]
     public void FindsRuleInTreeOfStyleSheet()
     {

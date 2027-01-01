@@ -80,7 +80,7 @@ internal sealed class BorderImagePainter
         }
     }
 
-    // The part of an element in one line, with the image outside of the edges that are in this line
+    // The part of an element in one line, with the image outside the edges that are in this line
     private static PhysicalRect FindVisibleRect(BackgroundArea area, PhysicalStrut outsets)
     {
         return area.PaintRect.Expand(new PhysicalStrut(

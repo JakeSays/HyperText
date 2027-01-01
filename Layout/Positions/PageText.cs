@@ -153,7 +153,7 @@ internal sealed partial class PageText
             : new PageTextPosition(range.End - 1, _parts[range.End - 1].Length);
     }
 
-    // A letter can consist of several characters, such as an emoji. A place inside of a letter
+    // A letter can consist of several characters, such as an emoji. A place inside a letter
     // moves to its end.
     private static int FindLetterEnd(string text, int offset)
     {

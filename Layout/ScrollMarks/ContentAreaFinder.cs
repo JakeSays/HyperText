@@ -97,7 +97,7 @@ internal sealed class ContentAreaFinder
     }
 
     // Adds the places of all nodes that this object lacks, from another one for the whole page. An
-    // absolute box can be outside of the box that contains its element.
+    // absolute box can be outside the box that contains its element.
     public void AddMissing(ContentAreaFinder page)
     {
         foreach (var (node, area) in page._areas)

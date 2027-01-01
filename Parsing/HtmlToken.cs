@@ -29,9 +29,15 @@ using System.Diagnostics;
 
 namespace HyperText.Parsing;
 
-// One piece of markup. The tokenizer fills the same instance again for every token, so the spans
-// are only valid until the next one.
-internal sealed class HtmlToken
+/// <summary>
+/// One piece of HTML: a tag, a text, a comment or another <see cref="HtmlTokenKind" />.
+/// </summary>
+/// <remarks>
+/// <see cref="HtmlTokenizer" /> fills the same instance again for every token, so that it does not
+/// need new memory. All texts are only valid until the next token. To keep one, call its method
+/// <c>ToString</c>.
+/// </remarks>
+public sealed class HtmlToken
 {
     private const int InitialAttributeCapacity = 8;
 
@@ -47,57 +53,117 @@ internal sealed class HtmlToken
 
     private HtmlTokenAttribute[] _attributes = [];
 
+    /// <summary>What the token is.</summary>
     public HtmlTokenKind Kind { get; private set; }
 
-    public ReadOnlySpan<char> Name
-    {
-        get
-        {
-            Debug.Assert(Kind is HtmlTokenKind.StartTag or HtmlTokenKind.EndTag or HtmlTokenKind.Doctype, "Only tags and doctypes have a name.");
-            return _data.Text;
-        }
-    }
+    /// <summary>
+    /// The name of a tag or doctype, in which the letters A to Z are in lower case. For all other
+    /// kinds, it is empty.
+    /// </summary>
+    public ReadOnlySpan<char> Name => Kind is HtmlTokenKind.StartTag or HtmlTokenKind.EndTag or HtmlTokenKind.Doctype
+        ? _data.Text
+        : default;
 
-    public ReadOnlySpan<char> Data
-    {
-        get
-        {
-            Debug.Assert(Kind is HtmlTokenKind.Text or HtmlTokenKind.Comment or HtmlTokenKind.ProcessingInstruction, "Tags and doctypes have a name instead.");
-            return _data.Text;
-        }
-    }
+    /// <summary>
+    /// The content of a text, a comment or a processing instruction. For all other kinds, it is
+    /// empty. Every line break is a single U+000A.
+    /// </summary>
+    public ReadOnlySpan<char> Data => Kind is HtmlTokenKind.Text or HtmlTokenKind.Comment or HtmlTokenKind.ProcessingInstruction
+        ? _data.Text
+        : default;
 
+    /// <summary>
+    /// The name at the start of a processing instruction. For all other kinds, it is empty.
+    /// </summary>
     public ReadOnlySpan<char> Target => _target.Text;
 
+    /// <summary>
+    /// Whether a slash is at the end of the tag. In HTML, it does not have any effect. In SVG and
+    /// MathML, it ends the element.
+    /// </summary>
     public bool IsSelfClosing { get; private set; }
 
+    /// <summary>
+    /// The number of attributes in a tag. If a name is in the tag several times, each one counts.
+    /// </summary>
     public int AttributeCount { get; private set; }
 
+    /// <summary>
+    /// Whether a doctype is damaged, so that browsers display the document like those from the
+    /// time before the standards (quirks mode).
+    /// </summary>
     public bool ForcesQuirks { get; private set; }
 
-    // An empty identifier and a missing one can lead to different rendering modes.
+    /// <summary>
+    /// Whether a doctype contains a public identifier. An empty identifier and a missing one can
+    /// lead to different modes of a document.
+    /// </summary>
     public bool HasPublicIdentifier { get; private set; }
 
+    /// <summary>
+    /// Whether a doctype contains a system identifier, which can also be empty.
+    /// </summary>
     public bool HasSystemIdentifier { get; private set; }
 
+    /// <summary>
+    /// The public identifier of a doctype, such as <c>-//W3C//DTD XHTML 1.0 Strict//EN</c>, or an
+    /// empty text.
+    /// </summary>
     public ReadOnlySpan<char> PublicIdentifier => _publicIdentifier.Text;
 
+    /// <summary>
+    /// The system identifier of a doctype, which is the URI of a DTD, or an empty text.
+    /// </summary>
     public ReadOnlySpan<char> SystemIdentifier => _systemIdentifier.Text;
 
-    // The list can contain the same name more than once. Only the first one counts.
+    // Only the tokenizer creates tokens.
+    internal HtmlToken()
+    {
+    }
+
+    /// <summary>Returns the name of an attribute.</summary>
+    /// <param name="index">The position in the tag, starting with 0.</param>
+    /// <returns>The name, in which the letters A to Z are in lower case.</returns>
+    /// <exception cref="ArgumentOutOfRangeException">The tag has fewer attributes.</exception>
     public ReadOnlySpan<char> GetAttributeName(int index)
     {
         ref readonly var attribute = ref GetAttribute(index);
         return _attributeText.Text.Slice(attribute.NameStart, attribute.NameLength);
     }
 
+    /// <summary>Returns the value of an attribute.</summary>
+    /// <param name="index">The position in the tag, starting with 0.</param>
+    /// <returns>
+    /// The value, or an empty text if the attribute only has a name. Character references are
+    /// already replaced.
+    /// </returns>
+    /// <exception cref="ArgumentOutOfRangeException">The tag has fewer attributes.</exception>
     public ReadOnlySpan<char> GetAttributeValue(int index)
     {
         ref readonly var attribute = ref GetAttribute(index);
         return _attributeText.Text.Slice(attribute.ValueStart, attribute.ValueLength);
     }
 
-    public void Clear()
+    /// <summary>
+    /// Finds an attribute by its name. If the name is in the tag several times, the first one
+    /// counts, as in browsers.
+    /// </summary>
+    /// <param name="name">The name in lower case.</param>
+    /// <returns>The position in the tag, or -1 if the attribute is missing.</returns>
+    public int FindAttribute(ReadOnlySpan<char> name)
+    {
+        for (var i = 0; i < AttributeCount; i++)
+        {
+            if (GetAttributeName(i).SequenceEqual(name))
+            {
+                return i;
+            }
+        }
+
+        return -1;
+    }
+
+    internal void Clear()
     {
         Kind = HtmlTokenKind.None;
         _data.Clear();
@@ -112,58 +178,58 @@ internal sealed class HtmlToken
         HasSystemIdentifier = false;
     }
 
-    public void Begin(HtmlTokenKind kind)
+    internal void Begin(HtmlTokenKind kind)
     {
         Debug.Assert(Kind is HtmlTokenKind.None, "The previous token has to be cleared first.");
         Kind = kind;
     }
 
     // Text can continue a text token, so callers need not know whether one has started.
-    public void AppendText(char character)
+    internal void AppendText(char character)
     {
         Debug.Assert(Kind is HtmlTokenKind.None or HtmlTokenKind.Text, "Another token is unfinished.");
         Kind = HtmlTokenKind.Text;
         _data.Append(character);
     }
 
-    public void AppendText(ReadOnlySpan<char> text)
+    internal void AppendText(ReadOnlySpan<char> text)
     {
         Debug.Assert(Kind is HtmlTokenKind.None or HtmlTokenKind.Text, "Another token is unfinished.");
         Kind = HtmlTokenKind.Text;
         _data.Append(text);
     }
 
-    public void AppendToName(char character)
+    internal void AppendToName(char character)
     {
         _data.AppendLowercase(character);
     }
 
-    public void AppendToName(ReadOnlySpan<char> text)
+    internal void AppendToName(ReadOnlySpan<char> text)
     {
         _data.AppendLowercase(text);
     }
 
-    public void AppendToData(char character)
+    internal void AppendToData(char character)
     {
         _data.Append(character);
     }
 
-    public void AppendToData(ReadOnlySpan<char> text)
+    internal void AppendToData(ReadOnlySpan<char> text)
     {
         _data.Append(text);
     }
 
-    public void AppendToTarget(char character)
+    internal void AppendToTarget(char character)
     {
         _target.Append(character);
     }
 
-    public void MarkSelfClosing()
+    internal void MarkSelfClosing()
     {
         IsSelfClosing = true;
     }
 
-    public void BeginAttribute()
+    internal void BeginAttribute()
     {
         if (AttributeCount == _attributes.Length)
         {
@@ -174,63 +240,63 @@ internal sealed class HtmlToken
         AttributeCount++;
     }
 
-    public void AppendToAttributeName(char character)
+    internal void AppendToAttributeName(char character)
     {
         _attributeText.AppendLowercase(character);
         _attributes[AttributeCount - 1].NameLength++;
     }
 
-    public void AppendToAttributeName(ReadOnlySpan<char> text)
+    internal void AppendToAttributeName(ReadOnlySpan<char> text)
     {
         _attributeText.AppendLowercase(text);
         _attributes[AttributeCount - 1].NameLength += text.Length;
     }
 
-    public void AppendToAttributeValue(char character)
+    internal void AppendToAttributeValue(char character)
     {
         BeginAttributeValue();
         _attributeText.Append(character);
         _attributes[AttributeCount - 1].ValueLength++;
     }
 
-    public void AppendToAttributeValue(ReadOnlySpan<char> text)
+    internal void AppendToAttributeValue(ReadOnlySpan<char> text)
     {
         BeginAttributeValue();
         _attributeText.Append(text);
         _attributes[AttributeCount - 1].ValueLength += text.Length;
     }
 
-    public void ForceQuirks()
+    internal void ForceQuirks()
     {
         ForcesQuirks = true;
     }
 
-    public void BeginPublicIdentifier()
+    internal void BeginPublicIdentifier()
     {
         HasPublicIdentifier = true;
     }
 
-    public void AppendToPublicIdentifier(char character)
+    internal void AppendToPublicIdentifier(char character)
     {
         _publicIdentifier.Append(character);
     }
 
-    public void AppendToPublicIdentifier(ReadOnlySpan<char> text)
+    internal void AppendToPublicIdentifier(ReadOnlySpan<char> text)
     {
         _publicIdentifier.Append(text);
     }
 
-    public void BeginSystemIdentifier()
+    internal void BeginSystemIdentifier()
     {
         HasSystemIdentifier = true;
     }
 
-    public void AppendToSystemIdentifier(char character)
+    internal void AppendToSystemIdentifier(char character)
     {
         _systemIdentifier.Append(character);
     }
 
-    public void AppendToSystemIdentifier(ReadOnlySpan<char> text)
+    internal void AppendToSystemIdentifier(ReadOnlySpan<char> text)
     {
         _systemIdentifier.Append(text);
     }

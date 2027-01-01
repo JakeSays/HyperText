@@ -17,7 +17,7 @@ public class NodeList : IEnumerable<Node>
 
     /// <summary>Returns a node by its position.</summary>
     /// <param name="index">The position, starting at 0.</param>
-    /// <returns>The node, or null if the position is outside of the list.</returns>
+    /// <returns>The node, or null if the position is outside the list.</returns>
     public Node? this[int index] => _nodes.Find(index);
 
     internal NodeList(LiveSequence nodes)

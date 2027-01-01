@@ -389,7 +389,7 @@ public sealed class CssSelectorParserTests
         Assert.Equal(expected, CssSelectorParser.Parse(source, CssParserContext.Default, CreateNamespaces())?.ToString());
     }
 
-    // The default namespace is a part of each compound, except of the ones inside of ":is()" for
+    // The default namespace is a part of each compound, except of the ones inside ":is()" for
     // the element itself.
     [Theory]
     [InlineData(".a", "urn:default")]

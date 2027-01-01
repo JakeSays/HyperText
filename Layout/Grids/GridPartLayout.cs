@@ -16,7 +16,7 @@ using HyperText.Layout.Styles;
 
 namespace HyperText.Layout.Grids;
 
-// Lays out the part of a grid that is on one page. The page ends between two rows, or inside of the
+// Lays out the part of a grid that is on one page. The page ends between two rows, or inside the
 // items of a row. In the latter case, the row can become higher.
 internal sealed class GridPartLayout
 {

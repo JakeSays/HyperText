@@ -50,7 +50,7 @@ public abstract partial class ContainerNode
     }
 
     /// <summary>
-    /// Moves a node inside of the same tree and keeps its state, such as the focus.
+    /// Moves a node inside the same tree and keeps its state, such as the focus.
     /// </summary>
     /// <param name="node">An element or a text, comment or processing instruction.</param>
     /// <param name="reference">
@@ -67,7 +67,7 @@ public abstract partial class ContainerNode
             throw InsertionRules.CreateException(error);
         }
 
-        // Two nodes outside of any tree can only be the same one, and that contains itself.
+        // Two nodes outside any tree can only be the same one, and that contains itself.
         var next = reference == node
             ? node.NextSibling
             : reference;

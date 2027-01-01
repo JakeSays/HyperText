@@ -44,7 +44,7 @@ internal sealed class TemplatePatch
     // missing, and the template is an ordinary one then.
     public static TemplatePatch? Create(TemplateElement template, string name, ContainerNode parent)
     {
-        // Only markers near the template count: those inside of its parent, or anywhere in the
+        // Only markers near the template count: those inside its parent, or anywhere in the
         // document for a template directly in the body.
         var scope = parent == parent.Document.Body
             ? parent.Document.DocumentElement!

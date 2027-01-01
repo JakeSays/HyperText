@@ -3,7 +3,7 @@ namespace HyperText.Dom.Elements;
 public sealed partial class TableRowElement
 {
     /// <summary>
-    /// The position among the rows of the table, or -1 for a row outside of a table.
+    /// The position among the rows of the table, or -1 for a row outside a table.
     /// </summary>
     public int RowIndex
     {
@@ -17,7 +17,7 @@ public sealed partial class TableRowElement
     }
 
     /// <summary>
-    /// The position among the rows of the same section, or -1 for a row outside of a table.
+    /// The position among the rows of the same section, or -1 for a row outside a table.
     /// </summary>
     public int SectionRowIndex => Parent switch
     {
@@ -32,7 +32,7 @@ public sealed partial class TableRowElement
     /// <summary>Adds an empty <c>td</c> cell.</summary>
     /// <param name="index">The position among the <see cref="Cells" />, or -1 for the end.</param>
     /// <returns>The new cell.</returns>
-    /// <exception cref="DomException">The position is outside of the row.</exception>
+    /// <exception cref="DomException">The position is outside the row.</exception>
     public TableCellElement InsertCell(int index = -1)
     {
         return InsertItem(Cells, index, Create<TableCellElement>(HtmlTag.Td));
@@ -42,7 +42,7 @@ public sealed partial class TableRowElement
     /// <param name="index">
     /// The position among the <see cref="Cells" />, or -1 for the last one, if there is any.
     /// </param>
-    /// <exception cref="DomException">The position is outside of the row.</exception>
+    /// <exception cref="DomException">The position is outside the row.</exception>
     public void DeleteCell(int index)
     {
         HtmlElement.DeleteItem(Cells, index);

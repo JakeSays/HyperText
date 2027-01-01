@@ -68,7 +68,7 @@ public sealed class DocumentRenderer : IDisposable
 
     /// <summary>
     /// The size of the whole document in CSS pixels. It can be larger or smaller than the window. A
-    /// box outside of the window, for example after a long word, belongs to it, but nothing on the
+    /// box outside the window, for example after a long word, belongs to it, but nothing on the
     /// left of the document or above it.
     /// </summary>
     public SizeF ContentSize
@@ -269,7 +269,7 @@ public sealed class DocumentRenderer : IDisposable
     /// <summary>
     /// Finds the places of all texts and elements between two positions. A text has a rectangle in
     /// each line. For an element that is completely between them, this is its box, and the elements
-    /// inside of it do not count.
+    /// inside it do not count.
     /// </summary>
     /// <param name="range">A range in the document.</param>
     /// <returns>The rectangles.</returns>
@@ -282,7 +282,7 @@ public sealed class DocumentRenderer : IDisposable
     /// <summary>Finds the element at a point, like a click with the mouse.</summary>
     /// <param name="point">The point in CSS pixels.</param>
     /// <returns>
-    /// The innermost element at the top, or null if the point is outside of the document. Elements
+    /// The innermost element at the top, or null if the point is outside the document. Elements
     /// with <c>pointer-events: none</c> do not count. As in browsers, this is the root element
     /// where the document is empty.
     /// </returns>
@@ -382,7 +382,7 @@ public sealed class DocumentRenderer : IDisposable
 
     /// <summary>
     /// Creates a picture of a part of the document, for example of the place of an element. What is
-    /// outside of the document is transparent.
+    /// outside the document is transparent.
     /// </summary>
     /// <param name="area">
     /// The area in CSS pixels. If it ends between two pixels of the picture, the picture includes

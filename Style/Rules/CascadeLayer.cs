@@ -13,7 +13,7 @@ internal sealed class CascadeLayer
     // Later layers have a larger number.
     public int Order { get; private set; }
 
-    // Finds or adds a layer inside of this one. The name can have several parts with dots between
+    // Finds or adds a layer inside this one. The name can have several parts with dots between
     // them. A layer that does not have a name is always a new one.
     public CascadeLayer AddChild(string name)
     {
@@ -40,7 +40,7 @@ internal sealed class CascadeLayer
         return layer;
     }
 
-    // The rules directly in a layer win against those in the layers inside of it. The argument is
+    // The rules directly in a layer win against those in the layers inside it. The argument is
     // the first free number, and the result the next free one.
     public int AssignOrder(int order)
     {

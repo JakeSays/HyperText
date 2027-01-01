@@ -15,7 +15,7 @@ public sealed class GradientTests
     // The word "none" is not possible in the old form of a color, so the usual space for the
     // transition is that of the new forms.
     [InlineData("linear-gradient(90deg, rgb(none 255 0), red)", "linear-gradient(90deg in oklab, lime, red)")]
-    // If the transition is outside of the circle, only one of its colors is visible.
+    // If the transition is outside the circle, only one of its colors is visible.
     [InlineData("conic-gradient(blue 150%, red 150%)", "linear-gradient(blue, blue)")]
     [InlineData("conic-gradient(blue -50%, red -50%)", "linear-gradient(red, red)")]
     [InlineData("repeating-conic-gradient(blue 50%, red 50%)", "linear-gradient(red, red)")]

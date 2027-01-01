@@ -59,7 +59,7 @@ internal readonly struct LineItem
     // The distance of emphasis marks from the upper and the lower edge of a text
     public LineMetrics MarkDistance { get; }
 
-    // How many of the next items are inside of this one.
+    // How many of the next items are inside this one.
     public int DescendantCount { get; }
 
     // A line, or annotations in it

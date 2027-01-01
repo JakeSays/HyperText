@@ -143,7 +143,7 @@ internal static class CssPseudoElements
         };
     }
 
-    // These stand for an actual element inside of another one, and not only for a box.
+    // These stand for an actual element inside another one, and not only for a box.
     public static bool IsElement(CssPseudoElement pseudoElement)
     {
         return pseudoElement is CssPseudoElement.DetailsContent or CssPseudoElement.Picker or CssPseudoElement.PermissionIcon or CssPseudoElement.SelectListbox;

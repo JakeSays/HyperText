@@ -98,7 +98,7 @@ internal sealed class BorderImage
             : null;
     }
 
-    // How far the image is outside of the box. A number stands for multiples of the border.
+    // How far the image is outside the box. A number stands for multiples of the border.
     public PhysicalStrut FindOutsets(ComputedStyle style)
     {
         var borders = style.Borders;

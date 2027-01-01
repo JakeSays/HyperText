@@ -11,7 +11,7 @@ namespace HyperText.Fonts.Colors;
 // coordinates are those of the font, whose vertical axis points upward.
 internal sealed unsafe partial class ColorGlyphRecorder
 {
-    // The parts of a glyph can be outside of its box before they are mixed.
+    // The parts of a glyph can be outside its box before they are mixed.
     private static readonly SKRect GroupArea = new(-100_000, -100_000, 100_000, 100_000);
 
     private static readonly nint OutlineFunctions = CreateOutlineFunctions();

@@ -12,7 +12,7 @@ public class ToggleEvent : Event
     public string NewState { get; private set; } = "";
 
     /// <summary>
-    /// The element that caused the change, such as a button, or null. A listener outside of a
+    /// The element that caused the change, such as a button, or null. A listener outside a
     /// shadow tree sees the host in place of a node inside.
     /// </summary>
     public Element? Source => EventRetargeting.GetVisibleElement(_source, CurrentTarget);

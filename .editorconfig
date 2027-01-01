@@ -68,7 +68,7 @@ csharp_style_expression_bodied_constructors = false
 csharp_style_expression_bodied_operators = false
 
 # Public members have doc comments. Everything that only this repository uses is internal, and a
-# program has no users outside of it.
+# program has no users outside it.
 dotnet_diagnostic.CS1591.severity = warning
 dotnet_diagnostic.CA1515.severity = warning
 

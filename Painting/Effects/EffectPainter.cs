@@ -26,7 +26,7 @@ namespace HyperText.Painting.Effects;
 // everything behind it.
 internal sealed class EffectPainter
 {
-    // The area inside of more paths would need too much time to calculate, so a mask replaces them.
+    // The area inside more paths would need too much time to calculate, so a mask replaces them.
     private const int MaximumPathCount = 42;
 
     private readonly DisplayListBuilder _list;
@@ -214,7 +214,7 @@ internal sealed class EffectPainter
         }
     }
 
-    // The visible area is that inside of any of the paths. The result is null if this needs a mask.
+    // The visible area is that inside any of the paths. The result is null if this needs a mask.
     private static ImmutableArray<PaintPath>? FindClipPaths(EffectTarget target, SvgReference<SvgClipPathElement> clipPath)
     {
         var transform = FindClipTransform(target, clipPath);

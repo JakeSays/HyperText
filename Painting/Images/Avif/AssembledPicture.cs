@@ -65,7 +65,7 @@ internal sealed class AssembledPicture : YuvPicture
             : place;
     }
 
-    // Only the part inside of the whole picture is visible.
+    // Only the part inside the whole picture is visible.
     private void CopyPlane(YuvPicture tile, int plane, ushort[] samples, ushort[] row, int left, int top)
     {
         var width = GetPlaneWidth(plane);

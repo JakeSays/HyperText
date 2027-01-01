@@ -21,7 +21,7 @@ internal sealed class EventPathBuilder
     private readonly Node? _firstRoot;
 
     // How many shadow trees the path has entered through slots, and has not left yet. The target is
-    // outside of them.
+    // outside them.
     private int _slotTreeCount;
 
     // What the listeners at the current place see as the target.

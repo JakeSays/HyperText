@@ -65,7 +65,7 @@ public sealed class EditHistoryTests
         Assert.Equal("a", text.Data);
     }
 
-    // A command inside of another one is not a step of its own.
+    // A command inside another one is not a step of its own.
     [Fact]
     public void InnerActionBelongsToOuterOne()
     {

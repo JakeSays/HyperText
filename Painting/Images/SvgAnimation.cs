@@ -10,7 +10,7 @@ internal sealed class SvgAnimation : ImageAnimation
     // The time between two pictures of a usual screen
     private static readonly TimeSpan FrameTime = TimeSpan.FromMilliseconds(16);
 
-    // A picture that arrives late does not stop the time, but an image outside of the window does.
+    // A picture that arrives late does not stop the time, but an image outside the window does.
     private static readonly TimeSpan MaximumDelay = TimeSpan.FromMilliseconds(100);
 
     private readonly SvgFile _file;

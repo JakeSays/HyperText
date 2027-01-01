@@ -67,7 +67,7 @@ internal static class EventDispatcher
         return !dispatchedEvent.IsDefaultPrevented;
     }
 
-    // Whether the outermost listeners still see something that is inside of a shadow tree.
+    // Whether the outermost listeners still see something that is inside a shadow tree.
     private static bool IsInShadowTree(ImmutableArray<EventPathItem> path)
     {
         for (var i = path.Length; i >= 1; i--)

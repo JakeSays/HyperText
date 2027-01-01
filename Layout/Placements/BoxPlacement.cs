@@ -60,7 +60,7 @@ public sealed class BoxPlacement : Placement
     public BorderOutline? BorderOutline { get; internal set; }
 
     /// <summary>
-    /// The area inside of the padding. For an image, it is the place of the whole image, which
+    /// The area inside the padding. For an image, it is the place of the whole image, which
     /// depends on <c>object-fit</c> and <c>object-position</c>. It can be larger than the box then,
     /// and <see cref="PageLayout.DrawingOrder" /> contains the clip.
     /// </summary>

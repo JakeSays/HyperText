@@ -1,10 +1,10 @@
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Layout;
-using HyperText.Controls.Html;
 using HyperText.Css;
 using HyperText.Parsing;
 using HyperText.Style;
+using HyperText.Ui.Common.Html;
 
 namespace HyperText.TestApp.Settings;
 

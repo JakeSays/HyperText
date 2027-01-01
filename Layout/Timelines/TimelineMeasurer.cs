@@ -304,7 +304,7 @@ internal sealed class TimelineMeasurer
         return result;
     }
 
-    // The area inside of the borders and scroll bars of a scroll container, in the coordinates of
+    // The area inside the borders and scroll bars of a scroll container, in the coordinates of
     // the page. For the window, this is the visible part.
     private PhysicalRect FindVisibleArea(LayoutBox container)
     {

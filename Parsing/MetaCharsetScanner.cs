@@ -55,11 +55,6 @@ internal static class MetaCharsetScanner
 
             var isStart = token.Kind is HtmlTokenKind.StartTag;
             var tag = HtmlElementNames.Find(token.Name)?.Tag ?? HtmlTag.Unknown;
-            if (isStart)
-            {
-                tokenizer.SetStateAfterStartTag(tag, false);
-            }
-
             if (isStart && tag is HtmlTag.Meta && MetaCharsetAttributes.FindEncoding(token) is { } encoding)
             {
                 return encoding;

@@ -8,7 +8,7 @@ using System;
 namespace HyperText.Layout.Snapping;
 
 // Finds a position in an area that is larger than the visible part. The user can scroll freely
-// inside of it, but smaller areas in it can be in the way.
+// inside it, but smaller areas in it can be in the way.
 internal sealed class CoveringSnapFinder
 {
     private readonly SnapCandidate _candidate;

@@ -119,7 +119,7 @@ internal sealed partial class XmlMarkupReader
 
         return _input.SkipText("<!NOTATION")
             ? ReadNotationDeclaration()
-            : Fail("Only declarations are possible inside of a doctype.");
+            : Fail("Only declarations are possible inside a doctype.");
     }
 
     // Such an entity contains more declarations.
@@ -222,7 +222,7 @@ internal sealed partial class XmlMarkupReader
             }
             else if (rest[0] is '%')
             {
-                return Fail("An entity for declarations is not possible inside of a declaration.");
+                return Fail("An entity for declarations is not possible inside a declaration.");
             }
             else if (rest is ['&', '#', ..])
             {

@@ -12,7 +12,7 @@ internal sealed class CssShapeValue : CssValue
 
     public ImmutableArray<CssShapeCommand> Commands { get; }
 
-    // Whether an area inside of two parts of the line is outside of the shape.
+    // Whether an area inside two parts of the line is outside the shape.
     public bool IsEvenOdd { get; }
 
     public CssShapeValue(CssPairValue start, ImmutableArray<CssShapeCommand> commands, bool isEvenOdd)

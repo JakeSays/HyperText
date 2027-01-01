@@ -102,7 +102,7 @@ internal sealed class LinePositionFinder
             }
         }
 
-        // The point never moves to a floating box, but it can be inside of one.
+        // The point never moves to a floating box, but it can be inside one.
         foreach (var item in _floats)
         {
             var rect = GetInlineRect(item.Rect);
@@ -222,7 +222,7 @@ internal sealed class LinePositionFinder
         }
     }
 
-    // The element of a box in a line. A block between two lines is inside of an anonymous one.
+    // The element of a box in a line. A block between two lines is inside an anonymous one.
     private static LayoutNode FindOwner(LineItem item)
     {
         return item.Node is LayoutBlock { IsBlockInInline: true, Children: [var block, ..] }
@@ -286,9 +286,9 @@ internal sealed class LinePositionFinder
             : FindOutsideOfBox(box, localPoint, leaf.IsRightToLeft) ?? PositionFinder.Find(box, localPoint);
     }
 
-    // A point outside of a box in a line is at one of its ends. The direction is that of the text
+    // A point outside a box in a line is at one of its ends. The direction is that of the text
     // around the box, which can differ from the one in the box. The result is null for a point
-    // inside of the box.
+    // inside the box.
     private static DomPosition? FindOutsideOfBox(BoxFragment box, PhysicalOffset point, bool isRightToLeft)
     {
         var direction = new CssWritingDirection(box.Style.Direction.WritingMode, isRightToLeft);

@@ -37,7 +37,7 @@ internal abstract class AbsoluteBoxPaginator
     // The boxes whose container does not have its final height yet
     private readonly List<PostponedBox> _waitingBoxes = [];
 
-    // The columns inside of the pages that do not have their absolute boxes yet
+    // The columns inside the pages that do not have their absolute boxes yet
     private readonly List<NestedColumns> _nestedColumns = [];
 
     protected LayoutTree Tree { get; }
@@ -195,7 +195,7 @@ internal abstract class AbsoluteBoxPaginator
     // too many.
     protected abstract bool CreatePage();
 
-    // Keeps a box that relates to something outside of the pages.
+    // Keeps a box that relates to something outside the pages.
     protected abstract void AddRemainingBox(OutOfFlowBox box, BoxPlace place);
 
     // Finds out whether something in the box did not fit.
@@ -388,7 +388,7 @@ internal abstract class AbsoluteBoxPaginator
             Collect(new BoxPlace(inner, place.Page, place.Offset + item.Rect.Offset, relativeOffset), clipOffset);
         }
 
-        // Boxes that relate to something inside of this one are first, because they can be anchors
+        // Boxes that relate to something inside this one are first, because they can be anchors
         // for the others.
         if (fragment.Node is LayoutBox)
         {

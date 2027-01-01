@@ -236,7 +236,7 @@ internal sealed class ColorMatrix
         var table = new Vector128<int>[1 << depth];
 
         // The numbers are never enough for a larger picture, but a damaged one must not lead to a
-        // place outside of the table.
+        // place outside the table.
         for (var i = 0; i < table.Length; i++)
         {
             var value = isSigned

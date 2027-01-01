@@ -129,7 +129,7 @@ internal sealed partial class SelectorMatcher
     }
 
     // The number of steps from the element to the root of the closest scope in which the rule
-    // applies. A rule outside of scopes is infinitely far away. The result is null if the rule does
+    // applies. A rule outside scopes is infinitely far away. The result is null if the rule does
     // not apply.
     public int? FindScopeDistance(StyleRule rule, Element element)
     {
@@ -164,7 +164,7 @@ internal sealed partial class SelectorMatcher
             return MatchesScopeStart(scope, root, scope.Context);
         }
 
-        // The root also has to be inside of the outer scope, and ":scope" stands for that one here.
+        // The root also has to be inside the outer scope, and ":scope" stands for that one here.
         for (var outerRoot = root; outerRoot is not null; outerRoot = FindParent(outerRoot, scope.Context))
         {
             var isMatch = IsScopeRoot(scope.Outer, outerRoot)
@@ -382,7 +382,7 @@ internal sealed partial class SelectorMatcher
             : element.PreviousElementSibling;
     }
 
-    // The slot of a certain tree that displays the element. A slot can be inside of another host
+    // The slot of a certain tree that displays the element. A slot can be inside another host
     // and be displayed there again.
     private static SlotElement? FindSlot(Element element, ContainerNode? tree)
     {
@@ -395,7 +395,7 @@ internal sealed partial class SelectorMatcher
         return slot;
     }
 
-    // The element of a certain tree that the other one is inside of, through one or more shadow
+    // The element of a certain tree that the other one is inside, through one or more shadow
     // trees.
     private static Element? FindHost(Element element, ContainerNode? tree)
     {
@@ -694,7 +694,7 @@ internal sealed partial class SelectorMatcher
         return output;
     }
 
-    // Outside of a style rule, "&" is the same as ":scope".
+    // Outside a style rule, "&" is the same as ":scope".
     private bool MatchesParentRule(Element element, SelectorContext context)
     {
         return context is { Parents: { } parents, Outer: { } outer }

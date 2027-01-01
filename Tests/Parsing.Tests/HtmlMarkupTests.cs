@@ -74,7 +74,7 @@ public sealed class HtmlMarkupTests
         Assert.Equal("<b>a</b><p><b>b</b>1<b>c</b></p><b>d</b><i>2</i>", _root.InnerHtml);
         CheckError(DomErrorKind.NoModificationAllowed, () => _root.InsertAdjacentHtml(AdjacentPosition.BeforeBegin, "a"));
 
-        // Inside of html, the markup is read as if it were in the body.
+        // Inside html, the markup is read as if it were in the body.
         var html = _document.AppendChild(_document.CreateElement("html"));
         html.InsertAdjacentHtml(AdjacentPosition.BeforeEnd, "<p>a");
         Assert.Equal("<p>a</p>", html.InnerHtml);

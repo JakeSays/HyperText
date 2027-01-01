@@ -63,7 +63,7 @@ public sealed partial class Document
     }
 
     /// <summary>
-    /// Copies a node from any document. The copy belongs to this one, but is not inside of its
+    /// Copies a node from any document. The copy belongs to this one, but is not inside its
     /// tree.
     /// </summary>
     /// <param name="node">The node, which stays as it is.</param>

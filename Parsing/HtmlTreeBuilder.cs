@@ -198,8 +198,8 @@ internal sealed partial class HtmlTreeBuilder
     {
         var traits = AdjustedCurrentTraits;
         var isForeignContent = (traits & (ElementTraits.Html | ElementTraits.MathMlTextIntegrationPoint | ElementTraits.HtmlIntegrationPoint)) is ElementTraits.None;
-        _tokenizer.ReplacesNulls = isForeignContent || _insertionMode is HtmlInsertionMode.Text;
-        _tokenizer.AllowsCData = (traits & ElementTraits.Html) is ElementTraits.None;
+        _tokenizer.ReplaceNulls = isForeignContent || _insertionMode is HtmlInsertionMode.Text;
+        _tokenizer.AllowCData = (traits & ElementTraits.Html) is ElementTraits.None;
     }
 
     private void ProcessStartTag(HtmlToken token)
@@ -403,7 +403,7 @@ internal sealed partial class HtmlTreeBuilder
         }
     }
 
-    // Comments and processing instructions are kept everywhere. Outside of the body, they go to the
+    // Comments and processing instructions are kept everywhere. Outside the body, they go to the
     // document itself.
     private void ProcessLeaf(Node node)
     {
@@ -518,7 +518,7 @@ internal sealed partial class HtmlTreeBuilder
         return true;
     }
 
-    // A context element inside of a template is not related to a form outside of it.
+    // A context element inside a template is not related to a form outside it.
     private static FormElement? FindForm(Element contextElement)
     {
         FormElement? form = null;

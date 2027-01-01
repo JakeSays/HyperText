@@ -425,7 +425,7 @@ internal class SvgScene
 
     private SvgRoot? FindOuterRoot(SvgElement element)
     {
-        // An image can be inside of "foreignObject", and does not share its coordinates with the
+        // An image can be inside "foreignObject", and does not share its coordinates with the
         // one around that.
         var svg = element.OwnerSvg;
         while (svg is not null && !_rootSizes.ContainsKey(svg))

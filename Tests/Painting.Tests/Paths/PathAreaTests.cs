@@ -10,7 +10,7 @@ using Xunit;
 namespace HyperText.Painting.Tests.Paths;
 
 // The layout calculates areas of paths itself: the pixels of a shape that text flows around, and
-// the rest of a path outside of others. Skia has to draw the same.
+// the rest of a path outside others. Skia has to draw the same.
 public sealed class PathAreaTests
 {
     private const int Size = 60;

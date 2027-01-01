@@ -43,7 +43,7 @@ internal sealed partial class GeneratedStyles
         return new ComputedStyle(builder);
     }
 
-    // The same box inside of another one, which has the width or the height of the image
+    // The same box inside another one, which has the width or the height of the image
     public ComputedStyle CreatePlaceholder(ComputedStyle image, bool fillsWidth, bool fillsHeight)
     {
         var builder = Copy(CreatePlaceholder(image, true));

@@ -179,7 +179,7 @@ internal sealed class FloatPlacement
         return exclusionSpace.FindOpportunity(origin, _availableSize.Inline, _isRightToLeft, outerSize).Rect;
     }
 
-    // The shape from the property "shape-outside", or null if the lines have to stay outside of the
+    // The shape from the property "shape-outside", or null if the lines have to stay outside the
     // whole area.
     private ExclusionShape? CreateShape(LayoutResult result, BoxStrut margins)
     {

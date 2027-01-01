@@ -11,7 +11,7 @@ public sealed class StyleSheetTests
     [Fact]
     public void RulesAreInOrder()
     {
-        var styleSheet = StyleSheet.Parse("""
+        var styleSheet = new CssStyleSheetParser().Parse("""
             @charset "utf-8";
             @import url(a.css) layer(b)   print;
             @namespace svg "http://www.w3.org/2000/svg";
@@ -94,7 +94,7 @@ public sealed class StyleSheetTests
     [InlineData("b { }", 1, "@media print { a { color: 'x", "b { }\n@media print { a { color: 'x'}}")]
     public void RuleIsInserted(string text, int index, string rule, string expected)
     {
-        var styleSheet = StyleSheet.Parse(text);
+        var styleSheet = new CssStyleSheetParser().Parse(text);
         var count = styleSheet.Rules.Length;
         var newRule = styleSheet.InsertRule(index, rule);
         Assert.NotNull(newRule);
@@ -121,7 +121,7 @@ public sealed class StyleSheetTests
     [InlineData("b { }", 0, "@property --a { syntax: '*' }")]
     public void InvalidRuleIsNotInserted(string text, int index, string rule)
     {
-        var styleSheet = StyleSheet.Parse(text);
+        var styleSheet = new CssStyleSheetParser().Parse(text);
         var rules = styleSheet.Rules;
         Assert.Null(styleSheet.InsertRule(index, rule));
         Assert.Equal(text, styleSheet.ToString());
@@ -148,7 +148,7 @@ public sealed class StyleSheetTests
     [InlineData("@function --f() { }", 0, "result: 1", "@function --f() { result: 1; }")]
     public void InnerRuleIsInserted(string text, int index, string rule, string expected)
     {
-        var styleSheet = StyleSheet.Parse(text);
+        var styleSheet = new CssStyleSheetParser().Parse(text);
         RuleContainer container = styleSheet.Rules[0];
         if (text.Contains("p { @media", StringComparison.Ordinal))
         {
@@ -176,7 +176,7 @@ public sealed class StyleSheetTests
     [InlineData("p { color: red }", 0, "margin: 0")]
     public void InvalidInnerRuleIsNotInserted(string text, int index, string rule)
     {
-        var styleSheet = StyleSheet.Parse(text);
+        var styleSheet = new CssStyleSheetParser().Parse(text);
         Assert.Null(styleSheet.Rules[0].InsertRule(index, rule));
         Assert.Equal(text, styleSheet.ToString());
     }
@@ -191,7 +191,7 @@ public sealed class StyleSheetTests
     [InlineData("a { } b { color: red", 0, "b { color: red}")]
     public void RuleIsRemoved(string text, int index, string expected)
     {
-        var styleSheet = StyleSheet.Parse(text);
+        var styleSheet = new CssStyleSheetParser().Parse(text);
         var rule = styleSheet.Rules[index];
         var ruleText = rule.ToString();
         Assert.True(styleSheet.RemoveRule(rule));
@@ -213,7 +213,7 @@ public sealed class StyleSheetTests
     [InlineData("@scope { b { } color: red; }", 0, "@scope { color: red; }", 1)]
     public void DeclarationsJoinAfterRemoval(string text, int index, string expected, int expectedCount)
     {
-        var styleSheet = StyleSheet.Parse(text);
+        var styleSheet = new CssStyleSheetParser().Parse(text);
         var container = styleSheet.Rules[0];
         Assert.True(container.RemoveRule(container.Rules[index]));
         Assert.Equal(expected, styleSheet.ToString());
@@ -223,10 +223,10 @@ public sealed class StyleSheetTests
     [Fact]
     public void RuleOfAnotherContainerIsNotRemoved()
     {
-        var styleSheet = StyleSheet.Parse("@media print { a { } } b { }");
+        var styleSheet = new CssStyleSheetParser().Parse("@media print { a { } } b { }");
         Assert.False(styleSheet.RemoveRule(styleSheet.Rules[0].Rules[0]));
         Assert.False(styleSheet.Rules[0].RemoveRule(styleSheet.Rules[1]));
-        Assert.False(StyleSheet.Parse("b { }").RemoveRule(styleSheet.Rules[1]));
+        Assert.False(new CssStyleSheetParser().Parse("b { }").RemoveRule(styleSheet.Rules[1]));
     }
 
     // The selector is only valid together with the namespace.
@@ -234,7 +234,7 @@ public sealed class StyleSheetTests
     public void NecessaryRuleIsNotRemoved()
     {
         const string Text = "@namespace svg 'x'; svg|a { }";
-        var styleSheet = StyleSheet.Parse(Text);
+        var styleSheet = new CssStyleSheetParser().Parse(Text);
         Assert.False(styleSheet.RemoveRule(styleSheet.Rules[0]));
         Assert.Equal(Text, styleSheet.ToString());
         Assert.True(styleSheet.RemoveRule(styleSheet.Rules[1]));
@@ -255,7 +255,7 @@ public sealed class StyleSheetTests
     [InlineData("@page { }", "x:first", "@page x:first { }", "x:first")]
     public void PreludeChanges(string text, string prelude, string expected, string expectedPrelude)
     {
-        var styleSheet = StyleSheet.Parse(text);
+        var styleSheet = new CssStyleSheetParser().Parse(text);
         var rule = styleSheet.Rules[0];
         Assert.True(rule.SetPrelude(prelude));
         Assert.Equal(expected, styleSheet.ToString());
@@ -275,7 +275,7 @@ public sealed class StyleSheetTests
     [InlineData("@keyframes a { }", "none")]
     public void InvalidPreludeDoesNotChangeRule(string text, string prelude)
     {
-        var styleSheet = StyleSheet.Parse(text);
+        var styleSheet = new CssStyleSheetParser().Parse(text);
         Assert.False(styleSheet.Rules[0].SetPrelude(prelude));
         Assert.Equal(text, styleSheet.ToString());
     }
@@ -284,7 +284,7 @@ public sealed class StyleSheetTests
     [Fact]
     public void ObjectsStaySame()
     {
-        var styleSheet = StyleSheet.Parse("a { } @media print { b { } c { color: red } } d { }");
+        var styleSheet = new CssStyleSheetParser().Parse("a { } @media print { b { } c { color: red } } d { }");
         var media = styleSheet.Rules[1];
         var inner = media.Rules[1];
         var last = styleSheet.Rules[2];
@@ -304,7 +304,7 @@ public sealed class StyleSheetTests
     [Fact]
     public void FormatStaysAfterSeveralChanges()
     {
-        var styleSheet = StyleSheet.Parse("\n  a {\n    top: 0;\n  }\n\n  /* b */\n  @media print {\n    b {\n    }\n  }\n  c { }\n");
+        var styleSheet = new CssStyleSheetParser().Parse("\n  a {\n    top: 0;\n  }\n\n  /* b */\n  @media print {\n    b {\n    }\n  }\n  c { }\n");
         var first = styleSheet.Rules[0];
         var media = styleSheet.Rules[1];
         var last = styleSheet.Rules[2];
@@ -327,7 +327,7 @@ public sealed class StyleSheetTests
     public void IgnoredRuleStaysIgnored()
     {
         const string Text = "a { } @import 'x.css'; b { }";
-        var styleSheet = StyleSheet.Parse(Text);
+        var styleSheet = new CssStyleSheetParser().Parse(Text);
         Assert.Equal(2, styleSheet.Rules.Length);
         Assert.False(styleSheet.RemoveRule(styleSheet.Rules[0]));
         Assert.Equal(Text, styleSheet.ToString());
@@ -339,7 +339,7 @@ public sealed class StyleSheetTests
     [Fact]
     public void NewRuleUsesNamespace()
     {
-        var styleSheet = StyleSheet.Parse("@namespace svg 'x';");
+        var styleSheet = new CssStyleSheetParser().Parse("@namespace svg 'x';");
         Assert.Null(styleSheet.AddRule("n|a { }"));
         Assert.NotNull(styleSheet.AddRule("svg|a { }"));
         Assert.NotNull(styleSheet.InsertRule(1, "@namespace n 'y';"));
@@ -353,7 +353,7 @@ public sealed class StyleSheetTests
     [Fact]
     public void RemovedRuleDoesNotChange()
     {
-        var styleSheet = StyleSheet.Parse("@media print { b { color: red } }");
+        var styleSheet = new CssStyleSheetParser().Parse("@media print { b { color: red } }");
         var media = styleSheet.Rules[0];
         var inner = media.Rules[0];
         Assert.True(styleSheet.RemoveRule(media));
@@ -372,7 +372,7 @@ public sealed class StyleSheetTests
     [Fact]
     public void WrongIndexThrows()
     {
-        var styleSheet = StyleSheet.Parse("a { }");
+        var styleSheet = new CssStyleSheetParser().Parse("a { }");
         Assert.Throws<ArgumentOutOfRangeException>(() => styleSheet.InsertRule(2, "b { }"));
         Assert.Throws<ArgumentOutOfRangeException>(() => styleSheet.InsertRule(-1, "b { }"));
     }

@@ -171,7 +171,7 @@ internal sealed class DocumentPainter : PageVisitor
         }
     }
 
-    // Draws the HTML inside of an SVG image. The caller applies the transformation and the effects
+    // Draws the HTML inside an SVG image. The caller applies the transformation and the effects
     // of the element.
     public static void PaintForeignObject(DisplayListBuilder list, SvgPaintScene shapes, SvgForeignObject element)
     {
@@ -400,7 +400,7 @@ internal sealed class DocumentPainter : PageVisitor
         }
     }
 
-    // Draws the border of a page, and the background of the document inside of it.
+    // Draws the border of a page, and the background of the document inside it.
     private void DrawPageBox(PageFragment page, PhysicalRect? rootRect)
     {
         var border = page.Border;

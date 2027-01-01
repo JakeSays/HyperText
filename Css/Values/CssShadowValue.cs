@@ -19,7 +19,7 @@ internal sealed class CssShadowValue : CssValue
     // How much larger the shadow is than the box.
     public CssValue? Spread { get; }
 
-    // Whether the shadow is inside of the box.
+    // Whether the shadow is inside the box.
     public bool IsInset { get; }
 
     // Whether the shadow is that of a box, and not that of text or of a filter. Only this one has a

@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <ItemGroup>
+        <ProjectReference Include="../Css/HyperText.Css.csproj" />
+        <ProjectReference Include="../Parsing/HyperText.Parsing.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <InternalsVisibleTo Include="HyperText.Utilities.Tests" />
+        <!-- The source view of the test application colors the parts of style sheets. -->
+        <InternalsVisibleTo Include="test-app" />
+    </ItemGroup>
+</Project>

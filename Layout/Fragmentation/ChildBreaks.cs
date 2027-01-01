@@ -15,7 +15,7 @@ using HyperText.Layout.Styles;
 
 namespace HyperText.Layout.Fragmentation;
 
-// Decides whether the page ends before or inside of a child, or at an earlier place. Lines do not
+// Decides whether the page ends before or inside a child, or at an earlier place. Lines do not
 // have a box, so the child is null for them.
 internal static class ChildBreaks
 {

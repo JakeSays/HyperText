@@ -36,7 +36,7 @@ internal sealed class TimelineTrigger
             return;
         }
 
-        // There can be a second, larger range. The trigger only ends outside of that one.
+        // There can be a second, larger range. The trigger only ends outside that one.
         var motion = style.Motion;
         var start = FindPosition(motion.TimelineTriggerActivationRangeStart, index, 0, timeline);
         var end = FindPosition(motion.TimelineTriggerActivationRangeEnd, index, FullPercentage, timeline);

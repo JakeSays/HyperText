@@ -214,7 +214,7 @@ internal sealed class SvgTreeBuilder
         return hasPlace && AllowsPart(span, element);
     }
 
-    // Neither a link nor a path can be directly inside of another one. The place of a link decides
+    // Neither a link nor a path can be directly inside another one. The place of a link decides
     // what else it can contain.
     private static bool AllowsPart(SvgTextSpan span, SvgElement element)
     {

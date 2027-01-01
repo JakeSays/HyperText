@@ -28,7 +28,7 @@ public sealed class MisspellingFinderTests
         Assert.Equal(expected, string.Join('|', Find(message).Select(misspelling => misspelling.Word)));
     }
 
-    // Outside of email, the user has written the quotes.
+    // Outside email, the user has written the quotes.
     [Fact]
     public void QuotesCanBeText()
     {

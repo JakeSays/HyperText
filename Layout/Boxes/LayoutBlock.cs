@@ -47,7 +47,7 @@ internal class LayoutBlock : LayoutBox
 
     public bool IsListItem => Style.Box.Display.IsListItem && PseudoElement is null or CssPseudoElement.Before or CssPseudoElement.After;
 
-    // The number or bullet outside of the text, if this is a list item with one.
+    // The number or bullet outside the text, if this is a list item with one.
     public LayoutListMarker? Marker => Children is [LayoutListMarker marker, ..]
         ? marker
         : null;

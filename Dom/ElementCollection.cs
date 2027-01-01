@@ -17,7 +17,7 @@ public class ElementCollection : IEnumerable<Element>
 
     /// <summary>Returns an element by its position.</summary>
     /// <param name="index">The position, starting at 0.</param>
-    /// <returns>The element, or null if the position is outside of the collection.</returns>
+    /// <returns>The element, or null if the position is outside the collection.</returns>
     public Element? this[int index] => (Element?)_elements.Find(index);
 
     internal ElementCollection(LiveSequence elements)

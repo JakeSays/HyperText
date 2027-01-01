@@ -93,7 +93,7 @@ public sealed class TriggerTests
         Assert.Equal("0.5", document.GetValue("t", "opacity"));
     }
 
-    // The trigger only ends outside of the second range, which is larger.
+    // The trigger only ends outside the second range, which is larger.
     [Fact]
     public void SecondRangeKeepsTriggerActive()
     {

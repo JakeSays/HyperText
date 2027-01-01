@@ -133,7 +133,7 @@ internal sealed class LiveRanges
         }
     }
 
-    // After nodes moved to another document, the ranges inside of them follow.
+    // After nodes moved to another document, the ranges inside them follow.
     public void MoveToNewDocuments()
     {
         if (_ranges.IsEmpty)

@@ -57,7 +57,7 @@ internal static class PositionFinder
     {
         for (var i = 0; i < box.Lines.Length; i += box.Lines[i].DescendantCount + 1)
         {
-            // Texts can be outside of their line.
+            // Texts can be outside their line.
             if (new LinePositionFinder(box, i).FindInText(text, point) is { } position)
             {
                 return position;
@@ -225,7 +225,7 @@ internal static class PositionFinder
             : null;
     }
 
-    // Only points outside of the table are at one of its ends.
+    // Only points outside the table are at one of its ends.
     private static DomPosition? FindBesideTable(BoxFragment table, PhysicalOffset point)
     {
         var left = table.Style.Direction.HasReversedBlocks

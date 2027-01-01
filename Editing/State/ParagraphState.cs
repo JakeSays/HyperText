@@ -35,7 +35,7 @@ public sealed class ParagraphState
     public FormatState NumberedList { get; }
 
     /// <summary>
-    /// The bullets or numbers of the list with the start of the selection. It is null outside of
+    /// The bullets or numbers of the list with the start of the selection. It is null outside
     /// lists, and if a message from somewhere else uses a style that is not in
     /// <see cref="ListMarkerStyle" />.
     /// </summary>

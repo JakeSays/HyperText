@@ -4,8 +4,8 @@ using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Layout;
 using Avalonia.VisualTree;
-using HyperText.Controls.Viewer;
 using HyperText.Painting.Loading;
+using HyperText.Ui.Avalonia.Viewer;
 
 namespace HyperText.TestApp.Source;
 

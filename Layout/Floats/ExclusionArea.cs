@@ -15,7 +15,7 @@ internal sealed class ExclusionArea : IEquatable<ExclusionArea>
     public bool IsInitialLetter { get; }
 
     // The part of the area that lines cannot use, or null for all of it. Other boxes always stay
-    // outside of the whole area.
+    // outside the whole area.
     public ExclusionShape? Shape { get; }
 
     // Whether all areas before this one end above it. The exclusion space sets this.

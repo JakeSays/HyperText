@@ -55,7 +55,7 @@ internal sealed class OpenElementStack
     {
         get
         {
-            Debug.Assert(index >= 0 && index < Count, "The index is outside of the stack.");
+            Debug.Assert(index >= 0 && index < Count, "The index is outside the stack.");
             return ref _entries[index];
         }
     }
@@ -426,7 +426,7 @@ internal sealed class OpenElementStack
         return ref _entries[index];
     }
 
-    // The content of a template is outside of the tree. It disappears with a replaced template, so
+    // The content of a template is outside the tree. It disappears with a replaced template, so
     // the element does not count as replaced here.
     private OpenElement CreateEntry(Element element)
     {

@@ -12,7 +12,7 @@ public enum QuotedCss
 
     /// <summary>
     /// The <c>style</c> elements stay with their media queries, and so do hidden elements. The
-    /// selectors only match inside of the quote. The user does not see the hidden text, and can
+    /// selectors only match inside the quote. The user does not see the hidden text, and can
     /// pass it on by accident.
     /// </summary>
     KeepOriginal,

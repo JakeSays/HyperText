@@ -24,7 +24,7 @@ internal class ImageProvider
         return null;
     }
 
-    // Whether an element such as "object" displays a picture, and not the content inside of its
+    // Whether an element such as "object" displays a picture, and not the content inside its
     // tag.
     public virtual bool HasPicture(Element element)
     {

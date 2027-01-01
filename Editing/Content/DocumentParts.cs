@@ -11,7 +11,7 @@ internal static class DocumentParts
     public const string QuoteClass = "htmlcontrol-quote";
 
     // The style sheets of a quote that keeps its original CSS are in the head of the message. Their
-    // rules apply inside of an element with a class that starts like this, and ends with a number.
+    // rules apply inside an element with a class that starts like this, and ends with a number.
     public const string SheetClass = "htmlcontrol-sheet";
     public const string ScopeClassPrefix = "htmlcontrol-original-";
 

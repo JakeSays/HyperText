@@ -137,7 +137,7 @@ internal sealed partial class XmlMarkupReader
         _input.Skip("</".Length);
         var name = _input.ReadName();
 
-        // The elements around an entity cannot end inside of it.
+        // The elements around an entity cannot end inside it.
         if (_builder.OpenElementCount == _input.OpenElementCount)
         {
             return Fail($"The end tag '{name}' does not have a start tag.");

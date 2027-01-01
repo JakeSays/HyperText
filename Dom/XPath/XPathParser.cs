@@ -58,7 +58,7 @@ internal sealed class XPathParser
     private readonly string _text;
     private readonly Func<string, string?>? _findNamespace;
 
-    // Parentheses, conditions and arguments inside of each other. The evaluation is recursive, so
+    // Parentheses, conditions and arguments inside each other. The evaluation is recursive, so
     // the stack limits them.
     private readonly int _maximumDepth;
     private int _position;
@@ -87,7 +87,7 @@ internal sealed class XPathParser
         _depth++;
         if (_depth > _maximumDepth)
         {
-            throw CreateException("The expression has too many parts inside of each other.");
+            throw CreateException("The expression has too many parts inside each other.");
         }
 
         var term = ParseOperation(OrLevel);

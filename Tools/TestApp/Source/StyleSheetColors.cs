@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Collections.Immutable;
 using HyperText.Dom;
+using HyperText.Utilities.Formatting;
 
 namespace HyperText.TestApp.Source;
 
@@ -16,7 +17,7 @@ internal static class StyleSheetColors
     public static void Apply(ImmutableArray<Element> lines)
     {
         // The lines of the current style sheet, in which an empty line is null. The list is null
-        // outside of a style sheet.
+        // outside a style sheet.
         List<Text?>? texts = null;
         foreach (var line in lines)
         {

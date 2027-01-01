@@ -15,7 +15,7 @@ internal sealed class CssMathValue : CssValue
 {
     public CssMathNode Node { get; }
 
-    // The result can be outside of the range, and becomes a valid number then.
+    // The result can be outside the range, and becomes a valid number then.
     public CssNumberRange Range { get; }
 
     // Whether percentages can relate to a negative length, for example in "background-position".

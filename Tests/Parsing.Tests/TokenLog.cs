@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Text;
-using HyperText.Dom;
 
 namespace HyperText.Parsing.Tests;
 
@@ -13,22 +12,9 @@ internal sealed class TokenLog
     private readonly List<string> _lines = [];
     private readonly StringBuilder _text = new();
 
-    // Reads tokens the way the tree builder would for simple markup, where the start tag alone
-    // decides the state.
     public static string Read(string markup)
     {
-        var tokenizer = new HtmlTokenizer(markup);
-        var log = new TokenLog();
-        for (var token = tokenizer.ReadToken(); token.Kind is not HtmlTokenKind.EndOfFile; token = tokenizer.ReadToken())
-        {
-            log.AddToken(token);
-            if (token.Kind is HtmlTokenKind.StartTag && HtmlElementNames.Find(token.Name) is { } name)
-            {
-                tokenizer.SetStateAfterStartTag(name.Tag, false);
-            }
-        }
-
-        return log.ToString();
+        return Read(new HtmlTokenizer(markup));
     }
 
     public static string Read(HtmlTokenizer tokenizer)

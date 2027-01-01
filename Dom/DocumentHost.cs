@@ -16,7 +16,7 @@ public abstract class DocumentHost
     internal static readonly TimeSpan DefaultMaximumPatternTime = TimeSpan.FromSeconds(1);
 
     /// <summary>
-    /// How many groups and sets can be inside of each other in the <c>pattern</c> attribute of a
+    /// How many groups and sets can be inside each other in the <c>pattern</c> attribute of a
     /// form field. The default is 100. A pattern beyond that allows every value.
     /// </summary>
     /// <remarks>

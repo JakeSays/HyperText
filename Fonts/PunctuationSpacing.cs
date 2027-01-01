@@ -226,7 +226,7 @@ internal sealed class PunctuationSpacing
         }
     }
 
-    // A character outside of the range usually has the class from the font that was used for it.
+    // A character outside the range usually has the class from the font that was used for it.
     private PunctuationKind FindNeighborKind(PunctuationSizes sizes, int index)
     {
         return _kinds.TryGetValue(index, out var kind)

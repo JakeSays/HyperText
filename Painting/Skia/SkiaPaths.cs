@@ -51,7 +51,7 @@ internal static class SkiaPaths
         return path;
     }
 
-    // The area inside of any of the paths, or null if Skia cannot calculate it
+    // The area inside any of the paths, or null if Skia cannot calculate it
     public static SKPath? Unite(ImmutableArray<PaintPath> paths)
     {
         if (paths.Length == 1)
@@ -76,7 +76,7 @@ internal static class SkiaPaths
         return null;
     }
 
-    // The area of a path outside of all others, or null if Skia cannot calculate it
+    // The area of a path outside all others, or null if Skia cannot calculate it
     public static PaintPath? Subtract(PaintPath source, List<PaintPath> others)
     {
         using var result = CreateArea(source);
@@ -102,7 +102,7 @@ internal static class SkiaPaths
             : first;
     }
 
-    // The area of a path together with that of a line around it, or only the part inside of the
+    // The area of a path together with that of a line around it, or only the part inside the
     // line
     public static PaintPath Widen(PaintPath source, StrokeStyle stroke, bool isLarger)
     {
@@ -245,7 +245,7 @@ internal static class SkiaPaths
         return contours;
     }
 
-    // Whether the point is inside of the path.
+    // Whether the point is inside the path.
     public static bool Contains(PaintPath source, Vector2 point)
     {
         using var path = Create(source);

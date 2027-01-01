@@ -124,7 +124,7 @@ public sealed partial class TableElement
     /// </summary>
     /// <param name="index">The position among the <see cref="Rows" />, or -1 for the end.</param>
     /// <returns>The new row.</returns>
-    /// <exception cref="DomException">The position is outside of the table.</exception>
+    /// <exception cref="DomException">The position is outside the table.</exception>
     public TableRowElement InsertRow(int index = -1)
     {
         var rows = Rows;
@@ -149,7 +149,7 @@ public sealed partial class TableElement
     /// <param name="index">
     /// The position among the <see cref="Rows" />, or -1 for the last one, if there is any.
     /// </param>
-    /// <exception cref="DomException">The position is outside of the table.</exception>
+    /// <exception cref="DomException">The position is outside the table.</exception>
     public void DeleteRow(int index)
     {
         HtmlElement.DeleteItem(Rows, index);

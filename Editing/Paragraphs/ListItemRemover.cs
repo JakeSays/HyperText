@@ -8,7 +8,7 @@ using HyperText.Editing.Formats;
 namespace HyperText.Editing.Paragraphs;
 
 // Turns an item into normal paragraphs, from any level. All other items keep their level, also
-// those inside of it, and the numbers go on after the paragraphs.
+// those inside it, and the numbers go on after the paragraphs.
 internal sealed class ListItemRemover
 {
     private readonly EditSession _session;

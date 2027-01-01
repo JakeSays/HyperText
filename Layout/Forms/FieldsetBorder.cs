@@ -13,7 +13,7 @@ namespace HyperText.Layout.Forms;
 // the border is in its middle.
 internal readonly struct FieldsetBorder
 {
-    // The area of the element, except for the part of the title that is outside of the border
+    // The area of the element, except for the part of the title that is outside the border
     public PhysicalRect Rect { get; }
 
     // The place of the title, where the border is not visible. It is empty if the title is missing.

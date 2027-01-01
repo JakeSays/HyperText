@@ -46,7 +46,7 @@ internal sealed partial class ValueMixer
         IsSum = isSum;
     }
 
-    // The progress is 0 at the first value and 1 at the second one. It can also be outside of them.
+    // The progress is 0 at the first value and 1 at the second one. It can also be outside them.
     public static ValueMixer CreateBetween(double progress, int maximumLength, CssNumberRange range = CssNumberRange.All, CssColor? textColor = null)
     {
         return new ValueMixer(1 - progress, progress, maximumLength, range, textColor, false);
@@ -333,7 +333,7 @@ internal sealed partial class ValueMixer
         return new ValueMixer(_firstWeight, _secondWeight, _maximumLength, CssNumberRange.NonNegative, _textColor, IsSum);
     }
 
-    // A shadow inside of a box never becomes one outside of it. Only the shadow of a box has a
+    // A shadow inside a box never becomes one outside it. Only the shadow of a box has a
     // spread.
     private CssShadowValue? MixShadows(CssShadowValue first, CssShadowValue second)
     {

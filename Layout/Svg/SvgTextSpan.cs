@@ -9,7 +9,7 @@ using HyperText.Style.Values;
 
 namespace HyperText.Layout.Svg;
 
-// The element "text", or one inside of it such as "tspan". Gradients and the like always relate to
+// The element "text", or one inside it such as "tspan". Gradients and the like always relate to
 // the whole text.
 internal sealed class SvgTextSpan : SvgNode
 {

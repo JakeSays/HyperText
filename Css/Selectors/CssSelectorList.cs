@@ -43,7 +43,7 @@ internal sealed class CssSelectorList
         return maximum;
     }
 
-    // The weight of "&" in the rules inside of one with these selectors. It cannot stand for a part
+    // The weight of "&" in the rules inside one with these selectors. It cannot stand for a part
     // of an element such as "::before".
     public CssSpecificity GetParentSpecificity(CssSpecificity outerSpecificity)
     {

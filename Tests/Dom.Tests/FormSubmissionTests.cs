@@ -239,7 +239,7 @@ public sealed class FormSubmissionTests
         Assert.Same(target, input.Form);
     }
 
-    // The place of the click inside of an image button is a part of the data.
+    // The place of the click inside an image button is a part of the data.
     [Fact]
     public void AnImageButtonSendsThePlaceOfTheClick()
     {

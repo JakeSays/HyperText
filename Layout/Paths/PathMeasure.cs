@@ -26,7 +26,7 @@ internal sealed class PathMeasure
         }
     }
 
-    // The place, and the direction of the path there in degrees. Outside of the path, the result is
+    // The place, and the direction of the path there in degrees. Outside the path, the result is
     // its start.
     public Vector2 GetPoint(float distance, out float angle)
     {

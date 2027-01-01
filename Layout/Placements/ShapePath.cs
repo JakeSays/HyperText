@@ -16,7 +16,7 @@ public sealed class ShapePath
 
     /// <summary>
     /// Whether the even-odd rule applies, for example because of <c>fill-rule: evenodd</c>. An area
-    /// that an even number of parts surround is outside of the shape then. Otherwise, the nonzero
+    /// that an even number of parts surround is outside the shape then. Otherwise, the nonzero
     /// rule applies.
     /// </summary>
     public bool IsEvenOdd { get; }

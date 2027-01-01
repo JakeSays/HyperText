@@ -2,7 +2,7 @@
 
 namespace HyperText.Dom.Svg;
 
-/// <summary>The colors that an effect uses outside of an image.</summary>
+/// <summary>The colors that an effect uses outside an image.</summary>
 public enum SvgEdgeMode
 {
     /// <summary>The keyword <c>duplicate</c>.</summary>

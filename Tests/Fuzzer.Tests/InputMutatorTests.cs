@@ -56,7 +56,7 @@ public sealed class InputMutatorTests
         }
     }
 
-    // A block belongs together with all blocks inside of it.
+    // A block belongs together with all blocks inside it.
     [Fact]
     public void PartsAreComplete()
     {

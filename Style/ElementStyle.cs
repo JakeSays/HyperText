@@ -10,7 +10,7 @@ internal sealed class ElementStyle : NodeRenderingData
 {
     public ComputedStyle Style { get; }
 
-    // The style that a box inside of the element relates to. It is another one than that of the
+    // The style that a box inside the element relates to. It is another one than that of the
     // element for "display: contents".
     public ComputedStyle LayoutStyle { get; }
 

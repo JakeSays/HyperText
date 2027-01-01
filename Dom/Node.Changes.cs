@@ -122,7 +122,7 @@ public abstract partial class Node
     }
 
     /// <summary>
-    /// Copies the node. The copy belongs to the same document, but is not inside of any tree.
+    /// Copies the node. The copy belongs to the same document, but is not inside any tree.
     /// </summary>
     /// <param name="includesDescendants">Whether everything below the node is copied too.</param>
     /// <returns>The copy, which is of the same kind.</returns>

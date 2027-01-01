@@ -30,7 +30,7 @@ form {
     margin-block-end: 1em;
 }
 
-/* The markers of items outside of a list are in the text. */
+/* The markers of items outside a list are in the text. */
 li {
     list-style-position: inside;
 }

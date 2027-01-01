@@ -3,7 +3,7 @@
 
 namespace HyperText.Dom.Svg;
 
-/// <summary>A script inside of an SVG image. It never runs.</summary>
+/// <summary>A script inside an SVG image. It never runs.</summary>
 public sealed partial class SvgScriptElement : SvgElement
 {
     /// <summary>The <c>type</c> attribute, or an empty string.</summary>

@@ -11,7 +11,7 @@ internal sealed class CssPathValue : CssValue
 {
     public ImmutableArray<SvgPathSegment> Segments { get; }
 
-    // Whether an area inside of two parts of the path is outside of the shape.
+    // Whether an area inside two parts of the path is outside the shape.
     public bool IsEvenOdd { get; }
 
     // The commands of the style sheet, whose coordinates can relate to the point before them

@@ -4,7 +4,7 @@ using HyperText.Layout.Geometry;
 
 namespace HyperText.Layout.Paths;
 
-// Calculates the area of a path outside of others. The result consists of straight lines, which are
+// Calculates the area of a path outside others. The result consists of straight lines, which are
 // close enough to the curves that nobody can see the difference.
 internal static class AreaCutter
 {

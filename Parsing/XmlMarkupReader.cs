@@ -27,7 +27,7 @@ internal sealed partial class XmlMarkupReader
     // The first error, which only stops the reader if the outcome says so.
     public XmlParseError? Error { get; private set; }
 
-    // Whether the current place is not inside of the root element. A fragment does not have one.
+    // Whether the current place is not inside the root element. A fragment does not have one.
     private bool IsOutside => _builder.OpenElementCount == 0 && !_builder.IsFragment;
 
     public XmlMarkupReader(string markup, XmlParserOptions options, XmlTreeBuilder builder)
@@ -151,7 +151,7 @@ internal sealed partial class XmlMarkupReader
     {
         if (IsOutside)
         {
-            return _input.SkipWhiteSpace() || Fail("There is text outside of the root element.");
+            return _input.SkipWhiteSpace() || Fail("There is text outside the root element.");
         }
 
         var rest = _input.Rest;
@@ -174,7 +174,7 @@ internal sealed partial class XmlMarkupReader
     {
         if (IsOutside)
         {
-            return Fail("There is a CDATA section outside of the root element.");
+            return Fail("There is a CDATA section outside the root element.");
         }
 
         if (!ReadUntil("]]>", "The CDATA section does not end.", out var data))

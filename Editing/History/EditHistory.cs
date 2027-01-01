@@ -8,7 +8,7 @@ namespace HyperText.Editing.History;
 // so a document has only one history.
 internal sealed class EditHistory : IDisposable
 {
-    // Usual for a long message with a lot of typing. Images stay outside of the document.
+    // Usual for a long message with a lot of typing. Images stay outside the document.
     public const long DefaultMaximumSize = 50_000_000;
 
     // After a longer pause, typing starts a new step.
@@ -63,7 +63,7 @@ internal sealed class EditHistory : IDisposable
     }
 
     // Runs an action as one step. If it fails, the document is the same as before. An action inside
-    // of another one belongs to it.
+    // another one belongs to it.
     public void Run(EditStepKind kind, Action action)
     {
         if (_depth > 0)

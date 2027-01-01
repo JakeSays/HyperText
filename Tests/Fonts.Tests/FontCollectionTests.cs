@@ -13,7 +13,7 @@ namespace HyperText.Fonts.Tests;
 // The fonts of an application for the layout engine
 public sealed class FontCollectionTests
 {
-    // The names of the families are inside of the files.
+    // The names of the families are inside the files.
     [Theory]
     [InlineData(TestFonts.MarkA, "MarkA")]
     [InlineData(TestFonts.MarkB, "MarkB")]

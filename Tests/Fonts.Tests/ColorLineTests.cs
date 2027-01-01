@@ -24,7 +24,7 @@ public sealed class ColorLineTests
         Assert.Null(line.CreateSweepShader(default, 90, 90));
     }
 
-    // The colors start and end outside of the line in the font.
+    // The colors start and end outside the line in the font.
     [Theory]
     [InlineData(0, 1, 10, 230, 25)]
     [InlineData(0, 1, 90, 25, 230)]

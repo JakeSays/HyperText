@@ -31,7 +31,7 @@ public sealed class FormOwnerTests
         Assert.Equal(expected, FindForm(document.FindElementById("x")!)?.Attributes.Id);
     }
 
-    // A label for a custom element can mean a field inside of it, and so can the "form" attribute
+    // A label for a custom element can mean a field inside it, and so can the "form" attribute
     // mean a form inside.
     [Fact]
     public void AReferenceTargetLeadsIntoAShadowTree()

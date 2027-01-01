@@ -94,7 +94,7 @@ internal sealed class DictionaryScript
         return text.IndexOfAnyInRange(First, Last) >= 0;
     }
 
-    // Returns null for all characters outside of the words of these scripts, for example digits.
+    // Returns null for all characters outside the words of these scripts, for example digits.
     public static DictionaryScript? Find(char character)
     {
         var script = character switch

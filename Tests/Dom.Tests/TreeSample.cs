@@ -6,7 +6,7 @@ namespace HyperText.Dom.Tests;
 
 // A small tree with an optional range, created from a short notation: div(p('a{b') !note! b('c}d'))
 // has two elements with text and a comment between them. The braces are the ends of the range,
-// inside of text or between children. A fragment is #(…).
+// inside text or between children. A fragment is #(…).
 internal sealed class TreeSample
 {
     private readonly string _notation;

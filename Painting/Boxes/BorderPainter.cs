@@ -287,7 +287,7 @@ internal sealed class BorderPainter
     }
 
     // Sides with the same opacity are drawn together with opaque colors, so that they can overlap
-    // at the corners. Sides that are less opaque come first, inside of the layers of the others.
+    // at the corners. Sides that are less opaque come first, inside the layers of the others.
     private void DrawGroups()
     {
         var sides = new List<BoxSide>(_edges.Length);

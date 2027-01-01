@@ -11,7 +11,7 @@ using HyperText.Style.Attributes;
 
 namespace HyperText.Style.Scoping;
 
-// Writes the style sheets of a document for another one, in which they only apply inside of a
+// Writes the style sheets of a document for another one, in which they only apply inside a
 // certain element. The output contains nothing but valid rules, because a text that only another
 // program understands could affect the rest of the other document.
 internal sealed class StyleScoper

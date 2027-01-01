@@ -27,7 +27,7 @@ internal readonly struct TimelineState : IEquatable<TimelineState>
     public double Limit { get; }
 
     // The positions at which the timeline starts and ends. For an element on its way, they can be
-    // outside of the limits.
+    // outside the limits.
     public double Start { get; }
 
     public double End { get; }
@@ -41,7 +41,7 @@ internal readonly struct TimelineState : IEquatable<TimelineState>
     // Whether the user can move the timeline. Otherwise, animations do not have any effect.
     public bool IsActive => End > Start;
 
-    // Which part of the timeline is finished. The number is below 0 or above 1 outside of the
+    // Which part of the timeline is finished. The number is below 0 or above 1 outside the
     // timeline.
     public double Progress => (Position - Start) / (End - Start);
 

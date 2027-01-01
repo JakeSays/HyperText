@@ -27,7 +27,7 @@ internal static class SelectedContents
                 found.Add(element);
             }
 
-            // A copy inside of an option or of another copy would contain itself.
+            // A copy inside an option or of another copy would contain itself.
             node = node is SelectedContentElement or OptionElement or SelectElement
                 ? node.GetNextSkippingChildren(select)
                 : node.GetNext(select);

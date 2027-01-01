@@ -72,7 +72,7 @@ internal sealed class LayoutInline : LayoutContainer
             || IsAnnotationPart;
     }
 
-    // A block inside of an inline element gets an anonymous block, which is a line of its own.
+    // A block inside an inline element gets an anonymous block, which is a line of its own.
     public override void Add(LayoutNode child)
     {
         var isTablePart = child is LayoutBox

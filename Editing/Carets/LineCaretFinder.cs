@@ -127,7 +127,7 @@ internal sealed class LineCaretFinder
             : first;
     }
 
-    // At the end of a full line, the caret would be outside of the message. As in Chrome, it covers
+    // At the end of a full line, the caret would be outside the message. As in Chrome, it covers
     // a part of the last letter there. In a box that scrolls, the line can be longer than the box.
     private static PhysicalRect KeepInside(PhysicalRect rect, BoxFragment box, PhysicalRect line)
     {

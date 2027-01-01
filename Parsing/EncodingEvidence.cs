@@ -3,7 +3,7 @@ using System.Text;
 
 namespace HyperText.Parsing;
 
-// The places outside of the actual markup that contain its encoding. They are the same for HTML and
+// The places outside the actual markup that contain its encoding. They are the same for HTML and
 // XML.
 internal static class EncodingEvidence
 {

@@ -27,7 +27,7 @@ public readonly struct DomPosition : IEquatable<DomPosition>, IComparable<DomPos
     /// <param name="offset">The number of characters or children before the place.</param>
     /// <returns>The position.</returns>
     /// <exception cref="DomException">
-    /// The node is a doctype, or the offset is outside of the node.
+    /// The node is a doctype, or the offset is outside the node.
     /// </exception>
     public static DomPosition Create(Node node, int offset)
     {
@@ -38,7 +38,7 @@ public readonly struct DomPosition : IEquatable<DomPosition>, IComparable<DomPos
 
         if (offset < 0 || offset > node.GetLength())
         {
-            throw new DomException(DomErrorKind.IndexSize, $"The offset {offset} is outside of the node.");
+            throw new DomException(DomErrorKind.IndexSize, $"The offset {offset} is outside the node.");
         }
 
         return new DomPosition(node, offset);
@@ -47,7 +47,7 @@ public readonly struct DomPosition : IEquatable<DomPosition>, IComparable<DomPos
     /// <summary>Returns the place directly before a node.</summary>
     /// <param name="node">The node, which needs a parent.</param>
     /// <returns>A position in the parent.</returns>
-    /// <exception cref="DomException">The node is not inside of another one.</exception>
+    /// <exception cref="DomException">The node is not inside another one.</exception>
     public static DomPosition GetBefore(Node node)
     {
         var parent = GetParent(node);
@@ -57,7 +57,7 @@ public readonly struct DomPosition : IEquatable<DomPosition>, IComparable<DomPos
     /// <summary>Returns the place directly after a node.</summary>
     /// <param name="node">The node, which needs a parent.</param>
     /// <returns>A position in the parent.</returns>
-    /// <exception cref="DomException">The node is not inside of another one.</exception>
+    /// <exception cref="DomException">The node is not inside another one.</exception>
     public static DomPosition GetAfter(Node node)
     {
         var parent = GetParent(node);
@@ -153,7 +153,7 @@ public readonly struct DomPosition : IEquatable<DomPosition>, IComparable<DomPos
 
     private static ContainerNode GetParent(Node node)
     {
-        return node.Parent ?? throw new DomException(DomErrorKind.InvalidNodeType, "The node is not inside of another one.");
+        return node.Parent ?? throw new DomException(DomErrorKind.InvalidNodeType, "The node is not inside another one.");
     }
 
     private static Node GetChildAround(Node ancestor, Node descendant)

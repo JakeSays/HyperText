@@ -280,7 +280,7 @@ internal static class CacheRules
                 return false;
             }
 
-            // Margins inside of the box gave each floating box a height of its own, but the final
+            // Margins inside the box gave each floating box a height of its own, but the final
             // position is the same for all.
             var isNewlyForced = space.ForcedBlockOffset is not null && oldSpace is { ForcedBlockOffset: null, ExpectsNoMargins: false };
             if (isNewlyForced && result.HasModifiedMarginStrut && result.Fragment.HasAdjoiningDescendants)

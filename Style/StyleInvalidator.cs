@@ -421,7 +421,7 @@ internal sealed class StyleInvalidator : DocumentObserver
         return false;
     }
 
-    // An element inside of one that is not displayed does not need a style yet.
+    // An element inside one that is not displayed does not need a style yet.
     private static bool IsParentStyled(Element element)
     {
         return element.GetComposedParent() switch

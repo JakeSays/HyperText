@@ -34,7 +34,7 @@ public sealed class LineTruncatorTests
         Assert.Equal(expected, CountEllipses(page));
     }
 
-    // The lines around the caret are complete. A block inside of the element has a style of its
+    // The lines around the caret are complete. A block inside the element has a style of its
     // own.
     [Theory]
     [InlineData("abcdefgh", 0)]

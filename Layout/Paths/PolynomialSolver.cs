@@ -54,7 +54,7 @@ internal static class PolynomialSolver
             : 2;
     }
 
-    // Solves ax³ + bx² + cx + d = 0. Solutions outside of the range move to its closer end.
+    // Solves ax³ + bx² + cx + d = 0. Solutions outside the range move to its closer end.
     public static int SolveCubic(float a, float b, float c, float d, Span<float> solutions)
     {
         if (VectorMath.IsNearlyZero(a))

@@ -18,7 +18,7 @@ internal enum CssPseudoElement : byte
     GrammarError,
     Highlight,
 
-    // An element that the browser puts inside of another one, such as "::-webkit-slider-thumb".
+    // An element that the browser puts inside another one, such as "::-webkit-slider-thumb".
     // Every name that starts with "-webkit-" is valid.
     InnerElement,
     InterestButton,

@@ -32,7 +32,7 @@ internal sealed class SvgCharacterPlace
 
     public float LengthShiftY { get; set; }
 
-    // Whether the attribute "textLength" of an element inside of the current one applies to the
+    // Whether the attribute "textLength" of an element inside the current one applies to the
     // character.
     public bool HasLength { get; set; }
 

@@ -9,7 +9,7 @@ public sealed partial class LabelElement
 
     /// <summary>
     /// The element that the label belongs to, or null. If the <c>for</c> attribute is missing, this
-    /// is the first form field inside of the label.
+    /// is the first form field inside the label.
     /// </summary>
     public HtmlElement? Control
     {

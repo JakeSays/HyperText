@@ -6,7 +6,7 @@ internal class FloatShapeFactory
 {
     public static readonly FloatShapeFactory Empty = new();
 
-    // Returns null if the lines have to stay outside of the whole box, for example because the
+    // Returns null if the lines have to stay outside the whole box, for example because the
     // picture with the shape has not arrived yet.
     public virtual FloatShape? Create(FloatShapeSource source)
     {

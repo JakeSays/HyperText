@@ -13,7 +13,7 @@ internal sealed class StyleCase : FuzzCase
 
     private readonly CssParserContext _context;
 
-    // Whether to read the result a second time. It can have more functions inside of each other
+    // Whether to read the result a second time. It can have more functions inside each other
     // than the input, so a small limit would remove some values from it.
     private readonly bool _checksText;
 

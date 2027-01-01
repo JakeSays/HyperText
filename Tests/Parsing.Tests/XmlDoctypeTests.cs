@@ -5,7 +5,7 @@ using Xunit;
 
 namespace HyperText.Parsing.Tests;
 
-// The declarations inside of a doctype: entities, default values of attributes, and those that do
+// The declarations inside a doctype: entities, default values of attributes, and those that do
 // not change the tree.
 public sealed class XmlDoctypeTests
 {

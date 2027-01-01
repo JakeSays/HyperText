@@ -7,7 +7,7 @@ internal sealed class DrawingFill : PaintFill
 {
     public override DisplayList Drawing { get; }
 
-    // The size of a repetition. Everything outside of it is cut off.
+    // The size of a repetition. Everything outside it is cut off.
     public Vector2 Size { get; }
 
     public DrawingFill(DisplayList drawing, Vector2 size)

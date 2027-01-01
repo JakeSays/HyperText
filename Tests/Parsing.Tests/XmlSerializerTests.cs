@@ -1,3 +1,4 @@
+using System.Text;
 using System.Threading;
 using HyperText.Dom;
 using Xunit;
@@ -38,6 +39,17 @@ public sealed class XmlSerializerTests
         var document = Parse(markup);
         Assert.Equal(expectedMarkup ?? markup, XmlSerializer.Serialize(document));
         Assert.Equal(expectedMarkup ?? markup, XmlSerializer.Serialize(document, true));
+    }
+
+    [Fact]
+    public void MarkupFollowsExistingText()
+    {
+        var root = Parse("<a><b/>c</a>").DocumentElement!;
+        var output = new StringBuilder("text ");
+        XmlSerializer.Serialize(root, output);
+        XmlSerializer.Serialize(root.FirstChild!, output, true);
+        Assert.Equal("text <a><b/>c</a><b/>", output.ToString());
+        Assert.Throws<DomException>(() => XmlSerializer.Serialize(_page.CreateComment("--"), output, true));
     }
 
     [Fact]

@@ -2,7 +2,7 @@
 
 namespace HyperText.Dom.Svg;
 
-/// <summary>What a gradient displays outside of its ends.</summary>
+/// <summary>What a gradient displays outside its ends.</summary>
 public enum SvgSpreadMethod
 {
     /// <summary>The keyword <c>pad</c>.</summary>

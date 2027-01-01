@@ -2,8 +2,8 @@ using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Layout;
-using HyperText.Controls.Editor;
-using HyperText.Controls.Html;
+using HyperText.Ui.Avalonia.Editor;
+using HyperText.Ui.Avalonia.Html;
 
 namespace HyperText.TestApp;
 

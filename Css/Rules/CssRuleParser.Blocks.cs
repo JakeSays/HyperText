@@ -158,7 +158,7 @@ internal sealed partial class CssRuleParser
 
         if (_stream.Peek().Kind is CssTokenKind.Semicolon)
         {
-            // Whatever this was, a rule does not contain a semicolon outside of its block.
+            // Whatever this was, a rule does not contain a semicolon outside its block.
             _stream.Read();
             return true;
         }
@@ -254,7 +254,7 @@ internal sealed partial class CssRuleParser
         content.Declarations.RemoveRange(start, count - start);
     }
 
-    // Reads the block of a rule such as "@media". Inside of a rule with a selector, it can also
+    // Reads the block of a rule such as "@media". Inside a rule with a selector, it can also
     // contain declarations.
     private ImmutableArray<CssRule> ReadGroupBlock(CssNestingKind nestingKind)
     {

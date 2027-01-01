@@ -1,4 +1,4 @@
-using HyperText.Css.ObjectModel;
+using HyperText.Css.Changes;
 using HyperText.Dom;
 
 namespace HyperText.Style.Rules;

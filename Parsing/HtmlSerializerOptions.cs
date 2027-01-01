@@ -15,7 +15,7 @@ public sealed class HtmlSerializerOptions
     public ImmutableArray<ShadowRoot> ShadowRoots { get; }
 
     /// <summary>
-    /// Whether text inside of <c>noscript</c> is markup already. The value must be the same as in
+    /// Whether text inside <c>noscript</c> is markup already. The value must be the same as in
     /// <see cref="HtmlParserOptions.IsScriptingEnabled" />, so that the parser creates the same
     /// tree again.
     /// </summary>
@@ -27,7 +27,7 @@ public sealed class HtmlSerializerOptions
     /// </param>
     /// <param name="shadowRoots">Other shadow roots to include.</param>
     /// <param name="isScriptingEnabled">
-    /// Whether text inside of <c>noscript</c> is markup already.
+    /// Whether text inside <c>noscript</c> is markup already.
     /// </param>
     public HtmlSerializerOptions(
         bool includesSerializableShadowRoots = false,

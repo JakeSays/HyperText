@@ -32,7 +32,7 @@ using HyperText.Dom;
 namespace HyperText.Parsing;
 
 // The formatting elements, such as <b> and <font>, that lack an end tag so far. They are created
-// again where a block ends inside of them.
+// again where a block ends inside them.
 internal sealed class ActiveFormattingElements
 {
     // A further equal element replaces the earliest one.
@@ -41,7 +41,7 @@ internal sealed class ActiveFormattingElements
     // Below this number, comparing attributes one by one is faster than building a set.
     private const int HashedAttributeCount = 10;
 
-    // Null is a marker. Formatting outside of a table cell or template does not continue inside.
+    // Null is a marker. Formatting outside a table cell or template does not continue inside.
     private readonly List<Element?> _entries = [];
 
     // The attributes in the markup, for the elements that lost some of them to a sanitizer. These

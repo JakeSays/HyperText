@@ -72,7 +72,7 @@ public sealed class NestingLimitTests
         Assert.False(other.Editor.CanExecute(EditCommands.ToggleBulletedList));
     }
 
-    // An item moves together with the lists inside of it.
+    // An item moves together with the lists inside it.
     [Fact]
     public void ListsInsideOfItemCount()
     {

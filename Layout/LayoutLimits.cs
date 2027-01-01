@@ -19,7 +19,7 @@ public sealed class LayoutLimits
     // of them.
     internal const int DefaultMaximumShapeCount = 200_000;
 
-    // SVG images inside of each other need a recursion, which would need too much of the stack at
+    // SVG images inside each other need a recursion, which would need too much of the stack at
     // some depth.
     internal const int DefaultMaximumImageDepth = 50;
 
@@ -70,7 +70,7 @@ public sealed class LayoutLimits
     public int MaximumSvgShapeCount { get; }
 
     /// <summary>
-    /// How many SVG images can be inside of each other. The default is 50. Much larger values can
+    /// How many SVG images can be inside each other. The default is 50. Much larger values can
     /// need more stack than a thread has.
     /// </summary>
     public int MaximumSvgImageDepth { get; }
@@ -98,7 +98,7 @@ public sealed class LayoutLimits
 
     /// <summary>
     /// How many columns a document can have in total. The default is 20,000. Columns that need a
-    /// second layout with another height count again, and a few lines with columns inside of others
+    /// second layout with another height count again, and a few lines with columns inside others
     /// can cause billions of these. The last column contains everything beyond the limit.
     /// </summary>
     public int MaximumColumnCount { get; }
@@ -113,7 +113,7 @@ public sealed class LayoutLimits
     /// <summary>
     /// How many layouts a document can need for a single update. The default is 20. Styles in
     /// <c>@container</c> rules depend on the size of other elements, so they need a second layout,
-    /// or more if such elements are inside of each other. Beyond the limit, the innermost elements
+    /// or more if such elements are inside each other. Beyond the limit, the innermost elements
     /// have the wrong styles.
     /// </summary>
     public int MaximumLayoutPassCount { get; }
@@ -142,7 +142,7 @@ public sealed class LayoutLimits
     /// <param name="maximumSvgShapeCount">
     /// The number of shapes that the SVG images of a document can have.
     /// </param>
-    /// <param name="maximumSvgImageDepth">How many SVG images can be inside of each other.</param>
+    /// <param name="maximumSvgImageDepth">How many SVG images can be inside each other.</param>
     /// <param name="maximumRuledCellCount">
     /// How many cells a CSS grid with lines between them can have.
     /// </param>

@@ -10,7 +10,6 @@
     <Folder Name="/Tests/">
         <Project Path="Tests/Benchmarks.Tests/Benchmarks.Tests.csproj" />
         <Project Path="Tests/CodeGenerator.Tests/CodeGenerator.Tests.csproj" />
-        <Project Path="Tests/Controls.Tests/Controls.Tests.csproj" />
         <Project Path="Tests/Css.Tests/Css.Tests.csproj" />
         <Project Path="Tests/Dom.Tests/Dom.Tests.csproj" />
         <Project Path="Tests/Editing.Tests/Editing.Tests.csproj" />
@@ -20,6 +19,9 @@
         <Project Path="Tests/Painting.Tests/Painting.Tests.csproj" />
         <Project Path="Tests/Parsing.Tests/Parsing.Tests.csproj" />
         <Project Path="Tests/Style.Tests/Style.Tests.csproj" />
+        <Project Path="Tests/Ui.Avalonia.Tests/Ui.Avalonia.Tests.csproj" />
+        <Project Path="Tests/Ui.Common.Tests/Ui.Common.Tests.csproj" />
+        <Project Path="Tests/Utilities.Tests/Utilities.Tests.csproj" />
     </Folder>
     <Folder Name="/Tools/">
         <Project Path="Tools/Benchmarks/Benchmarks.csproj" />
@@ -29,7 +31,6 @@
         <Project Path="Tools/MailDownloader/MailDownloader.csproj" />
         <Project Path="Tools/TestApp/TestApp.csproj" />
     </Folder>
-    <Project Path="Controls/HyperText.Controls.csproj" />
     <Project Path="Css/HyperText.Css.csproj" />
     <Project Path="Dom/HyperText.Dom.csproj" />
     <Project Path="Editing/HyperText.Editing.csproj" />
@@ -38,4 +39,7 @@
     <Project Path="Painting/HyperText.Painting.csproj" />
     <Project Path="Parsing/HyperText.Parsing.csproj" />
     <Project Path="Style/HyperText.Style.csproj" />
+    <Project Path="Ui/Avalonia/HyperText.Ui.Avalonia.csproj" />
+    <Project Path="Ui/Common/HyperText.Ui.Common.csproj" />
+    <Project Path="Utilities/HyperText.Utilities.csproj" />
 </Solution>

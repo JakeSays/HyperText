@@ -25,7 +25,7 @@ internal sealed class TextContrast : IDisposable
     // On Windows, only the three darkest levels need another curve.
     private const float UnchangedChannel = 0.375f;
 
-    // A place that is outside of all pages
+    // A place that is outside all pages
     private const float Outside = 1e8f;
 
     private readonly Dictionary<PaintColor, SKShader> _shaders = [];

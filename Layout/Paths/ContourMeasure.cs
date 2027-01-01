@@ -25,7 +25,7 @@ internal sealed class ContourMeasure
     }
 
     // The place at a distance from the start, and the direction there as a vector with the length
-    // one. Distances outside of the part lead to its ends. The result is null if the distance is
+    // one. Distances outside the part lead to its ends. The result is null if the distance is
     // not a number.
     public Vector2? FindPoint(float distance, out Vector2 direction)
     {

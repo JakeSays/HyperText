@@ -188,7 +188,7 @@ internal sealed partial class CssValueReader
             CssValueKeyword.WebkitFillAvailable;
     }
 
-    // Only a calculation can be outside of the range.
+    // Only a calculation can be outside the range.
     private static bool IsInRange(double number, CssNumberRange range)
     {
         return range switch

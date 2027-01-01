@@ -258,7 +258,7 @@ internal sealed class RandomEditor
 
         if (selection.Anchor is not { } anchor || selection.Focus is not { } focus || !body.Contains(anchor.Node) || !body.Contains(focus.Node))
         {
-            return "The selection is outside of the message.";
+            return "The selection is outside the message.";
         }
 
         foreach (var node in body.Descendants)
@@ -312,7 +312,7 @@ internal sealed class RandomEditor
 
         foreach (var node in body.Descendants)
         {
-            // A caret is never inside of these.
+            // A caret is never inside these.
             if (node is ImageElement or HorizontalRuleElement or LineBreakElement)
             {
                 continue;

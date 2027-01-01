@@ -471,7 +471,7 @@ public sealed class DomMatrix : IEquatable<DomMatrix>
         return new DomMatrix([.. Enumerable.Repeat(double.NaN, ValueCount)], false);
     }
 
-    // The determinant of the nine values outside of a column and a row.
+    // The determinant of the nine values outside a column and a row.
     private double GetMinor(int column, int row)
     {
         Span<double> values = stackalloc double[(Size - 1) * (Size - 1)];

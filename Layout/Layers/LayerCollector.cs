@@ -20,7 +20,7 @@ namespace HyperText.Layout.Layers;
 internal sealed class LayerCollector
 {
     // The fragment of an absolute box belongs to the container that defines its position. This can
-    // be outside of the stacking context that the box belongs to, such as an element with
+    // be outside the stacking context that the box belongs to, such as an element with
     // "opacity". These are the boxes for such stacking contexts.
     private readonly Dictionary<LayoutNode, List<PaintLayer>> _innerLayers = [];
 
@@ -54,7 +54,7 @@ internal sealed class LayerCollector
         return Finish(layers, parent, false);
     }
 
-    // An absolute box can be outside of the clips around the stacking context that it belongs to.
+    // An absolute box can be outside the clips around the stacking context that it belongs to.
     // The clips then only apply to the rest of this context.
     public void SeparateClips(PaintLayer layer)
     {
@@ -105,7 +105,7 @@ internal sealed class LayerCollector
 
     // The outermost stacking context around a box, among those in another one. The others only
     // matter when the painter arrives there. A box can only be in an inner one if it is absolute or
-    // inside of an absolute box.
+    // inside an absolute box.
     private static LayoutNode FindInnerContext(LayoutNode box, LayoutNode context)
     {
         var result = context;

@@ -34,7 +34,7 @@ public partial class Element
 
     /// <summary>
     /// Moves the focus to the element. If it cannot have the focus, nothing happens. For some
-    /// elements with a shadow root, the first suitable element inside of the shadow tree gets the
+    /// elements with a shadow root, the first suitable element inside the shadow tree gets the
     /// focus.
     /// </summary>
     /// <param name="options">The details, or null for the usual behavior.</param>

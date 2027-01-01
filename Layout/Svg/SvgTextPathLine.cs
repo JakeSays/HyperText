@@ -69,7 +69,7 @@ internal sealed class SvgTextPathLine
         return new SvgTextPathLine(measure, offset, element.Side is SvgTextPathSide.Right);
     }
 
-    // Finds a place and the direction of the path there. The result is false for places outside of
+    // Finds a place and the direction of the path there. The result is false for places outside
     // the path.
     public bool FindPoint(float distance, out Vector2 point, out float angle)
     {

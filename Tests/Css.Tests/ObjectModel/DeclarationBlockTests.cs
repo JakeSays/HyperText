@@ -1,6 +1,5 @@
 using System;
 using System.Linq;
-using HyperText.Css.ObjectModel;
 using Xunit;
 
 namespace HyperText.Css.Tests.ObjectModel;
@@ -65,14 +64,14 @@ public sealed class DeclarationBlockTests
     [InlineData("width: calc(1px + var(--x))", "width", "calc(1px + var(--x))")]
     public void ValueIsFound(string declarations, string name, string? expected)
     {
-        var styleSheet = StyleSheet.Parse($"p {{ {declarations} }}");
+        var styleSheet = new CssStyleSheetParser().Parse($"p {{ {declarations} }}");
         Assert.Equal(expected, styleSheet.Rules[0].Style!.FindValue(name));
     }
 
     [Fact]
     public void DeclarationsAreThoseOfText()
     {
-        var styleSheet = StyleSheet.Parse("p { margin: 0 /* a */ ! important; -webkit-border-radius: 3px; error: 1; COLOR: Red; color: blue; b { top: 0 } --x: {a} }");
+        var styleSheet = new CssStyleSheetParser().Parse("p { margin: 0 /* a */ ! important; -webkit-border-radius: 3px; error: 1; COLOR: Red; color: blue; b { top: 0 } --x: {a} }");
         var rule = styleSheet.Rules[0];
         Assert.Equal(
             ["margin: 0px !important", "border-radius: 3px", "color: red", "color: blue"],
@@ -131,7 +130,7 @@ public sealed class DeclarationBlockTests
     [InlineData("@page { @top-left { } margin: 0 }", "size", "a4", "@page { @top-left { } margin: 0; size: a4 }")]
     public void ValueIsSet(string text, string name, string value, string expected)
     {
-        var styleSheet = StyleSheet.Parse(text);
+        var styleSheet = new CssStyleSheetParser().Parse(text);
         var rule = styleSheet.Rules[0];
         if (text.StartsWith("@media", StringComparison.Ordinal))
         {
@@ -149,7 +148,7 @@ public sealed class DeclarationBlockTests
     [InlineData("p { all: initial !important }", "p { all: initial !important; color: red !important }")]
     public void ImportantValueIsSet(string text, string expected)
     {
-        var styleSheet = StyleSheet.Parse(text);
+        var styleSheet = new CssStyleSheetParser().Parse(text);
         Assert.True(styleSheet.Rules[0].Style!.SetValue("color", "red", true));
         Assert.Equal(expected, styleSheet.ToString());
     }
@@ -177,7 +176,7 @@ public sealed class DeclarationBlockTests
     [InlineData("@property --a { syntax: '*'; inherits: false }", "syntax", "'<error>'", false)]
     public void InvalidValueIsNotSet(string text, string name, string value, bool isImportant)
     {
-        var styleSheet = StyleSheet.Parse(text);
+        var styleSheet = new CssStyleSheetParser().Parse(text);
         Assert.False(styleSheet.Rules[0].Style!.SetValue(name, value, isImportant));
         Assert.Equal(text, styleSheet.ToString());
     }
@@ -202,7 +201,7 @@ public sealed class DeclarationBlockTests
     [InlineData("@font-face { src: url(a); font-family: x }", "SRC", "@font-face { font-family: x }")]
     public void ValueIsRemoved(string text, string name, string expected)
     {
-        var styleSheet = StyleSheet.Parse(text);
+        var styleSheet = new CssStyleSheetParser().Parse(text);
         var style = styleSheet.Rules[0].Style!;
         Assert.True(style.RemoveValue(name));
         Assert.Equal(expected, styleSheet.ToString());
@@ -214,7 +213,7 @@ public sealed class DeclarationBlockTests
     [Fact]
     public void LargeShorthandIsDivided()
     {
-        var styleSheet = StyleSheet.Parse("p { border: 1px solid red }");
+        var styleSheet = new CssStyleSheetParser().Parse("p { border: 1px solid red }");
         var style = styleSheet.Rules[0].Style!;
         Assert.True(style.RemoveValue("border-top-color"));
         Assert.Null(style.FindValue("border"));
@@ -235,7 +234,7 @@ public sealed class DeclarationBlockTests
     [InlineData("@property --a { syntax: '*'; inherits: false }", "syntax")]
     public void MissingValueIsNotRemoved(string text, string name)
     {
-        var styleSheet = StyleSheet.Parse(text);
+        var styleSheet = new CssStyleSheetParser().Parse(text);
         Assert.False(styleSheet.Rules[0].Style!.RemoveValue(name));
         Assert.Equal(text, styleSheet.ToString());
     }
@@ -244,7 +243,7 @@ public sealed class DeclarationBlockTests
     [Fact]
     public void EmptyDeclarationsDisappear()
     {
-        var styleSheet = StyleSheet.Parse("p { b { } color: red; top: 0; i { } }");
+        var styleSheet = new CssStyleSheetParser().Parse("p { b { } color: red; top: 0; i { } }");
         var rule = styleSheet.Rules[0];
         var declarations = rule.Rules[1];
         Assert.True(declarations.Style!.RemoveValue("top"));

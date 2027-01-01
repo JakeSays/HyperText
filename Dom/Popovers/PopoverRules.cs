@@ -43,7 +43,7 @@ internal static class PopoverRules
             return;
         }
 
-        // The click was inside of the popover itself, which is inside of the button.
+        // The click was inside the popover itself, which is inside the button.
         if (activatingEvent.OriginalTarget is Node clicked && popover.ContainsWithShadows(clicked) && button.ContainsWithShadows(popover))
         {
             return;

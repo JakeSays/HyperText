@@ -5,7 +5,7 @@ using HyperText.Layout.Geometry;
 
 namespace HyperText.Painting.Display;
 
-// Leaves out everything that is completely outside of an area. A clip alone would only hide it: in
+// Leaves out everything that is completely outside an area. A clip alone would only hide it: in
 // a PDF file, somebody could still find and copy the text of another page.
 internal static class DisplayListTrimmer
 {
@@ -14,7 +14,7 @@ internal static class DisplayListTrimmer
         var steps = ImmutableArray.CreateBuilder<PaintStep>(list.Steps.Length);
         var outerMatrices = new Stack<Matrix4x4?>();
 
-        // The matrix is null inside of a filter, which can move the colors to any place.
+        // The matrix is null inside a filter, which can move the colors to any place.
         Matrix4x4? matrix = Matrix4x4.Identity;
         foreach (var step in list.Steps)
         {

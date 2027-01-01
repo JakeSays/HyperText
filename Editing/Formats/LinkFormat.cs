@@ -4,7 +4,7 @@ using HyperText.Editing.Content;
 
 namespace HyperText.Editing.Formats;
 
-// A link, whose value is its URI. A link cannot be inside of another one.
+// A link, whose value is its URI. A link cannot be inside another one.
 internal sealed class LinkFormat : CharacterFormat
 {
     public static readonly LinkFormat Instance = new();
@@ -30,7 +30,7 @@ internal sealed class LinkFormat : CharacterFormat
         return null;
     }
 
-    // This includes the target of a link, because a link cannot be inside of it either.
+    // This includes the target of a link, because a link cannot be inside it either.
     public override bool IsSetBy(ContentTree tree, Element element)
     {
         return element is AnchorElement;

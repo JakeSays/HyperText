@@ -5,7 +5,7 @@ using System.Collections.Immutable;
 
 namespace HyperText.Dom.Svg;
 
-/// <summary>A shape that cuts off the parts of other elements outside of it.</summary>
+/// <summary>A shape that cuts off the parts of other elements outside it.</summary>
 public sealed partial class SvgClipPathElement : SvgElement
 {
     /// <summary>

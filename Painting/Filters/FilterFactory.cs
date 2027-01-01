@@ -65,7 +65,7 @@ internal static class FilterFactory
             return new Backdrop(filter, shape);
         }
 
-        // Colors from outside of the box must not appear in it.
+        // Colors from outside the box must not appear in it.
         var mirroredSource = new FilterResult(MirrorFactory.Create(shape.Rect), false, null, true, true);
         var mirroredFilter = Create(scene, usedTarget, allValues, mirroredSource);
         return new Backdrop(new OffsetFilter(mirroredFilter, default, shape.Rect), shape);

@@ -17,7 +17,7 @@ public sealed class AttributeName : IEquatable<AttributeName>
     /// <summary>The URI of the namespace, or null for an ordinary attribute.</summary>
     public string? NamespaceUri { get; }
 
-    /// <summary>The part before the colon, or null for a name outside of a namespace.</summary>
+    /// <summary>The part before the colon, or null for a name outside a namespace.</summary>
     public string? Prefix { get; }
 
     /// <summary>The name, or its part after the prefix.</summary>

@@ -10,7 +10,7 @@ internal sealed class XPathNodeTest
     // Null for any name. For a processing instruction, this is its target.
     private readonly string? _localName;
 
-    // The URI is null outside of every namespace. If the prefix is missing, the kind of document
+    // The URI is null outside every namespace. If the prefix is missing, the kind of document
     // determines which elements fit.
     private readonly bool _hasPrefix;
     private readonly string? _namespaceUri;

@@ -122,7 +122,7 @@ internal sealed partial class LayoutTreeBuilder
         }
     }
 
-    // A single image in the property "content" replaces everything inside of a normal element.
+    // A single image in the property "content" replaces everything inside a normal element.
     // Texts do not have this effect.
     private ReplacedContent? FindContentImage(ComputedStyle style, bool isRequired)
     {

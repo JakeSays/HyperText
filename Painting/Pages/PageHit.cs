@@ -35,7 +35,7 @@ internal readonly struct PageHit
     // The scroll bar of the box at the point, or null
     public ScrollbarHit? Scrollbar { get; }
 
-    // The deepest element, or null if the point is outside of all elements.
+    // The deepest element, or null if the point is outside all elements.
     public Element? Element
     {
         get

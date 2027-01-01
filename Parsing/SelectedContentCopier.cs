@@ -53,7 +53,7 @@ internal sealed class SelectedContentCopier
         return true;
     }
 
-    // The result is null where copying is disabled: inside of an option or another
+    // The result is null where copying is disabled: inside an option or another
     // <selectedcontent>, where the copy would contain itself, and in nested controls.
     private static SelectElement? FindSelect(Element selectedContent)
     {

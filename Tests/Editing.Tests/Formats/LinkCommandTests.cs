@@ -13,7 +13,7 @@ public sealed class LinkCommandTests
     [InlineData("<p>a[b]c</p>", "<p>a<a href=\"https://a.example/\">[b]</a>c</p>")]
     [InlineData("<p>a[b<b>c</b>]</p>", "<p>a<a href=\"https://a.example/\">[b<b>c]</b></a></p>")]
     [InlineData("<p>a[b</p><p>c]d</p>", "<p>a<a href=\"https://a.example/\">[b</a></p><p><a href=\"https://a.example/\">c]</a>d</p>")]
-    // A link cannot be inside of another one.
+    // A link cannot be inside another one.
     [InlineData("<p><a href=\"x\">a[b]c</a></p>", "<p><a href=\"x\">a</a><a href=\"https://a.example/\">[b]</a><a href=\"x\">c</a></p>")]
     // The target of a link is the same kind of element, so another element replaces it.
     [InlineData("<p><a name=\"x\">a[b]c</a></p>", "<p><span id=\"x\">a<a href=\"https://a.example/\">[b]</a>c</span></p>")]

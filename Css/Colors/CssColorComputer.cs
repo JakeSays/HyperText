@@ -37,7 +37,7 @@ internal static class CssColorComputer
     public static CssColor? FindColor(CssValue value, CssColor? textColor)
     {
         // The result of a calculation can be more precise than the 256 steps of the old colors, and
-        // outside of their range.
+        // outside their range.
         var isCalculated = value is CssColorFunctionValue { Origin: not null } or CssColorMixValue or CssAlphaColorValue;
         var color = FindUnconvertedColor(value, textColor);
         return isCalculated && color is { IsLegacy: true } legacyColor

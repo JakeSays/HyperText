@@ -576,7 +576,7 @@ internal sealed class ContentRemover
     {
         private readonly string? _value;
 
-        // The value that the text would have had outside of its link
+        // The value that the text would have had outside its link
         private readonly string? _valueOutside;
 
         public CharacterFormat Format { get; }

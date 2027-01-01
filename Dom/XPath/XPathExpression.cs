@@ -10,7 +10,7 @@ namespace HyperText.Dom.XPath;
 /// <para>
 /// In an HTML document, a simple name such as <c>table</c> stands for an element of HTML, and
 /// uppercase and lowercase letters are the same. In an XML document, such a name stands for an
-/// element outside of every namespace.
+/// element outside every namespace.
 /// </para>
 /// <para>
 /// As in browsers, the axis <c>namespace</c> is always empty. Variables are not possible, because
@@ -46,7 +46,7 @@ public sealed class XPathExpression
     /// prefix <c>xml</c> is possible.
     /// </param>
     /// <param name="maximumDepth">
-    /// How many parentheses, conditions and function calls can be inside of each other. Each level
+    /// How many parentheses, conditions and function calls can be inside each other. Each level
     /// needs space on the stack, so a very large value makes it possible to end the process with an
     /// expression from a source that is not trusted.
     /// </param>

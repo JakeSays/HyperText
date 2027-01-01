@@ -31,7 +31,7 @@ internal sealed class LineFragmentBuilder : FragmentBuilder
     // Whether nothing is in the line, so it does not need any room.
     public bool IsEmpty { get; set; }
 
-    // Whether spaces at the end of the text are outside of the line.
+    // Whether spaces at the end of the text are outside the line.
     public bool HasHangingSpaces { get; set; }
 
     // Where the next line starts, or null if this is the last one.

@@ -35,7 +35,7 @@ internal sealed class AreaScanner
         return Scan([path], [isEvenOdd], cancellationToken);
     }
 
-    // The parts of the first path that are outside of all others
+    // The parts of the first path that are outside all others
     public static List<AreaPart> Scan(List<CurvePath> paths, List<bool> areEvenOdd, CancellationToken cancellationToken = default)
     {
         var scanner = new AreaScanner(paths.Count);
@@ -173,7 +173,7 @@ internal sealed class AreaScanner
         }
     }
 
-    // Whether the place after the last edge is inside of the first shape, and outside of the
+    // Whether the place after the last edge is inside the first shape, and outside the
     // others.
     private bool IsInside()
     {

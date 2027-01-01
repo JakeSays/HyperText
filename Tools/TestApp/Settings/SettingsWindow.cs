@@ -6,7 +6,8 @@ using Avalonia.Controls;
 using Avalonia.Controls.Primitives;
 using Avalonia.Layout;
 using Avalonia.Media;
-using HyperText.Controls.Html;
+using HyperText.Ui.Avalonia.Html;
+using HyperText.Ui.Common.Html;
 
 namespace HyperText.TestApp.Settings;
 

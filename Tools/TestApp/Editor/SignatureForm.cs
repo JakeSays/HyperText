@@ -1,6 +1,6 @@
 using System.Net;
 using Avalonia.Controls;
-using HyperText.Controls.Email;
+using HyperText.Ui.Avalonia.Email;
 
 namespace HyperText.TestApp.Editor;
 

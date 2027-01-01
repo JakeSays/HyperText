@@ -197,7 +197,7 @@ internal sealed class BlockEditor
     }
 
     // Exchanges a line break in a text for an element. The result is the text after it, which can
-    // be empty and outside of the tree.
+    // be empty and outside the tree.
     public static Text ReplaceLineBreak(Text text, int index)
     {
         var rest = text.SplitText(index);

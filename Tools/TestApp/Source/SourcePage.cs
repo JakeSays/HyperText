@@ -1,7 +1,9 @@
+using System;
 using System.Threading;
 using HyperText.Dom;
 using HyperText.Parsing;
 using HyperText.Style.Selectors;
+using HyperText.Utilities.Formatting;
 
 namespace HyperText.TestApp.Source;
 
@@ -35,8 +37,8 @@ internal static class SourcePage
     {
         const string Doctype = "<!DOCTYPE html>";
         var isMarkup = language is not SourceLanguage.PlainText;
-        var text = isMarkup && isFormatted
-            ? SourceFormatter.Format(source, language is SourceLanguage.Xml)
+        var text = isFormatted
+            ? Format(source, language)
             : source;
         var document = new HtmlParser(new HtmlParserOptions()).ParseSourceView(text, isMarkup, true, CancellationToken.None).Document;
         var lines = document.QuerySelectorAll(".line-content");
@@ -54,6 +56,17 @@ internal static class SourcePage
         style.TextContent = StyleSheet;
         document.Head!.AppendChild(style);
         return Doctype + document.DocumentElement!.OuterHtml;
+    }
+
+    private static string Format(string source, SourceLanguage language)
+    {
+        return language switch
+        {
+            SourceLanguage.Html => SourceFormatter.FormatHtml(source),
+            SourceLanguage.Xml => SourceFormatter.FormatXml(source),
+            SourceLanguage.PlainText => source,
+            _ => throw new ArgumentOutOfRangeException(nameof(language), language, "The language is not defined."),
+        };
     }
 
     // If a line is too long for the window, its other parts start a little to the right of the

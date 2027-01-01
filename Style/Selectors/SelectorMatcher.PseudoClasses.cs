@@ -291,7 +291,7 @@ internal sealed partial class SelectorMatcher
     // element.
     private bool HasRelative(CssSelectorList selectors, Element element, SelectorContext context)
     {
-        // The parser does not allow ":has()" inside of another one, but "&" can still stand for
+        // The parser does not allow ":has()" inside another one, but "&" can still stand for
         // one.
         if (_isInRelative)
         {

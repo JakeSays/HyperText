@@ -42,7 +42,7 @@ public sealed class DecorationPlacement
 
     /// <summary>
     /// The rectangles of the line: two for a double line, one for the styles <c>solid</c>,
-    /// <c>dotted</c> and <c>dashed</c>, and none for <c>wavy</c>. Outside of SVG images, solid
+    /// <c>dotted</c> and <c>dashed</c>, and none for <c>wavy</c>. Outside SVG images, solid
     /// lines are on whole pixels of the screen.
     /// </summary>
     public ImmutableArray<RectangleF> Lines { get; }

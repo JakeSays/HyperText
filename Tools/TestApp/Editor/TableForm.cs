@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using Avalonia.Controls;
-using HyperText.Controls.Editor;
 using HyperText.Editing.Commands;
+using HyperText.Ui.Avalonia.Editor;
 using Color = System.Drawing.Color;
 
 namespace HyperText.TestApp.Editor;

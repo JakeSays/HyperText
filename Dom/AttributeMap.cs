@@ -13,7 +13,7 @@ public sealed class AttributeMap : IEnumerable<AttributeNode>
 
     /// <summary>Returns an attribute by its position.</summary>
     /// <param name="index">The position, starting at 0.</param>
-    /// <returns>The attribute, or null if the position is outside of the list.</returns>
+    /// <returns>The attribute, or null if the position is outside the list.</returns>
     public AttributeNode? this[int index] => index >= 0 && index < Count
         ? _element.GetAttributeNode(_element.Attributes.Entries[index].Name)
         : null;

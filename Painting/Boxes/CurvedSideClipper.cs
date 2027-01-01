@@ -12,7 +12,7 @@ using HyperText.Painting.Display;
 namespace HyperText.Painting.Boxes;
 
 // Limits the drawing to one side of a border whose corners are flat or curve to the inside. Such
-// corners can come close to the opposite side. At first, everything outside of the side and its two
+// corners can come close to the opposite side. At first, everything outside the side and its two
 // corners disappears, and then the half of each corner that belongs to the neighbor.
 internal sealed class CurvedSideClipper
 {

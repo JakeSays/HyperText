@@ -22,7 +22,7 @@ internal sealed class ScrollbarHit
         _fromPage = fromPage;
     }
 
-    // The place of the mouse along the scroll bar, which can also be outside of it. The point
+    // The place of the mouse along the scroll bar, which can also be outside it. The point
     // belongs to the page.
     public float FindCoordinate(Vector2 point)
     {

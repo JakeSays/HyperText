@@ -107,7 +107,7 @@ internal sealed class SnapSearch
                 continue;
             }
 
-            // The user can be anywhere in a large area, and also at a smaller area inside of it.
+            // The user can be anywhere in a large area, and also at a smaller area inside it.
             var candidate = _container.CreateCandidate(area, isHorizontal);
             return CanCover(area, isHorizontal)
                 ? FindClosest(isHorizontal, other, true, area.FindRange(isHorizontal)) ?? candidate
@@ -231,7 +231,7 @@ internal sealed class SnapSearch
         return result;
     }
 
-    // How far a place is outside of a range with the length of the visible part
+    // How far a place is outside a range with the length of the visible part
     private double FindDistanceFromPort(double distance, bool isHorizontal)
     {
         return Math.Max(0, Math.Max(-distance, distance - _container.FindPort(isHorizontal).Length));

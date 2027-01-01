@@ -30,7 +30,7 @@ internal sealed class ElementValueContext : CssValueContext
     private bool _isPart;
 
     // The places of anchors, and the builder with the properties that they depend on, or null
-    // outside of the layout
+    // outside the layout
     private AnchorSource? _anchors;
     private StyleBuilder? _builder;
 

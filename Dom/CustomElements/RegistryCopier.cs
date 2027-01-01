@@ -38,7 +38,7 @@ internal readonly struct RegistryCopier
             : registry;
     }
 
-    // Inside of the same document, a copy still follows the document if that gets a registry later.
+    // Inside the same document, a copy still follows the document if that gets a registry later.
     private static RegistryAssignment ChooseMissingRegistry(ContainerNode source, RegistryAssignment registry, ContainerNode copy)
     {
         var followsDocument = registry.Source is RegistrySource.Document && source.Document == copy.Document && !source.BelongsToTemplate;

@@ -264,7 +264,7 @@ internal sealed class DisplayListBuilder
         }
     }
 
-    // Everything outside of the next steps disappears from the current layer.
+    // Everything outside the next steps disappears from the current layer.
     public void BeginMask()
     {
         BeginLayer(1, PaintBlendMode.Mask);

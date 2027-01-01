@@ -13,7 +13,7 @@ internal sealed class FormulaItem
 
     public BoxStrut Margins { get; }
 
-    // The size of the box inside of its margins
+    // The size of the box inside its margins
     public LogicalSize Size { get; }
 
     // The distance of the baseline from the upper edge of the box

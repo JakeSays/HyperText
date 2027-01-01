@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <ItemGroup>
+        <PackageReference Include="Avalonia" />
+        <PackageReference Include="Avalonia.Skia" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="../../Css/HyperText.Css.csproj" />
+        <ProjectReference Include="../../Dom/HyperText.Dom.csproj" />
+        <ProjectReference Include="../../Editing/HyperText.Editing.csproj" />
+        <ProjectReference Include="../../Fonts/HyperText.Fonts.csproj" />
+        <ProjectReference Include="../../Layout/HyperText.Layout.csproj" />
+        <ProjectReference Include="../../Painting/HyperText.Painting.csproj" />
+        <ProjectReference Include="../../Parsing/HyperText.Parsing.csproj" />
+        <ProjectReference Include="../../Style/HyperText.Style.csproj" />
+        <ProjectReference Include="../Common/HyperText.Ui.Common.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <InternalsVisibleTo Include="HyperText.Ui.Avalonia.Tests" />
+    </ItemGroup>
+</Project>

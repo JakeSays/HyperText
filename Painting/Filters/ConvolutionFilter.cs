@@ -26,7 +26,7 @@ internal sealed class ConvolutionFilter : PaintFilter
 
     public int TargetY { get; }
 
-    // What is outside of the input
+    // What is outside the input
     public SvgEdgeMode EdgeMode { get; }
 
     // Whether the opacity does not change.

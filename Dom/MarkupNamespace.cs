@@ -6,7 +6,7 @@ namespace HyperText.Dom;
 public enum MarkupNamespace
 {
     /// <summary>
-    /// The value for ordinary attributes, and for XML elements outside of any namespace.
+    /// The value for ordinary attributes, and for XML elements outside any namespace.
     /// </summary>
     None,
 

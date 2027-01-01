@@ -40,7 +40,7 @@ public sealed class HtmlParser
     public HtmlDocumentParseResult ParseDocument(string markup, CancellationToken cancellationToken)
     {
         var document = new Document();
-        var tokenizer = new HtmlTokenizer(markup);
+        var tokenizer = new HtmlTokenizer(markup, false);
         var builder = new HtmlTreeBuilder(tokenizer, _options, document);
         var outcome = BuildTree(tokenizer, builder, cancellationToken);
         return new HtmlDocumentParseResult(document, outcome);
@@ -68,7 +68,7 @@ public sealed class HtmlParser
         using var operation = ChangeOperation.Begin();
         var fragment = contextElement.Document.CreateFragment();
         fragment.BelongsToTemplate = container is TemplateElement or { BelongsToTemplate: true };
-        var tokenizer = new HtmlTokenizer(markup);
+        var tokenizer = new HtmlTokenizer(markup, false);
         var builder = new HtmlTreeBuilder(tokenizer, _options, fragment, contextElement, container?.ChildRegistry ?? default);
         var outcome = BuildTree(tokenizer, builder, cancellationToken);
         fragment.Document.UpgradeSubtree(fragment);
@@ -84,7 +84,7 @@ public sealed class HtmlParser
     public HtmlDocumentParseResult ParseText(string text, CancellationToken cancellationToken)
     {
         var document = new Document();
-        var tokenizer = new HtmlTokenizer(text);
+        var tokenizer = new HtmlTokenizer(text, false);
 
         // A sanitizer is for markup. Here it could only remove the elements that display the text.
         var options = new HtmlParserOptions(_options.MaximumNodeCount, _options.MaximumOpenElementCount, _options.MaximumTreeDepth);
@@ -115,10 +115,10 @@ public sealed class HtmlParser
     public HtmlDocumentParseResult ParseSourceView(string source, bool isMarkup, bool wrapsLines, CancellationToken cancellationToken)
     {
         var document = new Document();
-        var tokenizer = new HtmlTokenizer(source);
+        var tokenizer = new HtmlTokenizer(source) { IsScriptingEnabled = _options.IsScriptingEnabled };
         if (!isMarkup)
         {
-            tokenizer.State = HtmlTokenizerState.PlainText;
+            tokenizer.SetTextMode(HtmlTextMode.PlainText);
         }
 
         var builder = new SourceViewBuilder(document, wrapsLines);
@@ -128,9 +128,7 @@ public sealed class HtmlParser
 
     private HtmlParseOutcome BuildSourceView(string source, HtmlTokenizer tokenizer, SourceViewBuilder builder, CancellationToken cancellationToken)
     {
-        var tagNames = new Document();
         var tokenCount = 0L;
-        var start = 0;
         while (true)
         {
             if (tokenCount % TokensPerCancellationCheck == 0 && cancellationToken.IsCancellationRequested)
@@ -139,10 +137,7 @@ public sealed class HtmlParser
             }
 
             var token = tokenizer.ReadToken();
-            var end = token.Kind is HtmlTokenKind.EndOfFile
-                ? source.Length
-                : tokenizer.TokenEnd;
-            builder.Add(token, source.AsSpan(start..end));
+            builder.Add(token, source.AsSpan(tokenizer.TokenStart..tokenizer.TokenEnd));
             if (token.Kind is HtmlTokenKind.EndOfFile)
             {
                 return HtmlParseOutcome.Complete;
@@ -153,13 +148,6 @@ public sealed class HtmlParser
                 return HtmlParseOutcome.NodeLimitReached;
             }
 
-            if (token.Kind is HtmlTokenKind.StartTag)
-            {
-                var name = tagNames.GetElementName(MarkupNamespace.Html, token.Name);
-                tokenizer.SetStateAfterStartTag(name.Tag, _options.IsScriptingEnabled);
-            }
-
-            start = end;
             tokenCount++;
         }
     }

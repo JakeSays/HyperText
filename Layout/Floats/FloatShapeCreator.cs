@@ -205,7 +205,7 @@ internal abstract class FloatShapeCreator : FloatShapeFactory
             ? default
             : path.FindTightBounds();
 
-        // Everything outside of the reference box at its start is cut off. The place in the bitmap
+        // Everything outside the reference box at its start is cut off. The place in the bitmap
         // has an influence on the soft edges, so it always starts at the corner of the box, as in
         // Chrome.
         var area = new PaintRect(0, 0, MathF.Ceiling(bounds.Right), float.Min(MathF.Ceiling(bounds.Bottom), marginRect.Bottom));
@@ -228,7 +228,7 @@ internal abstract class FloatShapeCreator : FloatShapeFactory
             ? imageRect.Size
             : new Vector2(imageRect.Height, imageRect.Width);
 
-        // The picture only counts inside of the reference box, except beside it.
+        // The picture only counts inside the reference box, except beside it.
         var boxHeight = source.Direction.ToLogical(source.ReferenceSize).Block.ToFloor();
         var area = imageRect.Intersect(new PaintRect(
             imageRect.Left,
@@ -254,7 +254,7 @@ internal abstract class FloatShapeCreator : FloatShapeFactory
         return new PhysicalRect(default, new PhysicalSize(LayoutUnit.Round(size.X), LayoutUnit.Round(size.Y)));
     }
 
-    // The coordinates are those of the lines, and the rows of the area are inside of the margins.
+    // The coordinates are those of the lines, and the rows of the area are inside the margins.
     private PixelShape? CreatePixelShape(FloatShapeSource source, PaintRect marginRect, PaintRect area, byte threshold, float margin, Func<byte[]?> draw)
     {
         var rows = new PixelRows((int)marginRect.Top, (int)marginRect.Height);

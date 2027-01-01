@@ -13,7 +13,7 @@ public sealed class LineHeightTests
     [InlineData("<div style=\"font: 10px/2 Ahem\">a[]</div>", "<div style=\"font: 10px/2 Ahem; line-height: 1.5\">a[]</div>")]
     [InlineData("<div style=\"font-size: 10px; line-height: 15px\">a[]</div>", "<div style=\"font-size: 10px; line-height: 15px\">a[]</div>")]
     [InlineData("<ul><li>a[]</li></ul>", "<ul><li style=\"line-height: 1.5\">a[]</li></ul>")]
-    // A larger height inside of the line would win.
+    // A larger height inside the line would win.
     [InlineData("<div>a<span style=\"color: red; line-height: 3\">b[]</span></div>", "<div style=\"line-height: 1.5\">a<span style=\"color: red\">b[]</span></div>")]
     public void SetsHeight(string markup, string expected)
     {

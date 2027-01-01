@@ -17,7 +17,7 @@ namespace HyperText.Painting.Boxes;
 // Draws the shadows of boxes.
 internal static class ShadowPainter
 {
-    // Draws the shadows outside of the box. They are never visible behind the box, even if it is
+    // Draws the shadows outside the box. They are never visible behind the box, even if it is
     // transparent. The background of the body can fill the page instead of the box.
     public static void DrawOuter(
         DisplayListBuilder list,
@@ -85,7 +85,7 @@ internal static class ShadowPainter
         list.Restore();
     }
 
-    // Draws the shadows inside of the border. In a table with shared borders, the width of the
+    // Draws the shadows inside the border. In a table with shared borders, the width of the
     // border is another one than that of the style, and rows and sections do not have borders at
     // all.
     public static void DrawInner(

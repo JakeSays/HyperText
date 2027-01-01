@@ -23,13 +23,13 @@ public sealed class StaticDomRange : AbstractDomRange
     /// <param name="start">Where the range starts.</param>
     /// <param name="end">Where the range ends.</param>
     /// <exception cref="DomException">
-    /// One of the ends is inside of a doctype or an attribute.
+    /// One of the ends is inside a doctype or an attribute.
     /// </exception>
     public StaticDomRange(DomPosition start, DomPosition end)
     {
         if (start.Node.Kind is NodeKind.DocumentType or NodeKind.Attribute || end.Node.Kind is NodeKind.DocumentType or NodeKind.Attribute)
         {
-            throw new DomException(DomErrorKind.InvalidNodeType, "A range cannot end inside of a doctype or an attribute.");
+            throw new DomException(DomErrorKind.InvalidNodeType, "A range cannot end inside a doctype or an attribute.");
         }
 
         Start = start;

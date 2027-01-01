@@ -13,7 +13,7 @@ using HyperText.Painting.Skia;
 
 namespace HyperText.Painting.Pages;
 
-// The place of the mouse. It covers a whole pixel of the screen, which can have any size inside of
+// The place of the mouse. It covers a whole pixel of the screen, which can have any size inside
 // a transformed box.
 internal sealed class HitPoint
 {

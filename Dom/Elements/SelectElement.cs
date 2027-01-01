@@ -35,7 +35,7 @@ public sealed partial class SelectElement
         ? "select-multiple"
         : "select-one";
 
-    /// <summary>A live collection of the options, which can be inside of groups.</summary>
+    /// <summary>A live collection of the options, which can be inside groups.</summary>
     public OptionsCollection Options => CollectionCache.GetCollection(this, new CollectionKey(CollectionKind.Options), () => new OptionsCollection(this));
 
     /// <summary>A live collection of the options that are chosen.</summary>
@@ -137,7 +137,7 @@ public sealed partial class SelectElement
     /// it.
     /// </param>
     /// <returns>
-    /// The option, or null if the position is outside of the list. Setting null removes the option.
+    /// The option, or null if the position is outside the list. Setting null removes the option.
     /// </returns>
     /// <exception cref="ArgumentOutOfRangeException">
     /// The new option would be at a negative position.
@@ -221,7 +221,7 @@ public sealed partial class SelectElement
         Options[index]?.Remove();
     }
 
-    // Finds the list that an option directly inside of this node would belong to.
+    // Finds the list that an option directly inside this node would belong to.
     internal static SelectElement? FindAround(Node? node)
     {
         var isInGroup = false;
@@ -246,7 +246,7 @@ public sealed partial class SelectElement
         return null;
     }
 
-    // The options inside of these elements do not belong to the list. A group inside of a group is
+    // The options inside these elements do not belong to the list. A group inside a group is
     // one of them.
     internal static bool IsOptionBoundary(Node node, Node root)
     {
@@ -358,7 +358,7 @@ public sealed partial class SelectElement
     // Shows the chosen option in the elements that stand for the closed list.
     internal void UpdateSelectedContents()
     {
-        // The copies are inside of the list, and changing them must not request the next update.
+        // The copies are inside the list, and changing them must not request the next update.
         _isContentUpdateQueued = true;
         foreach (var target in SelectedContents.Find(this))
         {
@@ -493,7 +493,7 @@ public sealed partial class SelectElement
         }
     }
 
-    // Changes of the tree inside of a change would confuse its observers, so the copies come later.
+    // Changes of the tree inside a change would confuse its observers, so the copies come later.
     private void QueueContentUpdate()
     {
         if (!_isContentUpdateQueued && SelectedContents.Find(this).Count > 0)

@@ -63,7 +63,7 @@ public partial class Element
             : defaultValue;
     }
 
-    // As in browsers, a value outside of the range does not cause an error here.
+    // As in browsers, a value outside the range does not cause an error here.
     private protected void SetNonNegativeInteger(HtmlAttribute attribute, int value, int defaultValue)
     {
         var validValue = value < 0
@@ -218,7 +218,7 @@ public partial class Element
     }
 
     // Finds an element with this ID in the same tree. An element of a shadow tree does not see
-    // those outside of it.
+    // those outside it.
     internal Element? FindReferencedElement(string id)
     {
         if (id is "" || GetRoot() is not ContainerNode root)
@@ -226,7 +226,7 @@ public partial class Element
             return null;
         }
 
-        // Outside of a document, the root can be an element itself.
+        // Outside a document, the root can be an element itself.
         return root is Element element && element.Attributes.Id == id
             ? element
             : root.FindById(id);

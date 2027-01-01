@@ -139,7 +139,7 @@ internal static class InsertionRules
             InsertionError.NotInsertable => Create("A document or an attribute cannot be a child."),
             InsertionError.ContainsParent => Create("A node cannot contain itself."),
             InsertionError.ReferenceIsNotAChild => new DomException(DomErrorKind.NotFound, "The node at the place of the change is not a child of this node."),
-            InsertionError.TextInDocument => Create("A document cannot contain text outside of its root element."),
+            InsertionError.TextInDocument => Create("A document cannot contain text outside its root element."),
             InsertionError.DoctypeOutsideDocument => Create("Only a document can contain a doctype."),
             InsertionError.SecondRootElement => Create("A document can only have one root element."),
             InsertionError.SecondDoctype => Create("A document can only have one doctype."),

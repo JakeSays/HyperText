@@ -39,11 +39,11 @@ public sealed class RandomMarkupTests
         {
             var pieces = random.GetItems(Pieces, random.Next(MaximumPieceCount));
             var markup = string.Concat(pieces);
-            var tokenizer = new HtmlTokenizer(markup)
+            var tokenizer = new HtmlTokenizer(markup, random.Next(2) == 0)
             {
                 State = InitialStates[random.Next(InitialStates.Length)],
-                AllowsCData = random.Next(2) == 0,
-                ReplacesNulls = random.Next(2) == 0,
+                AllowCData = random.Next(2) == 0,
+                ReplaceNulls = random.Next(2) == 0,
             };
             CheckTokens(tokenizer, markup, random);
         }
@@ -53,14 +53,19 @@ public sealed class RandomMarkupTests
     {
         // Every token uses at least one character, and one more reports the end.
         var limit = markup.Length + 1;
+        var end = 0;
         for (var i = 0; i < limit; i++)
         {
             var token = tokenizer.ReadToken();
+            Assert.Equal(end, tokenizer.TokenStart);
+            end = tokenizer.TokenEnd;
             if (token.Kind is HtmlTokenKind.EndOfFile)
             {
+                Assert.Equal(markup.Length, end);
                 return;
             }
 
+            Assert.True(end > tokenizer.TokenStart, TokenLog.Escape(markup));
             CheckToken(token, markup);
             if (token.Kind is HtmlTokenKind.StartTag && random.Next(2) == 0)
             {

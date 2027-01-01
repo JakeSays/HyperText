@@ -12,7 +12,7 @@ public enum DrawnParts
     /// <summary>None of the parts.</summary>
     None = 0,
 
-    /// <summary>The shadows of <c>box-shadow</c> outside of the box.</summary>
+    /// <summary>The shadows of <c>box-shadow</c> outside the box.</summary>
     OuterShadow = 1,
 
     /// <summary>The background with its color and its images.</summary>

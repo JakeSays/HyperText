@@ -64,7 +64,7 @@ public sealed class TextPlacement : Placement
     /// <summary>
     /// The matrix from the coordinates of a horizontal line, which all places in this object have,
     /// to those of <see cref="Placement.Bounds" />. It is null if both are the same, which is the
-    /// case for nearly all texts outside of SVG images.
+    /// case for nearly all texts outside SVG images.
     /// </summary>
     public Matrix3x2? LineTransform { get; }
 

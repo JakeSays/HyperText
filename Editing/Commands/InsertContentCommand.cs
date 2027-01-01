@@ -113,7 +113,7 @@ internal sealed class InsertContentCommand : ContentCommand
         }
     }
 
-    // The text as it looks outside of preformatted text. At the start of a line, spaces are not
+    // The text as it looks outside preformatted text. At the start of a line, spaces are not
     // visible.
     private static string CollapseSpaces(string text, bool isLineStart)
     {

@@ -20,7 +20,7 @@ using HyperText.Style;
 namespace HyperText.Layout.Outlines;
 
 // Finds the rectangles that the outline of an element surrounds. The ring around the element with
-// the focus also includes everything that is inside of the element, even if this is larger.
+// the focus also includes everything that is inside the element, even if this is larger.
 internal sealed class OutlineCollector
 {
     private readonly List<PhysicalRect> _rects = [];

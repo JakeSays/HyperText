@@ -31,7 +31,7 @@ internal sealed class RuleIndex
 
     private readonly bool _isEmpty;
 
-    // The rules for elements outside of the tree: the host of a shadow tree, and the elements that
+    // The rules for elements outside the tree: the host of a shadow tree, and the elements that
     // its slots display.
     public ImmutableArray<StyleRule> HostRules { get; }
 

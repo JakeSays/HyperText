@@ -22,7 +22,7 @@ internal sealed class TrackRangeBuilder
 
     public TrackRangeBuilder(GridStyle style, GridAxis axis, int repetitions, int offset)
     {
-        // The word "subgrid" only has an effect inside of another grid.
+        // The word "subgrid" only has an effect inside another grid.
         var tracks = style.GetTracks(axis);
         _repeaters = tracks.IsSubgrid
             ? []

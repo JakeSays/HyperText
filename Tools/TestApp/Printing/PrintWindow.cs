@@ -8,9 +8,9 @@ using Avalonia.Controls.Primitives;
 using Avalonia.Layout;
 using Avalonia.Media;
 using Avalonia.Platform.Storage;
-using HyperText.Controls.Html;
-using HyperText.Controls.Printing;
 using HyperText.Painting.Printing;
+using HyperText.Ui.Avalonia.Html;
+using HyperText.Ui.Avalonia.Printing;
 
 namespace HyperText.TestApp.Printing;
 

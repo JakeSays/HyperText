@@ -117,7 +117,7 @@ public abstract class CharacterData : Node
     {
         if (offset < 0 || offset > Length)
         {
-            throw new DomException(DomErrorKind.IndexSize, $"The offset {offset} is outside of the text.");
+            throw new DomException(DomErrorKind.IndexSize, $"The offset {offset} is outside the text.");
         }
 
         // The standard treats a negative number as a very large one.

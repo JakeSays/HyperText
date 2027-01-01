@@ -249,7 +249,7 @@ public sealed class HtmlParserTests
         TreeCheck.Run(result.Fragment);
     }
 
-    // A form inside of another one is dropped, even if the outer one is only around the context.
+    // A form inside another one is dropped, even if the outer one is only around the context.
     [Theory]
     [InlineData("<form><div></div></form>", "| \"x\"")]
     [InlineData("<div></div>", "| <form>\n|   \"x\"")]

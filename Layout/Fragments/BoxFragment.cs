@@ -62,7 +62,7 @@ internal sealed class BoxFragment : Fragment
 
     public LayoutUnit? LastBaseline { get; }
 
-    // The places of these lines, even if they are outside of the visible part of a box that can
+    // The places of these lines, even if they are outside the visible part of a box that can
     // scroll
     public LayoutUnit? FirstLineBaseline { get; }
 
@@ -188,7 +188,7 @@ internal sealed class BoxFragment : Fragment
         return edges;
     }
 
-    // The baseline of a scroll container is never outside of the box, because the text there is not
+    // The baseline of a scroll container is never outside the box, because the text there is not
     // visible.
     private static LayoutUnit? LimitBaseline(BoxFragmentBuilder builder, LayoutUnit? baseline)
     {

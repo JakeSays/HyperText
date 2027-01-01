@@ -21,7 +21,7 @@ public sealed class ShadowRoot : DocumentFragment
     public bool IsDeclarative { get; internal set; }
 
     /// <summary>
-    /// The element of this tree that has the focus, or null. For an element inside of a deeper
+    /// The element of this tree that has the focus, or null. For an element inside a deeper
     /// shadow tree, this is the host of that tree.
     /// </summary>
     public Element? FocusedElement

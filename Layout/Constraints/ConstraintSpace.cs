@@ -13,7 +13,7 @@ using HyperText.Layout.Text;
 
 namespace HyperText.Layout.Constraints;
 
-// Everything outside of a box that its layout depends on: the space for it, the meaning of
+// Everything outside a box that its layout depends on: the space for it, the meaning of
 // percentages, and the floating boxes around it. The builder sets the properties. After that, the
 // object never changes, because it is also the key of the cache.
 internal sealed class ConstraintSpace
@@ -122,7 +122,7 @@ internal sealed class ConstraintSpace
     public PaperEdges? PaperEdges { get; set; }
 
     // The number of lines that are still within the limit of "-webkit-line-clamp", or null for a
-    // box outside of such a block. See LineClampState.
+    // box outside such a block. See LineClampState.
     public int? RemainingLines { get; set; }
 
     // The space above and below the letters that the box, or a line, has to remove. See

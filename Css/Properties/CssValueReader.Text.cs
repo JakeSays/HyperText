@@ -312,7 +312,7 @@ internal sealed partial class CssValueReader
             : null;
     }
 
-    // How deep a formula is inside of others, which makes its text smaller.
+    // How deep a formula is inside others, which makes its text smaller.
     private CssValue? ReadMathDepth()
     {
         return PeekFunction() is CssValueKeyword.Add

@@ -337,7 +337,7 @@ internal sealed partial class StyleBuilder
         return new CssListValue(CssListSeparator.Space, values.DrainToImmutable());
     }
 
-    // How deep a formula is inside of others. The value can relate to that of the parent.
+    // How deep a formula is inside others. The value can relate to that of the parent.
     private int ToMathDepth(CssValue value)
     {
         long parentDepth = _parent.User.MathDepth;

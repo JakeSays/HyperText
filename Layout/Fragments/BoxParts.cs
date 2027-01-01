@@ -40,7 +40,7 @@ internal static class BoxParts
     }
 
     // The place of the border of a table, as if all of its parts were on one page. The captions are
-    // outside of it. The rectangle is that of the part on this page.
+    // outside it. The rectangle is that of the part on this page.
     public static PhysicalRect FindWholeTableRect(LayoutTable table, BoxFragment box, PhysicalRect rect)
     {
         var direction = table.Style.Direction;

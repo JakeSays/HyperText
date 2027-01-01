@@ -20,7 +20,7 @@ namespace HyperText.Style.Cascade;
 // The functions of "@function" rules, such as "--double(10px)"
 internal sealed partial class StyleCascade
 {
-    // The function whose body is the current text, or null outside of all functions
+    // The function whose body is the current text, or null outside all functions
     private FunctionCall? _call;
 
     // The number of calls for the current element. A few functions that call each other twice would
@@ -258,7 +258,7 @@ internal sealed partial class StyleCascade
     }
 
     // The word "initial" stands for the argument with this name, and "inherit" for the variable
-    // outside of the function.
+    // outside the function.
     private SubstitutedText? FindKeywordValue(FunctionCall call, string name, CssValueKeyword keyword)
     {
         switch (keyword)
@@ -293,7 +293,7 @@ internal sealed partial class StyleCascade
         return false;
     }
 
-    // The type of a variable in the current function or outside of it
+    // The type of a variable in the current function or outside it
     private CssSyntax? FindFunctionType(string name)
     {
         for (var call = _call; call is not null; call = call.Outer)

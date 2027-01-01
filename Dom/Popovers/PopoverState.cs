@@ -15,7 +15,7 @@ internal sealed class PopoverState
     // again.
     public bool IsChanging { get; set; }
 
-    // The button that opened the popover. The popover counts as being inside of it.
+    // The button that opened the popover. The popover counts as being inside it.
     public Element? Invoker { get; set; }
 
     // Gets the focus back.

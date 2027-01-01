@@ -14,7 +14,7 @@ public sealed class DataTransferItemList : IEnumerable<DataTransferItem>
 
     /// <summary>Returns an item by its position.</summary>
     /// <param name="index">The position, starting at 0.</param>
-    /// <returns>The item, or null if the position is outside of the list.</returns>
+    /// <returns>The item, or null if the position is outside the list.</returns>
     public DataTransferItem? this[int index] => index >= 0 && index < _items.Count
         ? _items[index]
         : null;
@@ -62,7 +62,7 @@ public sealed class DataTransferItemList : IEnumerable<DataTransferItem>
         return item;
     }
 
-    /// <summary>Removes an item. If the position is outside of the list, nothing happens.</summary>
+    /// <summary>Removes an item. If the position is outside the list, nothing happens.</summary>
     /// <param name="index">The position, starting at 0.</param>
     /// <exception cref="DomException">The content cannot be changed anymore.</exception>
     public void RemoveAt(int index)

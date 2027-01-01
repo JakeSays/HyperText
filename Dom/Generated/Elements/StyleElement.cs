@@ -3,7 +3,7 @@
 
 namespace HyperText.Dom.Elements;
 
-/// <summary>A style sheet inside of a document.</summary>
+/// <summary>A style sheet inside a document.</summary>
 public sealed partial class StyleElement : HtmlElement
 {
     /// <summary>The <c>media</c> attribute, or an empty string.</summary>

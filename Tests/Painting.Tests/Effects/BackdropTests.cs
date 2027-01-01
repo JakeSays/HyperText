@@ -33,7 +33,7 @@ public sealed class BackdropTests
         Assert.Equal(thirdRow, page.DescribeRow(2, 6));
     }
 
-    // Everything outside of such an element does not count for the filter.
+    // Everything outside such an element does not count for the filter.
     [Theory]
     [InlineData("position: absolute", "rbbbbr")]
     [InlineData("position: absolute; isolation: isolate", "rbbbbr")]
@@ -49,7 +49,7 @@ public sealed class BackdropTests
         Assert.Equal(row, page.DescribeRow(2, 6));
     }
 
-    // Colors from outside of the box do not get into it, and the blur does not become transparent
+    // Colors from outside the box do not get into it, and the blur does not become transparent
     // at its edges.
     [Theory]
     [InlineData("5px")]

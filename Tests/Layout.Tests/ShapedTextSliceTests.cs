@@ -43,7 +43,7 @@ public sealed class ShapedTextSliceTests
         }
     }
 
-    // The slice of a slice does not contain anything outside of it.
+    // The slice of a slice does not contain anything outside it.
     [Fact]
     public void SliceCanBeCutAgain()
     {

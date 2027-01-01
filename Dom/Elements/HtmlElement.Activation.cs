@@ -56,7 +56,7 @@ public partial class HtmlElement
         }
     }
 
-    // Whether the click was inside of an element that has done something already, or inside of the
+    // Whether the click was inside an element that has done something already, or inside the
     // field of a label.
     private protected bool IsOnInteractiveContent(Event activatingEvent, HtmlElement? field)
     {

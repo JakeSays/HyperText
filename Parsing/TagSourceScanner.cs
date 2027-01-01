@@ -129,7 +129,7 @@ internal ref struct TagSourceScanner
         }
     }
 
-    // A ">" outside of a quoted value is always the end of the tag.
+    // A ">" outside a quoted value is always the end of the tag.
     private bool IsAtEnd()
     {
         return _position >= _source.Length || _source[_position] is '>';

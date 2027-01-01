@@ -22,7 +22,7 @@ internal sealed class CurveEasing : EasingFunction
     private readonly double _by;
     private readonly double _cy;
 
-    // The slope at both ends, which continues outside of the curve
+    // The slope at both ends, which continues outside the curve
     private readonly double _startSlope;
     private readonly double _endSlope;
 

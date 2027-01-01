@@ -72,7 +72,7 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ## Chromium
 
-Used in: all files of `Css/`, `Style/`, `Layout/`, `Fonts/`, `Painting/`, `Editing/` and `Controls/` whose header has the line `Copyright … The Chromium Authors`, the tests of `Tests/` that mention Chromium's unit tests, and the pictures `BrokenImage.png` and `BrokenImageLarge.png` in `Painting/Resources/`
+Used in: all files of `Css/`, `Style/`, `Layout/`, `Fonts/`, `Painting/`, `Editing/` and `Ui/` whose header has the line `Copyright … The Chromium Authors`, the tests of `Tests/` that mention Chromium's unit tests, and the pictures `BrokenImage.png` and `BrokenImageLarge.png` in `Painting/Resources/`
 
 Some of the files for SVG in `Layout/` and `Painting/` also have the copyright lines of other authors: Alexander Kellett, Antti Koivisto, Dirk Schulze, Eric Seidel, Nikolas Zimmermann, Research In Motion Limited, Rob Buis, and the University of Szeged.
 

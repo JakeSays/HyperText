@@ -33,7 +33,7 @@ internal static class CornerOutlines
     }
 
     // The parts of the rectangle that the corners cut off, or null if the area has the corners of
-    // the border itself. Inside or outside of the border, these parts can overlap each other.
+    // the border itself. Inside or outside the border, these parts can overlap each other.
     public static List<PaintPath>? FindMissingAreas(RoundedRect shape)
     {
         if (FindOrigin(shape) is not { } curves)

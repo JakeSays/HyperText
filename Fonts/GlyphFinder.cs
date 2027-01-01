@@ -10,7 +10,7 @@ using HarfBuzzSharp;
 namespace HyperText.Fonts;
 
 // Finds the glyphs of characters for HarfBuzz. Some characters count as missing although the font
-// has a glyph, so that the next font of the text displays them: those outside of the range in the
+// has a glyph, so that the next font of the text displays them: those outside the range in the
 // style sheet, and emoji that the font only has in the wrong form. Invisible selectors in the text
 // choose between a simple sign and a colorful picture.
 internal sealed class GlyphFinder

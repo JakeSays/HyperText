@@ -72,7 +72,7 @@ internal static class HtmlIntegerParser
         return true;
     }
 
-    // A number outside of the range of all callers ends up as some other number outside of it.
+    // A number outside the range of all callers ends up as some other number outside it.
     private static bool ReadNumber(ReadOnlySpan<char> text, out long number)
     {
         number = 0;

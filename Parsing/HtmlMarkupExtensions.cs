@@ -252,7 +252,7 @@ public static class HtmlMarkupExtensions
         /// <param name="position">Where to insert.</param>
         /// <param name="markup">The markup.</param>
         /// <exception cref="DomException">
-        /// The place is outside of an element that is a root, or the markup for an XML document is
+        /// The place is outside an element that is a root, or the markup for an XML document is
         /// not valid.
         /// </exception>
         public void InsertAdjacentHtml(AdjacentPosition position, string markup)
@@ -438,11 +438,11 @@ public static class HtmlMarkupExtensions
     {
         if (context.Tag is HtmlTag.Html)
         {
-            throw new DomException(DomErrorKind.HierarchyRequest, "Markup inside of the element html always has a head and a body, so it can only replace the whole content.");
+            throw new DomException(DomErrorKind.HierarchyRequest, "Markup inside the element html always has a head and a body, so it can only replace the whole content.");
         }
     }
 
-    // A template displays its contents, and not its children. For a fragment outside of a host, the
+    // A template displays its contents, and not its children. For a fragment outside a host, the
     // element that will contain the markup is unknown.
     private static void RequireOrdinaryParent(ContainerNode parent)
     {

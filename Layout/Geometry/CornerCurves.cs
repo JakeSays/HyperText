@@ -22,7 +22,7 @@ internal sealed class CornerCurves : IEquatable<CornerCurves>
 
     public float BottomLeft { get; }
 
-    // The outside of the border. The corners of all shapes inside and outside of it follow its
+    // The outside of the border. The corners of all shapes inside and outside it follow its
     // corners, so that the distance between them is the same everywhere.
     public PaintRect OriginRect { get; }
 

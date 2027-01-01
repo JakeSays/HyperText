@@ -17,7 +17,7 @@ internal sealed class PagePlacement
 {
     public PhysicalSize PaperSize { get; }
 
-    // The place of the box of the page on the paper. Its margins are outside of this rectangle.
+    // The place of the box of the page on the paper. Its margins are outside this rectangle.
     public PhysicalRect Rect { get; }
 
     // How much smaller the page is than its style defines, at most 1

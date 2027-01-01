@@ -54,7 +54,7 @@ internal enum CssPseudoClass : byte
     InterestTarget,
 
     // States such as ":-internal-autofill-selected". They are valid in a page but only occur inside
-    // of a browser.
+    // a browser.
     Internal,
 
     // ":-internal-shadow-host-has-non-auto-appearance", for a part of a field that the theme draws.

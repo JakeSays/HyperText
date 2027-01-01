@@ -3,7 +3,7 @@
 
 namespace HyperText.Dom.Svg;
 
-/// <summary>An image inside of an SVG image.</summary>
+/// <summary>An image inside an SVG image.</summary>
 public sealed partial class SvgImageElement : SvgGraphicsElement
 {
     /// <summary>

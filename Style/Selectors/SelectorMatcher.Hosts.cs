@@ -8,7 +8,7 @@ using HyperText.Dom;
 
 namespace HyperText.Style.Selectors;
 
-// The host of a shadow tree, as the style sheets inside of the tree see it. Its name, its
+// The host of a shadow tree, as the style sheets inside the tree see it. Its name, its
 // attributes and its place are hidden, and only selectors such as ":host" match it.
 internal sealed partial class SelectorMatcher
 {

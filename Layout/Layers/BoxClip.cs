@@ -3,8 +3,8 @@ using HyperText.Layout.Geometry;
 
 namespace HyperText.Layout.Layers;
 
-// The area to which a box limits its content. Everything outside of the shape, and everything
-// outside of the limit is invisible.
+// The area to which a box limits its content. Everything outside the shape, and everything
+// outside the limit is invisible.
 internal sealed class BoxClip
 {
     // The shape, or a rectangle around it if the border has a form of its own

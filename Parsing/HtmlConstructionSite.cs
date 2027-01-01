@@ -35,7 +35,7 @@ using HyperText.Dom.Elements;
 namespace HyperText.Parsing;
 
 // Creates the nodes for the tree builder and puts them into the tree: usually into the current
-// element, but in front of the table for content that cannot be inside of one.
+// element, but in front of the table for content that cannot be inside one.
 internal sealed class HtmlConstructionSite
 {
     private readonly Document _document;
@@ -89,7 +89,7 @@ internal sealed class HtmlConstructionSite
 
     public Element? Head { get; private set; }
 
-    // The form that later controls belong to. A form inside of another one is dropped.
+    // The form that later controls belong to. A form inside another one is dropped.
     public FormElement? Form { get; private set; }
 
     // Set while misplaced content of a table is processed. That content goes in front of the table.
@@ -475,7 +475,7 @@ internal sealed class HtmlConstructionSite
         MoveChildren(source, target);
     }
 
-    // The target must not be inside of the source.
+    // The target must not be inside the source.
     public static void MoveChildren(ContainerNode source, ContainerNode target)
     {
         while (source.FirstChild is { } child)
@@ -590,7 +590,7 @@ internal sealed class HtmlConstructionSite
 
     private SanitizerAction Insert(Node child, InsertionLocation location)
     {
-        // The sanitizer handles <html> at the end. Browsers do not apply it to comments outside of
+        // The sanitizer handles <html> at the end. Browsers do not apply it to comments outside
         // <html>.
         if (location.Parent is not Document && Sanitize(child) is not SanitizerAction.Keep and var action)
         {
@@ -676,7 +676,7 @@ internal sealed class HtmlConstructionSite
         InsertAt(location, child);
     }
 
-    // The contents of a template count as being inside of the template.
+    // The contents of a template count as being inside the template.
     private static bool IsInside(ContainerNode node, Node possibleAncestor)
     {
         var current = node;

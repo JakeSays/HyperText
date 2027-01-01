@@ -324,7 +324,7 @@ internal static class FontFile
         return null;
     }
 
-    // Zero stands for everything outside of the table.
+    // Zero stands for everything outside the table.
     private static int ReadShort(byte[] table, int offset)
     {
         return offset + sizeof(ushort) <= table.Length

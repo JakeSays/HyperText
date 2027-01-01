@@ -48,7 +48,7 @@ internal sealed class TextInserter
         Complete(DomPosition.GetAfter(symbol), 1);
     }
 
-    // Adds a node at a position, which can be inside of a text.
+    // Adds a node at a position, which can be inside a text.
     public static void InsertNode(Node node, DomPosition position)
     {
         var reference = StructureEditor.SplitText(position);

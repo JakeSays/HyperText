@@ -705,7 +705,7 @@ internal sealed class InlineItemsBuilder
         }
     }
 
-    // An annotation outside of a ruby element belongs to an empty base text.
+    // An annotation outside a ruby element belongs to an empty base text.
     private void EnterAnnotation(LayoutInline annotation)
     {
         HasAnnotations = true;

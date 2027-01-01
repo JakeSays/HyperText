@@ -4,7 +4,7 @@ using System.Linq;
 namespace HyperText.Dom.XPath;
 
 // Operands with operators of the same precedence between them. They are in a single list and not
-// inside of each other, so that a long expression does not need a deep recursion.
+// inside each other, so that a long expression does not need a deep recursion.
 internal abstract class XPathOperation : XPathTerm
 {
     protected ImmutableArray<XPathTerm> Operands { get; }

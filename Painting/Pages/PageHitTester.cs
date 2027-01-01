@@ -52,7 +52,7 @@ internal sealed class PageHitTester
         _shapes = shapes;
     }
 
-    // What is at the point, which is in pixels of the screen. Outside of everything else, this is
+    // What is at the point, which is in pixels of the screen. Outside everything else, this is
     // the page itself.
     public static PageHit Find(RenderedPage page, Vector2 point)
     {
@@ -343,7 +343,7 @@ internal sealed class PageHitTester
         }
     }
 
-    // Shapes can also be outside of the box of their image.
+    // Shapes can also be outside the box of their image.
     private PageHit? FindShape(SvgRootElement element, BoxFragment box, PhysicalRect rect, PageHit hit, HitPoint point)
     {
         var content = PaintRect.FromExactRect(rect.Shrink(box.Borders + box.Padding));
@@ -494,7 +494,7 @@ internal sealed class PageHitTester
         }
     }
 
-    // The empty part of a line belongs to its block, even if the line is outside of it. Boxes
+    // The empty part of a line belongs to its block, even if the line is outside it. Boxes
     // behind the block win if there are any.
     private PageHit? FindLine(BoxFragment block, PhysicalOffset offset, int index, HitPoint point)
     {
@@ -598,7 +598,7 @@ internal sealed class PageHitTester
     }
 
     // The mouse goes through the corners of a box if they are round, and through everything outside
-    // of a border with another form.
+    // a border with another form.
     private static bool IsInsideBorder(ComputedStyle style, PhysicalRect rect, HitPoint point)
     {
         if (BorderPathPainter.Find(style, rect) is { } path)

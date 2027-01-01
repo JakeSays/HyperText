@@ -129,7 +129,7 @@ internal sealed class AnchorCollector
     }
 
     // Whether the child is an absolute box that relates to the container, and not to an element
-    // inside of it.
+    // inside it.
     private bool IsAbsoluteChild(BoxFragment child)
     {
         if (child.Node is not LayoutBox { IsAbsolute: true } box)

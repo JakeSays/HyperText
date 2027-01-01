@@ -151,7 +151,7 @@ internal sealed class ScriptLayout : FormulaLayoutAlgorithm
         }
     }
 
-    // The offsets are those of the left edge inside of the margin and of the baseline.
+    // The offsets are those of the left edge inside the margin and of the baseline.
     private void AddItem(FormulaItem item, LayoutUnit offset, LayoutUnit baseline)
     {
         Builder.AddResult(item.Result, new LogicalOffset(offset, baseline - item.Baseline));

@@ -3,7 +3,7 @@
 
 namespace HyperText.Dom.Svg;
 
-/// <summary>Content of another language inside of an SVG image, usually HTML.</summary>
+/// <summary>Content of another language inside an SVG image, usually HTML.</summary>
 public sealed partial class SvgForeignObjectElement : SvgGraphicsElement
 {
     /// <summary>

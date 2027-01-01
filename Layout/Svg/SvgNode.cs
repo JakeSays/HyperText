@@ -30,7 +30,7 @@ internal abstract class SvgNode
     // The node that this one inherits from. In a text, this can be another part of the text.
     public virtual SvgNode? OuterNode => Parent;
 
-    // From the coordinates inside of the element to those of its parent
+    // From the coordinates inside the element to those of its parent
     public Matrix3x2 Transform
     {
         get
@@ -100,7 +100,7 @@ internal abstract class SvgNode
         return length.ToSingle(dimension * zoom) / zoom;
     }
 
-    // From the coordinates inside of the element to those of the screen
+    // From the coordinates inside the element to those of the screen
     public Matrix3x2 FindScreenTransform()
     {
         var transform = Transform;

@@ -14,7 +14,7 @@ internal ref struct AvifFileReader
     // Where the properties are that the items share, in the order of their numbers
     private readonly List<FileBox> _properties = [];
 
-    // The place for data that are inside of the description
+    // The place for data that are inside the description
     private Range? _itemData;
     private bool _isDamaged;
 

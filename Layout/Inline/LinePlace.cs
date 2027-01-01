@@ -18,7 +18,7 @@ internal sealed class LinePlace
     private readonly ConstraintSpace _space;
     private readonly List<FreeArea> _areas;
 
-    // The distance from the start of the area. The line only moves down inside of an area if the
+    // The distance from the start of the area. The line only moves down inside an area if the
     // area has shapes.
     private LayoutUnit _distance;
 

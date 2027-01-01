@@ -4,7 +4,7 @@ using HyperText.Painting.Images;
 
 namespace HyperText.Editing.Images;
 
-// Puts the files of a message into a copy of its content. Outside of the message, their URIs do not
+// Puts the files of a message into a copy of its content. Outside the message, their URIs do not
 // lead anywhere.
 internal sealed class ImageUnpacker
 {

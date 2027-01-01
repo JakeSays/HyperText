@@ -332,7 +332,7 @@ internal sealed partial class DrawingOrderBuilder
         var content = place;
         if (file.HasPixels)
         {
-            // A part of the image can be outside of the area. The result contains the place of the
+            // A part of the image can be outside the area. The result contains the place of the
             // whole image.
             var size = file.CreateContent(1).FindSize(place.Size);
             var source = PaintRect.FromSize(0, 0, size.X, size.Y);
