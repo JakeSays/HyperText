@@ -8,7 +8,7 @@ using HyperText.Ui.Common.Menus;
 namespace HyperText.Ui.Common.Editor;
 
 // The context menu
-internal partial class EditorController
+public partial class EditorController
 {
     private protected override ViewPoint FindMenuPoint()
     {
@@ -33,7 +33,14 @@ internal partial class EditorController
         }
     }
 
-    private protected override async Task<string?> FillMenu(MenuBuilder menu, Element? element)
+    /// <summary>
+    /// Adds the entries for spelling, links, the clipboard, tables and the selection to the context
+    /// menu.
+    /// </summary>
+    /// <param name="menu">The menu, which is empty at the start.</param>
+    /// <param name="element">The element under the mouse or beside the caret, or null.</param>
+    /// <returns>The misspelled word that the entries belong to, or null.</returns>
+    protected override async Task<string?> FillMenu(MenuBuilder menu, Element? element)
     {
         var word = await AddSpellingEntries(menu);
         menu.StartGroup();

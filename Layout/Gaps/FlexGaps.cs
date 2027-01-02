@@ -149,7 +149,7 @@ internal sealed class FlexGaps : GapGeometry
         var firstGap = 0;
         for (var i = 0; i < _gapCounts.Length; i++)
         {
-            if (i != line.Index && i > line.Index == _isWrapReversed)
+            if (i != line.Index && (i > line.Index) == _isWrapReversed)
             {
                 firstGap += _gapCounts[i];
             }

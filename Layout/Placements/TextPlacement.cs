@@ -114,8 +114,9 @@ public sealed class TextPlacement : Placement
 
     private GlyphList CreateGlyphs()
     {
-        return new GlyphList(_shape is null
+        var glyphs = _shape is null
             ? []
-            : GlyphList.Create(_shape, _origin, _characters.Start, _lineUnits));
+            : GlyphList.Create(_shape, _origin, _characters.Start, _lineUnits);
+        return new GlyphList(glyphs);
     }
 }

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Immutable;
 using System.IO;
+using System.Linq;
 using System.Text;
 using HyperText.Fuzzer;
 using Xunit;
@@ -26,8 +27,7 @@ public sealed class BenchmarkToolTests : IDisposable
         File.WriteAllText(Path.Combine(_directory, "a.html"), Markup);
         File.WriteAllText(Path.Combine(_directory, "b.html"), "<p>short");
         File.WriteAllText(Path.Combine(_directory, "c.eml"), "Subject: x\r\nContent-Type: text/plain\r\n\r\nNot HTML");
-        var options = new BenchmarkOptions([_directory], 10, TimeSpan.Zero);
-        Assert.Equal(ExitCode.Success, new BenchmarkTool(_output, _errors).Run(options));
+        Assert.Equal(ExitCode.Success, Measure("trees"));
         var output = _output.ToString();
         Assert.Contains("2 messages, ", output);
         Assert.Contains($"1 messages, {Markup.Length} characters, 12 nodes", output);
@@ -38,18 +38,24 @@ public sealed class BenchmarkToolTests : IDisposable
 
     // The second message does not have enough text for typing.
     [Theory]
-    [InlineData(BenchmarkKind.Pages, "2 messages, ", "change of styles ", " elements share a style on average.")]
-    [InlineData(BenchmarkKind.Typing, "1 messages, ", "key press ", "undo of paste ")]
-    internal void EveryStageIsReported(BenchmarkKind kind, string count, string firstStage, string lastStage)
+    [InlineData("pages", "2 messages, ", "change of styles ", " elements share a style on average.")]
+    [InlineData("typing", "1 messages, ", "key press ", "undo of paste ")]
+    public void EveryStageIsReported(string kind, string count, string firstStage, string lastStage)
     {
         File.WriteAllText(Path.Combine(_directory, "a.html"), "<!DOCTYPE html><style>p { color: red }</style><p>one <b>two</b><p>a longer text for the caret");
         File.WriteAllText(Path.Combine(_directory, "b.html"), "<p>short");
-        var options = new BenchmarkOptions([_directory], 10, TimeSpan.Zero, kind);
-        Assert.Equal(ExitCode.Success, new BenchmarkTool(_output, _errors).Run(options));
+        Assert.Equal(ExitCode.Success, Measure(kind));
         var output = _output.ToString();
         Assert.StartsWith(count, output);
         Assert.Contains(firstStage, output);
         Assert.Contains(lastStage, output);
+    }
+
+    [Fact]
+    public void MissingFilesAreReported()
+    {
+        Assert.Equal(ExitCode.InvalidArguments, Measure("typing"));
+        Assert.Contains("do not contain any", _errors.ToString());
     }
 
     [Fact]
@@ -87,7 +93,7 @@ public sealed class BenchmarkToolTests : IDisposable
     public void InvalidArgumentsShowTheUsage()
     {
         Assert.Equal(ExitCode.InvalidArguments, Run());
-        Assert.Contains(BenchmarkOptions.Usage, _errors.ToString());
+        Assert.Contains(HtmlBenchmarks.Description.Usage, _errors.ToString());
     }
 
     [Fact]
@@ -109,8 +115,20 @@ public sealed class BenchmarkToolTests : IDisposable
         Directory.Delete(_directory, true);
     }
 
+    // Each operation only runs as often as necessary.
+    private ExitCode Measure(string kind)
+    {
+        var benchmark = HtmlBenchmarks.Description.Benchmarks.Single(benchmark => benchmark.Name == kind);
+        return CreateTool().Run(new BenchmarkOptions([_directory], 10, TimeSpan.Zero, benchmark));
+    }
+
     private ExitCode Run(params string[] arguments)
     {
-        return new BenchmarkTool(_output, _errors).Run(arguments);
+        return CreateTool().Run(arguments);
+    }
+
+    private BenchmarkTool CreateTool()
+    {
+        return new BenchmarkTool(_output, _errors, HtmlBenchmarks.Description);
     }
 }

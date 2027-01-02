@@ -19,7 +19,7 @@ internal sealed class DisplayListMeasurer
     public static PaintRect Measure(DisplayList list)
     {
         var measurer = new DisplayListMeasurer();
-        foreach (var step in list.Steps)
+        foreach (var step in list.Entries)
         {
             measurer.Add(step);
         }
@@ -33,6 +33,9 @@ internal sealed class DisplayListMeasurer
         {
             case DrawingStep drawing:
                 _state.Add(drawing.Bounds);
+                break;
+            case StoredStep stored:
+                _state.Add(stored.Bounds);
                 break;
             case TransformStep transform:
                 _state.Matrix = transform.Matrix * _state.Matrix;

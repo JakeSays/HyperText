@@ -41,7 +41,6 @@ namespace HyperText.Parsing;
 // depend on the markup.
 internal sealed partial class HtmlTreeBuilder
 {
-    private readonly HtmlTokenizer _tokenizer;
     private readonly HtmlParserOptions _options;
     private readonly Document _document;
     private readonly HtmlTagTokenFactory _tagTokens;
@@ -61,7 +60,12 @@ internal sealed partial class HtmlTreeBuilder
     // The text that the mode InTableText collects.
     private readonly CharacterBuffer _pendingTableText = new();
 
+    private HtmlTokenizer _tokenizer;
+
     private HtmlInsertionMode _insertionMode = HtmlInsertionMode.Initial;
+
+    // The mode at the start of a fragment, which depends on the context element
+    private readonly HtmlInsertionMode _firstInsertionMode;
 
     // The mode to return to after Text or InTableText.
     private HtmlInsertionMode _originalInsertionMode = HtmlInsertionMode.Initial;
@@ -75,6 +79,20 @@ internal sealed partial class HtmlTreeBuilder
     public int NodeCount => _site.NodeCount;
 
     public int OpenElementCount => _openElements.Count;
+
+    // Whether nothing in a fragment is open, so that its next part does not depend on the previous
+    // ones.
+    public bool IsAtRoot => _openElements.IsAtRoot && _activeFormattingElements.Count == 0 && _insertionMode == _firstInsertionMode;
+
+    // The newest element of the tree, or null if the last one did not get into the tree
+    public Element? LastElement => _site.LastElement is { Parent: not null } element
+        ? element
+        : null;
+
+    // The innermost element that is open. At the root of a fragment, this is null.
+    public Element? CurrentElement => _openElements.Count == 0
+        ? null
+        : _openElements.Current.Node as Element;
 
     private bool IsParsingFragment => _contextElement is not null;
 
@@ -124,6 +142,7 @@ internal sealed partial class HtmlTreeBuilder
         }
 
         ResetInsertionMode();
+        _firstInsertionMode = _insertionMode;
         _tokenizer.State = GetInitialState(contextElement);
         UpdateTokenizer();
     }
@@ -160,6 +179,20 @@ internal sealed partial class HtmlTreeBuilder
                 break;
             default:
                 throw new UnreachableException();
+        }
+
+        UpdateTokenizer();
+    }
+
+    // Continues with another text, as if it followed the previous one. The state is that of the
+    // previous tokenizer directly before its end.
+    public void Continue(HtmlTokenizer tokenizer, HtmlTokenizerState state)
+    {
+        _tokenizer = tokenizer;
+        if (state is not HtmlTokenizerState.Data)
+        {
+            // The markup does not contain a start tag for the context element of a fragment.
+            tokenizer.ContinueElement(state, CurrentElement?.Name.LocalName ?? "");
         }
 
         UpdateTokenizer();

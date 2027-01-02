@@ -119,6 +119,16 @@ public abstract partial class Node : EventTarget
         set => NodeValue = value;
     }
 
+    /// <summary>
+    /// Any object that an application connects with the node, such as the part of a source that
+    /// the node comes from.
+    /// </summary>
+    /// <remarks>
+    /// The library does not use the value, and setting it is not a change of the document. Markup
+    /// does not contain it, and a copy of the node starts with null.
+    /// </remarks>
+    public object? UserData { get; set; }
+
     internal NodeRenderingData? RenderingData { get; set; }
 
     private protected Node(NodeKind kind, Document? document)

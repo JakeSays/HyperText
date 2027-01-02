@@ -1,4 +1,6 @@
+using HyperText.Dom;
 using HyperText.Editing.Commands;
+using HyperText.Editing.Paragraphs;
 using Xunit;
 
 namespace HyperText.Editing.Tests;
@@ -51,6 +53,30 @@ public sealed class LineTests
     public void AddsBlock(string markup, string expected)
     {
         EditedMessage.Check(markup, expected, EditCommands.InsertParagraph);
+    }
+
+    // An application can choose the element for new lines.
+    [Theory]
+    [InlineData("a[]b", "a<p>[]b</p>")]
+    [InlineData("<hr>[]<br><hr>", "<hr><br><p>[]<br></p><hr>")]
+    [InlineData("<h1>ab[]</h1>", "<h1>ab</h1><p>[]<br></p>")]
+    [InlineData("<ul><li>[]<br></li></ul>", "<p>[]<br></p>")]
+    public void NewLineHasChosenElement(string markup, string expected)
+    {
+        using var message = new EditedMessage(markup);
+        message.Options.LineTag = HtmlTag.P;
+        message.Check(expected, EditCommands.InsertParagraph);
+    }
+
+    [Theory]
+    [InlineData("<h1>a[]b</h1>", "<p>a[]b</p>")]
+    [InlineData("<pre>a[]b</pre>", "<p>a[]b</p>")]
+    [InlineData("<ul><li><h1>a[]b</h1></li></ul>", "<ul><li>a[]b</li></ul>")]
+    public void NormalTextHasChosenElement(string markup, string expected)
+    {
+        using var message = new EditedMessage(markup);
+        message.Options.LineTag = HtmlTag.P;
+        message.Check(expected, EditCommands.SetParagraphStyle(ParagraphStyle.Normal));
     }
 
     [Theory]

@@ -169,7 +169,7 @@ internal sealed class LineCaretFinder
         var lineItem = fragment.Lines[found.Line];
         var item = fragment.Lines[found.Index];
         var isRightToLeft = item.IsRightToLeft;
-        var isAtLeft = character <= found.Characters.Start != isRightToLeft;
+        var isAtLeft = (character <= found.Characters.Start) != isRightToLeft;
         var isAtSide = character <= found.Characters.Start || character >= found.Characters.End;
         if (isAtSide && !item.IsLineBreak)
         {

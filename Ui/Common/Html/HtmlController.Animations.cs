@@ -7,7 +7,7 @@ using HyperText.Ui.Common.Hosting;
 namespace HyperText.Ui.Common.Html;
 
 // Animated images, and the animations of style sheets
-internal abstract partial class HtmlController
+public abstract partial class HtmlController
 {
     // A layout that needs more than about half of the time between two pictures of a usual screen
     // is slow.
@@ -29,7 +29,7 @@ internal abstract partial class HtmlController
     // Whether the control was hidden when it was drawn the last time.
     private bool _isDrawnHidden;
 
-    public bool PlayAnimations
+    internal bool PlayAnimations
     {
         get;
         set
@@ -42,7 +42,7 @@ internal abstract partial class HtmlController
         }
     } = true;
 
-    public int? AnimationLoopCount
+    internal int? AnimationLoopCount
     {
         get;
         set

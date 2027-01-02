@@ -69,7 +69,7 @@ internal sealed class DateView
 
     private void ProcessKey(KeyEventArgs e)
     {
-        var input = ToolkitConverter.Convert(e);
+        var input = KeyConverter.Convert(e);
         if (_popup.ProcessKey(input.Key, e.Source is Button))
         {
             e.Handled = true;

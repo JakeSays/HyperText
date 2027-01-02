@@ -134,7 +134,7 @@ internal abstract partial class PageVisitor
                     // current elements.
                     var decoratingBoxes = _decoratingBoxes;
                     _decoratingBoxes = CreateDecoratingBoxes();
-                    VisitChild(item.Box!, offset + item.Rect.Offset, phase);
+                    VisitChild(item.Box!, offset + item.Rect.Offset, phase, false);
                     _decoratingBoxes = decoratingBoxes;
                     if (phase is PaintPhase.Foreground && !IsTextMask && item.Node is LayoutBlock { IsCombinedText: true })
                     {

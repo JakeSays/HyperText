@@ -153,6 +153,14 @@ public sealed partial class HtmlTokenizer
         _findsTextElements = findsTextElements;
     }
 
+    // For a text that continues another one, which ended inside an element such as "title".
+    internal void ContinueElement(HtmlTokenizerState state, string elementName)
+    {
+        State = state;
+        _appropriateEndTagName.Clear();
+        _appropriateEndTagName.Append(elementName);
+    }
+
     /// <summary>
     /// Reads the next token. At the end of the text, the kind is
     /// <see cref="HtmlTokenKind.EndOfFile" />, also for every further call.

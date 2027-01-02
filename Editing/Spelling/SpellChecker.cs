@@ -7,11 +7,18 @@ using HyperText.Layout.Positions;
 
 namespace HyperText.Editing.Spelling;
 
-// Decides whether words are correct. If there are several languages, one of them is enough.
-internal sealed class SpellChecker
+/// <summary>
+/// Finds misspelled words in texts. If there are several languages, a word only has to be correct
+/// in one of them.
+/// </summary>
+/// <remarks>
+/// Only one thread at a time can use an instance, except for <see cref="FindSuggestions" /> and
+/// <see cref="AddToDictionary" />, which another thread can call at the same time.
+/// </remarks>
+public sealed class SpellChecker
 {
     // A long message has about 20,000 different words at most.
-    public const int DefaultMaximumWordCount = 100_000;
+    internal const int DefaultMaximumWordCount = 100_000;
 
     private const char Apostrophe = '\'';
     private const char CurlyApostrophe = '’';
@@ -30,10 +37,26 @@ internal sealed class SpellChecker
     // The state of the words of the user that the results belong to
     private int _personalWordCount;
 
-    // Changes whenever words can have become correct.
+    /// <summary>
+    /// Whether <see cref="AddToDictionary" /> is possible, because there is a file for the words of
+    /// the user.
+    /// </summary>
+    public bool HasPersonalDictionary => _personalWords is not null;
+
+    /// <summary>
+    /// A number that changes whenever words can have become correct. Code that keeps the results
+    /// for a text can compare it.
+    /// </summary>
     public int Version => _ignoredWords.Count + (_personalWords?.WordCount ?? 0);
 
-    public SpellChecker(
+    /// <summary>
+    /// Happens when <see cref="Version" /> has changed: after <see cref="Ignore" />, and after any
+    /// object with the same file has added a word. In the second case, the event comes from the
+    /// thread that has added the word.
+    /// </summary>
+    public event EventHandler? VersionChanged;
+
+    internal SpellChecker(
         ImmutableArray<SpellingDictionary> dictionaries,
         PersonalDictionary? personalWords,
         int maximumWordCount = DefaultMaximumWordCount)
@@ -41,10 +64,29 @@ internal sealed class SpellChecker
         _dictionaries = dictionaries;
         _personalWords = personalWords;
         _maximumWordCount = maximumWordCount;
+        personalWords?.AddChecker(this);
     }
 
-    // Loads the dictionaries of some languages. If the host does not choose any, the language of
-    // the system counts. The result is null if all of them lack a dictionary.
+    /// <summary>
+    /// Loads the dictionaries of some languages. This needs some time, so call it in the
+    /// background.
+    /// </summary>
+    /// <param name="languages">
+    /// The languages, for example "en-US". If the list is empty, the language of the system counts.
+    /// </param>
+    /// <param name="folders">
+    /// The folders with the dictionaries of the application. They contain pairs of files with the
+    /// extensions <c>.aff</c> and <c>.dic</c>. English is a part of the library.
+    /// </param>
+    /// <param name="personalPath">
+    /// The file with the words of the user, or null. <see cref="AddToDictionary" /> creates it.
+    /// </param>
+    /// <param name="maximumWordCount">
+    /// How many different words the object remembers. Beyond this number, it starts again.
+    /// </param>
+    /// <returns>
+    /// The spelling checker, or null if none of the languages has a dictionary.
+    /// </returns>
     public static SpellChecker? Create(
         ImmutableArray<string> languages,
         ImmutableArray<string> folders,
@@ -77,7 +119,9 @@ internal sealed class SpellChecker
         return new SpellChecker(dictionaries.DrainToImmutable(), personalWords, maximumWordCount);
     }
 
-    // The places of all misspelled words in a text
+    /// <summary>Finds all misspelled words in a text.</summary>
+    /// <param name="text">The text, for example a paragraph.</param>
+    /// <returns>The places of the words.</returns>
     public List<TextRange> FindErrors(string text)
     {
         var errors = new List<TextRange>();
@@ -92,22 +136,36 @@ internal sealed class SpellChecker
         return errors;
     }
 
-    // Does not mark a word anymore in this message.
+    /// <summary>Treats a word as correct from now on, but only in this object.</summary>
+    /// <param name="word">The word.</param>
     public void Ignore(string word)
     {
-        _ignoredWords.Add(word);
-        _results.Clear();
+        if (_ignoredWords.Add(word))
+        {
+            _results.Clear();
+            ReportNewVersion();
+        }
     }
 
-    // Adds a word for all messages. The caller can do this in the background.
+    /// <summary>
+    /// Adds a word to the file with the words of the user. All objects with the same file treat it
+    /// as correct then. This only has an effect if the object has such a file.
+    /// </summary>
+    /// <param name="word">The word.</param>
     public void AddToDictionary(string word)
     {
         _personalWords?.Add(word);
     }
 
-    // The most likely words for a misspelled one. This can last some time, so the caller should do
-    // it in the background.
-    public List<string> Suggest(string word, int maximumCount, CancellationToken cancellationToken)
+    /// <summary>
+    /// Finds the words that the user probably meant. This needs some time, so call it in the
+    /// background.
+    /// </summary>
+    /// <param name="word">The misspelled word.</param>
+    /// <param name="maximumCount">The largest number of results.</param>
+    /// <param name="cancellationToken">Stops the search.</param>
+    /// <returns>The words. The most likely one is the first.</returns>
+    public List<string> FindSuggestions(string word, int maximumCount, CancellationToken cancellationToken)
     {
         var suggestions = new List<Suggestion>();
         var script = SpellingDictionary.FindScript(word);
@@ -133,6 +191,11 @@ internal sealed class SpellChecker
         }
 
         return words;
+    }
+
+    internal void ReportNewVersion()
+    {
+        VersionChanged?.Invoke(this, EventArgs.Empty);
     }
 
     // A compound word such as "well-known" only needs correct parts.

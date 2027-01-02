@@ -386,9 +386,10 @@ internal sealed class PatternTranslator
         }
         else
         {
-            _output.Append(removed.Contains('i')
+            var groupStart = removed.Contains('i')
                 ? "(?-i:"
-                : "(?:");
+                : "(?:";
+            _output.Append(groupStart);
         }
 
         return true;

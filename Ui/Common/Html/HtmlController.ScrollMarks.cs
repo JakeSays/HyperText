@@ -16,7 +16,7 @@ namespace HyperText.Ui.Common.Html;
 
 // The scroll buttons and scroll marks that a style sheet defines for boxes in the message, or for
 // the message itself
-internal abstract partial class HtmlController
+public abstract partial class HtmlController
 {
     // The button or mark that the user presses. Moving away before the release cancels the
     // activation.

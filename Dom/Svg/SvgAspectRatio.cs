@@ -82,11 +82,12 @@ public readonly struct SvgAspectRatio : IEquatable<SvgAspectRatio>
             return null;
         }
 
-        return words is [_] or [_, ContainKeyword]
-            ? new SvgAspectRatio(alignment)
-            : words is [_, CoverKeyword]
-                ? new SvgAspectRatio(alignment, SvgScaling.Cover)
-                : null;
+        return words switch
+        {
+            [_] or [_, ContainKeyword] => new SvgAspectRatio(alignment),
+            [_, CoverKeyword] => new SvgAspectRatio(alignment, SvgScaling.Cover),
+            _ => null,
+        };
     }
 
     /// <summary>Compares the place and the size.</summary>

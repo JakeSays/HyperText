@@ -8,13 +8,13 @@ using HyperText.Ui.Common.Transfer;
 namespace HyperText.Ui.Common.Html;
 
 // The context menu
-internal abstract partial class HtmlController
+public abstract partial class HtmlController
 {
-    public MenuLabels MenuLabels { get; } = new();
+    internal MenuLabels MenuLabels { get; } = new();
 
     // The user opens the context menu. The point is the place of the mouse, or null for the menu
     // key, which works at the caret.
-    public async Task OpenMenu(ViewPoint? mousePoint)
+    internal async Task OpenMenu(ViewPoint? mousePoint)
     {
         ShowChanges();
         var point = mousePoint ?? FindMenuPoint();
@@ -54,8 +54,11 @@ internal abstract partial class HtmlController
     {
     }
 
-    // Adds the entries. The result is the misspelled word that they belong to, or null.
-    private protected virtual Task<string?> FillMenu(MenuBuilder menu, Element? element)
+    /// <summary>Adds the entries to the context menu before the user sees it.</summary>
+    /// <param name="menu">The menu, which is empty at the start.</param>
+    /// <param name="element">The element under the mouse or beside the caret, or null.</param>
+    /// <returns>The misspelled word that the entries belong to, or null.</returns>
+    protected virtual Task<string?> FillMenu(MenuBuilder menu, Element? element)
     {
         AddLinkEntries(menu, element);
         menu.StartGroup();
@@ -64,7 +67,13 @@ internal abstract partial class HtmlController
         return Task.FromResult<string?>(null);
     }
 
-    private protected void AddLinkEntries(MenuBuilder menu, Element? element)
+    /// <summary>
+    /// Adds the entries for opening and copying a link. If the element is not inside a link,
+    /// nothing happens.
+    /// </summary>
+    /// <param name="menu">The menu.</param>
+    /// <param name="element">The element under the mouse or beside the caret, or null.</param>
+    protected void AddLinkEntries(MenuBuilder menu, Element? element)
     {
         if (element is null || FindLink(element) is not { } link)
         {

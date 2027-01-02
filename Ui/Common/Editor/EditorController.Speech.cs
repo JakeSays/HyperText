@@ -12,11 +12,11 @@ namespace HyperText.Ui.Common.Editor;
 
 // Passes the text at the caret to a screen reader. Avalonia cannot pass on the caret itself. A
 // screen reader repeats typed letters on its own.
-internal partial class EditorController
+public partial class EditorController
 {
-    public override bool IsEditable => true;
+    internal override bool IsEditable => true;
 
-    public override void ReplaceText(string text)
+    internal override void ReplaceText(string text)
     {
         SelectAll();
         Execute(EditCommands.InsertText(text));

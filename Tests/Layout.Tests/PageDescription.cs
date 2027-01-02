@@ -12,6 +12,9 @@ namespace HyperText.Layout.Tests;
 // descriptions.
 internal sealed class PageDescription
 {
+    // So small that usual pages consist of many sections
+    private const int SectionSize = 8;
+
     private readonly Dictionary<Node, int> _numbers = [];
 
     public List<string> Lines { get; } = [];
@@ -26,9 +29,26 @@ internal sealed class PageDescription
 
         AddNode(tree.Root, 0);
         AddBox(page, default, 0);
-        foreach (var part in PageText.Create(tree, page).Parts)
+        AddText(PageText.Create(tree, page, maximumSectionSize: SectionSize), tree.Document);
+    }
+
+    // The index has to be the same, no matter how it is divided.
+    private void AddText(PageText text, Document document)
+    {
+        foreach (var part in text.Parts)
         {
-            Lines.Add(string.Create(CultureInfo.InvariantCulture, $"part {Describe(part.Node)} {part.Length}"));
+            Lines.Add(string.Create(CultureInfo.InvariantCulture, $"part {Describe(part.Node)} {part.Length} {part.NodeEnd} {part.Box.GetType().Name}"));
+        }
+
+        foreach (var node in document.DocumentElement!.Descendants)
+        {
+            var range = text.FindParts(node);
+            var box = text.FindBox(node);
+            var position = text.FindPosition(DomPosition.Create(node, 0));
+            var letter = text.FindLetter(node);
+            Lines.Add(string.Create(
+                CultureInfo.InvariantCulture,
+                $"text {Describe(node)} {range.Start}-{range.End} {box?.GetType().Name} {position?.Part} {position?.Offset} {letter?.Length}"));
         }
     }
 

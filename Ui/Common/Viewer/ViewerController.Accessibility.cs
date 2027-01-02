@@ -10,7 +10,7 @@ namespace HyperText.Ui.Common.Viewer;
 // Working with form fields through a screen reader. The keyboard focus stays where it is.
 internal sealed partial class ViewerController
 {
-    public override void ChangeFieldValue(Element field, string value)
+    internal override void ChangeFieldValue(Element field, string value)
     {
         if (!CanUseField(field))
         {
@@ -51,7 +51,7 @@ internal sealed partial class ViewerController
         }
     }
 
-    public override void ChooseOption(OptionElement option, OptionAction action)
+    internal override void ChooseOption(OptionElement option, OptionAction action)
     {
         if (option.IsActuallyDisabled || option.FindSelect() is not { } select || !CanUseField(select))
         {
@@ -72,13 +72,13 @@ internal sealed partial class ViewerController
         }
     }
 
-    public override bool IsListOpen(Element list)
+    internal override bool IsListOpen(Element list)
     {
         return _listPopup is not null && CurrentField == list;
     }
 
     // The keys belong to the field with the focus, so the list needs it.
-    public override void ToggleList(Element list)
+    internal override void ToggleList(Element list)
     {
         if (list is not SelectElement select || !CanUseField(select))
         {

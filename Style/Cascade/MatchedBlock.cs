@@ -73,7 +73,7 @@ internal readonly struct MatchedBlock : IEquatable<MatchedBlock>
         if (Origin != other.Origin)
         {
             // The method "CompareTo" of an enum would create objects.
-            return Origin > other.Origin == isImportant
+            return (Origin > other.Origin) == isImportant
                 ? -1
                 : 1;
         }

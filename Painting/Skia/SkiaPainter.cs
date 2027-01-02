@@ -84,7 +84,7 @@ internal sealed class SkiaPainter : IDisposable
 
     private void DrawSteps(DisplayList list)
     {
-        var steps = list.Steps;
+        var steps = list.Entries;
         var i = 0;
         while (i < steps.Length)
         {
@@ -110,6 +110,16 @@ internal sealed class SkiaPainter : IDisposable
                 if (!_canvas.QuickReject(drawing.Bounds.ToSkia()))
                 {
                     DrawShape(drawing);
+                }
+
+                break;
+            case StoredStep stored:
+                if (!_canvas.QuickReject(stored.Bounds.ToSkia()))
+                {
+                    _canvas.Save();
+                    _canvas.Translate(stored.Translation.X, stored.Translation.Y);
+                    DrawSteps(stored.List);
+                    _canvas.Restore();
                 }
 
                 break;

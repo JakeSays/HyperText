@@ -4,9 +4,9 @@ using HyperText.Editing.Commands;
 namespace HyperText.Ui.Common.Editor;
 
 // Exchanging the text that the user has searched
-internal partial class EditorController
+public partial class EditorController
 {
-    public bool ReplaceMatch(string text)
+    internal bool ReplaceMatch(string text)
     {
         ArgumentNullException.ThrowIfNull(text);
         if (FindCurrentPlace() is not { } place || !Execute(new ReplaceCommand([place], text, false)))
@@ -18,7 +18,7 @@ internal partial class EditorController
         return true;
     }
 
-    public int ReplaceAllMatches(string text)
+    internal int ReplaceAllMatches(string text)
     {
         ArgumentNullException.ThrowIfNull(text);
         var places = FindMatchPlaces();

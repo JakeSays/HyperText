@@ -113,9 +113,10 @@ internal sealed class SheetChangeValidator
         var text = ChooseText(Rules);
         var rule = container.InsertRule(index, text);
         var isWrong = rule is not null && (container.Rules.Length != count + 1 || container.Rules[index] != rule);
-        return new Outcome($"insert \"{text}\" at {index}", rule is not null, isWrong
+        var problem = isWrong
             ? "The new rule is at another place."
-            : null);
+            : null;
+        return new Outcome($"insert \"{text}\" at {index}", rule is not null, problem);
     }
 
     private Outcome RemoveRule(RuleContainer container)
@@ -129,9 +130,10 @@ internal sealed class SheetChangeValidator
         var rule = container.Rules[index];
         var isRemoved = container.RemoveRule(rule);
         var isWrong = isRemoved && (container.Rules.Contains(rule) || rule.Parent is not null);
-        return new Outcome($"remove \"{rule}\"", isRemoved, isWrong
+        var problem = isWrong
             ? "The rule is still there."
-            : null);
+            : null;
+        return new Outcome($"remove \"{rule}\"", isRemoved, problem);
     }
 
     private Outcome SetPrelude(RuleContainer container)
@@ -154,7 +156,10 @@ internal sealed class SheetChangeValidator
 
         var (name, value) = ChooseDeclaration();
         var isImportant = _random.Next(4) == 0;
-        var description = $"set {name} to \"{value}\" ({(isImportant ? "important" : "normal")})";
+        var priority = isImportant
+            ? "important"
+            : "normal";
+        var description = $"set {name} to \"{value}\" ({priority})";
         if (!style.SetValue(name, value, isImportant))
         {
             return new Outcome(description, false, null);
@@ -168,9 +173,10 @@ internal sealed class SheetChangeValidator
             : null;
         var actual = style.FindValue(name);
         var isWrong = _checksValues && expected is not null && (actual is null || RemoveSpace(actual) != RemoveSpace(expected));
-        return new Outcome(description, true, isWrong
+        var problem = isWrong
             ? $"The value is \"{actual}\" instead of \"{expected}\"."
-            : null);
+            : null;
+        return new Outcome(description, true, problem);
     }
 
     // White space at the end of an open block disappears.
@@ -220,9 +226,10 @@ internal sealed class SheetChangeValidator
         }
 
         var removed = CountParts(name);
-        return new Outcome(description, true, before.Count - after.Count > removed
+        var problem = before.Count - after.Count > removed
             ? $"{before.Count - after.Count} properties are missing instead of {removed}."
-            : null);
+            : null;
+        return new Outcome(description, true, problem);
     }
 
     private static int CountParts(string name)

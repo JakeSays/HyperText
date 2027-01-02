@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using HyperText.Css;
 using HyperText.Dom;
@@ -19,6 +20,7 @@ internal sealed class ContentTree
     // Texts and pictures that a person cannot see, although they have a normal style, for example
     // because they are cut off. This needs the layout, so the caller has to find them.
     private readonly HashSet<Node> _hiddenNodes;
+    private readonly Predicate<Element>? _isObject;
     private int _depth;
     private long _depthChangeCount;
 
@@ -47,22 +49,25 @@ internal sealed class ContentTree
 
     public StyleEnvironment Environment => _styles.Environment;
 
-    public ContentTree(StyleEngine styles, Element root)
-        : this(styles, root, [])
+    // The function finds elements that count as a single character or as a single block, apart from
+    // those of HTML.
+    public ContentTree(StyleEngine styles, Element root, Predicate<Element>? isObject = null)
+        : this(styles, root, isObject, [])
     {
     }
 
-    private ContentTree(StyleEngine styles, Element root, HashSet<Node> hiddenNodes)
+    private ContentTree(StyleEngine styles, Element root, Predicate<Element>? isObject, HashSet<Node> hiddenNodes)
     {
         _styles = styles;
         Root = root;
+        _isObject = isObject;
         _hiddenNodes = hiddenNodes;
     }
 
     // The same tree, in which some nodes count as hidden
     public ContentTree HideNodes(HashSet<Node> hiddenNodes)
     {
-        return new ContentTree(_styles, Root, hiddenNodes);
+        return new ContentTree(_styles, Root, _isObject, hiddenNodes);
     }
 
     public ComputedStyle GetStyle(Element element)
@@ -247,8 +252,13 @@ internal sealed class ContentTree
     }
 
     // The user cannot place the caret into these elements.
-    private static bool IsSymbol(Element element)
+    private bool IsSymbol(Element element)
     {
+        if (_isObject?.Invoke(element) is true)
+        {
+            return true;
+        }
+
         switch (element)
         {
             case ImageElement:

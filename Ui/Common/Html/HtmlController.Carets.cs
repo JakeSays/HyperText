@@ -14,7 +14,7 @@ using HyperText.Ui.Common.Input;
 namespace HyperText.Ui.Common.Html;
 
 // The end of the selection that the keyboard moves. The editor also displays a caret there.
-internal abstract partial class HtmlController
+public abstract partial class HtmlController
 {
     // The distance between a place that the user should see and the edge of the visible part
     private const double UsualMargin = 8;

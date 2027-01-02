@@ -206,6 +206,10 @@ internal sealed class LayoutTree
     // The boxes whose scroll bars have appeared or disappeared during the layout
     public HashSet<LayoutBox> ChangedScrollbarBoxes { get; } = [];
 
+    // The boxes that can keep the lines for an earlier width. This is empty unless the user changes
+    // the width of the window.
+    public DistantBoxes DistantBoxes { get; } = new();
+
     // What the mouse does with one of the scroll bars, or null
     public ScrollbarPointer? ScrollbarPointer { get; set; }
 
@@ -323,15 +327,12 @@ internal sealed class LayoutTree
         // The scroll bars that appeared during the last layout had an influence on the widths
         // around them. If anything is different now, these boxes start again, because an updated
         // page has to look like a new one.
-        if (_isOutdated || windowSize != WindowSize || MovedAnchorBoxes.Count > 0)
+        if (_isOutdated || windowSize != WindowSize || MovedAnchorBoxes.Count > 0 || DistantBoxes.AreOutdated)
         {
-            foreach (var box in ChangedScrollbarBoxes)
-            {
-                box.ResetScrollbars();
-            }
-
-            ChangedScrollbarBoxes.Clear();
+            ChangedScrollbarBoxes.RemoveWhere(ResetScrollbars);
         }
+
+        DistantBoxes.StartLayout();
 
         foreach (var box in MovedAnchorBoxes)
         {
@@ -485,6 +486,18 @@ internal sealed class LayoutTree
         }
 
         return Layout(box, size);
+    }
+
+    // Returns false if the box keeps its last layout together with the scroll bars.
+    private bool ResetScrollbars(LayoutBox box)
+    {
+        if (DistantBoxes.ContainsAncestor(box))
+        {
+            return false;
+        }
+
+        box.ResetScrollbars();
+        return true;
     }
 
     // An image gets new boxes for its HTML after each layout of the page.

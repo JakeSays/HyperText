@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using HyperText.Dom.Elements;
 
@@ -236,6 +237,18 @@ public sealed partial class Document : ContainerNode
         return CreateElement(name);
     }
 
+    /// <summary>Creates an HTML element with attributes that is not in the tree yet.</summary>
+    /// <param name="tag">Any value except <see cref="HtmlTag.Unknown" />.</param>
+    /// <param name="attributes">
+    /// The attributes. If a name occurs several times, only the first attribute counts, as in
+    /// markup.
+    /// </param>
+    /// <returns>An element that lacks children.</returns>
+    public Element CreateElement(HtmlTag tag, params ReadOnlySpan<ElementAttribute> attributes)
+    {
+        return CreateElement(HtmlElementNames.GetElementName(tag), attributes);
+    }
+
     /// <summary>Creates an element that is not in the tree yet.</summary>
     /// <param name="localName">The name of the tag. An HTML document ignores its case.</param>
     /// <returns>
@@ -316,10 +329,26 @@ public sealed partial class Document : ContainerNode
     /// <returns>An element that lacks attributes and children.</returns>
     public Element CreateElement(ElementName name)
     {
-        var element = CreateElement(name, AttributeSet.Empty);
-        return UsesRegistries
-            ? element.CustomizeAtOnce()
-            : element;
+        return CreateCustomizedElement(name, AttributeSet.Empty);
+    }
+
+    /// <summary>
+    /// Creates an element with attributes that is not in the tree yet. This is faster than to add
+    /// the attributes one by one, and elements with equal attributes share the memory for them.
+    /// </summary>
+    /// <param name="name">
+    /// The name, as <see cref="GetElementName(MarkupNamespace, ReadOnlySpan{char})" /> returns it.
+    /// </param>
+    /// <param name="attributes">
+    /// The attributes. If a name occurs several times, only the first attribute counts, as in
+    /// markup.
+    /// </param>
+    /// <returns>An element that lacks children.</returns>
+    public Element CreateElement(ElementName name, params ReadOnlySpan<ElementAttribute> attributes)
+    {
+        return HasRepeatedNames(attributes)
+            ? CreateCustomizedElement(name, GetSharedAttributes(RemoveRepeatedNames(attributes)))
+            : CreateCustomizedElement(name, GetSharedAttributes(attributes));
     }
 
     /// <summary>Creates a text node that is not in the tree yet.</summary>
@@ -427,6 +456,52 @@ public sealed partial class Document : ContainerNode
     internal string GetSharedString(ReadOnlySpan<char> text)
     {
         return _strings.GetSharedString(text);
+    }
+
+    // Nearly all elements have a few attributes, for which a set would be slower.
+    private static bool HasRepeatedNames(ReadOnlySpan<ElementAttribute> attributes)
+    {
+        const int MaximumSimpleCount = 16;
+        if (attributes.Length > MaximumSimpleCount)
+        {
+            return RemoveRepeatedNames(attributes).Length < attributes.Length;
+        }
+
+        for (var i = 1; i < attributes.Length; i++)
+        {
+            for (var k = 0; k < i; k++)
+            {
+                if (attributes[i].Name.Equals(attributes[k].Name))
+                {
+                    return true;
+                }
+            }
+        }
+
+        return false;
+    }
+
+    private static ElementAttribute[] RemoveRepeatedNames(ReadOnlySpan<ElementAttribute> attributes)
+    {
+        var names = new HashSet<AttributeName>();
+        var result = new List<ElementAttribute>(attributes.Length);
+        foreach (var attribute in attributes)
+        {
+            if (names.Add(attribute.Name))
+            {
+                result.Add(attribute);
+            }
+        }
+
+        return [.. result];
+    }
+
+    private Element CreateCustomizedElement(ElementName name, AttributeSet attributes)
+    {
+        var element = CreateElement(name, attributes);
+        return UsesRegistries
+            ? element.CustomizeAtOnce()
+            : element;
     }
 
     private protected override Node CloneAlone(Document document)

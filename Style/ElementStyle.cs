@@ -1,6 +1,7 @@
 using System.Collections.Immutable;
 using HyperText.Css.Selectors;
 using HyperText.Dom;
+using HyperText.Style.Selectors;
 using HyperText.Style.Values;
 
 namespace HyperText.Style;
@@ -31,6 +32,10 @@ internal sealed class ElementStyle : NodeRenderingData
 
     // Whether a rule is for the scroll marks of the columns, so that the layout has to count them.
     public bool HasColumnMarks { get; }
+
+    // How the styles of the children depend on each other. This can contain too much, because
+    // nothing removes an old dependency before the element gets another style.
+    public SiblingDependencies ChildDependencies { get; set; }
 
     // The results of the layout. They disappear together with the style.
     public ElementLayoutData? LayoutData { get; set; }

@@ -143,6 +143,7 @@ internal sealed class StyleInvalidator : DocumentObserver
             }
         }
 
+        var hasElements = false;
         for (var node = first; node is not null; node = node.NextSibling)
         {
             if (IsStyleSheet(parent) || AffectsAll(node))
@@ -153,6 +154,7 @@ internal sealed class StyleInvalidator : DocumentObserver
 
             if (node is Element element)
             {
+                hasElements = true;
                 _roots.Add(element);
             }
 
@@ -163,6 +165,10 @@ internal sealed class StyleInvalidator : DocumentObserver
         }
 
         MarkForContent(parent);
+        if (hasElements)
+        {
+            MarkNeighbors(parent, first.PreviousSibling, last.NextSibling);
+        }
     }
 
     protected internal override void NotifyNodesRemoved(ContainerNode parent, ReadOnlySpan<Node> nodes, Node? previous, Node? next)
@@ -170,8 +176,10 @@ internal sealed class StyleInvalidator : DocumentObserver
         ElementStyle.InvalidateLayout(parent);
         InvalidateOperators(parent);
         _removedNodes.AddRange(nodes);
+        var hasElements = false;
         foreach (var node in nodes)
         {
+            hasElements |= node is Element;
             if (IsStyleSheet(parent) || AffectsAll(node))
             {
                 _engine.InvalidateSheets();
@@ -180,6 +188,53 @@ internal sealed class StyleInvalidator : DocumentObserver
         }
 
         MarkForContent(parent);
+        if (hasElements)
+        {
+            MarkNeighbors(parent, previous, next);
+        }
+    }
+
+    // Marks the elements that can look different because other ones are beside them now. The nodes
+    // are those before and after the change.
+    private void MarkNeighbors(ContainerNode parent, Node? previous, Node? next)
+    {
+        var dependencies = FindChildDependencies(parent);
+        if (dependencies is SiblingDependencies.None)
+        {
+            return;
+        }
+
+        if ((dependencies & (SiblingDependencies.Positions | SiblingDependencies.Siblings)) != 0)
+        {
+            Mark(parent);
+            return;
+        }
+
+        while (previous is not null and not Element)
+        {
+            previous = previous.PreviousSibling;
+        }
+
+        while (next is not null and not Element)
+        {
+            next = next.NextSibling;
+        }
+
+        // The other element was the first or the last one until now, or it has become this.
+        if (next is Element nextElement && (previous is null || dependencies.HasFlag(SiblingDependencies.Previous)))
+        {
+            _roots.Add(nextElement);
+        }
+
+        if (previous is Element previousElement && next is null && dependencies.HasFlag(SiblingDependencies.Ends))
+        {
+            _roots.Add(previousElement);
+        }
+    }
+
+    private static SiblingDependencies FindChildDependencies(ContainerNode? parent)
+    {
+        return SelectorMatcher.FindParentStyle(parent)?.ChildDependencies ?? SiblingDependencies.None;
     }
 
     // The space around an operator in a formula depends on whether other elements are before and
@@ -234,9 +289,15 @@ internal sealed class StyleInvalidator : DocumentObserver
         {
             _engine.InvalidateSheets();
         }
-        else if (node.Parent is not null && (HasFeature(SelectorFeatures.Content) || HasAutomaticDirection(node)))
+        else if (node.Parent is not null)
         {
-            MarkForContent(node.Parent);
+            // A selector such as ":empty" only distinguishes whether there is any text.
+            var previousLength = node.Data.Length - insertedLength + removedText.Length;
+            var changesContent = (node.Data.Length == 0) != (previousLength == 0) && HasFeature(SelectorFeatures.Content);
+            if (changesContent || HasAutomaticDirection(node))
+            {
+                MarkForContent(node.Parent);
+            }
         }
     }
 
@@ -317,13 +378,14 @@ internal sealed class StyleInvalidator : DocumentObserver
         {
             _roots.Add(ancestor);
         }
-        else if (HasFeature(SelectorFeatures.Siblings | SelectorFeatures.Content))
-        {
-            Mark(parent);
-        }
         else if (parent is ShadowRoot { Host: { } host })
         {
             _roots.Add(host);
+        }
+        else if (HasFeature(SelectorFeatures.Content) && parent is Element element)
+        {
+            // A selector such as ":empty + p" also affects the elements beside this one.
+            MarkForState(element);
         }
     }
 
@@ -331,17 +393,22 @@ internal sealed class StyleInvalidator : DocumentObserver
     // there are such selectors.
     public void MarkForState(Element element)
     {
+        var dependencies = FindChildDependencies(element.Parent);
         if (HasFeature(SelectorFeatures.Relatives))
         {
             _isAllMarked = true;
         }
-        else if (HasFeature(SelectorFeatures.Siblings) && element.Parent is not null)
+        else if (dependencies.HasFlag(SiblingDependencies.Siblings))
         {
-            Mark(element.Parent);
+            Mark(element.Parent!);
         }
         else
         {
             _roots.Add(element);
+            if (dependencies.HasFlag(SiblingDependencies.Previous) && element.NextElementSibling is { } next)
+            {
+                _roots.Add(next);
+            }
         }
     }
 

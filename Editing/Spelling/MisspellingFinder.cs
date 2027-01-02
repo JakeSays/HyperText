@@ -7,8 +7,8 @@ using HyperText.Editing.Content;
 namespace HyperText.Editing.Spelling;
 
 // Finds the misspelled words in the part of a message that the user has written. The object
-// remembers the results of all paragraphs, so a key press only leads to work for a single one of
-// them.
+// remembers the results of the last paragraphs, so a key press only leads to work for a single one
+// of them.
 internal sealed class MisspellingFinder
 {
     private readonly EditSession _session;
@@ -24,38 +24,31 @@ internal sealed class MisspellingFinder
         _checker = checker;
     }
 
-    // The positions in the result are only valid until the next change of the message.
-    public List<Misspelling> FindAll()
+    // The words in the paragraphs of some texts. The caller usually only needs those that the user
+    // can see. The positions in the result are only valid until the next change of the message.
+    public List<Misspelling> Find(List<Text> texts)
     {
         var previous = _version == _checker.Version
             ? _paragraphs
             : [];
         _version = _checker.Version;
-        _paragraphs = new Dictionary<Node, CheckedParagraph>(previous.Count);
+        _paragraphs = [];
         var misspellings = new List<Misspelling>();
-        var root = _session.Root;
-        var node = root.FirstChild;
-        while (node is not null)
+        var knownLeaves = new HashSet<Node>();
+        foreach (var text in texts)
         {
-            if (node is Element element && (IsExcluded(element) || _session.Tree.Classify(element) is ContentKind.Hidden))
+            if (string.IsNullOrWhiteSpace(text.Data) || knownLeaves.Contains(text) || IsInExcludedPart(text))
             {
-                node = element.GetNextSkippingChildren(root);
-                continue;
-            }
-
-            if (node is not Text text || string.IsNullOrWhiteSpace(text.Data))
-            {
-                node = node.GetNext(root);
                 continue;
             }
 
             var paragraph = _session.Paragraphs.Find(new DomPosition(text, 0));
             if (!paragraph.Leaves.Contains(text))
             {
-                node = text.GetNext(root);
                 continue;
             }
 
+            knownLeaves.UnionWith(paragraph.Leaves);
             var key = paragraph.Leaves[0];
             if (!previous.TryGetValue(key, out var result) || !result.IsValid(paragraph))
             {
@@ -64,10 +57,23 @@ internal sealed class MisspellingFinder
 
             _paragraphs[key] = result;
             misspellings.AddRange(result.Misspellings);
-            node = paragraph.Leaves[^1].GetNextSkippingChildren(root);
         }
 
         return misspellings;
+    }
+
+    // Whether nobody checks an element around a text, or whether it is hidden.
+    private bool IsInExcludedPart(Text text)
+    {
+        for (var element = text.ParentElement; element is not null && element != _session.Root; element = element.ParentElement)
+        {
+            if (IsExcluded(element) || _session.Tree.Classify(element) is ContentKind.Hidden)
+            {
+                return true;
+            }
+        }
+
+        return !_session.Root.Contains(text);
     }
 
     // Whether the user did not write a part of the document, or whether it does not consist of

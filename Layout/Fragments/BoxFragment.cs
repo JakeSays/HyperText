@@ -102,6 +102,20 @@ internal sealed class BoxFragment : Fragment
     // Which part of the box this is, or null if the box cannot break.
     public FragmentPart? Part { get; }
 
+    // What the painter keeps for the next page, or null. A box that changes gets a new fragment, so
+    // this stays valid as long as the fragment exists.
+    public object? StoredDrawing { get; set; }
+
+    // Whether it is known that the box does not contain anything that is drawn separately from the
+    // usual order.
+    public bool LacksLayers { get; set; }
+
+    // Whether it is known that the box does not contain SVG images.
+    public bool LacksDrawings { get; set; }
+
+    // The area of the content, from the corner of the box, or null if it is not known yet
+    public PaintRect? ContentArea { get; set; }
+
     // Whether anything is in the box. An empty cell is not a part of the alignment in its row.
     public bool HasContent => !Children.IsEmpty || !Lines.IsEmpty || !OutOfFlowBoxes.IsEmpty;
 

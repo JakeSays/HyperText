@@ -182,7 +182,7 @@ internal sealed class AreaScanner
             var isInShape = _isEvenOdd[i]
                 ? _windings[i] % 2 != 0
                 : _windings[i] != 0;
-            if (isInShape == i > 0)
+            if (isInShape == (i > 0))
             {
                 return false;
             }

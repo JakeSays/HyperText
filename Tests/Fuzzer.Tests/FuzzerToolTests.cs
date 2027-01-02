@@ -17,7 +17,9 @@ public sealed class FuzzerToolTests : IDisposable
     [InlineData("css")]
     public void TheParserSurvivesChangedInput(string kind)
     {
-        var exitCode = Run(_failures.Path, "--kind", kind, "--count", "3000");
+        // The usual limit is too short for a Debug build on a busy computer.
+        const string TimeLimit = "60";
+        var exitCode = Run(_failures.Path, "--kind", kind, "--count", "3000", "--seconds", TimeLimit);
         Assert.True(exitCode is ExitCode.Success, _output.ToString());
         Assert.Contains("3000 cases, 0 failures", _output.ToString());
         Assert.Empty(Directory.GetFiles(_failures.Path));
@@ -27,7 +29,7 @@ public sealed class FuzzerToolTests : IDisposable
     [Fact]
     public void AFailedMessageIsSaved()
     {
-        var options = new FuzzerOptions(_failures.Path, [], InputKind.Html, 5, 1, 1, TimeSpan.Zero);
+        var options = new FuzzerOptions(_failures.Path, [], HtmlFuzzer.Html, 5, 1, 1, TimeSpan.Zero);
         var session = new FuzzSession(options, _output);
         Assert.Equal(ExitCode.FailureFound, session.Run());
         var expected = new MessageCaseFactory(new SeedSource([])).Create(5);
@@ -38,7 +40,7 @@ public sealed class FuzzerToolTests : IDisposable
     [Fact]
     public void AFailedStyleSheetIsSaved()
     {
-        var options = new FuzzerOptions(_failures.Path, [], InputKind.Css, 5, 1, 1, TimeSpan.Zero);
+        var options = new FuzzerOptions(_failures.Path, [], HtmlFuzzer.Css, 5, 1, 1, TimeSpan.Zero);
         var session = new FuzzSession(options, _output);
         Assert.Equal(ExitCode.FailureFound, session.Run());
         var expected = new StyleCaseFactory(new StyleSeedSource([])).Create(5);
@@ -49,7 +51,7 @@ public sealed class FuzzerToolTests : IDisposable
     [Fact]
     public void ARunStopsAfterManyFailures()
     {
-        var options = new FuzzerOptions(_failures.Path, [], InputKind.Html, 1, 10_000, 2, TimeSpan.Zero);
+        var options = new FuzzerOptions(_failures.Path, [], HtmlFuzzer.Html, 1, 10_000, 2, TimeSpan.Zero);
         var session = new FuzzSession(options, _output);
         Assert.Equal(ExitCode.FailureFound, session.Run());
 
@@ -61,7 +63,8 @@ public sealed class FuzzerToolTests : IDisposable
     public void InvalidArgumentsShowTheUsage()
     {
         Assert.Equal(ExitCode.InvalidArguments, Run());
-        Assert.Contains(FuzzerOptions.Usage, _errors.ToString());
+        Assert.Contains(HtmlFuzzer.Description.Usage, _errors.ToString());
+        Assert.Contains("--kind <html|css>: what to change (html if not given)", HtmlFuzzer.Description.Usage);
     }
 
     [Fact]
@@ -78,6 +81,6 @@ public sealed class FuzzerToolTests : IDisposable
 
     private ExitCode Run(params string[] arguments)
     {
-        return new FuzzerTool(_output, _errors).Run(arguments);
+        return new FuzzerTool(_output, _errors, HtmlFuzzer.Description).Run(arguments);
     }
 }

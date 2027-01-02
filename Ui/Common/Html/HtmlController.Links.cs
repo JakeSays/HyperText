@@ -10,7 +10,7 @@ using HyperText.Ui.Common.Input;
 namespace HyperText.Ui.Common.Html;
 
 // The mouse, and the links and other elements that react to a click
-internal abstract partial class HtmlController
+public abstract partial class HtmlController
 {
     // The element that the user pressed. Moving away before the release cancels the activation.
     private Element? _pressedElement;
@@ -21,7 +21,7 @@ internal abstract partial class HtmlController
 
     // Displays the URI of the link under the mouse, or continues what the user has started with a
     // button. The result is true if the event should end here.
-    public virtual bool MovePointer(PointerInput pointer)
+    internal virtual bool MovePointer(PointerInput pointer)
     {
         ShowChanges();
         if (_scrollbarPress is { } press)
@@ -46,14 +46,14 @@ internal abstract partial class HtmlController
     }
 
     // The mouse is outside the control now.
-    public void LeavePointer()
+    internal void LeavePointer()
     {
         ClearHover();
     }
 
     // Another control uses the mouse now, so everything ends that the user has started with a
     // button.
-    public virtual void CancelPointer()
+    internal virtual void CancelPointer()
     {
         ChangeActiveTarget(null);
         _selectionPress = null;
@@ -64,7 +64,7 @@ internal abstract partial class HtmlController
 
     // Remembers the link that the user presses, or starts a selection. The result is false if the
     // button does not have an effect.
-    public virtual bool PressPointer(PointerInput pointer)
+    internal virtual bool PressPointer(PointerInput pointer)
     {
         ShowChanges();
         _pressedElement = null;
@@ -138,7 +138,7 @@ internal abstract partial class HtmlController
 
     // Activates the link that the user pressed, stops or plays an animated image, or ends a
     // selection. The result is false if the button does not have an effect.
-    public virtual bool ReleasePointer(PointerInput pointer)
+    internal virtual bool ReleasePointer(PointerInput pointer)
     {
         ShowChanges();
         if (_scrollbarPress is not null)

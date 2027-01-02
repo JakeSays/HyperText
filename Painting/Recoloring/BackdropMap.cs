@@ -21,15 +21,18 @@ internal sealed class BackdropMap
     // A message could stack any number of areas. After so many of them, the search ends.
     private const int MaximumSearchCount = 200;
 
-    private readonly Dictionary<int, List<Area>> _bands = [];
-    private readonly List<Area> _largeAreas = [];
-    private readonly Backdrop _paper;
-    private int _count;
+    private readonly Dictionary<int, List<BackdropArea>> _bands = [];
+    private readonly List<BackdropArea> _largeAreas = [];
 
-    // The paper is behind everything.
+    // All areas in the order of drawing
+    public List<BackdropArea> Areas { get; } = [];
+
+    // What is behind everything
+    public Backdrop Paper { get; }
+
     public BackdropMap(Backdrop paper)
     {
-        _paper = paper;
+        Paper = paper;
     }
 
     // Adds an area on top of the others.
@@ -40,10 +43,9 @@ internal sealed class BackdropMap
             return;
         }
 
-        var area = new Area(rect, backdrop, _count);
-        _count++;
-        var isSmall = rect.Height < BandHeight * MaximumBandCount && MathF.Abs(rect.Top) < MaximumPosition;
-        if (!isSmall)
+        var area = new BackdropArea(rect, backdrop, Areas.Count);
+        Areas.Add(area);
+        if (!IsSmall(rect))
         {
             _largeAreas.Add(area);
             return;
@@ -68,14 +70,52 @@ internal sealed class BackdropMap
         var small = _bands.TryGetValue(FindBand(point.Y), out var areas)
             ? FindIn(areas, point)
             : null;
-        if (large is null || small is null)
+        return FindLast(large, small)?.Backdrop ?? Paper;
+    }
+
+    // What is behind all of an area, or null if this is not the same everywhere, or if the search
+    // would last too long.
+    public Backdrop? FindCommon(PaintRect rect)
+    {
+        if (rect.IsEmpty)
         {
-            return (large ?? small)?.Backdrop ?? _paper;
+            return Paper;
         }
 
-        return large.Index > small.Index
-            ? large.Backdrop
-            : small.Backdrop;
+        if (!IsSmall(rect) || !FindIn(_largeAreas, rect, out var last))
+        {
+            return null;
+        }
+
+        var lastBand = FindBand(rect.Bottom);
+        for (var band = FindBand(rect.Top); band <= lastBand; band++)
+        {
+            if (!_bands.TryGetValue(band, out var areas))
+            {
+                continue;
+            }
+
+            if (!FindIn(areas, rect, out var area))
+            {
+                return null;
+            }
+
+            last = FindLast(last, area);
+        }
+
+        if (last is null)
+        {
+            return Paper;
+        }
+
+        return last.Rect.Contains(rect)
+            ? last.Backdrop
+            : null;
+    }
+
+    private static bool IsSmall(PaintRect rect)
+    {
+        return rect.Height < BandHeight * MaximumBandCount && MathF.Abs(rect.Top) < MaximumPosition;
     }
 
     private static int FindBand(float y)
@@ -83,8 +123,21 @@ internal sealed class BackdropMap
         return (int)MathF.Floor(y / BandHeight);
     }
 
+    // The one that was drawn later
+    private static BackdropArea? FindLast(BackdropArea? first, BackdropArea? second)
+    {
+        if (first is null || second is null)
+        {
+            return first ?? second;
+        }
+
+        return first.Index > second.Index
+            ? first
+            : second;
+    }
+
     // The last area with the point, or null
-    private static Area? FindIn(List<Area> areas, Vector2 point)
+    private static BackdropArea? FindIn(List<BackdropArea> areas, Vector2 point)
     {
         var end = int.Max(0, areas.Count - MaximumSearchCount);
         for (var i = areas.Count; i > end; i--)
@@ -98,20 +151,21 @@ internal sealed class BackdropMap
         return null;
     }
 
-    private sealed class Area
+    // Finds the last area that touches the rectangle, or null. The result is false if there are too
+    // many areas.
+    private static bool FindIn(List<BackdropArea> areas, PaintRect rect, out BackdropArea? area)
     {
-        public PaintRect Rect { get; }
-
-        public Backdrop Backdrop { get; }
-
-        // The place in the order of drawing
-        public int Index { get; }
-
-        public Area(PaintRect rect, Backdrop backdrop, int index)
+        area = null;
+        var end = int.Max(0, areas.Count - MaximumSearchCount);
+        for (var i = areas.Count; i > end; i--)
         {
-            Rect = rect;
-            Backdrop = backdrop;
-            Index = index;
+            if (areas[i - 1].Rect.Intersects(rect))
+            {
+                area = areas[i - 1];
+                return true;
+            }
         }
+
+        return end == 0;
     }
 }

@@ -1,5 +1,4 @@
 using System;
-using System.Diagnostics;
 using HyperText.Layout.Geometry;
 
 namespace HyperText.Ui.Common.Html;
@@ -13,14 +12,17 @@ internal sealed class SmoothMovement
 
     private readonly PhysicalOffset _start;
     private readonly double _duration;
-    private readonly long _startTime = Stopwatch.GetTimestamp();
+    private readonly TimeProvider _clock;
+    private readonly long _startTime;
 
     public PhysicalOffset End { get; }
 
     public bool IsFinished => FindShare() >= 1;
 
-    public SmoothMovement(PhysicalOffset start, PhysicalOffset end)
+    public SmoothMovement(PhysicalOffset start, PhysicalOffset end, TimeProvider clock)
     {
+        _clock = clock;
+        _startTime = clock.GetTimestamp();
         _start = start;
         End = end;
         var distance = end - start;
@@ -50,7 +52,7 @@ internal sealed class SmoothMovement
     private double FindShare()
     {
         return _duration > 0
-            ? Stopwatch.GetElapsedTime(_startTime).TotalSeconds / _duration
+            ? _clock.GetElapsedTime(_startTime).TotalSeconds / _duration
             : 1;
     }
 }

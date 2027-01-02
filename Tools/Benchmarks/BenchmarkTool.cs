@@ -1,35 +1,43 @@
-using System;
-using System.Collections.Immutable;
-using System.Globalization;
 using System.IO;
-using System.Linq;
-using HyperText.Fuzzer;
 
 namespace HyperText.Benchmarks;
 
-internal sealed class BenchmarkTool
+/// <summary>A program that runs one of its benchmarks.</summary>
+public sealed class BenchmarkTool
 {
     private readonly TextWriter _output;
     private readonly TextWriter _errors;
+    private readonly BenchmarkDescription _description;
 
-    public BenchmarkTool(TextWriter output, TextWriter errors)
+    /// <summary>Creates the program.</summary>
+    /// <param name="output">The target for the results.</param>
+    /// <param name="errors">The target for problems and for the help text.</param>
+    /// <param name="description">The benchmarks and the help text.</param>
+    public BenchmarkTool(TextWriter output, TextWriter errors, BenchmarkDescription description)
     {
         _output = output;
         _errors = errors;
+        _description = description;
     }
 
+    /// <summary>Reads the arguments, and runs the selected benchmark.</summary>
+    /// <param name="arguments">The arguments of the program.</param>
+    /// <returns>The result for the operating system.</returns>
     public ExitCode Run(string[] arguments)
     {
-        if (!BenchmarkOptions.Parse(arguments, out var options, out var problem))
+        if (!BenchmarkOptions.Parse(arguments, _description.Benchmarks, out var options, out var problem))
         {
             _errors.WriteLine(problem);
-            _errors.WriteLine(BenchmarkOptions.Usage);
+            _errors.WriteLine(_description.Usage);
             return ExitCode.InvalidArguments;
         }
 
         return Run(options);
     }
 
+    /// <summary>Runs the selected benchmark.</summary>
+    /// <param name="options">The options.</param>
+    /// <returns>The result for the operating system.</returns>
     public ExitCode Run(BenchmarkOptions options)
     {
         foreach (var directory in options.Directories)
@@ -41,85 +49,6 @@ internal sealed class BenchmarkTool
             }
         }
 
-        var messages = ReadMessages(options);
-        if (messages.IsEmpty)
-        {
-            _errors.WriteLine("The files do not contain any HTML.");
-            return ExitCode.InvalidArguments;
-        }
-
-        switch (options.Kind)
-        {
-            case BenchmarkKind.Trees:
-                MeasureTrees(messages, options.Duration);
-
-                // A long message shows whether an operation slows down with the size of the tree.
-                _output.WriteLine();
-                _output.WriteLine("The largest message:");
-                var largest = messages.MaxBy(message => message.Bytes.Length);
-                MeasureTrees([largest!], options.Duration);
-                break;
-            case BenchmarkKind.Pages:
-                var pages = new PageBenchmark();
-                MeasureMessages(messages, pages.Measure);
-                _output.WriteLine(string.Create(CultureInfo.InvariantCulture, $"{(double)pages.ElementCount / pages.StyleCount:F1} elements share a style on average."));
-                break;
-            case BenchmarkKind.Typing:
-                MeasureMessages(messages, new TypingBenchmark().Measure);
-                break;
-            default:
-                throw new ArgumentOutOfRangeException(nameof(options), options.Kind, "The kind is not defined.");
-        }
-
-        return ExitCode.Success;
-    }
-
-    private void MeasureTrees(ImmutableArray<Seed> messages, TimeSpan duration)
-    {
-        var input = new BenchmarkInput(messages);
-        var session = new BenchmarkSession(input, duration, _output);
-        session.Run();
-    }
-
-    // Measures one message after the other.
-    private void MeasureMessages(ImmutableArray<Seed> messages, Func<Seed, StageClock?> measure)
-    {
-        // The first messages also need the time of the compiler and of loading the fonts.
-        const int WarmUpCount = 10;
-        foreach (var message in messages.Take(WarmUpCount))
-        {
-            measure(message);
-        }
-
-        var table = new TimeTable();
-        foreach (var message in messages)
-        {
-            if (measure(message) is { } clock)
-            {
-                table.Add(clock);
-            }
-        }
-
-        _output.WriteLine($"{table.MessageCount} messages, times in milliseconds");
-        table.Write(_output);
-    }
-
-    private static ImmutableArray<Seed> ReadMessages(BenchmarkOptions options)
-    {
-        var paths = Seed.FindFiles(options.Directories);
-        var count = Math.Min(options.FileCount, paths.Count);
-        var messages = ImmutableArray.CreateBuilder<Seed>(count);
-        for (var i = 0; i < count; i++)
-        {
-            // The files are sorted, so equal steps find messages of all ages and from all
-            // directories.
-            var index = (long)i * paths.Count / count;
-            if (Seed.Read(paths[(int)index]) is { } message)
-            {
-                messages.Add(message);
-            }
-        }
-
-        return messages.ToImmutable();
+        return options.Benchmark.Run(options, _output, _errors);
     }
 }

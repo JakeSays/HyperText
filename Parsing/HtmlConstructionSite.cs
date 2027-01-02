@@ -97,6 +97,9 @@ internal sealed class HtmlConstructionSite
 
     public int NodeCount { get; private set; }
 
+    // The newest element, which a sanitizer can have left out of the tree
+    public Element? LastElement { get; private set; }
+
     // The elements that SelectedContentCopier fills at the end.
     public List<Element> SelectedContents { get; } = [];
 
@@ -489,6 +492,7 @@ internal sealed class HtmlConstructionSite
     {
         NodeCount++;
         var element = _document.CreateElement(name, attributes);
+        LastElement = element;
         if (name.Tag is HtmlTag.Selectedcontent)
         {
             SelectedContents.Add(element);

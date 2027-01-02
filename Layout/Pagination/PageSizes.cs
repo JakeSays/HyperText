@@ -34,7 +34,7 @@ internal static class PageSizes
             return size;
         }
 
-        return size.Width > size.Height == paper.Width > paper.Height
+        return (size.Width > size.Height) == (paper.Width > paper.Height)
             ? paper
             : Swap(paper);
     }
@@ -42,7 +42,7 @@ internal static class PageSizes
     // The paper with the longer side in the same direction as in another size
     public static LogicalSize MatchOrientation(LogicalSize paper, LogicalSize size)
     {
-        return size.Inline != size.Block && size.Inline > size.Block != paper.Inline > paper.Block
+        return size.Inline != size.Block && (size.Inline > size.Block) != (paper.Inline > paper.Block)
             ? paper.Swap()
             : paper;
     }

@@ -2,6 +2,7 @@ using System;
 using System.Threading.Tasks;
 using Avalonia;
 using Avalonia.Controls;
+using HyperText.Dom;
 using HyperText.Painting.Loading;
 using HyperText.Ui.Avalonia.Hosting;
 using HyperText.Ui.Avalonia.Html;
@@ -105,6 +106,34 @@ public sealed class HtmlViewer : HtmlControl
     public Task<LoadOutcome> Load(ReadOnlyMemory<byte> content, string? encoding, string? uri = null)
     {
         return Controller.Load(content, encoding, uri);
+    }
+
+    /// <summary>
+    /// Displays a document that the application has created. The work happens in the background,
+    /// and the previous document stays visible until the new one is ready.
+    /// </summary>
+    /// <remarks>
+    /// The control uses the document itself and not a copy. The application must not change it
+    /// before the result is there. From then on, it can change the document on the thread of the
+    /// control, and the page follows. A document only belongs to one control at a time.
+    /// </remarks>
+    /// <param name="document">The document.</param>
+    /// <param name="uri">
+    /// The URI of the document for relative links, or null if the document already has one.
+    /// </param>
+    /// <param name="keepFiles">
+    /// Whether the new document can use the images, style sheets and fonts that the current one has
+    /// loaded. This is useful for another version of the same document. Otherwise, the control
+    /// requests them from the <see cref="HtmlControl.ResourceProvider" /> again.
+    /// </param>
+    /// <returns>Whether the control displays all of the document.</returns>
+    /// <exception cref="InvalidOperationException">
+    /// Another control already uses the document.
+    /// </exception>
+    public Task<LoadOutcome> Load(Document document, string? uri = null, bool keepFiles = false)
+    {
+        ArgumentNullException.ThrowIfNull(document);
+        return Controller.Load(document, uri, keepFiles);
     }
 
     /// <summary>Removes the current message, and stops the preparation of another one.</summary>

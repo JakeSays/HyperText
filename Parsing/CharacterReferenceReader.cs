@@ -31,8 +31,11 @@ using System.Text;
 
 namespace HyperText.Parsing;
 
-// Reads the character reference after an ampersand, such as "amp;", "#233;" or "#xE9;".
-internal static class CharacterReferenceReader
+/// <summary>
+/// Reads character references such as <c>&amp;amp;</c>, <c>&amp;#233;</c> and <c>&amp;#xE9;</c>
+/// with the rules of HTML.
+/// </summary>
+public static class CharacterReferenceReader
 {
     private const char Terminator = ';';
     private const int DecimalBase = 10;
@@ -50,7 +53,19 @@ internal static class CharacterReferenceReader
         '\u02DC', '\u2122', '\u0161', '\u203A', '\u0153', '\u009D', '\u017E', '\u0178',
     ];
 
-    // The result is false where the ampersand is ordinary text.
+    /// <summary>Reads the reference after an ampersand.</summary>
+    /// <param name="text">
+    /// The text after the ampersand. It can be longer than the reference. The semicolon at the end
+    /// of a reference can be missing, except after a name that always needs it.
+    /// </param>
+    /// <param name="isInAttribute">
+    /// Whether the text is the value of an attribute. There, <c>&amp;copy=1</c> is a part of a URI
+    /// and not a reference.
+    /// </param>
+    /// <param name="reference">The reference, if there is one.</param>
+    /// <returns>
+    /// True if the text starts with a reference, and false if the ampersand is ordinary text.
+    /// </returns>
     public static bool Read(ReadOnlySpan<char> text, bool isInAttribute, out CharacterReference reference)
     {
         return text is ['#', ..]

@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Text;
+using HyperText.Dom;
 using HyperText.Editing.Images;
 using HyperText.Parsing;
 
@@ -9,6 +10,12 @@ namespace HyperText.Ui.Common.Html;
 internal sealed class DocumentSource
 {
     public string Markup { get; }
+
+    // The finished document of the host, which replaces the text, or null
+    public Document? Document { get; }
+
+    // What another version of the document has loaded already, or null
+    public LoadedFiles? Files { get; }
 
     // The pictures that the text refers to by their content ID, and that the host does not know
     // about
@@ -26,6 +33,13 @@ internal sealed class DocumentSource
         Markup = markup;
         Images = images ?? [];
         IsComplete = isComplete;
+    }
+
+    public DocumentSource(Document document, LoadedFiles? files)
+        : this("")
+    {
+        Document = document;
+        Files = files;
     }
 
     public DocumentSource(HtmlDecodeResult result)

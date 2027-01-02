@@ -49,6 +49,14 @@ internal sealed class LayoutCache
         _constantSizes = null;
     }
 
+    // Removes everything except for the smallest and the largest width.
+    public void ForgetResults()
+    {
+        _result = null;
+        _parts = null;
+        _measuredResults = null;
+    }
+
     // Removes the smallest and the largest width.
     public void ForgetSizes()
     {
@@ -66,6 +74,15 @@ internal sealed class LayoutCache
         return result is null
             ? null
             : Move(box, result, space);
+    }
+
+    // Finds the final result for an earlier width, at its place in this space. It is null if the
+    // box cannot use the result there.
+    public LayoutResult? FindOutdated(LayoutBox box, ConstraintSpace space)
+    {
+        return FinalResult is { } result && space.HasSameContext(result.Space)
+            ? Move(box, result, space)
+            : null;
     }
 
     public void Add(LayoutResult result)

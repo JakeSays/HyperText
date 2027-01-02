@@ -90,6 +90,14 @@ public sealed class AttributeName : IEquatable<AttributeName>
         return new AttributeName(markupNamespace, GetUsualPrefix(markupNamespace, localName), localName);
     }
 
+    /// <summary>Returns the name of an attribute that HTML defines.</summary>
+    /// <param name="attribute">Any value except <see cref="HtmlAttribute.Unknown" />.</param>
+    /// <returns>The name object, which all documents share.</returns>
+    public static AttributeName Create(HtmlAttribute attribute)
+    {
+        return HtmlAttributeNames.GetAttributeName(attribute);
+    }
+
     /// <summary>Creates a name in any namespace that does not belong to a document.</summary>
     /// <param name="namespaceUri">
     /// The URI of the namespace, or null for an ordinary attribute.

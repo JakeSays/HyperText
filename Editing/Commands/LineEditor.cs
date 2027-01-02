@@ -111,7 +111,7 @@ internal sealed class LineEditor
     {
         new BlockEditor(_session).Isolate(line, line, definitions.Parent!);
         StructureEditor.Unwrap(definitions);
-        var block = BlockEditor.Rename(line, HtmlTag.Div);
+        var block = BlockEditor.Rename(line, _session.Options.LineTag);
         if (block.FirstChild is null)
         {
             block.AppendChild(_session.Document.CreateElement(HtmlTag.Br));
@@ -240,7 +240,7 @@ internal sealed class LineEditor
 
         var hasContentAfter = _session.HasVisibleContent(CollectLine(nodesAfter));
         var following = block is HeadingElement && !hasContentAfter
-            ? _session.Document.CreateElement(HtmlTag.Div)
+            ? _session.Document.CreateElement(_session.Options.LineTag)
             : CloneBlock(block);
         block.Parent!.InsertBefore(following, block.NextSibling);
         new BlockEditor(_session).CompleteItem(following);
@@ -287,7 +287,7 @@ internal sealed class LineEditor
     {
         var blocks = new BlockEditor(_session);
         var container = paragraph.Block;
-        var block = _session.Document.CreateElement(ListEditor.GetContentTag(container));
+        var block = _session.Document.CreateElement(ListEditor.GetContentTag(container, _session.Options));
         if (paragraph.IsEmpty)
         {
             var lastNode = StructureEditor.IsolateParagraph(paragraph)[^1];

@@ -17,6 +17,7 @@ internal sealed class ScrollAnchorFinder
     // The visible part
     private readonly LayoutUnit _top;
     private readonly LayoutUnit _bottom;
+    private readonly VerticalRange _range;
 
     // Where the best text until now starts
     private DomPosition? _text;
@@ -32,6 +33,7 @@ internal sealed class ScrollAnchorFinder
     {
         _top = top;
         _bottom = bottom;
+        _range = new VerticalRange(top, bottom);
     }
 
     // The result is a letter in a text, or the start of an element that counts as a whole. It is
@@ -81,7 +83,11 @@ internal sealed class ScrollAnchorFinder
 
         foreach (var child in box.Children)
         {
-            AddBox(child.Fragment, offset + child.Offset);
+            var childOffset = offset + child.Offset;
+            if (_range.CanContain(child.Fragment, childOffset.Top))
+            {
+                AddBox(child.Fragment, childOffset);
+            }
         }
 
         foreach (var item in box.Lines)

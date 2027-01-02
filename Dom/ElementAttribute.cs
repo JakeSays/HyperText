@@ -11,10 +11,21 @@ public readonly struct ElementAttribute : IEquatable<ElementAttribute>
     /// <summary>The value, or an empty string if the markup only has the name.</summary>
     public string Value { get; }
 
-    internal ElementAttribute(AttributeName name, string value)
+    /// <summary>Creates an attribute for a new element.</summary>
+    /// <param name="name">The name.</param>
+    /// <param name="value">The value, which can be empty.</param>
+    public ElementAttribute(AttributeName name, string value)
     {
         Name = name;
         Value = value;
+    }
+
+    /// <summary>Creates an attribute that HTML defines for a new element.</summary>
+    /// <param name="attribute">Any value except <see cref="HtmlAttribute.Unknown" />.</param>
+    /// <param name="value">The value, which can be empty.</param>
+    public ElementAttribute(HtmlAttribute attribute, string value)
+        : this(AttributeName.Create(attribute), value)
+    {
     }
 
     /// <summary>Compares the name with its prefix, and the value.</summary>

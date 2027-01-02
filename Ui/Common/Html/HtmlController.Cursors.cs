@@ -9,13 +9,13 @@ using HyperText.Ui.Common.Input;
 namespace HyperText.Ui.Common.Html;
 
 // The shape of the mouse pointer
-internal abstract partial class HtmlController
+public abstract partial class HtmlController
 {
     // Whether the pointer can look different although the mouse has not moved, for example because
     // its image has arrived.
     private bool _isPointerOutdated;
 
-    public bool UseCustomCursors
+    internal bool UseCustomCursors
     {
         get;
         set

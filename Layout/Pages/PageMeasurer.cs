@@ -151,6 +151,14 @@ internal static class PageMeasurer
         return bounds;
     }
 
+    // The area of the content of a box that lacks layers, from the corner of the box. Only a layer
+    // can have a transformation, so the area does not depend on the place of the box.
+    public static PaintRect FindContentArea(BoxFragment box)
+    {
+        box.ContentArea ??= FindContentBounds(box, default);
+        return box.ContentArea.Value;
+    }
+
     // The parent is the box around this one. Its perspective can enlarge the area.
     private static PaintRect MeasureBox(BoxFragment parent, PhysicalOffset parentOffset, BoxFragment box, PhysicalOffset offset)
     {
@@ -217,6 +225,19 @@ internal static class PageMeasurer
 
     // The current scroll position does not matter for the size of the content.
     private static PaintRect MeasureContent(BoxFragment box, PhysicalOffset offset)
+    {
+        if (!box.LacksLayers)
+        {
+            return FindContentBounds(box, offset);
+        }
+
+        var area = FindContentArea(box);
+        return area.IsEmpty
+            ? area
+            : area.Move(offset.Left.ToSingle(), offset.Top.ToSingle());
+    }
+
+    private static PaintRect FindContentBounds(BoxFragment box, PhysicalOffset offset)
     {
         var bounds = default(PaintRect);
         if (!RuntimeHelpers.TryEnsureSufficientExecutionStack())

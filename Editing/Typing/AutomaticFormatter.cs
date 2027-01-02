@@ -36,6 +36,12 @@ internal sealed class AutomaticFormatter
             return null;
         }
 
+        // A space between two blocks is not visible.
+        if (!text.Characters.EndsWith(typedText[^1]))
+        {
+            return null;
+        }
+
         var wordEnd = text.Characters.Length - 1;
         return typedText[^1] switch
         {

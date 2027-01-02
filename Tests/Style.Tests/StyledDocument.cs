@@ -48,7 +48,12 @@ internal sealed class StyledDocument : IDisposable
 
     public string GetValue(string id, string property)
     {
-        return GetText(Engine.GetStyle(Find(id)).Style, property);
+        return GetValue(Find(id), property);
+    }
+
+    public string GetValue(Element element, string property)
+    {
+        return GetText(Engine.GetStyle(element).Style, property);
     }
 
     public string? FindPartValue(string id, CssPseudoElement part, string property)

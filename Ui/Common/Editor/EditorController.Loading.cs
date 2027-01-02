@@ -20,7 +20,7 @@ using HyperText.Ui.Common.Html;
 namespace HyperText.Ui.Common.Editor;
 
 // Copies of other documents, which the user can change
-internal partial class EditorController
+public partial class EditorController
 {
     // Whether a copy keeps the style sheets and hidden elements of the original. Otherwise, the
     // style sheets become "style" attributes.

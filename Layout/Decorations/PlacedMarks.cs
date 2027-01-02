@@ -39,9 +39,10 @@ internal sealed class PlacedMarks
         var places = ImmutableArray.CreateBuilder<Vector2>(middles.Count);
         foreach (var middle in middles)
         {
-            places.Add(IsUpright
+            var place = IsUpright
                 ? UprightGlyphs.FindPlace(mark.FontMetrics!, middle, new GlyphOffset(-mark.Center.X, -mark.Center.Y))
-                : new Vector2(middle - mark.Center.X - (letterSpacing / 2), 0));
+                : new Vector2(middle - mark.Center.X - (letterSpacing / 2), 0);
+            places.Add(place);
         }
 
         Places = places.MoveToImmutable();

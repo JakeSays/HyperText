@@ -8,7 +8,7 @@ namespace HyperText.Ui.Common.Html;
 
 // Keeps the text in its place while the message changes above it, for example because an image
 // arrives, or because the zoom changes. The container then scrolls by the same distance.
-internal abstract partial class HtmlController
+public abstract partial class HtmlController
 {
     // The page that the user sees, and its pixels of the screen for each unit of the control
     private RenderedPage? _displayedPage;
@@ -16,6 +16,10 @@ internal abstract partial class HtmlController
 
     // What has to stay in its place, or null if the page has not changed since the last layout.
     private ScrollAnchor? _scrollAnchor;
+
+    // The position of the container after the last correction, or null before the first one. A host
+    // can distinguish it from a movement by the user.
+    internal double? AnchoredPosition { get; private set; }
 
     // Renders the message for the current settings. This is the last moment to look at the previous
     // page, because both use the same boxes.
@@ -85,6 +89,6 @@ internal abstract partial class HtmlController
 
         // If the message has become shorter, the container has already moved to its new end.
         var excess = Math.Max(0, anchor.ScrollOffset - scroller.Position.Y);
-        scroller.MoveBy(new ViewVector(0, excess + (pixels / _displayedScaling)));
+        AnchoredPosition = scroller.MoveBy(new ViewVector(0, excess + (pixels / _displayedScaling))).Y;
     }
 }

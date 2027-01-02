@@ -6,9 +6,12 @@ namespace HyperText.Dom.Svg;
 // A cubic Bézier curve. A line is one too, with the control points at its ends.
 internal readonly struct CubicCurve
 {
-    // The length of a part is accurate enough if the way around the control points is not much
-    // longer than the direct one.
+    // A part is a line if the way around the control points is not much longer than the direct one.
     private const double Tolerance = 1e-6;
+
+    // The length is between both ways. Their average is already accurate for a part with this
+    // tolerance, because its error is about the square of the difference.
+    private const double LengthTolerance = 1e-3;
     private const int MaximumDepth = 20;
 
     public DomPoint Start { get; }
@@ -65,7 +68,9 @@ internal readonly struct CubicCurve
 
     private static double GetDistance(DomPoint first, DomPoint second)
     {
-        return Math.Sqrt(Math.Pow(second.X - first.X, 2) + Math.Pow(second.Y - first.Y, 2));
+        var x = second.X - first.X;
+        var y = second.Y - first.Y;
+        return Math.Sqrt((x * x) + (y * y));
     }
 
     private static DomPoint Interpolate(DomPoint first, DomPoint second, double position)
@@ -76,9 +81,10 @@ internal readonly struct CubicCurve
     private double GetLength(int depth)
     {
         var chord = GetDistance(Start, End);
-        if (depth == 0 || IsFlat(chord))
+        var outerLength = GetOuterLength();
+        if (depth == 0 || outerLength - chord <= LengthTolerance * outerLength)
         {
-            return chord;
+            return (chord + outerLength) / 2;
         }
 
         Split(out var first, out var second);
@@ -87,8 +93,13 @@ internal readonly struct CubicCurve
 
     private bool IsFlat(double chord)
     {
-        var outerLength = GetDistance(Start, Control1) + GetDistance(Control1, Control2) + GetDistance(Control2, End);
+        var outerLength = GetOuterLength();
         return outerLength - chord <= Tolerance * outerLength;
+    }
+
+    private double GetOuterLength()
+    {
+        return GetDistance(Start, Control1) + GetDistance(Control1, Control2) + GetDistance(Control2, End);
     }
 
     private void Split(out CubicCurve first, out CubicCurve second)

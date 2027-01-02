@@ -50,8 +50,10 @@ public sealed class ScrollAnchorTests
         return Run(Picture + Lines, async (window, provider) =>
         {
             Scroll(window, FindTop(window, 20));
+            Assert.Null(window.Viewer.AnchoredPosition);
             await Deliver(window, provider, "cid:a");
             Assert.Equal((20 * LineHeight) + PictureHeight, window.Scroller.Offset.Y);
+            Assert.Equal(window.Scroller.Offset.Y, window.Viewer.AnchoredPosition);
             Assert.Equal(FindTop(window, 20), window.Scroller.Offset.Y);
         });
     }

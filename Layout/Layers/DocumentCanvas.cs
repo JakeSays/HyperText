@@ -14,8 +14,9 @@ internal static class DocumentCanvas
     public static CssColor FindColor(Document document)
     {
         var isDark = document.DocumentElement?.RenderingData is ElementStyle { Style.IsDark: true };
-        return CssColor.CreateFromBytes(isDark
+        var color = isDark
             ? Dark
-            : White);
+            : White;
+        return CssColor.CreateFromBytes(color);
     }
 }

@@ -3,18 +3,30 @@ using System.Collections.Immutable;
 
 namespace HyperText.Fuzzer;
 
-// What the mutator has to know about a language to create interesting errors.
-internal sealed class InputFormat
+/// <summary>
+/// The properties of a language with which the <see cref="InputMutator" /> creates interesting
+/// errors.
+/// </summary>
+public sealed class InputFormat
 {
-    // Texts with special rules in the language. Each character stands for one byte.
+    /// <summary>
+    /// Texts with special rules in the language. Each character stands for one byte.
+    /// </summary>
     public ImmutableArray<string> Pieces { get; }
 
-    // The characters at both ends of a part, such as "<" and ">" for a tag. A character in the
-    // first text belongs to the one at the same place in the second text.
+    /// <summary>
+    /// The characters at the start of a part, such as "&lt;" for a tag. Each one belongs to the
+    /// character at the same place in <see cref="PartEnds" />.
+    /// </summary>
     public string PartStarts { get; }
 
+    /// <summary>The characters at the end of a part, such as "&gt;" for a tag.</summary>
     public string PartEnds { get; }
 
+    /// <summary>Creates a format.</summary>
+    /// <param name="pieces">Texts with special rules in the language.</param>
+    /// <param name="partStarts">The characters at the start of a part.</param>
+    /// <param name="partEnds">The characters at the end of a part, in the same order.</param>
     public InputFormat(ImmutableArray<string> pieces, string partStarts, string partEnds)
     {
         ArgumentOutOfRangeException.ThrowIfNotEqual(partEnds.Length, partStarts.Length);

@@ -39,6 +39,9 @@ namespace HyperText.Layout.Layers;
 // list of places.
 internal abstract partial class PageVisitor
 {
+    // With fewer children, going through them again is as fast as looking for their results.
+    private const int StoredSiblingCount = 8;
+
     private readonly LayerCollector _layers = new();
 
     // The page whose background belongs to the effects of the root element, or null if the
@@ -133,6 +136,25 @@ internal abstract partial class PageVisitor
 
     // The lines and the emphasis mark beside combined characters
     protected abstract void AddCombinedText(LayoutNode node, TextPosition position);
+
+    // Whether the derived class can keep the results of a box for the next page.
+    protected virtual bool CanStoreBoxes => false;
+
+    // Adds the results of an unchanged box from an earlier page. If the result is false, the caller
+    // goes through the box, and then calls "StoreBox".
+    protected virtual bool AddStoredBox(BoxFragment box, PhysicalOffset offset, PaintPhase phase)
+    {
+        return false;
+    }
+
+    protected virtual void StoreBox(BoxFragment box, PhysicalOffset offset, PaintPhase phase)
+    {
+    }
+
+    // The results depend on the place to which the user has scrolled the content of this box.
+    protected virtual void AddScrollPosition(BoxFragment box)
+    {
+    }
 
     // The content of a visible box follows.
     protected virtual void StartForeground(BoxFragment box, PhysicalOffset offset)
@@ -444,7 +466,7 @@ internal abstract partial class PageVisitor
         while (i < children.Count)
         {
             var count = CountParts(children, i);
-            if (children[i].Index < 0 == isBelow)
+            if ((children[i].Index < 0) == isBelow)
             {
                 if (count == 1)
                 {
@@ -574,9 +596,15 @@ internal abstract partial class PageVisitor
             Clip(clip);
         }
 
+        if (box.Scroll is not null)
+        {
+            AddScrollPosition(box);
+        }
+
+        var storesChildren = box.Children.Length >= StoredSiblingCount && CanStoreBoxes;
         foreach (var child in box.Children)
         {
-            VisitChild(child.Fragment, offset + child.Offset, phase);
+            VisitChild(child.Fragment, offset + child.Offset, phase, storesChildren);
         }
 
         if (box.Formula is not { ReplacesText: true })
@@ -597,7 +625,7 @@ internal abstract partial class PageVisitor
         }
     }
 
-    private void VisitChild(BoxFragment box, PhysicalOffset offset, PaintPhase phase)
+    private void VisitChild(BoxFragment box, PhysicalOffset offset, PaintPhase phase, bool isStored)
     {
         if (box.IsHidden || (!IsTextMask && StackingRules.IsLayer(box.Node)))
         {
@@ -624,6 +652,13 @@ internal abstract partial class PageVisitor
             return;
         }
 
+        // The parts of a table depend on each other, so only the whole table is stored.
+        isStored &= box.Node is LayoutBox { Kind: LayoutBoxKind.Block or LayoutBoxKind.Flex or LayoutBoxKind.Grid or LayoutBoxKind.Table };
+        if (isStored && AddStoredBox(box, offset, phase))
+        {
+            return;
+        }
+
         if (phase is PaintPhase.BlockBackgrounds)
         {
             VisitDecoration(box, offset);
@@ -631,6 +666,10 @@ internal abstract partial class PageVisitor
 
         VisitOwnContent(box, offset, phase);
         VisitContent(box, offset, phase);
+        if (isStored)
+        {
+            StoreBox(box, offset, phase);
+        }
     }
 
     // The image of the box, or the line around it

@@ -14,8 +14,12 @@ using HyperText.Ui.Common.Input;
 
 namespace HyperText.Ui.Common.Editor;
 
-// The behavior of a control with which the user writes an HTML document
-internal partial class EditorController : HtmlController
+/// <summary>
+/// The behavior of a control with which the user changes an HTML document. An application can
+/// derive its own class for an editor with other keys, another menu, or a document that is only the
+/// view of something else.
+/// </summary>
+public partial class EditorController : HtmlController
 {
     // A document that does not contain anything. The doctype makes all programs use the current
     // rules.
@@ -25,13 +29,13 @@ internal partial class EditorController : HtmlController
     private DocumentEditor? _editor;
 
     // Whether new quotes have a line on the left, as in email.
-    public bool UseCiteQuotes
+    internal bool UseCiteQuotes
     {
         get => _options.UseCiteQuotes;
         set => _options.UseCiteQuotes = value;
     }
 
-    public TextFormat? DefaultTextFormat
+    internal TextFormat? DefaultTextFormat
     {
         get;
         set
@@ -44,11 +48,14 @@ internal partial class EditorController : HtmlController
 
     // The formats at the caret and the state of the history, or null while the control does not
     // have a message
-    public EditorState? State { get; private set; }
+    internal EditorState? State { get; private set; }
 
-    // The user writes a light document, which only looks dark on this screen. A quote in it can
-    // have rules for dark colors, but the surrounding text does not follow them.
-    private protected override bool SupportsDarkDesigns => false;
+    /// <summary>
+    /// The value is false, because the user works on a light document that only looks dark on this
+    /// screen. A quote in it can have rules for dark colors, but the surrounding text does not
+    /// follow them.
+    /// </summary>
+    protected override bool SupportsDarkDesigns => false;
 
     // The object that changes the current document, or null while the control does not have a
     // document
@@ -57,9 +64,11 @@ internal partial class EditorController : HtmlController
     private protected EditOptions Options => _options;
 
     // Happens once for each action.
-    public event EventHandler? StateChanged;
+    internal event EventHandler? StateChanged;
 
-    public EditorController(ControllerHost host)
+    /// <summary>Creates the behavior of one control.</summary>
+    /// <param name="host">The connection to the control, which the control creates.</param>
+    protected internal EditorController(ControllerHost host)
         : base(host)
     {
         _options.UseCiteQuotes = false;
@@ -68,23 +77,23 @@ internal partial class EditorController : HtmlController
         _dropScroller.Scrolled += UpdateDropPlace;
     }
 
-    public Task StartDocument()
+    internal Task StartDocument()
     {
         return LoadDocument(static _ => Task.FromResult(new DocumentSource(EmptyDocument)), null);
     }
 
-    public Task<LoadOutcome> Load(string markup, string? uri = null)
+    internal Task<LoadOutcome> Load(string markup, string? uri = null)
     {
         return LoadCopy(markup, uri, true, DocumentMarkup.Create);
     }
 
-    public bool CanExecute(EditCommand command)
+    internal bool CanExecute(EditCommand command)
     {
         ArgumentNullException.ThrowIfNull(command);
         return _editor?.CanExecute(command) is true;
     }
 
-    public bool Execute(EditCommand command)
+    internal bool Execute(EditCommand command)
     {
         ArgumentNullException.ThrowIfNull(command);
         var isDone = Run(editor => editor.Execute(command));
@@ -97,14 +106,14 @@ internal partial class EditorController : HtmlController
         return isDone;
     }
 
-    public string GetHtml()
+    internal string GetHtml()
     {
         return _editor is { } editor && LoadedDocument is { } loadedDocument
             ? editor.CreateHtml(loadedDocument.GetEmbeddedImages())
             : "";
     }
 
-    public void MarkSaved()
+    internal void MarkSaved()
     {
         if (_editor is not null)
         {
@@ -114,14 +123,14 @@ internal partial class EditorController : HtmlController
     }
 
     // Displays the caret.
-    public override void ReceiveFocus(FocusReason reason)
+    internal override void ReceiveFocus(FocusReason reason)
     {
         base.ReceiveFocus(reason);
         RestartBlinking();
     }
 
     // Hides the caret.
-    public override void LoseFocus(FocusDestination destination)
+    internal override void LoseFocus(FocusDestination destination)
     {
         base.LoseFocus(destination);
         _blinkingCaret.Stop();
@@ -142,7 +151,7 @@ internal partial class EditorController : HtmlController
         {
             _options.MaximumQuoteLevel = Limits.MaximumQuoteLevel;
             _options.MaximumTreeDepth = Limits.Parser.MaximumTreeDepth;
-            _editor = new DocumentEditor(loadedDocument.Styles, body, _options, new EditHistory(document, Limits.MaximumHistorySize));
+            _editor = new DocumentEditor(loadedDocument.Styles, body, _options, new EditHistory(document, Limits.MaximumHistorySize, host: HostHistory));
             var session = _editor.Session;
 
             // If the message begins with a table, the caret has to be in a cell. A selection of
@@ -183,7 +192,7 @@ internal partial class EditorController : HtmlController
         }
 
         var changeCount = document.ChangeCount;
-        var isDone = action(editor);
+        var isDone = RunCommand(editor, action);
         RememberCaret(null);
         var isChanged = document.ChangeCount != changeCount;
         if (isChanged)
@@ -202,6 +211,21 @@ internal partial class EditorController : HtmlController
         }
 
         return isDone;
+    }
+
+    // A command can call the host, which changes the document further.
+    private bool RunCommand(DocumentEditor editor, Func<DocumentEditor, bool> action)
+    {
+        var wasRunning = _isRunningCommand;
+        _isRunningCommand = true;
+        try
+        {
+            return action(editor);
+        }
+        finally
+        {
+            _isRunningCommand = wasRunning;
+        }
     }
 
     private void ReportState()

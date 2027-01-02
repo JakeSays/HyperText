@@ -2,12 +2,11 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
-using HyperText.Fuzzer.Styles;
 
 namespace HyperText.Fuzzer;
 
-// Runs all cases on several threads, and notices a case that never ends.
-internal sealed class FuzzSession
+/// <summary>Runs all cases on several threads, and notices a case that never ends.</summary>
+public sealed class FuzzSession
 {
     // The parser stops by itself at the time limit. If it does not, it is stuck. The longer time
     // allows for a computer that is busy.
@@ -19,6 +18,9 @@ internal sealed class FuzzSession
     private readonly TextWriter _output;
     private readonly FuzzReport _report;
 
+    /// <summary>Creates a session.</summary>
+    /// <param name="options">The options.</param>
+    /// <param name="output">The target for the results.</param>
     public FuzzSession(FuzzerOptions options, TextWriter output)
     {
         _options = options;
@@ -27,10 +29,12 @@ internal sealed class FuzzSession
         _report = new FuzzReport(failures, output);
     }
 
+    /// <summary>Runs all cases, and prints a summary.</summary>
+    /// <returns>The result for the operating system.</returns>
     public ExitCode Run()
     {
         var startTime = Stopwatch.GetTimestamp();
-        var factory = CreateFactory();
+        var factory = _options.Kind.CreateFactory(_options.SeedDirectories);
         _output.WriteLine($"{factory.SeedFileCount} seed files");
         var workers = StartWorkers(factory);
         foreach (var worker in workers)
@@ -49,16 +53,6 @@ internal sealed class FuzzSession
         return _report.FailureCount == 0
             ? ExitCode.Success
             : ExitCode.FailureFound;
-    }
-
-    private CaseFactory CreateFactory()
-    {
-        return _options.Kind switch
-        {
-            InputKind.Html => new MessageCaseFactory(new SeedSource(_options.SeedDirectories)),
-            InputKind.Css => new StyleCaseFactory(new StyleSeedSource(_options.SeedDirectories)),
-            _ => throw new InvalidOperationException($"The kind {_options.Kind} is not supported."),
-        };
     }
 
     private List<FuzzWorker> StartWorkers(CaseFactory factory)

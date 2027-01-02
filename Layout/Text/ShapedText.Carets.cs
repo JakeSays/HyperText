@@ -68,7 +68,7 @@ internal sealed partial class ShapedText
             return LayoutUnit.FromPixels(position / (double)AdvancePartsPerPixel);
         }
 
-        var isAtRight = character <= Start == IsRightToLeft;
+        var isAtRight = (character <= Start) == IsRightToLeft;
         return isAtRight
             ? SnappedWidth
             : LayoutUnit.Zero;

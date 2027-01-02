@@ -110,8 +110,8 @@ internal sealed class FlexItem
         AutoMarginCount = CountAutoMargins(box, style.IsHorizontal);
         var baselineMode = Baselines.FindWritingMode(containerDirection, box.Style.Text.WritingMode, !style.IsColumn);
         BaselineDirection = new CssWritingDirection(baselineMode, false);
-        IsInMajorBaselineGroup = Baselines.IsInMajorGroup(containerDirection, baselineMode, !style.IsColumn)
-            != (alignment is CssValueKeyword.Last)
+        IsInMajorBaselineGroup = (Baselines.IsInMajorGroup(containerDirection, baselineMode, !style.IsColumn)
+            != (alignment is CssValueKeyword.Last))
             != style.IsWrapReversed;
     }
 

@@ -6,7 +6,8 @@ namespace HyperText.CodeGenerator;
 // Lists every table and creates all generated files from the definitions of a repository.
 internal static class GeneratedFileSet
 {
-    private const string DefinitionDirectory = "Tools/CodeGenerator/Definitions";
+    public const string DefinitionDirectory = "Tools/CodeGenerator/Definitions";
+
     private const string ReferenceFile = "CharacterReferences.txt";
     private const string EncodingFile = "EncodingLabels.txt";
     private const string SingleByteFile = "SingleByteIndexes.txt";
@@ -34,9 +35,9 @@ internal static class GeneratedFileSet
         new("SvgAttributes.txt", "SvgAttributeCase"),
     ];
 
-    public static List<GeneratedFile> Create(string repositoryDirectory)
+    public static List<GeneratedOutput> Create(string repositoryDirectory)
     {
-        var files = new List<GeneratedFile>();
+        var files = new List<GeneratedOutput>();
         foreach (var table in NameTables)
         {
             var path = Path.Combine(repositoryDirectory, DefinitionDirectory, table.DefinitionFile);
@@ -74,7 +75,7 @@ internal static class GeneratedFileSet
         return files;
     }
 
-    private static void AddElementClasses(List<GeneratedFile> files, string repositoryDirectory)
+    private static void AddElementClasses(List<GeneratedOutput> files, string repositoryDirectory)
     {
         var directory = Path.Combine(repositoryDirectory, DefinitionDirectory);
         var keywordSets = KeywordSetReader.Read(Path.Combine(directory, KeywordFile));
@@ -101,7 +102,7 @@ internal static class GeneratedFileSet
         files.Add(factoryFile);
     }
 
-    private static void AddEncodingTables(List<GeneratedFile> files, string repositoryDirectory)
+    private static void AddEncodingTables(List<GeneratedOutput> files, string repositoryDirectory)
     {
         var labelPath = Path.Combine(repositoryDirectory, DefinitionDirectory, EncodingFile);
         var encodings = EncodingDefinitionReader.Read(labelPath);

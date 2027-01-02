@@ -59,9 +59,6 @@ internal sealed class StyleEngine : IDisposable
     // Whether any style depends on the size of the window.
     private bool _dependsOnViewport;
 
-    // The number of elements in the current update
-    private int _styledCount;
-
     // The animations and transitions of the document
     private readonly AnimationStore _animations;
 
@@ -113,6 +110,9 @@ internal sealed class StyleEngine : IDisposable
         }
     }
 
+    // The number of elements for which the last update computed a style
+    public int StyledCount { get; private set; }
+
     // Whether an update would compute new styles because of a change of the document or of a state.
     public bool HasPendingChanges => _invalidator.HasMarks;
 
@@ -144,7 +144,7 @@ internal sealed class StyleEngine : IDisposable
         _animations = new AnimationStore(_parserContext, _options);
         _mediaEvaluator = new MediaEvaluator(environment);
         _defaultStyle = StyleBuilder.CreateDefault(environment, document);
-        _matcher = new SelectorMatcher(document, _states, _options.MaximumVisitCount);
+        _matcher = new SelectorMatcher(document, _states, _options.MaximumVisitCount, true);
         _invalidator = new StyleInvalidator(this);
         document.ColorFormatter = FieldColors.Format;
         document.AddObserver(_invalidator);
@@ -973,7 +973,7 @@ internal sealed class StyleEngine : IDisposable
     private void UpdateStyles(CancellationToken cancellationToken)
     {
         EnsureRules();
-        _styledCount = 0;
+        StyledCount = 0;
         if (!_isInFrame)
         {
             _animations.UpdateTime();
@@ -1090,8 +1090,8 @@ internal sealed class StyleEngine : IDisposable
         while (steps.TryPop(out var step))
         {
             var element = step.Element;
-            _styledCount++;
-            if (_styledCount % CancellationInterval == 0)
+            StyledCount++;
+            if (StyledCount % CancellationInterval == 0)
             {
                 cancellationToken.ThrowIfCancellationRequested();
             }
@@ -1129,6 +1129,7 @@ internal sealed class StyleEngine : IDisposable
 
             if (keepsChildren)
             {
+                style.ChildDependencies = previousStyle!.ChildDependencies;
                 continue;
             }
 

@@ -50,7 +50,7 @@ internal sealed partial class ViewerController
     }
 
     // The argument is the element itself or its title.
-    public override void ToggleDetails(Element element)
+    internal override void ToggleDetails(Element element)
     {
         if ((element as DetailsElement ?? element.Parent as DetailsElement) is { } details)
         {

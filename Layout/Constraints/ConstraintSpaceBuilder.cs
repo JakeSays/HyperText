@@ -14,7 +14,7 @@ namespace HyperText.Layout.Constraints;
 
 // Creates the space for a child. All sizes are in the direction of the container. If the lines of
 // the child run across those of the container, the builder exchanges them.
-internal sealed class ConstraintSpaceBuilder
+internal readonly struct ConstraintSpaceBuilder
 {
     private readonly ConstraintSpace _space;
     private readonly bool _isParallel;

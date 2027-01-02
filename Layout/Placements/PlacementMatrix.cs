@@ -35,9 +35,10 @@ internal sealed class PlacementMatrix
     // Everything in the inner coordinates with both matrices one after the other
     public static PlacementMatrix? Combine(Matrix4x4 inner, PlacementMatrix? outer)
     {
-        return Create(outer is null
+        var combined = outer is null
             ? inner
-            : inner * outer.Value);
+            : inner * outer.Value;
+        return Create(combined);
     }
 
     private static bool IsClose(float value, float target, float tolerance)

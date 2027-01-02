@@ -9,21 +9,35 @@ using HyperText.Ui.Common.Transfer;
 
 namespace HyperText.Ui.Avalonia.Transfer;
 
-// A file or a folder of Avalonia
-internal sealed class StorageFile : TransferFile
+/// <summary>A file or a folder of Avalonia that the user has pasted or dropped.</summary>
+public sealed class StorageFile : TransferFile
 {
+    /// <summary>The object of Avalonia.</summary>
     public IStorageItem Item { get; }
 
+    /// <summary>The name of the file or folder itself.</summary>
     public override string Name => Item.Name;
 
+    /// <summary>Whether this is a folder.</summary>
     public override bool IsFolder => Item is IStorageFolder;
 
-    public StorageFile(IStorageItem item)
+    internal StorageFile(IStorageItem item)
     {
         Item = item;
     }
 
-    public static ImmutableArray<TransferFile> CreateAll(IStorageItem[]? items)
+    /// <summary>Opens a file for reading. A folder does not support this.</summary>
+    /// <returns>The content.</returns>
+    /// <exception cref="IOException">The file cannot be read.</exception>
+    /// <exception cref="System.UnauthorizedAccessException">
+    /// The user does not have the right to read the file.
+    /// </exception>
+    public override Task<Stream> OpenRead()
+    {
+        return ((IStorageFile)Item).OpenReadAsync();
+    }
+
+    internal static ImmutableArray<TransferFile> CreateAll(IStorageItem[]? items)
     {
         var files = ImmutableArray.CreateBuilder<TransferFile>();
         foreach (var item in items ?? [])
@@ -34,12 +48,7 @@ internal sealed class StorageFile : TransferFile
         return files.DrainToImmutable();
     }
 
-    public override Task<Stream> OpenRead()
-    {
-        return ((IStorageFile)Item).OpenReadAsync();
-    }
-
-    public override async Task<ImmutableArray<HostFile>> CreateHostFiles(CancellationToken cancellationToken)
+    internal override async Task<ImmutableArray<HostFile>> CreateHostFiles(CancellationToken cancellationToken)
     {
         return Item is IStorageFolder folder
             ? await FilePicker.ReadFolder(folder, cancellationToken)

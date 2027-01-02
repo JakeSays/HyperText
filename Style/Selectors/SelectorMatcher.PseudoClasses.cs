@@ -49,24 +49,32 @@ internal sealed partial class SelectorMatcher
             case CssPseudoClass.Empty:
                 return IsEmpty(element);
             case CssPseudoClass.FirstChild:
+                RecordDependency(element, SiblingDependencies.Ends);
                 return element.PreviousElementSibling is null;
             case CssPseudoClass.LastChild:
+                RecordDependency(element, SiblingDependencies.Ends);
                 return element.NextElementSibling is null;
             case CssPseudoClass.OnlyChild:
+                RecordDependency(element, SiblingDependencies.Ends);
                 return element.PreviousElementSibling is null && element.NextElementSibling is null;
             case CssPseudoClass.FirstOfType:
+                RecordDependency(element, SiblingDependencies.Positions);
                 return IsFirstOfType(element, false);
             case CssPseudoClass.LastOfType:
+                RecordDependency(element, SiblingDependencies.Positions);
                 return IsFirstOfType(element, true);
             case CssPseudoClass.OnlyOfType:
+                RecordDependency(element, SiblingDependencies.Positions);
                 return IsFirstOfType(element, false) && IsFirstOfType(element, true);
             case CssPseudoClass.NthChild:
                 return MatchesPosition(selector, element, context, false);
             case CssPseudoClass.NthLastChild:
                 return MatchesPosition(selector, element, context, true);
             case CssPseudoClass.NthOfType:
+                RecordDependency(element, SiblingDependencies.Positions);
                 return selector.Formula is { } formula && formula.Matches(GetPositions(element)?.GetTypePosition(element, false) ?? 1);
             case CssPseudoClass.NthLastOfType:
+                RecordDependency(element, SiblingDependencies.Positions);
                 return selector.Formula is { } lastFormula && lastFormula.Matches(GetPositions(element)?.GetTypePosition(element, true) ?? 1);
             case CssPseudoClass.Lang:
                 return MatchesLanguage(selector.Arguments, element);
@@ -236,6 +244,7 @@ internal sealed partial class SelectorMatcher
 
         if (selector.Selectors is null)
         {
+            RecordDependency(element, SiblingDependencies.Positions);
             return formula.Matches(GetPositions(element)?.GetPosition(element, isFromEnd) ?? 1);
         }
 
@@ -245,6 +254,7 @@ internal sealed partial class SelectorMatcher
             return false;
         }
 
+        RecordDependency(element, SiblingDependencies.Siblings);
         var position = 1;
         var sibling = element;
         while (true)

@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Immutable;
 using HyperText.Layout.Fragments;
 
@@ -48,13 +49,13 @@ internal sealed class FinishedLines
         return _box.OriginalLines[_itemIndexes[index]];
     }
 
-    // The lines together with everything in them
-    public ImmutableArray<LineItem> GetItems(int firstLine, int count)
+    // The lines together with everything in them. The result is not a copy.
+    public ReadOnlySpan<LineItem> GetItems(int firstLine, int count)
     {
         var start = _itemIndexes[firstLine];
         var end = firstLine + count < _itemIndexes.Length
             ? _itemIndexes[firstLine + count]
             : _box.OriginalLines.Length;
-        return _box.OriginalLines.Slice(start, end - start);
+        return _box.OriginalLines.AsSpan(start, end - start);
     }
 }

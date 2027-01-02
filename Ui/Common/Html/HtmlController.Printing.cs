@@ -7,9 +7,9 @@ using HyperText.Parsing;
 namespace HyperText.Ui.Common.Html;
 
 // Printing
-internal abstract partial class HtmlController
+public abstract partial class HtmlController
 {
-    public async Task<PaginatedDocument> Paginate(PrintOptions? options = null, CancellationToken cancellationToken = default)
+    internal async Task<PaginatedDocument> Paginate(PrintOptions? options = null, CancellationToken cancellationToken = default)
     {
         if (_loadedDocument is not { } loadedDocument)
         {

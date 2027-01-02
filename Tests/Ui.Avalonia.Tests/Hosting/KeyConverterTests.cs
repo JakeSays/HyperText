@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Generic;
 using System.Threading.Tasks;
 using Avalonia;
 using Avalonia.Input;
@@ -9,8 +8,7 @@ using Xunit;
 
 namespace HyperText.Ui.Avalonia.Tests.Hosting;
 
-// The connection between Avalonia and the controllers
-public sealed class ToolkitConverterTests
+public sealed class KeyConverterTests
 {
     // The converter only copies the number.
     [Fact]
@@ -28,7 +26,7 @@ public sealed class ToolkitConverterTests
     {
         return TestApplication.Run(static () =>
         {
-            var shortcuts = ToolkitConverter.Convert(Application.Current!.PlatformSettings!.HotkeyConfiguration);
+            var shortcuts = KeyConverter.Convert(Application.Current!.PlatformSettings!.HotkeyConfiguration);
             var defaults = KeyboardShortcuts.CreateDefaults();
             Assert.Equal(defaults.CommandModifiers, shortcuts.CommandModifiers);
             Assert.Equal(defaults.SelectionModifiers, shortcuts.SelectionModifiers);
@@ -46,26 +44,17 @@ public sealed class ToolkitConverterTests
     [Fact]
     public void GestureHasSameKey()
     {
-        var gesture = ToolkitConverter.Convert(new KeyShortcut(InputKey.Insert, InputModifiers.Shift | InputModifiers.Control));
+        var gesture = KeyConverter.Convert(new KeyShortcut(InputKey.Insert, InputModifiers.Shift | InputModifiers.Control));
         Assert.Equal(new KeyGesture(Key.Insert, KeyModifiers.Shift | KeyModifiers.Control), gesture);
     }
 
     [Fact]
-    public Task EveryShapeHasPointer()
+    public void ModifiersSurviveBothDirections()
     {
-        return TestApplication.Run(static () =>
+        const InputModifiers All = InputModifiers.Alt | InputModifiers.Control | InputModifiers.Shift | InputModifiers.Meta;
+        for (var modifiers = InputModifiers.None; modifiers <= All; modifiers++)
         {
-            var names = new HashSet<string>();
-            foreach (var shape in Enum.GetValues<PointerShape>())
-            {
-                var cursor = PointerShapes.Find(shape);
-                Assert.Same(cursor, PointerShapes.Find(shape));
-                names.Add(cursor.ToString());
-            }
-
-            Assert.Contains("Hand", names);
-            Assert.Contains("SizeWestEast", names);
-            return Task.CompletedTask;
-        });
+            Assert.Equal(modifiers, KeyConverter.Convert(KeyConverter.Convert(modifiers)));
+        }
     }
 }

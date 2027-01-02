@@ -29,6 +29,9 @@ internal readonly struct LayoutUnit : IEquatable<LayoutUnit>, IComparable<Layout
 
     public bool IsZero => RawValue == 0;
 
+    // Whether the length is a whole number of pixels.
+    public bool IsInteger => RawValue % PartsPerPixel == 0;
+
     private LayoutUnit(int rawValue)
     {
         RawValue = rawValue;

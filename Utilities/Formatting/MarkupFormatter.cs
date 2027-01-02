@@ -147,12 +147,14 @@ internal sealed class MarkupFormatter
             var isTag = token.Kind is HtmlTokenKind.StartTag or HtmlTokenKind.EndTag;
             var isBlock = isTag && !IsInline(token);
             var hasLine = isBlock || token.Name == LineBreakName || (!isTag && token.Kind is not HtmlTokenKind.Text);
-            _blockCounts[i + 1] = _blockCounts[i] + (isBlock
+            var blockCount = isBlock
                 ? 1
-                : 0);
-            _lineCounts[i + 1] = _lineCounts[i] + (hasLine
+                : 0;
+            var lineCount = hasLine
                 ? 1
-                : 0);
+                : 0;
+            _blockCounts[i + 1] = _blockCounts[i] + blockCount;
+            _lineCounts[i + 1] = _lineCounts[i] + lineCount;
         }
     }
 

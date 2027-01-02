@@ -18,6 +18,7 @@ internal sealed class EditHistory : IDisposable
     private readonly ChangeRecorder _recorder = new();
     private readonly TimeProvider _clock;
     private readonly long _maximumSize;
+    private readonly HostHistory? _host;
 
     // The steps in their order, and the number of those that are not reversed at the moment
     private readonly List<EditStep> _steps = [];
@@ -36,9 +37,12 @@ internal sealed class EditHistory : IDisposable
     private bool _canJoin;
     private long _lastChangeTime;
 
-    public bool CanUndo => _position > 0;
+    // The kind of the last step that the host was notified of
+    private EditStepKind _lastKind;
 
-    public bool CanRedo => _position < _steps.Count;
+    public bool CanUndo => _host?.CanUndo ?? _position > 0;
+
+    public bool CanRedo => _host?.CanRedo ?? _position < _steps.Count;
 
     // Whether the document is different from the one that the host saved.
     public bool IsModified => _position != _savedPosition;
@@ -48,8 +52,10 @@ internal sealed class EditHistory : IDisposable
 
     public bool HasProvisionalChanges => _provisionalStep is not null;
 
-    public EditHistory(Document document, long maximumSize = DefaultMaximumSize, TimeProvider? clock = null)
+    // If the host has a history of its own, this one only notifies it of each step.
+    public EditHistory(Document document, long maximumSize = DefaultMaximumSize, TimeProvider? clock = null, HostHistory? host = null)
     {
+        _host = host;
         _document = document;
         _maximumSize = maximumSize;
         _clock = clock ?? TimeProvider.System;
@@ -138,7 +144,17 @@ internal sealed class EditHistory : IDisposable
     public void Undo()
     {
         RemoveProvisionalChanges();
-        if (CanUndo && !IsRunning)
+        if (!CanUndo || IsRunning)
+        {
+            return;
+        }
+
+        if (_host is not null)
+        {
+            _canJoin = false;
+            _host.Undo();
+        }
+        else
         {
             _position--;
             _canJoin = false;
@@ -151,6 +167,13 @@ internal sealed class EditHistory : IDisposable
         RemoveProvisionalChanges();
         if (!CanRedo || IsRunning)
         {
+            return;
+        }
+
+        if (_host is not null)
+        {
+            _canJoin = false;
+            _host.Redo();
             return;
         }
 
@@ -199,6 +222,12 @@ internal sealed class EditHistory : IDisposable
 
     private void Add(EditStep step)
     {
+        if (_host is not null)
+        {
+            NotifyHost(step);
+            return;
+        }
+
         // The steps that were reversed do not fit anymore.
         for (var i = _position; i < _steps.Count; i++)
         {
@@ -211,9 +240,7 @@ internal sealed class EditHistory : IDisposable
             _savedPosition = -1;
         }
 
-        var now = _clock.GetTimestamp();
-        var isInTime = _clock.GetElapsedTime(_lastChangeTime, now) < TypingPause;
-        _lastChangeTime = now;
+        var isInTime = IsInTime();
         _size += step.Size;
         if (_canJoin && isInTime && _position > 0 && _steps[^1].Kind == step.Kind)
         {
@@ -225,8 +252,30 @@ internal sealed class EditHistory : IDisposable
             _position++;
         }
 
-        _canJoin = step.Kind is EditStepKind.Typing or EditStepKind.DeletingBackward or EditStepKind.DeletingForward;
+        _canJoin = CanBeJoined(step.Kind);
         RemoveOldSteps();
+    }
+
+    private void NotifyHost(EditStep step)
+    {
+        var joinsPrevious = IsInTime() && _canJoin && _lastKind == step.Kind;
+        _canJoin = CanBeJoined(step.Kind);
+        _lastKind = step.Kind;
+        _host!.AddStep(joinsPrevious);
+    }
+
+    // Whether the last change was only a short time ago.
+    private bool IsInTime()
+    {
+        var now = _clock.GetTimestamp();
+        var isInTime = _clock.GetElapsedTime(_lastChangeTime, now) < TypingPause;
+        _lastChangeTime = now;
+        return isInTime;
+    }
+
+    private static bool CanBeJoined(EditStepKind kind)
+    {
+        return kind is EditStepKind.Typing or EditStepKind.DeletingBackward or EditStepKind.DeletingForward;
     }
 
     // The last step always stays, even if it is very large.

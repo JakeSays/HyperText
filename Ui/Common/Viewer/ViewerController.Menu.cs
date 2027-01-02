@@ -48,7 +48,7 @@ internal sealed partial class ViewerController
         }
     }
 
-    private protected override Task<string?> FillMenu(MenuBuilder menu, Element? element)
+    protected override Task<string?> FillMenu(MenuBuilder menu, Element? element)
     {
         if (_fieldEditor is not { } editor || element != editor.Field)
         {

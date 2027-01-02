@@ -7,11 +7,11 @@ using HyperText.Parsing;
 
 namespace HyperText.Editing.Cleaning;
 
-// The text of content on its way from the clipboard into a message
-internal static class CleanMarkup
+/// <summary>HTML on its way from the clipboard into a document.</summary>
+public static class CleanMarkup
 {
     // The result is empty if the user would not see anything.
-    public static string Write(DocumentFragment content)
+    internal static string Write(DocumentFragment content)
     {
         foreach (var node in content.Descendants)
         {
@@ -24,8 +24,16 @@ internal static class CleanMarkup
         return "";
     }
 
-    // Whether the markup only consists of an image, perhaps with a link around it, and does not
-    // contain the file itself.
+    /// <summary>
+    /// Checks whether the HTML only consists of a remote image, perhaps with a link around it. If
+    /// the user copies a picture in a browser, the clipboard contains such HTML in addition to the
+    /// picture itself, and the picture is better then.
+    /// </summary>
+    /// <param name="markup">The HTML from the clipboard.</param>
+    /// <returns>
+    /// True if there is a single image whose file is not in the HTML, and nothing else that the
+    /// user can see.
+    /// </returns>
     public static bool IsSingleRemoteImage(string markup)
     {
         const int MaximumLength = 10_000;

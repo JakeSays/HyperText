@@ -28,8 +28,8 @@ public sealed class RandomSpellingTests
                 var command = RandomCommand.All[random.Next(RandomCommand.All.Length)];
                 RandomEditor.SelectAnything(random, message.Document, message.Body);
                 message.Editor.Execute(command.Command);
-                var expected = Describe(new MisspellingFinder(message.Editor.Session, checker).FindAll());
-                Assert.Equal(expected, Describe(finder.FindAll()));
+                var expected = Describe(new MisspellingFinder(message.Editor.Session, checker).Find(MessageTexts.FindAll(message)));
+                Assert.Equal(expected, Describe(finder.Find(MessageTexts.FindAll(message))));
                 total += expected.Count;
             }
         }

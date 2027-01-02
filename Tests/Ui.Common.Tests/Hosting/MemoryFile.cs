@@ -27,7 +27,7 @@ internal sealed class MemoryFile : TransferFile
         return Task.FromResult<Stream>(new MemoryStream(_content!));
     }
 
-    public override Task<ImmutableArray<HostFile>> CreateHostFiles(CancellationToken cancellationToken)
+    internal override Task<ImmutableArray<HostFile>> CreateHostFiles(CancellationToken cancellationToken)
     {
         return Task.FromResult<ImmutableArray<HostFile>>([new HostFile(Name, "text/plain", _content!)]);
     }

@@ -2,16 +2,18 @@ using System;
 using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
+using HyperText.Dom;
 using HyperText.Layout.Loading;
 using HyperText.Painting.Loading;
 using HyperText.Parsing;
+using HyperText.Style;
 using HyperText.Style.Rules;
 using HyperText.Ui.Common.Hosting;
 
 namespace HyperText.Ui.Common.Html;
 
 // Loading messages, and the files that they refer to
-internal abstract partial class HtmlController
+public abstract partial class HtmlController
 {
     // The URIs of style sheets that the host already knows about
     private readonly HashSet<string> _requestedSheets = new(StringComparer.Ordinal);
@@ -27,13 +29,13 @@ internal abstract partial class HtmlController
 
     private bool _isUpdatePending;
 
-    public bool ShowImagePlaceholders
+    internal bool ShowImagePlaceholders
     {
         get;
         set => ChangeLook(ref field, value);
     } = true;
 
-    public bool IsLoadingResources
+    internal bool IsLoadingResources
     {
         get;
         private set
@@ -46,9 +48,9 @@ internal abstract partial class HtmlController
         }
     }
 
-    public event EventHandler? IsLoadingResourcesChanged;
+    internal event EventHandler? IsLoadingResourcesChanged;
 
-    public void ReloadResources()
+    internal void ReloadResources()
     {
         if (_loadedDocument is null)
         {
@@ -118,6 +120,16 @@ internal abstract partial class HtmlController
         };
     }
 
+    // Displays a document of the host, which can use the files of the current one.
+    private protected Task<LoadOutcome> LoadHostDocument(Document document, string? uri, bool keepsFiles)
+    {
+        StyleEngine.PrepareDocument(document);
+        var files = keepsFiles && _loadedDocument is { } current
+            ? new LoadedFiles(current)
+            : null;
+        return LoadDocument(_ => Task.FromResult(new DocumentSource(document, files)), uri);
+    }
+
     // Runs in the background, so nothing in here can use the control.
     private protected static LoadedDocument Prepare(
         DocumentSource source,
@@ -127,22 +139,31 @@ internal abstract partial class HtmlController
         bool isBlocking,
         CancellationToken cancellationToken)
     {
-        var result = new HtmlParser(limits.Parser).ParseDocument(source.Markup, cancellationToken);
+        var document = source.Document;
+        var outcome = HtmlParseOutcome.Complete;
+        if (document is null)
+        {
+            var result = new HtmlParser(limits.Parser).ParseDocument(source.Markup, cancellationToken);
+            document = result.Document;
+            outcome = result.Outcome;
+        }
+
         cancellationToken.ThrowIfCancellationRequested();
         if (baseUri is not null)
         {
-            result.Document.Uri = baseUri;
+            document.Uri = baseUri;
         }
 
         // The URIs of links and the order of Hebrew letters can depend on it.
         if (source.Encoding is { } encoding)
         {
-            result.Document.Encoding = encoding;
+            document.Encoding = encoding;
         }
 
-        var loadedDocument = new LoadedDocument(result, settings, limits);
+        var loadedDocument = new LoadedDocument(document, outcome, settings, limits, source.Document is not null);
         loadedDocument.Images.IsBlocking = isBlocking;
         loadedDocument.Fonts.IsBlocking = isBlocking;
+        source.Files?.CopyTo(loadedDocument);
         foreach (var image in source.Images)
         {
             loadedDocument.AddImage(image);

@@ -9,7 +9,7 @@ using HyperText.Ui.Common.Input;
 namespace HyperText.Ui.Common.Editor;
 
 // The caret
-internal partial class EditorController
+public partial class EditorController
 {
     private readonly BlinkingCaret _blinkingCaret;
 

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Immutable;
+using System.Runtime.CompilerServices;
 using HarfBuzzSharp;
 using HyperText.Css;
 using HyperText.Css.Rules;
@@ -26,6 +27,10 @@ internal sealed class WebFont
     private readonly ImmutableArray<Feature> _features;
     private readonly CssValue? _variations;
 
+    // The files that the style sheet contains itself, for each source. Their URIs are often very
+    // long, so they are only read once.
+    private readonly StrongBox<WebFontFile?>?[] _includedFiles;
+
     public string Family { get; }
 
     public FontCapabilities Capabilities { get; }
@@ -35,6 +40,7 @@ internal sealed class WebFont
         Family = family;
         Capabilities = FontCapabilities.Create(rule);
         _sources = sources;
+        _includedFiles = new StrongBox<WebFontFile?>?[sources.Length];
         _characters = CharacterSet.Create(rule.Find(CssDescriptor.UnicodeRange));
         _sizeFactor = FindShare(rule, CssDescriptor.SizeAdjust) ?? 1;
         _ascent = FindShare(rule, CssDescriptor.AscentOverride);
@@ -57,9 +63,9 @@ internal sealed class WebFont
     public FontCandidate? CreateCandidate(WebFontContext context, FontStyleGroup style, FontRequest request, float size)
     {
         var features = _features.AddRange(context.Alternates.FindFeatures(Family, style.FontVariantAlternates));
-        foreach (var source in _sources)
+        for (var i = 0; i < _sources.Length; i++)
         {
-            if (source is not CssFontSourceValue value)
+            if (_sources[i] is not CssFontSourceValue value)
             {
                 continue;
             }
@@ -71,6 +77,10 @@ internal sealed class WebFont
                     ? context.Store.InstalledFonts.GetFile(face)
                     : null;
             }
+            else if (_includedFiles[i] is { } includedFile)
+            {
+                file = includedFile.Value;
+            }
             else if (FindUri(context.Document, value) is not { } uri)
             {
                 continue;
@@ -79,6 +89,10 @@ internal sealed class WebFont
             {
                 var webRequest = new ResourceRequest(ResourceKind.Font, value.Url!.Uri, uri);
                 return new FontCandidate(context.Store, webRequest, CreateAdjustment(false, false, features));
+            }
+            else if (DataUri.IsData(uri))
+            {
+                _includedFiles[i] = new StrongBox<WebFontFile?>(file);
             }
 
             if (file is not null)

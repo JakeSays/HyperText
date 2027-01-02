@@ -6,51 +6,57 @@ using System.Globalization;
 
 namespace HyperText.Benchmarks;
 
-internal sealed class BenchmarkOptions
+/// <summary>The arguments of the program.</summary>
+public sealed class BenchmarkOptions
 {
-    public const string Usage = """
-        Usage: html-benchmarks <message directory> [<message directory> ...] [options]
-
-        Measures the time and the memory that operations on HTML messages need.
-        The input consists of the .eml and .html files in the directories. The output only contains totals.
-
-        --kind <kind>: what to measure (trees if not given)
-            trees: operations on the trees of all messages, such as parsing, copying and changing
-            pages: the stages between a message and its first picture, for each message
-            typing: the time between an input of the user and the next picture, for each message
-        --count <count>: how many files to use, evenly spread over all of them (2000 if not given)
-        --seconds <count>: how long to repeat each operation on trees (1 if not given)
-        """;
-
     private const int DefaultFileCount = 2_000;
     private const int DefaultSeconds = 1;
     private const int MaximumFileCount = 1_000_000;
     private const int MaximumSeconds = 3_600;
 
+    /// <summary>The directories with the files to measure.</summary>
     public ImmutableArray<string> Directories { get; }
 
+    /// <summary>The largest number of files.</summary>
     public int FileCount { get; }
 
+    /// <summary>How long a benchmark repeats each measurement, if it does this.</summary>
     public TimeSpan Duration { get; }
 
-    public BenchmarkKind Kind { get; }
+    /// <summary>The selected benchmark.</summary>
+    public Benchmark Benchmark { get; }
 
-    public BenchmarkOptions(ImmutableArray<string> directories, int fileCount, TimeSpan duration, BenchmarkKind kind = BenchmarkKind.Trees)
+    /// <summary>Creates options from single values, for example for a test.</summary>
+    /// <param name="directories">The directories with the files to measure.</param>
+    /// <param name="fileCount">The largest number of files.</param>
+    /// <param name="duration">How long a benchmark repeats each measurement.</param>
+    /// <param name="benchmark">The selected benchmark.</param>
+    public BenchmarkOptions(ImmutableArray<string> directories, int fileCount, TimeSpan duration, Benchmark benchmark)
     {
         Directories = directories;
         FileCount = fileCount;
         Duration = duration;
-        Kind = kind;
+        Benchmark = benchmark;
     }
 
-    public static bool Parse(string[] arguments, [NotNullWhen(true)] out BenchmarkOptions? options, [NotNullWhen(false)] out string? problem)
+    /// <summary>Reads the arguments.</summary>
+    /// <param name="arguments">The arguments of the program.</param>
+    /// <param name="benchmarks">The possible benchmarks. The first one is the default.</param>
+    /// <param name="options">The options, or null if an argument is wrong.</param>
+    /// <param name="problem">The description of the problem, or null.</param>
+    /// <returns>True if the arguments are correct.</returns>
+    public static bool Parse(
+        string[] arguments,
+        ImmutableArray<Benchmark> benchmarks,
+        [NotNullWhen(true)] out BenchmarkOptions? options,
+        [NotNullWhen(false)] out string? problem)
     {
         options = null;
         problem = null;
         var directories = new List<string>();
         var fileCount = DefaultFileCount;
         var seconds = DefaultSeconds;
-        var kind = BenchmarkKind.Trees;
+        var benchmark = benchmarks[0];
         for (var i = 0; i < arguments.Length; i++)
         {
             var argument = arguments[i];
@@ -68,7 +74,7 @@ internal sealed class BenchmarkOptions
             {
                 "--count" => ParseCount(value, MaximumFileCount, out fileCount),
                 "--seconds" => ParseCount(value, MaximumSeconds, out seconds),
-                "--kind" => ParseKind(value, out kind),
+                "--kind" => FindBenchmark(benchmarks, value, ref benchmark),
                 _ => false,
             };
             if (!isValid)
@@ -80,31 +86,26 @@ internal sealed class BenchmarkOptions
 
         if (directories.Count == 0)
         {
-            problem = "A directory with messages is needed.";
+            problem = "A directory with files is needed.";
             return false;
         }
 
-        options = new BenchmarkOptions([.. directories], fileCount, TimeSpan.FromSeconds(seconds), kind);
+        options = new BenchmarkOptions([.. directories], fileCount, TimeSpan.FromSeconds(seconds), benchmark);
         return true;
     }
 
-    private static bool ParseKind(string text, out BenchmarkKind kind)
+    private static bool FindBenchmark(ImmutableArray<Benchmark> benchmarks, string name, ref Benchmark benchmark)
     {
-        switch (text)
+        foreach (var candidate in benchmarks)
         {
-            case "trees":
-                kind = BenchmarkKind.Trees;
+            if (candidate.Name == name)
+            {
+                benchmark = candidate;
                 return true;
-            case "pages":
-                kind = BenchmarkKind.Pages;
-                return true;
-            case "typing":
-                kind = BenchmarkKind.Typing;
-                return true;
-            default:
-                kind = default;
-                return false;
+            }
         }
+
+        return false;
     }
 
     private static bool ParseCount(string text, int maximum, out int count)

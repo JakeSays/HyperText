@@ -98,6 +98,10 @@ dotnet_naming_rule.static_readonly_are_pascal_case.severity = warning
 
 dotnet_diagnostic.IDE1006.severity = warning
 
+[Tools/{Benchmarks,CodeGenerator,Fuzzer}/**.cs]
+# Other repositories have tools of their own that use these programs as libraries.
+dotnet_diagnostic.CA1515.severity = none
+
 [Tests/**.cs]
 # Test classes are only public because xUnit requires it.
 dotnet_diagnostic.CS1591.severity = none

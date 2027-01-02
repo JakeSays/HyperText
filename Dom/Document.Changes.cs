@@ -34,6 +34,17 @@ public sealed partial class Document
     // Whether the parser connected any field with a form that is not around it.
     internal bool HasParserForms { get; set; }
 
+    // Whether nothing in the document depends on new nodes, as long as they are after all other
+    // children of their parent. Live ranges do not change in this case.
+    internal bool IsUnobserved => _observers.IsEmpty
+        && !HasMutationObservers
+        && !UsesRegistries
+        && !HasShadowRoots
+        && !HasIdIndexes
+        && !HasRadioButtons
+        && !HasSelects
+        && !HasDetails;
+
     /// <summary>Adds an observer. It learns about every change from now on.</summary>
     /// <param name="observer">The observer.</param>
     public void AddObserver(DocumentObserver observer)
@@ -279,6 +290,12 @@ public sealed partial class Document
 
         UpdateStateAfterRemoval(parent, nodes);
         UpdateCustomElementsAfterRemoval(parent, nodes);
+    }
+
+    // For an insertion that nothing depends on.
+    internal void CountInsertion()
+    {
+        ChangeCount++;
     }
 
     internal void CompleteInsertion(ContainerNode parent, ReadOnlySpan<Node> nodes)

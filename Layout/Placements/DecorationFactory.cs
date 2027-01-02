@@ -129,9 +129,10 @@ internal sealed class DecorationFactory
         // Lines in SVG images do not have to be on whole pixels.
         RectangleF Convert(PaintRect rect)
         {
-            return _units.ConvertRect(_paintElement is null
+            var area = _paintElement is null
                 ? PlacedDecoration.Snap(rect)
-                : rect);
+                : rect;
+            return _units.ConvertRect(area);
         }
     }
 }

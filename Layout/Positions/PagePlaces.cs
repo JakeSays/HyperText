@@ -102,7 +102,7 @@ internal sealed class PagePlaces
     public Dictionary<Element, PaintRect> FindAllBounds()
     {
         var result = new Dictionary<Element, PaintRect>(_shapes);
-        foreach (var node in _text.BoxedNodes)
+        foreach (var node in _text.FindBoxedNodes())
         {
             if (node is Element element && !_shapes.ContainsKey(element) && Unite(Find(element)) is { } bounds)
             {
@@ -627,7 +627,7 @@ internal sealed class PagePlaces
 
     // As in Chrome, a corner behind the viewer has the place that the division results in, although
     // nobody can see it.
-    private static PaintRect Transform(PaintRect rect, Matrix4x4 matrix)
+    public static PaintRect Transform(PaintRect rect, Matrix4x4 matrix)
     {
         if (matrix.IsIdentity)
         {

@@ -201,8 +201,9 @@ internal abstract class DocumentLayout : IDisposable
 
     // Lays out the current state of the document in a window with this size. If the user cannot
     // scroll the window, the second size is that of the visible part. Both are in pixels of the
-    // screen.
-    protected LaidOutPage Layout(PhysicalSize window, PhysicalSize visibleSize, CancellationToken cancellationToken)
+    // screen. With the last page, boxes that are far from the visible part can keep their layout
+    // from there, so that the result is not complete.
+    protected LaidOutPage Layout(PhysicalSize window, PhysicalSize visibleSize, CancellationToken cancellationToken, BoxFragment? lastPage = null)
     {
         Images.CancellationToken = cancellationToken;
         LayoutTree tree;
@@ -221,6 +222,7 @@ internal abstract class DocumentLayout : IDisposable
                 tree.VisibleArea = visibleArea;
                 tree.WindowPosition = FindWindowPosition();
                 tree.ScrollbarPointer = ScrollbarPointer;
+                FindDistantBoxes(tree, lastPage, VisibleArea ?? new PhysicalRect(default, visibleSize));
                 root = tree.Layout(window, cancellationToken);
                 shapes = CreateScene(tree, root);
                 passCount++;
@@ -273,6 +275,19 @@ internal abstract class DocumentLayout : IDisposable
         tree.Transforms = BoxTransforms.Instance;
         tree.MaximumColumnCount = _limits.MaximumColumnCount;
         tree.MaximumPositionCount = _limits.MaximumPositionCount;
+    }
+
+    // The next layout contains the whole page if the last one is null, or if all boxes are new.
+    private static void FindDistantBoxes(LayoutTree tree, BoxFragment? lastPage, PhysicalRect visibleArea)
+    {
+        if (lastPage?.Node.Tree == tree && !tree.HasOrthogonalRoots)
+        {
+            tree.DistantBoxes.Find(lastPage, visibleArea);
+        }
+        else
+        {
+            tree.DistantBoxes.Clear();
+        }
     }
 
     // Something else can be visible above the page, but the window of the page never starts before

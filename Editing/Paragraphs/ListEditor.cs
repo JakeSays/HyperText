@@ -167,11 +167,11 @@ internal sealed class ListEditor
     }
 
     // The element for a new paragraph in a container. A list only contains items.
-    public static HtmlTag GetContentTag(Element container)
+    public static HtmlTag GetContentTag(Element container, EditOptions options)
     {
         return IsList(container)
             ? HtmlTag.Li
-            : HtmlTag.Div;
+            : options.LineTag;
     }
 
     // The last child, apart from spaces
@@ -228,7 +228,7 @@ internal sealed class ListEditor
 
         if (!hasBlocks)
         {
-            var block = BlockEditor.Rename(item, HtmlTag.Div);
+            var block = BlockEditor.Rename(item, _session.Options.LineTag);
             if (!_session.HasVisibleContent([block]))
             {
                 block.AppendChild(_session.Document.CreateElement(HtmlTag.Br));
@@ -256,7 +256,7 @@ internal sealed class ListEditor
 
             if ((isBlock || next is null) && _session.HasVisibleContent(line))
             {
-                StructureEditor.Wrap(_session.Document.CreateElement(HtmlTag.Div), line);
+                StructureEditor.Wrap(_session.Document.CreateElement(_session.Options.LineTag), line);
             }
 
             if (isBlock)

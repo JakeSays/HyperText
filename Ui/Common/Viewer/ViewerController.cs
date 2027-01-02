@@ -1,5 +1,6 @@
 using System;
 using System.Threading.Tasks;
+using HyperText.Dom;
 using HyperText.Dom.Elements;
 using HyperText.Painting.Loading;
 using HyperText.Parsing;
@@ -36,12 +37,17 @@ internal sealed partial class ViewerController : HtmlController
         return LoadDocument(_ => Task.Run(() => new DocumentSource(HtmlDecoder.Decode(content.Span, encoding))), uri);
     }
 
+    public Task<LoadOutcome> Load(Document document, string? uri = null, bool keepsFiles = false)
+    {
+        return LoadHostDocument(document, uri, keepsFiles);
+    }
+
     public void Clear()
     {
         RemoveDocument();
     }
 
-    private protected override bool ProcessKey(KeyInput keyInput)
+    protected override bool ProcessKey(KeyInput keyInput)
     {
         if (CurrentField is not null && Document is { IsFocusVisible: false } document)
         {

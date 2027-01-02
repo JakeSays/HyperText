@@ -355,9 +355,10 @@ internal sealed unsafe partial class ColorGlyphRecorder
             : (SKBlendMode)(mode + 1);
 
         // The number comes from the font. As in Chrome, a group with an unknown mode is invisible.
-        FindRecorder(data).EndGroup(Enum.IsDefined(blendMode)
+        var knownMode = Enum.IsDefined(blendMode)
             ? blendMode
-            : SKBlendMode.Dst);
+            : SKBlendMode.Dst;
+        FindRecorder(data).EndGroup(knownMode);
     }
 
     private static nint CreateOutlineFunctions()

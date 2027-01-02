@@ -2,7 +2,8 @@ using HyperText.Css.Selectors;
 
 namespace HyperText.Style.Rules;
 
-// Finds out what a selector depends on besides the element and its ancestors.
+// Finds out what a selector depends on besides the element, its ancestors and their siblings. The
+// matcher records the dependencies on siblings for each element.
 internal static class SelectorFeatureFinder
 {
     public static SelectorFeatures Find(StyleRule rule)
@@ -40,11 +41,6 @@ internal static class SelectorFeatureFinder
         var features = SelectorFeatures.None;
         foreach (var compound in selector.Compounds)
         {
-            if (compound.Combinator is CssCombinator.NextSibling or CssCombinator.SubsequentSibling)
-            {
-                features |= SelectorFeatures.Siblings;
-            }
-
             foreach (var part in compound.Selectors)
             {
                 features |= Find(part);
@@ -68,17 +64,6 @@ internal static class SelectorFeatureFinder
     {
         switch (pseudoClass)
         {
-            case CssPseudoClass.FirstChild:
-            case CssPseudoClass.LastChild:
-            case CssPseudoClass.OnlyChild:
-            case CssPseudoClass.FirstOfType:
-            case CssPseudoClass.LastOfType:
-            case CssPseudoClass.OnlyOfType:
-            case CssPseudoClass.NthChild:
-            case CssPseudoClass.NthLastChild:
-            case CssPseudoClass.NthOfType:
-            case CssPseudoClass.NthLastOfType:
-                return SelectorFeatures.Siblings;
             case CssPseudoClass.Empty:
                 return SelectorFeatures.Content;
             case CssPseudoClass.Has:
@@ -96,7 +81,8 @@ internal static class SelectorFeatureFinder
             case CssPseudoClass.TargetAfter:
                 return SelectorFeatures.ScrollMarks;
             default:
-                // Everything else is a state of the element itself, or of its ancestors.
+                // Everything else is a state of the element itself, of its ancestors or of their
+                // siblings.
                 return SelectorFeatures.None;
         }
     }

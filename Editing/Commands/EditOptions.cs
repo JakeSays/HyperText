@@ -1,4 +1,6 @@
+using System;
 using System.Collections.Generic;
+using HyperText.Dom;
 using HyperText.Editing.Formats;
 using HyperText.Editing.Typing;
 using HyperText.Parsing;
@@ -37,6 +39,13 @@ internal sealed class EditOptions
     // How many elements can be inside each other. This is the limit of the parser, so that a
     // saved draft has the same structure later.
     public int MaximumTreeDepth { get; set; } = DefaultMaximumTreeDepth;
+
+    // The element for a new line outside lists and the like, either "div" or "p"
+    public HtmlTag LineTag { get; set; } = HtmlTag.Div;
+
+    // Finds elements that the user can only change as a whole, in addition to pictures and the
+    // like. The value is null if there are none.
+    public Predicate<Element>? IsObject { get; set; }
 
     // The font, its size and its color for new lines. If they are missing, the settings of the
     // reader apply.

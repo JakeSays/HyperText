@@ -13,9 +13,9 @@ using HyperText.Ui.Common.Html;
 namespace HyperText.Ui.Common.Editor;
 
 // Documents that only consist of plain text
-internal partial class EditorController
+public partial class EditorController
 {
-    public bool AllowFormatting
+    internal bool AllowFormatting
     {
         get;
         set

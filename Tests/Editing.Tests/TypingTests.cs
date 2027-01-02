@@ -5,6 +5,31 @@ namespace HyperText.Editing.Tests;
 
 public sealed class TypingTests
 {
+    // All lines of a document have an element, and the parts of a list or a table do not need one.
+    [Theory]
+    [InlineData("<hr>[]<div>a</div>", "x", "<hr><div>x[]</div><div>a</div>")]
+    [InlineData("<div>a</div>[]<hr>", "x", "<div>a</div><div>x[]</div><hr>")]
+    [InlineData("<hr>[]", " ", "<hr><div>&nbsp;[]<br></div>")]
+    [InlineData("<blockquote><hr>[]</blockquote>", "x", "<blockquote><hr><div>x[]</div></blockquote>")]
+    [InlineData("<ul><li><hr>[]</li></ul>", "x", "<ul><li><hr>x[]</li></ul>")]
+    public void TextBesideLineGetsElement(string markup, string text, string expected)
+    {
+        EditedMessage.Check(markup, expected, EditCommands.InsertText(text));
+    }
+
+    // A space between two blocks is not visible, so nothing can change before it.
+    [Theory]
+    [InlineData("<hr>[]<div>a</div>")]
+    [InlineData("<ul><li><hr>[]</li></ul>")]
+    [InlineData("<div><hr>[]<p>a</p></div>")]
+    public void SpaceBesideLineIsPossible(string markup)
+    {
+        using var message = new EditedMessage(markup);
+        message.Editor.Type(" ");
+        message.Editor.Type(" ");
+        message.CheckTree();
+    }
+
     [Theory]
     [InlineData("<div>a[]b</div>", "<div>ax[]b</div>")]
     [InlineData("<div>[]b</div>", "<div>x[]b</div>")]

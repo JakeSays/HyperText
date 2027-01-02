@@ -26,11 +26,14 @@ internal sealed class ListNumbers
     public static int GetNumberBefore(OrderedListElement list)
     {
         var step = GetStep(list);
-        var start = NumberRules.ParseInteger(list.GetAttribute(HtmlAttribute.Start)) is { } number and >= int.MinValue and <= int.MaxValue
-            ? (int)number
-            : list.IsReversed
-                ? CountItems(list)
-                : 1;
+        if (NumberRules.ParseInteger(list.GetAttribute(HtmlAttribute.Start)) is { } number and >= int.MinValue and <= int.MaxValue)
+        {
+            return CounterChange.Add((int)number, -step);
+        }
+
+        var start = list.IsReversed
+            ? CountItems(list)
+            : 1;
         return CounterChange.Add(start, -step);
     }
 

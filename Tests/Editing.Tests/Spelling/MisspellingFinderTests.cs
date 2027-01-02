@@ -57,6 +57,6 @@ public sealed class MisspellingFinderTests
     private static List<Misspelling> Find(EditedMessage message)
     {
         var dictionary = SpellingDictionary.Parse(Encoding.UTF8.GetBytes("SET UTF-8\n"), Encoding.UTF8.GetBytes("1\ngood\n"));
-        return new MisspellingFinder(message.Editor.Session, new SpellChecker([dictionary], null)).FindAll();
+        return new MisspellingFinder(message.Editor.Session, new SpellChecker([dictionary], null)).Find(MessageTexts.FindAll(message));
     }
 }

@@ -10,7 +10,7 @@ using HyperText.Ui.Common.Input;
 namespace HyperText.Ui.Common.Editor;
 
 // Selecting a picture with the mouse, and changing its size
-internal partial class EditorController
+public partial class EditorController
 {
     // The place of the selected picture, or null
     private ViewRect? _picture;
@@ -22,7 +22,7 @@ internal partial class EditorController
     private ViewRect _newPicture;
 
     // Selects a picture, starts to change its size, or selects text.
-    public override bool PressPointer(PointerInput pointer)
+    internal override bool PressPointer(PointerInput pointer)
     {
         var point = pointer.Position;
         var isUsual = pointer.IsLeftPressed && pointer.Modifiers is InputModifiers.None;
@@ -36,7 +36,7 @@ internal partial class EditorController
     }
 
     // Continues a selection, or changes the size of a picture.
-    public override bool MovePointer(PointerInput pointer)
+    internal override bool MovePointer(PointerInput pointer)
     {
         var point = pointer.Position;
         if (_picture is { } picture && _handle is not null)
@@ -66,7 +66,7 @@ internal partial class EditorController
     }
 
     // Ends a selection, or sets the new size of a picture.
-    public override bool ReleasePointer(PointerInput pointer)
+    internal override bool ReleasePointer(PointerInput pointer)
     {
         if (_columnLine is not null)
         {
@@ -91,7 +91,7 @@ internal partial class EditorController
     }
 
     // Keeps the old size of a picture if the user cannot finish the movement.
-    public override void CancelPointer()
+    internal override void CancelPointer()
     {
         base.CancelPointer();
         StopResizing();
@@ -148,7 +148,7 @@ internal partial class EditorController
 
     private ResizeHandle? FindHandle(ViewPoint point)
     {
-        return _picture is { } picture && Host.IsFocused
+        return _picture is { } picture && Host.IsFocused && AllowResizing
             ? ResizeHandle.Find(picture, point)
             : null;
     }

@@ -277,9 +277,10 @@ internal sealed class ScrollUpdater
     // its parts in all lines.
     private void FindInlineDistances(PlacedBox box, PhysicalOffset place)
     {
+        // Nearly all boxes lack such elements.
         List<LayoutInline>? elements = null;
-        Dictionary<LayoutInline, PhysicalRect> areas = [];
-        foreach (var item in box.Fragment.OriginalLines)
+        Dictionary<LayoutInline, PhysicalRect>? areas = null;
+        foreach (ref readonly var item in box.Fragment.OriginalLines.AsSpan())
         {
             if (item is not { Box.IsInlineBox: true, Node: LayoutInline { Style.IsSticky: true } element })
             {
@@ -288,6 +289,7 @@ internal sealed class ScrollUpdater
 
             // As in Chrome, an empty element counts as if it were at the corner of the block.
             var hasSize = !item.Rect.Size.Width.IsZero || !item.Rect.Size.Height.IsZero;
+            areas ??= [];
             if (!areas.TryGetValue(element, out var area))
             {
                 // An element is always before those in it.
@@ -305,7 +307,7 @@ internal sealed class ScrollUpdater
             }
         }
 
-        if (elements is null)
+        if (elements is null || areas is null)
         {
             return;
         }

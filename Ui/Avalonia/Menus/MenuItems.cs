@@ -6,9 +6,14 @@ using HyperText.Ui.Common.Menus;
 
 namespace HyperText.Ui.Avalonia.Menus;
 
-// Creates the items of a context menu.
-internal static class MenuItems
+/// <summary>Creates the items of a context menu.</summary>
+public static class MenuItems
 {
+    /// <summary>Adds an item for each entry. Inner menus become items with children.</summary>
+    /// <param name="items">The items of a menu.</param>
+    /// <param name="entries">
+    /// The entries, usually from <see cref="MenuBuilder.Entries" />.
+    /// </param>
     public static void AddAll(ItemCollection items, List<MenuEntry> entries)
     {
         foreach (var entry in entries)
@@ -30,7 +35,7 @@ internal static class MenuItems
         if (entry.Shortcut is { } shortcut)
         {
             // This is only a hint, because the control processes the keys itself.
-            item.InputGesture = ToolkitConverter.Convert(shortcut);
+            item.InputGesture = KeyConverter.Convert(shortcut);
         }
 
         if (entry.IsSuggestion)

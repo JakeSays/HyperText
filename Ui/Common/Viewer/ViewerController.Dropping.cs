@@ -42,7 +42,7 @@ internal sealed partial class ViewerController
     // The field whose selected text the user drags, or null
     private FieldEditor? _draggedEditor;
 
-    public override TransferEffects? DragOver(DropInput drop)
+    internal override TransferEffects? DragOver(DropInput drop)
     {
         var field = FindDropField(drop.Position, drop.Source);
         if (InputEnabled
@@ -71,7 +71,7 @@ internal sealed partial class ViewerController
             : TransferEffects.None;
     }
 
-    public override TransferEffects? Drop(DropInput drop)
+    internal override TransferEffects? Drop(DropInput drop)
     {
         var field = FindDropField(drop.Position, drop.Source);
         EndDrop();
@@ -86,7 +86,7 @@ internal sealed partial class ViewerController
         }
     }
 
-    public override void EndDrop()
+    internal override void EndDrop()
     {
         _dropScroller.Stop();
         _dropPoint = null;

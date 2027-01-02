@@ -11,9 +11,9 @@ using HyperText.Ui.Common.Html;
 namespace HyperText.Ui.Common.Editor;
 
 // Content from the host
-internal partial class EditorController
+public partial class EditorController
 {
-    public Task<bool> InsertHtml(string markup, PasteMode mode = PasteMode.KeepFormatting)
+    internal Task<bool> InsertHtml(string markup, PasteMode mode = PasteMode.KeepFormatting)
     {
         ArgumentNullException.ThrowIfNull(markup);
         return InsertLater(async message =>
@@ -36,7 +36,7 @@ internal partial class EditorController
         });
     }
 
-    public Task<bool> InsertImage(ReadOnlyMemory<byte> file, string? fileName = null, string? alternativeText = null, double? maximumWidth = null)
+    internal Task<bool> InsertImage(ReadOnlyMemory<byte> file, string? fileName = null, string? alternativeText = null, double? maximumWidth = null)
     {
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(maximumWidth ?? 1, nameof(maximumWidth));
         return InsertLater(async message =>

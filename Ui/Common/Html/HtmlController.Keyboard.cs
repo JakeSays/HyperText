@@ -4,11 +4,11 @@ using HyperText.Ui.Common.Input;
 namespace HyperText.Ui.Common.Html;
 
 // The keyboard, and the shortcuts for the selection
-internal abstract partial class HtmlController
+public abstract partial class HtmlController
 {
     // Runs the shortcuts of the operating system and all other keys with a meaning. The result is
     // true if the controller uses the key.
-    public bool PressKey(KeyInput keyInput)
+    internal bool PressKey(KeyInput keyInput)
     {
         if (_loadedDocument is null)
         {
@@ -20,26 +20,26 @@ internal abstract partial class HtmlController
     }
 
     // The user has released a key. The result is true if the controller uses it.
-    public virtual bool ReleaseKey(KeyInput keyInput)
+    internal virtual bool ReleaseKey(KeyInput keyInput)
     {
         return false;
     }
 
     // The user has typed a text. The result is true if the controller uses it.
-    public virtual bool EnterText(string? typedText)
+    internal virtual bool EnterText(string? typedText)
     {
         return false;
     }
 
     // The control has the keyboard focus, so the selection appears in the color of an active
     // control.
-    public virtual void ReceiveFocus(FocusReason reason)
+    internal virtual void ReceiveFocus(FocusReason reason)
     {
         UpdateMarks();
     }
 
     // The control has lost the keyboard focus, so the selection becomes gray.
-    public virtual void LoseFocus(FocusDestination destination)
+    internal virtual void LoseFocus(FocusDestination destination)
     {
         UpdateMarks();
     }
@@ -53,8 +53,15 @@ internal abstract partial class HtmlController
             : modifiers == (shortcuts.CommandModifiers | InputModifiers.Shift);
     }
 
-    // The result is true if the control uses the key.
-    private protected virtual bool ProcessKey(KeyInput keyInput)
+    /// <summary>
+    /// Runs the command for a key. A derived class can process its own keys first, and call this
+    /// method for all others. The typed text arrives separately.
+    /// </summary>
+    /// <param name="keyInput">The key that the user has pressed.</param>
+    /// <returns>
+    /// True if the key had an effect. Otherwise, the controls around this one can use it.
+    /// </returns>
+    protected virtual bool ProcessKey(KeyInput keyInput)
     {
         var shortcuts = Host.Shortcuts;
         if (shortcuts.Matches(ShortcutKind.Copy, keyInput))

@@ -13,7 +13,9 @@ public sealed class FilesReceivedEventArgs : EventArgs
     /// <summary>The files and folders. The host decides what to do with them.</summary>
     public ImmutableArray<IStorageItem> Items { get; }
 
-    internal FilesReceivedEventArgs(ImmutableArray<IStorageItem> items)
+    /// <summary>Creates the data of the event, for a control that receives files itself.</summary>
+    /// <param name="items">The files and folders.</param>
+    public FilesReceivedEventArgs(ImmutableArray<IStorageItem> items)
     {
         Items = items;
     }

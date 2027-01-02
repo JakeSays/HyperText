@@ -81,14 +81,34 @@ public sealed class SpellCheckerTests : IDisposable
         Assert.Equal(["htmlctrl"], File.ReadAllLines(path));
     }
 
+    // An ignored word is only correct in one object, and an added word in all with the same file.
+    [Fact]
+    public void AcceptedWordsAreReported()
+    {
+        var path = Path.Combine(_folder, "words.txt");
+        var checker = CreateChecker(path);
+        var other = CreateChecker(path);
+        var reports = new StringBuilder();
+        checker.VersionChanged += (_, _) => reports.Append($"1 {FindErrors(checker, "abcd efgh")}, ");
+        other.VersionChanged += (_, _) => reports.Append($"2 {FindErrors(other, "abcd efgh")}, ");
+        checker.Ignore("abcd");
+        checker.Ignore("abcd");
+        Assert.Equal("1 efgh, ", reports.ToString());
+        other.AddToDictionary("efgh");
+        other.AddToDictionary("efgh");
+        Assert.Equal("1 efgh, 1 , 2 abcd, ", reports.ToString());
+        Assert.True(other.HasPersonalDictionary);
+        Assert.False(CreateChecker(null).HasPersonalDictionary);
+    }
+
     [Fact]
     public void SuggestsWords()
     {
         var checker = CreateChecker(null);
-        var suggestions = checker.Suggest("wrold", 5, TestContext.Current.CancellationToken);
+        var suggestions = checker.FindSuggestions("wrold", 5, TestContext.Current.CancellationToken);
         Assert.Equal("world", suggestions[0]);
         Assert.True(suggestions.Count <= 5);
-        Assert.Empty(checker.Suggest("мир", 5, TestContext.Current.CancellationToken));
+        Assert.Empty(checker.FindSuggestions("мир", 5, TestContext.Current.CancellationToken));
     }
 
     // Many dictionaries are older than Unicode.
@@ -133,7 +153,7 @@ public sealed class SpellCheckerTests : IDisposable
         const string Text = "Thank you for your message. I'll be in the office on Wednesday, and we're looking forward to seeing the children's colorful pictures.";
         Assert.Equal("", FindErrors(checker, Text));
         Assert.Equal("recieve|teh", FindErrors(checker, "I recieve teh mail."));
-        Assert.Contains("receive", checker.Suggest("recieve", 5, TestContext.Current.CancellationToken));
+        Assert.Contains("receive", checker.FindSuggestions("recieve", 5, TestContext.Current.CancellationToken));
     }
 
     [Fact]

@@ -33,7 +33,7 @@ internal sealed class MemoryHost : ControllerHost
 
     public TimeSpan Time { get; private set; }
 
-    public ViewSize WindowSize { get; } = new(Width, Height);
+    public ViewSize WindowSize { get; set; } = new(Width, Height);
 
     // Null for a control that is not in a container
     public MemoryScrollArea? Scroller { get; set; }
@@ -63,25 +63,25 @@ internal sealed class MemoryHost : ControllerHost
 
     public KeyboardShortcuts CurrentShortcuts { get; set; } = KeyboardShortcuts.CreateDefaults(false);
 
-    public override ViewSize Size => _size;
+    internal override ViewSize Size => _size;
 
-    public override double Scaling => 1;
+    internal override double Scaling => 1;
 
-    public override double? WindowHeight => WindowSize.Height;
+    internal override double? WindowHeight => WindowSize.Height;
 
-    public override bool IsInWindow => true;
+    internal override bool IsInWindow => true;
 
-    public override bool IsVisible => true;
+    internal override bool IsVisible => true;
 
-    public override bool IsFocused => _isFocused;
+    internal override bool IsFocused => _isFocused;
 
-    public override bool HasFocusInside => _isFocused;
+    internal override bool HasFocusInside => _isFocused;
 
-    public override string? SystemFontFamily => null;
+    internal override string? SystemFontFamily => null;
 
-    public override KeyboardShortcuts Shortcuts => CurrentShortcuts;
+    internal override KeyboardShortcuts Shortcuts => CurrentShortcuts;
 
-    public override IScreenReader? ScreenReader => null;
+    internal override IScreenReader? ScreenReader => null;
 
     public void ChangeFocus(bool isFocused, FocusDestination destination = FocusDestination.OtherControl)
     {
@@ -115,16 +115,16 @@ internal sealed class MemoryHost : ControllerHost
         Time = end;
     }
 
-    public override void RequestLayout()
+    internal override void RequestLayout()
     {
         _needsLayout = true;
     }
 
-    public override void RequestDrawing()
+    internal override void RequestDrawing()
     {
     }
 
-    public override void UpdateLayout()
+    internal override void UpdateLayout()
     {
         const int MaximumLayoutCount = 10;
         for (var i = 0; i < MaximumLayoutCount && _needsLayout && Controller is not null; i++)
@@ -138,12 +138,12 @@ internal sealed class MemoryHost : ControllerHost
         }
     }
 
-    public override void RequestFrame(Action action)
+    internal override void RequestFrame(Action action)
     {
         _thread.Post(_ => action(), null);
     }
 
-    public override ControllerTimer CreateTimer(TimeSpan interval = default)
+    internal override ControllerTimer CreateTimer(TimeSpan interval = default)
     {
         var timer = new MemoryTimer(this, interval);
         _timers.Add(timer);
@@ -151,7 +151,7 @@ internal sealed class MemoryHost : ControllerHost
     }
 
     // As in Avalonia, everything except for the usual priority runs after the layout.
-    public override void Post(Action action, PostPriority priority = PostPriority.Normal)
+    internal override void Post(Action action, PostPriority priority = PostPriority.Normal)
     {
         _thread.Post(Run, null);
 
@@ -166,40 +166,40 @@ internal sealed class MemoryHost : ControllerHost
         }
     }
 
-    public override void VerifyAccess()
+    internal override void VerifyAccess()
     {
     }
 
-    public override ScrollArea? FindScrollArea(ScrollAxis axis)
+    internal override ScrollArea? FindScrollArea(ScrollAxis axis)
     {
         return Scroller;
     }
 
-    public override double? ShowArea(ViewRect area)
+    internal override double? ShowArea(ViewRect area)
     {
         Area = area;
         return Scroller?.Position.Y;
     }
 
-    public override ViewPoint? ConvertFromWindow(ViewPoint point)
+    internal override ViewPoint? ConvertFromWindow(ViewPoint point)
     {
         return Scroller is null
             ? point
             : Scroller.ConvertToControl(point);
     }
 
-    public override void Focus(bool isByPointer)
+    internal override void Focus(bool isByPointer)
     {
         ChangeFocus(true);
     }
 
-    public override void ShowPointer(PointerShape? shape)
+    internal override void ShowPointer(PointerShape? shape)
     {
         Pointer = shape;
         PointerImage = null;
     }
 
-    public override bool ShowPointerImage(CursorImage image)
+    internal override bool ShowPointerImage(CursorImage image)
     {
         if (!SupportsPointerImages)
         {
@@ -211,58 +211,58 @@ internal sealed class MemoryHost : ControllerHost
         return true;
     }
 
-    public override Task<TransferSource?> ReadClipboard()
+    internal override Task<TransferSource?> ReadClipboard()
     {
         return Task.FromResult<TransferSource?>(Clipboard);
     }
 
-    public override Task WriteClipboard(TransferContent content)
+    internal override Task WriteClipboard(TransferContent content)
     {
         CopiedContent = content;
         return Task.CompletedTask;
     }
 
-    public override Task<TransferEffects> DragContent(TransferContent content, TransferEffects allowedEffects)
+    internal override Task<TransferEffects> DragContent(TransferContent content, TransferEffects allowedEffects)
     {
         DraggedContent = content;
         return Task.FromResult(allowedEffects & TransferEffects.Move);
     }
 
-    public override void ShowMenu(MenuRequest menu)
+    internal override void ShowMenu(MenuRequest menu)
     {
         Menu = menu;
     }
 
-    public override void OpenOptions(OptionPopup popup, ViewRect area)
+    internal override void OpenOptions(OptionPopup popup, ViewRect area)
     {
         Open(popup, area);
     }
 
-    public override void OpenDates(DatePopup popup, ViewRect area)
+    internal override void OpenDates(DatePopup popup, ViewRect area)
     {
         Open(popup, area);
     }
 
-    public override void OpenColors(ColorPopup popup, ViewRect area)
+    internal override void OpenColors(ColorPopup popup, ViewRect area)
     {
         Open(popup, area);
     }
 
-    public override void OpenProblem(ProblemPopup popup, ViewRect area)
+    internal override void OpenProblem(ProblemPopup popup, ViewRect area)
     {
         Open(popup, area);
     }
 
-    public override Task<ImmutableArray<HostFile>> ChooseFiles(InputElement field, FieldLabels labels, CancellationToken cancellationToken)
+    internal override Task<ImmutableArray<HostFile>> ChooseFiles(InputElement field, FieldLabels labels, CancellationToken cancellationToken)
     {
         return Task.FromResult<ImmutableArray<HostFile>>([]);
     }
 
-    public override void AdaptInputMethod(TextInputKind kind, bool isPassword, bool hasSeveralLines)
+    internal override void AdaptInputMethod(TextInputKind kind, bool isPassword, bool hasSeveralLines)
     {
     }
 
-    public override void ReportCaret()
+    internal override void ReportCaret()
     {
     }
 

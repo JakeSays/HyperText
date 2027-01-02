@@ -23,7 +23,7 @@ internal sealed class DrawingPlaneRecorder : PlaneRecorder
     protected override bool SeparateContent()
     {
         var content = _list.Cut(_start);
-        if (content.Steps.IsEmpty)
+        if (content.Entries.IsEmpty)
         {
             return false;
         }

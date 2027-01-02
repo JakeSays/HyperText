@@ -176,9 +176,10 @@ internal sealed class ColorLine
         var growth = endRadius - startRadius;
         var zeroOffset = -startRadius / growth;
         var isReversed = zeroOffset is >= 0 and <= 1 && growth < 0;
-        var count = FindRepetitionCount(isReversed
+        var firstOffset = isReversed
             ? -zeroOffset
-            : zeroOffset);
+            : zeroOffset;
+        var count = FindRepetitionCount(firstOffset);
         var distance = Multiply(direction, count);
         return CreateRadialShader(start + distance, startRadius + (count * growth), end + distance, endRadius + (count * growth), _colors, _offsets);
     }

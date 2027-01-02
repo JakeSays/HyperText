@@ -4,22 +4,24 @@ using System.Collections.Immutable;
 
 namespace HyperText.Ui.Common.Input;
 
-// The shortcuts that all programs of an operating system have in common. A toolkit with a list of
-// its own passes that on, and all others use the defaults.
-internal sealed class KeyboardShortcuts
+/// <summary>
+/// The shortcuts that all programs of an operating system share. A toolkit with its own list passes
+/// that on, and all others use the defaults.
+/// </summary>
+public sealed class KeyboardShortcuts
 {
     private readonly Dictionary<ShortcutKind, ImmutableArray<KeyShortcut>> _shortcuts;
 
-    // The key for commands, such as Control for Control+C
+    /// <summary>The key for commands, such as Control for Control+C.</summary>
     public InputModifiers CommandModifiers { get; }
 
-    // The key that extends the selection
+    /// <summary>The key that extends the selection.</summary>
     public InputModifiers SelectionModifiers { get; }
 
-    // The key with which the arrow keys move by a whole word
+    /// <summary>The key with which the arrow keys move by a whole word.</summary>
     public InputModifiers WordModifiers { get; }
 
-    public KeyboardShortcuts(
+    internal KeyboardShortcuts(
         InputModifiers commandModifiers,
         InputModifiers selectionModifiers,
         InputModifiers wordModifiers,
@@ -31,14 +33,15 @@ internal sealed class KeyboardShortcuts
         _shortcuts = shortcuts;
     }
 
-    // The defaults of the current operating system
+    /// <summary>Creates the defaults of the current operating system.</summary>
+    /// <returns>The shortcuts.</returns>
     public static KeyboardShortcuts CreateDefaults()
     {
         return CreateDefaults(OperatingSystem.IsMacOS());
     }
 
     // The defaults of macOS, or those of Windows and Linux
-    public static KeyboardShortcuts CreateDefaults(bool isApple)
+    internal static KeyboardShortcuts CreateDefaults(bool isApple)
     {
         const InputModifiers Selection = InputModifiers.Shift;
         var command = isApple
@@ -81,6 +84,10 @@ internal sealed class KeyboardShortcuts
         }
     }
 
+    /// <summary>Checks whether the user has pressed one of the shortcuts of a kind.</summary>
+    /// <param name="kind">The purpose of the shortcut.</param>
+    /// <param name="input">The pressed key.</param>
+    /// <returns>True if one of the shortcuts has the same keys.</returns>
     public bool Matches(ShortcutKind kind, KeyInput input)
     {
         foreach (var shortcut in _shortcuts[kind])
@@ -94,7 +101,11 @@ internal sealed class KeyboardShortcuts
         return false;
     }
 
-    // The shortcut for a menu, or null if the application has removed all of this kind
+    /// <summary>Finds the shortcut that a menu displays.</summary>
+    /// <param name="kind">The purpose of the shortcut.</param>
+    /// <returns>
+    /// The first shortcut, or null if the application has removed all of this kind.
+    /// </returns>
     public KeyShortcut? FindFirst(ShortcutKind kind)
     {
         return _shortcuts[kind] is [var shortcut, ..]

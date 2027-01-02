@@ -7,7 +7,7 @@ using HyperText.Ui.Common.Geometry;
 namespace HyperText.Ui.Common.Editor;
 
 // Selecting cells of a table, and changing the widths of its columns with the mouse
-internal partial class EditorController
+public partial class EditorController
 {
     // The line after a column that the user drags, the start of the movement, and the distance so
     // far
@@ -33,7 +33,7 @@ internal partial class EditorController
     private ColumnLine? FindColumnLine(ViewPoint point)
     {
         const double Tolerance = 3;
-        if (_editor is not { Session: { HasSelection: true } session } || CurrentPage is not { } page || !AllowFormatting || FindHit(point)?.Element is not { } element)
+        if (!AllowResizing || _editor is not { Session: { HasSelection: true } session } || CurrentPage is not { } page || !AllowFormatting || FindHit(point)?.Element is not { } element)
         {
             return null;
         }

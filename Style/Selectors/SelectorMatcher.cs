@@ -20,6 +20,7 @@ internal sealed partial class SelectorMatcher
     private readonly Document _document;
     private readonly ElementStates _states;
     private readonly int _maximumVisitCount;
+    private readonly bool _recordsDependencies;
     private readonly Dictionary<ContainerNode, SiblingPositions> _positions = [];
     private long _changeCount;
     private int _visitCount;
@@ -39,16 +40,27 @@ internal sealed partial class SelectorMatcher
     // The scroll button or mark that the matcher currently checks, or null
     private ScrollControl? _control;
 
+    // The element before the actual one while the matcher checks it for a selector such as
+    // "h1 + p", or null
+    private Element? _neighbor;
+
     // Old pages ignore the case of IDs and classes.
     private bool IgnoresCase => _document.Mode is DocumentMode.Quirks;
 
     private bool IsHtmlDocument => _document.Format is DocumentFormat.Html;
 
-    public SelectorMatcher(Document document, ElementStates states, int maximumVisitCount = DefaultMaximumVisitCount)
+    // The last argument is true if the results become the styles of the elements, so that a later
+    // change of an element can affect those beside it.
+    public SelectorMatcher(
+        Document document,
+        ElementStates states,
+        int maximumVisitCount = DefaultMaximumVisitCount,
+        bool recordsDependencies = false)
     {
         _document = document;
         _states = states;
         _maximumVisitCount = maximumVisitCount;
+        _recordsDependencies = recordsDependencies;
     }
 
     // Decides which scroll bar the next selectors relate to, or removes it again.
@@ -261,9 +273,15 @@ internal sealed partial class SelectorMatcher
                     next = FindParent(current, context);
                     break;
                 case CssCombinator.NextSibling:
+                    var isNeighbor = index > 0 && compounds[index - 1].Combinator is CssCombinator.NextSibling;
+                    var dependency = isNeighbor
+                        ? SiblingDependencies.Siblings
+                        : SiblingDependencies.Previous;
+                    RecordDependency(current, dependency);
                     next = FindPreviousSibling(current, context);
                     break;
                 case CssCombinator.SubsequentSibling:
+                    RecordDependency(current, SiblingDependencies.Siblings);
                     next = FindPreviousSibling(current, context);
                     while (next is not null && !MatchesAt(index + 1, next))
                     {
@@ -352,10 +370,50 @@ internal sealed partial class SelectorMatcher
         // Behind the leftmost compound, only the anchor matches.
         bool MatchesAt(int compoundIndex, Element candidate)
         {
-            return compoundIndex == compounds.Length
-                ? candidate == anchor
-                : MatchesCompound(compounds[compoundIndex], candidate, context, false);
+            if (compoundIndex == compounds.Length)
+            {
+                return candidate == anchor;
+            }
+
+            var outerNeighbor = _neighbor;
+            if (compounds[compoundIndex - 1].Combinator is CssCombinator.NextSibling)
+            {
+                _neighbor = candidate;
+            }
+
+            var isMatch = MatchesCompound(compounds[compoundIndex], candidate, context, false);
+            _neighbor = outerNeighbor;
+            return isMatch;
         }
+    }
+
+    // Stores with the style of the parent that the result for the element depends on the elements
+    // beside it. This happens before the comparison, because a result of false can change, too.
+    private void RecordDependency(Element element, SiblingDependencies dependency)
+    {
+        // The engine has another way to handle ":has()".
+        if (!_recordsDependencies || _isInRelative)
+        {
+            return;
+        }
+
+        if (FindParentStyle(element.Parent) is { } style)
+        {
+            // What a neighbor depends on is farther away from the actual element.
+            style.ChildDependencies |= element == _neighbor
+                ? SiblingDependencies.Siblings
+                : dependency;
+        }
+    }
+
+    // The style with the dependencies of all children of a node. The top elements of a shadow tree
+    // share it with the other children of the host.
+    public static ElementStyle? FindParentStyle(ContainerNode? parent)
+    {
+        var element = parent is ShadowRoot root
+            ? root.Host
+            : parent as Element;
+        return element?.RenderingData as ElementStyle;
     }
 
     // In a shadow tree, the host is above the top elements. The elements around the host are not

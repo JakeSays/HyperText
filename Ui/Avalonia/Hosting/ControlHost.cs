@@ -34,28 +34,28 @@ internal sealed class ControlHost : ControllerHost
     // The button that the user holds. Avalonia needs this event to start dragging.
     private PointerPressedEventArgs? _press;
 
-    public override ViewSize Size => ToolkitConverter.Convert(_control.Bounds.Size);
+    internal override ViewSize Size => ToolkitConverter.Convert(_control.Bounds.Size);
 
-    public override double Scaling => Window?.RenderScaling ?? 1;
+    internal override double Scaling => Window?.RenderScaling ?? 1;
 
-    public override double? WindowHeight => Window?.ClientSize.Height;
+    internal override double? WindowHeight => Window?.ClientSize.Height;
 
-    public override bool IsInWindow => Window is not null;
+    internal override bool IsInWindow => Window is not null;
 
-    public override bool IsVisible => _control.IsEffectivelyVisible;
+    internal override bool IsVisible => _control.IsEffectivelyVisible;
 
-    public override bool IsFocused => _control.IsFocused;
+    internal override bool IsFocused => _control.IsFocused;
 
-    public override bool HasFocusInside => _control.IsKeyboardFocusWithin;
+    internal override bool HasFocusInside => _control.IsKeyboardFocusWithin;
 
-    public override string? SystemFontFamily => ApplicationFont.FamilyName;
+    internal override string? SystemFontFamily => ApplicationFont.FamilyName;
 
     // The application can change the shortcuts at any time.
-    public override KeyboardShortcuts Shortcuts => _control.GetPlatformSettings()?.HotkeyConfiguration is { } configuration
-        ? ToolkitConverter.Convert(configuration)
+    internal override KeyboardShortcuts Shortcuts => _control.GetPlatformSettings()?.HotkeyConfiguration is { } configuration
+        ? KeyConverter.Convert(configuration)
         : KeyboardShortcuts.CreateDefaults();
 
-    public override IScreenReader? ScreenReader => ControlAutomationPeer.FromElement(_control) as IScreenReader;
+    internal override IScreenReader? ScreenReader => ControlAutomationPeer.FromElement(_control) as IScreenReader;
 
     private TopLevel? Window => TopLevel.GetTopLevel(_control);
 
@@ -74,32 +74,32 @@ internal sealed class ControlHost : ControllerHost
         _press = null;
     }
 
-    public override void RequestLayout()
+    internal override void RequestLayout()
     {
         _control.InvalidateMeasure();
     }
 
-    public override void RequestDrawing()
+    internal override void RequestDrawing()
     {
         _control.InvalidateVisual();
     }
 
-    public override void UpdateLayout()
+    internal override void UpdateLayout()
     {
         _control.UpdateLayout();
     }
 
-    public override void RequestFrame(Action action)
+    internal override void RequestFrame(Action action)
     {
         Window?.RequestAnimationFrame(_ => action());
     }
 
-    public override ControllerTimer CreateTimer(TimeSpan interval = default)
+    internal override ControllerTimer CreateTimer(TimeSpan interval = default)
     {
         return new DispatcherControllerTimer(interval);
     }
 
-    public override void Post(Action action, PostPriority priority = PostPriority.Normal)
+    internal override void Post(Action action, PostPriority priority = PostPriority.Normal)
     {
         var dispatcherPriority = priority switch
         {
@@ -111,19 +111,19 @@ internal sealed class ControlHost : ControllerHost
         Dispatcher.UIThread.Post(action, dispatcherPriority);
     }
 
-    public override void VerifyAccess()
+    internal override void VerifyAccess()
     {
         _control.VerifyAccess();
     }
 
-    public override ScrollArea? FindScrollArea(ScrollAxis axis)
+    internal override ScrollArea? FindScrollArea(ScrollAxis axis)
     {
         return FindScroller(axis) is { } scroller
             ? new ScrollViewerArea(_control, scroller)
             : null;
     }
 
-    public override double? ShowArea(ViewRect area)
+    internal override double? ShowArea(ViewRect area)
     {
         var rect = ToolkitConverter.Convert(area);
         _control.BringIntoView(rect);
@@ -138,14 +138,14 @@ internal sealed class ControlHost : ControllerHost
         return verticalScroller?.Offset.Y;
     }
 
-    public override ViewPoint? ConvertFromWindow(ViewPoint point)
+    internal override ViewPoint? ConvertFromWindow(ViewPoint point)
     {
         return Window?.TranslatePoint(ToolkitConverter.Convert(point), _control) is { } result
             ? ToolkitConverter.Convert(result)
             : null;
     }
 
-    public override void Focus(bool isByPointer)
+    internal override void Focus(bool isByPointer)
     {
         var method = isByPointer
             ? NavigationMethod.Pointer
@@ -153,7 +153,7 @@ internal sealed class ControlHost : ControllerHost
         _control.Focus(method);
     }
 
-    public override void ShowPointer(PointerShape? shape)
+    internal override void ShowPointer(PointerShape? shape)
     {
         if (shape is { } usualShape)
         {
@@ -167,20 +167,20 @@ internal sealed class ControlHost : ControllerHost
         _imageCursors.Clear();
     }
 
-    public override bool ShowPointerImage(CursorImage image)
+    internal override bool ShowPointerImage(CursorImage image)
     {
         _control.Cursor = _imageCursors.Find(image, FindPointerScale());
         return true;
     }
 
-    public override async Task<TransferSource?> ReadClipboard()
+    internal override async Task<TransferSource?> ReadClipboard()
     {
         return Window?.Clipboard is { } clipboard
             ? await ClipboardContent.Read(clipboard)
             : null;
     }
 
-    public override async Task WriteClipboard(TransferContent content)
+    internal override async Task WriteClipboard(TransferContent content)
     {
         if (Window?.Clipboard is { } clipboard)
         {
@@ -188,7 +188,7 @@ internal sealed class ControlHost : ControllerHost
         }
     }
 
-    public override async Task<TransferEffects> DragContent(TransferContent content, TransferEffects allowedEffects)
+    internal override async Task<TransferEffects> DragContent(TransferContent content, TransferEffects allowedEffects)
     {
         if (_press is not { } press)
         {
@@ -199,32 +199,32 @@ internal sealed class ControlHost : ControllerHost
         return ToolkitConverter.Convert(effect);
     }
 
-    public override void ShowMenu(MenuRequest menu)
+    internal override void ShowMenu(MenuRequest menu)
     {
         _control.ShowMenu(menu);
     }
 
-    public override void OpenOptions(OptionPopup popup, ViewRect area)
+    internal override void OpenOptions(OptionPopup popup, ViewRect area)
     {
         new OptionView(popup, area.Width).Open(_control, ToolkitConverter.Convert(area));
     }
 
-    public override void OpenDates(DatePopup popup, ViewRect area)
+    internal override void OpenDates(DatePopup popup, ViewRect area)
     {
         new DateView(popup).Open(_control, ToolkitConverter.Convert(area));
     }
 
-    public override void OpenColors(ColorPopup popup, ViewRect area)
+    internal override void OpenColors(ColorPopup popup, ViewRect area)
     {
         new ColorView(popup).Open(_control, ToolkitConverter.Convert(area));
     }
 
-    public override void OpenProblem(ProblemPopup popup, ViewRect area)
+    internal override void OpenProblem(ProblemPopup popup, ViewRect area)
     {
         ProblemView.Open(popup, _control, ToolkitConverter.Convert(area));
     }
 
-    public override async Task<ImmutableArray<HostFile>> ChooseFiles(InputElement field, FieldLabels labels, CancellationToken cancellationToken)
+    internal override async Task<ImmutableArray<HostFile>> ChooseFiles(InputElement field, FieldLabels labels, CancellationToken cancellationToken)
     {
         if (Window?.StorageProvider is not { } storage)
         {
@@ -236,7 +236,7 @@ internal sealed class ControlHost : ControllerHost
             : await FilePicker.ChooseFiles(storage, field, labels);
     }
 
-    public override void AdaptInputMethod(TextInputKind kind, bool isPassword, bool hasSeveralLines)
+    internal override void AdaptInputMethod(TextInputKind kind, bool isPassword, bool hasSeveralLines)
     {
         var contentType = kind switch
         {
@@ -256,7 +256,7 @@ internal sealed class ControlHost : ControllerHost
         _control.RaiseEvent(new TextInputMethodClientRequeryRequestedEventArgs { RoutedEvent = InputMethod.TextInputMethodClientRequeryRequestedEvent });
     }
 
-    public override void ReportCaret()
+    internal override void ReportCaret()
     {
         _control.InputClient.ReportCaret();
     }

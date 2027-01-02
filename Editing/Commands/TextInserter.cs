@@ -19,7 +19,7 @@ internal sealed class TextInserter
     public void Insert(string text)
     {
         var formats = _session.Pending.FindAll(_session.Start);
-        var paragraph = _session.PrepareParagraph(out var index);
+        var paragraph = PrepareLine(out var index);
         var position = _session.LeaveLink(paragraph, index);
         var node = position.Node as Text;
         var offset = 0;
@@ -43,7 +43,7 @@ internal sealed class TextInserter
     // Adds an image and the like.
     public void InsertSymbol(Element symbol)
     {
-        var paragraph = _session.PrepareParagraph(out var index);
+        var paragraph = PrepareLine(out var index);
         InsertNode(symbol, paragraph.FindPosition(index));
         Complete(DomPosition.GetAfter(symbol), 1);
     }
@@ -54,6 +54,29 @@ internal sealed class TextInserter
         var reference = StructureEditor.SplitText(position);
         var parent = position.Node as ContainerNode ?? position.Node.Parent!;
         parent.InsertBefore(node, reference);
+    }
+
+    // The paragraph for the new content. Directly before or after a horizontal line, the content
+    // gets an element of its own, because all other lines of a document have one.
+    private Paragraph PrepareLine(out int index)
+    {
+        var paragraph = _session.PrepareParagraph(out index);
+        var container = paragraph.Block;
+        var needsLine = (container == _session.Root || container.Tag is HtmlTag.Blockquote) && _session.Paragraphs.IsBlockSymbol(paragraph);
+        if (!needsLine)
+        {
+            return paragraph;
+        }
+
+        var symbol = paragraph.Leaves[0];
+        var next = index == 0
+            ? symbol
+            : symbol.NextSibling;
+        var line = _session.CreateLine();
+        symbol.Parent!.InsertBefore(line, next);
+        _session.ApplyDefaultFormat(line);
+        index = 0;
+        return _session.Paragraphs.Find(new DomPosition(line, 0));
     }
 
     // Sets the formats of a part of a text. The result is the position after this part.

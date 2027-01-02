@@ -5,7 +5,7 @@ namespace HyperText.Ui.Common.Html;
 
 // Changes that the host makes in the displayed document. The page follows with the next layout, or
 // earlier if something needs it.
-internal abstract partial class HtmlController
+public abstract partial class HtmlController
 {
     private readonly ChangeWatcher _changeWatcher;
 
@@ -19,7 +19,13 @@ internal abstract partial class HtmlController
 
     // Whether the host can change the document itself. In the editor, only commands can do this,
     // because the user can undo them.
-    private protected virtual bool AllowsHostChanges => false;
+    private protected virtual bool AllowsHostChanges(LoadedDocument loadedDocument)
+    {
+        return false;
+    }
+
+    // Whether the control itself changes the document at the moment.
+    private protected virtual bool IsChangingDocument => false;
 
     // The page from the last layout, or null before the first one. If the host has changed the
     // document since then, this runs a new layout.
@@ -71,9 +77,9 @@ internal abstract partial class HtmlController
         _isPageOutdated = false;
         _hasNewContent = false;
         _pageChangeCount = next?.Document.ChangeCount ?? 0;
-        if (AllowsHostChanges)
+        if (next is not null && AllowsHostChanges(next))
         {
-            next?.Document.AddObserver(_changeWatcher);
+            next.Document.AddObserver(_changeWatcher);
         }
     }
 
@@ -88,7 +94,7 @@ internal abstract partial class HtmlController
         }
 
         // Nobody can see nodes that are not in the document yet.
-        if (_isPageOutdated || node is { IsConnected: false })
+        if (_isPageOutdated || IsChangingDocument || node is { IsConnected: false })
         {
             return;
         }

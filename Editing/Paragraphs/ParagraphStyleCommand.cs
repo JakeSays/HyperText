@@ -93,10 +93,10 @@ internal sealed class ParagraphStyleCommand : ContentCommand
 
     private Element ChangeBlock(EditSession session, Element block)
     {
-        var tag = FindTag();
+        var tag = FindTag(session.Options);
         var isHeading = _style is not (ParagraphStyle.Normal or ParagraphStyle.Preformatted);
         Element result;
-        if (block is HeadingElement or PreformattedElement && tag is HtmlTag.Div && block.Parent is ListItemElement item && item.FirstChild == item.LastChild)
+        if (block is HeadingElement or PreformattedElement && _style is ParagraphStyle.Normal && block.Parent is ListItemElement item && item.FirstChild == item.LastChild)
         {
             StructureEditor.Unwrap(block);
             result = item;
@@ -131,11 +131,11 @@ internal sealed class ParagraphStyleCommand : ContentCommand
         return result;
     }
 
-    private HtmlTag FindTag()
+    private HtmlTag FindTag(EditOptions options)
     {
         return _style switch
         {
-            ParagraphStyle.Normal => HtmlTag.Div,
+            ParagraphStyle.Normal => options.LineTag,
             ParagraphStyle.Heading1 => HtmlTag.H1,
             ParagraphStyle.Heading2 => HtmlTag.H2,
             ParagraphStyle.Heading3 => HtmlTag.H3,

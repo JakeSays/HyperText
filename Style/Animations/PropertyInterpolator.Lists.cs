@@ -109,12 +109,7 @@ internal sealed partial class PropertyInterpolator
         var output = ImmutableArray.CreateBuilder<CssValue>(firstItems.Length);
         for (var i = 0; i < firstItems.Length; i++)
         {
-            var item = firstItems[i] is CssFunctionValue { Arguments: [var count, var firstPart] } && secondItems[i] is CssFunctionValue { Arguments: [_, var secondPart] }
-                ? MixRepeatedLists(firstPart, secondPart, mixer) is { } part
-                    ? new CssFunctionValue(CssValueKeyword.Repeat, [count, part])
-                    : null
-                : mixer.Mix(firstItems[i], secondItems[i]);
-            if (item is null)
+            if (MixGapItems(firstItems[i], secondItems[i], mixer) is not { } item)
             {
                 return null;
             }
@@ -123,6 +118,18 @@ internal sealed partial class PropertyInterpolator
         }
 
         return new CssListValue(CssListSeparator.Comma, output.MoveToImmutable());
+    }
+
+    private CssValue? MixGapItems(CssValue first, CssValue second, ValueMixer mixer)
+    {
+        if (first is not CssFunctionValue { Arguments: [var count, var firstPart] } || second is not CssFunctionValue { Arguments: [_, var secondPart] })
+        {
+            return mixer.Mix(first, second);
+        }
+
+        return MixRepeatedLists(firstPart, secondPart, mixer) is { } part
+            ? new CssFunctionValue(CssValueKeyword.Repeat, [count, part])
+            : null;
     }
 
     // Replaces "repeat(2, red, blue)" by its content. The index is that of a part with "auto"

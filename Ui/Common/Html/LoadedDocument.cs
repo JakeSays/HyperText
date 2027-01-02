@@ -39,9 +39,15 @@ internal sealed class LoadedDocument : IDisposable
     private PageSettings _settings;
     private bool _isUpToDate;
 
+    // Whether the next layout contains the whole page, even if the user has changed the width.
+    private bool _needsCompletePage;
+
     public Document Document { get; }
 
     public HtmlParseOutcome ParseOutcome { get; }
+
+    // Whether the document belongs to the host, which can change it at any time.
+    public bool IsHostDocument { get; }
 
     public RenderedPage? Page { get; private set; }
 
@@ -56,10 +62,11 @@ internal sealed class LoadedDocument : IDisposable
 
     public CancellationToken Lifetime => _lifetime.Token;
 
-    public LoadedDocument(HtmlDocumentParseResult result, PageSettings settings, HtmlLimits limits)
+    public LoadedDocument(Document document, HtmlParseOutcome parseOutcome, PageSettings settings, HtmlLimits limits, bool isHostDocument = false)
     {
-        Document = result.Document;
-        ParseOutcome = result.Outcome;
+        IsHostDocument = isHostDocument;
+        Document = document;
+        ParseOutcome = parseOutcome;
         _settings = settings;
         _measurer = PageRenderer.CreateMeasurer(settings.Fonts, settings.FontRendering);
         _renderer = new PageRenderer(
@@ -233,11 +240,14 @@ internal sealed class LoadedDocument : IDisposable
         return Page is not null && _isUpToDate && settings.Equals(_settings);
     }
 
-    // Lays out the message for the settings, unless this is done already.
+    // Lays out the message for the settings, unless this is done already. If only the width of a
+    // large page is different, boxes that are far from the visible part follow later.
     public RenderedPage Render(PageSettings settings, CancellationToken cancellationToken = default)
     {
+        var isIncomplete = Page is { IsComplete: false };
         if (!settings.Equals(_settings))
         {
+            isIncomplete |= settings.HasSameLook(_settings);
             if (!settings.Fonts.Equals(_settings.Fonts) || !settings.FontRendering.Equals(_settings.FontRendering))
             {
                 _measurer = PageRenderer.CreateMeasurer(settings.Fonts, settings.FontRendering);
@@ -273,12 +283,43 @@ internal sealed class LoadedDocument : IDisposable
         if (Page is null || !_isUpToDate)
         {
             var start = Stopwatch.GetTimestamp();
-            Page = _renderer.Render(settings.LayoutSize, settings.PaintSize, cancellationToken);
+            var lastPage = isIncomplete && !_needsCompletePage
+                ? Page
+                : null;
+            Page = _renderer.Render(settings.LayoutSize, settings.PaintSize, cancellationToken, lastPage);
             RenderTime = Stopwatch.GetElapsedTime(start);
             _isUpToDate = true;
+            _needsCompletePage = false;
         }
 
         return Page;
+    }
+
+    // The next layout contains the boxes that the last one has left out. The result is false if the
+    // page is already complete.
+    public bool CompletePage()
+    {
+        if (Page is not { IsComplete: false })
+        {
+            return false;
+        }
+
+        _needsCompletePage = true;
+        _isUpToDate = false;
+        return true;
+    }
+
+    // Whether the visible part contains boxes that the last layout has left out. The next one
+    // contains them then.
+    public bool UpdateVisibleBoxes(PhysicalRect area)
+    {
+        if (!_isUpToDate || Page?.IsOutdatedIn(area) is not true)
+        {
+            return false;
+        }
+
+        _isUpToDate = false;
+        return true;
     }
 
     // The next layout uses the files that have arrived.

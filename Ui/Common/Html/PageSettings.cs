@@ -120,7 +120,13 @@ internal sealed class PageSettings : IEquatable<PageSettings>
         return other is not null
             && Width == other.Width
             && WindowHeight == other.WindowHeight
-            && Scaling == other.Scaling
+            && HasSameLook(other);
+    }
+
+    // Whether only the size of the window can be different.
+    public bool HasSameLook(PageSettings other)
+    {
+        return Scaling == other.Scaling
             && Zoom == other.Zoom
             && IsDark == other.IsDark
             && Equals(DarkPalette, other.DarkPalette)

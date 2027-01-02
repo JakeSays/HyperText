@@ -368,9 +368,12 @@ public sealed class ScrollMarkTests
     {
         return ViewerWindow.Run(CreateMessage("scroll-behavior: smooth"), static async window =>
         {
+            var clock = new ManualClock();
+            window.Viewer.Controller.Clock = clock;
             window.Click(FindMarkCenter(3), MarkTop);
             Assert.Equal(Colors.Black, FindMark(window, 3));
             Assert.Equal(Colors.Red, window.FindPixel(100, 1));
+            clock.Advance(TimeSpan.FromSeconds(1));
             const int MaximumWaitCount = 200;
             const int WaitTime = 10;
             for (var i = 0; i < MaximumWaitCount && window.FindPixel(100, 1) != Colors.Yellow; i++)

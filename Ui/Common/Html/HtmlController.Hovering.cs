@@ -11,7 +11,7 @@ namespace HyperText.Ui.Common.Html;
 
 // What the mouse points at: the URI of a link, the shape of the pointer, and the states ":hover"
 // and ":active" of style sheets
-internal abstract partial class HtmlController
+public abstract partial class HtmlController
 {
     // The place of the mouse in the window, or null if it is outside the control
     private ViewPoint? _mousePlace;

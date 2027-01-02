@@ -75,12 +75,14 @@ internal sealed class ColorGlyphRun
 
         // The place on a horizontal or vertical line is more exact than the one across it.
         var pixel = matrix.MapPoint(place);
-        var x = MathF.Floor(pixel.X + (matrix.ScaleX == 0
+        var roundingX = matrix.ScaleX == 0
             ? HalfPixel
-            : EighthOfPixel));
-        var y = MathF.Floor(pixel.Y + (matrix.SkewY == 0
+            : EighthOfPixel;
+        var x = MathF.Floor(pixel.X + roundingX);
+        var roundingY = matrix.SkewY == 0
             ? HalfPixel
-            : EighthOfPixel));
+            : EighthOfPixel;
+        var y = MathF.Floor(pixel.Y + roundingY);
         canvas.SetMatrix(matrix.PostConcat(SKMatrix.CreateTranslation(x - pixel.X, y - pixel.Y)));
         return true;
     }

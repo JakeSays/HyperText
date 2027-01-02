@@ -5,8 +5,11 @@ using HyperText.Dom.Geometry;
 
 namespace HyperText.Dom.Svg;
 
-// Replaces the commands of a path by simple ones with absolute coordinates: M, L, C and Z.
-internal sealed class SvgPathNormalizer
+/// <summary>
+/// Calculates a simple form of a path: only the commands <c>M</c>, <c>L</c>, <c>C</c> and <c>Z</c>
+/// with absolute coordinates.
+/// </summary>
+public sealed class SvgPathNormalizer
 {
     private const char Start = 'M';
     private const char Line = 'L';
@@ -25,6 +28,11 @@ internal sealed class SvgPathNormalizer
     {
     }
 
+    /// <summary>Calculates the simple form.</summary>
+    /// <param name="segments">
+    /// The commands, for example from <see cref="SvgPathSegment.ParseList(string)" />.
+    /// </param>
+    /// <returns>The commands of the same path in its simple form.</returns>
     public static ImmutableArray<SvgPathSegment> Normalize(ImmutableArray<SvgPathSegment> segments)
     {
         var normalizer = new SvgPathNormalizer();
@@ -37,7 +45,7 @@ internal sealed class SvgPathNormalizer
     }
 
     // The result has one entry for each command, because an arc can become several curves.
-    public static List<ImmutableArray<SvgPathSegment>> NormalizeEach(ImmutableArray<SvgPathSegment> segments)
+    internal static List<ImmutableArray<SvgPathSegment>> NormalizeEach(ImmutableArray<SvgPathSegment> segments)
     {
         var normalizer = new SvgPathNormalizer();
         var results = new List<ImmutableArray<SvgPathSegment>>(segments.Length);

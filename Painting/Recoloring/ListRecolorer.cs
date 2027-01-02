@@ -6,10 +6,8 @@ using HyperText.Painting.Display;
 
 namespace HyperText.Painting.Recoloring;
 
-// Turns the finished display list of a light page into a dark one. Light backgrounds become dark,
-// and text and lines follow the color behind them. Images stay the same, together with the text in
-// front of them.
-internal sealed class Recolorer
+// Creates the dark version of the steps in a list.
+internal sealed class ListRecolorer
 {
     // Fills up to this width are lines and not backgrounds, in CSS pixels.
     private const float MaximumLineWidth = 4;
@@ -17,40 +15,43 @@ internal sealed class Recolorer
     // Fills up to this size are symbols, for example the bullets of a list.
     private const float MaximumSymbolSize = 16;
 
+    // A point directly at the edge of an area can be on either side of it after a translation.
+    private const float Tolerance = 0.05f;
+
+    private readonly PageRecolorer _page;
     private readonly DarkColors _colors;
-    private readonly BackdropMap _backdrops;
-    private readonly Dictionary<PaintColor, Backdrop> _knownBackdrops = [];
     private readonly Stack<State> _states = new();
     private readonly ImmutableArray<PaintStep>.Builder _steps;
     private readonly float _scale;
     private State _state = new(Matrix4x4.Identity, null, false);
 
-    private Recolorer(DarkPalette palette, float scale, int stepCount)
+    // The area with all points that are directly on the paper
+    private PaintRect? _dependentArea;
+
+    public BackdropMap Backdrops { get; }
+
+    // The backdrop is behind the whole list.
+    public ListRecolorer(PageRecolorer page, Backdrop backdrop, int stepCount)
     {
-        _colors = new DarkColors(palette);
-        _backdrops = new BackdropMap(FindBackdrop(PaintColor.White));
+        _page = page;
+        _colors = page.Colors;
+        _scale = page.Scale;
+        Backdrops = new BackdropMap(backdrop);
         _steps = ImmutableArray.CreateBuilder<PaintStep>(stepCount);
-        _scale = scale;
     }
 
-    // The scale is the number of screen pixels in a CSS pixel. The backdrops contain the colors for
-    // things that are drawn later, such as the caret.
-    public static DisplayList Convert(DisplayList list, DarkPalette palette, float scale, out BackdropMap backdrops)
+    public DisplayList CreateList(DisplayList original)
     {
-        var recolorer = new Recolorer(palette, scale, list.Steps.Length);
-        foreach (var step in list.Steps)
-        {
-            recolorer.Convert(step);
-        }
-
-        backdrops = recolorer._backdrops;
-        return new DisplayList(recolorer._steps.DrainToImmutable(), list.ShapeCount, list.Depth);
+        return new DisplayList(_steps.DrainToImmutable(), original.ShapeCount, original.Depth);
     }
 
-    private void Convert(PaintStep step)
+    public void Convert(PaintStep step)
     {
         switch (step)
         {
+            case StoredStep stored:
+                ConvertStored(stored);
+                return;
             case SaveStep:
                 _states.Push(_state);
                 break;
@@ -77,6 +78,80 @@ internal sealed class Recolorer
         }
 
         _steps.Add(step);
+    }
+
+    // The dark version of the list is the same as on the last page if the same color is behind it.
+    private void ConvertStored(StoredStep step)
+    {
+        var isPlain = !_state.KeepsColors && _state.Matrix.IsIdentity && (_state.Clip is not { } clip || clip.Contains(step.Bounds));
+        if (!isPlain)
+        {
+            ConvertSteps(step);
+            return;
+        }
+
+        var recolored = step.List.Recolored;
+        if (recolored is null || recolored.Recolorer != _page)
+        {
+            recolored = CreateRecolored(step.List, FindBackdrop(step.Bounds.Center));
+        }
+
+        if (recolored.DependentArea is { } area)
+        {
+            // Different colors can be behind the parts of a list.
+            var backdrop = Backdrops.FindCommon(area.Move(step.Translation.X, step.Translation.Y));
+            if (backdrop is null)
+            {
+                step.List.Recolored = recolored;
+                ConvertSteps(step);
+                return;
+            }
+
+            if (backdrop != recolored.Backdrop)
+            {
+                recolored = CreateRecolored(step.List, backdrop);
+            }
+        }
+
+        step.List.Recolored = recolored;
+        _steps.Add(recolored.FindStep(step));
+        foreach (var filledArea in recolored.Areas)
+        {
+            Backdrops.Add(filledArea.Rect.Move(step.Translation.X, step.Translation.Y), filledArea.Backdrop);
+        }
+    }
+
+    private RecoloredList CreateRecolored(DisplayList list, Backdrop backdrop)
+    {
+        var recolorer = new ListRecolorer(_page, backdrop, list.Steps.Length);
+        foreach (var step in list.Steps)
+        {
+            recolorer.Convert(step);
+        }
+
+        return new RecoloredList(_page, backdrop, recolorer._dependentArea, recolorer.CreateList(list), recolorer.Backdrops.Areas);
+    }
+
+    private void ConvertSteps(StoredStep step)
+    {
+        if (step.Translation == default)
+        {
+            foreach (var inner in step.List.Steps)
+            {
+                Convert(inner);
+            }
+
+            return;
+        }
+
+        Convert(SaveStep.Instance);
+        Convert(new TransformStep(Matrix4x4.CreateTranslation(new Vector3(step.Translation, 0))));
+        foreach (var inner in step.List.Steps)
+        {
+            Convert(inner);
+        }
+
+        Convert(RestoreStep.Instance);
     }
 
     private DrawingStep ConvertDrawing(DrawingStep step)
@@ -212,14 +287,14 @@ internal sealed class Recolorer
     private void AddBackground(PaintRect rect, PaintColor original, PaintColor current)
     {
         var backdrop = original.IsOpaque && current == _colors.DarkenBackground(original)
-            ? FindBackdrop(original)
+            ? _page.FindBackdrop(original)
             : FindBackdrop(rect.Center).Cover(original, current);
         AddBackdrop(rect, backdrop);
     }
 
     private void AddBackdrop(PaintRect rect, Backdrop backdrop)
     {
-        _backdrops.Add(FindVisibleRect(rect), backdrop);
+        Backdrops.Add(FindVisibleRect(rect), backdrop);
     }
 
     // A dark logo on a transparent background gets the light color that it was made for.
@@ -240,18 +315,7 @@ internal sealed class Recolorer
         }
     }
 
-    // The backdrop for an opaque color of the message
-    private Backdrop FindBackdrop(PaintColor original)
-    {
-        if (!_knownBackdrops.TryGetValue(original, out var backdrop))
-        {
-            backdrop = new Backdrop(_colors, original, _colors.DarkenBackground(original));
-            _knownBackdrops.Add(original, backdrop);
-        }
-
-        return backdrop;
-    }
-
+    // The color or image behind the middle of a step
     private Backdrop FindBackdrop(DrawingStep step)
     {
         return FindBackdrop(step.Bounds.Center);
@@ -260,7 +324,14 @@ internal sealed class Recolorer
     private Backdrop FindBackdrop(Vector2 point)
     {
         var place = new PaintRect(point.X, point.Y, point.X, point.Y).Transform(_state.Matrix);
-        return _backdrops.Find(place.TopLeft);
+        var backdrop = Backdrops.Find(place.TopLeft);
+        if (backdrop == Backdrops.Paper)
+        {
+            var area = place.Expand(Tolerance);
+            _dependentArea = _dependentArea?.Unite(area) ?? area;
+        }
+
+        return backdrop;
     }
 
     // The middle of one of the sides of a border. Some sides can be missing.

@@ -297,6 +297,14 @@ public abstract partial class HtmlControl : Control
     /// </remarks>
     public Document? Document => Controller.Document;
 
+    /// <summary>
+    /// The vertical position to which the control has scrolled its container by itself, or null if
+    /// this has not happened yet. The control does this if the page changes above the visible part,
+    /// so that the visible text stays in its place. A host that follows the scroll position can
+    /// distinguish this from a movement by the user.
+    /// </summary>
+    public double? AnchoredPosition => Controller.AnchoredPosition;
+
     // Contains the behavior of the control. This class only passes events and settings on to it.
     internal HtmlController Controller { get; }
 

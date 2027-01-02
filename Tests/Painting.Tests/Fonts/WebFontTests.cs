@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 using HyperText.Fonts;
 using HyperText.Fonts.Tests;
 using SkiaSharp;
@@ -86,6 +87,24 @@ public sealed class WebFontTests
         using var page = new WebFontPage($"<style>@font-face {{ font-family: web; src: url(data:font/woff2;base64,{content}) }}</style><p style='font-family: web'>\u6C34</p>");
         Assert.Equal("", page.FindRequests());
         Assert.Equal("IcTestFullWidth", page.FindFamilies());
+    }
+
+    // Each element needs the font for its style, and the URI of a file can have millions of
+    // characters. One more copy of it for each element would need at least 400 MB here.
+    [Fact]
+    public void FontInTheStyleSheetIsReadOnce()
+    {
+        const int ElementCount = 200;
+        const int PaddingLength = 1_000_000;
+        const long MaximumMemory = 100_000_000;
+        var padding = new string('a', PaddingLength);
+        var content = Convert.ToBase64String(TestFonts.Load(TestFonts.Water));
+        var elements = string.Concat(Enumerable.Range(1, ElementCount).Select(static size => $"<p style='font: {size}px web'>\u6C34</p>"));
+        using var page = new WebFontPage($"<style>@font-face {{ font-family: web; src: url('data:font/woff2;a={padding};base64,{content}') }}</style>{elements}");
+        var start = GC.GetAllocatedBytesForCurrentThread();
+        page.Render();
+        Assert.InRange(GC.GetAllocatedBytesForCurrentThread() - start, 0, MaximumMemory);
+        Assert.Contains("IcTestFullWidth", page.FindFamilies(), StringComparison.Ordinal);
     }
 
     // The ranges of characters decide which of the fonts are necessary.

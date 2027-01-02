@@ -7,9 +7,9 @@ namespace HyperText.Ui.Common.Editor;
 
 // The keys of the editor. They are the same as in the text boxes of the operating system, together
 // with the usual shortcuts of mail programs.
-internal partial class EditorController
+public partial class EditorController
 {
-    public override bool EnterText(string? typedText)
+    internal override bool EnterText(string? typedText)
     {
         if (_editor is null || RemoveControlCharacters(typedText) is not { Length: > 0 } text)
         {
@@ -32,7 +32,13 @@ internal partial class EditorController
         return modifiers == Host.Shortcuts.CommandModifiers;
     }
 
-    private protected override bool ProcessKey(KeyInput keyInput)
+    /// <summary>
+    /// Runs the command for a key, for example for a format or a movement of the caret. While an
+    /// input method composes a text, all keys belong to the input method.
+    /// </summary>
+    /// <param name="keyInput">The key that the user has pressed.</param>
+    /// <returns>True if the key had an effect.</returns>
+    protected override bool ProcessKey(KeyInput keyInput)
     {
         // The input method uses all keys while the user composes a text.
         if (_editor is null or { HasComposition: true })

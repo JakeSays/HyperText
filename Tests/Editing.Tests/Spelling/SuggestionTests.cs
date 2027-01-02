@@ -108,7 +108,7 @@ public sealed class SuggestionTests
     private static List<string> Suggest(SpellChecker checker, string typo)
     {
         Assert.Equal(typo, string.Concat(checker.FindErrors(typo).Select(range => typo[range.Start..range.End])));
-        return checker.Suggest(typo, Count, TestContext.Current.CancellationToken);
+        return checker.FindSuggestions(typo, Count, TestContext.Current.CancellationToken);
     }
 
     private static SpellChecker Create(string words, string? frequencies)

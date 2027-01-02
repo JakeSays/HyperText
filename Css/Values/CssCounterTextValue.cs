@@ -26,9 +26,10 @@ internal sealed class CssCounterTextValue : CssValue
     {
         // Chromium handles an empty separator like a missing one.
         var hasSeparator = !string.IsNullOrEmpty(Separator);
-        output.Append(hasSeparator
+        var prefix = hasSeparator
             ? "counters("
-            : "counter(");
+            : "counter(";
+        output.Append(prefix);
         CssTextFormat.AppendIdentifier(output, Name);
         if (hasSeparator)
         {

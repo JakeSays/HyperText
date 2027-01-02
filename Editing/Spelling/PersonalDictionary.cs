@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Threading;
+using HyperText.Dom;
 
 namespace HyperText.Editing.Spelling;
 
@@ -15,6 +16,10 @@ internal sealed class PersonalDictionary
     private readonly Lock _guard = new();
     private readonly string _path;
     private readonly HashSet<string> _words;
+
+    // The objects that have to learn about new words. This object exists until the application
+    // ends, and they belong to single editors.
+    private readonly WeakList<SpellChecker> _checkers = new();
 
     // Changes whenever there is a new word.
     public int WordCount
@@ -49,6 +54,14 @@ internal sealed class PersonalDictionary
         }
     }
 
+    public void AddChecker(SpellChecker checker)
+    {
+        lock (_guard)
+        {
+            _checkers.Add(checker);
+        }
+    }
+
     // A word in small letters also covers the start of a sentence.
     public bool Contains(string word)
     {
@@ -62,6 +75,7 @@ internal sealed class PersonalDictionary
     // application ends.
     public void Add(string word)
     {
+        List<SpellChecker> checkers;
         lock (_guard)
         {
             if (!_words.Add(word))
@@ -69,6 +83,7 @@ internal sealed class PersonalDictionary
                 return;
             }
 
+            checkers = _checkers.GetItems();
             try
             {
                 Directory.CreateDirectory(Path.GetDirectoryName(_path)!);
@@ -79,6 +94,9 @@ internal sealed class PersonalDictionary
                 // The word is in the memory at least.
             }
         }
+
+        // The handlers can use this object, so the lock has to end first.
+        checkers.ForEach(static checker => checker.ReportNewVersion());
     }
 
     private static HashSet<string> Read(string path)

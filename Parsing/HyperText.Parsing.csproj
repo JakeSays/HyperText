@@ -13,5 +13,7 @@
         <InternalsVisibleTo Include="HyperText.Style" />
         <!-- The formatter finds the attribute values in the source of a tag. -->
         <InternalsVisibleTo Include="HyperText.Utilities" />
+        <!-- The clipboard can contain lists of Word. -->
+        <InternalsVisibleTo Include="HyperText.Editing" />
     </ItemGroup>
 </Project>

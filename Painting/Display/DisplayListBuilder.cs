@@ -23,7 +23,12 @@ internal sealed class DisplayListBuilder
     private long _shapeCount;
     private long _innerShapeCount;
     private int _depth;
-    private bool _hasBackdrop;
+
+    // Whether a layer with a changed copy of its background exists
+    public bool HasBackdrop { get; private set; }
+
+    // Whether something since the last save step mixes its colors with those behind it
+    public bool HasBlending => _openSteps.TryPeek(out var step) && step.HasBlending;
 
     // An image or a pattern that would exceed the limits is left out.
     public DisplayListBuilder(RenderingLimits limits)
@@ -88,7 +93,7 @@ internal sealed class DisplayListBuilder
     // Draws everything in another list at the current place.
     public void Add(DisplayList list)
     {
-        if (list.Steps.IsEmpty)
+        if (list.Entries.IsEmpty)
         {
             return;
         }
@@ -96,7 +101,16 @@ internal sealed class DisplayListBuilder
         _shapeCount += list.ShapeCount;
         _depth = int.Max(_depth, list.Depth);
         _drawingCount++;
-        _steps.AddRange(list.Steps);
+        _steps.AddRange(list.Entries);
+    }
+
+    // The same for a list that can be at another place.
+    public void Add(StoredStep step)
+    {
+        _shapeCount += step.List.ShapeCount;
+        _depth = int.Max(_depth, step.List.Depth);
+        _drawingCount++;
+        _steps.Add(step);
     }
 
     public void Add(LinkStep link)
@@ -231,7 +245,7 @@ internal sealed class DisplayListBuilder
         }
 
         _innerShapeCount += backdrop.Filter.Weight;
-        _hasBackdrop = true;
+        HasBackdrop = true;
         Open(new LayerStep(opacity, blendMode, backdrop: new Backdrop(backdrop.Filter, backdrop.Shape.FixPath())));
     }
 
@@ -239,7 +253,7 @@ internal sealed class DisplayListBuilder
     // backdrop then only contains what was drawn since that step.
     public void LimitBackdrops()
     {
-        if (!_hasBackdrop)
+        if (!HasBackdrop)
         {
             return;
         }

@@ -33,6 +33,15 @@ public abstract partial class ContainerNode
         Document.RequireChangeable();
         node.Document.RequireChangeable();
         RequireInsertable(node, reference);
+        if (reference is null && IsNewNode(node) && Document.IsUnobserved)
+        {
+            // A program that creates a tree spends a large part of its time here.
+            Document.PrepareInsertion(node, BelongsToTemplate);
+            InsertBeforeUnchecked(node, null);
+            Document.CountInsertion();
+            return node;
+        }
+
         using var operation = ChangeOperation.Begin();
         InsertAllowed(node, reference);
         return node;
@@ -302,6 +311,11 @@ public abstract partial class ContainerNode
 
         Document.CompleteRemoval(this, nodes, null, null);
         return nodes;
+    }
+
+    private bool IsNewNode(Node node)
+    {
+        return node.Parent is null && node.Document == Document && node is not DocumentFragment;
     }
 
     // The nodes lack a parent already.

@@ -1,10 +1,6 @@
-using System.Collections.Generic;
-using System.Collections.Immutable;
-using System.Linq;
 using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
-using Avalonia.Input.Platform;
 using HyperText.Ui.Common.Geometry;
 using HyperText.Ui.Common.Input;
 using HyperText.Ui.Common.Transfer;
@@ -61,17 +57,6 @@ internal static class ToolkitConverter
         return AvaloniaColor.FromArgb(color.A, color.R, color.G, color.B);
     }
 
-    // Both enumerations have the same numbers, and our own only lacks the names of some keys.
-    public static KeyInput Convert(KeyEventArgs e)
-    {
-        return new KeyInput((InputKey)e.Key, Convert(e.KeyModifiers));
-    }
-
-    public static KeyGesture Convert(KeyShortcut shortcut)
-    {
-        return new KeyGesture((Key)shortcut.Key, Convert(shortcut.Modifiers));
-    }
-
     public static PointerInput Convert(PointerEventArgs e, Control control)
     {
         var window = TopLevel.GetTopLevel(control);
@@ -104,35 +89,9 @@ internal static class ToolkitConverter
             Convert(e.GetPosition(window)),
             pressedButtons,
             releasedButton,
-            Convert(e.KeyModifiers),
+            KeyConverter.Convert(e.KeyModifiers),
             (e as PointerPressedEventArgs)?.ClickCount ?? 0,
             e.Pointer.Type is PointerType.Mouse);
-    }
-
-    public static InputModifiers Convert(KeyModifiers modifiers)
-    {
-        var result = InputModifiers.None;
-        if (modifiers.HasFlag(KeyModifiers.Alt))
-        {
-            result |= InputModifiers.Alt;
-        }
-
-        if (modifiers.HasFlag(KeyModifiers.Control))
-        {
-            result |= InputModifiers.Control;
-        }
-
-        if (modifiers.HasFlag(KeyModifiers.Shift))
-        {
-            result |= InputModifiers.Shift;
-        }
-
-        if (modifiers.HasFlag(KeyModifiers.Meta))
-        {
-            result |= InputModifiers.Meta;
-        }
-
-        return result;
     }
 
     public static TransferEffects Convert(DragDropEffects effects)
@@ -172,63 +131,6 @@ internal static class ToolkitConverter
         if (effects.HasFlag(TransferEffects.Link))
         {
             result |= DragDropEffects.Link;
-        }
-
-        return result;
-    }
-
-    public static KeyboardShortcuts Convert(PlatformHotkeyConfiguration configuration)
-    {
-        var shortcuts = new Dictionary<ShortcutKind, ImmutableArray<KeyShortcut>>
-        {
-            [ShortcutKind.Copy] = Convert(configuration.Copy),
-            [ShortcutKind.Cut] = Convert(configuration.Cut),
-            [ShortcutKind.Paste] = Convert(configuration.Paste),
-            [ShortcutKind.Undo] = Convert(configuration.Undo),
-            [ShortcutKind.Redo] = Convert(configuration.Redo),
-            [ShortcutKind.SelectAll] = Convert(configuration.SelectAll),
-            [ShortcutKind.LineStart] = Convert(configuration.MoveCursorToTheStartOfLine),
-            [ShortcutKind.LineEnd] = Convert(configuration.MoveCursorToTheEndOfLine),
-            [ShortcutKind.DocumentStart] = Convert(configuration.MoveCursorToTheStartOfDocument),
-            [ShortcutKind.DocumentEnd] = Convert(configuration.MoveCursorToTheEndOfDocument),
-            [ShortcutKind.LineStartWithSelection] = Convert(configuration.MoveCursorToTheStartOfLineWithSelection),
-            [ShortcutKind.LineEndWithSelection] = Convert(configuration.MoveCursorToTheEndOfLineWithSelection),
-            [ShortcutKind.DocumentStartWithSelection] = Convert(configuration.MoveCursorToTheStartOfDocumentWithSelection),
-            [ShortcutKind.DocumentEndWithSelection] = Convert(configuration.MoveCursorToTheEndOfDocumentWithSelection),
-        };
-        return new KeyboardShortcuts(
-            Convert(configuration.CommandModifiers),
-            Convert(configuration.SelectionModifiers),
-            Convert(configuration.WholeWordTextActionModifiers),
-            shortcuts);
-    }
-
-    private static ImmutableArray<KeyShortcut> Convert(List<KeyGesture> gestures)
-    {
-        return [.. gestures.Select(static gesture => new KeyShortcut((InputKey)gesture.Key, Convert(gesture.KeyModifiers)))];
-    }
-
-    private static KeyModifiers Convert(InputModifiers modifiers)
-    {
-        var result = KeyModifiers.None;
-        if (modifiers.HasFlag(InputModifiers.Alt))
-        {
-            result |= KeyModifiers.Alt;
-        }
-
-        if (modifiers.HasFlag(InputModifiers.Control))
-        {
-            result |= KeyModifiers.Control;
-        }
-
-        if (modifiers.HasFlag(InputModifiers.Shift))
-        {
-            result |= KeyModifiers.Shift;
-        }
-
-        if (modifiers.HasFlag(InputModifiers.Meta))
-        {
-            result |= KeyModifiers.Meta;
         }
 
         return result;

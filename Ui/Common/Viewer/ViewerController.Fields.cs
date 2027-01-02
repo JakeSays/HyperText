@@ -48,7 +48,7 @@ internal sealed partial class ViewerController
 
     public event EventHandler<FormSubmittedEventArgs>? FormSubmitted;
 
-    public override bool CanUseField(Element element)
+    internal override bool CanUseField(Element element)
     {
         return InputEnabled && element is HtmlElement { IsActuallyDisabled: false } field && FieldUse.IsField(field);
     }
@@ -65,7 +65,7 @@ internal sealed partial class ViewerController
     }
 
     // Activates the field that the user has pressed with the Space key.
-    public override bool ReleaseKey(KeyInput keyInput)
+    internal override bool ReleaseKey(KeyInput keyInput)
     {
         ShowChanges();
         if (keyInput.Key is not InputKey.Space || _spaceField is not { } field)

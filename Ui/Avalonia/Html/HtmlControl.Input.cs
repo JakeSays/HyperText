@@ -62,7 +62,7 @@ public abstract partial class HtmlControl
         base.OnKeyDown(e);
         if (!e.Handled)
         {
-            e.Handled = Controller.PressKey(ToolkitConverter.Convert(e));
+            e.Handled = Controller.PressKey(KeyConverter.Convert(e));
         }
     }
 
@@ -71,7 +71,7 @@ public abstract partial class HtmlControl
     protected override void OnKeyUp(KeyEventArgs e)
     {
         base.OnKeyUp(e);
-        if (Controller.ReleaseKey(ToolkitConverter.Convert(e)))
+        if (Controller.ReleaseKey(KeyConverter.Convert(e)))
         {
             e.Handled = true;
         }
@@ -272,7 +272,7 @@ public abstract partial class HtmlControl
     {
         return new DropInput(
             ToolkitConverter.Convert(e.GetPosition(this)),
-            ToolkitConverter.Convert(e.KeyModifiers),
+            KeyConverter.Convert(e.KeyModifiers),
             ToolkitConverter.Convert(e.DragEffects),
             new DroppedContent(e.DataTransfer));
     }

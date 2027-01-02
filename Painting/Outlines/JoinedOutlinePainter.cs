@@ -299,8 +299,8 @@ internal sealed class JoinedOutlinePainter
     private static int FindSlope(Vector2 previous, Vector2 corner, Vector2 next)
     {
         var isRising = previous.X == corner.X
-            ? next.X > corner.X == corner.Y > previous.Y
-            : next.Y > corner.Y == corner.X > previous.X;
+            ? (next.X > corner.X) == (corner.Y > previous.Y)
+            : (next.Y > corner.Y) == (corner.X > previous.X);
         return isRising
             ? 1
             : -1;

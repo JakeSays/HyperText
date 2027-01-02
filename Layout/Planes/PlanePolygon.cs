@@ -180,7 +180,7 @@ internal sealed class PlanePolygon
                 points.Add(Divide(corner));
             }
 
-            if (corner.W >= MinimumDistance != next.W >= MinimumDistance)
+            if ((corner.W >= MinimumDistance) != (next.W >= MinimumDistance))
             {
                 points.Add(Divide(Vector4.Lerp(corner, next, (MinimumDistance - corner.W) / (next.W - corner.W))));
             }

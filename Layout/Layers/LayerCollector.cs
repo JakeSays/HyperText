@@ -31,6 +31,9 @@ internal sealed class LayerCollector
     // whose container is outside.
     private readonly Dictionary<LayoutNode, BoxClip> _cutBoxes = [];
 
+    // The number of boxes that are invisible at their current place
+    private int _hiddenCount;
+
     // All layers in a stacking context that are not in another one, from the lowest to the highest.
     public List<PaintLayer> Collect(PaintLayer parent)
     {
@@ -139,7 +142,20 @@ internal sealed class LayerCollector
             : clips;
         foreach (var child in box.Children)
         {
-            Add(child.Fragment, offset + child.Offset, contentClips, layers);
+            var fragment = child.Fragment;
+            if (fragment.LacksLayers)
+            {
+                continue;
+            }
+
+            var layerCount = layers.Count;
+            var cutCount = _cutBoxes.Count;
+            var hiddenCount = _hiddenCount;
+            Add(fragment, offset + child.Offset, contentClips, layers);
+
+            // In a large document, most blocks do not contain any layer, and this stays so until
+            // they change. A hidden box can become visible although it did not change.
+            fragment.LacksLayers = layers.Count == layerCount && _cutBoxes.Count == cutCount && _hiddenCount == hiddenCount;
         }
 
         Dictionary<LayoutNode, PaintLayer>? elements = null;
@@ -221,6 +237,7 @@ internal sealed class LayerCollector
         if (box.Node is { IsAbsolute: true, IsInHiddenBox: true })
         {
             // The box is invisible because of its anchor, or because it is too large.
+            _hiddenCount++;
             return;
         }
 

@@ -75,7 +75,7 @@ internal sealed class EditSession
     }
 
     public EditSession(StyleEngine styles, Element root, EditOptions options)
-        : this(new ContentTree(styles, root), options)
+        : this(new ContentTree(styles, root, options.IsObject), options)
     {
     }
 
@@ -178,7 +178,7 @@ internal sealed class EditSession
     // An empty line. Call the next method after it was inserted.
     public Element CreateLine()
     {
-        var block = Document.CreateElement(HtmlTag.Div);
+        var block = Document.CreateElement(Options.LineTag);
         block.AppendChild(Document.CreateElement(HtmlTag.Br));
         return block;
     }

@@ -20,10 +20,10 @@ using HyperText.Ui.Common.Transfer;
 namespace HyperText.Ui.Common.Html;
 
 // Selecting text with the mouse, and copying it
-internal abstract partial class HtmlController
+public abstract partial class HtmlController
 {
     private static readonly TimeSpan ScrollInterval = TimeSpan.FromMilliseconds(30);
-    public static readonly Color DefaultSelectionColor = Color.FromArgb(0x66, 0x1E, 0x90, 0xFF);
+    internal static readonly Color DefaultSelectionColor = Color.FromArgb(0x66, 0x1E, 0x90, 0xFF);
     private static readonly Color InactiveSelectionColor = Color.FromArgb(0x66, 0x90, 0x90, 0x90);
 
     // The selection while the user drags the mouse
@@ -38,7 +38,7 @@ internal abstract partial class HtmlController
     // The marked parts of the current page, or null if nothing is marked.
     private DisplayList? _markList;
 
-    public Color SelectionColor
+    internal Color SelectionColor
     {
         get;
         set
@@ -51,7 +51,7 @@ internal abstract partial class HtmlController
         }
     } = DefaultSelectionColor;
 
-    public bool HasSelection
+    internal bool HasSelection
     {
         get;
         private set
@@ -64,24 +64,24 @@ internal abstract partial class HtmlController
         }
     }
 
-    public string SelectedText => FindSelection() is { } selection
+    internal string SelectedText => FindSelection() is { } selection
         ? GetPlainText(selection)
         : SelectedFieldText ?? "";
 
     // Whether a double click selects the spaces after a word as well. This is usual on Windows,
     // also in Chrome.
-    public bool SelectSpacesAfterWords { get; set; } = OperatingSystem.IsWindows();
+    internal bool SelectSpacesAfterWords { get; set; } = OperatingSystem.IsWindows();
 
     // The selected text of the form field that the user works with, or null if nothing is selected
     // in it
     private protected virtual string? SelectedFieldText => null;
 
     // The user or the host has selected something else.
-    public event EventHandler? SelectionChanged;
+    internal event EventHandler? SelectionChanged;
 
-    public event EventHandler? HasSelectionChanged;
+    internal event EventHandler? HasSelectionChanged;
 
-    public void SelectAll()
+    internal void SelectAll()
     {
         if (_loadedDocument is { Document: { } document } && (Node?)document.Body is { } body)
         {
@@ -90,7 +90,7 @@ internal abstract partial class HtmlController
         }
     }
 
-    public void ClearSelection()
+    internal void ClearSelection()
     {
         if (_loadedDocument is { Document.Selection: { RangeCount: > 0 } selection })
         {
@@ -99,7 +99,7 @@ internal abstract partial class HtmlController
         }
     }
 
-    public async Task Copy()
+    internal async Task Copy()
     {
         if (SelectedFieldText is { } fieldText)
         {
@@ -379,7 +379,7 @@ internal abstract partial class HtmlController
     {
     }
 
-    public static DisplayList? PaintMarks(RenderedPage page, PageMarks marks, Color color)
+    internal static DisplayList? PaintMarks(RenderedPage page, PageMarks marks, Color color)
     {
         var usedColor = CreateColor(color);
         return MarkPainter.Paint(page, marks, new MarkColors(usedColor, CreateColor(MatchColor), CreateColor(CurrentMatchColor), usedColor));

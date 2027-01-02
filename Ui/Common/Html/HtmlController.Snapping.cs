@@ -17,7 +17,7 @@ namespace HyperText.Ui.Common.Html;
 
 // Boxes in the message whose content stops at certain areas, and the smooth movement to a place in
 // a box or in the whole message
-internal abstract partial class HtmlController
+public abstract partial class HtmlController
 {
     // The wheel moves the content step by step, so it only looks for the final place after the last
     // step.
@@ -146,7 +146,7 @@ internal abstract partial class HtmlController
     }
 
     // The user has lifted the finger, and the content does not move on anymore.
-    public void EndTouch(int id)
+    internal void EndTouch(int id)
     {
         if (id == _touchId)
         {
@@ -185,7 +185,7 @@ internal abstract partial class HtmlController
             return;
         }
 
-        _movements[target] = new SmoothMovement(start, position);
+        _movements[target] = new SmoothMovement(start, position, Clock);
         loadedDocument.ScrollMarks.ChangeDestination(target, position);
         RequestMovement();
     }

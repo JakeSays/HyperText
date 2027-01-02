@@ -86,9 +86,10 @@ internal sealed partial class ColorGlyphs
         lock (_lock)
         {
             var width = _font.GetHorizontalGlyphAdvance(glyph);
-            var scale = size / (float)(width > 0
+            var unitWidth = width > 0
                 ? width
-                : _face.UnitsPerEm);
+                : _face.UnitsPerEm;
+            var scale = size / (float)unitWidth;
             var middle = _font.TryGetHorizontalFontExtents(out var line)
                 ? (line.Ascender + line.Descender) / 2f
                 : 0;

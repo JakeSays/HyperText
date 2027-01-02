@@ -7,7 +7,7 @@ namespace HyperText.CodeGenerator.Tests;
 
 public sealed class GeneratorToolTests
 {
-    private const string DefinitionDirectory = "Tools/CodeGenerator/Definitions";
+    private const string DefinitionDirectory = GeneratedFileSet.DefinitionDirectory;
     private const string TagFile = "Dom/Generated/HtmlTag.cs";
     private const string CaseTableFile = "Parsing/Generated/SvgElementCase.cs";
 
@@ -112,7 +112,7 @@ public sealed class GeneratorToolTests
 
     private ExitCode Run(params string[] arguments)
     {
-        var tool = new GeneratorTool(_output, _errors);
+        var tool = new GeneratorTool(_output, _errors, "code-generator", DefinitionDirectory, GeneratedFileSet.Create);
         return tool.Run(arguments);
     }
 }

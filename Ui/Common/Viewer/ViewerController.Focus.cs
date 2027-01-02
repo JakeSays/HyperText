@@ -43,7 +43,7 @@ internal sealed partial class ViewerController
         ? document.FocusTarget
         : null;
 
-    public override StyleTarget? FocusedTarget
+    internal override StyleTarget? FocusedTarget
     {
         get
         {
@@ -67,7 +67,7 @@ internal sealed partial class ViewerController
     private FocusStops Stops => new(InputEnabled);
 
     // Displays the ring around the current element.
-    public override void ReceiveFocus(FocusReason reason)
+    internal override void ReceiveFocus(FocusReason reason)
     {
         base.ReceiveFocus(reason);
 
@@ -100,7 +100,7 @@ internal sealed partial class ViewerController
     }
 
     // Hides the ring around the current element.
-    public override void LoseFocus(FocusDestination destination)
+    internal override void LoseFocus(FocusDestination destination)
     {
         base.LoseFocus(destination);
         if (destination is not FocusDestination.InnerElement && Document is { } document)
@@ -129,7 +129,7 @@ internal sealed partial class ViewerController
         FocusedLink = null;
     }
 
-    public override bool CanFocus(StyleTarget target)
+    internal override bool CanFocus(StyleTarget target)
     {
         return target.PseudoElement is null
             ? Stops.IsStop(target.Element)
@@ -137,7 +137,7 @@ internal sealed partial class ViewerController
     }
 
     // A screen reader moves the focus to an element.
-    public override void FocusTarget(StyleTarget target)
+    internal override void FocusTarget(StyleTarget target)
     {
         if (!Host.HasFocusInside)
         {

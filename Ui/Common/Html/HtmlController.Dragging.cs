@@ -10,7 +10,7 @@ using HyperText.Ui.Common.Transfer;
 namespace HyperText.Ui.Common.Html;
 
 // Dragging the selected part of the message to another place or program
-internal abstract partial class HtmlController
+public abstract partial class HtmlController
 {
     // The mouse button that the user has pressed on the selection. A movement drags it, and a
     // release removes it.
@@ -23,19 +23,19 @@ internal abstract partial class HtmlController
 
     // The user drags something over the control. The result shows the effect of a drop at this
     // place. It is null if something around the control can use the content.
-    public virtual TransferEffects? DragOver(DropInput drop)
+    internal virtual TransferEffects? DragOver(DropInput drop)
     {
         return null;
     }
 
     // The user drops something. The result shows how the control uses it, or is null as above.
-    public virtual TransferEffects? Drop(DropInput drop)
+    internal virtual TransferEffects? Drop(DropInput drop)
     {
         return null;
     }
 
     // The user does not drag anything over the control anymore.
-    public virtual void EndDrop()
+    internal virtual void EndDrop()
     {
     }
 

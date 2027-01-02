@@ -25,6 +25,37 @@ public sealed class InsertionTests
         Assert.Equal("div(p('a' b) i)", TreeSample.Describe(root));
     }
 
+    // While nothing observes the document, a new node at the end needs fewer steps.
+    [Fact]
+    public void ANewNodeAtTheEndHasAllEffects()
+    {
+        var root = _document.CreateElement(HtmlTag.Div);
+        using var range = _document.CreateRange();
+        range.SetStart(root, 0);
+        var changeCount = _document.ChangeCount;
+        root.AppendChild(_document.CreateText("a"));
+        Assert.Equal(changeCount + 1, _document.ChangeCount);
+        Assert.Equal(0, range.End.Offset);
+
+        var foreign = root.AppendChild(new Document().CreateElement(HtmlTag.B));
+        Assert.Same(_document, foreign.Document);
+
+        // The content of a template is not active.
+        var template = (TemplateElement)root.AppendChild(_document.CreateElement(HtmlTag.Template));
+        var inner = template.Contents.AppendChild(_document.CreateElement(HtmlTag.I));
+        Assert.True(inner.BelongsToTemplate);
+        root.AppendChild(inner);
+        Assert.False(inner.BelongsToTemplate);
+        Assert.Throws<DomException>(() => inner.AppendChild(root));
+        Assert.Throws<DomException>(() => template.Contents.AppendChild(template));
+
+        // An index that a search has created contains later elements, too.
+        _document.AppendChild(root);
+        Assert.Null(_document.FindElementById("x"));
+        var target = root.AppendChild(_document.CreateElement(HtmlTag.P, new ElementAttribute(HtmlAttribute.Id, "x")));
+        Assert.Same(target, _document.FindElementById("x"));
+    }
+
     [Fact]
     public void AFragmentIsReplacedByItsChildren()
     {

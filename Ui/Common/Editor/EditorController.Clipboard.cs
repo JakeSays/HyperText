@@ -6,12 +6,12 @@ using HyperText.Ui.Common.Transfer;
 namespace HyperText.Ui.Common.Editor;
 
 // The clipboard
-internal partial class EditorController
+public partial class EditorController
 {
     // What pasted content keeps of its look
-    public PasteMode PasteMode { get; set; }
+    internal PasteMode PasteMode { get; set; }
 
-    public async Task Cut()
+    internal async Task Cut()
     {
         if (!HasSelection)
         {
@@ -22,12 +22,12 @@ internal partial class EditorController
         Execute(EditCommands.DeleteBackward);
     }
 
-    public Task Paste()
+    internal Task Paste()
     {
         return Paste(PasteMode);
     }
 
-    public async Task Paste(PasteMode mode)
+    internal async Task Paste(PasteMode mode)
     {
         if (await Host.ReadClipboard() is not { } clipboard)
         {
@@ -63,7 +63,7 @@ internal partial class EditorController
         }
     }
 
-    public async Task PasteAsPlainText()
+    internal async Task PasteAsPlainText()
     {
         if (await Host.ReadClipboard() is { } clipboard && await clipboard.ReadText() is { Length: > 0 } text)
         {

@@ -82,6 +82,14 @@ public sealed class ElementName : IEquatable<ElementName>
         return FindKnown(markupNamespace, localName) ?? new ElementName(markupNamespace, localName);
     }
 
+    /// <summary>Returns the name of an HTML element.</summary>
+    /// <param name="tag">Any value except <see cref="HtmlTag.Unknown" />.</param>
+    /// <returns>The name object, which all documents share.</returns>
+    public static ElementName Create(HtmlTag tag)
+    {
+        return HtmlElementNames.GetElementName(tag);
+    }
+
     /// <summary>Creates a name in any namespace that does not belong to a document.</summary>
     /// <param name="namespaceUri">
     /// The URI of the namespace, or null for a name outside any.

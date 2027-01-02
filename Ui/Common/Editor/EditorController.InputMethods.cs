@@ -6,14 +6,14 @@ using HyperText.Ui.Common.Geometry;
 namespace HyperText.Ui.Common.Editor;
 
 // Input methods, for example for Japanese
-internal partial class EditorController
+public partial class EditorController
 {
-    public override bool AcceptsText => _editor is not null;
+    internal override bool AcceptsText => _editor is not null;
 
-    public override ViewRect LastCaretBounds => FindBounds(_blinkingCaret.PageRect);
+    internal override ViewRect LastCaretBounds => FindBounds(_blinkingCaret.PageRect);
 
     // The paragraph with the caret, for the input method
-    public override string FindSurroundingText(out int start, out int end)
+    internal override string FindSurroundingText(out int start, out int end)
     {
         start = 0;
         end = 0;
@@ -28,7 +28,7 @@ internal partial class EditorController
         return text.Characters;
     }
 
-    public override void SetComposition(string text)
+    internal override void SetComposition(string text)
     {
         Run(editor =>
         {

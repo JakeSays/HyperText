@@ -25,7 +25,7 @@ using SkiaSharp;
 namespace HyperText.Painting;
 
 /// <summary>
-/// Lays out and draws a document that no control displays, for example on a server. The class finds
+/// Lays out and draws a document that is not in a control, for example on a server. The class finds
 /// the places of elements and texts, and creates pictures and PDF files.
 /// </summary>
 /// <remarks>
@@ -239,7 +239,8 @@ public sealed class DocumentRenderer : IDisposable
     /// </returns>
     public RectangleF? FindBounds(Element element)
     {
-        return ToRectangle(PagePlaces.Unite(FindPlaces().Find(element)));
+        var page = UpdatePage(CancellationToken.None);
+        return ToRectangle(BlockPlaceFinder.Find(page.Tree, page.Root, element) ?? PagePlaces.Unite(FindPlaces().Find(element)));
     }
 
     /// <summary>

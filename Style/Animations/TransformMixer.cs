@@ -226,11 +226,12 @@ internal static class TransformMixer
             default:
                 // The axis or the center stays the same, and only the last or the first argument is
                 // an angle. The arguments of a skew are only angles.
-                var arguments = function.Name is CssValueKeyword.Rotate3d
-                    ? function.Arguments.SetItem(function.Arguments.Length - 1, ZeroAngle)
-                    : function.Name is CssValueKeyword.Skew
-                        ? ImmutableArray.CreateRange(function.Arguments, static _ => (CssValue)ZeroAngle)
-                        : function.Arguments.SetItem(0, ZeroAngle);
+                var arguments = function.Name switch
+                {
+                    CssValueKeyword.Rotate3d => function.Arguments.SetItem(function.Arguments.Length - 1, ZeroAngle),
+                    CssValueKeyword.Skew => ImmutableArray.CreateRange(function.Arguments, static _ => (CssValue)ZeroAngle),
+                    _ => function.Arguments.SetItem(0, ZeroAngle),
+                };
                 return new CssFunctionValue(function.Name, arguments);
         }
     }

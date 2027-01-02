@@ -1,24 +1,34 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
+using System.Text;
 using HyperText.Dom;
 using HyperText.Dom.Elements;
-using HyperText.Editing.Formats;
-using HyperText.Editing.Paragraphs;
 
-namespace HyperText.Editing.Cleaning;
+namespace HyperText.Parsing;
 
-// Creates lists from the paragraphs of Word and Outlook. These programs only move such paragraphs
-// to the right, put the bullet into the text, and store the list in a property of their own, for
-// example "mso-list: l0 level2 lfo1".
-internal sealed class WordLists
+/// <summary>
+/// Creates lists from the paragraphs of Word and Outlook. In their HTML, a list consists of
+/// paragraphs that are moved to the right and contain the bullet as text. The list itself is in a
+/// property that only these programs support, for example <c>mso-list: l0 level2 lfo1</c>.
+/// </summary>
+public sealed class WordLists
 {
     private const string ListProperty = "mso-list";
 
     // The open lists, from the outside to the inside
     private readonly List<OpenList> _lists = [];
 
-    public static void Create(DocumentFragment content)
+    private WordLists()
+    {
+    }
+
+    /// <summary>
+    /// Replaces all such paragraphs by <c>ul</c> and <c>ol</c> elements. Other content stays as it
+    /// is.
+    /// </summary>
+    /// <param name="content">A document, or the content of the clipboard.</param>
+    public static void Create(ContainerNode content)
     {
         var paragraphs = new List<Element>();
         foreach (var node in content.Descendants)
@@ -57,12 +67,10 @@ internal sealed class WordLists
             AddList(paragraph, level, name, marker);
         }
 
-        StyleText.Set(paragraph, ListProperty, null);
-        StyleText.Set(paragraph, "text-indent", null);
-        StyleText.Set(paragraph, "margin-left", null);
+        RemoveListStyle(paragraph);
         var item = paragraph is HeadingElement
             ? _lists[^1].Element.Document.CreateElement(HtmlTag.Li)
-            : BlockEditor.Rename(paragraph, HtmlTag.Li);
+            : CreateItem(paragraph);
         _lists[^1].Element.AppendChild(item);
         if (paragraph is HeadingElement)
         {
@@ -133,7 +141,7 @@ internal sealed class WordLists
         const string MarkerValue = "Ignore";
         foreach (var node in paragraph.Descendants)
         {
-            if (node is Element element && StyleText.Find(element, ListProperty)?.Equals(MarkerValue, StringComparison.OrdinalIgnoreCase) is true)
+            if (node is Element element && FindListProperty(element)?.Equals(MarkerValue, StringComparison.OrdinalIgnoreCase) is true)
             {
                 var text = element.TextContent ?? "";
                 element.Remove();
@@ -148,7 +156,7 @@ internal sealed class WordLists
     private static int? FindLevel(Element element)
     {
         const string LevelPrefix = "level";
-        foreach (var word in (StyleText.Find(element, ListProperty) ?? "").Split(' '))
+        foreach (var word in (FindListProperty(element) ?? "").Split(' '))
         {
             if (word.StartsWith(LevelPrefix, StringComparison.OrdinalIgnoreCase)
                 && int.TryParse(word.AsSpan(LevelPrefix.Length), NumberStyles.None, CultureInfo.InvariantCulture, out var level))
@@ -162,7 +170,63 @@ internal sealed class WordLists
 
     private static string FindListName(Element element)
     {
-        return StyleText.Find(element, ListProperty)!.Split(' ')[0];
+        return FindListProperty(element)!.Split(' ')[0];
+    }
+
+    // The value of the property in the "style" attribute, or null
+    private static string? FindListProperty(Element element)
+    {
+        foreach (var declaration in (element.GetAttribute(HtmlAttribute.Style) ?? "").Split(';'))
+        {
+            var separator = declaration.IndexOf(':');
+            if (separator > 0 && declaration.AsSpan(0, separator).Trim().Equals(ListProperty, StringComparison.OrdinalIgnoreCase))
+            {
+                return declaration[(separator + 1)..].Trim();
+            }
+        }
+
+        return null;
+    }
+
+    // Removes the list and the distances that replace it, because a list has its own.
+    private static void RemoveListStyle(Element element)
+    {
+        var style = new StringBuilder();
+        foreach (var declaration in element.GetAttribute(HtmlAttribute.Style)!.Split(';', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
+        {
+            var name = declaration.Split(':')[0].TrimEnd().ToLowerInvariant();
+            if (name is not (ListProperty or "text-indent" or "margin-left"))
+            {
+                style.Append(declaration).Append("; ");
+            }
+        }
+
+        if (style.Length == 0)
+        {
+            element.RemoveAttribute(HtmlAttribute.Style);
+        }
+        else
+        {
+            element.SetAttribute(HtmlAttribute.Style, style.ToString().TrimEnd());
+        }
+    }
+
+    // A list item with the attributes and the content of a paragraph, in its place
+    private static Element CreateItem(Element paragraph)
+    {
+        var item = paragraph.Document.CreateElement(HtmlTag.Li);
+        foreach (var attribute in paragraph.Attributes.Entries)
+        {
+            item.SetAttribute(attribute.Name, attribute.Value);
+        }
+
+        while (paragraph.FirstChild is { } child)
+        {
+            item.AppendChild(child);
+        }
+
+        paragraph.Remove();
+        return item;
     }
 
     private static Element? FindPreviousElement(Element element)

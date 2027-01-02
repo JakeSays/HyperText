@@ -17,7 +17,7 @@ using HyperText.Ui.Common.Transfer;
 namespace HyperText.Ui.Common.Editor;
 
 // Dropping content into the document
-internal partial class EditorController
+public partial class EditorController
 {
     private readonly EdgeScroller _dropScroller;
 
@@ -29,11 +29,11 @@ internal partial class EditorController
     private bool _isSelectionMoved;
 
     // The user has dropped or pasted files that cannot be a part of the text.
-    public event Action<ImmutableArray<TransferFile>>? FilesReceived;
+    internal event Action<ImmutableArray<TransferFile>>? FilesReceived;
 
     private protected override TransferEffects SelectionEffects => TransferEffects.Copy | TransferEffects.Move;
 
-    public override TransferEffects? DragOver(DropInput drop)
+    internal override TransferEffects? DragOver(DropInput drop)
     {
         var effect = FindEffect(drop);
         if (effect is TransferEffects.None)
@@ -52,7 +52,7 @@ internal partial class EditorController
         return effect;
     }
 
-    public override TransferEffects? Drop(DropInput drop)
+    internal override TransferEffects? Drop(DropInput drop)
     {
         var effect = FindEffect(drop);
         var position = FindDropPosition(drop.Position);
@@ -68,7 +68,7 @@ internal partial class EditorController
         return effect;
     }
 
-    public override void EndDrop()
+    internal override void EndDrop()
     {
         _dropScroller.Stop();
         _dropPoint = null;
@@ -142,8 +142,14 @@ internal partial class EditorController
         }
     }
 
-    // The selection moves in one step, so that the user can also reverse this at once.
-    private async Task MoveSelection(string markup, DomPosition position)
+    /// <summary>
+    /// Moves the selected content to the place where the user has dropped it. This is one step for
+    /// the user, who can also reverse it at once.
+    /// </summary>
+    /// <param name="markup">The HTML of the selected content.</param>
+    /// <param name="position">The new place in the document.</param>
+    /// <returns>The end of the operation.</returns>
+    protected virtual async Task MoveSelection(string markup, DomPosition position)
     {
         if (_editor is not { } editor || LoadedDocument is not { } loadedDocument)
         {
@@ -205,6 +211,11 @@ internal partial class EditorController
             return;
         }
 
+        if (await InsertIntoSource(source))
+        {
+            return;
+        }
+
         if (!IsPastingPlainText)
         {
             var markup = await source.ReadMarkup(Limits.MaximumPasteSize);
@@ -220,6 +231,20 @@ internal partial class EditorController
         {
             SelectInserted(editor, place.Start);
         }
+    }
+
+    /// <summary>
+    /// Inserts content that the user has dropped into the text that the document is the view of,
+    /// for example into a Markdown text. This class does not have such a text. The caret is at the
+    /// place for the content already.
+    /// </summary>
+    /// <param name="source">The content.</param>
+    /// <returns>
+    /// True if the content is inserted, and false if the editor has to insert it into the document.
+    /// </returns>
+    protected virtual Task<bool> InsertIntoSource(TransferSource source)
+    {
+        return Task.FromResult(false);
     }
 
     // Pictures become a part of the text, one after the other. The host gets everything else.

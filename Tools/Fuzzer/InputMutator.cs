@@ -4,9 +4,11 @@ using System.Text;
 
 namespace HyperText.Fuzzer;
 
-// Changes the bytes of the input at random. All decisions come from the random number generator, so
-// a generator with the same start value produces the same input.
-internal sealed class InputMutator
+/// <summary>
+/// Changes the bytes of the input at random. All decisions come from the random number generator,
+/// so a generator with the same start value produces the same input.
+/// </summary>
+public sealed class InputMutator
 {
     // Large enough to exceed the limits of the parsers, and small enough to run many cases.
     private const int MaximumLength = 256 * 1024;
@@ -22,6 +24,10 @@ internal sealed class InputMutator
     private readonly InputFormat _format;
     private readonly List<byte> _bytes;
 
+    /// <summary>Starts with a random section of a seed.</summary>
+    /// <param name="random">The random number generator.</param>
+    /// <param name="format">The properties of the language.</param>
+    /// <param name="seed">The content of a file.</param>
     public InputMutator(Random random, InputFormat format, byte[] seed)
     {
         _random = random;
@@ -34,12 +40,18 @@ internal sealed class InputMutator
         _bytes = [.. seed.AsSpan(start, length)];
     }
 
+    /// <summary>Returns the input with all changes so far.</summary>
+    /// <returns>A copy of the bytes.</returns>
     public byte[] ToArray()
     {
         return [.. _bytes];
     }
 
-    // The other seed is only used to splice two inputs.
+    /// <summary>Changes the input at a random place.</summary>
+    /// <param name="mutation">The kind of the change.</param>
+    /// <param name="otherSeed">
+    /// The content of another file, which only <see cref="Mutation.Splice" /> uses.
+    /// </param>
     public void Apply(Mutation mutation, byte[] otherSeed)
     {
         switch (mutation)

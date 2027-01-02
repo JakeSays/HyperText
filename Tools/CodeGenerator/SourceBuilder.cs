@@ -3,8 +3,8 @@ using System.Text;
 
 namespace HyperText.CodeGenerator;
 
-// Collects lines of C# and indents them by the depth of the open blocks.
-internal sealed class SourceBuilder
+/// <summary>Collects lines of C#, and indents them by the depth of the open blocks.</summary>
+public sealed class SourceBuilder
 {
     private const int SpacesPerLevel = 4;
     private const int MaximumLineLength = 120;
@@ -13,6 +13,8 @@ internal sealed class SourceBuilder
     private readonly StringBuilder _text = new();
     private int _level;
 
+    /// <summary>Adds a line.</summary>
+    /// <param name="line">The line. Its indentation comes from the open blocks.</param>
     public void AppendLine(string line)
     {
         _text.Append(' ', _level * SpacesPerLevel);
@@ -20,18 +22,23 @@ internal sealed class SourceBuilder
         _text.Append('\n');
     }
 
+    /// <summary>Adds an empty line.</summary>
     public void AppendEmptyLine()
     {
         _text.Append('\n');
     }
 
-    // A long comment continues on further lines.
+    /// <summary>Adds a comment. A long one continues on further lines.</summary>
+    /// <param name="comment">The text after the slashes.</param>
     public void AppendComment(string comment)
     {
         AppendWrapped(comment.Split(' '), "//", MaximumCommentLineLength - (_level * SpacesPerLevel));
     }
 
-    // A long summary continues on further lines.
+    /// <summary>
+    /// Adds the summary of a documentation comment. A long one continues on further lines.
+    /// </summary>
+    /// <param name="summary">The text inside the element.</param>
     public void AppendSummary(string summary)
     {
         const string start = "/// <summary>";
@@ -48,13 +55,20 @@ internal sealed class SourceBuilder
         AppendLine($"/// {end}");
     }
 
-    // The last string literal has the given text after it instead of a comma.
+    /// <summary>
+    /// Adds string literals with commas between them, on as many lines as needed.
+    /// </summary>
+    /// <param name="texts">The texts inside the quotation marks.</param>
+    /// <param name="end">The text after the last literal, which replaces the comma.</param>
     public void AppendLiteralList(List<string> texts, string end)
     {
         AppendList(texts.ConvertAll(text => $"\"{text}\""), ",", end);
     }
 
-    // The separator follows after each text except the last one, which has the end after it.
+    /// <summary>Adds texts with a separator between them, on as many lines as needed.</summary>
+    /// <param name="texts">The texts.</param>
+    /// <param name="separator">The text after each text except the last one.</param>
+    /// <param name="end">The text after the last one, or null for the separator.</param>
     public void AppendList(List<string> texts, string separator, string? end = null)
     {
         var words = texts.ConvertAll(text => $"{text}{separator}");
@@ -62,28 +76,34 @@ internal sealed class SourceBuilder
         AppendWrapped([.. words], "", MaximumLineLength - (_level * SpacesPerLevel));
     }
 
+    /// <summary>Adds an opening brace, and indents the lines after it.</summary>
     public void OpenBlock()
     {
         AppendLine("{");
         Indent();
     }
 
+    /// <summary>Adds the closing brace of the innermost block.</summary>
     public void CloseBlock()
     {
         Outdent();
         AppendLine("}");
     }
 
+    /// <summary>Moves the next lines to the right by one level.</summary>
     public void Indent()
     {
         _level++;
     }
 
+    /// <summary>Moves the next lines to the left by one level.</summary>
     public void Outdent()
     {
         _level--;
     }
 
+    /// <summary>Returns all lines.</summary>
+    /// <returns>The code.</returns>
     public override string ToString()
     {
         return _text.ToString();

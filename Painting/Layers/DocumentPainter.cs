@@ -23,6 +23,7 @@ using HyperText.Layout.Layers;
 using HyperText.Layout.Outlines;
 using HyperText.Layout.Pagination;
 using HyperText.Layout.Planes;
+using HyperText.Layout.Scrolling;
 using HyperText.Layout.Svg;
 using HyperText.Layout.Tables;
 using HyperText.Painting.Backgrounds;
@@ -43,7 +44,7 @@ using HyperText.Style.Values;
 namespace HyperText.Painting.Layers;
 
 // Creates the display list of a page.
-internal sealed class DocumentPainter : PageVisitor
+internal sealed partial class DocumentPainter : PageVisitor
 {
     private readonly DisplayListBuilder _list;
     private readonly BackgroundPainter _backgrounds;
@@ -255,6 +256,8 @@ internal sealed class DocumentPainter : PageVisitor
 
         if (isUsualBox && style.Rare.ControlAppearance is not ControlAppearance.None)
         {
+            // The state of a form field is not a part of its box.
+            _changeableCount++;
             _boxes.DrawControl(box, area);
             return;
         }
@@ -295,6 +298,9 @@ internal sealed class DocumentPainter : PageVisitor
     {
         if (!_scene.Paper.IsPaper)
         {
+            _scrollbarCount += box.Scrollbars is Scrollbars.None
+                ? 0
+                : 1;
             _scrollbars.Draw(box, offset);
         }
     }
@@ -306,6 +312,8 @@ internal sealed class DocumentPainter : PageVisitor
 
     protected override void AddDrawing(SvgRootElement element, BoxFragment box, Vector2 origin)
     {
+        // The shapes are not boxes, so their changes are not visible here.
+        _changeableCount++;
         _shapes.DrawRoot(element, origin);
     }
 
@@ -321,6 +329,7 @@ internal sealed class DocumentPainter : PageVisitor
 
     protected override void AddAreaOutline(AreaElement area, ComputedStyle style, PaintPath path)
     {
+        _changeableCount++;
         FocusRingPainter.Draw(_list, style, path);
     }
 

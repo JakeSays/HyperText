@@ -59,9 +59,10 @@ internal static class ListMarkers
     // and else to the end of the line.
     public static Vector2[] FindTriangle(LayoutText symbol, PaintRect rect)
     {
-        var side = symbol.Style.Direction.Resolve(symbol.Kind is LayoutTextKind.OpenTriangle
+        var logicalSide = symbol.Kind is LayoutTextKind.OpenTriangle
             ? CssLogicalSide.BlockEnd
-            : CssLogicalSide.InlineEnd);
+            : CssLogicalSide.InlineEnd;
+        var side = symbol.Style.Direction.Resolve(logicalSide);
         Vector2[] points = side switch
         {
             CssLogicalSide.Left => [new(1, 0), new(0.14f, 0.5f), new(1, 1)],

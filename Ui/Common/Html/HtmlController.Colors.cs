@@ -7,37 +7,41 @@ using HyperText.Painting.Recoloring;
 namespace HyperText.Ui.Common.Html;
 
 // The colors for dark applications
-internal abstract partial class HtmlController
+public abstract partial class HtmlController
 {
-    public static readonly Color DefaultDarkBackground = Color.FromArgb(0x1F, 0x1F, 0x1F);
-    public static readonly Color DefaultDarkText = Color.FromArgb(0xE8, 0xE8, 0xE8);
+    internal static readonly Color DefaultDarkBackground = Color.FromArgb(0x1F, 0x1F, 0x1F);
+    internal static readonly Color DefaultDarkText = Color.FromArgb(0xE8, 0xE8, 0xE8);
 
-    public ColorScheme ColorScheme
+    internal ColorScheme ColorScheme
     {
         get;
         set => ChangeLook(ref field, value);
     }
 
-    public UnsupportedDarkMode UnsupportedDarkMode
+    internal UnsupportedDarkMode UnsupportedDarkMode
     {
         get;
         set => ChangeLook(ref field, value);
     }
 
-    public Color DarkBackground
+    internal Color DarkBackground
     {
         get;
         set => ChangeLook(ref field, value);
     } = DefaultDarkBackground;
 
-    public Color DarkText
+    internal Color DarkText
     {
         get;
         set => ChangeLook(ref field, value);
     } = DefaultDarkText;
 
-    // Whether the message can have a dark design of its own.
-    private protected virtual bool SupportsDarkDesigns => true;
+    /// <summary>
+    /// Whether the document can have its own colors for dark applications, with the media feature
+    /// <c>prefers-color-scheme</c>. If this is false, the document always has its light colors, and
+    /// the control changes them for a dark application.
+    /// </summary>
+    protected virtual bool SupportsDarkDesigns => true;
 
     private DarkPalette? CreatePalette()
     {

@@ -7,6 +7,7 @@ using HyperText.Dom.Svg;
 using HyperText.Editing.Content;
 using HyperText.Editing.Formats;
 using HyperText.Editing.Paragraphs;
+using HyperText.Parsing;
 
 namespace HyperText.Editing.Cleaning;
 

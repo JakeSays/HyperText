@@ -10,7 +10,7 @@ using HyperText.Ui.Common.Geometry;
 namespace HyperText.Ui.Common.Html;
 
 // Searching text in the message
-internal abstract partial class HtmlController
+public abstract partial class HtmlController
 {
     private static readonly Color MatchColor = Color.FromArgb(0x80, 0xFF, 0xE6, 0x00);
     private static readonly Color CurrentMatchColor = Color.FromArgb(0x99, 0xFF, 0x8C, 0x00);
@@ -26,7 +26,7 @@ internal abstract partial class HtmlController
     // The number of changes of the document before the last layout
     private long _pageChangeCount;
 
-    public int MatchCount
+    internal int MatchCount
     {
         get;
         private set
@@ -39,9 +39,9 @@ internal abstract partial class HtmlController
         }
     }
 
-    public event EventHandler? MatchCountChanged;
+    internal event EventHandler? MatchCountChanged;
 
-    public int CurrentMatch
+    internal int CurrentMatch
     {
         get;
         private set
@@ -54,9 +54,9 @@ internal abstract partial class HtmlController
         }
     }
 
-    public event EventHandler? CurrentMatchChanged;
+    internal event EventHandler? CurrentMatchChanged;
 
-    public bool Find(string text, bool matchesCase = false)
+    internal bool Find(string text, bool matchesCase = false)
     {
         _searchedText = text;
         _matchesCase = matchesCase;
@@ -68,17 +68,17 @@ internal abstract partial class HtmlController
         return MatchCount > 0;
     }
 
-    public void FindNext()
+    internal void FindNext()
     {
         MoveToMatch(1);
     }
 
-    public void FindPrevious()
+    internal void FindPrevious()
     {
         MoveToMatch(-1);
     }
 
-    public void ClearSearch()
+    internal void ClearSearch()
     {
         Find("");
     }

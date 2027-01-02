@@ -1,5 +1,6 @@
 using HyperText.Dom.Elements;
 using HyperText.Editing.Fields;
+using HyperText.Ui.Common.Html;
 
 namespace HyperText.Ui.Common.Viewer;
 
@@ -9,7 +10,10 @@ internal sealed partial class ViewerController
     // The field that an open list, or the popup for a color or a date, belongs to
     private HtmlElement? _popupField;
 
-    private protected override bool AllowsHostChanges => true;
+    private protected override bool AllowsHostChanges(LoadedDocument loadedDocument)
+    {
+        return true;
+    }
 
     private protected override void OnContentChanging()
     {

@@ -5,8 +5,10 @@ using Avalonia.Input;
 
 namespace HyperText.Ui.Avalonia.Transfer;
 
-// HTML on the clipboard. Avalonia does not have a format for it, and each platform has its own.
-internal static class ClipboardMarkup
+/// <summary>
+/// HTML on the clipboard. Avalonia does not have a format for it, and each platform has its own.
+/// </summary>
+public static class ClipboardMarkup
 {
     private const string WindowsName = "HTML Format";
     private const string AppleName = "public.html";
@@ -18,9 +20,12 @@ internal static class ClipboardMarkup
     private const string FragmentStart = "<!--StartFragment-->";
     private const string FragmentEnd = "<!--EndFragment-->";
 
+    /// <summary>The format of the current platform.</summary>
     public static DataFormat<byte[]> Format { get; } = DataFormat.CreateBytesPlatformFormat(FindName());
 
-    // The markup is a part of the content of a body.
+    /// <summary>Converts HTML for the clipboard.</summary>
+    /// <param name="markup">A part of the content of a <c>body</c> element.</param>
+    /// <returns>The data for <see cref="Format" />.</returns>
     public static byte[] Encode(string markup)
     {
         return OperatingSystem.IsWindows()
@@ -28,14 +33,16 @@ internal static class ClipboardMarkup
             : Encoding.UTF8.GetBytes(EncodingElement + markup);
     }
 
-    // The markup from another program. It can be a whole document or only a part of one.
+    /// <summary>Converts the data that another program has copied to the clipboard.</summary>
+    /// <param name="content">The data with the format <see cref="Format" />.</param>
+    /// <returns>The HTML, which can be a whole document or only a part of one.</returns>
     public static string Decode(byte[] content)
     {
         return Decode(content, OperatingSystem.IsWindows());
     }
 
     // The form of Windows starts with a header.
-    public static string Decode(byte[] content, bool hasHeader)
+    internal static string Decode(byte[] content, bool hasHeader)
     {
         const string StartName = "StartHTML:";
         var start = 0;
@@ -69,7 +76,7 @@ internal static class ClipboardMarkup
 
     // The text starts with the positions of its parts, counted in bytes. All numbers have the same
     // length, so that the header has the same length as well.
-    public static byte[] EncodeForWindows(string markup)
+    internal static byte[] EncodeForWindows(string markup)
     {
         const string DocumentStart = "<html><body>" + FragmentStart;
         const string DocumentEnd = FragmentEnd + "</body></html>";

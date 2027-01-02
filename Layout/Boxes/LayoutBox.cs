@@ -19,6 +19,7 @@ using HyperText.Layout.Forms;
 using HyperText.Layout.Fragmentation;
 using HyperText.Layout.Fragments;
 using HyperText.Layout.Geometry;
+using HyperText.Layout.Positions;
 using HyperText.Layout.Scrolling;
 using HyperText.Layout.Sizing;
 using HyperText.Layout.Styles;
@@ -59,6 +60,10 @@ internal abstract class LayoutBox : LayoutContainer
 
     // What the last search for a position beside an anchor found out, or null for all other boxes
     public AnchoredState? Anchored { get; set; }
+
+    // The index of the texts in the box, or null if it does not have one of its own. It stays valid
+    // as long as the box exists.
+    public PageTextSection? TextSection { get; set; }
 
     // How independent the content of the box is. The style can contain more than this kind of box
     // supports.
@@ -314,6 +319,15 @@ internal abstract class LayoutBox : LayoutContainer
         }
     }
 
+    // The boxes around this one need another layout, because this one is not final yet.
+    public void InvalidateContainers()
+    {
+        for (var node = Parent; node is not null; node = node.Parent)
+        {
+            (node as LayoutBox)?._cache.ForgetResults();
+        }
+    }
+
     // The input is only necessary if the page can end in the box.
     public LayoutResult Layout(ConstraintSpace space, BreakInput input = default)
     {
@@ -332,6 +346,12 @@ internal abstract class LayoutBox : LayoutContainer
         if (cachedResult is not null)
         {
             return cachedResult;
+        }
+
+        if (!isInvolved && Tree.DistantBoxes.Contains(this) && _cache.FindOutdated(this, space) is { } outdatedResult)
+        {
+            Tree.DistantBoxes.AddOutdatedBox(this);
+            return outdatedResult;
         }
 
         if (_scrollbarLayoutNumber != Tree.LayoutNumber && IsScrollContainer)

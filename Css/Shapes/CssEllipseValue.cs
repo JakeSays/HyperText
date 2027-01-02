@@ -47,9 +47,10 @@ internal sealed class CssEllipseValue : CssValue
 
     public override void AppendTo(StringBuilder output)
     {
-        output.Append(IsCircle
+        var prefix = IsCircle
             ? "circle("
-            : "ellipse(");
+            : "ellipse(";
+        output.Append(prefix);
         var start = output.Length;
         var isUsual = RadiusX == ClosestSide && (RadiusY is null || RadiusY == ClosestSide);
         if (!isUsual)

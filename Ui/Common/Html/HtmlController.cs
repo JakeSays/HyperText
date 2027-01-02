@@ -13,14 +13,20 @@ using HyperText.Ui.Common.Hosting;
 
 namespace HyperText.Ui.Common.Html;
 
-// The behavior of a control that displays an HTML document: loading, layout, scrolling, selecting,
-// copying and searching. The control of a toolkit passes its settings and events on to this class,
-// and draws the picture that it gets from here.
-internal abstract partial class HtmlController
+/// <summary>
+/// The behavior of a control that displays an HTML document: loading, layout, scrolling, selecting,
+/// copying and searching. The control of a toolkit passes its settings and events on to this class,
+/// and draws the picture that the class creates.
+/// </summary>
+/// <remarks>
+/// An application only needs this class if it changes the behavior of an editor, with a class that
+/// derives from <see cref="Editor.EditorController" />.
+/// </remarks>
+public abstract partial class HtmlController
 {
-    public const double DefaultZoom = 1;
-    public const double DefaultSize = 16;
-    public const string DefaultFamily = "Times New Roman";
+    internal const double DefaultZoom = 1;
+    internal const double DefaultSize = 16;
+    internal const string DefaultFamily = "Times New Roman";
 
     // The size for a container that does not have one
     private protected const double FallbackWidth = 800;
@@ -31,42 +37,45 @@ internal abstract partial class HtmlController
     // The part of the container that the user sees, or zero if it is not known yet
     private ViewSize _viewport;
 
-    public ResourceProvider? ResourceProvider { get; set; }
+    internal ResourceProvider? ResourceProvider { get; set; }
 
-    public double Zoom
+    internal double Zoom
     {
         get;
         set => ChangeLook(ref field, value);
     } = DefaultZoom;
 
-    public string DefaultFontFamily
+    internal string DefaultFontFamily
     {
         get;
         set => ChangeLook(ref field, value);
     } = DefaultFamily;
 
-    public double DefaultFontSize
+    internal double DefaultFontSize
     {
         get;
         set => ChangeLook(ref field, value);
     } = DefaultSize;
 
-    public string? UserStyleSheet
+    internal string? UserStyleSheet
     {
         get;
         set => ChangeLook(ref field, value);
     }
 
-    public HtmlLimits Limits { get; set; } = HtmlLimits.Default;
+    internal HtmlLimits Limits { get; set; } = HtmlLimits.Default;
 
-    public FieldLabels FieldLabels
+    // The clock for movements of the content
+    internal TimeProvider Clock { get; set; } = TimeProvider.System;
+
+    internal FieldLabels FieldLabels
     {
         get;
         set => ChangeLook(ref field, value);
     } = new();
 
     // The URI of the link under the mouse, or null
-    public string? HoveredLink
+    internal string? HoveredLink
     {
         get;
         private set
@@ -79,7 +88,7 @@ internal abstract partial class HtmlController
         }
     }
 
-    public Document? Document => _loadedDocument?.Document;
+    internal Document? Document => _loadedDocument?.Document;
 
     private protected ControllerHost Host { get; }
 
@@ -103,9 +112,9 @@ internal abstract partial class HtmlController
     }
 
     // The user has activated a link.
-    public event EventHandler<LinkEventArgs>? LinkActivated;
+    internal event EventHandler<LinkEventArgs>? LinkActivated;
 
-    public event EventHandler? HoveredLinkChanged;
+    internal event EventHandler? HoveredLinkChanged;
 
     private protected HtmlController(ControllerHost host)
     {
@@ -118,7 +127,7 @@ internal abstract partial class HtmlController
 
     // Lays out the document for the width of the container. The result is the size of the whole
     // document.
-    public ViewSize Measure(double availableWidth)
+    internal ViewSize Measure(double availableWidth)
     {
         _settings = CreateSettings(availableWidth);
         if (_loadedDocument is null)
@@ -134,7 +143,7 @@ internal abstract partial class HtmlController
     }
 
     // The control has its new place in the container. The next picture displays the last layout.
-    public void Arrange()
+    internal void Arrange()
     {
         _displayedPage = _loadedDocument?.Page;
         _displayedScaling = _settings?.Scaling ?? 1;
@@ -142,7 +151,7 @@ internal abstract partial class HtmlController
 
     // Everything that the user sees at this moment, or null if this is nothing. The control calls
     // this each time it draws, because the animations go on from here.
-    public PagePicture? CreatePicture()
+    internal PagePicture? CreatePicture()
     {
         if (_loadedDocument is not { Page: { } page } loadedDocument)
         {
@@ -155,7 +164,7 @@ internal abstract partial class HtmlController
     }
 
     // Runs after each layout of the window.
-    public void FollowLayout()
+    internal void FollowLayout()
     {
         FollowScrollAnchor();
         UpdateVisibleArea();
@@ -178,7 +187,7 @@ internal abstract partial class HtmlController
     // The part of the control that the user sees has another size, or is at another place. In a
     // container that scrolls to the side, the available width is endless, but the document should
     // fit into the visible part.
-    public void ChangeViewport(ViewSize visibleSize)
+    internal void ChangeViewport(ViewSize visibleSize)
     {
         // Another container around the document can hide a part of it, but the window of a page is
         // always the whole container.
@@ -283,6 +292,7 @@ internal abstract partial class HtmlController
         _isFollowingScroller = false;
         if (page != previousPage)
         {
+            WaitForResize(page, previousPage);
             UpdateMarks();
             OnPageChanged();
             Host.ScreenReader?.ScheduleUpdate();

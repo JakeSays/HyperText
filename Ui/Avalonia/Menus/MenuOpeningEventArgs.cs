@@ -19,7 +19,13 @@ public sealed class MenuOpeningEventArgs : CancelEventArgs
     /// <summary>The misspelled word under the mouse or beside the caret, or null.</summary>
     public string? MisspelledWord { get; }
 
-    internal MenuOpeningEventArgs(ItemCollection items, Element? element, string? misspelledWord)
+    /// <summary>Creates a description, for a control with a context menu of its own.</summary>
+    /// <param name="items">The entries of the menu.</param>
+    /// <param name="element">The element under the mouse or beside the caret, or null.</param>
+    /// <param name="misspelledWord">
+    /// The misspelled word under the mouse or beside the caret, or null.
+    /// </param>
+    public MenuOpeningEventArgs(ItemCollection items, Element? element, string? misspelledWord)
     {
         Items = items;
         Element = element;

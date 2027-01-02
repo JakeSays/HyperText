@@ -1,13 +1,16 @@
 using System;
 using System.Diagnostics.CodeAnalysis;
+using System.Numerics;
 using System.Text;
 using HyperText.Dom;
 using HyperText.Layout.Boxes;
 using HyperText.Layout.Geometry;
 using HyperText.Layout.Positions;
 using HyperText.Layout.Scrolling;
+using HyperText.Painting.Display;
 using HyperText.Painting.Images;
 using HyperText.Painting.Pages;
+using HyperText.Painting.Recoloring;
 using HyperText.Painting.Skia;
 using HyperText.Parsing;
 using HyperText.Style.Environment;
@@ -26,6 +29,7 @@ internal sealed class DrawnPage : IDisposable
     private readonly SKBitmap _bitmap = new(new SKImageInfo(Width, Height, SKColorType.Bgra8888, SKAlphaType.Premul));
     private readonly PageRenderer _renderer;
     private readonly Document _document;
+    private readonly bool _isDark;
     private PhysicalOffset _window;
 
     public RenderedPage Page { get; private set; }
@@ -35,13 +39,20 @@ internal sealed class DrawnPage : IDisposable
     // Whether the page looks different at another position of the window.
     public bool DependsOnVisibleArea => _renderer.DependsOnVisibleArea;
 
-    public DrawnPage(string markup, ScrollbarKind scrollbars = ScrollbarKind.Hidden)
+    // A dark page gets its colors from the renderer, because its style sheet does not contain any.
+    public DrawnPage(string markup, ScrollbarKind scrollbars = ScrollbarKind.Hidden, bool isDark = false)
     {
+        _isDark = isDark;
         const string StyleSheet = "<style>body { margin: 0; font: 10px/1 Arial }</style>";
         _document = new HtmlParser(new HtmlParserOptions())
             .ParseDocument("<!DOCTYPE html>" + StyleSheet + markup, TestContext.Current.CancellationToken)
             .Document;
-        _renderer = new PageRenderer(_document, new StyleEnvironment(new MediaEnvironment(), fonts: PageRenderer.CreateMeasurer())) { ScrollbarKind = scrollbars };
+        _renderer = new PageRenderer(_document, new StyleEnvironment(new MediaEnvironment(isDark: isDark), fonts: PageRenderer.CreateMeasurer())) { ScrollbarKind = scrollbars };
+        if (isDark)
+        {
+            _renderer.DarkPalette = new DarkPalette(new PaintColor(new Vector3(0.1f), 1), new PaintColor(new Vector3(0.9f), 1));
+        }
+
         Draw();
     }
 
@@ -135,6 +146,13 @@ internal sealed class DrawnPage : IDisposable
         _renderer.Styles.InputEnabled = true;
         _renderer.Styles.ChangePointerTargets(hovered, active);
         Draw();
+    }
+
+    // Whether the page looks exactly like a new one with the same content.
+    public bool LooksLikeNewPage()
+    {
+        using var page = new DrawnPage(_document.Body!.InnerHtml, isDark: _isDark);
+        return _bitmap.GetPixelSpan().SequenceEqual(page._bitmap.GetPixelSpan());
     }
 
     // The color of a pixel, such as "#ff0000"

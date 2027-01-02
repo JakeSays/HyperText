@@ -112,9 +112,10 @@ internal sealed class ReportedValues : CssShorthandSource
         foreach (var duration in durations.Values)
         {
             var isAutomatic = duration is CssKeywordValue { Keyword: CssValueKeyword.Auto };
-            results.Add(isAutomatic
+            var reportedDuration = isAutomatic
                 ? CssNumericValue.Create(0, CssUnit.Second)
-                : duration);
+                : duration;
+            results.Add(reportedDuration);
         }
 
         return new CssListValue(durations.Separator, results.MoveToImmutable());

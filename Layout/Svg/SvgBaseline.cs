@@ -1,25 +1,32 @@
 namespace HyperText.Layout.Svg;
 
-// The line of a font that the coordinates of an SVG text relate to.
-internal enum SvgBaseline
+/// <summary>
+/// The line of a font that the coordinates of an SVG text relate to, as in the property
+/// <c>dominant-baseline</c>.
+/// </summary>
+public enum SvgBaseline
 {
-    // The usual line below the letters
+    /// <summary>The usual line below the letters.</summary>
     Alphabetic,
+
+    /// <summary>The middle between the upper and the lower edge.</summary>
     Central,
 
-    // The lower edge
+    /// <summary>The lower edge.</summary>
     TextBottom,
 
-    // The lower edge of Chinese characters
+    /// <summary>The lower edge of Chinese characters.</summary>
     Ideographic,
 
-    // The middle of the letter "x"
+    /// <summary>The middle of the letter "x".</summary>
     XMiddle,
+
+    /// <summary>The line for mathematical signs.</summary>
     Mathematical,
 
-    // The upper line of Indic scripts
+    /// <summary>The upper line of Indic scripts.</summary>
     Hanging,
 
-    // The upper edge
+    /// <summary>The upper edge.</summary>
     TextTop,
 }

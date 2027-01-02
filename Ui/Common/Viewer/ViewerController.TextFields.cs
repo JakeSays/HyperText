@@ -36,15 +36,15 @@ internal sealed partial class ViewerController
     private FieldDrag? _fieldDrag;
     private ViewPoint _fieldDragPoint;
 
-    public override bool AcceptsText => _fieldEditor is { IsEditable: true };
+    internal override bool AcceptsText => _fieldEditor is { IsEditable: true };
 
-    public override ViewRect LastCaretBounds => FindBounds(_fieldCaret.PageRect);
+    internal override ViewRect LastCaretBounds => FindBounds(_fieldCaret.PageRect);
 
     private protected override string? SelectedFieldText => _fieldEditor is { HasSelection: true } editor
         ? editor.SelectedText
         : null;
 
-    public override string FindSurroundingText(out int start, out int end)
+    internal override string FindSurroundingText(out int start, out int end)
     {
         start = 0;
         end = 0;
@@ -58,7 +58,7 @@ internal sealed partial class ViewerController
         return editor.Text;
     }
 
-    public override void SetComposition(string text)
+    internal override void SetComposition(string text)
     {
         UseText(editor =>
         {
@@ -68,7 +68,7 @@ internal sealed partial class ViewerController
     }
 
     // Adds the text that the user types to the current field.
-    public override bool EnterText(string? typedText)
+    internal override bool EnterText(string? typedText)
     {
         ShowChanges();
         if (RemoveControlCharacters(typedText) is not { Length: > 0 } text)

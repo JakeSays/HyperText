@@ -8,8 +8,8 @@ namespace HyperText.Dom.Tests;
 
 public sealed class NodeTests
 {
-    private const int ElementSize = 104;
-    private const int TextSize = 72;
+    private const int ElementSize = 112;
+    private const int TextSize = 80;
 
     private readonly Document _document = new();
 
@@ -38,6 +38,21 @@ public sealed class NodeTests
         Assert.Equal(NodeKind.Text, _document.CreateText("a").Kind);
         Assert.Equal(NodeKind.Comment, _document.CreateComment("a").Kind);
         Assert.Equal(NodeKind.ProcessingInstruction, _document.CreateProcessingInstruction("a", "b").Kind);
+    }
+
+    [Fact]
+    public void CopiesStartWithoutUserData()
+    {
+        var element = _document.CreateElement(HtmlTag.Div);
+        var text = _document.CreateText("a");
+        element.AppendChildUnchecked(text);
+        element.UserData = "source";
+        text.UserData = element;
+        var copy = (Element)element.Clone(true);
+        Assert.Equal("source", element.UserData);
+        Assert.Same(element, text.UserData);
+        Assert.Null(copy.UserData);
+        Assert.Null(copy.FirstChild!.UserData);
     }
 
     [Fact]

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Numerics;
+using System.Runtime.CompilerServices;
 using HyperText.Css;
 using HyperText.Dom;
 using HyperText.Dom.Geometry;
@@ -438,14 +439,19 @@ internal class SvgScene
             : GetRoot(svg);
     }
 
-    private void FindRootSizes(BoxFragment box)
+    // Returns whether the box contains an image. The children of a large box remember the result
+    // for the next page, if nothing in them changes until then.
+    private bool FindRootSizes(BoxFragment box)
     {
+        const int LargeChildCount = 8;
+        var hasRoots = false;
         var boxes = new Stack<BoxFragment>();
         boxes.Push(box);
         while (boxes.TryPop(out var current))
         {
             if (current.Node is LayoutReplaced { Source: SvgRootElement root })
             {
+                hasRoots = true;
                 var content = new PhysicalRect(default, current.Size).Shrink(current.Borders + current.Padding).Size;
                 _rootSizes[root] = new Vector2(content.Width.ToSingle(), content.Height.ToSingle()) / current.Style.EffectiveZoom;
                 _rootBoxes[root] = current;
@@ -453,9 +459,18 @@ internal class SvgScene
                 continue;
             }
 
+            var isLarge = current.Children.Length >= LargeChildCount && RuntimeHelpers.TryEnsureSufficientExecutionStack();
             foreach (var child in current.Children)
             {
-                boxes.Push(child.Fragment);
+                var fragment = child.Fragment;
+                if (!isLarge)
+                {
+                    boxes.Push(fragment);
+                    continue;
+                }
+
+                fragment.LacksDrawings = fragment.LacksDrawings || !FindRootSizes(fragment);
+                hasRoots |= !fragment.LacksDrawings;
             }
 
             foreach (var item in current.Lines)
@@ -466,5 +481,7 @@ internal class SvgScene
                 }
             }
         }
+
+        return hasRoots;
     }
 }

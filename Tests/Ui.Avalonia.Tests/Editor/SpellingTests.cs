@@ -8,6 +8,8 @@ using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Media;
 using HyperText.Editing.Commands;
+using HyperText.Editing.Spelling;
+using HyperText.Ui.Avalonia.Editor;
 using HyperText.Ui.Avalonia.Menus;
 using Xunit;
 
@@ -85,19 +87,18 @@ public sealed class SpellingTests
         });
     }
 
-    // The user can accept a word for this message or forever.
+    // The user can add a word for this message or forever.
     [Theory]
     [InlineData("Ignore", false)]
     [InlineData("Add to dictionary", true)]
-    public Task UserAcceptsWord(string entry, bool isPermanent)
+    public async Task UserAcceptsWord(string entry, bool isPermanent)
     {
-        return Run("<p*>wrnog word</p>", async window =>
+        var folder = Directory.CreateTempSubdirectory();
+        try
         {
-            var folder = Directory.CreateTempSubdirectory();
-            try
+            var path = Path.Combine(folder.FullName, "words.txt");
+            await Run("<p*>wrnog word</p>", path, async window =>
             {
-                var path = Path.Combine(folder.FullName, "words.txt");
-                window.Editor.PersonalDictionaryPath = path;
                 await EditorWindow.WaitFor(() => HasMark(window, 0));
                 var menu = await OpenMenu(window);
                 menu.Items.OfType<MenuItem>().Single(item => entry.Equals(item.Header)).RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent));
@@ -108,11 +109,75 @@ public sealed class SpellingTests
                 await window.Editor.Load(AddStyle("<p*>wrnog</p><p*>wrgno</p>"));
                 await EditorWindow.WaitFor(() => HasMark(window, 1));
                 Assert.Equal(!isPermanent, HasMark(window, 0));
-            }
-            finally
+            });
+        }
+        finally
+        {
+            folder.Delete(true);
+        }
+    }
+
+    // Another window of the application can have the same file.
+    [Fact]
+    public async Task OtherEditorAddsWord()
+    {
+        var folder = Directory.CreateTempSubdirectory();
+        try
+        {
+            var path = Path.Combine(folder.FullName, "words.txt");
+            await Run("<p*>wrnog word</p>", path, async window =>
             {
-                folder.Delete(true);
+                await EditorWindow.WaitFor(() => HasMark(window, 0));
+                var other = SpellChecker.Create(["en-US"], [], path)!;
+                await Task.Run(() => other.AddToDictionary("wrnog"), TestContext.Current.CancellationToken);
+                await EditorWindow.WaitFor(() => !HasMark(window, 0));
+            });
+        }
+        finally
+        {
+            folder.Delete(true);
+        }
+    }
+
+    // The object of the application replaces the one from the settings, and the application can
+    // remove it again.
+    [Fact]
+    public Task ApplicationSharesSpellChecker()
+    {
+        return Run("<p*>wrnog word</p>", static async window =>
+        {
+            await EditorWindow.WaitFor(() => HasMark(window, 0));
+            var shared = SpellChecker.Create(["en-US"], [], null)!;
+            shared.Ignore("wrnog");
+            window.Editor.Controller.SpellChecker = shared;
+            Assert.False(HasMark(window, 0));
+            window.Editor.Controller.SpellChecker = SpellChecker.Create(["en-US"], [], null)!;
+            Assert.True(HasMark(window, 0));
+            window.Editor.Controller.SpellChecker.Ignore("wrnog");
+            await EditorWindow.WaitFor(() => !HasMark(window, 0));
+            window.Editor.Controller.SpellChecker = null;
+            await EditorWindow.WaitFor(() => HasMark(window, 0));
+        });
+    }
+
+    // The object of the application can exist much longer than an editor.
+    [Fact]
+    public Task SharedSpellCheckerReleasesEditor()
+    {
+        return TestApplication.Run(static async () =>
+        {
+            const int MaximumWaitCount = 100;
+            var shared = SpellChecker.Create(["en-US"], [], null)!;
+            var editor = await CreateForgottenEditor(shared);
+            for (var i = 0; i < MaximumWaitCount && editor.IsAlive; i++)
+            {
+                await Task.Delay(10, TestContext.Current.CancellationToken);
+                GC.Collect();
+                GC.WaitForPendingFinalizers();
             }
+
+            Assert.False(editor.IsAlive);
+            shared.Ignore("wrnog");
         });
     }
 
@@ -129,11 +194,26 @@ public sealed class SpellingTests
         });
     }
 
+    private static async Task<WeakReference> CreateForgottenEditor(SpellChecker shared)
+    {
+        var editor = new HtmlEditor();
+        await editor.Load("<p>wrnog</p>");
+        editor.Controller.SpellChecker = shared;
+        return new WeakReference(editor);
+    }
+
     private static Task Run(string markup, Func<EditorWindow, Task> test)
+    {
+        return Run(markup, null, test);
+    }
+
+    // The path has to be set before the first mark appears. A later change loads the dictionary
+    // again in the background, and the old marks stay for so long.
+    private static Task Run(string markup, string? personalPath, Func<EditorWindow, Task> test)
     {
         return EditorWindow.Run(AddStyle(markup), async window =>
         {
-            window.Editor.PersonalDictionaryPath = null;
+            window.Editor.PersonalDictionaryPath = personalPath;
             window.Editor.SpellingLanguages = ["en-US"];
             window.Editor.CheckSpelling = true;
             window.Press(Key.End, KeyModifiers.Control);

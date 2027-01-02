@@ -109,7 +109,7 @@ internal sealed class BlockEditor
             return block;
         }
 
-        var wrapper = _session.Document.CreateElement(ListEditor.GetContentTag(block));
+        var wrapper = _session.Document.CreateElement(ListEditor.GetContentTag(block, _session.Options));
         StructureEditor.Wrap(wrapper, nodes);
         CompleteItem(wrapper);
         MakeRoom(wrapper);

@@ -522,9 +522,10 @@ internal readonly struct CssColor : IEquatable<CssColor>
 
     private void AppendLegacy(StringBuilder output)
     {
-        output.Append(IsOpaque
+        var prefix = IsOpaque
             ? "rgb("
-            : "rgba(");
+            : "rgba(";
+        output.Append(prefix);
         var channels = Channels;
         if (Space is not CssColorSpace.Rgb)
         {

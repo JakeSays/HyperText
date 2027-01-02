@@ -143,6 +143,11 @@ internal readonly struct PaintRect : IEquatable<PaintRect>
         return point.X >= Left && point.X < Right && point.Y >= Top && point.Y < Bottom;
     }
 
+    public bool Contains(PaintRect other)
+    {
+        return Left <= other.Left && Top <= other.Top && Right >= other.Right && Bottom >= other.Bottom;
+    }
+
     public PaintRect Transform(Matrix3x2 matrix)
     {
         return matrix.IsIdentity

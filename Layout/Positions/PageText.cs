@@ -1,11 +1,11 @@
 using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
+using System.Threading;
 using HyperText.Dom;
 using HyperText.Dom.Svg;
 using HyperText.Layout.Boxes;
 using HyperText.Layout.Fragments;
-using HyperText.Layout.Inline;
 using HyperText.Layout.Styles;
 using HyperText.Layout.Text;
 
@@ -13,94 +13,117 @@ namespace HyperText.Layout.Positions;
 
 // All texts and images of a page in the order of the document. The order on the screen can be a
 // different one, for example for floating boxes. The selection, copying and searching use this.
+// After a change of the document, only the last page can use its index.
 internal sealed partial class PageText
 {
-    private readonly List<PageTextPart> _parts = [];
+    // The number of the last page of any document
+    private static int _lastNumber;
 
-    // The parts in each node, as the number of the first one and of the one after the last
+    // Creates the sections, or is null if the tree does not keep its boxes.
+    private readonly PageTextSectionBuilder? _sectionBuilder;
+
+    // The boxes and letters that do not belong to a section
+    private readonly PageTextCollector _collector;
+    private readonly PageTextParts _parts = new();
+
+    // The parts in each node outside the sections, as the number of the first one and of the one
+    // after the last. Texts that lack a part are missing.
     private readonly Dictionary<Node, TextRange> _ranges = [];
 
-    // The first letters that float, so that they are in another block than the rest of their text
-    private readonly Dictionary<Node, PageTextPart> _letters = [];
+    private readonly BoxFragment _page;
 
-    // The box of each node that has one. Generated content does not count.
-    private readonly Dictionary<Node, LayoutNode> _boxes = [];
-
-    // The same for texts in SVG images. Their boxes are not in the tree of the page.
-    private readonly Dictionary<Node, LayoutNode> _shapeNodes = [];
-
-    // The images around the blocks of these texts
-    private readonly Dictionary<LayoutNode, LayoutNode> _drawings = [];
+    // Distinguishes this page from all others.
+    private readonly int _number = Interlocked.Increment(ref _lastNumber);
 
     // The boxes that hide their content completely, because they cut it off and do not have any
-    // size.
-    private readonly HashSet<LayoutNode> _closedBoxes = [];
-
-    // Only during the creation: the parts before they are in the right order
-    private readonly Dictionary<Node, PageTextPart> _unsortedParts = [];
+    // size. The value is null until somebody needs it.
+    private HashSet<LayoutNode>? _closedBoxes;
 
     public Document Document { get; }
 
-    public List<PageTextPart> Parts => _parts;
+    public PageTextParts Parts => _parts;
 
-    // All nodes for which "FindBox" has a result
-    public Dictionary<Node, LayoutNode>.KeyCollection BoxedNodes => _boxes.Keys;
-
-    private PageText(Document document)
+    private PageText(LayoutTree tree, BoxFragment page, Func<SvgRootElement, List<LayoutBlock>>? findShapeTexts, int maximumSectionSize)
     {
-        Document = document;
+        Document = tree.Document;
+        _page = page;
+        _sectionBuilder = tree.KeepsBoxes
+            ? new PageTextSectionBuilder(maximumSectionSize)
+            : null;
+        Predicate<LayoutBox>? hasSection = _sectionBuilder is null
+            ? null
+            : HasSection;
+        _collector = new PageTextCollector(findShapeTexts, hasSection);
     }
 
     // The fragment is the result of the layout of the whole tree. The function finds a block for
     // each text in the SVG image of a box.
-    public static PageText Create(LayoutTree tree, BoxFragment page, Func<SvgRootElement, List<LayoutBlock>>? findShapeTexts = null)
+    public static PageText Create(
+        LayoutTree tree,
+        BoxFragment page,
+        Func<SvgRootElement, List<LayoutBlock>>? findShapeTexts = null,
+        int maximumSectionSize = PageTextSectionBuilder.DefaultMaximumNodeCount)
     {
-        var text = new PageText(tree.Document);
-        text.CollectBoxes(tree.Root, findShapeTexts);
+        var text = new PageText(tree, page, findShapeTexts, maximumSectionSize);
+        text._collector.Collect(tree.Root);
         text.CollectParts(tree.Document);
-        text.CollectClosedBoxes(page);
-        text._unsortedParts.Clear();
+        text._parts.Finish();
+        text._collector.Parts.Clear();
         return text;
     }
 
     // The box of a node, or null if it is hidden or not in the document.
     public LayoutNode? FindBox(Node node)
     {
-        return _boxes.GetValueOrDefault(node);
+        return _collector.Boxes.GetValueOrDefault(node) ?? FindSection(node)?.FindBox(node);
     }
 
     // The same for a node that can also be a part of a text in an SVG image. The boxes around such
     // a node end with the text.
     public LayoutNode? FindTextNode(Node node)
     {
-        return FindBox(node) ?? _shapeNodes.GetValueOrDefault(node);
+        return FindBox(node) ?? _collector.ShapeNodes.GetValueOrDefault(node);
+    }
+
+    // All nodes for which "FindBox" has a result
+    public List<Node> FindBoxedNodes()
+    {
+        var nodes = new List<Node>(_collector.Boxes.Keys);
+        _parts.AddBoxedNodes(nodes);
+        return nodes;
     }
 
     // The box of the SVG image that contains the text of a block, or null for the text of the page
     // itself.
     public LayoutNode? FindDrawing(LayoutNode block)
     {
-        return _drawings.GetValueOrDefault(block);
+        return _collector.Drawings.GetValueOrDefault(block);
     }
 
     public bool IsClosed(LayoutNode box)
     {
+        if (_closedBoxes is null)
+        {
+            _closedBoxes = [];
+            CollectClosedBoxes(_page, _closedBoxes);
+        }
+
         return _closedBoxes.Contains(box);
     }
 
     // The parts in a node, as the number of the first one and of the one after the last
     public TextRange FindParts(Node node)
     {
-        return _ranges.GetValueOrDefault(node);
+        return FindRange(node) ?? default;
     }
 
     // The start of a text in a block of its own, or null for nearly all texts. The usual part
     // contains the characters after it.
     public PageTextPart? FindLetter(Node node)
     {
-        return _letters.TryGetValue(node, out var letter)
+        return _collector.Letters.TryGetValue(node, out var letter)
             ? letter
-            : null;
+            : FindSection(node)?.FindLetter(node);
     }
 
     // The part with a character of the node. A place after the letter belongs to the usual part.
@@ -116,7 +139,7 @@ internal sealed partial class PageText
     // position in a hidden text counts as the end of the visible text before.
     public PageTextPosition? FindPosition(DomPosition position)
     {
-        if (!_ranges.TryGetValue(position.Node, out var range))
+        if (FindRange(position.Node) is not { } range)
         {
             return null;
         }
@@ -139,7 +162,7 @@ internal sealed partial class PageText
         var index = 0;
         foreach (var child in container.Children)
         {
-            if (index >= position.Offset && _ranges.TryGetValue(child, out var childRange))
+            if (index >= position.Offset && FindRange(child) is { } childRange)
             {
                 return new PageTextPosition(childRange.Start, 0);
             }
@@ -172,150 +195,99 @@ internal sealed partial class PageText
         return start;
     }
 
-    private void CollectBoxes(LayoutNode node, Func<SvgRootElement, List<LayoutBlock>>? findShapeTexts)
+    // The parts in a node, or null if it is not displayed
+    private TextRange? FindRange(Node node)
     {
-        if (!RuntimeHelpers.TryEnsureSufficientExecutionStack())
-        {
-            return;
-        }
-
-        if (node is { Source: { } source, PseudoElement: null })
-        {
-            _boxes.TryAdd(source, node);
-            if (node is LayoutReplaced && !_unsortedParts.ContainsKey(source))
-            {
-                _unsortedParts.Add(source, new PageTextPart(source, node));
-            }
-
-            if (source is SvgRootElement svg && findShapeTexts is not null)
-            {
-                foreach (var text in findShapeTexts(svg))
-                {
-                    _drawings.Add(text, node);
-                    CollectShapeNodes(text);
-                    CollectText(text.InlineContent);
-                }
-            }
-        }
-
-        if (node is LayoutBlock { HasLines: true } block)
-        {
-            CollectText(block.InlineContent);
-        }
-
-        if (node is LayoutContainer container)
-        {
-            foreach (var child in container.Children)
-            {
-                CollectBoxes(child, findShapeTexts);
-            }
-        }
+        return FindKnownRange(node) ?? FindEmptyRange(node);
     }
 
-    private void CollectShapeNodes(LayoutNode node)
+    private TextRange? FindKnownRange(Node node)
     {
-        if (!RuntimeHelpers.TryEnsureSufficientExecutionStack())
-        {
-            return;
-        }
-
-        if (node.Source is { } source)
-        {
-            _shapeNodes.TryAdd(source, node);
-        }
-
-        if (node is LayoutContainer container)
-        {
-            foreach (var child in container.Children)
-            {
-                CollectShapeNodes(child);
-            }
-        }
+        return _ranges.TryGetValue(node, out var range)
+            ? range
+            : FindSection(node)?.FindRange(node);
     }
 
-    private void CollectText(InlineContent content)
+    // The place of a node that the index does not contain, because nothing in it is visible. It is
+    // directly after the nodes before.
+    private TextRange? FindEmptyRange(Node node)
     {
-        var units = content.Map.Units;
-        var first = 0;
-        while (first < units.Length)
+        if (node.GetComposedParent() is not { } parent || parent != node.Parent)
         {
-            var node = units[first].Node;
-            var end = first + 1;
-            while (end < units.Length && units[end].Node == node)
-            {
-                end++;
-            }
-
-            AddPart(new PageTextPart(node, FindNode(content, units[first]), content, first, end - first));
-            first = end;
+            return null;
         }
+
+        for (var previous = node.PreviousSibling; previous is not null; previous = previous.PreviousSibling)
+        {
+            if (FindKnownRange(previous) is { } range)
+            {
+                return new TextRange(range.End, range.End);
+            }
+        }
+
+        return FindRange(parent) is { } parentRange
+            ? new TextRange(parentRange.Start, parentRange.Start)
+            : null;
     }
 
-    private void AddPart(PageTextPart part)
+    // The section with a node, or null
+    private PageTextSection? FindSection(Node node)
     {
-        if (_unsortedParts.TryAdd(part.Node, part))
+        if (_sectionBuilder is null)
         {
-            return;
+            return null;
         }
 
-        var other = _unsortedParts[part.Node];
-        if (other.Content is null || part.Content is null)
+        for (var current = node; current is not null; current = (current as ShadowRoot)?.Host ?? current.GetComposedParent())
         {
-            _unsortedParts[part.Node] = part;
-            return;
+            if (PageTextSectionBuilder.FindBox(current)?.TextSection is { } section && section.PageNumber == _number)
+            {
+                return section;
+            }
         }
 
-        var isLetter = part.NodeEnd <= other.NodeEnd;
-        _letters[part.Node] = isLetter
-            ? part
-            : other;
-        _unsortedParts[part.Node] = isLetter
-            ? other
-            : part;
+        return null;
     }
 
-    // The box of a unit is that of the item with the same characters. A completely collapsed text
-    // lacks one, and the block serves in its place.
-    private static LayoutNode FindNode(InlineContent content, TextMapUnit unit)
+    // Creates the section of a box unless it still has one. The result is false if its content has
+    // to be a part of the page itself.
+    private bool HasSection(LayoutBox box)
     {
-        var items = content.Items;
-        var low = 0;
-        var high = items.Count - 1;
-        while (low < high)
+        if (box.TextSection is null && box is { Source: Element element, PseudoElement: null } && PageTextSectionBuilder.FindBox(element) == box)
         {
-            var middle = low + ((high - low) / 2);
-            if (items[middle].End < unit.TextStart)
-            {
-                low = middle + 1;
-            }
-            else
-            {
-                high = middle;
-            }
+            box.TextSection = _sectionBuilder!.Build(box, element);
         }
 
-        for (var i = low; i < items.Count && items[i].Start <= unit.TextEnd; i++)
+        if (box.TextSection is not { } section)
         {
-            if (items[i].Node.Source == unit.Node)
-            {
-                return items[i].Node;
-            }
+            return false;
         }
 
-        return content.Block;
+        section.PageNumber = _number;
+        return true;
     }
 
     private void CollectParts(Node node)
     {
+        if (PageTextSectionBuilder.FindBox(node)?.TextSection is { } section && section.PageNumber == _number)
+        {
+            _parts.Add(section);
+            return;
+        }
+
         if (!RuntimeHelpers.TryEnsureSufficientExecutionStack())
         {
             return;
         }
 
         var start = _parts.Count;
-        if (_unsortedParts.TryGetValue(node, out var part))
+        if (_collector.Parts.TryGetValue(node, out var part))
         {
             _parts.Add(part);
+        }
+        else if (node is CharacterData && node.GetComposedParent() == node.Parent)
+        {
+            return;
         }
 
         foreach (var child in node.ComposedChildren)
@@ -331,7 +303,7 @@ internal sealed partial class PageText
         }
     }
 
-    private void CollectClosedBoxes(BoxFragment box)
+    private static void CollectClosedBoxes(BoxFragment box, HashSet<LayoutNode> closedBoxes)
     {
         if (!RuntimeHelpers.TryEnsureSufficientExecutionStack())
         {
@@ -340,19 +312,19 @@ internal sealed partial class PageText
 
         if (box.Style.HasClippedOverflow && box.Size.IsEmpty && box.Node is LayoutBox { IsWindowScroller: false })
         {
-            _closedBoxes.Add(box.Node);
+            closedBoxes.Add(box.Node);
         }
 
         foreach (var child in box.Children)
         {
-            CollectClosedBoxes(child.Fragment);
+            CollectClosedBoxes(child.Fragment, closedBoxes);
         }
 
         foreach (var item in box.Lines)
         {
             if (item.Box is { IsInlineBox: false } atomicBox)
             {
-                CollectClosedBoxes(atomicBox);
+                CollectClosedBoxes(atomicBox, closedBoxes);
             }
         }
     }

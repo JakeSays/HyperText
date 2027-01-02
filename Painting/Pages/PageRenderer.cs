@@ -31,6 +31,9 @@ internal sealed class PageRenderer : DocumentLayout
     private readonly RenderingLimits _limits;
     private readonly SkiaDocumentFonts _fonts;
 
+    // Creates the dark version of light pages. It is null until a page needs this.
+    private PageRecolorer? _recolorer;
+
     // The settings of the owner, which do not contain the fonts of the document
     private StyleEnvironment _environment;
 
@@ -115,22 +118,39 @@ internal sealed class PageRenderer : DocumentLayout
     }
 
     // Does everything that is necessary for the window with this size. The background covers at
-    // least the second size. Both are in pixels of the screen.
-    public RenderedPage Render(PhysicalSize window, PhysicalSize background, CancellationToken cancellationToken = default)
+    // least the second size. Both are in pixels of the screen. With the last page, boxes that are
+    // far from the visible area can keep their layout from there, so that the result is not
+    // complete.
+    public RenderedPage Render(
+        PhysicalSize window,
+        PhysicalSize background,
+        CancellationToken cancellationToken = default,
+        RenderedPage? lastPage = null)
     {
-        var page = Layout(window, background, cancellationToken);
+        var page = Layout(window, background, cancellationToken, lastPage?.Root);
         var shapes = (SvgPaintScene)page.Shapes;
         var size = PageMeasurer.Measure(page.Root);
+        if (!page.IsComplete && lastPage?.Size.Width <= lastPage?.Root.Size.Width)
+        {
+            // Lines for a wider window must not lead to a scroll bar.
+            size = new PhysicalSize(LayoutUnit.Min(size.Width, window.Width), size.Height);
+        }
+
         var visibleSize = new PhysicalSize(LayoutUnit.Max(background.Width, size.Width), LayoutUnit.Max(background.Height, size.Height));
         cancellationToken.ThrowIfCancellationRequested();
         var list = DocumentPainter.Paint(page.Tree, page.Root, shapes, visibleSize, PaperColor);
         BackdropMap? backdrops = null;
         if (DarkPalette is { } palette && !HasDarkDesign())
         {
-            list = Recolorer.Convert(list, palette, Styles.Environment.Zoom, out backdrops);
+            if (_recolorer?.IsUsable(palette, Styles.Environment.Zoom) is not true)
+            {
+                _recolorer = new PageRecolorer(palette, Styles.Environment.Zoom);
+            }
+
+            list = _recolorer.Convert(list, out backdrops);
         }
 
-        return new RenderedPage(page.Tree, page.Root, size, list, shapes, backdrops);
+        return new RenderedPage(page, size, list, shapes, backdrops);
     }
 
     // Renders an SVG file that is an image of another page. The window has whole pixels, in

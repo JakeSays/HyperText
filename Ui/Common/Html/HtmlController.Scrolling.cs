@@ -7,7 +7,7 @@ namespace HyperText.Ui.Common.Html;
 
 // The containers that move the message. An application can use one for both directions, or put each
 // message of a long list into a container that only moves to the side.
-internal abstract partial class HtmlController
+public abstract partial class HtmlController
 {
     // Whether the next layout is only necessary because an animation follows the scroll position
     private bool _isFollowingScroller;
@@ -24,8 +24,8 @@ internal abstract partial class HtmlController
             return;
         }
 
-        var offset = new PhysicalOffset(LayoutUnit.FromPixels(area.Left * settings.Scaling), LayoutUnit.FromPixels(area.Top * settings.Scaling));
-        var size = new PhysicalSize(LayoutUnit.FromPixels(area.Width * settings.Scaling), LayoutUnit.FromPixels(area.Height * settings.Scaling));
+        var pageArea = ConvertToPage(area, settings);
+        OnVisibleAreaChanged(pageArea);
         var isJump = Host.FindScrollArea(ScrollAxis.Vertical)?.Position.Y == _jumpPosition;
         if (!isJump)
         {
@@ -33,12 +33,37 @@ internal abstract partial class HtmlController
             _jumpPosition = null;
         }
 
-        if (_loadedDocument.ChangeVisibleArea(new PhysicalRect(offset, size), isJump))
+        if (_loadedDocument.ChangeVisibleArea(pageArea, isJump))
         {
             _isFollowingScroller = true;
             Host.RequestLayout();
             Host.RequestDrawing();
         }
+        else if (_loadedDocument.UpdateVisibleBoxes(pageArea))
+        {
+            Host.RequestLayout();
+            Host.RequestDrawing();
+        }
+    }
+
+    // The user sees this part of the page now, which can also be the same one as before.
+    private protected virtual void OnVisibleAreaChanged(PhysicalRect area)
+    {
+    }
+
+    // The visible part of the page in pixels of the screen, or null before the first layout
+    private protected PhysicalRect? FindVisiblePageArea()
+    {
+        return _settings is { } settings && FindVisibleArea() is { } area
+            ? ConvertToPage(area, settings)
+            : null;
+    }
+
+    private static PhysicalRect ConvertToPage(ViewRect area, PageSettings settings)
+    {
+        return new PhysicalRect(
+            new PhysicalOffset(LayoutUnit.FromPixels(area.Left * settings.Scaling), LayoutUnit.FromPixels(area.Top * settings.Scaling)),
+            new PhysicalSize(LayoutUnit.FromPixels(area.Width * settings.Scaling), LayoutUnit.FromPixels(area.Height * settings.Scaling)));
     }
 
     // The visible part of the message, or null before the first layout. Another container around
@@ -73,7 +98,8 @@ internal abstract partial class HtmlController
         {
             var movement = new SmoothMovement(
                 new PhysicalOffset(LayoutUnit.Zero, LayoutUnit.FromPixels(scroller.Position.Y)),
-                new PhysicalOffset(LayoutUnit.Zero, LayoutUnit.FromPixels(end)));
+                new PhysicalOffset(LayoutUnit.Zero, LayoutUnit.FromPixels(end)),
+                Clock);
             ChangeWindowMovement(movement, top + end - point.Y);
             RequestMovement();
         }

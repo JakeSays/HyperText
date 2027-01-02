@@ -1,4 +1,4 @@
-using System.Collections.Immutable;
+using System;
 using HyperText.Css.Properties;
 using HyperText.Layout.Geometry;
 
@@ -34,7 +34,7 @@ internal sealed class LineGroup
     public LineContinuation? Next { get; }
 
     // The lines with everything in them, as they were in the earlier layout
-    public ImmutableArray<LineItem> Items => _lines.GetItems(_firstLine, Count);
+    public ReadOnlySpan<LineItem> Items => _lines.GetItems(_firstLine, Count);
 
     public LineGroup(FinishedLines lines, int firstLine, int count, int itemDistance, int textDistance)
     {

@@ -41,6 +41,22 @@ internal sealed class MemoryWindow<TController>
         }
     }
 
+    // The user drags the edge of the window.
+    public void ChangeWidth(double width)
+    {
+        Host.WindowSize = new ViewSize(width, Host.WindowSize.Height);
+        Controller.ChangeViewport(Host.WindowSize);
+        Host.UpdateLayout();
+    }
+
+    // The user moves the thumb of the container.
+    public void ScrollTo(double top)
+    {
+        Scroller.MoveTo(new ViewVector(0, top));
+        Controller.ChangeViewport(Host.WindowSize);
+        Host.UpdateLayout();
+    }
+
     public bool PressKey(InputKey key, InputModifiers modifiers = InputModifiers.None)
     {
         var isUsed = Controller.PressKey(new KeyInput(key, modifiers));

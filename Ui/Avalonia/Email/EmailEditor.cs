@@ -15,8 +15,8 @@ namespace HyperText.Ui.Avalonia.Email;
 /// </summary>
 /// <remarks>
 /// <see cref="HtmlEditor.StartDocument" /> starts an empty message, and
-/// <see cref="HtmlEditor.Load" /> continues a draft. For both, the host saves the result of
-/// <see cref="CreateMessage" />.
+/// <see cref="HtmlEditor.Load(string, string?)" /> continues a draft. For both, the host saves the
+/// result of <see cref="CreateMessage" />.
 /// </remarks>
 public sealed class EmailEditor : HtmlEditor
 {

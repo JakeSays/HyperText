@@ -13,7 +13,7 @@ using HyperText.Ui.Common.Input;
 namespace HyperText.Ui.Common.Html;
 
 // Boxes in the message with scroll bars of their own
-internal abstract partial class HtmlController
+public abstract partial class HtmlController
 {
     // The wheel moves everything at the same speed as the container around the message.
     private const double WheelStep = 50;
@@ -54,7 +54,7 @@ internal abstract partial class HtmlController
     private int? _touchId;
     private ScrollTarget? _touchTarget;
 
-    public bool OverlayScrollBars
+    internal bool OverlayScrollBars
     {
         get;
         set => ChangeLook(ref field, value);
@@ -62,14 +62,14 @@ internal abstract partial class HtmlController
 
     // Whether the last touch is on a box that the user can move to the side with a finger. If it is
     // not, the movement belongs to the container around the control.
-    public bool AllowsHorizontalTouch { get; private set; }
+    internal bool AllowsHorizontalTouch { get; private set; }
 
     // The same for movements up and down
-    public bool AllowsVerticalTouch { get; private set; }
+    internal bool AllowsVerticalTouch { get; private set; }
 
     // Scrolls the box under the mouse with the wheel. The steps are positive for a movement up or
     // to the left. The result is false if the container around the control has to move.
-    public bool TurnWheel(PointerInput pointer, ViewVector steps)
+    internal bool TurnWheel(PointerInput pointer, ViewVector steps)
     {
         // With the Control key, an application usually changes the zoom.
         if (_loadedDocument is null || pointer.Modifiers.HasFlag(InputModifiers.Control))
@@ -104,7 +104,7 @@ internal abstract partial class HtmlController
 
     // Moves a box with a finger, or after the user has lifted it. The number is another one for
     // each touch. The result is false if the box cannot move.
-    public bool MoveTouch(int id, ViewVector distance)
+    internal bool MoveTouch(int id, ViewVector distance)
     {
         if (CurrentPage is not { } page)
         {
