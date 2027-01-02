@@ -28,7 +28,7 @@ csharp_style_namespace_declarations = file_scoped
 dotnet_diagnostic.IDE0161.severity = warning
 csharp_using_directive_placement = outside_namespace
 dotnet_diagnostic.IDE0065.severity = warning
-dotnet_diagnostic.IDE0005.severity = warning
+dotnet_diagnostic.IDE0005.severity = none
 
 # var for every local.
 csharp_style_var_for_built_in_types = true
